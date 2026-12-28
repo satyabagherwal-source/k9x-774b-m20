@@ -1465,8 +1465,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "b9834b1d32cd2ac2179d6d342ccbf14d45437abe44e751a1c30ca3df48cc1493",
-    "lastHarvestedAt": "2026-12-25T03:30:05.833Z",
+    "contentHash": "8f897183d9f557d252e5e3b365274f6aedd064a2edf23aba9addf1c0a0be32cf",
+    "lastHarvestedAt": "2026-12-28T03:41:58.094Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8"
   },
   "amplifthq-opentag": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "c835d5c0",
+    "sourceVersion": "2664a10b",
     "license": "Apache-2.0",
-    "contentHash": "d18d504b9cd1b815c308092dd567f0a8c16c1bcf1d71af2a8301b0ec699d8aeb",
-    "lastHarvestedAt": "2026-12-25T05:16:53.061Z",
+    "contentHash": "c81021000617a024fa6a66273b006673ca247dc7dc7d5954baef1edad220fb74",
+    "lastHarvestedAt": "2026-12-28T03:42:04.274Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

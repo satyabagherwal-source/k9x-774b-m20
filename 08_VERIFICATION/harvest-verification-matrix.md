@@ -22316,3 +22316,5 @@
 | `CYCLE-20261228-P4A7` | `2026-12-28T03:22:48.943Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`0758346c...`) |
 | `CYCLE-20261228-P69M` | `2026-12-28T03:22:51.514Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16227` | Yes (`727d4850...`) |
 | `CYCLE-20261228-PC8F` | `2026-12-28T03:22:59.247Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16228` | Yes (`4cfb4400...`) |
+| `CYCLE-20261228-DQYV` | `2026-12-28T03:41:58.087Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`8f897183...`) |
+| `CYCLE-20261228-DVQK` | `2026-12-28T03:42:04.268Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16229` | Yes (`c8102100...`) |

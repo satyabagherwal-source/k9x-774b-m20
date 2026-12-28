@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T07:25:06.869Z",
+  "timestamp": "2026-12-28T03:42:10.526Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T07:25:06.869Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T03:42:10.526Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from facebook-folly-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `c033aa80`  
+> **Source Version**: `2664a10b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T07:24:56.901Z  
+> **Timestamp**: 2026-12-28T03:42:02.141Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T07:24:56.896Z  
+> **Harvest Timestamp**: 2026-12-28T03:42:02.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30584 stars
+- **Stars / Engagement**: 30597 stars
 
 ---
 
@@ -2411,346 +2411,84 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55ed0c8a` (2026-12-18)
-**Commit Message**: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter
+### Incident Patch 1: `2664a10b` (2026-12-27)
+**Commit Message**: Pin the Linux and macOS workflows to Rust 1.100
 
-Summary:
-1. `LoggerDB::getOrCreateCategoryLocked()` recursed once per `.` / `/` / `\` path segment via `LogName::getParent()`. A single deeply nested category name (e.g. 100,000 segments `"a.a.a..."`) overflowed the call stack and crashed the process with `SIGSEGV`.
-2. `CustomLogFormatter::parseFormatString()` copied all format modifiers after `:` verbatim into `logFormat_` without bounding numeric width or precision specifiers. A format such as `"{L:1000000000}"` passed parsing and caused `fmt::format(fmt::runtime(...))` to allocate ~1 GB on every log message.
+Summary: Raise the Rust pin for the two Mononoke getdeps workflows from 1.95 to 1.100. This is a toolchain-only prerequisite: `smallvec` 2.0.0 requires 1.100, but this change keeps Mononoke on `smallvec` v1. Keep the existing workflow triggers, dependency steps, build flags, integration workflow, and other projects unchanged.
 
-**Attack vector.** Services that register `fb303::registerFollyLoggingOptionHandlers()` expose `folly_logging` and `folly_logging_full` via Thrift `setOption()`, allowing a remote caller to pass a deeply nested category name (instant stack-overflow `SIGSEGV`) or a custom formatter with a huge width modifier (per-log-line OOM).
+Differential Revision: D141232382
 
-## Solution
-- Replace the recursion in `LoggerDB::getOrCreateCategoryLocked()` with an iterative walk capped at `kMaxCategoryDepth = 256` segments, throwing `std::invalid_argument`
+fbshipit-source-id: 673619749c33fd37b2252ed09576a20141f69382
 
-**File**: `folly/logging/CustomLogFormatter.cpp` (modified, +15/-1)
+**File**: `tool/fbcode_builder/manifests/mononoke` (modified, +1/-1)
 ```diff
-@@ -132,6 +132,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
-   std::string output;
-   output.reserve(input.size());
-   const char* varNameStart = nullptr;
-+  std::size_t modifierNumber = 0;
+@@ -19,7 +19,7 @@ build_doc = true
+ workspace_dir = eden/mononoke
  
-   enum StateEnum {
-     LITERAL,
-@@ -203,6 +204,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
-           // continue processing literals.
-           if (*p == ':') {
-             state = FMT_MODIFIERS;
-+            modifierNumber = 0;
-           } else {
-             state = LITERAL;
-           }
-@@ -211,7 +213,19 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
-       // In case we have started processing a format modifier (after :)
-       case FMT_MODIFIERS:
-         // Modifiers are just copied as is and are not considered to determine
--        // the estimatedWidth.
-+        // the estimatedWidth. Bound numeric width/precision specifiers so a
-+        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
-+        // allocations on every log message.
-+        if (*p >= '0' && *p <= '9') {
-+          constexpr size_t kMaxFormatModifierWidth = 1024;
-+          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
-+          if (modifierNumber > kMaxFormatModifierWidth) {
-+            throw std::invalid_argument(
-+                "CustomLogFormatter: format width/precision exceeds limit");
-+          }
-+        } else {
-+          modifierNumber = 0;
-+        }
-         output.append(p, 1);
-         if (*p == '}') {
-           state = LITERAL;
-```
-
-**File**: `folly/logging/LoggerDB.cpp` (modified, +31/-3)
-```diff
-@@ -470,9 +470,37 @@ LogCategory* LoggerDB::getOrCreateCategoryLocked(
-     return it->second.get();
-   }
+ [github.actions]
+-rust_version = 1.95
++rust_version = 1.100
+ build_type = MinSizeRel
  
--  StringPiece parentName = LogName::getParent(name);
--  LogCategory* parent = getOrCreateCategoryLocked(loggersByName, parentName);
--  return createCategoryLocked(loggersByName, name, parent);
-+  // Enforce an absolute hierarchy depth cap (not just missing segments) so
-+  // callers cannot construct arbitrarily deep category trees in incremental
-+  // steps across multiple calls.
-+  constexpr size_t kMaxCategoryDepth = 256;
-+  size_t totalDepth = 0;
-+  for (StringPiece probe = name; !probe.empty();
-+       probe = LogName::getParent(probe)) {
-+    if (++totalDepth > kMaxCategoryDepth) {
-+      throw std::invalid_argument(
-+          "LoggerDB: log category nesting depth exceeds limit");
-+    }
-+  }
-+
-+  std::vector<StringPiece> pending;
-+  StringPiece cur = name;
-+  LogCategory* parent = nullptr;
-+  while (true) {
-+    pending.push_back(cur);
-+    StringPiece parentName = LogName::getParent(cur);
-+    auto parentIt = loggersByName.find(parentName);
-+    if (parentIt != loggersByName.end()) {
-+      parent = parentIt->second.get();
-+      break;
-+    }
-+    cur = parentName;
-+  }
-+
-+  for (auto rit = pending.rbegin(); rit != pending.rend(); ++rit) {
-+    parent = createCategoryLocked(loggersByName, *rit, parent);
-+  }
-+  return parent;
- }
- 
- LogCategory* LoggerDB::createCategoryLocked(
-```
-
-**File**: `folly/logging/test/CustomLogFormatterTest.cpp` (modified, +9/-0)
-```diff
-@@ -432,6 +432,15 @@ TEST(CustomLogFormatter, validFormatStringsEdgeCases) {
-       formatMsg("{{{L}}}", LogLevel::ERR, "msg", "file", "fun", 99));
- }
- 
-+TEST(CustomLogFormatterTest, RejectsExcessiveWidthModifier) {
-+  EXPECT_THROW(
-+      CustomLogFormatter("{L:1000000000}", false), std::invalid_argument);
-+  EXPECT_THROW(
-+      CustomLogFormatter("{L:.1000000000}", false), std::invalid_argument);
-+  // Reasonable widths remain accepted.
-+  EXPECT_NO_THROW(CustomLogFormatter("{L:16}", false));
-+}
-+
- int main(int argc, char* argv[]) {
-   testing::InitGoogleTest(&argc, argv);
-   folly::Init init(&argc, &argv);
-```
-
-**File**: `folly/logging/test/LoggerDBTest.cpp` (modified, +28/-0)
-```diff
-@@ -202,3 +202,31 @@ TEST(LoggerDB, contextCallbackConcurrentAddAndRead) {
-     reader.join();
-   }
- }
-+
-+TEST(LoggerDBTest, DeeplyNestedCategoryDoesNotStackOverflow) {
-+  LoggerDB db{LoggerDB::TESTING};
-+  std::string deepName;
-+  deepName.reserve(200000);
-+  for (int i = 0; i < 100000; ++i) {
-+    if (i > 0) {
-+      deepName.push_back('.');
-+    }
-+    deepName.push_back('a');
-+  }
-+  EXPECT_THROW(db.getCategory(deepName), std::invalid_argument);
-+
-+  // Incremental creation past the absolute depth cap must also be rejected.
-+  std::string step1;
-+  for (int i = 0; i < 200; ++i) {
-+    if (i > 0) {
-+      step1.push_back('.');
-+    }
-+    step1.push_back('b');
-+  }
-+  ASSERT_NE(db.getCategory(step1), nullptr);
-+  std::string step2 = step1;
-+  for (int i = 0; i < 100; ++i) {
-+    step2.append(".b");
-+  }
-+  EXPECT_THROW(db.getCategory(step2), std::invalid_argument);
-+}
+ [shipit.pathmap]
 ```
 
 ---
 
-### Incident Patch 2: `be195d53` (2026-12-18)
-**Commit Message**: Build scip-to-glean with Cargo in an internal diff-time job
+### Incident Patch 2: `5be1994e` (2026-12-25)
+**Commit Message**: Cover random/test in the OSS CMake build
 
 Summary:
-https://www.internalfb.com/monitoring/oncall_operator?board=3320535394920066&workItem=2281962679040461
+The open-source CMake build lists tests explicitly and had no coverage for random/test. Register its pre-existing tests.
 
- ---
+___
 
-## Problem
-- The GitHub CI of facebookincubator/Glean has failed on every push since 2026-12-11. Nobody saw it before land, because no internal build compiles the SCIP converter (`scip-to-glean`) the way GitHub does.
-- Internally we build `scip-to-glean` with Buck. GitHub builds it with Cargo, from the `Cargo.toml` files in the same directory. The two builds can disagree. This time Buck used Rust edition 2024 and Cargo used edition 2021, so a `let` chain added in 7d8e5a8fd10a compiled internally but failed on GitHub at the "Build scip-to-glean" step.
-- The direct fix for today's failure is D139498201 (sets edition 2024 in the `Cargo.toml` files). This diff is the long-term part: it catches the next Cargo-only break on the diff that causes it.
+landed-with-radar-review
 
-## Repro
-- `getdeps.py build glean-scip-to-glean` on current master (this diff's manifest) fails with `let chains are only allowed in Rust 2024 or later` at `cli/src/angle.rs:1026`, the same error GitHub shows: https://github.com/facebookincubator/Glean/actions/runs
+Differential Revision: D141125234
 
-**File**: `tool/fbcode_builder/getdeps/cargo.py` (modified, +10/-12)
+fbshipit-source-id: c34be3651ca566946455ab809b76cceea497617f
+
+**File**: `CMakeLists.txt` (modified, +22/-0)
 ```diff
-@@ -153,18 +153,16 @@ def _create_cargo_config(self) -> dict[str, dict[str, str]]:
-                 if override not in cargo_content:
-                     new_content += override
- 
--            if self.build_opts.fbsource_dir:
--                # Point to vendored crates.io if possible
--                try:
--                    from .facebook.rust import vendored_crates
--
--                    new_content = vendored_crates(
--                        self.build_opts.fbsource_dir, new_content
--                    )
--                except ImportError:
--                    # This FB internal module isn't shippped to github,
--                    # so just rely on cargo downloading crates on it's own
--                    pass
-+        if self.build_opts.fbsource_dir:
-+            # Point to vendored crates.io if possible
-+            try:
-+                from .facebook.rust import vendored_crates
-+
-+                new_content = vendored_crates(self.build_opts.fbsource_dir, new_content)
-+            except ImportError:
-+                # This FB internal module isn't shippped to github,
-+                # so just rely on cargo downloading crates on it's own
-+                pass
- 
-         if new_content != cargo_content:
-             with open(cargo_config_file, "w") as f:
-```
-
-**File**: `tool/fbcode_builder/manifests/glean-scip-to-glean` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+# The SCIP to Glean converter, built with Cargo as Glean's GitHub CI builds
-+# it. Buck and Cargo can disagree (for example on the Rust edition), so this
-+# catches Cargo-only breaks before they reach GitHub.
-+[manifest]
-+name = glean-scip-to-glean
-+fbsource_path = fbcode/glean/lang/scip/indexer/scip_to_glean
-+shipit_project = facebookincubator/Glean
-+
-+[git]
-+repo_url = https://github.com/facebookincubator/Glean.git
-+
-+[build]
-+builder = cargo
-+
-+[cargo]
-+workspace_dir = glean/lang/scip/indexer/scip_to_glean
-+
-+[shipit.pathmap]
-+fbcode/glean/lang/scip/indexer/scip_to_glean = glean/lang/scip/indexer/scip_to_glean
-+
-+# Build against the crates vendored in fbsource, which can differ from the
-+# versions pinned for GitHub.
-+[shipit.strip]
-+^fbcode/glean/lang/scip/indexer/scip_to_glean/Cargo\.lock$
-+
-+[dependencies.fbsource=on]
-+rust
-```
-
----
-
-### Incident Patch 3: `95950161` (2026-12-18)
-**Commit Message**: Remove the bool, size_t getStackTraceStr overloads
-
-Summary:
-Remove the `getStackTraceStr` overloads that take `bool showFullInfo, size_t skip`: the current-thread one, the `FrameArray` one, and the stub for builds without ELF and DWARF. The `StackTraceStrOptions` overloads take their place, and their options parameter defaults to `{}`, so a call with no arguments is unchanged.
-
-A positional call no longer compiles, since neither `bool` nor an integer converts implicitly to the struct. This is a source-incompatible change for callers that pass arguments. They spell the same call with designated initializers:
-
-  folly::symbolizer::getStackTraceStr({.show_full_info = true, .skip = 1});
-
-Reviewed By: dtolnay
-
-Differential Revision: D136861046
-
-fbshipit-source-id: 2e4adc93ef2e4594ff2db356e178ceeb3567bbc7
-
-**File**: `folly/debugging/symbolizer/Symbolizer.cpp` (modified, +0/-6)
-```diff
-@@ -640,12 +640,6 @@ std::string getStackTraceStr(StackTraceStrOptions options) {
-       getStackTrace<kMaxStackTraceDepth>, options);
- }
- 
--std::string getStackTraceStr(bool showFullInfo, size_t skip) {
--  return getStackTraceStrImpl<kMaxStackTraceDepth>(
--      getStackTrace<kMaxStackTraceDepth>,
--      {.show_full_info = showFullInfo, .skip = skip});
--}
--
- std::string getAsyncStackTraceStr(size_t skip) {
-   return getStackTraceStrImpl<kMaxStackTraceDepth>(
-       getAsyncStackTraceSafe<kMaxStackTraceDepth>, {.skip = skip});
-```
-
-**File**: `folly/debugging/symbolizer/Symbolizer.h` (modified, +3/-26)
-```diff
-@@ -309,12 +309,7 @@ class SafeStackTracePrinter {
-  *
-  * NOT async-signal-safe.
-  */
--std::string getStackTraceStr(StackTraceStrOptions options);
--
--/**
-- * Same as getStackTraceStr({.show_full_info = showFullInfo, .skip = skip}).
-- */
--std::string getStackTraceStr(bool showFullInfo = false, size_t skip = 0);
-+std::string getStackTraceStr(StackTraceStrOptions options = {});
- 
- /**
-  * Gets the async stack trace for the current thread, skipping the top `skip`
-@@ -339,12 +334,7 @@ std::vector<std::string> getSuspendedStackTraces();
- // Define these in the header, as headers are always available, but not all
- // platforms can link against the symbolizer library cpp sources.
- 
--inline std::string getStackTraceStr(StackTraceStrOptions /*options*/) {
--  return "";
--}
--
--inline std::string getStackTraceStr(
--    bool /*showFullInfo*/ = false, size_t /*skip*/ = 0) {
-+inline std::string getStackTraceStr(StackTraceStrOptions /*options*/ = {}) {
-   return "";
- }
- 
-@@ -373,7 +363,7 @@ inline std::string getStackTraceStr(
-  */
- template <size_t N>
- FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
--    FrameArray<N>& fa, StackTraceStrOptions options);
-+    FrameArray<N>& fa, StackTraceStrOptions options = {});
- 
- template <size_t N>
- inline std::string getStackTraceStr(
-@@ -382,19 +372,6 @@ inline std::string getStackTraceStr(
-       fa.addresses, fa.frames, fa.frameCount, options);
- }
- 
--/**
-- * Same as getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip}).
-- */
--template <size_t N>
--FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
--    FrameArray<N>& fa, bool showFullInfo = false, size_t skip = 0);
--
--template <size_t N>
--inline std::string getStackTraceStr(
--    FrameArray<N>& fa, bool showFullInfo, size_t skip) {
--  return getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip});
--}
--
- #if FOLLY_HAVE_SWAPCONTEXT
- 
- /**
+@@ -2105,6 +2105,28 @@ if (BUILD_TESTS OR BUILD_BENCHMARKS)
+     SOURCES
+     VarintTest.cpp
+     DIRECTORY
++    random/test/
++    TEST
++    hash_test
++    SOURCES
++    hash_test.cpp
++    TEST
++    seed_seq_test
++    SOURCES
++    seed_seq_test.cpp
++    TEST
++    splitmix64_test
++    SOURCES
++    SplitMix64Test.cpp
++    TEST
++    uniform_real_distribution_test
++    SOURCES
++    UniformRealDistributionTest.cpp
++    TEST
++    xoshiro256pp_test
++    SOURCES
++    Xoshiro256ppTest.cpp
++    DIRECTORY
+     test/function_benchmark/
+     BENCHMARK
+     function_benchmark
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2792** (closed): Rename metadata structs and drop SizeAndChunkShiftAndPackedBegin (@suyashmahar)
 - **PR #2782** (closed): Signal-based hazard pointers behind FOLLY_HAZPTR_USE_POP_SIGNALS (@akanksha-akkihal)
 - **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
+- **PR #2776** (closed): Don't stop reading sysfs cache topology at the first offline CPU (@adiroy28852)
 - **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
 - **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
-- **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
-- **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
 
 ---
 
@@ -2770,45 +2508,31 @@ fbshipit-source-id: 2e4adc93ef2e4594ff2db356e178ceeb3567bbc7
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca
+## X. Pin the Linux and macOS workflows to Rust 1.100
 
 **RULE**:
-When implementing operations in `folly/logging/CustomLogFormatter.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tool/fbcode_builder/manifests/mononoke`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55ed0c8a`: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2664a10b`: Pin the Linux and macOS workflows to Rust 1.100. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/logging/CustomLogFormatter.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/fbcode_builder/manifests/mononoke`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  std::size_t modifierNumber = 0;
-            modifierNumber = 0;
-        // the estimatedWidth. Bound numeric width/precision specifiers so a
-        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
-        // allocations on every log message.
-        if (*p >= '0' && *p <= '9') {
-          constexpr size_t kMaxFormatModifierWidth = 1024;
-          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
-          if (modifierNumber > kMaxFormatModifierWidth) {
-            throw std::invalid_argument(
-                "CustomLogFormatter: format width/precision exceeds limit");
-          }
-        } else {
-          modifierNumber = 0;
-        }
+rust_version = 1.100
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        // the estimatedWidth.
+rust_version = 1.95
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55ed0c8a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2664a10b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

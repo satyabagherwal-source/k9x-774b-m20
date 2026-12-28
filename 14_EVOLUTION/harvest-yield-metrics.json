@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T03:22:59.262Z",
-  "total_cycles_completed": 20932,
-  "total_learnings_persisted": 20932,
-  "total_rules_promoted": 17550,
+  "last_updated": "2026-12-28T03:42:04.282Z",
+  "total_cycles_completed": 20934,
+  "total_learnings_persisted": 20934,
+  "total_rules_promoted": 17551,
   "history": [
-    {
-      "timestamp": "2026-12-27T02:34:11.880Z",
-      "repository": "midudev/preguntas-entrevista-react",
-      "learningId": "learn-github-midudev-preguntas-entrevista-react",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T02:45:46.421Z",
-      "repository": "meta-llama/Meta-Llama-3-8B",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T02:45:46.832Z",
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T03:22:59.262Z",
       "repository": "chaos-mesh/chaos-mesh",
       "learningId": "learn-github-chaos-mesh-chaos-mesh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T03:41:58.102Z",
+      "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T03:42:04.282Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

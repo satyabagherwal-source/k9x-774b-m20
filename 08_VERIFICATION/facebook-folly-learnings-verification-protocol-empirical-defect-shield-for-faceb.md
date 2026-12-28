@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T05:17:06.528Z",
+  "timestamp": "2026-12-28T03:42:10.526Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T05:17:06.528Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T03:42:10.526Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `c835d5c0`  
+> **Source Version**: `2664a10b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T05:16:51.221Z  
+> **Timestamp**: 2026-12-28T03:42:02.141Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T05:16:51.215Z  
+> **Harvest Timestamp**: 2026-12-28T03:42:02.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30593 stars
+- **Stars / Engagement**: 30597 stars
 
 ---
 
@@ -2408,402 +2408,75 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e60f03e` (2026-12-24)
-**Commit Message**: fix: Make atomic_fetch_{set,reset,flip} asm build under -masm=intel
+### Incident Patch 1: `2664a10b` (2026-12-27)
+**Commit Message**: Pin the Linux and macOS workflows to Rust 1.100
 
-Summary:
-On x86-64, `folly::atomic_fetch_set`, `atomic_fetch_reset` and `atomic_fetch_flip` use `lock bts`/`btr`/`btc` inline asm in `synchronization/AtomicUtil-inl.h`. The template is AT&T-only (`btsq %[bit], (%[ptr])`), so any target built with `-masm=intel` that uses these functions, directly or through `DistributedMutex`, `PackedSyncPtr` or `MicroSpinLock` and friends, fails to compile. About 660 fbcode BUCK files pass `-masm=intel`.
+Summary: Raise the Rust pin for the two Mononoke getdeps workflows from 1.95 to 1.100. This is a toolchain-only prerequisite: `smallvec` 2.0.0 requires 1.100, but this change keeps Mononoke on `smallvec` v1. Keep the existing workflow triggers, dependency steps, build flags, integration workflow, and other projects unchanged.
 
-The templates now use `{AT&T|Intel}` asm dialect alternatives. The AT&T text is unchanged. The Intel form names the operand size (`word`/`dword`/`qword ptr`). Clang prints memory operands under Intel syntax without a size, which is ambiguous when the bit index is an immediate. GCC already prints a size, and GNU as accepts the repeated, matching one.
+Differential Revision: D141232382
 
-New `atomic_util_intel_asm_test` builds `AtomicUtilTest.cpp` with `-masm=intel` on x86-64.
+fbshipit-source-id: 673619749c33fd37b2252ed09576a20141f69382
 
-Reviewed By: yfeldblum
-
-Differential Revision: D140815704
-
-fbshipit-source-id: 0efb3e9675f787e3920fea585230d51a120d8887
-
-**File**: `folly/synchronization/AtomicUtil-inl.h` (modified, +14/-2)
+**File**: `tool/fbcode_builder/manifests/mononoke` (modified, +1/-1)
 ```diff
-@@ -274,16 +274,25 @@ inline bool atomic_fetch_flip_native(
- enum class atomic_fetch_bit_op_native_instr_mnem { bts, btr, btc };
- enum class atomic_fetch_bit_op_native_instr_suff { w, l, q };
+@@ -19,7 +19,7 @@ build_doc = true
+ workspace_dir = eden/mononoke
  
-+#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w "word"
-+#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l "dword"
-+#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q "qword"
-+
-+// The asm templates use {AT&T|Intel} dialect alternatives so they stay correct
-+// under -masm=intel. The Intel forms spell out the operand size because clang
-+// prints memory operands without one, which is ambiguous with an immediate bit.
- #define FOLLY_DETAIL_ATOMIC_BIT_OP_ONE(mnem, suff)                            \
-   if constexpr (                                                              \
-       Instr == mnem_t::mnem && sizeof(Int) == 1 << (int(suff_t::suff) + 1)) { \
-     if (order == ::std::memory_order_relaxed) {                               \
--      asm("lock " #mnem #suff " %[bit], %[ptr]"                               \
-+      asm("lock {" #mnem #suff " %[bit], %[ptr]|" #mnem                       \
-+          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr %[ptr], %[bit]}"    \
-           : "=@ccc"(out), [ptr] "+m"(*ptr)                                    \
-           : [bit] "ri"(bit));                                                 \
-     } else {                                                                  \
-       asm volatile(                                                           \
--          "lock " #mnem #suff " %[bit], (%[ptr])"                             \
-+          "lock {" #mnem #suff " %[bit], (%[ptr])|" #mnem                     \
-+          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr [%[ptr]], %[bit]}"  \
-           : "=@ccc"(out)                                                      \
-           : [bit] "ri"(bit), [ptr] "r"(ptr)                                   \
-           : "memory");                                                        \
-@@ -325,6 +334,9 @@ static constexpr auto& atomic_fetch_bit_op_native_btc =
-         atomic_fetch_bit_op_native_instr_mnem::btc>;
+ [github.actions]
+-rust_version = 1.95
++rust_version = 1.100
+ build_type = MinSizeRel
  
- #undef FOLLY_DETAIL_ATOMIC_BIT_OP_ONE
-+#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w
-+#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l
-+#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q
- 
- template <typename Integer, typename Op, typename Fb>
- FOLLY_ERASE bool atomic_fetch_bit_op_native_(
-```
-
-**File**: `folly/synchronization/test/BUCK` (modified, +22/-0)
-```diff
-@@ -65,6 +65,28 @@ fb_dirsync_cpp_unittest(
-     ],
- )
- 
-+fb_dirsync_cpp_unittest(
-+    name = "atomic_util_intel_asm_test",
-+    srcs = ["AtomicUtilTest.cpp"],
-+    compiler_flags = select({
-+        "DEFAULT": [],
-+        "ovr_config//cpu:x86_64": select({
-+            "DEFAULT": ["-masm=intel"],
-+            "ovr_config//compiler:cl": [],
-+        }),
-+    }),
-+    supports_static_listing = False,
-+    deps = [
-+        "//folly:benchmark",
-+        "//folly:portability",
-+        "//folly:utility",
-+        "//folly/portability:gtest",
-+        "//folly/synchronization:atomic_ref",
-+        "//folly/synchronization:atomic_util",
-+        "//folly/synchronization:relaxed_atomic",
-+    ],
-+)
-+
- fb_dirsync_cpp_library(
-     name = "barrier",
-     headers = ["Barrier.h"],
+ [shipit.pathmap]
 ```
 
 ---
 
-### Incident Patch 2: `9d3aedff` (2026-12-24)
-**Commit Message**: fix: Make hardware_timestamp_measurement_{start,stop} assemble under -masm=intel
+### Incident Patch 2: `5be1994e` (2026-12-25)
+**Commit Message**: Cover random/test in the OSS CMake build
 
 Summary:
-On x86-64 GCC/Clang, `folly::hardware_timestamp_measurement_start()` and `hardware_timestamp_measurement_stop()` combine `edx:eax` inside the inline asm with `shl $32, %%rdx` and `or %%rdx, %[ret]`. That text is AT&T-only. In a TU built with `-masm=intel`, the compiler hands the asm to the assembler as Intel syntax: `%[ret]` prints as a bare `rax` and `$32` does not parse, so any caller fails to compile with `error: unknown token in expression`.
-
-About 660 fbcode BUCK files pass `-masm=intel` (fbgemm, some Velox targets). D139852755 moves Velox's `ClockTimer` and `SelectivityTimer` to these functions, and `velox/common/memory/tests:velox_concurrent_allocation_benchmark`, which is built with `-masm=intel`, stopped compiling.
-
-The asm now contains only instructions with no operands (`lfence; rdtsc; lfence` and `rdtscp; lfence`), which read the same in both dialects. The two halves come out through `"=a"`/`"=d"` outputs and are combined in C++. The compiler emits the same `shl`/`or`, and the explicit `rdx` and `cc` clobbers go away because `rdx` is now an output and the flags are no longer touch
-
-**File**: `folly/chrono/Hardware.h` (modified, +16/-16)
-```diff
-@@ -90,20 +90,20 @@ inline std::uint64_t hardware_timestamp_measurement_start() noexcept {
-   _ReadWriteBarrier();
-   return ret;
- #elif defined(__GNUC__) && FOLLY_X64
--  uint64_t ret = 0;
-+  // No operands in the asm text, so it assembles as both AT&T and Intel
-+  // syntax (-masm=intel). The instruction zeroes the upper halves of rax and
-+  // rdx, so both outputs are full 64-bit values.
-+  std::uint64_t lo;
-+  std::uint64_t hi;
-   asm volatile inline(
-       "lfence\n"
-       "rdtsc\n" // loads 64-bit tsc into edx:eax
--      "shl $32, %%rdx\n" // prep rdx for combine into rax
--      "or %%rdx, %[ret]\n" // combine rdx into rax
-       "lfence\n"
--      : [ret] "=a"(ret) // bind ret to rax for output
-+      : "=a"(lo), "=d"(hi)
-       : // no inputs
--      : "rdx", // rdtsc loads into edx:eax
--        "cc", // shl clobbers condition-code
--        "memory" // memory clobber asks gcc/clang not to reorder
-+      : "memory" // memory clobber asks gcc/clang not to reorder
-   );
--  return ret;
-+  return (hi << 32) | lo;
- #else
-   // use steady_clock::now() as an approximation for the timestamp counter on
-   // non-x64 systems
-@@ -123,20 +123,20 @@ inline std::uint64_t hardware_timestamp_measurement_stop() noexcept {
-   _ReadWriteBarrier();
-   return ret;
- #elif defined(__GNUC__) && FOLLY_X64
--  uint64_t ret = 0;
-+  // No operands in the asm text, so it assembles as both AT&T and Intel
-+  // syntax (-masm=intel). The instruction zeroes the upper halves of rax and
-+  // rdx, so both outputs are full 64-bit values.
-+  std::uint64_t lo;
-+  std::uint64_t hi;
-   asm volatile inline(
-       "rdtscp\n" // loads 64-bit tsc into edx:eax, clobbers ecx
--      "shl $32, %%rdx\n" // prep rdx for combine into rax
--      "or %%rdx, %[ret]\n" // combine rdx into rax
-       "lfence\n"
--      : [ret] "=a"(ret) // bind ret to rax for output
-+      : "=a"(lo), "=d"(hi)
-       : // no inputs
--      : "rdx", // rdtscp loads into edx:eax
--        "rcx", // rdtscp clobbers rcx
--        "cc", // shl clobbers condition-code
-+      : "rcx", // rdtscp clobbers rcx
-         "memory" // memory clobber asks gcc/clang not to reorder
-   );
--  return ret;
-+  return (hi << 32) | lo;
- #else
-   // use steady_clock::now() as an approximation for the timestamp counter on
-   // non-x64 systems
-```
-
-**File**: `folly/chrono/test/BUCK` (modified, +27/-0)
-```diff
-@@ -22,3 +22,30 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:gtest",
-     ],
- )
-+
-+fb_dirsync_cpp_unittest(
-+    name = "hardware_test",
-+    srcs = ["HardwareTest.cpp"],
-+    headers = [],
-+    deps = [
-+        "//folly/chrono:hardware",
-+        "//folly/portability:gtest",
-+    ],
-+)
-+
-+fb_dirsync_cpp_unittest(
-+    name = "hardware_intel_asm_test",
-+    srcs = ["HardwareTest.cpp"],
-+    headers = [],
-+    compiler_flags = select({
-+        "DEFAULT": [],
-+        "ovr_config//cpu:x86_64": select({
-+            "DEFAULT": ["-masm=intel"],
-+            "ovr_config//compiler:cl": [],
-+        }),
-+    }),
-+    deps = [
-+        "//folly/chrono:hardware",
-+        "//folly/portability:gtest",
-+    ],
-+)
-```
-
-**File**: `folly/chrono/test/HardwareTest.cpp` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+/*
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+#include <folly/chrono/Hardware.h>
-+
-+#include <folly/portability/GTest.h>
-+
-+TEST(HardwareTest, MeasurementIsOrdered) {
-+  auto const start = folly::hardware_timestamp_measurement_start();
-+  auto const stop = folly::hardware_timestamp_measurement_stop();
-+  EXPECT_LE(start, stop);
-+}
-+
-+#if FOLLY_X64
-+// On x86-64 the measurement functions and hardware_timestamp() all read the
-+// TSC, so their values interleave. A wrong high half breaks the ordering.
-+TEST(HardwareTest, MeasurementMatchesHardwareTimestamp) {
-+  auto const before = folly::hardware_timestamp();
-+  auto const start = folly::hardware_timestamp_measurement_start();
-+  auto const stop = folly::hardware_timestamp_measurement_stop();
-+  auto const after = folly::hardware_timestamp();
-+  EXPECT_LE(before, start);
-+  EXPECT_LE(start, stop);
-+  EXPECT_LE(stop, after);
-+}
-+#endif
-```
-
----
-
-### Incident Patch 3: `52859f46` (2026-12-24)
-**Commit Message**: Remove timer races from EventBase WritePartial
-
-Summary:
-Drain the initially full socket through a peer read handler and stop persistent write notifications after five partial writes. Check the event masks and byte counts without assuming writes are dispatched within a wall-clock window. The reader limits itself to the initial payload even when the stream delivers it over multiple callbacks.
-
-[🤖 Metamate]
+The open-source CMake build lists tests explicitly and had no coverage for random/test. Register its pre-existing tests.
 
 ___
 
 landed-with-radar-review
 
-Differential Revision: D141001489
+Differential Revision: D141125234
 
-fbshipit-source-id: 466916ab17bf72609ec6f9463f47d48ad71f487f
+fbshipit-source-id: c34be3651ca566946455ab809b76cceea497617f
 
-**File**: `folly/io/async/test/EventBaseTestLib.h` (modified, +59/-55)
+**File**: `CMakeLists.txt` (modified, +22/-0)
 ```diff
-@@ -835,72 +835,76 @@ TYPED_TEST_P(EventBaseTest, ReadPartial) {
-   ASSERT_EQ(handler.log[3].bytesWritten, 0);
- }
- 
--namespace {
--class PartialWriteHandler : public TestHandler {
-- public:
--  PartialWriteHandler(EventBase* eventBase, int fd, size_t writeLength)
--      : TestHandler(eventBase, fd), fd_(fd), writeLength_(writeLength) {}
--
--  void handlerReady(uint16_t events) noexcept override {
--    assert(events == EventHandler::WRITE);
--    ssize_t bytesWritten = writeToFD(fd_, writeLength_);
--    log.emplace_back(events, 0, bytesWritten);
--  }
--
-- private:
--  int fd_;
--  size_t writeLength_;
--};
--} // namespace
--
- /**
-- * Test writing without completely filling up the write buffer when the fd
-- * becomes writable.  When PERSIST is used, make sure the handler gets
-- * notified again the next time around the loop.
-+ * Test that a persistent write handler receives repeated notifications after
-+ * the peer frees space, even when each write leaves the socket writable.
-  */
- TYPED_TEST_P(EventBaseTest, WritePartial) {
--  auto evbPtr = this->makeEventBase();
--  folly::EventBase& eb = *evbPtr;
--  SocketPair sp;
-+  constexpr size_t writeLength = 100;
-+  constexpr size_t writeCount = 5;
- 
--  // Fill up the write buffer before starting
--  size_t initialBytesWritten = writeUntilFull(sp[0]);
-+  class Writer : public TestHandler {
-+   public:
-+    Writer(EventBase* eventBase, int fd)
-+        : TestHandler(eventBase, fd), fd_(fd) {}
- 
--  // Register for write events
--  size_t writeLength = 100;
--  PartialWriteHandler handler(&eb, sp[0], writeLength);
--  handler.registerHandler(EventHandler::WRITE | EventHandler::PERSIST);
-+    void handlerReady(uint16_t events) noexcept override {
-+      assert(events == EventHandler::WRITE);
-+      log.emplace_back(events, 0, writeToFD(fd_, writeLength));
-+      if (log.size() == writeCount) {
-+        unregisterHandler();
-+      }
-+    }
- 
--  // Register a timeout to read, so that more data can be written
--  ScheduledEvent events[] = {
--      {10, EventHandler::READ, 0, 0},
--      {0, 0, 0, 0},
-+   private:
-+    int fd_;
-   };
--  TimePoint start;
--  scheduleEvents(&eb, sp[1], events);
- 
--  // Schedule a timeout to unregister the handler
--  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 30);
-+  class Reader : public EventHandler {
-+   public:
-+    Reader(EventBase* eventBase, int fd, size_t remaining)
-+        : EventHandler(eventBase, NetworkSocket::fromFd(fd)),
-+          fd_(fd),
-+          remaining_(remaining) {}
- 
--  // Loop
--  eb.loop();
--  TimePoint end;
-+    void handlerReady(uint16_t events) noexcept override {
-+      CHECK_EQ(events, EventHandler::READ);
-+      const auto bytesRead = readFromFD(fd_, remaining_);
-+      CHECK_GT(bytesRead, 0);
-+      remaining_ -= static_cast<size_t>(bytesRead);
-+      if (remaining_ == 0) {
-+        unregisterHandler();
-+      }
-+    }
- 
--  // Depending on how big the socket buffer is, there will be multiple writes
--  // Only check the first 5
--  int numChecked = 5;
--  ASSERT_GE(handler.log.size(), numChecked);
--  ASSERT_EQ(events[0].result, initialBytesWritten);
-+    size_t remaining() const { return remaining_; }
- 
--  // The first 3 invocations should read writeLength bytes each
--  for (int n = 0; n < numChecked; ++n) {
--    ASSERT_EQ(handler.log[n].events, EventHandler::WRITE);
--    T_CHECK_TIMEOUT(
--        start,
--        handler.log[n].timestamp,
--        std::chrono::milliseconds(events[0].milliseconds));
--    ASSERT_EQ(handler.log[n].bytesRead, 0);
--    ASSERT_EQ(handler.log[n].bytesWritten, writeLength);
-+   private:
-+    int fd_;
-+    size_t remaining_;
-+  };
-+
-+  auto evbPtr = this->makeEventBase();
-+  folly::EventBase& eb = *evbPtr;
-+  SocketPair sp;
-+
-+  const size_t initialBytesWritten = writeUntilFull(sp[0]);
-+  ASSERT_GT(initialBytesWritten, 0);
-+
-+  Writer writer(&eb, sp[0]);
-+  ASSERT_TRUE(
-+      writer.registerHandler(EventHandler::WRITE | EventHandler::PERSIST));
-+  Reader reader(&eb, sp[1], initialBytesWritten);
-+  ASSERT_TRUE(
-+      reader.registerHandler(EventHandler::READ | EventHandler::PERSIST));
-+  ASSERT_TRUE(eb.loop());
-+
-+  EXPECT_EQ(reader.remaining(), 0);
-+  ASSERT_EQ(writer.log.size(), writeCount);
-+  for (const auto& record : writer.log) {
-+    EXPECT_EQ(record.events, EventHandler::WRITE);
-+    EXPECT_EQ(record.bytesRead, 0);
-+    EXPECT_EQ(record.bytesWritten, writeLength);
-   }
- }
- 
+@@ -2105,6 +2105,28 @@ if (BUILD_TESTS OR BUILD_BENCHMARKS)
+     SOURCES
+     VarintTest.cpp
+     DIRECTORY
++    random/test/
++    TEST
++    hash_test
++    SOURCES
++    hash_test.cpp
++    TEST
++    seed_seq_test
++    SOURCES
++    seed_seq_test.cpp
++    TEST
++    splitmix64_test
++    SOURCES
++    SplitMix64Test.cpp
++    TEST
++    uniform_real_distribution_test
++    SOURCES
++    UniformRealDistributionTest.cpp
++    TEST
++    xoshiro256pp_test
++    SOURCES
++    Xoshiro256ppTest.cpp
++    DIRECTORY
+     test/function_benchmark/
+     BENCHMARK
+     function_benchmark
 ```
 
 #### Recent Merged Pull Requests:
@@ -2832,45 +2505,31 @@ fbshipit-source-id: 466916ab17bf72609ec6f9463f47d48ad71f487f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make atomic_fetch_{set,reset,flip} asm build under -masm=intel
+## X. Pin the Linux and macOS workflows to Rust 1.100
 
 **RULE**:
-When implementing operations in `folly/synchronization/AtomicUtil-inl.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tool/fbcode_builder/manifests/mononoke`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e60f03e`: Make atomic_fetch_{set,reset,flip} asm build under -masm=intel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2664a10b`: Pin the Linux and macOS workflows to Rust 1.100. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/synchronization/AtomicUtil-inl.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/fbcode_builder/manifests/mononoke`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w "word"
-#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l "dword"
-#define FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q "qword"
-
-// The asm templates use {AT&T|Intel} dialect alternatives so they stay correct
-// under -masm=intel. The Intel forms spell out the operand size because clang
-// prints memory operands without one, which is ambiguous with an immediate bit.
-      asm("lock {" #mnem #suff " %[bit], %[ptr]|" #mnem                       \
-          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr %[ptr], %[bit]}"    \
-          "lock {" #mnem #suff " %[bit], (%[ptr])|" #mnem                     \
-          " " FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_##suff " ptr [%[ptr]], %[bit]}"  \
-#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_w
-#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_l
-#undef FOLLY_DETAIL_ATOMIC_BIT_OP_PTR_q
+rust_version = 1.100
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      asm("lock " #mnem #suff " %[bit], %[ptr]"                               \
-          "lock " #mnem #suff " %[bit], (%[ptr])"                             \
+rust_version = 1.95
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e60f03e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2664a10b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

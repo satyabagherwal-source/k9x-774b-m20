@@ -22349,3 +22349,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-28T03:22:48.950Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `70b10812` | Multi-dimensional audit evidence | 2026-12-28T03:22:51.521Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `c2ced55c` | Multi-dimensional audit evidence | 2026-12-28T03:22:59.253Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-28T03:41:58.094Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `2664a10b` | Multi-dimensional audit evidence | 2026-12-28T03:42:04.274Z |
