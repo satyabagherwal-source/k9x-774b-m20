@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-D5BG",
-    "timestamp": "2026-12-25T21:06:14.956Z",
-    "repository": "inclusionAI/Ling-3.3-flash",
-    "learningId": "learn-huggingface-inclusionai-ling-3-3-flash",
-    "contentHash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-DDWP",
-    "timestamp": "2026-12-25T21:06:26.089Z",
-    "repository": "thebaselab/codeapp",
-    "learningId": "learn-github-thebaselab-codeapp",
-    "contentHash": "29efdd3d834c1f0fd03120d095739e7cf105d1bc1184b8864f8a17c3148d1658",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-DKKE",
     "timestamp": "2026-12-25T21:06:34.718Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "metalbear-co/mirrord",
     "learningId": "learn-github-metalbear-co-mirrord",
     "contentHash": "c2bc236e89f3fa2579983ba425f4a92841aec149f701041c0a302e0f42d9c94a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ZBCC",
+    "timestamp": "2026-12-28T19:50:31.212Z",
+    "repository": "unhappychoice/gitlogue",
+    "learningId": "learn-github-unhappychoice-gitlogue",
+    "contentHash": "9a2f23a663e4911e563cb25ed1ba4103b08f5cdd4fd75685020ac870157f9fcb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ZITW",
+    "timestamp": "2026-12-28T19:50:40.916Z",
+    "repository": "smallstep/cli",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "9e4713ccb69938695d99b0a8d452c207c19a21f4a0d56abb7163dac7e0e090d9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2283,10 +2283,10 @@
     "repository": "smallstep/cli",
     "platform": "github",
     "sourceUrl": "https://github.com/smallstep/cli",
-    "sourceVersion": "d64ac4a8",
+    "sourceVersion": "c1f4455a",
     "license": "Apache-2.0",
-    "contentHash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
-    "lastHarvestedAt": "2026-12-24T00:25:02.838Z",
+    "contentHash": "9e4713ccb69938695d99b0a8d452c207c19a21f4a0d56abb7163dac7e0e090d9",
+    "lastHarvestedAt": "2026-12-28T19:50:40.923Z",
     "learningId": "learn-github-smallstep-cli"
   },
   "ontos-ai-knowhere": {
@@ -3073,10 +3073,10 @@
     "repository": "unhappychoice/gitlogue",
     "platform": "github",
     "sourceUrl": "https://github.com/unhappychoice/gitlogue",
-    "sourceVersion": "40b4dcea",
+    "sourceVersion": "ee60cdbd",
     "license": "ISC",
-    "contentHash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
-    "lastHarvestedAt": "2026-12-23T05:35:18.143Z",
+    "contentHash": "9a2f23a663e4911e563cb25ed1ba4103b08f5cdd4fd75685020ac870157f9fcb",
+    "lastHarvestedAt": "2026-12-28T19:50:31.219Z",
     "learningId": "learn-github-unhappychoice-gitlogue"
   },
   "faridsafi-react-native-gifted-chat": {

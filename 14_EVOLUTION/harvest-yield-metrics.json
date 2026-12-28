@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T19:34:00.055Z",
-  "total_cycles_completed": 21029,
-  "total_learnings_persisted": 21029,
-  "total_rules_promoted": 17635,
+  "last_updated": "2026-12-28T19:50:40.932Z",
+  "total_cycles_completed": 21031,
+  "total_learnings_persisted": 21031,
+  "total_rules_promoted": 17637,
   "history": [
-    {
-      "timestamp": "2026-12-27T16:26:53.562Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T16:29:51.073Z",
-      "repository": "google/vit-base-patch16-224",
-      "learningId": "learn-huggingface-google-vit-base-patch16-224",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T16:56:14.698Z",
       "repository": "BAAI/bge-base-en-v1.5",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T19:34:00.055Z",
       "repository": "metalbear-co/mirrord",
       "learningId": "learn-github-metalbear-co-mirrord",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T19:50:31.228Z",
+      "repository": "unhappychoice/gitlogue",
+      "learningId": "learn-github-unhappychoice-gitlogue",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T19:50:40.932Z",
+      "repository": "smallstep/cli",
+      "learningId": "learn-github-smallstep-cli",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

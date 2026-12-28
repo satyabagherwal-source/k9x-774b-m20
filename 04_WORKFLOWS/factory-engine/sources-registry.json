@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T19:34:07.796Z",
-    "lastVerified": "2026-12-28T19:34:07.796Z",
+    "lastChecked": "2026-12-28T19:50:45.410Z",
+    "lastVerified": "2026-12-28T19:50:45.410Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -239,9 +239,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T18:45:58.433Z",
+    "lastChecked": "2026-12-28T19:50:39.000Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T18:45:58.433Z"
+    "lastVerified": "2026-12-28T19:50:39.000Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -371,11 +371,21 @@
     "lastVerified": "2026-12-27T21:55:02.302Z"
   },
   "smallstep-cli": {
-    "name": "cli",
+    "name": "smallstep/cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-28T08:39:30.797Z",
-    "revisionIdentifier": "d64ac4a8",
-    "lastVerified": "2026-12-28T08:39:30.797Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-28T19:50:39.225Z",
+    "lastVerified": "2026-12-28T19:50:39.225Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "9e4713ccb69938695d99b0a8d452c207c19a21f4a0d56abb7163dac7e0e090d9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1804,11 +1814,21 @@
     "lastVerified": "2026-12-28T06:06:38.661Z"
   },
   "unhappychoice-gitlogue": {
-    "name": "gitlogue",
+    "name": "unhappychoice/gitlogue",
     "officialUrl": "https://github.com/unhappychoice/gitlogue",
-    "lastChecked": "2026-12-26T17:04:57.987Z",
-    "revisionIdentifier": "40b4dcea",
-    "lastVerified": "2026-12-26T17:04:57.987Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T19:50:29.375Z",
+    "lastVerified": "2026-12-28T19:50:29.375Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-unhappychoice-gitlogue",
+    "contentHash": "9a2f23a663e4911e563cb25ed1ba4103b08f5cdd4fd75685020ac870157f9fcb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-altworld-hemmingway-1": {
     "name": "HemmingwayAI/Hemmingway-1",
@@ -3955,9 +3975,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-27T03:33:58.813Z",
+    "lastChecked": "2026-12-28T19:50:36.470Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-27T03:33:58.813Z"
+    "lastVerified": "2026-12-28T19:50:36.470Z"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -4618,9 +4638,9 @@
   "crossplane-crossplane": {
     "name": "crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
-    "lastChecked": "2026-12-27T06:37:29.282Z",
+    "lastChecked": "2026-12-28T19:50:31.762Z",
     "revisionIdentifier": "4c7e56e0",
-    "lastVerified": "2026-12-27T06:37:29.282Z"
+    "lastVerified": "2026-12-28T19:50:31.762Z"
   },
   "sfu-db-connector-x": {
     "name": "sfu-db/connector-x",
@@ -8975,5 +8995,19 @@
     "lastChecked": "2026-12-28T19:33:57.741Z",
     "revisionIdentifier": "2fb03e84",
     "lastVerified": "2026-12-28T19:33:57.741Z"
+  },
+  "kaimodev-trivium": {
+    "name": "trivium",
+    "officialUrl": "https://github.com/KaiMOdev/trivium",
+    "lastChecked": "2026-12-28T19:50:26.501Z",
+    "revisionIdentifier": "6f50e34a69",
+    "lastVerified": "2026-12-28T19:50:26.501Z"
+  },
+  "touchlab-xcode-kotlin": {
+    "name": "xcode-kotlin",
+    "officialUrl": "https://github.com/touchlab/xcode-kotlin",
+    "lastChecked": "2026-12-28T19:50:29.004Z",
+    "revisionIdentifier": "0a30967a",
+    "lastVerified": "2026-12-28T19:50:29.004Z"
   }
 }

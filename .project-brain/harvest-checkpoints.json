@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T19:34:00.059Z",
+  "last_updated": "2026-12-28T19:50:40.937Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3561,14 +3561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-smallstep-cli",
-      "content_hash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
-      "verified_at": "2026-12-24T00:25:02.960Z",
+      "content_hash": "9e4713ccb69938695d99b0a8d452c207c19a21f4a0d56abb7163dac7e0e090d9",
+      "verified_at": "2026-12-28T19:50:40.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T00:25:02.960Z"
+      "last_updated": "2026-12-28T19:50:40.936Z"
     },
     "Ontos-AI/knowhere": {
       "repository": "Ontos-AI/knowhere",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
-      "verified_at": "2026-12-23T05:35:18.152Z",
+      "content_hash": "9a2f23a663e4911e563cb25ed1ba4103b08f5cdd4fd75685020ac870157f9fcb",
+      "verified_at": "2026-12-28T19:50:31.233Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:35:18.152Z"
+      "last_updated": "2026-12-28T19:50:31.233Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",

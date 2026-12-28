@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T19:34:15.707Z",
+  "last_updated": "2026-12-28T19:50:53.533Z",
   "total_records": 4945,
   "domains": {
     "A": {
@@ -32642,8 +32642,8 @@
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "repository": "unhappychoice/gitlogue",
-      "content_hash": "fd7b762514d9d881e237ef931c79589a573282747061293fc3fd5d07414a8595",
-      "created_at": "2026-12-23T05:35:18.824Z"
+      "content_hash": "d48019bca5e3509ab7e63433f7a624fc97aca67e7c0f4e338fb88748bf059c41",
+      "created_at": "2026-12-28T19:50:32.301Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -32651,8 +32651,8 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-learnings-design-intelligence-unhappychoice-gitlogue-lear.md",
       "repository": "unhappychoice-gitlogue-learnings",
-      "content_hash": "b39db0fe342d87165289771a6b836789db04afbff5a0dab317d9dbc25d453862",
-      "created_at": "2026-12-23T05:35:28.342Z"
+      "content_hash": "2a58dc523d58414106d95941764ef0c178668fdc26aa4616644f9eddf0001d19",
+      "created_at": "2026-12-28T19:50:47.733Z"
     },
     "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-spartan-ng-spartan-core-invariants",
@@ -34266,8 +34266,8 @@
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "repository": "smallstep/cli",
-      "content_hash": "a47edcfac752f9e3a581efeeb83c4bf03ce96c945dada365a6ff085f9627b80d",
-      "created_at": "2026-12-24T00:25:03.738Z"
+      "content_hash": "009642a59d41661ebc4fd54d56dd72ccb4158398970e9d0812d60bf89a10fa82",
+      "created_at": "2026-12-28T19:50:41.989Z"
     },
     "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants",
@@ -34275,8 +34275,8 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-learnings-technical-construction-intelligence-smallstep-cli-learni.md",
       "repository": "smallstep-cli-learnings",
-      "content_hash": "c3206cce6d7f5930a400df9fd2dcb45c8340076963affc4917604b78ce8f2860",
-      "created_at": "2026-12-15T14:07:27.969Z"
+      "content_hash": "a3ee077f4e752eace821cd822560bda0d9f0ad8adfb796222aee34d6e549422d",
+      "created_at": "2026-12-28T19:50:50.559Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants",
@@ -86041,8 +86041,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "61bf8f7932c8bc564041207652d2c0ade32561022162922d768a91757a58ea03",
-      "created_at": "2026-12-28T19:34:15.707Z"
+      "content_hash": "f329ab3af4a3a4b2bdad0ca0ab8d9a77702be3a0d6c564f52e088762d4f9128b",
+      "created_at": "2026-12-28T19:50:53.533Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

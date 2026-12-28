@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T19:34:16.025Z",
+  "last_updated": "2026-12-28T19:50:53.964Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f67bcead95c6032726309c09ec24e305182b77279357d6b7362502d042950a8",
+      "content_hash": "5d92fdf91f1f144ea62ca7f2e1b6bc3dee4339481e0060bccf70c398f5c15828",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:34:16.025Z"
+      "persisted_at": "2026-12-28T19:50:53.964Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -218823,26 +218823,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "1432af00",
+      "source_url": "https://github.com/unhappychoice/gitlogue",
+      "source_version": "ee60cdbd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-24T10:11:03.694Z"
+      "verified_at": "2026-12-28T19:50:30.690Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N6RZ-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNPZ-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "69b6f7574da0b430a54d295fa86864a695a3bd1544f2f228779ab97c86a547e5",
+      "content_hash": "b31b9500446b5c5eb56ba58644b90d34e51f5788e9fff218450d3185419b808e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T10:14:32.208Z"
+      "persisted_at": "2026-12-28T19:50:47.256Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -293438,26 +293438,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/moby/buildkit",
-      "source_version": "7cbc3e44",
+      "source_url": "https://github.com/smallstep/cli",
+      "source_version": "c1f4455a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-25T02:47:41.014Z"
+      "verified_at": "2026-12-28T19:50:40.397Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1KFX-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPW2-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "vcaesar-riot-learnings",
+      "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c665a3be584b0b0e59920e775f0bd93cf17a3db24c9c95cc4e643aa3822093f",
+      "content_hash": "bb1fe612a75f2a02308e6338478b22985640fa16a201960c83bfbe02a5acf460",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T22:33:33.118Z"
+      "persisted_at": "2026-12-28T19:50:50.066Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -311567,8 +311567,8 @@
       "slug": "unhappychoice-gitlogue",
       "platform": "github",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "40b4dcea",
-      "content_hash": "5e5e7c021e1cab7e064f4549e2d3ec7954d6224c5162fdcee500bf571d7ec02a",
+      "source_version": "ee60cdbd",
+      "content_hash": "9a2f23a663e4911e563cb25ed1ba4103b08f5cdd4fd75685020ac870157f9fcb",
       "dossier_path": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "promoted_rules": [
@@ -311588,7 +311588,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:35:17.729Z",
+      "verified_at": "2026-12-28T19:50:30.690Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311604,10 +311604,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "40b4dcea",
-      "content_hash": "fd7b762514d9d881e237ef931c79589a573282747061293fc3fd5d07414a8595",
+      "source_version": "ee60cdbd",
+      "content_hash": "d48019bca5e3509ab7e63433f7a624fc97aca67e7c0f4e338fb88748bf059c41",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T05:35:18.824Z"
+      "persisted_at": "2026-12-28T19:50:32.301Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue",
@@ -311616,10 +311616,10 @@
       "relative_path": "08_VERIFICATION/unhappychoice-gitlogue-verification-protocol-empirical-defect-shield-for-unhappy.md",
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice/gitlogue",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "40b4dcea",
-      "content_hash": "9cc7a0b15a0fcb0fc95392e6946a391c5f14e54d50ee84f3bdda3e3bba7f077e",
+      "source_version": "ee60cdbd",
+      "content_hash": "3e6206f5b2c7f7667935a688cd67820e67a0f149c1228c5308c4a5044b9029bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:35:19.139Z"
+      "persisted_at": "2026-12-28T19:50:32.727Z"
     },
     "rule-9126": {
       "learning_id": "rule-9126",
@@ -311681,9 +311681,9 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "b39db0fe342d87165289771a6b836789db04afbff5a0dab317d9dbc25d453862",
+      "content_hash": "2a58dc523d58414106d95941764ef0c178668fdc26aa4616644f9eddf0001d19",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T05:35:28.342Z"
+      "persisted_at": "2026-12-28T19:50:47.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin",
@@ -311693,9 +311693,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice-gitlogue-learnings",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "6adc4fd0606e505606c7460bd69f77d13d74fcf7ec0a39dbc5ecac3d4793c642",
+      "content_hash": "cde3eed36cab9f042d75fcd74f6494438860cca3a51dc582d745e61ac9149cd5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T05:35:28.627Z"
+      "persisted_at": "2026-12-28T19:50:48.161Z"
     },
     "learn-huggingface-efficient-large-model-open-h3-regenerate-2k": {
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
@@ -317721,8 +317721,8 @@
       "slug": "smallstep-cli",
       "platform": "github",
       "source_url": "https://github.com/smallstep/cli",
-      "source_version": "d64ac4a8",
-      "content_hash": "bacfa0311671f7ac596a174af434b4fe9ca9f02dc06201c010edf81a91631563",
+      "source_version": "c1f4455a",
+      "content_hash": "9e4713ccb69938695d99b0a8d452c207c19a21f4a0d56abb7163dac7e0e090d9",
       "dossier_path": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "promoted_rules": [
@@ -317747,7 +317747,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T00:25:02.338Z",
+      "verified_at": "2026-12-28T19:50:40.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317763,10 +317763,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "repository": "smallstep/cli",
-      "source_version": "d64ac4a8",
-      "content_hash": "a47edcfac752f9e3a581efeeb83c4bf03ce96c945dada365a6ff085f9627b80d",
+      "source_version": "c1f4455a",
+      "content_hash": "009642a59d41661ebc4fd54d56dd72ccb4158398970e9d0812d60bf89a10fa82",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T00:25:03.738Z"
+      "persisted_at": "2026-12-28T19:50:41.989Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli",
@@ -317775,10 +317775,10 @@
       "relative_path": "08_VERIFICATION/smallstep-cli-verification-protocol-empirical-defect-shield-for-smallstep-cli.md",
       "title": "Verification Protocol: Empirical Defect Shield for smallstep/cli",
       "repository": "smallstep/cli",
-      "source_version": "d64ac4a8",
-      "content_hash": "fcb42b544aba4c9449e0f6cb6f4ebb90401f852d2bc8329f0ba15a4f69cbd6ea",
+      "source_version": "c1f4455a",
+      "content_hash": "6e009e49ded51e1e538f7c98739150c44e4624fd455a69cc2f2a342da187a4f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T00:25:04.092Z"
+      "persisted_at": "2026-12-28T19:50:42.433Z"
     },
     "rule-9246": {
       "learning_id": "rule-9246",
@@ -317814,9 +317814,9 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3206cce6d7f5930a400df9fd2dcb45c8340076963affc4917604b78ce8f2860",
+      "content_hash": "a3ee077f4e752eace821cd822560bda0d9f0ad8adfb796222aee34d6e549422d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T14:07:27.969Z"
+      "persisted_at": "2026-12-28T19:50:50.559Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings",
@@ -317826,9 +317826,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for smallstep-cli-learnings",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ca98f43a32509235a57e52f7b986bfb347a3d0434cbbb3637eb4d6215777b0a",
+      "content_hash": "7481ba88347d00dc85f7e24c585cf55b7ab3b0364fbb7bc9b364d272a4dcc3eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T14:07:28.235Z"
+      "persisted_at": "2026-12-28T19:50:50.994Z"
     },
     "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes": {
       "item_id": "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes",
@@ -571266,9 +571266,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "61bf8f7932c8bc564041207652d2c0ade32561022162922d768a91757a58ea03",
+      "content_hash": "f329ab3af4a3a4b2bdad0ca0ab8d9a77702be3a0d6c564f52e088762d4f9128b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:34:15.707Z"
+      "persisted_at": "2026-12-28T19:50:53.533Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585653,13 +585653,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EED0-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZS6I-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "971b698d97116e787a5c9927079a7f2b015c4f2d8611a17a41023441cff2a4f3",
+      "content_hash": "8c77c6e8c4229e4c3f673c97dba4a273bd368bb9efac4af2a85b1eae182d4521",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:34:15.349Z"
+      "persisted_at": "2026-12-28T19:50:53.035Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",

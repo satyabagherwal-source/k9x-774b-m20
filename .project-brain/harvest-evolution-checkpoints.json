@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T19:34:16.294Z",
+  "last_updated": "2026-12-28T19:50:54.337Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T19:19:47.113Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-28T19:34:14.234Z",
+      "processed_at": "2026-12-28T19:50:51.473Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -438,7 +438,7 @@
       "staged_for_review": 1
     },
     "unhappychoice-gitlogue-learnings.md": {
-      "processed_at": "2026-12-23T05:35:27.131Z",
+      "processed_at": "2026-12-28T19:50:45.785Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3438,7 +3438,7 @@
       "staged_for_review": 1
     },
     "smallstep-cli-learnings.md": {
-      "processed_at": "2026-12-15T14:07:26.671Z",
+      "processed_at": "2026-12-28T19:50:48.634Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5438,7 +5438,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14418,
+  "total_dossiers_evaluated": 14421,
   "total_canonical_promoted": 1257,
-  "total_staged_for_review": 10650
+  "total_staged_for_review": 10653
 }

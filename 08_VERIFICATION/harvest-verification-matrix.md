@@ -22422,3 +22422,5 @@
 | `CYCLE-20261228-ADAZ` | `2026-12-28T19:03:07.739Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16307` | Yes (`3e33f01a...`) |
 | `CYCLE-20261228-VKTK` | `2026-12-28T19:19:37.256Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16308` | Yes (`f901d5be...`) |
 | `CYCLE-20261228-E2JU` | `2026-12-28T19:34:00.042Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16309` | Yes (`c2bc236e...`) |
+| `CYCLE-20261228-ZBCC` | `2026-12-28T19:50:31.212Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`9a2f23a6...`) |
+| `CYCLE-20261228-ZITW` | `2026-12-28T19:50:40.916Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`9e4713cc...`) |

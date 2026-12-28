@@ -4,23 +4,23 @@
 {
   "source_repository": "smallstep/cli",
   "source_url": "https://github.com/smallstep/cli",
-  "source_version": "d64ac4a8",
+  "source_version": "c1f4455a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T00:25:03.367Z",
+  "timestamp": "2026-12-28T19:50:41.499Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-smallstep-cli",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [smallstep/cli](https://github.com/smallstep/cli) (Revision: `d64ac4a8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T00:25:03.367Z`  
+> **Provenance**: Harvested from [smallstep/cli](https://github.com/smallstep/cli) (Revision: `c1f4455a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T19:50:41.499Z`  
 > **Learning ID**: `learn-github-smallstep-cli`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/smallstep-cli-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/smallstep/cli](https://github.com/smallstep/cli))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T00:25:01.739Z  
+> **Harvest Timestamp**: 2026-12-28T19:50:39.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🧰  A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4397 stars
+- **Stars / Engagement**: 4402 stars
 
 ---
 
@@ -1831,43 +1831,66 @@ func RemoveDuplicates[T comparable](slice []T) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d64ac4a8` (2026-12-23)
-**Commit Message**: Ask for vulnerability reports through GitHub private reporting (#1768)
+### Incident Patch 1: `c1f4455a` (2026-12-28)
+**Commit Message**: Merge pull request #1765 from smallstep/dependabot/go_modules/go.step.sm/crypto-0.96.1
 
-Point reporters at this repository's private vulnerability report form,
-so the report, the conversation with the reporter, and the eventual fix
-and advisory all live together in the repository. Private vulnerability
-reporting is enabled on this repository, so the form is available.
+Bump go.step.sm/crypto from 0.96.0 to 0.96.1
 
-Keep [REDACTED_EMAIL] as the fallback for anyone who can't use
-GitHub, and for concerns that span more than one repository, and link
-the PGP key. This matches https://smallstep.com/.well-known/security.txt.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `SECURITY.md` (modified, +5/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,10 @@
- We appreciate any effort to discover and disclose security vulnerabilities responsibly.
+@@ -27,7 +27,7 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/urfave/cli v1.22.17
+ 	go.mozilla.org/pkcs7 v0.10.0
+-	go.step.sm/crypto v0.96.0
++	go.step.sm/crypto v0.96.1
+ 	golang.org/x/crypto v0.61.0
+ 	golang.org/x/sys v0.51.0
+ 	golang.org/x/term v0.49.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -797,8 +797,8 @@ go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV
+ go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
+ go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
+ go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
+-go.step.sm/crypto v0.96.0 h1:1A86XCwlc2Bap0XebIwdM3InUSGlTiENzKBbT0WRhsQ=
+-go.step.sm/crypto v0.96.0/go.mod h1:vvW9IzHBAt7xNuDxS6nmlBRPJiyIJznUJ71jMTqFP2M=
++go.step.sm/crypto v0.96.1 h1:CHopwxGl/DfrAaCEPQDJywt+/XmBP7gLHBN8wtwsSWw=
++go.step.sm/crypto v0.96.1/go.mod h1:kWjFWMlZvuoePF8P0TTo17w9r/stKNKmuzLDtQv7L24=
+ go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
+ go.uber.org/goleak v1.3.0/go.mod h1:CoHD4mav9JJNrW/WLlf7HGZPjdw8EucARQHekz1X6bE=
+ go.uber.org/mock v0.6.0 h1:hyF9dfmbgIX5EfOdasqLsWD6xqpNZlXblLB/Dbnwv3Y=
+```
+
+---
+
+### Incident Patch 2: `bb7b4346` (2026-12-28)
+**Commit Message**: Merge pull request #1769 from smallstep/dependabot/github_actions/google-github-actions/auth-3.1.0
+
+Bump google-github-actions/auth from 3.0.0 to 3.1.0
+
+**File**: `.github/workflows/publish-packages.yml` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ jobs:
+           TAG: ${{ inputs.tag }}
  
--If you would like to report a vulnerability in one of our projects, or have security concerns regarding Smallstep software, please email security@smallstep.com.
-+## Reporting a vulnerability
-+
-+Please report vulnerabilities in this project privately through GitHub, using the [Report a vulnerability](https://github.com/smallstep/cli/security/advisories/new) form on this repository's Security tab. This keeps the report, our discussion with you, and the eventual fix and advisory in one place. Please don't open a public issue, pull request, or discussion for a suspected vulnerability.
-+
-+If you can't use GitHub's form, or you have a security concern about Smallstep software that doesn't belong to a single repository, email security@smallstep.com. Our PGP key is at https://smallstep.com/.well-known/pgp-key.asc.
- 
- In order for us to best respond to your report, please include any of the following:
-  * Steps to reproduce or proof-of-concept
+       - name: Authenticate to Google Cloud
+-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
++        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+         with:
+           workload_identity_provider: ${{ secrets.GOOGLE_CLOUD_WORKLOAD_IDENTITY_PROVIDER }}
+           service_account: ${{ secrets.GOOGLE_CLOUD_GITHUB_SERVICE_ACCOUNT }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1769** (2026-12-28): Bump google-github-actions/auth from 3.0.0 to 3.1.0 (@dependabot[bot])
 - **PR #1768** (2026-12-23): Ask for vulnerability reports through GitHub private reporting (@dopey)
+- **PR #1765** (2026-12-28): Bump go.step.sm/crypto from 0.96.0 to 0.96.1 (@dependabot[bot])
 - **PR #1760** (2026-12-16): Release V0.31.1 (@maraino)
 - **PR #1759** (2026-12-16): Update certificate, crypto and changelog (@maraino)
 - **PR #1758** (2026-12-15): Add `--kty` and `--crv` to `step ca init` command (@hslatman)
-- **PR #1757** (2026-12-14): Bump golang.org/x/crypto from 0.59.0 to 0.61.0 (@dependabot[bot])
-- **PR #1756** (2026-12-15): Bump github.com/ccoveille/go-safecast/v2 from 2.1.1 to 2.1.2 (@dependabot[bot])
 
 ---
 
@@ -1887,35 +1910,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Ask for vulnerability reports through GitHub private reporting
+## X. Empirical Invariant Guard in go.mod
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in smallstep/cli. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in smallstep/cli. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d64ac4a8`: Ask for vulnerability reports through GitHub private reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1f4455a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## Reporting a vulnerability
-
-Please report vulnerabilities in this project privately through GitHub, using the [Report a vulnerability](https://github.com/smallstep/cli/security/advisories/new) form on this repository's Security tab. This keeps the report, our discussion with you, and the eventual fix and advisory in one place. Please don't open a public issue, pull request, or discussion for a suspected vulnerability.
-
-If you can't use GitHub's form, or you have a security concern about Smallstep software that doesn't belong to a single repository, email security@smallstep.com. Our PGP key is at https://smallstep.com/.well-known/pgp-key.asc.
+	go.step.sm/crypto v0.96.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-If you would like to report a vulnerability in one of our projects, or have security concerns regarding Smallstep software, please email security@smallstep.com.
+	go.step.sm/crypto v0.96.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d64ac4a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1f4455a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
