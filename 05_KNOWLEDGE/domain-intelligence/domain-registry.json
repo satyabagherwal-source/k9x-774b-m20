@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T11:16:31.015Z",
+  "last_updated": "2026-12-28T11:49:59.642Z",
   "total_records": 4934,
   "domains": {
     "A": {
@@ -10749,8 +10749,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3ee3aa4c12c0e47c0ddbae36a1a2d0883fd6d4a968817bec2b26f26a6aee6785",
-      "created_at": "2026-12-28T10:02:35.833Z"
+      "content_hash": "d098531e23405181cf90544f0955e2201eb9fef06c61b0f2e337316a97c01406",
+      "created_at": "2026-12-28T11:49:59.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -18697,8 +18697,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "725efe9f6edae004df559ad4364b1b166550653008e66a34dc0d4a307d8c74a6",
-      "created_at": "2026-12-28T07:52:27.467Z"
+      "content_hash": "4800591d3205c62ec5384f0351568cb34ffcec615d60820337d90ff96456074f",
+      "created_at": "2026-12-28T11:49:50.076Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18757,8 +18757,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5f7335ad42a8c5332ffe596997c61ac75f8c751ce5884732fac72d8c042c77ba",
-      "created_at": "2026-12-28T07:52:38.379Z"
+      "content_hash": "58ab89aa7627482a5734cf3c60167ac4eb04492a79f4c1097e5ee078ee0b92ae",
+      "created_at": "2026-12-28T11:49:57.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -27051,8 +27051,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "d7d456f02042628a9f6f2843ad80790a9f0a30a8a860b24b92888f53a71061db",
-      "created_at": "2026-12-25T14:06:40.540Z"
+      "content_hash": "8186d97fa74750c43d406f61c5c95a23c37956c38f633fdd5f97da24ac8d4812",
+      "created_at": "2026-12-28T11:46:20.659Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -27060,8 +27060,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "b5104b159806b8526d1b8dec470bbc3f7fe65de5c7f3b38b83669f1a786984a5",
-      "created_at": "2026-12-25T14:06:57.423Z"
+      "content_hash": "03d610960a34a2f9a6df659b09e530cd871a9482a794a1c0309f59e9fe4c1048",
+      "created_at": "2026-12-28T11:49:54.860Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",

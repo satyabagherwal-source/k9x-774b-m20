@@ -77,19 +77,29 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T11:16:22.278Z",
-    "lastVerified": "2026-12-28T11:16:22.278Z",
+    "lastChecked": "2026-12-28T11:49:53.521Z",
+    "lastVerified": "2026-12-28T11:49:53.521Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
-    "name": "rtk",
+    "name": "rtk-ai/rtk",
     "officialUrl": "https://github.com/rtk-ai/rtk",
-    "lastChecked": "2026-12-26T07:36:19.759Z",
-    "revisionIdentifier": "bfdbcec4",
-    "lastVerified": "2026-12-26T07:36:19.759Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T11:44:35.109Z",
+    "lastVerified": "2026-12-28T11:44:35.109Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "53a8454132fb6277884fec5df09c26ca62327435ca2df46e69e88ab973effd48",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-convaiinnovations-laya": {
     "name": "convaiinnovations/laya",
@@ -276,22 +286,21 @@
     "lastVerified": "2026-12-28T00:23:25.152Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T09:36:10.660Z",
-    "lastVerified": "2026-12-28T09:36:10.660Z",
+    "lastChecked": "2026-12-28T11:44:46.613Z",
+    "lastVerified": "2026-12-28T11:44:46.613Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
+    "contentHash": "05e8bd4b1bb8f1f8d56fa832d39406edeb61f439cd02c6bf0f4e0b77cb634b00",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "16624b47"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -770,8 +779,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T02:17:01.084Z",
-    "lastVerified": "2026-12-28T02:17:01.084Z",
+    "lastChecked": "2026-12-28T11:44:38.437Z",
+    "lastVerified": "2026-12-28T11:44:38.437Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2589,9 +2598,9 @@
   "xerj-org-xerj": {
     "name": "xerj",
     "officialUrl": "https://github.com/xerj-org/xerj",
-    "lastChecked": "2026-12-26T21:34:29.350Z",
+    "lastChecked": "2026-12-28T11:44:40.885Z",
     "revisionIdentifier": "4206aa77",
-    "lastVerified": "2026-12-26T21:34:29.350Z"
+    "lastVerified": "2026-12-28T11:44:40.885Z"
   },
   "asciinema-asciinema": {
     "name": "asciinema",
@@ -3222,9 +3231,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-27T00:51:14.332Z",
+    "lastChecked": "2026-12-28T11:44:35.894Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-27T00:51:14.332Z"
+    "lastVerified": "2026-12-28T11:44:35.894Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -8431,5 +8440,19 @@
     "lastChecked": "2026-12-28T11:13:07.438Z",
     "revisionIdentifier": "e942de48",
     "lastVerified": "2026-12-28T11:13:07.438Z"
+  },
+  "seo-skills-seo-audit-skill": {
+    "name": "seo-audit-skill",
+    "officialUrl": "https://github.com/seo-skills/seo-audit-skill",
+    "lastChecked": "2026-12-28T11:44:30.892Z",
+    "revisionIdentifier": "8d6d93e8",
+    "lastVerified": "2026-12-28T11:44:30.892Z"
+  },
+  "gitliveapp-firebase-kotlin-sdk": {
+    "name": "firebase-kotlin-sdk",
+    "officialUrl": "https://github.com/GitLiveApp/firebase-kotlin-sdk",
+    "lastChecked": "2026-12-28T11:44:33.408Z",
+    "revisionIdentifier": "08ffcf26",
+    "lastVerified": "2026-12-28T11:44:33.408Z"
   }
 }

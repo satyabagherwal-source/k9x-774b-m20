@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T11:16:30.550Z",
+  "last_updated": "2026-12-28T11:49:59.283Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193341,11 +193341,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-Z8E1",
+      "id": "CD-TCHE",
       "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z8E1-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TCHE-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-28",
@@ -198594,6 +198594,57 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-44E529-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-ONIN",
+      "directive_title": "use then_some in cache_hit_ratio",
+      "source_repo": "rtk-ai/rtk",
+      "source_commit": "71ee8894",
+      "staged_file": "11_INBOX/candidate-directives/CD-ONIN-use-then_some-in-cache_hit_ratio.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TAXT",
+      "directive_title": "Draft NUC 286 Subscript Selector Arguments",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TAXT-draft-nuc-286-subscript-selector-arguments.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-T8SO",
+      "directive_title": "clippy): use then_some in cache_hit_ratio",
+      "source_repo": "rtk-ai-rtk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T8SO-clippy-use-then_some-in-cache_hit_ratio.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-F5B379",
+      "directive_title": "Draft NUC 286 Subscript Selector Arguments",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5B379-draft-nuc-286-subscript-selector-argumen.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-675B18",
+      "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-675B18-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-28"
     }
   ]

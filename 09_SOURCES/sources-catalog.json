@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "16624b47",
+    "sourceVersion": "a6078a4a",
     "license": "Apache-2.0",
-    "contentHash": "6c875a3740a4657388639849520712226c7f7c3e07f5aa06fe541347727787ca",
-    "lastHarvestedAt": "2026-12-28T07:52:26.478Z",
+    "contentHash": "05e8bd4b1bb8f1f8d56fa832d39406edeb61f439cd02c6bf0f4e0b77cb634b00",
+    "lastHarvestedAt": "2026-12-28T11:49:49.310Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "bfdbcec4",
+    "sourceVersion": "71ee8894",
     "license": "Apache-2.0",
-    "contentHash": "3a25f6178e63bc2b71b103ccf6a213ed7a5cdb11684850c84600fdefd85209e7",
-    "lastHarvestedAt": "2026-12-25T14:06:39.769Z",
+    "contentHash": "53a8454132fb6277884fec5df09c26ca62327435ca2df46e69e88ab973effd48",
+    "lastHarvestedAt": "2026-12-28T11:46:19.903Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {

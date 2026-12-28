@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T11:16:16.757Z",
-  "total_cycles_completed": 20987,
-  "total_learnings_persisted": 20987,
-  "total_rules_promoted": 17598,
+  "last_updated": "2026-12-28T11:49:49.317Z",
+  "total_cycles_completed": 20989,
+  "total_learnings_persisted": 20989,
+  "total_rules_promoted": 17600,
   "history": [
-    {
-      "timestamp": "2026-12-27T08:51:58.256Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T08:56:33.707Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T09:27:39.224Z",
       "repository": "trinodb/trino",
@@ -1403,6 +1389,20 @@
       "repository": "sheprd-labs/sheprd",
       "learningId": "learn-github-sheprd-labs-sheprd",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T11:46:19.910Z",
+      "repository": "rtk-ai/rtk",
+      "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T11:49:49.317Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

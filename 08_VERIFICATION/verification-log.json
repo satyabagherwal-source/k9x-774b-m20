@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-U8PS",
-    "timestamp": "2026-12-25T13:51:38.656Z",
-    "repository": "xingkongliang/skills-manager",
-    "learningId": "learn-github-xingkongliang-skills-manager",
-    "contentHash": "59dbd73cd1ea2c1350f660f448e841333c706535bf2ef3b32e742567b8a5973a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-UC3I",
-    "timestamp": "2026-12-25T13:51:43.038Z",
-    "repository": "nsh07/Tomato",
-    "learningId": "learn-github-nsh07-tomato",
-    "contentHash": "62ff09b22d1fcc1d197a5836610bcfe72c481a18f7acf9842432a688746b175e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-DK0I",
     "timestamp": "2026-12-25T14:06:39.762Z",
     "repository": "rtk-ai/rtk",
@@ -7492,6 +7462,36 @@
     "contentHash": "e40cef0d0491dc856a10f1671cb693dfd7b7263f7e00ad5c0dd58cf59d947b85",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ON7C",
+    "timestamp": "2026-12-28T11:46:19.896Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "53a8454132fb6277884fec5df09c26ca62327435ca2df46e69e88ab973effd48",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-T4S7",
+    "timestamp": "2026-12-28T11:49:49.303Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "05e8bd4b1bb8f1f8d56fa832d39406edeb61f439cd02c6bf0f4e0b77cb634b00",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

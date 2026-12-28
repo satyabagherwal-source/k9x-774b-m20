@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T11:16:31.820Z",
+  "last_updated": "2026-12-28T11:50:00.246Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-28T10:02:34.747Z",
+      "processed_at": "2026-12-28T11:49:58.582Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -208,7 +208,7 @@
       "staged_for_review": 1
     },
     "rtk-ai-rtk-learnings.md": {
-      "processed_at": "2026-12-25T14:06:56.272Z",
+      "processed_at": "2026-12-28T11:49:53.817Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-28T07:52:35.478Z",
+      "processed_at": "2026-12-28T11:49:55.548Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5418,7 +5418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14349,
+  "total_dossiers_evaluated": 14352,
   "total_canonical_promoted": 1254,
-  "total_staged_for_review": 10584
+  "total_staged_for_review": 10587
 }

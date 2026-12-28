@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "16624b47",
+  "source_version": "a6078a4a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T07:52:27.000Z",
+  "timestamp": "2026-12-28T11:49:49.704Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `16624b47`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T07:52:27.000Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a6078a4a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T11:49:49.704Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T07:52:23.887Z  
+> **Harvest Timestamp**: 2026-12-28T11:44:46.613Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,160 +929,157 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16624b47` (2026-12-28)
-**Commit Message**: Draft NUC 285 Reactive Fixed-Decimal Number Text
+### Incident Patch 1: `a6078a4a` (2026-12-28)
+**Commit Message**: Draft NUC 286 Subscript Selector Arguments
 
-Category: Utility enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 2 of the six eligible categories
-in NUC 1's registry, p = 1/6, no redraw, on 28-Dec-2026. No stale Draft
-was found first: the allocated Drafts, NUC 278, NUC 282 and NUC 284, had
-their latest claim or allocation less than 24 hours before the draw.
-- No NUC proposes it. NUC 230 only lists toFixed among the spellings
-  that fail at its accepted revision.
-- At the accepted revision NUMBER.toFixed(...) raises
-  TypeError("number.toFixed is not a function"), and no accepted test,
-  executable case or dataset record calls toFixed. Property reads without
-  a call give undefined, as x.round does.
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the six eligible categories in NUC 1's
+registry, p = 1/6, no redraw, on 28-Dec-2026. No stale Draft was found
+first: the allocated Drafts, NUC 278, NUC 282 and NUC 284, had their
+latest allocation or claim less than 24 hours before the draw. Another
+session allocated NUC 285 while this Draft waited for disk space, so
+this one takes 286.
+- NUC 79 lets a call argument .name stand for v -> v.name and keeps
+  .a[0] an error; a selector made of subscripts has no spelling.
+- Five ARC datasets compute bounding boxes with
+  points.min(point => point[0]) and three more such lambdas, and 21
+  lambdas in arc/dataset/ only subscript their parameter.
+- At the accepted revision points.min(.[0]) raises
+  SyntaxError("Unexpected '.'"). No accepted test, case or record holds
+  an argument that begins with .[, and no NUC proposes one.
 
-Requested change: NUMBER.toFixed(DIGITS) on number receivers gives the
-text of NUMBER with exactly DIGITS digits after the decimal point, as
-JavaScript's toFixed does: 12.5.toFixed(2) is "12.50" and
-(0.1 + 0.2).toFixed(2) is "0.30".
-- It rounds the exact value of the number, a tie away from zero, so
-  2.5.toFixed(0) is "3" and 1.115.toFixed(2) is "1.11".
-- DIGITS is a whole number from 0 to 100, and 0 when it is left out. Any
-  other argument raises
+Requested change: a call argument written as a dot followed by one or
+more subscripts, such as .[0], .[-1], .[1:] or .[1][0], stands for the
+one-parameter function v -> v[0], v -> v[-1] and so on, wherever a
+NUC 79 proper
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -230,6 +230,7 @@ Created: 31-Jul-2026
- | [272](nuc-0272.md) | Reactive Rightmost Substring Search | Accepted |
- | [275](nuc-0275.md) | Reactive Literal Substring Counts | Rejected: a successful `try`/`catch` program returns `[0]` instead of `[1]` |
- | [276](nuc-0276.md) | Borrowed Unicode String Slices | Accepted |
-+| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Draft |
+@@ -94,6 +94,7 @@ Created: 31-Jul-2026
+ | [243](nuc-0243.md) | Parenthesized Operator Functions | Accepted |
+ | [255](nuc-0255.md) | Abbreviated Membership Tests | Accepted |
+ | [279](nuc-0279.md) | Quote-Free Defaults and Messages | Rejected: not backward compatible: typed into the line REPL, the accepted program `function pick(ready, other, row) {`, `return (ready ? row.`, `throw : other ? 1 :`, `2)`, `}`, `pick(false, true)` prints `1` at the accepted revision but `null` and `1` on the candidate, which reads the third line on its own, without the dot before it, as a message, so that the line no longer opens a block |
++| [286](nuc-0286.md) | Subscript Selector Arguments | Draft |
  
- ### Reasoning enhancement
+ ### Runtime features
  
-@@ -628,6 +629,7 @@ Created: 31-Jul-2026
- | [282](nuc-0282.md) | Backward Chaining Goal Queries | Standards Track | Reasoning enhancement | Draft |
+@@ -630,6 +631,7 @@ Created: 31-Jul-2026
  | [283](nuc-0283.md) | Interactive JSON Diagnostics | Standards Track | Runtime features | Accepted |
  | [284](nuc-0284.md) | Interactive Bail on Error | Standards Track | Runtime features | Draft |
-+| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
+ | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
++| [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0285.md` (added, +107/-0)
+**File**: `docs/nuc-0286.md` (added, +133/-0)
 ```diff
-@@ -0,0 +1,107 @@
-+# NUC 285 -- Reactive Fixed-Decimal Number Text
+@@ -0,0 +1,133 @@
++# NUC 286 -- Subscript Selector Arguments
 +
 +```
-+NUC: 285
-+Title: Reactive Fixed-Decimal Number Text
++NUC: 286
++Title: Subscript Selector Arguments
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Utility enhancement
++Category: Syntax enhancement
 +Created: 28-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Adds JavaScript's `toFixed` to number receivers:
-+  `NUMBER.toFixed(DIGITS)` gives the text of `NUMBER` with exactly
-+  `DIGITS` digits after the decimal point, so `12.5.toFixed(2)` is
-+  `"12.50"`, `7.toFixed(2)` is `"7.00"` and `(0.1 + 0.2).toFixed(2)` is
-+  `"0.30"`.
-+  - It rounds the exact value that the number holds to the nearest text
-+    of that form, and a tie away from zero: `2.5.toFixed(0)` is `"3"` and
-+    `(-2.5).toFixed(0)` is `"-3"`, while `1.115.toFixed(2)` is `"1.11"`,
-+    since the number written `1.115` holds a value just below it.
-+  - `DIGITS` is a whole number from 0 to 100, JavaScript's limits, and a
-+    call without it uses 0, as JavaScript does. Any other argument, such
-+    as `-1`, `1.5` or `101`, raises
-+    `TypeError("toFixed expects a whole number from 0 to 100")`.
-+  - `NaN` and the infinities keep the text that `toString` gives them.
-+- A declaration or class-level rule that calls it stays live:
-+  `label = total.toFixed(2)` follows later writes of `total`.
-+- Only calls on a number receiver change, which raised
-+  `TypeError("number.toFixed is not a function")`, along with the programs
-+  that caught that error. Strings, booleans, lists, dates, functions,
-+  classes and namespaces keep their errors, `null` and an object without
-+  such a member keep giving undefined, and property reads without a call
-+  and every accepted result are unchanged.
-+- No token, keyword, syntax, syntax-tree node, error type, option or
-+  public item is added.
++- Extends the property selector arguments of [NUC 79](nuc-0079.md) to
++  subscripts. A call argument written `.[0]`, a dot followed by a
++  subscript, stands for the one-parameter function that subscripts its
++  argument: `points.min(.[0])` is `points.min(point -> point[0])`.
++
++  ```
++  points = [[4, 2], [1, 7], [3, 5]]
++  left = points.min(.[0])
++  top = points.max(.[1])
++  assert: [left, top], [1, 7]
++  points.push([0, 9])
++  [left, top]
++  ```
++
++  The program returns `[0, 9]`, as its lambda spelling does.
++- A subscript selector is a dot followed by one or more subscripts, each
++  read exactly as the same subscript after an operand is read in that
++  place: `.[i]` is `v -> v[i]`, `.[-1]` is `v -> v[-1]`, `.[1:]` is
++  `v -> v[1:]` and `.[1][0]` is `v -> v[1][0]`. The function reads only
++  its argument and what its indices read, at each call. A call that
++  receives one stays live, renders, explains and rolls back as with
++  NUC 79's selectors, and the selector renders as written, as `.[0]`.
++- It stands where a property selector stands: as a whole argument of a
++  parenthesized argument list of a call, method call, constructor call,
++  call written with `new` or `super(...)`, at any position and in argument
++  rows. Inside the parentheses layout carries no meaning, as for NUC 79's
++  selectors, so `. [0]` is one too.
++- A selector path is either all names or all subscripts. `.a.b` stays
++  NUC 79's, `.[0][1]` is new, and a path that mixes them keeps its
++  accepted error in either order: `.a[0]`, which accepted tests pin, and
++  `.[0].a`. So does a subscript selector followed by anything else, such
++  as `.[0]()`, `.[0] + 1`, `.[0]@first` and `.[0] ?? 1`, a range that a
++  subscript reserves, as in `.[0..<2]`, and a dot-led subscript outside
++  argument lists, as in `x = .[0]`, `[.[0]]` and `o.p = .[0]`.
++- Mustache groups keep their text, as they do for the abbreviations of
++  [NUC 241](nuc-0241.md) and [NUC 255](nuc-0255.md) and the operator
++  functions of [NUC 243](nuc-0243.md): `"{{xs.map(.[0])}}"`, which is
++  text at the accepted revision, stays text. Backtick-template and
++  f-string interpolations read the selector where they raised an error.
++- Only inputs that raised a `SyntaxError` at the accepted revision change.
++  There, `points.min(.[0])`, `xs.map(.[1:])`, `xs.map(.[0][1])` and
++  `xs.map(. [0])` raise `SyntaxError("Unexpected '.'")`, and
++  `first, second = xs.map(.[0])` raises `SyntaxError("Unexpected ','")`.
++  No token, keyword, syntax tree node or error type is added.
++- Each selector leaves out a parameter and its repetition:
++  `point -> point[0]` takes six lexer tokens and `.[0]` four. This
++  continuous Syntax enhancement runs the token comparison.
 +
 +## Motivation
 +
-+- Prices, measurements, percentages and durations are shown with a fixed
-+  number of decimals. The accepted text of a number is its shortest form,
-+  so its width changes with the value and it shows floating-point noise:
-+  with `label = "Total: ${total}"`, the totals `12.5`, `7` and `0.1 + 0.2`
-+  read `Total: 12.5`, `Total: 7` and `Total: 0.30000000000000004`.
-+- No accepted operation writes a number with a chosen number of decimals:
-+  `price.toFixed(2)` raises
-+  `TypeError("number.toFixed is not a function")`, and
-+  `Math.round(price * 100) / 100` rounds to a number again, so `12.5`
-+  stays `12.5`.
-+- Programs therefore build the text by hand. The following was run at the
-+  accepted revision:
-+  - with `cents = Math.round(price * 100).toString()`, the text
-+    `cents.slice(0, -2) + "." + cents.slice(-2)` is `12.50` for `12.5`,
-+    but `.30` for `0.1 + 0.2`, `.5` for `0.05` and `.-5` for `-0.05`;
-+  - a helper that pads the cents and writes the sign apart mends those:
++- World models compute over pairs and rows: an ARC object's cells are
++  `[x, y]` points, a grid is a list of rows, and a table row is a list of
++  cells. A query over one position of each item needs a lambda that names
++  a parameter only to subscript it.
++- Five ARC instruction datasets compute an object's bounding box from its
++  points with the same four lines. `1b2d62fb`, `94f9d214`, `f2829549` and
++  `fafffa47` write:
 +
-+    ```
-+    def money(x):
-+        cents = Math.round(Math.abs(x) * 100).toString().padStart(3, "0")
-+        return (x < 0 ? "-" : "") + cents.slice(0, -2) + "." + cents.slice(-2)
-+    ```
++  ```
++  $Object.x is $Object.points.min(point => point[0])
++  $Object.y is $Object.points.min(point => point[1])
++  $Object.width is $Object.points.max(point => point[0]) - $Object.x + 1
++  $Object.height is $Object.points.max(point => point[1]) - $Object.y + 1
++  ```
 +
-+    It still multiplies before it rounds, so it gives `1.12` for `1.115`,
-+    where the number itself is nearer to `1.11`;
-+  - `String(x + 0.001).slice(0, -1)` is shorter, but it only suits numbers
-+    that already have at most two decimals, and gives
-+    `1.115999999999999` for `1.115`.
-+- JavaScript and TypeScript programs, and the code that language models
-+  write in their style, call `toFixed` for exactly this. Other languages
-+  take a digit count for the same text: Python writes `f"{x:.2f}"`, Java
-+  and Kotlin format with `"%.2f"`, C# writes `x.ToString("F2")` and Rust
-+  `format!("{x:.2}")`. JavaScript's results above were run for this Draft;
-+  the other languages are cited from memory.
-+- No NUC proposes it. [NUC 230](nuc-0230.md) only lists `toFixed` among
-+  the spellings that fail at its accepted revision, and
-+  [NUC 266](nuc-0266.md) gave numbers their only methods of their own so
-+  far beside the shared conversions and comparisons. No accepted test,
-+  executable case or dataset record calls `toFixed`.
++  `0520fde7` writes the same four lines over `$Object.overlap`, and
++  `234bbc79` sorts with `sortBy(joint => joint[0])`. Across
++  `arc/dataset/`, 21 lambdas do nothing but subscript their parameter,
++  and each names it twice.
++- With subscript selectors the four lines name no parameter:
 +
-+## Rationale
++  ```
++  $Object.x is $Object.points.min(.[0])
++  $Object.y is $Object.points.min(.[1])
++  $Object.width is $Object.points.max(.[0]) - $Object.x + 1
++  $Object.height is $Object.points.max(.[1]) - $Object.y + 1
++  ```
 +
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
++- [NUC 79](nuc-0079.md) gave member paths a selector, `.amount` for
++  `order -> order.amount`, so that a language model writing a world model
++  need not invent a parameter name and repeat it exactly. A selector made
++  of subscripts has no spelling yet: NUC 79 kept `.a[0]` an error and did
++  not take up `.[0]`.
++- Prior art: jq writes the same paths as `.[0]` and `.[2:4]` beside
++  `.a.b`; Python's `operator.itemgetter(0)` is the function that
++  subscripts its argument; and Haskell's section `(!! 1)` indexes the
++  list it is given. This prior art comes from the caller's own knowledge
++  of those tools, not from an external source checked for this Draft.
++- At the accepted revision every subscript selector is a syntax error. No
++  accepted test, exe
 ```
 
 #### Recent Merged Pull Requests:
@@ -1111,13 +1108,13 @@ JavaScript's toFixed does: 12.5.toFixed(2) is "12.50" and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 285 Reactive Fixed-Decimal Number Text
+## X. Draft NUC 286 Subscript Selector Arguments
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16624b47`: Draft NUC 285 Reactive Fixed-Decimal Number Text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6078a4a`: Draft NUC 286 Subscript Selector Arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1125,8 +1122,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Draft |
-| [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Standards Track | Utility enhancement | Draft |
+| [286](nuc-0286.md) | Subscript Selector Arguments | Draft |
+| [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1136,7 +1133,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16624b47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6078a4a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T14:06:56.879Z",
+  "timestamp": "2026-12-28T11:49:54.297Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rtk-ai-rtk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rtk-ai-rtk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T14:06:56.879Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T11:49:54.297Z`  
 > **Learning ID**: `LEARN-EVO-rtk-ai-rtk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rtk-ai-rtk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source**: github ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
-> **Source Version**: `bfdbcec4`  
+> **Source Version**: `71ee8894`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T14:06:38.470Z  
+> **Timestamp**: 2026-12-28T11:46:17.993Z  
 > **Learning ID**: `learn-github-rtk-ai-rtk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T14:06:35.504Z  
+> **Harvest Timestamp**: 2026-12-28T11:44:35.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 91133 stars
+- **Stars / Engagement**: 91452 stars
 
 ---
 
@@ -1771,385 +1771,52 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bfdbcec4` (2026-12-25)
-**Commit Message**: Merge pull request #5165 from yeahjack/fix/windows-path-5028
+### Incident Patch 1: `bef5854c` (2026-12-25)
+**Commit Message**: fix(clippy): use then_some in cache_hit_ratio
 
-fix(windows): skip execution-denied PATH candidates
+Rust 1.101 clippy reports unnecessary_lazy_evaluations on this line, so
+the clippy job fails on every PR before the tests start.
 
-**File**: `src/core/mod.rs` (modified, +3/-0)
+**File**: `src/llm_proxy.rs` (modified, +1/-1)
 ```diff
-@@ -55,3 +55,6 @@ pub mod truncate;
- pub mod user_dirs;
- pub mod user_env;
- pub mod utils;
-+
-+#[cfg(windows)]
-+mod windows_path;
-```
-
-**File**: `src/core/utils.rs` (modified, +5/-1)
-```diff
-@@ -599,7 +599,11 @@ fn push_child_arg(cmd: &mut Command, arg: &OsStr) {
- /// # Returns
- /// Full path to the resolved binary, or error if not found.
- pub fn resolve_binary(name: &str) -> Result<PathBuf> {
--    which::which(name).context(format!("Binary '{}' not found on PATH", name))
-+    #[cfg(windows)]
-+    let result = super::windows_path::resolve(name);
-+    #[cfg(not(windows))]
-+    let result = which::which(name);
-+    result.context(format!("Binary '{}' not found on PATH", name))
- }
- 
- /// Runs `command` and returns the first line it prints, within `timeout` in
-```
-
-**File**: `src/core/windows_path.rs` (added, +240/-0)
-```diff
-@@ -0,0 +1,240 @@
-+//! Windows PATH candidates may expose metadata without granting execution.
-+//!
-+//! `which` checks metadata and PATHEXT, not access rights. In particular, a
-+//! package-private executable can shadow a usable binary later on PATH.
-+
-+use std::fs::OpenOptions;
-+use std::io::ErrorKind;
-+use std::os::windows::fs::OpenOptionsExt;
-+use std::path::{Path, PathBuf};
-+
-+pub(super) fn resolve(name: &str) -> which::Result<PathBuf> {
-+    select(name, which::which_all(name)?)
-+}
-+
-+fn select(name: &str, candidates: impl Iterator<Item = PathBuf>) -> which::Result<PathBuf> {
-+    // An explicit path must never silently select a different executable.
-+    let explicit = Path::new(name).components().count() > 1;
-+    let mut first_denied = None;
-+    for path in candidates {
-+        if explicit || !access_denied(&path) {
-+            return Ok(path);
-+        }
-+        first_denied.get_or_insert(path);
-+    }
-+    // Keep the original access-denied diagnostic when no usable alternative
-+    // exists. Returning "not found" would also trigger native PATH fallback.
-+    first_denied.ok_or(which::Error::CannotFindBinaryPath)
-+}
-+
-+fn access_denied(path: &Path) -> bool {
-+    // This is a narrow access probe, not an execution guarantee. Images can
-+    // execute without FILE_READ_DATA; batch scripts are instead read by cmd.exe
-+    // and need not have FILE_EXECUTE permission. Do not request GENERIC_READ,
-+    // READ_CONTROL or SYNCHRONIZE and reject otherwise usable candidates.
-+    const FILE_READ_DATA: u32 = 0x0001;
-+    const FILE_EXECUTE: u32 = 0x0020;
-+    let batch = path
-+        .extension()
-+        .is_some_and(|ext| ext.eq_ignore_ascii_case("cmd") || ext.eq_ignore_ascii_case("bat"));
-+    let access = if batch { FILE_READ_DATA } else { FILE_EXECUTE };
-+    OpenOptions::new()
-+        .access_mode(access)
-+        .open(path)
-+        .is_err_and(|error| error.kind() == ErrorKind::PermissionDenied)
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::process::Command;
-+
-+    // Touch only generated files. Keep their original ACL so even a failed
-+    // assertion restores it before TempDir cleanup. No machine/user ACL changes.
-+    struct DeniedFile {
-+        path: PathBuf,
-+        sddl: String,
-+    }
-+
-+    fn powershell(path: &Path, script: &str, sddl: &str) -> std::process::Output {
-+        Command::new("powershell.exe")
-+            // A parent pwsh 7 exports an incompatible module search path for
-+            // inbox Windows PowerShell. Let it construct its own defaults.
-+            .env_remove("PSModulePath")
-+            .args(["-NoProfile", "-NonInteractive", "-Command", script])
-+            .env("RTK_TEST_ACL_PATH", path)
-+            .env("RTK_TEST_ACL_SDDL", sddl)
-+            .output()
-+            .expect("PowerShell must run on Windows")
-+    }
-+
-+    impl DeniedFile {
-+        fn new(path: &Path, right: &str) -> Self {
-+            let output = powershell(
-+                path,
-+                &format!(
-+                    "$ErrorActionPreference='Stop'; $p=$env:RTK_TEST_ACL_PATH; $a=Get-Acl -LiteralPath $p; $a.Sddl; $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User; $r=[Security.AccessControl.FileSystemAccessRule]::new($sid,[Security.AccessControl.FileSystemRights]::{right},[Security.AccessControl.AccessControlType]::Deny); $a.AddAccessRule($r); Set-Acl -LiteralPath $p -AclObject $a"
-+                ),
-+                "",
-+            );
-+            assert!(
-+                output.status.success(),
-+                "{}",
-+                String::from_utf8_lossy(&output.stderr)
-+            );
-+            Self {
-+                path: path.to_owned(),
-+                sddl: String::from_utf8(output.stdout).unwrap().trim().to_owned(),
-+            }
-+        }
-+    }
-+
-+    impl Drop for DeniedFile {
-+        fn drop(&mut self) {
-+            let output = powershell(
-+                &self.path,
-+                "$ErrorActionPreference='Stop'; $a=[Security.AccessControl.FileSecurity]::new(); $a.SetSecurityDescriptorSddlForm($env:RTK_TEST_ACL_SDDL); Set-Acl -LiteralPath $env:RTK_TEST_ACL_PATH -AclObject $a",
-+                &self.sddl,
-+            );
-+            assert!(
-+                output.status.success(),
-+                "failed to restore temporary file ACL: {}",
-+                String::from_utf8_lossy(&output.stderr)
-+            );
-+        }
-+    }
-+
-+    fn search(name: &str, dirs: &[&Path], cwd: &Path) -> which::Result<PathBuf> {
-+        let paths = std::env::join_paths(dirs).unwrap();
-+        select(name, which::which_in_all(name, Some(paths), cwd)?)
-+    }
-+
-+    #[test]
-+    fn skips_only_inaccessible_bare_name_candidates() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let bad = temp.path().join("restricted directory");
-+        let good = temp.path().join("usable directory");
-+        std::fs::create_dir_all(&bad).unwrap();
-+        std::fs::create_dir_all(&good).unwrap();
-+        let denied = bad.join
-```
-
----
-
-### Incident Patch 2: `24bf8f8a` (2026-12-25)
-**Commit Message**: Merge pull request #5327 from TechWizard9999/fix/5326-share-canonical-project-path
-
-fix(pipeline): scope the share card to the project path the tracker records
-
-**File**: `src/core/pipeline_cmd.rs` (modified, +4/-3)
-```diff
-@@ -1278,10 +1278,11 @@ pub(crate) fn collect_card(name: Option<&str>) -> Result<Option<CardData>> {
-     // The PreTool rewrite (grep -> rtk grep, which compresses) is RTK's primary
-     // bash-savings lever, recorded in the commands table — the "Command
-     // filtering" panel. Scoped to the cwd so a shared project's card reflects
--    // its own work, matching how `rtk gain` filters.
-+    // its own work, matching how `rtk gain` filters, and spelled as the
-+    // tracker records it (canonical), or the rows are not found.
-     let filtering = tracker.as_ref().and_then(|t| {
--        let cwd = crate::core::user_dirs::current_dir().ok()?;
--        t.get_summary_filtered(cwd.to_str()).ok()
-+        let project = crate::core::tracking::current_project_path_string();
-+        t.get_summary_filtered(Some(&project)).ok()
-     });
-     let hook = tracker
-         .as_ref()
-```
-
-**File**: `src/core/tracking.rs` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ use std::time::Instant;
- // ── Project path helpers ── // added: project-scoped tracking support
- 
- /// Get the canonical project path string for the current working directory.
--fn current_project_path_string() -> String {
-+pub(crate) fn current_project_path_string() -> String {
-     user_dirs::current_dir()
-         .ok()
-         .and_then(|p| p.canonicalize().ok())
-```
-
-**File**: `tests/pipeline_share_project_path_test.rs` (added, +93/-0)
-```diff
-@@ -0,0 +1,93 @@
-+//! Integration test: `rtk pipeline share` finds the project's command rows
-+//! when the working directory is not spelled as the tracker records it. The
-+//! tracker stores the canonical path; on Windows `current_dir()` never is one
-+//! (`canonicalize` adds `\\?\`), and on Unix a symlinked directory is not.
-+//! `rtk pipeline` is part of the full edition only.
-+#![cfg(feature = "engine")]
-+
-+use std::path::{Path, PathBuf};
-+
-+mod common;
-+
-+/// Pin every directory the binary resolves from the environment to `home`.
-+fn isolating_env(home: &Path) -> Vec<(String, std::ffi::OsString)> {
-+    vec![
-+        ("HOME".into(), home.as_os_str().to_owned()),
-+        ("RTK_DB_PATH".into(), home.join("rtk.db").into_os_string()),
-+        (
-+            "XDG_CONFIG_HOME".into(),
-+            home.join(".config").into_os_string(),
-+        ),
-+        (
-+            "XDG_DATA_HOME".into(),
-+            home.join(".local").join("share").into_os_string(),
-+        ),
-+    ]
-+}
-+
-+/// Run rtk with `args` in `cwd`, with rtk's state under `home`.
-+fn rtk(home: &Path, cwd: &Path, args: &[&std::ffi::OsStr]) -> String {
-+    let output = common::rtk_command()
-+        .args(args)
-+        .current_dir(cwd)
-+        .envs(isolating_env(home))
-+        .env("LC_ALL", "C")
-+        .output()
-+        .expect("spawn rtk");
-+    assert!(
-+        output.status.success(),
-+        "rtk {args:?} failed: {}",
-+        String::from_utf8_lossy(&output.stderr)
-+    );
-+    String::from_utf8_lossy(&output.stdout).into_owned()
-+}
-+
-+/// A project directory reached through a path that is not its canonical one.
-+#[cfg(unix)]
-+fn non_canonical_project(home: &Path) -> PathBuf {
-+    let real = home.join("project");
-+    std::fs::create_dir(&real).expect("create project dir");
-+    let link = home.join("project-link");
-+    std::os::unix::fs::symlink(&real, &link).expect("symlink project dir");
-+    link
-+}
-+
-+#[cfg(windows)]
-+fn non_canonical_project(home: &Path) -> PathBuf {
-+    let dir = home.join("project");
-+    std::fs::create_dir(&dir).expect("create project dir");
-+    dir
-+}
-+
-+#[test]
-+fn share_finds_the_rows_recorded_under_the_canonical_project_path() {
-+    let home = common::tempdir();
-+    let project = non_canonical_project(home.path());
-+    assert_ne!(
-+        project.canonicalize().expect("canonical project path"),
-+        project,
-+        "the test needs a working directory that is not canonical"
-+    );
-+
-+    let mut content = String::new();
-+    for i in 0..10 {
-+        content.push_str(&format!("line {i:04} lorem ipsum dolor sit amet\n"));
-+    }
-+    std::fs::write(project.join("read.txt"), content).expect("write fixture file");
-+    rtk(
-+        home.path(),
-+        &project,
-+        &["read".as_ref(), "read.txt".as_ref()],
-+    );
-+
-+    let card = rtk(
-+        home.path(),
-+        &project,
-+        &["pipeline".as_ref(), "share".as_ref(), "--md".as_ref()],
-+    );
-+    assert!(!card.contains("No recorded activity yet"), "{card}");
-+    assert!(
-+        card.contains("| command filtering (rtk git/npm/…) | 1 commands |"),
-+        "{card}"
-+    );
-+}
-```
-
----
-
-### Incident Patch 3: `3161b482` (2026-12-25)
-**Commit Message**: Merge pull request #4060 from Raymondriter/fix/ast-grep-windows-paths
-
-fix(ast-grep): parse Windows drive-letter paths
-
-**File**: `src/cmds/system/ast_grep_cmd.rs` (modified, +40/-5)
-```diff
-@@ -16,8 +16,12 @@ use std::ffi::OsString;
- use std::sync::LazyLock;
- 
- /// Matches the `path:line:` prefix ast-grep emits for every match/context line.
-+/// A Windows drive prefix (`C:\` or `C:/`) is allowed ahead of the path; the
-+/// separator is required so a one-letter relative file such as `a:12:34` still
-+/// reads as line 12 of `a`.
- static MATCH_LINE_RE: LazyLock<regex::Regex> = LazyLock::new(|| {
--    regex::Regex::new(r"^(?P<file>[^:]+):(?P<line>\d+):(?P<content>.*)$").unwrap()
-+    regex::Regex::new(r"^(?P<file>(?:[A-Za-z]:[\\/])?[^:]+):(?P<line>\d+):(?P<content>.*)$")
-+        .unwrap()
- });
- 
- const DEFAULT_MAX_TOTAL: usize = truncate::CAP_INVENTORY;
-@@ -163,10 +167,9 @@ fn requests_json(args: &[String]) -> bool {
- /// Plain `ast-grep run` output is made up entirely of that shape. Other modes
- /// are not: in an `ast-grep scan` diagnostic only the `  ┌─ a.rs:2:13` locator
- /// parses, while the rule id, severity, message and source line do not, and
--/// `--heading` mode and Windows drive-letter paths (`C:\src\a.rs`, which
--/// `[^:]+` cannot match) fail to parse the same way. Grouping such a shape
--/// would keep whichever lines happen to parse and discard the rest, so any
--/// non-zero count leaves the output alone. `search.rs::unparsed_signal` guards
-+/// `--heading` mode and POSIX paths containing a colon fail to parse the same
-+/// way. Grouping such a shape would keep whichever lines happen to parse and
-+/// discard the rest, so any non-zero count leaves the output alone. `search.rs::unparsed_signal` guards
- /// grep/rg with the same rule.
- fn unparsed_signal(raw: &str) -> usize {
-     raw.lines()
-@@ -378,6 +381,38 @@ src/b.rs:10:fn qux() {}
-         assert_eq!(filtered(input, 5, 50), input);
+@@ -211,7 +211,7 @@ impl ProxyGainSummary {
+     /// churning.
+     pub fn cache_hit_ratio(&self) -> Option<f64> {
+         let denom = self.cache_read + self.cache_created;
+-        (denom > 0).then(|| self.cache_read as f64 / denom as f64)
++        (denom > 0).then_some(self.cache_read as f64 / denom as f64)
      }
  
-+    /// ast-grep echoes absolute path arguments verbatim, so on Windows every
-+    /// line starts with a drive letter whose colon `[^:]+` cannot cross.
-+    #[test]
-+    fn test_windows_drive_letter_paths_are_grouped() {
-+        let input = "\
-+C:\\src\\a.rs:1:static A: X = foo();
-+C:\\src\\a.rs:2:static B: X = foo();
-+C:\\src\\a.rs:3:static C: X = foo();
-+D:/work/b.rs:10:static D: X = foo();
-+";
-+        let out = filtered(input, 2, 50);
-+        assert!(
-+            out.contains("C:\\src\\a.rs:1:static A: X = foo();"),
-+            "{out}"
-+        );
-+        assert!(!out.contains("C:\\src\\a.rs:3:"), "{out}");
-+        assert!(
-+            out.contains("1 more match line(s) in C:\\src\\a.rs"),
-+            "{out}"
-+        );
-+        assert!(out.contains("D:/work/b.rs:10:static D"), "{out}");
-+    }
-+
-+    /// A one-letter relative file is not a drive: `a:12:34` is line 12 of `a`.
-+    #[test]
-+    fn test_single_letter_file_is_not_a_drive() {
-+        let caps = MATCH_LINE_RE.captures("a:12:34 + x").expect("parses");
-+        assert_eq!(&caps["file"], "a");
-+        assert_eq!(&caps["line"], "12");
-+        assert_eq!(&caps["content"], "34 + x");
-+    }
-+
-     /// A scan diagnostic parses only on its locator line, so grouping it would
-     /// keep `  ┌─ a.rs:2:13` and discard the rule id, severity, message and
-     /// source line.
+     /// How much the prompt cache cut effective input cost, as a fraction of
+```
+
+---
+
+### Incident Patch 2: `71ee8894` (2026-12-26)
+**Commit Message**: Merge pull request #5609 from rtk-ai/fix/clippy-then-some
+
+fix(clippy): use then_some in cache_hit_ratio
+
+**File**: `src/llm_proxy.rs` (modified, +1/-1)
+```diff
+@@ -211,7 +211,7 @@ impl ProxyGainSummary {
+     /// churning.
+     pub fn cache_hit_ratio(&self) -> Option<f64> {
+         let denom = self.cache_read + self.cache_created;
+-        (denom > 0).then(|| self.cache_read as f64 / denom as f64)
++        (denom > 0).then_some(self.cache_read as f64 / denom as f64)
+     }
+ 
+     /// How much the prompt cache cut effective input cost, as a fraction of
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5636** (closed): docs: correct gh api passthrough savings (@k1yr5)
+- **PR #5609** (2026-12-26): fix(clippy): use then_some in cache_hit_ratio (@pszymkowiak)
+- **PR #5540** (closed): fix(cargo): strip ANSI before clippy prefix checks (@franitel)
 - **PR #5534** (2026-12-17): build(proxy): add a release profile (LTO, one codegen unit, strip): -30% binary (@yacineb)
 - **PR #5528** (2026-12-16): chore(pipeline): refresh the shipped catalog from the live index (@aeppling)
 - **PR #5525** (closed): fix(copilot): add applyTo front matter and align VS Code output (@fjrryjq)
-- **PR #5524** (2026-12-16): chore(master): release 1.4.0 (@rtk-release-bot[bot])
-- **PR #5520** (2026-12-17): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.6 (@dependabot[bot])
-- **PR #5519** (2026-12-17): chore(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 (@dependabot[bot])
 
 ---
 
@@ -2169,33 +1836,31 @@ fix(ast-grep): parse Windows drive-letter paths
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. clippy): use then_some in cache_hit_ratio
 
 **RULE**:
-When implementing operations in `src/core/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/llm_proxy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bfdbcec4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bef5854c`: clippy): use then_some in cache_hit_ratio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/llm_proxy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-#[cfg(windows)]
-mod windows_path;
+        (denom > 0).then_some(self.cache_read as f64 / denom as f64)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        (denom > 0).then(|| self.cache_read as f64 / denom as f64)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bfdbcec4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bef5854c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

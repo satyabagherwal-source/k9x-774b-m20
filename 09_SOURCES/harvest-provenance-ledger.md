@@ -22410,3 +22410,5 @@ Every entry in this ledger must capture:
 | `learn-dom-l-410bd70c` | `project://xingkongliang-skills-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-28T10:44:04.557Z |
 | `learn-dom-f-ed970c3f` | `project://xingkongliang-skills-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xingkongliang-skills-manager-learnings.md` | 2026-12-28T10:44:56.382Z |
 | `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `d9e6f1d9` | Multi-dimensional audit evidence | 2026-12-28T11:16:16.749Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `71ee8894` | Multi-dimensional audit evidence | 2026-12-28T11:46:19.903Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a6078a4a` | Multi-dimensional audit evidence | 2026-12-28T11:49:49.310Z |
