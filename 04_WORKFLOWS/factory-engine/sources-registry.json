@@ -43,9 +43,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-28T06:20:55.924Z",
+    "lastChecked": "2026-12-28T17:36:07.930Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-28T06:20:55.924Z"
+    "lastVerified": "2026-12-28T17:36:07.930Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T17:16:29.804Z",
-    "lastVerified": "2026-12-28T17:16:29.804Z",
+    "lastChecked": "2026-12-28T17:36:12.930Z",
+    "lastVerified": "2026-12-28T17:36:12.930Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -238,9 +238,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T16:16:23.566Z",
+    "lastChecked": "2026-12-28T17:36:12.922Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T16:16:23.566Z"
+    "lastVerified": "2026-12-28T17:36:12.922Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1287,9 +1287,9 @@
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-26T14:35:56.046Z",
+    "lastChecked": "2026-12-28T17:35:57.957Z",
     "revisionIdentifier": "a03c82b8",
-    "lastVerified": "2026-12-26T14:35:56.046Z"
+    "lastVerified": "2026-12-28T17:35:57.957Z"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -3465,9 +3465,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-27T01:34:35.491Z",
+    "lastChecked": "2026-12-28T17:36:10.456Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-27T01:34:35.491Z"
+    "lastVerified": "2026-12-28T17:36:10.456Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -4128,9 +4128,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-27T04:37:35.146Z",
+    "lastChecked": "2026-12-28T17:36:05.443Z",
     "revisionIdentifier": "3d1c0e64",
-    "lastVerified": "2026-12-27T04:37:35.146Z"
+    "lastVerified": "2026-12-28T17:36:05.443Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -8749,5 +8749,19 @@
     "lastChecked": "2026-12-28T17:16:08.852Z",
     "revisionIdentifier": "6157c77e",
     "lastVerified": "2026-12-28T17:16:08.852Z"
+  },
+  "kaiopiola-seocheck": {
+    "name": "SEOCheck",
+    "officialUrl": "https://github.com/kaiopiola/SEOCheck",
+    "lastChecked": "2026-12-28T17:36:00.472Z",
+    "revisionIdentifier": "a1e13f715f",
+    "lastVerified": "2026-12-28T17:36:00.472Z"
+  },
+  "kudoleh-ios-clean-architecture-mvvm": {
+    "name": "iOS-Clean-Architecture-MVVM",
+    "officialUrl": "https://github.com/kudoleh/iOS-Clean-Architecture-MVVM",
+    "lastChecked": "2026-12-28T17:36:02.925Z",
+    "revisionIdentifier": "a68da3e3",
+    "lastVerified": "2026-12-28T17:36:02.925Z"
   }
 }
