@@ -22407,3 +22407,7 @@
 | `CYCLE-20261228-VLUP` | `2026-12-28T17:55:39.745Z` | `oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md` | Yes (`34e55a2b...`) |
 | `CYCLE-20261228-VXBB` | `2026-12-28T17:55:54.599Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16296` | Yes (`0892907a...`) |
 | `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T17:56:42.838Z` | `hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-783DD740` [Domain D] | Yes (`7f20bca4...`) |
+| `CYCLE-20261228-HN77` | `2026-12-28T18:12:47.923Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16297` | Yes (`49c49ee3...`) |
+| `CYCLE-20261228-HSX6` | `2026-12-28T18:12:55.338Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16298` | Yes (`6648bdfb...`) |
+| `CYCLE-20261228-HUI9` | `2026-12-28T18:12:57.393Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16299` | Yes (`ce7a8a64...`) |
+| `CYCLE-20261228-HWWY` | `2026-12-28T18:13:00.514Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16300` | Yes (`d7bff9ea...`) |

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-H2AH",
-    "timestamp": "2026-12-25T18:49:19.577Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "38363a6a95dbe77ad946eb0af9d745c366b39017fb6af6490bd0fcc964b70fef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-6SAL",
-    "timestamp": "2026-12-25T19:09:19.677Z",
-    "repository": "komako-workshop/stringers",
-    "learningId": "learn-github-komako-workshop-stringers",
-    "contentHash": "352c0649b52b311c5b0de0b0a40aed223330163cde1f2f7b6b5dd74244a7f34b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-KCC9",
-    "timestamp": "2026-12-25T19:47:51.801Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "f104d175d9a4df73496b67b582d66d067eb268c6b59352b62b0bc55e4fdc2e9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-KESY",
-    "timestamp": "2026-12-25T19:47:54.995Z",
-    "repository": "typedb/typedb",
-    "learningId": "learn-github-typedb-typedb",
-    "contentHash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-KG37",
     "timestamp": "2026-12-25T19:47:56.659Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7430,66 @@
     "repository": "mitmproxy/mitmproxy",
     "learningId": "learn-github-mitmproxy-mitmproxy",
     "contentHash": "0892907a2d432613ac0ef33b8d6c25f6f750fa7e8584f2b1f0cc040ae5d68a40",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HN77",
+    "timestamp": "2026-12-28T18:12:47.923Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HSX6",
+    "timestamp": "2026-12-28T18:12:55.338Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "6648bdfbc7f8353a4bf5feddb3f54fd7fa58cc86ea7ac75aa12e12406af54dad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HUI9",
+    "timestamp": "2026-12-28T18:12:57.393Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "ce7a8a64925ba76f762b22f2692fd28b0254d2753b957bbbd6f906669d2d3001",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-HWWY",
+    "timestamp": "2026-12-28T18:13:00.514Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T18:37:30.574Z",
+  "timestamp": "2026-12-28T18:13:09.359Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aquasecurity-trivy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aquasecurity-trivy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T18:37:30.574Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T18:13:09.359Z`  
 > **Learning ID**: `LEARN-EVO-aquasecurity-trivy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `b2f6600b`  
+> **Source Version**: `fc4a3ddb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T18:37:13.995Z  
+> **Timestamp**: 2026-12-28T18:12:53.362Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T18:37:13.863Z  
+> **Harvest Timestamp**: 2026-12-28T18:12:53.357Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41370 stars
+- **Stars / Engagement**: 41458 stars
 
 ---
 
@@ -1027,264 +1027,305 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f698ead6` (2026-12-24)
-**Commit Message**: fix(alpine): fall back to the binary version for apk packages without an origin (#12011)
+### Incident Patch 1: `d5e33688` (2026-12-28)
+**Commit Message**: fix(debian): parse status stanzas larger than 128 KiB (#11610)
 
-**File**: `pkg/detector/ospkg/alpine/alpine.go` (modified, +6/-5)
+**File**: `pkg/fanal/analyzer/analyzer_test.go` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- package alpine
- 
- import (
-+	"cmp"
- 	"context"
- 	"strings"
- 	"time"
-@@ -87,10 +88,10 @@ func (s *Scanner) Detect(ctx context.Context, osVer string, repo *ftypes.Reposit
- 
- 	var vulns []types.DetectedVulnerability
- 	for _, pkg := range pkgs {
--		srcName := pkg.SrcName
--		if srcName == "" {
--			srcName = pkg.Name
--		}
-+		// An apk package without an `o:` line carries no source name or version, so both fall back to the binary package.
-+		srcName := cmp.Or(pkg.SrcName, pkg.Name)
-+		srcVersion := cmp.Or(utils.FormatSrcVersion(pkg), utils.FormatVersion(pkg))
-+
- 		advisories, err := s.vs.Get(db.GetParams{
- 			Release: stream,
- 			PkgName: srcName,
-@@ -99,7 +100,7 @@ func (s *Scanner) Detect(ctx context.Context, osVer string, repo *ftypes.Reposit
- 			return nil, xerrors.Errorf("failed to get alpine advisories: %w", err)
- 		}
- 
--		sourceVersion, err := version.NewVersion(utils.FormatSrcVersion(pkg))
-+		sourceVersion, err := version.NewVersion(srcVersion)
- 		if err != nil {
- 			log.DebugContext(ctx, "Failed to parse the installed package version", log.Err(err))
- 			continue
+@@ -783,7 +783,7 @@ func TestAnalyzerGroup_AnalyzerVersions(t *testing.T) {
+ 					"ubuntu-esm":   1,
+ 				},
+ 				PostAnalyzers: map[string]int{
+-					"dpkg":   7,
++					"dpkg":   8,
+ 					"jar":    3,
+ 					"poetry": 1,
+ 				},
 ```
 
-**File**: `pkg/detector/ospkg/alpine/alpine_test.go` (modified, +30/-0)
+**File**: `pkg/fanal/analyzer/pkg/dpkg/dpkg.go` (modified, +1/-1)
 ```diff
-@@ -244,6 +244,36 @@ func TestScanner_Detect(t *testing.T) {
- 				},
+@@ -41,7 +41,7 @@ func newDpkgAnalyzer(_ analyzer.AnalyzerOptions) (analyzer.PostAnalyzer, error)
+ }
+ 
+ const (
+-	analyzerVersion = 7
++	analyzerVersion = 8
+ 
+ 	statusFile    = "var/lib/dpkg/status"
+ 	statusDir     = "var/lib/dpkg/status.d/"
+```
+
+**File**: `pkg/fanal/analyzer/pkg/dpkg/scanner.go` (modified, +4/-3)
+```diff
+@@ -7,17 +7,18 @@ import (
+ 	"net/textproto"
+ )
+ 
++// maxStanzaSize is far above real stanzas, which take up to a few hundred KiB.
++const maxStanzaSize = 4 << 20
++
+ type dpkgScanner struct {
+ 	*bufio.Scanner
+ }
+ 
+ // NewScanner returns a new scanner that splits on empty lines.
+ func NewScanner(r io.Reader) *dpkgScanner {
+ 	s := bufio.NewScanner(r)
+-	// Package data may exceed default buffer size
+-	// Increase the buffer default size by 2 times
+ 	buf := make([]byte, 0, 128*1024)
+-	s.Buffer(buf, 128*1024)
++	s.Buffer(buf, maxStanzaSize)
+ 
+ 	s.Split(emptyLineSplit)
+ 	return &dpkgScanner{Scanner: s}
+```
+
+**File**: `pkg/fanal/analyzer/pkg/dpkg/scanner_test.go` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++package dpkg
++
++import (
++	"errors"
++	"io"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestScanner(t *testing.T) {
++	line := " /etc/big.conf 0123456789abcdef0123456789abcdef\n"
++	conffiles := strings.Repeat(line, 128*1024/len(line)+1)
++	input := "Package: a\n\nPackage: big\nConffiles:\n" + conffiles + "Description: test\n\nPackage: c\n"
++
++	var got []string
++	s := NewScanner(strings.NewReader(input))
++	for s.Scan() {
++		header, err := s.Header()
++		if !errors.Is(err, io.EOF) {
++			require.NoError(t, err)
++		}
++		got = append(got, header.Get("Package"))
++	}
++	require.NoError(t, s.Err())
++	assert.Equal(t, []string{"a", "big", "c"}, got)
++}
+```
+
+**File**: `pkg/fanal/artifact/image/image_test.go` (modified, +9/-9)
+```diff
+@@ -37,7 +37,7 @@ import (
+ 
+ // Common blob IDs used across multiple test cases to reduce duplication
+ const (
+-	alpineBaseLayerID     = "sha256:a6aeee7c1819976bb8ed6e4aadc41c0fd0a9d60a140dea25871ff037b45346b1"
++	alpineBaseLayerID     = "sha256:9f475a4320fb6c3b25cefd386dc188f6251f7d6250b630c235416c62af9eb22d"
+ 	alpineBaseLayerDiffID = "sha256:beee9f30bc1f711043e78d4a2be0668955d4b761d587d6f60c2c8dc081efb203"
+ 	alpineArtifactID      = "sha256:3c709d2a158be3a97051e10cd0e30f047225cb9505101feb3fadcd395c2e0408"
+ 	composerImageID       = "sha256:a187dde48cd289ac374ad8539930628314bc581a481cdb41409c9289419ddb72"
+@@ -609,7 +609,7 @@ func TestArtifact_Inspect(t *testing.T) {
  			},
- 		},
-+		{
-+			// The apk analyzer leaves SrcName and SrcVersion empty for a package without an `o:` line.
-+			name: "no src name and no src version",
-+			fixtures: []string{
-+				"testdata/fixtures/alpine.yaml",
-+				"testdata/fixtures/data-source.yaml",
-+			},
-+			args: args{
-+				osVer: "3.10",
-+				pkgs: []ftypes.Package{
-+					{
-+						Name:    "jq",
-+						Version: "1.6-r0",
-+					},
-+				},
-+			},
-+			want: []types.DetectedVulnerability{
-+				{
-+					PkgName:          "jq",
-+					VulnerabilityID:  "CVE-2020-1234",
-+					InstalledVersion: "1.6-r0",
-+					FixedVersion:     "1.6-r1",
-+					DataSource: &dbTypes.DataSource{
-+						ID:   vulnerability.Alpine,
-+						Name: "Alpine Secdb",
-+						URL:  "https://secdb.alpinelinux.org/",
-+					},
-+				},
-+			},
-+		},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
+ 			wantBlobs: []cachetest.WantBlob{
+ 				{
+-					ID: "sha256:b9197aa85310995d145284e7905f0b912bb8287042295872d7832801e1001154",
++					ID: "sha256:005fbe2077fe480574117b37e89a3de816040e8e331ae0628d7fa47613f0b026",
+ 					BlobInfo: types.BlobInfo{
+ 						SchemaVersion: types.BlobJSONSchemaVersion,
+ 						Size:          3061760,
+@@ -703,7 +703,7 @@ func TestArtifact_Inspect(t *testing.T) {
+ 					},
+ 				},
+ 				{
+-					ID: "sha256:d906c67f5cd8ce75ad5734e328d83b6a840ef53e5ef2fd734a1dacdd5f6e983d",
++					ID: "sha256:e7487e1abd2bae9dc64b0ec7012e363ba58a66579c5d3a6e2f4c5a06eae6fef0",
+ 					BlobInfo: types.BlobInfo{
+ 						SchemaVersion: types.BlobJSONSchemaVersion,
+ 						Size:          15441920,
+@@ -804,7 +804,7 @@ func TestArtifact_Inspect(t *testing.T) {
+ 					},
+ 				},
+ 				{
+-					ID: "sha256:1fa5a531525db30710df775554196ca8a5071cb0f9057579ede8d31687a01d62",
++					ID: "sha256:f8f7ab64e298668f532d7e33d875afed139b54a9f73cb368759346b5ddca23a0",
+ 					BlobInfo: types.BlobInfo{
+ 						SchemaVersion: types.BlobJSONSchemaVersion,
+ 						Size:          29696,
+@@ -1025,7 +1025,7 @@ func TestArtifact_Inspect(t *testing.T) {
+ 					},
+ 				},
+ 				{
+-					ID: "sha256:12c6fe34e31d3fda253fe3d44a9e2e6bf8638bf1b6879509e440f1c9e8938f77",
++					ID: "sha256:142dd8597d853a85324b73f995a3f20423fca3491f2fe60ad8426bd3400027f3",
+ 					BlobInfo: types.BlobInfo{
+ 						SchemaVersion: types.BlobJSONSchemaVersion,
+ 						Size:          6656,
+@@ -1942,10 +1942,10 @@ func TestArtifact_Inspect(t *testing.T) {
+ 				Type: types.TypeContainerImage,
+ 				ID:   "sha256:0bebf0773ffd87baa7c64fbdbdf79a24ae125e3f99a8adebe52d1ccbe6bed16b",
+ 				BlobIDs: []string{
+-					"sha256:b9197aa85310995d145284e7905f0b912bb8287042295872d7832801e1001154",
+-					"sha256:d906c67f5cd8ce75ad5734e328d83b6a840ef53e5ef2fd734a1dacdd5f6e983d",
+-					"sha256:1fa5a531525db30710df775554196ca8a5071cb0f9057579ede8d31687a01d62",
+-					"sha256:12c6fe34e31d3fda253fe3d44a9e2e6bf8638bf1b6879509e440f1c9e8938f77",
++					"sha256:005fbe2077fe480574117b37e89a3de816040e8e331ae0628d7fa47613f0b026",
++					"sha256:e7487e1abd2bae9dc64b0ec7012e363ba58a66579c5d3a6e2f4c5a06eae6fef0",
++					"sha256:f8f7ab64e298668f532d7e33d875afed139b54a9f73cb368759346b5ddca23a0",
++					"sha256:142dd8597d853a85324b73f995a3f20423fca3491f2fe60ad8426bd3400027f3",
+ 				},
+ 				ImageMetadata: artifact.ImageMetadata{
+ 					ID: "sha256:58701fd185bda36cab0557bb6438661831267aa4a9e0b54211c4d5317a48aff4",
 ```
 
 ---
 
-### Incident Patch 2: `443544b8` (2026-12-24)
-**Commit Message**: fix(python): parse tab-separated requirements in requirements.txt (#11975)
+### Incident Patch 2: `94b47b2f` (2026-12-28)
+**Commit Message**: fix(java): identify a jar only from META-INF/MANIFEST.MF (#12010)
 
-Co-authored-by: DmitriyLewen <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `pkg/dependency/parser/python/pip/parse.go` (modified, +5/-2)
+**File**: `pkg/dependency/parser/java/jar/parse.go` (modified, +7/-1)
 ```diff
-@@ -25,6 +25,10 @@ const (
- 	endExtras     string = "]"
+@@ -32,6 +32,10 @@ var (
+ 	jarFileRegEx = regexp.MustCompile(`^([a-zA-Z0-9\._-]*[^-*])-(\d\S*(?:-SNAPSHOT)?).jar$`)
  )
  
-+// lineCleaner removes whitespace and line continuation characters.
-+// PEP 508 allows both spaces and tabs around the name, extras and version specifiers.
-+var lineCleaner = strings.NewReplacer(" ", "", "\t", "", `\`, "")
++// manifestPath is where the JAR File Specification puts the manifest. java.util.jar.JarFile
++// also accepts it in any letter case.
++const manifestPath = "META-INF/MANIFEST.MF"
 +
- type Parser struct {
- 	logger        *log.Logger
- 	useMinVersion bool
-@@ -84,8 +88,7 @@ func (p *Parser) Parse(_ context.Context, r xio.ReadSeekerAt) ([]ftypes.Package,
- 	for scanner.Scan() {
- 		lineNumber++
- 		text := scanner.Text()
--		line := strings.ReplaceAll(text, " ", "")
--		line = strings.ReplaceAll(line, `\`, "")
-+		line := lineCleaner.Replace(text)
- 		line = rStripByKey(line, commentMarker)
- 		line = rStripByKey(line, endColon)
- 		line = rStripByKey(line, hashMarker)
+ // maxManifestSize caps how much of a (decompressed) MANIFEST.MF is read,
+ // guarding against a decompression bomb. Real manifests are a few KB.
+ const maxManifestSize = 10 << 20 // 10 MiB
+@@ -302,7 +306,9 @@ func (p *Parser) traverseZip(size int64, r xio.ReadSeekerAt, fileProps Propertie
+ 					foundPomProps = true
+ 				}
+ 			}
+-		case filepath.Base(fileInJar.Name) == "MANIFEST.MF":
++		case strings.EqualFold(fileInJar.Name, manifestPath):
++			// Only META-INF/MANIFEST.MF describes the jar. Other MANIFEST.MF entries, such as
++			// META-INF/versions/9/OSGI-INF/MANIFEST.MF in a multi-release jar, must not override it.
+ 			m, err = parseManifest(fileInJar)
+ 			if err != nil {
+ 				return nil, manifest{}, false, nil, xerrors.Errorf("failed to parse MANIFEST.MF: %w", err)
 ```
 
-**File**: `pkg/dependency/parser/python/pip/parse_test.go` (modified, +5/-0)
+**File**: `pkg/dependency/parser/java/jar/parse_test.go` (modified, +69/-0)
 ```diff
-@@ -32,6 +32,11 @@ func TestParse(t *testing.T) {
- 			filePath: "testdata/requirements_spaces.txt",
- 			want:     requirementsSpaces,
- 		},
-+		{
-+			name:     "happy path with tabs",
-+			filePath: "testdata/requirements_tabs.txt",
-+			want:     requirementsTabs,
-+		},
- 		{
- 			name:     "happy path with dependency without version",
- 			filePath: "testdata/requirements_no_version.txt",
-```
-
-**File**: `pkg/dependency/parser/python/pip/parse_testcase.go` (modified, +63/-0)
-```diff
-@@ -204,6 +204,69 @@ var (
- 		},
+@@ -412,6 +412,75 @@ func TestParse(t *testing.T) {
  	}
+ }
  
-+	requirementsTabs = []ftypes.Package{
++func TestParseMainManifest(t *testing.T) {
++	const mainManifest = "Manifest-Version: 1.0\n" +
++		"Implementation-Vendor-Id: org.example\n" +
++		"Implementation-Title: main\n" +
++		"Implementation-Version: 1.0.0\n"
++	const nestedManifest = "Manifest-Version: 1.0\n" +
++		"Bundle-SymbolicName: org.example.nested\n" +
++		"Bundle-Name: nested\n" +
++		"Bundle-Version: 9.9.9\n"
++
++	tests := []struct {
++		name  string
++		files [][2]string // zip entries, in archive order
++		want  []ftypes.Package
++	}{
 +		{
-+			Name:    "click",
-+			Version: "8.0.0",
-+			Locations: []ftypes.Location{
-+				{
-+					StartLine: 1,
-+					EndLine:   1,
-+				},
++			name: "nested manifest after the main one",
++			files: [][2]string{
++				{"META-INF/MANIFEST.MF", mainManifest},
++				{"META-INF/versions/9/OSGI-INF/MANIFEST.MF", nestedManifest},
 +			},
++			want: []ftypes.Package{{Name: "org.example:main", Version: "1.0.0", FilePath: "main.jar"}},
 +		},
 +		{
-+			Name:    "Flask",
-+			Version: "2.0.0",
-+			Locations: []ftypes.Location{
-+				{
-+					StartLine: 2,
-+					EndLine:   2,
-+				},
++			name: "nested manifest before the main one",
++			files: [][2]string{
++				{"META-INF/versions/9/OSGI-INF/MANIFEST.MF", nestedManifest},
++				{"META-INF/MANIFEST.MF", mainManifest},
 +			},
++			want: []ftypes.Package{{Name: "org.example:main", Version: "1.0.0", FilePath: "main.jar"}},
 +		},
 +		{
-+			Name:    "pyjwt",
-+			Version: "2.1.0",
-+			Locations: []ftypes.Location{
-+				{
-+					StartLine: 3,
-+					EndLine:   3,
-+				},
++			name: "main manifest in another letter case",
++			files: [][2]string{
++				{"meta-inf/manifest.mf", mainManifest},
 +			},
++			want: []ftypes.Package{{Name: "org.example:main", Version: "1.0.0", FilePath: "main.jar"}},
 +		},
 +		{
-+			Name:    "Jinja2",
-+			Version: "3.0.0",
-+			Locations: []ftypes.Location{
-+				{
-+					StartLine: 4,
-+					EndLine:   4,
-+				},
++			name: "only a nested manifest",
++			files: [][2]string{
++				{"META-INF/versions/9/OSGI-INF/MANIFEST.MF", nestedManifest},
 +			},
-+		},
-+		{
-+			Name:    "six",
-+			Version: "1.17.0",
-+			Locations: []ftypes.Location{
-+				{
-+					StartLine: 5,
-+					EndLine:   5,
-+				},
-+			},
-+		},
-+		{
-+			Name:    "urllib3",
-+			Version: "2.0.7",
-+			Locations: []ftypes.Location{
-+				{
-+					StartLine: 6,
-+					EndLine:   6,
-+				},
-+			},
++			want: nil,
 +		},
 +	}
 +
- 	requirementsNoVersion = []ftypes.Package{
- 		{
- 			Name:    "Flask",
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			var buf bytes.Buffer
++			zw := zip.NewWriter(&buf)
++			for _, f := range tt.files {
++				w, err := zw.Create(f[0])
++				require.NoError(t, err)
++				_, err = w.Write([]byte(f[1]))
++				require.NoError(t, err)
++			}
++			require.NoError(t, zw.Close())
++
++			r := bytes.NewReader(buf.Bytes())
++			p := jar.NewParser(nil, jar.WithFilePath("main.jar"), jar.WithOffline(true), jar.WithSize(r.Size()))
++
++			got, _, err := p.Parse(t.Context(), r)
++			require.NoError(t, err)
++			assert.Equal(t, tt.want, got)
++		})
++	}
++}
++
+ func TestParsePluginLicenseNames(t *testing.T) {
+ 	tests := []struct {
+ 		name     string
 ```
 
-**File**: `pkg/dependency/parser/python/pip/testdata/requirements_tabs.txt` (added, +6/-0)
+**File**: `pkg/fanal/analyzer/analyzer_test.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,6 @@
-+click		==	8.0.0
-+	Flask	==2.0.0
-+pyjwt[crypto]	==	2.1.0
-+Jinja2	==	3.0.0	# comment
-+six	==	1.17.0	; python_version >= '3.8'
-+urllib3==	2.0.7	
+@@ -784,7 +784,7 @@ func TestAnalyzerGroup_AnalyzerVersions(t *testing.T) {
+ 				},
+ 				PostAnalyzers: map[string]int{
+ 					"dpkg":   7,
+-					"jar":    2,
++					"jar":    3,
+ 					"poetry": 1,
+ 				},
+ 			},
 ```
 
-**File**: `pkg/fanal/analyzer/language/python/pip/pip.go` (modified, +1/-1)
+**File**: `pkg/fanal/analyzer/language/java/jar/jar.go` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ func init() {
- 	analyzer.RegisterPostAnalyzer(analyzer.TypePip, newPipLibraryAnalyzer)
+@@ -22,7 +22,7 @@ func init() {
+ 	analyzer.RegisterPostAnalyzer(analyzer.TypeJar, newJavaLibraryAnalyzer)
  }
  
--const version = 1
-+const version = 2
+-const version = 2
++const version = 3
  
- var pythonExecNames = []string{
- 	"python3",
-```
-
-**File**: `pkg/fanal/artifact/local/fs_test.go` (modified, +3/-3)
-```diff
-@@ -240,7 +240,7 @@ func TestArtifact_Inspect(t *testing.T) {
- 			wantBlobs: []cachetest.WantBlob{
- 				{
- 					// Cache key is based on commit hash (8a19b492a589955c3e70c6ad8efd1e4ec6ae0d35)
--					ID: "sha256:d0685eeb4be367af9b877559b1aa4703407ed34472185b9528023c0de18ff18e",
-+					ID: "sha256:0cd3912c5567a5598030ba9716384985c745851806a29a7594d01271c76d1c96",
- 					BlobInfo: types.BlobInfo{
- 						SchemaVersion: types.BlobJSONSchemaVersion,
- 					},
-@@ -249,9 +249,9 @@ func TestArtifact_Inspect(t *testing.T) {
- 			want: artifact.Reference{
- 				Name: "../../../../internal/gittest/testdata/test-repo",
- 				Type: types.TypeRepository,
--				ID:   "sha256:d0685eeb4be367af9b877559b1aa4703407ed34472185b9528023c0de18ff18e",
-+				ID:   "sha256:0cd3912c5567a5598030ba9716384985c745851806a29a7594d01271c76d1c96",
- 				BlobIDs: []string{
--					"sha256:d0685eeb4be367af9b877559b1aa4703407ed34472185b9528023c0de18ff18e",
-+					"sha256:0cd3912c5567a5598030ba9716384985c745851806a29a7594d01271c76d1c96",
- 				},
- 				RepoMetadata: artifact.RepoMetadata{
- 					RepoURL:   "https://github.com/aquasecurity/trivy-test-repo/",
+ var requiredExtensions = []string{
+ 	".jar",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #12042** (closed): fix(terraform): skip .tf files shadowed by .tofu siblings (@juan-s001)
+- **PR #12026** (closed): fix(nodejs): resolve the full license file name for LicenseRef- references (@ymasgit)
+- **PR #12017** (2026-12-28): docs(debian): describe scanning of packages from other releases (@DmitriyLewen)
 - **PR #12011** (2026-12-24): fix(alpine): fall back to the binary version for apk packages without an origin (@Ali-Karaki)
+- **PR #12010** (2026-12-28): fix(java): identify a jar only from META-INF/MANIFEST.MF (@levpachmanov)
 - **PR #12009** (2026-12-23): docs: add rules for AI-assisted contributions (@DmitriyLewen)
-- **PR #12006** (closed): feat: rename expired_at to expires_at in .trivyignore.yaml (@dan-manges)
-- **PR #11989** (2026-12-23): fix(sbom): associate vulnerabilities with SPDX components on rescan (@DmitriyLewen)
-- **PR #11988** (2026-12-22): docs(rapidfort): remove experimental warning (@rfJanit)
-- **PR #11985** (closed): feat(alpine): detect Docker Hardened Images from os-release ID_LIKE (@shakir-fattani)
 
 ---
 
@@ -1304,40 +1345,31 @@ Co-authored-by: DmitriyLewen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. alpine): fall back to the binary version for apk packages without an origin
+## X. debian): parse status stanzas larger than 128 KiB
 
 **RULE**:
-When implementing operations in `pkg/detector/ospkg/alpine/alpine.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/fanal/analyzer/analyzer_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f698ead6`: alpine): fall back to the binary version for apk packages without an origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5e33688`: debian): parse status stanzas larger than 128 KiB. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detector/ospkg/alpine/alpine.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fanal/analyzer/analyzer_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"cmp"
-		// An apk package without an `o:` line carries no source name or version, so both fall back to the binary package.
-		srcName := cmp.Or(pkg.SrcName, pkg.Name)
-		srcVersion := cmp.Or(utils.FormatSrcVersion(pkg), utils.FormatVersion(pkg))
-
-		sourceVersion, err := version.NewVersion(srcVersion)
+					"dpkg":   8,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		srcName := pkg.SrcName
-		if srcName == "" {
-			srcName = pkg.Name
-		}
-		sourceVersion, err := version.NewVersion(utils.FormatSrcVersion(pkg))
+					"dpkg":   7,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f698ead6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5e33688` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

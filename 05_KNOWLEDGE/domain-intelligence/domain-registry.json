@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T17:56:51.904Z",
+  "last_updated": "2026-12-28T18:13:12.873Z",
   "total_records": 4942,
   "domains": {
     "A": {
@@ -11046,10 +11046,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "d4cbbad2d396ad6f18b515db5707c0738c315c3de698db16523328ef79fdec8d",
-      "created_at": "2026-12-24T10:11:05.282Z"
+      "content_hash": "5d18ef3cbdfadb7b5fe57118aa08c9262161b4225ebcebb45a0e40baf20a4527",
+      "created_at": "2026-12-28T18:12:58.172Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -20304,8 +20304,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "ea05304e22cf820dd60ea1514a52504668d0f17310a4f9937fdbf937f68619c4",
-      "created_at": "2026-12-25T18:37:17.347Z"
+      "content_hash": "2dc941d293690968e49fbb118d8649241dcf12e147c233e6632e9c97f17fb25c",
+      "created_at": "2026-12-28T18:12:56.132Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -20331,8 +20331,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "3dcafdb2cb106474078b8d542a33fa70cecf397066644be8cf00d22002c59962",
-      "created_at": "2026-12-25T18:37:31.281Z"
+      "content_hash": "3b4cc6169e1e9bf015c6149598b63d2dc89f916e0e4efe30c1c1097e471f18b0",
+      "created_at": "2026-12-28T18:13:09.931Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -26464,8 +26464,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "6ca8814e7624f763687537f909fe30828c39bfd1e2e828e167baf238f59a6e51",
-      "created_at": "2026-12-24T05:44:56.711Z"
+      "content_hash": "c0220a16a74315407c79f8369e385ab975652893bf3263be49c9e10605a57ab3",
+      "created_at": "2026-12-28T18:13:12.873Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -32507,8 +32507,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "928bf7b9c456276c492e00c96ea29ec10304eb156052dcf370b52d40472d3134",
-      "created_at": "2026-12-22T16:25:52.888Z"
+      "content_hash": "ca5220eaf8bef28555cb99b6af78d5ba996416d8ca79616b498bbb24dd57fec1",
+      "created_at": "2026-12-28T18:13:01.279Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -87411,8 +87411,8 @@
       "title": "Quality & Verification Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-quality-verification-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "f301b2607304f3c389d4df824532d4007ba3ee80ea3334e6369d124a4d9fe876",
-      "created_at": "2026-12-25T20:00:07.337Z"
+      "content_hash": "72a653635760d4a9ad88d7c0552a221bef543211f7098b3bc686d3a2fab2f3e7",
+      "created_at": "2026-12-28T18:12:48.708Z"
     },
     "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-core-invariants",
@@ -87471,8 +87471,8 @@
       "title": "Quality & Verification Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-learnings-quality-verification-intelligence-cachix-devenv-learning.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "8c3568cb35e3dae00c4e8bad87e2efe3e5f90c1534e7ad5ce3e1f457f3306c63",
-      "created_at": "2026-12-25T20:00:54.132Z"
+      "content_hash": "ae0df9660b3d5a5730b0de673e704bb6bcec1b9efc008551ec15530b8c84bfb2",
+      "created_at": "2026-12-28T18:13:07.817Z"
     },
     "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants",

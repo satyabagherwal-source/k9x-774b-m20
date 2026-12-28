@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T20:00:53.527Z",
+  "timestamp": "2026-12-28T18:13:07.245Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cachix-devenv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cachix-devenv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T20:00:53.527Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T18:13:07.245Z`  
 > **Learning ID**: `LEARN-EVO-cachix-devenv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix-devenv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `2653c61e`  
+> **Source Version**: `3e7e6941`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T20:00:04.775Z  
+> **Timestamp**: 2026-12-28T18:12:46.018Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T20:00:04.599Z  
+> **Harvest Timestamp**: 2026-12-28T18:12:45.895Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7910 stars
+- **Stars / Engagement**: 7918 stars
 
 ---
 
@@ -68,7 +68,10 @@ The following architectural invariants have been empirically discovered and reco
 ### Core Architecture Module: `devenv-cache-core/src/db.rs`
 ```
 use crate::error::{CacheError, CacheResult};
-use libsqlite3_sys::{SQLITE_BUSY, SQLITE_IOERR_DELETE_NOENT, SQLITE_IOERR_SHMMAP, SQLITE_LOCKED};
+use libsqlite3_sys::{
+    SQLITE_BUSY, SQLITE_CORRUPT, SQLITE_IOERR_DELETE_NOENT, SQLITE_IOERR_SHMMAP, SQLITE_LOCKED,
+    SQLITE_NOTADB,
+};
 use sqlx::migrate::{MigrateError, Migrator};
 use sqlx::sqlite::{
     SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqlitePoolOptions, SqliteSynchronous,
@@ -82,7 +85,7 @@ use tracing::{debug, error, trace, warn};
 #[derive(Debug, Clone)]
 pub struct Database {
     pool: SqlitePool,
-    _path: PathBuf,
+    recovered_path: Option<PathBuf>,
 }
 
 impl Database {
@@ -109,9 +112,20 @@ impl Database {
         // shared-memory support the VFS doesn't always have (e.g. some
         // virtiofs/9p/network mounts). See
         // https://github.com/cachix/devenv/issues/2947.
+        let mut recovered_path = None;
         let pool = match open_pool(&path, SqliteJournalMode::Wal).await {
             Ok(pool) => pool,
             Err(e) if is_shmmap_error(&e) => fall_back_to_delete_mode(&path, &e).await?,
+            Err(e) if is_corruption_error(&e) => {
+                error!(
+                    error = %e,
+                    path = %path.display(),
+                    "Database file is corrupt on open. Attempting to recreate the database."
+                );
+                recovered_path = Some(path.clone());
+                remove_sqlite_files(&path);
+                open_pool_with_fallback(&path).await?
+            }
             Err(e) => return Err(CacheError::Database(e)),
         };
 
@@ -126,7 +140,10 @@ impl Database {
                     .run(&pool)
                     .await
                     .map_err(|e| CacheError::Database(e.into()))?;
-                return Ok(Self { pool, _path: path });
+                return Ok(Self {
+                    pool,
+                    recovered_path,
+                });
             }
 
             // A lock/busy error means another connection is using the file.
@@ -142,7 +159,10 @@ impl Database {
                     .run(&pool)
                     .await
                     .map_err(|e| CacheError::Database(e.into()))?;
-                return Ok(Self { pool, _path: path });
+                return Ok(Self {
+                    pool,
+                    recovered_path,
+                });
             }
 
             // Some other migration failure (corruption, a partially-applied
@@ -151,23 +171,121 @@ impl Database {
             // remains last-resort recovery if a process that already opened
             // the pool is still using the file.
             error!(error = %err, "Failed to migrate the database. Attempting to recreate the database.");
+            if migrate_error_sqlx(&err).is_some_and(is_corruption_error) {
+                recovered_path = Some(path.clone());
+            }
             pool.close().await;
             remove_sqlite_files(&path);
 
-            let new_pool = open_pool(&path, SqliteJournalMode::Wal)
-                .await
-                .map_err(CacheError::Database)?;
+            let new_pool = open_pool_with_fallback(&path).await?;
             if let Err(e) = migrator.run(&new_pool).await {
                 error!("Migration failed after recreating database: {}", e);
                 return Err(CacheError::Database(e.into()));
             }
             return Ok(Self {
                 pool: new_pool,
-                _path: path,
+                recovered_path,
             });
         }
 
-        Ok(Self { pool, _path: path })
+        Ok(Self {
+            pool,
+            recovered_path,
+        })
+    }
+
+    /// Recreate a corrupt database file under the init lock.
+    ///
+    /// Checks `PRAGMA integrity_check(1)` and migrations first so that if
+    /// another process already recreated a healthy database while we waited
+    /// for the lock, we reuse it instead of deleting it again.
+    pub async fn recreate_if_corrupt(path: PathBuf, migrator: &Migrator) -> CacheResult<Self> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+
+        let _init_lock = acquire_init_lock(&path).await?;
+
+        match open_pool_with_fallback(&path).await {
+            Ok(pool) => {
+                match sqlx::query_scalar::<_, String>("PRAGMA integrity_check(1)")
+                    .fetch_one(&pool)
+                    .await
+                {
+                    Ok(res) if res.eq_ignore_ascii_case("ok") => match migrator.run(&pool).await {
+                        Ok(()) => {
+                            return Ok(Self {
+                                pool,
+                                recovered_path: None,
+                            });
+                        }
+                        Err(err) if migrate_error_is_shmmap(&err) => {
+                            pool.close().await;
+                            let pool = fall_back_to_delete_mode(&path, &err).await?;
+                            migrator
+                                .run(&pool)
+                                .await
+                                .map_err(|e| CacheError::Database(e.into()))?;
+                            return Ok(Self {
+                                pool,
+                                recovered_path: None,
+                            });
+                        }
+                        Err(err) if migrate_error_sqlx(&err).is_some_and(is_corruption_error) => {
+                            pool.close().await;
+                        }
+                        Err(err) => {
+                            pool.close().await;
+                            return Err(CacheError::Database(err.into()));
+                        }
+                    },
+                    Ok(_) => {
+                        pool.close().await;
+                    }
+                    Err(e) if is_corruption_error(&e) => {
+                        pool.close().await;
+                    }
+                    Err(e) => {
+                        pool.close().await;
+                        return Err(CacheError::Database(e));
+                    }
+                }
+            }
+            Err(CacheError::Database(ref e)) if is_corruption_error(e) => {}
+            Err(e) => return Err(e),
+        }
+
+        remove_sqlite_files(&path);
+        let pool = open_pool_with_fallback(&path).await?;
+        if let Err(err) = migrator.run(&pool).await {
+            if migrate_error_is_shmmap(&err) {
+                pool.close().await;
+                let pool = fall_back_to_delete_mode(&path, &err).await?;
+                migrator
+                    .run(&pool)
+                    .await
+                    .map_err(|e| CacheError::Database(e.into()))?;
+                return Ok(Self {
+                    pool,
+                    recovered_path: Some(path),
+                });
+            }
+            error!(
+                "Migration failed after recreating corrupt database: {}",
+                err
+            );
+            return Err(CacheError::Database(err.into()));
+        }
+
+        Ok(Self {
+            pool,
+            recovered_path: Some(path),
+        })
+    }
+
+    /// Only the caller that actually replaced a corrupt file reports recovery.
+    pub fn recovered_path(&self) -> Option<&Path> {
+        self.recovered_path.as_deref()
     }
 
     /// Get a reference to the connection pool
@@ -206,144 +324,7 @@ async fn open_pool(
         .await
 }
 
-/// Log the fallback and reopen in DELETE mode. Shared by the connect-time and
-/// migrate-time failure sites, which hit the same class of error.
-async fn fall_back_to_delete_mode(
-    path: &Path,
-    error: impl std::fmt::Display,
-) -> CacheResult<SqlitePool> {
-    warn!(
-        %error,
-        path = %path.display(),
-        "got SQLITE_IOERR_SHMMAP, falling back to DELETE journal mode (reduced concurrency)"
-    );
-    remove_sqlite_files(path);
-    open_pool(path, SqliteJournalMode::Delete)
-        .await
-        .map_err(CacheError::Database)
-}
-
-/// Remove a SQLite database file and its associated WAL/SHM files.
-fn remove_sqlite_files(path: &Path) {
-    for suffix in ["", "-wal", "-shm"] {
-        let mut file = path.as_os_str().to_owned();
-        file.push(suffix);
-        let _ = std::fs::remove_file(Path::new(&file));
-    }
-}
-
-/// True if this is exactly `SQLITE_IOERR_SHMMAP` -- WAL mode failing to
-/// `mmap(MAP_SHARED)` its `-shm` coordination file. See
-/// https://github.com/cachix/devenv/issues/2947.
-fn is_shmmap_error(error: &sqlx::Error) -> bool {
-    sqlite_error_code(error) == Some(SQLITE_IOERR_SHMMAP)
-}
-
-fn sqlite_error_code(error: &sqlx::Error) -> Option<i32> {
-    match error {
-        sqlx::Error::Database(db_err) => db_err.code()?.parse().ok(),
-        _ => None,
-    }
-}
-
-/// SQLITE_BUSY / SQLITE_LOCKED, plus the I/O error SQLite emits when a
-/// concurrent creator deletes the journal/WAL file out from under us.
-fn is_busy_error(error: &sqlx::Error) -> bool {
-    match error {
-        sqlx::Error::PoolTimedOut => true,
-        // SQLx reports extended codes; the low byte identifies the primary
-        // error. All BUSY/LOCKED variants must avoid database recreation.
-        _ => sqlite_error_code(error).is_some_and(|code| {
-            matches!(code & 0xff, SQLITE_BUSY | SQLITE_LOCKED) || code == SQLITE_IOERR_DELETE_NOENT
-        }),
-    }
-}
-
-fn migrate_error_sqlx(err: &MigrateError) -> Option<&sqlx::Error> {
-    match err {
-        MigrateError::Execute(e) | MigrateError::ExecuteMigration(e, _) => Some(e),
-        _ => None,
-    }
-}
-
-fn migrate_error_is_shmmap(err: &MigrateError) -> bool {
-    migrate_error_sqlx(err).is_some_and(is_shmmap_error)
-}
-
-fn migrate_error_is_busy(err: &MigrateError) -> bool {
-    migrate_error_sqlx(err).is_some_and(is_busy_error)
-}
-
-/// Held for the duration of `Database::new`. Dropping it unblocks the next waiter.
-struct InitLock {
-    _release: std::sync::mpsc::Sender<()>,
-}
-
-fn init_lock_path(db_path: &Path) -> PathBuf {
-    let mut path = db_path.as_os_str().to_owned();
-    path.push(".init.lock");
-    PathBuf::from(path)
-}
-
-/// Acquire an exclusive flock on a sibling of the SQLite file.
-///
-/// Must not lock the `.db` itself: SQLite uses POSIX locks on that file.
-/// The lock is held on a dedicated OS thread so waiting does not stall
-/// the tokio runtime (a blocking flock on a worker thread deadlocks other
-/// tasks that already hold the lock and are awaiting I/O).
-async fn acquire_init_lock(db_path: &Path) -> CacheResult<InitLock> {
-    let lock_path = init_lock_path(db_path);
-    let (acquired_tx, acquired_rx) = tokio::sync::oneshot::channel();
-    let (release_tx, release_rx) = std::sync::mpsc::channel();
-
-    let _ = std::thread::spawn(move || {
-        let file = match OpenOptions::new()
-            .create(true)
-            .read(true)
-            .write(true)
-            .truncate(false)
-            .open(&lock_path)
-        {
-            Ok(file) => file,
-            Err(e) => {
-                let _ = acquired_tx.send(Err(e));
-                return;
-            }
-        };
-        let mut lock = fd_lock::RwLock::new(file);
-        let _guard = match lock.write() {
-            Ok(guard) => guard,
-            Err(e) => {
-                let _ = acquired_tx.send(Err(e));
-                return;
-            }
-        };
-        if acquired_tx.send(Ok(())).is_err() {
-            return;
-        }
-        let _ = release_rx.recv();
-        debug!(path = %lock_path.display(), "released cache init lock");
-    });
-
-    match acquired_rx.await {
-        Ok(Ok(())) => Ok(InitLock {
-            _release: release_tx,
-        }),
-        Ok(Err(e)) => Err(CacheError::initialization(format!(
-            "failed to lock {} for cache init: {e}",
-            db_path.display()
-        ))),
-        Err(_) => Err(CacheError::initialization(format!(
-            "cache init lock task ended for {}",
-            db_path.display()
-        ))),
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    us
+async fn open_pool_with_fallback(path: &Path) -> CacheResult<SqlitePoo
 ```
 
 ### Core Architecture Module: `devenv-cache-core/src/error.rs`
@@ -714,7 +695,7 @@ pub mod file;
 pub mod time;
 
 // Re-export common types for convenience
-pub use db::Database;
+pub use db::{Database, is_corruption_error};
 pub use error::{CacheError, CacheResult};
 pub use file::{
     TrackedFile, compute_directory_content_hash, compute_file_hash, compute_source_file_hash,
@@ -1711,13 +1692,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3474** (2026-12-27): **'devenv container copy' passes a copy arg with whitespace to skopeo as two arguments**
+  *Symptoms*: **Describe the bug** I'm trying to deploy to Fly.io using devenv, and when I set the `defaultCopyArgs` of the processes container to the following, `devenv container copy processes` fails with "Error: exactly two arguments expected".  ```nix     defaultCopyArgs = [       "--dest-creds"       ''"x:$(${lib.getExe pkgs.flyctl} tokens create deploy -x 10m)"''     ]; ```  Presumably the same error happens when you use the `--copy-args` flag of the CLI command (but I couldn't figure out how to specify "--dest-creds" as an argument of "--copy-args").  I wanted to use the `flyctl tokens create` command instead of `flyctl auth token` as it's deprecated.  > The 'fly auth token' command is deprecated. Use 'fly tokens create' instead.  However, `flyctl tokens create` returns a token that contains a space:  ```sh $ flyctl tokens create deploy -x 1m | cut -c-16 FlyV1 fm2_lJPECA ```  **To reproduce** Clone the devenv repo and make the following change:  ```diff diff --git a/examples/fly.io/devenv.nix b/examples/fly.io/devenv.nix index dc0bb645..f2d64367 100644 --- a/examples/fly.io/devenv.nix +++ b/examples/fly.io/devenv.nix @@ -20,7 +20,7 @@ in      registry = "docker://registry.fly.io/";      defaultCopyArgs = [        "--dest-creds" -      ''x:"$(${lib.getExe pkgs.flyctl} auth token)"'' +      ''x:"$(${lib.getExe pkgs.flyctl} tokens create deploy -x 10m)"''      ];    };  } ```  Follow the deployment steps in the README - or I think you can even skip to the `devenv container copy process
+
 - **Issue #3431** (2026-12-08): **Tests failing early on wait_for_port give no verbose reason why they failed**
   *Symptoms*: **Describe the bug**   I debugged a silently failing test for quite a while until realizing (with some AI help) that it was stuck on a typo in the wait_for_port number and then failed with a timeout.  **To reproduce**  Create an enterTest with `wait_for_port` that waits on a port that never opens.  **Version**  devenv 2.0.6 (aarch64-darwin) 
   **Post-Mortem & Fix Analysis**:
   > Thanks for reporting this. devenv 2.1.0 added a diagnostic that shows the port number and timeout when `wait_for_port` fails. The report uses 2.0.6, which predates that change. [Fix in 2232bac](https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65)  I verified with devenv 2.4.1 on x86_64 Linux that `devenv test` exits with status 1 and prints `Error: Port 65534 did not become available within 1 seconds.` both in the default TUI and with `--no-tui`.  Closing as fixed. If the timeout is still silent on macOS after upgrading the CLI and running `devenv update`, please reply with the version and test output so we can take another look.
-
-- **Issue #3430** (2026-12-08): **zsh auto-activation: devenv shell gets no terminal when the hook runs while stdio is redirected (e.g. Powerlevel10k instant prompt)**
-  *Symptoms*: **Describe the bug**  With zsh auto-activation (`eval "$(devenv hook zsh)"`) and [Powerlevel10k instant prompt](https://github.com/romkatv/powerlevel10k#instant-prompt) enabled, opening a new terminal tab whose working directory is already inside a devenv project gives a devenv shell that shows no command output. Typing still works and Enter moves to a new line, but `echo hello`, `git status` and so on print nothing. Exiting the devenv shell with Ctrl+D gives back a working parent shell. `cd`-ing into the project from an already open shell works fine.  I haven't experienced this incompatibility with any other tools, and since Powerlevel10k is fairly popular, I'm posting this as bug here (with a workaround for others experiencing the same problem), but I understand if you decide to close this because it's a unsupported use case.  **To reproduce**  Minimal, without Powerlevel10k. This `.zshrc` does what instant prompt does: it points stdio away from the terminal during startup and restores it in a precmd function at the first prompt.  ```zsh # /tmp/zdot/.zshrc exec {fd0}<&0 {fd1}>&1 {fd2}>&2 </dev/null >/tmp/startup-output.log 2>&1 restore_stdio() {   exec 0<&$fd0 1>&$fd1 2>&$fd2   precmd_functions=(${precmd_functions:#restore_stdio}) } precmd_functions+=(restore_stdio)  eval "$(devenv hook zsh)" ```  1. `cd` into a trusted devenv project. 2. Start a new shell there: `ZDOTDIR=/tmp/zdot zsh -i`. 3. Once the devenv shell is up, run `echo hello`. Nothing is printed. The output is 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1734,347 +1715,607 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bed5c422` (2026-12-17)
-**Commit Message**: test(processes): distinguish cold starts from attachment in the port regression
+### Incident Patch 1: `bc1c3a99` (2026-12-27)
+**Commit Message**: fix(test): distinguish an unprobed restart from a crash loop
 
-The foreground wait includes Nix evaluation and builds. Use the same startup budget as process-up-starting, keeping TCP readiness and teardown timeouts unchanged.
+A short test could finish between spawn and the next failed exit. Give a replacement without a readiness check up to one second to stay running, sharing the deadline across retries so a crash loop cannot block teardown. A clean exit or explicit readiness still resolves the failure immediately.
 
-The prerequisite also runs when attaching to a live manager. Expect a listener only once the server has published its port.
-
-**File**: `tests/process-port-allocation-two-repos/.test.sh` (modified, +9/-4)
-```diff
-@@ -75,6 +75,7 @@ make_repo() {
- import errno
- import socket
- import sys
-+from pathlib import Path
- 
- address = ("127.0.0.1", int(sys.argv[1]))
- with socket.socket() as sock:
-@@ -87,8 +88,11 @@ with socket.socket() as sock:
-         raise SystemExit(f"{address} was released before launch")
- with socket.socket() as sock:
-     sock.settimeout(2)
--    if sock.connect_ex(address) == 0:
--        raise SystemExit(f"{address} accepted a connection before launch")
-+    # tasks run also schedules this prerequisite when attaching to a live
-+    # manager. Only the server writes allocated-port, cleared before each start.
-+    connected = sock.connect_ex(address) == 0
-+    if connected != Path("allocated-port").exists():
-+        raise SystemExit(f"unexpected TCP readiness for {address}: {connected}")
- PYTHON
-   cat > "$repo/server.py" <<'PY'
- import socket
-@@ -254,8 +258,9 @@ stop_repo repo2
- wait_until 15 tcp_is_gone "$base_port" || { cat repo2/up.log; exit 1; }
- wait_until 15 port_is_allocatable "$base_port" || { cat repo2/up.log; exit 1; }
- 
-+# Foreground startup includes cold shell evaluation and builds.
- start_repo repo1
--wait_until 15 test -s "repo1/allocated-port" || { cat repo1/up.log; exit 1; }
-+wait_until 120 test -s "repo1/allocated-port" || { cat repo1/up.log; exit 1; }
- repo1_process_port=$(cat repo1/allocated-port)
- wait_until 15 tcp_is_ready "$repo1_process_port" || { cat repo1/up.log; exit 1; }
- 
-@@ -317,7 +322,7 @@ NIX
- )
- 
- start_repo repo2
--wait_until 15 test -s "repo2/allocated-port" || { cat repo2/up.log; exit 1; }
-+wait_until 120 test -s "repo2/allocated-port" || { cat repo2/up.log; exit 1; }
- repo2_process_port=$(cat repo2/allocated-port)
- wait_until 15 tcp_is_ready "$repo2_process_port" || { cat repo2/up.log; exit 1; }
- 
-```
-
----
-
-### Incident Patch 2: `41ba05d4` (2026-12-15)
-**Commit Message**: fix(ports): give valid advice for strict port conflicts
-
-Both tasks run and up reject --strict-ports=false. Explain how to
-resolve the conflict without suggesting an unsupported CLI argument.
-Check the hint in the task regression and on cache replay.
-
-Refs #3343
+Refs #3168
 
 **File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -52,7 +52,7 @@
- - Fixed rapid process restarts failing because a stopped process still held its ownership claim.
- - Starting a process on demand now starts never-started, enabled process dependencies. Explicitly stopped and disabled dependencies stay off ([#3229](https://github.com/cachix/devenv/issues/3229)).
- - Fixed `devenv machines install` hanging while uploading store paths when no SSH connection was already open ([#3254](https://github.com/cachix/devenv/issues/3254)).
--- `devenv tasks run` now picks a free port for process dependencies when the base port is busy and respects `strict_ports` ([#3343](https://github.com/cachix/devenv/issues/3343)).
-+- `devenv tasks run` now picks a free port for process dependencies when the base port is busy. With `strict_ports` enabled, it reports the conflict before launching the service ([#3343](https://github.com/cachix/devenv/issues/3343)).
- - Fixed `devenv tasks run` starting a second copy of processes that `devenv up` already supervises, which crash-looped services such as PostgreSQL. Task runs now reuse that manager without repeating setup tasks or stopping its processes, and process dependency waits observe its current state without missing readiness or exit changes ([#3137](https://github.com/cachix/devenv/issues/3137)).
- - Nushell hot reload no longer breaks commands that use structured environment variables and now removes variables that disappeared after a reload ([#3230](https://github.com/cachix/devenv/issues/3230)).
- - MySQL now creates configured databases and users when started with `devenv up`, including `devenv up mysql` ([#2843](https://github.com/cachix/devenv/issues/2843)).
+@@ -69,7 +69,7 @@
+ - `devenv test` with the native process manager now reports a process dependency on `start.enable = false` before starting services, instead of waiting indefinitely for the disabled process ([#3215](https://github.com/cachix/devenv/issues/3215)).
+ - Fixed auto-activation starting the devenv shell at the project root when you `cd` into a subdirectory. The shell now starts in the directory you entered, like `devenv shell` run from that directory ([#3041](https://github.com/cachix/devenv/issues/3041)).
+ - `devenv shell` no longer hangs when the file watcher cannot start, for example when the inotify instance limit (`fs.inotify.max_user_instances`) is reached. The shell now starts without hot reload ([#3281](https://github.com/cachix/devenv/issues/3281)).
+-- `devenv test` now fails if a native process is still failing when the test ends. A successful restart counts as recovery even without a readiness probe ([#3168](https://github.com/cachix/devenv/issues/3168)).
++- `devenv test` now fails if a native process keeps crashing even when the test script succeeds. A worker without a readiness probe or watchdog must stay running for one second after a failed attempt to count as recovered ([#3168](https://github.com/cachix/devenv/issues/3168)).
+ - `devenv test` now honours `strict_ports: true` and fails on a port conflict, as `devenv up` does, instead of silently moving the service to the next free port ([#3163](https://github.com/cachix/devenv/issues/3163)).
+ - `enterShell` now runs from the project root when `devenv shell` starts in a subdirectory, before the shell moves to that subdirectory. Previously it ran in the subdirectory, so commands with relative paths, such as the JavaScript package install, looked in the wrong place.
+ - Fixed auto-activation waiting for the next prompt when you `cd` from one devenv project directly into another, so you had to press Enter before the second project's shell started. It now starts right away ([#3129](https://github.com/cachix/devenv/issues/3129)).
 ```
 
-**File**: `devenv-core/src/ports.rs` (modified, +4/-4)
+**File**: `devenv-processes/src/manager.rs` (modified, +2/-2)
 ```diff
-@@ -273,7 +273,7 @@ impl PortAllocator {
-             if allocated_ports.contains(&base) {
-                 return Err(format!(
-                     "Port {} is already in use by another process in this devenv session. \
--                     Use --strict-ports=false to auto-allocate an available port.",
-+                     Free the port or disable strict port mode to allow automatic allocation.",
-                     base
-                 ));
-             }
-@@ -295,7 +295,7 @@ impl PortAllocator {
-                     let process_info = get_process_using_port(base);
-                     return Err(format!(
-                         "Port {} is already in use{}. \
--                         Use --strict-ports=false to auto-allocate an available port.",
-+                         Free the port or disable strict port mode to allow automatic allocation.",
-                         base, process_info
-                     ));
-                 }
-@@ -424,7 +424,7 @@ impl PortAllocator {
-                     let info = get_process_using_port(port);
-                     return Err(format!(
-                         "Port {} is already in use{}. \
--                         Use --strict-ports=false to auto-allocate an available port.",
-+                         Free the port or disable strict port mode to allow automatic allocation.",
-                         port, info
-                     ));
-                 }
-@@ -990,7 +990,7 @@ mod tests {
-             .allocate_exact("server", "http", port)
-             .unwrap_err();
-         assert!(err.contains("already in use"));
--        assert!(err.contains("--strict-ports=false"));
-+        assert!(err.contains("disable strict port mode"));
+@@ -1713,7 +1713,7 @@ impl ProcessRunner {
+             phase: initial_phase(config),
+             restart_count: 0,
+             exit_status: None,
+-            unresolved_failure: false,
++            failure: crate::supervisor_state::FailureState::None,
+         };
+         let (status_tx, status_rx) = tokio::sync::watch::channel(initial_status);
  
-         drop(external);
-     }
+@@ -2070,7 +2070,7 @@ impl ProcessRunner {
+                     phase: initial_phase(&handle.resources.config),
+                     restart_count: 0,
+                     exit_status: None,
+-                    unresolved_failure: false,
++                    failure: crate::supervisor_state::FailureState::None,
+                 });
+             let (cmd_tx, cmd_rx) = mpsc::channel(8);
+             handle.supervisor_task = crate::supervisor::spawn_supervisor(
 ```
 
-**File**: `tests/process-port-allocation-two-repos/.test.sh` (modified, +1/-0)
+**File**: `devenv-processes/src/supervisor.rs` (modified, +2/-2)
 ```diff
-@@ -249,6 +249,7 @@ wait_until 15 tcp_is_ready "$repo1_process_port" || { cat repo1/up.log; exit 1;
-     exit 1
-   fi
-   grep -F "Port $base_port is already in use" strict.log || { cat strict.log; exit 1; }
-+  grep -F "disable strict port mode" strict.log || { cat strict.log; exit 1; }
-   test ! -f allocated-port
-   rm devenv.local.yaml
- )
+@@ -21,7 +21,7 @@ use crate::config::{ListenKind, ProcessConfig, SupervisionMode};
+ use crate::manager::ProcessResources;
+ use crate::process_guardian::ProcessScopeRegistry;
+ use crate::supervisor_state::{
+-    Action, Event, ExitStatus, JobStatus, SupervisorPhase, SupervisorState,
++    Action, Event, ExitStatus, FailureState, JobStatus, SupervisorPhase, SupervisorState,
+ };
+ 
+ /// Lifecycle requests serialized with automatic policy in the supervisor loop.
+@@ -604,7 +604,7 @@ impl SupervisorRuntime {
+         // Scope cleanup can outlive a short test. Make the outcome observable
+         // now, without publishing a terminal phase before cleanup completes.
+         self.status_tx.send_modify(|status| {
+-            status.unresolved_failure = exit_status == ExitStatus::Failure;
++            status.failure = FailureState::from_exit(exit_status);
+         });
+         self.activity
+             .exited(matches!(exit_status, ExitStatus::Success));
+```
+
+**File**: `devenv-processes/src/supervisor_state.rs` (modified, +37/-17)
+```diff
+@@ -74,15 +74,32 @@ impl RestartTrigger {
+     }
+ }
+ 
++/// Recovery from a failed exit, independent of the displayed process phase.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum FailureState {
++    None,
++    Unresolved,
++    /// The replacement has started, but has no readiness signal.
++    UnprobedRetry(Instant),
++}
++
++impl FailureState {
++    pub fn from_exit(status: ExitStatus) -> Self {
++        match status {
++            ExitStatus::Success => Self::None,
++            ExitStatus::Failure => Self::Unresolved,
++        }
++    }
++}
++
+ /// Snapshot of supervisor state for external observation.
+ #[derive(Clone, Debug)]
+ pub struct JobStatus {
+     pub phase: SupervisorPhase,
+     pub restart_count: usize,
+     /// Exit result for the most recently settled child, if one has exited.
+     pub exit_status: Option<ExitStatus>,
+-    /// A failed child has not yet been followed by readiness or a clean exit.
+-    pub unresolved_failure: bool,
++    pub failure: FailureState,
+ }
+ 
+ impl JobStatus {
+@@ -109,7 +126,7 @@ pub struct SupervisorState {
+     startup_deadline: Option<Instant>,
+     phase: SupervisorPhase,
+     last_exit_status: Option<ExitStatus>,
+-    unresolved_failure: bool,
++    failure: FailureState,
+ 
+     watchdog_timeout: Option<Duration>,
+     watchdog_require_ready: bool,
+@@ -159,7 +176,7 @@ impl SupervisorState {
+             startup_deadline: startup_timeout.map(|d: Duration| now + d),
+             phase: SupervisorPhase::Starting,
+             last_exit_status: None,
+-            unresolved_failure: false,
++            failure: FailureState::None,
+             watchdog_timeout,
+             watchdog_require_ready,
+             ready_on_restart: !config.has_readiness_probe() && config.watchdog.is_none(),
+@@ -199,7 +216,7 @@ impl SupervisorState {
+                     self.watchdog_deadline = Some(now + timeout);
+                 }
+                 self.phase = SupervisorPhase::Ready;
+-                self.unresolved_failure = false;
++                self.failure = FailureState::None;
+                 Action::None
+             }
+             Event::WatchdogPing => {
+@@ -209,7 +226,7 @@ impl SupervisorState {
+                     if !self.watchdog_require_ready {
+                         self.watchdog_armed = true;
+                         self.phase = SupervisorPhase::Ready;
+-                        self.unresolved_failure = false;
++                        self.failure = FailureState::None;
+                     }
+                 }
+                 Action::None
+@@ -227,7 +244,7 @@ impl SupervisorState {
+             }
+             Event::ProcessExit { status } => {
+                 self.last_exit_status = Some(status);
+-                self.unresolved_failure = status == ExitStatus::Failure;
++                self.failure = FailureState::from_exit(status);
+                 let should_restart = match self.restart_policy {
+                     RestartPolicy::Never => false,
+                     RestartPolicy::Always => true,
+@@ -247,7 +264,7 @@ impl SupervisorState {
+     /// Reset after an explicit restart, including its restart budget.
+     pub fn reset_for_explicit_restart(&mut self, now: Instant) {
+         self.restart_timestamps.clear();
+-        self.unresolved_failure = false;
++        self.failure = FailureState::None;
+         self.restart_count = 0;
+         self.watchdog_armed = false;
+         self.watchdog_deadline = None;
+@@ -266,10 +283,13 @@ impl SupervisorState {
+         self.last_exit_status = None;
+         self.startup_deadline = self.startup_timeout.map(|d| now + d);
+         self.arm_initial_watchdog(now);
+-        // A replacement without a probe or watchdog has no later readiness
+-        // signal. As on first launch, starting it is sufficient.
++        // The manager treats an unprobed child as ready on launch. Keep the
++        // retry timestamp so a test can distinguish recovery from a crash loop.
+         if self.ready_on_restart {
+-            let _ = self.on_event(Event::Ready, now);
++            self.phase = SupervisorPhase::Ready;
++            if self.failure != FailureState::None {
++                self.failure = FailureState::UnprobedRetry(now);
++            }
+         }
+     }
+ 
+@@ -306,7 +326,7 @@ impl SupervisorState {
+             phase: self.phase,
+             restart_count: self.restart_count,
+             exit_status: self.last_exit_status,
+-            unresolved_failure: self.unresolved_failure,
++            failure: self.failure,
+         }
+     }
+ 
+@@ -1322,7 +1342,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn automatic_restart_without_a_probe_recovers_on_start() {
++    fn unprobed_retry_keeps_the_failure_until_recovery_is_confirmed() {
+         let now = Instant::now();
+         let mut state = SupervisorState::new(&config_default(), now);
+         assert_eq!(
+@@ -1334,12 +1354,12 @@ mod tests {
+             ),
+             Action::Restart
+         );
+-        assert!(state.status().unresolved_failure);
++        assert_eq!(state.status()
+```
+
+**File**: `devenv-tasks/src/tasks.rs` (modified, +26/-8)
+```diff
+@@ -309,23 +309,41 @@ impl Tasks {
+     /// Check for failed children still being cleaned up or restarted. After
+     /// teardown these jobs look like normal stops, so sample them before down.
+     pub async fn has_unresolved_process_failure(&self) -> bool {
++        use devenv_processes::supervisor_state::FailureState;
++
++        // Only a failed worker without a readiness signal needs a stability
++        // check. Share one bounded wait across all recent retries.
++        const STABLE_FOR: std::time::Duration = std::time::Duration::from_secs(1);
++        let mut statuses = Vec::new();
++        let mut deadline = Instant::now();
+         let scheduled: HashSet<_> = self.tasks_order.iter().copied().collect();
+         for index in &self.tasks_order {
+             let task = self.graph[*index].read().await;
+             if task.task.r#type != TaskType::Process || self.is_soft_failure(index, &scheduled) {
+                 continue;
+             }
+             let name = crate::types::process_name(&task.task.name);
+-            if self
+-                .process_runner
+-                .job_state(name)
+-                .await
+-                .is_some_and(|s| s.unresolved_failure)
+-            {
+-                return true;
++            if let Some(rx) = self.process_runner.subscribe_status(name).await {
++                match rx.borrow().failure {
++                    FailureState::Unresolved => return true,
++                    FailureState::UnprobedRetry(start) => {
++                        deadline = deadline.max(Instant::from_std(start) + STABLE_FOR);
++                    }
++                    FailureState::None => {}
++                }
++                statuses.push(rx);
+             }
+         }
+-        false
++        if deadline > Instant::now() {
++            tokio::time::sleep_until(deadline).await;
++        }
++        // A further failure can start another retry during the wait. Do not
++        // extend the deadline indefinitely for a repeatedly crashing worker.
++        statuses.iter().any(|rx| match rx.borrow().failure {
++            FailureState::None => false,
++            FailureState::Unresolved => true,
++            FailureState::UnprobedRetry(start) => start.elapsed() < STABLE_FOR,
++        })
+     }
+ 
+     /// Get the current task completion status
+```
+
+**File**: `tests/test-process-exit/.test.sh` (modified, +12/-2)
+```diff
+@@ -7,6 +7,16 @@ if [ -f outcome ]; then
+   if [ "$phase" = no-probe ]; then phase=ready; fi
+   touch release-worker
+   for _ in {1..100}; do
++    # Finish as soon as the unprobed replacement starts. A retry that
++    # immediately fails again must not turn a crash loop into a passing test.
++    if [[ "$phase" = crash-loop ]]; then
++      if [ -f retried ]; then
++        touch script-passed
++        exit 0
++      fi
++      sleep 0.05
++      continue
++    fi
+     # Don't mistake the first worker's ready state for a successful restart.
+     if [[ "$phase" != ready || -f retried ]] &&
+       devenv processes list | grep -Eq "^worker[[:space:]]+$phase"; then
+@@ -19,7 +29,7 @@ if [ -f outcome ]; then
+   exit 1
+ fi
+ 
+-for phase in exited gave_up starting ready no-probe; do
++for phase in exited gave_up starting ready no-probe crash-loop; do
+   rm -f release-worker script-passed retried worker-ready worker-started
+   echo "$phase" > outcome
+   status=0
+@@ -28,7 +38,7 @@ for phase in exited gave_up starting ready no-probe; do
+   test -f script-passed
+   case "$phase" in
+     exited|ready|no-probe) test "$status" = 0 ;;
+-    gave_up|starting)
++    gave_up|starting|crash-loop)
+       test "$status" != 0
+       grep -q 'A process failed during devenv test' test.log
+       ;;
+```
+
+**File**: `tests/test-process-exit/devenv.nix` (modified, +8/-1)
+```diff
+@@ -7,6 +7,7 @@
+       if [ -f worker-started ]; then
+         case "$(cat outcome)" in
+           gave_up) exit 23 ;;
++          crash-loop) touch retried; sleep 0.25; exit 23 ;;
+           ready) touch worker-ready ;;
+         esac
+         touch retried
+@@ -19,7 +20,13 @@
+       exit 23
+     '';
+     ready =
+-      if builtins.pathExists ./outcome && builtins.readFile ./outcome == "no-probe\n" then
++      if
++        builtins.pathExists ./outcome
++        && builtins.elem (builtins.readFile ./outcome) [
++          "no-probe\n"
++          "crash-loop\n"
++        ]
++      then
+         null
+       else
+         { exec = "test -f worker-ready"; };
 ```
 
 ---
 
-### Incident Patch 3: `2653c61e` (2026-12-25)
-**Commit Message**: Merge pull request #3463 from cachix/fix/git-hooks-install-check
+### Incident Patch 2: `fefa081a` (2026-12-27)
+**Commit Message**: Merge pull request #3475 from pcbeingused33/fix/deterministic-build-environment
 
-fix(git-hooks): recognize hooks registered by prek in Git config
+Reuse shell scripts when the build environment is unchanged.
 
-**File**: `src/modules/integrations/git-hooks.nix` (modified, +22/-5)
+Fixes #3470
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -180,7 +180,7 @@ in
-               );
-               managedConfig = toString cfg.configFile;
-               staticInstallKey = builtins.hashString "sha256" (builtins.toJSON {
--                version = 4;
-+                version = 5;
-                 toolExecutable = executable;
-                 gitExecutable = git;
-                 configFile = managedConfig;
-@@ -222,8 +222,25 @@ in
-               installation_key="$static_key"$'\n'"$hooks_dir"$'\n'"$config_path"$'\n'"$config_fingerprint"
+@@ -18,6 +18,7 @@
+ ### Bug Fixes
  
-               hook_fingerprint() {
--                local hook_path="$1"
--                local content target
-+                local event="$1" hook_path="$hooks_dir/$1"
-+                local content target registered scope name command
+ - Restored pure evaluation by default and with `--no-impure`. Projects that need `builtins.getEnv`, `builtins.currentSystem` or `builtins.currentTime` can set `impure: true` in `devenv.yaml` ([#3457](https://github.com/cachix/devenv/issues/3457)).
++- Fixed `devenv shell -- <command>` creating a new `.devenv/shell-<hash>.sh` file on every run when the environment has not changed ([#3470](https://github.com/cachix/devenv/issues/3470)).
+ - Fixed concurrent projects claiming the same port while a service waits for its startup dependencies in `devenv up`, `devenv test`, or `devenv tasks run`.
+ - Updated bundled Nix to 2.36.1, which fixes downloads that could stall and errors when a binary cache is missing store paths.
+ - SecretSpec `as_path` files now stay available while detached processes run under external managers such as
+```
+
+**File**: `devenv-nix-backend/src/build_environment.rs` (modified, +42/-4)
+```diff
+@@ -4,15 +4,15 @@
+ //! bypassing the expensive FFI call to get_dev_environment.
+ 
+ use serde::Deserialize;
+-use std::collections::HashMap;
++use std::collections::BTreeMap;
+ use std::path::Path;
+ 
+ /// A captured build environment from a Nix shell derivation.
+ #[derive(Debug, Deserialize)]
+ pub struct BuildEnvironment {
+-    pub variables: HashMap<String, Variable>,
++    pub variables: BTreeMap<String, Variable>,
+     #[serde(rename = "bashFunctions", default)]
+-    pub bash_functions: HashMap<String, String>,
++    pub bash_functions: BTreeMap<String, String>,
+ }
+ 
+ /// A bash variable with its type and value.
+@@ -29,7 +29,7 @@ pub enum Variable {
+         value: Vec<String>,
+     },
+     Associative {
+-        value: HashMap<String, String>,
++        value: BTreeMap<String, String>,
+     },
+     #[serde(other)]
+     Unknown,
+@@ -238,4 +238,42 @@ mod tests {
+         assert!(!bash.contains("HOME="));
+         assert!(bash.contains("PATH="));
+     }
 +
-+                # On Git 2.54+, prek can register a hook in repository or
-+                # worktree config alongside an unrelated executable hook.
-+                # Ask Git which hooks are active before falling back to shims.
-+                if [[ "$tool_executable" == */prek ]] &&
-+                   registered="$("$git_executable" hook list --show-scope "$event" 2>/dev/null)"; then
-+                  while IFS=$'\t' read -r scope name; do
-+                    [[ "$scope" == local || "$scope" == worktree ]] || continue
-+                    [[ "$name" != $'disabled\t'"prek-managed-$event" ]] || return 1
-+                    [[ "$name" == "prek-managed-$event" ]] || continue
-+                    command="$("$git_executable" config --get "hook.$name.command")" || return 1
-+                    [[ -n "$command" ]] || return 1
-+                    content="$("$git_executable" hash-object --stdin <<< "$command")" || return 1
-+                    current_fingerprint="config:$scope:$content"
-+                    return 0
-+                  done <<< "$registered"
-+                fi
- 
-                 if [ -L "$hook_path" ]; then
-                   target="$(readlink "$hook_path")"
-@@ -245,7 +262,7 @@ in
-                 local -a manifest_lines=()
-                 current_manifest=
-                 for hook in ${lib.escapeShellArgs expectedHooks}; do
--                  if ! hook_fingerprint "$hooks_dir/$hook"; then
-+                  if ! hook_fingerprint "$hook"; then
-                     return 1
-                   fi
-                   manifest_lines+=("$hook $current_fingerprint")
-@@ -290,7 +307,7 @@ in
- 
-               new_manifest="$(mktemp "$state_dir/hooks.new.XXXXXX")"
-               if ! build_manifest; then
--                echo 1>&2 "devenv: git-hooks installer did not create every expected hook"
-+                echo 1>&2 "devenv: git-hooks installer did not activate every expected hook"
-                 exit 1
-               fi
-               printf '%s\n' "$current_manifest" > "$new_manifest"
-```
-
-**File**: `tests/git-hooks-install-cache/.test.sh` (modified, +35/-4)
-```diff
-@@ -50,13 +50,23 @@ printf '0\n' > "$git_count_file"
- export DEVENV_GIT_HOOKS_COUNT_FILE="$git_count_file"
- run_install "$trace_dir/hit.json" >/dev/null
- unset DEVENV_GIT_HOOKS_COUNT_FILE
--if [ "$(cat "$git_count_file")" != 2 ]; then
--  echo "expected a cache hit to invoke Git only for hooks-dir resolution and hook hashing" >&2
-+# One path lookup, one registration lookup, and a hash. Config hooks
-+# also require reading the registered command.
-+expected_queries=3
-+if original_command="$(git config --get hook.prek-managed-pre-commit.command)"; then
-+  expected_queries=4
-+fi
-+if [ "$(cat "$git_count_file")" != "$expected_queries" ]; then
-+  echo "unexpected number of Git calls for a cache hit" >&2
-   exit 1
- fi
- hit_ms="$(task_duration_ms "$trace_dir/hit.json" devenv:git-hooks:install)"
- 
--printf '\n# user modification\n' >> "$hook_path"
-+if [ -n "$original_command" ]; then
-+  git config hook.prek-managed-pre-commit.command false
-+else
-+  printf '\n# user modification\n' >> "$hook_path"
-+fi
- output="$(run_install "$trace_dir/stale-hook.json")"
- stale_hook_ms="$(task_duration_ms "$trace_dir/stale-hook.json" devenv:git-hooks:install)"
- if [ "$(cat "$count_file")" != 2 ]; then
-@@ -69,6 +79,10 @@ if ! grep -q 'decision=stale_hook' <<< "$output"; then
-   exit 1
- fi
- 
-+if [ -n "${original_command:-}" ]; then
-+  test "$(git config --get hook.prek-managed-pre-commit.command)" = "$original_command"
-+fi
++    #[test]
++    fn test_to_bash_deterministic() {
++        let mut vars = Vec::new();
++        for i in 0..20 {
++            vars.push(format!(
++                r#""VAR_{i:02}": {{"type": "exported", "value": "val_{i}"}}"#
++            ));
++        }
++        let mut assoc_entries = Vec::new();
++        for i in 0..20 {
++            assoc_entries.push(format!(r#""key_{i:02}": "v_{i}""#));
++        }
++        vars.push(format!(
++            r#""ASSOC": {{"type": "associative", "value": {{{}}}}}"#,
++            assoc_entries.join(", ")
++        ));
 +
- git config core.hooksPath .custom-hooks
- output="$(run_install "$trace_dir/hooks-path.json")"
- if [ "$(cat "$count_file")" != 3 ]; then
-@@ -80,7 +94,9 @@ if ! grep -q 'decision=miss' <<< "$output"; then
-   echo "$output" >&2
-   exit 1
- fi
--if [ ! -x .custom-hooks/pre-commit ]; then
-+if [ -n "${original_command:-}" ]; then
-+  test "$(git config --get hook.prek-managed-pre-commit.command)" = "$original_command"
-+elif [ ! -x .custom-hooks/pre-commit ]; then
-   echo "expected the hook to be reinstalled at the new repository target" >&2
-   exit 1
- fi
-@@ -101,4 +117,19 @@ if ! grep -q 'decision=miss' <<< "$output"; then
-   exit 1
- fi
- 
-+if [ -n "$original_command" ]; then
-+  # The command alone is insufficient if Git no longer runs it for this event.
-+  git config --unset hook.prek-managed-pre-commit.event
-+  output="$(run_install "$trace_dir/missing-event.json" --mode single)"
-+  grep -q 'decision=stale_hook' <<< "$output"
-+  git hook list pre-commit | grep -Fxq 'prek-managed-pre-commit'
++        let mut funcs = Vec::new();
++        for i in 0..20 {
++            funcs.push(format!(r#""fn_{i:02}": "echo {i}\n""#));
++        }
 +
-+  git config hook.prek-managed-pre-commit.enabled false
-+  if run_install "$trace_dir/disabled.json" --mode single >/dev/null; then
-+    echo "expected a disabled registration to fail verification" >&2
-+    exit 1
-+  fi
-+  git config --unset hook.prek-managed-pre-commit.enabled
-+fi
++        let json = format!(
++            r#"{{"variables": {{{}}}, "bashFunctions": {{{}}}}}"#,
++            vars.join(", "),
++            funcs.join(", ")
++        );
 +
- echo "git-hooks install benchmark: hit=${hit_ms}ms stale_hook=${stale_hook_ms}ms"
++        let first = BuildEnvironment::from_json(&json)
++            .expect("parse failed")
++            .to_bash();
++        let second = BuildEnvironment::from_json(&json)
++            .expect("parse failed")
++            .to_bash();
++
++        assert_eq!(first, second);
++    }
+ }
 ```
 
-**File**: `tests/git-hooks-relative-hookspath/.test.sh` (modified, +0/-5)
+---
+
+### Incident Patch 3: `eec3258b` (2026-12-25)
+**Commit Message**: fix(hook): skip unnecessary devenv launches at Fish prompts
+
+Check physical ancestors for a project file on every prompt. Fall back to the CLI when a trust entry could supply an out-of-tree project, so new markers and bindings work without a directory change.
+
+Refs #3367
+
+Assisted-by: Codex (GPT-6.3 Astra)
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -37,11 +37,6 @@ if [ "$(git config --local --get core.hooksPath 2>/dev/null || true)" != ".git/h
-   exit 1
- fi
+@@ -4,6 +4,7 @@
  
--if ! test -f .git/hooks/pre-commit; then
--  echo "pre-commit hook was not installed in .git/hooks"
--  exit 1
--fi
--
- printf 'initial\n' > tracked.txt
- git add tracked.txt
- git -c user.name=test -c user.email=test@example.com commit -q -m init
+ ### Improvements
+ 
++- Fish prompts now skip starting devenv when there is no local project or possible out-of-tree binding ([#3367](https://github.com/cachix/devenv/issues/3367)).
+ - Updated the bundled SecretSpec CLI and library to 0.22.0.
+ - Made cache directory traversal more resilient when directories are renamed during a scan.
+ - Machines now accept existing NixOS, nix-darwin, and Home Manager configurations from flake inputs.
 ```
 
-**File**: `tests/git-hooks-subdirectory-root/.test.sh` (modified, +0/-6)
+**File**: `devenv/hooks/hook.fish` (modified, +34/-3)
 ```diff
-@@ -32,12 +32,6 @@ EOF
+@@ -3,9 +3,8 @@
  
- (cd java && devenv shell -- true)
+ # The project dir we last auto-activated. Lets you `exit` a devenv shell back to
+ # the parent shell without it immediately re-spawning; cleared once you cd
+-# elsewhere. `devenv hook-should-activate` is cheap (static binary), so apart
+-# from this guard the hook runs it every prompt — no result caching, so
+-# `devenv allow`/`revoke` take effect on the next prompt without a re-`cd`.
++# elsewhere. Recheck project markers and trust on every prompt so changes
++# take effect without a re-`cd`.
+ set -q _DEVENV_HOOK_ACTIVATED; or set -g _DEVENV_HOOK_ACTIVATED ""
+ # Last directory reported as untrusted, so the "not allowed" hint is shown once
+ # per entry rather than on every prompt.
+@@ -106,6 +105,33 @@ function _devenv_hook --on-event fish_prompt
+     end
+ end
  
--hooks_path="$(git rev-parse --path-format=absolute --git-path hooks)"
--if ! test -f "$hooks_path/pre-commit"; then
--  echo "pre-commit hook was not installed"
--  exit 1
--fi
--
- printf 'initial\n' > tracked.txt
- git add tracked.txt java/devenv.nix java/devenv.yaml
- git -c user.name=test -c user.email=test@example.com commit -q -m "trigger hook"
++# Rust still decides trust, including out-of-tree projects from allow --from.
++function _devenv_hook_may_activate
++    set -l dir (builtin pwd -P)
++    test (count $dir) -eq 1; or return 0
++    while true
++        test -e "$dir/devenv.nix"; and return 0
++        test "$dir" = /; and break
++        set dir (builtin path dirname "$dir"); or return 0
++    end
++
++    set -l home "$DEVENV_HOME"
++    if test -z "$home"
++        if string match -q '/*' -- "$XDG_DATA_HOME"
++            set home "$XDG_DATA_HOME/devenv"
++        else
++            test -n "$HOME"; or return 0
++            set home "$HOME/.local/share/devenv"
++        end
++    end
++    test -e "$home/allowed"; or return 1
++    # A JSON entry with a source can activate without a local marker.
++    # Defer to the CLI on escaped keys, unusual files or read errors.
++    test -f "$home/allowed"; and test -r "$home/allowed"; or return 0
++    string match -rq '"from"|\x5c' <"$home/allowed"
++    test $status -ne 1
++end
++
+ # One activation check for $PWD; `_devenv_hook` repeats it after following the
+ # user out of a devenv shell.
+ function _devenv_hook_check
+@@ -115,6 +141,11 @@ function _devenv_hook_check
+     end
+     set -g _DEVENV_HOOK_ACTIVATED ""
+ 
++    if not _devenv_hook_may_activate
++        set -g _DEVENV_HOOK_UNTRUSTED ""
++        return
++    end
++
+     # Suppress stderr when re-checking the same untrusted PWD (hint already shown).
+     set -l project_dir
+     if test "$_DEVENV_HOOK_UNTRUSTED" = "$PWD"
 ```
 
-**File**: `tests/git-hooks-submodule-hookspath/.test.sh` (modified, +0/-5)
+**File**: `devenv/src/commands/hook.rs` (modified, +4/-5)
 ```diff
-@@ -51,11 +51,6 @@ fi
+@@ -27,9 +27,9 @@ const HOOK_NU: &str = include_str!(concat!(env!("OUT_DIR"), "/hook.nu"));
  
- devenv shell -- true
+ /// The hook script template for `shell`.
+ ///
+-/// The hook runs `devenv hook-should-activate` on every prompt — cheap with the
+-/// static binary — so there's no per-directory activation cache to invalidate;
+-/// `devenv allow`/`revoke` take effect on the next prompt automatically.
++/// Hooks recheck activation on each prompt so `devenv allow` and `devenv revoke`
++/// take effect without a directory change. Fish skips the CLI when it can
++/// rule out both a local project and an out-of-tree binding.
+ fn hook_template(shell: &HookShell) -> &'static str {
+     match shell {
+         HookShell::Bash => HOOK_BASH,
+@@ -455,8 +455,7 @@ mod tests {
  
--if ! test -f "$(git rev-parse --git-dir)/hooks/pre-commit"; then
--  echo "pre-commit hook was not installed in the submodule hooks dir"
--  exit 1
--fi
--
- if [ "$(git config --get core.hooksPath 2>/dev/null || true)" != "$expected_hooks_path" ]; then
-   echo "expected submodule core.hooksPath to remain preserved after repeated install"
-   git config --show-origin --show-scope --get core.hooksPath || true
+     #[test]
+     fn test_hook_script_runs_should_activate() {
+-        // The hook calls `hook-should-activate` every prompt; there's no trust-DB
+-        // path baked into the script anymore (no caching to invalidate).
++        // The CLI makes the final activation decision for every shell.
+         for shell in [
+             HookShell::Bash,
+             HookShell::Zsh,
 ```
 
-**File**: `tests/git-hooks-worktree-hookspath/.test.sh` (modified, +1/-5)
+**File**: `devenv/tests/hook_outer_shell_survives.rs` (modified, +43/-0)
 ```diff
-@@ -74,11 +74,7 @@ YAML
-         fi
+@@ -35,6 +35,7 @@ fn have(shell: &str) -> bool {
+ fn fake_project() -> tempfile::TempDir {
+     let tmp = tempfile::tempdir().unwrap();
+     fs::create_dir_all(tmp.path().join(".devenv")).unwrap();
++    fs::write(tmp.path().join("devenv.nix"), "{}").unwrap();
+     tmp
+ }
  
-         hook="$(git rev-parse --git-common-dir)/hooks/pre-commit"
--        if [ ! -f "$hook" ]; then
--          echo "pre-commit hook was not installed in the shared worktree hooks dir"
--          exit 1
--        fi
--        if grep -qF "$PWD/" "$hook"; then
-+        if [ -f "$hook" ] && grep -qF "$PWD/" "$hook"; then
-           echo "pre-commit hook pins a worktree path"
-           exit 1
-         fi
+@@ -486,6 +487,46 @@ esac
+     }
+ }
+ 
++#[test]
++fn fish_skips_empty_directories_but_rechecks_markers_and_bindings() {
++    if !have("fish") {
++        return;
++    }
++    let tmp = tempfile::tempdir().unwrap();
++    let child = tmp.path().join("child");
++    fs::create_dir(&child).unwrap();
++    let (shim, calls) = devenv_shim();
++    let script = format!(
++        r#"set -e DEVENV_ROOT; set -e _DEVENV_HOOK_DIR
++set -gx DEVENV_HOME {root:?}
++{bin} hook fish | source
++{path}
++builtin cd {child:?}
++emit fish_prompt
++emit fish_prompt
++test -e {calls:?}; and exit 1
++touch ../devenv.nix
++emit fish_prompt
++test -e {calls:?}; or exit 2
++rm ../devenv.nix {calls:?}
++echo '{{"path":"/elsewhere"}}' >../allowed
++emit fish_prompt
++test -e {calls:?}; and exit 3
++echo '{{"path":"/elsewhere","from":"github:example/demo"}}' >../allowed
++emit fish_prompt"#,
++        root = tmp.path(),
++        bin = devenv_bin(),
++        path = fish_path_override(shim.path()),
++    );
++    let out = run("fish", &script);
++    assert!(
++        out.status.success(),
++        "{}",
++        String::from_utf8_lossy(&out.stderr)
++    );
++    assert_eq!(fs::read_to_string(calls).unwrap(), "hook-should-activate\n");
++}
++
+ #[test]
+ fn fish_activation_skips_if_already_active() {
+     // `_devenv_hook_activate` is the final guard before spawning. It must
+@@ -794,6 +835,8 @@ fn activates_sibling_without_waiting_for_the_next_prompt() {
+         let project_b = parent.path().join("project-b");
+         fs::create_dir_all(project_a.join(".devenv")).unwrap();
+         fs::create_dir_all(project_b.join(".devenv")).unwrap();
++        fs::write(project_a.join("devenv.nix"), "{}").unwrap();
++        fs::write(project_b.join("devenv.nix"), "{}").unwrap();
+         let hook_dir = tempfile::tempdir().unwrap();
+         let hook = generated_hook(shell, &[], hook_dir.path());
+         let (shim_dir, calls) = sibling_activation_shim(&project_a, &project_b);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3477** (2026-12-27): fix(containers): quote args array in copyScript (@pcbeingused33)
+- **PR #3476** (2026-12-27): fix(eval-cache): recreate corrupt sqlite cache and warn user (@pcbeingused33)
+- **PR #3475** (2026-12-27): fix(nix-backend): use BTreeMap for deterministic BuildEnvironment scripts (@pcbeingused33)
+- **PR #3471** (2026-12-27): fix(hook): skip unnecessary devenv launches at Fish prompts (@repparw)
+- **PR #3467** (2026-12-27): fix(nix): enforce project purity on each evaluator (@domenkozar)
 - **PR #3463** (2026-12-25): fix(git-hooks): recognize hooks registered by prek in Git config (@domenkozar)
-- **PR #3460** (2026-12-20): fix(rocq): use VsRocq by default to support Rocq 9.3 (@domenkozar)
-- **PR #3455** (2026-12-24): fix(processes): reserve ports until each service launches (@domenkozar)
-- **PR #3453** (2026-12-24): fix(tasks): allocate ports for process dependencies (@domenkozar)
-- **PR #3447** (2026-12-15): fix(postgres): honor pg_isready in the readiness probe (@Manoj7ar)
-- **PR #3446** (2026-12-20): test: fix machines inputs and keep macOS Verilator coverage (@domenkozar)
 
 ---
 
@@ -2094,42 +2335,31 @@ fix(git-hooks): recognize hooks registered by prek in Git config
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(processes): distinguish cold starts from attachment in the port regression
+## X. test): distinguish an unprobed restart from a crash loop
 
 **RULE**:
-When implementing operations in `tests/process-port-allocation-two-repos/.test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bed5c422`: test(processes): distinguish cold starts from attachment in the port regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc1c3a99`: test): distinguish an unprobed restart from a crash loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/process-port-allocation-two-repos/.test.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-from pathlib import Path
-    # tasks run also schedules this prerequisite when attaching to a live
-    # manager. Only the server writes allocated-port, cleared before each start.
-    connected = sock.connect_ex(address) == 0
-    if connected != Path("allocated-port").exists():
-        raise SystemExit(f"unexpected TCP readiness for {address}: {connected}")
-# Foreground startup includes cold shell evaluation and builds.
-wait_until 120 test -s "repo1/allocated-port" || { cat repo1/up.log; exit 1; }
-wait_until 120 test -s "repo2/allocated-port" || { cat repo2/up.log; exit 1; }
+- `devenv test` now fails if a native process keeps crashing even when the test script succeeds. A worker without a readiness probe or watchdog must stay running for one second after a failed attempt to count as recovered ([#3168](https://github.com/cachix/devenv/issues/3168)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if sock.connect_ex(address) == 0:
-        raise SystemExit(f"{address} accepted a connection before launch")
-wait_until 15 test -s "repo1/allocated-port" || { cat repo1/up.log; exit 1; }
-wait_until 15 test -s "repo2/allocated-port" || { cat repo2/up.log; exit 1; }
+- `devenv test` now fails if a native process is still failing when the test ends. A successful restart counts as recovery even without a readiness probe ([#3168](https://github.com/cachix/devenv/issues/3168)).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bed5c422` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc1c3a99` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T17:56:52.413Z",
+  "last_updated": "2026-12-28T18:13:13.189Z",
   "total_verified_learnings": 9433,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42013,
+  "total_items": 42023,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1432af00",
-      "content_hash": "d4cbbad2d396ad6f18b515db5707c0738c315c3de698db16523328ef79fdec8d",
+      "source_version": "ebf6ac9a",
+      "content_hash": "5d18ef3cbdfadb7b5fe57118aa08c9262161b4225ebcebb45a0e40baf20a4527",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T10:11:05.282Z"
+      "persisted_at": "2026-12-28T18:12:58.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "1432af00",
-      "content_hash": "991c8a556117929869a9bd9b00668f798b488dc5573d4077cb68ff01a7378621",
+      "source_version": "ebf6ac9a",
+      "content_hash": "fdcc4f0675d4e04f054a929e3aecc6099a490d01863d6d5f2e8e7a4baa8bbfdf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T10:11:05.829Z"
+      "persisted_at": "2026-12-28T18:12:58.551Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218545,13 +218545,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "1432af00",
-      "content_hash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "ebf6ac9a",
+      "content_hash": "ce7a8a64925ba76f762b22f2692fd28b0254d2753b957bbbd6f906669d2d3001",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218797,6 +218797,11 @@
           "number": 15540,
           "title": "Empirical Invariant Guard in test_upgrade_required.sh",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16299,
+          "title": "build(deps): bump the github-actions group with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218804,7 +218809,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T10:11:03.694Z",
+      "verified_at": "2026-12-28T18:12:56.969Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234806,8 +234811,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "1eab1415",
-      "content_hash": "752eabc264e269a343c7ed3987ca24749ec3733ad426f89333ac2b85c2b44c8e",
+      "source_version": "39691a19",
+      "content_hash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -234980,6 +234985,11 @@
           "number": 15941,
           "title": "preserve unchanged TOASTed UUID, integer, bigint and date arrays",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16300,
+          "title": "bound sink requests with configurable AWS SDK timeouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234987,7 +234997,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T17:36:30.976Z",
+      "verified_at": "2026-12-28T18:13:00.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235041,10 +235051,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "df693257",
-      "content_hash": "f016e61c360d6814a8a974a85629bf4fe09c115cb399d3e9b6ecbc420b9c9f61",
+      "source_version": "39691a19",
+      "content_hash": "4ccbb3bda862f12bad519836517151d6c47e9e022fc01a81e1d44d039486fa50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T05:29:15.194Z"
+      "persisted_at": "2026-12-28T18:13:01.601Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -251377,8 +251387,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "b2f6600b",
-      "content_hash": "a59a6a8d39de5156983b8c2ae8713ec5e2f3611923716a1a2c74c66d60659279",
+      "source_version": "fc4a3ddb",
+      "content_hash": "6648bdfbc7f8353a4bf5feddb3f54fd7fa58cc86ea7ac75aa12e12406af54dad",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -251531,6 +251541,11 @@
           "number": 15943,
           "title": "fall back to the binary version for apk packages without an origin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16298,
+          "title": "parse status stanzas larger than 128 KiB",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251538,7 +251553,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T18:37:15.808Z",
+      "verified_at": "2026-12-28T18:12:54.855Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251580,10 +251595,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "b2f6600b",
-      "content_hash": "ea05304e22cf820dd60ea1514a52504668d0f17310a4f9937fdbf937f68619c4",
+      "source_version": "fc4a3ddb",
+      "content_hash": "2dc941d293690968e49fbb118d8649241dcf12e147c233e6632e9c97f17fb25c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T18:37:17.347Z"
+      "persisted_at": "2026-12-28T18:12:56.132Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -251592,10 +251607,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "b2f6600b",
-      "content_hash": "08b67d8f7a4d4fdf3cc54a8a95e5d7e67aeccd6aee767ab70b7b820e04656127",
+      "source_version": "fc4a3ddb",
+      "content_hash": "4e4997cacbcac8a4d02009e3a1063c4fce58a5bb6c6b6480332ddb8a4a07a601",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:37:17.895Z"
+      "persisted_at": "2026-12-28T18:12:56.462Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -251691,9 +251706,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "3dcafdb2cb106474078b8d542a33fa70cecf397066644be8cf00d22002c59962",
+      "content_hash": "3b4cc6169e1e9bf015c6149598b63d2dc89f916e0e4efe30c1c1097e471f18b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T18:37:31.281Z"
+      "persisted_at": "2026-12-28T18:13:09.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -251703,9 +251718,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8984a7008a036fd827efd643f345f811f58489cbc773f63d10d85073dd9267a",
+      "content_hash": "5435d26b8a9d8376ae798ce622a63bee4dc17528717f6e75fc15f3f41814b11c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T18:37:31.704Z"
+      "persisted_at": "2026-12-28T18:13:10.256Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -257969,8 +257984,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "2653c61e",
-      "content_hash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
+      "source_version": "3e7e6941",
+      "content_hash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -258068,6 +258083,11 @@
           "number": 15954,
           "title": "test(processes): distinguish cold starts from attachment in the port regression",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16297,
+          "title": "distinguish an unprobed restart from a crash loop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258075,7 +258095,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T20:00:06.026Z",
+      "verified_at": "2026-12-28T18:12:47.509Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258129,10 +258149,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "2653c61e",
-      "content_hash": "703fc6984033b688485db6f58e7ef290ff801e89c19726f5f00b99c415a35cdf",
+      "source_version": "3e7e6941",
+      "content_hash": "31f31e95d6999f6dec4ececd4aef14c54114f50bd5cf2037608b07a0b5d8c47a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T20:00:07.828Z"
+      "persisted_at": "2026-12-28T18:12:49.037Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -258500,9 +258520,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0d17ce25bbf2292ff6d06d2934ba4cc3acd1895162511c2d7cbf47214ed5885",
+      "content_hash": "c83798d48c40dcc32f63136abfe3ec8c8d05189887ef608a0e587ba0dfe731c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T20:00:54.625Z"
+      "persisted_at": "2026-12-28T18:13:08.131Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -278253,9 +278273,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ca8814e7624f763687537f909fe30828c39bfd1e2e828e167baf238f59a6e51",
+      "content_hash": "c0220a16a74315407c79f8369e385ab975652893bf3263be49c9e10605a57ab3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T05:44:56.711Z"
+      "persisted_at": "2026-12-28T18:13:12.873Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -278265,9 +278285,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ec7bba8dfe993baae65d8a0734ce0318c43ae66fa826bf7727753201c3472b8",
+      "content_hash": "119e183b0fb0e5a8d378344239ab32ce765b089a045601e077fbf1de425c280d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T05:44:57.124Z"
+      "persisted_at": "2026-12-28T18:13:13.189Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -310631,10 +310651,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "d50bb680",
-      "content_hash": "0e156d436334fda599bfb1632df57e6b8fb6abce9e542326b9127f2ab104f935",
+      "source_version": "39691a19",
+      "content_hash": "ca5220eaf8bef28555cb99b6af78d5ba996416d8ca79616b498bbb24dd57fec1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T21:03:43.129Z"
+      "persisted_at": "2026-12-28T18:13:01.279Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -579163,10 +579183,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-cachix-devenv-quality-verification-intelligence-cachix-devenv-core-invariants.md",
       "title": "Quality & Verification Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "2653c61e",
-      "content_hash": "f301b2607304f3c389d4df824532d4007ba3ee80ea3334e6369d124a4d9fe876",
+      "source_version": "3e7e6941",
+      "content_hash": "72a653635760d4a9ad88d7c0552a221bef543211f7098b3bc686d3a2fab2f3e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T20:00:07.337Z"
+      "persisted_at": "2026-12-28T18:12:48.708Z"
     },
     "learn-github-touchlab-xcode-kotlin": {
       "learning_id": "learn-github-touchlab-xcode-kotlin",
@@ -579285,9 +579305,9 @@
       "title": "Quality & Verification Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c3568cb35e3dae00c4e8bad87e2efe3e5f90c1534e7ad5ce3e1f457f3306c63",
+      "content_hash": "ae0df9660b3d5a5730b0de673e704bb6bcec1b9efc008551ec15530b8c84bfb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T20:00:54.132Z"
+      "persisted_at": "2026-12-28T18:13:07.817Z"
     },
     "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-touchlab-xcode-kotlin-learnings-core-invariants",
@@ -592270,6 +592290,134 @@
       "content_hash": "ddfd3f1172a843b7e879fd983b535f85954cebb278c4958346fa32d820434c1f",
       "domain_letter": "D",
       "persisted_at": "2026-12-28T17:56:43.834Z"
+    },
+    "rule-16297": {
+      "learning_id": "rule-16297",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16297,
+      "title": "distinguish an unprobed restart from a crash loop",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "3e7e6941",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T18:12:47.509Z"
+    },
+    "candidate_directive-distinguish-an-unprobed-restart-from-a-crash-loop": {
+      "item_id": "candidate_directive-distinguish-an-unprobed-restart-from-a-crash-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HNIN-distinguish-an-unprobed-restart-from-a-crash-loop.md",
+      "title": "distinguish an unprobed restart from a crash loop",
+      "repository": "cachix/devenv",
+      "source_version": "3e7e6941",
+      "content_hash": "bc714ab6e7b27f4e157f0205848183c9e718494befbb43ae0a7ff2abdded0afe",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T18:12:48.337Z"
+    },
+    "rule-16298": {
+      "learning_id": "rule-16298",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16298,
+      "title": "parse status stanzas larger than 128 KiB",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "fc4a3ddb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T18:12:54.855Z"
+    },
+    "candidate_directive-parse-status-stanzas-larger-than-128-kib": {
+      "item_id": "candidate_directive-parse-status-stanzas-larger-than-128-kib",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HT8S-parse-status-stanzas-larger-than-128-kib.md",
+      "title": "parse status stanzas larger than 128 KiB",
+      "repository": "aquasecurity/trivy",
+      "source_version": "fc4a3ddb",
+      "content_hash": "eed37a6b3b2726edd2f0c72dc7d982256f72927352dcdf100b589c851d43bd3a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T18:12:55.757Z"
+    },
+    "rule-16299": {
+      "learning_id": "rule-16299",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16299,
+      "title": "build(deps): bump the github-actions group with 3 updates",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "ebf6ac9a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T18:12:56.969Z"
+    },
+    "candidate_directive-build-deps-bump-the-github-actions-group-with-3-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-github-actions-group-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I65X-build-deps-bump-the-github-actions-group-with-3-updates.md",
+      "title": "build(deps): bump the github-actions group with 3 updates",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "56964b92317777398e60ae58ecccb76c96faefe96788c43683f5b47dd6a5259f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T18:13:12.502Z"
+    },
+    "rule-16300": {
+      "learning_id": "rule-16300",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16300,
+      "title": "bound sink requests with configurable AWS SDK timeouts",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "39691a19",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T18:13:00.036Z"
+    },
+    "candidate_directive-bound-sink-requests-with-configurable-aws-sdk-timeouts": {
+      "item_id": "candidate_directive-bound-sink-requests-with-configurable-aws-sdk-timeouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HX85-bound-sink-requests-with-configurable-aws-sdk-timeouts.md",
+      "title": "bound sink requests with configurable AWS SDK timeouts",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "39691a19",
+      "content_hash": "b858f5b47a344a86815183c627a6684009503d6bfa05432001effd5c4d188b53",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T18:13:00.918Z"
+    },
+    "candidate_directive-test-distinguish-an-unprobed-restart-from-a-crash-loop": {
+      "item_id": "candidate_directive-test-distinguish-an-unprobed-restart-from-a-crash-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I29U-test-distinguish-an-unprobed-restart-from-a-crash-loop.md",
+      "title": "test): distinguish an unprobed restart from a crash loop",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7006f4d9bb4b23c13fa48c0d7e308ed5a48295d49ab692ea107242072e9dd7b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T18:13:07.459Z"
+    },
+    "candidate_directive-debian-parse-status-stanzas-larger-than-128-kib": {
+      "item_id": "candidate_directive-debian-parse-status-stanzas-larger-than-128-kib",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I3WB-debian-parse-status-stanzas-larger-than-128-kib.md",
+      "title": "debian): parse status stanzas larger than 128 KiB",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "72a271a11c8642aa6799ae2ab4357ec0df95c4737657a0ea97eeec027d30198e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T18:13:09.563Z"
     }
   },
   "ai-builder-brain": {

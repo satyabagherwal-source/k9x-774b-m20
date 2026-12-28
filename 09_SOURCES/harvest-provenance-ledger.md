@@ -22440,3 +22440,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf` | `https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-28T17:55:39.752Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `4422de24` | Multi-dimensional audit evidence | 2026-12-28T17:55:54.606Z |
 | `learn-dom-d-783dd740` | `project://hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings.md` | 2026-12-28T17:56:42.838Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `3e7e6941` | Multi-dimensional audit evidence | 2026-12-28T18:12:47.930Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `fc4a3ddb` | Multi-dimensional audit evidence | 2026-12-28T18:12:55.345Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `ebf6ac9a` | Multi-dimensional audit evidence | 2026-12-28T18:12:57.400Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `39691a19` | Multi-dimensional audit evidence | 2026-12-28T18:13:00.521Z |

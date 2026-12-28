@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T17:55:54.620Z",
+  "last_updated": "2026-12-28T18:13:00.531Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "048657bbb3e5fbb5321c2b0d19c148c68afdc9d5aad1d5f81f4f79442de06cce",
-      "verified_at": "2026-12-24T10:11:04.247Z",
+      "content_hash": "ce7a8a64925ba76f762b22f2692fd28b0254d2753b957bbbd6f906669d2d3001",
+      "verified_at": "2026-12-28T18:12:57.409Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:11:04.247Z"
+      "last_updated": "2026-12-28T18:12:57.409Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "da41c074ccc7d16f22352a27934660645ce6b380e41ed61801742b2062e7dca9",
-      "verified_at": "2026-12-25T20:00:06.508Z",
+      "content_hash": "49c49ee33742bed1da37fd9feddc083b2ba0e910e7dfe49a1734109a2eedf3c3",
+      "verified_at": "2026-12-28T18:12:47.939Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T20:00:06.508Z"
+      "last_updated": "2026-12-28T18:12:47.939Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "752eabc264e269a343c7ed3987ca24749ec3733ad426f89333ac2b85c2b44c8e",
-      "verified_at": "2026-12-25T17:36:31.460Z",
+      "content_hash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
+      "verified_at": "2026-12-28T18:13:00.530Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T17:36:31.460Z"
+      "last_updated": "2026-12-28T18:13:00.530Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "a59a6a8d39de5156983b8c2ae8713ec5e2f3611923716a1a2c74c66d60659279",
-      "verified_at": "2026-12-25T18:37:16.336Z",
+      "content_hash": "6648bdfbc7f8353a4bf5feddb3f54fd7fa58cc86ea7ac75aa12e12406af54dad",
+      "verified_at": "2026-12-28T18:12:55.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T18:37:16.336Z"
+      "last_updated": "2026-12-28T18:12:55.355Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
