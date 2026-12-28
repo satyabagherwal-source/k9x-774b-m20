@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T03:42:15.099Z",
+  "last_updated": "2026-12-28T04:00:18.931Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41820,
+  "total_items": 41826,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216073,8 +216073,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "7c9301c1",
-      "content_hash": "4534f3c9449e04e00fe6b66a2e4ac47608bbe3da6f4944e65440afb8fbe553a4",
+      "source_version": "21523609",
+      "content_hash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216292,6 +216292,11 @@
           "number": 16060,
           "title": "allow discarding drafts when saving on quit fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16231,
+          "title": "preserve token boundaries around block comments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216299,7 +216304,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T13:40:42.093Z",
+      "verified_at": "2026-12-28T04:00:05.537Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216341,10 +216346,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "7c9301c1",
-      "content_hash": "bbb7821e068f9587543682ef4215a98eb413588f9ff1e762209323042f0e5484",
+      "source_version": "21523609",
+      "content_hash": "7cf0ebfed0bc7518f655d7fa56a232b971f86c8d8a27da13b0b5ceb26e48d504",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T13:40:43.392Z"
+      "persisted_at": "2026-12-28T04:00:07.134Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216353,10 +216358,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "b793d2ae",
-      "content_hash": "f6f8a01992e67bebcaacf2730cbd480af1393c5d93aeb1b91536f3e9920ee3dc",
+      "source_version": "21523609",
+      "content_hash": "831d8dfa38b92c4bf9e7289a45bc38689418df92f84225c510d3eb339b3a8bb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T04:00:59.514Z"
+      "persisted_at": "2026-12-28T04:00:07.612Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -223148,13 +223153,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
-      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "source_version": "HEAD",
-      "content_hash": "74ace68399ec186afbc4bb9c7f20ab5b5d661ebb240cfac2afd45adb1438449b",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "1bb2d7a9",
+      "content_hash": "18de8759f30fa2d895f2ef40be3839c6aa50b34c64fa15feb928df7c10182d71",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T17:43:00.481Z"
+      "persisted_at": "2026-12-28T04:00:09.739Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -250396,8 +250401,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "cdbb11ce",
-      "content_hash": "b07ef3b955da9d20db0519993e5dcf74adc98b79cc14fc82d2f7adc82cca1059",
+      "source_version": "f9549571",
+      "content_hash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -250515,6 +250520,11 @@
           "number": 15867,
           "title": "Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so inter",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16230,
+          "title": "Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250522,7 +250532,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:30:00.471Z",
+      "verified_at": "2026-12-28T03:59:52.729Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250564,10 +250574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "cdbb11ce",
-      "content_hash": "d24e3cb13dd3e3550ba84648da0308e0fce836c2117f10564042faa13249c374",
+      "source_version": "f9549571",
+      "content_hash": "33673eea7bae6ca1687b72ac24706a72d08eca69875b3fb79dc3a73e3112f137",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T05:30:01.696Z"
+      "persisted_at": "2026-12-28T03:59:54.385Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -250576,10 +250586,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "cdbb11ce",
-      "content_hash": "dcdd1bcce2a41e114e6b764e48cf32e671e3a45fe8812f498e9808bd73f25c1e",
+      "source_version": "f9549571",
+      "content_hash": "c22874bc7b27338062e8fc25a1b0d03bd0e355197df0c873a8f92cd9adca886e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T05:30:02.015Z"
+      "persisted_at": "2026-12-28T03:59:54.949Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -250729,9 +250739,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "31907cfdd5547f9fde9165544a4ac1d4878d31d4fdf8cd039a825f1f253cab57",
+      "content_hash": "718db3f081f9d8be2bacb7256cc50da21e0bbeaead26061513933b1df7a07762",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T05:30:11.985Z"
+      "persisted_at": "2026-12-28T04:00:14.823Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -250741,9 +250751,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0aebc22fbdc78076fb95197370b05cfb92f9f41c559c30838b2b6b037f2eeb1",
+      "content_hash": "53b8a2b6ec81c40699624af03420e36db09690038f9d161a3c97423510df3b25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T05:30:12.294Z"
+      "persisted_at": "2026-12-28T04:00:15.273Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -256642,10 +256652,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "c55232c6",
-      "content_hash": "11c15488e1b686d5affe7ff6e556332fe83a54eb79fa293b717b51107aec20dc",
+      "source_version": "1bb2d7a9",
+      "content_hash": "e4cb5124cb45650219d2ed92992fb1075501920b4041140612c4a7728d0ee0e0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T17:42:49.827Z"
+      "persisted_at": "2026-12-28T04:00:09.284Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -259912,7 +259922,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
+      "content_hash": "789b919a61853a05955c9d04da69800ea5963e41bac08181a44521fa41c62a93",
       "dossier_path": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "promoted_rules": [],
@@ -259921,7 +259931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T03:47:02.484Z",
+      "verified_at": "2026-12-28T03:59:50.304Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259938,9 +259948,9 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "repository": "vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "26f5f0142bc1e817988d2cb47f3259867343d4a5a37759e9ca953683db238179",
+      "content_hash": "f33b63e6c096335101945c96487483e74e97609a8894fb0c53ba58e2207985d5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T03:47:03.473Z"
+      "persisted_at": "2026-12-28T03:59:51.406Z"
     },
     "learn-github-milvus-io-milvus": {
       "learning_id": "learn-github-milvus-io-milvus",
@@ -260209,9 +260219,9 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "repository": "hf-vllm-sr-d3-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b466c2f1ee5e05ab404e236e4d3e8e388900881ab2c92f22a772597b49a2cbf",
+      "content_hash": "d53e4b92c7d28f1b6dbafcc4864d7a0464951333e99864a50fde4d790bcbaa95",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T03:47:19.056Z"
+      "persisted_at": "2026-12-28T04:00:16.272Z"
     },
     "learn-github-fallow-rs-fallow": {
       "learning_id": "learn-github-fallow-rs-fallow",
@@ -263887,9 +263897,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "da67b3b6b9ff79c6f9a8e4879eaa4326dbc87bdf648d813619256f1eed65541c",
+      "content_hash": "b6503fe7eda92bf2e282c0bde87e031f6e71bd719446b80c7f99a220992a1f5c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:14:17.916Z"
+      "persisted_at": "2026-12-28T04:00:18.487Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -263899,9 +263909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "455ac6fe9f9410abb6ba86aceecb481e9e8e60583f20cdb0b925604768667898",
+      "content_hash": "17972e4c4f8dd6a85f830bae294cfd09f035b7432ae95b9ceba7675323111049",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:14:18.345Z"
+      "persisted_at": "2026-12-28T04:00:18.931Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -589436,6 +589446,82 @@
       "content_hash": "39121fea38ada592a4edeb9b9f543abaab94e6dbdea9ab340fbb8ab7f99bda23",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T03:42:10.730Z"
+    },
+    "rule-16230": {
+      "learning_id": "rule-16230",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16230,
+      "title": "Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "f9549571",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T03:59:52.729Z"
+    },
+    "candidate_directive-remove-tcmalloc_sonic_span_bitmap_ablation": {
+      "item_id": "candidate_directive-remove-tcmalloc_sonic_span_bitmap_ablation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-18UE-remove-tcmalloc_sonic_span_bitmap_ablation.md",
+      "title": "Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f0ffaaa42f6b1e7a1b34a845fbce3f72f1617f95e447d6f7dc5e098ee9f3e14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:00:14.343Z"
+    },
+    "rule-16231": {
+      "learning_id": "rule-16231",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16231,
+      "title": "preserve token boundaries around block comments",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "21523609",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T04:00:05.537Z"
+    },
+    "candidate_directive-preserve-token-boundaries-around-block-comments": {
+      "item_id": "candidate_directive-preserve-token-boundaries-around-block-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-12WU-preserve-token-boundaries-around-block-comments.md",
+      "title": "preserve token boundaries around block comments",
+      "repository": "t8y2/dbx",
+      "source_version": "21523609",
+      "content_hash": "95158d58a125d8e9b776dd4baa42b3fb5dde466aaed7a12ae2004f005f39fcd2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:00:06.655Z"
+    },
+    "candidate_directive-move-openai-image-gen-to-active-gpt-image-models": {
+      "item_id": "candidate_directive-move-openai-image-gen-to-active-gpt-image-models",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-14H6-move-openai-image-gen-to-active-gpt-image-models.md",
+      "title": "move openai-image-gen to active GPT image models",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "1bb2d7a9",
+      "content_hash": "9c4a44039b871a0aceeca1b38ad046686b03bae83535b69831b754b0ad9abe36",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T04:00:08.684Z"
+    },
+    "candidate_directive-sql-preserve-token-boundaries-around-block-comments": {
+      "item_id": "candidate_directive-sql-preserve-token-boundaries-around-block-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1BON-sql-preserve-token-boundaries-around-block-comments.md",
+      "title": "sql): preserve token boundaries around block comments",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b9980a80c493a424993af06f840dc7b32ffbc9a3960b3c58999303df8e5b058",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T04:00:18.024Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "7c9301c1",
+  "source_version": "21523609",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T13:40:43.008Z",
+  "timestamp": "2026-12-28T04:00:06.655Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `7c9301c1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T13:40:43.008Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `21523609`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T04:00:06.655Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `7c9301c1`)
+- **Target Repository**: `t8y2/dbx` (Commit: `21523609`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T13:40:40.597Z  
+> **Harvest Timestamp**: 2026-12-28T04:00:03.999Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34653 stars
+- **Stars / Engagement**: 34739 stars
 
 ---
 
@@ -2036,17 +2036,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17929** (2026-12-26): **[Bug] PostgreSQL「用户与权限」中，未勾选的库缺少 CONNECT 权限会禁用目标库的表级授权**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  PostgreSQL（服务端版本未确认）  ### 问题描述 / Problem description  在「用户与权限」里只给一个库中的一张表授权，DBX 却提示无法连接另一个未勾选的库，无法进入授权 SQL 预览。以下均为示例名称。  **复现步骤**  1. 在同一 PostgreSQL 实例上准备两个能在 DBX 中列出的库 `db_a` 和 `db_b`。连接账号为非超级用户，可连接 `db_a` 且拥有目标表，但对 `db_b` 没有 `CONNECT` 权限。 2. 以该账号连接 `db_a`，打开「用户与权限」，选择一个尚未获得目标表读取权限的角色。 3. 在「权限编辑」中选择表级权限，仅勾选 `db_a`，选择「只读」→「指定表」，勾选一张表。保持 `db_b` 未勾选。  **期望结果**  能预览并提交针对 `db_a` 所选表的授权。如果无法读取 `db_b` 的权限，仅在该库提示错误，不影响其他库。  **实际结果**  界面已显示「已选 1 张表」，但「授权」和「撤权」按钮均为灰色，无法预览授权 SQL。权限编辑区的报错指向未勾选的 `db_b`。  ```text PostgreSQL connection failed: FATAL: permission denied for database "db_b" DETAIL: User does not have CONNECT privilege. (SQLSTATE 42501) ```  ### 支持信息 / Support information  - DBX v0.6.85-beta.20261224.1 - 桌面端 - Windows 11 - x86_64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  **可能的原因（根据对应版本源码）**  [loadCurrentTableGrants()](https://github.com/t8y2/dbx/blob/v0.6.85-beta.20261224.1/apps/desktop/src/components/admin/DatabaseUserAdmin.vue#L393-L425) 对整个数据库列表使用 `Promise.all` 读取表权限。任一库连接失败都会清空结果，并将 `currentTableGrantsLoaded` 设为 `false`。这会让 PostgreSQL 的 [tableGrantDiffReady](https://github.com/t8y2/dbx/blob/v0.6.85-beta.20261224.1/apps/desktop/src/components/admin/DatabaseUserAdmin.vue#L239) 为假，进而[禁用两个按钮](https://github.com/t8y2/dbx/blob/v0.6.85-beta.20261224.1/apps/desktop/src/components/admin/DatabaseUserAdmin.vue#L1495-L1499)。  建议按库记录权限加载状态，仅在所选目标库的权限未能读取时阻止相关操作。加
+- **Issue #17963** (2026-12-27): **[Bug] 导出数据字典界面按钮布局、列名含义与滚动条显示异常**
+  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.85 (0.6.85-beta.20261224.1) - 运行环境：桌面端 - 操作系统：Windows 11 (10.0.22000.2538) - 系统架构：x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.89 - User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0  ## 功能入口  表 -> 结构工具 -> 导出数据字典  ## 问题描述  ### 1. 界面按钮摆放异常  用户反馈“导出数据字典”各界面中的按钮摆放存在异常：  - 按钮上下未居中。 - 按钮过于靠近右侧边框，建议参考其他界面，在右侧保留一定间距。  截图中底部“上一步”“下一步”按钮位于右下角附近，箭头指向该按钮区域。  ### 2. 导出文档列名与勾选含义问题  在“调整布局”的文档预览中，字段表格包含“允许为空”和“额外”两列。  用户反馈：  - “允许为空”列下打勾实际表示“不为空”，与列名含义刚好相反。 - “额外”两个字应该是“注释”。  截图中表 ZT_TB 的字段表可见“允许为空”列第一行有勾选标记，“额外”列为空，并有箭头指向相关列。  ### 3. 滚动条异常  用户反馈滚动条存在以下问题：  - 滚动条太细。 - 鼠标放上去后，滚动条不见了。  截图中可见滚动条显示较细。  ## 期望行为  - 按钮应在界面中垂直居中，并与右侧边框保留合理间距，可参考其他界面。 - “允许为空”列的勾选含义应与列名一致；如果勾选代表“不为空”，需要调整列名或勾选逻辑。 - “额外”列名改为“注释”。 - 滚动条不应过细，鼠标悬停时不应消失。  ## 补充信息  - 未提供日志或错误信息。 - 未提供更具体的复现步骤，仅提供功能入口和截图。 - 截图中的对象名包括 LDDATA.LDDATA.TEST_TB、ZT_TB 等。  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/e5cdf9d5-a228-4972-8285-fdadbc6221b0/1-4d4e110c-09a7-46b9-bdeb-a280bbad2e9b.png)  ![DBX issue image 2](https://dl.dbxio.com/issue-feedback/2026/12/e5cdf9d5-a228-4972-8285-fdadbc6221b0/2-a501e6f6-846f-43e8-97bc-aa5c7e69f13a.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
   **Post-Mortem & Fix Analysis**:
+  > up
   > /claim
-  > ✅ @sudacc1208 已认领 #17929，开始处理吧！
 
-- **Issue #17919** (2026-12-25): **[Bug] 同一个连接，采用海量驱动无法显示每张表统计的行数和大小，pg的驱动却可以**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Vastbase G100 V2.2   ### 问题描述 / Problem description  1. 使用 海量的驱动连接，点击查看库信息时，表的行数和大小统计时空白，但是换成pgsql驱动就正常。  <img width="1230" height="866" alt="image" src="https://github.com/user-attachments/assets/a3a31c58-9180-461b-8e2d-8b90c50f112f" />  <img width="1089" height="534" alt="image" src="https://github.com/user-attachments/assets/5fe3acad-59fd-4c9b-aab6-ceb2fd23b9d8" />  同一个连接，同一个库。  ### 支持信息 / Support information  DBX 版本: v0.6.85 (0.6.85-beta.20261224.1) 运行环境: 桌面端 操作系统: macOS 27.3 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: dameng/dm, etcd, jdbc, mongodb, mq/rocketmq, mysql, mysql/mariadb, plugin, postgres, redis, vastbase 本地驱动版本: dameng 0.1.113, duckdb 0.1.49, etcd 0.1.51, gbase8a 0.1.97, h2 0.1.103, mongodb 0.1.106, oracle 0.1.89, rabbitmq 0.1.23, rocketmq 0.1.23, vastbase 0.1.62  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
+- **Issue #17961** (2026-12-26): **[Bug] webdav无法清空保存**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  wedav  ### 问题描述 / Problem description  清空了现有的webdav信息，重启程序后之前的webdav配置信息又回来了，现在需要彻底清空关闭wedav的功能  ### 支持信息 / Support information  v0.6.85  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ✅ @ThugKd 已认领 #17919，开始处理吧！
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #15531 - #6983 - #6984  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+  > /claim  已实现修复并提交 PR #17966：监听 WebDAV 配置字段清空并即时持久化，同时新增「清空配置」按钮用于忘记已保存密码、清除本地存储并关闭自动上传。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2063,1009 +2063,397 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `904a7e33` (2026-12-26)
-**Commit Message**: fix(desktop): allow discarding drafts when saving on quit fails (#17924)
+### Incident Patch 1: `5b1a42a7` (2026-12-27)
+**Commit Message**: fix(sql): preserve token boundaries around block comments
 
-Keep the native quit request alive while showing the storage error and a choice to cancel or continue without saving. Share cleanup with the successful path and ignore stale completions after cancellation.
-
-Fixes #17880
-
-**File**: `apps/desktop/src/App.vue` (modified, +32/-38)
+**File**: `crates/dbx-sql-core/src/sql_editability.rs` (modified, +32/-0)
 ```diff
-@@ -91,7 +91,6 @@ import { useScheduledDatabaseBackups } from "@/composables/useScheduledDatabaseB
- import { appShellMinSizeStyleForScale, shouldDrawDesktopWindowFrame, shouldDrawLinuxFloatingFrame, useWindowControls } from "@/composables/useWindowControls";
- import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
- import { createOpenTabsRestorationBarrier, initializeDesktopOpenTabs, initializeOpenTabs, type OpenTabsRestorationBarrier } from "@/lib/app/openTabsStartup";
--import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
- import { useSaveSqlFolderSelection } from "@/composables/useSaveSqlFolderSelection";
- import "@/i18n";
- import { translateBackendError } from "@/i18n/backend-errors";
-@@ -295,6 +294,7 @@ const UpdateDialog = defineAsyncComponent(() => import("@/components/layout/Upda
- const CloseActionPromptDialog = defineAsyncComponent(() => import("@/components/layout/CloseActionPromptDialog.vue"));
- const AiRunsClosePromptDialog = defineAsyncComponent(() => import("@/components/layout/AiRunsClosePromptDialog.vue"));
- const BackgroundTasksClosePromptDialog = defineAsyncComponent(() => import("@/components/layout/BackgroundTasksClosePromptDialog.vue"));
-+const DraftPersistFailureDialog = defineAsyncComponent(() => import("@/components/layout/DraftPersistFailureDialog.vue"));
- const LoginPage = defineAsyncComponent(() => import("@/components/auth/LoginPage.vue"));
- const QuickOpenDialog = defineAsyncComponent(() => import("@/components/quick-open/QuickOpenDialog.vue"));
- const TabSwitcherDialog = defineAsyncComponent(() => import("@/components/tabs/TabSwitcherDialog.vue"));
-@@ -446,7 +446,7 @@ function updateBlockingConfigState(): UpdateBlockingConfigState {
-   return {
-     pendingAppClose: pendingAppCloseAction.value !== null,
-     saveCloseConfirm: queryStore.showCloseConfirm && queryStore.isConfirmingAppClose,
--    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value,
-+    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value || !!draftPersistFailure.value,
-     connectionDialog: showConnectionDialog.value,
-     saveSqlDialog: showSaveSqlDialog.value,
-     ddlDialog: showQueryEditorDdlDialog.value,
-@@ -829,7 +829,6 @@ const saveSqlNewFolderInputRef = ref<InstanceType<typeof Input> | null>(null);
- const pendingSaveAndCloseTabId = ref<string | null>(null);
- const pendingPrevActiveTabId = ref<string | null>(null);
- const pendingSaveShouldCloseTab = ref(true);
--const pendingAppCloseAction = ref<AppCloseAction | null>(null);
- const pendingCloseActionChoice = ref(false);
- const showAiRunsClosePrompt = ref(false);
- // 后台任务运行中退出的确认框（#13281）：仅 quit 需要确认，hide（最小化到托盘）不中断任务。
-@@ -1643,14 +1642,28 @@ const { setupTauriListeners, cleanupTauriListeners } = useTauriEvents({
-   openPluginInstallDeepLink,
-   refreshPluginWorkbenches,
- });
--const { showCloseActionPrompt, isQuitPrepared, cancelAppQuit, chooseQuit, chooseMinimize, cancelCloseActionPrompt, performCloseAction, setupCloseActionPromptListener, cleanupCloseActionPromptListener } = useCloseActionPrompt({
-+const {
-+  showCloseActionPrompt,
-+  pendingAppCloseAction,
-+  isQuitPrepared,
-+  draftPersistFailure,
-+  finishCloseWithRequiredPersist,
-+  discardDraftsAndClose,
-+  cancelPendingAppClose,
-+  cancelAppQuit,
-+  chooseQuit,
-+  chooseMinimize,
-+  cancelCloseActionPrompt,
-+  performCloseAction,
-+  setupCloseActionPromptListener,
-+  cleanupCloseActionPromptListener,
-+} = useCloseActionPrompt({
-   requestClose: requestAppClose,
--  onQuitCancelled: () => {
--    if (pendingAppCloseAction.value === "quit") {
--      queryStore.cancelClosePendingTab();
--      resetPendingAppClose();
--    }
--  },
-+  onQuitCancelled: () => queryStore.cancelClosePendingTab(),
-+  persist: () => queryStore.flushPendingPersist(),
-+  beforeQuit: disposeRuntimeBeforeQuit,
-+  onReset: resetPendingAppClose,
-+  onCloseError: (error) => toast(String(error), 8000),
- });
- useVisibilityChange();
- useWebDavAutoUpload();
-@@ -2783,13 +2796,11 @@ function cancelPendingSaveAndClose() {
-   cancelPendingAppClose();
- }
- 
--function cancelPendingAppClose() {
--  if (pendingAppCloseAction.value === "quit" || isQuitPrepared.value) cancelAppQuit();
--  resetPendingAppClose();
-+function disposeRuntimeBeforeQuit() {
-+  return disposeAllSqlServerActivityTraces().catch(() => undefined);
- }
- 
- function resetPendingAppClose() {
--  pendingAppCloseAction.value = null;
-   pendingCloseActionChoice.value = false;
-   showAiRunsClosePrompt.value = false;
-   aiRunsQuitConfirmed = false;
-@@ -2819,34 +2830,16 @@ async function finishPendingAppClose(action: AppCloseAction) {
-     showCloseActionPrompt.value = true;
-     return;
-   }
--  pendingAppCloseAction.value = null;
-   pendingSaveShouldCloseTab.value = true;
--  if (action === "quit") isQuitPrepared.value = true;
--  const disposeRuntimeBeforeClose = () => 
-```
-
-**File**: `apps/desktop/src/components/layout/DraftPersistFailureDialog.vue` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+<script setup lang="ts">
-+import { useI18n } from "vue-i18n";
-+import { Button } from "@/components/ui/button";
-+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-+import type { DraftPersistFailure } from "@/lib/app/appClosePersistence";
-+
-+defineProps<{ failure: DraftPersistFailure }>();
-+const emit = defineEmits<{ cancel: []; discard: [] }>();
-+const { t } = useI18n();
-+const discardLabels = {
-+  quit: "settings.appCloseDiscardDraftsQuit",
-+  window: "settings.appCloseDiscardDraftsWindow",
-+  hide: "settings.appCloseHideWithoutSaving",
-+};
-+</script>
-+
-+<template>
-+  <Dialog open @update:open="!$event && emit('cancel')">
-+    <DialogContent class="sm:max-w-[480px]" @interact-outside.prevent>
-+      <DialogHeader>
-+        <DialogTitle class="pr-6">{{ t("settings.appCloseDraftPersistTitle") }}</DialogTitle>
-+        <DialogDescription class="max-h-[40vh] overflow-y-auto whitespace-pre-wrap select-text">{{ t("settings.appCloseDraftPersistFailed", { message: failure.message }) }}</DialogDescription>
-+      </DialogHeader>
-+      <DialogFooter>
-+        <Button type="button" variant="outline" @click="emit('cancel')">{{ t("common.cancel") }}</Button>
-+        <Button type="button" variant="destructive" class="h-auto py-1.5 whitespace-normal" @click="emit('discard')">{{ t(discardLabels[failure.action]) }}</Button>
-+      </DialogFooter>
-+    </DialogContent>
-+  </Dialog>
-+</template>
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useCloseActionPrompt.spec.ts` (added, +220/-0)
-```diff
-@@ -0,0 +1,220 @@
-+// @vitest-environment happy-dom
-+import { createApp, h, nextTick } from "vue";
-+import { createI18n } from "vue-i18n";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import DraftPersistFailureDialog from "@/components/layout/DraftPersistFailureDialog.vue";
-+import en from "@/i18n/locales/en";
-+import { useCloseActionPrompt } from "../useCloseActionPrompt";
-+
-+const native = vi.hoisted(() => {
-+  const listeners = new Map<string, (event: { payload?: unknown }) => void>();
-+  return {
-+    listeners,
-+    listen: async (event: string, listener: (event: { payload?: unknown }) => void) => {
-+      listeners.set(event, listener);
-+      return () => listeners.delete(event);
-+    },
-+    invoke: vi.fn().mockResolvedValue(undefined),
-+    completeAppClose: vi.fn().mockResolvedValue(undefined),
-+    completeWindowClose: vi.fn().mockResolvedValue(undefined),
-+  };
-+});
-+vi.mock("@/stores/settingsStore", () => ({ useSettingsStore: () => ({ desktopSettings: { quit_on_close: false, close_action_prompted: true } }) }));
-+vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
-+vi.mock("@/lib/backend/api", () => native);
-+vi.mock("@tauri-apps/api/core", () => native);
-+vi.mock("@tauri-apps/api/event", () => native);
-+vi.mock("@tauri-apps/api/webviewWindow", () => ({ getCurrentWebviewWindow: () => ({ label: "main", listen: native.listen }) }));
-+
-+const message = "database disk image is malformed";
-+const persist = vi.fn<() => Promise<void>>();
-+const beforeQuit = vi.fn<() => Promise<void>>();
-+const onCloseError = vi.fn();
-+let flow: ReturnType<typeof useCloseActionPrompt>;
-+let app: ReturnType<typeof createApp>;
-+let pending: Promise<void>;
-+
-+function request(target: "quit" | "window" | "settings", quitRequestId?: string) {
-+  native.listeners.get("dbx-app-close-requested")!({ payload: { target, quitRequestId, windowLabel: "main" } });
-+  return pending;
-+}
-+
-+function externalCancel() {
-+  native.listeners.get("dbx-app-quit-cancelled")!({});
-+}
-+
-+function click(label: string) {
-+  const button = Array.from(document.querySelectorAll("button")).find((button) => button.textContent?.trim() === label);
-+  expect(button).toBeDefined();
-+  button!.click();
-+  return pending;
-+}
-+
-+beforeEach(async () => {
-+  vi.clearAllMocks();
-+  persist.mockResolvedValue(undefined);
-+  beforeQuit.mockResolvedValue(undefined);
-+  flow = useCloseActionPrompt({
-+    requestClose: (action) => {
-+      pending = flow.finishCloseWithRequiredPersist(action);
-+    },
-+    persist,
-+    beforeQuit,
-+    onQuitCancelled: vi.fn(),
-+    onReset: vi.fn(),
-+    onCloseError,
-+  });
-+  flow.setupCloseActionPromptListener();
-+  await vi.dynamicImportSettled();
-+  app = createApp({
-+    render() {
-+      const failure = flow.draftPersistFailure.value;
-+      return failure && h(DraftPersistFailureDialog, { failure, onCancel: flow.cancelPendingAppClose, onDiscard: () => (pending = flow.discardDraftsAndClose()) });
-+    },
-+  });
-+  app.use(createI18n({ legacy: false, locale: "en", messages: { en } }));
-+  app.mount(document.createElement("div"));
-+});
-+
-+afterEach(() => {
-+  flow.cleanupCloseActionPromptListener();
-+  app.unmount();
-+});
-+
-+describe("draft persistence during close", () => {
-+  it("persists before cleanup and keeps a successful quit prepared for other windows", async () => {
-+    await request("quit", "first");
-+    expect(persist).toHaveBeenCalledBefore(beforeQuit);
-+    expect(beforeQuit).toHaveBeenCalledBefore(native.completeAppClose);
-+    expect(native.completeAppClose).toHaveBeenCalledWith("quit", "first");
-+    expect(flow.isQuitPrepared.value).toBe(true);
-+    expect(flow.draftPersistFailure.value).toBeNull();
-+    externalCancel();
-+    expect(flow.isQuitPrepared.value).toBe(false);
-+  });
-+
-+  it.each([en.common.cancel, "Close"])("shows the real error without cancelling, then %s cancels the original request and allows retry", async (label) => {
-+    persist.mockRejectedValueOnce(new Error(message));
-+    await request("quit", "first");
-+    expect(document.body.textContent).toContain(message);
-+    expect(flow.pendingAppCloseAction.value).toBe("quit");
-+    expect(flow.isQuitPrepared.value).toBe(false);
-+    expect(native.invoke).not.toHaveBeenCalledWith("cancel_app_quit", expect.anything());
-+    expect(beforeQuit).not.toHaveBeenCalled();
-+    expect(native.completeAppClose).not.toHaveBeenCalled();
-+
-+    await click(label);
-+    expect(native.invoke).toHaveBeenCalledWith("cancel_app_quit", { quitRequestId: "first" });
-+    expect(flow.pendingAppCloseAction.value).toBeNull();
-+    expect(flow.draftPersistFailure.value).toBeNull();
-+    await request("quit", "second");
-+    expect(native.completeAppClose).toHaveBeenCalledWith("quit", "second");
-+  });
-+
-+  it("discards once, prepares quit again and uses the original request ID without retrying persistence", async () => {
-+    persist.mockRejectedValueOnce(message);
-+    await request("quit", "first");
-+    exp
-```
-
-**File**: `apps/desktop/src/composables/useCloseActionPrompt.ts` (modified, +28/-15)
-```diff
-@@ -1,10 +1,11 @@
--import { ref } from "vue";
-+import { reactive, ref, toRefs } from "vue";
-+import { createAppClosePersistence, type AppCloseAction, type AppClosePersistenceOptions, type AppCloseState } from "@/lib/app/appClosePersistence";
- import { useSettingsStore } from "@/stores/settingsStore";
- import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
- import * as api from "@/lib/backend/api";
- import { invoke } from "@tauri-apps/api/core";
- 
--export type AppCloseAction = "quit" | "hide" | "window";
-+export type { AppCloseAction };
- type AppCloseRequestTarget = "settings" | "quit" | "window";
- 
- export interface AppCloseRequestOptions {
-@@ -25,10 +26,16 @@ function parseCloseRequestPayload(payload: AppCloseRequestEventPayload | undefin
-   return { target: payload === "quit" || payload === "window" ? payload : "settings" };
- }
- 
--export function useCloseActionPrompt(options: { requestClose: (action: AppCloseAction, requestOptions?: AppCloseRequestOptions) => void; onQuitCancelled?: () => void }) {
-+interface CloseActionPromptOptions extends Omit<AppClosePersistenceOptions, "close" | "cancelQuit"> {
-+  requestClose: (action: AppCloseAction, requestOptions?: AppCloseRequestOptions) => void;
-+  onQuitCancelled: () => void;
-+}
-+
-+export function useCloseActionPrompt(options: CloseActionPromptOptions) {
-   const settingsStore = useSettingsStore();
-   const showCloseActionPrompt = ref(false);
--  const isQuitPrepared = ref(false);
-+  const state = reactive<AppCloseState>({ pendingAppCloseAction: null, isQuitPrepared: false, draftPersistFailure: null });
-+  const persistence = createAppClosePersistence(state, { ...options, close: performCloseAction, cancelQuit: cancelAppQuit });
-   let quitRequestId: string | undefined;
-   const unlistenHandles: Array<() => void> = [];
- 
-@@ -43,16 +50,11 @@ export function useCloseActionPrompt(options: { requestClose: (action: AppCloseA
-       await api.completeWindowClose();
-       return;
+@@ -1111,6 +1111,8 @@ fn strip_sql_comments(sql: &str) -> String {
+                     }
+                     previous = next;
+                 }
++                // A comment separates tokens like whitespace: `users/* x */WHERE` is `users WHERE`.
++                result.push(' ');
+             }
+             _ => result.push(ch),
+         }
+@@ -1430,6 +1432,36 @@ mod tests {
+         assert!(analysis.select_star);
      }
--    try {
--      await api.completeAppClose(action, action === "quit" ? quitRequestId : undefined);
--    } catch (error) {
--      if (action === "quit") cancelAppQuit();
--      throw error;
--    }
-+    await api.completeAppClose(action, action === "quit" ? quitRequestId : undefined);
-   }
  
-   function cancelAppQuit() {
--    isQuitPrepared.value = false;
-+    state.isQuitPrepared = false;
-     void invoke("cancel_app_quit", { quitRequestId }).catch(() => {});
-     quitRequestId = undefined;
-   }
-@@ -99,16 +101,24 @@ export function useCloseActionPrompt(options: { requestClose: (action: AppCloseA
-         .listen<AppCloseRequestEventPayload>("dbx-app-close-requested", (event: AppCloseRequestPayload) => {
-           const request = parseCloseRequestPayload(event.payload);
-           if (request.windowLabel && request.windowLabel !== currentWindow.label) return;
--          if (request.target === "quit") quitRequestId = request.quitRequestId;
-+          if (request.target === "quit" && request.quitRequestId) {
-+            quitRequestId = request.quitRequestId;
-+            // A pending window close or hide cannot approve Quit. Release the native
-+            // request before its target window can disappear, keeping the local decision.
-+            if (state.pendingAppCloseAction === "window" || state.pendingAppCloseAction === "hide") {
-+              cancelAppQuit();
-+              return;
-+            }
-+          }
-           handleCloseRequest(request.target);
-         })
-         .then((unlisten) => {
-           unlistenHandles.push(unlisten);
-           return import("@tauri-apps/api/event").then(({ listen }) =>
-             listen("dbx-app-quit-cancelled", () => {
--              isQuitPrepared.value = false;
-               quitRequestId = undefined;
--              options.onQuitCancelled?.();
-+              if (state.pendingAppCloseAction === "quit") options.onQuitCancelled();
-+              if (state.pendingAppCloseAction === "quit" || state.isQuitPrepared) persistence.reset();
-             }),
-           );
-         })
-@@ -128,7 +138,10 @@ export function useCloseActionPrompt(options: { requestClose: (action: AppCloseA
- 
-   return {
-     showCloseActionPrompt,
--    isQuitPrepared,
-+    ...toRefs(state),
-+    finishCloseWithRequiredPersist: persistence.finish,
-+    discardDraftsAndClose: persistence.discard,
-+    cancelPendingAppClose: persistence.cancel,
-     cancelAppQuit,
-     chooseQuit,
-     chooseMinimize,
-```
-
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +5/-1)
-```diff
-@@ -8979,7 +8979,11 @@ export default withEnglishFallback({
-     appCloseUnsavedTabsModePrompt: "Yadda saxlamaq lazım olub-olmadığını soruş",
-     appCloseUnsavedTabsModeKeepDrafts: "Çıx və qaralamaları saxla",
-     appCloseUnsavedTabsModeHint: 'Qaralamalar yadda saxlanmamış vərəqlər kimi saxlanılır və DBX-i növbəti dəfə başlatdıqda bərpa olunur. Bunun üçün "Başladıqda vərəqləri bərpa et" parametri "Vərəqləri saxlama" olaraq təyin edilməməlidir.',
--    appCloseDraftPersistFailed: "DBX açıq vərəqlərin qaralamalarını yadda saxlaya bilmədi, buna görə çıxış ləğv edildi. Disk sahəsini və fayl icazələrini yoxlayın, sonra yenidən cəhd edin. Təfərrüatlar: {message}",
-+    appCloseDraftPersistTitle: "Açıq vərəqlərin qaralamalarını saxlamaq mümkün olmadı",
-+    appCloseDraftPersistFailed: "Davam etsəniz, DBX növbəti dəfə işə salındıqda saxlanılmamış dəyişikliklər bərpa olunmaya bilər.\nTəfərrüatlar: {message}",
-+    appCloseDiscardDraftsQuit: "Qaralamaları at və çıx",
-+    appCloseDiscardDraftsWindow: "Qaralamaları at və pəncərəni bağla",
-+    appCloseHideWithoutSaving: "Saxlamadan sistem panelinə kiçilt",
-     savedSqlOpenTarget: "Yadda saxlanılmış SQL üçün standart hədəf",
-     savedSqlOpenTargetSaved: "Yadda saxlanılmış hədəf",
-     savedSqlOpenTargetSavedDescription: "SQL faylı ilə saxlanılmış əlaqədən, verilənlər bazasından və sxemdən istifadə et.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +5/-1)
-```diff
-@@ -12046,7 +12046,11 @@ export default {
-     appCloseUnsavedTabsModePrompt: "Ask whether to save",
-     appCloseUnsavedTabsModeKeepDrafts: "Quit and keep drafts",
-     appCloseUnsavedTabsModeHint: 'Drafts are kept as unsaved tabs and restored the next time you start DBX. This requires "Restore tabs on launch" to not be set to "Do not keep tabs".',
--    appCloseDraftPersistFailed: "DBX could not save the open tab drafts, so quitting was cancelled. Check disk space and file permissions, then try again. Details: {message}",
-+    appCloseDraftPersistTitle: "Could not save open tab drafts",
-+    appCloseDraftPersistFailed: "If you continue, DBX may not be able to restore unsaved changes the next time it starts.\nDetails: {message}",
-+    appCloseDiscardDraftsQuit: "Discard drafts and quit",
-+    appCloseDiscardDraftsWindow: "Discard drafts and close window",
-+    appCloseHideWithoutSaving: "Minimize to tray without saving",
-     savedSqlOpenTarget: "Default target for saved SQL",
-     savedSqlOpenTargetSaved: "Saved target",
-     savedSqlOpenTargetSavedDescription: "Use the connection, database, and schema stored with the SQL file.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +5/-1)
-```diff
-@@ -10758,7 +10758,11 @@ export default withEnglishFallback({
-     appCloseUnsavedTabsModePrompt: "Preguntar si guardar",
-     appCloseUnsavedTabsModeKeepDrafts: "Salir y conservar borradores",
-     appCloseUnsavedTabsModeHint: 'Los borradores se conservan como pestañas sin guardar y se restauran la próxima vez que inicies DBX. Requiere que "Restaurar pestañas al iniciar" no esté en "No conservar pestañas".',
--    appCloseDraftPersistFailed: "DBX no pudo guardar los borradores de las pestañas abiertas, por lo que se canceló la salida. Comprueba el espacio en disco y los permisos de los archivos, y vuelve a intentarlo. Detalles: {message}",
-+    appCloseDraftPersistTitle: "No se pudieron guardar los borradores de las pestañas abiertas",
-+    appCloseDraftPersistFailed: "Si continúas, es posible que DBX no pueda restaurar los cambios sin guardar la próxima vez que se inicie.\nDetalles: {message}",
-+    appCloseDiscardDraftsQuit: "Descartar borradores y salir",
-+    appCloseDiscardDraftsWindow: "Descartar borradores y cerrar la ventana",
-+    appCloseHideWithoutSaving: "Minimizar a la bandeja sin guardar",
-     savedSqlOpenTarget: "Destino predeterminado del SQL guardado",
-     savedSqlOpenTargetSaved: "Destino guardado",
-     savedSqlOpenTargetSavedDescription: "Usar la conexión, la base de datos y el esquema guardados con el archivo SQL.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +5/-1)
-```diff
-@@ -11058,7 +11058,11 @@ export default withEnglishFallback({
-     appCloseUnsavedTabsModePrompt: "Demander s’il faut enregistrer",
-     appCloseUnsavedTabsModeKeepDrafts: "Quitter et conserver les brouillons",
-     appCloseUnsavedTabsModeHint: "Les brouillons sont conservés comme onglets non enregistrés et restaurés au prochain démarrage de DBX. Cela nécessite que « Restaurer les onglets au lancement » ne soit pas défini sur « Ne conserver aucun onglet ».",
--    appCloseDraftPersistFailed: "DBX n’a pas pu enregistrer les brouillons des onglets ouverts, la fermeture a donc été annulée. Vérifiez l’espace disque et les permissions des fichiers, puis réessayez. Détails : {message}",
-+    appCloseDraftPersistTitle: "Impossible d’enregistrer les brouillons des onglets ouverts",
-+    appCloseDraftPersistFailed: "Si vous continuez, DBX risque de ne pas pouvoir restaurer les modifications non enregistrées au prochain démarrage.\nDétails : {message}",
-+    appCloseDiscardDraftsQuit: "Ignorer les brouillons et quitter",
-+    appCloseDiscardDraftsWindow: "Ignorer les brouillons et fermer la fenêtre",
-+    appCloseHideWithoutSaving: "Réduire dans la zone de notification sans enregistrer",
-     savedSqlOpenTarget: "Cible par défaut du SQL enregistré",
-     savedSqlOpenTargetSaved: "Cible enregistrée",
-     savedSqlOpenTargetSavedDescription: "Utiliser la connexion, la base de données et le schéma stockés avec le fichier SQL.",
-```
-
----
-
-### Incident Patch 2: `26348d90` (2026-12-26)
-**Commit Message**: fix(tdengine): update the connector and its locked dependencies
-
-**File**: `agents/drivers/tdengine/Cargo.lock` (modified, +20/-13)
-```diff
-@@ -1114,7 +1114,7 @@ checksum = "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad"
- [[package]]
- name = "mdsn"
- version = "0.2.25"
--source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
-+source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
- dependencies = [
-  "itertools",
-  "lazy_static",
-@@ -1674,9 +1674,9 @@ dependencies = [
- 
- [[package]]
- name = "rustls"
--version = "0.23.43"
-+version = "0.23.49"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0283386ce02abc0151e1761d08802dfe86c173b0b494af5cbc086574e453da06"
-+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
- dependencies = [
-  "once_cell",
-  "ring",
-@@ -1709,9 +1709,9 @@ dependencies = [
- 
- [[package]]
- name = "rustls-webpki"
--version = "0.103.13"
-+version = "0.103.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "61c429a8649f110dddef65e2a5ad240f747e85f7758a6bccc7e5777bd33f756e"
-+checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
- dependencies = [
-  "ring",
-  "rustls-pki-types",
-@@ -1730,12 +1730,19 @@ version = "1.0.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
- 
-+[[package]]
-+name = "saa"
-+version = "5.6.8"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "adae75aa9216df2690b738cee0fa407d525b027e789eb545e656e9719593b836"
++    #[test]
++    fn block_comments_separate_adjacent_tokens() {
++        for (sql, table, alias) in [
++            ("SELECT * FROM users/* active only */WHERE active = 1", "users", None),
++            ("SELECT * FROM users u/* alias */WHERE u.id = 1", "users", Some("u")),
++            ("SELECT * FROM users/* newest first */ORDER BY id DESC", "users", None),
++            ("SELECT * FROM users/* first page */LIMIT 10", "users", None),
++            ("SELECT * FROM/* source */users", "users", None),
++            ("SELECT id, name/* shown */FROM users", "users", None),
++            ("SELECT * FROM users/*a*//*b*/WHERE id = 1", "users", None),
++            ("SELECT * FROM sales/**/.orders", "orders", None),
++        ] {
++            let result = analyze_editable_query_editability(sql);
 +
- [[package]]
- name = "scc"
--version = "2.4.0"
-+version = "3.9.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46e6f046b7fef48e2660c57ed794263155d713de679057f2d0c169bfc6e756cc"
-+checksum = "f0fe5d19bbaf51efb574382660134222aae37c9038fe4644ba78f22b2f209131"
- dependencies = [
-+ "saa",
-  "sdd",
- ]
- 
-@@ -1780,9 +1787,9 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
- 
- [[package]]
- name = "sdd"
--version = "3.0.10"
-+version = "4.10.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "490dcfcbfef26be6800d11870ff2df8774fa6e86d047e3e8c8a76b25655e41ca"
-+checksum = "a7be8d42faa815a856139cb8c0f636cfbf4ac19009e0e5da9a878f8c384848d1"
- 
- [[package]]
- name = "security-framework"
-@@ -2057,7 +2064,7 @@ dependencies = [
- [[package]]
- name = "taos"
- version = "0.12.4"
--source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
-+source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
- dependencies = [
-  "async-trait",
-  "bytes",
-@@ -2072,7 +2079,7 @@ dependencies = [
- [[package]]
- name = "taos-error"
- version = "0.12.4"
--source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
-+source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
- dependencies = [
-  "anyhow",
-  "derive_more",
-@@ -2085,7 +2092,7 @@ dependencies = [
- [[package]]
- name = "taos-query"
- version = "0.12.4"
--source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
-+source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -2128,7 +2135,7 @@ dependencies = [
- [[package]]
- name = "taos-ws"
- version = "0.12.4"
--source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=f49c37185987a3f5a893a02d04fe5db662a79c37#f49c37185987a3f5a893a02d04fe5db662a79c37"
-+source = "git+https://github.com/taosdata/taos-connector-rust.git?rev=679da85d07785ac20c94316cc747e771e9dc3386#679da85d07785ac20c94316cc747e771e9dc3386"
- dependencies = [
-  "anyhow",
-  "async-trait",
-```
-
-**File**: `agents/drivers/tdengine/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ percent-encoding = "2"
- rustls = { version = "0.23", default-features = false, features = ["ring"] }
- serde = { version = "1", features = ["derive"] }
- serde_json = "1"
--taos = { git = "https://github.com/taosdata/taos-connector-rust.git", rev = "f49c37185987a3f5a893a02d04fe5db662a79c37", default-features = false, features = ["ws-rustls", "ws-rustls-ring-crypto-provider"] }
-+taos = { git = "https://github.com/taosdata/taos-connector-rust.git", rev = "679da85d07785ac20c94316cc747e771e9dc3386", default-features = false, features = ["ws-rustls", "ws-rustls-ring-crypto-provider"] }
- tokio = { version = "1", features = ["full"] }
- tokio-util = { version = "0.7", features = ["rt"] }
- url = "2"
-```
-
----
-
-### Incident Patch 3: `b5af2df4` (2026-12-26)
-**Commit Message**: fix(query): 在新标签页执行 SQL 时立即显示运行中的结果标签 (#17847)
-
-* fix(query): show a new result tab while the query is running
-
-* fix(query): preserve pending tab order and previous result selection
-
-Reserve the foreground run's sequence when background workers finish. Transfer row counts to the saved worker run without taking focus. Keep the previous selection available for cancellation, target changes, window transfers and session restore.
-
-* fix(query): keep batch progress live when returning to a pending result tab
-
----------
-
-Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/components/layout/ContentArea.vue` (modified, +23/-10)
-```diff
-@@ -1087,17 +1087,19 @@ watch(
-     tabId: props.activeTab.id,
-     displayMode: resultRunDisplayMode.value,
-     runIds: resultRuns.value.map((run) => run.id),
--    activeRunId: props.activeTab.activeResultRunId,
-+    activeRunId: activeResultRunItem.value?.id,
-+    pending: activeResultRunItem.value?.pending,
-   }),
-   (current, previous) => {
-     const switchedTab = current.tabId !== previous.tabId;
-     const switchedDisplayMode = current.displayMode !== previous.displayMode;
-     const activeRunChanged = current.activeRunId !== previous.activeRunId;
- 
--    // Appending a fresh result must keep the user's horizontal position stable.
-+    // Explicit new tabs should be visible immediately. Automatically appended
-+    // results keep the user's horizontal position stable.
-     // Reused result slots, tab/display-mode changes, and keyboard/close flows
-     // still reveal the active run when it may be outside the visible strip.
--    if (switchedTab || switchedDisplayMode || (activeRunChanged && !resultRunIdsWereAppended(previous.runIds, current.runIds))) {
-+    if (switchedTab || switchedDisplayMode || (activeRunChanged && (current.pending || !resultRunIdsWereAppended(previous.runIds, current.runIds)))) {
-       revealActiveResultRunAfterRender();
-       return;
-     }
-@@ -2156,6 +2158,7 @@ function beginResultInteraction() {
- }
- 
- async function removeResultRun(runId: string) {
-+  if (props.activeTab.pendingResultRun?.id === runId) return;
-   if (executionCompletion) executionCompletion.revoked = true;
-   const removedActiveRun = props.activeTab.activeResultRunId === runId;
-   const tab = props.activeTab;
-@@ -2200,6 +2203,9 @@ function saveResultRunRename() {
- }
- 
- function resultRunContextMenuItems(run: (typeof resultRuns.value)[number]): ContextMenuItem[] {
-+  if (run.pending) return [];
-+  const savedRuns = props.activeTab.resultRuns ?? [];
-+  const index = savedRuns.findIndex((item) => item.id === run.id);
-   return [
-     {
-       label: t("tabs.renameResultRun"),
-@@ -2222,19 +2228,19 @@ function resultRunContextMenuItems(run: (typeof resultRuns.value)[number]): Cont
-     {
-       label: t("tabs.closeOtherResultRuns"),
-       action: () => void closeResultRange(run.id, "closeOtherResultRuns"),
--      disabled: resultRuns.value.length <= 1,
-+      disabled: savedRuns.length <= 1,
-       icon: X,
-     },
-     {
-       label: t("tabs.closeResultRunsToLeft"),
-       action: () => void closeResultRange(run.id, "closeResultRunsToLeft"),
--      disabled: resultRuns.value.findIndex((item) => item.id === run.id) <= 0,
-+      disabled: index <= 0,
-       icon: X,
-     },
-     {
-       label: t("tabs.closeResultRunsToRight"),
-       action: () => void closeResultRange(run.id, "closeResultRunsToRight"),
--      disabled: resultRuns.value.findIndex((item) => item.id === run.id) >= resultRuns.value.length - 1,
-+      disabled: index >= savedRuns.length - 1,
-       icon: X,
-     },
-   ];
-@@ -2292,7 +2298,7 @@ async function focusResultRunByIndex(index: number) {
-   const tab = props.activeTab;
-   if (!(await selectResultRun(run.id))) return;
-   await nextTick();
--  if (tab !== props.activeTab || tab.activeResultRunId !== run.id || resultRuns.value[index]?.id !== run.id) return;
-+  if (tab !== props.activeTab || activeResultRunItem.value?.id !== run.id || resultRuns.value[index]?.id !== run.id) return;
-   const runTabs = resultTabsScrollerRef.value?.querySelectorAll<HTMLElement>("[data-result-run-tab]");
-   const runTab = runTabs?.[index];
-   runTab?.focus({ preventScroll: true });
-@@ -2877,19 +2883,23 @@ defineExpose({
-                             type="button"
-                             role="tab"
-                             data-result-run-tab
-+                            :aria-busy="run.pending"
-                             :tabindex="run.active ? 0 : -1"
-                             :aria-selected="run.active"
-                             :data-active-result-run="run.active ? 'true' : undefined"
--                            class="flex h-full select-none items-center gap-1 whitespace-nowrap pl-2.5 pr-1 text-xs font-medium outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50"
-+                            class="flex h-full select-none items-center gap-1 whitespace-nowrap pl-2.5 text-xs font-medium outline-none focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50"
-+                            :class="run.pending ? 'pr-2.5' : 'pr-1'"
-                             @click="selectResultRunFromTab(run.id)"
-                             @keydown="onResultRunTabKeydown($event, runIndex)"
-                             @mousedown.middle.stop.prevent="removeResultRun(run.id)"
-                           >
-                             <span v-if="resultRunColor(run.id)" data-result-connection-color class="h-2 w-2 shrink-0 rounded-full" :style="{ backgroundColor: resultRunColor(run.id) }" aria-hidden="true" />
--               
-```
-
-**File**: `apps/desktop/src/lib/app/openTabsPersistence.ts` (modified, +3/-1)
-```diff
-@@ -243,6 +243,7 @@ function persistedTabSql(tab: QueryTab): Pick<SavedOpenTab, "sql" | "sqlTruncate
- export function serializeOpenTabs(tabs: QueryTab[]): SavedOpenTab[] {
-   return tabs.filter(shouldPersistOpenTab).map((tab) => {
-     const persistedSql = persistedTabSql(tab);
-+    const activeResultRunId = tab.activeResultRunId ?? tab.pendingResultRun?.previousRunId;
-     return {
-       id: tab.id,
-       ...(typeof tab.createdAt === "number" ? { createdAt: tab.createdAt } : {}),
-@@ -329,7 +330,7 @@ export function serializeOpenTabs(tabs: QueryTab[]): SavedOpenTab[] {
-             })),
-           }
-         : {}),
--      ...(tab.mode === "query" && tab.activeResultRunId !== undefined ? { activeResultRunId: tab.activeResultRunId } : {}),
-+      ...(tab.mode === "query" && activeResultRunId !== undefined ? { activeResultRunId } : {}),
-       ...(tab.mode === "query" && typeof tab.resultAutoSave === "boolean" ? { resultAutoSave: tab.resultAutoSave } : {}),
-       ...(tab.pluginWorkbench ? { pluginWorkbench: tab.pluginWorkbench } : {}),
-       ...(tab.pluginFilesystem ? { pluginFilesystem: tab.pluginFilesystem } : {}),
-@@ -401,6 +402,7 @@ function restoreOpenTabsArray(parsed: unknown, rawActiveTabId: string | null, op
-         typeManagementDraft: mode === "query" ? restoreOracleTypeManagementDraft(tab.typeManagementDraft) : undefined,
-         typeSourceEditing: false,
-         executingResultRunId: undefined,
-+        pendingResultRun: undefined,
-         editorViewport: restoredEditorViewport(tab),
-         editorSelection: restoredEditorSelection(tab, sql.length),
-         editorBookmarks: normalizePersistedBookmarks(tab.editorBookmarks),
-```
-
-**File**: `apps/desktop/src/lib/query/results/resultLifecycle.ts` (modified, +24/-14)
-```diff
-@@ -12,7 +12,7 @@ import { buildTabResultSnapshot, deleteTabResultSnapshot, readTabResultSnapshot,
- import { estimateResultOrderBytes, estimateQueryResultsBytes, selectInactiveResultEvictions } from "@/lib/tabs/queryResultSize";
- import { encodeQueryResultArchive } from "@/lib/query/queryResultArchive";
- import { clearLegacySortBaseline, sortResultRows } from "./resultOrder";
--import { touchResult, clearResultRuns, clearResultRunPayload, mergeCachedRunMetadata, nextResultRunSequence, resultRunHasPayload, captureRunState, projectResultRun } from "./resultRun";
-+import { touchResult, clearResultRuns, clearResultRunPayload, mergeCachedRunMetadata, nextResultRunSequence, insertResultRun, resultRunHasPayload, captureRunState, projectResultRun } from "./resultRun";
- import { publishResultGeneration, applyLocalSortView } from "./resultViewState";
- import { captureResultPayload, assignDisplayedResult, releaseTabResultObjectPayloads } from "./resultPayload";
- function resultRunCacheKey(tabId: string, runId: string): string {
-@@ -26,7 +26,7 @@ interface ResultLifecycleContext {
-   multiDbExecutionWorkers: ReadonlyMap<string, QueryTab>;
-   closeResultSession: (tab: QueryTab) => Promise<void>;
-   pendingResultRunRestores: Map<string, string>;
--  transferResultCount: (from: QueryTab, to: QueryTab, generation: string | undefined) => void;
-+  transferResultCount: (from: QueryTab, to: QueryTab, generation: string | undefined, run?: QueryResultRun) => void;
- }
- 
- export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multiDbExecutionWorkers, closeResultSession, pendingResultRunRestores, transferResultCount }: ResultLifecycleContext) {
-@@ -327,12 +327,18 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
-   // tab at a time and recheck ownership after each asynchronous boundary.
-   const pendingEvictions = new WeakMap<QueryTab, Set<QueryResultRun>>();
- 
-+  // Cancelling a pending run restores its predecessor synchronously, even
-+  // when the user inspected a different result while waiting.
-+  function canEvictRun(tab: QueryTab, run: QueryResultRun) {
-+    return run.id !== tab.activeResultRunId && run.id !== tab.pendingResultRun?.previousRunId;
-+  }
-+
-   function evictInactiveResultRunPayloads(tab: QueryTab) {
--    if (!tab.activeResultRunId || !tab.resultRuns?.length) return;
-+    if ((!tab.activeResultRunId && !tab.pendingResultRun) || !tab.resultRuns?.length) return;
-     const pending = pendingEvictions.get(tab);
-     const queue = pending ?? new Set<QueryResultRun>();
-     for (const run of tab.resultRuns) {
--      if (run.id !== tab.activeResultRunId && resultRunHasPayload(run)) queue.add(run);
-+      if (canEvictRun(tab, run) && resultRunHasPayload(run)) queue.add(run);
-     }
-     if (pending || !queue.size) return;
-     pendingEvictions.set(tab, queue);
-@@ -343,8 +349,7 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
-     for (const run of queue) {
-       try {
-         const { result, results, resultGridRevision, resultViewGeneration } = run;
--        const stillInactive = () =>
--          queue.has(run) && findExecutionTab(tab.id) === tab && tab.resultRuns?.includes(run) && run.id !== tab.activeResultRunId && run.result === result && run.results === results && run.resultGridRevision === resultGridRevision && run.resultViewGeneration === resultViewGeneration;
-+        const stillInactive = () => queue.has(run) && findExecutionTab(tab.id) === tab && tab.resultRuns?.includes(run) && canEvictRun(tab, run) && run.result === result && run.results === results && run.resultGridRevision === resultGridRevision && run.resultViewGeneration === resultViewGeneration;
-         if (!stillInactive() || !resultRunHasPayload(run)) continue;
-         await closeResultRunSession(tab, run);
-         if (!stillInactive()) continue;
-@@ -360,6 +365,7 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
-   }
- 
-   type ResultRunCaptureOptions = {
-+    pending?: QueryResultRun;
-     reuseResultCacheKey?: boolean;
-     title?: string;
-     multiDbExecution?: MultiDbResultRunExecution;
-@@ -369,11 +375,11 @@ export function createResultLifecycle({ tabs, isVisible, findExecutionTab, multi
-   function captureDisplayedResultRun(tab: QueryTab, sql: string, createdAt = Date.now(), options: ResultRunCaptureOptions = {}) {
-     if (tab.mode !== "query" || !tab.result) return;
-     selection.invalidate(tab);
--    const sequence = nextResultRunSequence(tab);
-+    const sequence = options.pending?.sequence ?? nextResultRunSequence(tab);
-     // 批次级来源：非活动批次的 payload 会被回收，结果标签命名需要独立保存来源
-     const primaryResult = tab.results?.[0] ?? tab.result;
-     const run: QueryResultRun = {
--      id: uuid(),
-+      id: options.pending?.id ?? uuid(),
-       connectionId: tab.connectionId,
-       title: options.title ?? `Run ${sequence}`,
-       customTitle: !!options.title,
-@@ -388,7 +394,7 @@ export function createResultLifecycle({ tabs, isVisible,
-```
-
-**File**: `apps/desktop/src/lib/query/results/resultRestore.ts` (modified, +11/-0)
-```diff
-@@ -28,6 +28,17 @@ export function createResultSelection(findTab: (id: string) => QueryTab | undefi
-     const current = () => selections.get(tab) === selection && findTab(tab.id) === tab && (!guard || guard());
- 
-     async function select(runId: string, trim = true) {
-+      if (tab.pendingResultRun?.id === runId && current()) {
-+        // A pending tab has no snapshot. Project its loading state without
-+        // making it the active owner of a saved result.
-+        if (tab.activeResultRunId) {
-+          projectResultRun(tab, tab.pendingResultRun);
-+          // Projection clones saved batches, but progress events still update the live batch.
-+          tab.batchSqlExecution = tab.pendingResultRun.batchSqlExecution;
-+          tab.activeResultRunId = undefined;
++            assert!(result.editable, "{sql}: {:?}", result.reason);
++            let analysis = result.analysis.unwrap();
++            assert_eq!(analysis.table_name, table, "{sql}");
++            assert_eq!(analysis.table_alias.as_deref(), alias, "{sql}");
 +        }
-+        return true;
-+      }
-       let run = tab.resultRuns?.find((item) => item.id === runId);
-       if (!run || !current()) return false;
-       if (!resultRunHasPayload(run)) {
++
++        let joined = analyze_editable_query_editability(
++            "SELECT o.* FROM orders o/* with customer */JOIN customers c ON c.id = o.customer_id",
++        );
++        assert!(joined.editable, "{:?}", joined.reason);
++        let sources = joined.analysis.unwrap().sources.unwrap();
++        let sources: Vec<_> =
++            sources.iter().map(|source| (source.table_name.as_str(), source.alias.as_deref())).collect();
++        assert_eq!(sources, [("orders", Some("o")), ("customers", Some("c"))]);
++    }
++
+     #[test]
+     fn treats_top_level_semicolons_as_complex_source() {
+         for sql in ["SELECT * FROM users; SELECT * FROM orders", "SELECT * FROM users WHERE name = 'a;b'; SELECT 1"] {
 ```
 
-**File**: `apps/desktop/src/lib/query/results/resultRun.ts` (modified, +8/-1)
+---
+
+### Incident Patch 2: `ad8aa610` (2026-12-27)
+**Commit Message**: fix(sql): initialize copy-insert compatibility mode in tests
+
+**File**: `crates/dbx-core/tests/live_postgres_tsvector.rs` (modified, +1/-0)
 ```diff
-@@ -68,7 +68,14 @@ export function mergeCachedRunMetadata(tab: QueryTab, runs: QueryResultRun[]): Q
- }
- 
- export function nextResultRunSequence(tab: QueryTab): number {
--  return (tab.resultRuns?.reduce((max, run) => Math.max(max, run.sequence), 0) ?? 0) + 1;
-+  return (tab.resultRuns ?? []).reduce((max, run) => Math.max(max, run.sequence), tab.pendingResultRun?.sequence ?? 0) + 1;
+@@ -163,6 +163,7 @@ async fn postgres_regular_tsvector_columns_round_trip_through_insert_export() {
+     let copy_insert = build_data_grid_copy_insert_statement(DataGridCopyInsertStatementOptions {
+         database_type: Some(DatabaseType::Postgres),
+         identifier_quote: None,
++        compatibility_mode: None,
+         table_meta: Some(table_meta),
+         columns: result.columns.clone(),
+         column_types: None,
+```
+
+**File**: `crates/dbx-sql-data/src/data_grid_sql.rs` (modified, +1/-0)
+```diff
+@@ -8778,6 +8778,7 @@ mod tests {
+         let regular_statement = build_data_grid_copy_insert_statement(DataGridCopyInsertStatementOptions {
+             database_type: Some(DatabaseType::Postgres),
+             identifier_quote: None,
++            compatibility_mode: None,
+             table_meta: Some(DataGridTableMeta {
+                 catalog: None,
+                 database: None,
+```
+
+---
+
+### Incident Patch 3: `1f482385` (2026-12-27)
+**Commit Message**: fix(kingbase): emit numeric SQL Server bit literals
+
+**File**: `agents/drivers/kingbase-go/bit_type_test.go` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++package main
++
++import (
++	"database/sql/driver"
++	"errors"
++	"strings"
++	"testing"
++)
++
++// Exercise the same connection-local binding used by the embedded driver.
++func (c *metadataConn) SetSysBitOID(id uint32) {
++	c.state.sysBitOID = id
 +}
 +
-+// Background workers can finish after a foreground tab reserves its position.
-+// Show the pending tab and commit its result in the same slot.
-+export function insertResultRun(runs: QueryResultRun[], run: QueryResultRun): QueryResultRun[] {
-+  const index = runs.findIndex((item) => item.sequence > run.sequence);
-+  return index < 0 ? [...runs, run] : [...runs.slice(0, index), run, ...runs.slice(index)];
++func TestSQLServerBitIdentity(t *testing.T) {
++	for _, catalog := range []string{"sys_catalog.sys", "pg_catalog.pg"} {
++		t.Run(catalog, func(t *testing.T) {
++			state := &metadataDriverState{}
++			state.query = func(query string) (driver.Rows, error) {
++				switch {
++				case strings.Contains(query, "pg_catalog.pg_settings") || strings.Contains(query, "sys_catalog.sys_settings"):
++					return &valueRows{columns: []string{"setting"}, rows: [][]driver.Value{{"sqlserver"}}}, nil
++				case strings.Contains(query, "FROM "+catalog+"_type t") && strings.Contains(query, "JOIN "+catalog+"_namespace n ON n.oid = t.typnamespace") && strings.Contains(query, "n.nspname = 'sys' AND t.typname = 'bit'"):
++					return &valueRows{columns: []string{"oid"}, rows: [][]driver.Value{{int64(62001)}}}, nil
++				case strings.Contains(query, "WHEN a.atttypid = 62001 THEN 'sys.bit'") && strings.Contains(query, "ELSE format_type(a.atttypid, a.atttypmod)"):
++					return &valueRows{columns: make([]string, 11), rows: [][]driver.Value{
++						{"dbo", "native", "pg_catalog.bit(1)", true, nil, nil, nil, nil, nil, "", ""},
++						{"dbo", "flag", "sys.bit", true, nil, nil, nil, nil, nil, "", ""},
++					}}, nil
++				case strings.Contains(query, catalog+"_namespace"):
++					return &valueRows{columns: []string{"value"}}, nil
++				case query == "SELECT native, flag FROM dbo.flags":
++					if state.sysBitOID != 62001 {
++						return nil, errors.New("missing connection-local sys.bit identity")
++					}
++					return &procTestRows{sets: []procTestResultSet{{columns: []string{"native", "flag"}, columnTypes: []string{"BIT", "sys.bit"}, rows: [][]driver.Value{{[]byte("1"), []byte("1")}}}}}, nil
++				default:
++					return nil, errors.New("unexpected query: " + query)
++				}
++			}
++			s := newServer()
++			s.db = openMetadataDB(t, state)
++			s.mode = detectKingbaseMode(s.db, false)
++			if s.mode.sysBitOID != 62001 {
++				t.Fatalf("catalog lookup: %d", s.mode.sysBitOID)
++			}
++			parts := strings.Split(catalog, ".")
++			cols, err := s.queryCatalogColumns("dbo", "flags", parts[0], parts[1], parts[1]+"_get_expr")
++			if err != nil || len(cols) != 2 || cols[0].DataType != "pg_catalog.bit(1)" || cols[1].DataType != "sys.bit" {
++				t.Fatalf("catalog: %+v, %v", cols, err)
++			}
++			result, err := s.executeQuery(queryOptions{SQL: "SELECT native, flag FROM dbo.flags"})
++			if err != nil || len(result.ColumnTypes) != 2 || result.ColumnTypes[0] != "BIT" || result.ColumnTypes[1] != "sys.bit" || len(result.Rows) != 1 || result.Rows[0][0] != "1" || result.Rows[0][1] != "1" {
++				t.Fatalf("result: %+v, %v", result, err)
++			}
++			state.sysBitOID = 0
++			page, err := s.executeQueryPage(queryOptions{SQL: "SELECT native, flag FROM dbo.flags"}, 2)
++			if err != nil || len(page.ColumnTypes) != 2 || page.ColumnTypes[0] != "BIT" || page.ColumnTypes[1] != "sys.bit" {
++				t.Fatalf("page: %+v, %v", page, err)
++			}
++		})
++	}
++}
++
++func TestSQLServerBitLookupFailureDoesNotGuess(t *testing.T) {
++	db := openMetadataDB(t, &metadataDriverState{query: func(string) (driver.Rows, error) { return nil, errors.New("no catalog access") }})
++	if detectSysBitOID(db, false) != 0 || kingbaseResultTypeName("BIT") != "BIT" {
++		t.Fatal("unresolved bit must not be treated as sys.bit")
++	}
++}
+```
+
+**File**: `agents/drivers/kingbase-go/kingbase_metadata.go` (modified, +29/-2)
+```diff
+@@ -41,6 +41,7 @@ var kingbaseDataTypes = []string{
+ 
+ type kingbaseMode struct {
+ 	compatibilityMode string
++	sysBitOID         uint32
+ 	postgresCatalog   bool
+ 	mysqlCompat       bool
+ 	sqlServerIdentity bool
+@@ -228,9 +229,31 @@ func detectKingbaseMode(db *sql.DB, configuredMySQL bool) kingbaseMode {
+ 	if !mode.postgresCatalog {
+ 		mode.sqlServerIdentity = !mode.mysqlCompat && catalogExists(db, "sys.identity_columns")
+ 	}
++	if mode.compatibilityMode == "sqlserver" {
++		mode.sysBitOID = detectSysBitOID(db, mode.postgresCatalog)
++	}
+ 	return mode
  }
  
- /**
++// format_type may print both bit types without their namespace. Resolve the
++// compatibility type once per database session, never from values or casing.
++func detectSysBitOID(db *sql.DB, postgresCatalog bool) uint32 {
++	catalog, prefix := "sys_catalog", "sys"
++	if postgresCatalog {
++		catalog, prefix = "pg_catalog", "pg"
++	}
++	query := fmt.Sprintf(`SELECT t.oid FROM %s.%s_type t
++		JOIN %s.%s_namespace n ON n.oid = t.typnamespace
++		WHERE n.nspname = 'sys' AND t.typname = 'bit'`, catalog, prefix, catalog, prefix)
++	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
++	defer cancel()
++	var id uint32
++	if err := db.QueryRowContext(ctx, query).Scan(&id); err != nil {
++		return 0
++	}
++	return id
++}
++
+ func catalogExists(db *sql.DB, catalog string) bool {
+ 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+ 	defer cancel()
+@@ -1902,8 +1925,12 @@ func (s *server) queryCatalogColumns(
+ 		visibilityFunction := kingbaseCatalogFunction(catalog, "sys_table_is_visible", "pg_table_is_visible")
+ 		relationPredicate = fmt.Sprintf("c.relname = %s AND %s(c.oid)", quoteLiteral(table), visibilityFunction)
+ 	}
++	flagCase := ""
++	if s.mode.sysBitOID != 0 {
++		flagCase = fmt.Sprintf("WHEN a.atttypid = %d THEN 'sys.bit'", s.mode.sysBitOID)
++	}
+ 	query := fmt.Sprintf(`SELECT n.nspname, a.attname,
+-	CASE
++	CASE %s
+ 		WHEN t.typname = 'json' THEN 'json'
+ 		WHEN t.typname = '_json' THEN 'json[]'
+ 		ELSE format_type(a.atttypid, a.atttypmod)
+@@ -1916,7 +1943,7 @@ func (s *server) queryCatalogColumns(
+ 	FROM %s.%s_attribute a JOIN %s.%s_type t ON t.oid = a.atttypid
+ 	JOIN %s.%s_class c ON c.oid = a.attrelid JOIN %s.%s_namespace n ON n.oid = c.relnamespace
+ 	LEFT JOIN %s.%s_attrdef ad ON ad.adrelid = a.attrelid AND ad.adnum = a.attnum
+-WHERE %s AND a.attnum > 0 AND NOT a.attisdropped ORDER BY a.attnum`, expression, identityExpression, generatedExpression, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, relationPredicate)
++WHERE %s AND a.attnum > 0 AND NOT a.attisdropped ORDER BY a.attnum`, flagCase, expression, identityExpression, generatedExpression, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, relationPredicate)
+ 	rows, err := s.metadataQuery(query)
+ 	if err != nil && s.cacheMissingColumnGenerationCapability(err) {
+ 		return s.queryCatalogColumns(schema, table, catalog, prefix, expression)
 ```
 
-**File**: `apps/desktop/src/lib/tabs/tabPresentation.ts` (modified, +10/-3)
+**File**: `agents/drivers/kingbase-go/main.go` (modified, +16/-1)
 ```diff
-@@ -14,6 +14,7 @@ import { sqlTextFingerprint } from "@/lib/sql/sqlTextFingerprint";
- import { isQueryExecutionErrorResult } from "@/lib/query/queryResultError";
- import type { SqlErrorPosition } from "@/lib/backend/errorUtils";
- import { queryResultSourceNameParts } from "@/lib/sql/queryResultSource";
-+import { insertResultRun } from "@/lib/query/results/resultRun";
- import { normalizeExternalSqlPath } from "@/lib/sql/sqlFileOpen";
- import type { BatchSqlExecution, ConnectionConfig, DatabaseType, QueryResult, QueryResultRun, QueryTab } from "@/types/database";
- import type { ConnectionTabTitleFormat, DuplicateTabTitleMode, ResultTabNamingMode } from "@/stores/settingsStore";
-@@ -769,10 +770,15 @@ function resultRunSourceLabel(run: QueryResultRun, options: ResultNamingOptions,
-   return undefined;
+@@ -909,6 +909,21 @@ func (s *server) queryRowsWithMessages(sqlText string, schema string, timeoutSec
+ 	if err != nil {
+ 		return nil, nil, nil, nil, nil, err
+ 	}
++	// The pool can replace its physical connection during a session. Bind the
++	// resolved type to the connection that will return these rows (paged or not).
++	if s.mode.sysBitOID != 0 {
++		err = conn.Raw(func(raw any) error {
++			if typed, ok := raw.(interface{ SetSysBitOID(uint32) }); ok {
++				typed.SetSysBitOID(s.mode.sysBitOID)
++			}
++			return nil
++		})
++		if err != nil {
++			s.releaseConn(conn)
++			s.endOperation(cancel)
++			return nil, nil, nil, nil, nil, err
++		}
++	}
+ 	messages, restore, err := captureQueryMessages(conn)
+ 	if err != nil {
+ 		s.releaseConn(conn)
+@@ -2091,7 +2106,7 @@ func isKingbaseBitType(columnTypeName string) bool {
+ 		return false
+ 	}
+ 	switch normalized {
+-	case "BIT", "VARBIT", "BITVARYING":
++	case "BIT", "SYS.BIT", "VARBIT", "BITVARYING":
+ 		return true
+ 	}
+ 	return strings.HasPrefix(normalized, "BIT(") || strings.HasPrefix(normalized, "VARBIT(") || strings.HasPrefix(normalized, "BITVARYING(")
+```
+
+**File**: `agents/drivers/kingbase-go/main_test.go` (modified, +4/-3)
+```diff
+@@ -81,9 +81,10 @@ type modeDetectionConn struct {
  }
  
--export function resultRunItems(tab: Pick<QueryTab, "resultRuns" | "activeResultRunId">, options: ResultNamingOptions & { database?: string; databaseType?: DatabaseType } = {}): { id: string; title: string; sequence: number; active: boolean; pinned: boolean; sourceLabel?: string }[] {
-+export function resultRunItems(
-+  tab: Pick<QueryTab, "resultRuns" | "activeResultRunId" | "pendingResultRun">,
-+  options: ResultNamingOptions & { database?: string; databaseType?: DatabaseType } = {},
-+): { id: string; title: string; sequence: number; active: boolean; pinned: boolean; sourceLabel?: string; pending?: boolean }[] {
-   const fallback = { database: options.database, databaseType: options.databaseType };
-   const seenBySource = new Map<string, number>();
--  return (tab.resultRuns ?? []).map((run) => {
-+  const runs = tab.resultRuns ?? [];
-+  const pending = tab.pendingResultRun;
-+  return (pending ? insertResultRun(runs, pending) : runs).map((run) => {
-     const source = resultRunSourceLabel(run, options, fallback);
-     let sourceLabel = source;
-     if (source) {
-@@ -786,7 +792,8 @@ export function resultRunItems(tab: Pick<QueryTab, "resultRuns" | "activeResultR
-       // 系统默认标题（Run N）由来源名取代；用户重命名/多库按目标命名过的标题优先
-       title: run.customTitle ? run.title : "",
-       sequence: run.sequence,
--      active: run.id === tab.activeResultRunId,
-+      active: run.id === (tab.activeResultRunId ?? pending?.id),
-+      ...(run === pending ? { pending: true } : {}),
-       pinned: run.pinned === true,
-       sourceLabel,
-     };
-```
-
-**File**: `apps/desktop/src/stores/__tests__/queryStore.executionLifecycle.spec.ts` (modified, +166/-0)
-```diff
-@@ -9,6 +9,10 @@ import { splitSqlStatementRanges } from "@/lib/sql/sqlStatementRanges";
- import { buildTabResultSnapshot } from "@/lib/query/results/resultSnapshot";
- import { useQueryStore } from "../queryStore";
- import { useConnectionStore } from "../connectionStore";
-+import { resultRunItems } from "@/lib/tabs/tabPresentation";
-+import { restoreOpenTabsPayload, serializeOpenTabs } from "@/lib/app/openTabsPersistence";
-+import { createTabWindowTransfer } from "@/lib/tabs/tabWindowTransfer";
-+import * as cache from "@/lib/tabs/tabResultCache";
+ type metadataDriverState struct {
+-	mu      sync.Mutex
+-	queries []string
+-	query   func(string) (driver.Rows, error)
++	sysBitOID uint32
++	mu        sync.Mutex
++	queries   []string
++	query     func(string) (driver.Rows, error)
+ }
  
- vi.mock("@/lib/diagram/explainPlan", async (load) => ({ ...(await load<typeof import("@/lib/diagram/explainPlan")>()), buildExplainSql: vi.fn() }));
- vi.mock("@/lib/backend/api", async (load) => ({
-@@ -70,6 +74,168 @@ describe("query execution ownership", () => {
-     vi.useRealTimers();
-     vi.restoreAllMocks();
-   });
-+  async function startNewResultTab(autoSave = false) {
-+    vi.spyOn(cache, "writeTabResultSnapshot").mockResolvedValue(false);
-+    const { store, id, tab } = setupSql();
-+    useConnectionStore().connections[0]!.query_timeout_secs = 30;
-+    const result = (n: number) => ({ ...emptyResult(), columns: ["n"], rows: [[n]] });
-+    tab.resultAutoSave = autoSave;
-+    tab.result = result(1);
-+    tab.resultBaseSql = "SELECT 1 AS n";
-+    const pending = deferred<ReturnType<typeof result>[]>();
-+    vi.mocked(api.executeMulti).mockReturnValueOnce(pending.promise);
-+    const running = store.executeTabSql(id, "SELECT 2 AS n", { openInNewResultTab: true });
-+    await vi.advanceTimersByTimeAsync(0);
-+    expect(api.executeMulti).toHaveBeenCalledOnce();
-+    return { store, id, tab, result, pending, running };
-+  }
-+
-+  it.each([false, true])("opens the requested result tab before its rows arrive (auto-save %s)", async (autoSave) => {
-+    const { store, id, tab, result, pending, running } = await startNewResultTab(autoSave);
-+    const [previous, active] = resultRunItems(tab);
-+    expect(previous?.active).toBe(false);
-+    expect(active).toMatchObject({ active: true, pending: true, sequence: 2 });
-+    expect(tab.resultRuns).toHaveLength(1);
-+    expect(tab.result).toBeUndefined();
-+    expect(await store.setActiveResultRun(id, previous!.id)).toBe(true);
-+    expect(tab.result?.rows).toEqual([[1]]);
-+    expect(await store.setActiveResultRun(id, active!.id)).toBe(true);
-+    expect(tab.result).toBeUndefined();
-+    pending.resolve([result(2)]);
-+    await running;
-+    expect(tab.activeResultRunId).toBe(active!.id);
-+    expect(resultRunItems(tab).some((run) => run.pending)).toBe(false);
-+    expect(tab.resultRuns?.map((run) => run.result?.rows)).toEqual([[[1]], [[2]]]);
-+  });
-+
-+  it("keeps receiving batch progress after switching back to the pending result tab", async () => {
-+    const { store, id, tab } = setupSql();
-+    tab.result = { ...emptyResult(), columns: ["n"], rows: [[1]] };
-+    tab.resultBaseSql = "SELECT 1 AS n";
-+    const pending = deferred<ReturnType<typeof emptyResult>[]>();
-+    const execute = vi.spyOn(api, "executeMultiWithProgress").mockReturnValueOnce(pending.promise);
-+    const running = store.executeTabSql(id, "SELECT 2; SELECT 3", { openInNewResultTab: true });
-+    await vi.advanceTimersByTimeAsync(0);
-+
-+    const [previous, active] = resultRunItems(tab);
-+    expect(await store.setActiveResultRun(id, previous!.id)).toBe(true);
-+    expect(await store.setActiveResultRun(id, active!.id)).toBe(true);
-+    expect(tab.batchSqlExecution?.completed).toBe(0);
-+    const onProgress = execute.mock.calls[0]![3];
-+    onProgress({ executionId: tab.executionId!, statementIndex: 0, completed: 1, total: 2, success: true, executionTimeMs: 10, affectedRows: 0 });
-+    expect(tab.batchSqlExecution?.completed).toBe(1);
-+    expect(tab.batchSqlExecution?.items[1]?.status).toBe("running");
-+
-+    pending.resolve([emptyResult(), emptyResult()]);
-+    await running;
-+  });
-+
-+  it("uses the pending tab for an execution error without overwriting the previous result", async () => {
-+    const { tab, pending, running } = await startNewResultTab();
-+    const active = resultRunItems(tab)[1]!;
-+    pending.reject(new Error("query failed"));
-+    await running;
-+    expect(tab.activeResultRunId).toBe(active.id);
-+    expect(tab.result?.execution_error).toBe(true);
-+    expect(tab.resultRuns?.[0]?.result?.rows).toEqual([[1]]);
-+    expect(resultRunItems(tab)).toHaveLength(2);
-+  });
-+
-+  it("drops the pending tab on cancellation and ignores a late response", async () => {
-+    const { store, id, tab, result, pending, running } = await startNewResultTab();
-+    vi.mocked(api.cancelQuery).mockResolvedValueOnce(true);
-+    await store.cancelTabExecution(id);
-+    await vi.advanceTimersByTimeAsync(2100);
-+    expect(api.cancelQuery).toHaveBeenCalledOnce();
-+    expect(resultRunItems(tab)).toMatchObject([{ active: true, sequence: 1 }]);
-+    pending.resolve([result(2)]);
-+    await running;
-+    expect(tab.result?.rows).toEqual([[1]]);
-+    expect(re
+ type metadataDriver struct{}
 ```
 
-**File**: `apps/desktop/src/stores/__tests__/queryStore.rowCounts.spec.ts` (modified, +33/-0)
+**File**: `agents/drivers/kingbase-go/third_party/gokb/DBX.md` (modified, +5/-0)
 ```diff
-@@ -1,6 +1,7 @@
- import * as tabResultCache from "@/lib/tabs/tabResultCache";
- import { decodeTabResultSnapshot, encodeTabResultSnapshot } from "@/lib/tabs/tabResultCache";
- import { withCurrentRunMetadata } from "@/lib/query/results/resultRun";
-+import { resultRunItems } from "@/lib/tabs/tabPresentation";
- import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { createPinia, disposePinia, getActivePinia, setActivePinia } from "pinia";
- import type { QueryResult } from "@/types/database";
-@@ -147,6 +148,38 @@ describe("row count ownership", () => {
-     expect(api.closeClientConnectionSession).toHaveBeenCalledWith("c", "db", id + ":count");
-     for (const [connection, database] of vi.mocked(api.closeClientConnectionSession).mock.calls) expect([connection, database]).toEqual(["c", "db"]);
-   });
-+  it("keeps a pending result selected and counts the background worker in its own tab", async () => {
-+    const { store, id, tab, count } = setup();
-+    vi.spyOn(tabResultCache, "writeTabResultSnapshot").mockResolvedValue(true);
-+    const target = { connectionId: "c", database: "other" };
-+    const worker = store.createMultiDbExecutionWorker(id, target, "scope")!;
-+    const background = deferred<QueryResult[]>();
-+    const foreground = deferred<QueryResult[]>();
-+    vi.mocked(api.executeMulti).mockReturnValueOnce(background.promise).mockReturnValueOnce(foreground.promise);
-+    const batch = store.executeTabSql(worker, sql);
-+    await vi.advanceTimersByTimeAsync(0);
-+    const running = store.executeTabSql(id, "SELECT 3", { openInNewResultTab: true });
-+    await vi.advanceTimersByTimeAsync(0);
-+    const pendingId = resultRunItems(tab)[0]!.id;
-+    background.resolve([rows(1, 2)]);
-+    await batch;
-+    const workerRun = store.captureMultiDbExecutionWorkerResult(id, worker, sql, { kind: "multi-db", batchId: "batch", target, status: "success" });
-+    await store.removeMultiDbExecutionWorker(worker, "scope");
-+    expect(resultRunItems(tab)).toMatchObject([
-+      { id: pendingId, sequence: 1, active: true, pending: true },
-+      { id: workerRun, sequence: 2, active: false },
-+    ]);
-+    expect(tab.result).toBeUndefined();
-+    count.resolve(rows(51));
-+    await vi.advanceTimersByTimeAsync(0);
-+    expect(tab.resultRuns?.find((run) => run.id === workerRun)).toMatchObject({ resultTotalRowCount: 51, resultEvicted: true });
-+    expect(tab.resultTotalRowCount).toBeUndefined();
-+    foreground.resolve([rows(3)]);
-+    await running;
-+    expect(tab.resultRuns?.map((run) => run.id)).toEqual([pendingId, workerRun]);
-+    expect(tab.result?.rows).toEqual([[3]]);
-+  });
+@@ -11,6 +11,11 @@ code 13 and SCRAM mechanism selection), sm3_auth.go (HMAC-SM3 response) and
+ the module files. Authentication still runs inside the driver's existing TLS
+ connection. This does not implement a separate GM/TLS transport.
+ 
++The DBX changes in conn.go and rows.go also preserve a connection-local
++`sys.bit` OID supplied by the agent. `bit_type_test.go` checks that row
++descriptions still distinguish native `BIT` from SQL Server flags without
++altering the process-wide type map. Preserve this distinction on upgrade.
 +
-   it("finishes a transferred multi-database count after worker teardown", async () => {
-     const { store, id, tab, count } = setup();
-     const target = { connectionId: "c", database: "other" };
+ When replacing this copy with an upstream release, remove the replacement,
+ run `go mod tidy` and run `go test ./...` from the agent directory.
+ The password handshake test checks both SM3 and legacy MD5 packets. The SCRAM
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/bit_type_test.go` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++package gokb
++
++import (
++	"bytes"
++	"encoding/binary"
++	"testing"
++
++	"gitea.com/kingbase/gokb/oid"
++)
++
++func TestBitRowDescriptionUsesConnectionLocalOID(t *testing.T) {
++	// Parse an actual RowDescription layout with no source table or attribute.
++	// The two fields carry the same width; only the protocol type OID differs.
++	for _, id := range []uint32{7915, 62001} {
++		var buf bytes.Buffer
++		write := func(value any) {
++			if err := binary.Write(&buf, binary.BigEndian, value); err != nil {
++				t.Fatal(err)
++			}
++		}
++		write(int16(2))
++		for _, typ := range []uint32{uint32(oid.T_bit), id} {
++			buf.WriteString("flag\x00")
++			write(uint32(0))
++			write(int16(0))
++			write(typ)
++			write(int16(-1))
++			write(int32(1))
++			write(int16(0))
++		}
++		data := readBuf(buf.Bytes())
++		r := &rows{cn: &conn{}, rowsHeader: parsePortalRowDescribe(&data)}
++		r.cn.SetSysBitOID(id)
++		if r.ColumnTypeDatabaseTypeName(0) != "BIT" || r.ColumnTypeDatabaseTypeName(1) != "sys.bit" {
++			t.Fatalf("wrong types for %d: %q / %q", id, r.ColumnTypeDatabaseTypeName(0), r.ColumnTypeDatabaseTypeName(1))
++		}
++		other := &rows{cn: &conn{}, rowsHeader: r.rowsHeader}
++		if other.ColumnTypeDatabaseTypeName(1) == "sys.bit" {
++			t.Fatal("compatibility type leaked to another connection")
++		}
++	}
++}
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/conn.go` (modified, +2/-0)
+```diff
+@@ -116,6 +116,8 @@ func (d defaultDialer) DialContext(ctx context.Context, network, address string)
+ }
+ 
+ type conn struct {
++	// Database-local type identity; never mutate the shared oid.TypeName map.
++	sysBitOID oid.Oid
+ 	c         net.Conn
+ 	buf       *bufio.Reader
+ 	namei     int
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/rows.go` (modified, +12/-2)
+```diff
+@@ -74,9 +74,19 @@ func (rs *rows) ColumnTypeScanType(index int) reflect.Type {
+ 	return rs.colTyps[index].Type()
+ }
+ 
+-// ColumnTypeDatabaseTypeName return the database system type name.
++// SetSysBitOID associates the catalog-resolved SQL Server flag with this
++// connection only. The native bit-string type always keeps its driver name.
++func (cn *conn) SetSysBitOID(id uint32) {
++	cn.sysBitOID = oid.Oid(id)
++}
++
++// ColumnTypeDatabaseTypeName returns the database system type name.
+ func (rs *rows) ColumnTypeDatabaseTypeName(index int) string {
+-	return rs.colTyps[index].Name()
++	field := rs.colTyps[index]
++	if field.OID != 0 && field.OID != oid.T_bit && rs.cn != nil && field.OID == rs.cn.sysBitOID {
++		return "sys.bit"
++	}
++	return field.Name()
+ }
+ 
+ // ColumnTypeLength returns the length of the column type if the column is a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17956** (2026-12-26): fix(oracle): 对齐非紧凑表结构预览中的字段类型 (@sudacc1208)
-- **PR #17953** (2026-12-26): fix(sqlserver): stream INFO messages before statement errors (#17856) (@xiaou61)
-- **PR #17951** (2026-12-26): fix(deps): update taos digest to b502e33 (@renovate[bot])
-- **PR #17949** (2026-12-26): fix(updates): 修复更新准备失败时显示翻译键的问题 (@sudacc1208)
-- **PR #17948** (2026-12-26): fix(import): support MySQL hex literals and detect multi-table dumps (@heyaping388)
-- **PR #17947** (2026-12-26): fix(postgres): preserve non-generated tsvector columns in SQL INSERT exports (@emmmm-maker)
+- **PR #18027** (2026-12-27): fix(sql): initialize copy-insert compatibility mode in tests (@t8y2)
+- **PR #18023** (2026-12-27): fix(editability): treat block comments as token separators (@akhandagrwl-29)
+- **PR #18021** (2026-12-27): test(redis): 在挂载键浏览器前加载 HTTP 模块，避免结果筛选测试冷启动超时 (@HandSonic)
+- **PR #18015** (2026-12-27): test(sql-data): 区分 PostgreSQL 生成列限制和通用导出选项 (@HandSonic)
+- **PR #18013** (2026-12-27): feat(search): 按源码查找 SQL Server 存储过程、视图和函数 (@HandSonic)
+- **PR #18010** (2026-12-27): feat(mcp): 按连接分组 ID 或路径限制进程可见的连接 (@HandSonic)
 
 ---
 
@@ -3085,71 +2473,53 @@ Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): allow discarding drafts when saving on quit fails
+## X. sql): preserve token boundaries around block comments
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/dbx-sql-core/src/sql_editability.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `904a7e33`: desktop): allow discarding drafts when saving on quit fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b1a42a7`: sql): preserve token boundaries around block comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-sql-core/src/sql_editability.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-const DraftPersistFailureDialog = defineAsyncComponent(() => import("@/components/layout/DraftPersistFailureDialog.vue"));
-    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value || !!draftPersistFailure.value,
-const {
-  showCloseActionPrompt,
-  pendingAppCloseAction,
-  isQuitPrepared,
-  draftPersistFailure,
-  finishCloseWithRequiredPersist,
-  discardDraftsAndClose,
-  cancelPendingAppClose,
-  cancelAppQuit,
-  chooseQuit,
-  chooseMinimize,
-  cancelCloseActionPrompt,
-  performCloseAction,
-  setupCloseActionPromptListener,
-  cleanupCloseActionPromptListener,
-} = useCloseActionPrompt({
-  onQuitCancelled: () => queryStore.cancelClosePendingTab(),
-  persist: () => queryStore.flushPendingPersist(),
-  beforeQuit: disposeRuntimeBeforeQuit,
-  onReset: resetPendingAppClose,
-  onCloseError: (error) => toast(String(error), 8000),
-function disposeRuntimeBeforeQuit() {
-  return disposeAllSqlServerActivityTraces().catch(() => undefined);
+                // A comment separates tokens like whitespace: `users/* x */WHERE` is `users WHERE`.
+                result.push(' ');
+    #[test]
+    fn block_comments_separate_adjacent_tokens() {
+        for (sql, table, alias) in [
+            ("SELECT * FROM users/* active only */WHERE active = 1", "users", None),
+            ("SELECT * FROM users u/* alias */WHERE u.id = 1", "users", Some("u")),
+            ("SELECT * FROM users/* newest first */ORDER BY id DESC", "users", None),
+            ("SELECT * FROM users/* first page */LIMIT 10", "users", None),
+            ("SELECT * FROM/* source */users", "users", None),
+            ("SELECT id, name/* shown */FROM users", "users", None),
+            ("SELECT * FROM users/*a*//*b*/WHERE id = 1", "users", None),
+            ("SELECT * FROM sales/**/.orders", "orders", None),
+        ] {
+            let result = analyze_editable_query_editability(sql);
+
+            assert!(result.editable, "{sql}: {:?}", result.reason);
+            let analysis = result.analysis.unwrap();
+            assert_eq!(analysis.table_name, table, "{sql}");
+            assert_eq!(analysis.table_alias.as_deref(), alias, "{sql}");
+        }
+
+        let joined 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
-    exitCloseConfirm: showCloseActionPrompt.value || showAiRunsClosePrompt.value || showBackgroundTasksClosePrompt.value,
-const pendingAppCloseAction = ref<AppCloseAction | null>(null);
-const { showCloseActionPrompt, isQuitPrepared, cancelAppQuit, chooseQuit, chooseMinimize, cancelCloseActionPrompt, performCloseAction, setupCloseActionPromptListener, cleanupCloseActionPromptListener } = useCloseActionPrompt({
-  onQuitCancelled: () => {
-    if (pendingAppCloseAction.value === "quit") {
-      queryStore.cancelClosePendingTab();
-      resetPendingAppClose();
-    }
-  },
-function cancelPendingAppClose() {
-  if (pendingAppCloseAction.value === "quit" || isQuitPrepared.value) cancelAppQuit();
-  resetPendingAppClose();
-  pendingAppCloseAction.value = null;
-  pendingAppCloseAction.value = null;
-  if (action === "quit") isQuitPrepared.value = true;
-  const disposeRuntimeBeforeClose = () => 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `904a7e33` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b1a42a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

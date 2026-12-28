@@ -55,30 +55,29 @@
     "lastVerified": "2026-12-27T23:32:39.073Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T02:52:19.618Z",
-    "lastVerified": "2026-12-28T02:52:19.618Z",
+    "lastChecked": "2026-12-28T04:00:05.967Z",
+    "lastVerified": "2026-12-28T04:00:05.967Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
+    "contentHash": "d02376f54d7fdac8a23c50ab66c4fd7544c797415355a9c845815bf1703fad7f",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c55232c6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T03:42:09.178Z",
-    "lastVerified": "2026-12-28T03:42:09.178Z",
+    "lastChecked": "2026-12-28T04:00:12.783Z",
+    "lastVerified": "2026-12-28T04:00:12.783Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1159,14 +1158,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T13:40:40.597Z",
-    "lastVerified": "2026-12-26T13:40:40.597Z",
+    "lastChecked": "2026-12-28T04:00:03.999Z",
+    "lastVerified": "2026-12-28T04:00:03.999Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "4534f3c9449e04e00fe6b66a2e4ac47608bbe3da6f4944e65440afb8fbe553a4",
+    "contentHash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 23,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1223,9 +1222,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-27T20:02:39.305Z",
+    "lastChecked": "2026-12-28T03:59:57.300Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-27T20:02:39.305Z"
+    "lastVerified": "2026-12-28T03:59:57.300Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1899,9 +1898,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-26T18:23:30.485Z",
+    "lastChecked": "2026-12-28T03:59:55.064Z",
     "revisionIdentifier": "2b748185",
-    "lastVerified": "2026-12-26T18:23:30.485Z"
+    "lastVerified": "2026-12-28T03:59:55.064Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -7552,5 +7551,46 @@
     "lastChecked": "2026-12-28T03:41:59.334Z",
     "revisionIdentifier": "2285279d",
     "lastVerified": "2026-12-28T03:41:59.334Z"
+  },
+  "google-tcmalloc": {
+    "name": "google/tcmalloc",
+    "officialUrl": "https://github.com/google/tcmalloc",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-28T03:59:51.122Z",
+    "lastVerified": "2026-12-28T03:59:51.122Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-vllm-sr-d3": {
+    "name": "vllm-sr/d3",
+    "officialUrl": "https://huggingface.co/vllm-sr/d3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T03:59:49.616Z",
+    "lastVerified": "2026-12-28T03:59:49.616Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "789b919a61853a05955c9d04da69800ea5963e41bac08181a44521fa41c62a93",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "darrylmorley-whatcable": {
+    "name": "whatcable",
+    "officialUrl": "https://github.com/darrylmorley/whatcable",
+    "lastChecked": "2026-12-28T03:59:52.517Z",
+    "revisionIdentifier": "997b277c",
+    "lastVerified": "2026-12-28T03:59:52.517Z"
   }
 }

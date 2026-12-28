@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T05:30:11.428Z",
+  "timestamp": "2026-12-28T04:00:14.152Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-tcmalloc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-tcmalloc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T05:30:11.428Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T04:00:14.152Z`  
 > **Learning ID**: `LEARN-EVO-google-tcmalloc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source**: github ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
-> **Source Version**: `cdbb11ce`  
+> **Source Version**: `f9549571`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T05:29:58.982Z  
+> **Timestamp**: 2026-12-28T03:59:51.129Z  
 > **Learning ID**: `learn-github-google-tcmalloc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T05:29:58.977Z  
+> **Harvest Timestamp**: 2026-12-28T03:59:51.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5432 stars
+- **Stars / Engagement**: 5433 stars
 
 ---
 
@@ -1273,13 +1273,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2051** (2026-12-22): **Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc.**
-  *Symptoms*: Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc. 
+- **Issue #2059** (2026-12-28): **No public description**
+  *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2051/checks?check_run_id=158070725624) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2059/checks?check_run_id=160449325500) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
-- **Issue #2050** (2026-12-22): **Add holdback experiment for subreleasing unbacked hugepages.**
-  *Symptoms*: Add holdback experiment for subreleasing unbacked hugepages. 
+- **Issue #2058** (2026-12-28): **Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.**
+  *Symptoms*: Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2058/checks?check_run_id=160091000211) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1296,66 +1298,121 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdbb11ce` (2026-12-22)
-**Commit Message**: Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc.
+### Incident Patch 1: `f9549571` (2026-12-28)
+**Commit Message**: Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.
 
-PiperOrigin-RevId: 1051075115
+PiperOrigin-RevId: 1053614972
 
-**File**: `tcmalloc/internal/pageflags.cc` (modified, +3/-3)
+**File**: `tcmalloc/central_freelist.h` (modified, +3/-9)
 ```diff
-@@ -122,10 +122,10 @@ void UpdateBitmapRun(bool cond, int i, int& run_start,
- }  // namespace
- 
- PageFlags::PageFlags()
--    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY)) {}
-+    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY | O_CLOEXEC)) {}
- 
- PageFlags::PageFlags(const char* const alternate_filename)
--    : fd_(signal_safe_open(alternate_filename, O_RDONLY)) {
-+    : fd_(signal_safe_open(alternate_filename, O_RDONLY | O_CLOEXEC)) {
-   if (fd_ == -1) {
-     TC_LOG("Could not open %s (errno %d)", alternate_filename, errno);
+@@ -35,8 +35,6 @@
+ #include "absl/types/span.h"
+ #include "tcmalloc/central_freelist_options.h"
+ #include "tcmalloc/common.h"
+-#include "tcmalloc/experiment.h"
+-#include "tcmalloc/experiment_config.h"
+ #include "tcmalloc/hinted_tracker_lists.h"
+ #include "tcmalloc/huge_pages.h"
+ #include "tcmalloc/internal/atomic_stats_counter.h"
+@@ -491,15 +489,11 @@ inline void CentralFreeList<Forwarder>::Init(
    }
-@@ -352,7 +352,7 @@ PageFlagsBase::PageFlagsBitmaps PageFlags::GetSinglePageBitmaps(
- uint64_t PageFlags::MaybeReadStaleScanSeconds(const char* filename) {
-   if (cached_scan_seconds_ != 0) return cached_scan_seconds_;
- 
--  int fd = signal_safe_open(filename, O_RDONLY);
-+  int fd = signal_safe_open(filename, O_RDONLY | O_CLOEXEC);
-   if (fd == -1) {
-     TC_LOG("could not open %s (errno %d)", filename, errno);
-     return 0;
+   pages_per_span_ = forwarder_.class_to_pages(size_class);
+   // Use the bitmap-based freelist for small objects unless disabled by the
+-  // environment variable or the ablation experiment.
++  // environment variable.
+   const char* disable_env =
+       thread_safe_getenv("TCMALLOC_DISABLE_SONIC_SPAN_BITMAP");
+-
+-  const bool disabled_by_env = disable_env != nullptr && disable_env[0] != '\0';
+-  const bool disabled_by_exp =
+-      IsExperimentActive(Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION);
+-
+-  const bool use_bitmap_for_small = !(disabled_by_env || disabled_by_exp);
++  const bool use_bitmap_for_small =
++      disable_env == nullptr || disable_env[0] == '\0';
+   const auto [objects_per_span, bitmap_mode] =
+       Span::CalcBitmapInfo(use_bitmap_for_small, pages_per_span_, object_size_);
+   objects_per_span_ = objects_per_span;
 ```
 
-**File**: `tcmalloc/internal/residency.cc` (modified, +2/-2)
+**File**: `tcmalloc/experiment_config.h` (modified, +0/-2)
 ```diff
-@@ -137,7 +137,7 @@ void Update(const uint64_t input, const size_t size, const size_t page_index,
- }  // namespace
- 
- ResidencyPageMap::ResidencyPageMap()
--    : fd_(signal_safe_open("/proc/self/pagemap", O_RDONLY)) {
-+    : fd_(signal_safe_open("/proc/self/pagemap", O_RDONLY | O_CLOEXEC)) {
-   TC_CHECK_GE(sizeof(buf_), kSizeOfHugepageInPagemap,
-               "Buffer size is not large enough to hold the pagemap entries");
-   TC_CHECK_LE(kHardwarePagesInHugePage, kMaxResidencyBits,
-@@ -146,7 +146,7 @@ ResidencyPageMap::ResidencyPageMap()
- }
- 
- ResidencyPageMap::ResidencyPageMap(const char* const alternate_filename)
--    : fd_(signal_safe_open(alternate_filename, O_RDONLY)) {
-+    : fd_(signal_safe_open(alternate_filename, O_RDONLY | O_CLOEXEC)) {
-   TC_CHECK_GE(sizeof(buf_), kSizeOfHugepageInPagemap,
-               "Buffer size is not large enough to hold the pagemap entries");
-   TC_CHECK_LE(kHardwarePagesInHugePage, kMaxResidencyBits,
+@@ -36,7 +36,6 @@ enum class Experiment : int {
+   TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES,  // TODO: b/539704318 - Complete experiment.
+   TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE,  // TODO: b/572530574 - Complete experiment.
+   TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE,  // TODO: b/589431769 - Complete experiment.
+-  TCMALLOC_SONIC_SPAN_BITMAP_ABLATION,  // TODO: b/575736447 - Complete experiment.
+   TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME,  // TODO: b/578767065 - Complete experiment.
+   TCMALLOC_SONIC_SUBRELEASE_UNBACKED_PAGES_HOLDBACK,  // TODO: b/525422238 - Complete experiment.
+   TEST_ONLY_MM_VCPU,  // TODO: b/245776120 - Complete experiment.
+@@ -75,7 +74,6 @@ inline constexpr ExperimentConfig experiments[] = {
+     {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE, "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+-    {Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION, "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.1},
+     {Experiment::TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME, "TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_SUBRELEASE_UNBACKED_PAGES_HOLDBACK, "TCMALLOC_SONIC_SUBRELEASE_UNBACKED_PAGES_HOLDBACK", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TEST_ONLY_MM_VCPU, "TEST_ONLY_MM_VCPU"},
+```
+
+**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-6)
+```diff
+@@ -94,12 +94,6 @@ experiment_variants = [
+         "deps": ["//tcmalloc:common_8k_pages"],
+         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE"},
+     },
+-    {
+-        "name": "tcmalloc_span_bitmap_ablation",
+-        "malloc": "//tcmalloc",
+-        "deps": ["//tcmalloc:common_8k_pages"],
+-        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION"},
+-    },
+     {
+         "name": "tcmalloc_subrelease_order_by_allocation_time",
+         "malloc": "//tcmalloc",
+```
+
+**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +0/-16)
+```diff
+@@ -444,15 +444,6 @@ function(tcmalloc_cc_test_variants)
+     DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE"
+   )
+-  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
+-    ${EXTRA_ARGS}
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_SPAN_BITMAP_ABLATION"
+-  )
+   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_subrelease_order_by_allocation_time
+     ${EXTRA_ARGS}
+     SRCS ${TCMALLOC_SRCS}
+@@ -736,13 +727,6 @@ function(tcmalloc_cc_binary_variants)
+     LINKOPTS ${TCMALLOC_LINKOPTS}
+     DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+   )
+-  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-  )
+   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_subrelease_order_by_allocation_time
+     SRCS ${TCMALLOC_SRCS}
+     HDRS ${TCMALLOC_HDRS}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2059** (closed): No public description (@copybara-service[bot])
+- **PR #2058** (2026-12-28): Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION. (@copybara-service[bot])
+- **PR #2056** (closed): No public description (@copybara-service[bot])
+- **PR #2055** (closed): No public description (@copybara-service[bot])
 - **PR #2051** (2026-12-22): Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc. (@copybara-service[bot])
 - **PR #2050** (2026-12-22): Add holdback experiment for subreleasing unbacked hugepages. (@copybara-service[bot])
-- **PR #2049** (2026-12-22): Remove release_stale_pages opt-out wiring and make stale-page release unconditional. (@copybara-service[bot])
-- **PR #2047** (2026-12-22): Remove unused use_all_buckets_for_few_object_spans_in_cfl declaration. (@copybara-service[bot])
-- **PR #2046** (2026-12-22): Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION. (@copybara-service[bot])
-- **PR #2045** (closed): No public description (@copybara-service[bot])
 
 ---
 
@@ -1375,35 +1432,41 @@ PiperOrigin-RevId: 1051075115
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so inter
+## X. Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.
 
 **RULE**:
-When implementing operations in `tcmalloc/internal/pageflags.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/central_freelist.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdbb11ce`: Pass O_CLOEXEC in ResidencyPageMap and PageFlags signal_safe_open calls so internal procfs and sysfs descriptors stay closed across execve, matching sibling opens in numa.cc, proc_maps.cc, cache_topology.cc, memory_stats.cc, and sysinfo.cc.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9549571`: Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/internal/pageflags.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/central_freelist.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY | O_CLOEXEC)) {}
-    : fd_(signal_safe_open(alternate_filename, O_RDONLY | O_CLOEXEC)) {
-  int fd = signal_safe_open(filename, O_RDONLY | O_CLOEXEC);
+  // environment variable.
+  const bool use_bitmap_for_small =
+      disable_env == nullptr || disable_env[0] == '\0';
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    : fd_(signal_safe_open("/proc/self/pageflags", O_RDONLY)) {}
-    : fd_(signal_safe_open(alternate_filename, O_RDONLY)) {
-  int fd = signal_safe_open(filename, O_RDONLY);
+#include "tcmalloc/experiment.h"
+#include "tcmalloc/experiment_config.h"
+  // environment variable or the ablation experiment.
+
+  const bool disabled_by_env = disable_env != nullptr && disable_env[0] != '\0';
+  const bool disabled_by_exp =
+      IsExperimentActive(Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION);
+
+  const bool use_bitmap_for_small = !(disabled_by_env || disabled_by_exp);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdbb11ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9549571` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

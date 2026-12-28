@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-X56O",
-    "timestamp": "2026-12-25T05:30:00.960Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "b07ef3b955da9d20db0519993e5dcf74adc98b79cc14fc82d2f7adc82cca1059",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-X8KR",
-    "timestamp": "2026-12-25T05:30:05.355Z",
-    "repository": "ParthJadhav/app-store-screenshots",
-    "learningId": "learn-github-parthjadhav-app-store-screenshots",
-    "contentHash": "78eb62219a17c537f8834592a9cde851a929faf836f6d89b0cabc7f5bb1dc46c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-JUP1",
-    "timestamp": "2026-12-25T05:47:40.453Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "24a537a1c4b7c5c6ef3a0d37a4f3cd03617dae251cc2b15a95a935d4beea2d3c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-JW8U",
-    "timestamp": "2026-12-25T05:47:42.462Z",
-    "repository": "nguyenphutrong/quotio",
-    "learningId": "learn-github-nguyenphutrong-quotio",
-    "contentHash": "711c374081ac773fe04366081eda9ff4a95cbe1ff89dc715130108edc055951d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-5WW0",
     "timestamp": "2026-12-25T06:04:49.728Z",
     "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -7490,6 +7430,66 @@
     "repository": "meta/folly",
     "learningId": "learn-github-meta-folly",
     "contentHash": "c81021000617a024fa6a66273b006673ca247dc7dc7d5954baef1edad220fb74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-0QQT",
+    "timestamp": "2026-12-28T03:59:50.885Z",
+    "repository": "vllm-sr/d3",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "789b919a61853a05955c9d04da69800ea5963e41bac08181a44521fa41c62a93",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-0SN2",
+    "timestamp": "2026-12-28T03:59:53.342Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-12IJ",
+    "timestamp": "2026-12-28T04:00:06.139Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-143N",
+    "timestamp": "2026-12-28T04:00:08.195Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "d02376f54d7fdac8a23c50ab66c4fd7544c797415355a9c845815bf1703fad7f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

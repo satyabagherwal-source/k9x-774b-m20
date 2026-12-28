@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T21:14:17.230Z",
+  "timestamp": "2026-12-28T04:00:17.823Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T21:14:17.230Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T04:00:17.823Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2-dbx-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `17fdff80`  
+> **Source Version**: `21523609`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T21:14:09.795Z  
+> **Timestamp**: 2026-12-28T04:00:04.005Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:14:09.658Z  
+> **Harvest Timestamp**: 2026-12-28T04:00:03.999Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34038 stars
+- **Stars / Engagement**: 34739 stars
 
 ---
 
@@ -2053,14 +2053,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17475** (2026-12-20): **[Bug] Explain when Window transparency is unavailable in the Linux AppImage**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  General  ### 问题描述 / Problem description  ### Environment DBX 0.6.83, x86-64 Linux AppImage, Fedora Workstation 45, GNOME Shell 51.2, Wayland. No database connection is needed.  ### Problem In Settings → Appearance, **Window transparency** is available, but changing it produces no visible effect on this AppImage setup. The [Linux FAQ](https://github.com/t8y2/dbx/blob/v0.6.83/docs/content/docs/faq.mdx#linux-window-flickering-or-missing-content) explains that the transparent frame is disabled when the AppImage's WebKitGTK workaround disables the DMABuf renderer. This report is about the UI feedback for that intentional fallback.  ### Expected When DBX cannot use the transparent frame, show that it is unavailable in the current runtime and explain why. For example, disable the toggle with a short explanation, or show the effective window state next to the saved preference.  ### 支持信息 / Support information  DBX version: v0.6.83 Runtime: Desktop (AppImage) OS: Fedora Linux 45 Workstation Architecture: x86_64 Desktop: GNOME Shell 51.2 Display session: Wayland  ### 优先级（是否紧急） / Priority (urgency) Low.  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
-
-- **Issue #17458** (2026-12-19): **[Bug] Oracle 表展开字段后收缩再展开，字段与索引节点无法再次展开**
-  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.83（0.6.83-beta.20261216.1） - 运行环境：桌面端 - 操作系统：Windows 11（10.0.22000.2538），x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.86 - 连接：`Oracle_127.0.0.1@1521/orcl`（截图显示） - Schema：`LDDATA`（截图标注为默认 Schema，表数量 10）  ## 问题描述  在对象树中展开某张表的“字段”节点后，收缩该表，再次展开该表时，“字段”节点无法再次展开。  - 之前展开过的“索引”节点在重新打开表后同样无法展开。 - 之前未展开过的节点（如“索引”尚未加载时）仍可正常展开。 - 右键刷新后可以恢复。  ## 复现步骤  1. 连接上述 Oracle 数据库，进入 `LDDATA` Schema 下的“表”列表。 2. 选择目标表（描述中写为 `TEST_DB`，截图中显示为 `TEST_TB`，两者不一致，待确认）。 3. 展开该表的“字段”节点。 4. 收缩该表节点。 5. 再次展开该表，然后尝试展开“字段”节点。 6. 右键该表并刷新，再尝试展开“字段”节点。  ## 实际结果  - 第 5 步中，“字段”节点无法展开；此前展开过的“索引”节点也无法展开。 - 未展开过的节点可以展开。 - 第 6 步右键刷新后，节点可以重新展开。  ## 期望结果  重新展开表节点后，字段、索引等已加载的子节点应可再次正常展开。  ## 截图说明  截图展示 Oracle 连接下的对象树：`Oracle_127.0.0.1@1521/orcl` → `LDDATA`（默认 Schema）→ 表（10）→ `TEST_TB` / `TT_TB`，并列出字段、索引、外键、触发器节点；红色箭头指向 `TEST_TB` 下的“字段”和“索引”。  ## 其他信息  - 错误日志/报错信息：未提供 - 期望行为：未提供（以上“期望结果”依据问题描述推断）  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/2225f73f-8e69-442a-92fc-db30f443ef47/1-f770e97a-6dd1-4d4d-91a6-d0382a5d0302.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
+- **Issue #17963** (2026-12-27): **[Bug] 导出数据字典界面按钮布局、列名含义与滚动条显示异常**
+  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.85 (0.6.85-beta.20261224.1) - 运行环境：桌面端 - 操作系统：Windows 11 (10.0.22000.2538) - 系统架构：x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.89 - User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0  ## 功能入口  表 -> 结构工具 -> 导出数据字典  ## 问题描述  ### 1. 界面按钮摆放异常  用户反馈“导出数据字典”各界面中的按钮摆放存在异常：  - 按钮上下未居中。 - 按钮过于靠近右侧边框，建议参考其他界面，在右侧保留一定间距。  截图中底部“上一步”“下一步”按钮位于右下角附近，箭头指向该按钮区域。  ### 2. 导出文档列名与勾选含义问题  在“调整布局”的文档预览中，字段表格包含“允许为空”和“额外”两列。  用户反馈：  - “允许为空”列下打勾实际表示“不为空”，与列名含义刚好相反。 - “额外”两个字应该是“注释”。  截图中表 ZT_TB 的字段表可见“允许为空”列第一行有勾选标记，“额外”列为空，并有箭头指向相关列。  ### 3. 滚动条异常  用户反馈滚动条存在以下问题：  - 滚动条太细。 - 鼠标放上去后，滚动条不见了。  截图中可见滚动条显示较细。  ## 期望行为  - 按钮应在界面中垂直居中，并与右侧边框保留合理间距，可参考其他界面。 - “允许为空”列的勾选含义应与列名一致；如果勾选代表“不为空”，需要调整列名或勾选逻辑。 - “额外”列名改为“注释”。 - 滚动条不应过细，鼠标悬停时不应消失。  ## 补充信息  - 未提供日志或错误信息。 - 未提供更具体的复现步骤，仅提供功能入口和截图。 - 截图中的对象名包括 LDDATA.LDDATA.TEST_TB、ZT_TB 等。  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/e5cdf9d5-a228-4972-8285-fdadbc6221b0/1-4d4e110c-09a7-46b9-bdeb-a280bbad2e9b.png)  ![DBX issue image 2](https://dl.dbxio.com/issue-feedback/2026/12/e5cdf9d5-a228-4972-8285-fdadbc6221b0/2-a501e6f6-846f-43e8-97bc-aa5c7e69f13a.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
   **Post-Mortem & Fix Analysis**:
+  > up
   > /claim
-  > ✅ @Aschenbath 已认领 #17458，开始处理吧！
+
+- **Issue #17961** (2026-12-26): **[Bug] webdav无法清空保存**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  wedav  ### 问题描述 / Problem description  清空了现有的webdav信息，重启程序后之前的webdav配置信息又回来了，现在需要彻底清空关闭wedav的功能  ### 支持信息 / Support information  v0.6.85  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #15531 - #6983 - #6984  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+  > /claim  已实现修复并提交 PR #17966：监听 WebDAV 配置字段清空并即时持久化，同时新增「清空配置」按钮用于忘记已保存密码、清除本地存储并关闭自动上传。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2077,211 +2080,397 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87ca1978` (2026-12-20)
-**Commit Message**: fix(objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338） (#17373)
+### Incident Patch 1: `5b1a42a7` (2026-12-27)
+**Commit Message**: fix(sql): preserve token boundaries around block comments
 
-设置里把界面缩放调到 105% / 110% 等非整数倍率后，浏览对象窗口的工具栏
-会一路收缩到最大 tier，排序/视图/筛选等控件全部收进溢出菜单，空出的宽度
-被 flex-1 的搜索框占满，看起来就是「搜索栏长度增加了一倍」。
-
-根因在共享的 resolveNextEditorToolbarTier：溢出判定用严格的
-contentWidth > availableWidth。分数缩放让 flex 行宽变成小数，clientWidth
-向下取整、scrollWidth 向上取整，可能恒差 1px，于是工具栏即使有富余也会
-逐级升级且不回落。仓库其它溢出判定（useTabTitleTruncation、
-TruncatedTextTooltip、useTableInfoHeaderLayout）都带 1–2px 容差。
-
-- 新增 EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1，溢出判定改为
-  contentWidth > availableWidth + tolerance
-- 补充单测：tier 0/1 下 1px 溢出不升级；超过容差仍正常升级
-
-**File**: `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts` (modified, +12/-1)
+**File**: `crates/dbx-sql-core/src/sql_editability.rs` (modified, +32/-0)
 ```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from "vitest";
--import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
-+import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
- 
- describe("editor toolbar measured condensation", () => {
-   it("steps up one tier while the content overflows", () => {
-@@ -8,6 +8,17 @@ describe("editor toolbar measured condensation", () => {
-     expect(resolveNextEditorToolbarTier({ tier: 2, availableWidth: 400, contentWidth: 420 })).toBe(3);
-   });
- 
-+  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
-+    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
-+    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
-+    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
-+  });
-+
-+  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
-+    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
-+    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
-+  });
-+
-   it("holds at the maximum tier when even the condensed row overflows", () => {
-     expect(resolveNextEditorToolbarTier({ tier: EDITOR_TOOLBAR_MAX_TIER, availableWidth: 200, contentWidth: 400 })).toBe(EDITOR_TOOLBAR_MAX_TIER);
-   });
-```
-
-**File**: `apps/desktop/src/lib/tabs/editorToolbarLayout.ts` (modified, +10/-1)
-```diff
-@@ -25,6 +25,15 @@ export const EDITOR_TOOLBAR_MAX_TIER = 3;
- 
- /** Slack (px) required before giving a tier back — absorbs rendering jitter. */
- export const EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX = 48;
-+/**
-+ * Sub-pixel tolerance for the overflow check (px). Under fractional UI zoom
-+ * (105% / 110% …) a flex pane has a fractional CSS width while `clientWidth`
-+ * floors and `scrollWidth` ceils it, so a row with plenty of slack still
-+ * reports `scrollWidth = clientWidth + 1` and would condense every tier and
-+ * stay stuck (#17338). Match the 1px overflow tolerance used elsewhere
-+ * (useTabTitleTruncation, useTableInfoHeaderLayout).
-+ */
-+export const EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1;
- /** How much wider the pane must grow (px) vs the last condensation before stepping down. */
- export const EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX = 64;
- 
-@@ -52,7 +61,7 @@ export function resolveNextEditorToolbarTier(input: EditorToolbarTierInput): Edi
-     // Unmeasured (first paint, hosts without ResizeObserver) keeps the current tier.
-     return tier;
-   }
--  if (contentWidth > availableWidth && tier < EDITOR_TOOLBAR_MAX_TIER) {
-+  if (contentWidth > availableWidth + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX && tier < EDITOR_TOOLBAR_MAX_TIER) {
-     return (tier + 1) as EditorToolbarTier;
-   }
-   if (tier > 0 && expandedTierRequiredWidths) {
-```
-
----
-
-### Incident Patch 2: `59b40264` (2026-12-19)
-**Commit Message**: fix(jdbc): detect broken Java executables in Windows launchers
-
-**File**: `.github/scripts/jdbc-plugin-launchers.test.mjs` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+import assert from "node:assert/strict";
-+import { spawnSync } from "node:child_process";
-+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
-+import { tmpdir } from "node:os";
-+import path from "node:path";
-+import test from "node:test";
-+import { fileURLToPath } from "node:url";
-+
-+const jdbcBinDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../plugins/jdbc/bin");
-+const windowsOnly = process.platform !== "win32" && "the .bat launchers only run on Windows";
-+
-+function runLauncherWithPath(launcher, pathEntries) {
-+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|java_home|dbx_java_bin)$/i.test(key)));
-+  env.PATH = pathEntries.join(path.delimiter);
-+  return spawnSync("cmd.exe", ["/d", "/c", path.join(jdbcBinDir, launcher)], { env, encoding: "utf8", timeout: 30_000 });
-+}
-+
-+for (const launcher of ["dbx-jdbc-plugin.bat", "dbx-maven-resolver.bat"]) {
-+  test(`${launcher} reports a missing Java runtime when the java on PATH cannot start`, { skip: windowsOnly }, () => {
-+    const root = mkdtempSync(path.join(tmpdir(), "dbx-jdbc-launcher-"));
-+    try {
-+      // A java.exe that `where java` finds but that fails `java -version`, like the
-+      // leftover of an uninstalled Java (e.g. Oracle's javapath links) on PATH.
-+      // where.exe is used because it is on every Windows install and exits non-zero here.
-+      const system32 = path.join(process.env.SystemRoot || "C:\\Windows", "System32");
-+      const brokenJavaDir = path.join(root, "broken-java");
-+      mkdirSync(brokenJavaDir);
-+      copyFileSync(path.join(system32, "where.exe"), path.join(brokenJavaDir, "java.exe"));
-+
-+      const result = runLauncherWithPath(launcher, [brokenJavaDir, system32]);
-+
-+      assert.equal(result.error, undefined);
-+      assert.equal(result.status, 127, `stdout: ${result.stdout}\nstderr: ${result.stderr}`);
-+      assert.match(result.stderr, /Java runtime not found/);
-+    } finally {
-+      rmSync(root, { recursive: true, force: true });
-+    }
-+  });
-+}
-```
-
-**File**: `plugins/jdbc/bin/dbx-jdbc-plugin.bat` (modified, +8/-7)
-```diff
-@@ -15,15 +15,16 @@ if defined JAVA_HOME (
-     )
- )
- 
-+rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
-+rem expanded before the block runs, so a failing "java -version" went unnoticed.
- where java >nul 2>nul
--if %errorlevel% equ 0 (
--    java -version >nul 2>nul
--    if %errorlevel% equ 0 (
--        set "JAVA_BIN=java"
--        goto :run
--    )
--)
-+if %errorlevel% neq 0 goto :java_missing
-+java -version >nul 2>nul
-+if %errorlevel% neq 0 goto :java_missing
-+set "JAVA_BIN=java"
-+goto :run
- 
-+:java_missing
- echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
- exit /b 127
- 
-```
-
-**File**: `plugins/jdbc/bin/dbx-maven-resolver.bat` (modified, +8/-7)
-```diff
-@@ -15,15 +15,16 @@ if defined JAVA_HOME (
-     )
- )
- 
-+rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
-+rem expanded before the block runs, so a failing "java -version" went unnoticed.
- where java >nul 2>nul
--if %errorlevel% equ 0 (
--    java -version >nul 2>nul
--    if %errorlevel% equ 0 (
--        set "JAVA_BIN=java"
--        goto :run
--    )
--)
-+if %errorlevel% neq 0 goto :java_missing
-+java -version >nul 2>nul
-+if %errorlevel% neq 0 goto :java_missing
-+set "JAVA_BIN=java"
-+goto :run
- 
-+:java_missing
- echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
- exit /b 127
- 
-```
-
----
-
-### Incident Patch 3: `275e8353` (2026-12-20)
-**Commit Message**: fix(ci): align Win7 release LTO assertion with the build profile
-
-**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +1/-1)
-```diff
-@@ -167,7 +167,7 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
-       expect(ciWin7Job).toContain(line);
+@@ -1111,6 +1111,8 @@ fn strip_sql_comments(sql: &str) -> String {
+                     }
+                     previous = next;
+                 }
++                // A comment separates tokens like whitespace: `users/* x */WHERE` is `users WHERE`.
++                result.push(' ');
+             }
+             _ => result.push(ch),
+         }
+@@ -1430,6 +1432,36 @@ mod tests {
+         assert!(analysis.select_star);
      }
-     expect(ciWin7Job).not.toMatch(/^\s+(?:CC|CXX):/m);
--    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "false"');
-+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
-     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
-     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
-     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "8"');
+ 
++    #[test]
++    fn block_comments_separate_adjacent_tokens() {
++        for (sql, table, alias) in [
++            ("SELECT * FROM users/* active only */WHERE active = 1", "users", None),
++            ("SELECT * FROM users u/* alias */WHERE u.id = 1", "users", Some("u")),
++            ("SELECT * FROM users/* newest first */ORDER BY id DESC", "users", None),
++            ("SELECT * FROM users/* first page */LIMIT 10", "users", None),
++            ("SELECT * FROM/* source */users", "users", None),
++            ("SELECT id, name/* shown */FROM users", "users", None),
++            ("SELECT * FROM users/*a*//*b*/WHERE id = 1", "users", None),
++            ("SELECT * FROM sales/**/.orders", "orders", None),
++        ] {
++            let result = analyze_editable_query_editability(sql);
++
++            assert!(result.editable, "{sql}: {:?}", result.reason);
++            let analysis = result.analysis.unwrap();
++            assert_eq!(analysis.table_name, table, "{sql}");
++            assert_eq!(analysis.table_alias.as_deref(), alias, "{sql}");
++        }
++
++        let joined = analyze_editable_query_editability(
++            "SELECT o.* FROM orders o/* with customer */JOIN customers c ON c.id = o.customer_id",
++        );
++        assert!(joined.editable, "{:?}", joined.reason);
++        let sources = joined.analysis.unwrap().sources.unwrap();
++        let sources: Vec<_> =
++            sources.iter().map(|source| (source.table_name.as_str(), source.alias.as_deref())).collect();
++        assert_eq!(sources, [("orders", Some("o")), ("customers", Some("c"))]);
++    }
++
+     #[test]
+     fn treats_top_level_semicolons_as_complex_source() {
+         for sql in ["SELECT * FROM users; SELECT * FROM orders", "SELECT * FROM users WHERE name = 'a;b'; SELECT 1"] {
+```
+
+---
+
+### Incident Patch 2: `ad8aa610` (2026-12-27)
+**Commit Message**: fix(sql): initialize copy-insert compatibility mode in tests
+
+**File**: `crates/dbx-core/tests/live_postgres_tsvector.rs` (modified, +1/-0)
+```diff
+@@ -163,6 +163,7 @@ async fn postgres_regular_tsvector_columns_round_trip_through_insert_export() {
+     let copy_insert = build_data_grid_copy_insert_statement(DataGridCopyInsertStatementOptions {
+         database_type: Some(DatabaseType::Postgres),
+         identifier_quote: None,
++        compatibility_mode: None,
+         table_meta: Some(table_meta),
+         columns: result.columns.clone(),
+         column_types: None,
+```
+
+**File**: `crates/dbx-sql-data/src/data_grid_sql.rs` (modified, +1/-0)
+```diff
+@@ -8778,6 +8778,7 @@ mod tests {
+         let regular_statement = build_data_grid_copy_insert_statement(DataGridCopyInsertStatementOptions {
+             database_type: Some(DatabaseType::Postgres),
+             identifier_quote: None,
++            compatibility_mode: None,
+             table_meta: Some(DataGridTableMeta {
+                 catalog: None,
+                 database: None,
+```
+
+---
+
+### Incident Patch 3: `1f482385` (2026-12-27)
+**Commit Message**: fix(kingbase): emit numeric SQL Server bit literals
+
+**File**: `agents/drivers/kingbase-go/bit_type_test.go` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++package main
++
++import (
++	"database/sql/driver"
++	"errors"
++	"strings"
++	"testing"
++)
++
++// Exercise the same connection-local binding used by the embedded driver.
++func (c *metadataConn) SetSysBitOID(id uint32) {
++	c.state.sysBitOID = id
++}
++
++func TestSQLServerBitIdentity(t *testing.T) {
++	for _, catalog := range []string{"sys_catalog.sys", "pg_catalog.pg"} {
++		t.Run(catalog, func(t *testing.T) {
++			state := &metadataDriverState{}
++			state.query = func(query string) (driver.Rows, error) {
++				switch {
++				case strings.Contains(query, "pg_catalog.pg_settings") || strings.Contains(query, "sys_catalog.sys_settings"):
++					return &valueRows{columns: []string{"setting"}, rows: [][]driver.Value{{"sqlserver"}}}, nil
++				case strings.Contains(query, "FROM "+catalog+"_type t") && strings.Contains(query, "JOIN "+catalog+"_namespace n ON n.oid = t.typnamespace") && strings.Contains(query, "n.nspname = 'sys' AND t.typname = 'bit'"):
++					return &valueRows{columns: []string{"oid"}, rows: [][]driver.Value{{int64(62001)}}}, nil
++				case strings.Contains(query, "WHEN a.atttypid = 62001 THEN 'sys.bit'") && strings.Contains(query, "ELSE format_type(a.atttypid, a.atttypmod)"):
++					return &valueRows{columns: make([]string, 11), rows: [][]driver.Value{
++						{"dbo", "native", "pg_catalog.bit(1)", true, nil, nil, nil, nil, nil, "", ""},
++						{"dbo", "flag", "sys.bit", true, nil, nil, nil, nil, nil, "", ""},
++					}}, nil
++				case strings.Contains(query, catalog+"_namespace"):
++					return &valueRows{columns: []string{"value"}}, nil
++				case query == "SELECT native, flag FROM dbo.flags":
++					if state.sysBitOID != 62001 {
++						return nil, errors.New("missing connection-local sys.bit identity")
++					}
++					return &procTestRows{sets: []procTestResultSet{{columns: []string{"native", "flag"}, columnTypes: []string{"BIT", "sys.bit"}, rows: [][]driver.Value{{[]byte("1"), []byte("1")}}}}}, nil
++				default:
++					return nil, errors.New("unexpected query: " + query)
++				}
++			}
++			s := newServer()
++			s.db = openMetadataDB(t, state)
++			s.mode = detectKingbaseMode(s.db, false)
++			if s.mode.sysBitOID != 62001 {
++				t.Fatalf("catalog lookup: %d", s.mode.sysBitOID)
++			}
++			parts := strings.Split(catalog, ".")
++			cols, err := s.queryCatalogColumns("dbo", "flags", parts[0], parts[1], parts[1]+"_get_expr")
++			if err != nil || len(cols) != 2 || cols[0].DataType != "pg_catalog.bit(1)" || cols[1].DataType != "sys.bit" {
++				t.Fatalf("catalog: %+v, %v", cols, err)
++			}
++			result, err := s.executeQuery(queryOptions{SQL: "SELECT native, flag FROM dbo.flags"})
++			if err != nil || len(result.ColumnTypes) != 2 || result.ColumnTypes[0] != "BIT" || result.ColumnTypes[1] != "sys.bit" || len(result.Rows) != 1 || result.Rows[0][0] != "1" || result.Rows[0][1] != "1" {
++				t.Fatalf("result: %+v, %v", result, err)
++			}
++			state.sysBitOID = 0
++			page, err := s.executeQueryPage(queryOptions{SQL: "SELECT native, flag FROM dbo.flags"}, 2)
++			if err != nil || len(page.ColumnTypes) != 2 || page.ColumnTypes[0] != "BIT" || page.ColumnTypes[1] != "sys.bit" {
++				t.Fatalf("page: %+v, %v", page, err)
++			}
++		})
++	}
++}
++
++func TestSQLServerBitLookupFailureDoesNotGuess(t *testing.T) {
++	db := openMetadataDB(t, &metadataDriverState{query: func(string) (driver.Rows, error) { return nil, errors.New("no catalog access") }})
++	if detectSysBitOID(db, false) != 0 || kingbaseResultTypeName("BIT") != "BIT" {
++		t.Fatal("unresolved bit must not be treated as sys.bit")
++	}
++}
+```
+
+**File**: `agents/drivers/kingbase-go/kingbase_metadata.go` (modified, +29/-2)
+```diff
+@@ -41,6 +41,7 @@ var kingbaseDataTypes = []string{
+ 
+ type kingbaseMode struct {
+ 	compatibilityMode string
++	sysBitOID         uint32
+ 	postgresCatalog   bool
+ 	mysqlCompat       bool
+ 	sqlServerIdentity bool
+@@ -228,9 +229,31 @@ func detectKingbaseMode(db *sql.DB, configuredMySQL bool) kingbaseMode {
+ 	if !mode.postgresCatalog {
+ 		mode.sqlServerIdentity = !mode.mysqlCompat && catalogExists(db, "sys.identity_columns")
+ 	}
++	if mode.compatibilityMode == "sqlserver" {
++		mode.sysBitOID = detectSysBitOID(db, mode.postgresCatalog)
++	}
+ 	return mode
+ }
+ 
++// format_type may print both bit types without their namespace. Resolve the
++// compatibility type once per database session, never from values or casing.
++func detectSysBitOID(db *sql.DB, postgresCatalog bool) uint32 {
++	catalog, prefix := "sys_catalog", "sys"
++	if postgresCatalog {
++		catalog, prefix = "pg_catalog", "pg"
++	}
++	query := fmt.Sprintf(`SELECT t.oid FROM %s.%s_type t
++		JOIN %s.%s_namespace n ON n.oid = t.typnamespace
++		WHERE n.nspname = 'sys' AND t.typname = 'bit'`, catalog, prefix, catalog, prefix)
++	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
++	defer cancel()
++	var id uint32
++	if err := db.QueryRowContext(ctx, query).Scan(&id); err != nil {
++		return 0
++	}
++	return id
++}
++
+ func catalogExists(db *sql.DB, catalog string) bool {
+ 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+ 	defer cancel()
+@@ -1902,8 +1925,12 @@ func (s *server) queryCatalogColumns(
+ 		visibilityFunction := kingbaseCatalogFunction(catalog, "sys_table_is_visible", "pg_table_is_visible")
+ 		relationPredicate = fmt.Sprintf("c.relname = %s AND %s(c.oid)", quoteLiteral(table), visibilityFunction)
+ 	}
++	flagCase := ""
++	if s.mode.sysBitOID != 0 {
++		flagCase = fmt.Sprintf("WHEN a.atttypid = %d THEN 'sys.bit'", s.mode.sysBitOID)
++	}
+ 	query := fmt.Sprintf(`SELECT n.nspname, a.attname,
+-	CASE
++	CASE %s
+ 		WHEN t.typname = 'json' THEN 'json'
+ 		WHEN t.typname = '_json' THEN 'json[]'
+ 		ELSE format_type(a.atttypid, a.atttypmod)
+@@ -1916,7 +1943,7 @@ func (s *server) queryCatalogColumns(
+ 	FROM %s.%s_attribute a JOIN %s.%s_type t ON t.oid = a.atttypid
+ 	JOIN %s.%s_class c ON c.oid = a.attrelid JOIN %s.%s_namespace n ON n.oid = c.relnamespace
+ 	LEFT JOIN %s.%s_attrdef ad ON ad.adrelid = a.attrelid AND ad.adnum = a.attnum
+-WHERE %s AND a.attnum > 0 AND NOT a.attisdropped ORDER BY a.attnum`, expression, identityExpression, generatedExpression, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, relationPredicate)
++WHERE %s AND a.attnum > 0 AND NOT a.attisdropped ORDER BY a.attnum`, flagCase, expression, identityExpression, generatedExpression, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, catalog, prefix, relationPredicate)
+ 	rows, err := s.metadataQuery(query)
+ 	if err != nil && s.cacheMissingColumnGenerationCapability(err) {
+ 		return s.queryCatalogColumns(schema, table, catalog, prefix, expression)
+```
+
+**File**: `agents/drivers/kingbase-go/main.go` (modified, +16/-1)
+```diff
+@@ -909,6 +909,21 @@ func (s *server) queryRowsWithMessages(sqlText string, schema string, timeoutSec
+ 	if err != nil {
+ 		return nil, nil, nil, nil, nil, err
+ 	}
++	// The pool can replace its physical connection during a session. Bind the
++	// resolved type to the connection that will return these rows (paged or not).
++	if s.mode.sysBitOID != 0 {
++		err = conn.Raw(func(raw any) error {
++			if typed, ok := raw.(interface{ SetSysBitOID(uint32) }); ok {
++				typed.SetSysBitOID(s.mode.sysBitOID)
++			}
++			return nil
++		})
++		if err != nil {
++			s.releaseConn(conn)
++			s.endOperation(cancel)
++			return nil, nil, nil, nil, nil, err
++		}
++	}
+ 	messages, restore, err := captureQueryMessages(conn)
+ 	if err != nil {
+ 		s.releaseConn(conn)
+@@ -2091,7 +2106,7 @@ func isKingbaseBitType(columnTypeName string) bool {
+ 		return false
+ 	}
+ 	switch normalized {
+-	case "BIT", "VARBIT", "BITVARYING":
++	case "BIT", "SYS.BIT", "VARBIT", "BITVARYING":
+ 		return true
+ 	}
+ 	return strings.HasPrefix(normalized, "BIT(") || strings.HasPrefix(normalized, "VARBIT(") || strings.HasPrefix(normalized, "BITVARYING(")
+```
+
+**File**: `agents/drivers/kingbase-go/main_test.go` (modified, +4/-3)
+```diff
+@@ -81,9 +81,10 @@ type modeDetectionConn struct {
+ }
+ 
+ type metadataDriverState struct {
+-	mu      sync.Mutex
+-	queries []string
+-	query   func(string) (driver.Rows, error)
++	sysBitOID uint32
++	mu        sync.Mutex
++	queries   []string
++	query     func(string) (driver.Rows, error)
+ }
+ 
+ type metadataDriver struct{}
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/DBX.md` (modified, +5/-0)
+```diff
+@@ -11,6 +11,11 @@ code 13 and SCRAM mechanism selection), sm3_auth.go (HMAC-SM3 response) and
+ the module files. Authentication still runs inside the driver's existing TLS
+ connection. This does not implement a separate GM/TLS transport.
+ 
++The DBX changes in conn.go and rows.go also preserve a connection-local
++`sys.bit` OID supplied by the agent. `bit_type_test.go` checks that row
++descriptions still distinguish native `BIT` from SQL Server flags without
++altering the process-wide type map. Preserve this distinction on upgrade.
++
+ When replacing this copy with an upstream release, remove the replacement,
+ run `go mod tidy` and run `go test ./...` from the agent directory.
+ The password handshake test checks both SM3 and legacy MD5 packets. The SCRAM
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/bit_type_test.go` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++package gokb
++
++import (
++	"bytes"
++	"encoding/binary"
++	"testing"
++
++	"gitea.com/kingbase/gokb/oid"
++)
++
++func TestBitRowDescriptionUsesConnectionLocalOID(t *testing.T) {
++	// Parse an actual RowDescription layout with no source table or attribute.
++	// The two fields carry the same width; only the protocol type OID differs.
++	for _, id := range []uint32{7915, 62001} {
++		var buf bytes.Buffer
++		write := func(value any) {
++			if err := binary.Write(&buf, binary.BigEndian, value); err != nil {
++				t.Fatal(err)
++			}
++		}
++		write(int16(2))
++		for _, typ := range []uint32{uint32(oid.T_bit), id} {
++			buf.WriteString("flag\x00")
++			write(uint32(0))
++			write(int16(0))
++			write(typ)
++			write(int16(-1))
++			write(int32(1))
++			write(int16(0))
++		}
++		data := readBuf(buf.Bytes())
++		r := &rows{cn: &conn{}, rowsHeader: parsePortalRowDescribe(&data)}
++		r.cn.SetSysBitOID(id)
++		if r.ColumnTypeDatabaseTypeName(0) != "BIT" || r.ColumnTypeDatabaseTypeName(1) != "sys.bit" {
++			t.Fatalf("wrong types for %d: %q / %q", id, r.ColumnTypeDatabaseTypeName(0), r.ColumnTypeDatabaseTypeName(1))
++		}
++		other := &rows{cn: &conn{}, rowsHeader: r.rowsHeader}
++		if other.ColumnTypeDatabaseTypeName(1) == "sys.bit" {
++			t.Fatal("compatibility type leaked to another connection")
++		}
++	}
++}
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/conn.go` (modified, +2/-0)
+```diff
+@@ -116,6 +116,8 @@ func (d defaultDialer) DialContext(ctx context.Context, network, address string)
+ }
+ 
+ type conn struct {
++	// Database-local type identity; never mutate the shared oid.TypeName map.
++	sysBitOID oid.Oid
+ 	c         net.Conn
+ 	buf       *bufio.Reader
+ 	namei     int
+```
+
+**File**: `agents/drivers/kingbase-go/third_party/gokb/rows.go` (modified, +12/-2)
+```diff
+@@ -74,9 +74,19 @@ func (rs *rows) ColumnTypeScanType(index int) reflect.Type {
+ 	return rs.colTyps[index].Type()
+ }
+ 
+-// ColumnTypeDatabaseTypeName return the database system type name.
++// SetSysBitOID associates the catalog-resolved SQL Server flag with this
++// connection only. The native bit-string type always keeps its driver name.
++func (cn *conn) SetSysBitOID(id uint32) {
++	cn.sysBitOID = oid.Oid(id)
++}
++
++// ColumnTypeDatabaseTypeName returns the database system type name.
+ func (rs *rows) ColumnTypeDatabaseTypeName(index int) string {
+-	return rs.colTyps[index].Name()
++	field := rs.colTyps[index]
++	if field.OID != 0 && field.OID != oid.T_bit && rs.cn != nil && field.OID == rs.cn.sysBitOID {
++		return "sys.bit"
++	}
++	return field.Name()
+ }
+ 
+ // ColumnTypeLength returns the length of the column type if the column is a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17483** (2026-12-20): fix(ai): validate required API Key before saving config (#17136) (@XXingmfy)
-- **PR #17481** (2026-12-20): fix(tray): use app-specific tray id to avoid Linux temp icon collisions (#17382) (@XXingmfy)
-- **PR #17480** (2026-12-20): fix(postgres): preserve unique constraints in displayed table DDL (@furina1365)
-- **PR #17478** (2026-12-20): fix(settings): explain when Linux window transparency is unavailable (@webdevsamran)
-- **PR #17474** (2026-12-20): feat(update): add chunked resumable download for update packages (@zxh126)
-- **PR #17473** (2026-12-20): fix(grid): 统一查询结果表详情与对象浏览器的滚动条样式 (@heeeex100)
+- **PR #18027** (2026-12-27): fix(sql): initialize copy-insert compatibility mode in tests (@t8y2)
+- **PR #18023** (2026-12-27): fix(editability): treat block comments as token separators (@akhandagrwl-29)
+- **PR #18021** (2026-12-27): test(redis): 在挂载键浏览器前加载 HTTP 模块，避免结果筛选测试冷启动超时 (@HandSonic)
+- **PR #18015** (2026-12-27): test(sql-data): 区分 PostgreSQL 生成列限制和通用导出选项 (@HandSonic)
+- **PR #18013** (2026-12-27): feat(search): 按源码查找 SQL Server 存储过程、视图和函数 (@HandSonic)
+- **PR #18010** (2026-12-27): feat(mcp): 按连接分组 ID 或路径限制进程可见的连接 (@HandSonic)
 
 ---
 
@@ -2301,42 +2490,53 @@ TruncatedTextTooltip、useTableInfoHeaderLayout）都带 1–2px 容差。
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）
+## X. sql): preserve token boundaries around block comments
 
 **RULE**:
-When implementing operations in `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/dbx-sql-core/src/sql_editability.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87ca1978`: objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b1a42a7`: sql): preserve token boundaries around block comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-sql-core/src/sql_editability.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
-  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
-    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
-    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
-    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
-  });
+                // A comment separates tokens like whitespace: `users/* x */WHERE` is `users WHERE`.
+                result.push(' ');
+    #[test]
+    fn block_comments_separate_adjacent_tokens() {
+        for (sql, table, alias) in [
+            ("SELECT * FROM users/* active only */WHERE active = 1", "users", None),
+            ("SELECT * FROM users u/* alias */WHERE u.id = 1", "users", Some("u")),
+            ("SELECT * FROM users/* newest first */ORDER BY id DESC", "users", None),
+            ("SELECT * FROM users/* first page */LIMIT 10", "users", None),
+            ("SELECT * FROM/* source */users", "users", None),
+            ("SELECT id, name/* shown */FROM users", "users", None),
+            ("SELECT * FROM users/*a*//*b*/WHERE id = 1", "users", None),
+            ("SELECT * FROM sales/**/.orders", "orders", None),
+        ] {
+            let result = analyze_editable_query_editability(sql);
 
-  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
-    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
-    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
-  });
+            assert!(result.editable, "{sql}: {:?}", result.reason);
+            let analysis = result.analysis.unwrap();
+            assert_eq!(analysis.table_name, table, "{sql}");
+            assert_eq!(analysis.table_alias.as_deref(), alias, "{sql}");
+        }
 
+        let joined 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87ca1978` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b1a42a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

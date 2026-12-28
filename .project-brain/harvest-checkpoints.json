@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T03:42:04.287Z",
+  "last_updated": "2026-12-28T04:00:08.214Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2301,14 +2301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-vllm-sr-d3",
-      "content_hash": "10ff9cb06b8bbce0efa2db860aa6a55a1dae3196c949252b01ea68c42e9ca424",
-      "verified_at": "2026-12-25T03:47:03.001Z",
+      "content_hash": "789b919a61853a05955c9d04da69800ea5963e41bac08181a44521fa41c62a93",
+      "verified_at": "2026-12-28T03:59:50.902Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T03:47:03.001Z"
+      "last_updated": "2026-12-28T03:59:50.902Z"
     },
     "nguyenphutrong/quotio": {
       "repository": "nguyenphutrong/quotio",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "312af47fafcecd814e77f61648e37e91de5d389a6f6f1696c6654fbfb4f72329",
-      "verified_at": "2026-12-27T17:42:48.797Z",
+      "content_hash": "d02376f54d7fdac8a23c50ab66c4fd7544c797415355a9c845815bf1703fad7f",
+      "verified_at": "2026-12-28T04:00:08.213Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T17:42:48.797Z"
+      "last_updated": "2026-12-28T04:00:08.213Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "4534f3c9449e04e00fe6b66a2e4ac47608bbe3da6f4944e65440afb8fbe553a4",
-      "verified_at": "2026-12-26T13:40:42.584Z",
+      "content_hash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
+      "verified_at": "2026-12-28T04:00:06.157Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T13:40:42.584Z"
+      "last_updated": "2026-12-28T04:00:06.157Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "b07ef3b955da9d20db0519993e5dcf74adc98b79cc14fc82d2f7adc82cca1059",
-      "verified_at": "2026-12-25T05:30:00.975Z",
+      "content_hash": "eaac033e079b3a106181e578bc317a46aa270c4c274efe710c03bbdc81110ba0",
+      "verified_at": "2026-12-28T03:59:53.360Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T05:30:00.975Z"
+      "last_updated": "2026-12-28T03:59:53.360Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",

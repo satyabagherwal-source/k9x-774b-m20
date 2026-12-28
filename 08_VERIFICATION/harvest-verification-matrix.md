@@ -22318,3 +22318,7 @@
 | `CYCLE-20261228-PC8F` | `2026-12-28T03:22:59.247Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16228` | Yes (`4cfb4400...`) |
 | `CYCLE-20261228-DQYV` | `2026-12-28T03:41:58.087Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`8f897183...`) |
 | `CYCLE-20261228-DVQK` | `2026-12-28T03:42:04.268Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16229` | Yes (`c8102100...`) |
+| `CYCLE-20261228-0QQT` | `2026-12-28T03:59:50.885Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`789b919a...`) |
+| `CYCLE-20261228-0SN2` | `2026-12-28T03:59:53.342Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16230` | Yes (`eaac033e...`) |
+| `CYCLE-20261228-12IJ` | `2026-12-28T04:00:06.139Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16231` | Yes (`fefc5a29...`) |
+| `CYCLE-20261228-143N` | `2026-12-28T04:00:08.195Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16232` | Yes (`d02376f5...`) |

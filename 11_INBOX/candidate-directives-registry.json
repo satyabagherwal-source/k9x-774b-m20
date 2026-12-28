@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T03:42:14.075Z",
+  "last_updated": "2026-12-28T04:00:18.024Z",
   "directives": [
     {
       "id": "CD-001",
@@ -197589,6 +197589,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-131AFC-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-18UE",
+      "directive_title": "Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-18UE-remove-tcmalloc_sonic_span_bitmap_ablation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-12WU",
+      "directive_title": "preserve token boundaries around block comments",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "21523609",
+      "staged_file": "11_INBOX/candidate-directives/CD-12WU-preserve-token-boundaries-around-block-comments.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-14H6",
+      "directive_title": "move openai-image-gen to active GPT image models",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "1bb2d7a9",
+      "staged_file": "11_INBOX/candidate-directives/CD-14H6-move-openai-image-gen-to-active-gpt-image-models.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EA626C",
+      "directive_title": "Remove TCMALLOC_SONIC_SPAN_BITMAP_ABLATION.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EA626C-remove-tcmalloc-sonic-span-bitmap-ablati.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-1BON",
+      "directive_title": "sql): preserve token boundaries around block comments",
+      "source_repo": "t8y2-dbx-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1BON-sql-preserve-token-boundaries-around-block-comments.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
     }
   ]
 }

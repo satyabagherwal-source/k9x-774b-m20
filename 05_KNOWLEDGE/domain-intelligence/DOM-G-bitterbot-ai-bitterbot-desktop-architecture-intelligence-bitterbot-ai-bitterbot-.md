@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "c55232c6",
+  "source_version": "1bb2d7a9",
   "license": "MIT",
-  "timestamp": "2026-12-27T17:42:49.348Z",
+  "timestamp": "2026-12-28T04:00:08.683Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `c55232c6`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T17:42:49.348Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `1bb2d7a9`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T04:00:08.683Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T17:42:46.414Z  
+> **Harvest Timestamp**: 2026-12-28T04:00:05.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2489 stars
+- **Stars / Engagement**: 2490 stars
 
 ---
 
@@ -1584,198 +1584,169 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c55232c6` (2026-12-27)
-**Commit Message**: fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (#487)
+### Incident Patch 1: `1bb2d7a9` (2026-12-28)
+**Commit Message**: fix(skills): move openai-image-gen to active GPT image models (#489)
 
-Moves the sonnet and gpt-mini aliases, the OpenAI image default, the Cloudflare AI Gateway default and the image tool's Anthropic fallback to claude-sonnet-4-6 and gpt-5.4-mini. Docs examples updated to match. Original change from #486.
+The --model default moves from gpt-image-1 to gpt-image-2.6-flare and SKILL.md lists the 2.5 and 2.6 flare / sunburst ids. The DALL-E code paths in gen.py (size and quality special cases, --style, the count clamp) are removed.
 
-Co-authored-by: TimurRakhmatullin <[REDACTED_EMAIL]>
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Closes #483. Fixes #482.
 
-**File**: `docs/concepts/model-providers.md` (modified, +1/-1)
+Co-authored-by: AyushX1602 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `skills/openai-image-gen/SKILL.md` (modified, +4/-21)
 ```diff
-@@ -109,7 +109,7 @@ models fail with a clear error, and `bitterbot doctor` lists them. Use a Gemini
- ### Other built-in providers
+@@ -38,49 +38,32 @@ Useful flags:
  
- - OpenRouter: `openrouter` (`OPENROUTER_API_KEY`)
--- Example model: `openrouter/anthropic/claude-sonnet-4-5`
-+- Example model: `openrouter/anthropic/claude-sonnet-4.6`
- - xAI: `xai` (`XAI_API_KEY`)
- - Groq: `groq` (`GROQ_API_KEY`)
- - Cerebras: `cerebras` (`CEREBRAS_API_KEY`)
-```
-
-**File**: `docs/concepts/models.md` (modified, +2/-2)
-```diff
-@@ -92,9 +92,9 @@ Example allowlist config:
-   agents: {
-     defaults: {
-       restrictModels: true,
--      model: { primary: "anthropic/claude-sonnet-4-5" },
-+      model: { primary: "anthropic/claude-sonnet-4-6" },
-       models: {
--        "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
-+        "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
-         "anthropic/claude-opus-4-6": { alias: "Opus" },
-       },
-     },
-```
-
-**File**: `docs/concepts/multi-agent.md` (modified, +2/-2)
-```diff
-@@ -225,7 +225,7 @@ Split by channel: route WhatsApp to a fast everyday agent and Telegram to an Opu
-         id: "chat",
-         name: "Everyday",
-         workspace: "~/.bitterbot/workspace-chat",
--        model: "anthropic/claude-sonnet-4-5",
-+        model: "anthropic/claude-sonnet-4-6",
-       },
-       {
-         id: "opus",
-@@ -259,7 +259,7 @@ Keep WhatsApp on the fast agent, but route one DM to Opus:
-         id: "chat",
-         name: "Everyday",
-         workspace: "~/.bitterbot/workspace-chat",
--        model: "anthropic/claude-sonnet-4-5",
-+        model: "anthropic/claude-sonnet-4-6",
-       },
-       {
-         id: "opus",
-```
-
-**File**: `docs/gateway/configuration-examples.md` (modified, +6/-6)
-```diff
-@@ -35,7 +35,7 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
-   },
-   agent: {
-     workspace: "~/.bitterbot/workspace",
--    model: { primary: "anthropic/claude-sonnet-4-5" },
-+    model: { primary: "anthropic/claude-sonnet-4-6" },
-   },
-   channels: {
-     whatsapp: {
-@@ -234,15 +234,15 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
-       workspace: "~/.bitterbot/workspace",
-       userTimezone: "America/Chicago",
-       model: {
--        primary: "anthropic/claude-sonnet-4-5",
-+        primary: "anthropic/claude-sonnet-4-6",
-         fallbacks: ["anthropic/claude-opus-4-6", "openai/gpt-5.2"],
-       },
-       imageModel: {
--        primary: "openrouter/anthropic/claude-sonnet-4-5",
-+        primary: "openrouter/anthropic/claude-sonnet-4.6",
-       },
-       models: {
-         "anthropic/claude-opus-4-6": { alias: "opus" },
--        "anthropic/claude-sonnet-4-5": { alias: "sonnet" },
-+        "anthropic/claude-sonnet-4-6": { alias: "sonnet" },
-         "openai/gpt-5.2": { alias: "gpt" },
-       },
-       thinkingDefault: "low",
-@@ -267,7 +267,7 @@ Save to `~/.bitterbot/bitterbot.json` and you can DM the bot from that number.
-       maxConcurrent: 3,
-       heartbeat: {
-         every: "30m",
--        model: "anthropic/claude-sonnet-4-5",
-+        model: "anthropic/claude-sonnet-4-6",
-         target: "last",
-         to: "+15555550123",
-         prompt: "HEARTBEAT",
-@@ -507,7 +507,7 @@ If more than one person can DM your bot (multiple entries in `allowFrom`, pairin
-   agent: {
-     workspace: "~/.bitterbot/workspace",
-     model: {
--      primary: "anthropic/claude-sonnet-4-5",
-+      primary: "anthropic/claude-sonnet-4-6",
-       fallbacks: ["anthropic/claude-opus-4-6"],
-     },
-   },
-```
-
-**File**: `docs/gateway/configuration-reference.md` (modified, +3/-3)
-```diff
-@@ -601,10 +601,10 @@ Time format in system prompt. Default: `auto` (OS preference).
+ ```bash
+ # GPT image models with various options
+-python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-1
++python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-2.6-flare
+ python3 {baseDir}/scripts/gen.py --prompt "ultra-detailed studio photo of a robot in a garden" --count 4
+ python3 {baseDir}/scripts/gen.py --size 1536x1024 --quality high --out-dir ./out/images
+-python3 {baseDir}/scripts/gen.py --model gpt-image-1.5 --background transparent --output-format webp
+-
+-# DALL-E 3 (note: count is automatically limited to 1)
+-python3 {baseDir}/scripts/gen.py --model dall-e-3 --quality hd --size 1792x1024 --style vivid
+-python3 {baseDir}/scripts/gen.py --model dall-e-3 --style natural --prompt "serene mountain landscape"
+-
+-# DALL-E 2
+-python3 {baseDir}/scripts/gen.py --model dall-e-2 --size 512x512 --count 4
++python3 {baseDir}/scripts/gen.py --model gpt-image-2.6-sunburst --background transparent --output-format webp
+ ```
  
- | Alias          | Model                           |
- | -------------- | ------------------------------- |
--| `opus`         | `anthropic/claude-opus-4-6`     |
--| `sonnet`       | `anthropic/claude-sonnet-4-5`   |
-+| `opus`         | `anthropic/claude-opus-4-8`     |
-+| `sonnet`       | `anthropic/claude-sonnet-4-6`   |
- | `gpt`          | `openai/gpt-5.2`                |
--| `gpt-mini`     | `openai/gpt-5-mini`             |
-+| `gpt-mini`     | `openai/gpt-5.4-mini`           |
- | `gemini`       | `google/gemini-3-pro-preview`   |
- | `gemini-flash` | `google/gemini-3-flash-preview` |
+ ## Model-Specific Parameters
+ 
+-Different models support different parameter values. The script automatically selects appropriate defaults based on the model.
++The script targets the current GPT image models and fills in defaults when a flag is omitted. The DALL-E models and `gpt-image-1`, `gpt-image-1-mini` and `gpt-image-1.5` have been shut down by OpenAI and are no longer supported here.
+ 
+ ### Size
+ 
+-- **GPT image models** (`gpt-image-1`, `gpt-image-1-mini`, `gpt-image-1.5`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
+-  - Default: `1024x1024`
+-- **dall-e-3**: `1024x1024`, `1792x1024`, or `1024x1792`
+-  - Default: `1024x1024`
+-- **dall-e-2**: `256x256`, `512x512`, or `1024x1024`
++- **GPT image models** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
+   - Default: `1024x1024`
+ 
+ ### Quality
+ 
+ - **GPT image models**: `auto`, `high`, `medium`, or `low`
+   - Default: `high`
+-- **dall-e-3**: `hd` or `standard`
+-  - Default: `standard`
+-- **dall-e-2**: `standard` only
+-  - Default: `standard`
+ 
+ ### Other Notable Differences
+ 
+-- **dall-e-3** only supports generating 1 image at a time (`n=1`). The script automatically limits count to 1 when using this model.
+ - **GPT image models** support additional parameters:
+   - `--background`: `transparent`, `opaque`, or `auto` (default)
+   - `--output-format`: `png` (default), `jpeg`, or `webp`
+   - Note: `stream` and `moderation` are available via API but not yet implemented in this script
+-- **dall-e-3** has a `--style` parameter: `vivid` (hyper-real, dramatic) or `natural` (more natural looking)
+ 
+ ## Output
  
 ```
 
-**File**: `docs/gateway/configuration.md` (modified, +2/-2)
+**File**: `skills/openai-image-gen/scripts/gen.py` (modified, +5/-27)
 ```diff
-@@ -109,11 +109,11 @@ When validation fails:
-       agents: {
-         defaults: {
-           model: {
--            primary: "anthropic/claude-sonnet-4-5",
-+            primary: "anthropic/claude-sonnet-4-6",
-             fallbacks: ["openai/gpt-5.2"],
-           },
-           models: {
--            "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
-+            "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
-             "openai/gpt-5.2": { alias: "GPT" },
-           },
-         },
-```
-
-**File**: `docs/gateway/local-models.md` (modified, +2/-2)
-```diff
-@@ -67,11 +67,11 @@ Keep hosted models configured even when running local; use `models.mode: "merge"
-   agents: {
-     defaults: {
-       model: {
--        primary: "anthropic/claude-sonnet-4-5",
-+        primary: "anthropic/claude-sonnet-4-6",
-         fallbacks: ["lmstudio/minimax-m2.1-gs32", "anthropic/claude-opus-4-6"],
-       },
-       models: {
--        "anthropic/claude-sonnet-4-5": { alias: "Sonnet" },
-+        "anthropic/claude-sonnet-4-6": { alias: "Sonnet" },
-         "lmstudio/minimax-m2.1-gs32": { alias: "MiniMax Local" },
-         "anthropic/claude-opus-4-6": { alias: "Opus" },
-       },
-```
-
-**File**: `docs/providers/cloudflare-ai-gateway.md` (modified, +2/-2)
-```diff
-@@ -12,7 +12,7 @@ Cloudflare AI Gateway sits in front of provider APIs and lets you add analytics,
+@@ -64,14 +64,7 @@ def pick_prompts(count: int) -> list[str]:
  
- - Provider: `cloudflare-ai-gateway`
- - Base URL: `https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/anthropic`
--- Default model: `cloudflare-ai-gateway/claude-sonnet-4-5`
-+- Default model: `cloudflare-ai-gateway/claude-sonnet-4-6`
- - API key: `CLOUDFLARE_AI_GATEWAY_API_KEY` (your provider API key for requests through the Gateway)
+ def get_model_defaults(model: str) -> tuple[str, str]:
+     """Return (default_size, default_quality) for the given model."""
+-    if model == "dall-e-2":
+-        # quality will be ignored
+-        return ("1024x1024", "standard")
+-    elif model == "dall-e-3":
+-        return ("1024x1024", "standard")
+-    else:
+-        # GPT image or future models
+-        return ("1024x1024", "high")
++    return ("1024x1024", "high")
  
- For Anthropic models, use your Anthropic API key.
-@@ -31,7 +31,7 @@ bitterbot onboard --auth-choice cloudflare-ai-gateway-api-key
- {
-   agents: {
-     defaults: {
--      model: { primary: "cloudflare-ai-gateway/claude-sonnet-4-5" },
-+      model: { primary: "cloudflare-ai-gateway/claude-sonnet-4-6" },
-     },
-   },
- }
+ 
+ def request_images(
+@@ -82,32 +75,22 @@ def request_images(
+     quality: str,
+     background: str = "",
+     output_format: str = "",
+-    style: str = "",
+ ) -> dict:
+     url = "https://api.openai.com/v1/images/generations"
+     args = {
+         "model": model,
+         "prompt": prompt,
+         "size": size,
++        "quality": quality,
+         "n": 1,
+     }
+ 
+-    # Quality parameter - dall-e-2 doesn't accept this parameter
+-    if model != "dall-e-2":
+-        args["quality"] = quality
+-
+-    # Note: response_format no longer supported by OpenAI Images API
+-    # dall-e models now return URLs by default
+-
+     if model.startswith("gpt-image"):
+         if background:
+             args["background"] = background
+         if output_format:
+             args["output_format"] = output_format
+ 
+-    if model == "dall-e-3" and style:
+-        args["style"] = style
+-
+     body = json.dumps(args).encode("utf-8")
+     req = urllib.request.Request(
+         url,
+@@ -164,12 +147,11 @@ def main() -> int:
+     ap = argparse.ArgumentParser(description="Generate images via OpenAI Images API.")
+     ap.add_argument("--prompt", help="Single prompt. If omitted, random prompts are generated.")
+     ap.add_argument("--count", type=int, default=8, help="How many images to generate.")
+-    ap.add_argument("--model", default="gpt-image-1", help="Image model id.")
+-    ap.add_argument("--size", default="", help="Image size (e.g. 1024x1024, 1536x1024). Defaults based on model if not specified.")
+-    ap.add_argument("--quality", default="", help="Image quality (e.g. high, standard). Defaults based on model if not specified.")
++    ap.add_argument("--model", default="gpt-image-2.6-flare", help="Image model id (e.g. gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare).")
++    ap.add_argument("--size", default="", help="Image size (e.g. 1024x1024, 1536x1024). Defaults to 1024x1024 if not specified.")
++    ap.add_argument("--quality", default="", help="Image quality (e.g. high, medium, low, auto). Defaults to high if not specified.")
+     ap.add_argument("--background", default="", help="Background transparency (GPT models only): transparent, opaque, or auto.")
+     ap.add_argument("--output-format", default="", help="Output format (GPT models only): png, jpeg, or webp.")
+-    ap.add_argument("--style", default="", help="Image style (dall-e-3 only): vivid or natural.")
+     ap.add_argument("--out-dir", default="", help="Output directory (default: ./tmp/openai-image-gen-<ts>).")
+     args = ap.parse_args()
+ 
+@@ -184,9 +166,6 @@ def main() -> int:
+     quality = args.quality or default_quality
+ 
+     count = args.count
+-    if args.model == "dall-e-3" and count > 1:
+-        print(f"Warning: dall-e-3 only supports generating 1 image at a time. Reducing count from {count} to 1.", file=sys.stderr)
+-        count = 1
+ 
+     out_dir = Path(args.out_dir).expanduser() if args.out_dir else default_out_dir()
+     out_dir.mkdir(parents=True, exist_ok=True)
+@@ -210,7 +189,6 @@ def main() -> int:
+             quality,
+             args.background,
+             args.output_format,
+-            args.style,
+         )
+         data = res.get("data", [{}])[0]
+         image_b64 = data.get("b64_json")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #489** (2026-12-28): fix(skills): move openai-image-gen to active GPT image models (@VGIL77)
 - **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
 - **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
+- **PR #485** (closed): feat(wallet): offer optional Base USDC routes in crypto details (@bitpont)
+- **PR #483** (closed): fix(skills): update openai-image-gen default and docs to active GPT image models (@AyushX1602)
 - **PR #471** (2026-12-23): feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (@VGIL77)
-- **PR #470** (2026-12-21): Fix Control UI sign-in, mobile recovery, file refresh and Settings latency (@VGIL77)
-- **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
-- **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
 
 ---
 
@@ -1795,31 +1766,54 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5
+## X. skills): move openai-image-gen to active GPT image models
 
 **RULE**:
-When implementing operations in `docs/concepts/model-providers.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `skills/openai-image-gen/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c55232c6`: models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1bb2d7a9`: skills): move openai-image-gen to active GPT image models. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/model-providers.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/openai-image-gen/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Example model: `openrouter/anthropic/claude-sonnet-4.6`
+python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-2.6-flare
+python3 {baseDir}/scripts/gen.py --model gpt-image-2.6-sunburst --background transparent --output-format webp
+The script targets the current GPT image models and fills in defaults when a flag is omitted. The DALL-E models and `gpt-image-1`, `gpt-image-1-mini` and `gpt-image-1.5` have been shut down by OpenAI and are no longer supported here.
+- **GPT image models** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- Example model: `openrouter/anthropic/claude-sonnet-4-5`
+python3 {baseDir}/scripts/gen.py --count 16 --model gpt-image-1
+python3 {baseDir}/scripts/gen.py --model gpt-image-1.5 --background transparent --output-format webp
+
+# DALL-E 3 (note: count is automatically limited to 1)
+python3 {baseDir}/scripts/gen.py --model dall-e-3 --quality hd --size 1792x1024 --style vivid
+python3 {baseDir}/scripts/gen.py --model dall-e-3 --style natural --prompt "serene mountain landscape"
+
+# DALL-E 2
+python3 {baseDir}/scripts/gen.py --model dall-e-2 --size 512x512 --count 4
+Different models support different parameter values. The script automatically selects appropriate defaults based on the model.
+- **GPT image models** (`gpt-image-1`, `gpt-image-1-mini`, `gpt-image-1.5`): `1024x1024`, `1536x1024` (landscape), `1024x1536` (portrait), or `auto`
+  - Default: `1024x1024`
+- **dall-e-3**: `1024x1024`, `1792x1024`, or `1024x1792`
+  - Default: `1024x1024`
+- **dall-e-2**: `256x256`, `512x512`, or `1024x1024`
+- **dall-e-3**: `hd` or `standard`
+  - Default: `standard`
+- **dall-e-2**: `standard` only
+  - Default: `standard`
+- **dall-e-3** only supports generating 1 image at a time (`n=1`). The script automatically limits count to 1 when using this model.
+- **dall-e-
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c55232c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1bb2d7a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
