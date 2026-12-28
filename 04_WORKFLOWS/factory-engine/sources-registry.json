@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T15:53:50.742Z",
-    "lastVerified": "2026-12-28T15:53:50.742Z",
+    "lastChecked": "2026-12-28T16:16:23.578Z",
+    "lastVerified": "2026-12-28T16:16:23.578Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -238,9 +238,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T15:05:40.522Z",
+    "lastChecked": "2026-12-28T16:16:23.566Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T15:05:40.522Z"
+    "lastVerified": "2026-12-28T16:16:23.566Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1060,9 +1060,9 @@
   "sharkdp-fd": {
     "name": "fd",
     "officialUrl": "https://github.com/sharkdp/fd",
-    "lastChecked": "2026-12-26T13:11:37.972Z",
+    "lastChecked": "2026-12-28T16:16:08.568Z",
     "revisionIdentifier": "d5e53849",
-    "lastVerified": "2026-12-26T13:11:37.972Z"
+    "lastVerified": "2026-12-28T16:16:08.568Z"
   },
   "hf-qwen-qwen-image-2.1": {
     "name": "Qwen/Qwen-Image-2.1",
@@ -1619,8 +1619,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T05:22:10.930Z",
-    "lastVerified": "2026-12-28T05:22:10.930Z",
+    "lastChecked": "2026-12-28T16:16:18.596Z",
+    "lastVerified": "2026-12-28T16:16:18.596Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -3254,9 +3254,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-27T00:37:18.581Z",
+    "lastChecked": "2026-12-28T16:16:21.033Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-27T00:37:18.581Z"
+    "lastVerified": "2026-12-28T16:16:21.033Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -3898,9 +3898,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-27T03:33:54.215Z",
+    "lastChecked": "2026-12-28T16:16:16.069Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-27T03:33:54.215Z"
+    "lastVerified": "2026-12-28T16:16:16.069Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -8676,5 +8676,19 @@
     "lastChecked": "2026-12-28T15:53:30.441Z",
     "revisionIdentifier": "47ed5573",
     "lastVerified": "2026-12-28T15:53:30.441Z"
+  },
+  "magnetoid-seo-crawler": {
+    "name": "SEO-Crawler",
+    "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
+    "lastChecked": "2026-12-28T16:16:11.054Z",
+    "revisionIdentifier": "ebce8aa942",
+    "lastVerified": "2026-12-28T16:16:11.054Z"
+  },
+  "bernaferrari-figmatocode": {
+    "name": "FigmaToCode",
+    "officialUrl": "https://github.com/bernaferrari/FigmaToCode",
+    "lastChecked": "2026-12-28T16:16:13.571Z",
+    "revisionIdentifier": "d279a714",
+    "lastVerified": "2026-12-28T16:16:13.571Z"
   }
 }
