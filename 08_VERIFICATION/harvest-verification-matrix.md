@@ -22281,3 +22281,4 @@
 | `CYCLE-20261227-5UZO` | `2026-12-27T23:51:53.124Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`203e7839...`) |
 | `CYCLE-20261227-5X9H` | `2026-12-27T23:51:56.069Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16208` | Yes (`b9f893f0...`) |
 | `CYCLE-20261227-61NR` | `2026-12-27T23:52:01.767Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16209` | Yes (`2f72329e...`) |
+| `CYCLE-20261228-PDKV` | `2026-12-28T00:07:03.679Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`2f4fed13...`) |

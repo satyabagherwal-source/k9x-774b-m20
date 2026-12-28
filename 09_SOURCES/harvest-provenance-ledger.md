@@ -22314,3 +22314,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-27T23:51:53.130Z |
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `68c35036` | Multi-dimensional audit evidence | 2026-12-27T23:51:56.075Z |
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `7fe2bbd4` | Multi-dimensional audit evidence | 2026-12-27T23:52:01.773Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-28T00:07:03.685Z |

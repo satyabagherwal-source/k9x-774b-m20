@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-27T23:52:16.789Z",
+  "last_updated": "2026-12-28T00:07:19.986Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f64605176eee7682d81b4aac4e31c9c57ebe6817b6ceec02e2311fae7b9d73cb",
+      "content_hash": "2fdcf9f4ce340bd167932209c1a9508ac3dee568d27082a867492e963376bcaa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T23:03:36.303Z"
+      "persisted_at": "2026-12-28T00:07:19.986Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -254576,7 +254576,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "d97cbffedeb9cb71e146062216eae0e6b5d8a1e2f505b112e44d6c0497843b0d",
+      "content_hash": "2f4fed1358088cac5022aa713224e529c053711e72a6067c7e5db035245b4b77",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "promoted_rules": [
@@ -254601,7 +254601,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T00:23:17.956Z",
+      "verified_at": "2026-12-28T00:07:03.233Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254618,9 +254618,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "repository": "microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "a41c67e07c5c33f03a63e4816f5e7c4a6b97c8ba01fdb75d2b753460a5f5170c",
+      "content_hash": "8dcb927907085840a621952720b099e8ecadfef6c6264fbaa49dc003d70fa6da",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:23:19.027Z"
+      "persisted_at": "2026-12-28T00:07:04.107Z"
     },
     "learn-github-max-sixty-worktrunk": {
       "learning_id": "learn-github-max-sixty-worktrunk",
@@ -254929,9 +254929,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ff80fd2d196773e369ba28eb6d09063320fb9cad61407e3c6dbcdf203ff27f9",
+      "content_hash": "f8b8fd207316cddd8e5a6b7961d4b36334aa3b8e26a805ce0dfec4ccb16dc94a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:23:31.581Z"
+      "persisted_at": "2026-12-28T00:07:15.442Z"
     },
     "learn-huggingface-francisring-prism": {
       "learning_id": "learn-huggingface-francisring-prism",
@@ -547252,13 +547252,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-31W3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PNVI-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "51f24f1d3e0e2125ff190f29b0fa555c9d5aa772ebbf38ea3b6d2cb609242f53",
+      "content_hash": "bbc3ae4214edc174322b39fa526d383bb7814078318a4d5d2507b776db2a5e1c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T22:25:43.252Z"
+      "persisted_at": "2026-12-28T00:07:17.022Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -547268,9 +547268,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2493c4c094649d35c812dd3a9f12e257fb68a9c23a869bc10703fafef6d3612",
+      "content_hash": "2e1dce563a5a7861c884c3a793ae1a875eb18a07192147409dba2f538814d6e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T22:25:43.745Z"
+      "persisted_at": "2026-12-28T00:07:17.398Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -547280,9 +547280,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c30ee5e989acdd3bb51b33cdff05367c0fbc0c2811931b7483a2c655b1626ef",
+      "content_hash": "9c474d4822c925f2f7933e093365be5b367117e413057cca7728f914ddf9214e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T22:25:44.187Z"
+      "persisted_at": "2026-12-28T00:07:17.731Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -570811,9 +570811,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef29989c6225e9154d90910b47da62a9920f7ba91e5d3e044ea9655354b17f8f",
+      "content_hash": "4e2ece289f0460740707348dfb78bfc439bdd82a1bf9bcc492142d100eaefdd0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T23:03:35.804Z"
+      "persisted_at": "2026-12-28T00:07:19.649Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585178,13 +585178,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FQY3-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PPM4-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "531d7f9b03d42f81c637e3e29765d54c8838a20782f5b66dc8b2bdf30d4c5a5f",
+      "content_hash": "a858a1d202c7865cda04f78c6240c5c5ac4bf44d12a3a246f5cf2edafbf89fb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T23:03:35.212Z"
+      "persisted_at": "2026-12-28T00:07:19.277Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-27T23:52:01.786Z",
+  "last_updated": "2026-12-28T00:07:03.696Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1850,14 +1850,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
-      "content_hash": "d97cbffedeb9cb71e146062216eae0e6b5d8a1e2f505b112e44d6c0497843b0d",
-      "verified_at": "2026-12-25T00:23:18.471Z",
+      "content_hash": "2f4fed1358088cac5022aa713224e529c053711e72a6067c7e5db035245b4b77",
+      "verified_at": "2026-12-28T00:07:03.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T00:23:18.472Z"
+      "last_updated": "2026-12-28T00:07:03.695Z"
     },
     "FrancisRing/Prism": {
       "repository": "FrancisRing/Prism",

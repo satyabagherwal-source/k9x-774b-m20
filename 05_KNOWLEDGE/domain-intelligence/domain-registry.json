@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-27T23:52:16.021Z",
+  "last_updated": "2026-12-28T00:07:19.649Z",
   "total_records": 4916,
   "domains": {
     "A": {
@@ -20864,8 +20864,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "a41c67e07c5c33f03a63e4816f5e7c4a6b97c8ba01fdb75d2b753460a5f5170c",
-      "created_at": "2026-12-25T00:23:19.027Z"
+      "content_hash": "8dcb927907085840a621952720b099e8ecadfef6c6264fbaa49dc003d70fa6da",
+      "created_at": "2026-12-28T00:07:04.107Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -20933,8 +20933,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "8ff80fd2d196773e369ba28eb6d09063320fb9cad61407e3c6dbcdf203ff27f9",
-      "created_at": "2026-12-25T00:23:31.581Z"
+      "content_hash": "f8b8fd207316cddd8e5a6b7961d4b36334aa3b8e26a805ce0dfec4ccb16dc94a",
+      "created_at": "2026-12-28T00:07:15.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",
@@ -81323,8 +81323,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "b2493c4c094649d35c812dd3a9f12e257fb68a9c23a869bc10703fafef6d3612",
-      "created_at": "2026-12-27T22:25:43.745Z"
+      "content_hash": "2e1dce563a5a7861c884c3a793ae1a875eb18a07192147409dba2f538814d6e2",
+      "created_at": "2026-12-28T00:07:17.398Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -86012,8 +86012,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ef29989c6225e9154d90910b47da62a9920f7ba91e5d3e044ea9655354b17f8f",
-      "created_at": "2026-12-27T23:03:35.804Z"
+      "content_hash": "4e2ece289f0460740707348dfb78bfc439bdd82a1bf9bcc492142d100eaefdd0",
+      "created_at": "2026-12-28T00:07:19.649Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

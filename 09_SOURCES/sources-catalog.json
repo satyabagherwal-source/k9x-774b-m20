@@ -825,8 +825,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
     "sourceVersion": "hf-microsoft-frognano-4b-2609",
     "license": "Open-Source",
-    "contentHash": "d97cbffedeb9cb71e146062216eae0e6b5d8a1e2f505b112e44d6c0497843b0d",
-    "lastHarvestedAt": "2026-12-25T00:23:18.459Z",
+    "contentHash": "2f4fed1358088cac5022aa713224e529c053711e72a6067c7e5db035245b4b77",
+    "lastHarvestedAt": "2026-12-28T00:07:03.685Z",
     "learningId": "learn-huggingface-microsoft-frognano-4b-2609"
   },
   "hf-hexgrad-kokoro-82m": {

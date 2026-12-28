@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-MNLL",
-    "timestamp": "2026-12-25T02:33:53.913Z",
-    "repository": "SimonSchubert/LinuxCommandLibrary",
-    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-    "contentHash": "bc21c6eb345529dd78cc0fc590b8fec38125e8a42a1bd2146f20c4d700c7ca9d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-MPW3",
     "timestamp": "2026-12-25T02:33:56.883Z",
     "repository": "siderolabs/talos",
@@ -7492,6 +7477,21 @@
     "contentHash": "2f72329ed7a49f74ae0a0001af413c6eb39428af3e049ee45a9cb0324d39aeb7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-PDKV",
+    "timestamp": "2026-12-28T00:07:03.679Z",
+    "repository": "microsoft/FrogNano-4B-2609",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "2f4fed1358088cac5022aa713224e529c053711e72a6067c7e5db035245b4b77",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
