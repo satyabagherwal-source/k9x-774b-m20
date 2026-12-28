@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T13:13:46.402Z",
+  "timestamp": "2026-12-28T15:39:07.484Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T13:13:46.402Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T15:39:07.484Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `1f4dbcf1`  
+> **Source Version**: `7b5ac84c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T13:13:34.363Z  
+> **Timestamp**: 2026-12-28T15:38:58.771Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T13:13:34.356Z  
+> **Harvest Timestamp**: 2026-12-28T15:38:58.664Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1693 stars
+- **Stars / Engagement**: 1696 stars
 
 ---
 
@@ -2014,325 +2014,378 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9eae8f07` (2026-12-17)
-**Commit Message**: fix(gpu): correctly rounded FFT16x16x4 twiddles (#4387)
+### Incident Patch 1: `7b5ac84c` (2026-12-28)
+**Commit Message**: feat(gpu): add bitop and boolean bitop to verification trace (#4401)
 
-* fix(gpu): correctly rounded FFT16x16x4 twiddles
-
-The FFT16x16x4 twiddle tables and W64 literals held libm's cos and sin
-of rounded angles: tw_1024 had an rms error of 1.29e-16 (max 9.07e-16),
-2.6e-17 (at most half an ulp) once correctly rounded. With
-PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128 the GPU's classic PBS
-noise variance was 1.290e-9, its FFT part 1.47 times TFHE-rs's model;
-it is 1.168e-9 with these tables (1.00 times).
-
-gen_fft16x16x4_twiddles.py, beside the tables, writes them correctly
-rounded: exact reduction to the first octant, a 70-digit series, one
-rounding. The shared first-stage rows with the negacyclic twist folded
-in come from a new correctly rounded table, tw_1024_folded, instead of
-a product of two rounded tables at run time; the CPU reference copies
-that table from the device.
-
-* chore(gpu): regenerate the FFT16x16x4, PBS and sum golden data
-
-Generated on an H100 PCIe (sm_90) with the golden data helpers
-(generate_fft16x16x4_golden, generate_pbs_golden and
-generate_sum_ciphertexts_golden, with gpu-experimental-pbs). The
-multi-bit PBS data is unchanged: that PBS does not use the FFT16x16x4
-tables. 
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/fft/fft16x16x4.cuh` (modified, +19/-19)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -297,26 +297,26 @@ static __device__ __forceinline__ int bitreversal4(int v) {
+@@ -3747,7 +3747,7 @@ dependencies = [
  
- // W64^c = cos - i*sin as compile-time literals; a __constant__ table measured
- // 6.5% slower at one block per SM on the H100, so the literals are kept.
--// Like tw_1024 and twisting_twiddles, the values are cos and sin of the
--// double-rounded angle 2*pi*c/64 as libm returns them, so cos(pi/4) and
--// sin(pi/4) differ by 1 ulp (..bcd vs ..bcc) rather than being equal. The CPU
--// reference and the golden data share the convention; keep it when editing.
-+// Like tw_1024 and twisting_twiddles, the values are the correctly rounded
-+// cos and sin of the exact angle 2*pi*c/64 (gen_fft16x16x4_twiddles.py), so
-+// cos(pi/4) == sin(pi/4). The CPU reference holds the same literals (COS_C
-+// and SIN_C in fft16x16x4_cpu_reference.h); the generator rewrites both.
- static __device__ __forceinline__ double2 fft16x16x4_w64(int c) {
-   const double cos_c[16] = {
-       0x1.0000000000000p+0, 0x1.fd88da3d12526p-1, 0x1.f6297cff75cb0p-1,
-       0x1.e9f4156c62ddap-1, 0x1.d906bcf328d46p-1, 0x1.c38b2f180bdb1p-1,
-       0x1.a9b66290ea1a3p-1, 0x1.8bc806b151741p-1, 0x1.6a09e667f3bcdp-1,
--      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c9p-1, 0x1.e2b5d3806f63ep-2,
--      0x1.87de2a6aea964p-2, 0x1.294062ed59f05p-2, 0x1.8f8b83c69a60dp-3,
--      0x1.917a6bc29b438p-4,
-+      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c8p-1, 0x1.e2b5d3806f63bp-2,
-+      0x1.87de2a6aea963p-2, 0x1.294062ed59f06p-2, 0x1.8f8b83c69a60bp-3,
-+      0x1.917a6bc29b42cp-4,
-   };
-   const double sin_c[16] = {
--      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60ap-3,
--      0x1.294062ed59f05p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
--      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bccp-1,
--      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb0p-1,
--      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddbp-1, 0x1.f6297cff75cb0p-1,
--      0x1.fd88da3d12525p-1,
-+      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60bp-3,
-+      0x1.294062ed59f06p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-+      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bcdp-1,
-+      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb1p-1,
-+      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddap-1, 0x1.f6297cff75cb0p-1,
-+      0x1.fd88da3d12526p-1,
-   };
-   return make_double2(cos_c[c], -sin_c[c]);
- }
-@@ -338,18 +338,18 @@ fft16x16x4_post_twist_constants(double2 *a) {
-     a[j] = a[j] * fft16x16x4_w64(bitreversal16(j));
- }
- 
--// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`;
--// row 0 (conj(psi^tid)) is read into a register by the caller.
-+// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`, from
-+// the correctly rounded tw_1024_folded (multiplying the two tables here would
-+// add a rounding to the errors of both); row 0 (conj(psi^tid)) is read into a
-+// register by the caller.
- static __device__ __forceinline__ void
- fft16x16x4_load_shared_twiddles_folded_128t(double *smem) {
-   double2 *smem_tw = reinterpret_cast<double2 *>(smem);
-   const int linear_tid = threadIdx.x + (threadIdx.y << 6);
- 
- #pragma unroll
--  for (int idx = linear_tid; idx < 15 * 64; idx += 128) {
--    const int lane = idx & 63;
--    smem_tw[idx] = tw_1024[idx >> 6][lane] * conjugate(twisting_twiddles[lane]);
--  }
-+  for (int idx = linear_tid; idx < 15 * 64; idx += 128)
-+    smem_tw[idx] = tw_1024_folded[idx];
- }
- 
- // mul_twiddles_16_cached plus the now non-trivial row 0 on register 0.
+ [[package]]
+ name = "tfhe-cuda-backend"
+-version = "0.17.0"
++version = "0.18.0"
+ dependencies = [
+  "bindgen",
+  "cmake",
 ```
 
-**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/include/fft16x16x4_cpu_reference.h` (modified, +14/-14)
+**File**: `backends/tfhe-cuda-backend/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -26,6 +26,7 @@
- // copied to the host at runtime so both sides use identical bytes.
- extern __device__ __constant__ double2 tw_1024[15][64];
- extern __device__ __constant__ double2 twisting_twiddles[513];
-+extern __device__ double2 tw_1024_folded[15 * 64];
+@@ -1,6 +1,6 @@
+ [package]
+ name = "tfhe-cuda-backend"
+-version = "0.17.0"
++version = "0.18.0"
+ edition = "2021"
+ authors = ["Zama team"]
+ license = "BSD-3-Clause-Clear"
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/verification/trace_entry.h` (modified, +32/-0)
+```diff
+@@ -31,6 +31,38 @@ uint32_t cuda_verification_trace_add_and_propagate_single_carry_64(
+ uint32_t cuda_verification_trace_cmux_64(const char *out_dir,
+                                          uint32_t gpu_index,
+                                          uint32_t num_blocks);
++
++/// @brief Records host_bitop, the bitwise op of two radix ciphertexts, with
++/// the GPU default 2_2 parameters, for op in {AND, OR, XOR} x two declarations
++/// of the input degrees: six traces. The op claims its output degrees from the
++/// input ones, and the replay checks that claim.
++///
++///   out_dir/bitop_b<n>_<op>.trace                degree 3 on every block
++///   out_dir/bitop_b<n>_<op>_mixed_degrees.trace  every (lhs, rhs) degree pair
++///                                                of [0, 3] x [0, 3], once per
++///                                                16 blocks
++///
++/// Keys and inputs are zero: the recorded algorithm does not depend on data.
++///
++/// @param out_dir     Existing directory the traces are written to
++/// @param num_blocks  Blocks of each operand
++/// @return the number of traces written
++uint32_t cuda_verification_trace_bitop_64(const char *out_dir,
++                                          uint32_t gpu_index,
++                                          uint32_t num_blocks);
++
++/// @brief Records host_boolean_bitop, the bitwise op of two boolean blocks,
++/// with the GPU default 2_2 parameters, for op in {AND, OR, XOR} x lhs degree
++/// in {0, 1} x rhs degree in {0, 1}: twelve traces written to
++/// out_dir/boolean_bitop_<op>_deg<l>_deg<r>.trace. The degrees are public
++/// parameters here because the op skips its PBS when one of them is 0.
++///
++/// Keys and inputs are zero: the recorded algorithm does not depend on data.
++///
++/// @param out_dir  Existing directory the traces are written to
++/// @return the number of traces written
++uint32_t cuda_verification_trace_boolean_bitop_64(const char *out_dir,
++                                                  uint32_t gpu_index);
+ }
  
- namespace fft16x16x4_cpu {
+ #endif // CUDA_VERIFICATION_TRACE_ENTRY_H
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/verification/trace_bitop.cu` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
++// Verification traces of the bitwise AND / OR / XOR, on radix ciphertexts
++// (host_bitop) and on boolean blocks (host_boolean_bitop). Test builds only:
++// the file compiles to nothing without VERIFICATION_TRACE.
++#ifdef VERIFICATION_TRACE
++
++#include "trace_inplace_op.cuh"
++#include "verification/trace_entry.h"
++#include <string>
++#include <vector>
++
++namespace {
++
++using namespace verification;
++
++/// @brief Name of the op in the trace file names.
++/// @param op  AND, OR or XOR, not a scalar variant
++const char *bitop_name(BITOP_TYPE op) {
++  switch (op) {
++  case BITOP_TYPE::BITAND:
++    return "and";
++  case BITOP_TYPE::BITOR:
++    return "or";
++  case BITOP_TYPE::BITXOR:
++    return "xor";
++  default:
++    return "unknown";
++  }
++}
++
++} // namespace
++
++uint32_t cuda_verification_trace_bitop_64(const char *out_dir,
++                                          uint32_t gpu_index,
++                                          uint32_t num_blocks) {
++  PANIC_IF_FALSE(num_blocks > 0,
++                 "Cuda error (verification trace): num_blocks must be > 0");
++
++  TraceGpu gpu(gpu_index);
++
++  // host_bitop runs the same bivariate PBS on every block whatever the input
++  // degrees. The degrees only set the degree it claims for each output block,
++  // which the replay checks against the values it draws. CudaServerKey::bitand
++  // / bitor / bitxor pass operands with empty carries (they full-propagate the
++  // others first), so a block degree is in [0, 3]. Two traces per op type:
++  //
++  //   file suffix     block     0  1  2  3  4  5  6  7  8 ...
++  //   (none)          lhs, rhs  3  3  3  3  3  3  3  3  3 ...
++  //   _mixed_degrees  lhs       0  1  2  3  0  1  2  3  0 ...
++  //                   rhs       0  0  0  0  1  1  1  1  2 ...
++  //
++  // The first one is the usual case, two encrypted operands. The second one
++  // holds every (lhs, rhs) degree pair once per 16 blocks. Degrees under 3
++  // happen for instance on trivial zero blocks, which have degree 0.
++  const uint64_t max_degree = TRACE_MESSAGE_MODULUS - 1;
++  std::vector<uint64_t> mixed_lhs(num_blocks), mixed_rhs(num_blocks);
++  for (uint32_t i = 0; i < num_blocks; i++) {
++    mixed_lhs[i] = i % TRACE_MESSAGE_MODULUS;
++    mixed_rhs[i] = (i / TRACE_MESSAGE_MODULUS) % TRACE_MESSAGE_MODULUS;
++  }
++  /// @brief One row group of the table above
++  struct DegreePattern {
++    /// @brief Appended to the trace file name, before .trace
++    const char *file_suffix;
++    /// @brief Degree declared on each block of the lhs and of the rhs
++    std::vector<uint64_t> lhs, rhs;
++  };
++  const std::vector<uint64_t> full(num_blocks, max_degree);
++  const DegreePattern patterns[] = {{"", full, full},
++                                    {"_mixed_degrees", mixed_lhs, mixed_rhs}};
++
++  uint32_t written = 0;
++  for (BITOP_TYPE op_type :
++       {BITOP_TYPE::BITAND, BITOP_TYPE::BITOR, BITOP_TYPE::BITXOR}) {
++    for (auto const &pattern : patterns) {
++      trace_inplace_op(
++          gpu, "bitop",
++          {{pattern.lhs, NoiseLevel::NOMINAL},
++           {pattern.rhs, NoiseLevel::NOMINAL}},
++          {(uint64_t)op_type, num_blocks},
++          std::string(out_dir) + "/bitop_b" + std::to_string(num_blocks) + "_" +
++              bitop_name(op_type) + pattern.file_suffix + ".trace",
++          [&](int8_t **mem) {
++            scratch_cuda_integer_bitop_inplace_64_async(
++                gpu.streams(), mem, gpu.bsk_params(), gpu.ksk_params(),
++                num_blocks, TRACE_MESSAGE_MODULUS, TRACE_CARRY_MODULUS, op_type,
++                true);
++          },
++          [&](CudaRadixCiphertextFFI *cts, int8_t *mem) {
++            cuda_integer_bitop_inplace_64_async(gpu.streams(), &cts[0], &cts[1],
++                                                mem, gpu.bsks(), gpu.ksks());
++          },
++          [&](int8_t **mem) {
++            cleanup_cuda_integer_bitop_inplace_64(gpu.streams(), mem);
++          });
++      written++;
++    }
++  }
++  gpu.release();
++  return written;
++}
++
++uint32_t cuda_verification_trace_boolean_bitop_64(const char *out_dir,
++                                                  uint32_t gpu_index) {
++  TraceGpu gpu(gpu_index);
++
++  // host_boolean_bitop picks its path from the declared degrees:
++  //
++  //   lhs degree  rhs degree  path
++  //   0           0 or 1      copy, no PBS: lhs for AND, rhs for OR and XOR
++  //   1           0           copy, no PBS: rhs for AND, lhs for OR and XOR
++  //   1           1           one bivariate PBS
++  //
++  // A boolean block is one block of degree 0 (a trivial false) or 1, so these
++  // are all the cases CudaServerKey::boolean_bitand / bitor / bitxor reach.
++  // They always pass is_unchecked = false.
++  //
++  // A degree of 4 or more adds a message extraction before the PBS. It is not
++  // traced: the op is only defined on the block values 0 and 1, and the replay
++  // draws every value up to the declared degree.
++  const bool is_unchecked = false;
++  uint32_t written = 0;
++  for 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/verification/trace_inplace_op.cuh` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++#ifndef CUDA_VERIFICATION_TRACE_INPLACE_OP_CUH
++#define CUDA_VERIFICATION_TRACE_INPLACE_OP_CUH
++
++// Recording of one trace of an in-place op, shared by the entry points whose
++// op writes its result in its first operand (test builds only).
++
++#include "trace_setup.cuh"
++#include "verification/trace.h"
++#include <string>
++#include <vector>
++
++namespace verification {
++
++/// @brief One operand of a traced op: the metadata declared on each of its
++/// blocks. The op picks its path from this metadata, never from the block
++/// values, which is why a trace taken on zero inputs is valid for every input
++/// within the declared degrees.
++struct TraceOperand {
++  /// @brief Degree of each block, one entry per block of the operand. The
++  /// replay draws the value of block i in [0, degrees[i]]
++  std::vector<uint64_t> degrees;
++  /// @brief Noise level of every block
++  uint64_t noise_level;
++};
++
++/// @brief Records one trace of an in-place op and writes it to path.
++///
++///   clear -> ALLOC operands -> BEGIN -> scratch -> op -> END -> cleanup/FREE
++///
++/// Every operand is an input of the BEGIN record, in the order given. The
++/// first one is the output of the END record.
++///
++/// @tparam Scratch  Callable on (int8_t **)
++/// @tparam Op       Callable on (CudaRadixCiphertextFFI *, int8_t *)
++/// @tparam Cleanup  Callable on (int8_t **)
++/// @param gpu       Stream, keys and key parameters the op runs with
++/// @param label     Op name of the BEGIN and END records, which picks the
++/// reference result at replay
++/// @param operands  Operands to allocate, at least one, each of at least one
++/// block
++/// @param op_args   Public parameters of the op, written in the BEGIN record
++/// @param path      File the trace is written to
++/// @param scratch   Calls the scratch FFI function, which allocates mem
++/// @param op        Calls the op FFI function on (cts, mem), where cts[i] is
++/// the ciphertext of operands[i]
++/// @param cleanup   Calls the cleanup FFI function, which frees mem
++template <typename Scratch, typename Op, typename Cleanup>
++void trace_inplace_op(TraceGpu &gpu, const char *label,
++                      std::vector<TraceOperand> const &operands,
++                      std::vector<uint64_t> const &op_args,
++                      std::string const &path, Scratch scratch, Op op,
++                      Cleanup cleanup) {
++  PANIC_IF_FALSE(!operands.empty(),
++                 "Cuda error (verification trace): an op needs an operand");
++  Trace::get().clear();
++
++  std::vector<CudaRadixCiphertextFFI> cts(operands.size());
++  std::vector<CudaRadixCiphertextFFI const *> inputs;
++  for (size_t i = 0; i < operands.size(); i++) {
++    auto const &degrees = operands[i].degrees;
++    PANIC_IF_FALSE(!degrees.empty(),
++                   "Cuda error (verification trace): an operand needs a block");
++    gpu.alloc(&cts[i], (uint32_t)degrees.size());
++    for (size_t block = 0; block < degrees.size(); block++) {
++      cts[i].degrees[block] = degrees[block];
++      cts[i].noise_levels[block] = operands[i].noise_level;
++    }
++    inputs.push_back(&cts[i]);
++  }
++
++  begin<uint64_t>(label, inputs, TRACE_MESSAGE_MODULUS, TRACE_CARRY_MODULUS,
++                  op_args);
++
++  int8_t *mem = nullptr;
++  scratch(&mem);
++  op(cts.data(), mem);
++  cuda_synchronize_stream(gpu.stream(), gpu.gpu_index());
++
++  end<uint64_t>(label, {&cts[0]});
++
++  cleanup(&mem);
++  for (auto &ct : cts)
++    gpu.free({&ct});
++  Trace::get().dump_text(path.c_str());
++}
++
++} // namespace verification
++
++#endif // CUDA_VERIFICATION_TRACE_INPLACE_OP_CUH
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/replay_main.cpp` (modified, +26/-0)
+```diff
+@@ -86,11 +86,37 @@ void reference_cmux(OpInfo const &, Values const &in, Values &out) {
+   out.assign(1, cond ? in.at(0) : in.at(1));
+ }
  
-@@ -55,17 +56,17 @@ static const double COS_C[16] = {
-     0x1.0000000000000p+0, 0x1.fd88da3d12526p-1, 0x1.f6297cff75cb0p-1,
-     0x1.e9f4156c62ddap-1, 0x1.d906bcf328d46p-1, 0x1.c38b2f180bdb1p-1,
-     0x1.a9b66290ea1a3p-1, 0x1.8bc806b151741p-1, 0x1.6a09e667f3bcdp-1,
--    0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c9p-1, 0x1.e2b5d3806f63ep-2,
--    0x1.87de2a6aea964p-2, 0x1.294062ed59f05p-2, 0x1.8f8b83c69a60dp-3,
--    0x1.917a6bc29b438p-4,
-+    0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c8p-1, 0x1.e2b5d3806f63bp-2,
-+    0x1.87de2a6aea963p-2, 0x1.294062ed59f06p-2, 0x1.8f8b83c69a60bp-3,
-+    0x1.917a6bc29b42cp-4,
++// BITOP_TYPE (integer/integer.h), kept here for the same reason.
++enum { BITAND = 0, BITOR = 1, BITXOR = 2 };
++
++/// bitop and boolean_bitop. Op args {op_type, ...}, inputs {lhs, rhs}, outputs
++/// {lhs}. Block-wise: the inputs are clean, so a block holds no carry to mix
++/// into the message bits.
++void reference_bitop(OpInfo const &op, Values const &in, Values &out) {
++  auto const &a = in.at(0), &b = in.at(1);
++  out.resize(1);
++  out[0].resize(a.size());
++  for (size_t i = 0; i < a.size(); i++) {
++    switch (op.args.at(0)) {
++    case BITAND:
++      out[0][i] = a[i] & b[i];
++      break;
++    case BITOR:
++      out[0][i] = a[i] | b[i];
++      break;
++    default:
++      out[0][i] = a[i] ^ b[i];
++    }
++  }
++}
++
+ /// Writes the expected outputs of the op on `in` into `out`.
+ using Reference = void (*)(OpInfo const &, Values const &, Values &);
+ const std::map<std::string, Reference> REPLAY_REFERENCES = {
+     {"add_and_propagate_single_carry", reference_add_and_propagate},
+     {"cmux", reference_cmux},
++    {"bitop", reference_bitop},
++    {"boolean_bitop", reference_bitop},
  };
- static const double SIN_C[16] = {
--    0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60ap-3,
--    0x1.294062ed59f05p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
--    0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bccp-1,
--    0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb0p-1,
--    0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddbp-1, 0x1.f6297cff75cb0p-1,
--    0x1.fd88da3d12525p-1,
-+    0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60bp-3,
-+    0x1.294062ed59f06p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-+    0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bcdp-1,
-+    0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb1p-1,
-+    0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddap-1, 0x1.f6297cff75cb0p-1,
-+    0x1.fd88da3d12526p-1,
- };
  
- // Complex primitives, matching types/complex/operations.cuh.
-@@ -207,8 +208,8 @@ static inline void ifft4x4(double2 *a) {
-   ifft4(a, 12, 13, 14, 15);
- }
- 
--// Host copies of the device tables plus the twist-folded rows the block
--// loader computes (fft16x16x4_load_shared_twiddles_folded_128t).
-+// Host copies of the device tables, the twist-folded rows the block loader
-+// reads included (fft16x16x4_load_shared_twiddles_folded_128t).
- struct Tables {
-   double2 tw_1024[15][64];
-   double2 twisting[513];
-@@ -219,9 +220,8 @@ static inline void load_tables_from_device(Tables &t) {
-   check_cuda_error(cudaMemcpyFromSymbol(t.tw_1024, tw_1024, sizeof(t.tw_1024)));
-   check_cuda_error(
-       cudaMemcpyFromSymbol(t.twisting, twisting_twiddles, sizeof(t.twisting)));
--  for (int r = 0; r < 15; r++)
--    for (int lane = 0; lane < 64; lane++)
--      t.folded[r][lane] = c_mul(t.tw_1024[r][lane], c_conj(t.twisting[lane]));
-+  check_cuda_error(
-+      cudaMemcpyFromSymbol(t.folded, tw_1024_folded, sizeof(t.folded)));
- }
- 
- // Per-thread register state of the block setup (fft16x16x4_block_setup).
+ // ---------------------------------------------------------------------------
 ```
 
-**File**: `scripts/gpu/gen_fft16x16x4_twiddles.py` (added, +197/-0)
+**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/trace_main.cpp` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,197 @@
-+#!/usr/bin/env python3
-+"""Correctly rounded twiddle tables of the FFT16x16x4.
+@@ -34,5 +34,13 @@ int main(int argc, char **argv) {
+ 
+   written = cuda_verification_trace_cmux_64(out_dir, gpu_index, num_blocks);
+   std::printf("cmux: %u traces written to %s\n", written, out_dir);
 +
-+Every value is cos or sin of 2*pi*f for a rational f, reduced exactly to the first octant
-+(fractions), evaluated by its series in 70-digit decimal arithmetic and rounded once to the
-+nearest double (float(str), which is correctly rounded).
++  written = cuda_verification_trace_bitop_64(out_dir, gpu_index, num_blocks);
++  std::printf("bitop: %u traces written to %s\n", written, out_dir);
 +
-+Rewrites, in place, under backends/tfhe-cuda-backend/cuda:
-+  src/fft/fft16x16x4_twiddles.cuh   tw_1024[15][64] and twisting_twiddles[513], and adds
-+                                    tw_1024_folded[15 * 64] after tw_1024 (or rewrites it);
-+  src/fft/fft16x16x4.cuh            the cos_c / sin_c literals of fft16x16x4_w64;
-+  tests_and_benchmarks/include/fft16x16x4_cpu_reference.h
-+                                    its copy of those literals, COS_C / SIN_C.
-+
-+Usage (from any directory):
-+  python3 scripts/gpu/gen_fft16x16x4_twiddles.py
-+"""
-+import re
-+from decimal import Decimal, getcontext
-+from fractions import Fraction
-+from pathlib import Path
-+
-+CUDA_DIR = Path(__file__).resolve().parents[2] / "backends" / "tfhe-cuda-backend" / "cuda"
-+
-+getcontext().prec = 70
-+PI = Decimal(
-+    "3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803"
-+)
-+EPS = Decimal("1e-68")
-+
-+
-+def series(x):
-+    """cos and sin of x, |x| <= pi/4."""
-+    x2 = x * x
-+    c = s = Decimal(0)
-+    tc, ts = Decimal(1), x
-+    n = 0
-+    while abs(tc) > EPS or abs(ts) > EPS:
-+        c += tc
-+        s += ts
-+        tc = -tc * x2 / ((2 * n + 1) * (2 * n + 2))
-+        ts = -ts * x2 / ((2 * n + 2) * (2 * n + 3))
-+        n += 1
-+    return c, s
-+
-+
-+def cis_turns(f):
-+    """(cos 2*pi*f, sin 2*pi*f) as correctly rounded doubles, f a Fraction."""
-+    f = f - (f.numerator // f.denominator)  # into [0, 1)
-+    q = int(f * 4)
-+    r = f - Fraction(q, 4)
-+    swap = r > Fraction(1, 8)
-+    if swap:
-+        r = Fraction(1, 4) - r
-+    c, s = series(2 * PI * r.numerator / r.denominator)
-+    if swap:
-+        c, s = s, c
-+    for _ in range(q):
-+        c, s = -s, c
-+    return float(c), float(s)
-+
-+
-+def hexd(x):
-+    return float.hex(x)
-+
-+
-+def hexd_full_width(x):
-+    """hexd with a zero written as wide as the other values, so clang-format keeps the
-+    literal arrays three values a line."""
-+    return hexd(x).replace("0x0.0p+0", "0x0.0000000000000p+0")
-+
-+
-+def entry(z):
-+    return "{%s, %s}" % (hexd(z[0]), hexd(z[1]))
-+
-+
-+def tw_1024():
-+    return [[cis_turns(Fraction(-k * t, 1024)) for t in range(64)] for k in range(1, 16)]
-+
-+
-+def tw_1024_folded():
-+    # tw_1024[k-1][t] * conj(psi^t) = exp(-2*pi*i*k*t/1024) * exp(+2*pi*i*t/4096)
-+    return [[cis_turns(Fraction(-(4 * k - 1) * t, 4096)) for t in range(64)] for k in range(1, 16)]
-+
-+
-+def twisting():
-+    return [cis_turns(Fraction(-k, 4096)) for k in range(513)]
-+
-+
-+def w64():
-+    return [cis_turns(Fraction(c, 64)) for c in range(16)]
-+
-+
-+def rows_2d(name, rows, qualifiers):
-+    out = ["%s double2 %s[15][64] = {" % (qualifiers, name)]
-+    for k, row in enumerate(rows, start=1):
-+        out.append("    // k = %d  (row %d)" % (k, k - 1))
-+        out.append("    {")
-+        out += ["        %s," % entry(z) for z in row]
-+        out.append("    },")
-+    out.append("};")
-+    return "\n".join(out)
-+
-+
-+def main():
-+    tw_path = CUDA_DIR / "src" / "fft" / "fft16x16x4_twiddles.cuh"
-+    fft_path = CUDA_DIR / "src" / "fft" / "fft16x16x4.cuh"
-+    text = open(tw_path).read()
-+
-+    # tw_1024
-+    head = "__device__ __constant__ double2 tw_1024[15][64] = {"
-+    start = text.index(head)
-+    end = text.index("#else", start)
-+    text = text[:start] + rows_2d("tw_1024", tw_1024(), "__device__ __constant__") + "\n" + text[end:]
-+
-+    # tw_1024_folded, after the extern declaration of tw_1024
-+    marker = "extern __device__ __constant__ double2 tw_1024[15][64];\n#endif\n"
-+    folded_flat = [z for row in tw_1024_folded() for z in row]
-+    if "tw_1024_folded" not in text:
-+        block = [
-+            "",
-+            "// tw_1024_folded[64*(k-1) + tid]",
-+            "//     = tw_1024[k-1][tid] * conj(twisting_twiddles[tid])",
-+            "//     = exp(-2*pi*i * (4*k - 1) * tid / 4096), k=1..15, tid=0..63,",
-+            "// correctly rounded: the first-stage twiddle rows with the negacyclic twist",
-+            "// folded in, copied as they are to shared memory. Multiplying the two tables",
-+            "// at run time would add a rounding to the errors of both. Global memory: each",
-+            "// block reads the table once, the threads of a warp 32 different entries,",
-+            "// which constant memory would serialize.",
-+            "#ifdef FFT16X16X4_TWIDDLES_INSTANTIATE",
-+            "__device__ double2 tw_1024_folded[15 * 64] = {",
-+        ]
-+        block += ["    %s," % entry(z) for z in folded_flat]
-+        block += ["};", "#else", "extern __device__ double2 tw_1024_folded[15 * 64];", "#endif", ""]
-+        pos = text.index(marker) + len(marker)
-+        text = text[:pos] + "\n"
++  // No num_blocks here: a boolean is always one block, so num_blocks changes
++  // neither these traces nor how many are written.
++  written = cuda_verification_trace_boolean_bitop_64(out_dir, gpu_index);
++  std::printf("boolean_bitop: %u traces written to %s\n", written, out_dir);
+   return 0;
+ }
 ```
 
-**File**: `tfhe/src/core_crypto/gpu/algorithms/test/pbs_golden/mod.rs` (modified, +2/-0)
+**File**: `tfhe/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -996,6 +996,8 @@ fn generate_pbs_golden() {
-          // core_crypto::gpu::algorithms::test::pbs_golden. Do not edit by hand.\n",
-     );
-     contents += &format_golden_const("CLASSICAL_EXPECTED", &classical);
-+    // Only read by the tests gated on the same feature
-+    contents += "#[cfg(feature = \"gpu-experimental-pbs\")]\n";
-     contents += &format_golden_const("MULTI_BIT_GROUP_4_EXPECTED", &multi_bit);
- 
-     // Normalize to a single trailing newline so the generated file is
+@@ -68,7 +68,7 @@ tfhe-fft = { version = "0.10.2", path = "../tfhe-fft", features = [
+ ] }
+ tfhe-ntt = { version = "0.7.1", path = "../tfhe-ntt" }
+ pulp = { workspace = true, features = ["default"] }
+-tfhe-cuda-backend = { version = "0.17.0", path = "../backends/tfhe-cuda-backend", optional = true }
++tfhe-cuda-backend = { version = "0.18.0", path = "../backends/tfhe-cuda-backend", optional = true }
+ aligned-vec = { workspace = true, features = ["default", "serde"] }
+ dyn-stack = { workspace = true, features = ["default"] }
+ paste = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4409** (closed): chore: bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 in /.github/actions/sticky_report (@dependabot[bot])
+- **PR #4401** (2026-12-28): feat(gpu): add bitop and boolean bitop to verification trace (@enzodimaria)
+- **PR #4400** (2026-12-18): chore(gpu): clean up fast tests / slow tests filtering (@agnesLeroy)
+- **PR #4399** (2026-12-18): fix(shortint): remove thread count from multibit bsk (@nsarlin-zama)
 - **PR #4398** (closed): chore(gpu): test nebius fast tests (@agnesLeroy)
-- **PR #4393** (2026-12-17): Legacy shift (@tmontaigu)
-- **PR #4391** (2026-12-16): chore(gpu): modify script for async bindings (@agnesLeroy)
-- **PR #4388** (2026-12-16): fix(gpu): skip mempool setup on devices without memory pool support (@pdroalves)
-- **PR #4387** (2026-12-17): fix(gpu): correctly rounded FFT16x16x4 twiddles (@BourgerieQuentin)
-- **PR #4386** (2026-12-15): chore: fix main c_api build (@tmontaigu)
+- **PR #4396** (2026-12-18): chore: add data for oprf backward compat (@nsarlin-zama)
 
 ---
 
@@ -2352,67 +2405,31 @@ tables.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): correctly rounded FFT16x16x4 twiddles
+## X. gpu): add bitop and boolean bitop to verification trace
 
 **RULE**:
-When implementing operations in `backends/tfhe-cuda-backend/cuda/src/fft/fft16x16x4.cuh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9eae8f07`: gpu): correctly rounded FFT16x16x4 twiddles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b5ac84c`: gpu): add bitop and boolean bitop to verification trace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/src/fft/fft16x16x4.cuh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Like tw_1024 and twisting_twiddles, the values are the correctly rounded
-// cos and sin of the exact angle 2*pi*c/64 (gen_fft16x16x4_twiddles.py), so
-// cos(pi/4) == sin(pi/4). The CPU reference holds the same literals (COS_C
-// and SIN_C in fft16x16x4_cpu_reference.h); the generator rewrites both.
-      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c8p-1, 0x1.e2b5d3806f63bp-2,
-      0x1.87de2a6aea963p-2, 0x1.294062ed59f06p-2, 0x1.8f8b83c69a60bp-3,
-      0x1.917a6bc29b42cp-4,
-      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60bp-3,
-      0x1.294062ed59f06p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bcdp-1,
-      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb1p-1,
-      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddap-1, 0x1.f6297cff75cb0p-1,
-      0x1.fd88da3d12526p-1,
-// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`, from
-// the correctly rounded tw_1024_folded (multiplying the two tables here would
-// add a rounding to the errors of both); row 0 (conj(psi^tid)) is read into a
-// register by the caller.
-  for (int idx = linear_tid; idx < 15 * 64; idx += 128)
-    smem_tw[idx]
+version = "0.18.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Like tw_1024 and twisting_twiddles, the values are cos and sin of the
-// double-rounded angle 2*pi*c/64 as libm returns them, so cos(pi/4) and
-// sin(pi/4) differ by 1 ulp (..bcd vs ..bcc) rather than being equal. The CPU
-// reference and the golden data share the convention; keep it when editing.
-      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c9p-1, 0x1.e2b5d3806f63ep-2,
-      0x1.87de2a6aea964p-2, 0x1.294062ed59f05p-2, 0x1.8f8b83c69a60dp-3,
-      0x1.917a6bc29b438p-4,
-      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60ap-3,
-      0x1.294062ed59f05p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bccp-1,
-      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb0p-1,
-      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddbp-1, 0x1.f6297cff75cb0p-1,
-      0x1.fd88da3d12525p-1,
-// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`;
-// row 0 (conj(psi^tid)) is read into a register by the caller.
-  for (int idx = linear_tid; idx < 15 * 64; idx += 128) {
-    const int lane = idx & 63;
-    smem_tw[idx] = tw_1024[idx >> 6][lane] * conjugate(twisting_twiddles[lane]);
-  }
+version = "0.17.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9eae8f07` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b5ac84c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

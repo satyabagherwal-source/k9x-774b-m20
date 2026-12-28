@@ -22394,3 +22394,5 @@
 | `CYCLE-20261228-SXHX` | `2026-12-28T15:05:37.173Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16285` | Yes (`a02c430a...`) |
 | `CYCLE-20261228-T3BX` | `2026-12-28T15:05:44.733Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | Yes (`9a519027...`) |
 | `CYCLE-20261228-BG5U` | `2026-12-28T15:20:01.170Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16286` | Yes (`9c9f4dfc...`) |
+| `CYCLE-20261228-ZVCU` | `2026-12-28T15:39:00.606Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16287` | Yes (`56b3502a...`) |
+| `CYCLE-20261228-ZWUZ` | `2026-12-28T15:39:02.555Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16288` | Yes (`b9753c95...`) |

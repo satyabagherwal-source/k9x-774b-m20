@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T15:20:01.183Z",
-  "total_cycles_completed": 21003,
-  "total_learnings_persisted": 21003,
-  "total_rules_promoted": 17612,
+  "last_updated": "2026-12-28T15:39:02.567Z",
+  "total_cycles_completed": 21005,
+  "total_learnings_persisted": 21005,
+  "total_rules_promoted": 17614,
   "history": [
-    {
-      "timestamp": "2026-12-27T11:22:58.429Z",
-      "repository": "nezhahq/nezha",
-      "learningId": "learn-github-nezhahq-nezha",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T11:23:05.565Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T11:39:21.847Z",
       "repository": "u-root/u-root",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T15:20:01.183Z",
       "repository": "ducaale/xh",
       "learningId": "learn-github-ducaale-xh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T15:39:00.619Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T15:39:02.567Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

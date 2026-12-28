@@ -22427,3 +22427,5 @@ Every entry in this ledger must capture:
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `f9de4800` | Multi-dimensional audit evidence | 2026-12-28T15:05:37.180Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `39f54eb5` | Multi-dimensional audit evidence | 2026-12-28T15:05:44.739Z |
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `edf1ea5d` | Multi-dimensional audit evidence | 2026-12-28T15:20:01.176Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `7b5ac84c` | Multi-dimensional audit evidence | 2026-12-28T15:39:00.613Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `0a0a2e69` | Multi-dimensional audit evidence | 2026-12-28T15:39:02.561Z |

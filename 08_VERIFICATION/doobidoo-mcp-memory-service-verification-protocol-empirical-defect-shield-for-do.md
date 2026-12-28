@@ -4,22 +4,22 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "f0f32287",
+  "source_version": "0a0a2e69",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T00:05:14.493Z",
+  "timestamp": "2026-12-28T15:39:02.964Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `f0f32287`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T00:05:14.493Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `0a0a2e69`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T15:39:02.964Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `f0f32287`)
+- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `0a0a2e69`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T00:05:12.003Z  
+> **Harvest Timestamp**: 2026-12-28T15:39:00.569Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2239 stars
+- **Stars / Engagement**: 2243 stars
 
 ---
 
@@ -2270,6 +2270,7 @@ Version: Dynamically synced with main project version
 """
 
 import os
+import re
 import sys
 import json
 import shutil
@@ -2336,6 +2337,16 @@ class HookInstaller:
 
     # Memory server name constants
     MEMORY_SERVER_NAMES = ['memory-service', 'memory', 'mcp-memory-service', 'extended-memory']
+
+    # Files in core/ that settings.json entries run
+    HOOK_SCRIPTS = (
+        "session-start.js",
+        "session-end.js",
+        "mid-conversation.js",
+        "permission-request.js",
+        "auto-capture-hook.js",
+        "auto-capture-hook.ps1",
+    )
 
     def __init__(self):
         self.script_dir = Path(__file__).parent.absolute()
@@ -2503,15 +2514,7 @@ class HookInstaller:
                               capture_output=True, text=True, timeout=10)
 
         if result.returncode != 0:
-            return None
-
-        if 'memory' not in result.stdout.lower():
-            return None
-
-        self.success("Found memory-related MCP server in configuration")
-        return {'status': 'Connected', 'type': 'detected', 'command': 'See claude mcp list'}
-
-    def _parse_
+         
 ```
 
 ### Core Architecture Module: `claude-hooks/memory-mode-controller.js`
@@ -2836,11 +2839,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2434** (2026-12-27): **[Bug]: ingest-document and ingest-directory do not split comma-separated --tags**
+  *Symptoms*: ### Bug Description  `memory ingest-document` and `memory ingest-directory` do not split comma-separated `--tags` values, even though `memory ingest-document --help` documents `--tags documentation,manual` (mirroring the earlier `--extensions pdf,md` fix in #2092).  ### Steps to Reproduce  1. Create a file `manual.md` containing `Installation guide for the memory CLI.` 2. Run `memory ingest-document manual.md --tags "documentation, manual"` (or `memory ingest-directory ./guides --tags "docs, manual"`). 3. Search stored memories by tag `manual` (e.g. `storage.search_by_tag(["manual"])`), or combine `--tags documentation,manual -t documentation`.  ### Expected Behavior  Comma-separated `--tags` values are split into separate tags, surrounding whitespace is stripped, empty entries are ignored, and repeated tags are deduplicated—matching the CLI `--help` example, `memory ingest-directory --extensions`, and the MCP/HTTP ingestion paths. Searching by tag `manual` returns the ingested memory.  ### Actual Behavior  - `--tags "documentation, manual"` stores `"documentation, manual"` in SQLite's `tags` column, so `search_by_tag(["manual"])` returns 0 memories because of the leading space. - `--tags documentation,manual -t documentation` does not deduplicate before storage and stores `"documentation,manual,documentation"` (duplicate `documentation`). - `--tags " , "` stores `" , "` instead of ignoring blank entries (so `ingest-document` does not fall back to `untagged`, and `ingest-dire
+
 - **Issue #2427** (2026-12-26): **[Bug]: Hybrid search drops the best semantic match since 13.4.0 when its keyword score is left at 0.0**
   *Symptoms*: ### Bug Description  In `mode="hybrid"`, memories that rank first by meaning can drop out of the results since 13.4.0. The cause is the direction #2228 left open: a vector-only hit keeps `keyword_score = 0.0`, while keyword hits now get their real semantic score.  On LoCoMo (2,541 memories, 1,311 questions), share of the expected evidence found in the first 10 results:  | Version | hybrid | semantic | | --- | --- | --- | | 13.3.0 | 0.7579 | 0.7400 | | 13.4.0 | 0.7188 | 0.7400 | | 14.1.0 | 0.7188 | 0.7400 |  Three hybrid runs each of 13.3.0 and 14.1.0 gave the same numbers. From 13.3.0 to 14.1.0, 158 questions lose evidence and 81 gain some. For 156 of those 158, plain semantic search on 14.1.0 still returns the lost evidence in its first 10.  ### Steps to Reproduce  1. Save the script below as `record.py`. It stores the dataset's own observations, one database per conversation, and asks every question through `retrieve_hybrid()`. 2. Run:  ```bash curl -LO https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json export MCP_MEMORY_USE_ONNX=1 for v in 13.3.0 14.1.0; do   uv run --no-project --python 3.12 --with "mcp-memory-service[sqlite]==$v" --with "tokenizers<1" python record.py locomo10.json $v.jsonl done uvx memora-checks 13.3.0.jsonl 14.1.0.jsonl --k 10 ```  The last command lists each question that lost evidence. `tokenizers<1` is only there because 13.3.0 breaks with tokenizers 1.x.  <details><summary>record.py</summary>  ```python """Ask MCP Memory
-
-- **Issue #2409** (2026-12-26): **[Bug]: MemoryService.retrieve_memories returns no results for mixed-case tags or memory_type filters**
-  *Symptoms*: ### Bug Description  `MemoryService.store_memory()` normalizes tags and recognized memory types to lowercase when storing a memory. However, `MemoryService.retrieve_memories()` does not apply the same normalization when filtering results.  As a result, users can store a memory with `tags=["Auth"]` and `memory_type="Decision"` successfully, but immediately retrieving it using the exact same values returns zero results.  `MemoryService.list_memories()` is also affected when filtering by `memory_type`.  This creates inconsistent behavior between writing and reading memories, and causes valid memories to be silently excluded from search results.  ### Steps to Reproduce  1. Initialize a fresh SQLite-vec database. 2. Store a memory with `tags=["Auth"]` and `memory_type="Decision"`. 3. Retrieve the memory using the original mixed-case values. 4. Repeat the same queries using lowercase values and compare the results.  The following minimal reproduction uses the real SQLite-vec backend and the Python API directly.  ```python import asyncio from pathlib import Path from tempfile import TemporaryDirectory  from mcp_memory_service.services.memory_service import MemoryService from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage   async def main():     with TemporaryDirectory() as tmp:         db = SqliteVecMemoryStorage(str(Path(tmp) / "test.db"))         await db.initialize()         try:             service = MemoryService(db)             query = "We chose OAuth for 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2857,348 +2860,650 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d847f2c` (2026-12-26)
-**Commit Message**: fix(scripts): stop claiming CI checks complexity in pre_pr_check.sh (#2417)
+### Incident Patch 1: `de1cf405` (2026-12-28)
+**Commit Message**: fix(logging): escape tracebacks before they reach the log (#2464)
 
-Without a usable model the gate skips complexity and security and printed
-"CI still checks them". CI covers security through CodeQL, but no workflow
-checks complexity.
+GET /api/documents/search-content/{upload_id} raised an exception with the
+id in its message and logged the traceback as is, so a newline in the id
+started a log line of the caller's choice. An unknown id is no longer an
+error; the response keeps status 200 and "partial".
 
-Refs #2416
+83 other logger calls wrote a traceback unescaped, through format_exc(),
+exc_info=True or logger.exception(). All of them now pass it through
+_sanitize_log_value(), and a test rejects new ones anywhere in src/.
 
-**File**: `scripts/pr/pre_pr_check.sh` (modified, +1/-1)
+AUTHORSHIP.md states what the log and path safeguards cover.
+
+**File**: `AUTHORSHIP.md` (modified, +8/-3)
 ```diff
-@@ -100,7 +100,7 @@ elif [ $QUALITY_GATE_EXIT -eq 3 ]; then
-     # Gemini CLI missing — the gate ran nothing. Reporting this as a pass made
-     # the whole check meaningless on machines without the CLI.
-     check_status "Quality gate (complexity, security, test coverage, breaking changes)" 3
--    echo -e "${YELLOW}   Complexity and security were not evaluated locally — CI still checks them${NC}"
-+    echo -e "${YELLOW}   Complexity and security were not evaluated locally. CI scans Python with CodeQL, but does not check complexity${NC}"
- else
-     check_status "Quality gate (complexity, security, test coverage, breaking changes)" 1
-     echo -e "${RED}   See the FINDINGS list above - it names the check that failed${NC}"
+@@ -45,9 +45,14 @@ merged:
+   log-injection check and a model-based security scan. The scan blocks on findings
+   and is skipped when no model is available. The gate is optional for outside
+   contributors.
+-- **Log-injection / ANSI-injection guard** - user-provided values are sanitized
+-  via `_sanitize_log_value()` before logging; path inputs are validated and
+-  confined to expected base directories.
++- **Log-injection / ANSI-injection guard** - values that come from callers are
++  escaped with `_sanitize_log_value()` before logging, and so are tracebacks in this
++  project's own logger calls. Tests check tracebacks across `src/`; values are checked
++  only in the modules the guard test lists, against a list of variable names, so an
++  unlisted module or new name can slip through.
++- **File paths from callers** - the HTTP harvest endpoint accepts only directories
++  below `~/.claude/projects`. `memory_ingest` and `memory_harvest` accept any local
++  path and are therefore not offered over remote transports.
+ - **Continuous integration** - GitHub Actions (`.github/workflows/`) run checks on
+   every pull request. The test suite is skipped when only documentation or the
+   website changes.
 ```
 
----
-
-### Incident Patch 2: `091df231` (2026-12-26)
-**Commit Message**: fix(scripts): match model findings that wrap the function name in backticks (#2418)
-
-scope_findings.py expected ":" or "(" right after the function name. A model
-that writes "**`name`: Score 9**" has a backtick in between, so the finding
-could not be attributed and blocked the gate even on an untouched function.
-
-**File**: `scripts/pr/lib/scope_findings.py` (modified, +1/-1)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@
+@@ -156,7 +156,7 @@ Cyclomatic complexity stays at 8 or lower per function (Radon, in pre-commit, PR
+ 
+ ### Log injection guard
+ 
+-Rule 7 in practice: `_sanitize_log_value()` prevents log forging and ANSI injection (CodeQL GHSA-84hp-mqvj-3p8h). Check 6.5 of `pre_pr_check.sh` flags unwrapped f-string logger calls. For paths, validate with `Path(user_input).resolve()` and verify the result is under the expected base directory.
++Rule 7 in practice: `_sanitize_log_value()` prevents log forging and ANSI injection (CodeQL GHSA-84hp-mqvj-3p8h). Check 6.5 of `pre_pr_check.sh` flags unwrapped f-string logger calls. Never use `logger.exception()` or `exc_info=True`: they write the traceback unescaped. Pass `_sanitize_log_value(traceback.format_exc())` as an argument instead. For paths, validate with `Path(user_input).resolve()` and verify the result is under the expected base directory.
+ 
+ ### Memory field access (cause of three production bugs)
+ 
+```
+
+**File**: `changelog.d/2464.fixed.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++- **A caller could write its own line into the server log (#2464).**
++  `GET /api/documents/search-content/{upload_id}` put the id into an exception and then
++  logged the traceback unescaped, so a newline in the id started a new log line. An
++  unknown id is no longer treated as an error; the response keeps status 200 and
++  `partial`, with the error text "No memories found for this upload". The other logger
++  calls that wrote a traceback unescaped are fixed as well, and a test now rejects new
++  ones anywhere in `src/`. Logged tracebacks now take one line, with `\n` in place of
++  the line breaks.
+```
+
+**File**: `src/mcp_memory_service/consolidation/belief_service.py` (modified, +6/-1)
+```diff
+@@ -11,6 +11,7 @@
+ import logging
+ import os
+ import re
++import traceback
+ from datetime import datetime, timezone
+ from typing import List, Optional
+ 
+@@ -293,7 +294,11 @@ async def derive_beliefs(self) -> dict:
+ 
+         except Exception as e:
+             stats["errors"].append(str(e))
+-            logger.error("[belief] Derivation cycle failed: %s", _sanitize_log_value(str(e)), exc_info=True)
++            logger.error(
++                "[belief] Derivation cycle failed: %s\n%s",
++                _sanitize_log_value(str(e)),
++                _sanitize_log_value(traceback.format_exc()),
++            )
+ 
+         logger.info(
+             "[belief] Derivation complete: created=%d updated=%d promoted=%d superseded=%d",
+```
+
+**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +6/-1)
+```diff
+@@ -22,6 +22,7 @@
+ import asyncio
+ import logging
+ import time
++import traceback
+ 
+ from .base import ConsolidationConfig, ConsolidationReport, ConsolidationError
+ from .decay import ExponentialDecayCalculator, RelevanceScore
+@@ -228,7 +229,11 @@ async def __aexit__(self, exc_type, exc_val, exc_tb):
+                 self.logger.info("Resuming hybrid backend sync after consolidation")
+                 await self.storage.resume_sync()
+             except Exception as e:
+-                self.logger.error("Failed to resume sync: %s", _sanitize_log_value(e), exc_info=True)
++                self.logger.error(
++                    "Failed to resume sync: %s\n%s",
++                    _sanitize_log_value(e),
++                    _sanitize_log_value(traceback.format_exc()),
++                )
+ 
+ 
+ def check_horizon_requirements(
+```
+
+**File**: `src/mcp_memory_service/consolidation/contradictions.py` (modified, +6/-1)
+```diff
+@@ -10,6 +10,7 @@
+ 
+ import logging
+ import os
++import traceback
+ 
+ from .base import is_protected_memory
+ from ..storage.shared import partial_correction_partners
+@@ -232,7 +233,11 @@ async def detect_contradictions(storage, dry_run: bool = True, graph=None) -> di
+ 
+     except Exception as e:
+         results["error"] = str(e)
+-        logger.error(f"[contradiction] Error: {_sanitize_log_value(e)}", exc_info=True)
++        logger.error(
++            "[contradiction] Error: %s\n%s",
++            _sanitize_log_value(e),
++            _sanitize_log_value(traceback.format_exc()),
++        )
+ 
+     return results
+ 
+```
+
+**File**: `src/mcp_memory_service/consolidation/health.py` (modified, +4/-3)
+```diff
+@@ -727,9 +727,10 @@ def record_error(self, component: str, error: Exception, context: Dict[str, Any]
+         )
+ 
+         self.logger.error(
+-            "Error in %s: %s",
+-            _sanitize_log_value(component), _sanitize_log_value(error),
+-            exc_info=True
++            "Error in %s: %s\n%s",
++            _sanitize_log_value(component),
++            _sanitize_log_value(error),
++            _sanitize_log_value(traceback.format_exc()),
+         )
+ 
+     def _update_performance_metrics(self):
+```
+
+**File**: `src/mcp_memory_service/mcp_server.py` (modified, +5/-1)
+```diff
+@@ -19,6 +19,7 @@
+ import logging
  import sys
- 
- SCORE = re.compile(r"score\s*(9|10)\b", re.IGNORECASE)
--NAME = re.compile(r"^[\s\-*>`]*([A-Za-z_][A-Za-z0-9_.]*)\s*[:(]")
-+NAME = re.compile(r"^[\s\-*>`]*([A-Za-z_][A-Za-z0-9_.]*)[\s*`]*[:(]")
- 
- 
- def leaf(name: str) -> str:
-```
-
-**File**: `tests/ci/test_quality_gate.sh` (modified, +9/-0)
-```diff
-@@ -95,6 +95,15 @@ test_findings_scoped_to_touched_functions() {
-   out=$(printf 'MyClass.the_one_i_edited: Score 9 - mine\n' | python3 "$SCOPE" the_one_i_edited) \
-     || { echo "   a qualified name did not match its own leaf"; return 1; }
-   [[ "$out" == *"Score 9"* ]] || { echo "   qualified-name finding lost: $out"; return 1; }
-+  # Markdown around the name must not make it unattributable: that always blocks.
-+  local line
-+  for line in '`untouched_helper`: Score 9 - x' '**`untouched_helper`: Score 9** - x' '- **untouched_helper**: Score 9 - x'; do
-+    printf '%s\n' "$line" | python3 "$SCOPE" the_one_i_edited >/dev/null && {
-+      echo "   untouched function blocks when written as: $line"; return 1
-+    }
-+    printf '%s\n' "$line" | python3 "$SCOPE" untouched_helper >/dev/null \
-+      || { echo "   touched function lost when written as: $line"; return 1; }
-+  done
- }
- 
- # --- Test: touched_functions attributes a change to the function that holds it ---
+ import time
++import traceback
+ from collections.abc import AsyncIterator
+ from contextlib import asynccontextmanager
+ from dataclasses import dataclass
+@@ -425,7 +426,10 @@ def _check_rate_limit(ctx: Context, tool_name: str) -> None:
+     try:
+         decision = _tool_rate_limiter.check(_rate_limit_caller_identity(ctx), tool_name)
+     except Exception:
+-        logger.exception("MCP tool rate limiter failed; allowing request")
++        logger.error(
++            "MCP tool rate limiter failed; allowing request\n%s",
++            _sanitize_log_value(traceback.format_exc()),
++        )
+         return
+     if decision.allowed:
+         return
 ```
 
 ---
 
-### Incident Patch 3: `1f446559` (2026-12-26)
-**Commit Message**: fix(consolidation): avoid double-counting archive files in forgetting stats (#2411)
+### Incident Patch 2: `4ad51bf1` (2026-12-28)
+**Commit Message**: fix(config): let 1, yes and on switch settings on like true (#2478)
 
-* fix(consolidation): avoid double-counting archive files in forgetting stats
+* fix(config): let 1, yes and on switch settings on like true
 
-* chore(changelog): add fragment for #2411
+Part of the boolean settings compared with 'true' only, so =1 switched them off. They now use the same spellings as safe_get_bool_env. Empty and unknown values stay off.
 
-* test(consolidation): cover blank, corrupt, and missing forgetting log fallbacks
+Breaking-Change-Acknowledged: switches set to 1, yes, on or enabled were off and are now on; this is the purpose of the change and the changelog names the settings to check
 
-* fix(consolidation): handle priority-2, empty, and unreadable forgetting logs
+* test(config): cover both on-store switches with the new spellings
 
-* refactor(consolidation): split forgetting stats helpers and wrap to 88 chars
+**File**: `changelog.d/2478.fixed.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++- **`1`, `yes` and `on` now work like `true` for settings that accepted `true` only (#2478).**
++  `MCP_FORGETTING_ENABLED=1` or
++  `MCP_SEMANTIC_DEDUP_ENABLED=1` turned the feature off, and `MCP_PEER_VERIFY_SSL=1` turned off
++  certificate checks in the `DiscoveryClient` library class, which the server itself does not use.
++  **Check your configuration if it sets one of these to `1`, `yes`, `on` or `enabled`: it was off
++  and is on after the update.** That matters most for `MCP_CONSOLIDATION_ENABLED`,
++  `MCP_FORGETTING_ENABLED`, `MCP_CONTRADICTION_DETECTION_ENABLED`,
++  `MCP_CONSOLIDATION_AUTO_SUPERSEDE`, `MCP_MEMORY_INCLUDE_HOSTNAME` and `MCP_NLI_ON_STORE`.
++  Empty and misspelled values keep their meaning.
+```
+
+**File**: `docs/mastery/configuration-guide.md` (modified, +3/-3)
+```diff
+@@ -422,7 +422,7 @@ Flags contradictions between a newly stored memory and semantically similar exis
+ | `MCP_QUARANTINE_NLI_THRESHOLD` | `0.7` | NLI confidence, 0.0-1.0, at which a new memory contradicting a belief is quarantined. The default heuristic backend cannot reach 0.7, so use `MCP_NLI_BACKEND=cascade` or a lower value. |
+ | `MCP_QUARANTINE_MAX_BELIEFS` | `20` | Maximum beliefs compared per store, 0-1000. |
+ | `MCP_QUARANTINE_CONTRADICTION_THRESHOLD` | `3` | Quarantined contradictions after which a belief is re-evaluated; the quarantined memories do not lower its confidence, so it can stay active. |
+-| `MCP_CONTRADICTION_DETECTION_ENABLED` | `false` | Adds a step to `memory_quality` maintenance that treats similar memories of compatible type as contradictions, without comparing their content. With `dry_run=false` it marks the older one superseded, which hides it. Accepts only `true`. |
++| `MCP_CONTRADICTION_DETECTION_ENABLED` | `false` | Adds a step to `memory_quality` maintenance that treats similar memories of compatible type as contradictions, without comparing their content. With `dry_run=false` it marks the older one superseded, which hides it. |
+ | `MCP_CONTRADICTION_SIM_MIN` | `0.4` | Lowest similarity of a pair considered by that detection. |
+ | `MCP_CONTRADICTION_SIM_MAX` | `0.75` | Highest similarity of a pair considered by that detection. |
+ | `MCP_CONTRADICTION_KNN_K` | `10` | Neighbours retrieved per memory during detection. |
+@@ -620,7 +620,7 @@ The `--sse`, `--streamable-http`, `--sse-host` and `--sse-port` options of `memo
+ | `MCP_HYBRID_RRF_CONSENSUS_BOOST` | `0.1` | Extra score for results found by both searches, at least 0; used with `rrf`. |
+ | `MCP_SEARCH_SUMMARIZE_ENABLED` | `false` | Permits sending search results to the configured LLM providers when a call asks for a summary. |
+ | `MCP_MAX_RESPONSE_CHARS` | unset | Default character limit of search and list responses of the MCP tools when a call passes none; unset or `0` means no limit. Not applied by the REST API. |
+-| `MCP_SEMANTIC_DEDUP_ENABLED` | `true` | Checks new memories for semantically similar recent ones (SQLite-vec, hybrid and Milvus). Only `true` enables it; `1` or `yes` disable it. |
++| `MCP_SEMANTIC_DEDUP_ENABLED` | `true` | Checks new memories for semantically similar recent ones (SQLite-vec, hybrid and Milvus). |
+ | `MCP_SEMANTIC_DEDUP_THRESHOLD` | `0.85` | Cosine similarity at which a memory counts as a duplicate. |
+ | `MCP_SEMANTIC_DEDUP_TIME_WINDOW_HOURS` | `24` | How far back duplicates are looked for, in hours. |
+ | `MCP_SEMANTIC_DEDUP_MODE` | `reject` | `reject` does not store the duplicate; `supersede` stores it and marks the older one superseded. |
+@@ -676,7 +676,7 @@ Delta sync between instances, and TLS settings of the discovery client library.
+ | `MCP_SYNC_PEER_VERIFY_SSL` | `true` | `false` disables certificate verification, so credentials and memories can be intercepted. |
+ | `MCP_SYNC_EVENTLOG` | unset | `on`, `true` or `1` records changes in the event log that delta sync reads. |
+ | `MCP_SYNC_PUSH_ALLOWED_AGENTS` | unset | Comma-separated agent IDs accepted on new pushed events (events the hub already holds pass); unset accepts any. The sender declares the ID itself, so this is not authentication. |
+-| `MCP_PEER_VERIFY_SSL` | `true` | TLS verification in the `DiscoveryClient` library class; the running server does not use it. Any value except `true` disables it, including `1` and `yes`, unless `MCP_PEER_SSL_CA_FILE` is set. |
++| `MCP_PEER_VERIFY_SSL` | `true` | TLS verification in the `DiscoveryClient` library class; the running server does not use it. `false` disables it, and so does an empty or unknown value, unless `MCP_PEER_SSL_CA_FILE` is set. |
+ | `MCP_PEER_SSL_CA_FILE` | unset | CA file for `DiscoveryClient`; not used by the running server. |
+ 
+ ## Rate and size limits
+```
+
+**File**: `src/mcp_memory_service/compat.py` (modified, +16/-2)
+```diff
+@@ -12,17 +12,31 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
+-"""Logging sanitization helper.
++"""Small helpers shared by every layer: log sanitizing and boolean settings.
+ 
+ Through v10 this module also hosted the deprecated tool-name compatibility
+ layer (``DEPRECATED_TOOLS`` + transform helpers). V11 removed the legacy
+-aliases (Issue #53, Phase 2), so only the log-injection guard remains.
++aliases (Issue #53, Phase 2).
+ 
+ ``_sanitize_log_value`` is imported widely across the codebase to keep
+ user-provided values from forging log lines (CodeQL py/log-injection,
+ GHSA-84hp-mqvj-3p8h); it is intentionally kept in this stable location.
+ """
+ 
++from typing import Optional
++
++TRUE_VALUES = ("true", "1", "yes", "on", "enabled")
++
++
++def env_is_true(value: Optional[str]) -> bool:
++    """Return whether an environment value switches a setting on.
++
++    Anything else is off, also empty or misspelled values and also for settings
++    that are on by default. ``safe_get_bool_env`` differs there: it returns the
++    default for those.
++    """
++    return (value or "").strip().lower() in TRUE_VALUES
++
+ 
+ def _sanitize_log_value(value: object) -> str:
+     """Sanitize a user-provided value for safe inclusion in log messages."""
+```
+
+**File**: `src/mcp_memory_service/config/base.py` (modified, +2/-2)
+```diff
+@@ -31,7 +31,7 @@
+ import time
+ import logging
+ 
+-from ..compat import _sanitize_log_value
++from ..compat import TRUE_VALUES, _sanitize_log_value
+ 
+ # Load environment variables from .env file if it exists
+ # Search multiple locations to handle both development and installed scenarios
+@@ -217,7 +217,7 @@ def safe_get_bool_env(env_var: str, default: bool) -> bool:
+ 
+     env_value_lower = env_value.lower().strip()
+ 
+-    if env_value_lower in ('true', '1', 'yes', 'on', 'enabled'):
++    if env_value_lower in TRUE_VALUES:
+         return True
+     elif env_value_lower in ('false', '0', 'no', 'off', 'disabled'):
+         return False
+```
+
+**File**: `src/mcp_memory_service/config/consolidation.py` (modified, +9/-9)
+```diff
+@@ -3,15 +3,15 @@
+ import logging
+ 
+ from .base import BASE_DIR, safe_get_int_env, safe_get_float_env, safe_get_bool_env, validate_and_create_path
+-from ..compat import _sanitize_log_value
++from ..compat import _sanitize_log_value, env_is_true
+ 
+ logger = logging.getLogger(__name__)
+ 
+ # Dream-inspired consolidation configuration
+-CONSOLIDATION_ENABLED = os.getenv('MCP_CONSOLIDATION_ENABLED', 'false').lower() == 'true'
++CONSOLIDATION_ENABLED = env_is_true(os.getenv('MCP_CONSOLIDATION_ENABLED', 'false'))
+ 
+ # Machine identification configuration
+-INCLUDE_HOSTNAME = os.getenv('MCP_MEMORY_INCLUDE_HOSTNAME', 'false').lower() == 'true'
++INCLUDE_HOSTNAME = env_is_true(os.getenv('MCP_MEMORY_INCLUDE_HOSTNAME', 'false'))
+ 
+ # Consolidation archive location
+ consolidation_archive_path = None
+@@ -35,7 +35,7 @@
+ # Consolidation settings with environment variable overrides
+ CONSOLIDATION_CONFIG = {
+     # Decay settings
+-    'decay_enabled': os.getenv('MCP_DECAY_ENABLED', 'true').lower() == 'true',
++    'decay_enabled': env_is_true(os.getenv('MCP_DECAY_ENABLED', 'true')),
+     'retention_periods': {
+         # Base ontology types (from Phase 0 Ontology Foundation): the values
+         # _calculate_memory_relevance looks up by memory_type. Without these
+@@ -54,31 +54,31 @@
+     },
+     
+     # Association settings
+-    'associations_enabled': os.getenv('MCP_ASSOCIATIONS_ENABLED', 'true').lower() == 'true',
++    'associations_enabled': env_is_true(os.getenv('MCP_ASSOCIATIONS_ENABLED', 'true')),
+     'min_similarity': safe_get_float_env('MCP_ASSOCIATION_MIN_SIMILARITY', 0.3),
+     'max_similarity': safe_get_float_env('MCP_ASSOCIATION_MAX_SIMILARITY', 0.7),
+     'max_pairs_per_run': safe_get_int_env('MCP_ASSOCIATION_MAX_PAIRS', 1000),
+     
+     # Clustering settings
+-    'clustering_enabled': os.getenv('MCP_CLUSTERING_ENABLED', 'true').lower() == 'true',
++    'clustering_enabled': env_is_true(os.getenv('MCP_CLUSTERING_ENABLED', 'true')),
+     'min_cluster_size': safe_get_int_env('MCP_CLUSTERING_MIN_SIZE', 5),
+     # 'auto' = dbscan when scikit-learn is installed, simple otherwise. Naming
+     # 'dbscan'/'hierarchical' without scikit-learn is a hard error, not a downgrade.
+     'clustering_algorithm': os.getenv('MCP_CLUSTERING_ALGORITHM', 'auto'),  # 'auto', 'dbscan', 'hierarchical', 'simple'
+     
+     # Compression settings
+-    'compression_enabled': os.getenv('MCP_COMPRESSION_ENABLED', 'true').lower() == 'true',
++    'compression_enabled': env_is_true(os.getenv('MCP_COMPRESSION_ENABLED', 'true')),
+     'max_summary_length': safe_get_int_env('MCP_COMPRESSION_MAX_LENGTH', 500),
+     
+     # Forgetting settings
+-    'forgetting_enabled': os.getenv('MCP_FORGETTING_ENABLED', 'true').lower() == 'true',
++    'forgetting_enabled': env_is_true(os.getenv('MCP_FORGETTING_ENABLED', 'true')),
+     'relevance_threshold': safe_get_float_env('MCP_FORGETTING_RELEVANCE_THRESHOLD', 0.1),
+     'forgetting_min_age_days': safe_get_int_env('MCP_FORGETTING_MIN_AGE_DAYS', 365),
+     'archive_location': CONSOLIDATION_ARCHIVE_PATH,
+ 
+     # Incremental consolidation settings
+     'batch_size': safe_get_int_env('MCP_CONSOLIDATION_BATCH_SIZE', 500),
+-    'incremental_mode': os.getenv('MCP_CONSOLIDATION_INCREMENTAL', 'true').lower() == 'true',
++    'incremental_mode': env_is_true(os.getenv('MCP_CONSOLIDATION_INCREMENTAL', 'true')),
+ 
+     # Run log settings
+     'run_log_keep': safe_get_int_env('MCP_CONSOLIDATION_RUN_LOG_KEEP', 50, min_value=1),
+```
+
+**File**: `src/mcp_memory_service/config/graph.py` (modified, +8/-10)
+```diff
+@@ -2,7 +2,7 @@
+ import os
+ import logging
+ 
+-from ..compat import _sanitize_log_value
++from ..compat import _sanitize_log_value, env_is_true
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -33,19 +33,19 @@
+ # Associations are already stored in memory_graph (the structured store).
+ # Set to false to avoid search-result pollution and wasted embedding computation.
+ # Default: true for backward compatibility.
+-CONSOLIDATION_STORE_ASSOCIATIONS = os.getenv(
+-    'MCP_CONSOLIDATION_STORE_ASSOCIATIONS', 'true'
+-).lower() == 'true'
++CONSOLIDATION_STORE_ASSOCIATIONS = env_is_true(
++    os.getenv('MCP_CONSOLIDATION_STORE_ASSOCIATIONS', 'true')
++)
+ logger.info("Consolidation store associations in memories table: %s", CONSOLIDATION_STORE_ASSOCIATIONS)
+ 
+ # Whether consolidation supersedes the older memory of a pair that relationship
+ # inference labels "contradicts" in the top confidence band, which hides it
+ # from default retrieval. Review-band edges never trigger supersession.
+ # Default: false until a dedicated contradiction judge is selected and validated
+ # (#1460). Keyword evidence alone must not hide memories.
+-CONSOLIDATION_AUTO_SUPERSEDE = os.getenv(
+-    'MCP_CONSOLIDATION_AUTO_SUPERSEDE', 'false'
+-).lower() == 'true'
++CONSOLIDATION_AUTO_SUPERSEDE = env_is_true(
++    os.getenv('MCP_CONSOLIDATION_AUTO_SUPERSEDE', 'false')
++)
+ logger.info("Consolidation auto-supersede on contradicts edges: %s", CONSOLIDATION_AUTO_SUPERSEDE)
+ 
+ # Whether the RelationshipInferenceEngine assigns typed edges (fixes, causes,
+@@ -55,9 +55,7 @@
+ # types, not from what the two memories say: hand-checked samples from three
+ # stores found 0 of 139 typed edges correct. Set MCP_TYPED_EDGES_ENABLED=true
+ # to keep typed labels (the #1457 gates still apply).
+-TYPED_EDGES_ENABLED = os.getenv(
+-    'MCP_TYPED_EDGES_ENABLED', 'false'
+-).lower() == 'true'
++TYPED_EDGES_ENABLED = env_is_true(os.getenv('MCP_TYPED_EDGES_ENABLED', 'false'))
+ logger.info("Typed edge inference enabled: %s", TYPED_EDGES_ENABLED)
+ 
+ # =============================================================================
+```
+
+**File**: `src/mcp_memory_service/config/transport.py` (modified, +3/-2)
+```diff
+@@ -3,6 +3,7 @@
+ import logging
+ 
+ from .base import safe_get_bool_env, safe_get_int_env
++from ..compat import env_is_true
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -82,13 +83,13 @@ def reject_placeholder_api_key() -> None:
+ SSL_KEY_FILE = os.getenv('MCP_SSL_KEY_FILE', None)
+ 
+ # mDNS Service Discovery Configuration
+-MDNS_ENABLED = os.getenv('MCP_MDNS_ENABLED', 'true').lower() == 'true'
++MDNS_ENABLED = env_is_true(os.getenv('MCP_MDNS_ENABLED', 'true'))
+ MDNS_SERVICE_NAME = os.getenv('MCP_MDNS_SERVICE_NAME', 'MCP Memory Service')
+ MDNS_SERVICE_TYPE = os.getenv('MCP_MDNS_SERVICE_TYPE', '_mcp-memory._tcp.local.')
+ MDNS_DISCOVERY_TIMEOUT = safe_get_int_env('MCP_MDNS_DISCOVERY_TIMEOUT', 5, min_value=1, max_value=60)
+ 
+ # Peer Discovery TLS Configuration
+-PEER_VERIFY_SSL = os.getenv('MCP_PEER_VERIFY_SSL', 'true').lower() == 'true'
++PEER_VERIFY_SSL = env_is_true(os.getenv('MCP_PEER_VERIFY_SSL', 'true'))
+ PEER_SSL_CA_FILE = os.getenv('MCP_PEER_SSL_CA_FILE', None)
+ 
+ # MCP Transport (SSE / Streamable HTTP) Timeout Configuration
+```
+
+**File**: `src/mcp_memory_service/consolidation/contradictions.py` (modified, +7/-3)
+```diff
+@@ -18,11 +18,15 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
+-from ..compat import _sanitize_log_value
++from ..compat import _sanitize_log_value, env_is_true
+ 
+ # Configuration
+-CONTRADICTION_ENABLED = os.environ.get("MCP_CONTRADICTION_DETECTION_ENABLED", "false").lower() == "true"
+-CONTRADICTION_ON_STORE = os.environ.get("MCP_CONTRADICTION_ON_STORE", "false").lower() == "true"
++CONTRADICTION_ENABLED = env_is_true(
++    os.environ.get("MCP_CONTRADICTION_DETECTION_ENABLED", "false")
++)
++CONTRADICTION_ON_STORE = env_is_true(
++    os.environ.get("MCP_CONTRADICTION_ON_STORE", "false")
++)
+ SIMILARITY_MIN = float(os.environ.get("MCP_CONTRADICTION_SIM_MIN", "0.4"))
+ SIMILARITY_MAX = float(os.environ.get("MCP_CONTRADICTION_SIM_MAX", "0.75"))
+ KNN_K = int(os.environ.get("MCP_CONTRADICTION_KNN_K", "10"))
+```
+
+---
+
+### Incident Patch 3: `e9d2d344` (2026-12-28)
+**Commit Message**: fix(tools): report dropped content on in-place memory_update (#2431)
+
+* fix(tools): report dropped content on in-place memory_update
+
+* docs(changelog): add fragment for #2431
+
+* refactor(tools): move dropped-content handling out of handle_update_memory_metadata
+
+The handler is back at its inherited complexity of 24. Replies are unchanged.
+
+Claude-Session: https://claude.ai/code/session_01UMJ5dZe5hSnSEoqm9ELQhV
 
 ---------
 
 Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/2411.fixed.md` (added, +6/-0)
+**File**: `changelog.d/2431.fixed.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,6 @@
-+- **Forgetting statistics double-counted archive files (#2411, gaminbhoot).**
-+  `get_forgetting_statistics()` added file counts from both `archive/daily/` and
-+  `archive/compressed/` to `total_archived` and then added `archived` entries from
-+  `forgetting_log.jsonl` again, turning one archived and one compressed memory into
-+  `total_archived == 3`. It now uses the log counts once parsed cleanly (skipping blank
-+  lines), falling back to disk counts only when the log is missing or unreadable.
+@@ -0,0 +1,5 @@
++- **`memory_update` reported success when it dropped new content (#2431, Tosd0).**
++  Without `versioned=true`, `updates.content` is not applied, but the reply was still
++  "Successfully updated memory metadata". Sending only new content now returns an error that
++  names `versioned=true` and writes nothing. When other fields are sent along, they are
++  updated and the reply says that the content was not changed.
 ```
 
-**File**: `src/mcp_memory_service/consolidation/forgetting.py` (modified, +88/-44)
+**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +22/-4)
 ```diff
-@@ -638,51 +638,95 @@ async def recover_memory(self, memory_hash: str) -> Optional[Memory]:
-         
-         return None
-     
-+    def _scan_archive_files(self) -> tuple[int, int, int]:
-+        """Return (archived_count, compressed_count, total_size_bytes) from disk."""
-+        # Priority-2 archives live alongside compressed originals in compressed/.
-+        archived_files = 0
-+        compressed_files = 0
-+        total_size = 0
-+        for archive_dir, is_compressed_dir in (
-+            (self.daily_archive, False),
-+            (self.compressed_archive, True),
-+        ):
-+            if not archive_dir.exists():
-+                continue
-+            for file in archive_dir.glob("*.json"):
-+                try:
-+                    total_size += file.stat().st_size
-+                except FileNotFoundError:
-+                    continue
-+                if is_compressed_dir and file.name.startswith("original_"):
-+                    compressed_files += 1
-+                else:
-+                    archived_files += 1
-+        return archived_files, compressed_files, total_size
+@@ -1972,6 +1972,24 @@ def _normalize_update_fields(updates: dict) -> None:
+         updates["metadata"] = without_origin(updates["metadata"])
+ 
+ 
++# Shown when memory_update receives new content without versioned=true.
++_CONTENT_NOT_CHANGED = (
++    "content was not changed. To change it, set versioned=true and provide updates.content."
++)
 +
-+    @staticmethod
-+    def _update_timestamp_bounds(
-+        timestamp: Any, oldest: Optional[str], newest: Optional[str]
-+    ) -> tuple[Optional[str], Optional[str]]:
-+        if timestamp is not None and not isinstance(timestamp, str):
-+            raise TypeError("forgetting log timestamp must be a string")
-+        if not timestamp:
-+            return oldest, newest
-+        if not oldest or timestamp < oldest:
-+            oldest = timestamp
-+        if not newest or timestamp > newest:
-+            newest = timestamp
-+        return oldest, newest
 +
-+    def _read_forgetting_log(self) -> Optional[Dict[str, Any]]:
-+        """Parse forgetting_log.jsonl, returning None if missing/empty/invalid."""
-+        log_file = self.metadata_archive / "forgetting_log.jsonl"
-+        try:
-+            counts = {'archived': 0, 'compressed': 0, 'deleted': 0}
-+            oldest: Optional[str] = None
-+            newest: Optional[str] = None
-+            has_entries = False
-+            with open(log_file, 'r', encoding='utf-8') as f:
-+                for raw_line in f:
-+                    line = raw_line.strip()
-+                    if not line:
-+                        continue
-+                    entry = json.loads(line)
-+                    action = entry.get('action', 'unknown')
-+                    if action in counts:
-+                        counts[action] += 1
-+                    oldest, newest = self._update_timestamp_bounds(
-+                        entry.get('timestamp'), oldest, newest
-+                    )
-+                    has_entries = True
-+        except FileNotFoundError:
-+            return None
-+        except Exception as e:
-+            self.logger.warning(
-+                "Error reading forgetting log: %s", _sanitize_log_value(e)
-+            )
-+            return None
++def _drop_versioned_only_fields(updates: dict) -> tuple[dict, str]:
++    """Return the fields an in-place update may write, and a note if new content was dropped.
 +
-+        if not has_entries:
-+            return None
-+        return {
-+            'total_archived': counts['archived'],
-+            'total_compressed': counts['compressed'],
-+            'total_deleted': counts['deleted'],
-+            'oldest_archive': oldest,
-+            'newest_archive': newest,
-+        }
++    content and reason apply to versioned updates only; strip them so they
++    cannot advance updated_at or leak into custom metadata on this path.
++    Tell the caller when new content was dropped: a plain success reads as
++    "the correction was saved" while search keeps returning the old text.
++    """
++    note = f" Note: {_CONTENT_NOT_CHANGED}" if updates.get("content") else ""
++    return {k: v for k, v in updates.items() if k not in ("content", "reason")}, note
 +
-     async def get_forgetting_statistics(self) -> Dict[str, Any]:
-         """Get statistics about forgetting operations."""
--        stats = {
--            'total_archived': 0,
--            'total_compressed': 0,
-+        archived_files, compressed_files, archive_size_bytes = (
-+            self._scan_archive_files()
-+        )
-+        log_stats = self._read_forgetting_log()
-+        if log_stats is not None:
-+            return {**log_stats, 'archive_size_bytes': archive_size_bytes}
-+        return {
-+            'total_archived': archived_files,
-+            'total_compressed': compressed_files,
-             'total_deleted': 0,
--            'archive_size_bytes': 0,
-+            'archive_size_bytes': archive_size_bytes,
-             'oldest_archive': None,
--            'newest_archive': None
--        }
--        
--        # Count files in archive directories
--        for archive_dir in [self.daily_archive, self.compressed_archive]:
--            if archive_dir.exists():
--                files = list(archive_dir.glob("*.json"))
--                stats['total_archived'] += len(files)
--                
--                for file in files:
--                    stats['archive_size_bytes'] += file.stat().st_size
--        
--        # Read forgetting log for detailed stats
--        log_file = self.metadata_archive / "forgetting_log.jsonl"
--        if log_file.exists():
--            try:
--                with open(log_file, 'r', encoding='utf-8') as f:
--                    for line in f:
--                        entry = json.loads(line.strip())
--                        action = entry.get('action', 'unknown')
--                        
--                        if action == 'archived':
--                            stats['total_arch
++
+ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.TextContent]:
+     """Handle memory metadata update requests."""
+     try:
+@@ -2090,9 +2108,9 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
+             else:
+                 return [types.TextContent(type="text", text=f"Failed versioned update: {message}")]
+ 
+-        # content and reason apply to versioned updates only; strip them so they
+-        # cannot advance updated_at or leak into custom metadata on this path.
+-        updates = {k: v for k, v in updates.items() if k not in ("content", "reason")}
++        updates, note = _drop_versioned_only_fields(updates)
++        if note and not updates:
++            return [types.TextContent(type="text", text=f"Error: {_CONTENT_NOT_CHANGED}")]
+ 
+         # Call the storage method
+         success, message = await storage.update_memory_metadata(
+@@ -2106,7 +2124,7 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
+             logger.info("Successfully updated metadata for memory %s", _sanitize_log_value(content_hash))
+             return [types.TextContent(
+                 type="text",
+-                text=f"Successfully updated memory metadata. {message}"
++                text=f"Successfully updated memory metadata. {message}{note}"
+             )]
+         else:
+             logger.warning("Failed to update metadata for memory %s: %s", _sanitize_log_value(content_hash), _sanitize_log_value(message))
 ```
 
-**File**: `tests/consolidation/test_forgetting.py` (modified, +131/-0)
+**File**: `tests/test_versioned_update.py` (modified, +79/-0)
 ```diff
-@@ -555,6 +555,137 @@ async def test_forgetting_statistics(self, forgetting_engine, sample_memories, s
-         assert stats["total_compressed"] >= 0
-         assert stats["total_deleted"] >= 0
-         assert stats["archive_size_bytes"] >= 0
+@@ -200,6 +200,85 @@ async def test_inplace_update_strips_versioned_only_fields():
+     assert received["priority"] == "urgent"
+ 
+ 
++async def _stored_memory(tmp_path, content):
++    """Real sqlite-vec storage holding one memory, plus a server that returns it."""
++    from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
 +
-+    @pytest.mark.asyncio
-+    async def test_forgetting_statistics_does_not_double_count_log_and_files(
-+        self, forgetting_engine
-+    ):
-+        """Archive stats must not count both archive files and log entries."""
-+        score = RelevanceScore(
-+            memory_hash="stats_test_hash",
-+            total_score=0.2,
-+            base_importance=1.0,
-+            decay_factor=0.5,
-+            connection_boost=1.0,
-+            access_boost=1.0,
-+            metadata={},
-+        )
-+        archived_memory = Memory(
-+            content="Archived memory for stats verification.",
-+            content_hash="stats_archived_hash",
-+            tags=["stats"],
-+            created_at=datetime.now().timestamp(),
-+        )
-+        priority2_archived_memory = Memory(
-+            content="Priority-2 archived memory stored under compressed/.",
-+            content_hash="stats_archived_p2_hash",
-+            tags=["stats"],
-+            created_at=datetime.now().timestamp(),
-+        )
-+        compressed_memory = Memory(
-+            content="Compressed memory for stats verification.",
-+            content_hash="stats_compressed_hash",
-+            tags=["stats"],
-+            created_at=datetime.now().timestamp(),
-+        )
-+        await forgetting_engine._archive_memory(
-+            ForgettingCandidate(
-+                memory=archived_memory,
-+                relevance_score=score,
-+                forgetting_reasons=["low_relevance"],
-+                archive_priority=1,
-+                can_be_deleted=False,
-+            )
-+        )
-+        await forgetting_engine._archive_memory(
-+            ForgettingCandidate(
-+                memory=priority2_archived_memory,
-+                relevance_score=score,
-+                forgetting_reasons=["low_relevance"],
-+                archive_priority=2,
-+                can_be_deleted=False,
-+            )
-+        )
-+        await forgetting_engine._compress_memory(
-+            ForgettingCandidate(
-+                memory=compressed_memory,
-+                relevance_score=score,
-+                forgetting_reasons=["low_relevance"],
-+                archive_priority=3,
-+                can_be_deleted=False,
-+            )
-+        )
++    storage = SqliteVecMemoryStorage(str(tmp_path / "test.db"))
++    await storage.initialize()
++    server = MagicMock()
++    server._ensure_storage_initialized = AsyncMock(return_value=storage)
 +
-+        stats = await forgetting_engine.get_forgetting_statistics()
-+        assert stats["total_archived"] == 2
-+        assert stats["total_compressed"] == 1
-+        assert stats["archive_size_bytes"] > 0
++    memory = Memory(content=content, content_hash=generate_content_hash(content), tags=["old"])
++    ok, msg = await storage.store(memory, skip_semantic_dedup=True)
++    assert ok, f"Failed to store original: {msg}"
++    return server, storage, await storage.get_by_hash(memory.content_hash)
 +
-+        # Blank lines in a valid log must parse cleanly without double-counting.
-+        log_file = forgetting_engine.metadata_archive / "forgetting_log.jsonl"
-+        original_log = log_file.read_text(encoding="utf-8")
-+        log_file.write_text(f"\n{original_log}\n", encoding="utf-8")
-+        blank_stats = await forgetting_engine.get_forgetting_statistics()
-+        assert blank_stats["total_archived"] == 2
-+        assert blank_stats["total_compressed"] == 1
-+        assert blank_stats["total_deleted"] == 0
-+        assert blank_stats["oldest_archive"] is not None
-+        assert blank_stats["newest_archive"] is not None
 +
-+        # Empty or whitespace-only log falls back to disk counts without dates.
-+        log_file.write_text("  \n\n", encoding="utf-8")
-+        empty_stats = await forgetting_engine.get_forgetting_statistics()
-+        assert empty_stats["total_archived"] == 2
-+        assert empty_stats["total_compressed"] == 1
-+        assert empty_stats["total_deleted"] == 0
-+        assert empty_stats["oldest_archive"] is None
-+        assert empty_stats["newest_archive"] is None
++@pytest.mark.asyncio
++@pytest.mark.parametrize("extra", [{}, {"reason": "changed my mind"}])
++async def test_content_without_versioned_is_an_error_not_a_success(tmp_path, extra):
++    """Sending only new content without versioned=true must not report success.
 +
-+        # Corrupt log falls back to disk counts, dropping partial counts/dates.
-+        deleted_entry = json.dumps({
-+            "memory_hash": "stats_deleted_hash",
-+            "action": "deleted",
-+            "timestamp": "2020-01-01T00:00:00",
-+        })
-+        corrupt_log = f"{original_log}{deleted_entry}\n{{not valid json\n"
-+        log_file.write_text(corrupt_log, encoding="utf-8")
-+        corrupt_stats = await forgetting_engine.get_forgetting_statistics()
-+        assert corrupt_stats["total_archived"] == 2
-+        assert corrupt_stats["total_compressed"] == 1
-+        assert corrupt_stats["total_deleted"] == 0
-+        assert corrupt_stats["oldest_archive"] is None
-+        assert corrupt_stats["newest_archive"] is None
++    The content is dropped on this path, so "Successfully updated" told the
++    caller that a correction was saved while search kept returning the old text.
++    """
++    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
 +
-+        # Non-string timestamp in a sole entry falls back instead of leaking.
-+        bad_ts_entry = json.dumps({"action": "archived", "timestamp": 123})
-+        log_file.write_text(f"{bad_ts_entry}\n", encoding="utf-8")
-+        bad_ts_stats = await forgetting_engine.get_forgetting_statistics()
-+        assert bad_ts_stats["total_archived"] == 2
-+        assert bad_ts_stats["total_compressed"] == 1
-+        assert bad_ts_stats["total_
++    server, storage, before = await _stored_memory(tmp_path, "The deploy window is 03:00 UTC.")
++    result = await handle_update_memory_metadata(server, {
++        "content_hash": before.content_hash,
++        "updates": {"content": "The deploy window is 04:00 UTC.", **extra},
++    })
++
++    assert result[0].text.startswith("Error:")
++    assert "versioned=true" in result[0].text
++    after = await storage.get_by_hash(before.content_hash)
++    assert after.content == before.content
++    assert after.updated_at == before.updated_at
++
++    await storage.close()
++
++
++@pytest.mark.asyncio
++async def test_inplace_update_says_when_content_was_not_applied(tmp_path):
++    """The other fields are still updated, and the reply says the content was not."""
++    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
++
++    server, storage, before = await _stored_memory(tmp_path, "The runbook lives in the ops wiki.")
++    result = await handle_update_memory_metadata(server, {
++        "content_hash": before.content_hash,
++        "updates": {"content": "The runbook lives in the team wiki.", "tags": ["new"]},
++    })
++
++    assert "Successfully" in result[0].text
++    assert "content was not changed" in result[0].text
++    assert "versioned=true" in result[0].text
++    after = await storage.get_by_hash(before.content_hash)
++    assert after.tags == ["new"]
++    assert after.content == before.content
++
++    await storage.close()
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("empty", [None, ""])
++async def test_inplace_update_with_empty_content_reports_plain_success(tmp_path, empty):
++    """Clients that fill every declared field with an empty value get no warning."""
++    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
++
++    server, storage, before = await _stored_memory(tmp_path, "Backups are kept for 30 days.")
++    result = await handle_update_memory_metadata(server, {
++        "content_hash": before.content_hash,
++        "updates": {"content": empty, "tags": ["new"]},
++    })
++
++    assert "Successfully" in result[0].text
++    assert "content was not changed" not in result[0].text
++
++    await storage.close()
++
++
+ @pytest.mark.asyncio
+ async def test_versioned_update_metadata_overrides_inherited(tmp_path):
+     """updates["metadata"] wins over the inherited values on the versioned path.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2430** (2026-12-26): feat(memory): declare full or partial replacements when storing a note (@doobidoo)
-- **PR #2429** (2026-12-26): fix(hybrid): recover keyword scores below the BM25 cutoff (@doobidoo)
-- **PR #2421** (2026-12-26): test: stop waiting for pymilvus and make two update tests independent (@doobidoo)
-- **PR #2420** (2026-12-26): test: keep every data path inside the test directory (@doobidoo)
-- **PR #2419** (2026-12-26): test: cut two minutes from the seven slowest test files (@doobidoo)
-- **PR #2418** (2026-12-26): fix(scripts): match model findings that wrap the function name in backticks (@doobidoo)
+- **PR #2480** (2026-12-28): fix(consolidation): use the central memory when no concept matches (@socaseinpoint)
+- **PR #2479** (2026-12-28): chore(pr-gate): run long test suites in parallel (@doobidoo)
+- **PR #2478** (2026-12-28): fix(config): let 1, yes and on switch settings on like true (@doobidoo)
+- **PR #2476** (2026-12-28): chore: remove settings without effect and the Gemini scoring option (@doobidoo)
+- **PR #2471** (2026-12-28): fix(server): use MCP_HTTP_HOST in run_server.py (@doobidoo)
+- **PR #2470** (2026-12-28): fix(dashboard): describe three settings as they work (@doobidoo)
 
 ---
 
@@ -3218,31 +3523,40 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scripts): stop claiming CI checks complexity in pre_pr_check.sh
+## X. logging): escape tracebacks before they reach the log
 
 **RULE**:
-When implementing operations in `scripts/pr/pre_pr_check.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AUTHORSHIP.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d847f2c`: scripts): stop claiming CI checks complexity in pre_pr_check.sh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de1cf405`: logging): escape tracebacks before they reach the log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/pr/pre_pr_check.sh`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `AUTHORSHIP.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    echo -e "${YELLOW}   Complexity and security were not evaluated locally. CI scans Python with CodeQL, but does not check complexity${NC}"
+- **Log-injection / ANSI-injection guard** - values that come from callers are
+  escaped with `_sanitize_log_value()` before logging, and so are tracebacks in this
+  project's own logger calls. Tests check tracebacks across `src/`; values are checked
+  only in the modules the guard test lists, against a list of variable names, so an
+  unlisted module or new name can slip through.
+- **File paths from callers** - the HTTP harvest endpoint accepts only directories
+  below `~/.claude/projects`. `memory_ingest` and `memory_harvest` accept any local
+  path and are therefore not offered over remote transports.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    echo -e "${YELLOW}   Complexity and security were not evaluated locally — CI still checks them${NC}"
+- **Log-injection / ANSI-injection guard** - user-provided values are sanitized
+  via `_sanitize_log_value()` before logging; path inputs are validated and
+  confined to expected base directories.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d847f2c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de1cf405` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

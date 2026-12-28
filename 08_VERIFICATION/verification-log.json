@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-979O",
-    "timestamp": "2026-12-25T17:19:13.932Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "e4cff5f66547bbe43ae743833fae5aecae71b7ecb5871ff5b04eac827bc2dbe5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-99DZ",
-    "timestamp": "2026-12-25T17:19:16.679Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "b80d955dac418b3a83f3ea963022a7c066cc968b320266c5a93aa05ba806b9ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-VFTI",
     "timestamp": "2026-12-25T17:36:31.446Z",
     "repository": "risingwavelabs/risingwave",
@@ -7490,6 +7460,36 @@
     "repository": "ducaale/xh",
     "learningId": "learn-github-ducaale-xh",
     "contentHash": "9c9f4dfc40dde6137bf5e2ad19946b0b23e5f383c25d5f090abe6088f7cd4e43",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ZVCU",
+    "timestamp": "2026-12-28T15:39:00.606Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "56b3502a6b77d3dbc3a9cf4af9583fa63fe402d1491a98d9b499cdf7cfe32e84",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-ZWUZ",
+    "timestamp": "2026-12-28T15:39:02.555Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "b9753c95213bedf8ce3c0461c138eb5c493e1929ea10e0d7ef744d4b1e398b5b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T15:20:19.823Z",
+  "last_updated": "2026-12-28T15:39:12.286Z",
   "total_verified_learnings": 9431,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41976,
+  "total_items": 41982,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d098531e23405181cf90544f0955e2201eb9fef06c61b0f2e337316a97c01406",
+      "content_hash": "85ed544ff2fbe842e56b0b3481b1bd2458b0c80f57addec9d9f39b00ab427ed6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T11:49:59.642Z"
+      "persisted_at": "2026-12-28T15:39:11.968Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "902bf773110c2e248280497f29224caa4399718950d2f841a8803ed4fe048f6f",
+      "content_hash": "09e9606cfc6c5fcf65ebe1949612d961b91ca6e44cfa1851355d96198fc95c0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:49:59.965Z"
+      "persisted_at": "2026-12-28T15:39:12.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -214272,8 +214272,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "de9af10f",
-      "content_hash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
+      "source_version": "7b5ac84c",
+      "content_hash": "56b3502a6b77d3dbc3a9cf4af9583fa63fe402d1491a98d9b499cdf7cfe32e84",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214531,6 +214531,11 @@
           "number": 14662,
           "title": "add backward compatibility for the oprf",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16287,
+          "title": "add bitop and boolean bitop to verification trace",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214538,7 +214543,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:12:59.278Z",
+      "verified_at": "2026-12-28T15:39:00.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214580,10 +214585,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "fe726d77",
-      "content_hash": "e3f78c01c0da21162be2cbd1abb5563d3e2ed179af2cb1e6530dbbb3a629d5cb",
+      "source_version": "7b5ac84c",
+      "content_hash": "4b4775f0610f6fe22de1dcefcab891da4cec745322d04d422ecce0b467b39f08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T20:41:04.578Z"
+      "persisted_at": "2026-12-28T15:39:01.423Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -231846,8 +231851,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "f0f32287",
-      "content_hash": "5cd3447ae6b40d1beeb48c86093829aa36507ac22884758c6fd169ec14d7720a",
+      "source_version": "0a0a2e69",
+      "content_hash": "b9753c95213bedf8ce3c0461c138eb5c493e1929ea10e0d7ef744d4b1e398b5b",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -232060,6 +232065,11 @@
           "number": 16095,
           "title": "stop claiming CI checks complexity in pre_pr_check.sh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16288,
+          "title": "escape tracebacks before they reach the log",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232067,7 +232077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T00:05:13.523Z",
+      "verified_at": "2026-12-28T15:39:02.124Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232109,10 +232119,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "f0f32287",
-      "content_hash": "9c60d31bec91e6696d1dc22114cd3977551e878ebfa6bfa96909f33331990375",
+      "source_version": "0a0a2e69",
+      "content_hash": "0b0243ebb1ca205e2cff474e207b6c267da1175fe407edd5520a9e7d22ce4d84",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T00:05:14.981Z"
+      "persisted_at": "2026-12-28T15:39:03.318Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -232121,10 +232131,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "f0f32287",
-      "content_hash": "10740aeec98f655e15e147695afc98f7d83b329e9a4667ef6f737d89c7793e50",
+      "source_version": "0a0a2e69",
+      "content_hash": "bc5ef2e7f013505b7ff35e912169630561051d228590e60a3f37cc1de6a3e23d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T00:05:15.519Z"
+      "persisted_at": "2026-12-28T15:39:03.636Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -232133,10 +232143,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "f0f32287",
-      "content_hash": "618002c8802a3c9d6dedf0e4e6cb2fc17321d0afd3856d1b0545d71342c24e53",
+      "source_version": "0a0a2e69",
+      "content_hash": "6c35c3323e0be16433b1ca3927ccaaf7ab9be6e0fee77ccadf49ce1db592e621",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:05:15.946Z"
+      "persisted_at": "2026-12-28T15:39:03.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -270049,9 +270059,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "3994f383d68be13d2af219903ff327498de859dd54a078b64c8093ee0a4eaa37",
+      "content_hash": "569e71179ac150526099dd88d70c0d441cf17bb17f6769df297e741676d80f8f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T00:05:21.785Z"
+      "persisted_at": "2026-12-28T15:39:10.015Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -270061,9 +270071,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "9398ced0bcad0d8fe774723ebad5eb387169be87ecca9afc5b18ca98176993fa",
+      "content_hash": "9289479f7f7f272e04545ed28d9cc3b8eec755831d33fa5319fee52c3872a098",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T00:05:22.224Z"
+      "persisted_at": "2026-12-28T15:39:10.341Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -270073,9 +270083,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "991a8b9b28f57b3a24ac0af96361226f50f3e6ca4904244a657bfe3889bf6658",
+      "content_hash": "38de971300d33b881eba2bdb05fab5fc19ad673ad6d7a992480dbfd02157786e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T00:05:22.623Z"
+      "persisted_at": "2026-12-28T15:39:10.609Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -298981,9 +298991,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "a504a0cc0356296ad620e88689dce0f512b438f7f00a8fed747ad412180e6308",
+      "content_hash": "c685c76e768f9abc25e289929a951d3be2e0d9388a908b7e1b368034318b8a87",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T13:13:47.015Z"
+      "persisted_at": "2026-12-28T15:39:08.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -298993,9 +299003,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "12eb27f0b0faf6f886e1dfbab6e5eb8b7b2f9bc3a33fa73378a9aa7438709020",
+      "content_hash": "72ee5f36965a05f85c2dad133ea35c083afdad10ac5fb35aee71b52130d65473",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T13:13:47.390Z"
+      "persisted_at": "2026-12-28T15:39:08.349Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -583335,13 +583345,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TCHE-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-03UD-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb3a9d687c0a149ad14082857f27d7728ca706e5887f79e5e8be8af33f3aa351",
+      "content_hash": "c61e4b70c5f7f97b6fe4190f1d5b5ee343085158384240e44865ae822c67686e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T11:49:59.283Z"
+      "persisted_at": "2026-12-28T15:39:11.605Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -591725,6 +591735,82 @@
       "content_hash": "c3b016c5d04e95c4bdc036141b72ca2315d376bbef38467c7694f1c28e377c31",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T15:20:13.534Z"
+    },
+    "rule-16287": {
+      "learning_id": "rule-16287",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16287,
+      "title": "add bitop and boolean bitop to verification trace",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "7b5ac84c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T15:39:00.216Z"
+    },
+    "candidate_directive-add-bitop-and-boolean-bitop-to-verification-trace": {
+      "item_id": "candidate_directive-add-bitop-and-boolean-bitop-to-verification-trace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZVOX-add-bitop-and-boolean-bitop-to-verification-trace.md",
+      "title": "add bitop and boolean bitop to verification trace",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "7b5ac84c",
+      "content_hash": "49fcadb184b98973121445eac7f21aec2cae2dc92588b764c911f5b78028fe60",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T15:39:01.042Z"
+    },
+    "rule-16288": {
+      "learning_id": "rule-16288",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16288,
+      "title": "escape tracebacks before they reach the log",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "0a0a2e69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T15:39:02.124Z"
+    },
+    "candidate_directive-escape-tracebacks-before-they-reach-the-log": {
+      "item_id": "candidate_directive-escape-tracebacks-before-they-reach-the-log",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZX6C-escape-tracebacks-before-they-reach-the-log.md",
+      "title": "escape tracebacks before they reach the log",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "0a0a2e69",
+      "content_hash": "19ae86290cf34badf91f4fdc2a8ed6ccfdd03a19f0e2de173341409cb685001b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T15:39:02.965Z"
+    },
+    "candidate_directive-gpu-add-bitop-and-boolean-bitop-to-verification-trace": {
+      "item_id": "candidate_directive-gpu-add-bitop-and-boolean-bitop-to-verification-trace",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-00TC-gpu-add-bitop-and-boolean-bitop-to-verification-trace.md",
+      "title": "gpu): add bitop and boolean bitop to verification trace",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf54fb238bb64fc3926a0cfc478914badf084c36c4daaa14904ebf4d6892b782",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T15:39:07.682Z"
+    },
+    "candidate_directive-logging-escape-tracebacks-before-they-reach-the-log": {
+      "item_id": "candidate_directive-logging-escape-tracebacks-before-they-reach-the-log",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-02CC-logging-escape-tracebacks-before-they-reach-the-log.md",
+      "title": "logging): escape tracebacks before they reach the log",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b013abe162a10a76a3174873e4ecaed3510de880026806658d3063380d2c9a6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T15:39:09.661Z"
     }
   },
   "ai-builder-brain": {

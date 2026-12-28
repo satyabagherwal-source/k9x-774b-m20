@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T15:20:19.823Z",
+  "last_updated": "2026-12-28T15:39:11.968Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -10752,8 +10752,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d098531e23405181cf90544f0955e2201eb9fef06c61b0f2e337316a97c01406",
-      "created_at": "2026-12-28T11:49:59.642Z"
+      "content_hash": "85ed544ff2fbe842e56b0b3481b1bd2458b0c80f57addec9d9f39b00ab427ed6",
+      "created_at": "2026-12-28T15:39:11.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12786,8 +12786,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "f4d94e1787f563536685b2993e9a740c16b7171b6fa3a226735331f776bada77",
-      "created_at": "2026-12-18T19:13:00.332Z"
+      "content_hash": "4b4775f0610f6fe22de1dcefcab891da4cec745322d04d422ecce0b467b39f08",
+      "created_at": "2026-12-28T15:39:01.423Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -15887,8 +15887,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "9c60d31bec91e6696d1dc22114cd3977551e878ebfa6bfa96909f33331990375",
-      "created_at": "2026-12-27T00:05:14.981Z"
+      "content_hash": "0b0243ebb1ca205e2cff474e207b6c267da1175fe407edd5520a9e7d22ce4d84",
+      "created_at": "2026-12-28T15:39:03.318Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -24603,8 +24603,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "3994f383d68be13d2af219903ff327498de859dd54a078b64c8093ee0a4eaa37",
-      "created_at": "2026-12-27T00:05:21.785Z"
+      "content_hash": "569e71179ac150526099dd88d70c0d441cf17bb17f6769df297e741676d80f8f",
+      "created_at": "2026-12-28T15:39:10.015Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -29933,8 +29933,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "a504a0cc0356296ad620e88689dce0f512b438f7f00a8fed747ad412180e6308",
-      "created_at": "2026-12-17T13:13:47.015Z"
+      "content_hash": "c685c76e768f9abc25e289929a951d3be2e0d9388a908b7e1b368034318b8a87",
+      "created_at": "2026-12-28T15:39:08.033Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",

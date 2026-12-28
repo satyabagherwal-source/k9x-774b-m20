@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T15:20:01.186Z",
+  "last_updated": "2026-12-28T15:39:02.571Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "1330eae162f26967e6d3f98076fb0ba94e2520b2a0e95d973568a3dc6a9d3796",
-      "verified_at": "2026-12-18T19:12:59.777Z",
+      "content_hash": "56b3502a6b77d3dbc3a9cf4af9583fa63fe402d1491a98d9b499cdf7cfe32e84",
+      "verified_at": "2026-12-28T15:39:00.622Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:12:59.777Z"
+      "last_updated": "2026-12-28T15:39:00.622Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "5cd3447ae6b40d1beeb48c86093829aa36507ac22884758c6fd169ec14d7720a",
-      "verified_at": "2026-12-27T00:05:14.029Z",
+      "content_hash": "b9753c95213bedf8ce3c0461c138eb5c493e1929ea10e0d7ef744d4b1e398b5b",
+      "verified_at": "2026-12-28T15:39:02.570Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T00:05:14.029Z"
+      "last_updated": "2026-12-28T15:39:02.570Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
