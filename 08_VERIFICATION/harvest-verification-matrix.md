@@ -22343,3 +22343,6 @@
 | `CYCLE-20261228-JM35` | `2026-12-28T06:06:29.777Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`c6f9dc79...`) |
 | `CYCLE-20261228-24LV` | `2026-12-28T06:20:53.587Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16242` | Yes (`62066fe0...`) |
 | `CYCLE-20261228-29K8` | `2026-12-28T06:21:00.008Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`1fa9be7a...`) |
+| `CYCLE-20261228-K757` | `2026-12-28T06:34:56.683Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`c9478981...`) |
+| `CYCLE-20261228-K8IW` | `2026-12-28T06:34:58.472Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16243` | Yes (`725f5fbe...`) |
+| `CYCLE-20261228-KBUT` | `2026-12-28T06:35:02.789Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3447` | Yes (`59878266...`) |

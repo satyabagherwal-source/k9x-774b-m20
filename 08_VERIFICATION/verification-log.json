@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-KUDQ",
-    "timestamp": "2026-12-25T08:36:24.398Z",
-    "repository": "Maatify/php-seo",
-    "learningId": "learn-github-maatify-php-seo",
-    "contentHash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-MU9S",
-    "timestamp": "2026-12-25T08:37:57.568Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "7c0430a6078225a938c2d0345b6a72e15aa8e12d39158d9a32f095a256784d91",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-NA27",
-    "timestamp": "2026-12-25T08:38:18.031Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-NJ17",
     "timestamp": "2026-12-25T09:06:29.275Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7447,51 @@
     "contentHash": "1fa9be7aef5aa69e4bfde9578662076c4d74861d9503a39afaa7aafc4a238dca",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-K757",
+    "timestamp": "2026-12-28T06:34:56.683Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "c9478981399c0b5b4ebe2131c9d4c11b379a8fdd3a2f75a81c042be75c9d04b4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-K8IW",
+    "timestamp": "2026-12-28T06:34:58.472Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-KBUT",
+    "timestamp": "2026-12-28T06:35:02.789Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "59878266556a413a04cae86acb64af74598f8b3a04a09bbad12ee4e8c9885c59",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

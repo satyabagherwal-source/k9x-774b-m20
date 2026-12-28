@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T06:21:03.513Z",
-    "lastVerified": "2026-12-28T06:21:03.513Z",
+    "lastChecked": "2026-12-28T06:35:07.915Z",
+    "lastVerified": "2026-12-28T06:35:07.915Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -219,9 +219,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-28T05:36:39.202Z",
+    "lastChecked": "2026-12-28T06:35:07.904Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-28T05:36:39.202Z"
+    "lastVerified": "2026-12-28T06:35:07.904Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1816,12 +1816,12 @@
     "lastVerified": "2026-12-28T03:42:01.969Z"
   },
   "fjall-rs-fjall": {
-    "name": "fjall-rs/fjall",
+    "name": "fjall",
     "officialUrl": "https://github.com/fjall-rs/fjall",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T17:24:19.773Z",
-    "lastVerified": "2026-12-26T17:24:19.773Z",
+    "lastChecked": "2026-12-28T06:35:05.559Z",
+    "lastVerified": "2026-12-28T06:35:05.559Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fjall-rs-fjall",
@@ -1830,15 +1830,16 @@
     "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "394db87f"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-27T22:41:23.026Z",
-    "lastVerified": "2026-12-27T22:41:23.026Z",
+    "lastChecked": "2026-12-28T06:35:03.305Z",
+    "lastVerified": "2026-12-28T06:35:03.305Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2492,12 +2493,12 @@
     "lastVerified": "2026-12-26T21:20:39.365Z"
   },
   "beclab-olares": {
-    "name": "beclab/Olares",
+    "name": "Olares",
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-26T21:20:45.153Z",
-    "lastVerified": "2026-12-26T21:20:45.153Z",
+    "lastChecked": "2026-12-28T06:35:00.720Z",
+    "lastVerified": "2026-12-28T06:35:00.720Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
@@ -2506,7 +2507,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e33d3eec"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -7955,5 +7957,56 @@
     "lastChecked": "2026-12-28T06:20:50.515Z",
     "revisionIdentifier": "cf9712ae",
     "lastVerified": "2026-12-28T06:20:50.515Z"
+  },
+  "xevrion-hatchzip": {
+    "name": "xevrion/hatchzip",
+    "officialUrl": "https://github.com/xevrion/hatchzip",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T06:34:56.287Z",
+    "lastVerified": "2026-12-28T06:34:56.287Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 26,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T06:34:55.464Z",
+    "lastVerified": "2026-12-28T06:34:55.464Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "c9478981399c0b5b4ebe2131c9d4c11b379a8fdd3a2f75a81c042be75c9d04b4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "momenbasel-puremac": {
+    "name": "momenbasel/PureMac",
+    "officialUrl": "https://github.com/momenbasel/PureMac",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-28T06:35:01.253Z",
+    "lastVerified": "2026-12-28T06:35:01.253Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "59878266556a413a04cae86acb64af74598f8b3a04a09bbad12ee4e8c9885c59",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

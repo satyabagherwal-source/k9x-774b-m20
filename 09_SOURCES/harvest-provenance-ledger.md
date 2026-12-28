@@ -22376,3 +22376,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-28T06:06:29.782Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `65e1d1d4` | Multi-dimensional audit evidence | 2026-12-28T06:20:53.593Z |
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-28T06:21:00.014Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-28T06:34:56.690Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `7baea73a` | Multi-dimensional audit evidence | 2026-12-28T06:34:58.479Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `bc88c360` | Multi-dimensional audit evidence | 2026-12-28T06:35:02.797Z |

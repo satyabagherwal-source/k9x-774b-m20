@@ -1695,8 +1695,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
     "license": "Open-Source",
-    "contentHash": "6e45899c93a7170828c68cf26f95d9ae528d84560e6aa6d48dc83813dae26f59",
-    "lastHarvestedAt": "2026-12-25T06:19:04.957Z",
+    "contentHash": "c9478981399c0b5b4ebe2131c9d4c11b379a8fdd3a2f75a81c042be75c9d04b4",
+    "lastHarvestedAt": "2026-12-28T06:34:56.690Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017"
   },
   "tw93-pake": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "c3e38eb6",
+    "sourceVersion": "bc88c360",
     "license": "MIT",
-    "contentHash": "41b036420725dff268de89ee851d9d8719f51f565eed7f3ab16edb09d742dae5",
-    "lastHarvestedAt": "2026-12-25T06:37:41.602Z",
+    "contentHash": "59878266556a413a04cae86acb64af74598f8b3a04a09bbad12ee4e8c9885c59",
+    "lastHarvestedAt": "2026-12-28T06:35:02.797Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "bb2c0574",
+    "sourceVersion": "7baea73a",
     "license": "Apache-2.0",
-    "contentHash": "08afd676d4dfbd06ebe532a839949edb8b818ed3e0177165a923bf81b8af6f22",
-    "lastHarvestedAt": "2026-12-25T07:59:50.411Z",
+    "contentHash": "725f5fbef61971ef71c216eb643f957f2ddd602d28d445fb808203aff679e992",
+    "lastHarvestedAt": "2026-12-28T06:34:58.479Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

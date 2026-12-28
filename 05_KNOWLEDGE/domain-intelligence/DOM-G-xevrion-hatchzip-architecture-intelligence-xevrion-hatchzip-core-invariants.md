@@ -4,24 +4,24 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "bb2c0574",
+  "source_version": "7baea73a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T07:59:50.806Z",
+  "timestamp": "2026-12-28T06:34:58.931Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `bb2c0574`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T07:59:50.806Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `7baea73a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T06:34:58.931Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion/hatchzip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:59:48.358Z  
+> **Harvest Timestamp**: 2026-12-28T06:34:56.287Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4066 stars
+- **Stars / Engagement**: 4158 stars
 
 ---
 
@@ -1682,7 +1682,7 @@ fn drive() -> Result<&'static str> {
             (job, journal, "fresh")
         }
         State::Resume(job, journal) => {
-            session::clear_uncommitted(&job, &journal.output)?;
+            session::clear_uncommitted(&job, &journal.output, None)?;
             (job, journal, "resumed")
         }
         State::Orphan(mut journal) => {
@@ -1737,914 +1737,248 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0670cf03` (2026-12-24)
-**Commit Message**: fix(pack): flush the drive once before counting shared data (#852)
+### Incident Patch 1: `7baea73a` (2026-12-27)
+**Commit Message**: fix(udf): treat a folder stretch without a block as damage (#902)
 
-Flush the drive once before the plan asks which files share their blocks, instead of once per file. A file that still looks shared is flushed and asked again.
+block_at no longer panics on a folder record with more stretches than blocks; it reports the image as damaged. Found by the iso fuzz target.
 
-**File**: `crates/cli/tests/pack_remove.rs` (modified, +25/-0)
+**File**: `crates/core/src/archive/udf.rs` (modified, +10/-1)
 ```diff
-@@ -674,6 +674,31 @@ fn skipped(test: &str, why: &str, must_run: bool) {
-     let _ = writeln!(std::io::stderr(), "SKIPPED {test}: {why}");
- }
- 
-+/// On APFS, btrfs and XFS, asking what a copy or a snapshot shares flushes a
-+/// file that is not on disk yet. The plan flushes the whole file system
-+/// first, once however many files there are, and nowhere else at all.
-+#[test]
-+fn the_plan_flushes_once_and_only_where_asking_needs_it() {
-+    let t = tree();
-+    let log = t.tmp.path().join("steps.log");
-+    let run = pack(&t, &["--check"], &[("HATCHZIP_STEP_LOG", s(&log))]);
-+    assert_ok(&run);
-+    // Without a step to note there is no file.
-+    let text = fs::read_to_string(&log).unwrap_or_default();
-+    let flushes = text.lines().filter(|l| l.starts_with("flush-to-ask "));
-+    let flushes = flushes.count();
-+    match std::env::consts::OS {
-+        "macos" => assert_eq!(flushes, 1, "{text}"),
-+        // `TMPDIR` can be on btrfs or XFS; set, this says that it is.
-+        "linux" if std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some() => {
-+            assert_eq!(flushes, 1, "{text}")
-+        }
-+        "linux" => assert!(flushes <= 1, "{text}"),
-+        _ => assert_eq!(flushes, 0, "{text}"),
-+    }
-+    assert_eq!(manifest(&t.src), t.before);
-+}
-+
- /// The folder that was packed has no entry in the archive, so its own
- /// permissions and time are in the journal, and a restore gives them back:
- /// whether the pack only took files out of it or removed it altogether.
-```
-
-**File**: `crates/core/src/pack/remove.rs` (modified, +7/-0)
-```diff
-@@ -944,6 +944,13 @@ fn planned(
-             .map(|e| worst(e, method, encrypted))
-     };
-     let next = room(false).max().unwrap_or(0);
-+    // Asking what is shared flushes a file written just before, and a hard
-+    // disk seeks for each of those. One flush of the whole file system
-+    // leaves them nothing to do. If it fails, each file is still flushed on
-+    // its own, and a run stops at a file it cannot read back.
-+    if files > 0 && platform::flush_to_ask(&source).unwrap_or(false) {
-+        fsutil::log_step("flush-to-ask", &source);
-+    }
-     let shared = todo
-         .iter()
-         .filter(|e| e.keep.is_none() && matches!(e.kind, Kind::File(_)))
-```
-
-**File**: `crates/core/src/platform/android.rs` (modified, +6/-0)
-```diff
-@@ -194,6 +194,12 @@ pub fn sync_batch(_output: &Path) -> io::Result<()> {
-     Ok(())
- }
- 
-+/// Never needed: ext4 and F2FS, which hold a phone's storage, answer
-+/// `held_elsewhere` without a flush, and FUSE has no answer.
-+pub fn flush_to_ask(_dir: &Path) -> io::Result<bool> {
-+    Ok(false)
-+}
-+
- /// Four on the primary shared storage (`/storage/emulated`), a FUSE file
- /// system where every create and flush is a round trip: four threads each
- /// writing their own 1 MiB files were about twice as fast as one there on a
-```
-
-**File**: `crates/core/src/platform/linux.rs` (modified, +19/-0)
-```diff
-@@ -591,6 +591,23 @@ pub fn held_elsewhere(file: &File) -> io::Result<super::Held> {
-     }
- }
- 
-+/// Writes out everything the file system of `dir` still has in memory, for
-+/// a caller about to ask [`held_elsewhere`] about many files: on btrfs and
-+/// XFS each answer waits for that file's own data to be written. Returns
-+/// whether there was a reason to; the other file systems answer without.
-+#[cfg(target_os = "linux")]
-+pub fn flush_to_ask(dir: &Path) -> io::Result<bool> {
-+    if !matches!(filesystem(dir), Some((BTRFS_MAGIC | XFS_MAGIC, _))) {
-+        return Ok(false);
-+    }
-+    let dir = File::open(dir)?;
-+    // SAFETY: a plain call on an open descriptor.
-+    match unsafe { libc::syncfs(dir.as_raw_fd()) } {
-+        0 => Ok(true),
-+        _ => Err(io::Error::last_os_error()),
-+    }
-+}
-+
- fn shared_extents(file: &File) -> io::Result<super::Held> {
-     const FS_IOC_FIEMAP: u32 = 0xC020_660B;
-     /// Flush first, so that every extent has its place on disk.
-@@ -726,6 +743,8 @@ fn holders(file: &File) -> io::Result<Vec<String>> {
- const BTRFS_MAGIC: i64 = 0x9123_683E;
- const ZFS_MAGIC: i64 = 0x2FC1_2FC1;
- const NFS_MAGIC: i64 = 0x6969;
-+#[cfg(target_os = "linux")]
-+const XFS_MAGIC: i64 = 0x5846_5342;
- 
- /// Nothing to give back: only APFS was seen to keep blocks it took ahead of a
- /// file (see `macos.rs`).
-```
-
-**File**: `crates/core/src/platform/macos.rs` (modified, +44/-0)
-```diff
-@@ -671,6 +671,28 @@ pub fn held_elsewhere(file: &File) -> io::Result<super::Held> {
-     })
- }
- 
-+/// Writes out everything the volume of `dir` still has in memory and waits
-+/// for it, for a caller about to ask [`held_elsewhere`] about many files: on
-+/// APFS a file not on disk yet looks shared, and each of those would be
-+/// flushed on its own. Returns whether there was a reason to; the other file
-+/// systems answer without. The drive's own cache is left as it is.
-+pub fn flush_to_ask(dir: &Path) -> io::Result<bool> {
-+    // From unistd.h; the libc crate has neither.
-+    const SYNC_VOLUME_WAIT: libc::c_int = 2;
-+    unsafe extern "C" {
-+        fn fsync_volume_np(fd: libc::c_int, flags: libc::c_int) -> libc::c_int;
-+    }
-+    let dir = File::open(dir)?;
-+    if file_system_of(&dir)?.0 != "apfs" {
-+        return Ok(false);
-+    }
-+    // SAFETY: a plain call on an open descriptor.
-+    match unsafe { fsync_volume_np(dir.as_raw_fd(), SYNC_VOLUME_WAIT) } {
-+        0 => Ok(true),
-+        _ => Err(io::Error::last_os_error()),
-+    }
-+}
-+
- /// The bytes allocated for the data of `file` that are not private to it, and
- /// whether the file was ever cloned, or `None` if the file system does not
- /// say how many.
-@@ -1036,6 +1058,28 @@ mod tests {
-         (0..len).map(step).collect()
-     }
- 
-+    /// After one flush of the volume no file written just before looks
-+    /// shared, so [`super::held_elsewhere`] flushes none of them on its own.
-+    #[test]
-+    fn one_flush_is_enough_to_ask_about_many_files() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let files: Vec<_> = (0..200)
-+            .map(|i| {
-+                let path = dir.path().join(i.to_string());
-+                std::fs::write(&path, [i as u8; 3000]).unwrap();
-+                std::fs::File::open(path).unwrap()
-+            })
-+            .collect();
-+        if !super::flush_to_ask(dir.path()).unwrap() {
-+            assert_ne!(super::file_system(dir.path()).unwrap().0, "apfs");
-+            return;
-+        }
-+        for file in &files {
-+            let (shared, cloned) = super::shared_bytes(file).unwrap().unwrap();
-+            assert_eq!((shared, cloned), (0, false));
-+        }
-+    }
-+
-     /// A file whose data reaches the disk while it grows ends up with blocks
-     /// past its end, and gives them back without losing a byte.
-     #[test]
-```
-
-**File**: `crates/core/src/platform/windows.rs` (modified, +5/-0)
-```diff
-@@ -1942,6 +1942,11 @@ pub fn held_elsewhere(file: &File) -> io::Result<super::Held> {
-     })
- }
- 
-+/// Never needed: [`held_elsewhere`] answers by the file system alone.
-+pub fn flush_to_ask(_dir: &Path) -> io::Result<bool> {
-+    Ok(false)
-+}
-+
- /// Whether anything has the file at `path` open. This process counts too,
- /// so the caller must hold no handle to it. A program that closed the file
- /// and kept it mapped is not seen.
-```
-
-**File**: `docs/how-it-works.md` (modified, +2/-0)
-```diff
-@@ -573,6 +573,8 @@ A snapshot is told from a copy by `EF_MAY_SHARE_BLOCKS`, which is set on both fi
- 
- `pack --remove-sources` follows the same rule for the files it removes: it counts what a copy or a btrfs or XFS snapshot shares, and only names what a macOS snapshot alone holds. It does not wait for that space. When the next file does not fit, it stops with everything packed so far kept, and the same command goes on from there.
- 
-+Asking about a file that is not on the disk yet flushes that file first (`FIEMAP_FLAG_SYNC` on btrfs and XFS, an `fsync` on APFS). For a folder written just before, that is one flush per file, each a seek on a hard disk. So before it asks, the plan flushes the whole file system once: `syncfs` on btrfs and XFS, `fsync_volume_np` on APFS. Other file systems answer without a flush and get none.
-+
- For a RAR set with explicitly selected volumes, the in-place plan only credits bytes freed on the output filesystem. This mode frees space once a whole batch commits.
- 
- ## Rejected before starting
-```
-
----
-
-### Incident Patch 2: `bc50753c` (2026-12-24)
-**Commit Message**: fix(core): give back the blocks APFS keeps past a finished file (#854)
-
-APFS keeps blocks allocated past the end of a file written slowly, so a run on a nearly full disk could come up short. Give them back once a file of 1 MiB or more is finished.
-
-**File**: `crates/cli/tests/large_files_plan.rs` (modified, +19/-6)
-```diff
-@@ -6,8 +6,10 @@
- //! by 29 to 74 MB. The plan's own files beside the archive (journal, saved
- //! index) were left out too, which stopped every run by 8.1 KB, and a
- //! `.tar.gz` kept whole by 46.1 KB: each of its resume points holds the last
--//! 32 KiB of output, as 64 KiB of hex, in the journal. Only macOS makes the
--//! disk image; elsewhere the tests have nothing to run on.
-+//! 32 KiB of output, as 64 KiB of hex, in the journal. On a slow disk APFS
-+//! keeps such blocks past smaller files too, 12 to 13 MiB past one of 100 MiB,
-+//! and the run gives those back. Only macOS makes the disk image; elsewhere
-+//! the tests have nothing to run on.
- 
- mod common;
- 
-@@ -195,7 +197,11 @@ const GZ_SIZE: u64 = 100 << 20;
- /// A `.tar.gz` kept whole is written with resume points, each of which
- /// puts the last 32 KiB of output in the journal; the plan counts the
- /// journal with room for one, and the run finishes on exactly the planned
--/// space.
-+/// space. It does on a slow disk as well: there the files' data reaches the
-+/// disk while they grow, and APFS takes blocks ahead of each. Before the run
-+/// gave those back it stopped at the resume point, 11.2 or 25.2 MB short,
-+/// whenever the runner's disk was busy enough. The second round is slow on
-+/// purpose, so it does not take a busy runner to show that.
- #[test]
- fn a_kept_tar_gz_finishes_on_exactly_the_planned_space() {
-     if std::env::consts::OS != "macos" {
-@@ -219,10 +225,17 @@ fn a_kept_tar_gz_finishes_on_exactly_the_planned_space() {
-         .unwrap();
-     assert!(made.success());
-     fs::remove_dir_all(&src).unwrap();
-+    finishes_on_the_planned_space(&source, &[]);
-+    finishes_on_the_planned_space(&source, &[("HATCHZIP_SLOW_DISK", "10")]);
-+}
-+
-+/// Extracts a copy of `source` on a volume of its own, with `env` and
-+/// exactly the space planned, and checks every byte.
-+fn finishes_on_the_planned_space(source: &Path, env: &[(&str, &str)]) {
-+    let tmp = tempfile::tempdir().unwrap();
-     let volume = Volume::new(tmp.path());
-     let archive = volume.mount.join("t.tar.gz");
--    fs::copy(&source, &archive).unwrap();
--    fs::remove_file(&source).unwrap();
-+    fs::copy(source, &archive).unwrap();
- 
-     let out = hatchzip(
-         &[
-@@ -251,7 +264,7 @@ fn a_kept_tar_gz_finishes_on_exactly_the_planned_space() {
-             "--keep-free",
-             &(free - needed).to_string(),
-         ],
--        &[],
-+        env,
-     );
-     assert_ok(&run);
-     assert!(archive.exists(), "the archive was kept");
-```
-
-**File**: `crates/cli/tests/raw.rs` (modified, +5/-3)
-```diff
-@@ -525,8 +525,9 @@ fn sparse_image_resumes_in_a_zero_run() {
-         assert_eq!(Sha256::digest(fs::read(path).unwrap()), digest);
-         if std::env::var_os("HATCHZIP_EXPECT_PUNCH").is_some() {
-             let used = file.allocated_size().unwrap();
--            // As on main: with other tests writing, APFS has allocated about
--            // 1 MiB more here (see #715). The resume fix has its own test.
-+            // More than the test below allows: with other tests writing,
-+            // this was about 1 MiB over its data on APFS, before the run
-+            // gave back what is past a file's end (see #715).
-             assert!(
-                 used < 4 * CHUNK as u64,
-                 "{used} bytes allocated, kept={kept}, stderr:\n{}",
-@@ -544,7 +545,8 @@ const SPARSE_SLACK: u64 = 8 * 65_536;
- /// At a point on a unit boundary the file ends in a hole the stopped run
- /// punched, and on APFS the next append backs all of it with blocks again.
- /// Unaligned points, including ones a later sync is cut back to, keep
--/// their partial unit as data.
-+/// their partial unit as data. The last 87 bytes would take 1 MiB on APFS
-+/// when the disk is busy, if the run did not give back what is past the end.
- #[test]
- fn sparse_image_resumes_without_backing_old_holes() {
-     use fs4::FileExt;
-```
-
-**File**: `crates/core/src/engine.rs` (modified, +26/-5)
-```diff
-@@ -3785,6 +3785,7 @@ impl OpenFile {
-         if self.written != self.item.size {
-             bail!("it is smaller than the archive records");
-         }
-+        platform::give_back_ahead(&self.file)?;
-         job.mark.give(&self.file, &self.part);
-         if let Some(t) = self.item.mtime {
-             self.file.set_modified(t)?;
-@@ -4955,6 +4956,7 @@ impl Run<'_> {
-             // is left out of what is saved.
-             let fits = (item.size - written).min(n as u64) as usize;
-             file.write_all(&buf[..fits])?;
-+            slow_disk_for_test(fits);
-             crc.update(&buf[..fits]);
-             stretch.crc.update(&buf[..fits]);
-             written += fits as u64;
-@@ -5034,6 +5036,7 @@ impl Run<'_> {
-                 "its data does not match its checksum (CRC mismatch)",
-             ));
-         }
-+        platform::give_back_ahead(&file)?;
-         self.job.mark.give(&file, part);
-         if let Some(t) = item.mtime {
-             file.set_modified(t)?;
-@@ -5069,8 +5072,7 @@ impl Run<'_> {
-         punching: Option<Punch>,
-         stretch: Option<Written>,
-     ) -> Result<Option<Punch>> {
--        file.sync_all()
--            .context("flushing the extracted file to disk")?;
-+        flush_so_far(file).context("flushing the extracted file to disk")?;
-         // The part file and the folders above it may be new; a point that
-         // outlives its file would resume into nothing.
-         let mut dir = part.parent();
-@@ -5354,6 +5356,7 @@ impl Run<'_> {
-                                 None => f.file.write_all(bytes),
-                             }
-                             .context(what)?;
-+                            slow_disk_for_test(bytes.len());
-                             on_bytes(n);
-                             (&mut f.written, &mut f.unread)
-                         }
-@@ -5576,9 +5579,7 @@ impl Run<'_> {
-         unit_end: u64,
-     ) -> Result<Option<Punch>> {
-         if let Some(f) = open {
--            f.file
--                .sync_all()
--                .context("flushing the extracted file to disk")?;
-+            flush_so_far(&f.file).context("flushing the extracted file to disk")?;
-             dirs.extend(f.part.parent().map(Path::to_path_buf));
-         }
-         self.job
-@@ -7881,9 +7882,11 @@ impl DiskSink<'_> {
-         let on_bytes = self.on_bytes;
-         self.pump(item, data, tally, &mut |bytes| {
-             dst.write_all(bytes)?;
-+            slow_disk_for_test(bytes.len());
-             on_bytes(bytes.len() as u64);
-             Ok(())
-         })?;
-+        platform::give_back_ahead(&dst)?;
-         self.watch.job.mark.give(&dst, part);
-         if let Some(t) = item.mtime {
-             dst.set_modified(t)?;
-@@ -8406,6 +8409,14 @@ fn flush_created_folders(created: &[PathBuf]) -> Result<()> {
-     Ok(())
- }
- 
-+/// Flushes a file that a resume point lies in. The room left is checked
-+/// right after the point, so what the file system took ahead of the file is
-+/// given back first, or a run on a slow disk would stop short of its plan.
-+pub(crate) fn flush_so_far(file: &File) -> io::Result<()> {
-+    platform::give_back_ahead(file)?;
-+    file.sync_all()
-+}
-+
- /// Settings only the test suite uses. Release builds ignore them.
- pub(crate) fn test_knob(name: &str) -> Option<u32> {
-     if !cfg!(debug_assertions) {
-@@ -8414,6 +8425,16 @@ pub(crate) fn test_knob(name: &str) -> Option<u32> {
-     std::env::var(name).ok()?.parse().ok()
- }
- 
-+/// Lets the test suite write as slowly as to a busy disk, so that a file's
-+/// data reaches the disk while the file still grows:
-+/// `HATCHZIP_SLOW_DISK=<milliseconds>` for each MiB written.
-+pub(crate) fn slow_disk_for_test(written: usize) {
-+    if let Some(ms) = test_knob("HATCHZIP_SLOW_DISK") {
-+        let us = u64::from(ms) * 1000 * written as u64 / BUF_SIZE as u64;
-+        std::thread::sleep(std::time::Duration::from_micros(us));
-+    }
-+}
-+
- /// Lets the test suite remove a finished file before its batch or resume
- /// point is flushed, as antivirus software might:
- /// `HATCHZIP_REMOVE_BEFORE_FLUSH=<path>`, relative to the output folder.
-```
-
-**File**: `crates/core/src/fsutil.rs` (modified, +4/-3)
-```diff
-@@ -77,7 +77,8 @@ pub fn allocation_unit(path: &Path) -> u64 {
-     plausible_unit(reported, platform::MAX_ALLOCATION_UNIT)
- }
- 
--/// A file larger than this may take [`Alloc::large`] more than its blocks.
-+/// A file larger than this may take [`Alloc::large`] more than its blocks
-+/// while it is written.
- /// Measured on APFS: 72 of 72 files of 256 MiB written twelve at a time
- /// kept extra blocks, and none of 36 files of 160 MiB written six at a time.
- pub const LARGE_FILE: u64 = 128 << 20;
-@@ -87,8 +88,8 @@ pub const LARGE_FILE: u64 = 128 << 20;
- pub struct Alloc {
-     /// What every file is rounded up to ([`allocation_unit`]).
-     pub block: u64,
--    /// What a file larger than [`LARGE_FILE`] may keep allocated past its
--    /// blocks until the run ends ([`platform::large_file_slack`]).
-+    /// What a file larger than [`LARGE_FILE`] may hold past its blocks while
-+    /// it is written ([`platform::large_file_slack`]).
-     pub large: u64,
- }
- 
-```
-
-**File**: `crates/core/src/platform/linux.rs` (modified, +6/-0)
-```diff
-@@ -727,6 +727,12 @@ const BTRFS_MAGIC: i64 = 0x9123_683E;
- const ZFS_MAGIC: i64 = 0x2FC1_2FC1;
- const NFS_MAGIC: i64 = 0x6969;
- 
-+/// Nothing to give back: only APFS was seen to keep blocks it took ahead of a
-+/// file (see `macos.rs`).
-+pub fn give_back_ahead(_file: &File) -> io::Result<bool> {
-+    Ok(false)
-+}
-+
- /// Nothing: only APFS was seen to keep blocks past a large file's data
- /// (see `macos.rs`); the file systems here were not measured.
- pub fn large_file_slack(_dir: &Path) -> u64 {
-```
-
-**File**: `crates/core/src/platform/macos.rs` (modified, +82/-4)
-```diff
-@@ -241,19 +241,55 @@ fn file_system_of(f: &File) -> io::Result<(String, bool)> {
-     ))
- }
- 
--/// What APFS may keep allocated past the data of a file larger than
--/// [`crate::fsutil::LARGE_FILE`], for the rest of a run: files of 256 MiB
-+/// What APFS may hold past the data of a file larger than
-+/// [`crate::fsutil::LARGE_FILE`] while it is written: files of 256 MiB
- /// to 1 GiB written several at once kept up to 14.25 MiB each more than
- /// their size, in steps of 2 MiB, after `fsync`, `F_FULLFSYNC`, a rename and
--/// 20 s; files of 160 MiB or less never did. A file system that can't be
--/// asked is taken for APFS. HFS+ and the others were not measured.
-+/// 20 s; files of 160 MiB or less only do on a slow disk. Finished files
-+/// give it back ([`give_back_ahead`]); the files being written at once still
-+/// hold it. A file system that can't be asked is taken for APFS. HFS+ and
-+/// the others were not measured.
- pub fn large_file_slack(dir: &Path) -> u64 {
-     match File::open(dir).and_then(|d| file_system_of(&d)) {
-         Ok((kind, _)) if kind != "apfs" => 0,
-         _ => 20 << 20,
-     }
- }
- 
-+/// A file at least this long may have had blocks taken ahead of it; see
-+/// [`give_back_ahead`]. Of files shorter than 8 MiB none was seen to.
-+const AHEAD_FROM: u64 = 1 << 20;
-+
-+/// Gives back what APFS took ahead of `file`, whose data is all written.
-+/// Returns whether there was anything to do.
-+///
-+/// When a file's data reaches the disk while the file still grows, as on a
-+/// slow or busy disk, APFS takes blocks past its end for what may follow, 16
-+/// MiB at a time for a large file, and the finished file keeps what it did
-+/// not use. A file of 100 MiB written with a pause of 10 ms after each MiB
-+/// kept 13 MiB, on macOS 15.8 and 26.7 alike; written at once, nothing. The
-+/// flush of a finished file can take more. Closing the file, a full flush, a
-+/// same-size `ftruncate` and punching past the end all leave it. Making the
-+/// file longer and cutting it back gives it all back at once, and the flush
-+/// after that takes nothing more, also where nothing was taken yet. So every
-+/// file is treated, not only one that shows it. It mostly took 0.1 to 7 ms
-+/// on GitHub's runners, up to 35 ms at times, and once 0.9 s on a disk image.
-+///
-+/// This moves the file's modification time, which is set after it.
-+pub fn give_back_ahead(file: &File) -> io::Result<bool> {
-+    let len = file.metadata()?.len();
-+    // FAT and exFAT write zeros up to the longer length.
-+    if len < AHEAD_FROM || file_system_of(file)?.0 != "apfs" {
-+        return Ok(false);
-+    }
-+    // A file as long as any may be has nothing to grow by, and keeps it.
-+    if file.set_len(len + AHEAD_FROM).is_err() {
-+        return Ok(false);
-+    }
-+    file.set_len(len)?;
-+    Ok(true)
-+}
-+
- /// Why pack does not remove files from the file system `dir` is on: one
- /// whose flush it cannot rely on, a network or FUSE mount, or one that
- /// cannot tell a changed file from an unchanged one, FAT and exFAT.
-@@ -1000,6 +1036,48 @@ mod tests {
-         (0..len).map(step).collect()
-     }
- 
-+    /// A file whose data reaches the disk while it grows ends up with blocks
-+    /// past its end, and gives them back without losing a byte.
-+    #[test]
-+    fn a_slowly_written_file_keeps_nothing_past_its_end() {
-+        use std::io::Write;
-+        use std::os::unix::fs::MetadataExt;
-+
-+        let dir = tempfile::tempdir().unwrap();
-+        if super::file_system(dir.path()).unwrap().0 != "apfs" {
-+            return;
-+        }
-+        let mib = noise(1 << 20);
-+        let slowly = |name: &str| {
-+            let path = dir.path().join(name);
-+            let mut file = std::fs::File::create(path).unwrap();
-+            for _ in 0..100 {
-+                file.write_all(&mib).unwrap();
-+                std::thread::sleep(std::time::Duration::from_millis(10));
-+            }
-+            file.write_all(&mib[..87]).unwrap();
-+            file
-+        };
-+        let past_end = |file: &std::fs::File| {
-+            let m = file.metadata().unwrap();
-+            m.blocks() * 512 - m.len().next_multiple_of(4096)
-+        };
-+
-+        let left = slowly("left");
-+        left.sync_all().unwrap();
-+        // Up to the system, and only what the rest is for.
-+        eprintln!("left alone: {} bytes past the end", past_end(&left));
-+
-+        let file = slowly("given back");
-+        assert!(super::give_back_ahead(&file).unwrap());
-+        assert_eq!(past_end(&file), 0, "before the flush");
-+        file.sync_all().unwrap();
-+        assert_eq!(past_end(&file), 0, "after the flush");
-+        let got = std::fs::read(dir.path().join("given back")).unwrap();
-+        assert_eq!(got.len(), 100 * mib.len() + 87);
-+        assert!(got.chunks(mib.len()).all(|c| *c == mib[..c.len()]));
-+    }
-+
-     /// The reason [`super::held_elsewhere`] exists: neither the answer of a
-     /// punch nor the allocated size tells that a clone kept the blocks.
- 
-```
-
-**File**: `crates/core/src/platform/windows.rs` (modified, +6/-0)
-```diff
-@@ -2047,6 +2047,12 @@ fn holders(path: &Path) -> Vec<String> {
- /// exFAT, so nothing short of exFAT's largest is capped.
- pub const MAX_ALLOCATION_UNIT: u64 = 32 << 20;
- 
-+/// Nothing to give back: only APFS was seen to keep blocks it took ahead of a
-+/// file (see `macos.rs`).
-+pub fn give_back_ahead(_file: &File) -> io::Result<bool> {
-+    Ok(false)
-+}
-+
- /// Nothing: only APFS was seen to keep blocks past a large file's data
- /// (see `macos.rs`); the file systems here were not measured.
- pub fn large_file_slack(_dir: &Path) -> u64 {
-```
-
-**File**: `crates/core/src/writers.rs` (modified, +3/-1)
-```diff
-@@ -557,6 +557,7 @@ fn write(task: &Task, unflushed: &Unflushed, on_bytes: &(dyn Fn(u64) + Sync)) ->
-                     drop(file);
-                     return Ended::Failed(lost(e.into()));
-                 }
-+                engine::slow_disk_for_test(len as usize);
-                 on_bytes(len);
-                 chunks += 1;
+@@ -164,7 +164,10 @@ fn block_at(map: &Stretches, blocks: &[u32], offset: usize, cursor: &mut usize)
+             if o < l {
+                 break;
              }
-@@ -565,7 +566,7 @@ fn write(task: &Task, unflushed: &Unflushed, on_bytes: &(dyn Fn(u64) + Sync)) ->
-                 return Ended::Held;
-             }
-             Msg::Sync(reply) => {
--                let _ = reply.send(file.sync_all());
-+                let _ = reply.send(engine::flush_so_far(&file));
-             }
-             Msg::Done => return Ended::Done(finish(file, task, unflushed).map_err(lost)),
-         }
-@@ -653,6 +654,7 @@ fn finish(file: File, task: &Task, unflushed: &Unflushed) -> Result<()> {
-     engine::crash_point("writers-in-flight");
-     // Once the decoder has handed over the whole file and gone on.
-     panic_for_test(task);
-+    platform::give_back_ahead(&file)?;
-     task.mark.give(&file, &task.part);
-     if let Some(t) = task.item.mtime {
-         file.set_modified(t)?;
-```
-
----
-
-### Incident Patch 3: `efa1e856` (2026-12-23)
-**Commit Message**: fix(core): keep RAR --skip-damaged working without stable file numbers (#841)
-
-On FAT, exFAT and network drives a file's number can change between opens, so an unchanged volume looked replaced and a damaged file was never saved. Volumes there are now recognized by their content.
-
-Closes #368
-
-**File**: `.claude/skills/verify/SKILL.md` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ Features (recipes in `features/`, index in `features/README.md`):
- | `gui-pack-resume` | The desktop app's Pack screen, removing files: killed after a batch is journaled, opened again, continued into a ZIP that `unzip -t` reads with every byte matching. Needs `launch --gui` |
- | `gui-split-parts` | The desktop app asks for the part of a `.7z.001` set and of a split ZIP kept on a second drive, uses the one picked, frees every part, counts space per drive; a cancelled dialog and a stray part leave every file untouched; a run killed partway resumes without asking. Needs `launch --gui` |
- | `gui-name-encoding` | The desktop app's contents view shows the encoding a ZIP's unflagged names were read in (CP932, CP437), a pick reads them again, the extraction writes those names byte for byte, and UTF-8 names show no list. Needs `launch --gui` |
--| `rar-skip-damaged` | `--skip-damaged` on a RAR 5 file and volume set the helper writes: the damaged file saved as `.damaged` and listed, the rest byte for byte, exit 6, a stopped run continued with the flag, and crashes before and at the damaged file's commit resumed. Needs `launch --features rar` |
-+| `rar-skip-damaged` | `--skip-damaged` on a RAR 5 file and volume set the helper writes: the damaged file saved as `.damaged` and listed, the rest byte for byte, exit 6, a stopped run continued with the flag, crashes before and at the damaged file's commit resumed, and the same save with no stable file numbers (content-based volume identity). Needs `launch --features rar` |
- | `7z-solid-single-block` | A default `7zz -mmt4` archive of one LZMA2 block is streamed: killed after the first punched point, the journal, the freed space and the untouched rest are checked, then the same command resumes and every byte is compared |
- | `tar-links-and-stray-part` | A tar hard link made as a copy (`HATCHZIP_NO_HARD_LINKS=1`, the FAT32 and exFAT path) leaves a file already at its `.hatchzip-part` name as it was and stops; replaces an unfinished copy there and makes the link once that file is moved; a `.tar.001` set with an unrelated `.005` is refused untouched, then extracted without it |
- | `rar-extract` | A stored RAR 5 file and a set of 1 MB volumes the helper writes, extracted in place, every volume gone, output identical. Needs `launch --features rar` |
-```
-
-**File**: `.claude/skills/verify/bin/hatchzip-ctl` (modified, +7/-0)
-```diff
-@@ -1652,6 +1652,13 @@ def drive_rar_skip_damaged(r: Run) -> dict:
-         run = r.run(f"{label}: resume, the same command", cmd + ["--skip-damaged"], env_extra=batch, expect=(6,))
-         r.check(f"{label}: the summary names the damaged file", f"{damaged}: all " in run.stdout + run.stderr, (run.stdout + run.stderr)[-600:])
-         results[label] = check_done(label, out, volumes)
-+
-+    # A set whose file system does not keep file numbers, as FAT and exFAT
-+    # do not: the fallback recognizes each volume by its content.
-+    volumes, out, cmd = fresh_set("set-without-file-numbers")
-+    lost = dict(batch, HATCHZIP_HELD_FILE_NUMBERS="lost")
-+    r.run("set without stable file numbers: extract --skip-damaged", cmd + ["--skip-damaged"], env_extra=lost, expect=(6,))
-+    results["set-without-file-numbers"] = check_done("set-without-file-numbers", out, volumes)
-     return {"batches": batches, "comparison": results}
- 
- 
-```
-
-**File**: `.claude/skills/verify/features/rar-skip-damaged.md` (modified, +2/-0)
-```diff
-@@ -7,6 +7,7 @@ With `--skip-damaged`, a RAR file whose data UnRAR reports as damaged is saved a
- - `rar-damaged-single` saves the damaged file of a one-volume RAR 5 whole, with its one wrong byte, and extracts the rest.
- - `rar-damaged-stopped` stops a set without the flag, then goes past the damage once the flag is given to the same extraction.
- - `rar-damaged-crash` resumes a set killed after an early journal write, and one killed at the damaged file's own batch before its commit, to the same result.
-+- `rar-damaged-fallback` saves the same damaged file when the file system does not keep file numbers (forced with `HATCHZIP_HELD_FILE_NUMBERS=lost`), using volume content instead of file IDs.
- 
- ## How to get to it (user POV)
- 
-@@ -24,6 +25,7 @@ Preconditions:
- - **One volume.** `hatchzip extract sample.rar -o out -y --keep-free 1MB --skip-damaged` exits 6. `out` holds every other file byte for byte, `data/random1.bin.damaged` with exactly the source bytes and the flipped one, and the list naming only that file. The volume and every `.hatchzip*` file are gone.
- - **Stopped, then the flag.** The set, one file to a batch, without the flag exits 1, names the file and offers `--skip-damaged`; nothing of it is on disk. The same command with the flag exits 6 with the same output as above.
- - **Crash.** Fresh sets run with `--skip-damaged` and `HATCHZIP_BATCH_ENTRIES=1`, killed at `after-journal` #1 and at `after-extract` #15 (the damaged file's batch). The journal and the first volume survive; the same command exits 6 with the same output.
-+- **No stable file numbers.** Another fresh set runs with `HATCHZIP_BATCH_ENTRIES=1 HATCHZIP_HELD_FILE_NUMBERS=lost --skip-damaged`; it exits 6 and leaves the same output, exercising the content-based volume identity fallback used on FAT, exFAT and network mounts.
- 
- ## Gotchas
- 
-```
-
-**File**: `crates/cli/tests/rar.rs` (modified, +71/-0)
-```diff
-@@ -1365,6 +1365,77 @@ fn a_volume_replaced_while_the_set_is_opened_is_refused_untouched() {
-     assert_eq!(snapshot_dir(tmp.path()), before);
- }
- 
-+/// On a filesystem that does not keep file numbers (FAT, exFAT, network, or
-+/// the debug knob), the same volume copied over the name has another file
-+/// ID but the same bytes, so it is still the set's volume.
-+#[test]
-+fn a_same_byte_replacement_is_not_refused_without_stable_file_numbers() {
-+    for lost in ["lost", "unknown"] {
-+        let tmp = TempDir::new().unwrap();
-+        let archive = copy_set("rar5", tmp.path());
-+        let before = snapshot_dir(tmp.path());
-+        let out = tmp.path().join("out");
-+        let (a, o) = (archive.to_str().unwrap(), out.to_str().unwrap());
-+        let args = ["extract", a, "-o", o, "--keep-free", "0", "--yes"];
-+        let run = hatchzip(
-+            &args,
-+            &[
-+                ("HATCHZIP_RAR_SWAP", "set.part2.rar"),
-+                ("HATCHZIP_HELD_FILE_NUMBERS", lost),
-+            ],
-+        );
-+        assert_ok(&run);
-+        assert_ne!(snapshot_dir(tmp.path()), before, "{lost}");
-+        assert_tree(&out, &sample());
-+        assert_consumed(&archive);
-+        assert!(volumes(tmp.path()).is_empty(), "{lost}");
-+    }
-+}
-+
-+/// A damaged file is saved and listed with `--skip-damaged` when file
-+/// numbers are not kept, as on FAT and exFAT.
-+#[test]
-+fn a_damaged_file_is_saved_without_stable_file_numbers() {
-+    for lost in ["lost", "unknown"] {
-+        let build = damaged_set("rar5", "set.part3.rar", "game/c.pak", 500);
-+        let tmp = TempDir::new().unwrap();
-+        let archive = build(tmp.path());
-+        let out = tmp.path().join("out");
-+        let run = skip_with(&archive, &out, &[], &[("HATCHZIP_HELD_FILE_NUMBERS", lost)]);
-+        assert_skipped(&run, &archive, &out, &sample(), "game/c.pak", None);
-+    }
-+}
-+
-+/// A changed end header of a damaged file's volume is still never damage
-+/// when file numbers are not kept: the header bytes are compared.
-+#[test]
-+fn a_changed_end_header_is_never_damage_without_stable_file_numbers() {
-+    let tmp = TempDir::new().unwrap();
-+    let mut files = Files::new();
-+    files.insert("a.bin".into(), noise(3_000, 1));
-+    files.insert("b.bin".into(), noise(20_000, 2));
-+    let entries: Vec<Entry> = files.iter().map(|(n, d)| entry(n, d.clone())).collect();
-+    let archive = write_rar(tmp.path(), Version::Five, &entries, None, Naming::Old);
-+    damage_stored(tmp.path(), &files["b.bin"], 10_000);
-+    let vol = fs::read(&archive).unwrap();
-+    let end = vol.len() - 8;
-+    let out = tmp.path().join("out");
-+    let knob = format!("set.rar:{}:{end}", vol.len() - 1);
-+    let flip = [
-+        ("HATCHZIP_BATCH_ENTRIES", "1"),
-+        ("HATCHZIP_RAR_FLIP", knob.as_str()),
-+        ("HATCHZIP_HELD_FILE_NUMBERS", "lost"),
-+    ];
-+    let run = skip_with(&archive, &out, &[], &flip);
-+    assert_stopped_not_damaged(&run, &archive, &out);
-+    assert_ne!(fs::read(&archive).unwrap(), vol, "the knob changed nothing");
-+    assert_eq!(
-+        fs::read(&archive).unwrap().len(),
-+        vol.len(),
-+        "the archive was cut"
-+    );
-+}
-+
- /// Commands that only read the archive take it through a link: the name
- /// leads to the file the run holds open, so it is not taken for a volume
- /// that was replaced.
-```
-
-**File**: `crates/core/src/archive/rar.rs` (modified, +86/-13)
-```diff
-@@ -49,6 +49,7 @@ use sha2::{Digest, Sha256};
- use unrar_ng_sys as native;
- 
- use super::accounted::Accounted;
-+use super::bound_volume::VolumeBinding;
- use super::storage::{Part, Reader, Storage, volume_path};
- use super::{
-     Codec, Damaged, Format, Item, Kind, MissingVolume, Opened, PasswordCheck, PasswordNeeded,
-@@ -455,9 +456,20 @@ struct Rar {
-     others: Vec<(u64, Vec<u8>)>,
-     /// See [`Parsed::spans`].
-     spans: Vec<Range<u64>>,
--    /// Which file each volume's name named when the archive was opened,
--    /// by file ID and volume: see [`Rar::file_holds`].
--    ids: Vec<Option<(u64, u64)>>,
-+    /// Which file each volume's name named when the archive was opened:
-+    /// see [`VolumeId`].
-+    ids: Vec<Option<VolumeId>>,
-+}
-+
-+/// How a volume is known again during a run. Where the file system keeps
-+/// a file's number, by the number and its volume. Elsewhere (FAT, exFAT,
-+/// network shares, FUSE, unknown file systems), a number can change between
-+/// opens, so the volume is recognized by its first bytes and fingerprints,
-+/// as a selected volume is ([`VolumeBinding`]).
-+#[derive(Clone)]
-+enum VolumeId {
-+    Number { file: u64, volume: u64 },
-+    Content(Arc<VolumeBinding>),
- }
- 
- /// Which file is at `path` now, by file ID and volume. Size and times are
-@@ -480,27 +492,86 @@ fn volume_at(storage: &Storage, v: usize) -> Option<(u64, u64)> {
-     }
- }
- 
--/// [`file_at`] for every volume of the set, refused if the first volume's
-+/// Which file volume `v` is, by a number where the file system keeps them
-+/// and by its content where it does not.
-+fn volume_id(storage: &Storage, v: usize) -> Option<VolumeId> {
-+    let keeps = storage.keeps_file_numbers().ok().flatten() == Some(true);
-+    if keeps {
-+        let (file, volume) = volume_at(storage, v)?;
-+        return Some(VolumeId::Number { file, volume });
-+    }
-+    let file = match storage.held_volume(v) {
-+        Some(file) => file.ok()?,
-+        None if storage.is_held() => return None,
-+        None if v == 0 => storage.first_file().ok()?,
-+        None => std::fs::File::open(&storage.parts().get(v)?.path).ok()?,
-+    };
-+    Some(VolumeId::Content(Arc::new(
-+        VolumeBinding::capture(&file).ok()?,
-+    )))
-+}
-+
-+/// Whether volume `v` still holds what `id` recorded: the same number and
-+/// volume where those are kept, or content that matches the recorded start
-+/// where file numbers can change.
-+fn volume_matches(storage: &Storage, v: usize, id: &VolumeId) -> bool {
-+    match id {
-+        VolumeId::Number { file, volume } => volume_at(storage, v) == Some((*file, *volume)),
-+        VolumeId::Content(binding) => {
-+            let file = match storage.held_volume(v) {
-+                Some(file) => file.ok(),
-+                None if storage.is_held() => None,
-+                None => storage
-+                    .parts()
-+                    .get(v)
-+                    .and_then(|p| std::fs::File::open(&p.path).ok()),
+-            return Ok(blocks[*cursor] + ((o - l) / SECTOR) as u32);
++            let Some(&first) = blocks.get(*cursor) else {
++                break;
 +            };
-+            file.is_some_and(|file| binding.matches(&file, u64::MAX).unwrap_or(false))
-+        }
-+    }
-+}
-+
-+/// [`volume_id`] for every volume of the set, refused if the first volume's
- /// name no longer leads to the file the run holds open. Followed through a
- /// link, which a command that only reads the archive may be given. An
- /// archive handed over open is read by UnRAR through its descriptors, so
- /// its names lead nowhere and are not asked.
--fn volume_ids(storage: &Storage) -> Result<Vec<Option<(u64, u64)>>> {
-+fn volume_ids(storage: &Storage) -> Result<Vec<Option<VolumeId>>> {
-     let parts = storage.parts();
--    let ids = (0..parts.len()).map(|v| volume_at(storage, v)).collect();
-+    let ids: Vec<_> = (0..parts.len()).map(|v| volume_id(storage, v)).collect();
-     if storage.is_held() {
-         return Ok(ids);
++            return Ok(first + ((o - l) / SECTOR) as u32);
+         }
+         *cursor += 1;
      }
-     // A system that can't say which file a handle is says nothing here.
--    if let Ok(held) = storage.first_identity() {
--        let named = std::fs::File::open(&parts[0].path).and_then(|f| platform::file_identity(&f));
--        if !named.is_ok_and(|n| (n.file, n.volume) == (held.file, held.volume)) {
--            bail!(replaced(storage.primary()));
-+    let named = std::fs::File::open(&parts[0].path);
-+    match ids.first() {
-+        Some(Some(VolumeId::Content(binding))) => {
-+            if !named.is_ok_and(|f| binding.matches(&f, u64::MAX).unwrap_or(false)) {
-+                bail!(replaced(storage.primary()));
+@@ -1011,6 +1014,12 @@ mod tests {
+         assert!(block_at(&map, &blocks, (3 * s + 100) as usize, &mut cursor).is_err());
+     }
+ 
++    #[test]
++    fn a_stretch_without_a_block_is_damage_not_a_panic() {
++        let map = vec![(0, 0, SECTOR)];
++        assert!(block_at(&map, &[], 0, &mut 0).is_err());
++    }
++
+     #[test]
+     fn names_decode_in_both_widths() {
+         assert_eq!(dstring(b"\x08README.TXT"), "README.TXT");
+```
+
+---
+
+### Incident Patch 2: `b9c63fc2` (2026-12-25)
+**Commit Message**: fix(tarxz): extract an xz stream with empty blocks (#868)
+
+fix(tarxz): extract an xz stream with empty blocks.
+
+**File**: `crates/core/src/archive/tarxz.rs` (modified, +223/-76)
+```diff
+@@ -1175,19 +1175,131 @@ impl XzFeed {
+ impl Feed for XzFeed {
+     fn fill(&mut self, buf: &mut [u8]) -> Result<usize> {
+         if let Some(dict) = self.inside_dict {
+-            if self.inner.is_none() {
+-                if self.block == self.blocks.len() {
++            loop {
++                if self.inner.is_none() {
++                    if self.block == self.blocks.len() {
++                        self.ended = true;
++                        return Ok(0);
++                    }
++                    self.start_inside(dict)?;
++                }
++                if self.left == 0 {
++                    let mut extra = [0u8; 1];
++                    let n = self
++                        .inner
++                        .as_mut()
++                        .expect("the block's decoder was just made")
++                        .fill(&mut extra)
++                        .with_context(|| {
++                            format!("decoding the archive's block {}", self.block + 1)
++                        })?;
++                    if n != 0 {
++                        bail!(
++                            "the archive's block {} decodes past what its container says; \
++                             it is damaged",
++                            self.block + 1
++                        );
++                    }
++                    self.finish_block()?;
++                    continue;
++                }
++                let want = self.left.min(buf.len() as u64) as usize;
++                let n = self
++                    .inner
++                    .as_mut()
++                    .expect("the block's decoder was just made")
++                    .fill(&mut buf[..want])
++                    .with_context(|| format!("decoding the archive's block {}", self.block + 1))?;
++                if n == 0 {
++                    bail!(
++                        "the archive's block {} decodes {} bytes short of what its container says; \
++                         it is damaged",
++                        self.block + 1,
++                        self.left
++                    );
++                }
++                self.left -= n as u64;
++                self.running.update(&buf[..n]);
++                if self.left == 0 {
++                    self.finish_block()?;
++                }
++                return Ok(n);
 +            }
 +        }
-+        _ => {
-+            if let Ok(held) = storage.first_identity() {
-+                let named = named.and_then(|f| platform::file_identity(&f));
-+                if !named.is_ok_and(|n| (n.file, n.volume) == (held.file, held.volume)) {
-+                    bail!(replaced(storage.primary()));
++        loop {
++            if self.stage.is_none() && self.taking.is_none() {
++                let Some(b) = self.blocks.get(self.block) else {
+                     self.ended = true;
+                     return Ok(0);
++                };
++                anyhow::ensure!(
++                    b.validated,
++                    "the journal's resume point names a block this archive no longer holds \
++                     whole, and will not be modified"
++                );
++                self.left = b.uncomp_len;
++                let slot = self.ahead.as_mut().and_then(|a| {
++                    a.top_up(&self.blocks, self.block);
++                    a.slot(self.block)
++                });
++                match slot {
++                    Some(slot) => self.taking = Some((slot, 0)),
++                    None => {
++                        let b = &self.blocks[self.block];
++                        self.stage = Some(Stage::build(b, self.storage.reader(None), None)?);
++                        self.running = Running::new(self.check);
++                    }
+                 }
+-                self.start_inside(dict)?;
++            }
++            if self.taking.is_some() {
++                match self.take(buf) {
++                    Some(n) => {
++                        if self.left == 0 {
++                            // Its check passed before its last bytes went out.
++                            self.taking = None;
++                            if let Some(a) = self.ahead.as_mut() {
++                                a.done(self.block);
++                            }
++                            self.block += 1;
++                            self.ended = self.block == self.blocks.len();
++                            if let Some(a) = self.ahead.as_mut() {
++                                a.top_up(&self.blocks, self.block);
++                            }
++                        }
++                        return Ok(n);
++                    }
++                    None => {
++                        if let Some(a) = self.ahead.as_mut() {
++                            a.done(self.block);
++                        }
++                        self.take_over()?;
++                    }
 +                }
 +            }
-         }
-     }
-     Ok(ids)
++            if self.left == 0 {
++                let mut extra = [0u8; 1];
++                let n = self
++                    .stage
++                    .as_mut()
++                    .expect("the block's chain was just built")
++                    .read(&mut extra)
++                    .with_context(|| format!("decoding the archive's block {}", self.block + 1))?;
++                if n != 0 {
++                  
+```
+
+---
+
+### Incident Patch 3: `17f36457` (2026-12-25)
+**Commit Message**: fix(7z): count what is left of a BCJ2 block right after a restart (#870)
+
+fix(7z): count what is left of a BCJ2 block right after a restart.
+
+**File**: `crates/cli/tests/sevenz_stream.rs` (modified, +38/-0)
+```diff
+@@ -1157,6 +1157,44 @@ fn check_maps_a_half_extracted_block_from_its_point() {
+     assert_eq!(block["searched_uncompressed_size_bytes"], rest, "{report}");
  }
  
-+/// Whether every volume still has the identity recorded before the set was
-+/// read.
-+fn volumes_same(storage: &Storage, ids: &[Option<VolumeId
-```
-
-**File**: `crates/core/src/archive/storage.rs` (modified, +7/-0)
-```diff
-@@ -1080,6 +1080,13 @@ impl Storage {
-         platform::file_identity(&self.first())
-     }
- 
-+    /// A second handle on the first volume, for reading its start through
-+    /// the same file the run holds.
-+    #[cfg(feature = "rar")]
-+    pub(super) fn first_file(&self) -> io::Result<File> {
-+        self.first().try_clone()
-+    }
++#[test]
++fn check_maps_a_half_extracted_bcj2_block_from_its_point() {
++    let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
++        .join("../core/src/archive/fixtures/7z/bcj2-stream.7z");
++    let mut output = 0u64;
++    sevenz_rust2::ArchiveReader::open(&fixture, sevenz_rust2::Password::empty())
++        .unwrap()
++        .for_each_entries(|entry, _| {
++            if !entry.is_directory() && entry.name().starts_with("game/") {
++                output += entry.size();
++            }
++            Ok(true)
++        })
++        .unwrap();
 +
-     /// Whether `len` bytes at `at` read the same through the system's cache
-     /// as past it, and every read meant to go past it did. A decoder that
-     /// opens the volumes itself, as UnRAR does, reads through the cache, so
++    let tmp = TempDir::new().unwrap();
++    let archive = tmp.path().join("bcj2.7z");
++    fs::copy(&fixture, &archive).unwrap();
++    let out = tmp.path().join("out");
++    let crashed = extract(
++        &archive,
++        &out,
++        &stream_env(&[
++            ("HATCHZIP_CRASH_AT", "stream-after-punch"),
++            ("HATCHZIP_CRASH_AFTER", "1"),
++        ]),
++    );
++    assert!(!crashed.status.success(), "expected simulated crash");
++    let j = journal(&archive);
++    let tar_pos = j["resume"]["stream"]["tar_pos"].as_u64().unwrap();
++    assert!(tar_pos > 0, "{j}");
++
++    let report = check_json(&archive, &stream_env(&[]));
++    let block = &report["solid_blocks"][0];
++    let rest = output - tar_pos;
++    assert_eq!(block["uncompressed_size_bytes"], rest, "{report}");
++}
++
+ /// The bytes past a resumed file's point count as free only as far as the
+ /// file occupies them: a tail with holes in it gives nothing back when it
+ /// is cut, and counting its length could spend the reserve.
 ```
 
-**File**: `docs/formats.md` (modified, +1/-1)
+**File**: `crates/core/src/archive/sevenz.rs` (modified, +2/-2)
 ```diff
-@@ -59,7 +59,7 @@ What `--skip-damaged` does for each format ([How it works](how-it-works.md#damag
- | 7z blocks in Zstandard, Brotli or LZ4 | Never taken for damaged | The run stops at the block, as without the flag, for the same reason as the ZIP methods above |
- | tar | Accepted, never acts | A tar has no checksums for file data, so damage in it is not detected, with or without the flag: the file is extracted as stored. A damaged header or a tar cut short is refused when it is opened |
- | `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst` | Refused | The stream is checked whole before anything is extracted, so damage stops the run with the archive untouched. What follows damage in one stream cannot be decoded, and its entries cannot even be listed |
--| RAR 5 and RAR 4, not solid, single files and volume sets | Supported, each file on its own | UnRAR decodes and checks each file itself. Only its error for damaged data (`ERAR_BAD_DATA`) while decoding the file counts as damage, and only once HatchZip has read every byte of the file's pieces from its volumes itself and parsed the headers UnRAR reads to find the file and its continuations, field for field the same as when the archive was checked: UnRAR reports a read the system failed, and a continuation header it could not find or that now says something else, with the same code, so a volume that is gone, shorter, fails a read or no longer holds those headers stops the run as before, as does any other error. A file any of whose headers records no CRC-32 (a RAR 5 file with a BLAKE2 hash, `rar -htb`, or none) is never taken for damaged, and neither is a file that UnRAR ends shorter than its recorded size without an error: UnRAR checks no checksum it does not have. Saved: the bytes UnRAR handed out before it reported the damage. It checks a file's checksum once the file is decoded, so a file that only fails its checksum is saved whole, with some bytes wrong. Every other file is extracted whole, and every volume is freed and removed as usual, also those of a damaged file that spans several |
-+| RAR 5 and RAR 4, not solid, single files and volume sets | Supported, each file on its own | UnRAR decodes and checks each file itself. Only its error for damaged data (`ERAR_BAD_DATA`) while decoding the file counts as damage, and only once HatchZip has read every byte of the file's pieces from its volumes itself and parsed the headers UnRAR reads to find the file and its continuations, field for field the same as when the archive was checked: UnRAR reports a read the system failed, and a continuation header it could not find or that now says something else, with the same code, so a volume that is gone, shorter, fails a read or no longer holds those headers stops the run as before, as does any other error. Where the file system does not keep file numbers (FAT, exFAT, network shares, FUSE), each volume is recognized by its first bytes and fingerprints up to 64 KiB instead of its file ID. A file any of whose headers records no CRC-32 (a RAR 5 file with a BLAKE2 hash, `rar -htb`, or none) is never taken for damaged, and neither is a file that UnRAR ends shorter than its recorded size without an error: UnRAR checks no checksum it does not have. Saved: the bytes UnRAR handed out before it reported the damage. It checks a file's checksum once the file is decoded, so a file that only fails its checksum is saved whole, with some bytes wrong. Every other file is extracted whole, and every volume is freed and removed as usual, also those of a damaged file that spans several |
- | RAR 5 with encrypted files (`rar -p`, `rar -hp`) | Supported, as above | RAR 5 keeps a check value for the password with each encrypted file, which UnRAR compares before it decodes the file, so data that fails with a proven password is damage. A wrong password is refused as before, with nothing changed. An archive with an encrypted file that has no check value is refused |
- | RAR 4 with encrypted files | Refused | RAR 4 records no check value for the password, so in an encrypted file a wrong password fails exactly as damage does |
- | Solid RAR | Refused | Each file is decoded together with the files before it, so there is no file after a damaged one to go on to. A solid RAR is extracted only with `--keep-archive` in any case |
-```
-
-**File**: `docs/how-it-works.md` (modified, +1/-1)
-```diff
-@@ -471,7 +471,7 @@ Once the journal is removed at the end, nothing would record an entry of which n
- 
- `session::check_skip_damaged` refuses, before anything changes: a compressed tar, which is checked whole before anything is extracted, so damage in it stops the run with the archive untouched and there is never an entry to save; what the format refuses itself (`Format::skip_refusal`), which for RAR is a solid archive and one with encrypted files whose password the headers do not prove for each file, as in every encrypted RAR 4; an archive with encrypted entries, unless its headers prove the password for every one of them (`PasswordCheck::Headers`, encrypted RAR 5); and an extraction that replaces existing files, where a replaced file would be deleted with only a damaged one in its place. On the command line, `--skip-damaged` cannot be given together with `--replace`, `--skip-existing` or `--keep-both` at all. The journal refuses an extraction that replaces files, or whose volumes are in several folders, when it is loaded and when the flag is recorded.
- 
--RAR damage comes from UnRAR, which decodes each file and checks its checksum itself. Its `ERAR_BAD_DATA` from decoding the file (`RAR_TEST`) reaches the sink as `archive::UnitDamaged`, which `read_fault` takes for `Fault::UnitChecksum`: what UnRAR handed out before that is saved, and the unit, one file, ends there. The same code from a header UnRAR could not read on the way to the file is an ordinary error, as is every other UnRAR error, a volume it could not open among them. UnRAR built as a library is silent, so a read the system fails inside a file's data does not come back as `ERAR_EREAD`: UnRAR ignores it, the data ends there, and the file fails its checksum with `ERAR_BAD_DATA`. Its reads are not counted in `Reads::gaps` either. So before `ERAR_BAD_DATA` is taken for damage, HatchZip opens every volume the file spans and reads all of the file's pieces itself (`volumes_hold`); a volume that is gone, is not a file, is shorter, or fails a read turns it into an ordinary error that stops the run with nothing cut. The second decoding that confirms the damage opens the set again and decodes the file from its header. UnRAR opens the volumes by name and reads them through the system's cache, so `Reads::from_disk` does not reach its reads: before that second decoding, every piece of the file is read once through the cache and once past it (`Storage::cache_agrees`). Where the two differ, or a read cannot go past the cache, the pass is counted in `Reads::cache_answered` and proves nothing. The headers HatchZip parses again for the check read past the cache themselves. Since UnRAR finds the volumes by name, each name must still name the file it named when the set was opened. Those identities are taken before any header is read, the first volume's from the handle the run holds, and the open is refused with nothing changed if any of them differs once UnRAR has checked the set. A tar is accepted, but it has no checksums, so nothing in it is ever found damaged. [The format notes](formats.md#damaged-entries) have the table.
-+RAR damage comes from UnRAR, which decodes each file and checks its checksum itself. Its `ERAR_BAD_DATA` from decoding the file (`RAR_TEST`) reaches the sink as `archive::UnitDamaged`, which `read_fault` takes for `Fault::UnitChecksum`: what UnRAR handed out before that is saved, and the unit, one file, ends there. The same code from a header UnRAR could not read on the way to the file is an ordinary error, as is every other UnRAR error, a volume it could not open among them. UnRAR built as a library is silent, so a read the system fails inside a file's data does not come back as `ERAR_EREAD`: UnRAR ignores it, the data ends there, and the file fails its checksum with `ERAR_BAD_DATA`. Its reads are not counted in `Reads::gaps` either. So before `ERAR_BAD_DATA` is taken for damage, HatchZip opens every volume the file spans and reads all of the file's pieces itself (`volumes_hold`); a volume that is gone, is not a file, is shorter, or fails a read turns it into an ordinary error that stops the run with nothing cut. The second decoding that confirms the damage opens the set again and decodes the file from its header. UnRAR opens the volumes by name and reads them through the system's cache, so `Reads::from_disk` does not reach its reads: before that second decoding, every piece of the file is read once through the cache and once past it (`Storage::cache_agrees`). Where the two differ, or a read cannot go past the cache, the pass is counted in `Reads::cache_answered` and proves nothing. The headers HatchZip parses again for the check read past the cache themselves. Since UnRAR finds the volumes by name, each name must still name the file it named when the set was opened. Those identities are taken before any header is read, the first volume's from the handle the run holds, and the open is refused with nothing changed if any of them differs once UnRA
+@@ -1383,9 +1383,9 @@ impl Format for SevenZ {
+         // from where the point's output is.
+         let (packed, unpacked) = match &mapped {
+             Ok((s, Some(at), None)) => (s.len - at.packed, s.output - at.output),
+-            Ok((_, Some(at), Some(_))) => (
++            Ok((_, Some(at), Some(l))) => (
+                 packed.saturating_sub(at.packed),
+-                unit.size().saturating_sub(
++                l.size.saturating_sub(
+                     self.resume
+                         .as_ref()
+                         .and_then(|r| sevenz_walk::point_of(r).ok())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #859** (2026-12-24): feat(salvage): recover bzip2 ZIP entries (@utkarsh777-wins)
-- **PR #856** (2026-12-24): test(fuzz): cover every archive format, split sets and the records a run reads (@xevrion)
-- **PR #854** (2026-12-24): fix(core): give back the blocks APFS keeps past a finished file (@xevrion)
-- **PR #853** (2026-12-24): fix(ar): skip a symbol table with a BSD long name (@xfurqan0)
-- **PR #852** (2026-12-24): fix(pack): flush the drive once before counting shared data (@xevrion)
-- **PR #850** (2026-12-24): docs: get the changelog and docs ready for 0.2.1 (@xevrion)
+- **PR #902** (2026-12-27): fix(udf): treat a folder stretch without a block as damage (@xevrion)
+- **PR #901** (2026-12-27): feat(gui): copy archive entries to the clipboard as files (@xevrion)
+- **PR #900** (2026-12-27): fix(convert): resume an auto-detected conversion when a name encoding is given (@xevrion)
+- **PR #899** (2026-12-27): docs: bring the changelog and docs up to date for 0.2.1 (@xevrion)
+- **PR #898** (2026-12-27): build(deny): ignore RUSTSEC-2026-0724 until zbus 6 is usable (@xevrion)
+- **PR #897** (2026-12-27): fix(iso): refuse in place when only some Rock Ridge records have names (@xevrion)
 
 ---
 
@@ -2664,55 +1998,40 @@ Closes #368
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pack): flush the drive once before counting shared data
+## X. udf): treat a folder stretch without a block as damage
 
 **RULE**:
-When implementing operations in `crates/cli/tests/pack_remove.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/archive/udf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0670cf03`: pack): flush the drive once before counting shared data. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7baea73a`: udf): treat a folder stretch without a block as damage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/pack_remove.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/udf.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// On APFS, btrfs and XFS, asking what a copy or a snapshot shares flushes a
-/// file that is not on disk yet. The plan flushes the whole file system
-/// first, once however many files there are, and nowhere else at all.
-#[test]
-fn the_plan_flushes_once_and_only_where_asking_needs_it() {
-    let t = tree();
-    let log = t.tmp.path().join("steps.log");
-    let run = pack(&t, &["--check"], &[("HATCHZIP_STEP_LOG", s(&log))]);
-    assert_ok(&run);
-    // Without a step to note there is no file.
-    let text = fs::read_to_string(&log).unwrap_or_default();
-    let flushes = text.lines().filter(|l| l.starts_with("flush-to-ask "));
-    let flushes = flushes.count();
-    match std::env::consts::OS {
-        "macos" => assert_eq!(flushes, 1, "{text}"),
-        // `TMPDIR` can be on btrfs or XFS; set, this says that it is.
-        "linux" if std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some() => {
-            assert_eq!(flushes, 1, "{text}")
-        }
-        "linux" => assert!(flushes <= 1, "{text}"),
-        _ => assert_eq!(flushes, 0, "{text}"),
+            let Some(&first) = blocks.get(*cursor) else {
+                break;
+            };
+            return Ok(first + ((o - l) / SECTOR) as u32);
+    #[test]
+    fn a_stretch_without_a_block_is_damage_not_a_panic() {
+        let map = vec![(0, 0, SECTOR)];
+        assert!(block_at(&map, &[], 0, &mut 0).is_err());
     }
-    assert_eq!(manifest(&t.src), t.before);
-}
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            return Ok(blocks[*cursor] + ((o - l) / SECTOR) as u32);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0670cf03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7baea73a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
