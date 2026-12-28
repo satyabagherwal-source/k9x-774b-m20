@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "9e50211f",
+    "sourceVersion": "0fc0d65a",
     "license": "NOASSERTION",
-    "contentHash": "e00e65371ccbfb58a10cd8b66579f05149e808fd7e03a517751a4bcbc7d95841",
-    "lastHarvestedAt": "2026-12-28T20:31:26.424Z",
+    "contentHash": "e05178d531ab376098f0d548040dcef20cda7fe28b528bd13d0c138aaabc5079",
+    "lastHarvestedAt": "2026-12-28T21:33:36.612Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "be746d75",
+    "sourceVersion": "7cd56fca",
     "license": "Apache-2.0",
-    "contentHash": "e825bcf8fbb54abc613ce6f1ee3b1a373c16fb41a84dea58a9f711c105d87e81",
-    "lastHarvestedAt": "2026-12-27T05:20:53.791Z",
+    "contentHash": "0dc11e1e4c946322a05e0344e15a67a172f83219bddd9c9db1cb3ca6264d42a5",
+    "lastHarvestedAt": "2026-12-28T21:33:33.891Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {

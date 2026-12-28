@@ -22439,3 +22439,5 @@
 | `CYCLE-20261228-1PLW` | `2026-12-28T21:16:21.860Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16321` | Yes (`ffbc30fd...`) |
 | `CYCLE-20261228-1RAH` | `2026-12-28T21:16:24.041Z` | `goss-org/goss` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16322` | Yes (`17e6a7f3...`) |
 | `CYCLE-20261228-1X0B` | `2026-12-28T21:16:31.451Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c4b103c4...`) |
+| `CYCLE-20261228-NTX7` | `2026-12-28T21:33:33.883Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16323` | Yes (`0dc11e1e...`) |
+| `CYCLE-20261228-NW0T` | `2026-12-28T21:33:36.605Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16324` | Yes (`e05178d5...`) |

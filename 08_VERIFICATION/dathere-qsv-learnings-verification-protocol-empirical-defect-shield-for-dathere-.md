@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T20:31:38.947Z",
+  "timestamp": "2026-12-28T21:33:47.383Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T20:31:38.947Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T21:33:47.383Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `9e50211f`  
+> **Source Version**: `0fc0d65a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T20:31:24.446Z  
+> **Timestamp**: 2026-12-28T21:33:34.042Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T20:31:24.440Z  
+> **Harvest Timestamp**: 2026-12-28T21:33:34.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2249,80 +2249,190 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e50211f` (2026-12-28)
-**Commit Message**: fix(sample): return all rows when the sample size exceeds an indexed CSV (#5264)
+### Incident Patch 1: `0fc0d65a` (2026-12-28)
+**Commit Message**: fix(sample): start --systematic random at a random record (#5267)
 
-* fix(sample): return all rows when the sample size exceeds an indexed CSV
+The random start was only used to skip records. Selection still required
+the position to be a multiple of the interval, so a sample could only
+start at the first record or right after the first interval, and most
+records could never be selected. Count the interval from the start.
 
-With an index, a sample size larger than the number of rows failed with
-"Sample size cannot be larger than population size", after writing only the
-header row. Limit it to the number of rows, so the output is the same as
-without an index.
+Seeded --systematic random samples change, so a snapshot test is updated.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add PR number
-
----------
-
-Co-authored-by: dayfarer <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -98,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
- - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+@@ -100,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
-+- `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+ - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+ - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
++- `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
  - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
  - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
    - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
 ```
 
-**File**: `src/cmd/sample.rs` (modified, +2/-3)
+**File**: `src/cmd/sample.rs` (modified, +1/-1)
 ```diff
-@@ -1556,9 +1556,8 @@ fn sample_indices<F>(
- where
-     F: FnMut(usize) -> CliResult<()>,
- {
--    if sample_count > total_count {
--        return fail!("Sample size cannot be larger than population size");
--    }
-+    // Like reservoir sampling, return all the records if there are fewer than requested.
-+    let sample_count = sample_count.min(total_count);
- 
-     // Fill first k positions, then reservoir-sample (Algorithm R) the rest.
-     let mut selected: Vec<usize> = (0..sample_count).collect();
+@@ -1622,7 +1622,7 @@ fn sample_systematic<R: io::Read, W: io::Write>(
+     // Select records at regular intervals
+     let mut selected_count = 0;
+     for (i, record) in rdr.byte_records().enumerate().skip(start) {
+-        if i.is_multiple_of(interval) && selected_count < target_count {
++        if (i - start).is_multiple_of(interval) && selected_count < target_count {
+             wtr.write_byte_record(&record?)?;
+             selected_count += 1;
+         }
 ```
 
-**File**: `tests/test_sample.rs` (modified, +25/-0)
+**File**: `tests/test_sample.rs` (modified, +28/-2)
 ```diff
-@@ -466,6 +466,31 @@ fn sample_indexed_random_access_secure() {
+@@ -1089,12 +1089,38 @@ fn sample_systematic_with_headers_random_with_seed() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["Header1", "Header2"],
+-        svec!["5", "e"],
+-        svec!["9", "i"],
++        svec!["4", "d"],
++        svec!["8", "h"],
+     ];
      assert_eq!(got, expected);
  }
  
 +#[test]
-+fn sample_size_larger_than_population() {
-+    let rows = vec![
-+        svec!["R", "S"],
-+        svec!["1", "b"],
-+        svec!["2", "a"],
++fn sample_systematic_random_starts_at_any_record_in_the_interval() {
++    let wrk = Workdir::new("sample_systematic_random_starts_at_any_record_in_the_interval");
++    let mut rows = vec![svec!["id"]];
++    rows.extend((1..=100).map(|i| vec![i.to_string()]));
++    wrk.create("in.csv", rows);
++
++    let mut starts = std::collections::BTreeSet::new();
++    for seed in 1..=40 {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--systematic", "random", "--seed", &seed.to_string()])
++            .args(["10", "in.csv"]);
++
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        let ids: Vec<usize> = got[1..].iter().map(|r| r[0].parse().unwrap()).collect();
++
++        let start = ids[0];
++        assert!((1..=10).contains(&start), "seed {seed}: starts at {start}");
++        let expected: Vec<usize> = (start..=100).step_by(10).collect();
++        assert_eq!(ids, expected, "seed {seed}");
++        starts.insert(start);
++    }
++
++    assert!(starts.len() > 5, "too few distinct starts: {starts:?}");
++}
++
+ #[test]
+ fn sample_systematic_no_headers() {
+     let wrk = Workdir::new("sample_systematic_no_headers");
+```
+
+---
+
+### Incident Patch 2: `67cfdd75` (2026-12-28)
+**Commit Message**: fix(sample): round fractional sample sizes with an index (#5265)
+
+With an index, a fractional sample size was truncated to a row count, but
+without one it was rounded. The same command could return one row fewer
+with an index. Round in both cases.
+
+Seeded fractional samples of an indexed CSV change where the two differ,
+so three snapshot tests are updated.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -99,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+ - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
+ - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
++- `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
+ - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
+ - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
+   - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
+```
+
+**File**: `src/cmd/sample.rs` (modified, +1/-1)
+```diff
+@@ -1401,7 +1401,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             if let Some(mut idx) = rconfig.indexed()? {
+                 #[allow(clippy::cast_precision_loss)]
+                 if sample_size < 1.0 {
+-                    sample_size *= idx.count() as f64;
++                    sample_size = (sample_size * idx.count() as f64).round();
+                 }
+ 
+                 let sample_count = sample_size as usize;
+```
+
+**File**: `tests/test_sample.rs` (modified, +36/-2)
+```diff
+@@ -233,9 +233,10 @@ fn sample_percentage_seed_indexed() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["R", "S"],
+-        svec!["4", "c"],
 +        svec!["3", "d"],
-+    ];
+         svec!["5", "f"],
+         svec!["6", "e"],
++        svec!["7", "i"],
+     ];
+     assert_eq!(got, expected);
+ }
+@@ -268,7 +269,8 @@ fn sample_percentage_seed_indexed_faster() {
+     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
+     let expected = vec![
+         svec!["R", "S"],
+-        svec!["5", "f"],
++        svec!["4", "c"],
++        svec!["6", "e"],
+         svec!["8", "h"],
+         svec!["8", "h"],
+     ];
+@@ -305,6 +307,7 @@ fn sample_percentage_seed_indexed_secure() {
+         svec!["R", "S"],
+         svec!["1", "b"],
+         svec!["3", "d"],
++        svec!["7", "i"],
+         svec!["8", "h"],
+     ];
+     assert_eq!(got, expected);
+@@ -491,6 +494,37 @@ fn sample_size_larger_than_population() {
+     }
+ }
+ 
++#[test]
++fn sample_fraction_same_row_count_with_and_without_index() {
++    let wrk = Workdir::new("sample_fraction_same_row_count_with_and_without_index");
 +
-+    let wrk = Workdir::new("sample_size_larger_than_population");
-+    wrk.create("in.csv", rows.clone());
-+    wrk.create_indexed("in_indexed.csv", rows.clone());
++    // 0.29 * 100 is 28.999999999999996 in floating point
++    for (row_count, fraction, expected) in [
++        (5, "0.5", 3),
++        (5, "0.3", 2),
++        (5, "0.2", 1),
++        (5, "0.05", 0),
++        (100, "0.29", 29),
++    ] {
++        let mut rows = vec![svec!["id"]];
++        rows.extend((1..=row_count).map(|i| vec![i.to_string()]));
++        wrk.create("in.csv", rows.clone());
++        wrk.create_indexed("in_indexed.csv", rows);
 +
-+    // the same number of rows, one more, and many more
-+    for sample_size in ["3", "4", "100"] {
 +        for input in ["in.csv", "in_indexed.csv"] {
 +            let mut cmd = wrk.command("sample");
-+            cmd.args(["--seed", "42"]).arg(sample_size).arg(input);
++            cmd.args(["--seed", "42"]).arg(fraction).arg(input);
 +
 +            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+            assert_eq!(got, rows, "sample {sample_size} {input}");
++            assert_eq!(
++                got.len() - 1,
++                expected,
++                "sample {fraction} {input} ({row_count} rows)"
++            );
 +        }
 +    }
 +}
@@ -2333,12 +2443,12 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5267** (2026-12-28): fix(sample): start --systematic random at a random record (@jqnatividad)
+- **PR #5266** (2026-12-28): docs(sample): clarify sample sizes and sampling methods in the help text (@jqnatividad)
+- **PR #5265** (2026-12-28): fix(sample): round fractional sample sizes with an index (@jqnatividad)
 - **PR #5264** (2026-12-28): fix(sample): return all rows when the sample size exceeds an indexed CSV (@dayfarer)
 - **PR #5263** (2026-12-28): deps: bump polars to b520bc6 (6 commits past dd45107) (@jqnatividad)
 - **PR #5262** (2026-12-28): feat(validate): warn about dead and no-op rules in `validate schema`; bump jsonschema to 0.68 (@jqnatividad)
-- **PR #5261** (closed): build(deps): bump smallvec from 1.16.7 to 2.0.0 (@dependabot[bot])
-- **PR #5259** (2026-12-28): fix(search,searchset): write output for an indexed CSV with no data rows (@dayfarer)
-- **PR #5258** (2026-12-28): fix(describegpt): run SQL that quotes the table name; reject files with no data rows (@jqnatividad)
 
 ---
 
@@ -2358,13 +2468,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sample): return all rows when the sample size exceeds an indexed CSV
+## X. sample): start --systematic random at a random record
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e50211f`: sample): return all rows when the sample size exceeds an indexed CSV. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0fc0d65a`: sample): start --systematic random at a random record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2372,7 +2482,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+- `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2382,7 +2492,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e50211f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0fc0d65a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

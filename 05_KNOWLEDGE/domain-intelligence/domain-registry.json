@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T21:16:41.467Z",
+  "last_updated": "2026-12-28T21:33:51.926Z",
   "total_records": 4947,
   "domains": {
     "A": {
@@ -10717,8 +10717,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "35cca3c3277eb215bdc414d74dae1453b60d2a3edd1cbbd4844ec9b191b58609",
-      "created_at": "2026-12-28T17:36:15.196Z"
+      "content_hash": "64049faffa5932293c363a5f9a964c46cbbf849dea9419ed7138a20c9b9495ac",
+      "created_at": "2026-12-28T21:33:51.926Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -15004,8 +15004,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "3a393c72c92158f7dfbf7a17f807212fc3769461d2676c8322fbdb6357d5f799",
-      "created_at": "2026-12-28T20:31:27.230Z"
+      "content_hash": "5ef8bed2690db66d937fa6825e9d0c9c0dba2e6cc35a9fcdf48d073444a9bbfe",
+      "created_at": "2026-12-28T21:33:37.744Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15073,8 +15073,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f03748054548805df4ad711877bc4807c6b2b9d5b69885cd5cf24e5a16ff27a8",
-      "created_at": "2026-12-28T20:31:39.535Z"
+      "content_hash": "bc77e234be2c1b80ee10d2aa042d01a51ef57fd1cedf3aea1e3fe8a3dafef193",
+      "created_at": "2026-12-28T21:33:48.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -18017,8 +18017,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "306be7d6cb9ee1d691bc408bb6900491a54f30d8527d0de8d3f77b7a4e8d94d7",
-      "created_at": "2026-12-27T05:20:54.887Z"
+      "content_hash": "49b650466e2860d5f831a3acb7595f1081ab6725124a7ee7af417ac8e832bec0",
+      "created_at": "2026-12-28T21:33:35.099Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -25387,8 +25387,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "96f0d39e1e8f8d741e346ab73bc8cef62de99fca9d2341249aaa8995427eafdc",
-      "created_at": "2026-12-25T21:22:26.867Z"
+      "content_hash": "37030544ba84445ac3ce12bbbc67154a80d5ab4cb85166740c6e94d86239a354",
+      "created_at": "2026-12-28T21:33:43.172Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",

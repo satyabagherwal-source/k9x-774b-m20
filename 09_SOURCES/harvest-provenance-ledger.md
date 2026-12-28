@@ -22472,3 +22472,5 @@ Every entry in this ledger must capture:
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `312b3d2c` | Multi-dimensional audit evidence | 2026-12-28T21:16:21.865Z |
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `db80ceb9` | Multi-dimensional audit evidence | 2026-12-28T21:16:24.046Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `254da61b` | Multi-dimensional audit evidence | 2026-12-28T21:16:31.456Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `7cd56fca` | Multi-dimensional audit evidence | 2026-12-28T21:33:33.891Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0fc0d65a` | Multi-dimensional audit evidence | 2026-12-28T21:33:36.612Z |

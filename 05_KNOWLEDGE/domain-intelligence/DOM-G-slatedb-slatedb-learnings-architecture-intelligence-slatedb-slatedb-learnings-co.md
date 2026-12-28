@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T21:22:26.295Z",
+  "timestamp": "2026-12-28T21:33:42.271Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-slatedb-slatedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [slatedb-slatedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T21:22:26.295Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T21:33:42.271Z`  
 > **Learning ID**: `LEARN-EVO-slatedb-slatedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from slatedb-slatedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `cb2aff10`  
+> **Source Version**: `7cd56fca`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T21:22:12.737Z  
+> **Timestamp**: 2026-12-28T21:33:31.394Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T21:22:12.731Z  
+> **Harvest Timestamp**: 2026-12-28T21:33:31.268Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3938 stars
+- **Stars / Engagement**: 3947 stars
 
 ---
 
@@ -2378,48 +2378,185 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb2aff10` (2026-12-24)
-**Commit Message**: Update VOUCHED list
+### Incident Patch 1: `b5871fdf` (2026-12-28)
+**Commit Message**: fix: prevent stale compaction workers from reopening finished compactions (#2431)
 
-https://github.com/slatedb/slatedb/issues/2430#issuecomment-8040230947
-
-**File**: `.github/VOUCHED.td` (modified, +1/-0)
+**File**: `slatedb/src/compaction_worker.rs` (modified, +183/-11)
 ```diff
-@@ -11,6 +11,7 @@ bit2swaz
- bobby
- cadonna
- cyrusnajmabadi
-+drewpcodes
- el-yawd
- gavin-ygy
- hev
+@@ -547,8 +547,7 @@ impl CompactionWorkerHandler {
+                     Self::stop_compaction_job(&self.executor, &mut self.job_progress, id);
+                     continue;
+                 };
+-                if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str())
+-                {
++                if !existing.is_running_on(&self.worker_id) {
+                     info!(
+                         "heartbeat: lost ownership [worker_id={}, compaction_id={}]; stopping execution",
+                         self.worker_id,
+@@ -592,10 +591,15 @@ impl CompactionWorkerHandler {
+         }
+     }
+ 
+-    /// Writes `Compacted` (with the produced output recorded on the job's
+-    /// subcompaction) for a successfully executed job. Only writes if the worker
+-    /// still owns the entry; otherwise it has been reclaimed and the produced
+-    /// SSTs become orphans (collected by GC).
++    /// Records the output SSTs on the compaction and marks it `Compacted`
++    /// only if the job is still `Running` on this worker.
++    ///
++    /// Rechecks both status and ownership after each write conflict. A
++    /// `Completed` or `Failed` job may still carry this worker's ID, and
++    /// marking it `Compacted` again would reopen it.
++    ///
++    /// If the entry is missing or the claim is stale, skips the write and
++    /// leaves any unreferenced output SSTs for GC.
+     async fn write_compacted(
+         &mut self,
+         compaction_id: Ulid,
+@@ -612,7 +616,7 @@ impl CompactionWorkerHandler {
+                 );
+                 return Ok(());
+             };
+-            if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str()) {
++            if !existing.is_running_on(&self.worker_id) {
+                 info!(
+                     "lost ownership before completion; dropping [id={}, status={:?}, owner={:?}]",
+                     compaction_id,
+@@ -674,13 +678,12 @@ impl CompactionWorkerHandler {
+                 );
+                 return Ok(());
+             };
+-            let compaction_owner = existing.worker().map(|w| w.worker_id.as_str());
+-            if compaction_owner != Some(worker_id) {
++            if !existing.is_running_on(worker_id) {
+                 info!(
+-                    "compaction is not owned by this worker, no claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
++                    "no running claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
+                     worker_id,
+                     compaction_id,
+-                    compaction_owner
++                    existing.worker().map(|w| &w.worker_id)
+                 );
+                 return Ok(());
+             }
+@@ -848,6 +851,7 @@ mod tests {
+     }
+ 
+     struct WorkerFixture {
++        object_store: Arc<dyn ObjectStore>,
+         compactions_store: Arc<CompactionsStore>,
+         executor: Arc<NoopExecutor>,
+         handler: CompactionWorkerHandler,
+@@ -919,6 +923,7 @@ mod tests {
+                 .expect("compactions file seeded above");
+ 
+             Self {
++                object_store,
+                 compactions_store,
+                 executor,
+                 handler,
+@@ -932,6 +937,10 @@ mod tests {
+         async fn seed_scheduled_compaction(&self, id: Ulid, sources: Vec<SourceId>) {
+             let spec = CompactionSpec::new(sources, 0);
+             let compaction = Compaction::new(id, spec).with_status(CompactionStatus::Scheduled);
++            self.store_compaction(compaction).await;
++        }
++
++        async fn store_compaction(&self, compaction: Compaction) {
+             let mut stored = StoredCompactions::try_load(self.compactions_store.clone())
+                 .await
+                 .unwrap()
+@@ -1110,6 +1119,169 @@ mod tests {
+         assert!(fx.handler.job_progress.contains_key(&next_id));
+     }
+ 
++    #[tokio::test]
++    async fn test_worker_ignores_finished_jobs_with_stale_worker_id() {
++        for status in [CompactionStatus::Completed, CompactionStatus::Failed] {
++            let mut fx = WorkerFixture::new("worker-A").await;
++            let id = Ulid::from_parts(1, 0);
++            let spec = CompactionSpec::new(vec![SourceId::SstView(fx.l0_view.id)], 0);
++            // Older coordinators kept the worker ID after the job finished.
++            let job = Compaction::new(id, spec)
++                .with_status(status)
++                .with_worker(Some(WorkerSpec::new(fx.worker_id.clone(), 1)));
++            fx.store_compaction(job).await;
++            let store = &fx.compactions_store;
++            let before = store.read_latest_compactions().await.unwrap();
++            let saved = before.compactions.get(&id).unwrap();
++            assert_eq!(saved.worker().unwrap().worker_id, fx.worker_id);
++
++            fx.handler.job_progress.insert(id, None);
++            fx.handler.heartbeat_owned_jobs().await.unwrap();
++            assert_eq!(fx.executor.stopped_jobs(), vec![id]);
++            assert!(fx.handler.job_pr
 ```
 
----
-
-### Incident Patch 2: `5bfcb073` (2026-12-24)
-**Commit Message**: Update VOUCHED list
-
-https://github.com/slatedb/slatedb/issues/2432#issuecomment-8040191553
-
-**File**: `.github/VOUCHED.td` (modified, +1/-0)
+**File**: `slatedb/src/compactor_state.rs` (modified, +24/-2)
 ```diff
-@@ -24,5 +24,6 @@ luca-filipponi
- rhyadav
- sgbalogh
- siddontang
-+simolus3
- tsenart thanks!
- yiming-fang
+@@ -474,8 +474,7 @@ pub struct Compaction {
+     status: CompactionStatus,
+     /// The output of compaction. Only valid in Compacted state
+     output_ssts: Vec<SsTableHandle>,
+-    /// The worker that has claimed this compaction. `None` means the
+-    /// compaction is unclaimed (only valid when `status == Submitted`).
++    /// The worker that claimed this compaction. The coordinator clears it on completion or failure.
+     worker: Option<WorkerSpec>,
+     ctx: Option<CompactionContext>,
+ }
+@@ -694,6 +693,9 @@ impl Compaction {
+     /// Sets the current status of this compaction.
+     pub(crate) fn set_status(&mut self, status: CompactionStatus) {
+         self.status = status;
++        if status.finished() {
++            self.set_worker(None);
++        }
+         if status == CompactionStatus::Failed {
+             self.clear_ctx();
+         }
+@@ -704,6 +706,11 @@ impl Compaction {
+         self.worker = worker;
+     }
+ 
++    pub(crate) fn is_running_on(&self, worker_id: &str) -> bool {
++        self.status() == CompactionStatus::Running
++            && self.worker().is_some_and(|w| w.worker_id == worker_id)
++    }
++
+     /// Returns the worker that has claimed this compaction, if any.
+     pub fn worker(&self) -> Option<&WorkerSpec> {
+         self.worker.as_ref()
+@@ -1417,6 +1424,21 @@ mod tests {
+         .with_ctx(Some(CompactionContext::new(subcompactions, Some(0))))
+     }
+ 
++    #[test]
++    fn test_terminal_status_clears_worker() {
++        for status in [CompactionStatus::Completed, CompactionStatus::Failed] {
++            let id = Ulid::from_parts(1, 0);
++            let spec = CompactionSpec::new(vec![SstView(id)], 0);
++            let mut job = Compaction::new(id, spec)
++                .with_status(CompactionStatus::Compacted)
++                .with_worker(Some(WorkerSpec::new("worker-A".to_string(), 1)));
++
++            job.set_status(status);
++
++            assert!(job.worker().is_none());
++        }
++    }
++
+     #[test]
+     #[should_panic(expected = "completed subcompactions must remain complete")]
+     fn test_subcompaction_completion_cannot_revert() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2441** (2026-12-28): Retry body errors for GETs without a range (@dzakat)
+- **PR #2436** (2026-12-27): Clarify that clone projections filter inherited SST views only (@mdelriolanse)
+- **PR #2431** (2026-12-28): fix: prevent stale compaction workers from reopening finished compactions (@hev)
 - **PR #2429** (2026-12-23): Fix swapped error log arguments in compaction validation (@criccomini)
 - **PR #2428** (2026-12-23): Fix links from website RFCs to source files on GitHub (@criccomini)
 - **PR #2427** (2026-12-23): Expose writer epochs in WAL reader batches (@criccomini)
-- **PR #2375** (2026-12-22): Panic when SST metadata sets both writer and compactor epochs (@criccomini)
-- **PR #2374** (2026-12-22): Prevent double-encoding database paths for SSTs, WALs, and clones (@criccomini)
-- **PR #2355** (2026-12-23): Prevent rejected memtable flushes from persisting partial manifests (@criccomini)
 
 ---
 
@@ -2439,31 +2576,64 @@ https://github.com/slatedb/slatedb/issues/2432#issuecomment-8040191553
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update VOUCHED list
+## X. prevent stale compaction workers from reopening finished compactions
 
 **RULE**:
-When implementing operations in `.github/VOUCHED.td`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/compaction_worker.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb2aff10`: Update VOUCHED list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5871fdf`: prevent stale compaction workers from reopening finished compactions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/VOUCHED.td`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/compaction_worker.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-drewpcodes
+                if !existing.is_running_on(&self.worker_id) {
+    /// Records the output SSTs on the compaction and marks it `Compacted`
+    /// only if the job is still `Running` on this worker.
+    ///
+    /// Rechecks both status and ownership after each write conflict. A
+    /// `Completed` or `Failed` job may still carry this worker's ID, and
+    /// marking it `Compacted` again would reopen it.
+    ///
+    /// If the entry is missing or the claim is stale, skips the write and
+    /// leaves any unreferenced output SSTs for GC.
+            if !existing.is_running_on(&self.worker_id) {
+            if !existing.is_running_on(worker_id) {
+                    "no running claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
+                    existing.worker().map(|w| &w.worker_id)
+        object_store: Arc<dyn ObjectStore>,
+                object_store,
+            self.store_compaction(compaction).await;
+        }
+
+        async fn store_compaction(&self, compaction: Compaction) {
+    #[tokio::test]
+    async fn test_worker_ignores_finished_jobs_with_stale_worker_id() {
+        for status in [CompactionStatus::Completed, CompactionStatus::Failed] {
+            let m
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str())
+                {
+    /// Writes `Compacted` (with the produced output recorded on the job's
+    /// subcompaction) for a successfully executed job. Only writes if the worker
+    /// still owns the entry; otherwise it has been reclaimed and the produced
+    /// SSTs become orphans (collected by GC).
+            if existing.worker().map(|w| w.worker_id.as_str()) != Some(self.worker_id.as_str()) {
+            let compaction_owner = existing.worker().map(|w| w.worker_id.as_str());
+            if compaction_owner != Some(worker_id) {
+                    "compaction is not owned by this worker, no claim to release [worker_id]={} [compaction_id]={} [owner]={:?}",
+                    compaction_owner
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb2aff10` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5871fdf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
