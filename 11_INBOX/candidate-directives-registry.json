@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T00:23:45.150Z",
+  "last_updated": "2026-12-28T00:42:29.874Z",
   "directives": [
     {
       "id": "CD-001",
@@ -197112,6 +197112,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0A6C09-draft-nuc-284-interactive-bail-on-error.md",
       "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-YVH3",
+      "directive_title": "Add update-changelog skill and document changelog guidelines in AGENTS.md",
+      "source_repo": "msasikanth-twine-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YVH3-add-update-changelog-skill-and-document-changelog-guidelines-in-agents-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-YLWN",
+      "directive_title": "avoid panics when marshaling embedded and unexported fields",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "16726c79",
+      "staged_file": "11_INBOX/candidate-directives/CD-YLWN-avoid-panics-when-marshaling-embedded-and-unexported-fields.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YQ79",
+      "directive_title": "phrase_match misses rows when tokens of the analyzer overlap",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "a6520fa2",
+      "staged_file": "11_INBOX/candidate-directives/CD-YQ79-phrase_match-misses-rows-when-tokens-of-the-analyzer-overlap.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-28",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-DBF75F",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DBF75F-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-C94CDF",
+      "directive_title": "Add update-changelog skill and document changelog guidelines in AGENTS.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "msasikanth-twine",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C94CDF-add-update-changelog-skill-and-document-.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-YY5U",
+      "directive_title": "mapping): avoid panics when marshaling embedded and unexported fields",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YY5U-mapping-avoid-panics-when-marshaling-embedded-and-unexported-fields.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "G"
     }
   ]
 }

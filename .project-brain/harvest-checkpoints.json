@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T00:23:33.888Z",
+  "last_updated": "2026-12-28T00:42:19.050Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1880,14 +1880,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "cd6a75819d7be0a13cbe6f7bdc70b2082581d7483e5d0e22fdfbf2222f99467b",
-      "verified_at": "2026-12-25T00:50:31.997Z",
+      "content_hash": "47ddd7f3a0ffe6720c8856fabc32976bd3496089ef648a36378425357e66d099",
+      "verified_at": "2026-12-28T00:42:02.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T00:50:31.997Z"
+      "last_updated": "2026-12-28T00:42:02.087Z"
     },
     "ZHangZHengEric/Sage": {
       "repository": "ZHangZHengEric/Sage",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "b6a3af8a4f9a0ad213d952f25bcf6211fb91b43a7053d78d0b402ab973f58644",
-      "verified_at": "2026-12-26T08:41:51.280Z",
+      "content_hash": "6b696e4b127f5c66a2f433cfd738ec0e54051dc0e4d1f9e19929c466e5983c07",
+      "verified_at": "2026-12-28T00:42:19.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T08:41:51.280Z"
+      "last_updated": "2026-12-28T00:42:19.049Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "78c5807abf7ff91f62959df720aea6cf3e75474286310c7cb2d62436f2b1b6e9",
-      "verified_at": "2026-12-26T13:11:53.140Z",
+      "content_hash": "885d7863e73ad6607683de2a02365916d2be3ce892dc01c574f6af8b5e1e913d",
+      "verified_at": "2026-12-28T00:42:13.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T13:11:53.140Z"
+      "last_updated": "2026-12-28T00:42:13.476Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "824092cdc9dca9be37c801c995f3f9a9a670558a0be9e14d1058552dce658d01",
-      "verified_at": "2026-12-25T01:06:37.075Z",
+      "content_hash": "dffb505065850d78d4f0d73a7afe650b54812c21b96d3433ab13be219aebda2f",
+      "verified_at": "2026-12-28T00:42:08.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T01:06:37.075Z"
+      "last_updated": "2026-12-28T00:42:08.593Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",

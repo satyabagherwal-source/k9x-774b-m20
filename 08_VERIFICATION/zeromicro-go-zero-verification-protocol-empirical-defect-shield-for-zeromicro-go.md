@@ -4,22 +4,22 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "d5073762",
+  "source_version": "16726c79",
   "license": "MIT",
-  "timestamp": "2026-12-26T13:11:53.601Z",
+  "timestamp": "2026-12-28T00:42:13.991Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `d5073762`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T13:11:53.601Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `16726c79`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T00:42:13.991Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zeromicro/go-zero` (Commit: `d5073762`)
+- **Target Repository**: `zeromicro/go-zero` (Commit: `16726c79`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T13:11:50.888Z  
+> **Harvest Timestamp**: 2026-12-28T00:42:10.912Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33489 stars
+- **Stars / Engagement**: 33487 stars
 
 ---
 
@@ -1251,10 +1251,14 @@ package codec
 import (
 	"bytes"
 	"compress/gzip"
+	"errors"
 	"io"
 )
 
 const unzipLimit = 100 * 1024 * 1024 // 100MB
+
+// errUnzipLimitExceeded indicates that the uncompressed data exceeds unzipLimit.
+var errUnzipLimitExceeded = errors.New("uncompressed data exceeds the limit of 100MB")
 
 // Gzip compresses bs.
 func Gzip(bs []byte) []byte {
@@ -1268,7 +1272,12 @@ func Gzip(bs []byte) []byte {
 }
 
 // Gunzip uncompresses bs.
+// It returns an error if the uncompressed data exceeds 100MB.
 func Gunzip(bs []byte) ([]byte, error) {
+	return gunzip(bs, unzipLimit)
+}
+
+func gunzip(bs []byte, limit int64) ([]byte, error) {
 	r, err := gzip.NewReader(bytes.NewBuffer(bs))
 	if err != nil {
 		return nil, err
@@ -1276,8 +1285,13 @@ func Gunzip(bs []byte) ([]byte, error) {
 	defer r.Close()
 
 	var c bytes.Buffer
-	if _, err = io.Copy(&c, io.LimitReader(r, unzipLimit)); err != nil {
+	// read one more byte than the limit to tell oversized data from data of exactly the limit
+	n, err := io.Copy(&c, io.LimitReader(r, limit+1))
+	if err != nil {
 		return nil, err
+	}
+	if n > limit {
+		return nil, errUnzipLimitExceeded
 	}
 
 	return c.Bytes(), nil
@@ -1316,456 +1330,878 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6418bcbe` (2026-12-25)
-**Commit Message**: fix(mathx): avoid overflowing the total count in CalcEntropy (#6020)
-
-**File**: `core/mathx/entropy.go` (modified, +3/-3)
-```diff
-@@ -11,13 +11,13 @@ func CalcEntropy(m map[any]int) float64 {
- 	}
- 
- 	var entropy float64
--	var total int
-+	var total float64
- 	for _, v := range m {
--		total += v
-+		total += float64(v)
- 	}
- 
- 	for _, v := range m {
--		proba := float64(v) / float64(total)
-+		proba := float64(v) / total
- 		if proba < epsilon {
- 			proba = epsilon
- 		}
-```
-
-**File**: `core/mathx/entropy_test.go` (modified, +6/-0)
-```diff
-@@ -1,11 +1,17 @@
- package mathx
- 
- import (
-+	"math"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
- )
- 
-+func TestCalcEntropyLargeCounts(t *testing.T) {
-+	counts := map[any]int{"a": math.MaxInt, "b": math.MaxInt}
-+	assert.InDelta(t, 1, CalcEntropy(counts), 1e-12)
-+}
-+
- func TestCalcEntropy(t *testing.T) {
- 	const total = 1000
- 	const count = 100
-```
-
----
-
-### Incident Patch 2: `641f9190` (2026-12-25)
-**Commit Message**: fix(sqlx): prevent panic when scanning nil multi-level pointer fields (#6026)
-
-**File**: `core/stores/sqlx/orm.go` (modified, +2/-4)
-```diff
-@@ -77,8 +77,7 @@ func getValueInterface(value reflect.Value) (any, error) {
- 	}
- 
- 	if value.Kind() == reflect.Pointer && value.IsNil() {
--		baseValueType := mapping.Deref(value.Type())
--		value.Set(reflect.New(baseValueType))
-+		value.Set(reflect.New(value.Type().Elem()))
- 	}
- 
- 	return value.Addr().Interface(), nil
-@@ -405,8 +404,7 @@ func unwrapFields(v reflect.Value) []reflect.Value {
- 		}
- 
- 		if child.Kind() == reflect.Ptr && child.IsNil() {
--			baseValueType := mapping.Deref(child.Type())
--			child.Set(reflect.New(baseValueType))
-+			child.Set(reflect.New(child.Type().Elem()))
- 		}
- 
- 		child = reflect.Indirect(child)
-```
-
-**File**: `core/stores/sqlx/orm_test.go` (modified, +45/-0)
-```diff
-@@ -10,6 +10,7 @@ import (
- 
- 	"github.com/DATA-DOG/go-sqlmock"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"github.com/zeromicro/go-zero/core/stores/dbtest"
- )
- 
-@@ -450,6 +451,50 @@ func TestUnmarshalRowStructWithTagsWrongColumns(t *testing.T) {
- 	})
- }
- 
-+func TestUnmarshalRowPositionalNestedPointers(t *testing.T) {
-+	dbtest.RunTest(t, func(db *sql.DB, mock sqlmock.Sqlmock) {
-+		rs := sqlmock.NewRows([]string{"id", "name"}).AddRow(nil, "alice")
-+		mock.ExpectQuery("select").WillReturnRows(rs)
-+		var row struct {
-+			ID   **int64
-+			Name ***string
-+		}
-+		err := query(context.Background(), db, func(rows *sql.Rows) error {
-+			return unmarshalRow(&row, rows, true)
-+		}, "select")
-+		require.NoError(t, err)
-+		// Positional scans target the pointee, so NULL clears the inner pointer.
-+		require.NotNil(t, row.ID)
-+		require.Nil(t, *row.ID)
-+		require.NotNil(t, row.Name)
-+		require.NotNil(t, *row.Name)
-+		require.NotNil(t, **row.Name)
-+		require.Equal(t, "alice", ***row.Name)
-+	})
-+}
-+
-+func TestUnmarshalRowsTaggedDoublePointer(t *testing.T) {
-+	dbtest.RunTest(t, func(db *sql.DB, mock sqlmock.Sqlmock) {
-+		rs := sqlmock.NewRows([]string{"id"}).AddRow(1).AddRow(nil).AddRow(2)
-+		mock.ExpectQuery("select").WillReturnRows(rs)
-+		var result []struct {
-+			ID **int64 `db:"id"`
-+		}
-+		err := query(context.Background(), db, func(rows *sql.Rows) error {
-+			return unmarshalRows(&result, rows, true)
-+		}, "select")
-+		require.NoError(t, err)
-+		require.Len(t, result, 3)
-+		require.NotNil(t, result[0].ID)
-+		require.NotNil(t, *result[0].ID)
-+		require.EqualValues(t, 1, **result[0].ID)
-+		require.Nil(t, result[1].ID)
-+		require.NotNil(t, result[2].ID)
-+		require.NotNil(t, *result[2].ID)
-+		require.EqualValues(t, 2, **result[2].ID)
-+	})
-+}
-+
- func TestUnmarshalRowsBool(t *testing.T) {
- 	dbtest.RunTest(t, func(db *sql.DB, mock sqlmock.Sqlmock) {
- 		expect := []bool{true, false}
-```
-
----
-
-### Incident Patch 3: `d5073762` (2026-12-25)
-**Commit Message**: fix(mapping): parse duration strings in slices and maps (#6024)
+### Incident Patch 1: `58fe55c1` (2026-12-27)
+**Commit Message**: fix(mapping): avoid panics when marshaling embedded and unexported fields (#6031)
 
 Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
 
-**File**: `core/mapping/unmarshaler.go` (modified, +91/-18)
+**File**: `core/mapping/marshaler.go` (modified, +74/-25)
 ```diff
-@@ -33,13 +33,18 @@ var (
- 	durationType        = reflect.TypeOf(time.Duration(0))
- 	cacheKeys           = make(map[string][]string)
- 	cacheKeysLock       sync.Mutex
--	defaultCache        = make(map[string]any)
-+	defaultCache        = make(map[sliceDefaultKey]any)
- 	defaultCacheLock    sync.Mutex
- 	emptyMap            = map[string]any{}
- 	emptyValue          = reflect.ValueOf(lang.Placeholder)
- )
- 
- type (
-+	sliceDefaultKey struct {
-+		elemType reflect.Type
-+		value    string
-+	}
-+
- 	// Unmarshaler is used to unmarshal with the given tag key.
- 	Unmarshaler struct {
- 		key  string
-@@ -112,19 +117,61 @@ func (u *Unmarshaler) fillMapFromString(value reflect.Value, mapValue any) error
- 		return errValueNotSettable
+@@ -24,26 +24,38 @@ const (
+ //		Foo
+ //		Bar string  `json:"bar"`
+ //	}
++//
++// Unexported fields are ignored, except for exported members of embedded structs.
++// A nil embedded struct pointer is an error unless the field is optional.
+ func Marshal(val any) (map[string]map[string]any, error) {
+ 	ret := make(map[string]map[string]any)
+-	tp := reflect.TypeOf(val)
+-	if tp.Kind() == reflect.Ptr {
+-		tp = tp.Elem()
+-	}
+-	rv := reflect.ValueOf(val)
+-	if rv.Kind() == reflect.Ptr {
+-		rv = rv.Elem()
++	if err := processMembers(reflect.Indirect(reflect.ValueOf(val)), ret, nil); err != nil {
++		return nil, err
  	}
  
-+	var str string
- 	switch v := mapValue.(type) {
- 	case fmt.Stringer:
--		if err := jsonx.UnmarshalFromString(v.String(), value.Addr().Interface()); err != nil {
--			return err
--		}
-+		str = v.String()
- 	case string:
--		if err := jsonx.UnmarshalFromString(v, value.Addr().Interface()); err != nil {
--			return err
--		}
-+		str = v
- 	default:
- 		return errUnsupportedType
- 	}
- 
-+	t := value.Type()
-+	if t.Kind() == reflect.Map && t.Key() == reflect.TypeFor[string]() && Deref(t.Elem()) == durationType &&
-+		!value.Addr().Type().Implements(reflect.TypeFor[json.Unmarshaler]()) {
-+		return fillDurationMapFromString(value, str)
-+	}
-+
-+	return jsonx.UnmarshalFromString(str, value.Addr().Interface())
+-	for i := 0; i < tp.NumField(); i++ {
+-		field := tp.Field(i)
+-		value := rv.Field(i)
+-		if err := processMember(field, value, ret); err != nil {
+-			return nil, err
++	return ret, nil
 +}
 +
-+func fillDurationMapFromString(value reflect.Value, str string) error {
-+	var entries map[string]any
-+	if err := jsonx.UnmarshalFromString(str, &entries); err != nil {
-+		return err
-+	}
-+
-+	// Match encoding/json: null clears the map, while objects reuse existing entries.
-+	if entries == nil {
-+		value.SetZero()
-+		return nil
-+	}
-+	if value.IsNil() {
-+		value.Set(reflect.MakeMapWithSize(value.Type(), len(entries)))
-+	}
-+
-+	elemType := value.Type().Elem()
-+	for key, entry := range entries {
-+		elem := reflect.New(elemType).Elem()
-+		switch v := entry.(type) {
-+		case nil:
-+			// Keep the zero value.
-+		case string:
-+			if err := fillDurationElement(elemType, elem, v); err != nil {
-+				return err
++// embeddedStruct reports whether v resolves to a struct. An invalid result
++// with ok=true means that a pointer in the chain was nil.
++func embeddedStruct(v reflect.Value) (reflect.Value, bool) {
++	t := v.Type()
++	var seen []reflect.Type
++	for t.Kind() == reflect.Ptr {
++		// Only named pointer types can form recursive pointer chains.
++		if t.Name() != "" {
++			if slices.Contains(seen, t) {
++				return reflect.Value{}, false
 +			}
-+		case json.Number:
-+			if err := setValueFromString(durationType.Kind(), elem, v.String()); err != nil {
-+				return err
-+			}
-+		default:
-+			return errTypeMismatch
++			seen = append(seen, t)
 +		}
-+
-+		value.SetMapIndex(reflect.ValueOf(key), elem)
-+	}
-+
- 	return nil
++		t = t.Elem()
++		if v.IsValid() {
++			v = v.Elem()
+ 		}
+ 	}
+ 
+-	return ret, nil
++	return v, t.Kind() == reflect.Struct
  }
  
-@@ -146,12 +193,12 @@ func (u *Unmarshaler) fillSlice(fieldType reflect.Type, value reflect.Value,
- 	dereffedBaseType := Deref(baseType)
- 	dereffedBaseKind := dereffedBaseType.Kind()
- 	if refValue.Len() == 0 {
--		SetValue(fieldType, value, reflect.MakeSlice(reflect.SliceOf(baseType), 0, 0))
-+		SetValue(fieldType, value, reflect.MakeSlice(Deref(fieldType), 0, 0))
+ func getTag(field reflect.StructField) (string, bool) {
+@@ -66,7 +78,23 @@ func insertValue(collector map[string]map[string]any, tag string, key string, va
+ }
+ 
+ func processMember(field reflect.StructField, value reflect.Value,
+-	collector map[string]map[string]any) error {
++	collector map[string]map[string]any, parents []reflect.Value) error {
++	// an embedded interface is treated as the value it holds.
++	if field.Anonymous && field.IsExported() && value.Kind() == reflect.Interface && !value.IsNil() {
++		value = value.Elem()
++	}
++
++	var embedded reflect.Value
++	var isStruct bool
++	if field.Anonymous {
++		embedded, isStruct = embeddedStruct(value)
++	}
++
++	// the exported fields of an unexported embedded struct are still accessible.
++	if !field.IsExported() && !isStruct {
++		return nil
++	}
++
+ 	var key string
+ 	var opt *fieldOptions
+ 	var err error
+@@ -79,30 +107,47 @@ func processMember(field reflect.StructField, value reflect.Value,
+ 		if err != nil {
+ 			return err
+ 		}
++	}
++
++	if isStruct && !embedded.IsValid() {
++		if opt != nil && opt.Optional {
++			return nil
++		}
+ 
++		return fmt.Errorf("field %q is nil", field.Name)
++	}
++
++	if ok {
+ 		if err = validate(field, value, opt); err != nil {
+ 			return err
+ 		}
+ 	}
+ 
++	if isStruct {
++		if slices.Contains(parents, embedded) {
++			return fmt.Errorf("cyclic embedded field %q", field.Name)
++		}
++
++		return processMembers(embedded, collector, append(parents, embedded))
++	}
++
+ 	val := value.Interface()
+ 	if opt != nil && opt.FromString {
+ 		val = fmt.Sprint(val)
+ 	}
+ 
+-	if field.Anonymous {
+-		anonCollector, err := Marshal(val)
+-		if err != nil {
+-			return err
+-		}
++	insertValue(collector, tag, key, val)
+ 
+-		for anonTag, anonMap := range anonCollector {
+-			for anonKey, anonVal := range anonMap {
+-				insertValue(collector, anonTag, anonKey, anonVal)
+-			}
++	return nil
++}
++
++func processMembers(value reflect.Value, collector map[string]map[string]any,
++	parents []reflect.Value) error {
++	tp := value.Type()
++	for i := 0; i < tp.NumField(); i++ {
++		if err := processMember(tp.Field(i), value.Field(i), collector, parents); err != nil {
++			return err
+ 		}
+-	} else {
+-		insertValue(collector, tag, key, val)
+ 	}
+ 
+ 	return nil
+@@ -123,6 +168,10 @@ func validate(field reflect.StructField, value reflect.Value, opt *fieldOptions)
  		return nil
  	}
  
- 	var valid bool
--	conv := reflect.MakeSlice(reflect.SliceOf(baseType), refValue.Len(), refValue.Cap())
-+	conv := reflect.MakeSlice(Deref(fieldType), refValue.Len(), refValue.Cap())
- 
- 	for i := 0; i < refValue.Len(); i++ {
- 		ithValue := refValue.Index(i).Interface()
-@@ -168,7 +215,7 @@ func (u *Unmarshaler) fillSlice(fieldType reflect.Type, value reflect.Value,
- 				return err
- 			}
- 		case reflect.Slice:
--			if err := u.fillSlice(dereffedBaseType, conv.Index(i), ithValue, sliceFullName); err != nil {
-+			if err := u.fillSlice(baseType, conv.Index(i), ithValue, sliceFullName); err != nil {
- 				return err
- 			}
- 		default:
-@@ -202,8 +249,8 @@ func (u *Unmarshaler) fillSliceFromString(fieldType reflect.Type, value reflect.
- 	}
- 
- 	baseFieldType := Deref(fieldType).Elem()
--	baseFieldKind := baseFieldType.Kind()
--	conv := reflect.MakeSlice(reflect.SliceOf(baseFieldType), len(slice), cap(slice))
-+	baseFieldKind := Deref(baseFieldType).Kind()
-+	conv := reflect.MakeSlice(Deref(fieldType), len(slice), cap(slice))
- 
- 	for i := 0; i < len(slice); i++ {
- 		if err := u.fillSliceValue(conv, i, baseFieldKind, slice[i], fullName); err != nil {
-@@ -228,6 +275,10 @@ func (u *Unmarshaler) fillSliceValue(slice reflect.Value, index int,
- 	case fmt.Stringer:
- 		return setValueFromString(baseKind, ithVal, v.String())
- 	case string:
-+		if Deref(ithValType) == durationType {
-+			return fillDurationElement(ithValType, ithVal, v)
-+		}
++	if !value.CanInterface() && (len(opt.Options) > 0 || opt.Range != nil) {
++		return fmt.Errorf("cannot validate unexported field %q", field.Name)
++	}
 +
- 		return setValueFromString(baseKind, ithVal, v)
- 	case map[string]any:
- 		// deref to handle both pointer and non-pointer types.
-@@ -266,19 +317,24 @@ func (u *Unmarshaler) fillSliceValue(slice reflect.Value, index int,
- func (u *Unmarshaler) fillSliceWithDefault(derefedType reflect.Type, value reflect.Value,
- 	defaultValue, fullName string) error {
- 	baseFieldType := Deref(derefedType.Elem())
--	baseFieldKind := baseFieldType.Kind()
-+	key := sliceDefaultKey{elemType: baseFieldType, value: defaultValue}
- 	defaultCacheLock.Lock()
--	slice, ok := defaultCache[defaultValue]
-+	slice, ok := defaultCache[key]
- 	defaultCacheLock.Unlock()
- 	if !ok {
--		if baseFieldKind == reflect.String {
-+		if baseFieldType.Kind() == reflect.String {
- 			slice = parseGroupedSegments(defaultValue)
- 		} e
+ 	if len(opt.Options) > 0 {
+ 		if err := validateOptions(value, opt); err != nil {
+ 			return err
 ```
 
-**File**: `core/mapping/unmarshaler_test.go` (modified, +134/-0)
+**File**: `core/mapping/marshaler_test.go` (modified, +200/-0)
 ```diff
-@@ -245,6 +245,140 @@ func TestUnmarshalDurationPtr(t *testing.T) {
- 	}
+@@ -146,6 +146,206 @@ func TestMarshal_Anonymous(t *testing.T) {
+ 	})
  }
  
-+func TestUnmarshalDurationSlice(t *testing.T) {
-+	type inner struct {
-+		Durations    []time.Duration   `key:"durations"`
-+		PtrDurations []*time.Duration  `key:"ptrs"`
-+		Nested       [][]time.Duration `key:"nested"`
-+		FromString   []time.Duration   `key:"fromString"`
-+		Numbers      []time.Duration   `key:"numbers"`
-+		Default      []time.Duration   `key:"default,default=[1s,200ms]"`
-+	}
-+	m := map[string]any{
-+		"durations":  []any{"5s", "100ms"},
-+		"ptrs":       []any{"1h"},
-+		"nested":     []any{[]any{"1s"}, []any{"2s", "3s"}},
-+		"fromString": `["1m","2m"]`,
-+		"numbers":    []any{json.Number("5"), "10"},
++func TestMarshal_AnonymousPtr(t *testing.T) {
++	type BaseHeader struct {
++		Token string `header:"token"`
 +	}
 +
-+	var in inner
-+	if assert.NoError(t, UnmarshalKey(m, &in)) {
-+		assert.Equal(t, []time.Duration{5 * time.Second, 100 * time.Millisecond}, in.Durations)
-+		assert.Len(t, in.PtrDurations, 1)
-+		assert.Equal(t, time.Hour, *in.PtrDurations[0])
-+		assert.Equal(t, [][]time.Duration{{time.Second}, {2 * time.Second, 3 * time.Second}}, in.Nested)
-+		assert.Equal(t, []time.Duration{time.Minute, 2 * time.Minute}, in.FromString)
-+		assert.Equal(t, []time.Duration{5, 10}, in.Numbers)
-+		assert.Equal(t, []time.Duration{time.Second, 200 * time.Millisecond}, in.Default)
-+	}
++	t.Run("set", func(t *testing.T) {
++		m, err := Marshal(struct {
++			*BaseHeader
++			ID int `path:"id"`
++		}{BaseHeader: &BaseHeader{Token: "token_xxx"}, ID: 1})
++		assert.NoError(t, err)
++		assert.Equal(t, map[string]map[string]any{
++			"header": {"token": "token_xxx"},
++			"path":   {"id": 1},
++		}, m)
++	})
 +
-+	m["durations"] = []any{"5 seconds"}
-+	assert.ErrorContains(t, UnmarshalKey(m, &in), "5 seconds")
++	t.Run("nil", func(t *testing.T) {
++		_, err := Marshal(struct {
++			*BaseHeader
++			ID int `path:"id"`
++		}{ID: 1})
++		assert.EqualError(t, err, `field "BaseHeader" is nil`)
++	})
++
++	t.Run("nil optional", func(t *testing.T) {
++		m, err := Marshal(struct {
++			*BaseHeader `header:",optional"`
++			ID          int `path:"id"`
++		}{ID: 1})
++		assert.NoError(t, err)
++		assert.Equal(t, map[string]map[string]any{"path": {"id": 1}}, m)
++	})
 +}
 +
-+func TestUnmarshalDurationSliceDefaults(t *testing.T) {
-+	var in struct {
-+		Empty   []time.Duration `key:"empty,default=[]"`
-+		Ints    []int           `key:"ints,default=[]"`
-+		Strings []string        `key:"strings,default=[\"123\",\"456\"]"`
-+		Numbers []time.Duration `key:"numbers,default=[\"123\",\"456\"]"`
-+		Quoted  []time.Duration `key:"quoted,default=[\"1s\",\"200ms\"]"`
-+	}
++func TestMarshal_AnonymousNonStruct(t *testing.T) {
++	type ID string
 +
-+	err := UnmarshalKey(map[string]any{}, &in)
++	m, err := Marshal(struct {
++		ID   `path:"id"`
++		Page int `form:"page"`
++	}{ID: "abc", Page: 1})
 +	assert.NoError(t, err)
-+	assert.Equal(t, []time.Duration{}, in.Empty)
-+	assert.Equal(t, []int{}, in.Ints)
-+	assert.Equal(t, []time.Duration{123, 456}, in.Numbers)
-+	assert.Equal(t, []time.Duration{time.Second, 200 * time.Millisecond}, in.Quoted)
++	assert.Equal(t, map[string]map[string]any{
++		"path": {"id": ID("abc")},
++		"form": {"page": 1},
++	}, m)
 +}
 +
-+func TestUnmarshalDurationMap(t *testing.T) {
++func TestMarshal_AnonymousInterface(t *testing.T) {
++	type (
++		Base       any
++		BaseHeader struct {
++			Token string `header:"token"`
++		}
++		request struct {
++			Base
++			ID int `path:"id"`
++		}
++	)
++
++	m, err := Marshal(request{Base: BaseHeader{Token: "token_xxx"}, ID: 1})
++	assert.NoError(t, err)
++	assert.Equal(t, map[string]map[string]any{
++		"header": {"token": "token_xxx"},
++		"path":   {"id": 1},
++	}, m)
++
++	m, err = Marshal(request{ID: 1})
++	assert.NoError(t, err)
++	assert.Equal(t, map[string]map[string]any{
++		emptyTag: {"Base": nil},
++		"path":   {"id": 1},
++	}, m)
++
++	_, err = Marshal(request{Base: (*BaseHeader)(nil), ID: 1})
++	assert.EqualError(t, err, `field "Base" is nil`)
++}
++
++func TestMarshal_Unexported(t *testing.T) {
++	type (
++		baseHeader struct {
++			Token string `header:"token"`
++			cache string
++		}
++		id   string
++		data any
++	)
++
++	m, err := Marshal(struct {
++		baseHeader
++		id
++		data
++		ID    int `path:"id"`
++		cache string
++	}{
++		baseHeader: baseHeader{Token: "token_xxx", cache: "a"},
++		id:         "b",
++		data:       baseHeader{Token: "token_yyy"},
++		ID:         1,
++		cache:      "c",
++	})
++	assert.NoError(t, err)
++	assert.Equal(t, map[string]map[string]any{
++		"header": {"token": "token_xxx"},
++		"path":   {"id": 1},
++	}, m)
++}
++
++func TestMarshal_AnonymousInterfacePointerChain(t *testing.T) {
++	type Base any
++	type header struct {
++		Token string `header:"token"`
++	}
++	type request struct{ Base }
++	type optional struct {
++		Base `header:",optional,options=[a,b]"`
++	}
++
++	h := &header{Token: "abc"}
++	p := &h
++	m, err := Marshal(request{&p})
++	assert.NoError(t, err)
++	assert.Equal(t, map[string]map[string]any{"header": {"token": "abc"}}, m)
++
++	h = nil
++	for _, v := range []any{&p, p, (**header)(nil)} {
++		m, err = Marshal(request{v})
++		assert.Nil(t, m)
++		assert.EqualError(t, err, `field "Base" is nil`)
++
++		m, err = Marshal(optional{v})
++		assert.NoError(t, err)
++		assert.Empty(t, m)
++	}
++
++	n := 42
++	ptr := &n
++	m, err = Marshal(request{&ptr})
++	assert.NoError(t, err)
++	assert.Same(t, &ptr, m[emptyTag]["Base"])
++}
++
++func TestMarshal_UnexportedEmbeddedValidation(t *testing.T) {
 +	type inner struct {
-+		Durations    map[string]time.Duration   `key:"durations"`
-+		PtrDurations map[string]*time.Duration  `key:"ptrs"`
-+		Slices       map[string][]time.Duration `key:"slices"`
-+	}
-+	m := map[string]any{
-+		"durations": map[string]any{"/a": "5s", "/b": json.Number("10")},
-+		"ptrs":      map[string]any{"/a": "1h"},
-+		"slices":    map[string]any{"/a": []any{"1s", "2s"}},
++		Token string `header:"token,options=[a,b]"`
 +	}
 +
-+	var in inner
-+	if assert.NoError(t, UnmarshalKey(m, &in)) {
-+		assert.Equal(t, map[string]time.Duration{"/a": 5 * time.Second, "/b": 10}, in.Durations)
-+		assert.Equal(t, time.Hour, *in.PtrDurations["/a"])
-+		assert.Equal(t, map[string][]time.Duration{"/a": {time.Second, 2 * time.Second}}, in.Slices)
++	for _, v := range []any{
++		struct {
++			inner `header:",options=[a,b]"`
++		}{inner{"a"}},
++		struct {
++			*inner `header:",range=[1:3]"`
++		}{&inner{"a"}},
++	} {
++		m, err := Marshal(v)
++		assert.Nil(t, m)
++		assert.EqualError(t, err, `cannot validate unexported field "inner"`)
 +	}
 +
-+	m["durations"] = map[string]any{"/a": "5 seconds"}
-+	assert.ErrorContains(t, UnmarshalKey(m, &in), "5 seconds")
++	type request struct {
++		*inner `header:",optional"`
++	}
++	m, err := Marshal(request{})
++	assert.NoError(t, err)
++	assert.Empty(t, m)
++
++	m, err = Marshal(request{&inner{"a"}})
++	assert.NoError(t, err)
++	assert.Equal(t, map[string]map[string]any{"header": {"token": "a"}}, m)
++
++	_, err = Marshal(request{&inner{"c"}})
++	assert.EqualError(t, err, `field "c" not in options`)
 +}
 +
-+func TestUnmarshalDurationSlicePointers(t *testing.T) {
-+	seconds := []time.Duration{time.Second}
-+	t.Run("slice", func(t *testing.T) {
-+		var in struct {
-+			D []*[]time.Duration
-+		}
-+		err := UnmarshalKey(map[string]any{"D": []any{[]any{"1s"}, []any{}}}, &in)
-+		assert.NoError(t, err)
-+		assert.Equal(t, []*[]time.Duration{&seconds, {}}, in.D)
-+	})
++func TestMarshal_EmbeddedCycles(t *testing.T) {
++	type Base any
++	type node struct{ Base }
++	n := &node{}
++	n.Base = n
++	m, err := Marshal(n)
++	assert.Nil(t, m)
++	assert.EqualError(t, err, `cyclic embedded field "Base"`)
 +
-+	t.Run("named slice", func(t *testing.T) {
-+		type delays []time.Duration
-+		var in struct {
-+			D []*delays
-+		}
-+		err := UnmarshalKey(map[string]any{"D": []any{[]any{"1s"}, []any{}}}, &in)
-+		assert.NoError(t, err)
-+		assert.Equal(t, []*delays{{time.Second}, {}}, in.D)
-+	})
++	type recursive *recursive
++	m, err = Marshal(node{recursive(nil)})
++	assert.NoError(t, err)
++	assert.IsType(t, recursive(nil), m[emptyTag]["Base"])
 +
-+	t.Run("map", func(t *testing.T) {
-+		var in struct {
-+			D map[string]*[]time.Duration
-+		}
-+		err := UnmarshalKey(map[string]any{"D": map[string]any{"a": []any{"1s"}, "b": []any{}}}, &in)
-+		assert.NoError(t, err)
-+		assert.Equal(t, map[string]*[]time.Duration{"a": &seconds, "b": {}}, in.D)
-+	})
++	type Other any
++	shared := &struct{ ID int }{1}
++	m, err = Marshal(struct {
++		Base
++		Other
++	}{shared, shared})
++	assert.NoError(t, err)
++	assert.Equal(t, 1, m[emptyTag]["ID"])
 +}
 +
-+func TestUnmarshalDurationCollectionsFromString(t *testing.T) {
-+	var in struct {
-+		Slice []*time.Duration
-+		Map   map[string]time.Duration
-+		Ptrs  map[string]*time.Duration
-+	}
-+	in.Map = map[string]time.Duration{"keep": time.Minute}
-+	m := map[string]any{
-+		"Slice": `["1s",20]`,
-+		"Map":   `{"a":"5s","b":20,"c":null}`,
-+		"Ptrs":  `{"a":"1s","b":null}`,
-+	}
-+	second, nanos := time.Second, time.Duration(20)
-+	if assert.NoError(t, UnmarshalKey(m, &in)) {
-+		assert.Equal(t, []*time.Duration{&second, &nanos}, in.Slice)
-+		assert.Equal(t, map[string]time.Duration{"keep": time.Minute, "a": 5 * time.Second, "b": 20, "c": 0}, in.Map)
-+		assert.Equal(t, map[string]*time.Duration{"a": &second, "b": nil}, in.Ptrs)
-+	}
-+
-+	m["Map"] = `{"a":"bad"}`
-+	assert.ErrorContains(t, UnmarshalKey(m, &in), "bad")
-+	for _, invalid := range []string{`{`, `{"a":false}`, `{"a":1.5}`} {
-+		m["Map"] = invalid
-+		assert.Error(t, UnmarshalKey(m, &in))
-+	}
-+
-+	m["Map"] = "null"
-+	assert.NoError(t, UnmarshalKey(m, &in))
-+	assert.Nil(t, in.Map)
-+}
-+
- func TestUnmarshalDurationPtrDefault(t *testing.T) {
- 	type inner struct {
+ func TestMarshal_Ptr(t *testing.T) {
+ 	v := &struct {
+ 		Name      string `path:"name"`
+```
 
+---
+
+### Incident Patch 2: `16726c79` (2026-12-27)
+**Commit Message**: fix(logx): admit one concurrent log per limit interval (#6037)
+
+**File**: `core/logx/limitedexecutor.go` (modified, +8/-8)
+```diff
+@@ -28,15 +28,15 @@ func (le *limitedExecutor) logOrDiscard(execute func()) {
+ 	}
+ 
+ 	now := timex.Now()
+-	if now-le.lastTime.Load() <= le.threshold {
++	lastTime := le.lastTime.Load()
++	if (lastTime != 0 && now-lastTime <= le.threshold) || !le.lastTime.CompareAndSwap(lastTime, now) {
+ 		atomic.AddUint32(&le.discarded, 1)
+-	} else {
+-		le.lastTime.Set(now)
+-		discarded := atomic.SwapUint32(&le.discarded, 0)
+-		if discarded > 0 {
+-			Errorf("Discarded %d error messages", discarded)
+-		}
++		return
++	}
+ 
+-		execute()
++	if discarded := atomic.SwapUint32(&le.discarded, 0); discarded > 0 {
++		Errorf("Discarded %d error messages", discarded)
+ 	}
++
++	execute()
+ }
+```
+
+**File**: `core/logx/limitedexecutor_test.go` (modified, +44/-1)
+```diff
+@@ -1,6 +1,7 @@
+ package logx
+ 
+ import (
++	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+@@ -18,9 +19,19 @@ func TestLimitedExecutor_logOrDiscard(t *testing.T) {
+ 		executed  bool
+ 	}{
+ 		{
+-			name:     "nil executor",
++			name:     "zero threshold",
+ 			executed: true,
+ 		},
++		{
++			name:      "negative threshold",
++			threshold: -time.Second,
++			executed:  true,
++		},
++		{
++			name:      "first call",
++			threshold: time.Duration(1<<63 - 1),
++			executed:  true,
++		},
+ 		{
+ 			name:      "regular",
+ 			threshold: time.Hour,
+@@ -53,10 +64,42 @@ func TestLimitedExecutor_logOrDiscard(t *testing.T) {
+ 			})
+ 			if test.executed {
+ 				assert.Equal(t, int32(1), atomic.LoadInt32(&run))
++				assert.Zero(t, executor.discarded)
+ 			} else {
+ 				assert.Equal(t, int32(0), atomic.LoadInt32(&run))
+ 				assert.Equal(t, test.discarded+1, atomic.LoadUint32(&executor.discarded))
+ 			}
+ 		})
+ 	}
+ }
++
++func TestLimitedExecutorNil(t *testing.T) {
++	var executor *limitedExecutor
++	var calls int
++	executor.logOrDiscard(func() { calls++ })
++	assert.Equal(t, 1, calls)
++}
++
++func TestLimitedExecutorConcurrent(t *testing.T) {
++	executor := newLimitedExecutor(int(time.Hour.Milliseconds()))
++	start := make(chan struct{})
++	var calls atomic.Int32
++	var wg sync.WaitGroup
++	for range 64 {
++		wg.Go(func() {
++			<-start
++			executor.logOrDiscard(func() { calls.Add(1) })
++		})
++	}
++	close(start)
++	wg.Wait()
++	assert.Equal(t, int32(1), calls.Load())
++
++	// Concurrent discards may already have been reported by the winning call.
++	before := executor.discarded
++	for range 3 {
++		executor.logOrDiscard(func() { calls.Add(1) })
++	}
++	assert.Equal(t, int32(1), calls.Load())
++	assert.Equal(t, before+3, executor.discarded)
++}
+```
+
+---
+
+### Incident Patch 3: `c2de17bd` (2026-12-27)
+**Commit Message**: fix(core): guard Marshal inputs, speed up executor tests and cover gzip boundaries (#6035)
+
+**File**: `core/codec/gzip_test.go` (modified, +21/-0)
+```diff
+@@ -82,3 +82,24 @@ func TestGunzipLimit(t *testing.T) {
+ 		assert.Nil(t, actual)
+ 	})
+ }
++
++func TestGunzipMultipleMembers(t *testing.T) {
++	data := append(Gzip([]byte("abc")), Gzip([]byte("def"))...)
++
++	actual, err := gunzip(data, 6)
++	assert.NoError(t, err)
++	assert.Equal(t, []byte("abcdef"), actual)
++
++	actual, err = gunzip(data, 5)
++	assert.ErrorIs(t, err, errUnzipLimitExceeded)
++	assert.Nil(t, actual)
++}
++
++func TestGunzipInvalidChecksumAtLimit(t *testing.T) {
++	data := Gzip([]byte("abc"))
++	data[len(data)-8] ^= 1 // corrupt the CRC32 in the gzip trailer
++
++	actual, err := gunzip(data, 3)
++	assert.ErrorIs(t, err, gzip.ErrChecksum)
++	assert.Nil(t, actual)
++}
+```
+
+**File**: `core/executors/bulkexecutor_test.go` (modified, +14/-8)
+```diff
+@@ -24,22 +24,28 @@ func TestBulkExecutor(t *testing.T) {
+ 
+ func TestBulkExecutorFlushInterval(t *testing.T) {
+ 	const (
+-		caches = 10
+-		size   = 5
++		caches   = 10
++		size     = 5
++		interval = time.Millisecond
+ 	)
+-	var wait sync.WaitGroup
+ 
+-	wait.Add(1)
++	flushed := make(chan int, size)
+ 	executor := NewBulkExecutor(func(items []any) {
+-		assert.Equal(t, size, len(items))
+-		wait.Done()
+-	}, WithBulkTasks(caches), WithBulkInterval(time.Millisecond*100))
++		flushed <- len(items)
++	}, WithBulkTasks(caches), WithBulkInterval(interval))
++	start := delayTicker(executor.executor)
+ 
+ 	for i := 0; i < size; i++ {
+ 		executor.Add(1)
+ 	}
+ 
+-	wait.Wait()
++	start()
++	select {
++	case got := <-flushed:
++		assert.Equal(t, size, got)
++	case <-time.After(time.Second):
++		t.Fatal("timed out waiting for the partial batch")
++	}
+ }
+ 
+ func TestBulkExecutorEmpty(t *testing.T) {
+```
+
+**File**: `core/executors/chunkexecutor_test.go` (modified, +14/-8)
+```diff
+@@ -23,22 +23,28 @@ func TestChunkExecutor(t *testing.T) {
+ 
+ func TestChunkExecutorFlushInterval(t *testing.T) {
+ 	const (
+-		caches = 10
+-		size   = 5
++		caches   = 10
++		size     = 5
++		interval = time.Millisecond
+ 	)
+-	var wait sync.WaitGroup
+ 
+-	wait.Add(1)
++	flushed := make(chan int, size)
+ 	executor := NewChunkExecutor(func(items []any) {
+-		assert.Equal(t, size, len(items))
+-		wait.Done()
+-	}, WithChunkBytes(caches), WithFlushInterval(time.Millisecond*100))
++		flushed <- len(items)
++	}, WithChunkBytes(caches), WithFlushInterval(interval))
++	start := delayTicker(executor.executor)
+ 
+ 	for i := 0; i < size; i++ {
+ 		executor.Add(1, 1)
+ 	}
+ 
+-	wait.Wait()
++	start()
++	select {
++	case got := <-flushed:
++		assert.Equal(t, size, got)
++	case <-time.After(time.Second):
++		t.Fatal("timed out waiting for the partial batch")
++	}
+ }
+ 
+ func TestChunkExecutorEmpty(t *testing.T) {
+```
+
+**File**: `core/executors/testutil_test.go` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++package executors
++
++import (
++	"time"
++
++	"github.com/zeromicro/go-zero/core/timex"
++)
++
++// delayTicker prevents the first tick from splitting a batch while it is being added.
++func delayTicker(pe *PeriodicalExecutor) func() {
++	start := make(chan struct{})
++	newTicker := pe.newTicker
++	pe.newTicker = func(d time.Duration) timex.Ticker {
++		<-start
++		return newTicker(d)
++	}
++	return func() { close(start) }
++}
+```
+
+**File**: `core/iox/pipe_test.go` (modified, +2/-4)
+```diff
+@@ -24,8 +24,6 @@ func TestRedirectInOut(t *testing.T) {
+ 	restore()
+ 	assert.Same(t, originalStdin, os.Stdin)
+ 	assert.Same(t, originalStdout, os.Stdout)
+-	_, err = stdin.Stat()
+-	assert.ErrorIs(t, err, os.ErrClosed)
+-	_, err = stdout.Stat()
+-	assert.ErrorIs(t, err, os.ErrClosed)
++	assert.ErrorIs(t, stdin.Close(), os.ErrClosed)
++	assert.ErrorIs(t, stdout.Close(), os.ErrClosed)
+ }
+```
+
+**File**: `core/logx/rotatelogger.go` (modified, +14/-2)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"os"
+ 	"path"
+ 	"path/filepath"
++	"runtime"
+ 	"sort"
+ 	"strings"
+ 	"sync"
+@@ -158,7 +159,7 @@ func NewSizeLimitRotateRule(filename, delimiter string, days, maxSize, maxBackup
+ func (r *SizeLimitRotateRule) BackupFileName() string {
+ 	dir := filepath.Dir(r.filename)
+ 	prefix, ext := r.parseFilename()
+-	timestamp := getNowDateInRFC3339Format()
++	timestamp := formatBackupTime(time.Now())
+ 	return filepath.Join(dir, fmt.Sprintf("%s%s%s%s", prefix, r.delimiter, timestamp, ext))
+ }
+ 
+@@ -199,7 +200,7 @@ func (r *SizeLimitRotateRule) OutdatedFiles() []string {
+ 
+ 	// test if any too old backups
+ 	if r.days > 0 {
+-		boundary := time.Now().Add(-time.Hour * time.Duration(hoursPerDay*r.days)).Format(fileTimeFormat)
++		boundary := formatBackupTime(time.Now().Add(-time.Hour * time.Duration(hoursPerDay*r.days)))
+ 		boundaryFile := filepath.Join(dir, fmt.Sprintf("%s%s%s%s", prefix, r.delimiter, boundary, ext))
+ 		if r.gzip {
+ 			boundaryFile += gzipExt
+@@ -428,6 +429,17 @@ func getNowDate() string {
+ 	return time.Now().Format(time.DateOnly)
+ }
+ 
++func formatBackupTime(t time.Time) string {
++	return sanitizeBackupTime(t.Format(fileTimeFormat), runtime.GOOS)
++}
++
++func sanitizeBackupTime(timestamp, goos string) string {
++	if goos == "windows" {
++		timestamp = strings.ReplaceAll(timestamp, ":", "-")
++	}
++	return timestamp
++}
++
+ func getNowDateInRFC3339Format() string {
+ 	return time.Now().Format(fileTimeFormat)
+ }
+```
+
+**File**: `core/logx/rotatelogger_test.go` (modified, +40/-92)
+```diff
+@@ -7,11 +7,12 @@ import (
+ 	"path"
+ 	"path/filepath"
+ 	"sync/atomic"
+-	"syscall"
++
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"github.com/zeromicro/go-zero/core/fs"
+ 	"github.com/zeromicro/go-zero/core/stringx"
+ )
+@@ -107,6 +108,13 @@ func TestDailyRotateRuleShallRotate(t *testing.T) {
+ 	assert.True(t, rule.ShallRotate(0))
+ }
+ 
++func TestSanitizeBackupTime(t *testing.T) {
++	const stamp = "2026-01-02T15:04:05+08:00"
++
++	assert.Equal(t, "2026-01-02T15-04-05+08-00", sanitizeBackupTime(stamp, "windows"))
++	assert.Equal(t, stamp, sanitizeBackupTime(stamp, "linux"))
++}
++
+ func TestSizeLimitRotateRuleMarkRotated(t *testing.T) {
+ 	t.Run("size limit rule", func(t *testing.T) {
+ 		var rule SizeLimitRotateRule
+@@ -174,34 +182,22 @@ func TestSizeLimitRotateRuleOutdatedFiles(t *testing.T) {
+ 	})
+ 
+ 	t.Run("no backups", func(t *testing.T) {
+-		boundary := time.Now().Add(-time.Hour * time.Duration(hoursPerDay) * 2).Format(time.DateOnly)
+-		f1, err := os.CreateTemp(os.TempDir(), "go-zero-test-"+boundary)
+-		assert.NoError(t, err)
+-		f2, err := os.CreateTemp(os.TempDir(), "go-zero-test-"+boundary)
+-		assert.NoError(t, err)
+-		boundary1 := time.Now().Add(time.Hour * time.Duration(hoursPerDay) * 2).Format(time.DateOnly)
+-		f3, err := os.CreateTemp(os.TempDir(), "go-zero-test-"+boundary1)
+-		assert.NoError(t, err)
+-		t.Cleanup(func() {
+-			_ = f1.Close()
+-			_ = os.Remove(f1.Name())
+-			_ = f2.Close()
+-			_ = os.Remove(f2.Name())
+-			_ = f3.Close()
+-			_ = os.Remove(f3.Name())
+-		})
++		dir := t.TempDir()
++		prefix := filepath.Join(dir, "test-")
++		old := prefix + time.Now().AddDate(0, 0, -2).Format(time.DateOnly)
++		recent := prefix + time.Now().Format(time.DateOnly)
++		require.NoError(t, os.WriteFile(old, nil, 0600))
++		require.NoError(t, os.WriteFile(recent, nil, 0600))
+ 		rule := SizeLimitRotateRule{
+-			DailyRotateRule: DailyRotateRule{
+-				filename: path.Join(os.TempDir(), "go-zero-test-"),
+-				days:     1,
+-			},
++			DailyRotateRule: DailyRotateRule{filename: prefix, days: 1},
+ 		}
+-		assert.NotEmpty(t, rule.OutdatedFiles())
++		assert.Equal(t, []string{old}, rule.OutdatedFiles())
+ 
+ 		logger := new(RotateLogger)
+ 		logger.rule = &rule
+ 		logger.maybeDeleteOutdatedFiles()
+-		assert.Empty(t, rule.OutdatedFiles())
++		assert.NoFileExists(t, old)
++		assert.FileExists(t, recent)
+ 	})
+ }
+ 
+@@ -289,42 +285,23 @@ func TestRotateLoggerMayCompressFile(t *testing.T) {
+ 
+ func TestRotateLoggerMayCompressFileTrue(t *testing.T) {
+ 	redirectStdoutToDevNull(t)
+-
+-	filename, err := fs.TempFilenameWithText("foo")
+-	assert.Nil(t, err)
+-	logger, err := NewLogger(filename, new(DailyRotateRule), true)
+-	assert.Nil(t, err)
+-	if len(filename) > 0 {
+-		defer os.Remove(filepath.Base(logger.getBackupFilename()) + ".gz")
+-	}
++	filename := filepath.Join(t.TempDir(), "backup.log")
++	require.NoError(t, os.WriteFile(filename, []byte("foo"), 0600))
++	logger := RotateLogger{compress: true}
+ 	logger.maybeCompressFile(filename)
+-	_, err = os.Stat(filename)
+-	assert.NotNil(t, err)
++	assert.NoFileExists(t, filename)
++	assert.FileExists(t, filename+gzipExt)
+ }
+ 
+ func TestRotateLoggerRotate(t *testing.T) {
+-	filename, err := fs.TempFilenameWithText("foo")
+-	assert.Nil(t, err)
+-	logger, err := NewLogger(filename, new(DailyRotateRule), true)
+-	assert.Nil(t, err)
+-	if len(filename) > 0 {
+-		defer func() {
+-			os.Remove(logger.getBackupFilename())
+-			os.Remove(filepath.Base(logger.getBackupFilename()) + ".gz")
+-		}()
+-	}
+-	err = logger.rotate()
+-	switch v := err.(type) {
+-	case *os.LinkError:
+-		// avoid rename error on docker container
+-		assert.Equal(t, syscall.EXDEV, v.Err)
+-	case *os.PathError:
+-		// ignore remove error for tests,
+-		// files are cleaned in GitHub actions.
+-		assert.Equal(t, "remove", v.Op)
+-	default:
+-		assert.Nil(t, err)
+-	}
++	filename := filepath.Join(t.TempDir(), "test.log")
++	logger, err := NewLogger(filename, DefaultRotateRule(filename, "-", 0, false), false)
++	require.NoError(t, err)
++	backup := logger.getBackupFilename()
++	require.NoError(t, logger.rotate())
++	defer logger.Close()
++	assert.FileExists(t, backup)
++	assert.FileExists(t, filename)
+ }
+ 
+ func TestRotateLoggerWrite(t *testing.T) {
+@@ -390,21 +367,6 @@ func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFile(t *testing.T) {
+ 	assert.Nil(t, err)
+ }
+ 
+-func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFileTrue(t *testing.T) {
+-	redirectStdoutToDevNull(t)
+-
+-	filename, err := fs.TempFilenameWithText("foo")
+-	assert.Nil(t, err)
+-	logger, err := NewLogger(filename, new(SizeLimitRotateRule), true)
+-	assert.Nil(t, err)
+-	if len(filename) > 0 {
+-		defer os.Remove(filepath.Base(logger.getBackupFilename()) + ".gz")
+-	}
+-	logger.maybeCompressFile(filename)
+-	_, err = os.Stat(filename)
+-	assert.NotNil(t, err)
+-}
+-
+ func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFileFailed(t *testing.T) {
+ 	redirectStdoutToDevNull(t)
+ 
+@@ -419,28 +381,14 @@ func TestRotateLoggerWithSizeLimitRotateRuleMayCompressFileFailed(t *
+```
+
+**File**: `core/logx/writer_test.go` (modified, +6/-1)
+```diff
+@@ -5,11 +5,14 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"log"
++	"os"
++	"path/filepath"
+ 	"sync/atomic"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestNewWriter(t *testing.T) {
+@@ -100,8 +103,10 @@ func TestConsoleWriter(t *testing.T) {
+ 
+ func TestNewFileWriter(t *testing.T) {
+ 	t.Run("access", func(t *testing.T) {
++		file := filepath.Join(t.TempDir(), "file")
++		require.NoError(t, os.WriteFile(file, nil, 0600))
+ 		_, err := newFileWriter(LogConf{
+-			Path: "/not-exists",
++			Path: file,
+ 		})
+ 		assert.Error(t, err)
+ 	})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6026** (2026-12-25): fix(sqlx): prevent panic when scanning nil multi-level pointer fields (@kevwan)
-- **PR #6025** (2026-12-25): feat(goctl): build smaller binaries in the generated Dockerfile (@borderss)
-- **PR #6024** (2026-12-25): fix(mapping): parse duration strings in slices and maps (@Bembaby)
-- **PR #6022** (2026-12-25): fix(goctl): keep comments in empty groups when formatting api files (@Bembaby)
-- **PR #6021** (2026-12-25): feat(sqlx): allow disabling statement info logs per connection (@CL0UD6LOCK)
-- **PR #6020** (2026-12-25): fix(mathx): avoid overflowing the total count in CalcEntropy (@phanthaiduong22)
+- **PR #6048** (2026-12-27): test(redis): cover lease renewal on re-acquire (@kevwan)
+- **PR #6041** (2026-12-27): docs(redis): clarify lock leases and test expiration boundaries (@kevwan)
+- **PR #6037** (2026-12-27): fix(logx): admit one concurrent log per limit interval (@kevwan)
+- **PR #6035** (2026-12-27): fix(core): guard Marshal inputs, speed up executor tests and cover gzip boundaries (@kevwan)
+- **PR #6034** (2026-12-27): fix(fx): attempt the operation once for non-positive retry counts (@kevwan)
+- **PR #6033** (2026-12-27): fix(httpc): send the values of pointer fields (@jinwovo)
 
 ---
 
@@ -1785,35 +2221,89 @@ Co-authored-by: Kevin Wan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mathx): avoid overflowing the total count in CalcEntropy
+## X. mapping): avoid panics when marshaling embedded and unexported fields
 
 **RULE**:
-When implementing operations in `core/mathx/entropy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/mapping/marshaler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6418bcbe`: mathx): avoid overflowing the total count in CalcEntropy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58fe55c1`: mapping): avoid panics when marshaling embedded and unexported fields. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mathx/entropy.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mapping/marshaler.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	var total float64
-		total += float64(v)
-		proba := float64(v) / total
+//
+// Unexported fields are ignored, except for exported members of embedded structs.
+// A nil embedded struct pointer is an error unless the field is optional.
+	if err := processMembers(reflect.Indirect(reflect.ValueOf(val)), ret, nil); err != nil {
+		return nil, err
+	return ret, nil
+}
+
+// embeddedStruct reports whether v resolves to a struct. An invalid result
+// with ok=true means that a pointer in the chain was nil.
+func embeddedStruct(v reflect.Value) (reflect.Value, bool) {
+	t := v.Type()
+	var seen []reflect.Type
+	for t.Kind() == reflect.Ptr {
+		// Only named pointer types can form recursive pointer chains.
+		if t.Name() != "" {
+			if slices.Contains(seen, t) {
+				return reflect.Value{}, false
+			}
+			seen = append(seen, t)
+		}
+		t = t.Elem()
+		if v.IsValid() {
+			v = v.Elem()
+	return v, t.Kind() == reflect.Struct
+	collector map[string]map[string]any, parents []reflect.Value) error {
+	// an embedded interface is treated as the value it holds.
+	if field.Anonymous && field.IsExported() && value.Kind() == reflect.Interface && !value.IsNil() {
+		value = value.Elem()
+	}
+
+	var embedded reflect.Value
+	var isStruct bool
+	if field.Anonymous {
+		embedded, isStruct = embeddedStruct(val
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	var total int
-		total += v
-		proba := float64(v) / float64(total)
+	tp := reflect.TypeOf(val)
+	if tp.Kind() == reflect.Ptr {
+		tp = tp.Elem()
+	}
+	rv := reflect.ValueOf(val)
+	if rv.Kind() == reflect.Ptr {
+		rv = rv.Elem()
+	for i := 0; i < tp.NumField(); i++ {
+		field := tp.Field(i)
+		value := rv.Field(i)
+		if err := processMember(field, value, ret); err != nil {
+			return nil, err
+	return ret, nil
+	collector map[string]map[string]any) error {
+	if field.Anonymous {
+		anonCollector, err := Marshal(val)
+		if err != nil {
+			return err
+		}
+		for anonTag, anonMap := range anonCollector {
+			for anonKey, anonVal := range anonMap {
+				insertValue(collector, anonTag, anonKey, anonVal)
+			}
+	} else {
+		insertValue(collector, tag, key, val)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6418bcbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58fe55c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

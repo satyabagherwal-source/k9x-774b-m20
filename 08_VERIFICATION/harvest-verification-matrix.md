@@ -22285,3 +22285,7 @@
 | `CYCLE-20261228-A82V` | `2026-12-28T00:23:16.327Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`63bc8f3d...`) |
 | `CYCLE-20261228-AFV2` | `2026-12-28T00:23:26.414Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16210` | Yes (`3bd3cac0...`) |
 | `CYCLE-20261228-ALM5` | `2026-12-28T00:23:33.869Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16211` | Yes (`a8f289c1...`) |
+| `CYCLE-20261228-YCPF` | `2026-12-28T00:42:02.067Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`47ddd7f3...`) |
+| `CYCLE-20261228-YHM4` | `2026-12-28T00:42:08.428Z` | `msasikanth/twine` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | Yes (`dffb5050...`) |
+| `CYCLE-20261228-YLHT` | `2026-12-28T00:42:13.457Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16212` | Yes (`885d7863...`) |
+| `CYCLE-20261228-YPSL` | `2026-12-28T00:42:19.029Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16213` | Yes (`6b696e4b...`) |

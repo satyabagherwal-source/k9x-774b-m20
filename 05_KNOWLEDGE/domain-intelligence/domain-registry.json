@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T00:23:45.645Z",
+  "last_updated": "2026-12-28T00:42:30.446Z",
   "total_records": 4916,
   "domains": {
     "A": {
@@ -11943,8 +11943,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "5ef6715fe232251cf867e5d343fed57e8d2e4416f9b648c6b5479bdba643ce60",
-      "created_at": "2026-12-25T01:06:45.959Z"
+      "content_hash": "10663b8b08421081f67208f30079981f0d70210aae53474f7985fa1b5198d2fc",
+      "created_at": "2026-12-28T00:42:20.050Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -15069,8 +15069,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "8bf59820a5f1036eaa168ee29bf7b17e211d2f4d6a3a96cb12489c9b81649440",
-      "created_at": "2026-12-26T13:11:54.029Z"
+      "content_hash": "818ca8809d0e3f574d43d41d33b8866914977d5c134928478a2103f99390dd1d",
+      "created_at": "2026-12-28T00:42:14.561Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -15138,8 +15138,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "62e340c3d81d1da58a121d9f25b7251268b201199277c1f84bc4711b196e7aba",
-      "created_at": "2026-12-26T13:12:03.526Z"
+      "content_hash": "ebeba46fbbcae31c8e4c1a6a98266aa2ab770757aa5f6fc725bfd781f032a08c",
+      "created_at": "2026-12-28T00:42:30.446Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -21011,8 +21011,8 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "content_hash": "8a454db89d74405169f520cb7dbec6f9d5d79fc9384e3e8108f35f21bff22024",
-      "created_at": "2026-12-25T00:50:32.378Z"
+      "content_hash": "20c857d29d5033acf163d250f47dec2602f2f12843893bdffb7c3e8a062283ee",
+      "created_at": "2026-12-28T00:42:02.595Z"
     },
     "domain_intelligence-architecture-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-onejs-one-core-invariants",
@@ -21029,8 +21029,8 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
-      "content_hash": "7c5cce91d95ff76a8f5ccf45de45c95de0ea1633bc8e4bfb9ea115b5486725c6",
-      "created_at": "2026-12-25T00:51:13.610Z"
+      "content_hash": "d2a6cbe274a09af4f15faeaeed0cf4862d94c96020e5f53834ada069e9898c81",
+      "created_at": "2026-12-28T00:42:24.502Z"
     },
     "DOM-F-053419E8": {
       "record_id": "DOM-F-053419E8",
@@ -46271,8 +46271,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "e4d8b57d25324577542e343e89f045396c25c28a4a60b0c9d73a809f4c01d981",
-      "created_at": "2026-12-25T01:06:38.104Z"
+      "content_hash": "e3a6022960bfde49a7ce09327a1b50efac37f8a4b978f47bb5660e83e4672020",
+      "created_at": "2026-12-28T00:42:09.582Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -46331,8 +46331,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "8753bc41b919cdb0eae0b4a8be3e413edf0ac5eb9fc52f94541240edaede4264",
-      "created_at": "2026-12-25T01:06:52.414Z"
+      "content_hash": "821619fd9f5e91a3d2744eb818e9049222d17191d85b6fa684829305f8cb4a59",
+      "created_at": "2026-12-28T00:42:26.920Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",

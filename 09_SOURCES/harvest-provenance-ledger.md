@@ -22318,3 +22318,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-28T00:23:16.334Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `387ff766` | Multi-dimensional audit evidence | 2026-12-28T00:23:26.421Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14112372` | Multi-dimensional audit evidence | 2026-12-28T00:23:33.875Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-28T00:42:02.075Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `f7e400f3` | Multi-dimensional audit evidence | 2026-12-28T00:42:08.435Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `16726c79` | Multi-dimensional audit evidence | 2026-12-28T00:42:13.464Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `a6520fa2` | Multi-dimensional audit evidence | 2026-12-28T00:42:19.036Z |
