@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T18:13:00.531Z",
+  "last_updated": "2026-12-28T18:32:00.740Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23744,6 +23744,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-28T17:55:39.766Z"
+    },
+    "FujiwaraChoki/supoclip": {
+      "repository": "FujiwaraChoki/supoclip",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-fujiwarachoki-supoclip",
+      "content_hash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
+      "verified_at": "2026-12-28T18:32:00.739Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-28T18:32:00.739Z"
     }
   },
   "repos": {

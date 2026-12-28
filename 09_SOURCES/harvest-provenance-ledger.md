@@ -22444,3 +22444,4 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `fc4a3ddb` | Multi-dimensional audit evidence | 2026-12-28T18:12:55.345Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `ebf6ac9a` | Multi-dimensional audit evidence | 2026-12-28T18:12:57.400Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `39691a19` | Multi-dimensional audit evidence | 2026-12-28T18:13:00.521Z |
+| `learn-github-fujiwarachoki-supoclip` | `https://github.com/FujiwaraChoki/supoclip` | `78552e35` | Multi-dimensional audit evidence | 2026-12-28T18:32:00.726Z |

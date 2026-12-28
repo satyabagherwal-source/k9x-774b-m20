@@ -15688,5 +15688,15 @@
     "contentHash": "34e55a2b1ec222bc360ea5db85b4ec6f71f31a9e015d4c6be83ef95802a2660c",
     "lastHarvestedAt": "2026-12-28T17:55:39.752Z",
     "learningId": "learn-huggingface-oracomputing-muse-glimmer-1-5-30b-ora-gguf"
+  },
+  "fujiwarachoki-supoclip": {
+    "repository": "FujiwaraChoki/supoclip",
+    "platform": "github",
+    "sourceUrl": "https://github.com/FujiwaraChoki/supoclip",
+    "sourceVersion": "78552e35",
+    "license": "NOASSERTION",
+    "contentHash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
+    "lastHarvestedAt": "2026-12-28T18:32:00.726Z",
+    "learningId": "learn-github-fujiwarachoki-supoclip"
   }
 }

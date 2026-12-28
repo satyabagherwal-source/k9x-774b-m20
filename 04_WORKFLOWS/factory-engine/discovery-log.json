@@ -25261,5 +25261,20 @@
     "downloads": 100632,
     "qualityScore": 3870,
     "discoveredAt": "2026-12-28T17:53:24.031Z"
+  },
+  {
+    "name": "supoclip",
+    "fullName": "FujiwaraChoki/supoclip",
+    "url": "https://github.com/FujiwaraChoki/supoclip",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Self-hosted OpusClip alternative: AI video clipper that turns long videos into captioned Shorts, Reels and TikToks. Docker, API, MCP server.",
+    "stars": 4653,
+    "forks": 1086,
+    "openIssues": 180,
+    "language": "Python",
+    "qualityScore": 3102,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-28T18:28:03.841Z"
   }
 ]

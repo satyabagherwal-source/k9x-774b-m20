@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T18:13:04.424Z",
-    "lastVerified": "2026-12-28T18:13:04.424Z",
+    "lastChecked": "2026-12-28T18:32:12.091Z",
+    "lastVerified": "2026-12-28T18:32:12.091Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -147,12 +147,12 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T17:16:22.942Z",
-    "lastVerified": "2026-12-28T17:16:22.942Z",
+    "lastChecked": "2026-12-28T18:32:12.083Z",
+    "lastVerified": "2026-12-28T18:32:12.083Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -161,7 +161,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5e0ab852"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2071,9 +2072,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-28T07:01:05.952Z",
+    "lastChecked": "2026-12-28T18:32:07.005Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-28T07:01:05.952Z"
+    "lastVerified": "2026-12-28T18:32:07.005Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3651,9 +3652,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-27T02:22:25.529Z",
+    "lastChecked": "2026-12-28T18:32:09.472Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-27T02:22:25.529Z"
+    "lastVerified": "2026-12-28T18:32:09.472Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -4324,9 +4325,9 @@
   "pulumi-pulumi": {
     "name": "pulumi",
     "officialUrl": "https://github.com/pulumi/pulumi",
-    "lastChecked": "2026-12-27T05:20:43.215Z",
+    "lastChecked": "2026-12-28T18:32:04.900Z",
     "revisionIdentifier": "e3d0a412",
-    "lastVerified": "2026-12-27T05:20:43.215Z"
+    "lastVerified": "2026-12-28T18:32:04.900Z"
   },
   "slatedb-slatedb": {
     "name": "slatedb/slatedb",
@@ -8849,5 +8850,36 @@
     "lastChecked": "2026-12-28T18:12:47.262Z",
     "revisionIdentifier": "b0b6be06",
     "lastVerified": "2026-12-28T18:12:47.262Z"
+  },
+  "logiover-website-seo-audit-crawler": {
+    "name": "website-seo-audit-crawler",
+    "officialUrl": "https://github.com/logiover/website-seo-audit-crawler",
+    "lastChecked": "2026-12-28T18:31:59.424Z",
+    "revisionIdentifier": "9b22241e56",
+    "lastVerified": "2026-12-28T18:31:59.424Z"
+  },
+  "leetcode-mafia-cheetah": {
+    "name": "cheetah",
+    "officialUrl": "https://github.com/leetcode-mafia/cheetah",
+    "lastChecked": "2026-12-28T18:32:02.441Z",
+    "revisionIdentifier": "e66db5be",
+    "lastVerified": "2026-12-28T18:32:02.441Z"
+  },
+  "fujiwarachoki-supoclip": {
+    "name": "FujiwaraChoki/supoclip",
+    "officialUrl": "https://github.com/FujiwaraChoki/supoclip",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-28T18:31:57.924Z",
+    "lastVerified": "2026-12-28T18:31:57.924Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fujiwarachoki-supoclip",
+    "contentHash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

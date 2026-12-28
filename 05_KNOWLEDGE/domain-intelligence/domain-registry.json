@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T18:13:12.873Z",
-  "total_records": 4942,
+  "last_updated": "2026-12-28T18:32:20.565Z",
+  "total_records": 4944,
   "domains": {
     "A": {
       "total": 62,
@@ -2720,7 +2720,7 @@
       ]
     },
     "H": {
-      "total": 1349,
+      "total": 1351,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4070,7 +4070,9 @@
         "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-core-invariants",
         "domain_intelligence-technical-construction-intelligence-sheprd-labs-sheprd-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-kriswuli006-k-graph-saas-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-learnings-core-invari"
       ]
     },
     "I": {
@@ -14333,8 +14335,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "dc05ef270d90a143b14a8b8c3be04c2cc0e6fd78d3a1d16b2badd296cb103f86",
-      "created_at": "2026-12-28T04:48:50.610Z"
+      "content_hash": "2117e4b3c727b68548b53c9648c88c04cc3cd4445dd5ecfa47e42f8276a9a6cd",
+      "created_at": "2026-12-28T18:32:17.576Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -81349,8 +81351,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "b0f8762be75e35bf2bc7df16b93a5101d2ff103f4066d157cd974511a4c20cf0",
-      "created_at": "2026-12-28T17:36:17.794Z"
+      "content_hash": "2459b7a44fce1f88c6b4f065141ebb29d7389140ef31a6d91eb16724fd700683",
+      "created_at": "2026-12-28T18:32:20.565Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -89969,6 +89971,24 @@
       "repository": "hf-oracomputing-muse-glimmer-1.5-30b-ora-gguf-learnings",
       "content_hash": "ddfd3f1172a843b7e879fd983b535f85954cebb278c4958346fa32d820434c1f",
       "created_at": "2026-12-28T17:56:43.834Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: FujiwaraChoki/supoclip Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fujiwarachoki-supoclip-technical-construction-intelligence-fujiwarachoki-supocli.md",
+      "repository": "FujiwaraChoki/supoclip",
+      "content_hash": "102ecbab680974ae732107c7830e000dfa3e415627593378a2d165420d8fecbb",
+      "created_at": "2026-12-28T18:32:01.791Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fujiwarachoki-supoclip-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fujiwarachoki-supoclip-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fujiwarachoki-supoclip-learnings-technical-construction-intelligence-fujiwaracho.md",
+      "repository": "fujiwarachoki-supoclip-learnings",
+      "content_hash": "02b6bac3c9479e729d6db0ba8d6c714ad4e77cdf66349a354bd29bb8037b22c6",
+      "created_at": "2026-12-28T18:32:15.123Z"
     }
   }
 }

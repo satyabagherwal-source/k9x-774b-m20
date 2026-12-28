@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-KG37",
-    "timestamp": "2026-12-25T19:47:56.659Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a4deec058f8c94acac4f01be8288c815fd55fadc852bd69c290ea991d33048db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-038F",
     "timestamp": "2026-12-25T20:00:06.495Z",
     "repository": "cachix/devenv",
@@ -7490,6 +7475,21 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "d7bff9ea448b449b81ffbf0fdbc742331da8d6277142436b7acdf74dc6fd5103",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-6CPB",
+    "timestamp": "2026-12-28T18:32:00.719Z",
+    "repository": "FujiwaraChoki/supoclip",
+    "learningId": "learn-github-fujiwarachoki-supoclip",
+    "contentHash": "cf0a0c058231dcbd5ea7f8ef429b12f67416806251edde6cb8e9c9f75bda5fd8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

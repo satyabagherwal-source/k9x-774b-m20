@@ -6286,3 +6286,7 @@ https://github.com/KrisWuli006/k-graph-saas
 # --- Automatically Discovered by AI Scout Engine [2026-12-28T17:55:32.503Z] ---
 # [HUGGINGFACE-AI-MODELS] oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF (3870 score) - Verified Hugging Face Model: oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF (187 lik
 https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-28T18:31:51.042Z] ---
+# [AI-AGENTS] FujiwaraChoki/supoclip (3102 score) - Self-hosted OpusClip alternative: AI video clipper that turns long videos into c
+https://github.com/FujiwaraChoki/supoclip

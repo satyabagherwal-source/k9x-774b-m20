@@ -22411,3 +22411,4 @@
 | `CYCLE-20261228-HSX6` | `2026-12-28T18:12:55.338Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16298` | Yes (`6648bdfb...`) |
 | `CYCLE-20261228-HUI9` | `2026-12-28T18:12:57.393Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16299` | Yes (`ce7a8a64...`) |
 | `CYCLE-20261228-HWWY` | `2026-12-28T18:13:00.514Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16300` | Yes (`d7bff9ea...`) |
+| `CYCLE-20261228-6CPB` | `2026-12-28T18:32:00.719Z` | `FujiwaraChoki/supoclip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16301` | Yes (`cf0a0c05...`) |

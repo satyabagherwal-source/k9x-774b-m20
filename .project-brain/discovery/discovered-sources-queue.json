@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T18:13:12.015Z",
+  "updated_at": "2026-12-28T18:32:13.966Z",
   "stats": {
-    "total_discovered": 23557,
-    "approved_pending_harvest": 22407,
+    "total_discovered": 23563,
+    "approved_pending_harvest": 22413,
     "harvested_count": 0,
     "rejected_count": 1150,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22369,
+      "COMMUNITY_AND_EXPERT": 22375,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -510236,6 +510236,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-7EB773AAFA2B": {
+      "id": "SRC-7EB773AAFA2B",
+      "url": "https://github.com/FujiwaraChoki/supoclip",
+      "title": "https://github.com/FujiwaraChoki/supoclip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T18:32:12.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiwarachoki-supoclip-learnings.md",
+        "fileName": "fujiwarachoki-supoclip-learnings.md"
+      }
+    },
+    "SRC-416FAD137D67": {
+      "id": "SRC-416FAD137D67",
+      "url": "https://github.com/yvescomputer/hayai",
+      "title": "https://github.com/yvescomputer/hayai",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T18:32:12.891Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiwarachoki-supoclip-learnings.md",
+        "fileName": "fujiwarachoki-supoclip-learnings.md"
+      }
+    },
+    "SRC-CB72004A389A": {
+      "id": "SRC-CB72004A389A",
+      "url": "https://www.supoclip.com/downloads",
+      "title": "https://www.supoclip.com/downloads",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T18:32:13.155Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiwarachoki-supoclip-learnings.md",
+        "fileName": "fujiwarachoki-supoclip-learnings.md"
+      }
+    },
+    "SRC-6A647E326C0A": {
+      "id": "SRC-6A647E326C0A",
+      "url": "https://github.com/FujiwaraChoki/supoclip/pull/767",
+      "title": "https://github.com/FujiwaraChoki/supoclip/pull/767",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T18:32:13.443Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiwarachoki-supoclip-learnings.md",
+        "fileName": "fujiwarachoki-supoclip-learnings.md"
+      }
+    },
+    "SRC-7E778F54C108": {
+      "id": "SRC-7E778F54C108",
+      "url": "https://github.com/FujiwaraChoki/supoclip/pull/765",
+      "title": "https://github.com/FujiwaraChoki/supoclip/pull/765",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T18:32:13.703Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiwarachoki-supoclip-learnings.md",
+        "fileName": "fujiwarachoki-supoclip-learnings.md"
+      }
+    },
+    "SRC-54126B19601E": {
+      "id": "SRC-54126B19601E",
+      "url": "https://github.com/FujiwaraChoki/supoclip/pull/766",
+      "title": "https://github.com/FujiwaraChoki/supoclip/pull/766",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T18:32:13.966Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiwarachoki-supoclip-learnings.md",
+        "fileName": "fujiwarachoki-supoclip-learnings.md"
       }
     }
   }
