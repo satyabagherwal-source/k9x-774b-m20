@@ -22363,3 +22363,8 @@
 | `CYCLE-20261228-9SZU` | `2026-12-28T08:18:50.250Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16255` | Yes (`917a1fa9...`) |
 | `CYCLE-20261228-0BCX` | `2026-12-28T08:39:27.105Z` | `Albert-Weasker/niubigeo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16256` | Yes (`982c0dbc...`) |
 | `CYCLE-20261228-7KSJ` | `2026-12-28T08:45:05.923Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16257` | Yes (`ab312f9f...`) |
+| `CYCLE-20261228-69H2` | `2026-12-28T09:12:04.214Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16258` | Yes (`3d9697c9...`) |
+| `CYCLE-20261228-9C99` | `2026-12-28T09:14:27.789Z` | `beautifulrem/tdl-next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16259, Rule 16260, Rule 16261` | Yes (`4f66515f...`) |
+| `CYCLE-20261228-BG70` | `2026-12-28T09:16:06.204Z` | `Maatify/php-seo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16262, Rule 16263, Rule 16264` | Yes (`133097b8...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T09:16:53.477Z` | `beautifulrem-tdl-next` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-04474233` [Domain H] | Yes (`6ee2202f...`) |
+| `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T09:17:47.680Z` | `maatify-seo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-2FEA93A3` [Domain J] | Yes (`31acf6c6...`) |

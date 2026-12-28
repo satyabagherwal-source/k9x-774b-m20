@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T08:45:18.418Z",
-  "total_records": 4924,
+  "last_updated": "2026-12-28T09:17:59.692Z",
+  "total_records": 4926,
   "domains": {
     "A": {
       "total": 62,
@@ -2711,7 +2711,7 @@
       ]
     },
     "H": {
-      "total": 1344,
+      "total": 1345,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4056,7 +4056,8 @@
         "domain_intelligence-technical-construction-intelligence-mohamedrejeb-compose-rich-editor-learnings-c",
         "domain_intelligence-technical-construction-intelligence-fission-fission-core-invariants",
         "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-learnings-core-invar"
+        "domain_intelligence-technical-construction-intelligence-albert-weasker-niubigeo-learnings-core-invar",
+        "DOM-H-04474233"
       ]
     },
     "I": {
@@ -4360,7 +4361,7 @@
       ]
     },
     "J": {
-      "total": 110,
+      "total": 111,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4471,7 +4472,8 @@
         "domain_intelligence-search-distribution-intelligence-maatify-seo-learnings-core-invariants",
         "DOM-J-B7C0E684",
         "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-nezhahq-nezha-learnings-core-invariants",
+        "DOM-J-2FEA93A3"
       ]
     },
     "K": {
@@ -41707,8 +41709,8 @@
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "repository": "giancarloerra/SocratiCode",
-      "content_hash": "a274712de9d1072722280fc7817c5528a886ad8fa9d551b74ae660287ddc7338",
-      "created_at": "2026-12-13T14:36:01.432Z"
+      "content_hash": "9bc5bbfb6df5df123aac5aee3c7090c0799017829cfc211d433cc4653a71709e",
+      "created_at": "2026-12-28T09:12:05.273Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv",
@@ -41716,8 +41718,8 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-learnings-technical-construction-intelligence-giancarl.md",
       "repository": "giancarloerra-socraticode-learnings",
-      "content_hash": "0f0e6784f8c499349f5a04d1ea150079bf1c102f98a96c9602f41d2aee8aaa48",
-      "created_at": "2026-12-13T14:36:06.862Z"
+      "content_hash": "0367a5edafdc720abcea918d2ed0df72c9689c92512dfdd40423209c794553a2",
+      "created_at": "2026-12-28T09:17:59.692Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants",
@@ -73716,8 +73718,8 @@
       "title": "Architecture Intelligence: beautifulrem/tdl-next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-architecture-intelligence-beautifulrem-tdl-next-core-invar.md",
       "repository": "beautifulrem/tdl-next",
-      "content_hash": "4ecc525daa613942c56c44e3167cf3402931caf00ba2a1a3cee0983dd0b1a77e",
-      "created_at": "2026-12-25T12:37:41.983Z"
+      "content_hash": "678255f16e256f13b5ffd6f30499bde04768724e1448b9930613bdc5f12abe5a",
+      "created_at": "2026-12-28T09:14:29.871Z"
     },
     "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-learnings-core-invariants",
@@ -73725,8 +73727,8 @@
       "title": "Architecture Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-learnings-architecture-intelligence-beautifulrem-tdl-next-.md",
       "repository": "beautifulrem-tdl-next-learnings",
-      "content_hash": "e379eff390b6e0de685877569e36a8a2b48558f29e44b22e11d81650e3b18afd",
-      "created_at": "2026-12-25T12:37:46.701Z"
+      "content_hash": "e18b19b2f4b5eea669400961b0605ead949c5bb37744bf35ad9e37caeb3285f0",
+      "created_at": "2026-12-28T09:16:55.863Z"
     },
     "DOM-D-D8D55741": {
       "record_id": "DOM-D-D8D55741",
@@ -86702,8 +86704,8 @@
       "title": "Search & Distribution Intelligence: Maatify/php-seo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-search-distribution-intelligence-maatify-php-seo-core-invariants.md",
       "repository": "Maatify/php-seo",
-      "content_hash": "cfd088db49ba545adc713ee86dfc7b4521a2aed599ff72b5d748f31e6fc2662a",
-      "created_at": "2026-12-25T08:36:25.435Z"
+      "content_hash": "1a8d28b25d49e42f8a80eb5ceae42f110d31986bc3a371f45336e2481fac04da",
+      "created_at": "2026-12-28T09:16:08.263Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-",
@@ -86720,8 +86722,8 @@
       "title": "Search & Distribution Intelligence: maatify-seo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-learnings-search-distribution-intelligence-maatify-seo-learnings-cor.md",
       "repository": "maatify-seo-learnings",
-      "content_hash": "6fd3d91deb5cb4cbe36535a29090fa8c91d801f3d771f5c921274fa03eea27a6",
-      "created_at": "2026-12-25T08:38:28.015Z"
+      "content_hash": "47fa6256e5508ca48d2b9292d4a1e8654effbfa0ba2af1eac8220e797604e6bd",
+      "created_at": "2026-12-28T09:17:57.288Z"
     },
     "DOM-K-621DB276": {
       "record_id": "DOM-K-621DB276",
@@ -89573,6 +89575,74 @@
       "repository": "albert-weasker-niubigeo-learnings",
       "content_hash": "fda3aaf3fc7ca31cca6828169b30efb47be84bf59076e477600cb3a858b98e08",
       "created_at": "2026-12-28T08:45:14.184Z"
+    },
+    "DOM-H-04474233": {
+      "record_id": "DOM-H-04474233",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Dry-Run Mode Masking Policy/Security Rejections with Exit 0 (BUG-TDLN-02)",
+      "content": "Dry-run preview execution is a projection of actual execution outcome; if an operation is forbidden at runtime, its dry-run simulation must also return a failure exit code.",
+      "content_hash": "6ee2202ff4fe5e6e34a2dbff9eeee1e5db57c68a9dd82290c18a3dfe07041d98",
+      "summary": "`report_blocked_action` unconditionally inspected the `dry_run` flag and mapped it to `CliExit::Ok`. -> Dry-run preview execution is a projection of actual execution outcome; if an operation is forbidden at runtime, its dry-run simulation must ",
+      "provenance": {
+        "source_uri": "project://beautifulrem-tdl-next/beautifulrem-tdl-next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:16:11.861Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (beautifulrem-tdl-next)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `70543e3a` (\"fix(cli): return failure for blocked extension previews (#74)\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T09:16:53.396Z"
+    },
+    "DOM-J-2FEA93A3": {
+      "record_id": "DOM-J-2FEA93A3",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Invisible Unicode & Zero-Width Space URL Pollution (BUG-SEO-01)",
+      "content": "Standard regex `\\s` and Unicode property `\\p{Z}` do NOT match zero-width format controllers (`\\p{Cf}`). Any string processing library performing URL or boundary validation must explicitly include `\\x{200B}`, `\\x{2060}`, and `\\x{FEFF}`.",
+      "content_hash": "31acf6c6a4f31176aecf4ac5742d5110ec415f323fa1f47c9ad8b637834e13b9",
+      "summary": "The regex pattern `~\\\\A[\\\\s\\\\x{85}\\\\p{Z}]+|[\\\\s\\\\x{85}\\\\p{Z}]+\\\\z~u` matched standard Unicode whitespace categories (`\\p{Z}`) and ASCII spac -> Standard regex `\\s` and Unicode property `\\p{Z}` do NOT match zero-width format controllers (`\\p{Cf}`). Any string processing library perfor",
+      "provenance": {
+        "source_uri": "project://maatify-seo/maatify-seo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:16:58.645Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (maatify-seo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `52f94900`, `src/Common/Service/BlankText.php`, `src/Hreflang/DTO/HreflangLinkDTO.php`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-28T09:17:47.588Z"
     }
   }
 }

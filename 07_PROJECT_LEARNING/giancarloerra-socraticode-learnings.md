@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source**: github ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
-> **Source Version**: `5bca5be7`  
+> **Source Version**: `35abeea1`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T14:35:58.567Z  
+> **Timestamp**: 2026-12-28T09:12:01.805Z  
 > **Learning ID**: `learn-github-giancarloerra-socraticode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T14:35:58.561Z  
+> **Harvest Timestamp**: 2026-12-28T09:12:01.652Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Enterprise-grade (40m+ LOC) codebase intelligence, zero-setup, local & private Plugin/Skill/Extension or MCP: hybrid semantic search, polyglot dependency graphs, symbol-level impact analysis & call-flow, interactive HTML viewer, cross-project & branch-aware search, DB/API/infra knowledge. 61% less tokens, 84% fewer calls, 37x faster. Cloud in beta.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3402 stars
+- **Stars / Engagement**: 3403 stars
 
 ---
 
@@ -969,147 +969,656 @@ main().catch((err) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f9c5f6d` (2026-12-11)
-**Commit Message**: docs: document symbol graph tools and built-in extensions
+### Incident Patch 1: `c78f5832` (2026-12-24)
+**Commit Message**: fix(qdrant): check the lock and collection before repeating a project write
 
-**File**: `agents/codebase-explorer.md` (modified, +1/-0)
+A removal can finish before the socket error arrives, and a second upsert
+would then restore the deleted checkpoint. Look up the project's collection
+before resending, and throw the write error if it is gone.
+
+Losing the lock after the first attempt failed now throws that error too.
+Returning normally let the indexer report a batch as checkpointed when its
+metadata may not have been saved.
+
+Refs #226
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `src/services/closed-socket-retry.ts` (modified, +8/-2)
 ```diff
-@@ -43,6 +43,7 @@ Never open a file just to check if it's relevant. Always search first.
+@@ -16,14 +16,20 @@ function closedSocketCode(err: unknown): string | undefined {
+ /**
+  * Run a Qdrant request, and run it once more if it failed on a connection the
+  * server had already closed. Every other failure, and a second failure,
+- * propagate unchanged.
++ * propagate unchanged. `beforeRetry` receives the first error ahead of the
++ * second attempt; if it throws, its error propagates and nothing is resent.
+  */
+-export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
++export async function retryOnClosedSocket<T>(
++  operation: string,
++  request: () => Promise<T>,
++  beforeRetry?: (err: unknown) => Promise<void>,
++): Promise<T> {
+   try {
+     return await request();
+   } catch (err) {
+     const code = closedSocketCode(err);
+     if (!code) throw err;
++    await beforeRetry?.(err);
+     logger.warn("Qdrant request hit a connection the server had closed; retrying once", { operation, code });
+     return request();
+   }
+```
+
+**File**: `src/services/qdrant.ts` (modified, +18/-8)
+```diff
+@@ -1755,7 +1755,13 @@ function profileFromPayload(
+   return parseEffectiveIndexProfile(parsed, kind);
+ }
  
- **Search:** `codebase_search` (hybrid semantic + keyword), `codebase_status`
- **Graph:** `codebase_graph_query`, `codebase_graph_stats`, `codebase_graph_circular`, `codebase_graph_visualize`, `codebase_graph_status`
-+**Symbol graph:** `codebase_impact` (dependents), `codebase_flow` (forward calls and entry points), `codebase_symbol` (definitions, callers, and callees), `codebase_symbols` (symbol discovery)
- **Context:** `codebase_context`, `codebase_context_search`
- **Info:** `codebase_about`
+-/** Save project metadata and file hashes while the calling writer still owns its lock. */
++/**
++ * Save project metadata and file hashes while `ownsLock` returns true. Returns
++ * without writing if it returns false before the first attempt. A write that
++ * failed on a closed connection is repeated once if `ownsLock` still returns
++ * true and the project's collection exists; otherwise its error is thrown. An
++ * error looking up the collection is thrown in its place.
++ */
+ export async function saveProjectMetadata(
+   collName: string,
+   projectPath: string,
+@@ -1768,7 +1774,8 @@ export async function saveProjectMetadata(
+   expectedLayouts?: ReadonlyMap<string, string>,
+   previousLayouts?: ReadonlyMap<string, string>,
+ ): Promise<void> {
+-  if (ownsLock && !ownsLock()) return;
++  const mayWrite = () => !ownsLock || ownsLock();
++  if (!mayWrite()) return;
+   await ensureMetadataCollection();
+   const id = metadataPointId(collName);
+   const ownership = await localOwnershipPayload("saveProjectMetadata", collName, projectPath);
+@@ -1814,12 +1821,15 @@ export async function saveProjectMetadata(
+       },
+     ],
+   };
+-  const saved = await retryOnClosedSocket("saveProjectMetadata", async () => {
+-    if (ownsLock && !ownsLock()) return false;
+-    await upsertMetadataPoint("saveProjectMetadata", collName, request);
+-    return true;
+-  });
+-  if (!saved) return;
++  // Ownership can change while the metadata and ownership records are read.
++  if (!mayWrite()) return;
++  await retryOnClosedSocket(
++    "saveProjectMetadata",
++    () => upsertMetadataPoint("saveProjectMetadata", collName, request),
++    async (writeError) => {
++      if (!mayWrite() || !(await getCollectionInfo(collName)) || !mayWrite()) throw writeError;
++    },
++  );
+   locallyCreatedCollections.delete(collName);
+ 
+   logger.info("Saved project metadata", { collName, projectPath, filesTotal, filesIndexed, indexingStatus });
+```
+
+**File**: `tests/unit/qdrant-metadata-stale-socket.test.ts` (modified, +30/-3)
+```diff
+@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ const client = vi.hoisted(() => ({
+   getCollections: vi.fn(),
+   createPayloadIndex: vi.fn(),
++  getCollection: vi.fn(),
+   retrieve: vi.fn(),
+   upsert: vi.fn(),
+ }));
+@@ -13,6 +14,7 @@ vi.mock("@qdrant/js-client-rest", () => ({
+   QdrantClient: class {
+     getCollections = client.getCollections;
+     createPayloadIndex = client.createPayloadIndex;
++    getCollection = client.getCollection;
+     retrieve = client.retrieve;
+     upsert = client.upsert;
+   },
+@@ -47,6 +49,8 @@ function saveProject(ownsLock?: () => boolean): Promise<void> {
+   );
+ }
+ 
++const PROJECT_WRITE_ERROR = "saveProjectMetadata(collName=codebase_x) failed: fetch failed: other side closed [UND_ERR_SOCKET]";
++
+ const SAVES: Array<[name: string, attempts: number, save: () => Promise<void>]> = [
+   ["saveProjectMetadata", 2, () => saveProject()],
+   ["saveGraphData", 1, () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
+@@ -65,6 +69,7 @@ describe("metadata requests on a connection Qdrant already closed", () => {
+   beforeEach(() => {
+     client.getCollections.mockReset().mockResolvedValue({ collections: [{ name: "socraticode_metadata" }] });
+     client.createPayloadIndex.mockReset().mockResolvedValue(true);
++    client.getCollection.mockReset().mockResolvedValue({ points_count: 0, status: "green" });
+     client.retrieve.mockReset().mockResolvedValue(STORED);
+     client.upsert.mockReset().mockResolvedValue({ status: "completed" });
+   });
+@@ -73,7 +78,7 @@ describe("metadata requests on a connection Qdrant already closed", () => {
+     vi.unstubAllEnvs();
+   });
+ 
+-  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("repeats the identical project write after %s", async (code) => {
++  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("repeats the identical project write after %s when the collection exists but is empty", async (code) => {
+     client.upsert.mockRejectedValueOnce(transportError(code));
+     await saveProject(() => true);
+     expect(client.upsert).toHaveBeenCalledTimes(2);
+@@ -86,13 +91,35 @@ describe("metadata requests on a connection Qdrant already closed", () => {
+     expect(client.retrieve).toHaveBeenCalledTimes(2);
+   });
+ 
+-  it("does not repeat the project write once the lock is lost", async () => {
++  it("fails without repeating the project write or looking up the collection when the lock is lost during the write", async () => {
+     let ownsLock = true;
+     client.upsert.mockImplementationOnce(async () => {
+       ownsLock = false;
+       throw transportError("UND_ERR_SOCKET");
+     });
+-    await saveProject(() => ownsLock);
++    await expect(saveProject(() => ownsLock)).rejects.toThrow(PROJECT_WRITE_ERROR);
++    expect(client.getCollection).not.toHaveBeenCalled();
++    expect(client.upsert).toHaveBeenCalledTimes(1);
++  });
++
++  it("fails without repeating the project write when the lock is lost during the collection lookup", async () => {
++    let ownsLock = true;
++    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
++    client.getCollection.mockImplementationOnce(async () => {
++      ownsLock = false;
++      return { points_count: 1, status: "green" };
++    });
++    await expect(saveProject(() => ownsLock)).rejects.toThrow(PROJECT_WRITE_ERROR);
++    expect(client.upsert).toHaveBeenCalledTimes(1);
++  });
++
++  it.each([
++    ["is gone", 404, PROJECT_WRITE_ERROR],
++    ["cannot be looked up", 500, "getCollectionInfo(collection=codebase_x) failed [status 500]: lookup failed"],
++  ])("fails without repeating the project write when the collection %s", async (_case, status, message) => {
++    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
++    client.getCollection.mockRejectedValueOnce(Object.assign(new Error("lookup failed"), { status }));
++    await expect(saveProject(() => true)).rejects.toThrow(message);
+     expect(client.upsert).toHaveBeenCalledTimes(1);
+   });
  
 ```
 
-**File**: `skills/codebase-exploration/SKILL.md` (modified, +4/-0)
-```diff
-@@ -82,6 +82,10 @@ Run `codebase_context` early to see what's available. Use `codebase_context_sear
- | Visualise module structure (text / Mermaid) | `codebase_graph_visualize` |
- | User asks for a visual / interactive / shareable graph | `codebase_graph_visualize mode="interactive"` |
- | Check graph build status | `codebase_graph_status` |
-+| See what depends on a file or symbol before changing it | `codebase_impact` |
-+| Trace calls forward or discover entry points | `codebase_flow` (omit `entrypoint` to discover candidates) |
-+| Find a symbol’s definition, callers, and callees | `codebase_symbol` |
-+| List symbols in a file or find them by name | `codebase_symbols` |
- | Verify index is up to date | `codebase_status` |
- | Discover available schemas, specs, configs | `codebase_context` |
- | Find database tables, API endpoints, infra configs | `codebase_context_search` |
-```
+---
 
-**File**: `skills/codebase-exploration/references/tool-reference.md` (modified, +63/-0)
-```diff
-@@ -138,6 +138,69 @@ Check graph build status and progress.
- 
- ---
- 
-+## codebase_impact
-+
-+Find what depends on a file or symbol before changing it. The four symbol-graph tools in this reference use the graph created by `codebase_index` or `codebase_graph_build`.
-+
-+| Parameter | Type | Required | Default | Description |
-+|-----------|------|----------|---------|-------------|
-+| `projectPath` | string | no | cwd | Absolute path to the project directory |
-+| `target` | string | if `symbolId` is omitted | — | Relative file path or symbol name |
-+| `file` | string | no | — | File hint to disambiguate a symbol |
-+| `symbolId` | string | if `target` is omitted | — | Exact symbol ID, as shown in ambiguous results |
-+| `depth` | number | no | 3 | Maximum dependency hops (up to 10) |
-+| `limit` | positive integer | no | all | Maximum candidates to display when a symbol is ambiguous |
-+
-+**Returns:** Impacted files grouped by dependency hop, or candidate symbols when the target is ambiguous.
-+
-+---
-+
-+## codebase_flow
-+
-+Trace calls forward from a symbol. Omit `entrypoint` to discover ranked candidate entry points.
-+
-+| Parameter | Type | Required | Default | Description |
-+|-----------|------|----------|---------|-------------|
-+| `projectPath` | string | no | cwd | Absolute path to the project directory |
-+| `entrypoint` | string | no | — | Symbol name to trace |
-+| `file` | string | no | — | Relative file path to disambiguate the entry point |
-+| `depth` | number | no | 5 | Maximum call depth (up to 10) |
-+| `limit` | positive integer | no | all | Maximum candidates to display when the entry point is ambiguous |
-+
-+**Returns:** A call tree, a ranked entry-point list, or candidate files for an ambiguous entry point.
-+
-+---
-+
-+## codebase_symbol
-+
-+Inspect a symbol’s definitions, callers, and callees.
-+
-+| Parameter | Type | Required | Default | Description |
-+|-----------|------|----------|---------|-------------|
-+| `projectPath` | string | no | cwd | Absolute path to the project directory |
-+| `name` | string | yes | — | Symbol name |
-+| `file` | string | no | — | File hint to disambiguate the name |
-+| `limit` | positive integer | no | all | Maximum matching definitions to resolve |
-+
-+**Returns:** Definition locations and kinds, incoming callers, and outgoing callees with confidence levels.
-+
-+---
-+
-+## codebase_symbols
-+
-+List symbols in a file or find matches by name across the project.
-+
-+| Parameter | Type | Required | Default | Description |
-+|-----------|------|----------|---------|-------------|
-+| `projectPath` | string | no | cwd | Absolute path to the project directory |
-+| `file` | string | no | — | Relative file path to list its symbols |
-+| `query` | string | no | — | Substring to match against symbol names |
-+| `limit` | number | no | 200 | Maximum results |
-+
-+**Returns:** Symbol kinds, qualified names, and file and line locations.
-+
-+---
-+
- ## codebase_context
- 
- List all context artifacts defined in `.socraticodecontextartifacts.json`.
-```
+### Incident Patch 2: `5bf764e0` (2026-12-24)
+**Commit Message**: fix(qdrant): send graph and context metadata writes once
 
-**File**: `skills/codebase-management/references/tool-reference.md` (modified, +1/-1)
+Another writer can replace the point, or a removal can delete it, before the
+socket error arrives, and a second upsert would then put the old data back.
+Only the project write is repeated, because it rechecks its lock first. A
+failed graph or context write still names the operation and its cause.
+
+Refs #226
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `src/services/qdrant.ts` (modified, +10/-15)
 ```diff
-@@ -275,7 +275,7 @@ List all projects that have been indexed.
- - Git mode: `SOCRATICODE_WATCHER=git` checks active indexed checkouts every 10 seconds and on search, graph, or status use. Ref/HEAD changes trigger incremental working-tree indexing and graph reconciliation. File saves alone do not trigger a refresh. `SOCRATICODE_AUTO_RESUME=off` still suppresses startup catch-up. No first index is created merely by selecting this mode.
+@@ -1670,24 +1670,14 @@ async function loadMetadataPayloadReadOnly(
+   }
+ }
  
- ### Supported file extensions
--**Built-in:** `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`, `.py`, `.pyw`, `.pyi`, `.java`, `.kt`, `.kts`, `.scala`, `.c`, `.h`, `.cpp`, `.hpp`, `.cc`, `.hh`, `.cxx`, `.cs`, `.go`, `.rs`, `.rb`, `.php`, `.swift`, `.sh`, `.bash`, `.zsh`, `.html`, `.htm`, `.css`, `.scss`, `.sass`, `.less`, `.styl`, `.vue`, `.svelte`, `.json`, `.yaml`, `.yml`, `.toml`, `.xml`, `.ini`, `.cfg`, `.md`, `.mdx`, `.rst`, `.txt`, `.sql`, `.dart`, `.lua`, `.r`, `.R`, `.dockerfile`
-+**Built-in:** `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`, `.py`, `.pyw`, `.pyi`, `.java`, `.kt`, `.kts`, `.scala`, `.c`, `.h`, `.cpp`, `.hpp`, `.cc`, `.hh`, `.cxx`, `.cs`, `.go`, `.rs`, `.rb`, `.php`, `.swift`, `.sh`, `.bash`, `.zsh`, `.html`, `.htm`, `.css`, `.scss`, `.sass`, `.less`, `.styl`, `.vue`, `.svelte`, `.json`, `.yaml`, `.yml`, `.toml`, `.xml`, `.ini`, `.cfg`, `.md`, `.mdx`, `.rst`, `.txt`, `.sql`, `.dart`, `.ex`, `.exs`, `.heex`, `.eex`, `.leex`, `.lua`, `.r`, `.R`, `.dockerfile`, `.gd`, `.tscn`, `.tres`
+-/**
+- * Write one metadata point, sending the identical request once more if Qdrant
+- * had already closed the connection. Returns false without sending when
+- * `ownsLock` reports, before either attempt, that the writer lost its lock.
+- * Throws an error naming `operation` and the underlying cause.
+- */
++/** Write one metadata point in a single attempt. Throws an error naming `operation` and the underlying cause. */
+ async function upsertMetadataPoint(
+   operation: string,
+   collName: string,
+   request: Parameters<QdrantClient["upsert"]>[1],
+-  ownsLock?: () => boolean,
+-): Promise<boolean> {
++): Promise<void> {
+   try {
+-    return await retryOnClosedSocket(operation, async () => {
+-      if (ownsLock && !ownsLock()) return false;
+-      await getClient().upsert(METADATA_COLLECTION, request);
+-      return true;
+-    });
++    await getClient().upsert(METADATA_COLLECTION, request);
+   } catch (err) {
+     throw wrapQdrantError(operation, { collName }, err);
+   }
+@@ -1800,7 +1790,7 @@ export async function saveProjectMetadata(
+     }
+   }
  
- **Special files:** `Dockerfile`, `Makefile`, `Rakefile`, `Gemfile`, `Procfile`, `.env.example`, `.gitignore`, `.dockerignore`
+-  const saved = await upsertMetadataPoint("saveProjectMetadata", collName, {
++  const request = {
+     wait: true,
+     points: [
+       {
+@@ -1823,7 +1813,12 @@ export async function saveProjectMetadata(
+         },
+       },
+     ],
+-  }, ownsLock);
++  };
++  const saved = await retryOnClosedSocket("saveProjectMetadata", async () => {
++    if (ownsLock && !ownsLock()) return false;
++    await upsertMetadataPoint("saveProjectMetadata", collName, request);
++    return true;
++  });
+   if (!saved) return;
+   locallyCreatedCollections.delete(collName);
  
 ```
 
-**File**: `src/tools/manage-tools.ts` (modified, +6/-0)
+**File**: `tests/unit/qdrant-metadata-stale-socket.test.ts` (modified, +8/-14)
 ```diff
-@@ -241,6 +241,12 @@ export async function handleManageTool(
-         "  codebase_graph_status — Poll graph build progress.",
-         "  codebase_graph_remove — Delete a project's graph.",
-         "",
-+        "Symbol Graph:",
-+        "  codebase_impact       — See what depends on a file or symbol.",
-+        "  codebase_flow         — Trace calls forward or discover entry points.",
-+        "  codebase_symbol       — Inspect a symbol’s definitions, callers, and callees.",
-+        "  codebase_symbols      — List symbols in a file or search by name.",
-+        "",
-         "Context Artifacts:",
-         "  codebase_context        — List artifacts (.socraticodecontextartifacts.json).",
-         "  codebase_context_search — Search schemas, API specs, configs, docs.",
+@@ -47,10 +47,10 @@ function saveProject(ownsLock?: () => boolean): Promise<void> {
+   );
+ }
+ 
+-const SAVES: Array<[string, () => Promise<void>]> = [
+-  ["saveProjectMetadata", () => saveProject()],
+-  ["saveGraphData", () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
+-  ["saveContextMetadata", () => saveContextMetadata("context_x", "/project", [], requestedIndexProfile("context"))],
++const SAVES: Array<[name: string, attempts: number, save: () => Promise<void>]> = [
++  ["saveProjectMetadata", 2, () => saveProject()],
++  ["saveGraphData", 1, () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
++  ["saveContextMetadata", 1, () => saveContextMetadata("context_x", "/project", [], requestedIndexProfile("context"))],
+ ];
+ 
+ const STORED = [{ payload: { fileHashes: '{"a.ts":"hash"}', indexingStatus: "in-progress", graphInputs: "{}" } }];
+@@ -73,16 +73,10 @@ describe("metadata requests on a connection Qdrant already closed", () => {
+     vi.unstubAllEnvs();
+   });
+ 
+-  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("sends the project write once more after %s", async (code) => {
++  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("repeats the identical project write after %s", async (code) => {
+     client.upsert.mockRejectedValueOnce(transportError(code));
+     await saveProject(() => true);
+     expect(client.upsert).toHaveBeenCalledTimes(2);
+-  });
+-
+-  it.each(SAVES)("%s repeats the identical upsert", async (_name, save) => {
+-    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
+-    await save();
+-    expect(client.upsert).toHaveBeenCalledTimes(2);
+     expect(client.upsert.mock.calls[1]).toEqual(client.upsert.mock.calls[0]);
+   });
+ 
+@@ -102,12 +96,12 @@ describe("metadata requests on a connection Qdrant already closed", () => {
+     expect(client.upsert).toHaveBeenCalledTimes(1);
+   });
+ 
+-  it.each(SAVES)("%s names itself and the socket error when the second attempt fails", async (name, save) => {
++  it.each(SAVES)("%s names itself and the socket error after %i failed attempt(s)", async (name, attempts, save) => {
+     client.upsert.mockRejectedValue(transportError("UND_ERR_SOCKET"));
+     await expect(save()).rejects.toThrow(
+       new RegExp(`^${name}\\(.*\\) failed: fetch failed: other side closed \\[UND_ERR_SOCKET\\]$`),
+     );
+-    expect(client.upsert).toHaveBeenCalledTimes(2);
++    expect(client.upsert).toHaveBeenCalledTimes(attempts);
+   });
+ 
+   it("loadIndexingStatus names itself and the socket error when the second attempt fails", async () => {
+@@ -118,7 +112,7 @@ describe("metadata requests on a connection Qdrant already closed", () => {
+     expect(client.retrieve).toHaveBeenCalledTimes(2);
+   });
+ 
+-  it.each(SAVES)("%s names itself and the socket error when its ownership read fails", async (name, save) => {
++  it.each(SAVES)("%s names itself and the socket error when its ownership read fails", async (name, _attempts, save) => {
+     vi.stubEnv("SOCRATICODE_AUTO_CLEANUP", "local");
+     client.retrieve.mockRejectedValue(transportError("UND_ERR_SOCKET"));
+     await expect(save()).rejects.toThrow(
+```
+
+---
+
+### Incident Patch 3: `00817aee` (2026-12-23)
+**Commit Message**: fix(qdrant): retry metadata requests on a closed connection
+
+Metadata reads and writes went out once, so a keep-alive connection Qdrant
+had already closed failed the whole index update. Repeat the read or the
+identical upsert once on UND_ERR_SOCKET, EPIPE or ECONNRESET, through the
+check the symbol-graph store already uses. A project write rechecks the
+index lock before the second attempt.
+
+Failed metadata writes, their ownership reads, and the indexing-status and
+graph-input reads now report the underlying cause instead of a bare "fetch
+failed". The retry warning logs the calling operation and the error code.
+
+Refs #226
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `DEVELOPER.md` (modified, +1/-0)
+```diff
+@@ -198,6 +198,7 @@ src/
+ │   ├── ollama.ts            # Ollama client — model availability, embedding calls
+ │   ├── embeddings.ts        # Embedding generation with batching and task prefixes
+ │   ├── qdrant.ts            # Qdrant client — collections, upsert, search, metadata
++│   ├── closed-socket-retry.ts  # One retry for a Qdrant request sent on a closed connection
+ │   ├── indexer.ts           # Core indexing — file discovery, chunking, full/incremental
+ │   ├── watcher.ts           # File system watcher via @parcel/watcher with debouncing
+ │   ├── lock.ts              # Cross-process file-based locking via proper-lockfile
+```
+
+**File**: `src/services/closed-socket-retry.ts` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: AGPL-3.0-only
++// Copyright (C) 2026 Giancarlo Erra - Altaire Limited
++import { logger } from "./logger.js";
++
++/** The closed-socket code undici or Node left in the error's cause chain, or undefined when there is none. */
++function closedSocketCode(err: unknown): string | undefined {
++  let current: unknown = err;
++  for (let depth = 0; depth < 5 && current; depth++) {
++    const code = (current as { code?: unknown }).code;
++    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return code;
++    current = (current as { cause?: unknown }).cause;
++  }
++  return undefined;
++}
++
++/**
++ * Run a Qdrant request, and run it once more if it failed on a connection the
++ * server had already closed. Every other failure, and a second failure,
++ * propagate unchanged.
++ */
++export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
++  try {
++    return await request();
++  } catch (err) {
++    const code = closedSocketCode(err);
++    if (!code) throw err;
++    logger.warn("Qdrant request hit a connection the server had closed; retrying once", { operation, code });
++    return request();
++  }
++}
+```
+
+**File**: `src/services/qdrant.ts` (modified, +64/-29)
+```diff
+@@ -7,6 +7,7 @@ import { QdrantClient } from "@qdrant/js-client-rest";
+ import { PENDING_CHUNK_REPAIR, QDRANT_API_KEY, QDRANT_COLLECTION_PREFIX, QDRANT_HOST, QDRANT_PORT, QDRANT_URL, resolveQdrantPort, SOCRATICODE_VERSION, STORED_ONLY_CHUNK_REPAIR } from "../constants.js";
+ import type { ArtifactIndexState, CodeGraph, FileChunk, SearchResult } from "../types.js";
+ import { toWellFormedText, truncateToCharCap } from "./chunk-split.js";
++import { retryOnClosedSocket } from "./closed-socket-retry.js";
+ import { getEmbeddingConfig } from "./embedding-config.js";
+ import { generateEmbeddings, generateQueryEmbedding, prepareDocumentText } from "./embeddings.js";
+ import type { GraphInputRecord } from "./graph-inputs.js";
+@@ -1653,13 +1654,14 @@ function metadataPointId(collName: string): string {
+  * A missing metadata collection or point is normal before the first metadata write.
+  */
+ async function loadMetadataPayloadReadOnly(
++  operation: string,
+   collName: string,
+ ): Promise<Record<string, unknown> | null> {
+   try {
+-    const points = await getClient().retrieve(METADATA_COLLECTION, {
++    const points = await retryOnClosedSocket(operation, () => getClient().retrieve(METADATA_COLLECTION, {
+       ids: [metadataPointId(collName)],
+       with_payload: true,
+-    });
++    }));
+     if (points.length === 0) return null;
+     return (points[0].payload as Record<string, unknown> | null | undefined) ?? null;
+   } catch (err) {
+@@ -1668,10 +1670,42 @@ async function loadMetadataPayloadReadOnly(
+   }
+ }
+ 
++/**
++ * Write one metadata point, sending the identical request once more if Qdrant
++ * had already closed the connection. Returns false without sending when
++ * `ownsLock` reports, before either attempt, that the writer lost its lock.
++ * Throws an error naming `operation` and the underlying cause.
++ */
++async function upsertMetadataPoint(
++  operation: string,
++  collName: string,
++  request: Parameters<QdrantClient["upsert"]>[1],
++  ownsLock?: () => boolean,
++): Promise<boolean> {
++  try {
++    return await retryOnClosedSocket(operation, async () => {
++      if (ownsLock && !ownsLock()) return false;
++      await getClient().upsert(METADATA_COLLECTION, request);
++      return true;
++    });
++  } catch (err) {
++    throw wrapQdrantError(operation, { collName }, err);
++  }
++}
++
++/** The ownership fields `operation` stores with its metadata point. Throws an error naming `operation` and the underlying cause. */
++async function localOwnershipPayload(operation: string, collName: string, projectPath: string): Promise<Record<string, unknown>> {
++  try {
++    return await resolveLocalOwnership(operation, collName, projectPath);
++  } catch (err) {
++    throw wrapQdrantError(operation, { collName }, err);
++  }
++}
++
+ /** Add proof only for genuinely new local resources; never retrofit legacy or orphaned resources. */
+-async function localOwnershipPayload(collName: string, projectPath: string): Promise<Record<string, unknown>> {
++async function resolveLocalOwnership(operation: string, collName: string, projectPath: string): Promise<Record<string, unknown>> {
+   if (!automaticCleanupEnabled()) return {};
+-  const previous = await loadMetadataPayloadReadOnly(collName);
++  const previous = await loadMetadataPayloadReadOnly(operation, collName);
+   if (previous && previous.localIndexOwnership === undefined) return {};
+   const priorOwnership = parseLocalIndexOwnership(previous?.localIndexOwnership);
+   if (previous && !priorOwnership) return { localIndexOwnership: previous.localIndexOwnership };
+@@ -1680,7 +1714,7 @@ async function localOwnershipPayload(collName: string, projectPath: string): Pro
+   let association = priorOwnership;
+   if (!previous) {
+     for (const resourceFamily of RESOURCE_FAMILIES) {
+-      const payload = await loadMetadataPayloadReadOnly(`${QDRANT_COLLECTION_PREFIX}${resourceFamily}${family.identity}`);
++      const payload = await loadMetadataPayloadReadOnly(operation, `${QDRANT_COLLECTION_PREFIX}${resourceFamily}${family.identity}`);
+       const recorded = parseLocalIndexOwnership(payload?.localIndexOwnership);
+       if (recorded) { association = recorded; break; }
+     }
+@@ -1746,9 +1780,8 @@ export async function saveProjectMetadata(
+ ): Promise<void> {
+   if (ownsLock && !ownsLock()) return;
+   await ensureMetadataCollection();
+-  const qdrant = getClient();
+   const id = metadataPointId(collName);
+-  const ownership = await localOwnershipPayload(collName, projectPath);
++  const ownership = await localOwnershipPayload("saveProjectMetadata", collName, projectPath);
+ 
+   const hashObj: Record<string, string> = Object.create(null);
+   const layouts: Record<string, string> = Object.create(null);
+@@ -1767,9 +1800,7 @@ export async function saveProjectMetadata(
+     }
+   }
+ 
+-  // Ownership can change while the metadata and ownership records are read.
+-  if (ownsLock && !ownsLock()) return;
+-  await qdrant.upsert(METADATA_COLLECTION, {
++  const saved = await upsertMetadataPoint("saveProjectMetadat
+```
+
+**File**: `src/services/symbol-graph-store.ts` (modified, +1/-26)
+```diff
+@@ -33,35 +33,10 @@ import type {
+   SymbolGraphMeta,
+   SymbolRef,
+ } from "../types.js";
++import { retryOnClosedSocket } from "./closed-socket-retry.js";
+ import { logger } from "./logger.js";
+ import { getClient, isAlreadyExistsError } from "./qdrant.js";
+ 
+-/** True when the error's cause chain holds a closed-socket error from undici or Node. */
+-function isClosedSocketError(err: unknown): boolean {
+-  let current: unknown = err;
+-  for (let depth = 0; depth < 5 && current; depth++) {
+-    const code = (current as { code?: unknown }).code;
+-    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return true;
+-    current = (current as { cause?: unknown }).cause;
+-  }
+-  return false;
+-}
+-
+-/**
+- * Run a Qdrant request, and run it once more if it failed on a connection the
+- * server had already closed. Every other failure, and a second failure,
+- * propagate unchanged.
+- */
+-async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
+-  try {
+-    return await request();
+-  } catch (err) {
+-    if (!isClosedSocketError(err)) throw err;
+-    logger.warn("Symbol-graph Qdrant request hit a connection the server had closed; retrying once", { operation });
+-    return request();
+-  }
+-}
+-
+ type SymbolStoreClient = Pick<
+   QdrantClient,
+   "getCollections" | "createCollection" | "deleteCollection" | "upsert" | "retrieve" | "delete" | "scroll"
+```
+
+**File**: `tests/unit/qdrant-metadata-stale-socket.test.ts` (added, +162/-0)
+```diff
+@@ -0,0 +1,162 @@
++// SPDX-License-Identifier: AGPL-3.0-only
++// Copyright (C) 2026 Giancarlo Erra - Altaire Limited
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++
++const client = vi.hoisted(() => ({
++  getCollections: vi.fn(),
++  createPayloadIndex: vi.fn(),
++  retrieve: vi.fn(),
++  upsert: vi.fn(),
++}));
++
++vi.mock("@qdrant/js-client-rest", () => ({
++  QdrantClient: class {
++    getCollections = client.getCollections;
++    createPayloadIndex = client.createPayloadIndex;
++    retrieve = client.retrieve;
++    upsert = client.upsert;
++  },
++}));
++
++vi.mock("../../src/services/qdrant-client-compat.js", () => ({
++  ensureQdrantClientCompatibility: vi.fn(),
++}));
++
++vi.mock("../../src/services/logger.js", () => ({
++  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
++}));
++
++import { requestedIndexProfile } from "../../src/services/index-profile.js";
++import { logger } from "../../src/services/logger.js";
++import {
++  loadGraphInputs,
++  loadIndexingStatus,
++  loadProjectHashes,
++  saveContextMetadata,
++  saveGraphData,
++  saveProjectMetadata,
++} from "../../src/services/qdrant.js";
++
++function transportError(code: string): TypeError {
++  return new TypeError("fetch failed", { cause: Object.assign(new Error("other side closed"), { code }) });
++}
++
++function saveProject(ownsLock?: () => boolean): Promise<void> {
++  return saveProjectMetadata(
++    "codebase_x", "/project", 1, 1, new Map([["a.ts", "hash"]]), "in-progress", requestedIndexProfile("code"), ownsLock,
++  );
++}
++
++const SAVES: Array<[string, () => Promise<void>]> = [
++  ["saveProjectMetadata", () => saveProject()],
++  ["saveGraphData", () => saveGraphData("codegraph_x", "/project", { nodes: [], edges: [] }, {} as never)],
++  ["saveContextMetadata", () => saveContextMetadata("context_x", "/project", [], requestedIndexProfile("context"))],
++];
++
++const STORED = [{ payload: { fileHashes: '{"a.ts":"hash"}', indexingStatus: "in-progress", graphInputs: "{}" } }];
++
++const LOADS: Array<[string, () => Promise<unknown>, unknown]> = [
++  ["loadProjectHashes", () => loadProjectHashes("codebase_x"), new Map([["a.ts", "hash"]])],
++  ["loadIndexingStatus", () => loadIndexingStatus("codebase_x"), "in-progress"],
++  ["loadGraphInputs", () => loadGraphInputs("codegraph_x"), { status: "stored", value: "{}" }],
++];
++
++describe("metadata requests on a connection Qdrant already closed", () => {
++  beforeEach(() => {
++    client.getCollections.mockReset().mockResolvedValue({ collections: [{ name: "socraticode_metadata" }] });
++    client.createPayloadIndex.mockReset().mockResolvedValue(true);
++    client.retrieve.mockReset().mockResolvedValue(STORED);
++    client.upsert.mockReset().mockResolvedValue({ status: "completed" });
++  });
++
++  afterEach(() => {
++    vi.unstubAllEnvs();
++  });
++
++  it.each(["UND_ERR_SOCKET", "EPIPE", "ECONNRESET"])("sends the project write once more after %s", async (code) => {
++    client.upsert.mockRejectedValueOnce(transportError(code));
++    await saveProject(() => true);
++    expect(client.upsert).toHaveBeenCalledTimes(2);
++  });
++
++  it.each(SAVES)("%s repeats the identical upsert", async (_name, save) => {
++    client.upsert.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
++    await save();
++    expect(client.upsert).toHaveBeenCalledTimes(2);
++    expect(client.upsert.mock.calls[1]).toEqual(client.upsert.mock.calls[0]);
++  });
++
++  it.each(LOADS)("%s repeats the read", async (_name, load, expected) => {
++    client.retrieve.mockRejectedValueOnce(transportError("UND_ERR_SOCKET"));
++    expect(await load()).toEqual(expected);
++    expect(client.retrieve).toHaveBeenCalledTimes(2);
++  });
++
++  it("does not repeat the project write once the lock is lost", async () => {
++    let ownsLock = true;
++    client.upsert.mockImplementationOnce(async () => {
++      ownsLock = false;
++      throw transportError("UND_ERR_SOCKET");
++    });
++    await saveProject(() => ownsLock);
++    expect(client.upsert).toHaveBeenCalledTimes(1);
++  });
++
++  it.each(SAVES)("%s names itself and the socket error when the second attempt fails", async (name, save) => {
++    client.upsert.mockRejectedValue(transportError("UND_ERR_SOCKET"));
++    await expect(save()).rejects.toThrow(
++      new RegExp(`^${name}\\(.*\\) failed: fetch failed: other side closed \\[UND_ERR_SOCKET\\]$`),
++    );
++    expect(client.upsert).toHaveBeenCalledTimes(2);
++  });
++
++  it("loadIndexingStatus names itself and the socket error when the second attempt fails", async () => {
++    client.retrieve.mockRejectedValue(transportError("UND_ERR_SOCKET"));
++    await expect(loadIndexingStatus("codebase_x")).rejects.toThrow(
++      "loadIndexingStatus(collName=codebase_x) failed: fetch failed: other side closed [UND_ERR_SOCKET]",
++    );
++    expect(client.retrieve).toHaveBeenCalledTimes(2);
++  });
++
++  it.each(SAVES)("%s names itself and the socket error when its ownership read fails", async (name, save) => {
++    vi.stubEnv("SOCRATICODE_AUTO_CL
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #227** (2026-12-27): fix(qdrant): retry metadata requests on a closed connection (@shaitourchin)
 - **PR #225** (2026-12-12): docs: document symbol graph tools and built-in extensions (@giancarloerra)
 - **PR #223** (2026-12-06): fix(qdrant): never send a lone UTF-16 surrogate to Qdrant (@pcherkashin)
 - **PR #222** (2026-12-06): Fix stale chunks after incremental indexing (@giancarloerra)
 - **PR #220** (2026-11-27): fix(symbol-graph): retry Qdrant requests on EPIPE and ECONNRESET (@giancarloerra)
 - **PR #218** (2026-11-21): fix: restore CI for cargo 1.100 and for the Node 18.17 consumer install (@mgd43b)
-- **PR #217** (2026-11-22): perf(graph): publish a fresh symbol-graph generation's shards in bulk (@mgd43b)
 
 ---
 
@@ -1129,28 +1638,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: document symbol graph tools and built-in extensions
+## X. qdrant): check the lock and collection before repeating a project write
 
 **RULE**:
-When implementing operations in `agents/codebase-explorer.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/services/closed-socket-retry.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f9c5f6d`: docs: document symbol graph tools and built-in extensions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c78f5832`: qdrant): check the lock and collection before repeating a project write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/codebase-explorer.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/closed-socket-retry.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-**Symbol graph:** `codebase_impact` (dependents), `codebase_flow` (forward calls and entry points), `codebase_symbol` (definitions, callers, and callees), `codebase_symbols` (symbol discovery)
+ * propagate unchanged. `beforeRetry` receives the first error ahead of the
+ * second attempt; if it throws, its error propagates and nothing is resent.
+export async function retryOnClosedSocket<T>(
+  operation: string,
+  request: () => Promise<T>,
+  beforeRetry?: (err: unknown) => Promise<void>,
+): Promise<T> {
+    await beforeRetry?.(err);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ * propagate unchanged.
+export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f9c5f6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c78f5832` are properly handled with clean fallback behavior.

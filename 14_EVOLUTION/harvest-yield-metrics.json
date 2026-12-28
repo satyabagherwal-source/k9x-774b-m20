@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T08:45:05.936Z",
-  "total_cycles_completed": 20979,
-  "total_learnings_persisted": 20979,
-  "total_rules_promoted": 17581,
+  "last_updated": "2026-12-28T09:16:06.219Z",
+  "total_cycles_completed": 20982,
+  "total_learnings_persisted": 20982,
+  "total_rules_promoted": 17588,
   "history": [
-    {
-      "timestamp": "2026-12-27T07:21:45.589Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T07:33:24.999Z",
-      "repository": "FermionResearch/Phonon-2",
-      "learningId": "learn-huggingface-fermionresearch-phonon-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T07:33:34.795Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T07:33:40.248Z",
       "repository": "apache/shardingsphere",
@@ -1403,6 +1382,27 @@
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T09:12:04.230Z",
+      "repository": "giancarloerra/SocratiCode",
+      "learningId": "learn-github-giancarloerra-socraticode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T09:14:27.804Z",
+      "repository": "beautifulrem/tdl-next",
+      "learningId": "learn-github-beautifulrem-tdl-next",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T09:16:06.219Z",
+      "repository": "Maatify/php-seo",
+      "learningId": "learn-github-maatify-php-seo",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

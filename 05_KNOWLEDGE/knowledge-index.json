@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T08:45:18.865Z",
+  "last_updated": "2026-12-28T09:18:00.167Z",
   "total_verified_learnings": 9430,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41897,
+  "total_items": 41914,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -347084,8 +347084,8 @@
       "slug": "giancarloerra-socraticode",
       "platform": "github",
       "source_url": "https://github.com/giancarloerra/SocratiCode",
-      "source_version": "5bca5be7",
-      "content_hash": "4ebfb48a8778f251bd4e0e2f4ad75cb5beac5fb76488778a183fc3354dc02cfa",
+      "source_version": "35abeea1",
+      "content_hash": "3d9697c91a90ef6fc25718e5b43636784bb2cad27e579e8dfc1f2aa2f08852b3",
       "dossier_path": "07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
       "promoted_rules": [
@@ -347118,6 +347118,11 @@
           "number": 13871,
           "title": "document symbol graph tools and built-in extensions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16258,
+          "title": "check the lock and collection before repeating a project write",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -347125,7 +347130,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T14:36:00.099Z",
+      "verified_at": "2026-12-28T09:12:03.622Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -347167,10 +347172,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "repository": "giancarloerra/SocratiCode",
-      "source_version": "5bca5be7",
-      "content_hash": "a274712de9d1072722280fc7817c5528a886ad8fa9d551b74ae660287ddc7338",
+      "source_version": "35abeea1",
+      "content_hash": "9bc5bbfb6df5df123aac5aee3c7090c0799017829cfc211d433cc4653a71709e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T14:36:01.432Z"
+      "persisted_at": "2026-12-28T09:12:05.273Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode",
@@ -347179,10 +347184,10 @@
       "relative_path": "08_VERIFICATION/giancarloerra-socraticode-verification-protocol-empirical-defect-shield-for-gian.md",
       "title": "Verification Protocol: Empirical Defect Shield for giancarloerra/SocratiCode",
       "repository": "giancarloerra/SocratiCode",
-      "source_version": "5bca5be7",
-      "content_hash": "86a60591aab2eb837e2bffc3d0fb6f00352aa29c56e010a48b79055ae60db2ba",
+      "source_version": "35abeea1",
+      "content_hash": "20a4af42a71b3ebe05c7cf2d72a35d1593a4314c6036a2b2e9e2a8914070c45d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T14:36:01.855Z"
+      "persisted_at": "2026-12-28T09:12:05.699Z"
     },
     "candidate_directive-cute-rs-upgrade-cutlass-compiler-to-4-8-1-and-enable-vera-rubin-sm_107a": {
       "item_id": "candidate_directive-cute-rs-upgrade-cutlass-compiler-to-4-8-1-and-enable-vera-rubin-sm_107a",
@@ -347216,9 +347221,9 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "repository": "giancarloerra-socraticode-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f0e6784f8c499349f5a04d1ea150079bf1c102f98a96c9602f41d2aee8aaa48",
+      "content_hash": "0367a5edafdc720abcea918d2ed0df72c9689c92512dfdd40423209c794553a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T14:36:06.862Z"
+      "persisted_at": "2026-12-28T09:17:59.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-giancarloerra-socraticode-lear",
@@ -347228,9 +347233,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for giancarloerra-socraticode-learnings",
       "repository": "giancarloerra-socraticode-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bb636df8f978550bd0dfd0a53f841933ff32d488c06a0a8071548b217c86c4c",
+      "content_hash": "c70bb490d236becddf05210b9c8331d8ce754139dd1664d2678d601ce50dd20d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T14:36:07.254Z"
+      "persisted_at": "2026-12-28T09:18:00.167Z"
     },
     "learn-github-lingodotdev-lingo-dev": {
       "learning_id": "learn-github-lingodotdev-lingo-dev",
@@ -497619,8 +497624,8 @@
       "slug": "maatify-seo",
       "platform": "github",
       "source_url": "https://github.com/Maatify/seo",
-      "source_version": "8dd9da37",
-      "content_hash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
+      "source_version": "8415bd0e",
+      "content_hash": "133097b8f936bb599a195e36920d4ddc6964faafb3742200fe2ed98dac72bc4c",
       "dossier_path": "07_PROJECT_LEARNING/maatify-seo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maatify-seo-learnings.md",
       "promoted_rules": [
@@ -497633,6 +497638,21 @@
           "number": 15886,
           "title": "accept redirect and override updates that change nothing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16262,
+          "title": "Zero-Width Control Boundary Stripping on Inbound URLs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16263,
+          "title": "Strict Pre-Path Sanitization in Hierarchical URL Assembly",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16264,
+          "title": "RFC 9309 Directive Delimiter Injection Guard in User-Agent Directives",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -497640,7 +497660,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T08:36:23.758Z",
+      "verified_at": "2026-12-28T09:16:05.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -497694,10 +497714,10 @@
       "relative_path": "08_VERIFICATION/maatify-seo-verification-protocol-empirical-defect-shield-for-maatify-php-seo.md",
       "title": "Verification Protocol: Empirical Defect Shield for Maatify/php-seo",
       "repository": "Maatify/php-seo",
-      "source_version": "8dd9da37",
-      "content_hash": "d16cd9597fb93b58c42f20ef02f3f9a04c982e3ecf673b1bdb91f98d5de228e0",
+      "source_version": "8415bd0e",
+      "content_hash": "770fa37b5640c106ad305c6263434b07db137a04016c4610f499a1efb34ae7b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T08:36:25.919Z"
+      "persisted_at": "2026-12-28T09:16:08.678Z"
     },
     "candidate_directive-docs-use-the-approved-maatify-logo-block-in-the-readme": {
       "item_id": "candidate_directive-docs-use-the-approved-maatify-logo-block-in-the-readme",
@@ -497731,9 +497751,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maatify-seo-learnings",
       "repository": "maatify-seo-learnings",
       "source_version": "HEAD",
-      "content_hash": "085122cc4826165b7a67dc5fb059e9d17a0499483f279d585fb3b78a5af80bc9",
+      "content_hash": "139036abf58f9ad56113a20fd8e599f46e1eb01d27612933aea1b40f9765727c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T08:38:28.493Z"
+      "persisted_at": "2026-12-28T09:17:57.798Z"
     },
     "learn-github-davo20019-seo-analysis": {
       "learning_id": "learn-github-davo20019-seo-analysis",
@@ -510991,8 +511011,8 @@
       "slug": "beautifulrem-tdl-next",
       "platform": "github",
       "source_url": "https://github.com/beautifulrem/tdl-next",
-      "source_version": "3fa997f1",
-      "content_hash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
+      "source_version": "f1845e4e",
+      "content_hash": "4f66515f67920f7f42f6336e8b166139de1024482eafd7f5c5402f0b1c5502af",
       "dossier_path": "07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
       "promoted_rules": [
@@ -511005,6 +511025,21 @@
           "number": 15924,
           "title": "end the server and its commands on every system",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16259,
+          "title": "Monotonic Temporal State Barrier for Concurrent Event Streams",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16260,
+          "title": "Disallow Dry-Run Exit Masking for Policy-Forbidden Invocations",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16261,
+          "title": "Verification Preconditions on Local-Purge vs Remote-Revocation State Operations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -511012,7 +511047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T12:37:40.690Z",
+      "verified_at": "2026-12-28T09:14:27.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -511054,10 +511089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-beautifulrem-tdl-next-architecture-intelligence-beautifulrem-tdl-next-core-invar.md",
       "title": "Architecture Intelligence: beautifulrem/tdl-next Core Invariants",
       "repository": "beautifulrem/tdl-next",
-      "source_version": "3fa997f1",
-      "content_hash": "4ecc525daa613942c56c44e3167cf3402931caf00ba2a1a3cee0983dd0b1a77e",
+      "source_version": "f1845e4e",
+      "content_hash": "678255f16e256f13b5ffd6f30499bde04768724e1448b9930613bdc5f12abe5a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T12:37:41.983Z"
+      "persisted_at": "2026-12-28T09:14:29.871Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beautifulrem-tdl-next": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beautifulrem-tdl-next",
@@ -511066,10 +511101,10 @@
       "relative_path": "08_VERIFICATION/beautifulrem-tdl-next-verification-protocol-empirical-defect-shield-for-beautifu.md",
       "title": "Verification Protocol: Empirical Defect Shield for beautifulrem/tdl-next",
       "repository": "beautifulrem/tdl-next",
-      "source_version": "3fa997f1",
-      "content_hash": "910cdb87bc843eff28ef81b273f3b713ba928581b5157bce7d376add2d5e72f1",
+      "source_version": "f1845e4e",
+      "content_hash": "d8a95285fb8b43cbe47fdb109d5bc737c1d7a2c01e05d7126bcf3a23e02331d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T12:37:42.386Z"
+      "persisted_at": "2026-12-28T09:14:30.666Z"
     },
     "rule-14102": {
       "learning_id": "rule-14102",
@@ -511117,9 +511152,9 @@
       "title": "Architecture Intelligence: beautifulrem-tdl-next-learnings Core Invariants",
       "repository": "beautifulrem-tdl-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "e379eff390b6e0de685877569e36a8a2b48558f29e44b22e11d81650e3b18afd",
+      "content_hash": "e18b19b2f4b5eea669400961b0605ead949c5bb37744bf35ad9e37caeb3285f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T12:37:46.701Z"
+      "persisted_at": "2026-12-28T09:16:55.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beautifulrem-tdl-next-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beautifulrem-tdl-next-learning",
@@ -511129,9 +511164,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beautifulrem-tdl-next-learnings",
       "repository": "beautifulrem-tdl-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6612223ea8b8ff1abb2f33352718ed324f4e904d6cbd81c1b362b0415a4bc00",
+      "content_hash": "9aa9835cafccd870b1cbd4f9b74f4b9a227b831eafee012ebc7058aafa455e61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T12:37:47.078Z"
+      "persisted_at": "2026-12-28T09:16:58.235Z"
     },
     "rule-14103": {
       "learning_id": "rule-14103",
@@ -576465,10 +576500,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-maatify-seo-search-distribution-intelligence-maatify-php-seo-core-invariants.md",
       "title": "Search & Distribution Intelligence: Maatify/php-seo Core Invariants",
       "repository": "Maatify/php-seo",
-      "source_version": "8dd9da37",
-      "content_hash": "cfd088db49ba545adc713ee86dfc7b4521a2aed599ff72b5d748f31e6fc2662a",
+      "source_version": "8415bd0e",
+      "content_hash": "1a8d28b25d49e42f8a80eb5ceae42f110d31986bc3a371f45336e2481fac04da",
       "domain_letter": "J",
-      "persisted_at": "2026-12-25T08:36:25.435Z"
+      "persisted_at": "2026-12-28T09:16:08.263Z"
     },
     "rule-15887": {
       "learning_id": "rule-15887",
@@ -576642,9 +576677,9 @@
       "title": "Search & Distribution Intelligence: maatify-seo-learnings Core Invariants",
       "repository": "maatify-seo-learnings",
       "source_version": "HEAD",
-      "content_hash": "6fd3d91deb5cb4cbe36535a29090fa8c91d801f3d771f5c921274fa03eea27a6",
+      "content_hash": "47fa6256e5508ca48d2b9292d4a1e8654effbfa0ba2af1eac8220e797604e6bd",
       "domain_letter": "J",
-      "persisted_at": "2026-12-25T08:38:28.015Z"
+      "persisted_at": "2026-12-28T09:17:57.288Z"
     },
     "candidate_directive-divert-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio": {
       "item_id": "candidate_directive-divert-keep-the-baggage-and-the-mirrors-of-the-virtual-services-with-the-istio",
@@ -590558,6 +590593,224 @@
       "content_hash": "11369348d98da1d95c130ab2b02dce5a3283cd474fe1bf2b841fccf1903745b4",
       "domain_letter": "K",
       "persisted_at": "2026-12-28T08:45:14.652Z"
+    },
+    "rule-16258": {
+      "learning_id": "rule-16258",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16258,
+      "title": "check the lock and collection before repeating a project write",
+      "source_url": "https://github.com/giancarloerra/SocratiCode",
+      "source_version": "35abeea1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:12:03.622Z"
+    },
+    "candidate_directive-check-the-lock-and-collection-before-repeating-a-project-write": {
+      "item_id": "candidate_directive-check-the-lock-and-collection-before-repeating-a-project-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-69X3-check-the-lock-and-collection-before-repeating-a-project-write.md",
+      "title": "check the lock and collection before repeating a project write",
+      "repository": "giancarloerra/SocratiCode",
+      "source_version": "35abeea1",
+      "content_hash": "e1d5e6a8e575e18c084eff1d2b261956d7ad8654509f114d3dd6d0ce21cb7235",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T09:12:04.792Z"
+    },
+    "rule-16259": {
+      "learning_id": "rule-16259",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16259,
+      "title": "Monotonic Temporal State Barrier for Concurrent Event Streams",
+      "source_url": "https://github.com/beautifulrem/tdl-next",
+      "source_version": "f1845e4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:14:27.287Z"
+    },
+    "rule-16260": {
+      "learning_id": "rule-16260",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16260,
+      "title": "Disallow Dry-Run Exit Masking for Policy-Forbidden Invocations",
+      "source_url": "https://github.com/beautifulrem/tdl-next",
+      "source_version": "f1845e4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:14:27.287Z"
+    },
+    "rule-16261": {
+      "learning_id": "rule-16261",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16261,
+      "title": "Verification Preconditions on Local-Purge vs Remote-Revocation State Operations",
+      "source_url": "https://github.com/beautifulrem/tdl-next",
+      "source_version": "f1845e4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:14:27.287Z"
+    },
+    "candidate_directive-monotonic-temporal-state-barrier-for-concurrent-event-streams": {
+      "item_id": "candidate_directive-monotonic-temporal-state-barrier-for-concurrent-event-streams",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CH9L-monotonic-temporal-state-barrier-for-concurrent-event-streams.md",
+      "title": "Monotonic Temporal State Barrier for Concurrent Event Streams",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "66402e63754330b433292b94502b3181291b908b963ff28ecc3da47b20be8cfc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T09:16:54.252Z"
+    },
+    "candidate_directive-disallow-dry-run-exit-masking-for-policy-forbidden-invocations": {
+      "item_id": "candidate_directive-disallow-dry-run-exit-masking-for-policy-forbidden-invocations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CH9M-disallow-dry-run-exit-masking-for-policy-forbidden-invocations.md",
+      "title": "Disallow Dry-Run Exit Masking for Policy-Forbidden Invocations",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "95e7e42e9dbda5227125835230b703d792051cfc81250e14cd1788c6cb6d276c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T09:16:54.784Z"
+    },
+    "candidate_directive-verification-preconditions-on-local-purge-vs-remote-revocation-state-operations": {
+      "item_id": "candidate_directive-verification-preconditions-on-local-purge-vs-remote-revocation-state-operations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CH9N-verification-preconditions-on-local-purge-vs-remote-revocation-state-operations.md",
+      "title": "Verification Preconditions on Local-Purge vs Remote-Revocation State Operations",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9984d91e9fe05cba3e9483648851b0b1db4a09ad9a35abcf4a39d6ef511edce3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T09:16:55.314Z"
+    },
+    "agent_contract-agent-contract-beautifulrem-tdl-next-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-beautifulrem-tdl-next-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/beautifulrem-tdl-next-agent-contract-beautifulrem-tdl-next-autonomous-specialist.md",
+      "title": "Agent Contract: beautifulrem/tdl-next Autonomous Specialist Persona",
+      "repository": "beautifulrem/tdl-next",
+      "source_version": "f1845e4e",
+      "content_hash": "c72c570a2e938a01a2712dbc23a44f2f4a351c74e161ce2d21ca2f20b073dbe1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T09:14:30.290Z"
+    },
+    "rule-16262": {
+      "learning_id": "rule-16262",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16262,
+      "title": "Zero-Width Control Boundary Stripping on Inbound URLs",
+      "source_url": "https://github.com/Maatify/seo",
+      "source_version": "8415bd0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:16:05.703Z"
+    },
+    "rule-16263": {
+      "learning_id": "rule-16263",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16263,
+      "title": "Strict Pre-Path Sanitization in Hierarchical URL Assembly",
+      "source_url": "https://github.com/Maatify/seo",
+      "source_version": "8415bd0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:16:05.703Z"
+    },
+    "rule-16264": {
+      "learning_id": "rule-16264",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16264,
+      "title": "RFC 9309 Directive Delimiter Injection Guard in User-Agent Directives",
+      "source_url": "https://github.com/Maatify/seo",
+      "source_version": "8415bd0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T09:16:05.703Z"
+    },
+    "candidate_directive-zero-width-control-boundary-stripping-on-inbound-urls": {
+      "item_id": "candidate_directive-zero-width-control-boundary-stripping-on-inbound-urls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQC9-zero-width-control-boundary-stripping-on-inbound-urls.md",
+      "title": "Zero-Width Control Boundary Stripping on Inbound URLs",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d1234a0b4aeda6c5d575bb74268b16470d44e2695682f0e6e60368fb72f0b687",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T09:17:52.666Z"
+    },
+    "candidate_directive-strict-pre-path-sanitization-in-hierarchical-url-assembly": {
+      "item_id": "candidate_directive-strict-pre-path-sanitization-in-hierarchical-url-assembly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQC9-strict-pre-path-sanitization-in-hierarchical-url-assembly.md",
+      "title": "Strict Pre-Path Sanitization in Hierarchical URL Assembly",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f95d09357de8eb08e4ca3e2d39db9a0ded669b98ba4dbcf1548540a17fdc4253",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-28T09:17:53.211Z"
+    },
+    "candidate_directive-rfc-9309-directive-delimiter-injection-guard-in-user-agent-directives": {
+      "item_id": "candidate_directive-rfc-9309-directive-delimiter-injection-guard-in-user-agent-directives",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQCA-rfc-9309-directive-delimiter-injection-guard-in-user-agent-directives.md",
+      "title": "RFC 9309 Directive Delimiter Injection Guard in User-Agent Directives",
+      "repository": "maatify-seo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "344ce8ea58660b98bada442df076f3fae795eaa398832d0ff6c2082e2611f029",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-28T09:17:54.168Z"
+    },
+    "agent_contract-agent-contract-beautifulrem-tdl-next-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-beautifulrem-tdl-next-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/beautifulrem-tdl-next-learnings-agent-contract-beautifulrem-tdl-next-learnings-a.md",
+      "title": "Agent Contract: beautifulrem-tdl-next-learnings Autonomous Specialist Persona",
+      "repository": "beautifulrem-tdl-next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ba4db48a434472c0883ef8969050c9896e34528fd2dee3277758ead9ae67c4e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T09:16:57.824Z"
+    },
+    "candidate_directive-qdrant-check-the-lock-and-collection-before-repeating-a-project-write": {
+      "item_id": "candidate_directive-qdrant-check-the-lock-and-collection-before-repeating-a-project-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DVC1-qdrant-check-the-lock-and-collection-before-repeating-a-project-write.md",
+      "title": "qdrant): check the lock and collection before repeating a project write",
+      "repository": "giancarloerra-socraticode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6327bc5f88a52a1329c263b3cc5e8207e02c8f2559f696edc7352f58442e082e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T09:17:59.138Z"
     }
   },
   "ai-builder-brain": {

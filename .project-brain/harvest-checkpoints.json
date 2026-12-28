@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T08:45:05.941Z",
+  "last_updated": "2026-12-28T09:16:06.224Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3756,14 +3756,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-giancarloerra-socraticode",
-      "content_hash": "4ebfb48a8778f251bd4e0e2f4ad75cb5beac5fb76488778a183fc3354dc02cfa",
-      "verified_at": "2026-12-13T14:36:00.595Z",
+      "content_hash": "3d9697c91a90ef6fc25718e5b43636784bb2cad27e579e8dfc1f2aa2f08852b3",
+      "verified_at": "2026-12-28T09:12:04.234Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T14:36:00.595Z"
+      "last_updated": "2026-12-28T09:12:04.234Z"
     },
     "jaredpalmer/formik": {
       "repository": "jaredpalmer/formik",
@@ -12561,14 +12561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maatify-php-seo",
-      "content_hash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
-      "verified_at": "2026-12-25T08:36:24.419Z",
+      "content_hash": "133097b8f936bb599a195e36920d4ddc6964faafb3742200fe2ed98dac72bc4c",
+      "verified_at": "2026-12-28T09:16:06.223Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T08:36:24.419Z"
+      "last_updated": "2026-12-28T09:16:06.223Z"
     },
     "exyte/PopupView": {
       "repository": "exyte/PopupView",
@@ -22536,14 +22536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beautifulrem-tdl-next",
-      "content_hash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
-      "verified_at": "2026-12-25T12:37:41.212Z",
+      "content_hash": "4f66515f67920f7f42f6336e8b166139de1024482eafd7f5c5402f0b1c5502af",
+      "verified_at": "2026-12-28T09:14:27.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T12:37:41.212Z"
+      "last_updated": "2026-12-28T09:14:27.808Z"
     },
     "walidboulanouar/freefall": {
       "repository": "walidboulanouar/freefall",

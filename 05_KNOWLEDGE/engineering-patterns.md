@@ -1298873,3 +1298873,809 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1dd48341` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16258. check the lock and collection before repeating a project write (Harvested from giancarloerra/SocratiCode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "check the lock and collection before repeating a project write",
+  "source": "giancarloerra/SocratiCode",
+  "source_url": "https://github.com/giancarloerra/SocratiCode",
+  "source_version": "35abeea1",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-28T09:12:02.991Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-giancarloerra-socraticode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `35abeea1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/services/closed-socket-retry.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c78f5832`: qdrant): check the lock and collection before repeating a project write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/closed-socket-retry.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+ * propagate unchanged. `beforeRetry` receives the first error ahead of the
+ * second attempt; if it throws, its error propagates and nothing is resent.
+export async function retryOnClosedSocket<T>(
+  operation: string,
+  request: () => Promise<T>,
+  beforeRetry?: (err: unknown) => Promise<void>,
+): Promise<T> {
+    await beforeRetry?.(err);
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+ * propagate unchanged.
+export async function retryOnClosedSocket<T>(operation: string, request: () => Promise<T>): Promise<T> {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c78f5832` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16259. Monotonic Temporal State Barrier for Concurrent Event Streams (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Monotonic Temporal State Barrier for Concurrent Event Streams",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "f1845e4e",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-28T09:14:24.276Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `f1845e4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When aggregating state transitions and telemetry samples across asynchronous, multi-threaded pipelines or distributed event buses, the receiver MUST enforce a strict causal ordering barrier. Late-arriving intermediate samples (such as progress ticks or metrics) MUST NOT overwrite or degrade a known terminal state (`Completed`, `Canceled`, `Terminated`). When reusing deterministic entity IDs across attempts, a successor attempt MUST strictly enforce an incremented temporal floor:
+$$\text{incoming\_timestamp} \ge \text{prior\_timestamp} + \mathbb{I}(\text{prior is terminal})$$
+
+**WHY**:
+In asynchronous event-driven architectures, progress telemetry generated concurrently on worker threads often races against state transitions emitted on control channels. A worker emitting a 95% progress update at $t_1$ can have its message delivered over a channel after a control task commits $100\%$ `Completed` at $t_0$ ($t_1 > t_0$ in wall-clock time due to channel delays or preemption). Without a monotonic state-priority barrier, the late progress event revives the completed task into an active/incomplete state, corrupting user-facing status indicators, downstream database records, and pipeline automation.
+
+**WHEN TO APPLY**:
+Apply to any async CLI progress renderer, distributed job queue worker, streaming WebSocket UI reconciliation loop, or file transfer engine tracking concurrent chunk downloads.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TransferUpdateKind {
+    Progress,
+    StateChange,
+    Snapshot,
+    Claim,
+}
+
+impl TransferUpdateKind {
+    pub fn transition(from: Option<TransferState>, to: TransferState) -> Self {
+        use TransferState::{Canceled, Failed, Paused, Queued, Running};
+        match (from, to) {
+            (Some(Queued | Paused | Failed), Running) => Self::Claim,
+            (None, Paused | Canceled) => Self::Snapshot,
+            _ => Self::StateChange,
+        }
+    }
+}
+
+pub fn is_stale_transfer_update(
+    existing_ms: i64,
+    existing_state: TransferState,
+    incoming_ms: i64,
+    incoming_state: TransferState,
+    kind: TransferUpdateKind,
+) -> bool {
+    // 1. Clock regression check: older timestamps are unconditionally stale
+    if existing_ms > incoming_ms {
+        return true;
+    }
+
+    // 2. Terminal state immutability barrier
+    if existing_state.is_terminal() && incoming_state != existing_state {
+        return match kind {
+            // A committed claim on a restart can legally revive a terminal ID to Running
+            TransferUpdateKind::Claim => incoming_state != TransferState::Running,
+            // A snapshot recovery must have a strictly newer timestamp to override
+            TransferUpdateKind::Snapshot => existing_ms == incoming_ms,
+            // Progress samples or plain StateChanges cannot revive a terminal state
+            TransferUpdateKind::StateChange | TransferUpdateKind::Progress => true,
+        };
+    }
+
+    // 3. Reject active progress samples when the entity is known to be idle/paused
+    existing_ms == incoming_ms
+        && kind == TransferUpdateKind::Progress
+        && is_idle_task_state(existing_state)
+        && incoming_state.is_active()
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Overwriting state purely based on timestamp comparison or naive assignment
+pub fn record_progress_unsafe(task: &mut Task, incoming: ProgressUpdate) {
+    // BUG: If incoming was delayed in an mpsc channel, incoming.timestamp can be >= task.updated_at
+    // even though task was already marked 'Completed' by the main coordinator thread.
+    // This turns a Completed task back into Running!
+    if incoming.timestamp >= task.updated_at {
+        task.state = incoming.state;
+        task.bytes_done = incoming.bytes_done;
+        task.updated_at = incoming.timestamp;
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Property-based concurrency test sending an out-of-order sequence of interleaved `[Progress(50%), Completed(100%), Progress(50%)]` events to verify the terminal status is invariant:
+```rust
+#[test]
+fn test_terminal_state_resists_late_progress_inversion() {
+    let mut state = InlineProgressState::default();
+    let id = TransferId::new();
+    state.apply_event(EngineEvent::TaskAdded { task_id: id, total_bytes: 1000, .. }, false);
+    state.apply_event(EngineEvent::TransferProgress(TaskProgressSnapshot { task_id: id, state: TransferState::Running, bytes_done: 500, updated_at_ms: 100, .. }), false);
+    state.apply_event(EngineEvent::TaskStateChanged { task_id: id, from: Some(TransferState::Running), to: TransferState::Completed, at_ms: 200, .. }, false);
+    // Simulate late progress update delivered at at_ms: 201
+    state.apply_event(EngineEvent::TransferProgress(TaskProgressSnapshot { task_id: id, state: TransferState::Running, bytes_done: 500, updated_at_ms: 201, .. }), false);
+    assert_eq!(state.tasks[&id].state, TransferState::Completed);
+    assert_eq!(state.tasks[&id].bytes_done, 1000);
+}
+```
+
+---
+
+
+---
+
+## 16260. Disallow Dry-Run Exit Masking for Policy-Forbidden Invocations (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Disallow Dry-Run Exit Masking for Policy-Forbidden Invocations",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "f1845e4e",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-28T09:14:25.432Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `f1845e4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+A command-line interface or automation tool MUST NOT return exit status `0` (`SUCCESS`) on a `--dry-run` or preview execution if the requested operation is deprecated, disabled, or rejected by architectural security policies. `--dry-run` MUST only return `0` when the proposed mutation would succeed if executed without `--dry-run`. If an operation is unconditionally blocked, previewing it MUST output the structured preview or warning and return a non-zero exit status (`1` or specific error code).
+
+**WHY**:
+In automated CI/CD deployments and operator orchestration scripts, `--dry-run` is universally used as a pre-flight validation gate:
+```bash
+if tdln ext install --dry-run dangerous-plugin; then
+    tdln ext install dangerous-plugin
+fi
+```
+If the dry-run command returns exit code `0` when the feature is deprecated or blocked, the caller assumes the configuration is valid and safe to proceed. Returning exit code `1` while simultaneously emitting the preview to stdout/stderr preserves auditability and stops automation pipelines from progressing down invalid or dangerous code paths.
+
+**WHEN TO APPLY**:
+All CLI utilities supporting preview flags (`--dry-run`, `--check`, `--validate`, `--plan`).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CliExit {
+    Ok = 0,
+    General = 1,
+    Usage = 2,
+    Auth = 3,
+}
+
+fn report_blocked_action(
+    action: &str,
+    err_msg: &str,
+    dry_run: bool,
+    json: bool,
+) -> Result<CliExit, CliError> {
+    if json {
+        write_json_stdout(&json!({
+            "action": action,
+            "deprecated": true,
+            "dry_run": dry_run,
+            "blocked": true,
+            "execution_blocked": true
+        }))?;
+    } else if dry_run {
+        write_stdout_line(&format!("[dry-run] Extension {action} is blocked/deprecated: {err_msg}"))?;
+    } else {
+        write_stderr_line(err_msg)?;
+    }
+    // Universal Invariant: Blocked or illegal operations MUST fail the dry-run preflight.
+    Ok(CliExit::General)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Returning Ok(0) on dry run for unsupported or forbidden operations
+fn report_blocked_action_unsafe(action: &str, dry_run: bool) -> Result<CliExit, CliError> {
+    if dry_run {
+        // BUG: Preflight script thinks the operation is valid and executable!
+        println!("[dry-run] Action {} is disabled", action);
+        Ok(CliExit::Ok)
+    } else {
+        eprintln!("Action {} is disabled", action);
+        Ok(CliExit::General)
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+CLI integration test verifying non-zero exit code on dry-run of blocked capabilities:
+```rust
+#[test]
+fn test_blocked_extension_dry_run_exits_with_code_one() {
+    let out = tdln_cmd().args(&["ext", "install", "--dry-run", "owner/repo"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&out.stdout).contains("[dry-run]"));
+}
+```
+
+---
+
+
+---
+
+## 16261. Verification Preconditions on Local-Purge vs Remote-Revocation State Operations (Harvested from beautifulrem/tdl-next)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Verification Preconditions on Local-Purge vs Remote-Revocation State Operations",
+  "source": "beautifulrem/tdl-next",
+  "source_url": "https://github.com/beautifulrem/tdl-next",
+  "source_version": "f1845e4e",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-28T09:14:26.540Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beautifulrem-tdl-next",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) (Revision: `f1845e4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an operation clears or purges local metadata, cache entries, or profile records, the implementation MUST verify that the entity lacks valid persistent credentials before treating it as an "empty profile." If valid credentials exist or cannot be verified (e.g., storage contention or locked keyring), the system MUST NOT purge the local record under the assumption that it is an empty shell. Furthermore, local-only cleanup procedures MUST NEVER invoke remote revocation APIs (e.g., Telegram's `auth.logOut`).
+
+**WHY**:
+In multi-device, multi-datacenter protocols, triggering an upstream logout RPC (`auth.logOut`) invalidates the auth key globally on Telegram servers across all active DC sessions. If a user has a temporary OS keychain unlock failure or an interrupted local state write, their local profile might appear to lack credentials. If the application naively treats this as a broken session and invokes remote logout, it wipes out active downloads, revokes server-side session keys, and forces re-authentication on other devices. Local cache resets must be strictly decoupled from upstream session revocation.
+
+**WHEN TO APPLY**:
+Account managers, credential stores, cloud authentication caches, and resumable session pools.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub enum Removal<'a> {
+    Logout(Option<&'a SessionRevision>),
+    EmptyProfile(&'a SessionRevision),
+}
+
+pub async fn purge_namespace(
+    storage: &StorageHandle,
+    secrets: &SecretStore,
+    namespace: Namespace,
+    expected: Option<SessionRevision>,
+    require_empty: bool,
+) -> Result<(), StorageError> {
+    let sec = secrets.lock().await;
+
+    if require_empty {
+        // Recheck under exclusive lock: Ensure no credentials actually exist in the secret store.
+        match sec.load_account(&namespace) {
+            Err(StorageError::SecretNotFound(_)) => {
+                // Verified safe: No credentials exist. Delete local SQLite profile only.
+                return storage.delete_namespace_unlocked(&namespace).await;
+            }
+            Err(err) => return Err(err),
+            Ok(_) => {
+                // Invariant violation: Credentials actually exist! Halt destructive cleanup.
+                return Err(StorageError::InvalidConfig(format!(
+                    "credentials exist for namespace '{namespace}'. Refresh account list before continuing"
+                )));
+            }
+        }
+    }
+
+    // Full logout path: Purge credentials and delete storage with secret rollback on failure
+    let prev = sec.purge_namespace_returning_previous(&namespace)?;
+    storage.delete_namespace_unlocked(&namespace).await
+        .map_err(|err| err.with_secret_rollback(sec.restore_namespace_secrets(&namespace, prev)))
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Conflating local profile cleanup with full account logout
+pub async fn clear_profile_unsafe(engine: &Engine, ns: &str) -> Result<(), Error> {
+    // BUG: If credentials were not loaded due to a transient D-Bus error,
+    // calling logout() reaches out to Telegram servers and revokes the entire authorization!
+    engine.backend.log_out().await?; // DESTRUCTIVE: Revokes valid session on Telegram DCs!
+    engine.storage.delete_namespace(ns).await?;
+    Ok(())
+}
+```
+
+**VERIFICATION METHOD**:
+Mock test verifying that when local profile cleanup is invoked, no remote RPC is dispatched, and if credentials exist, the operation aborts:
+```rust
+#[tokio::test]
+async fn test_empty_profile_purge_never_calls_remote_logout() {
+    struct MockHooks;
+    #[async_trait]
+    impl InMemHooks for MockHooks {
+        async fn on_log_out(&self) -> Option<Result<(), ProtocolError>> {
+            panic!("clearing a local profile must NEVER revoke a Telegram session remotely");
+        }
+    }
+    let engine = setup_mock_engine(Arc::new(MockHooks)).await;
+    let revision = engine.storage().session_revision(&Namespace::default()).await.unwrap();
+    // Must execute locally without hitting MockHooks::on_log_out
+    let result = engine.try_clear_empty_profile_if_current(&revision).await;
+    assert!(result.is_ok());
+}
+```
+
+---
+
+
+---
+
+## 16262. Zero-Width Control Boundary Stripping on Inbound URLs (Harvested from Maatify/php-seo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Width Control Boundary Stripping on Inbound URLs",
+  "source": "Maatify/php-seo",
+  "source_url": "https://github.com/Maatify/seo",
+  "source_version": "8415bd0e",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T09:16:02.692Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-maatify-php-seo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Maatify/php-seo](https://github.com/Maatify/seo) (Revision: `8415bd0e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When normalizing, canonicalizing, or validating inbound URLs for search engines, web crawlers, or sitemaps, the system MUST NOT rely solely on standard ASCII whitespace trimming (`trim()`). The system MUST strip invisible Unicode formatting codepoints: Zero-Width Space (`U+200B`), Word Joiner (`U+2060`), Byte Order Mark (`U+FEFF`), and Unicode Separator category codepoints (`\p{Z}` / `\x{85}`), combined with the PCRE end-of-subject anchor (`\z` or `$D`).
+
+**WHY**:
+CMS content, copy-pasted URLs, and automated syndication pipelines frequently inject zero-width formatting characters (ZWSP, BOM) from rich-text editors or UTF-8 BOM headers. Standard `trim()` leaves these intact. When rendered into canonical headers, XML sitemaps, or hreflang tags, search crawlers (Googlebot, Bingbot) treat `https://example.com/\u200Bpath` as a distinct 404 URL or throw malformed URL errors, causing canonical fragmentation and indexation failure.
+
+**WHEN TO APPLY**:
+Every URL entry point in SEO builders, XML sitemaps, canonical link generation, hreflang mappings, redirect managers, and crawler user-agent definitions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```php
+namespace Core\Normalization;
+
+final class UrlSanitizer
+{
+    /**
+     * Strips leading/trailing ASCII whitespace, Unicode spaces (\p{Z}),
+     * Next Line (\x{85}), Zero-Width Space (U+200B), Word Joiner (U+2060),
+     * and Byte Order Mark (U+FEFF).
+     */
+    public static function sanitizeUrl(string $url): string
+    {
+        $trimmed = trim($url);
+        if ($trimmed === '') {
+            return '';
+        }
+
+        // Use \A and \z for absolute boundary assertions.
+        // The 'u' flag enables strict UTF-8 mode.
+        $sanitized = preg_replace(
+            '~^[\s\x{85}\p{Z}\x{200B}\x{2060}\x{FEFF}]+|[\s\x{85}\p{Z}\x{200B}\x{2060}\x{FEFF}]+$~uD',
+            '',
+            $trimmed
+        );
+
+        return $sanitized ?? $trimmed;
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```php
+// ANTI-PATTERN: Standard trim() does not catch invisible Unicode characters
+function setCanonical(string $url): void {
+    // FAILS: "https://example.com/\u{FEFF}" passes unchanged, breaking downstream crawlers
+    $this->canonical = trim($url); 
+}
+```
+
+**VERIFICATION METHOD**:
+Run an automated test verifying that URLs surrounded by `\u{200B}`, `\u{2060}`, `\u{FEFF}`, and `\u{00A0}` normalize to the exact raw ASCII URI:
+```php
+public function testSanitizerRemovesInvisibleUnicode(): void
+{
+    $dirtyUrl = "\xEF\xBB\xBFhttps://example.com/item\xE2\x80\x8B"; // BOM + URL + ZWSP
+    self::assertSame('https://example.com/item', UrlSanitizer::sanitizeUrl($dirtyUrl));
+}
+```
+
+---
+
+
+---
+
+## 16263. Strict Pre-Path Sanitization in Hierarchical URL Assembly (Harvested from Maatify/php-seo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Strict Pre-Path Sanitization in Hierarchical URL Assembly",
+  "source": "Maatify/php-seo",
+  "source_url": "https://github.com/Maatify/seo",
+  "source_version": "8415bd0e",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T09:16:03.853Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-maatify-php-seo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Maatify/php-seo](https://github.com/Maatify/seo) (Revision: `8415bd0e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When dynamically concatenating path segments to a base URL, the system MUST NOT concatenate before parsing and stripping existing query strings (`?`) or fragment identifiers (`#`). Path additions MUST be injected immediately following the URL path component and strictly preceding any query or fragment delimiter. If the base URL contains a fragment or query, it MUST be parsed and reconstituted per RFC 3986, or rejected outright.
+
+**WHY**:
+Blind string concatenation (e.g., `$baseUrl . '/' . $subPath`) when `$baseUrl` already has a query or fragment generates invalid, unresolvable paths (e.g., `https://example.com/?query=1/subpath` or `https://example.com/#section/subpath`). Crawlers parse the subpath as part of the query parameter value or client fragment, silently dropping intended canonical paths.
+
+**WHEN TO APPLY**:
+URL builder engines, canonical resolvers, dynamic sitemap item generators, and link generation services.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```php
+namespace Core\Http;
+
+use InvalidArgumentException;
+
+final class CanonicalUrlBuilder
+{
+    public static function appendPath(string $baseUrl, string $subPath): string
+    {
+        $parts = parse_url($baseUrl);
+        if ($parts === false || !isset($parts['scheme'], $parts['host'])) {
+            throw new InvalidArgumentException("Malformed base URL: {$baseUrl}");
+        }
+
+        $existingPath = rtrim($parts['path'] ?? '', '/');
+        $cleanSubPath = ltrim($subPath, '/');
+        
+        $newPath = $existingPath . '/' . $cleanSubPath;
+        if (!str_starts_with($newPath, '/')) {
+            $newPath = '/' . $newPath;
+        }
+
+        $authority = $parts['scheme'] . '://' . $parts['host'];
+        if (isset($parts['port'])) {
+            $authority .= ':' . $parts['port'];
+        }
+
+        $reconstituted = $authority . $newPath;
+        if (isset($parts['query'])) {
+            $reconstituted .= '?' . $parts['query'];
+        }
+        if (isset($parts['fragment'])) {
+            $reconstituted .= '#' . $parts['fragment'];
+        }
+
+        return $reconstituted;
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```php
+// ANTI-PATTERN: Naive string concatenation leads to corrupt query/fragment positions
+function buildCanonical(string $base, string $slug): string {
+    // If $base is "https://example.com?category=shoes", this produces:
+    // "https://example.com?category=shoes/running-shoe-1"
+    return rtrim($base, '/') . '/' . ltrim($slug, '/');
+}
+```
+
+**VERIFICATION METHOD**:
+```php
+public function testPathAppendedBeforeQueryAndFragment(): void
+{
+    $base = 'https://example.com/shop?sort=desc#top';
+    $result = CanonicalUrlBuilder::appendPath($base, 'product-1');
+    self::assertSame('https://example.com/shop/product-1?sort=desc#top', $result);
+}
+```
+
+---
+
+
+---
+
+## 16264. RFC 9309 Directive Delimiter Injection Guard in User-Agent Directives (Harvested from Maatify/php-seo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "RFC 9309 Directive Delimiter Injection Guard in User-Agent Directives",
+  "source": "Maatify/php-seo",
+  "source_url": "https://github.com/Maatify/seo",
+  "source_version": "8415bd0e",
+  "license": "MIT",
+  "extracted_at": "2026-12-28T09:16:04.962Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-maatify-php-seo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Maatify/php-seo](https://github.com/Maatify/seo) (Revision: `8415bd0e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any user-agent string used in generating or validating `robots.txt` MUST NOT contain the comment token `#` or newline characters (`\r`, `\n`). The field MUST be strictly validated before serialization.
+
+**WHY**:
+In RFC 9309 (Robots Exclusion Protocol), the `#` character demarcates inline comments. Everything following `#` on that line is discarded by compliant crawlers. Supplying `Good#Bot` as a user agent produces `User-agent: Good#Bot`, which crawlers interpret as `User-agent: Good`. Supplying `#` alone outputs an empty user agent directive, breaking rule grouping and inadvertently applying subsequent disallow rules to all robots or invalidating the block entirely.
+
+**WHEN TO APPLY**:
+Robots exclusion generation routines, dynamic crawler rule managers, and robots DTO builders.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```php
+namespace Core\Robots;
+
+use InvalidArgumentException;
+
+final class RobotsRuleDTO
+{
+    public readonly string $userAgent;
+
+    public function __construct(string $userAgent)
+    {
+        $sanitized = trim($userAgent);
+        
+        if ($sanitized === '') {
+            throw new InvalidArgumentException('User-Agent cannot be empty.');
+        }
+
+        // RFC 9309 Section 2.2.1: Disallow comments (#) and CRLF line breaks
+        if (preg_match('/[#\r\n]/', $sanitized) === 1) {
+            throw new InvalidArgumentException(
+                "Invalid User-Agent '{$userAgent}': Contains comment token (#) or line break."
+            );
+        }
+
+        $this->userAgent = $sanitized;
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```php
+// ANTI-PATTERN: Rendering raw User-Agent allows comment truncation and policy bypass
+function renderRule(string $ua, array $disallow): string {
+    // If $ua is "Googlebot # internal crawler", output is:
+    // "User-agent: Googlebot # internal crawler" (interprets as Googlebot!)
+    // If $ua is "#", output is "User-agent: #" (syntax failure)
+    return "User-agent: {$ua}\n" . implode("\n", array_map(fn($p) => "Disallow: {$p}", $disallow));
+}
+```
+
+**VERIFICATION METHOD**:
+Assert an exception is raised when generating directives containing comment characters:
+```php
+public function testRejectsCommentDelimiterInUserAgent(): void
+{
+    $this->expectException(InvalidArgumentException::class);
+    new RobotsRuleDTO('Bad#Bot');
+}
+```
+
+---

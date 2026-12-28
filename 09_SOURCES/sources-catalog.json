@@ -1803,10 +1803,10 @@
     "repository": "Maatify/php-seo",
     "platform": "github",
     "sourceUrl": "https://github.com/Maatify/seo",
-    "sourceVersion": "8dd9da37",
+    "sourceVersion": "8415bd0e",
     "license": "MIT",
-    "contentHash": "72cae5e28914faf7a75f65ff772a4566bfedc0a267a4d8ca62c40e00f1e0935d",
-    "lastHarvestedAt": "2026-12-25T08:36:24.406Z",
+    "contentHash": "133097b8f936bb599a195e36920d4ddc6964faafb3742200fe2ed98dac72bc4c",
+    "lastHarvestedAt": "2026-12-28T09:16:06.211Z",
     "learningId": "learn-github-maatify-php-seo"
   },
   "davo20019-seo-analysis": {
@@ -2413,10 +2413,10 @@
     "repository": "giancarloerra/SocratiCode",
     "platform": "github",
     "sourceUrl": "https://github.com/giancarloerra/SocratiCode",
-    "sourceVersion": "5bca5be7",
+    "sourceVersion": "35abeea1",
     "license": "AGPL-3.0",
-    "contentHash": "4ebfb48a8778f251bd4e0e2f4ad75cb5beac5fb76488778a183fc3354dc02cfa",
-    "lastHarvestedAt": "2026-12-13T14:36:00.583Z",
+    "contentHash": "3d9697c91a90ef6fc25718e5b43636784bb2cad27e579e8dfc1f2aa2f08852b3",
+    "lastHarvestedAt": "2026-12-28T09:12:04.220Z",
     "learningId": "learn-github-giancarloerra-socraticode"
   },
   "jaredpalmer-formik": {
@@ -14883,10 +14883,10 @@
     "repository": "beautifulrem/tdl-next",
     "platform": "github",
     "sourceUrl": "https://github.com/beautifulrem/tdl-next",
-    "sourceVersion": "3fa997f1",
+    "sourceVersion": "f1845e4e",
     "license": "AGPL-3.0",
-    "contentHash": "edb9bda9139acb9f9f9341d7e46ad74a3a5efbfa6cafd24f66dd19a619a5f392",
-    "lastHarvestedAt": "2026-12-25T12:37:41.203Z",
+    "contentHash": "4f66515f67920f7f42f6336e8b166139de1024482eafd7f5c5402f0b1c5502af",
+    "lastHarvestedAt": "2026-12-28T09:14:27.795Z",
     "learningId": "learn-github-beautifulrem-tdl-next"
   },
   "walidboulanouar-freefall": {

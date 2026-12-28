@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T08:45:19.270Z",
+  "last_updated": "2026-12-28T09:18:00.595Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T08:45:17.130Z",
@@ -3693,7 +3693,7 @@
       "staged_for_review": 0
     },
     "giancarloerra-socraticode-learnings.md": {
-      "processed_at": "2026-12-13T14:36:05.936Z",
+      "processed_at": "2026-12-28T09:17:58.337Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4793,9 +4793,9 @@
       "staged_for_review": 1
     },
     "maatify-seo-learnings.md": {
-      "processed_at": "2026-12-25T08:38:26.324Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-28T09:17:47.826Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "davo20019-seo-analysis-learnings.md": {
       "processed_at": "2026-12-12T20:56:21.144Z",
@@ -4893,8 +4893,8 @@
       "staged_for_review": 1
     },
     "beautifulrem-tdl-next-learnings.md": {
-      "processed_at": "2026-12-25T12:37:45.580Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-28T09:16:53.477Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "oblador-hush-learnings.md": {
@@ -5418,7 +5418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14334,
-  "total_canonical_promoted": 1248,
-  "total_staged_for_review": 10573
+  "total_dossiers_evaluated": 14337,
+  "total_canonical_promoted": 1250,
+  "total_staged_for_review": 10575
 }

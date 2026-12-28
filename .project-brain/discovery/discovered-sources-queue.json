@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T08:45:13.085Z",
+  "updated_at": "2026-12-28T09:17:51.565Z",
   "stats": {
-    "total_discovered": 23462,
-    "approved_pending_harvest": 22314,
+    "total_discovered": 23473,
+    "approved_pending_harvest": 22325,
     "harvested_count": 0,
     "rejected_count": 1148,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22274,
+      "COMMUNITY_AND_EXPERT": 22285,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -508160,6 +508160,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/albert-weasker-niubigeo-learnings.md",
         "fileName": "albert-weasker-niubigeo-learnings.md"
+      }
+    },
+    "SRC-40F280594A4D": {
+      "id": "SRC-40F280594A4D",
+      "url": "https://example.com//u200Bpath%60",
+      "title": "https://example.com//u200Bpath%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:48.135Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-A446C62DBB16": {
+      "id": "SRC-A446C62DBB16",
+      "url": "https://example.com//u%7BFEFF",
+      "title": "https://example.com//u%7BFEFF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:48.443Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-13FFC76BD57A": {
+      "id": "SRC-13FFC76BD57A",
+      "url": "https://example.com/item/xE2/x80/x8B",
+      "title": "https://example.com/item/xE2/x80/x8B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:48.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-44C380831C7E": {
+      "id": "SRC-44C380831C7E",
+      "url": "https://example.com/item",
+      "title": "https://example.com/item",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:49.073Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-4E367D75BB2E": {
+      "id": "SRC-4E367D75BB2E",
+      "url": "https://example.com/?query=1%2Fsubpath%60",
+      "title": "https://example.com/?query=1%2Fsubpath%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:49.380Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-BE1335140587": {
+      "id": "SRC-BE1335140587",
+      "url": "https://example.com/?category=shoes",
+      "title": "https://example.com/?category=shoes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:49.834Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-56B3EBEB3CEA": {
+      "id": "SRC-56B3EBEB3CEA",
+      "url": "https://example.com/?category=shoes%2Frunning-shoe-1",
+      "title": "https://example.com/?category=shoes%2Frunning-shoe-1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:50.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-E535340FCFAD": {
+      "id": "SRC-E535340FCFAD",
+      "url": "https://example.com/shop?sort=desc",
+      "title": "https://example.com/shop?sort=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:50.477Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-BA36956C27AE": {
+      "id": "SRC-BA36956C27AE",
+      "url": "https://example.com/shop/product-1?sort=desc",
+      "title": "https://example.com/shop/product-1?sort=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:50.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-D25061ADAAB2": {
+      "id": "SRC-D25061ADAAB2",
+      "url": "https://example.com/a?x=1%60",
+      "title": "https://example.com/a?x=1%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:51.230Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
+      }
+    },
+    "SRC-5558C065D969": {
+      "id": "SRC-5558C065D969",
+      "url": "https://example.com/a?x=1%2Fb%60",
+      "title": "https://example.com/a?x=1%2Fb%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T09:17:51.565Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maatify-seo-learnings.md",
+        "fileName": "maatify-seo-learnings.md"
       }
     }
   }

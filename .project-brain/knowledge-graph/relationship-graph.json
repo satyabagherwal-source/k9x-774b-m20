@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-27T23:33:22.731Z",
+  "updated_at": "2026-12-28T09:17:47.673Z",
   "statistics": {
-    "total_nodes": 1264,
+    "total_nodes": 1266,
     "total_edges": 443,
     "domain_distribution": {
       "D": 594,
       "M": 1,
-      "H": 343,
-      "J": 43,
+      "H": 344,
+      "J": 44,
       "K": 115,
       "L": 36,
       "G": 1,
@@ -28179,6 +28179,50 @@
       ],
       "created_at": "2026-12-27T23:33:22.731Z",
       "updated_at": "2026-12-27T23:33:22.731Z"
+    },
+    "DOM-H-04474233": {
+      "id": "DOM-H-04474233",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Dry-Run Mode Masking Policy/Security Rejections with Exit 0 (BUG-TDLN-02)",
+      "summary": "`report_blocked_action` unconditionally inspected the `dry_run` flag and mapped it to `CliExit::Ok`. -> Dry-run preview execution is a projection of actual execution outcome; if an operation is forbidden at runtime, its dry-run simulation must ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://beautifulrem-tdl-next/beautifulrem-tdl-next-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:16:11.861Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (beautifulrem-tdl-next)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-28T09:16:53.469Z",
+      "updated_at": "2026-12-28T09:16:53.469Z"
+    },
+    "DOM-J-2FEA93A3": {
+      "id": "DOM-J-2FEA93A3",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Invisible Unicode & Zero-Width Space URL Pollution (BUG-SEO-01)",
+      "summary": "The regex pattern `~\\\\A[\\\\s\\\\x{85}\\\\p{Z}]+|[\\\\s\\\\x{85}\\\\p{Z}]+\\\\z~u` matched standard Unicode whitespace categories (`\\p{Z}`) and ASCII spac -> Standard regex `\\s` and Unicode property `\\p{Z}` do NOT match zero-width format controllers (`\\p{Cf}`). Any string processing library perfor",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://maatify-seo/maatify-seo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-28T09:16:58.645Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (maatify-seo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-28T09:17:47.673Z",
+      "updated_at": "2026-12-28T09:17:47.673Z"
     }
   },
   "edges": [
