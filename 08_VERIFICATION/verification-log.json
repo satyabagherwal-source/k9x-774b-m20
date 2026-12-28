@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-O7YA",
-    "timestamp": "2026-12-25T16:34:55.426Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "958dcbfa12c0b14429826b8f556b587d594497cb572d4a5cb1bf803b5962aaab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-IWPP",
-    "timestamp": "2026-12-25T16:58:47.197Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "2e598d6724370558f1a7843a39370c8849b93e63dfc2bd967b288a1bb9afa71f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-J26I",
-    "timestamp": "2026-12-25T16:58:54.282Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "8261536c7b65dbc40c7e2e52324d8cfea3fe30950a28cdf946cd1a0aa8dad565",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-8Y0H",
     "timestamp": "2026-12-25T17:19:01.937Z",
     "repository": "max-sixty/worktrunk",
@@ -7492,6 +7447,51 @@
     "contentHash": "f204ab780d77fa58d9799f7313a0dfd59b769214b55b0c1c74546fcffd953170",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-STS1",
+    "timestamp": "2026-12-28T15:05:32.353Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-SXHX",
+    "timestamp": "2026-12-28T15:05:37.173Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "a02c430aa14c3392ee781df108ff870af9aaf08497ed5983617fdc2e4c996bb3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-T3BX",
+    "timestamp": "2026-12-28T15:05:44.733Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "b328e036",
+    "sourceVersion": "68e0e4af",
     "license": "Apache-2.0",
-    "contentHash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
-    "lastHarvestedAt": "2026-12-26T11:09:49.108Z",
+    "contentHash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
+    "lastHarvestedAt": "2026-12-28T15:05:32.359Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "9e6e3482",
+    "sourceVersion": "39f54eb5",
     "license": "Apache-2.0",
-    "contentHash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
-    "lastHarvestedAt": "2026-12-26T23:35:10.157Z",
+    "contentHash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
+    "lastHarvestedAt": "2026-12-28T15:05:44.739Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "926a5c68",
+    "sourceVersion": "f9de4800",
     "license": "NOASSERTION",
-    "contentHash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
-    "lastHarvestedAt": "2026-12-25T14:06:41.736Z",
+    "contentHash": "a02c430aa14c3392ee781df108ff870af9aaf08497ed5983617fdc2e4c996bb3",
+    "lastHarvestedAt": "2026-12-28T15:05:37.180Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {

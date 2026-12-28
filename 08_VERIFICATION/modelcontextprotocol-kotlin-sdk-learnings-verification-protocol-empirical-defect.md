@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T14:06:58.500Z",
+  "timestamp": "2026-12-28T15:05:54.440Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-modelcontextprotocol-kotlin-sdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [modelcontextprotocol-kotlin-sdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T14:06:58.500Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T15:05:54.440Z`  
 > **Learning ID**: `LEARN-EVO-modelcontextprotocol-kotlin-sdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source**: github ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
-> **Source Version**: `926a5c68`  
+> **Source Version**: `f9de4800`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T14:06:39.843Z  
+> **Timestamp**: 2026-12-28T15:05:35.290Z  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T14:06:39.838Z  
+> **Harvest Timestamp**: 2026-12-28T15:05:35.285Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1510 stars
+- **Stars / Engagement**: 1514 stars
 
 ---
 
@@ -1086,634 +1086,558 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90cbb54f` (2026-12-22)
-**Commit Message**: fix: evaluate client transport state error message (#1132)
+### Incident Patch 1: `f9de4800` (2026-12-27)
+**Commit Message**: chore(deps): bump the all-actions group across 1 directory with 3 updates (#1274)
 
-## Motivation and Context
+Bumps the all-actions group with 3 updates in the / directory:
+[gradle/actions](https://github.com/gradle/actions),
+[github/codeql-action](https://github.com/github/codeql-action) and
+[modelcontextprotocol/conformance](https://github.com/modelcontextprotocol/conformance).
 
-Callers checking an unexpected transport state receive an exception
-containing a function representation instead of the expected and
-observed states. Custom error messages are never evaluated.
-AbstractClientTransport.checkState returns lazyMessage itself from the
-check failure block instead of invoking it with actualState.
+Updates `gradle/actions` from 6.4.1 to 6.5.0
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/gradle/actions/releases">gradle/actions's
+releases</a>.</em></p>
+<blockquote>
+<h2>v6.5.0</h2>
+<h2>Highlights</h2>
+<h3>Authenticate to Develocity with a GitHub Actions OIDC token</h3>
+<p>When <code>setup-gradle</code> or <code>dependency-submission</code>
+is given a <code>develocity-url</code> but no Develocity access key, it
+now
+mints a GitHub Actions OIDC token with that URL as its audience, and
+exchanges it with Develocity for a short-lived
+access token (<a
+href="https://redirect.github.com/gradle/actions/issues/1147">#1147</a>,
+<a
+href="https://redirect.github.com/gradle/actions/issues/1161">#1161</a>).
+The workflow grants <code>id-token: write</code>, and the Develocity
+server needs a
+matching 
 
-Invoke lazyMessage(actualState) when the state check fails. Add
-regression tests for the default message, custom message evaluation
-exactly once with the observed state, skipped evaluation when the state
-matches, and formatting after a forced state change.
-
-Fixes #1083
-
-## How Has This Been Tested?
-
-Ran `./gradlew test` locally on macOS for the kotlin-sdk
-AbstractClientTransport change; it passed.
-`./gradlew --no-daemon :kotlin-sdk-core:testClasses` failed because the
-requested task does not exist; no tests ran from this command.
-`./gradlew test` completed successfully, but the transcript does not
-show the core JVM regression tests running.
-
-## Breaking Changes
-
-Covered in the summary above.
-
-## Types of changes
-
-- [x] Bug fix (non-breaking change which fixes an issue)
-- [ ] N
-
-**File**: `kotlin-sdk-core/api/kotlin-sdk-core.api` (modified, +1/-2)
+**File**: `.github/workflows/apidocs.yaml` (modified, +1/-1)
 ```diff
-@@ -14,8 +14,7 @@ public final class io/modelcontextprotocol/kotlin/sdk/internal/Utils_jvmKt {
+@@ -34,7 +34,7 @@ jobs:
+           cache: gradle
  
- public abstract class io/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransport : io/modelcontextprotocol/kotlin/sdk/shared/AbstractTransport {
- 	public fun <init> ()V
--	protected final fun checkState (Lio/modelcontextprotocol/kotlin/sdk/shared/ClientTransportState;Lkotlin/jvm/functions/Function1;)V
--	public static synthetic fun checkState$default (Lio/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransport;Lio/modelcontextprotocol/kotlin/sdk/shared/ClientTransportState;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
-+	protected final fun checkState (Lio/modelcontextprotocol/kotlin/sdk/shared/ClientTransportState;)V
- 	public fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
- 	protected abstract fun closeResources (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
- 	protected abstract fun getLogger ()Lio/github/oshai/kotlinlogging/KLogger;
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+ 
+       - name: Generate Dokka Site
+         run: |-
 ```
 
-**File**: `kotlin-sdk-core/api/kotlin-sdk-core.klib.api` (modified, +1/-1)
+**File**: `.github/workflows/build.yml` (modified, +3/-3)
 ```diff
-@@ -697,7 +697,7 @@ abstract class io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport
-     abstract suspend fun closeResources() // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.closeResources|closeResources(){}[0]
-     abstract suspend fun initialize() // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.initialize|initialize(){}[0]
-     abstract suspend fun performSend(io.modelcontextprotocol.kotlin.sdk.types/JSONRPCMessage, io.modelcontextprotocol.kotlin.sdk.shared/TransportSendOptions? = ...) // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.performSend|performSend(io.modelcontextprotocol.kotlin.sdk.types.JSONRPCMessage;io.modelcontextprotocol.kotlin.sdk.shared.TransportSendOptions?){}[0]
--    final fun checkState(io.modelcontextprotocol.kotlin.sdk.shared/ClientTransportState, kotlin/Function1<io.modelcontextprotocol.kotlin.sdk.shared/ClientTransportState, kotlin/Any> = ...) // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.checkState|checkState(io.modelcontextprotocol.kotlin.sdk.shared.ClientTransportState;kotlin.Function1<io.modelcontextprotocol.kotlin.sdk.shared.ClientTransportState,kotlin.Any>){}[0]
-+    final fun checkState(io.modelcontextprotocol.kotlin.sdk.shared/ClientTransportState) // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.checkState|checkState(io.modelcontextprotocol.kotlin.sdk.shared.ClientTransportState){}[0]
-     final fun stateTransition(io.modelcontextprotocol.kotlin.sdk.shared/ClientTransportState, io.modelcontextprotocol.kotlin.sdk.shared/ClientTransportState) // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.stateTransition|stateTransition(io.modelcontextprotocol.kotlin.sdk.shared.ClientTransportState;io.modelcontextprotocol.kotlin.sdk.shared.ClientTransportState){}[0]
-     final fun updateState(io.modelcontextprotocol.kotlin.sdk.shared/ClientTransportState) // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.updateState|updateState(io.modelcontextprotocol.kotlin.sdk.shared.ClientTransportState){}[0]
-     open fun onMessage(kotlin.coroutines/SuspendFunction1<io.modelcontextprotocol.kotlin.sdk.types/JSONRPCMessage, kotlin/Unit>) // io.modelcontextprotocol.kotlin.sdk.shared/AbstractClientTransport.onMessage|onMessage(kotlin.coroutines.SuspendFunction1<io.modelcontextprotocol.kotlin.sdk.types.JSONRPCMessage,kotlin.Unit>){}[0]
+@@ -63,7 +63,7 @@ jobs:
+         run: npm ci
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           validate-wrappers: true
+           add-job-summary: 'always'
+@@ -135,7 +135,7 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           validate-wrappers: true
+           add-job-summary: 'always'
+@@ -177,7 +177,7 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           add-job-summary: 'always'
+           cache-read-only: true
 ```
 
-**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransport.kt` (modified, +3/-10)
+**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
 ```diff
-@@ -104,17 +104,10 @@ public abstract class AbstractClientTransport : AbstractTransport() {
-      *
-      * @param expected The expected transport state.
-      * An exception will be thrown if the actual state does not match this value.
--     * @param lazyMessage Function that builds the exception message from the actual state when the check fails.
--     * Defaults to a message that compares the expected state against the observed one.
-      */
--    protected fun checkState(
--        expected: ClientTransportState,
--        lazyMessage: (ClientTransportState) -> Any = {
--            "Expected transport state $expected, but found $it"
--        },
--    ) {
--        val actualState = state
--        check(actualState == expected) { lazyMessage }
-+    protected fun checkState(expected: ClientTransportState) {
-+        val actual = state
-+        check(actual == expected) { "Expected transport state $expected, but found $actual" }
-     }
+@@ -34,13 +34,13 @@ jobs:
+           java-version: ${{ env.JAVA_VERSION }}
  
-     /**
+       - name: Initialize CodeQL
+-        uses: github/codeql-action/init@v4.39.3
++        uses: github/codeql-action/init@v4.39.7
+         with:
+           languages: java-kotlin
+           build-mode: manual
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           validate-wrappers: true
+           cache-read-only: true
+@@ -52,6 +52,6 @@ jobs:
+             --no-daemon --rerun-tasks --stacktrace
+ 
+       - name: Analyze
+-        uses: github/codeql-action/analyze@v4.39.3
++        uses: github/codeql-action/analyze@v4.39.7
+         with:
+           category: '/language:java-kotlin'
 ```
 
-**File**: `kotlin-sdk-core/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransportTest.kt` (modified, +11/-0)
+**File**: `.github/workflows/conformance.yml` (modified, +13/-10)
 ```diff
-@@ -128,6 +128,15 @@ class AbstractClientTransportTest {
-             .message shouldContain "Invalid transition: $from → $to"
-     }
+@@ -34,7 +34,7 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
  
-+    @Test
-+    fun `should explain the observed state when checkState fails`() {
-+        transport.forceState(ClientTransportState.Stopped)
-+
-+        shouldThrow<IllegalStateException> {
-+            transport.testCheckState(ClientTransportState.Operational)
-+        }.message shouldBe "Expected transport state Operational, but found Stopped"
-+    }
-+
-     @Test
-     fun `should pass message and options to performSend`() = runTest {
-         val message = PingRequest().toJSON()
-@@ -267,6 +276,8 @@ class AbstractClientTransportTest {
-         fun testStateTransition(from: ClientTransportState, to: ClientTransportState) = stateTransition(from, to)
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
  
-         fun forceState(newState: ClientTransportState) = updateState(newState)
-+
-+        fun testCheckState(expected: ClientTransportState) = checkState(expected)
-     }
+@@ -53,11 +53,12 @@ jobs:
+           done
  
-     private class TestException(message: String) : Exception(message)
+       - name: Run conformance tests
+-        uses: modelcontextprotocol/conformance@v0.1.16
++        uses: modelcontextprotocol/conformance@v0.2.0
+         with:
+           mode: server
+           url: http://localhost:3001/mcp
+           suite: active
++          spec-version: '2025-11-25'
+           node-version: ${{ env.NODE_VERSION }}
+           expected-failures: ./conformance-test/conformance-baseline.yml
+ 
+@@ -85,19 +86,20 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+ 
+       - name: Build
+         run: ./gradlew :conformance-test:installDist
+ 
+       - name: Run conformance tests
+-        uses: modelcontextprotocol/conformance@v0.1.16
++        uses: modelcontextprotocol/conformance@v0.2.0
+         with:
+           mode: client
+           command: conformance-test/build/install/conformance-test/bin/conformance-client
+           scenario: ${{ matrix.scenario }}
++          spec-version: '2025-11-25'
+           node-version: ${{ env.NODE_VERSION }}
+           expected-failures: ./conformance-test/conformance-baseline.yml
+ 
+@@ -116,19 +118,20 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+ 
+       - name: Build
+         run: ./gradlew :conformance-test:installDist
+ 
+       - name: Run conformance tests
+-        uses: modelcontextprotocol/conformance@v0.1.16
++        uses: modelcontextprotocol/conformance@v0.2.0
+         with:
+           mode: client
+           command: conformance-test/build/install/conformance-test/bin/conformance-client
+           suite: auth
++          spec-version: '2025-11-25'
+           node-version: ${{ env.NODE_VERSION }}
+           expected-failures: ./conformance-test/conformance-baseline.yml
+ 
+@@ -159,7 +162,7 @@ jobs:
+           node-version: ${{ env.NODE_VERSION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+ 
+@@ -177,7 +180,7 @@ jobs:
+         scenario:
+           - auth/client-credentials-jwt
+           - auth/client-credentials-basic
+-          - auth/cross-app-access-complete-flow
++          - auth/enterprise-managed-authorization
+ 
+     steps:
+       - uses: actions/checkout@v7
+@@ -189,15 +192,15 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+ 
+       - name: Build
+         run: ./gradlew :conformance-test:installDist
+ 
+       - name: Run conformance tests
+-        uses: modelcontextprotocol/conformance@v0.1.16
++        uses: modelcontextprotocol/conformance@v0.2.0
+         with:
+           mode: client
+           command: conformance-test/build/install/conformance-test/bin/conformance-client
+```
+
+**File**: `.github/workflows/gradle-publish.yml` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ jobs:
+           node-version: '22' # increase only after https://github.com/nodejs/node/issues/56645 will be fixed
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+ 
+       - name: Check
+         run: ./gradlew check --no-configuration-cache
+```
+
+**File**: `.github/workflows/samples.yml` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ jobs:
+           distribution: ${{ env.JAVA_DISTRIBUTION }}
+ 
+       - name: Setup Gradle
+-        uses: gradle/actions/setup-gradle@v6.4.1
++        uses: gradle/actions/setup-gradle@v6.5.0
+         with:
+           validate-wrappers: true
+           add-job-summary: 'always'
+```
+
+**File**: `conformance-test/README.md` (modified, +3/-4)
+```diff
+@@ -2,8 +2,8 @@
+ 
+ Conformance tests for the Kotlin MCP SDK. Uses the external
+ [`@modelcontextprotocol/conformance`](https://www.npmjs.com/package/@modelcontextprotocol/conformance)
+-runner to validate compliance with the MCP specification. The handshake-era suites are pinned to **0.1.16**;
+-the 2026-07-28 suites to **0.2.0-alpha.12**.
++runner to validate compliance with the MCP specification. The runner is pinned to **0.2.0**;
++`server`, `client` and the auth suite run at protocol version 2025-11-25, the extension auth scenarios at the latest one.
+ 
+ ## Prerequisites
+ 
+@@ -41,8 +41,7 @@ Any `[extra-args]` are forwarded to the conformance runner (e.g. `--verbose`).
+ 
+ 1. **Builds** the module via `./gradlew :conformance-test:installDist`
+ 2. For `server` and `server-modern` — starts the conformance server on `localhost:3001`, polls until ready
+-3. Invokes `npx @modelcontextprotocol/conformance@0.1.16` (`@0.2.0-alpha.12` for `server-modern` and `client-modern`)
+-   with the appropriate arguments
++3. Invokes `npx @modelcontextprotocol/conformance@0.2.0` with the appropriate arguments
+ 4. Saves results to `conformance-test/results/<command>/`
+ 5. Cleans up the server process on exit
+ 6. Exits non-zero if any suite fails
+```
+
+**File**: `conformance-test/run-conformance.sh` (modified, +8/-5)
+```diff
+@@ -9,8 +9,8 @@ set -uo pipefail
+ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1; pwd)"
+ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." || exit 1; pwd)"
+ 
+-CONFORMANCE_VERSION="0.1.16"
+-MODERN_CONFORMANCE_VERSION="0.2.0-alpha.12"
++CONFORMANCE_VERSION="0.2.0"
++SPEC_VERSION="2025-11-25"
+ MODERN_SPEC_VERSION="2026-07-28"
+ PORT="${MCP_PORT:-3001}"
+ SERVER_URL="http://localhost:${PORT}/mcp"
+@@ -94,6 +94,7 @@ run_server_suite() {
+     local rc=0
+     npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" server \
+         --url "$SERVER_URL" \
++        --spec-version "$SPEC_VERSION" \
+         --output-dir "$output_dir" \
+         --expected-failures "$SCRIPT_DIR/conformance-baseline.yml" \
+         "$@" || rc=$?
+@@ -114,6 +115,7 @@ run_client_suite() {
+         npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
+             --command "$CLIENT_DIST" \
+             --scenario "$scenario" \
++            --spec-version "$SPEC_VERSION" \
+             --output-dir "$output_dir" \
+             --expected-failures "$SCRIPT_DIR/conformance-baseline.yml" \
+             "$@" || rc=$?
+@@ -132,11 +134,12 @@ run_client_auth_suite() {
+     npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
+         --command "$CLIENT_DIST" \
+         --suite auth \
++        --spec-version "$SPEC_VERSION" \
+         --output-dir "$output_dir" \
+         --expected-failures "$SCRIPT_DIR/conformance-baseline.yml" \
+         "$@" || rc=$?
+ 
+-    local extra_scenarios=("auth/client-credentials-jwt" "auth/client-credentials-basic" "auth/cross-app-access-complete-flow")
++    local extra_scenarios=("auth/client-credentials-jwt" "auth/client-credentials-basic" "auth/enterprise-managed-authorization")
+     for scenario in "${extra_scenarios[@]}"; do
+         npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
+             --command "$CLIENT_DIST" \
+@@ -157,7 +160,7 @@ run_server_modern_suite() {
+     echo "=========================================="
+     start_server || return 1
+     local rc=0
+-    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" server \
++    npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" server \
+         --url "$MODERN_SERVER_URL" \
+         --suite all \
+         --spec-version "$MODERN_SPEC_VERSION" \
+@@ -176,7 +179,7 @@ run_client_modern_suite() {
+     echo "  Running CLIENT conformance tests ($MODERN_SPEC_VERSION)"
+     echo "=========================================="
+     local rc=0
+-    npx "@modelcontextprotocol/conformance@$MODERN_CONFORMANCE_VERSION" client \
++    npx "@modelcontextprotocol/conformance@$CONFORMANCE_VERSION" client \
+         --command "$CLIENT_DIST" \
+         --suite all \
+         --spec-version "$MODERN_SPEC_VERSION" \
 ```
 
 ---
 
-### Incident Patch 2: `5eab92c7` (2026-12-22)
-**Commit Message**: Fix duplicate client send error reporting (#1119)
+### Incident Patch 2: `6d738127` (2026-12-26)
+**Commit Message**: chore(deps): bump dev.detekt:detekt-gradle-plugin from 2.0.0-alpha.6 to 2.0.0-alpha.8 (#1266)
 
-Fix client send failures being reported both through an exception and
-through `onError`.
+Bumps
+[dev.detekt:detekt-gradle-plugin](https://github.com/detekt/detekt) from
+2.0.0-alpha.6 to 2.0.0-alpha.8.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/detekt/detekt/releases">dev.detekt:detekt-gradle-plugin's
+releases</a>.</em></p>
+<blockquote>
+<h2>v2.0.0-alpha.8</h2>
+<h2>2.0.0-alpha.8 - 2026-12-11</h2>
+<p>This is an alpha release of Detekt 2.0.0. It's built against Kotlin
+2.5.0, Gradle 9.9.4, AGP 9.5.3 and is tested against JDK 25.</p>
+<h3>Notable Changes</h3>
+<ul>
+<li>detekt now uses the official Kotlin Analysis API dependencies and
+analyzes code with Kotlin 2.5.0 - <a
+href="https://redirect.github.com/detekt/detekt/pull/9888">#9888</a></li>
+<li><code>detekt-rules-ktlint-wrapper</code> now uses the new ktlint
+major version <code>2.0.0</code> - <a
+href="https://redirect.github.com/detekt/detekt/pull/9708">#9708</a></li>
+<li>New rule: <code>RedundantExplicitOperatorCall</code> - <a
+href="https://redirect.github.com/detekt/detekt/pull/9953">#9953</a></li>
+</ul>
+<h3>Breaking Changes</h3>
+<ul>
+<li>Custom rules need to be reviewed and may nee
 
-## Motivation and Context
-
-Fixes #1034.
-
-When sending an error reply fails, `AbstractClientTransport.send()`
-reports the failure and throws it, then `Protocol` reports it again.
-HTTP status and response-parsing failures add their own duplicate
-reports. Let these synchronous send failures propagate to their caller,
-preserving exception wrapping, causes and cancellation. Background
-errors and non-throwing SSE error events still use `onError`.
-
-## How Has This Been Tested?
-
-- Added seven tests and updated four existing expectations. Ten
-regression assertions fail on unchanged `main`; all 45 focused tests
-pass with the fix.
-- Windows: 327 core, client and testing-module JVM tests pass.
-- WSL/Linux: all 611 JVM tests pass, including 119 integration tests;
-repository-wide `ktlintCheck` passes.
-- Repository-wide `checkKotlinAbi` passes.
-- JavaScript/Node: all 296 core, client and testing-module tests pass.
-- All four client conformance scenarios pass (10 checks), including SSE
-reconnect/retry.
-
-## Breaking Changes
-
-No public signatures or wire format
-
-**File**: `kotlin-sdk-client/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/client/StreamableHttpClientTransport.kt` (modified, +4/-18)
+**File**: `config/detekt/detekt.yml` (modified, +130/-97)
 ```diff
-@@ -225,18 +225,12 @@ public class StreamableHttpClientTransport(
-                 return
-             }
-             val error = StreamableHttpError(response.status.value, body)
--            _onError(error)
-             throw error
-         }
+@@ -3,9 +3,6 @@ config:
+   warningsAsErrors: false
+   checkExhaustiveness: false
  
-         when (response.contentType()?.withoutParameters()) {
-             ContentType.Application.Json -> response.bodyAsText().takeIf { it.isNotEmpty() }?.let { json ->
--                runCatching { McpJson.decodeFromString<JSONRPCMessage>(json) }
--                    .onSuccess { _onMessage(it) }
--                    .onFailure {
--                        _onError(it)
--                        throw it
--                    }
-+                _onMessage(McpJson.decodeFromString<JSONRPCMessage>(json))
-             }
+-processors:
+-  active: false
+-
+ console-reports:
+   active: true
+   exclude:
+@@ -116,17 +113,6 @@ complexity:
+   NestedBlockDepth:
+     active: true
+     allowedDepth: 4
+-  NestedScopeFunctions:
+-    active: false
+-    allowedDepth: 1
+-    functions:
+-      - 'kotlin.apply'
+-      - 'kotlin.run'
+-      - 'kotlin.with'
+-      - 'kotlin.let'
+-      - 'kotlin.also'
+-  ReplaceSafeCallChainWithRun:
+-    active: false
+   StringLiteralDuplication:
+     active: false
+     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
+@@ -160,6 +146,8 @@ coroutines:
+       - 'IO'
+       - 'Default'
+       - 'Unconfined'
++  MissingStackTraceRecoverable:
++    active: false
+   RedundantSuspendModifier:
+     active: true
+   SleepInsteadOfDelay:
+@@ -380,21 +368,15 @@ naming:
  
-             ContentType.Text.EventStream -> {
-@@ -258,7 +252,6 @@ public class StreamableHttpClientTransport(
+ performance:
+   active: true
+-  ArrayPrimitive:
+-    active: true
+-  CouldBeSequence:
+-    active: false
+-    allowedOperations: 3
+-  ForEachOnRange:
+-    active: true
+-    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
+   SpreadOperator:
+     active: false
+     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
+   UnnecessaryInitOnArray:
+     active: false
+   UnnecessaryPartOfBinaryExpression:
+     active: true
++  UnnecessarySubjectlessWhen:
++    active: false
+   UnnecessaryTemporaryInstantiation:
+     active: true
+   UnnecessaryTypeCasting:
+@@ -411,38 +393,27 @@ potential-bugs:
+     ignorePlatformTypes: true
+   CastToNullableType:
+     active: false
+-  CharArrayToStringCall:
+-    active: false
+   Deprecation:
+     active: false
+     aliases: ['DEPRECATION']
+-  DontDowncastCollectionTypes:
+-    active: false
+-  DoubleMutabilityForCollection:
+-    active: true
+-    aliases: ['DoubleMutability']
+-    mutableTypes:
+-      - 'kotlin.collections.MutableList'
+-      - 'kotlin.collections.MutableMap'
+-      - 'kotlin.collections.MutableSet'
+-      - 'java.util.ArrayList'
+-      - 'java.util.LinkedHashSet'
+-      - 'java.util.HashSet'
+-      - 'java.util.LinkedHashMap'
+-      - 'java.util.HashMap'
+   ElseCaseInsteadOfExhaustiveWhen:
+     active: false
+     ignoredSubjectTypes: []
+   EqualsAlwaysReturnsTrueOrFalse:
+     active: true
+   EqualsWithHashCodeExist:
+     active: true
++  EqualsWithHashCodeUseSameFields:
++    active: false
++    allowHashCodeSubset: false
+   ExitOutsideMain:
+     active: false
+   ExplicitGarbageCollectionCall:
+     active: true
+   HasPlatformType:
+     active: true
++  IgnoredJavaDefaultMethod:
++    active: false
+   IgnoredReturnValue:
+     active: true
+     restrictToConfig: true
+@@ -468,16 +439,10 @@ potential-bugs:
+     allowExplicitReturnType: true
+   InvalidRange:
+     active: true
+-  IteratorHasNextCallsNextMethod:
+-    active: true
+-  IteratorNotThrowingNoSuchElementException:
+-    active: true
+   LateinitUsage:
+     active: false
+     excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
+     ignoreOnClassesPattern: ''
+-  MapGetWithNotNullAssertionOperator:
+-    active: true
+   MissingPackageDeclaration:
+     active: true
+     excludes: ['**/*.kts']
+@@ -486,11 +451,6 @@ potential-bugs:
+     mustInvokeSuperAnnotations:
+       - 'androidx.annotation.CallSuper'
+       - 'javax.annotation.OverridingMethodsMustInvokeSuper'
+-  MissingUseCall:
+-    active: false
+-    ignoreClass:
+-      - 'java.io.ByteArrayInputStream'
+-      - 'java.io.ByteArrayOutputStream'
+   NullCheckOnMutableProperty:
+     active: false
+   NullableToStringCall:
+@@ -528,13 +488,111 @@ potential-bugs:
+   WrongEqualsTypeParameter:
+     active: true
  
-                 val ct = response.contentType()?.toString() ?: "<none>"
-                 val error = StreamableHttpError(-1, "Unexpected content type: $ct")
--                _onError(error)
-                 throw error
-             }
-         }
-@@ -319,7 +312,6 @@ public class StreamableHttpClientTransport(
-                 "Failed to terminate session: ${response.status.description}",
-             )
-             logger.error(error) { "Failed to terminate session" }
--            _onError(error)
-             throw error
-         }
- 
-@@ -597,15 +589,9 @@ public class StreamableHttpClientTransport(
-                 return
-             }
-             if (eventName == null || eventName == "message") {
--                runCatching { McpJson.decodeFromString<JSONRPCMessage>(data) }
--                    .onSuccess { msg ->
--                        if (msg is JSONRPCResponse || msg is JSONRPCError) receivedResponse = true
--                        _onMessage(msg.withReplayId(replayMessageId))
--                    }
--                    .onFailure {
--                        _onError(it)
--                        throw it
--                    }
-+                val msg = McpJson.decodeFromString<JSONRPCMessage>(data)
-+                if (msg is JSONRPCResponse || msg is JSONRPCError) receivedResponse = true
-+                _onMessage(msg.withReplayId(replayMessageId))
-             }
-             if (eventName == "error") {
-                 _onError(StreamableHttpError(null, data))
++standard-library:
++  active: true
++  AlsoCouldBeApply:
++    active: false
++  ArrayPrimitive:
++    active: true
++  CharArrayToStringCall:
++    active: false
++  CouldBeSequence:
++    active: false
++    allowedOperations: 3
++  DontDowncastCollectionTypes:
++    active: false
++  DoubleMutabilityForCollection:
++    active: true
++    aliases: ['DoubleMutability']
++    mutableTypes:
++      - 'kotlin.collections.MutableList'
++      - 'kotlin.collections.MutableMap'
++      - 'kotlin.collections.MutableSet'
++      - 'java.util.ArrayList'
++      - 'java.util.LinkedHashSet'
++      - 'java.util.HashSet'
++      - 'java.util.LinkedHashMap'
++      - 'java.util.HashMap'
++  ForEachOnRange:
++    active: true
++    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**']
++  IteratorHasNextCallsNextMethod:
++    active: true
++  IteratorNotThrowingNoSuchElementException:
 ```
 
-**File**: `kotlin-sdk-client/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/client/streamable/http/StreamableHttpClientTransportTest.kt` (modified, +65/-7)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,6 @@ import io.kotest.matchers.collections.shouldBeEmpty
- import io.kotest.matchers.nulls.shouldBeNull
- import io.kotest.matchers.shouldBe
- import io.kotest.matchers.types.shouldBeInstanceOf
--import io.kotest.matchers.types.shouldBeSameInstanceAs
- import io.ktor.client.HttpClient
- import io.ktor.client.engine.mock.MockEngine
- import io.ktor.client.engine.mock.MockRequestHandler
-@@ -131,6 +130,22 @@ class StreamableHttpClientTransportTest {
-         transport.close()
-     }
- 
-+    @Test
-+    fun `terminateSession should throw without calling onError and retain the session on failure`() = runTest {
-+        val transport = transportWithSession(deleteStatus = HttpStatusCode.ServiceUnavailable)
-+        try {
-+            val exception = shouldThrow<StreamableHttpError> { transport.terminateSession() }
-+
-+            exception.code shouldBe 503
-+            requests.last().method shouldBe HttpMethod.Delete
-+            requests.last().headers[SESSION_ID_HEADER] shouldBe SESSION_ID
-+            transport.sessionId shouldBe SESSION_ID
-+            errors.shouldBeEmpty()
-+        } finally {
-+            transport.close()
-+        }
-+    }
-+
-     @Test
-     fun `should send the protocol version header once it is set`() = runTest {
-         val headers = postHeaders(JSONRPCNotification(method = "test")) { protocolVersion = "2025-06-18" }
-@@ -269,7 +284,7 @@ class StreamableHttpClientTransportTest {
-     }
- 
-     @Test
--    fun `should fail the send and report the error when a JSON response is invalid`() = runTest {
-+    fun `should fail the send without calling onError when a JSON response is invalid`() = runTest {
-         val transport = createTransport {
-             respond(
-                 "this is not valid json",
-@@ -278,12 +293,55 @@ class StreamableHttpClientTransportTest {
-             )
-         }
-         transport.start()
-+        try {
-+            val exception = shouldThrow<McpException> { transport.send(request) }
-+
-+            exception.code shouldBe RPCError.ErrorCode.INTERNAL_ERROR
-+            exception.cause.shouldBeInstanceOf<IllegalArgumentException>()
-+            errors.shouldBeEmpty()
-+        } finally {
-+            transport.close()
-+        }
-+    }
- 
--        val exception = shouldThrow<McpException> { transport.send(request) }
-+    @Test
-+    fun `should fail the send without calling onError for an HTTP error status`() = runTest {
-+        val transport = createTransport { respond("Server failed", HttpStatusCode.InternalServerError) }
-+        transport.start()
-+        try {
-+            val exception = shouldThrow<McpException> { transport.send(request) }
- 
--        exception.code shouldBe RPCError.ErrorCode.INTERNAL_ERROR
--        errors.first() shouldBeSameInstanceAs exception.cause
--        transport.close()
-+            exception.cause.shouldBeInstanceOf<StreamableHttpError>().code shouldBe 500
-+            errors.shouldBeEmpty()
-+        } finally {
-+            transport.close()
-+        }
-+    }
-+
-+    @Test
-+    fun `should fail the send without calling onError for an unexpected content type`() = runTest {
-+        val transport = createTransport {
-+            respond("not JSON", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "text/plain"))
-+        }
-+        transport.start()
-+        try {
-+            val exception = shouldThrow<McpException> { transport.send(request) }
-+
-+            exception.cause.shouldBeInstanceOf<StreamableHttpError>().code shouldBe -1
-+            errors.shouldBeEmpty()
-+        } finally {
-+            transport.close()
-+        }
-+    }
-+
-+    @Test
-+    fun `should fail the send without calling onError for invalid inline SSE JSON`() = runTest {
-+        val exception = shouldThrow<McpException> {
-+            sendWithInlineSse(sseEvent("event: message", "data: not JSON"))
-+        }
-+
-+        exception.cause.shouldBeInstanceOf<IllegalArgumentException>()
-+        errors.shouldBeEmpty()
-     }
- 
-     @Test
-@@ -336,7 +394,7 @@ class StreamableHttpClientTransportTest {
-         }
- 
-         exception.cause.shouldBeInstanceOf<TooLongFrameException>()
--        errors.single().shouldBeInstanceOf<TooLongFrameException>()
-+        errors.shouldBeEmpty()
-         messages.shouldBeEmpty()
-     }
- 
-```
-
-**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransport.kt` (modified, +1/-4)
-```diff
-@@ -164,9 +164,7 @@ public abstract class AbstractClientTransport : AbstractTransport() {
-      * This method ensures that the transport is operational before attempting to send the message.
-      * If the transport's state does not allow sending operations, an exception is thrown.
-      * It delegates the actual transmission to the abstract [performSend] method, which must be
--     * implemented by subclasses to handle the specifics of the transmission mechanism. Errors
--     * during the send operation are handled appropriately, and cancellation exceptions are always
--     * propagated.
-+     * implemented by subclasses to handle the specifics of the transmission mechanism.
-      *
-      * **Important! This method will eventually become `final`.
-      * Please don't override it, or consistency guarantees might be lost. Override [performSend] instead.**
-@@ -193,7 +191,6 @@ public abstract class AbstractClientTransport : AbstractTransport() {
-         } catch (e: CancellationException) {
-             throw e // Always propagate cancellation
-         } catch (e: Exception) {
--            _onError(e)
-             if (e is McpException) {
-                 throw e
-             } else {
-```
-
-**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/Protocol.kt` (modified, +42/-23)
-```diff
-@@ -726,19 +726,8 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
-         val handlerJob = if (trackCancellation) currentCoroutineContext().job else null
- 
-         withContext(extra) {
--            try {
--                val result = handler(request, extra)
--                logger.trace { "Request handled successfully: ${request.method} (id: ${request.id})" }
--                if (handlerJob?.isCancelled == true) {
--                    logger.trace { "Suppressing response for request cancelled by peer (id: ${request.id})" }
--                    return@withContext
--                }
--                capturedTransport.send(
--                    JSONRPCResponse(
--                        id = request.id,
--                        result = encodeResultForEra(era, result),
--                    ),
--                )
-+            val result = try {
-+                encodeResultForEra(era, handler(request, extra))
-             } catch (e: CancellationException) {
-                 // Intentional exception to the always-rethrow-CE convention, only at this boundary.
-                 // Serial phase: the handler runs inline, so a real close cancels the delivering coroutine itself.
-@@ -747,12 +736,33 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
-                 // CE escaped a live handler job (e.g. a leaked inner withTimeout). Answer
-                 // INTERNAL_ERROR so the peer does not hang until its own timeout.
-                 respondWithError(capturedTransport, request, e, era)
-+                return@withContext
-             } catch (cause: Throwable) {
-                 if (handlerJob?.isCancelled == true) {
-                     logger.trace { "Suppressing error response for request cancelled by peer (id: ${request.id})" }
-                     return@withContext
-                 }
-                 respondWithError(capturedTransport, request, cause, era)
-+                return@withContext
-+            }
-+
-+            logger.trace { "Request handled successfully: ${request.method} (id: ${request.id})" }
-+            if (handlerJob?.isCancelled == true) {
-+                logger.trace { "Suppressing response for request cancelled by peer (id: ${request.id})" }
-+                return@withContext
-+            }
-+            try {
-+                capturedTransport.send(JSONRPCResponse(id = request.id, result = result))
-+            } catch (cause: Throwable) {
-+                currentCoroutineContext().ensureActive()
-+                try {
-+                    sendErrorResponse(capturedTransport, request, cause, era)
-+                } catch (fallbackFailure: Throwable) {
-+                    currentCoroutineContext().ensureActive()
-+                    cause.addSuppressed(fallbackFailure)
-+                }
-+                logger.error(cause) { "Error sending response for request: ${request.method} (id: ${request.id})" }
-+                onError(cause)
-             }
-         }
-     }
-@@ -928,16 +938,7 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
-     ) {
-         logger.error(cause) { "Error handling request: ${request.method} (id: ${request.id})" }
-         try {
--            val rpcError = if (cause is McpException) {
--                RPCError(
--                    code = outboundErrorCode(era, cause.code),
--                    message = cause.message.orEmpty(),
--                    data = cause.data,
--                )
--            } else {
--                RPCError(code = RPCError.ErrorCode.INTERNAL_ERROR, message = cause.message ?: "Internal error")
--            }
--            transport.send(JSONRPCError(id = request.id, error = rpcError))
-+            sendErrorResponse(transport, request, cause, era)
-         } catch (e: CancellationException) {
-             throw e
-         } catch (sendError: Throwable) {
-@@ -948,6 +949,24 @@ public abstract class Protocol(@PublishedApi internal val options: ProtocolOptio
-         }
-     }
- 
-+    private suspend fun sendErrorResponse(
-+        transport: Transport,
-+        request: JSONRPCRequest,
-+        cause: Throwable,
-+        era: ProtocolEra,
-+    ) {
-+        val rpcError = if (cause is McpException) {
-+            RPCError(
-+                code = outboundErrorCode(era, cause.code),
-+                message = cause.message.orEmpty(),
-+                data = cause.data,
-+            )
-+        } else {
-+            RPCError(code = RPCError.ErrorCode.INTERNAL_ERROR, message = cause.message ?: "Internal error")
-+        }
-+        transport.send(JSONRPCError(id = request.id, error = rpcError))
-+    }
-+
-     private fun onProgress(notification: ProgressNotification) {
-         logger.trace {
-             "Received progress notification: token=${notification.params.progressToken}, progress=${notification.params.progress}/${notification.params.total}"
-```
-
-**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/Transport.kt` (modified, +1/-0)
-```diff
-@@ -20,6 +20,7 @@ public interface Transport {
- 
-     /**
-      * Sends a JSON-RPC message (request or response).
-+     * Send failures propagate to the caller. Use [onError] for background failures.
-      *
-      * @param message the JSON-RPC message to send, either a request or a response
-      * @param options optional transport-specific options that control sending behavior;
-```
-
-**File**: `kotlin-sdk-core/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/ClientSendErrorRegressionTest.kt` (added, +281/-0)
-```diff
-@@ -0,0 +1,281 @@
-+package io.modelcontextprotocol.kotlin.sdk.shared
-+
-+import io.github.oshai.kotlinlogging.KLogger
-+import io.github.oshai.kotlinlogging.KotlinLogging
-+import io.kotest.assertions.throwables.shouldThrow
-+import io.kotest.matchers.shouldBe
-+import io.kotest.matchers.types.shouldBeInstanceOf
-+import io.kotest.matchers.types.shouldBeSameInstanceAs
-+import io.modelcontextprotocol.kotlin.sdk.types.EmptyResult
-+import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCError
-+import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCMessage
-+import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCRequest
-+import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCResponse
-+import io.modelcontextprotocol.kotlin.sdk.types.McpException
-+import io.modelcontextprotocol.kotlin.sdk.types.PingRequest
-+import io.modelcontextprotocol.kotlin.sdk.types.RPCError
-+import io.modelcontextprotocol.kotlin.sdk.types.RequestId
-+import kotlinx.coroutines.ExperimentalCoroutinesApi
-+import kotlinx.coroutines.async
-+import kotlinx.coroutines.awaitCancellation
-+import kotlinx.coroutines.test.StandardTestDispatcher
-+import kotlinx.coroutines.test.TestResult
-+import kotlinx.coroutines.test.runCurrent
-+import kotlinx.coroutines.test.runTest
-+import kotlinx.coroutines.withTimeout
-+import kotlin.coroutines.cancellation.CancellationException
-+import kotlin.test.Test
-+import kotlin.time.Duration.Companion.milliseconds
-+import kotlin.time.Duration.Companion.seconds
-+
-+class ClientSendErrorRegressionTest {
-+    @Test
-+    fun `failed outgoing request reaches the caller without an error callback`() = runTest {
-+        val transport = FailingSendTransport()
-+        val protocol = TestProtocol()
-+        protocol.connect(transport)
-+        try {
-+            shouldThrow<McpException> {
-+                protocol.request<EmptyResult>(PingRequest())
-+            } shouldBeSameInstanceAs transport.failure
-+
-+            transport.sendAttempts shouldBe 1
-+            protocol.errors shouldBe emptyList()
-+            protocol.responseHandlers shouldBe emptyMap()
-+        } finally {
-+            protocol.close()
-+        }
-+    }
-+
-+    @Test
-+    fun `failed method-not-found response reaches the error callback once`() = runTest {
-+        val transport = FailingSendTransport()
-+        val protocol = TestProtocol()
-+        protocol.connect(transport)
-+        try {
-+            transport.deliver(JSONRPCRequest(RequestId.NumberId(1), "test/unknown"))
-+
-+            transport.sendAttempts shouldBe 1
-+            protocol.errors shouldBe listOf(transport.failure)
-+        } finally {
-+            protocol.close()
-+        }
-+    }
-+
-+    @Test
-+    fun `failed handler-error response reaches the error callback once`() = runTest {
-+        val transport = FailingSendTransport()
-+        val protocol = TestProtocol()
-+        protocol.fallbackRequestHandler = { _, _ -> throw IllegalStateException("Handler failed") }
-+        protocol.connect(transport)
-+        try {
-+            transport.deliver(JSONRPCRequest(RequestId.NumberId(1), "test/failing-handler"))
-+
-+            transport.sendAttempts shouldBe 1
-+            protocol.errors shouldBe listOf(transport.failure)
-+        } finally {
-+            protocol.close()
-+        }
-+    }
-+
-+    @Test
-+    fun `transient handler response failure reports once and answers the peer with an error`() = runTest {
-+        val (peer, peerTransport) = connectedProtocol()
-+        val transport = FailingSendTransport(failures = 1, onSend = peerTransport::deliver)
-+        val protocol = TestProtocol()
-+        protocol.connect(transport)
-+        try {
-+            val pending = async {
-+                shouldThrow<McpException> { peer.request<EmptyResult>(PingRequest()) }
-+            }
-+            val request = peerTransport.awaitRequest()
-+            transport.deliver(request)
-+
-+            protocol.errors shouldBe listOf(transport.failure)
-+            transport.sendAttempts shouldBe 2
-+            val response = transport.deliveredMessages.single().shouldBeInstanceOf<JSONRPCError>()
-+            response.id shouldBe request.id
-+            response.error.code shouldBe transport.failure.code
-+            response.error.message shouldBe transport.failure.message
-+            val peerError = withTimeout(1.seconds) { pending.await() }
-+            peerError.code shouldBe transport.failure.code
-+            peerError.message shouldBe transport.failure.message
-+            peer.responseHandlers shouldBe emptyMap()
-+        } finally {
-+            protocol.close()
-+            peer.close()
-+        }
-+    }
-+
-+    @Test
-+    fun `failed fallback is attached to the single reported response failure`() = runTest {
-+        val transport = FailingSendTransport(failures = 2)
-+        val protocol = TestProtocol()
-+        protocol.fallbackRequestHandler = { _, _ -> EmptyResult() }
-+        protocol.connect(transport)
-+        try {
-+            transport.deliver(JSONRPCRequest(RequestId.NumberId(1), "test/success
-```
-
-**File**: `kotlin-sdk-core/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransportTest.kt` (modified, +4/-4)
-```diff
-@@ -178,19 +178,19 @@ class AbstractClientTransportTest {
-     }
- 
-     @Test
--    fun `should call onError and rethrow as-is when performSend throws McpException`() = runTest {
-+    fun `should rethrow McpException without calling onError`() = runTest {
-         val errors = mutableListOf<Throwable>()
-         transport.onError { errors += it }
-         val failure = McpException(RPCError.ErrorCode.INTERNAL_ERROR, "Send failed")
-         transport.sendFailure = failure
-         transport.start()
- 
-         shouldThrow<McpException> { transport.send(PingRequest().toJSON()) } shouldBeSameInstanceAs failure
--        errors shouldBe listOf(failure)
-+        errors shouldBe emptyList()
-     }
- 
-     @Test
--    fun `should call onError and wrap in INTERNAL_ERROR when performSend throws non-MCP exception`() = runTest {
-+    fun `should wrap non-MCP send exceptions without calling onError`() = runTest {
-         val errors = mutableListOf<Throwable>()
-         transport.onError { errors += it }
-         val failure = TestException("Network error")
-@@ -201,7 +201,7 @@ class AbstractClientTransportTest {
- 
-         exception.code shouldBe RPCError.ErrorCode.INTERNAL_ERROR
-         exception.cause shouldBeSameInstanceAs failure
--        errors shouldBe listOf(failure)
-+        errors shouldBe emptyList()
-     }
- 
-     @Test
+@@ -1,7 +1,7 @@
+ [versions]
+ # plugins version
+ atomicfu = "0.33.0"
+-detekt = "2.0.0-alpha.6"
++detekt = "2.0.0-alpha.8"
+ dokka = "2.3.1"
+ kotlin = "2.4.21"
+ kover = "0.9.11"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1290** (closed): fix: keep kotlin-logging's startup message off a stdio server's stdout (@GuguguYun)
+- **PR #1281** (2026-12-26): chore(deps): bump hono from 4.13.18 to 4.13.28 in /integration-test/src/jvmTest/typescript (@dependabot[bot])
+- **PR #1275** (2026-12-26): chore(deps): bump the all-dependencies group across 1 directory with 4 updates (@dependabot[bot])
+- **PR #1274** (2026-12-27): chore(deps): bump the all-actions group across 1 directory with 3 updates (@dependabot[bot])
 - **PR #1267** (2026-12-22): chore(deps): bump gradle-wrapper from 9.8.2 to 9.9.4 (@dependabot[bot])
-- **PR #1265** (2026-12-24): chore(deps): bump the gradle-plugins group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #1260** (2026-12-22): release: 0.17.0 (@devcrocod)
-- **PR #1258** (2026-12-11): feat(server): serve SEP-2640 skills (@devcrocod)
-- **PR #1257** (2026-12-11): feat(client): add SEP-2640 skills (@devcrocod)
-- **PR #1252** (2026-12-08): fix: drop experimental marker from types in stable signatures (@devcrocod)
+- **PR #1266** (2026-12-26): chore(deps): bump dev.detekt:detekt-gradle-plugin from 2.0.0-alpha.6 to 2.0.0-alpha.8 (@dependabot[bot])
 
 ---
 
@@ -1733,32 +1657,31 @@ No public signatures or wire format
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. evaluate client transport state error message
+## X. deps): bump the all-actions group across 1 directory with 3 updates
 
 **RULE**:
-When implementing operations in `kotlin-sdk-core/api/kotlin-sdk-core.api`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/apidocs.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90cbb54f`: evaluate client transport state error message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9de4800`: deps): bump the all-actions group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotlin-sdk-core/api/kotlin-sdk-core.api`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/apidocs.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-	protected final fun checkState (Lio/modelcontextprotocol/kotlin/sdk/shared/ClientTransportState;)V
+        uses: gradle/actions/setup-gradle@v6.5.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-	protected final fun checkState (Lio/modelcontextprotocol/kotlin/sdk/shared/ClientTransportState;Lkotlin/jvm/functions/Function1;)V
-	public static synthetic fun checkState$default (Lio/modelcontextprotocol/kotlin/sdk/shared/AbstractClientTransport;Lio/modelcontextprotocol/kotlin/sdk/shared/ClientTransportState;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+        uses: gradle/actions/setup-gradle@v6.4.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90cbb54f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9de4800` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -22423,3 +22423,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8cf7129b` | Multi-dimensional audit evidence | 2026-12-28T13:36:47.621Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `e7af295a` | Multi-dimensional audit evidence | 2026-12-28T14:03:48.850Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `c0ea0b62` | Multi-dimensional audit evidence | 2026-12-28T14:36:13.769Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `68e0e4af` | Multi-dimensional audit evidence | 2026-12-28T15:05:32.359Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `f9de4800` | Multi-dimensional audit evidence | 2026-12-28T15:05:37.180Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `39f54eb5` | Multi-dimensional audit evidence | 2026-12-28T15:05:44.739Z |

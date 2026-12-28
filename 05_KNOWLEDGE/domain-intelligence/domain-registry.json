@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T14:36:29.965Z",
+  "last_updated": "2026-12-28T15:05:56.558Z",
   "total_records": 4937,
   "domains": {
     "A": {
@@ -24507,8 +24507,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "fa64055203116e36950a9ec5fb1b891022ca544e38bd17812f7eedfee607bd27",
-      "created_at": "2026-12-24T03:04:30.997Z"
+      "content_hash": "abc0615e0558f0894e9fde6510a08f5aac173c17cbeca1c3fda0179111ef5bc4",
+      "created_at": "2026-12-28T15:05:45.152Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -24516,8 +24516,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "26a15c0f1e9375508f671478946b9b2f6777f7e9d752013ae75fc27bea75334c",
-      "created_at": "2026-12-24T03:04:36.087Z"
+      "content_hash": "82cd322123459fefa9ffb20f0e82108c499eb48e1a44241de0d721365ad9df71",
+      "created_at": "2026-12-28T15:05:56.558Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -24969,8 +24969,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "76500ccd3a21add9ccb5c2d57d64dfbbbccb354defeba275743b33f17786c802",
-      "created_at": "2026-12-25T14:06:42.464Z"
+      "content_hash": "9ce55536635d82f3005411ac2bdd8d114b991eed2085c6fc65f427d18ce536bc",
+      "created_at": "2026-12-28T15:05:37.968Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -24978,8 +24978,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "e07504d2553b0b8a17ef0d14c3f9d1c221f997a9ca4337c643f796b27ee686f2",
-      "created_at": "2026-12-25T14:06:59.028Z"
+      "content_hash": "169f63f5b8e67584d6449f0f356b52c8cfd6ef4e352ea1d90b6c35d753b5721c",
+      "created_at": "2026-12-28T15:05:55.032Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",
@@ -88267,8 +88267,8 @@
       "title": "Technical Construction Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-max-sixty-worktrunk-technical-construction-intelligence-max-sixty-worktrunk-core.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "f5b61870ad0fc8ebee62f75243e1d8b65c2b1d9f2a91cdad07915247a1954f24",
-      "created_at": "2026-12-26T11:09:50.491Z"
+      "content_hash": "6c127ed8ff9dcb30bb093bb066c2d2e40ad169eb9547bfeef6e7d026bf7561d1",
+      "created_at": "2026-12-28T15:05:33.152Z"
     },
     "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -88319,8 +88319,8 @@
       "title": "Technical Construction Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-max-sixty-worktrunk-learnings-technical-construction-intelligence-max-sixty-work.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "e4c2273ed78f5f0657c5d78206e00e2631df87c952f6df214970d68e5f7a54a2",
-      "created_at": "2026-12-26T11:10:33.895Z"
+      "content_hash": "bd6c274079e5a742acafdef51d041fdc6cae773ff69c7b84ff44932384276c9b",
+      "created_at": "2026-12-28T15:05:50.652Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-inva": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-deepseek-ai-deepseek-r1-learnings-core-inva",

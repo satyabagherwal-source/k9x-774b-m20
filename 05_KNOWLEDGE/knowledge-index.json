@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T14:36:30.275Z",
+  "last_updated": "2026-12-28T15:05:56.900Z",
   "total_verified_learnings": 9431,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41968,
+  "total_items": 41974,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230080,8 +230080,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "9e6e3482",
-      "content_hash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
+      "source_version": "39f54eb5",
+      "content_hash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -230276,7 +230276,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T23:35:09.703Z",
+      "verified_at": "2026-12-28T15:05:44.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254775,8 +254775,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "b328e036",
-      "content_hash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
+      "source_version": "68e0e4af",
+      "content_hash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -254964,6 +254964,11 @@
           "number": 16041,
           "title": "Compare-and-Swap (CAS) Semantic Ref Updating with Fast-Forward Disambiguation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16284,
+          "title": "retry config.lock contention in Repository::write_config",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254971,7 +254976,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T11:09:48.747Z",
+      "verified_at": "2026-12-28T15:05:31.897Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255025,10 +255030,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "b328e036",
-      "content_hash": "ebbf1085ba9540f3f71752ac8eee87a3715150e7d22c64e4686c8d29ac179b40",
+      "source_version": "68e0e4af",
+      "content_hash": "bc9ba04955423375274349c91b9becd17b5d96beebd8f41750cf92770c4353da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T11:09:51.282Z"
+      "persisted_at": "2026-12-28T15:05:33.471Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -255062,9 +255067,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6d67d2c0b073dc69e3253b7cccb9a7eb44694aeca88171f53208d0c98e94a19",
+      "content_hash": "7d128c2ae8a485ff374046b9b4fd0b7627c7ab69ca475bf8dd82707632408be1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T11:10:35.902Z"
+      "persisted_at": "2026-12-28T15:05:50.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -269641,10 +269646,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "4e167906",
-      "content_hash": "fa64055203116e36950a9ec5fb1b891022ca544e38bd17812f7eedfee607bd27",
+      "source_version": "39f54eb5",
+      "content_hash": "abc0615e0558f0894e9fde6510a08f5aac173c17cbeca1c3fda0179111ef5bc4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T03:04:30.997Z"
+      "persisted_at": "2026-12-28T15:05:45.152Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -269653,10 +269658,10 @@
       "relative_path": "12_DECISIONS/ADR-matrixorigin-matrixone-adr-subsystem-boundary-modular-decoupling-in-matrixorigin.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "29c7cc2c",
-      "content_hash": "56734cd53c90e4e12c8f0315968ebeb58a9272b776dddb0bf9479905b0e522ca",
+      "source_version": "39f54eb5",
+      "content_hash": "f5660894b8369d60bf769af35d44520df7462adbf11a1c233237a5a035429c89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:31.338Z"
+      "persisted_at": "2026-12-28T15:05:45.480Z"
     },
     "candidate_directive-ci-automate-releases-with-release-plz": {
       "item_id": "candidate_directive-ci-automate-releases-with-release-plz",
@@ -269690,9 +269695,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "26a15c0f1e9375508f671478946b9b2f6777f7e9d752013ae75fc27bea75334c",
+      "content_hash": "82cd322123459fefa9ffb20f0e82108c499eb48e1a44241de0d721365ad9df71",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T03:04:36.087Z"
+      "persisted_at": "2026-12-28T15:05:56.558Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -269702,9 +269707,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "d46091560c4a303c15143288895002076c3e2f101a885ccab23d294c452b193b",
+      "content_hash": "a4563bd1fabb769bf0cfbdce62ee0d1637edc3e75c1736279bf8fa1787fca64a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:39.617Z"
+      "persisted_at": "2026-12-28T15:05:56.900Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone-learnin",
@@ -271236,8 +271241,8 @@
       "slug": "modelcontextprotocol-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-      "source_version": "926a5c68",
-      "content_hash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
+      "source_version": "f9de4800",
+      "content_hash": "a02c430aa14c3392ee781df108ff870af9aaf08497ed5983617fdc2e4c996bb3",
       "dossier_path": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "promoted_rules": [
@@ -271280,6 +271285,11 @@
           "number": 15929,
           "title": "evaluate client transport state error message",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16285,
+          "title": "bump the all-actions group across 1 directory with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271287,7 +271297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T14:06:41.330Z",
+      "verified_at": "2026-12-28T15:05:36.759Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271329,10 +271339,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "926a5c68",
-      "content_hash": "76500ccd3a21add9ccb5c2d57d64dfbbbccb354defeba275743b33f17786c802",
+      "source_version": "f9de4800",
+      "content_hash": "9ce55536635d82f3005411ac2bdd8d114b991eed2085c6fc65f427d18ce536bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T14:06:42.464Z"
+      "persisted_at": "2026-12-28T15:05:37.968Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -271342,9 +271352,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "c04e413045deac62be300a36fa7295da5541e4bd56211be3181f3456dac8af33",
+      "content_hash": "24bf9791ad2b5a9e6d19538e9fc02ec96bdda87bb411005b624b13d012fd645b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T14:06:59.331Z"
+      "persisted_at": "2026-12-28T15:05:55.366Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -271404,9 +271414,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e07504d2553b0b8a17ef0d14c3f9d1c221f997a9ca4337c643f796b27ee686f2",
+      "content_hash": "169f63f5b8e67584d6449f0f356b52c8cfd6ef4e352ea1d90b6c35d753b5721c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T14:06:59.028Z"
+      "persisted_at": "2026-12-28T15:05:55.032Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -582582,10 +582592,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-max-sixty-worktrunk-technical-construction-intelligence-max-sixty-worktrunk-core.md",
       "title": "Technical Construction Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "b328e036",
-      "content_hash": "f5b61870ad0fc8ebee62f75243e1d8b65c2b1d9f2a91cdad07915247a1954f24",
+      "source_version": "68e0e4af",
+      "content_hash": "6c127ed8ff9dcb30bb093bb066c2d2e40ad169eb9547bfeef6e7d026bf7561d1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T11:09:50.491Z"
+      "persisted_at": "2026-12-28T15:05:33.152Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-max-sixty-worktrunk": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-max-sixty-worktrunk",
@@ -582661,9 +582671,9 @@
       "title": "Technical Construction Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4c2273ed78f5f0657c5d78206e00e2631df87c952f6df214970d68e5f7a54a2",
+      "content_hash": "bd6c274079e5a742acafdef51d041fdc6cae773ff69c7b84ff44932384276c9b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T11:10:33.895Z"
+      "persisted_at": "2026-12-28T15:05:50.652Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-max-sixty-worktrunk-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-max-sixty-worktrunk-learnings",
@@ -591608,6 +591618,82 @@
       "content_hash": "b6a0b40c740690be46bdbfacc631c37ea94ea34026e247d882836dce800e4b55",
       "domain_letter": "D",
       "persisted_at": "2026-12-28T14:36:24.748Z"
+    },
+    "rule-16284": {
+      "learning_id": "rule-16284",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16284,
+      "title": "retry config.lock contention in Repository::write_config",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "68e0e4af",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T15:05:31.897Z"
+    },
+    "candidate_directive-retry-config-lock-contention-in-repository-write_config": {
+      "item_id": "candidate_directive-retry-config-lock-contention-in-repository-write_config",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SU41-retry-config-lock-contention-in-repository-write_config.md",
+      "title": "retry config.lock contention in Repository::write_config",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "68e0e4af",
+      "content_hash": "8aaa4d6dd0b5e68f0c257714f90676a6ffde4c3d1da621064e7903e6a8ee7d50",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T15:05:32.786Z"
+    },
+    "rule-16285": {
+      "learning_id": "rule-16285",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16285,
+      "title": "bump the all-actions group across 1 directory with 3 updates",
+      "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
+      "source_version": "f9de4800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T15:05:36.759Z"
+    },
+    "candidate_directive-bump-the-all-actions-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-all-actions-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SXTI-bump-the-all-actions-group-across-1-directory-with-3-updates.md",
+      "title": "bump the all-actions group across 1 directory with 3 updates",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "source_version": "f9de4800",
+      "content_hash": "a5df5b9121d666b641024fffb9fa488c2799e324fe210ed0a0b2079217c0a8e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T15:05:37.591Z"
+    },
+    "candidate_directive-config-retry-config-lock-contention-in-repository-write_config": {
+      "item_id": "candidate_directive-config-retry-config-lock-contention-in-repository-write_config",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T7M9-config-retry-config-lock-contention-in-repository-write_config.md",
+      "title": "config): retry config.lock contention in Repository::write_config",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "099699ce6975315a0d93859f6141511d76d82315bde129f02b33e7d64193411f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T15:05:50.291Z"
+    },
+    "candidate_directive-deps-bump-the-all-actions-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-deps-bump-the-all-actions-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAZ8-deps-bump-the-all-actions-group-across-1-directory-with-3-updates.md",
+      "title": "deps): bump the all-actions group across 1 directory with 3 updates",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e39f701a400181a7e2d4372d71d411d2295152685a260cd845760444876edf44",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T15:05:54.646Z"
     }
   },
   "ai-builder-brain": {

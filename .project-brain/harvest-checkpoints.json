@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T14:36:13.779Z",
+  "last_updated": "2026-12-28T15:05:44.750Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "41203c6d6450c1d8083cff27cadac20ef38c8873f1e99da30e8ad5a47eb8abb8",
-      "verified_at": "2026-12-26T11:09:49.117Z",
+      "content_hash": "8db2578b6eef2ce6942eadea3abe63f331fc309fcd6fe7755814ef2bc52076c6",
+      "verified_at": "2026-12-28T15:05:32.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T11:09:49.117Z"
+      "last_updated": "2026-12-28T15:05:32.369Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "e9d739dde824c66cb0b70ae782ff3026c2c1b42d2680accf06b8bdbfc6aafa1f",
-      "verified_at": "2026-12-26T23:35:10.166Z",
+      "content_hash": "9a519027d07dbd5b2b3edfbbda7afcd9f196ba23f5626b7d597d8baf703e2c91",
+      "verified_at": "2026-12-28T15:05:44.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T23:35:10.166Z"
+      "last_updated": "2026-12-28T15:05:44.749Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -12336,14 +12336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "content_hash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
-      "verified_at": "2026-12-25T14:06:41.745Z",
+      "content_hash": "a02c430aa14c3392ee781df108ff870af9aaf08497ed5983617fdc2e4c996bb3",
+      "verified_at": "2026-12-28T15:05:37.189Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T14:06:41.745Z"
+      "last_updated": "2026-12-28T15:05:37.189Z"
     },
     "ivanvorobei/SwiftUI": {
       "repository": "ivanvorobei/SwiftUI",
