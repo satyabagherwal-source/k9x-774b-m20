@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T12:50:43.289Z",
-  "total_verified_learnings": 9430,
+  "last_updated": "2026-12-28T13:20:38.958Z",
+  "total_verified_learnings": 9431,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41947,
+  "total_items": 41959,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "f104c1df",
-      "content_hash": "8a63ae9e88b458686187882f5d915764c3e6ffabd21eec3e4b840dbea6b4e1ab",
+      "source_version": "d7317ef4",
+      "content_hash": "ec504b0def2d5351258bdf37d5d54adfcb177019339d5abd090b48a522cfd172",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T03:06:42.167Z"
+      "persisted_at": "2026-12-28T13:20:28.267Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "f104c1df",
-      "content_hash": "dd644b21e1ba3358f1251eea22e87e870bec9b238960f4d14662982c90bbff0a",
+      "source_version": "d7317ef4",
+      "content_hash": "3134e8e898f5d2f11a75dbd1460946eee6c721284b83d4b972aa26282d44d8fe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:06:42.619Z"
+      "persisted_at": "2026-12-28T13:20:28.718Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "410bd86233c8958078250816a31b6d30c0981f3f8daae222859e191d6b38bf47",
+      "content_hash": "ea92291563c6e1b5074e1e02c88639c7c701b8a9db92a836579991edfac71fc4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T06:23:27.537Z"
+      "persisted_at": "2026-12-28T13:20:38.487Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "072d51590fb2ada2dabad72d4414b6882c131457fc717002545f52614f97aad2",
+      "content_hash": "fbb4e2ab610860975771ef27c44b2f8894d52fccba8752e59213378366f580f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:23:28.317Z"
+      "persisted_at": "2026-12-28T13:20:38.958Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225930,8 +225930,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "f104c1df",
-      "content_hash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
+      "source_version": "d7317ef4",
+      "content_hash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226579,6 +226579,11 @@
           "number": 16226,
           "title": "refuse a root uninstall with another user's HOME",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16279,
+          "title": "restart the system-wide service after sudo freenet update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226586,7 +226591,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:06:40.649Z",
+      "verified_at": "2026-12-28T13:20:26.652Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327009,8 +327014,8 @@
       "slug": "lapce-lapce",
       "platform": "github",
       "source_url": "https://github.com/lapce/lapce",
-      "source_version": "c36b11f7",
-      "content_hash": "fbf9840e644fac95439f51495b9412b0f4854f96f13cea99d3d9079c3632dc0b",
+      "source_version": "65d49115",
+      "content_hash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
       "dossier_path": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "promoted_rules": [
@@ -327068,6 +327073,11 @@
           "number": 16021,
           "title": "Never panic where tree-sitter reads the text",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16277,
+          "title": "Build a test's stored tab as a session has it",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -327075,7 +327085,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T08:51:41.602Z",
+      "verified_at": "2026-12-28T13:20:16.705Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327117,10 +327127,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lapce-lapce-technical-construction-intelligence-lapce-lapce-core-invariants.md",
       "title": "Technical Construction Intelligence: lapce/lapce Core Invariants",
       "repository": "lapce/lapce",
-      "source_version": "fbd06b35",
-      "content_hash": "4696b6b8d5137b7ba6629d064848b07eb3358281f14c433147a1a9d6f37c5c97",
+      "source_version": "65d49115",
+      "content_hash": "51ca95dd9573de79fc92866d43bb604f488e3ce2266050b9341024bb7afcf1d5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T21:07:35.309Z"
+      "persisted_at": "2026-12-28T13:20:18.341Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lapce-lapce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lapce-lapce",
@@ -327129,10 +327139,10 @@
       "relative_path": "08_VERIFICATION/lapce-lapce-verification-protocol-empirical-defect-shield-for-lapce-lapce.md",
       "title": "Verification Protocol: Empirical Defect Shield for lapce/lapce",
       "repository": "lapce/lapce",
-      "source_version": "c36b11f7",
-      "content_hash": "9fb9f0b7541724ccdd1415acc6fb8daae2a3c390c4eb0074ca646a24246ec279",
+      "source_version": "65d49115",
+      "content_hash": "70eff6b79ce9aa233adaab240d912ec80ed45cc8e1466a9a9cfe1cb4ca04e6b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T08:51:43.609Z"
+      "persisted_at": "2026-12-28T13:20:18.850Z"
     },
     "rule-9447": {
       "learning_id": "rule-9447",
@@ -327206,9 +327216,9 @@
       "title": "Technical Construction Intelligence: lapce-lapce-learnings Core Invariants",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "b58da2db9258d62170388df74087095f8c27d47bac0a1a1244dd2e1233e636c1",
+      "content_hash": "e1f52fcfabf1b25001a49fbaeb4fae66079c17bd892dc02305b023c0735643e1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T21:07:45.546Z"
+      "persisted_at": "2026-12-28T13:20:33.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lapce-lapce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lapce-lapce-learnings",
@@ -327218,9 +327228,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lapce-lapce-learnings",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b4baebdf7dbf8f4d6da2908f0ae6fce6b96df8677a72c30a637b8987e7db602",
+      "content_hash": "9f925b8381caa6902297654b14ffe2773a3c751ce2477a91a31e2cac371e1f10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T08:51:48.631Z"
+      "persisted_at": "2026-12-28T13:20:33.750Z"
     },
     "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts": {
       "item_id": "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts",
@@ -591291,6 +591301,177 @@
       "content_hash": "4d73e6f0311e22fa6c63e502ade6fc3b82b94e4f7295b4d11d2bf038f5073d36",
       "domain_letter": "G",
       "persisted_at": "2026-12-28T12:50:39.730Z"
+    },
+    "rule-16277": {
+      "learning_id": "rule-16277",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16277,
+      "title": "Build a test's stored tab as a session has it",
+      "source_url": "https://github.com/lapce/lapce",
+      "source_version": "65d49115",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T13:20:16.705Z"
+    },
+    "candidate_directive-build-a-test-s-stored-tab-as-a-session-has-it": {
+      "item_id": "candidate_directive-build-a-test-s-stored-tab-as-a-session-has-it",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1SZT-build-a-test-s-stored-tab-as-a-session-has-it.md",
+      "title": "Build a test's stored tab as a session has it",
+      "repository": "lapce-lapce-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0ab0a55439f42adf9c06e72da2f1b1d4f35b121f61f289ea96038d1f80d80ac",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T13:20:32.778Z"
+    },
+    "learn-github-vanniktech-emoji": {
+      "learning_id": "learn-github-vanniktech-emoji",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "vanniktech/Emoji",
+      "repository": "vanniktech/Emoji",
+      "slug": "vanniktech-emoji",
+      "platform": "github",
+      "source_url": "https://github.com/vanniktech/Emoji",
+      "source_version": "62876341",
+      "content_hash": "8691e20410d26661f3b957ad534669197757691a3b54b29e08300c6af7a2e4b1",
+      "dossier_path": "07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16278,
+          "title": "Bump brace-expansion from 1.1.12 to 1.1.21 in /generator",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-28T13:20:22.728Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16278": {
+      "learning_id": "rule-16278",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16278,
+      "title": "Bump brace-expansion from 1.1.12 to 1.1.21 in /generator",
+      "source_url": "https://github.com/vanniktech/Emoji",
+      "source_version": "62876341",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T13:20:22.728Z"
+    },
+    "candidate_directive-bump-brace-expansion-from-1-1-12-to-1-1-21-in-generator": {
+      "item_id": "candidate_directive-bump-brace-expansion-from-1-1-12-to-1-1-21-in-generator",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VH6-bump-brace-expansion-from-1-1-12-to-1-1-21-in-generator.md",
+      "title": "Bump brace-expansion from 1.1.12 to 1.1.21 in /generator",
+      "repository": "vanniktech-emoji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df60870731e654c96bdd7f8c0927699fa743976e594b45c0d6e6f87cfeb476af",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T13:20:35.996Z"
+    },
+    "domain_intelligence-content-information-intelligence-vanniktech-emoji-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-vanniktech-emoji-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vanniktech-emoji-content-information-intelligence-vanniktech-emoji-core-invarian.md",
+      "title": "Content & Information Intelligence: vanniktech/Emoji Core Invariants",
+      "repository": "vanniktech/Emoji",
+      "source_version": "62876341",
+      "content_hash": "3c1cc4b32f7006818fb303683d6e21f381987cd02389b703e0feb7931d0d81bd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T13:20:24.291Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-emoji": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-emoji",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/vanniktech-emoji-verification-protocol-empirical-defect-shield-for-vanniktech-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for vanniktech/Emoji",
+      "repository": "vanniktech/Emoji",
+      "source_version": "62876341",
+      "content_hash": "6a31e421ba586da086649cba91b5fd49987d723340db419f5eded9a1b5ce78ab",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T13:20:24.827Z"
+    },
+    "rule-16279": {
+      "learning_id": "rule-16279",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16279,
+      "title": "restart the system-wide service after sudo freenet update",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "d7317ef4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T13:20:26.652Z"
+    },
+    "candidate_directive-restart-the-system-wide-service-after-sudo-freenet-update": {
+      "item_id": "candidate_directive-restart-the-system-wide-service-after-sudo-freenet-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1P4N-restart-the-system-wide-service-after-sudo-freenet-update.md",
+      "title": "restart the system-wide service after sudo freenet update",
+      "repository": "freenet/freenet-core",
+      "source_version": "d7317ef4",
+      "content_hash": "6cf3d0cb6cd9a72e8909403161863fbe72988dbc6d31d2cf71ed53599b42fbcc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T13:20:27.768Z"
+    },
+    "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vanniktech-emoji-learnings-content-information-intelligence-vanniktech-emoji-lea.md",
+      "title": "Content & Information Intelligence: vanniktech-emoji-learnings Core Invariants",
+      "repository": "vanniktech-emoji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44306e8c1ec0c41d84463aff8883c8421881ff9dfe22af83cd71de8761875bb5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T13:20:36.475Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-emoji-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-emoji-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/vanniktech-emoji-learnings-verification-protocol-empirical-defect-shield-for-van.md",
+      "title": "Verification Protocol: Empirical Defect Shield for vanniktech-emoji-learnings",
+      "repository": "vanniktech-emoji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6893865624a0923be5a88fa8d11453aaaa129bc9128d51be144764c85357c75a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T13:20:36.927Z"
+    },
+    "candidate_directive-update-restart-the-system-wide-service-after-sudo-freenet-update": {
+      "item_id": "candidate_directive-update-restart-the-system-wide-service-after-sudo-freenet-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1X11-update-restart-the-system-wide-service-after-sudo-freenet-update.md",
+      "title": "update): restart the system-wide service after sudo freenet update",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e36765335ee5ca504403824365406fb617ddd220be45e3aa575c347af03883f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T13:20:38.006Z"
     }
   },
   "ai-builder-brain": {

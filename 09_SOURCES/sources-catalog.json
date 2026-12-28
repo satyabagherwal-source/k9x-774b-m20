@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "f104c1df",
+    "sourceVersion": "d7317ef4",
     "license": "NOASSERTION",
-    "contentHash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
-    "lastHarvestedAt": "2026-12-28T03:06:41.235Z",
+    "contentHash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
+    "lastHarvestedAt": "2026-12-28T13:20:27.267Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "c36b11f7",
+    "sourceVersion": "65d49115",
     "license": "Apache-2.0",
-    "contentHash": "fbf9840e644fac95439f51495b9412b0f4854f96f13cea99d3d9079c3632dc0b",
-    "lastHarvestedAt": "2026-12-26T08:51:42.184Z",
+    "contentHash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
+    "lastHarvestedAt": "2026-12-28T13:20:17.344Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -8163,10 +8163,10 @@
     "repository": "vanniktech/Emoji",
     "platform": "github",
     "sourceUrl": "https://github.com/vanniktech/Emoji",
-    "sourceVersion": "69e998da",
+    "sourceVersion": "62876341",
     "license": "Apache-2.0",
-    "contentHash": "a6b95a80db7f5d99c070e9255a7cb819859ae9e551429e3066b41a0863c27500",
-    "lastHarvestedAt": "2026-10-19T14:21:07.545Z",
+    "contentHash": "8691e20410d26661f3b957ad534669197757691a3b54b29e08300c6af7a2e4b1",
+    "lastHarvestedAt": "2026-12-28T13:20:23.245Z",
     "learningId": "learn-github-vanniktech-emoji"
   },
   "zacharee-bifrost": {

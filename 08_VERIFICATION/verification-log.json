@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-DTEE",
-    "timestamp": "2026-12-25T14:06:51.926Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "49e2ed717315c4aec5de983243f6e64290a37d0a44848ec62e486dd8d6c3a23b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-N7V0",
-    "timestamp": "2026-12-25T14:42:10.188Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "f95ae1cedd78828f7ff0fb3a1dcd09367d9410fc1f7e15ee81895b2302669d62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-B9NW",
-    "timestamp": "2026-12-25T15:28:51.884Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "5f6b6a7abc5c15db5403c1be4bfdef9c5c5f9800fc837322fffce6ce33de6bd6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-BD1Y",
     "timestamp": "2026-12-25T15:28:56.278Z",
     "repository": "maziyarpanahi/openmed",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-1H2Y",
+    "timestamp": "2026-12-28T13:20:17.338Z",
+    "repository": "lapce/lapce",
+    "learningId": "learn-github-lapce-lapce",
+    "contentHash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-1LMV",
+    "timestamp": "2026-12-28T13:20:23.239Z",
+    "repository": "vanniktech/Emoji",
+    "learningId": "learn-github-vanniktech-emoji",
+    "contentHash": "8691e20410d26661f3b957ad534669197757691a3b54b29e08300c6af7a2e4b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-1OQL",
+    "timestamp": "2026-12-28T13:20:27.262Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

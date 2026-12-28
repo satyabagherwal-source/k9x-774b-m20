@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T12:50:31.127Z",
+  "last_updated": "2026-12-28T13:20:27.280Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "ac7c628838dc43971fc703e182bc10edbbc76f0a6c2600b2c07ebb68c4a62065",
-      "verified_at": "2026-12-28T03:06:41.246Z",
+      "content_hash": "505df0e5575172f626a833c73d3567b8e79243f690ef6fec6b5f6b853d35256f",
+      "verified_at": "2026-12-28T13:20:27.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T03:06:41.246Z"
+      "last_updated": "2026-12-28T13:20:27.279Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "fbf9840e644fac95439f51495b9412b0f4854f96f13cea99d3d9079c3632dc0b",
-      "verified_at": "2026-12-26T08:51:42.196Z",
+      "content_hash": "a85b0e175414896a744a9f150a1eefc7d1c972a9fa494ef8323470013431a90f",
+      "verified_at": "2026-12-28T13:20:17.356Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T08:51:42.197Z"
+      "last_updated": "2026-12-28T13:20:17.356Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -12276,14 +12276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vanniktech-emoji",
-      "content_hash": "a6b95a80db7f5d99c070e9255a7cb819859ae9e551429e3066b41a0863c27500",
-      "verified_at": "2026-10-19T14:21:07.550Z",
+      "content_hash": "8691e20410d26661f3b957ad534669197757691a3b54b29e08300c6af7a2e4b1",
+      "verified_at": "2026-12-28T13:20:23.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T14:21:07.550Z"
+      "last_updated": "2026-12-28T13:20:23.256Z"
     },
     "zacharee/Bifrost": {
       "repository": "zacharee/Bifrost",

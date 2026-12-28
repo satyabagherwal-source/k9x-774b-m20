@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T12:50:39.242Z",
+  "updated_at": "2026-12-28T13:20:35.293Z",
   "stats": {
-    "total_discovered": 23478,
-    "approved_pending_harvest": 22330,
+    "total_discovered": 23482,
+    "approved_pending_harvest": 22334,
     "harvested_count": 0,
     "rejected_count": 1148,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22290,
+      "COMMUNITY_AND_EXPERT": 22294,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -508512,6 +508512,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-70CBE16E513E": {
+      "id": "SRC-70CBE16E513E",
+      "url": "https://github.com/vanniktech/Emoji",
+      "title": "https://github.com/vanniktech/Emoji",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:20:34.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
+        "fileName": "vanniktech-emoji-learnings.md"
+      }
+    },
+    "SRC-F2217CAC7036": {
+      "id": "SRC-F2217CAC7036",
+      "url": "https://issuetracker.google.com/issues/240585930",
+      "title": "https://issuetracker.google.com/issues/240585930",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:20:34.601Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
+        "fileName": "vanniktech-emoji-learnings.md"
+      }
+    },
+    "SRC-6E777719997A": {
+      "id": "SRC-6E777719997A",
+      "url": "https://user-images.githubusercontent.com/79579633/166922144-c4621d87-25a1-42a1-b5c0-5385511874a1.png",
+      "title": "https://user-images.githubusercontent.com/79579633/166922144-c4621d87-25a1-42a1-b5c0-5385511874a1.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:20:34.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
+        "fileName": "vanniktech-emoji-learnings.md"
+      }
+    },
+    "SRC-8AECD707DED4": {
+      "id": "SRC-8AECD707DED4",
+      "url": "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-1.1.12.tgz",
+      "title": "https://registry.yarnpkg.com/brace-expansion/-/brace-expansion-1.1.12.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-28T13:20:35.293Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vanniktech-emoji-learnings.md",
+        "fileName": "vanniktech-emoji-learnings.md"
       }
     }
   }

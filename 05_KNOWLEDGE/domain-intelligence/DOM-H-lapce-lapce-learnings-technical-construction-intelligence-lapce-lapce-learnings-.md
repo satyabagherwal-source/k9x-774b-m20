@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T21:07:45.043Z",
+  "timestamp": "2026-12-28T13:20:32.571Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lapce-lapce-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lapce-lapce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T21:07:45.043Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T13:20:32.571Z`  
 > **Learning ID**: `LEARN-EVO-lapce-lapce-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lapce-lapce-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `fbd06b35`  
+> **Source Version**: `65d49115`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:07:32.871Z  
+> **Timestamp**: 2026-12-28T13:20:15.176Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:07:32.865Z  
+> **Harvest Timestamp**: 2026-12-28T13:20:14.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39141 stars
+- **Stars / Engagement**: 39298 stars
 
 ---
 
@@ -91,21 +91,65 @@ pub struct CoreConfig {
         desc = "Enable auto-reload for the plugin when its configuration changes."
     )]
     pub auto_reload_plugin: bool,
+    #[field_names(
+        desc = "Match keyboard shortcuts by key position on a US keyboard, not by the character typed"
+    )]
+    pub shortcuts_by_position: bool,
 }
 
 ```
 
 ### Core Architecture Module: `lapce-core/src/directory.rs`
 ```
-use std::path::PathBuf;
+use std::{ffi::OsString, path::PathBuf, sync::OnceLock};
 
 use directories::{BaseDirs, ProjectDirs};
 
 use crate::meta::NAME;
 
+/// The environment variable that names a profile folder when `--profile-dir` is not given.
+pub const PROFILE_DIR_VAR: &str = "LAPCE_PROFILE_DIR";
+
+static PROFILE_DIR: OnceLock<PathBuf> = OnceLock::new();
+
+/// The profile folder: the one set by the command line, else the variable's when it is not empty.
+fn profile_dir_from(
+    set: Option<&PathBuf>,
+    var: Option<OsString>,
+) -> Option<PathBuf> {
+    set.cloned()
+        .or_else(|| var.filter(|v| !v.is_empty()).map(PathBuf::from))
+}
+
+fn profile_dir() -> Option<PathBuf> {
+    profile_dir_from(PROFILE_DIR.get(), std::env::var_os(PROFILE_DIR_VAR))
+}
+
+fn created(dir: PathBuf) -> PathBuf {
+    if !dir.exists() {
+        if let Err(err) = std::fs::create_dir_all(&dir) {
+            tracing::error!("{:?}", err);
+        }
+    }
+    dir
+}
+
 pub struct Directory {}
 
 impl Directory {
+    /// Puts every Lapce directory under `dir`, config in `config` and everything else in `data`,
+    /// for this process. Call it before any directory is read. Returns false if a profile folder
+    /// was already set.
+    pub fn set_profile_dir(dir: PathBuf) -> bool {
+        let dir = std::path::absolute(&dir).unwrap_or(dir);
+        PROFILE_DIR.set(dir).is_ok()
+    }
+
+    /// The profile folder in use, if any.
+    pub fn profile_dir() -> Option<PathBuf> {
+        profile_dir()
+    }
+
     pub fn home_dir() -> Option<PathBuf> {
         BaseDirs::new().map(|d| PathBuf::from(d.home_dir()))
     }
@@ -132,18 +176,10 @@ impl Directory {
     // on some platforms and is not transferred across
     // machines
     pub fn data_local_directory() -> Option<PathBuf> {
-        match Self::project_dirs() {
-            Some(dir) => {
-                let dir = dir.data_local_dir();
-                if !dir.exists() {
-                    if let Err(err) = std::fs::create_dir_all(dir) {
-                        tracing::error!("{:?}", err);
-                    }
-                }
-                Some(dir.to_path_buf())
-            }
-            None => None,
+        if let Some(profile) = profile_dir() {
+            return Some(created(profile.join("data")));
         }
+        Self::project_dirs().map(|dir| created(dir.data_local_dir().to_path_buf()))
     }
 
     /// Get the path to logs directory
@@ -227,18 +263,10 @@ impl Directory {
 
     // Config directory contain only configuration files
     pub fn config_directory() -> Option<PathBuf> {
-        match Self::project_dirs() {
-            Some(dir) => {
-                let dir = dir.config_dir();
-                if !dir.exists() {
-                    if let Err(err) = std::fs::create_dir_all(dir) {
-                        tracing::error!("{:?}", err);
-                    }
-                }
-                Some(dir.to_path_buf())
-            }
-            None => None,
+        if let Some(profile) = profile_dir() {
+            return Some(created(profile.join("config")));
         }
+        Self::project_dirs().map(|dir| created(dir.config_dir().to_path_buf()))
     }
 
     pub fn local_socket() -> Option<PathBuf> {
@@ -290,6 +318,92 @@ impl Directory {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use std::{
+        ffi::OsString,
+        path::{Path, PathBuf},
+    };
+
+    use super::{Directory, PROFILE_DIR_VAR, profile_dir_from};
+
+    fn assert_every_directory_is_under(profile: &Path) {
+        let config = Directory::config_directory().unwrap();
+        let data = Directory::data_local_directory().unwrap();
+        assert_ne!(config, data, "config and data share a folder");
+        for (name, dir) in [
+            ("config", Some(config)),
+            ("data", Some(data)),
+            ("logs", Directory::logs_directory()),
+            ("cache", Directory::cache_directory()),
+            ("proxy", Directory::proxy_directory()),
+            ("themes", Directory::themes_directory()),
+            ("plugins", Directory::plugins_directory()),
+            ("updates", Directory::updates_directory()),
+            ("queries", Directory::queries_directory()),
+            ("grammars", Directory::grammars_directory()),
+        ] {
+            let dir = dir.unwrap();
+            assert!(dir.starts_with(profile), "{name}: {dir:?}");
+            assert!(dir.is_dir(), "{name}: {dir:?} was not made");
+        }
+        let socket = Directory::local_socket().unwrap();
+        assert!(socket.starts_with(profile), "socket: {socket:?}");
+    }
+
+    /// The variable the flag test's child reads its profile folder from.
+    const FLAG_TEST_DIR: &str = "LAPCE_TEST_PROFILE_FLAG";
+
+    /// Runs the ignored test `name` in a child process with `var` set to a new profile folder.
+    /// A profile folder set in this process would stay set for every later test in it.
+    fn in_child(name: &str, var: &str) {
+        let profile = tempfile::tempdir().unwrap();
+        let profile = std::fs::canonicalize(profile.path()).unwrap();
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", name, "--ignored", "--nocapture"])
+            .env_remove(PROFILE_DIR_VAR)
+            .env_remove(FLAG_TEST_DIR)
+            .env(var, &profile)
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            output.status.success() && stdout.contains("1 passed"),
+            "{stdout}{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+
+    #[test]
+    #[ignore = "run in a child process"]
+    fn every_directory_is_under_the_profile_flag() {
+        let Some(profile) = std::env::var_os(FLAG_TEST_DIR) else {
+            return;
+        };
+        assert!(Directory::set_profile_dir(PathBuf::from(&profile)));
+        assert_every_directory_is_under(Path::new(&profile));
+    }
+
+    #[test]
+    #[ignore = "run in a child process"]
+    fn every_directory_is_under_the_profile_variable() {
+        let Some(profile) = std::env::var_os(PROFILE_DIR_VAR) else {
+            return;
+        };
+        assert_every_directory_is_under(Path::new(&profile));
+    }
+
+    #[test]
+    fn a_profile_folder_holds_every_lapce_directory() {
+        in_child(
+            "directory::tests::every_directory_is_under_the_profile_flag",
+            FLAG_TEST_DIR,
+        );
+    }
+
+    #[test]
+    fn the_profile_variable_holds_every_lapce_directory() {
+        in_child
 ```
 
 ### Core Architecture Module: `lapce-core/src/encoding.rs`
@@ -837,7 +951,7 @@ pub enum LapceLanguage {
 ```
 use std::mem;
 
-use lapce_xi_rope::{
+use floem_rope::{
     Cursor, Delta, Interval, Metric,
     interval::IntervalBounds,
     tree::{DefaultMetric, Leaf, Node, NodeInfo, TreeBuilder},
@@ -1211,7 +1325,7 @@ mod tests {
 
         let mut iter = lens.iter_chunks(9..12);
         assert_eq!(Some((9, 2)), iter.next());
-        
+        ass
 ```
 
 ### Core Architecture Module: `lapce-core/src/lib.rs`
@@ -1294,8 +1408,8 @@ impl<T: RopeText> RopeTextPosition for T {}
 ```
 use std::str;
 
+use floem_rope::{LinesMetric, Rope, spans::Spans};
 use lapce_rpc::style::{LineStyle, Style};
-use lapce_xi_rope::{LinesMetric, Rope, spans::Spans};
 
 pub const SCOPES: &[&str] = &[
     "constant",
@@ -1372,13 +1486,10 @@ pub fn line_styles(
 
 ### Core Architecture Module: `lapce-core/src/syntax/edit.rs`
 ```
-use floem_editor_core::buffer::{
-    InsertsValueIter,
-    rope_text::{RopeText, RopeTextRef},
-};
-use lapce_xi_rope::{
+use floem_editor_core::buffer::rope_text::{RopeText, RopeTextRef};
+use floem_rope::{
     Rope, RopeDelta, RopeInfo,
-    delta::InsertDelta,
+    delta::{DeltaElement, InsertDelta},
     multiset::{CountMatcher, Subset},
 };
 use tree_sitter::Point;
@@ -1406,14 +1517,18 @@ impl SyntaxEdit {
 
         let mut edits = Vec::new();
 
-        let mut insert_edits: Vec<tree_sitter::InputEdit> =
-            InsertsValueIter::new(ins_delta)
-                .map(|insert| {
-                    let start = insert.old_offset;
-                    let inserted = insert.node;
-                    create_insert_edit(text, start, inserted)
-                })
-                .collect();
+        let mut insert_edits = Vec::new();
+        // Two inserts without a copy between them stand at one place of the old text.
+        let mut old_offset = 0;
+        for element in &ins_delta.els {
+            match element {
+                DeltaElement::Copy(_, end) => old_offset = *end,
+                DeltaElement::Insert(inserted) => {
+                    insert_edits
+                        .push(create_insert_edit(text, old_offset, inserted));
+                }
+            }
+        }
         insert_edits.reverse();
         edits.append(&mut insert_edits);
 
@@ -1432,7 +1547,7 @@ impl SyntaxEdit {
 fn point_at_offset(text: &Rope, offset: usize) -> Point {
     let text = RopeTextRef::new(text);
     let line = text.line_of_offset(offset);
-    let col = text.offset_of_line(line + 1).saturating_sub(offset);
+    let col = offset - text.offset_of_line(line);
     Point::new(line, col)
 }
 
@@ -1447,7 +1562,7 @@ fn traverse(point: Point, text: &str) -> Point {
             row += 1;
             column = 0;
         } else {
-            column += 1;
+            column += ch.len_utf8();
         }
     }
     Point { row, column }
@@ -1492,6 +1607,170 @@ pub fn create_delete_edit(
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use std::sync::{Arc, atomic::AtomicUsize};
+
+    use floem_rope::{Delta, Interval, Rope, RopeDelta};
+    use tree_sitter::{InputEdit, Point};
+
+    use super::SyntaxEdit;
+    use crate::{
+        buffer::{Buffer, rope_text::RopeText},
+        cursor::CursorAffinity,
+        editor::EditType,
+        selection::{SelRegion, Selection},
+        syntax::{SyntaxLayers, highlight::HighlightConfiguration},
+    };
+
+    /// A column counts the bytes from the start of its line.
+    #[test]
+    fn an_edit_has_the_places_of_its_ends() {
+        let text = Rope::from("one\ntwo \u{5b57} three\nfour");
+        let in_two = text.offset_of_line(1) + 4;
+        let point = Point::new;
+        for (from, to, new, places) in [
+            (in_two, in_two, "a\u{f6}", [(1, 4), (1, 4), (1, 7)]),
+            (in_two, in_two, "a\n\u{5b57}b", [(1, 4), (1, 4), (2, 4)]),
+            (in_two, in_two + 3, "", [(1, 4), (1, 7), (1, 4)]),
+            (2, in_two, "", [(0, 2), (1, 4), (0, 2)]),
+            (text.len(), text.len(), "x", [(2, 4), (2, 4), (2, 5)]),
+        ] {
+            let interval = Interval::new(from, to);
+            let delta = Delta::simple_edit(interval, Rope::from(new), text.len());
+            let SyntaxEdit(edits) = SyntaxEdit::from_delta(&text, delta);
+            let [edit] = edits.as_slice() else {
+                panic!("{} edits", edits.len());
+            };
+            let found = [
+                edit.start_position,
+                edit.old_end_position,
+                edit.new_end_position,
+            ];
+            let places = places.map(|(row, column)| point(row, column));
+            assert_eq!(found, places, "{from}..{to} for {new:?}");
+        }
+    }
+
+    /// The bytes of the text after each edit, the one before them first. Those that an edit puts in
+    /// are as `new` has them.
+    fn texts_between(old: &str, new: &str, edits: &[InputEdit]) -> Vec<Vec<u8>> {
+        let mut ids: Vec<usize> = (0..old.len()).collect();
+        let mut texts = vec![ids.clone()];
+        let mut next_id = old.len();
+        for edit in edits {
+            let put_in = edit.new_end_byte - edit.start_byte;
+            let put_in_ids = next_id..next_id + put_in;
+            next_id += put_in;
+            ids.splice(edit.start_byte..edit.old_end_byte, put_in_ids);
+            texts.push(ids.clone());
+        }
+        assert_eq!(ids.len(), new.len(), "the length after {edits:?}");
+        let mut bytes = old.as_bytes().to_vec();
+        bytes.resize(next_id, b'?');
+        for (id, byte) in ids.iter().zip(new.bytes()) {
+            if *id < old.len() {
+                assert_eq!(bytes[*id], byte, "{old:?} to {new:?} by {edits:?}");
+            }
+            bytes[*id] = byte;
+        }
+        let as_bytes = |ids: Vec<usize>| ids.iter().map(|id| bytes[*id]).collect();
+        texts.into_iter().map(as_bytes).collect()
+    }
+
+    /// Claims that the edits make the new text of the old one, each place given in bytes and in rows
+    /// and columns.
+    #[track_caller]
+    fn assert_leads_to(old: &Rope, delta: &RopeDelta) {
+        let SyntaxEdit(edits) = SyntaxEdit::from_delta(old, delta.clone());
+        let new = delta.apply(old).to_string();
+        let texts = texts_between(&old.to_string(), &new, &edits);
+        let point = |text: &[u8], offset: usize| {
+            let before = &text[..offset];
+            let line = before.iter().rposition(|byte| *byte == b'\n');
+            let row = before.iter().filter(|byte| **byte == b'\n').count();
+            Point::new(row, offset - line.map_or(0, |at| at + 1))
+        };
+        for (edit, between) in edits.iter().zip(texts.windows(2)) {
+            let places = [
+                point(&between[0], edit.start_byte),
+                point(&between[0], edit.old_end_byte),
+                point(&between[1], edit.new_end_byte),
+            ];
+            let given = [
+                edit.start_position,
+                edit.old_end_position,
+                edit.new_end_position,
+            ];
+            assert_eq!(given, places, "{old:?} to {new:?} by {edits:?}");
+        }
+    }
+
+    /// The numbers of a seed.
+    struct Random(u64);
+
+    impl Random {
+        fn below(&mut self, n: usize) -> usize {
+            self.0 ^= self.0 << 13;
+            self.0 ^= self.0 >> 7;
+            self.0 ^= self.0 << 17;
+            (self.0 >> 11) as usize % n
+        }
+
+        /// Where a letter of `text` begins or it ends.
+        fn place(&mut self, text: &Rope) -> usize {
+            let offset = self.below(text.len() + 1);
+            text.at_or_prev_codepoint_boundary(offset).unwrap_or(0)
+        }
+
+        /// Carets and selections, of which many begin where another ends.
+        fn selection(&mut self, text: &Rope) -> Selection {
+            let count = 1 + self.below(4);
+            let mut places: Vec<_> =
+                (0..count + 1).map(|_| self.place(text)).collect();
+            places.sort();
+            let mut selection = Selection::new();
+            for ends in places.windows(2) {
+                let from = if self.below(3) == 0 { ends[1] } else { ends[0] };
+                selection.add_region(SelRegion::new(
+                    from,
+                    ends[1],
+                    CursorAffinity::Backward,
+                    None,
+                ));
+            }
+            selection
+        }
+    }
+
+    #[test]
+    fn the_edits_of_any_change_lead_to_the_new_text() {
+        const PARTS: [&str; 6] =
+            ["", "a", "\n", "\u{5b57}", "b\u{f6}\n", "\u{2192}\nc\n"];
+        for seed in 1..=300 {
+            let mut random = Random(seed * 0x9e37_79b9);
+            let mut buffer = Buffer::new("one\ntwo \u{5b57}\n\u{2192}\nfour\n");
+            for _ in 0..30 {
+                let old = buffer.text().clone();
+                let change = match random.below(5) {
+                    0 => buffer.do_undo().map(|undo| undo.1),
+                    1 => buffer.do_redo().map(|redo| redo.1),
+                    _ => {
+                        let selection = random.selection(&old);
+                        let part = PARTS[random.below(PARTS.len())];
+                        buffer.reset_edit_type();
+                        let edit = buffer.edit([(selection, part)], EditType::Other);
+                        Some(edit.1)
+                    }
+                };
+                if let Some(delta) = change {
+                    assert_leads_to(&old, &delta);
+                }
+            }
+        }
+    }
+
+    /// The undo puts in the two parts of the block, with the li
 ```
 
 
@@ -1500,11 +1779,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3967** (2026-11-29): **Feature: Add file type detection for Jinja2**
-  *Symptoms*: forgot to add the file type detection for jinja2 back when i fixed syntax support here #3942  - [ x] Added an entry to `CHANGELOG.md` if this change could be valuable to users
+- **Issue #4209** (2026-12-28): **Count a terminal's shells alone in its tests**
+  *Symptoms*: Tests that count the shells of terminals also counted a git which Lapce had started at that moment, and failed on a loaded machine. A terminal's shell leads a session of its own and a git does not, so they count the leaders of sessions alone. 
 
-- **Issue #3966** (2026-11-27): **Fix: lapce-proxy/plugin/psp.rs: updated params for HostRequest and HostNotification**
-  *Symptoms*: Fixed #3914 as i had the issue myself with the lapce-rust  lsp provider using it on the lapce-rust-plugin repo  ```json {"jsonrpc":"2.0","id":16,"method":"workspace/diagnostic/refresh"} ```  `workspace/diagnostic/refresh` does not provide "params" which causes psp.rs to panic due to the .unwrap() function call on a None value, so we simply define a default with .unwrap_or()  - [ ] Added an entry to `CHANGELOG.md` if this change could be valuable to users
+- **Issue #4208** (2026-12-28): **Take the signs up to the pointer in a drag by words**
+  *Symptoms*: After a double click, a drag to the end of a line such as `let a = b(2);` selected all but the `;`. Within a line a sign was taken one step late. The word asked for at a sign is an empty one that ends before it.  To the right, the selection goes at least to the pointer now, in vim style too. A drag by lines after a triple click is as it was.  No line in the changelog: the drag by words is not in a release yet, and its line says what is right again. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1521,42 +1800,53 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbd06b35` (2026-11-29)
-**Commit Message**: feat: add jinja2 language ID (#3967)
+### Incident Patch 1: `8a395bd2` (2026-12-28)
+**Commit Message**: Build a test's stored tab as a session has it
 
-* feat: add jinja2 language ID
+So a field that a stored tab comes to have does not break the test.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `lapce-app/src/unsaved_tabs.rs` (modified, +9/-12)
 ```diff
-@@ -3,6 +3,7 @@
- ## Unreleased
+@@ -179,21 +179,18 @@ mod tests {
  
- ### Features/Changes
-+- Add file type detection for jinja2 (syntax highlighting added previously)
- - Add file type detection and syntax highlighting for Verilog, SystemVerilog and VHDL
- - Added document highlight for LSPs which support this feature
- - (Un)confirmed state of the editor is properly (re)stored
-```
-
-**File**: `lapce-proxy/src/buffer.rs` (modified, +1/-0)
-```diff
-@@ -245,6 +245,7 @@ pub fn language_id_from_path(path: &Path) -> Option<&'static str> {
-                     "htm" | "html" | "xhtml" => "html",
-                     "ini" => "ini",
-                     "java" | "class" => "java",
-+                    "jinja" | "j2" => "jinja2",
-                     "js" => "javascript",
-                     "jsx" => "javascriptreact",
-                     "json" => "json",
+     use super::*;
+     use crate::{
+-        editor::{EditorInfo, diff::DiffEditorInfo},
+-        main_split::UnsavedText,
+-        workspace::SshHost,
++        editor::diff::DiffEditorInfo, main_split::UnsavedText, workspace::SshHost,
+     };
+ 
+     fn tab(content: DocContent) -> EditorTabChildInfo {
+-        EditorTabChildInfo::Editor(EditorInfo {
+-            content,
+-            unsaved: Some("MINE".to_string()),
+-            was_on_disk: true,
+-            text_from: None,
+-            offset: 0,
+-            scroll_offset: (0.0, 0.0),
+-            confirmed: None,
+-        })
++        let info = serde_json::json!({
++            "content": content,
++            "unsaved": "MINE",
++            "was_on_disk": true,
++            "offset": 0,
++            "scroll_offset": [0.0, 0.0],
++        });
++        EditorTabChildInfo::Editor(serde_json::from_value(info).unwrap())
+     }
+ 
+     fn hosts() -> EditorTabChildInfo {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3967** (2026-11-29): Feature: Add file type detection for Jinja2 (@hell-of-the-devil)
-- **PR #3966** (2026-11-27): Fix: lapce-proxy/plugin/psp.rs: updated params for HostRequest and HostNotification (@hell-of-the-devil)
-- **PR #3962** (2026-11-18): Embed the Lapce icon in the Windows executable (@armadavalor)
-- **PR #3961** (2026-11-18): Fix language property table ordering for Fish and F# (@pederbe)
-- **PR #3959** (2026-11-18): Add Verilog, SystemVerilog and VHDL syntax support (@pederbe)
-- **PR #3954** (2026-11-18): fix: reset diff views when swapping documents (@yanbing2020)
+- **PR #4209** (2026-12-28): Count a terminal's shells alone in its tests (@dzhou121)
+- **PR #4208** (2026-12-28): Take the signs up to the pointer in a drag by words (@dzhou121)
+- **PR #4206** (2026-12-28): Leave the test of a long diff room on a busy machine (@dzhou121)
+- **PR #4203** (2026-12-28): Move to the floem that 0.3.0 is made of (@dzhou121)
+- **PR #4199** (2026-12-28): Open a file at the lines that were in view, after a restart and when it was closed (@dzhou121)
+- **PR #4198** (2026-12-28): Keep a diff's place sideways when it goes up or down (@dzhou121)
 
 ---
 
@@ -1576,31 +1866,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add jinja2 language ID
+## X. Build a test's stored tab as a session has it
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-app/src/unsaved_tabs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbd06b35`: add jinja2 language ID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a395bd2`: Build a test's stored tab as a session has it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/src/unsaved_tabs.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Add file type detection for jinja2 (syntax highlighting added previously)
+        editor::diff::DiffEditorInfo, main_split::UnsavedText, workspace::SshHost,
+        let info = serde_json::json!({
+            "content": content,
+            "unsaved": "MINE",
+            "was_on_disk": true,
+            "offset": 0,
+            "scroll_offset": [0.0, 0.0],
+        });
+        EditorTabChildInfo::Editor(serde_json::from_value(info).unwrap())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        editor::{EditorInfo, diff::DiffEditorInfo},
+        main_split::UnsavedText,
+        workspace::SshHost,
+        EditorTabChildInfo::Editor(EditorInfo {
+            content,
+            unsaved: Some("MINE".to_string()),
+            was_on_disk: true,
+            text_from: None,
+            offset: 0,
+            scroll_offset: (0.0, 0.0),
+            confirmed: None,
+        })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbd06b35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a395bd2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

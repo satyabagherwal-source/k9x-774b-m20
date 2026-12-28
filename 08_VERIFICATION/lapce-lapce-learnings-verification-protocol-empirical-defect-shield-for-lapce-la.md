@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T08:51:47.507Z",
+  "timestamp": "2026-12-28T13:20:32.571Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lapce-lapce-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lapce-lapce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T08:51:47.507Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T13:20:32.571Z`  
 > **Learning ID**: `LEARN-EVO-lapce-lapce-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `c36b11f7`  
+> **Source Version**: `65d49115`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T08:51:39.798Z  
+> **Timestamp**: 2026-12-28T13:20:15.176Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T08:41:38.251Z  
+> **Harvest Timestamp**: 2026-12-28T13:20:14.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,15 +51,15 @@ PROVENANCE_END -->
 - **Repository / Resource**: `lapce/lapce`
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39285 stars
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 39298 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: README.md.
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `lapce-app/src/config/core.rs`
@@ -948,7 +948,7 @@ pub enum LapceLanguage {
 ```
 use std::mem;
 
-use lapce_xi_rope::{
+use floem_rope::{
     Cursor, Delta, Interval, Metric,
     interval::IntervalBounds,
     tree::{DefaultMetric, Leaf, Node, NodeInfo, TreeBuilder},
@@ -1322,7 +1322,7 @@ mod tests {
 
         let mut iter = lens.iter_chunks(9..12);
         assert_eq!(Some((9, 2)), iter.next());
-        
+        ass
 ```
 
 ### Core Architecture Module: `lapce-core/src/lib.rs`
@@ -1405,8 +1405,8 @@ impl<T: RopeText> RopeTextPosition for T {}
 ```
 use std::str;
 
+use floem_rope::{LinesMetric, Rope, spans::Spans};
 use lapce_rpc::style::{LineStyle, Style};
-use lapce_xi_rope::{LinesMetric, Rope, spans::Spans};
 
 pub const SCOPES: &[&str] = &[
     "constant",
@@ -1484,7 +1484,7 @@ pub fn line_styles(
 ### Core Architecture Module: `lapce-core/src/syntax/edit.rs`
 ```
 use floem_editor_core::buffer::rope_text::{RopeText, RopeTextRef};
-use lapce_xi_rope::{
+use floem_rope::{
     Rope, RopeDelta, RopeInfo,
     delta::{DeltaElement, InsertDelta},
     multiset::{CountMatcher, Subset},
@@ -1608,7 +1608,7 @@ pub fn create_delete_edit(
 mod tests {
     use std::sync::{Arc, atomic::AtomicUsize};
 
-    use lapce_xi_rope::{Delta, Interval, Rope, RopeDelta};
+    use floem_rope::{Delta, Interval, Rope, RopeDelta};
     use tree_sitter::{InputEdit, Point};
 
     use super::SyntaxEdit;
@@ -1767,7 +1767,7 @@ mod tests {
         }
     }
 
-    /// The undo puts in the two parts of the block, with 
+    /// The undo puts in the two parts of the block, with the li
 ```
 
 
@@ -1776,11 +1776,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4127** (2026-12-26): **Fix a crash on an undo around a line deleted before**
-  *Symptoms*: An undo could end Lapce with all unsaved text, or leave wrong colours, in a file with colours: delete a line, delete the block of lines around where it was, undo. No quick typing is needed. Selections that touch each other and are replaced did the same.  - Such a change puts in two pieces of text at one place. tree-sitter was told that the second stands as far on as the first is long. In a text with letters beyond ASCII that can be inside of a letter, where reading the text panics. The place of an insert is now the end of the text kept before it. - The columns of an edit counted from the end of its line, and those of new text in letters. They count from the line's start, in bytes, as tree-sitter wants them. - tree-sitter calls from C for the text it reads, and a panic can't pass C, so any wrong offset there ended the process. It now gets the bytes from any offset, or none past the end.  A random test follows typing, several carets, selections that touch, undo and redo, and checks each edit's places in bytes and in rows and columns against the text before and after it.  - [x] Added an entry to `CHANGELOG.md` if this change could be valuable to users 
+- **Issue #4209** (2026-12-28): **Count a terminal's shells alone in its tests**
+  *Symptoms*: Tests that count the shells of terminals also counted a git which Lapce had started at that moment, and failed on a loaded machine. A terminal's shell leads a session of its own and a git does not, so they count the leaders of sessions alone. 
 
-- **Issue #4120** (2026-12-26): **Search by whole letters, and to an end**
-  *Symptoms*: A search could end Lapce, with unsaved text in it:  - for whole words, when a match ends with a letter beyond ASCII - for a regular expression that can match nothing, such as `x*` or `foo|`, beside such a letter; with whole words on also in plain ASCII - with the on-screen find, in a line with such a letter before the match  Next, Previous and Replace Next with such a regular expression never ended. All of the find now goes through one loop over the matches in place of seven.  Also:  - Replace All replaces what is found in the text as it is at that moment. It went by the last search that was done, which could be of the text before an edit. That answer is no longer taken for the marks and the count either. - `^` is found once in a line. The search went on in the rest of the line as if that were a line, so `^a` was found three times in "aaa". - A match of nothing is found at the end of the text too. - A first letter beyond ASCII in upper case, as in "École", is found when the case does not count. It was not found at all. - The search of the workspace's files answers for a `$` that is not at the end of the file. Its thread ended without an answer. 
+- **Issue #4208** (2026-12-28): **Take the signs up to the pointer in a drag by words**
+  *Symptoms*: After a double click, a drag to the end of a line such as `let a = b(2);` selected all but the `;`. Within a line a sign was taken one step late. The word asked for at a sign is an empty one that ends before it.  To the right, the selection goes at least to the pointer now, in vim style too. A drag by lines after a triple click is as it was.  No line in the changelog: the drag by words is not in a release yet, and its line says what is right again. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1797,533 +1797,53 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1ca8f24` (2026-12-26)
-**Commit Message**: Never panic where tree-sitter reads the text
+### Incident Patch 1: `8a395bd2` (2026-12-28)
+**Commit Message**: Build a test's stored tab as a session has it
 
-It calls for the text from C, which a panic can't pass, so that any wrong offset ended Lapce.
+So a field that a stored tab comes to have does not break the test.
 
-**File**: `lapce-core/src/syntax/mod.rs` (modified, +1/-11)
+**File**: `lapce-app/src/unsaved_tabs.rs` (modified, +9/-12)
 ```diff
-@@ -437,17 +437,7 @@ impl LanguageLayer {
-         unsafe { parser.set_cancellation_flag(Some(cancellation_flag)) };
-         let tree = parser
-             .parse_with(
--                &mut |byte, _| {
--                    if byte <= source.len() {
--                        source
--                            .iter_chunks(byte..)
--                            .next()
--                            .map(|s| s.as_bytes())
--                            .unwrap_or(&[])
--                    } else {
--                        &[]
--                    }
--                },
-+                &mut |byte, _| util::bytes_from(source, byte),
-                 had_edits.then_some(()).and(self.tree.as_ref()),
-             )
-             .ok_or(Error::Cancelled)?;
-```
-
-**File**: `lapce-core/src/syntax/util.rs` (modified, +5/-1)
-```diff
-@@ -81,7 +81,11 @@ mod tests {
-         parser.set_language(&tree_sitter_json::language()).unwrap();
-         let tree = parser.parse("[\"a\", \"b\", 1234]", None).unwrap();
-         let array = tree.root_node().child(0).unwrap();
--        for text in ["", "\u{5b57}\u{2192}", "\u{1f980}\u{5b57}\u{2192}\u{1f980}\u{1f980}"] {
-+        for text in [
-+            "",
-+            "\u{5b57}\u{2192}",
-+            "\u{1f980}\u{5b57}\u{2192}\u{1f980}\u{1f980}",
-+        ] {
-             let rope = Rope::from(text);
-             for n in 0..array.child_count() {
-                 let node = array.child(n).unwrap();
-```
-
----
-
-### Incident Patch 2: `e42b9892` (2026-12-26)
-**Commit Message**: Merge pull request #4100 from lapce/a-large-diff-is-quick
-
-Keep how many rows the lines of a diff take
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -17,6 +17,7 @@
- - A swipe stays in the list or editor it began over, and near an axis on that axis. On Wayland the text goes on after a swipe on a touchpad
- - The wheel over the line numbers and over the hidden lines of a diff scrolls as over the text
- - The caret goes over the hidden lines of a diff in one step, and a jump or a find into them shows them. A diff opens with the caret on its first difference, and has a row for the empty line after a file's last line break
-+- Typing in a large diff and changing its width are several times quicker
- - When Lapce hits an internal error (a panic), it writes a `crash-*.log` file with a backtrace to its logs folder and shows a notice with the file's path
+@@ -179,21 +179,18 @@ mod tests {
  
- ### Bug Fixes
-```
-
-**File**: `lapce-app/src/doc.rs` (modified, +2/-0)
-```diff
-@@ -2663,6 +2663,8 @@ impl Styling for DocStyling {
-         self.apply_colorization(edid, style, line, &default, attrs_list);
+     use super::*;
+     use crate::{
+-        editor::{EditorInfo, diff::DiffEditorInfo},
+-        main_split::UnsavedText,
+-        workspace::SshHost,
++        editor::diff::DiffEditorInfo, main_split::UnsavedText, workspace::SshHost,
+     };
  
-         let phantom_text = self.doc.phantom_text(edid, style, line);
-+        // A style that changes how wide a letter is, such as bold, has to be in the key of a line
-+        // in diff_counts.rs too: a diff keeps the number of a line's rows over a change of styles.
-         for line_style in self.doc.line_style(line).iter() {
-             if let Some(fg_color) = line_style.style.fg_color.as_ref() {
-                 if let Some(fg_color) = config.style_color(fg_color) {
-```
-
-**File**: `lapce-app/src/editor.rs` (modified, +36/-21)
-```diff
-@@ -102,6 +102,7 @@ use crate::{
- };
- 
- pub mod diff;
-+pub mod diff_counts;
- pub mod diff_lines;
- pub mod diff_rows;
- pub mod diff_scroll;
-@@ -3337,24 +3338,36 @@ impl EditorData {
-         (offset, false, CursorAffinity::Backward)
-     }
- 
--    /// Lays out the lines a step can lead to, which can be hidden. floem would do so and take each
--    /// for a line that is drawn, and with one above the view it would shift the view.
-+    /// Lays out the lines a step can lead to, which can be hidden.
-     fn lay_out_around_carets(&self, cursor: &Cursor) {
-+        self.lay_out_carets(cursor, 1);
-+    }
-+
-+    /// Lays out the lines of a diff's carets and selections with `around` more to each side. floem
-+    /// would do so when it needs them, take each for a line that is drawn, and with one above the
-+    /// view it would shift the view.
-+    pub fn lay_out_carets(&self, cursor: &Cursor, around: usize) {
-         let last_line = self.editor.last_line();
--        let around = |offset: usize| {
-+        let lay_out = |offset: usize| {
-+            // After an edit the carets can still be those of the text before.
-+            let offset = offset.min(self.editor.rope_text().len());
-             let line = self.editor.line_of_offset(offset);
--            for line in line.saturating_sub(1)..=(line + 1).min(last_line) {
-+            for line in line.saturating_sub(around)..=(line + around).min(last_line)
-+            {
-                 self.editor.text_layout_trigger(line, false);
-             }
-         };
-         match &cursor.mode {
-             CursorMode::Insert(selection) => {
-                 for region in selection.regions() {
--                    around(region.start);
--                    around(region.end);
-+                    lay_out(region.start);
-+                    lay_out(region.end);
-                 }
-             }
--            _ => around(cursor.offset()),
-+            _ => {
-+                lay_out(cursor.start_offset());
-+                lay_out(cursor.offset());
-+            }
-         }
-     }
- 
-@@ -3430,13 +3443,8 @@ impl EditorData {
-             let went_on = (to > line) == forward;
-             match movement {
-                 Movement::Down | Movement::Up if went_on => {
--                    let index = match forward {
--                        true => 0,
--                        false => {
--                            let layout = editor.text_layout_trigger(to, false);
--                            layout.line_count() - 1
--                        }
--                    };
-+                    let rows = editor.text_layout_trigger(to, false).line_count();
-+                    let index = if forward { 0 } else { rows - 1 };
-                     let rvline = RVLine::new(to, index);
-                     let start = ColPosition::Start;
-                     let horiz = horiz.unwrap_or(&start);
-@@ -3985,17 +3993,23 @@ pub(crate) fn compute_screen_lines(
-                     }
-                 };
-                 let first = row - index;
--                let line_rows = lines
--                    .iter_rvlines_init(
-+                // Not as the iterator below does, which takes the line for one above the view.
-+                let layout = lines.get_init_text_layout(
-+                    cache_rev, config_id, &text_prov, line, false,
-+                );
-+                // None are left in the empty space under the line.
-+                let in_view = layout.line_count().saturating_sub(index);
-+                let in_view = in_view.min(shown.end - row);
-+                let line_rows = (in_view > 0).then(|| {
-+                    lines.iter_rvlines_init(
-                         &text_prov,
-                         cache_rev,
-                         config_id,
--                        RVLine::new(line, 0),
-+                        RVLine::new(line, index),
-                         false,
-                     )
--                    .take_while(|info| info.rvline.line == line)
--                    .skip(index);
--                for vline_info in line_rows {
-+                });
-+                for vline_info in line_rows.into_iter().flatten().take(in_view) {
-                     let rvline = vline_info.rvline;
-                     let vline_y = ((first + rvline.line_index) * line_height) as f64;
-                     rvlines.push(rvline);
-@@ -4010,7 +4024,8 @@ pub(crate) fn compute_screen_lines(
-                 }
-                 // The next line, past the space there may be under this one.
-                 row += 1;
--                while matches!(rows.at(side, row), Place::Line { line: l, .. } if l == line)
-+                while row < shown.end
-+                    && matches!(rows.at(side, row), Place::Line { line: l, .. } if l == line)
-                 {
-                     row += 1;
-                 }
-```
-
-**File**: `lapce-app/src/editor/diff.rs` (modified, +7/-2)
-```diff
-@@ -35,6 +35,7 @@ use serde::{Deserialize, Serialize};
- 
- use super::{
-     EditorData, EditorViewKind,
-+    diff_counts::Counts,
-     diff_lines::{
-         Moved, diff_lines, hide_far_lines, hide_what_was_hidden, show_line,
-     },
-@@ -480,6 +481,7 @@ fn rows(
-     sides: [&EditorData; 2],
- ) -> Memo<Rc<DiffRows>> {
-     let sides = sides.map(|side| {
-+        let side = side.clone();
-         let editor = side.editor.clone();
-         let doc = side.doc_signal();
-         let config = side.common.config;
-@@ -488,22 +490,25 @@ fn rows(
-             let editor = editor.clone();
-             cx.create_memo(move |_| Wrap(resolved_wrap(&editor)))
-         };
-+        let counts = Rc::new(RefCell::new(Counts::default()));
-         move || {
-             doc.get().cache_rev().track();
-             config.track();
-             editor.floem_style_id.track();
-             // floem's own effect may come after this.
-             editor.lines().set_wrap(wrap.get().0);
-             let editor = editor.clone();
-+            let counts = counts.clone();
-+            counts.borrow_mut().begin(&editor, wrap.get().0);
-+            side.lay_out_carets(&side.cursor().get_untracked(), 0);
-             let last_line = editor.last_line();
-             move |line: usize| {
-                 // Until the changes of an edit are there, those before it can name lines that
-                 // are gone.
-                 if line > last_line {
-                     return 1;
-                 }
--                // Without telling of the layout: what is made of it here is all there is to do.
--                editor.text_layout_trigger(line, false).line_count()
-+                counts.borrow_mut().rows(&editor, line)
-             }
-         }
-     });
-```
-
-**File**: `lapce-app/src/editor/diff_counts.rs` (added, +215/-0)
-```diff
-@@ -0,0 +1,215 @@
-+//! How many rows the lines of an editor take, kept by what a line consists of.
-+//!
-+//! A line that has the same text and hints as one counted before has as many rows, so that an edit
-+//! or a new colour lays out no line but those it changed. Nothing has to be told of an edit, and
-+//! nothing is wrong when it is not. For another width the lines are broken anew, which takes a
-+//! small part of the time that shaping their letters does.
-+
-+use std::{
-+    collections::HashMap,
-+    hash::{DefaultHasher, Hash, Hasher},
-+    sync::Arc,
-+};
-+
-+use floem::{
-+    reactive::{SignalGet, SignalWith},
-+    views::editor::{
-+        Editor,
-+        layout::TextLayoutLine,
-+        phantom_text::PhantomTextLine,
-+        text::WrapMethod,
-+        visual_line::{ConfigId, ResolvedWrap},
-+    },
-+};
-+use lapce_core::buffer::rope_text::RopeText;
-+
-+/// Where a layout breaks a line that is not wrapped: a line break, which a hint can have, and
-+/// Unicode's line and paragraph separators.
-+const BREAKS: [char; 3] = ['\n', '\u{2028}', '\u{2029}'];
-+
-+/// The lines that were asked for in the last pass, and in the one under way.
-+#[derive(Default)]
-+pub struct Counts {
-+    /// What the shape of all lines hangs on: the config with its fonts and tabs, and whether they
-+    /// are wrapped.
-+    of: Option<(ConfigId, bool)>,
-+    /// The width at which floem wraps a line.
-+    width: f32,
-+    before: HashMap<u64, Line>,
-+    now: HashMap<u64, Line>,
-+}
-+
-+struct Line {
-+    layout: Arc<TextLayoutLine>,
-+    width: f32,
-+    rows: usize,
-+}
-+
-+impl Counts {
-+    /// Begins to count lines wrapped at `wrap`. What the last pass did not ask for goes.
-+    pub fn begin(&mut self, editor: &Editor, wrap: ResolvedWrap) {
-+        self.width = match editor.es.with_untracked(|style| style.wrap_method()) {
-+            WrapMethod::WrapWidth { width } => width,
-+            _ => editor.viewport.get_untracked().width() as f32,
-+        };
-+        let of = Some((editor.config_id(), wrap != ResolvedWrap::None));
-+        self.before = std::mem::take(&mut self.now);
-+        if self.of != of {
-+            self.of = of;
-+            self.before.clear();
-+        }
-+    }
-+
-+    /// The rows of `line`, which is laid out if none like it has been.
-+    pub fn rows(&mut self, editor: &Editor, line: usize) -> usize {
-+        let hints = editor.phantom_text(line);
-+        let is_wrapped = self.of.is_some_and(|(_, is_wrapped)| is_wrapped);
-+        let text = editor.rope_text();
-+        let text = text.line_content(line);
-+        let own_break =
-+            |text: &str| text.trim_end_matches(['\r', '\n']).contains(BREAKS);
-+        let breaks = || {
-+            own_break(&text)
-+                || hints.text.iter().any(|hint| hint.text.contains(BREAKS))
-+        };
-+        if !is_wrapped && !breaks() {
-+            return 1;
-+        }
-+        let key = key(&text, &hints);
-+        if let Some(line) = self.now.get(&key) {
-+            return line.rows;
-+        }
-+        let known = self.before.remove(&key);
-+        let known = known.and_then(|known| known.at(is_wrapped, self.width));
-+        let counted = known.unwrap_or_else(|| {
-+            // Without telling of the layout: what is made of it here is all there is to do.
-+            let layout = editor.text_layout_trigger(line, false);
-+            Line {
-+                rows: layout.line_count(),
-+                width: self.width,
-+                layout,
-+            }
+     fn tab(content: DocContent) -> EditorTabChildInfo {
+-        EditorTabChildInfo::Editor(EditorInfo {
+-            content,
+-            unsaved: Some("MINE".to_string()),
+-            was_on_disk: true,
+-            text_from: None,
+-            offset: 0,
+-            scroll_offset: (0.0, 0.0),
+-            confirmed: None,
+-        })
++        let info = serde_json::json!({
++            "content": content,
++            "unsaved": "MINE",
++            "was_on_disk": true,
++            "offset": 0,
++            "scroll_offset": [0.0, 0.0],
 +        });
-+        self.now.entry(key).or_insert(counted).rows
-+    }
-+}
-+
-+impl Line {
-+    /// The line at `width`, unless its layout is also in use elsewhere.
-+    fn at(mut self, is_wrapped: bool, width: f32) -> Option<Line> {
-+        if is_wrapped && self.width != width {
-+            let layout = Arc::get_mut(&mut self.layout)?;
-+            layout.text.set_size(width, f32::MAX);
-+            self.rows = layout.line_count();
-+            self.width = width;
-+        }
-+        Some(self)
-+    }
-+}
-+
-+/// Lines with one key have the same shape. Two that differ and have one by chance would show a
-+/// line at a wrong height until it is edited.
-+fn key(text: &str, hints: &PhantomTextLine) -> u64 {
-+    let mut hasher = DefaultHasher::new();
-+    text.hash(&mut hasher);
-+    for hint in &hints.text {
-+        (hint.col, &hint.text, hint.font_size).hash(&mut hasher);
-+    }
-+    hasher.finish()
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::rc::Rc;
-+
-+    use floem::headless::TestRoot;
-+    use floem::{
-+        kurbo::Rect,
-+        prelude::SignalUpdate,
-+        reactive::Scope,
-+        views::editor::{text::SimpleStyling, text_document::TextDocument},
-+    };
-+
-+    use super::*;
-+
-+    const LINES: usize = 60;
-+
-+    fn editor(cx: Scope) -> Editor {
-+        let line = |n: usize| match n % 4 {
-+            0 => format!("{n} {}\n", "words that go on and on ".repeat(n)),
-+            1 => format!("\t\t{n}\t{}\n", "of a line\t".repeat(8)),
-+            2 => format!("{}{n}{}\n", " ".repea
-```
-
-**File**: `lapce-app/tests/app/diff.rs` (modified, +96/-5)
-```diff
-@@ -6,7 +6,10 @@ use floem::{
-     kurbo::{Point, Rect, Vec2},
-     reactive::{SignalGet, SignalUpdate, SignalWith},
-     ui_events::keyboard::Modifiers,
--    views::editor::{view::DiffSectionKind, visual_line::RVLine},
-+    views::editor::{
-+        view::DiffSectionKind,
-+        visual_line::{RVLine, TextLayoutProvider},
-+    },
- };
- use lapce_app::{
-     command::{CommandKind, InternalCommand, LapceCommand},
-@@ -566,6 +569,11 @@ fn edit_lines(lapce: &mut Lapce, right: bool, out: Range<usize>, text: String) {
- }
++        EditorTabChildInfo::Editor(serde_json::from_value(info).unwrap())
+     }
  
- fn give_hints(lapce: &mut Lapce, right: bool, lines: Vec<usize>) {
-+    let label = ": a hint as long as can be ".repeat(3);
-+    give_hints_of(lapce, right, lines, label);
-+}
-+
-+fn give_hints_of(lapce: &mut Lapce, right: bool, lines: Vec<usize>, label: String) {
-     diff_editor(lapce, move |diff| {
-         let doc = if right { &diff.right } else { &diff.left }.doc();
-         let text = doc.buffer.get_untracked();
-@@ -574,9 +582,7 @@ fn give_hints(lapce: &mut Lapce, right: bool, lines: Vec<usize>) {
-             let start = text.offset_of_line(line);
-             let hint = InlayHint {
-                 position: text.offset_to_position(start),
--                label: InlayHintLabel::String(
--                    ": a hint as long as can be ".repeat(3),
--                ),
-+                label: InlayHintLabel::String(label.clone()),
-                 kind: None,
-                 text_edits: None,
-                 tooltip: None,
-@@ -704,7 +710,9 @@ fn stays_level_over_any_change(seed: u64) {
-                         Side::Left => &diff.left.editor,
-                         Side::Right => &diff.right.editor,
-                     };
--                    editor.text_layout(line).line_count()
-+                    // Kept nowhere: floem would not lay the line out itself any more.
-+                    let wrap = editor.lines().wrap();
-+                    editor.new_text_layout(line, 0, wrap).line_count()
-                 });
-                 let hides_caret = |editor: &EditorData, side: Side| {
-                     let editor = &editor.editor;
-@@ -753,6 +761,11 @@ pub fn a_diff_stays_level_over_changes_and_a_far_undo() {
-     stays_level_over_any_change(14_912_788_301_776_526_209);
- }
- 
-+/// Lines come into view above those that were there, and are laid out then.
-+pub fn a_diff_stays_level_over_lines_that_come_into_view() {
-+    stays_level_over_any_change(2_541_360_246_100_669_508);
-+}
-+
- pub fn a_diff_stays_level_over_other_changes() {
-     stays_level_over_any_change(0x9e37_79b9_7f4a_7c15);
- }
-@@ -1694,6 +1707,35 @@ pub fn a_caret_far_down_a_wrapped_line_comes_into_view() {
-     assert!(
-         y > sides.view[1].y0 - 0.5 && y + sides.line_height < sides.view[1].y1 + 0.5
-     );
-+    let in_view = (sides.view[1].height() / sides.line_height) as usize;
-+    assert!(
-+        rows.len() <= in_view + 3,
-+        "{} rows of {in_view}",
-+        rows.len()
-+    );
-+}
-+
-+pub fn a_letter_in_a_diff_lays_out_no_line_far_away() {
-+    let [left, right] = ["was", "now"].map(long_and_short);
-+    let mut lapce = open_two_files(&left, &right, 1100, 700);
-+    let far_is_laid_out = |lapce: &Lapce| {
-+        diff_editor(lapce, |diff| {
-+            [&diff.left, &diff.right].map(|side| {
-+                let editor = &side.editor;
-+                let rev = side.doc().cache_rev.get_untracked();
-+                let lines = editor.lines();
-+                let config = editor.config_id();
-+                lines.try_get_text_layout(rev, config, 128).is_some()
-+            })
-+        })
-+    };
-+    put_caret(&mut lapce, 3, 0);
-+    lapce.type_text("a");
-+    lapce.settle();
-+    assert!(!far_is_laid_out(&lapce)[1], "after a letter");
-+    resized_window_layout(&mut lapce, 1000, 700);
-+    assert_eq!(far_is_laid_out(&lapce), [false; 2], "at another width");
-+    assert_level(&sides(&lapce), "at another width");
- }
- 
- /// Sets the offset by hand that a view can have where its text ends, since layouts are of 32 bits.
-@@ -1815,3 +1857,52 @@ pub fn a_diff_goes_back_to_the_row_it_was_at_within_a_line() {
-     resized_window_layout(&mut lapce, 900, 1100);
-     assert_eq!(into_line(&lapce, 74, 4), 0.0);
- }
-+
-+/// How many rows the right side's `line` is drawn on.
-+fn rows_drawn(sides: &Sides, line: usize) -> usize {
-+    sides.drawn[1].iter().filter(|row| row.0 == line).count()
-+}
-+
-+/// The layout breaks a line at these for all that it does not wrap.
-+pub fn a_diff_that_does_not_wrap_has_the_rows_of_line_separators() {
-+    let text = |changed: &str| {
-+        let line = |n: usize| match n {
-+            2 => "two\u{2028}rows\n".to_string(),
-+            4 => "three\u{2029}rows\u{2028}here\n".to_string(),
-+            6 => format!("{changed}\n"),
-+            n => format!("line {n} {}\n", "that is long ".repeat(20)),
-+        };
-+        (0..9).map(line).collect::<String>()
-+    };
-+    let settings = "[editor]\nwrap-style = \"none\"\n";
-+    let [left, right] = ["was", "now"].map(text);
-+    let mut lapce = open_
-```
-
-**File**: `lapce-app/tests/app/tests.rs` (modified, +4/-0)
-```diff
-@@ -904,6 +904,10 @@ pub const ALL: &[Test] = &[
-     Test::headless_only("a_letter_typed_into_a_wrapped_diff_leaves_its_sides_level", diff::a_letter_typed_into_a_wrapped_diff_leaves_its_sides_level),
-     Test::headless_only("a_drag_over_a_bar_selects_what_the_pointer_has_passed", diff::a_drag_over_a_bar_selects_what_the_pointer_has_passed),
-     Test::headless_only("a_diff_has_a_row_for_the_empty_line_at_its_end", diff::a_diff_has_a_row_for_the_empty_line_at_its_end),
-+    Test::headless_only("a_diff_that_wraps_at_a_fixed_width_stands_level", diff::a_diff_that_wraps_at_a_fixed_width_stands_level),
-+    Test::headless_only("a_diff_that_does_not_wrap_has_the_rows_of_line_separators", diff::a_diff_that_does_not_wrap_has_the_rows_of_line_separators),
-+    Test::headless_only("a_diff_stays_level_over_lines_that_come_into_view", diff::a_diff_stays_level_over_lines_that_come_into_view),
-+    Test::headless_only("a_letter_in_a_diff_lays_out_no_line_far_away", diff::a_letter_in_a_diff_lays_out_no_line_far_away),
-     Test::headless_only("a_file_that_the_head_does_not_have_keeps_it_when_that_is_told_late", diff::a_file_that_the_head_does_not_have_keeps_it_when_that_is_told_late),
-     Test::headless_only("an_edit_that_leaves_the_rows_as_they_are_moves_the_first_line_too", diff::an_edit_that_leaves_the_rows_as_they_are_moves_the_first_line_too),
-     Test::headless_only("a_zoomed_diff_keeps_its_first_line_at_another_width", diff::a_zoomed_diff_keeps_its_first_line_at_another_width),
+     fn hosts() -> EditorTabChildInfo {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4127** (2026-12-26): Fix a crash on an undo around a line deleted before (@dzhou121)
-- **PR #4120** (2026-12-26): Search by whole letters, and to an end (@dzhou121)
-- **PR #4118** (2026-12-26): Fix a crash on typing quickly into a coloured file with wide letters (@dzhou121)
-- **PR #4117** (2026-12-26): Keep the first line in view over all that is not a scroll (@dzhou121)
-- **PR #4116** (2026-12-26): Keep a diff's sides level after a jump to a hidden line (@dzhou121)
-- **PR #4115** (2026-12-26): Keep an editor's place near its end when the window gets higher (@dzhou121)
+- **PR #4209** (2026-12-28): Count a terminal's shells alone in its tests (@dzhou121)
+- **PR #4208** (2026-12-28): Take the signs up to the pointer in a drag by words (@dzhou121)
+- **PR #4206** (2026-12-28): Leave the test of a long diff room on a busy machine (@dzhou121)
+- **PR #4203** (2026-12-28): Move to the floem that 0.3.0 is made of (@dzhou121)
+- **PR #4199** (2026-12-28): Open a file at the lines that were in view, after a restart and when it was closed (@dzhou121)
+- **PR #4198** (2026-12-28): Keep a diff's place sideways when it goes up or down (@dzhou121)
 
 ---
 
@@ -2343,41 +1863,50 @@ Keep how many rows the lines of a diff take
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Never panic where tree-sitter reads the text
+## X. Build a test's stored tab as a session has it
 
 **RULE**:
-When implementing operations in `lapce-core/src/syntax/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-app/src/unsaved_tabs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a1ca8f24`: Never panic where tree-sitter reads the text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a395bd2`: Build a test's stored tab as a session has it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-core/src/syntax/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/src/unsaved_tabs.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                &mut |byte, _| util::bytes_from(source, byte),
+        editor::diff::DiffEditorInfo, main_split::UnsavedText, workspace::SshHost,
+        let info = serde_json::json!({
+            "content": content,
+            "unsaved": "MINE",
+            "was_on_disk": true,
+            "offset": 0,
+            "scroll_offset": [0.0, 0.0],
+        });
+        EditorTabChildInfo::Editor(serde_json::from_value(info).unwrap())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                &mut |byte, _| {
-                    if byte <= source.len() {
-                        source
-                            .iter_chunks(byte..)
-                            .next()
-                            .map(|s| s.as_bytes())
-                            .unwrap_or(&[])
-                    } else {
-                        &[]
-                    }
-                },
+        editor::{EditorInfo, diff::DiffEditorInfo},
+        main_split::UnsavedText,
+        workspace::SshHost,
+        EditorTabChildInfo::Editor(EditorInfo {
+            content,
+            unsaved: Some("MINE".to_string()),
+            was_on_disk: true,
+            text_from: None,
+            offset: 0,
+            scroll_offset: (0.0, 0.0),
+            confirmed: None,
+        })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a1ca8f24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a395bd2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

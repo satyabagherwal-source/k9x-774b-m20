@@ -22416,3 +22416,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-e47c3100` | `project://sxyazi-yazi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md` | 2026-12-28T12:26:50.048Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `0b1cf7e4` | Multi-dimensional audit evidence | 2026-12-28T12:50:29.018Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9a4c1ee8` | Multi-dimensional audit evidence | 2026-12-28T12:50:31.117Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `65d49115` | Multi-dimensional audit evidence | 2026-12-28T13:20:17.344Z |
+| `learn-github-vanniktech-emoji` | `https://github.com/vanniktech/Emoji` | `62876341` | Multi-dimensional audit evidence | 2026-12-28T13:20:23.245Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `d7317ef4` | Multi-dimensional audit evidence | 2026-12-28T13:20:27.267Z |

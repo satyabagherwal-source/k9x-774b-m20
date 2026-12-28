@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T12:50:42.685Z",
-  "total_records": 4935,
+  "last_updated": "2026-12-28T13:20:38.487Z",
+  "total_records": 4937,
   "domains": {
     "A": {
       "total": 62,
@@ -4069,7 +4069,7 @@
       ]
     },
     "I": {
-      "total": 295,
+      "total": 297,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4365,7 +4365,9 @@
         "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
         "DOM-I-DB272CA8",
         "domain_intelligence-content-information-intelligence-volcengine-openviking-core-invariants",
-        "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-volcengine-openviking-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-vanniktech-emoji-core-invariants",
+        "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants"
       ]
     },
     "J": {
@@ -12301,8 +12303,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "8a63ae9e88b458686187882f5d915764c3e6ffabd21eec3e4b840dbea6b4e1ab",
-      "created_at": "2026-12-28T03:06:42.167Z"
+      "content_hash": "ec504b0def2d5351258bdf37d5d54adfcb177019339d5abd090b48a522cfd172",
+      "created_at": "2026-12-28T13:20:28.267Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12379,8 +12381,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "410bd86233c8958078250816a31b6d30c0981f3f8daae222859e191d6b38bf47",
-      "created_at": "2026-12-27T06:23:27.537Z"
+      "content_hash": "ea92291563c6e1b5074e1e02c88639c7c701b8a9db92a836579991edfac71fc4",
+      "created_at": "2026-12-28T13:20:38.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -36909,8 +36911,8 @@
       "title": "Technical Construction Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lapce-lapce-technical-construction-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "4696b6b8d5137b7ba6629d064848b07eb3358281f14c433147a1a9d6f37c5c97",
-      "created_at": "2026-11-29T21:07:35.309Z"
+      "content_hash": "51ca95dd9573de79fc92866d43bb604f488e3ce2266050b9341024bb7afcf1d5",
+      "created_at": "2026-12-28T13:20:18.341Z"
     },
     "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-core-invariants",
@@ -36927,8 +36929,8 @@
       "title": "Technical Construction Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lapce-lapce-learnings-technical-construction-intelligence-lapce-lapce-learnings-.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "b58da2db9258d62170388df74087095f8c27d47bac0a1a1244dd2e1233e636c1",
-      "created_at": "2026-11-29T21:07:45.546Z"
+      "content_hash": "e1f52fcfabf1b25001a49fbaeb4fae66079c17bd892dc02305b023c0735643e1",
+      "created_at": "2026-12-28T13:20:33.296Z"
     },
     "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -89866,6 +89868,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-28T12:26:49.957Z"
+    },
+    "domain_intelligence-content-information-intelligence-vanniktech-emoji-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-vanniktech-emoji-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: vanniktech/Emoji Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vanniktech-emoji-content-information-intelligence-vanniktech-emoji-core-invarian.md",
+      "repository": "vanniktech/Emoji",
+      "content_hash": "3c1cc4b32f7006818fb303683d6e21f381987cd02389b703e0feb7931d0d81bd",
+      "created_at": "2026-12-28T13:20:24.291Z"
+    },
+    "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: vanniktech-emoji-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vanniktech-emoji-learnings-content-information-intelligence-vanniktech-emoji-lea.md",
+      "repository": "vanniktech-emoji-learnings",
+      "content_hash": "44306e8c1ec0c41d84463aff8883c8421881ff9dfe22af83cd71de8761875bb5",
+      "created_at": "2026-12-28T13:20:36.475Z"
     }
   }
 }
