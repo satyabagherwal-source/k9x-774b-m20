@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T00:07:14.726Z",
-    "lastVerified": "2026-12-28T00:07:14.726Z",
+    "lastChecked": "2026-12-28T00:23:38.765Z",
+    "lastVerified": "2026-12-28T00:23:38.765Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -264,34 +264,33 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-27T14:12:36.966Z",
+    "lastChecked": "2026-12-28T00:23:22.466Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2026-12-27T14:12:36.966Z"
+    "lastVerified": "2026-12-28T00:23:22.466Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
-    "lastChecked": "2026-12-26T08:10:45.182Z",
+    "lastChecked": "2026-12-28T00:23:25.152Z",
     "revisionIdentifier": "84453fa8",
-    "lastVerified": "2026-12-26T08:10:45.182Z"
+    "lastVerified": "2026-12-28T00:23:25.152Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T23:17:44.304Z",
-    "lastVerified": "2026-12-27T23:17:44.304Z",
+    "lastChecked": "2026-12-28T00:23:31.589Z",
+    "lastVerified": "2026-12-28T00:23:31.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
+    "contentHash": "a8f289c14aac9459708e57ea0f71217462eac3b459836b5b15a98b5f7fc2722d",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7fd6401c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -958,14 +957,14 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-26T12:54:07.430Z",
-    "lastVerified": "2026-12-26T12:54:07.430Z",
+    "lastChecked": "2026-12-28T00:23:24.059Z",
+    "lastVerified": "2026-12-28T00:23:24.059Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "0fe2cfaf047d7c3cd0a5d99bffafef43f57aa6dc03020590b6952d4f2222cfff",
+    "contentHash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6995,5 +6994,36 @@
     "lastChecked": "2026-12-28T00:07:05.117Z",
     "revisionIdentifier": "1ed56ba2",
     "lastVerified": "2026-12-28T00:07:05.117Z"
+  },
+  "imsnif-diskonaut": {
+    "name": "diskonaut",
+    "officialUrl": "https://github.com/imsnif/diskonaut",
+    "lastChecked": "2026-12-28T00:23:12.516Z",
+    "revisionIdentifier": "65cd8290",
+    "lastVerified": "2026-12-28T00:23:12.516Z"
+  },
+  "hf-francisring-prism": {
+    "name": "FrancisRing/Prism",
+    "officialUrl": "https://huggingface.co/FrancisRing/Prism",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-28T00:23:15.072Z",
+    "lastVerified": "2026-12-28T00:23:15.072Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "63bc8f3d3865b2bdb26186bb56130d2d8f1045c6e56756778ba3d389ef757b61",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "touchlab-kampkit": {
+    "name": "KaMPKit",
+    "officialUrl": "https://github.com/touchlab/KaMPKit",
+    "lastChecked": "2026-12-28T00:23:18.041Z",
+    "revisionIdentifier": "168982d9",
+    "lastVerified": "2026-12-28T00:23:18.041Z"
   }
 }

@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
-    "lastHarvestedAt": "2026-12-25T00:39:02.214Z",
+    "contentHash": "63bc8f3d3865b2bdb26186bb56130d2d8f1045c6e56756778ba3d389ef757b61",
+    "lastHarvestedAt": "2026-12-28T00:23:16.334Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7fd6401c",
+    "sourceVersion": "14112372",
     "license": "Apache-2.0",
-    "contentHash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
-    "lastHarvestedAt": "2026-12-27T21:04:59.922Z",
+    "contentHash": "a8f289c14aac9459708e57ea0f71217462eac3b459836b5b15a98b5f7fc2722d",
+    "lastHarvestedAt": "2026-12-28T00:23:33.875Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "accfa465",
+    "sourceVersion": "387ff766",
     "license": "Apache-2.0",
-    "contentHash": "0fe2cfaf047d7c3cd0a5d99bffafef43f57aa6dc03020590b6952d4f2222cfff",
-    "lastHarvestedAt": "2026-12-26T12:54:09.465Z",
+    "contentHash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
+    "lastHarvestedAt": "2026-12-28T00:23:26.421Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {

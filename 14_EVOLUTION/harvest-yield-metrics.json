@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T00:07:03.692Z",
-  "total_cycles_completed": 20898,
-  "total_learnings_persisted": 20898,
-  "total_rules_promoted": 17529,
+  "last_updated": "2026-12-28T00:23:33.883Z",
+  "total_cycles_completed": 20901,
+  "total_learnings_persisted": 20901,
+  "total_rules_promoted": 17531,
   "history": [
-    {
-      "timestamp": "2026-12-26T22:51:09.561Z",
-      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T22:51:18.457Z",
-      "repository": "i18next/react-i18next",
-      "learningId": "learn-github-i18next-react-i18next",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-26T22:51:25.232Z",
-      "repository": "vasu-devs/JustHireMe",
-      "learningId": "learn-github-vasu-devs-justhireme",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-26T23:05:22.592Z",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
@@ -1403,6 +1382,27 @@
       "repository": "microsoft/FrogNano-4B-2609",
       "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T00:23:16.342Z",
+      "repository": "FrancisRing/Prism",
+      "learningId": "learn-huggingface-francisring-prism",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T00:23:26.430Z",
+      "repository": "pingcap/tidb",
+      "learningId": "learn-github-pingcap-tidb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T00:23:33.883Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

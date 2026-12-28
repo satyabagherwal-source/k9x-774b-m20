@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T00:51:14.790Z",
+  "timestamp": "2026-12-28T00:23:41.244Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T00:51:14.790Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T00:23:41.244Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `e25fbf9a`  
+> **Source Version**: `387ff766`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T00:50:56.419Z  
+> **Timestamp**: 2026-12-28T00:23:24.066Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T00:50:56.414Z  
+> **Harvest Timestamp**: 2026-12-28T00:23:24.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40888 stars
+- **Stars / Engagement**: 40902 stars
 
 ---
 
@@ -1951,11 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75370** (2026-12-24): **executor: disallow GCS sources for LOAD DATA and IMPORT INTO**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75353  Problem Summary: GCS URIs are accepted as IMPORT INTO and LOAD DATA sources and as IMPORT INTO cloud storage settings in 8.5.8.  ### What changed and how does it work?  Reject `gs://` and `gcs://` sources for IMPORT INTO and LOAD DATA, and reject GCS values for the IMPORT INTO `cloud_storage_uri` option and global `tidb_cloud_storage_uri`. Accept mixed-case schemes for detection. Retain GCS support in `intest` builds so existing GCS integration tests continue to run.  Handling a GCS value for `tidb_cloud_storage_uri` persisted before or during a rolling upgrade is out of scope for this PR. When an upgraded node reloads that value, `IMPORT INTO` without an explicit `cloud_storage_uri` may use local disk or a previously configured S3 bucket.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [x] Integration test - [x] Manual test (add detailed scripts or steps below)  make server, and started a v8.5.8 playground 
+- **Issue #75495** (2026-12-26): **IMPORT INTO: global sort can exhaust SQL memory headroom and trigger foreground error 8180**
+  *Symptoms*: ## Bug Report  ### What did you do?  Run two concurrent IMPORT INTO jobs with global sort while serving a foreground TPC-C workload (1,000 warehouses, 32 threads). Use separate destination tables and external sorting storage. Keep enough input to sustain the encoding phase. Names and workload details are anonymized.  * Four SQL servers, each limited to 8 CPUs and 64 GiB, with tidb_server_memory_limit set to 32 GiB. Four separate TiKV servers in the separate-process control. Three PD members. * Set THREAD to 16 on both jobs and check actual per-server slot use. Exercise PD leader termination during the 30-minute HA scenario. Inspect foreground SQL errors independently of the import result. * Compare with THREAD=4 and THREAD=2 per job on the integrated build. Observe concurrent subtasks, used slots, heap profiles and server memory protection logs. A per-job limit of 4 still allowed two jobs to use 8 slots together.  ### What did you expect to see?  Global sort should budget for the configured SQL memory limit and leave headroom for foreground statements, or throttle background work before unrelated statements have to be killed.  ### What did you see instead?  Both imports completed in all four runs, but at 8 used slots per server foreground statements hit executor:8180 during CompilePlan. The workload driver tolerated SQL errors, so completion alone missed the impact.  |Build|THREAD per job|Peak slots per server|Sampled Go heap peak (GiB)|Peak sampled lightning/membuf.stdAlloca
 
-- **Issue #75363** (2026-12-25): **[release-8.5] server: add connection type, TLS version and cipher suite to connection event logs**
-  *Symptoms*: This is an automated cherry-pick of #75326  /assign bb7133  <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75325  Problem Summary:  The `connection event` logs (`tidb_enable_connection_event_log`) do not show whether a connection uses TLS, which TLS version, or which cipher suite.  ### What changed and how does it work?  The `connection event` log (`login_success` and `logout`) gets three new fields:  - `connectionType`: `TCP`, `UnixSocket`, or `SSL/TLS`, the same values audit plugins get in `ConnectionInfo.ConnectionType`. - `tlsVersion`: for example `TLSv1.3`, the same names as the `Ssl_version` status variable. Empty for non-TLS connections. - `cipherSuite`: for example `TLS_AES_128_GCM_SHA256`, the same names as the `Ssl_cipher` status variable. Empty for non-TLS connections.  `connectInfo()` and the log now share one helper that decides the connection type, so both always agree. On release-8.5 the TLS state comes from the connection's own TLS handshake. This branch has no gateway-forwarded TLS state, so that case from #75326 does not app
+- **Issue #75472** (2026-12-26): **[release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege**
+  *Symptoms*: This is an automated cherry-pick of #75254  /assign GMHDBJD  ### What problem does this PR solve?  Issue Number: close #75257  Problem Summary:  Stabilize `TestPlanCacheViewPrivilege`.  ### What changed and how does it work?  Update the related test coverage and implementation.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.  Side effects  - [ ] Performance regression: Consumes more CPU - [ ] Performance regression: Consumes more Memory - [ ] Breaking backward compatibility  Documentation  - [ ] Affects user behaviors - [ ] Contains syntax changes - [ ] Contains variable changes - [ ] Changes MySQL compatibility  ### Release note  ```release-note None ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Plan cache views now limit users without the `PROCESS` privilege to entries associated with their account, matching both username and host. Users with `PROCESS` retain access to all results.   * Account matching uses authenticated username and host information when available, with session identity as a fallback. This keeps visibility consistent across standard and cluster-wide plan cache views.   * Requests without a login user contin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1972,543 +1972,141 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bd81a56` (2026-12-24)
-**Commit Message**: executor: restore COMPARE MATERIALIZED VIEW snapshots in memory (#75279)
+### Incident Patch 1: `387ff766` (2026-12-27)
+**Commit Message**: autoid_service, meta/autoid: check increment and offset in AllocAutoID (#75425)
 
-close pingcap/tidb#75252
+close pingcap/tidb#75421
 
-**File**: `pkg/executor/mview_compare.go` (modified, +20/-41)
+**File**: `errors.toml` (modified, +5/-0)
 ```diff
-@@ -84,7 +84,7 @@ type compareMaterializedViewRecordSetExec struct {
- 	exec.BaseExecutor
+@@ -751,6 +751,11 @@ error = '''
+ Failed to read auto-random value from storage engine
+ '''
  
- 	recordSet sqlexec.RecordSet
--	release   func() error
-+	release   func()
- 	closeOnce sync.Once
- 	closeErr  error
- }
-@@ -333,7 +333,7 @@ func (e *CompareMaterializedViewExec) readCompareMaterializedViewLastSuccessRead
- 	if err != nil {
- 		return 0, err
- 	}
--	defer func() { _ = cleanup() }()
-+	defer cleanup()
- 
- 	refreshInfo, err := readRefreshInfoSnapshot(ctx, sctx.GetSQLExecutor(), mviewID)
- 	if err != nil {
-@@ -358,36 +358,35 @@ func (e *CompareMaterializedViewExec) openCompareMaterializedViewQueryExec(
- 	mviewInfo *model.MaterializedViewInfo,
- 	sql string,
- ) (exec.Executor, error) {
--	sctx, cleanup, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
-+	sctx, cleanupSnapshot, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
- 	if err != nil {
- 		return nil, err
- 	}
- 	sessVars := sctx.GetSessionVars()
- 	restoreDefinitionSession, err := ddl.InitMViewSession(sessVars, mviewInfo,
- 		sessVars.CurrentDB, sessVars.ResourceGroupName)
- 	if err != nil {
--		_ = cleanup()
-+		cleanupSnapshot()
- 		return nil, err
- 	}
--	snapshotCleanup := cleanup
--	cleanup = func() error {
-+	cleanup := func() {
- 		restoreDefinitionSession()
--		return snapshotCleanup()
-+		cleanupSnapshot()
++["autoid:8060"]
++error = '''
++Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
++'''
++
+ ["ddl:0"]
+ error = '''
+ TiFlash mode will take effect after at least one TiFlash replica is set for the table
+```
+
+**File**: `pkg/autoid_service/autoid.go` (modified, +6/-0)
+```diff
+@@ -559,6 +559,12 @@ func (s *Service) allocAutoID(ctx context.Context, req *autoid.AutoIDRequest) (*
+ 		}, nil
  	}
  
- 	rs, err := sctx.GetSQLExecutor().ExecuteInternal(ctx, sql)
- 	if err != nil {
--		_ = cleanup()
-+		cleanup()
- 		return nil, err
- 	}
- 	if rs == nil {
--		_ = cleanup()
-+		cleanup()
- 		return nil, errors.New("compare materialized view: query returned nil record set")
- 	}
- 	schema, err := buildCompareMaterializedViewRecordSetSchema(rs)
- 	if err != nil {
- 		_ = rs.Close()
--		_ = cleanup()
-+		cleanup()
- 		return nil, err
- 	}
- 	return &compareMaterializedViewRecordSetExec{
-@@ -400,21 +399,21 @@ func (e *CompareMaterializedViewExec) openCompareMaterializedViewQueryExec(
- func (e *CompareMaterializedViewExec) openCompareMaterializedViewSnapshotSession(
- 	ctx context.Context,
- 	snapshotTS uint64,
--) (sessionctx.Context, func() error, error) {
-+) (sessionctx.Context, func(), error) {
- 	sctx, err := e.GetSysSession()
- 	if err != nil {
- 		return nil, nil, err
- 	}
--	restore, err := prepareCompareMaterializedViewSnapshotSession(sctx, snapshotTS)
--	if err != nil {
-+	restore := sctx.GetSessionVars().SaveSnapshotState()
-+	cleanup := func() {
-+		restore()
- 		e.ReleaseSysSession(ctx, sctx)
++	// Check the arguments in the same way as the allocators in pkg/meta/autoid.
++	if !autoid1.ValidIncrementAndOffset(req.Increment, req.Offset) {
++		err := autoid1.ErrInvalidIncrementAndOffset.GenWithStackByArgs(req.Increment, req.Offset)
++		return &autoid.AutoIDResponse{Errmsg: []byte(err.Error())}, nil
 +	}
-+	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
-+		cleanup()
- 		return nil, nil, err
- 	}
--	return sctx, func() error {
--		restoreErr := restore()
--		e.ReleaseSysSession(ctx, sctx)
--		return restoreErr
--	}, nil
-+	return sctx, cleanup, nil
- }
- 
- func (e *CompareMaterializedViewExec) openCompareMaterializedViewOutputWriter(
-@@ -591,22 +590,6 @@ func buildCompareMaterializedViewOutputCreateTableSQL(
- 	return "CREATE TABLE " + qualifiedName + strings.TrimPrefix(tableDefSQL, tablePrefix), nil
- }
- 
--func prepareCompareMaterializedViewSnapshotSession(
--	sctx sessionctx.Context,
--	snapshotTS uint64,
--) (func() error, error) {
--	sessVars := sctx.GetSessionVars()
--	origSnapshotTS := sessVars.SnapshotTS
--
--	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
--		return nil, err
--	}
--
--	return func() error {
--		return setCompareMaterializedViewSnapshot(sctx, origSnapshotTS)
--	}, nil
--}
--
- func setCompareMaterializedViewSnapshot(sctx sessionctx.Context, snapshotTS uint64) error {
- 	snapshot := ""
- 	if snapshotTS != 0 {
-@@ -899,13 +882,9 @@ func (e *compareMaterializedViewRecordSetExec) Close() error {
- 				e.closeErr = baseErr
- 			}
- 		}()
--		defer func() {
--			if e.release != nil {
--				if releaseErr := e.release(); e.closeErr == nil {
--					e.closeErr = releaseErr
--				}
--			}
--		}()
-+		if e.release != nil {
-+			defer e.release()
++
+ 	var minv, maxv int64
+ 	var err error
+ 	if req.IsUnsigned {
+```
+
+**File**: `pkg/autoid_service/autoid_test.go` (modified, +10/-0)
+```diff
+@@ -237,6 +237,16 @@ func testAPIWithKeyspace(t *testing.T, keyspaceMeta *keyspacepb.KeyspaceMeta) {
+ 	checkCurrValue(t, cli, to, -1, -1, reqKeyspaceID)
+ 	// rebase to max value, the next request should fail
+ 	autoIDRequest(t, cli, to, true, 1, reqKeyspaceID).checkErrmsg()
++
++	// invalid increment or offset is rejected without changing the current value
++	rebaseRequest(t, cli, to, false, 100, force).check("")
++	for _, unsigned := range []bool{false, true} {
++		for _, args := range [][2]int64{{0, 1}, {-1, 1}, {65536, 1}, {1, 0}, {1, -1}, {1, 65536}, {0, 0}} {
++			autoIDRequest(t, cli, to, unsigned, 1, reqKeyspaceID, args[0], args[1]).checkErrmsg()
 +		}
- 		if e.recordSet != nil {
- 			e.closeErr = e.recordSet.Close()
- 		}
-```
-
-**File**: `pkg/executor/test/executor/executor_test.go` (modified, +22/-0)
-```diff
-@@ -1734,6 +1734,27 @@ func TestHistoryReadInTxn(t *testing.T) {
- 	tk.MustExec("update his_t0 set v=v+1")
- 	tk.MustExec("insert into his_t1 values(10, 100)")
- 
-+	ctx := kv.WithInternalSourceType(context.Background(), kv.InternalTxnOthers)
-+	exec := tk.Session().GetRestrictedSQLExecutor()
-+	const query = "select v from his_t0 where id=1"
-+	// A separate snapshot must leave the caller's one-shot stale read pending.
-+	tk.MustExec("set @@tx_read_ts = @a")
-+	rows, _, err := exec.ExecRestrictedSQL(ctx,
-+		[]sqlexec.OptionFuncAlias{sqlexec.ExecOptionWithSnapshot(ts2), sqlexec.ExecOptionUseCurSession}, query)
-+	require.NoError(t, err)
-+	require.Len(t, rows, 1)
-+	require.Equal(t, int64(11), rows[0].GetInt64(0))
-+	tk.MustQuery(query).Check(testkit.Rows("10"))
-+	tk.MustQuery(query).Check(testkit.Rows("12"))
-+
-+	// Without a snapshot override the restricted read itself consumes tx_read_ts.
-+	tk.MustExec("set @@tx_read_ts = @a")
-+	rows, _, err = exec.ExecRestrictedSQL(ctx, []sqlexec.OptionFuncAlias{sqlexec.ExecOptionUseCurSession}, query)
-+	require.NoError(t, err)
-+	require.Len(t, rows, 1)
-+	require.Equal(t, int64(10), rows[0].GetInt64(0))
-+	tk.MustQuery(query).Check(testkit.Rows("12"))
-+
- 	init := func(isolation string, setSnapshotBeforeTxn bool) {
- 		if isolation == "none" {
- 			tk.MustExec("set @@tidb_snapshot=@a")
-@@ -1801,6 +1822,7 @@ func TestHistoryReadInTxn(t *testing.T) {
- 				require.Equal(t, 1, len(rows))
- 				require.Equal(t, int64(1), rows[0].GetInt64(0))
- 				require.Equal(t, int64(11), rows[0].GetInt64(1))
-+				tk.MustQuery("select @@tidb_snapshot = @a").Check(testkit.Rows("1"))
- 				tk.MustQuery("select * from his_t0 where id=1").Check(testkit.Rows("1 10"))
- 				tk.MustQuery("show tables like 'his_%'").Check(testkit.Rows("his_t0"))
- 
-```
-
-**File**: `pkg/executor/test/materializedview/materialized_view_compare_test.go` (modified, +40/-5)
-```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/auth"
- 	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	"github.com/pingcap/tidb/pkg/testkit"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
- 	"github.com/stretchr/testify/require"
-@@ -77,6 +78,7 @@ func TestCompareMaterializedView(t *testing.T) {
- 	t.Run("PrivilegeSkeleton", testCompareMaterializedViewPrivilegeSkeleton)
- 	t.Run("PrivilegeCheckBeforeSnapshotResolution", testCompareMaterializedViewPrivilegeCheckBeforeSnapshotResolution)
- 	t.Run("SummaryAndOutput", testCompareMaterializedViewSummaryAndOutput)
-+	t.Run("SnapshotRestored", testCompareMaterializedViewSnapshotRestored)
- 	t.Run("StaleReadOnlyTransaction", testCompareMaterializedViewStaleReadOnlyTransaction)
- 	t.Run("UsesSnapshotMetadataAfterOutOfPlaceCutover", testCompareMaterializedViewUsesSnapshotMetadataAfterOutOfPlaceCutover)
- 	t.Run("OutputWriterBatchesByTxnSize", testCompareMaterializedViewOutputWriterBatchesByTxnSize)
-@@ -92,11 +94,13 @@ func nextCompareTimestamp(t *testing.T, tk *testkit.TestKit) string {
- 	t.Helper()
- 
- 	mustSetMockGCSafePoint(t, tk, time.Date(2006, 1, 2, 15, 4, 5, 0, time.UTC))
--	// AS OF timestamps have no TSO logical component; move past the last commit millisecond.
--	time.Sleep(10 * time.Millisecond)
--	ts := fmt.Sprint(tk.MustQuery("select now(6)").Rows()[0][0])
--	time.Sleep(10 * time.Millisecond)
--	return ts
-+	// AS OF has no TSO logical component. Pick the next millisecond after the
-+	// store's current version, even when the local clock trails the store.
-+	version, err := tk.Session().GetStore().CurrentVersion(kv.GlobalTxnScope)
-+	require.NoError(t, err)
-+	ts := oracle.GetTimeFromTS(version.Ver).Add(time.Millisecond)
-+	require.Eventually(t, func() bool { return time.Now().After(ts) }, 5*time.Second, 10*time.Millisecond)
-+	return ts.In(tk.Session().GetSessionVars().Location()).Format("2006-01-02 15:04:05.000000")
- }
- 
- func testCompareMaterializedViewPrivilegeSkeleton(t *testing.T) {
-@@ -227,6 +231,37 @@ func testCompareMaterializedViewSummaryAndOutput(t *testing.T) {
- 		))
- }
- 
-+func testCompareMaterializedViewSnapshotRestored(t *testing.T) {
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
-+	tk := newMViewTestKit(t, store)
-+	tk.MustExec("use test")
-+	tk.MustExec("create table t_compare_restore (a int not null)")
-+	tk.MustExec("insert into t_compare_restore values (1)")
-+	tk.MustExec("create materialized view log on t_compare_restore (a)")
-+	tk.MustExec("create materialized view mv_compare_restore (a, cnt) as select a, count(*) from t_compare_restore group by a")
-+	ts := nextCompareTimestamp(t, tk)
-+
-+	compareSQL := fmt.Sprintf("compare materialized view mv_compare_restore as of timestamp '%s'", ts)
-+	tk.MustQuery(compareSQL).Rows()
-+
-+	// SET updates the cached snapshot before checking the GC safe point.
-+	mustSetMockGCSafePoint(t, tk, time.Now().Add(time.Hour))
-+	require.ErrorContains(t, tk.QueryToErr(compareSQL), "snapshot is older than GC safe point")
-+
-+	// Hold each session until the end so we check distinct borrowers.
-+	pool := dom.SysSessionPool()
-+	for range 16 {
-+		resource, err := pool.Get()
-+		require.NoError(t, err)
-+		t.Cleanup(func() { pool.Put(resource) })
-+		vars := resource.(sessionctx.Context).GetSessionVars()
-+		snapshot, _ := vars.GetSystemVar(vardef.TiDBSnapshot)
-+		require.Empty(t, snapshot)
-+		require.Zero(t, vars.SnapshotTS)
-+		require.Nil(t, vars.SnapshotInfoschema)
 +	}
-+}
-+
- func testCompareMaterializedViewStaleReadOnlyTransaction(t *testing.T) {
- 	store, _ := testkit.CreateMockStoreAndDomain(t)
- 	tk := newMViewTestKit(t, store)
++	checkCurrValue(t, cli, to, 100, 100, reqKeyspaceID)
++	autoIDRequest(t, cli, to, false, 1, reqKeyspaceID, 65535, 1).check(100, 65536)
+ }
+ 
+ func TestGRPC(t *testing.T) {
 ```
 
-**File**: `pkg/session/session.go` (modified, +7/-10)
+**File**: `pkg/meta/autoid/autoid.go` (modified, +5/-3)
 ```diff
-@@ -2305,14 +2305,15 @@ func ExecRestrictedStmt4Test(ctx context.Context, s sessionapi.Session,
- 
- // only set and clean session with execOption
- func (s *session) useCurrentSession(execOption sqlexec.ExecOption) (*session, func(), error) {
--	var err error
--	orgSnapshotInfoSchema, orgSnapshotTS := s.sessionVars.SnapshotInfoschema, s.sessionVars.SnapshotTS
-+	restoreSnapshot := func() {}
- 	if execOption.SnapshotTS != 0 {
--		if err = s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, strconv.FormatUint(execOption.SnapshotTS, 10)); err != nil {
--			return nil, nil, err
-+		restoreSnapshot = s.sessionVars.SaveSnapshotState()
-+		err := s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, strconv.FormatUint(execOption.SnapshotTS, 10))
-+		if err == nil {
-+			s.sessionVars.SnapshotInfoschema, err = getSnapshotInfoSchema(s, execOption.SnapshotTS)
- 		}
--		s.sessionVars.SnapshotInfoschema, err = getSnapshotInfoSchema(s, execOption.SnapshotTS)
- 		if err != nil {
-+			restoreSnapshot()
- 			return nil, nil, err
+@@ -753,8 +753,8 @@ func (alloc *allocator) Alloc(ctx context.Context, n uint64, increment, offset i
+ 		return 0, 0, nil
+ 	}
+ 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
+-		if !validIncrementAndOffset(increment, offset) {
+-			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
++		if !ValidIncrementAndOffset(increment, offset) {
++			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
  		}
  	}
-@@ -2339,11 +2340,7 @@ func (s *session) useCurrentSession(execOption sqlexec.ExecOption) (*session, fu
- 	return s, func() {
- 		s.sessionVars.AnalyzeVersion = prevStatsVer
- 		s.sessionVars.EnableAnalyzeSnapshot = prevAnalyzeSnapshot
--		if err := s.sessionVars.SetSystemVar(vardef.TiDBSnapshot, ""); err != nil {
--			logutil.BgLogger().Error("set tidbSnapshot error", zap.Error(err))
--		}
--		s.sessionVars.SnapshotInfoschema = orgSnapshotInfoSchema
--		s.sessionVars.SnapshotTS = orgSnapshotTS
-+		restoreSnapshot()
- 		s.sessionVars.PartitionPruneMode.Store(prePruneMode)
- 		s.sessionVars.StmtCtx.OriginalSQL = prevSQL
- 		s.sessionVars.StmtCtx.StmtType = prevStmtType
-```
-
-**File**: `pkg/sessionctx/variable/session.go` (modified, +18/-0)
-```diff
-@@ -3136,6 +3136,24 @@ func (s *SessionVars) GetSessionStatesSystemVar(name string) (string, bool, erro
- 	return "", false, nil
+ 	alloc.mu.Lock()
+@@ -771,7 +771,9 @@ func (alloc *allocator) AllocSeqCache() (minv, maxv int64, round int64, err erro
+ 	return alloc.alloc4Sequence()
  }
  
-+// SaveSnapshotState returns a function that restores tidb_snapshot and any
-+// pending tx_read_ts after a temporary snapshot override.
-+func (s *SessionVars) SaveSnapshotState() func() {
-+	snapshot, ok := s.systems[vardef.TiDBSnapshot]
-+	ts, is := s.SnapshotTS, s.SnapshotInfoschema
-+	// Setting a non-empty tidb_snapshot replaces TxnReadTS, leaving the original used flag intact.
-+	txnReadTS := s.TxnReadTS
-+	return func() {
-+		if ok {
-+			s.systems[vardef.TiDBSnapshot] = snapshot
-+		} else {
-+			delete(s.systems, vardef.TiDBSnapshot)
-+		}
-+		s.SnapshotTS, s.SnapshotInfoschema = ts, is
-+		s.TxnReadTS = txnReadTS
-+	}
-+}
-+
- // getSnapshotTSState preserves the effective timestamp, which can differ from
- // the cached string after changing time_zone or setting tx_read_ts.
- func getSnapshotTSState(s *SessionVars) (string, bool, error) {
-```
-
-**File**: `pkg/sessionctx/variable/varsutil_test.go` (modified, +6/-0)
-```diff
-@@ -774,12 +774,18 @@ func TestSessionStatesSystemVar(t *testing.T) {
- 	t.Run("snapshot readback", func(t *testing.T) {
- 		vars := NewSessionVars(nil)
- 		require.NoError(t, vars.SetSystemVar(vardef.TimeZone, "+08:00"))
-+		restore := vars.SaveSnapshotState()
- 		const snapshot = "2020-01-02 03:04:05.123456"
- 		require.NoError(t, vars.SetSystemVar(vardef.TiDBSnapshot, snapshot))
- 		value, keep, err := vars.GetSessionStatesSystemVar(vardef.TiDBSnapshot)
- 		require.NoError(t, err)
- 		require.True(t, keep)
- 		require.Equal(t, snapshot, value)
-+
-+		restore()
-+		_, ok := vars.GetSystemVar(vardef.TiDBSnapshot)
-+		require.False(t, ok)
-+		require.Zero(t, vars.SnapshotTS)
- 	})
- 	t.Run("ambiguous read timestamp", func(t *testing.T) {
- 		vars := NewSessionVars(nil)
-```
-
----
-
-### Incident Patch 2: `fba6dd2a` (2026-12-24)
-**Commit Message**: server: add connection type, TLS version and cipher suite to connection event logs (#75326)
-
-close pingcap/tidb#75325
-
-**File**: `pkg/server/BUILD.bazel` (modified, +2/-0)
-```diff
-@@ -231,6 +231,7 @@ go_test(
-         "//pkg/util/dbterror/exeerrors",
-         "//pkg/util/execdetails",
-         "//pkg/util/intest",
-+        "//pkg/util/logutil",
-         "//pkg/util/metricsutil",
-         "//pkg/util/plancodec",
-         "//pkg/util/replayer",
-@@ -265,5 +266,6 @@ go_test(
-         "@org_uber_go_goleak//:goleak",
-         "@org_uber_go_zap//:zap",
-         "@org_uber_go_zap//zapcore",
-+        "@org_uber_go_zap//zaptest/observer",
-     ],
- )
-```
-
-**File**: `pkg/server/conn_test.go` (modified, +80/-0)
-```diff
-@@ -70,6 +70,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/util/breakpoint"
- 	"github.com/pingcap/tidb/pkg/util/chunk"
- 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
-+	"github.com/pingcap/tidb/pkg/util/logutil"
- 	"github.com/pingcap/tidb/pkg/util/metricsutil"
- 	"github.com/pingcap/tidb/pkg/util/plancodec"
- 	"github.com/pingcap/tidb/pkg/util/sqlkiller"
-@@ -82,6 +83,8 @@ import (
- 	"github.com/tikv/client-go/v2/testutils"
- 	"github.com/tikv/client-go/v2/tikvrpc"
- 	tikvutil "github.com/tikv/client-go/v2/util"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zaptest/observer"
- )
+-func validIncrementAndOffset(increment, offset int64) bool {
++// ValidIncrementAndOffset checks whether increment and offset are in the range allowed
++// for auto_increment_increment and auto_increment_offset.
++func ValidIncrementAndOffset(increment, offset int64) bool {
+ 	return (increment >= minIncrement && increment <= maxIncrement) && (offset >= minIncrement && offset <= maxIncrement)
+ }
  
- func TestMatchIdentityWithVariantsStarter(t *testing.T) {
-@@ -1034,6 +1037,83 @@ func testDispatch(t *testing.T, inputs []dispatchInput, capability uint32) {
+```
+
+**File**: `pkg/meta/autoid/autoid_service.go` (modified, +2/-2)
+```diff
+@@ -363,8 +363,8 @@ func (sp *singlePointAlloc) alloc(ctx context.Context, n uint64, increment, offs
+ 
+ 	logutil.BgLogger().Info("alloc autoid",
+ 		zap.Int64("dbID", sp.dbID))
+-	if !validIncrementAndOffset(increment, offset) {
+-		return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
++	if !ValidIncrementAndOffset(increment, offset) {
++		return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
  	}
- }
  
-+func TestConnectionEventLogFields(t *testing.T) {
-+	store := testkit.CreateMockStore(t)
-+	se, err := session.CreateSession4Test(store)
-+	require.NoError(t, err)
-+	// Enable the log after bootstrap, which loads the global variable's default value.
-+	originalEnableConnectionEventLog := vardef.EnableConnectionEventLog.Swap(true)
-+	t.Cleanup(func() {
-+		vardef.EnableConnectionEventLog.Store(originalEnableConnectionEventLog)
-+	})
-+	se.GetSessionVars().User = &auth.UserIdentity{Username: "root", Hostname: "localhost"}
-+	tc := &TiDBContext{
-+		Session: se,
-+		stmts:   make(map[int]*TiDBStatement),
-+	}
-+	conn, peerConn := net.Pipe()
-+	t.Cleanup(func() {
-+		require.NoError(t, conn.Close())
-+		require.NoError(t, peerConn.Close())
-+	})
-+
-+	for _, tt := range []struct {
-+		name         string
-+		isUnixSocket bool
-+		tlsState     *tls.ConnectionState
-+		connType     string
-+		tlsVersion   string
-+		cipherSuite  string
-+	}{
-+		{name: "tcp", connType: variable.ConnTypeSocket},
-+		{name: "unix socket", isUnixSocket: true, connType: variable.ConnTypeUnixSocket},
-+		{
-+			// In Starter mode the gateway forwards its TLS state over a Unix socket.
-+			name:         "unix socket with forwarded tls",
-+			isUnixSocket: true,
-+			tlsState:     &tls.ConnectionState{Version: tls.VersionTLS13, CipherSuite: tls.TLS_AES_256_GCM_SHA384},
-+			connType:     variable.ConnTypeUnixSocket,
-+			tlsVersion:   "TLSv1.3",
-+			cipherSuite:  "TLS_AES_256_GCM_SHA384",
-+		},
-+		{
-+			name:        "tls 1.3",
-+			tlsState:    &tls.ConnectionState{Version: tls.VersionTLS13, CipherSuite: tls.TLS_AES_128_GCM_SHA256},
-+			connType:    variable.ConnTypeTLS,
-+			tlsVersion:  "TLSv1.3",
-+			cipherSuite: "TLS_AES_128_GCM_SHA256",
-+		},
-+		{
-+			name:        "tls 1.2",
-+			tlsState:    &tls.ConnectionState{Version: tls.VersionTLS12, CipherSuite: tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},
-+			connType:    variable.ConnTypeTLS,
-+			tlsVersion:  "TLSv1.2",
-+			cipherSuite: "ECDHE-RSA-AES256-GCM-SHA384",
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cc := &clientConn{
-+				connectionID: 1,
-+				bufReadConn:  serverutil.NewBufferedReadConn(conn),
-+				isUnixSocket: tt.isUnixSocket,
-+				tlsConnState: tt.tlsState,
-+			}
-+			cc.SetCtx(tc)
-+			core, recorded := observer.New(zap.InfoLevel)
-+			cc.logConnectionEvent(logutil.WithLogger(context.Background(), zap.New(core)), "login_success")
-+
-+			entries := recorded.FilterMessage("connection event").All()
-+			require.Len(t, entries, 1)
-+			fields := entries[0].ContextMap()
-+			require.Equal(t, "login_success", fields["event"])
-+			require.Equal(t, "root@localhost", fields["user"])
-+			require.Equal(t, tt.connType, fields["connectionType"])
-+			require.Equal(t, tt.tlsVersion, fields["tlsVersion"])
-+			require.Equal(t, tt.cipherSuite, fields["cipherSuite"])
-+		})
-+	}
-+}
-+
- func TestGetSessionVarsWaitTimeout(t *testing.T) {
- 	store := testkit.CreateMockStore(t)
- 
+ 	var bo backoffer
 ```
 
-**File**: `pkg/server/server.go` (modified, +27/-6)
+**File**: `pkg/meta/autoid/errors.go` (modified, +1/-1)
 ```diff
-@@ -982,19 +982,40 @@ func (cc *clientConn) logConnectionEvent(ctx context.Context, event string) {
- 	if !vardef.EnableConnectionEventLog.Load() {
- 		return
+@@ -22,7 +22,7 @@ import (
+ // Error instances.
+ var (
+ 	errInvalidTableID            = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidTableID)
+-	errInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
++	ErrInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
+ 	errNotImplemented            = dbterror.ClassAutoid.NewStd(mysql.ErrNotImplemented)
+ 	ErrAutoincReadFailed         = dbterror.ClassAutoid.NewStd(mysql.ErrAutoincReadFailed)
+ 	ErrWrongAutoKey              = dbterror.ClassAutoid.NewStd(mysql.ErrWrongAutoKey)
+```
+
+**File**: `pkg/meta/autoid/memid.go` (modified, +2/-2)
+```diff
+@@ -84,8 +84,8 @@ func (alloc *inMemoryAllocator) Alloc(_ context.Context, n uint64, increment, of
+ 		return 0, 0, nil
  	}
-+	connType, _ := cc.connTypeAndTLSState()
-+	var tlsVersion, cipherSuite string
-+	// Read the TLS state even for a Unix socket connection: in Starter mode the
-+	// gateway forwards its TLS state over the socket, and Ssl_version and
-+	// Ssl_cipher report it as well.
-+	if tlsState := cc.getTLSState(); tlsState != nil {
-+		tlsVersion = tlsutil.VersionName(tlsState.Version)
-+		cipherSuite = tlsutil.CipherSuiteName(tlsState.CipherSuite)
-+	}
- 	logutil.Logger(ctx).Info("connection event",
- 		zap.String("event", event),
- 		zap.Stringer("user", cc.getCtx().GetSessionVars().User),
--		zap.String("remoteAddr", cc.bufReadConn.RemoteAddr().String()))
-+		zap.String("remoteAddr", cc.bufReadConn.RemoteAddr().String()),
-+		zap.String("connectionType", connType),
-+		zap.String("tlsVersion", tlsVersion),
-+		zap.String("cipherSuite", cipherSuite))
-+}
-+
-+// connTypeAndTLSState returns the connection type, and the TLS state when the
-+// connection uses TLS (nil otherwise).
-+func (cc *clientConn) connTypeAndTLSState() (string, *tls.ConnectionState) {
-+	if cc.isUnixSocket {
-+		return variable.ConnTypeUnixSocket, nil
-+	}
-+	if tlsState := cc.getTLSState(); tlsState != nil {
-+		return variable.ConnTypeTLS, tlsState
-+	}
-+	return variable.ConnTypeSocket, nil
- }
- 
- func (cc *clientConn) connectInfo() *variable.ConnectionInfo {
--	connType := variable.ConnTypeSocket
-+	connType, tlsState := cc.connTypeAndTLSState()
- 	sslVersion := ""
--	if cc.isUnixSocket {
--		connType = variable.ConnTypeUnixSocket
--	} else if tlsState := cc.getTLSState(); tlsState != nil {
--		connType = variable.ConnTypeTLS
-+	if tlsState != nil {
- 		sslVersionNum := tlsState.Version
- 		switch sslVersionNum {
- 		case tls.VersionTLS12:
+ 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
+-		if !validIncrementAndOffset(increment, offset) {
+-			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
++		if !ValidIncrementAndOffset(increment, offset) {
++			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
+ 		}
+ 	}
+ 	if alloc.isUnsigned {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75370** (2026-12-24): executor: disallow GCS sources for LOAD DATA and IMPORT INTO (@D3Hunter)
-- **PR #75363** (2026-12-25): [release-8.5] server: add connection type, TLS version and cipher suite to connection event logs (@ti-chi-bot[bot])
-- **PR #75362** (closed): [release-8.5] store/copr, distsql: never return a partial result on tidb_max_keys_read stop (@ti-chi-bot[bot])
-- **PR #75358** (2026-12-24): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #75330** (2026-12-24): executor: hide the instance of analyze jobs under SEM (@0xPoe)
-- **PR #75326** (2026-12-24): server: add connection type, TLS version and cipher suite to connection event logs (@bb7133)
+- **PR #75472** (closed): [release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege (@ti-chi-bot[bot])
+- **PR #75468** (2026-12-25): planner, util: check EXPLAIN EXPLORE REPLAYER privileges before loading archives (@qw4990)
+- **PR #75443** (closed): *: [DO NOT MERGE] benchmark A/B disabling PD ruTimeline (#11304) (@YuhaoZhang00)
+- **PR #75442** (closed): planner: check global privileges before PLAN REPLAYER DUMP (@AilinKid)
+- **PR #75439** (2026-12-25): [release-nextgen-202609] server, autoid: coordinate initialization with shutdown (@ti-chi-bot[bot])
+- **PR #75438** (closed): planner, executor: enforce plan replayer load privileges and restrict server archives (@AilinKid)
 
 ---
 
@@ -2528,90 +2126,35 @@ close pingcap/tidb#75325
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: restore COMPARE MATERIALIZED VIEW snapshots in memory
+## X. autoid_service, meta/autoid: check increment and offset in AllocAutoID
 
 **RULE**:
-When implementing operations in `pkg/executor/mview_compare.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `errors.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bd81a56`: executor: restore COMPARE MATERIALIZED VIEW snapshots in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `387ff766`: autoid_service, meta/autoid: check increment and offset in AllocAutoID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/mview_compare.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `errors.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	release   func()
-	defer cleanup()
-	sctx, cleanupSnapshot, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
-		cleanupSnapshot()
-	cleanup := func() {
-		cleanupSnapshot()
-		cleanup()
-		cleanup()
-		cleanup()
-) (sessionctx.Context, func(), error) {
-	restore := sctx.GetSessionVars().SaveSnapshotState()
-	cleanup := func() {
-		restore()
-	}
-	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
-		cleanup()
-	return sctx, cleanup, nil
-		if e.release != nil {
-			defer e.release()
-		}
+["autoid:8060"]
+error = '''
+Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
+'''
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	release   func() error
-	defer func() { _ = cleanup() }()
-	sctx, cleanup, err := e.openCompareMaterializedViewSnapshotSession(ctx, snapshotTS)
-		_ = cleanup()
-	snapshotCleanup := cleanup
-	cleanup = func() error {
-		return snapshotCleanup()
-		_ = cleanup()
-		_ = cleanup()
-		_ = cleanup()
-) (sessionctx.Context, func() error, error) {
-	restore, err := prepareCompareMaterializedViewSnapshotSession(sctx, snapshotTS)
-	if err != nil {
-	return sctx, func() error {
-		restoreErr := restore()
-		e.ReleaseSysSession(ctx, sctx)
-		return restoreErr
-	}, nil
-func prepareCompareMaterializedViewSnapshotSession(
-	sctx sessionctx.Context,
-	snapshotTS uint64,
-) (func() error, error) {
-	sessVars := sctx.GetSessionVars()
-	origSnapshotTS := sessVars.SnapshotTS
-
-	if err := setCompareMaterializedViewSnapshot(sctx, snapshotTS); err != nil {
-		return nil, err
-	}
-
-	return func() error {
-		return setCompareMaterializedViewSnapshot(sctx, origSnapshotTS)
-	}, nil
-}
-
-		defer func() {
-			if e.release != nil {
-				if releaseErr := e.release(); e.closeErr == nil {
-					e.closeErr = releaseErr
-				}
-			}
-		}()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bd81a56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `387ff766` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

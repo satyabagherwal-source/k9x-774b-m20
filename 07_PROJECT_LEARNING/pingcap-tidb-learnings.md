@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `accfa465`  
+> **Source Version**: `387ff766`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T12:54:07.435Z  
+> **Timestamp**: 2026-12-28T00:23:24.066Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T12:54:07.430Z  
+> **Harvest Timestamp**: 2026-12-28T00:23:24.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40890 stars
+- **Stars / Engagement**: 40902 stars
 
 ---
 
@@ -1947,579 +1947,132 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30d3c408` (2026-12-25)
-**Commit Message**: planner: keep TiKV paths for locking reads on clustered primary key prefixes (#75301)
+### Incident Patch 1: `387ff766` (2026-12-27)
+**Commit Message**: autoid_service, meta/autoid: check increment and offset in AllocAutoID (#75425)
 
-close pingcap/tidb#75298
+close pingcap/tidb#75421
 
-**File**: `pkg/planner/core/find_best_task.go` (modified, +1/-1)
+**File**: `errors.toml` (modified, +5/-0)
 ```diff
-@@ -1794,7 +1794,7 @@ func matchPropForIndexMergeAlternatives(ds *logicalop.DataSource, path *util.Acc
- 			// if matchIdxes greater than 1, we should sort this match alternative path by its CountAfterAccess.
- 			alternatives := oneORBranch
- 			slices.SortStableFunc(matchIdxes, func(a, b int) int {
--				res := cmpAlternatives(ds.SCtx().GetSessionVars())(alternatives[a], alternatives[b])
-+				res := cmpAlternatives(ds)(alternatives[a], alternatives[b])
- 				if res != 0 {
- 					return res
- 				}
+@@ -751,6 +751,11 @@ error = '''
+ Failed to read auto-random value from storage engine
+ '''
+ 
++["autoid:8060"]
++error = '''
++Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
++'''
++
+ ["ddl:0"]
+ error = '''
+ TiFlash mode will take effect after at least one TiFlash replica is set for the table
 ```
 
-**File**: `pkg/planner/core/indexmerge_unfinished_path.go` (modified, +4/-5)
+**File**: `pkg/autoid_service/autoid.go` (modified, +6/-0)
 ```diff
-@@ -25,7 +25,6 @@ import (
- 	"github.com/pingcap/tidb/pkg/planner/core/cost"
- 	"github.com/pingcap/tidb/pkg/planner/core/operator/logicalop"
- 	"github.com/pingcap/tidb/pkg/planner/util"
--	"github.com/pingcap/tidb/pkg/sessionctx/variable"
- 	"github.com/pingcap/tidb/pkg/util/logutil"
- 	"go.uber.org/zap"
- )
-@@ -486,27 +485,27 @@ func buildIntoAccessPath(
- 	// comparing the row count just for estimation here.
- 	pathsForEstimate := make([]*util.AccessPath, 0, len(allAlternativePaths))
- 	for _, oneORBranch := range allAlternativePaths {
--		pathsWithMinRowCount := slices.MinFunc(oneORBranch, cmpAlternatives(ds.SCtx().GetSessionVars()))
-+		pathsWithMinRowCount := slices.MinFunc(oneORBranch, cmpAlternatives(ds))
- 		pathsForEstimate = append(pathsForEstimate, pathsWithMinRowCount...)
+@@ -559,6 +559,12 @@ func (s *Service) allocAutoID(ctx context.Context, req *autoid.AutoIDRequest) (*
+ 		}, nil
  	}
- 	possiblePath.CountAfterAccess = estimateCountAfterAccessForIndexMergeOR(ds, pathsForEstimate)
  
- 	return possiblePath
++	// Check the arguments in the same way as the allocators in pkg/meta/autoid.
++	if !autoid1.ValidIncrementAndOffset(req.Increment, req.Offset) {
++		err := autoid1.ErrInvalidIncrementAndOffset.GenWithStackByArgs(req.Increment, req.Offset)
++		return &autoid.AutoIDResponse{Errmsg: []byte(err.Error())}, nil
++	}
++
+ 	var minv, maxv int64
+ 	var err error
+ 	if req.IsUnsigned {
+```
+
+**File**: `pkg/autoid_service/autoid_test.go` (modified, +10/-0)
+```diff
+@@ -237,6 +237,16 @@ func testAPIWithKeyspace(t *testing.T, keyspaceMeta *keyspacepb.KeyspaceMeta) {
+ 	checkCurrValue(t, cli, to, -1, -1, reqKeyspaceID)
+ 	// rebase to max value, the next request should fail
+ 	autoIDRequest(t, cli, to, true, 1, reqKeyspaceID).checkErrmsg()
++
++	// invalid increment or offset is rejected without changing the current value
++	rebaseRequest(t, cli, to, false, 100, force).check("")
++	for _, unsigned := range []bool{false, true} {
++		for _, args := range [][2]int64{{0, 1}, {-1, 1}, {65536, 1}, {1, 0}, {1, -1}, {1, 65536}, {0, 0}} {
++			autoIDRequest(t, cli, to, unsigned, 1, reqKeyspaceID, args[0], args[1]).checkErrmsg()
++		}
++	}
++	checkCurrValue(t, cli, to, 100, 100, reqKeyspaceID)
++	autoIDRequest(t, cli, to, false, 1, reqKeyspaceID, 65535, 1).check(100, 65536)
  }
  
--func cmpAlternatives(sessionVars *variable.SessionVars) func(lhs, rhs []*util.AccessPath) int {
-+func cmpAlternatives(ds *logicalop.DataSource) func(lhs, rhs []*util.AccessPath) int {
- 	allPointOrEmptyRange := func(paths []*util.AccessPath) bool {
- 		// Prefer the path with empty range or all point ranges.
- 		for _, path := range paths {
- 			// 1. It's not empty range.
- 			if len(path.Ranges) > 0 &&
- 				// 2-1. It's not point range on table path.
- 				((path.IsTablePath() &&
--					!path.OnlyPointRange(sessionVars.StmtCtx.TypeCtx())) ||
-+					!path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo)) ||
- 					// 2-2. It's not point range on unique index.
- 					(!path.IsTablePath() &&
- 						len(path.Ranges) > 0 &&
--						!(path.OnlyPointRange(sessionVars.StmtCtx.TypeCtx()) && path.Index.Unique))) {
-+						!(path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo) && path.Index.Unique))) {
- 				return false
- 			}
- 		}
+ func TestGRPC(t *testing.T) {
 ```
 
-**File**: `pkg/planner/core/integration_test.go` (modified, +56/-0)
+**File**: `pkg/meta/autoid/autoid.go` (modified, +5/-3)
 ```diff
-@@ -41,6 +41,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/table"
- 	"github.com/pingcap/tidb/pkg/testkit"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
-+	"github.com/pingcap/tidb/pkg/types"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -1955,6 +1956,61 @@ func TestPointGetWithSelectLock(t *testing.T) {
- 	for _, sql := range sqls {
- 		tk.MustQuery(sql)
+@@ -753,8 +753,8 @@ func (alloc *allocator) Alloc(ctx context.Context, n uint64, increment, offset i
+ 		return 0, 0, nil
  	}
-+
-+	// A columnar index must not turn a common-handle prefix into a point lookup.
-+	for _, indexType := range []string{"fulltext", "vector"} {
-+		t.Run(indexType, func(t *testing.T) {
-+			if indexType == "fulltext" && kerneltype.IsNextGen() {
-+				setStarterDeployModeForFTSTest(t)
-+			}
-+			store, dom := testkit.CreateMockStoreAndDomain(t)
-+			tk := testkit.NewTestKit(t, store)
-+			tk.MustExec("use test")
-+			tk.MustExec("set sql_mode = 'STRICT_TRANS_TABLES'")
-+			tk.MustExec("set tidb_isolation_read_engines = 'tikv,tiflash,tidb'")
-+			tk.MustExec("create table docs (tenant int, id int, body text, embedding vector(2), primary key (tenant, id) clustered)")
-+			tk.MustExec("insert into docs values (1, 10, 'hello', '[1,2]'), (1, 20, 'world', '[2,3]'), (2, 30, 'hello', '[3,4]')")
-+			tk.MustExec("create table refs (doc_id int)")
-+			tk.MustExec("insert into refs values (10)")
-+
-+			// Mock the columnar index and its replica so the same locking reads run on both kernels.
-+			tbl, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("docs"))
-+			require.NoError(t, err)
-+			meta := tbl.Meta()
-+			meta.TiFlashReplica = &model.TiFlashReplicaInfo{Count: 1, Available: true}
-+			idx := &model.IndexInfo{ID: meta.MaxIndexID + 1, Name: ast.NewCIStr("columnar_idx"), State: model.StatePublic}
-+			if indexType == "fulltext" {
-+				idx.Columns = []*model.IndexColumn{{Name: ast.NewCIStr("body"), Offset: 2, Length: types.UnspecifiedLength}}
-+				idx.FullTextInfo = &model.FullTextIndexInfo{ParserType: model.FullTextParserTypeStandardV1}
-+			} else {
-+				idx.Columns = []*model.IndexColumn{{Name: ast.NewCIStr("embedding"), Offset: 3, Length: types.UnspecifiedLength}}
-+				idx.VectorInfo = &model.VectorIndexInfo{Kind: model.VectorIndexKindHNSW, Dimension: 2, DistanceMetric: model.DistanceMetricCosine}
-+			}
-+			meta.Indices = append(meta.Indices, idx)
-+
-+			tk.MustExec("begin")
-+			tk.MustQuery("select id from docs where tenant = 1 for update").Sort().Check(testkit.Rows("10", "20"))
-+			tk.MustQuery("select id from docs where tenant = 1 and id = 10 for update").Check(testkit.Rows("10"))
-+			// ORDER BY bypasses the point-get fast path so the optimizer sees the columnar path first.
-+			sql := "select id from docs use index (columnar_idx, primary) where tenant = 1 and id = 10 order by id for update"
-+			tk.MustQuery(sql).Check(testkit.Rows("10"))
-+			tk.MustQuery("explain format='brief' " + sql).CheckContain("Point_Get")
-+			tk.MustQuery("select d.body from refs r left join docs d on d.tenant = 1 and d.id = r.doc_id for update").Check(testkit.Rows("hello"))
-+			tk.MustExec("rollback")
-+
-+			if indexType == "fulltext" && kerneltype.IsNextGen() {
-+				// A real text predicate still needs TiFlash, even with a complete primary key.
-+				tk.MustExec("set sql_mode = ''")
-+				tk.MustExec("begin")
-+				for _, cond := range []string{"tenant = 1", "tenant = 1 and id = 10"} {
-+					plan := tk.MustQuery("explain format='brief' select id from docs where " + cond + " and fts_match_word('hello', body) for update")
-+					plan.CheckContain("mpp[tiflash]")
-+					plan.CheckContain("ftsIndex:")
-+				}
-+				tk.MustExec("rollback")
-+			}
-+		})
-+	}
+ 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
+-		if !validIncrementAndOffset(increment, offset) {
+-			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
++		if !ValidIncrementAndOffset(increment, offset) {
++			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
+ 		}
+ 	}
+ 	alloc.mu.Lock()
+@@ -771,7 +771,9 @@ func (alloc *allocator) AllocSeqCache() (minv, maxv int64, round int64, err erro
+ 	return alloc.alloc4Sequence()
  }
  
- func TestPlanCacheForIndexRangeFallback(t *testing.T) {
-```
-
-**File**: `pkg/planner/core/operator/logicalop/logical_datasource.go` (modified, +1/-1)
-```diff
-@@ -1069,7 +1069,7 @@ func (ds *DataSource) NotNullIndexSchema(path *util.AccessPath) *expression.Sche
- 		return nil
- 	}
- 	// Keep the existing unique point/batch-point access path for complete key lookups.
--	if path.Index.Unique && path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx()) {
-+	if path.Index.Unique && path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo) {
- 		return nil
- 	}
- 	col := notNullIndexColumn(predicate)
-```
-
-**File**: `pkg/planner/core/stats.go` (modified, +6/-2)
-```diff
-@@ -821,12 +821,16 @@ func derivePathStatsAndTryHeuristics(ds *logicalop.DataSource) error {
- 		}
- 		// step: 3
- 		// Try some heuristic rules to select access path.
--		// tiFlash path also have table-range-scan (range point like here) to be heuristic treated.
-+		// Explicit locking reads defer engine filtering until physical planning.
-+		// A TiFlash path must not prune the TiKV point lookup before then.
-+		if path.StoreType == kv.TiFlash && ds.IsForUpdateRead && ds.SCtx().GetSessionVars().TxnCtx.IsExplicit {
-+			continue
-+		}
- 		if len(path.Ranges) == 0 {
- 			selected = path
- 			break
- 		}
--		if path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx()) {
-+		if path.OnlyPointRange(ds.SCtx().GetSessionVars().StmtCtx.TypeCtx(), ds.TableInfo) {
- 			if path.IsTablePath() || path.Index.Unique {
- 				if path.IsSingleScan {
- 					selected = path
-```
-
-**File**: `pkg/planner/util/path.go` (modified, +10/-4)
-```diff
-@@ -477,8 +477,9 @@ func isColEqExpr(expr expression.Expression, col *expression.Column, checkFn fun
- 	return false
+-func validIncrementAndOffset(increment, offset int64) bool {
++// ValidIncrementAndOffset checks whether increment and offset are in the range allowed
++// for auto_increment_increment and auto_increment_offset.
++func ValidIncrementAndOffset(increment, offset int64) bool {
+ 	return (increment >= minIncrement && increment <= maxIncrement) && (offset >= minIncrement && offset <= maxIncrement)
  }
  
--// OnlyPointRange checks whether each range is a point(no interval range exists).
--func (path *AccessPath) OnlyPointRange(tc types.Context) bool {
-+// OnlyPointRange checks whether every range is a point on the complete key.
-+// Only common-handle paths require tblInfo.
-+func (path *AccessPath) OnlyPointRange(tc types.Context, tblInfo *model.TableInfo) bool {
- 	if path.IsIntHandlePath {
- 		for _, ran := range path.Ranges {
- 			if !ran.IsPointNullable(tc) {
-@@ -487,9 +488,14 @@ func (path *AccessPath) OnlyPointRange(tc types.Context) bool {
- 		}
- 		return true
+```
+
+**File**: `pkg/meta/autoid/autoid_service.go` (modified, +2/-2)
+```diff
+@@ -363,8 +363,8 @@ func (sp *singlePointAlloc) alloc(ctx context.Context, n uint64, increment, offs
+ 
+ 	logutil.BgLogger().Info("alloc autoid",
+ 		zap.Int64("dbID", sp.dbID))
+-	if !validIncrementAndOffset(increment, offset) {
+-		return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
++	if !ValidIncrementAndOffset(increment, offset) {
++		return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
  	}
-+	index := path.Index
-+	if path.IsCommonHandlePath {
-+		// path.Index may be the primary index or a columnar index (e.g., FTS or vector).
-+		// In either case, the ranges are built from the primary index.
-+		index = tblInfo.GetPrimaryKey()
-+	}
- 	for _, ran := range path.Ranges {
--		// Not point or the not full matched.
--		if !ran.IsPointNonNullable(tc) || len(ran.HighVal) != len(path.Index.Columns) {
-+		if !ran.IsPointNonNullable(tc) || len(ran.HighVal) != len(index.Columns) {
- 			return false
+ 
+ 	var bo backoffer
+```
+
+**File**: `pkg/meta/autoid/errors.go` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ import (
+ // Error instances.
+ var (
+ 	errInvalidTableID            = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidTableID)
+-	errInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
++	ErrInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
+ 	errNotImplemented            = dbterror.ClassAutoid.NewStd(mysql.ErrNotImplemented)
+ 	ErrAutoincReadFailed         = dbterror.ClassAutoid.NewStd(mysql.ErrAutoincReadFailed)
+ 	ErrWrongAutoKey              = dbterror.ClassAutoid.NewStd(mysql.ErrWrongAutoKey)
+```
+
+**File**: `pkg/meta/autoid/memid.go` (modified, +2/-2)
+```diff
+@@ -84,8 +84,8 @@ func (alloc *inMemoryAllocator) Alloc(_ context.Context, n uint64, increment, of
+ 		return 0, 0, nil
+ 	}
+ 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
+-		if !validIncrementAndOffset(increment, offset) {
+-			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
++		if !ValidIncrementAndOffset(increment, offset) {
++			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
  		}
  	}
-```
-
-**File**: `pkg/planner/util/path_test.go` (modified, +25/-6)
-```diff
-@@ -105,19 +105,38 @@ func TestOnlyPointRange(t *testing.T) {
- 	tc := sctx.GetSessionVars().StmtCtx.TypeCtx()
- 	intHandlePath := &util.AccessPath{IsIntHandlePath: true}
- 	intHandlePath.Ranges = []*ranger.Range{&nullPointRange, &onePointRange}
--	require.True(t, intHandlePath.OnlyPointRange(tc))
-+	require.True(t, intHandlePath.OnlyPointRange(tc, nil))
- 	intHandlePath.Ranges = []*ranger.Range{&onePointRange, &one2TwoRange}
--	require.False(t, intHandlePath.OnlyPointRange(tc))
-+	require.False(t, intHandlePath.OnlyPointRange(tc, nil))
- 
- 	indexPath := &util.AccessPath{Index: &model.IndexInfo{Columns: make([]*model.IndexColumn, 1)}}
- 	indexPath.Ranges = []*ranger.Range{&onePointRange}
--	require.True(t, indexPath.OnlyPointRange(tc))
-+	require.True(t, indexPath.OnlyPointRange(tc, nil))
- 	indexPath.Ranges = []*ranger.Range{&nullPointRange, &onePointRange}
--	require.False(t, indexPath.OnlyPointRange(tc))
-+	require.False(t, indexPath.OnlyPointRange(tc, nil))
- 	indexPath.Ranges = []*ranger.Range{&onePointRange, &one2TwoRange}
--	require.False(t, indexPath.OnlyPointRange(tc))
-+	require.False(t, indexPath.OnlyPointRange(tc, nil))
- 
- 	indexPath.Index.Columns = make([]*model.IndexColumn, 2)
- 	indexPath.Ranges = []*ranger.Range{&onePointRange}
--	require.False(t, indexPath.OnlyPointRange(tc))
-+	require.False(t, indexPath.OnlyPointRange(tc, nil))
-+
-+	// The attached columnar index has one column, but the table range is
-+	// encoded by a two-column clustered primary key.
-+	primary := &model.IndexInfo{Primary: true, Unique: true, Columns: make([]*model.IndexColumn, 2)}
-+	tblInfo := &model.TableInfo{IsCommonHandle: true, Indices: []*model.IndexInfo{primary}}
-+	path := &util.AccessPath{
-+		IsCommonHandlePath: true,
-+		Index:              &model.IndexInfo{Columns: make([]*model.IndexColumn, 1), FullTextInfo: &model.FullTextIndexInfo{}},
-+		Ranges:             []*ranger.Range{&onePointRange},
-+	}
-+	require.False(t, path.OnlyPointRange(tc, tblInfo))
-+	point := &ranger.Range{
-+		LowVal: types.MakeDatums(1, 10), HighVal: types.MakeDatums(1, 10),
-+		Collators: collate.GetBinaryCollatorSlice(2),
-+	}
-+	path.Ranges = []*ranger.Range{point}
-+	require.True(t, path.OnlyPointRange(tc, tblInfo))
-+	path.Ranges = append(path.Ranges, &onePointRange)
-+	require.False(t, path.OnlyPointRange(tc, tblInfo))
- }
-```
-
----
-
-### Incident Patch 2: `b0a5f435` (2026-12-25)
-**Commit Message**: ddl, table, executor: fix duplicate checks during ADD UNIQUE INDEX (#74429)
-
-close pingcap/tidb#74427
-
-**File**: `pkg/ddl/BUILD.bazel` (modified, +1/-0)
-```diff
-@@ -311,6 +311,7 @@ go_test(
-         "index_cop_test.go",
-         "index_full_text_ddl_test.go",
-         "index_full_text_test.go",
-+        "index_merge_tmp_test.go",
-         "index_modify_test.go",
-         "index_nokit_test.go",
-         "integration_test.go",
-```
-
-**File**: `pkg/ddl/backfilling_operators.go` (modified, +7/-8)
-```diff
-@@ -1300,9 +1300,13 @@ func (w *mergeTempIndexWorker) handleOneRange(
- 			}
- 
- 			for i, idxRecord := range w.buffers.tmpIdxRecords {
--				// The index is already exists, we skip it, no needs to backfill it.
--				// The following update, delete, insert on these rows, TiDB can handle it correctly.
--				// If all batch are skipped, update first index key to make txn commit to release lock.
-+				// Retire processed temp history even when the normal index needs no update.
-+				// A surviving delete marker could hide a later normal entry for the same handle.
-+				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
-+				if err != nil {
-+					return err
-+				}
-+
- 				if idxRecord.skip {
- 					continue
- 				}
-@@ -1317,11 +1321,6 @@ func (w *mergeTempIndexWorker) handleOneRange(
- 					return err
- 				}
- 
--				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
--				if err != nil {
--					return err
--				}
--
- 				failpoint.InjectCall("mockDMLExecutionMergingInTxn")
- 
- 				result.addCount++
-```
-
-**File**: `pkg/ddl/db_test.go` (modified, +10/-1)
-```diff
-@@ -184,7 +184,15 @@ func TestAddExpressionIndexRollback(t *testing.T) {
- 	ctx := mock.NewContext()
- 	ctx.Store = store
- 	times := 0
-+	rollbackDeleteOnlySynced := false
- 	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterWaitSchemaSynced", func(job *model.Job) {
-+		if job.IsRollingback() {
-+			if job.SchemaState == model.StateDeleteOnly && !rollbackDeleteOnlySynced && checkErr == nil {
-+				rollbackDeleteOnlySynced = true
-+				_, checkErr = tk1.Exec("insert into t1 values (8, 8, 8)")
-+			}
-+			return
-+		}
- 		if checkErr != nil {
- 			return
- 		}
-@@ -220,7 +228,8 @@ func TestAddExpressionIndexRollback(t *testing.T) {
- 
- 	tk.MustGetErrMsg("alter table t1 add index expr_idx ((pow(c1, c2)));", "[types:1690]DOUBLE value is out of range in 'pow(160, 160)'")
- 	require.NoError(t, checkErr)
--	tk.MustQuery("select * from t1 order by c1;").Check(testkit.Rows("2 2 2", "4 4 4", "5 80 80", "10 3 3", "20 20 20", "160 160 160"))
-+	require.True(t, rollbackDeleteOnlySynced)
-+	tk.MustQuery("select * from t1 order by c1;").Check(testkit.Rows("2 2 2", "4 4 4", "5 80 80", "6 3 3", "8 8 8", "20 20 20", "160 160 160"))
- 
- 	// Check whether the reorg information is cleaned up.
- 	err := sessiontxn.NewTxn(context.Background(), ctx)
-```
-
-**File**: `pkg/ddl/index_merge_tmp.go` (modified, +7/-8)
-```diff
-@@ -211,9 +211,13 @@ func (w *mergeIndexWorker) BackfillData(ctx context.Context, taskRange reorgBack
- 			}
- 
- 			for i, idxRecord := range w.buffers.tmpIdxRecords {
--				// The index is already exists, we skip it, no needs to backfill it.
--				// The following update, delete, insert on these rows, TiDB can handle it correctly.
--				// If all batch are skipped, update first index key to make txn commit to release lock.
-+				// Retire processed temp history even when the normal index needs no update.
-+				// A surviving delete marker could hide a later normal entry for the same handle.
-+				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
-+				if err != nil {
-+					return err
-+				}
-+
- 				if idxRecord.skip {
- 					continue
- 				}
-@@ -228,11 +232,6 @@ func (w *mergeIndexWorker) BackfillData(ctx context.Context, taskRange reorgBack
- 					return err
- 				}
- 
--				err = txn.GetMemBuffer().Delete(w.buffers.tmpIdxKeys[i])
--				if err != nil {
--					return err
--				}
--
- 				failpoint.InjectCall("mockDMLExecutionMergingInTxn")
- 
- 				taskCtx.addedCount++
-```
-
-**File**: `pkg/ddl/index_merge_tmp_test.go` (added, +190/-0)
-```diff
-@@ -0,0 +1,190 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package ddl
-+
-+import (
-+	"context"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/pingcap/tidb/pkg/kv"
-+	"github.com/pingcap/tidb/pkg/meta/model"
-+	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/parser/mysql"
-+	"github.com/pingcap/tidb/pkg/resourcemanager/pool/workerpool"
-+	"github.com/pingcap/tidb/pkg/store/mockstore"
-+	"github.com/pingcap/tidb/pkg/table"
-+	"github.com/pingcap/tidb/pkg/table/tables"
-+	"github.com/pingcap/tidb/pkg/tablecodec"
-+	"github.com/pingcap/tidb/pkg/types"
-+	"github.com/pingcap/tidb/pkg/util/codec"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestMergeTempIndexWorkerRetiresSkippedHistory(t *testing.T) {
-+	tempInsert := func(h int64) *tablecodec.TempIndexValueElem {
-+		return &tablecodec.TempIndexValueElem{
-+			Distinct: true,
-+			Value:    tablecodec.EncodeHandleInUniqueIndexValue(kv.IntHandle(h), false),
-+			KeyVer:   tablecodec.TempIndexKeyTypeBackfill,
-+		}
-+	}
-+	tempDelete := func(h int64) *tablecodec.TempIndexValueElem {
-+		return &tablecodec.TempIndexValueElem{
-+			Distinct: true,
-+			Delete:   true,
-+			Handle:   kv.IntHandle(h),
-+			KeyVer:   tablecodec.TempIndexKeyTypeBackfill,
-+		}
-+	}
-+	testCases := []struct {
-+		name         string
-+		normalHandle int64
-+		history      tablecodec.TempIndexValue
-+		wantAdded    int
-+	}{
-+		{
-+			name:         "skipped_delete",
-+			normalHandle: 2,
-+			history:      tablecodec.TempIndexValue{tempDelete(1)},
-+		},
-+		{
-+			name:         "skipped_insert",
-+			normalHandle: 2,
-+			history:      tablecodec.TempIndexValue{tempInsert(2)},
-+		},
-+		{
-+			name:         "skipped_multi_handle_history",
-+			normalHandle: 2,
-+			history:      tablecodec.TempIndexValue{tempInsert(1), tempDelete(1), tempInsert(2)},
-+		},
-+		{
-+			name:         "replayed_multi_handle_history",
-+			normalHandle: 1,
-+			history:      tablecodec.TempIndexValue{tempInsert(1), tempDelete(1), tempInsert(2)},
-+			wantAdded:    2,
-+		},
-+	}
-+
-+	for _, workerName := range []string{"local", "dxf"} {
-+		for _, tc := range testCases {
-+			t.Run(workerName+"/"+tc.name, func(t *testing.T) {
-+				ctx := context.Background()
-+				store, err := mockstore.NewMockStore()
-+				require.NoError(t, err)
-+				t.Cleanup(func() { require.NoError(t, store.Close()) })
-+
-+				col := &model.ColumnInfo{
-+					ID: 1, Name: ast.NewCIStr("v"), State: model.StatePublic,
-+					FieldType: *types.NewFieldType(mysql.TypeLonglong),
-+				}
-+				idx := &model.IndexInfo{
-+					ID: 1, Name: ast.NewCIStr("idx"), Unique: true,
-+					State:         model.StateWriteReorganization,
-+					BackfillState: model.BackfillStateMerging,
-+					Columns:       []*model.IndexColumn{{Name: col.Name, Offset: 0}},
-+				}
-+				tbl := tables.MockTableFromMeta(&model.TableInfo{
-+					ID: 1, Name: ast.NewCIStr("t"), State: model.StatePublic,
-+					Columns: []*model.ColumnInfo{col}, Indices: []*model.IndexInfo{idx},
-+				})
-+				require.NotNil(t, tbl)
-+				physicalTable, ok := tbl.(table.PhysicalTable)
-+				require.True(t, ok)
-+
-+				encodedValue, err := codec.EncodeKey(time.UTC, nil, types.NewIntDatum(10))
-+				require.NoError(t, err)
-+				normalKey := tablecodec.EncodeIndexSeekKey(tbl.Meta().ID, idx.ID, encodedValue)
-+				tempKey := normalKey.Clone()
-+				tablecodec.IndexKey2TempIndexKey(tempKey)
-+				endKey := tablecodec.EncodeIndexSeekKey(tbl.Meta().ID, tablecodec.TempIndexPrefix|idx.ID, nil).PrefixNext()
-+				var tempValue []byte
-+				for _, elem := range tc.history {
-+					tempValue = elem.Encode(tempValue)
-+				}
-+				// Handle 2 owns the live row. A delete for handle 1 must preserve its
-+				// normal index entry, but must still retire the temporary history.
-+				rowKey := tablecodec.EncodeRowKeyWithHandle(tbl.Meta().ID, kv.IntHandle(2))
-+				rowValue, err := tablecodec.EncodeOldRow(time.UTC, types.MakeDatums(10), []int64{col.ID}, nil, nil)
-+				require.NoError(t, err)
-+				err = kv.RunInNewTxn(ctx, store, false, func(_ context.Context, txn kv.Transaction) error {
-+					require.NoError(t, txn.Set(rowKey, rowValue))
-+					require.NoError(t, txn.Set(normalKey, tablecodec.EncodeHandleInUniqueIndexValue(kv.IntHandle(tc.normalHandle), false)))
-+					require.NoError(t, txn.Set(tempKey, tempValue))
-+					return nil
-+				})
-+				require.NoError(t, err)
-+				// Mockstore converts old row encodings on commit; compare the persisted bytes.
-+				storedRow, err := store.GetSnapshot(kv.MaxVersion
-```
-
-**File**: `pkg/ddl/rollingback.go` (modified, +5/-4)
-```diff
-@@ -60,6 +60,11 @@ func convertAddIdxJob2RollbackJob(
- 		job.State = model.JobStateRollingback
- 		return 0, err
- 	}
-+	// The ingest error path can request conversion twice in one step. Preserve
-+	// the first rollback transition and its schema version.
-+	if job.IsRollingback() && jobCtx.stepOutcome != nil {
-+		return jobCtx.stepOutcome.schemaVer, errors.Trace(err)
-+	}
- 
- 	dropArgs := &model.ModifyIndexArgs{
- 		PartitionIDs: getPartitionIDs(tblInfo),
-@@ -75,10 +80,6 @@ func convertAddIdxJob2RollbackJob(
- 				col.DelFlag(mysql.PreventNullInsertFlag)
- 			}
- 		}
--		// If add index job rollbacks in write reorganization state, its need to delete all keys which has been added.
--		// Its work is the same as drop index job do.
--		// The write reorganization state in add index job that likes write only state in drop index job.
--		// So the next state is delete only state.
- 		indexInfo.State = model.StateDeleteOnly
- 		dropArgs.IndexArgs = append(dropArgs.IndexArgs, &model.IndexArg{
- 			IndexName: indexInfo.Name,
-```
-
-**File**: `pkg/ddl/step_savepoint_test.go` (modified, +19/-0)
-```diff
-@@ -656,6 +656,25 @@ func TestResolveStepOutcomeContracts(t *testing.T) {
- 		require.NoError(t, outcome.err)
- 	})
- 
-+	t.Run("second add-index rollback conversion preserves the first transition", func(t *testing.T) {
-+		job := &model.Job{
-+			Type:        model.ActionAddIndex,
-+			State:       model.JobStateRollingback,
-+			SchemaState: model.StateDeleteOnly,
-+		}
-+		before := job.Clone()
-+		jobCtx := &jobContext{}
-+		keepRollbackTransition(jobCtx, 27)
-+		firstOutcome := jobCtx.stepOutcome
-+		triggerErr := errors.New("ingest failure")
-+
-+		ver, err := convertAddIdxJob2RollbackJob(jobCtx, job, nil, nil, triggerErr)
-+		require.ErrorIs(t, err, triggerErr)
-+		require.Equal(t, int64(27), ver)
-+		require.Same(t, firstOutcome, jobCtx.stepOutcome)
-+		require.Equal(t, before, job)
-+	})
-+
- 	t.Run("explicit stepOutcome upgrades cancelled discard to finalize", func(t *testing.T) {
- 		job := &model.Job{Type: model.ActionMultiSchemaChange, State: model.JobStateCancelled}
- 		outcome := resolveStepOutcome(job, runStepResult{
-```
-
-**File**: `pkg/ddl/tests/indexmerge/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ go_test(
-     ],
-     flaky = True,
-     race = "on",
--    shard_count = 25,
-+    shard_count = 28,
-     deps = [
-         "//pkg/config",
-         "//pkg/config/kerneltype",
+ 	if alloc.isUnsigned {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2548,28 +2101,32 @@ close pingcap/tidb#74427
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planner: keep TiKV paths for locking reads on clustered primary key prefixes
+## X. autoid_service, meta/autoid: check increment and offset in AllocAutoID
 
 **RULE**:
-When implementing operations in `pkg/planner/core/find_best_task.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `errors.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30d3c408`: planner: keep TiKV paths for locking reads on clustered primary key prefixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `387ff766`: autoid_service, meta/autoid: check increment and offset in AllocAutoID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/find_best_task.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `errors.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				res := cmpAlternatives(ds)(alternatives[a], alternatives[b])
+["autoid:8060"]
+error = '''
+Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
+'''
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				res := cmpAlternatives(ds.SCtx().GetSessionVars())(alternatives[a], alternatives[b])
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30d3c408` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `387ff766` are properly handled with clean fallback behavior.

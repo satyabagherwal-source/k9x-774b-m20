@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T00:07:19.277Z",
+  "last_updated": "2026-12-28T00:23:45.150Z",
   "directives": [
     {
       "id": "CD-001",
@@ -197071,6 +197071,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F96ADA-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-ARI6",
+      "directive_title": "autoid_service, meta/autoid: check increment and offset in AllocAutoID",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ARI6-autoid_service-meta-autoid-check-increment-and-offset-in-allocautoid.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-AUBH",
+      "directive_title": "Draft NUC 284 Interactive Bail on Error",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AUBH-draft-nuc-284-interactive-bail-on-error.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-28",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FE5900",
+      "directive_title": "autoid_service, meta/autoid: check increment and offset in AllocAutoID",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pingcap-tidb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FE5900-autoid-service-meta-autoid-check-increme.md",
+      "staged_date": "2026-12-28"
+    },
+    {
+      "id": "CD-REV-0A6C09",
+      "directive_title": "Draft NUC 284 Interactive Bail on Error",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A6C09-draft-nuc-284-interactive-bail-on-error.md",
       "staged_date": "2026-12-28"
     }
   ]

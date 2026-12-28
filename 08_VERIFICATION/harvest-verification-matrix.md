@@ -22282,3 +22282,6 @@
 | `CYCLE-20261227-5X9H` | `2026-12-27T23:51:56.069Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16208` | Yes (`b9f893f0...`) |
 | `CYCLE-20261227-61NR` | `2026-12-27T23:52:01.767Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16209` | Yes (`2f72329e...`) |
 | `CYCLE-20261228-PDKV` | `2026-12-28T00:07:03.679Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`2f4fed13...`) |
+| `CYCLE-20261228-A82V` | `2026-12-28T00:23:16.327Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`63bc8f3d...`) |
+| `CYCLE-20261228-AFV2` | `2026-12-28T00:23:26.414Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16210` | Yes (`3bd3cac0...`) |
+| `CYCLE-20261228-ALM5` | `2026-12-28T00:23:33.869Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16211` | Yes (`a8f289c1...`) |

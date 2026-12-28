@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T00:07:19.649Z",
+  "last_updated": "2026-12-28T00:23:45.645Z",
   "total_records": 4916,
   "domains": {
     "A": {
@@ -14964,8 +14964,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "4152bb6d32c4e06ae20532c3c414a4dfcafafd1dc48428d211904e834f5c8ce4",
-      "created_at": "2026-12-26T12:54:10.249Z"
+      "content_hash": "7510de46f4fd9f20a0a7ac8580f1031fd75362244de632e3380338f409b08664",
+      "created_at": "2026-12-28T00:23:27.479Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -15033,8 +15033,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "8e2ee76dbf3071657017f1bf1d079bde859fa6dea381695d4835276ce830642d",
-      "created_at": "2026-12-25T00:51:15.362Z"
+      "content_hash": "ddcd0c175995225d1d6f630b4e5f4d399380ec3f264dd01cba74a59f122342f4",
+      "created_at": "2026-12-28T00:23:41.979Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -18679,8 +18679,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "cf2346c4bd06835762648f67a8588882a84460345be925a7b71a7859647121bd",
-      "created_at": "2026-12-27T21:05:00.710Z"
+      "content_hash": "fa9481e94509ecd3885face6bee23f1b19a1cc3fcc787a7b6d91dd6b3d940555",
+      "created_at": "2026-12-28T00:23:34.939Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18739,8 +18739,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "221b50d5e7ec3c6756f407ba56be241df6b4f67948ef0640bb40fb9089c6f823",
-      "created_at": "2026-12-27T21:05:07.895Z"
+      "content_hash": "6c1b21ac10b273d6fd40839d9e6712e32de81898639bf4e4b479d9a1fbffadb4",
+      "created_at": "2026-12-28T00:23:45.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -20942,8 +20942,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "70f4507c4b60abc7ccdc953b5a6265f32dd92d26a31db22a7c5948a3793e4ca5",
-      "created_at": "2026-12-25T00:39:02.773Z"
+      "content_hash": "d6b5562fa9504fad404e05ae6439e31e803c4187b9e6eff20c719c47dd8172af",
+      "created_at": "2026-12-28T00:23:16.913Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -21002,8 +21002,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "983b56a8969d2e07d4fc1b28ab3affbf4eaf7141730e24a8af3187ddfb2f704d",
-      "created_at": "2026-12-25T00:39:14.099Z"
+      "content_hash": "f4d6262845f4d1fcf66c7ca69545ec3c784e8c8f7ed78892ca61b2c2a8a9623c",
+      "created_at": "2026-12-28T00:23:39.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",

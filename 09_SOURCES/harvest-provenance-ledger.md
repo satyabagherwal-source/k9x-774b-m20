@@ -22315,3 +22315,6 @@ Every entry in this ledger must capture:
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `68c35036` | Multi-dimensional audit evidence | 2026-12-27T23:51:56.075Z |
 | `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `7fe2bbd4` | Multi-dimensional audit evidence | 2026-12-27T23:52:01.773Z |
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-28T00:07:03.685Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-28T00:23:16.334Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `387ff766` | Multi-dimensional audit evidence | 2026-12-28T00:23:26.421Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14112372` | Multi-dimensional audit evidence | 2026-12-28T00:23:33.875Z |

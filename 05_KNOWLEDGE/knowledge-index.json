@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T00:07:19.986Z",
+  "last_updated": "2026-12-28T00:23:46.448Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41767,
+  "total_items": 41771,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227029,8 +227029,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "accfa465",
-      "content_hash": "0fe2cfaf047d7c3cd0a5d99bffafef43f57aa6dc03020590b6952d4f2222cfff",
+      "source_version": "387ff766",
+      "content_hash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -227218,6 +227218,11 @@
           "number": 16053,
           "title": "keep TiKV paths for locking reads on clustered primary key prefixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16210,
+          "title": "autoid_service, meta/autoid: check increment and offset in AllocAutoID",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227225,7 +227230,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T12:54:08.978Z",
+      "verified_at": "2026-12-28T00:23:25.834Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227267,10 +227272,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "accfa465",
-      "content_hash": "4152bb6d32c4e06ae20532c3c414a4dfcafafd1dc48428d211904e834f5c8ce4",
+      "source_version": "387ff766",
+      "content_hash": "7510de46f4fd9f20a0a7ac8580f1031fd75362244de632e3380338f409b08664",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T12:54:10.249Z"
+      "persisted_at": "2026-12-28T00:23:27.479Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -227279,10 +227284,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "accfa465",
-      "content_hash": "2a09e6a39219b2dac8ed51d5877675313034468ff6b7f757f8d2f24a7d511825",
+      "source_version": "387ff766",
+      "content_hash": "3c0dcceb3b3ce44b9bd6905a1fa1a9c5204f30d78fb36aec9fe365a1ecff0a73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:54:10.591Z"
+      "persisted_at": "2026-12-28T00:23:27.922Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -227354,9 +227359,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e2ee76dbf3071657017f1bf1d079bde859fa6dea381695d4835276ce830642d",
+      "content_hash": "ddcd0c175995225d1d6f630b4e5f4d399380ec3f264dd01cba74a59f122342f4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T00:51:15.362Z"
+      "persisted_at": "2026-12-28T00:23:41.979Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -227366,9 +227371,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "aba8642f423963d9b80126122e89945db69c0e3c26074cb8966372ba4c04fd8a",
+      "content_hash": "e5984a35bff0e1c689bc5f2f5d3d420c2b98092e21504dee2f73677a22242894",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T00:51:15.733Z"
+      "persisted_at": "2026-12-28T00:23:42.404Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -239793,8 +239798,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7fd6401c",
-      "content_hash": "16df3fb7f2e8285333c8fe3c2c0dd7c19f83cfa80766dc2a212f10a1c1238596",
+      "source_version": "14112372",
+      "content_hash": "a8f289c14aac9459708e57ea0f71217462eac3b459836b5b15a98b5f7fc2722d",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240887,6 +240892,11 @@
           "number": 16193,
           "title": "Add ARC dataset for puzzle 1e0a9b12",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16211,
+          "title": "Draft NUC 284 Interactive Bail on Error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240894,7 +240904,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T21:04:59.489Z",
+      "verified_at": "2026-12-28T00:23:33.371Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240948,10 +240958,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7fd6401c",
-      "content_hash": "07bef11529899a04ee48146b30bbd2205d8a1240977a1ecd718e845ecb87c800",
+      "source_version": "14112372",
+      "content_hash": "67f43e5a4ae2ead3b134e0d3efd086f269cf7173b6c28462bc1a7d9f6295d35d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:05:01.399Z"
+      "persisted_at": "2026-12-28T00:23:35.826Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242662,9 +242672,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4448c4a129b5a086daa23d51959a0ce9500b8664098ae443add4e5cc137a03a7",
+      "content_hash": "e2aa919abf82e38d7387644d801deb6a43283270f38adbb6828ed98ef825b72d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:05:08.520Z"
+      "persisted_at": "2026-12-28T00:23:46.448Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243254,10 +243264,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7fd6401c",
-      "content_hash": "cf2346c4bd06835762648f67a8588882a84460345be925a7b71a7859647121bd",
+      "source_version": "14112372",
+      "content_hash": "fa9481e94509ecd3885face6bee23f1b19a1cc3fcc787a7b6d91dd6b3d940555",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:05:00.710Z"
+      "persisted_at": "2026-12-28T00:23:34.939Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243279,9 +243289,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "221b50d5e7ec3c6756f407ba56be241df6b4f67948ef0640bb40fb9089c6f823",
+      "content_hash": "6c1b21ac10b273d6fd40839d9e6712e32de81898639bf4e4b479d9a1fbffadb4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:05:07.895Z"
+      "persisted_at": "2026-12-28T00:23:45.645Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -254942,7 +254952,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "af18338ffeddbae8c872949cd8c0bc4b9563b5877de862e3109183321eb822f5",
+      "content_hash": "63bc8f3d3865b2bdb26186bb56130d2d8f1045c6e56756778ba3d389ef757b61",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "promoted_rules": [
@@ -254977,7 +254987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T00:39:01.694Z",
+      "verified_at": "2026-12-28T00:23:15.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254994,9 +255004,9 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "repository": "FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "70f4507c4b60abc7ccdc953b5a6265f32dd92d26a31db22a7c5948a3793e4ca5",
+      "content_hash": "d6b5562fa9504fad404e05ae6439e31e803c4187b9e6eff20c719c47dd8172af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:39:02.773Z"
+      "persisted_at": "2026-12-28T00:23:16.913Z"
     },
     "learn-github-gocd-gocd": {
       "learning_id": "learn-github-gocd-gocd",
@@ -255487,9 +255497,9 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "repository": "hf-francisring-prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "983b56a8969d2e07d4fc1b28ab3affbf4eaf7141730e24a8af3187ddfb2f704d",
+      "content_hash": "f4d6262845f4d1fcf66c7ca69545ec3c784e8c8f7ed78892ca61b2c2a8a9623c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T00:39:14.099Z"
+      "persisted_at": "2026-12-28T00:23:39.716Z"
     },
     "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails": {
       "item_id": "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails",
@@ -376681,10 +376691,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7fd6401c",
-      "content_hash": "6596225867d725d64d2aa69d11db9a90c0dd470cf457f57a7a17026f84a30122",
+      "source_version": "14112372",
+      "content_hash": "f43052782bd1744d93f407d6454af772fed3e7bf98f4407617b02b66db0b0e61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:05:01.104Z"
+      "persisted_at": "2026-12-28T00:23:35.459Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -547125,9 +547135,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c695e6502d9c9edfe6bd63842fa29ecb925656d5bac6953826977bcfc3e6d039",
+      "content_hash": "646d8006ee3827d947111f38e0c73cb381367783e0a9206c77874eb7262108a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:05:08.227Z"
+      "persisted_at": "2026-12-28T00:23:46.073Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -588655,6 +588665,58 @@
       "content_hash": "8f6b3895fd70809d168de6b6c2750e82f491caf734703e0dee1f377ab679be4f",
       "domain_letter": "G",
       "persisted_at": "2026-12-27T23:52:16.432Z"
+    },
+    "rule-16210": {
+      "learning_id": "rule-16210",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16210,
+      "title": "autoid_service, meta/autoid: check increment and offset in AllocAutoID",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "387ff766",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T00:23:25.834Z"
+    },
+    "candidate_directive-autoid_service-meta-autoid-check-increment-and-offset-in-allocautoid": {
+      "item_id": "candidate_directive-autoid_service-meta-autoid-check-increment-and-offset-in-allocautoid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ARI6-autoid_service-meta-autoid-check-increment-and-offset-in-allocautoid.md",
+      "title": "autoid_service, meta/autoid: check increment and offset in AllocAutoID",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aebf5b7bc74b109f5e80c42a9a3a12522d1540eed82d2ac640b96cabf6bd6167",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-28T00:23:41.503Z"
+    },
+    "rule-16211": {
+      "learning_id": "rule-16211",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16211,
+      "title": "Draft NUC 284 Interactive Bail on Error",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "14112372",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T00:23:33.371Z"
+    },
+    "candidate_directive-draft-nuc-284-interactive-bail-on-error": {
+      "item_id": "candidate_directive-draft-nuc-284-interactive-bail-on-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AUBH-draft-nuc-284-interactive-bail-on-error.md",
+      "title": "Draft NUC 284 Interactive Bail on Error",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69b98f3e3424c63842f9ec8604191ffa8c9803368631b5a030c4e30a009600aa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T00:23:45.150Z"
     }
   },
   "ai-builder-brain": {
