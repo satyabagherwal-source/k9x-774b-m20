@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T19:03:25.977Z",
+  "last_updated": "2026-12-28T19:19:48.490Z",
   "total_records": 4945,
   "domains": {
     "A": {
@@ -10760,8 +10760,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "977a73c095db57df3e0366aaff8a7fdf2f7c00633bc1324225ad893c7767ac76",
-      "created_at": "2026-12-28T17:16:39.760Z"
+      "content_hash": "21c668c169a372bdfbf16c6c9b677a2f853ed9cecb3ac0e1b667d4418965eac2",
+      "created_at": "2026-12-28T19:19:48.490Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -56221,8 +56221,8 @@
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "9d0382bca6ba46a0353c7d6c4a69e789e9f48eeb85948fc94592a3225eece038",
-      "created_at": "2026-12-25T18:49:18.127Z"
+      "content_hash": "cdacf306a4b0abfb67cf9199f76e4df553c928ce5e850769fbeb55b053031625",
+      "created_at": "2026-12-28T19:19:38.301Z"
     },
     "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -56230,8 +56230,8 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-learnings-technical-construction-intelligence-helixdb-helix-db-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "049d29b75106826b65e1db1b2b287f63fd167923fae3bd3cb356a126ffc3a5a3",
-      "created_at": "2026-12-21T08:48:32.653Z"
+      "content_hash": "382e1717f3a8020337773aa09ad3a67d07966c4155f09510ef001340f5482b48",
+      "created_at": "2026-12-28T19:19:43.241Z"
     },
     "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants",
@@ -86041,8 +86041,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e16cda188736d7be1b6c84fbb94edeffca5c7694b91b589de9751ea02da0eb2c",
-      "created_at": "2026-12-28T17:56:51.904Z"
+      "content_hash": "3765efc01b5cd3c06f53ed033676734bfae7b9e1976282559262b54666340d1a",
+      "created_at": "2026-12-28T19:19:46.195Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

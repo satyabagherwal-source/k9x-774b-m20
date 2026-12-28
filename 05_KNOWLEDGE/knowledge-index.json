@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T19:03:26.858Z",
+  "last_updated": "2026-12-28T19:19:48.914Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42046,
+  "total_items": 42048,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "977a73c095db57df3e0366aaff8a7fdf2f7c00633bc1324225ad893c7767ac76",
+      "content_hash": "21c668c169a372bdfbf16c6c9b677a2f853ed9cecb3ac0e1b667d4418965eac2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T17:16:39.760Z"
+      "persisted_at": "2026-12-28T19:19:48.490Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9719f0a4b75bd5df926f8cd77834d495ef5125d0aa0bebd777aaf439299297c3",
+      "content_hash": "7187d711d547853e6444003eb1959179d1a262c66f88c6838819ec27d80ee32c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T17:16:40.213Z"
+      "persisted_at": "2026-12-28T19:19:48.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e67d5b6040e4238e99c76fdd82c3e417b2e9071e946bfa5e42944f3739250439",
+      "content_hash": "9d8efa6fe911441ea2ba179476763ad44c245f6849109e0e4e7efbd83202bc96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T17:56:52.413Z"
+      "persisted_at": "2026-12-28T19:19:46.621Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -236626,8 +236626,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "cc1e11d6",
-      "content_hash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
+      "source_version": "79313511",
+      "content_hash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -236750,6 +236750,11 @@
           "number": 15948,
           "title": "bound index waits and fail cutover on incomplete builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16308,
+          "title": "Move vector kernels, SimHash and bench fixtures into their own modules",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236757,7 +236762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T18:49:16.923Z",
+      "verified_at": "2026-12-28T19:19:36.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236811,10 +236816,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "a32e6920",
-      "content_hash": "63ee74933c5e193a268875c5c3a025a6d848435b3034744296a44de2e4b9f366",
+      "source_version": "79313511",
+      "content_hash": "03b490c11e0477355bcdfc9b725f976761949ca81975b6cfe891822b4f8818cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:27:49.749Z"
+      "persisted_at": "2026-12-28T19:19:38.725Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -236860,9 +236865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "f00356098c116eede646119a1ba6506a06d0ddf6c29c7583a733398cbb1d4888",
+      "content_hash": "e8e7d4602b5fadb222daafd3efa4ca3c1496aa4d37e95eedcd1f95afc0e2c58d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:28:02.675Z"
+      "persisted_at": "2026-12-28T19:19:43.667Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -423569,10 +423574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-helixdb-helix-db-technical-construction-intelligence-helixdb-helix-db-core-invar.md",
       "title": "Technical Construction Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "cc1e11d6",
-      "content_hash": "9d0382bca6ba46a0353c7d6c4a69e789e9f48eeb85948fc94592a3225eece038",
+      "source_version": "79313511",
+      "content_hash": "cdacf306a4b0abfb67cf9199f76e4df553c928ce5e850769fbeb55b053031625",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T18:49:18.127Z"
+      "persisted_at": "2026-12-28T19:19:38.301Z"
     },
     "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations": {
       "item_id": "candidate_directive-docs-add-buddy-works-to-ci-cd-integrations",
@@ -423594,9 +423599,9 @@
       "title": "Technical Construction Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "049d29b75106826b65e1db1b2b287f63fd167923fae3bd3cb356a126ffc3a5a3",
+      "content_hash": "382e1717f3a8020337773aa09ad3a67d07966c4155f09510ef001340f5482b48",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T08:48:32.653Z"
+      "persisted_at": "2026-12-28T19:19:43.241Z"
     },
     "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback": {
       "item_id": "candidate_directive-accept-a-same-origin-helper-with-a-try-block-or-an-href-fallback",
@@ -571256,9 +571261,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e16cda188736d7be1b6c84fbb94edeffca5c7694b91b589de9751ea02da0eb2c",
+      "content_hash": "3765efc01b5cd3c06f53ed033676734bfae7b9e1976282559262b54666340d1a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T17:56:51.904Z"
+      "persisted_at": "2026-12-28T19:19:46.195Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583430,13 +583435,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HFXU-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VT4G-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4dbea03b0f6c1485e5a30e0154d9ebfbb669294a7af9e8ccc044c3713d5db3c",
+      "content_hash": "859e29c4b1dff45636568bd26ed887e822c50727fd9a026025575e13b7d65c25",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T17:16:39.283Z"
+      "persisted_at": "2026-12-28T19:19:48.017Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585643,13 +585648,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X50E-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VRBW-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d03249999f775738e1b767f6ab503dfd683642b40d21d7f4f53c105055f1d7eb",
+      "content_hash": "ca42c22450735da14c4d34a8a3522172ada2422ac86a7e477a7cb91b1e5349bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T17:56:51.231Z"
+      "persisted_at": "2026-12-28T19:19:45.692Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -592759,6 +592764,32 @@
       "content_hash": "cf85eddb39e7b6e7a675bbef73e7cee018fcbb802453bc01597939c7ed6f53f0",
       "domain_letter": "D",
       "persisted_at": "2026-12-28T19:03:25.479Z"
+    },
+    "rule-16308": {
+      "learning_id": "rule-16308",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16308,
+      "title": "Move vector kernels, SimHash and bench fixtures into their own modules",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "79313511",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T19:19:36.749Z"
+    },
+    "candidate_directive-move-vector-kernels-simhash-and-bench-fixtures-into-their-own-modules": {
+      "item_id": "candidate_directive-move-vector-kernels-simhash-and-bench-fixtures-into-their-own-modules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VP1M-move-vector-kernels-simhash-and-bench-fixtures-into-their-own-modules.md",
+      "title": "Move vector kernels, SimHash and bench fixtures into their own modules",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8600e092cff99078df8dfece59694aa2f312e11afc7cb112d71d289d84baf629",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T19:19:42.732Z"
     }
   },
   "ai-builder-brain": {

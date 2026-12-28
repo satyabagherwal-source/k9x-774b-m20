@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T19:03:07.754Z",
-  "total_cycles_completed": 21027,
-  "total_learnings_persisted": 21027,
-  "total_rules_promoted": 17633,
+  "last_updated": "2026-12-28T19:19:37.270Z",
+  "total_cycles_completed": 21028,
+  "total_learnings_persisted": 21028,
+  "total_rules_promoted": 17634,
   "history": [
-    {
-      "timestamp": "2026-12-27T15:59:17.779Z",
-      "repository": "Qwen/Qwen3-8B",
-      "learningId": "learn-huggingface-qwen-qwen3-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T16:26:45.477Z",
       "repository": "sqldelight/sqldelight",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-28T19:03:07.754Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T19:19:37.270Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

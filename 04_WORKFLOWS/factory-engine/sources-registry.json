@@ -59,8 +59,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T18:12:57.300Z",
-    "lastVerified": "2026-12-28T18:12:57.300Z",
+    "lastChecked": "2026-12-28T19:19:32.762Z",
+    "lastVerified": "2026-12-28T19:19:32.762Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T19:03:12.734Z",
-    "lastVerified": "2026-12-28T19:03:12.734Z",
+    "lastChecked": "2026-12-28T19:19:41.646Z",
+    "lastVerified": "2026-12-28T19:19:41.646Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -225,9 +225,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-28T07:51:53.855Z",
+    "lastChecked": "2026-12-28T19:19:27.753Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-28T07:51:53.855Z"
+    "lastVerified": "2026-12-28T19:19:27.753Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1662,9 +1662,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-26T16:25:10.911Z",
+    "lastChecked": "2026-12-28T19:19:17.765Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-26T16:25:10.911Z"
+    "lastVerified": "2026-12-28T19:19:17.765Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -3843,11 +3843,21 @@
     "lastVerified": "2026-12-28T15:38:51.971Z"
   },
   "helixdb-helix-db": {
-    "name": "helix-db",
+    "name": "HelixDB/helix-db",
     "officialUrl": "https://github.com/HelixDB/helix-db",
-    "lastChecked": "2026-12-27T03:01:08.150Z",
-    "revisionIdentifier": "cc1e11d6",
-    "lastVerified": "2026-12-27T03:01:08.150Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T19:19:34.781Z",
+    "lastVerified": "2026-12-28T19:19:34.781Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
@@ -4508,9 +4518,9 @@
   "infracost-infracost": {
     "name": "infracost",
     "officialUrl": "https://github.com/infracost/infracost",
-    "lastChecked": "2026-12-27T06:06:02.334Z",
+    "lastChecked": "2026-12-28T19:19:25.280Z",
     "revisionIdentifier": "5179e435",
-    "lastVerified": "2026-12-27T06:06:02.334Z"
+    "lastVerified": "2026-12-28T19:19:25.280Z"
   },
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
@@ -8937,5 +8947,19 @@
     "lastChecked": "2026-12-28T19:02:49.350Z",
     "revisionIdentifier": "4fd07daa",
     "lastVerified": "2026-12-28T19:02:49.350Z"
+  },
+  "searchsolved-search-solved-public-seo": {
+    "name": "search-solved-public-seo",
+    "officialUrl": "https://github.com/searchsolved/search-solved-public-seo",
+    "lastChecked": "2026-12-28T19:19:20.261Z",
+    "revisionIdentifier": "591fa023",
+    "lastVerified": "2026-12-28T19:19:20.261Z"
+  },
+  "exyte-popupview": {
+    "name": "PopupView",
+    "officialUrl": "https://github.com/exyte/PopupView",
+    "lastChecked": "2026-12-28T19:19:22.756Z",
+    "revisionIdentifier": "59e78e1a",
+    "lastVerified": "2026-12-28T19:19:22.756Z"
   }
 }

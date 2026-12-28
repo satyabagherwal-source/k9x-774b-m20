@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `cc1e11d6`  
+> **Source Version**: `79313511`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T18:49:15.731Z  
+> **Timestamp**: 2026-12-28T19:19:34.934Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T18:49:15.726Z  
+> **Harvest Timestamp**: 2026-12-28T19:19:34.781Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6409 stars
+- **Stars / Engagement**: 6412 stars
 
 ---
 
@@ -1606,6 +1606,13 @@ impl fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
+/// A refused vector parameter reads exactly as its parameter type words it.
+impl From<crate::vector_model::parameters::VectorParameterError> for ConfigError {
+    fn from(error: crate::vector_model::parameters::VectorParameterError) -> Self {
+        Self::new(error.to_string())
+    }
+}
+
 /// Result type for checked configuration construction.
 pub type ConfigResult<T> = std::result::Result<T, ConfigError>;
 
@@ -2049,860 +2056,1254 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2dacd113` (2026-12-24)
-**Commit Message**: neo4j-migrate: bound index waits and fail cutover on incomplete builds (#1421)
+### Incident Patch 1: `8d0f1ac3` (2026-12-27)
+**Commit Message**: Move vector kernels, SimHash and bench fixtures into their own modules (#1467)
 
-Fixes HEL-1082
-Fixes HEL-1083
-
-A finite migration could wait indefinitely for a mirrored index, and
-`finalize` could report success after a build aborted. This change
-bounds index work, preserves CDC progress across restarts and checks the
-checkpoint before cutover.
-
-### Recovery behavior
-
-- Catch up on CDC before submitting index creates or reporting a
-definition conflict. With `--follow --retry-indexes`, keep applying
-events while previous builds and aborts settle. Drain the last batch
-before updating the plan.
-- Persist the plan before sending creates. If a response gets lost, use
-the new read-only `get_index_build(spec)` query to recover the operation
-in the same storage scope. An exact match includes uniqueness,
-dimensions and metric. On older servers the migrator warns and submits
-only current definitions. When re-enabling mirroring it defers
-uniqueness to `finalize` if it cannot check a previous conversion.
-- Refresh Neo4j definitions after the wait. A dropped index gets no
-create and a redefined one gets only its current definition. Existing
-Helix indexes stay in place. A conflicting active defi
-
-**File**: `crates/ast/src/nesting.rs` (modified, +1/-0)
-```diff
-@@ -187,6 +187,7 @@ fn ast_children<'a>(node: &'a AstNode, push: &mut impl FnMut(Node<'a>)) {
-         | AstNode::Edges { .. }
-         | AstNode::CreateIndex { .. }
-         | AstNode::DropIndex { .. }
-+        | AstNode::GetIndexBuild { .. }
-         | AstNode::GetIndexOperation { .. }
-         | AstNode::RetryIndexOperation { .. }
-         | AstNode::AbortIndexOperation { .. }
-```
-
-**File**: `crates/ast/src/testing/variants.rs` (modified, +4/-0)
-```diff
-@@ -340,6 +340,9 @@ pub fn ast_nodes() -> Vec<AstNode> {
-                 direction: RangeIndexDirection::Desc,
-             },
-         },
-+        AstNode::GetIndexBuild {
-+            spec: IndexSpec::node_equality("User", "email"),
-+        },
-         AstNode::GetIndexOperation {
-             operation_id: String::from("00000000-0000-0000-0000-000000000001"),
-         },
-@@ -782,6 +785,7 @@ variant_guard!(ast_variant, AST_VARIANTS, AstNode, {
-     AstNode::EdgeProperties { .. } => "edge_properties",
-     AstNode::CreateIndex { .. } => "create_index",
-     AstNode::DropIndex { .. } => "drop_index",
-+    AstNode::GetIndexBuild { .. } => "get_index_build",
-     AstNode::GetIndexOperation { .. } => "get_index_operation",
-     AstNode::RetryIndexOperation { .. } => "retry_index_operation",
-     AstNode::AbortIndexOperation { .. } => "abort_index_operation",
-```
-
-**File**: `crates/ast/src/traversal.rs` (modified, +14/-0)
-```diff
-@@ -780,6 +780,11 @@ pub enum AstNode {
-         /// Maximum traversal depth.
-         max_depth: usize,
-     },
-+    /// Read the build for an exact index definition in the request scope.
-+    GetIndexBuild {
-+        /// All settings, including uniqueness, dimensions and metric.
-+        spec: IndexSpec,
-+    },
- }
- 
- impl AstNode {
-@@ -798,6 +803,7 @@ impl AstNode {
-             | Self::TextSearchNodes { .. }
-             | Self::VectorSearchEdges { .. }
-             | Self::TextSearchEdges { .. }
-+            | Self::GetIndexBuild { .. }
-             | Self::HybridSearchNodes { .. }
-             | Self::HybridSearchEdges { .. }
-             | Self::GetIndexOperation { .. }
-@@ -913,6 +919,7 @@ impl AstNode {
-                 | Self::EdgeProperties { .. }
-                 | Self::CreateIndex { .. }
-                 | Self::DropIndex { .. }
-+                | Self::GetIndexBuild { .. }
-                 | Self::GetIndexOperation { .. }
-                 | Self::RetryIndexOperation { .. }
-                 | Self::AbortIndexOperation { .. }
-@@ -939,6 +946,7 @@ impl ArenaAstNode<'_> {
-             | Self::TextSearchNodes { .. }
-             | Self::VectorSearchEdges { .. }
-             | Self::TextSearchEdges { .. }
-+            | Self::GetIndexBuild { .. }
-             | Self::HybridSearchNodes { .. }
-             | Self::HybridSearchEdges { .. }
-             | Self::GetIndexOperation { .. }
-@@ -2116,6 +2124,12 @@ impl Traversal<Empty, ReadOnly> {
-         self.mutation_source(AstNode::DropIndex { spec })
-     }
- 
-+    /// Look up the build for this exact index, including abort cleanup.
-+    /// Returns index_not_found if absent, dropped or configured differently.
-+    pub fn get_index_build(self, spec: IndexSpec) -> Traversal<Terminal> {
-+        self.source(AstNode::GetIndexBuild { spec })
-+    }
-+
-     /// Read one retained index operation in this request's storage scope.
-     pub fn get_index_operation(self, operation_id: impl Into<String>) -> Traversal<Terminal> {
-         self.source(AstNode::GetIndexOperation {
-```
-
-**File**: `crates/db/src/execution/interpreter/ddl.rs` (modified, +4/-0)
-```diff
-@@ -27,6 +27,10 @@ impl<'db> ExecutionContext<'db> {
-             crate::index_lifecycle::IndexOperationId::new(uuid).map_err(HelixDbError::from)
-         };
-         match plan {
-+            ir::IndexDdlPlan::GetBuild { spec } => {
-+                let status = self.db.get_index_build(self.tenant_scope, spec).await?;
-+                Ok(ExecutionValue::IndexOperationStatus(status))
-+            }
-             ir::IndexDdlPlan::GetOperation { operation_id: id } => {
-                 let status = self
-                     .db
-```
-
-**File**: `crates/db/src/execution/interpreter/dispatch.rs` (modified, +31/-7)
-```diff
-@@ -541,17 +541,15 @@ mod tests {
-     async fn get_operation_does_not_commit_an_open_graph_write() {
-         let db = test_support::open_db("dispatch-get-op-does-not-commit").await;
-         let mut context = ExecutionContext::new(&db, context::ParamBindings::default());
-+        let spec = ir::IndexDdlCreateSpec::NodeEquality {
-+            key: helix_planner::catalog::ScopedPropertyKey::try_new("User", "email").unwrap(),
-+            uniqueness: helix_planner::catalog::IndexUniqueness::NonUnique,
-+        };
-         let create = context
-             .execute_op(
-                 &exec::ExecOp::IndexDdl {
-                     plan: ir::IndexDdlPlan::Create {
--                        spec: ir::IndexDdlCreateSpec::NodeEquality {
--                            key: helix_planner::catalog::ScopedPropertyKey::try_new(
--                                "User", "email",
--                            )
--                            .unwrap(),
--                            uniqueness: helix_planner::catalog::IndexUniqueness::NonUnique,
--                        },
-+                        spec: spec.clone(),
-                         mode: ir::IndexCreateMode::ErrorIfExists,
-                     },
-                 },
-@@ -607,6 +605,32 @@ mod tests {
-             "uncommitted graph write must not be visible on a snapshot"
-         );
- 
-+        // A receipt can be recovered only in the scope that created it.
-+        use crate::encoding::keys::scope::{DataScope, TenantId};
-+        let other = DataScope::Tenant(TenantId::from_u128(1));
-+        assert!(matches!(
-+            db.get_index_build(other, &spec).await,
-+            Err(HelixDbError::IndexNotFound(_))
-+        ));
-+        let recovered = context
-+            .execute_op(
-+                &exec::ExecOp::IndexDdl {
-+                    plan: ir::IndexDdlPlan::GetBuild { spec },
-+                },
-+                ExecutionValue::Stream(Vec::new()),
-+            )
-+            .await
-+            .unwrap();
-+        let ExecutionValue::IndexOperationStatus(build) = recovered else {
-+            panic!("expected the accepted build");
-+        };
-+        assert_eq!(
-+            build.common().operation_id.as_uuid().to_string(),
-+            operation_id.as_str()
-+        );
-+        assert!(context.has_request_write_scope());
-+        assert!(db.inner_db().get(&node_key).await.unwrap().is_none());
-+
-         let status = context
-             .execute_op(
-                 &exec::ExecOp::IndexDdl {
-```
-
-**File**: `crates/db/src/lib.rs` (modified, +40/-0)
-```diff
-@@ -3156,6 +3156,46 @@ impl HelixDB {
-         &self.inner.config
-     }
- 
-+    /// Recover a lost create receipt without enqueuing DDL. A shared property
-+    /// key alone is insufficient to identify a build after a schema change.
-+    async fn get_index_build(
-+        &self,
-+        scope: DataScope,
-+        spec: &ir::IndexDdlCreateSpec,
-+    ) -> Result<index_lifecycle::IndexOperationStatus> {
-+        use index_lifecycle::{repository::load_index_record, IndexStateV2};
-+
-+        let definition = runtime_catalog::dynamic_index_definition_from_create_spec(spec)?;
-+        let identity = definition.identity();
-+        let record = match self.storage() {
-+            HelixStorage::Reader(reader) => {
-+                load_index_record(reader.as_ref(), scope, &identity).await?
-+            }
-+            HelixStorage::Writer(writer) => {
-+                let snapshot = writer.db().snapshot()?;
-+                load_index_record(snapshot.as_ref(), scope, &identity).await?
-+            }
-+        };
-+        let missing = || HelixDbError::IndexNotFound(format!("{identity:?}"));
-+        let record = record
-+            .filter(|index| index.definition() == &definition)
-+            .ok_or_else(missing)?;
-+        let id = match record.state() {
-+            IndexStateV2::Building {
-+                build_operation_id, ..
-+            }
-+            | IndexStateV2::Aborting {
-+                build_operation_id, ..
-+            } => *build_operation_id,
-+            IndexStateV2::Active {
-+                completed_build_operation_id,
-+                ..
-+            } => *completed_build_operation_id,
-+            IndexStateV2::Dropping { .. } | IndexStateV2::Dropped { .. } => return Err(missing()),
-+        };
-+        self.get_index_operation(scope, id).await
-+    }
-+
-     /// Reads one retained index operation in exactly `scope`.
-     ///
-     /// A wrong scope is intentionally indistinguishable from an unknown or
-```
-
-**File**: `crates/planner/src/exec/returns.rs` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ pub(crate) fn return_shape_from_ast(root: &AstNode) -> ReturnShape {
-         | AstNode::Exists { .. }
-         | AstNode::CreateIndex { .. }
-         | AstNode::DropIndex { .. }
-+        | AstNode::GetIndexBuild { .. }
-         | AstNode::GetIndexOperation { .. }
-         | AstNode::RetryIndexOperation { .. }
-         | AstNode::AbortIndexOperation { .. } => ReturnShape::Scalar,
-```
-
-**File**: `crates/planner/src/ir/index_ddl.rs` (modified, +8/-3)
-```diff
-@@ -146,12 +146,17 @@ pub enum IndexDdlPlan {
-         /// Validated operation ID.
-         operation_id: IndexOperationId,
-     },
-+    /// Read the current build for an exact definition in the execution scope.
-+    GetBuild {
-+        /// Index definition to match.
-+        spec: IndexDdlCreateSpec,
-+    },
- }
- 
- impl IndexDdlPlan {
-     /// CREATE/DROP/RETRY/ABORT own a catalog transaction and must not share an
--    /// open graph write. [`Self::GetOperation`] is a status read and stays on
--    /// the request transaction already open.
-+    /// open graph write. Status reads by ID or definition can use the open
-+    /// request transaction.
-     ///
-     /// ```
-     /// use helix_planner::catalog::{IndexUniqueness, ScopedPropertyKey};
-@@ -175,7 +180,7 @@ impl IndexDdlPlan {
-     /// ```
-     pub const fn requires_isolated_catalog_transaction(&self) -> bool {
-         match self {
--            Self::GetOperation { .. } => false,
-+            Self::GetOperation { .. } | Self::GetBuild { .. } => false,
-             Self::Create { .. }
-             | Self::Drop { .. }
-             | Self::RetryOperation { .. }
-```
-
----
-
-### Incident Patch 2: `fda7fe6c` (2026-12-24)
-**Commit Message**: neo4j-migrate: restore Windows builds and check them in CI (#1420)
-
-Fixes HEL-1081
-
-The migrator is a workspace member. Its unconditional use of Tokio’s
-Unix signal module prevented Windows builds.
-
-- Register listeners before connecting to Neo4j or acquiring a lease. A
-registration error fails startup with the handler name. Only a delivered
-signal requests a graceful stop.
-- Handle SIGINT and SIGTERM on Unix. On Windows handle Ctrl+C,
-Ctrl+Break, console close and system shutdown. Windows can still force
-termination before cleanup completes.
-- Check the migrator binary on the Windows CLI runner and include
-migrator edits in both workflow path filters. This catches
-platform-specific compile errors without building the server test
-harness for this check.
-
-### Verification
-
-- `cargo check --locked -p helix-neo4j-migrate --bin
-helix-neo4j-migrate`
-- `cargo test --locked -p helix-neo4j-migrate` (99 tests including
-doctests)
-- `cargo fmt --all -- --check`
-- `python3 scripts/validate-cargo-target-references.py
---skip-test-filters`
-
-The migrator compile step passed on Windows 2025. On macOS, SIGINT and
-SIGTERM each stopped a live offline migration with exit 75. Both
-restarts passed full v
-
-**File**: `.github/workflows/cli-tests.yml` (modified, +5/-0)
-```diff
-@@ -8,6 +8,7 @@ on:
-       - "Cargo.lock"
-       - "crates/cli/**"
-       - "crates/metrics/**"
-+      - "tools/neo4j-migrate/**"
-       - "sdks/typescript/**"
-       - "docs/database/helix-db/start-here/quickstart.mdx"
-   push:
-@@ -18,6 +19,7 @@ on:
-       - "Cargo.lock"
-       - "crates/cli/**"
-       - "crates/metrics/**"
-+      - "tools/neo4j-migrate/**"
-       - "sdks/typescript/**"
-       - "docs/database/helix-db/start-here/quickstart.mdx"
-   schedule:
-@@ -61,6 +63,9 @@ jobs:
-         working-directory: sdks/typescript
-       - name: Validate locked workspace metadata
-         run: cargo metadata --locked --format-version 1 --no-deps
-+      - name: Check the Neo4j migrator on Windows
-+        if: runner.os == 'Windows'
-+        run: cargo check --locked -p helix-neo4j-migrate --bin helix-neo4j-migrate
-       - name: Unit and binary integration tests
-         run: cargo test --locked -p helix-metrics -p helix-cli --all-targets
- 
-```
-
-**File**: `tools/neo4j-migrate/src/main.rs` (modified, +56/-8)
-```diff
-@@ -212,20 +212,21 @@ async fn main() -> anyhow::Result<ExitCode> {
-     };
-     match cli.command {
-         Command::Run(args) => {
-+            // Install on the startup path so registration errors fail the
-+            // command before it connects to Neo4j or acquires a lease.
-+            let signal = shutdown_signal()?;
-             let stats = Arc::new(Stats::default());
-             let phase = Arc::new(std::sync::Mutex::new("starting"));
-             let reporter =
-                 stats::spawn_reporter(stats.clone(), phase.clone(), Duration::from_secs(10));
-             let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
-             tokio::spawn(async move {
--                let mut term =
--                    tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
--                        .expect("installing the SIGTERM handler");
--                tokio::select! {
--                    _ = tokio::signal::ctrl_c() => {}
--                    _ = term.recv() => {}
--                }
--                tracing::info!("stop requested; finishing the current batch");
-+                let Some(signal) = signal.await else {
-+                    tracing::error!("shutdown signal streams closed without a stop request");
-+                    stop_tx.closed().await;
-+                    return;
-+                };
-+                tracing::info!(signal, "stop requested; finishing the current batch");
-                 let _ = stop_tx.send(true);
-             });
-             let options = Options {
-@@ -351,6 +352,45 @@ async fn main() -> anyhow::Result<ExitCode> {
-     }
- }
- 
-+/// Register all listeners synchronously. Only a delivered event requests a
-+/// graceful stop. The OS may still force termination during host shutdown.
-+#[cfg(unix)]
-+fn shutdown_signal() -> anyhow::Result<impl Future<Output = Option<&'static str>>> {
-+    use anyhow::Context as _;
-+    use tokio::signal::unix::{signal, SignalKind};
-+
-+    let mut interrupt = signal(SignalKind::interrupt()).context("installing the SIGINT handler")?;
-+    let mut terminate =
-+        signal(SignalKind::terminate()).context("installing the SIGTERM handler")?;
-+    Ok(async move {
-+        tokio::select! {
-+            Some(()) = interrupt.recv() => Some("SIGINT"),
-+            Some(()) = terminate.recv() => Some("SIGTERM"),
-+            else => None,
-+        }
-+    })
-+}
-+
-+#[cfg(windows)]
-+fn shutdown_signal() -> anyhow::Result<impl Future<Output = Option<&'static str>>> {
-+    use anyhow::Context as _;
-+    use tokio::signal::windows;
-+
-+    let mut interrupt = windows::ctrl_c().context("installing the Ctrl+C handler")?;
-+    let mut ctrl_break = windows::ctrl_break().context("installing the Ctrl+Break handler")?;
-+    let mut close = windows::ctrl_close().context("installing the console close handler")?;
-+    let mut shutdown = windows::ctrl_shutdown().context("installing the shutdown handler")?;
-+    Ok(async move {
-+        tokio::select! {
-+            Some(()) = interrupt.recv() => Some("Ctrl+C"),
-+            Some(()) = ctrl_break.recv() => Some("Ctrl+Break"),
-+            Some(()) = close.recv() => Some("console close"),
-+            Some(()) = shutdown.recv() => Some("system shutdown"),
-+            else => None,
-+        }
-+    })
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -360,6 +400,14 @@ mod tests {
-         <Cli as clap::CommandFactory>::command().debug_assert();
-     }
- 
-+    #[tokio::test]
-+    async fn installing_listeners_does_not_request_a_stop() {
-+        let signal = shutdown_signal().unwrap();
-+        assert!(tokio::time::timeout(Duration::from_millis(20), signal)
-+            .await
-+            .is_err());
-+    }
-+
-     #[test]
-     fn tuning_defaults_parse() {
-         let Command::Run(args) = Cli::try_parse_from(["migrate", "run"]).unwrap().command else {
-```
-
----
-
-### Incident Patch 3: `863aed2a` (2026-12-24)
-**Commit Message**: Limit the memory a query over several ranges holds (#1487)
-
-## Problem
-
-A query over two or more range indexes reads them side by side until the
-smallest one ends. While it did that, it kept every entry it read from
-the first index in memory, values included.
-
-Over two huge ranges that is a lot of memory for one query, and nothing
-limited it. This came in with a7a2a4ee1 and has not been released.
-
-## Fix
+The distance kernels move from `spaces/` to `kernel/`, the SimHash code
+gathers in `simhash/`, and the vector benchmark fixtures leave the
+engine tree for `bench_internals/`. The first commit adds a test that
+pins which kernel each entry point runs on the current CPU, so the move
+is checked against it.
 
 ```diff
- read the ranges side by side until one ends
--  keep every entry of the first range
-+  keep the first 1 MiB of entries, then only read past the rest
-+  reopen the first range after the last entry kept
-```
+ crates/db/src/
+ ├── search/vector/
+-│   ├── spaces/{mod,simple,simple_sse,simple_avx,simple_neon}.rs
++│   ├── kernel/
++│   │   ├── mod.rs             # public entry points + float_simd, the one selection point
++│   │   ├── scalar.rs          # reference kernels
++│   │   ├── sse.rs, avx.rs, neon.rs
++│   │   └── agreement.rs       # test-only kernel agreement harness
+ │   ├── simhash/
++│   │   ├── hasher.rs          # SimHash, SimHasher (was unaligned_vector/simhash.rs)
++│   │   ├── rows.rs            # SimHashCache (was simhash/mod.rs)
+ │   │   └── mod.rs             # now only declares and re-exports
+-│   ├── benchmarks/{mod,batch,telemetry}.rs
+-│   └── cache/benchmark.rs
++└── bench_internals/
++    ├── mod.rs                 # re-exports, moved from lib.rs
++    └── vector/{mod,batch,memory,telem
 
-- Memory is now 1 MiB of entries, plus one bitmap per other range.
-- An entry is read at most twice.
-- Queries that fit in 1 MiB (about 17,000 integers) read exactly what
-they did before.
-- If reading fails part way, the scan now ends, so it can't carry on
-with rows missing.
-
-## Speed and memory
-
-`count()` over two ranges, release build, data in memory:
-
-| Rows per range | Before | After | Entries held, before | After |
-|---|---|---|---|---|
-| 20,000 integers | 197 ms | 182 ms | 1.2 MB | 1.1 MB |
-| 200,000 integers | 3,458 ms | 3,664 ms | 12.1 MB | 1.2 MB |
-| 200,000 str
-
-**File**: `crates/db/src/execution/interpreter/range_window_tests.rs` (modified, +69/-0)
+**File**: `crates/db/src/bench_internals/mod.rs` (added, +35/-0)
 ```diff
-@@ -1004,6 +1004,75 @@ async fn unlimited_two_edge_ranges_read_the_smaller_range_in_either_written_orde
-     db.close().await.unwrap();
- }
- 
-+/// Two broad ranges whose driver entries outgrow the race's buffer still
-+/// return every row once, reading only the driver entries past the buffer
-+/// again: `body` holds 60 values of 40 KB, of which 1 MB, 26 entries, is
-+/// buffered.
-+#[tokio::test]
-+async fn unlimited_two_ranges_buffer_a_bounded_part_of_the_driver() {
-+    let db = test_support::open_db_with_config(
-+        test_support::in_memory_config("unlimited-large-ranges")
-+            .with_range_index("Post", "createdAt")
-+            .with_range_index("Post", "body"),
-+    )
-+    .await;
-+    let mut ids = Vec::new();
-+    for created in 0..60_i64 {
-+        ids.push(
-+            test_support::add_node_with_properties(
-+                &db,
-+                "Post",
-+                vec![
-+                    ("createdAt", PropertyValue::I64(created)),
-+                    (
-+                        "body",
-+                        // Ties of ten, in descending creation order.
-+                        PropertyValue::from(format!(
-+                            "{:03}{}",
-+                            6 - created / 10,
-+                            "x".repeat(40 * 1024)
-+                        )),
-+                    ),
-+                ],
-+            )
-+            .await,
-+        );
-+    }
-+    let predicate = Predicate::and(vec![
-+        Predicate::gte("body", "0"),
-+        Predicate::gte("createdAt", 0),
-+    ]);
-+    let ascending = (0..6)
-+        .rev()
-+        .flat_map(|tie| ids[tie * 10..][..10].to_vec())
-+        .collect::<Vec<_>>();
-+    for (order, expected) in [
-+        (helix_ast::traversal::Order::Asc, ascending),
-+        (helix_ast::traversal::Order::Desc, ids.clone()),
-+    ] {
-+        let traversal = || {
-+            g().n_with_label_where("Post", predicate.clone())
-+                .order_by("body", order)
-+                .id()
-+        };
-+        assert_eq!(drivers(&db, traversal()), ["body"], "{order:?}");
-+        let (rows, reads) = run_counted(&db, traversal()).await;
-+        assert_eq!(node_ids(rows), expected, "{order:?}");
-+        assert_eq!(
-+            reads,
-+            Reads {
-+                records: 60,
-+                entries: 60 + 60 + 34,
-+                fallbacks: 0
-+            },
-+            "{order:?}"
-+        );
-+    }
-+    let (counted, _) = run_counted(&db, g().n_with_label_where("Post", predicate).count()).await;
-+    assert_eq!(counted, ExecutionValue::Count(60));
-+    db.close().await.unwrap();
-+}
-+
- /// Every raced range joins the race, and the first index to end, wherever it
- /// sits among the filters, is the set the driver checks.
- ///
-```
-
-**File**: `crates/db/src/index_lifecycle/secondary.rs` (modified, +3/-0)
-```diff
-@@ -16373,6 +16373,9 @@ pub(crate) use exact::RangeScanCounters;
- #[cfg(test)]
- mod ordered_tests;
- 
-+#[cfg(test)]
-+mod race_tests;
-+
- #[cfg(test)]
- mod test_read_counters;
- 
-```
-
-**File**: `crates/db/src/index_lifecycle/secondary/exact/ordered.rs` (modified, +115/-49)
-```diff
-@@ -123,17 +123,49 @@ impl Lane<'_> {
-     }
- }
- 
-+/// The bytes of driver entries a [race](DriverRows::race) buffers before it
-+/// stops, so a buffer is larger by at most one entry.
-+///
-+/// That is some 17,000 integer entries, or 4,000 of 200-byte strings; a race
-+/// that stops within them reads the driver once. Reading the rest again made
-+/// counts over larger in-memory ranges take up to 1.4 times as long as an
-+/// unbounded buffer did; a buffer of 4 MiB saved 6% of that.
-+const RACE_BUFFER_BYTES: usize = 1024 * 1024;
-+
-+/// An open scan of a driver range, with what opened it, so that a
-+/// [race](DriverRows::race) can open the rest of it again.
-+struct DriverScan {
-+    bounds: (Bound<Bytes>, Bound<Bytes>),
-+    order: slatedb::IterationOrder,
-+    rows: slatedb::DbIterator,
-+}
-+
-+impl DriverScan {
-+    async fn open(
-+        lane: Lane<'_>,
-+        reader: &(impl DbReadOps + Sync),
-+        bounds: (Bound<Bytes>, Bound<Bytes>),
-+        order: slatedb::IterationOrder,
-+    ) -> Result<Self> {
-+        Ok(Self {
-+            rows: lane.scan(reader, bounds.clone(), order).await?,
-+            bounds,
-+            order,
-+        })
-+    }
-+}
-+
- /// A driver range's index entries: those a [race](Self::race) buffered,
- /// then the rest of its scan.
- struct DriverRows {
-     buffered: VecDeque<CheckedEntry>,
-     /// Admits `buffered` until it drains.
-     memory: Option<query_resources::Reservation>,
--    live: Option<slatedb::DbIterator>,
-+    live: Option<DriverScan>,
- }
- 
- impl DriverRows {
--    fn new(live: Option<slatedb::DbIterator>) -> Self {
-+    fn new(live: Option<DriverScan>) -> Self {
-         Self {
-             buffered: VecDeque::new(),
-             memory: None,
-@@ -152,10 +184,10 @@ impl DriverRows {
-         progress: &dyn ExactRangeScanProgress,
-     ) -> Result<Option<CheckedEntry>> {
-         let Some(entry) = self.buffered.pop_front() else {
--            let Some(rows) = &mut self.live else {
-+            let Some(scan) = &mut self.live else {
-                 return Ok(None);
-             };
--            let Some(row) = rows.next().await? else {
-+            let Some(row) = scan.rows.next().await? else {
-                 self.live = None;
-                 return Ok(None);
-             };
-@@ -169,14 +201,26 @@ impl DriverRows {
- 
-     /// Read the driver's entries in step with the entries of every raced
-     /// `residual` range's own index, one entry of each per round, until one
--    /// of them ends; the driver's entries read are buffered, in order, for
--    /// [`Self::next`].
-+    /// of them ends; the first of the driver's entries read are buffered, in
-+    /// order, for [`Self::next`].
-+    ///
-+    /// Once [`RACE_BUFFER_BYTES`] are buffered, the race only counts further
-+    /// driver entries, and the scan after the last one buffered is then opened
-+    /// again. So however many entries it reads, a race reads none more than
-+    /// twice, and holds that buffer and one bitmap of owners per raced range.
-+    ///
-+    /// `reader` must still show what it did when the driver's scan was opened.
-+    /// It may change once this returns: no scan is opened later, not even when
-+    /// the buffer drains.
-+    ///
-+    /// A race that fails ends the driver, which then yields nothing rather
-+    /// than skip the entries that were read but not buffered.
-     ///
-     /// Returns the owners of the raced index that ended first, or `None`
-     /// when the driver ended first or no range is raced. Either way every
-     /// index read at most one entry more than the smaller of the driver and
-     /// the raced index that ended, and the scan then verifies at most that
--    /// many records: the driver's buffered entries, or the driver entries
-+    /// many records: those of the driver's entries, or of the driver entries
-     /// whose owners the returned set holds. The set's owners are unverified,
-     /// so the caller keeps checking the residual on each record. Without
-     /// statistics, this bounds an unlimited intersection's record reads by
-@@ -188,9 +232,9 @@ impl DriverRows {
-         residual: &[ResidualRange],
-         progress: &dyn ExactRangeScanProgress,
-     ) -> Result<Option<bitmap::Bitmap>> {
--        if self.live.is_none() {
-+        let Some(mut scan) = self.live.take() else {
-             return Ok(None);
--        }
-+        };
-         let budget = progress.budget();
-         let mut raced = Vec::new();
-         for residual in residual {
-@@ -220,40 +264,60 @@ impl DriverRows {
-             ));
-         }
-         if raced.is_empty() {
-+            self.live = Some(scan);
-             return Ok(None);
-         }
-+        let mut buffered = VecDeque::new();
-         let mut memory = budget.map(|budget| budget.reserve(0)).transpose()?;
--        loop {
-+        let mut bytes = 0;
-+        // Whether the driver was read past its last buffered entry.
-+        let mut read_past = false;
-+        let first_to_end = 'race: loop {
-             progress.checkpoint()?;
-```
-
-**File**: `crates/db/src/index_lifecycle/secondary/race_tests.rs` (added, +749/-0)
-```diff
-@@ -0,0 +1,749 @@
-+//! Raced ranges whose driver has more entries than the race buffers.
+@@ -0,0 +1,35 @@
++//! Internal fixtures driven by the `db` benchmarks.
 +//!
-+//! Values are padded so that a few hundred rows outgrow the buffer. Both
-+//! serving paths must return what checking every row would, in index order,
-+//! whether or not the driver's scan was opened again part way.
-+use std::ops::RangeInclusive;
-+use std::sync::atomic::{AtomicUsize, Ordering};
++//! Benchmarks are separate crates and cannot reach `cfg(test)` code, so the
++//! `bench-internals` feature exposes exactly the fixtures they measure. It is
++//! not part of the supported API and no production build enables it. Test
++//! builds compile the vector memory fixture too, so its own test runs with
++//! the library's.
 +
-+use helix_planner::ir::RangeScanIteration::{self, Forward, Reverse};
-+use proptest::prelude::*;
++pub(crate) mod vector;
 +
-+use super::tests::{active_read_handle, test_db};
-+use super::*;
-+use crate::config::SecondaryIndexDefinition;
-+use crate::encoding::v2::values::property::encode_properties;
-+use crate::query_resources::Budget;
++#[cfg(all(feature = "bench-internals", feature = "index-lifecycle-testing"))]
++pub use crate::execution::interpreter::text_transaction_benchmark::{
++    run_text_transaction_batch_benchmark_sample, TextTransactionBatchBenchmarkCase,
++    TextTransactionBatchBenchmarkSample,
++};
++#[cfg(feature = "bench-internals")]
++pub use crate::index_lifecycle::secondary::hot_path_benchmark::{
++    benchmark_million_sequential_id_bitmap, SecondaryEqualityHotPathFixture,
++    SecondaryEqualityInsertMode, SecondaryEqualityInsertSample, SecondaryEqualityInspection,
++    SecondaryEqualityLookupInspection, SecondaryEqualityMillionBitmapSample,
++    SecondaryEqualityReadMode, SecondaryEqualityReadSample,
++};
++#[cfg(feature = "bench-internals")]
++pub use crate::search::text::{
++    FtsPrefilterBenchmarkCase, FtsPrefilterBenchmarkFixture, FtsPrefilterBenchmarkLayout,
++    FtsPrefilterBenchmarkSample, FtsPrefilterBenchmarkStrategy,
++};
++#[cfg(feature = "bench-internals")]
++pub use vector::{
++    VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
++    VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload,
++};
++pub use vector::{
++    VectorMemoryBenchmarkFixture, VectorMemoryBenchmarkShape, VectorMemoryBenchmarkStore,
++};
+```
+
+**File**: `crates/db/src/bench_internals/vector/batch.rs` (renamed, +7/-7)
+```diff
+@@ -25,13 +25,13 @@ use crate::index_lifecycle::IndexElementKind;
+ 
+ use crate::search::vector::distance::{with_distance, Distance};
+ use crate::search::vector::{
+-    benchmark_telemetry_snapshot, record_benchmark_cache_stats, reset_benchmark_telemetry, Item,
+-    MeasuredVectorTransaction, SearchParams, SearchResult, ValidatedVectorGenerationHandle,
++    Item, MeasuredVectorTransaction, SearchParams, SearchResult, ValidatedVectorGenerationHandle,
+     VectorBuildSession, VectorDimension, VectorDistanceMetric, VectorGenerationIdentity,
+-    VectorIndex, VectorIndexConfig, VectorMetadataOpen, VectorMutationBenchmarkTelemetry,
+-    VectorWriteRecorder,
++    VectorIndex, VectorIndexConfig, VectorMetadataOpen, VectorWriteRecorder,
+ };
+ 
++use super::telemetry::{self, VectorMutationBenchmarkTelemetry};
 +
-+/// One element: its driver value, `tie`, padded to `width`, and its raced
-+/// `age`.
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+struct Row {
-+    id: u64,
-+    tie: u16,
-+    width: usize,
-+    age: i64,
-+}
+ const PHYSICAL_NAME: &str = "vector-batch-insert-benchmark";
+ const PROPERTY_NAME: &str = "embedding";
+ const RECALL_K: usize = 10;
+@@ -298,7 +298,7 @@ impl VectorBatchBenchmarkFixture {
+ 
+     /// Runs exactly one one-transaction sample.
+     pub async fn run_sample(&self) -> Result<VectorBatchBenchmarkSample> {
+-        reset_benchmark_telemetry();
++        telemetry::reset();
+         let total_started = Instant::now();
+         let transaction = self
+             .db
+@@ -314,7 +314,7 @@ impl VectorBatchBenchmarkFixture {
+         transaction.commit().await.map_err(HelixDbError::from)?;
+         let commit = commit_started.elapsed();
+         let total = total_started.elapsed();
+-        let telemetry = benchmark_telemetry_snapshot();
++        let telemetry = telemetry::snapshot();
+ 
+         let (unique_final_rows, unique_final_bytes, graph_digest) = self.graph_digest().await?;
+         let recall = self.recall().await?;
+@@ -364,7 +364,7 @@ impl VectorBatchBenchmarkFixture {
+                 .await?;
+             staging.flush(&write)?.enforce_limits(&write)?.admit();
+         }
+-        record_benchmark_cache_stats(session.stats());
++        telemetry::record_cache_stats(session.stats());
+         Ok(())
+     }
+ 
+```
+
+**File**: `crates/db/src/bench_internals/vector/memory.rs` (renamed, +1/-1)
+```diff
+@@ -14,7 +14,6 @@ use slatedb::config::Settings;
+ use slatedb::object_store::local::LocalFileSystem;
+ use slatedb::{Db, WriteBatch};
+ 
+-use super::store::{VectorMemoryAdmissionBudget, VectorMemoryStore};
+ use crate::encoding::keys::scope::DataScope;
+ use crate::encoding::keys::{DataKey, DataKeyKind};
+ use crate::encoding::v2::keys::indexes::vector::{
+@@ -27,6 +26,7 @@ use crate::encoding::v2::values::indexes::vector::neighbors::encode_upper_neighb
+ use crate::encoding::v2::values::indexes::vector::simhash::encode_simhash;
+ use crate::encoding::NodeId;
+ use crate::error::HelixDbError;
++use crate::search::vector::{VectorMemoryAdmissionBudget, VectorMemoryStore};
+ 
+ /// Rows written per SlateDB batch while building the fixture.
+ const BUILD_BATCH_ROWS: usize = 8_192;
+```
+
+**File**: `crates/db/src/bench_internals/vector/mod.rs` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++//! Vector benchmark fixtures and the counters the batch benchmark reads.
++//!
++//! The batch fixture and its counters compile only with `bench-internals`;
++//! the memory fixture also compiles in test builds for its own test.
 +
-+impl Row {
-+    fn name(self) -> PropertyValue {
-+        PropertyValue::String(format!("{:04}{}", self.tie, "x".repeat(self.width)))
-+    }
-+}
++#[cfg(feature = "bench-internals")]
++mod batch;
++mod memory;
++#[cfg(feature = "bench-internals")]
++pub(crate) mod telemetry;
 +
-+/// A query for the elements whose `tie` is in `ties` and whose `age` is in
-+/// every range of `ages`, each of which is raced.
-+#[derive(Debug, Clone)]
-+struct Wanted {
-+    ties: RangeInclusive<u16>,
-+    ages: Vec<RangeInclusive<i64>>,
-+}
-+
-+impl Wanted {
-+    /// Every `tie`, raced against the ages of at most `age`.
-+    fn aged_up_to(age: i64) -> Self {
-+        Self {
-+            ties: 0..=9_999,
-+            ages: vec![i64::MIN..=age],
-+        }
-+    }
-+}
-+
-+/// Elements range-indexed on `name`, which drives, and `age`, which is raced.
-+/// The two indexes have opposite directions, so each has its own lane.
-+struct Elements {
-+    db: slatedb::Db,
-+    name: ActiveIndexHandle,
-+    age: ActiveIndexHandle,
-+}
-+
-+impl Elements {
-+    async fn new(kind: IndexElementKind, direction: RangeIndexDirection, rows: &[Row]) -> Self {
-+        let db = test_db("raced-ranges").await;
-+        let definition = |property, direction| {
-+            match kind {
-+                IndexElementKind::Node => {
-+                    SecondaryIndexDefinition::node_range_with_direction("Post", property, direction)
-+                }
-+                IndexElementKind::Edge => {
-+                    SecondaryIndexDefinition::edge_range_with_direction("LINK", property, direction)
-+                }
++#[cfg(feature = "bench-internals")]
++pub use batch::{
++    VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
++    VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload,
++};
++pub use memory::{
++    VectorMemoryBenchmarkFixture, VectorMemoryBenchmarkShape, VectorMemoryBenchmarkStore,
++};
+```
+
+**File**: `crates/db/src/bench_internals/vector/telemetry.rs` (renamed, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ 
+ use std::sync::atomic::{AtomicU64, Ordering};
+ 
+-use crate::search::vector::hnsw::mutation::VectorBuildSessionStats;
++use crate::search::vector::VectorBuildSessionStats;
+ 
+ #[derive(Default)]
+ struct Counters {
+```
+
+**File**: `crates/db/src/lib.rs` (modified, +3/-30)
+```diff
+@@ -25,6 +25,9 @@ mod test_isolation;
+ 
+ pub mod backup;
+ mod batch_reads;
++#[cfg(any(test, feature = "bench-internals"))]
++#[doc(hidden)]
++pub mod bench_internals;
+ #[cfg(feature = "async-index-benchmark")]
+ #[doc(hidden)]
+ pub mod benchmark;
+@@ -58,36 +61,6 @@ mod write_runtime;
+ 
+ pub use runtime_dependencies::{IndexRuntimeReadiness, ProcessLocalDatabaseToken};
+ 
+-/// Internal fixtures driven by the `db` benchmarks.
+-///
+-/// Benchmarks are separate crates and cannot reach `cfg(test)` code, so the
+-/// `bench-internals` feature exposes exactly the fixtures they measure. It is
+-/// not part of the supported API and no production build enables it.
+-#[cfg(feature = "bench-internals")]
+-#[doc(hidden)]
+-pub mod bench_internals {
+-    #[cfg(feature = "index-lifecycle-testing")]
+-    pub use crate::execution::interpreter::text_transaction_benchmark::{
+-        run_text_transaction_batch_benchmark_sample, TextTransactionBatchBenchmarkCase,
+-        TextTransactionBatchBenchmarkSample,
+-    };
+-    pub use crate::index_lifecycle::secondary::hot_path_benchmark::{
+-        benchmark_million_sequential_id_bitmap, SecondaryEqualityHotPathFixture,
+-        SecondaryEqualityInsertMode, SecondaryEqualityInsertSample, SecondaryEqualityInspection,
+-        SecondaryEqualityLookupInspection, SecondaryEqualityMillionBitmapSample,
+-        SecondaryEqualityReadMode, SecondaryEqualityReadSample,
+-    };
+-    pub use crate::search::text::{
+-        FtsPrefilterBenchmarkCase, FtsPrefilterBenchmarkFixture, FtsPrefilterBenchmarkLayout,
+-        FtsPrefilterBenchmarkSample, FtsPrefilterBenchmarkStrategy,
+-    };
+-    pub use crate::search::vector::{
+-        VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
+-        VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload, VectorMemoryBenchmarkFixture,
+-        VectorMemoryBenchmarkShape, VectorMemoryBenchmarkStore,
+-    };
+-}
+-
+ /// Release-scale soak entry points, compiled only with `production-scale`.
+ #[cfg(feature = "production-scale")]
+ #[doc(hidden)]
+```
+
+**File**: `crates/db/src/search/vector/benchmarks/mod.rs` (removed, +0/-13)
+```diff
+@@ -1,13 +0,0 @@
+-//! Vector benchmark support compiled only with `bench-internals`.
+-
+-mod batch;
+-mod telemetry;
+-
+-pub use batch::{
+-    VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
+-    VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload,
+-};
+-pub(crate) use telemetry::{
+-    observe_retained_payload, record_cache_stats, record_delete, record_multi_get,
+-    record_point_get, record_put, record_scan, reset, snapshot, VectorMutationBenchmarkTelemetry,
+-};
+```
+
+**File**: `crates/db/src/search/vector/cache/mod.rs` (modified, +0/-2)
+```diff
+@@ -1,7 +1,5 @@
+ //! Resident vector-cache ownership, hydration, and commit effects.
+ 
+-#[cfg(any(test, feature = "bench-internals"))]
+-pub(super) mod benchmark;
+ pub(super) mod commit;
+ pub(super) mod hydration;
+ pub(super) mod part_warm;
+```
+
+---
+
+### Incident Patch 2: `3a56f2f0` (2026-12-27)
+**Commit Message**: Give vector build source-row and admission rules one owner (#1456)
+
+The serial and bulk vector builds each had their own copy of the row
+rules: how many input bytes a row costs, when a row blocks the build,
+and when a batch is full. Both now use one module,
+`driver/source_row.rs`. The bulk build also resolves its physical layout
+once per step and checks for stale in-memory state in one place.
+
+```diff
+ index_lifecycle/vector/
+ ├── driver.rs            # serial build
+-│     invalid_source, own size and output-limit checks
++│     calls source_row
+ └── driver/
+     ├── bulk.rs
+-    │     row_blocker, own output-limit check, a stale-state guard per arm
++    │     calls source_row; BuildState::holds(stored) once per turn
++    └── source_row.rs    # input_bytes, document (or the row's blocker),
++                         # admission → Admit | BatchFull | Blocked, scan_finished
+```
+
+**Stored bytes:** unchanged. The vector goldens pinned in #1438 pass,
+including the rows a one-thread bulk build writes.
+
+**Behaviour:** no client-visible change to build results. One progress
+detail differs: a bulk build that stops at an oversized row now counts
+that row in `members_read`.
+
+**Tests:** added fi
+
+**File**: `crates/db/src/index_lifecycle/vector/driver.rs` (modified, +71/-80)
+```diff
+@@ -63,7 +63,7 @@ use crate::search::vector::{
+ 
+ #[cfg(test)]
+ use super::vector_document;
+-use super::{stored_vector_document, VectorIndexedDocument};
++use super::VectorIndexedDocument;
+ use crate::index_lifecycle::outbox::{
+     CleanupEnd, CommittedOperationStep, CommittedStepState, IndexOperationDriver,
+     IndexOperationStepExecution, IndexOperationStepPermit, IndexOperationStepResult,
+@@ -88,6 +88,7 @@ use crate::index_lifecycle::{
+ use crate::transaction::Mutation;
+ 
+ mod bulk;
++mod source_row;
+ #[cfg(test)]
+ pub(crate) use bulk::StatusGate;
+ pub(crate) use bulk::{BulkBuildCommit, VectorBuildReports};
+@@ -2128,7 +2129,7 @@ async fn current_or_next_mapping(
+             let key = Bytes::copy_from_slice(cursor.as_bytes());
+             let decoded = decode_mapping(scope, &key, &value, operation)?;
+             return Ok(Some(MappingCleanupRow {
+-                input_bytes: key.len().saturating_add(value.len()) as u64,
++                input_bytes: source_row::input_bytes(&key, &value),
+                 key,
+                 cursor: cursor.clone(),
+                 value: decoded,
+@@ -2144,7 +2145,7 @@ async fn current_or_next_mapping(
+     };
+     let value = decode_mapping(scope, &row.key, &row.value, operation)?;
+     Ok(Some(MappingCleanupRow {
+-        input_bytes: row.key.len().saturating_add(row.value.len()) as u64,
++        input_bytes: source_row::input_bytes(&row.key, &row.value),
+         cursor: IndexCursor::try_new(row.key.clone()).map_err(operation_error)?,
+         key: row.key,
+         value,
+@@ -2536,7 +2537,7 @@ async fn delete_delta_and_applied_rows(
+             let Some(row) = rows.next().await? else {
+                 break;
+             };
+-            let input_bytes = row.key.len().saturating_add(row.value.len()) as u64;
++            let input_bytes = source_row::input_bytes(&row.key, &row.value);
+             let output_bytes = row.key.len() as u64;
+             if !accounting.can_admit_input(input_bytes)
+                 || !accounting.can_admit_output(VectorWriteMeasurement::zero(), 1, output_bytes)
+@@ -2788,12 +2789,13 @@ async fn step_build<D: Distance>(
+     build_cache: &VectorBuildCache,
+     bulk: &bulk::BulkBuilds,
+ ) -> Result<VectorStepResult> {
+-    let scan_step = |stored| bulk::ScanStep {
++    let scan_step = |stored, layout| bulk::ScanStep {
+         db,
+         transaction,
+         scope,
+         operation,
+         record,
++        layout,
+         definition,
+         stored,
+         limits,
+@@ -2827,16 +2829,20 @@ async fn step_build<D: Distance>(
+             .await
+         }
+         VectorBuildStage::Scan(progress) => {
++            let IndexStateVectorPhysical { layout } =
++                IndexStateVectorPhysical::from_record(record)?;
+             step_scan::<D>(
+-                &scan_step(&bulk::StoredScan::Serial(progress.clone())),
++                &scan_step(&bulk::StoredScan::Serial(progress.clone()), layout),
+                 build_cache,
+                 bulk,
+             )
+             .await
+         }
+         VectorBuildStage::BulkBuild(progress) => {
++            let IndexStateVectorPhysical { layout } =
++                IndexStateVectorPhysical::from_record(record)?;
+             step_scan::<D>(
+-                &scan_step(&bulk::StoredScan::Bulk(progress.clone())),
++                &scan_step(&bulk::StoredScan::Bulk(progress.clone()), layout),
+                 build_cache,
+                 bulk,
+             )
+@@ -3495,10 +3501,7 @@ async fn scan_source<D: Distance>(
+     .await?
+     else {
+         return Ok(VectorStepResult::ordinary(progressed_build(
+-            VectorBuildStage::ValidateDescriptor(PrefixScanProgress {
+-                cursor: None,
+-                counters: progress.counters,
+-            }),
++            source_row::scan_finished(progress.counters),
+         )));
+     };
+     let target = VectorPlanTarget::build(scope, operation, record)?;
+@@ -3529,34 +3532,28 @@ async fn scan_source<D: Distance>(
+             }
+         };
+         let entity_id = row.entity_id;
+-        let input_bytes = row.key.len().saturating_add(row.value.len()) as u64;
+-        if !accounting.can_admit_input(input_bytes) {
+-            if accounting.is_empty() {
++        let input_bytes = source_row::input_bytes(&row.key, &row.value);
++        let document = match source_row::document(
++            definition,
++            accounting.input_room(),
++            entity_id,
++            input_bytes,
++            &row.value,
++            &mut scratch,
++        ) {
++            Ok(document) => document,
++            Err(_) if !accounting.is_empty() => {
++                exhausted = false;
++                break;
 +            }
-+            .unwrap()
-+        };
-+        let opposite = match direction {
-+            RangeIndexDirection::Asc => RangeIndexDirection::Desc,
-+            RangeIndexDirection::Desc => RangeIndexDirection::Asc,
-+        };
-+        let elements = Self {
-+            name: active_read_handle(&db, definition("name", direction)).await,
-+            age: active_read_handle(&db, definition("age", opposite)).await,
-+            db,
-+        };
-+        let mut batch = slatedb::WriteBatch::new();
-+        for (key, value) in rows.iter().flat_map(|&row| elements.stored(row)) {
-+            batch.put(key, value);
++            Err(blocker) => {
+                 transaction.get(&row.key).await?;
+                 return Ok(VectorStepResult::ordinary(
+-                    IndexOperationStepResult::Blocked(IndexOperationBlocker::OversizedEntity {
+-                        entity_kind: definition.element_kind(),
+-               
+```
+
+**File**: `crates/db/src/index_lifecycle/vector/driver/bulk.rs` (modified, +157/-231)
+```diff
+@@ -449,10 +449,9 @@ use slatedb::{Db, DbTransaction, IsolationLevel};
+ 
+ use super::{
+     corruption, delete_delta_and_applied_rows, delete_physical_namespace, deterministic_layer,
+-    lifecycle_write_measurement, measurement_error, operation_error, progressed_build,
+-    stage_applied, AppliedStateTransition, CleanupWorkOutcome, IndexStateVectorPhysical,
+-    PhysicalCleanupOutcome, PhysicalRows, VectorBatchAccounting, VectorCleanupResume,
+-    VectorPlanTarget, VectorStepResult,
++    lifecycle_write_measurement, measurement_error, operation_error, progressed_build, source_row,
++    stage_applied, AppliedStateTransition, CleanupWorkOutcome, PhysicalCleanupOutcome,
++    PhysicalRows, VectorBatchAccounting, VectorCleanupResume, VectorPlanTarget, VectorStepResult,
+ };
+ use crate::config::{
+     self, IndexLifecycleScanTuning, SearchIndexBatchLimits, VectorBulkBuildMemory,
+@@ -467,14 +466,14 @@ use crate::index_lifecycle::label_source::{self, LabelRead, LabelSource};
+ use crate::index_lifecycle::outbox::{
+     self, CommittedStepState, IndexOperationStepResult, StepCounters, VectorPlanningUsage,
+ };
+-use crate::index_lifecycle::vector::{stored_vector_document, VectorIndexedDocument};
++use crate::index_lifecycle::vector::VectorIndexedDocument;
+ use crate::index_lifecycle::worker::IndexWorkerWakeHandle;
+ use crate::index_lifecycle::{
+     BulkBuildAttempts, BulkBuildProgress, IndexCursor, IndexElementKind, IndexEntityId,
+     IndexGenerationId, IndexId, IndexOperationBlocker, IndexOperationId, IndexOperationRecord,
+-    IndexRecordV2, OperationCounters, PrefixScanProgress, SourceScanProgress,
+-    ValidatedVectorIndexDefinition, VectorBuildPath, VectorBuildStage, VectorBulkBuildPhase,
+-    VectorBulkBuildWait, VectorPhysicalIndexId, VectorPhysicalLayout, VectorSerialBuildReason,
++    IndexRecordV2, OperationCounters, SourceScanProgress, ValidatedVectorIndexDefinition,
++    VectorBuildPath, VectorBuildStage, VectorBulkBuildPhase, VectorBulkBuildWait,
++    VectorPhysicalIndexId, VectorPhysicalLayout, VectorSerialBuildReason,
+ };
+ use crate::search::vector::{
+     self, distance, BulkConstruction, BulkGraph, BulkParameters, BulkVectors, Distance, LinkChange,
+@@ -1514,6 +1513,37 @@ enum BuildState {
+ }
+ 
+ impl BuildState {
++    /// A build that deletes what its generation's namespace stores, from the
++    /// start, and then does `then`.
++    fn discarding(physical_index_id: VectorPhysicalIndexId, then: AfterDiscard) -> Self {
++        Self::Discarding {
++            physical_index_id,
++            resume: None,
++            deleted: 0,
++            then,
 +        }
-+        // The database rejects an empty batch.
-+        if !rows.is_empty() {
-+            elements.db.write(batch).await.unwrap();
-+        }
-+        elements
 +    }
 +
-+    /// The driver entry, the raced entry and the record of `row`.
-+    fn stored(&self, row: Row) -> [(Bytes, Bytes); 3] {
-+        let id = IndexEntityId::new(row.id);
-+        let entry = |handle: &ActiveIndexHandle, value: &PropertyValue| {
-+            let definition = handle.secondary_definition().unwrap();
-+            let RangeValueProjection::Indexed(value) =
-+                project_range_value(value, storage_direction(handle))
-+            else {
-+                panic!("test values are indexable");
-+            };
++    /// Whether what this process holds in this state is still what `stored`
++    /// says. A state that is not was overtaken by something else that moved
++    /// the scan, an unreported commit or another process, which may have
++    /// stored rows; the build decides again from what is stored.
++    fn holds(&self, stored: &StoredScan) -> bool {
++        match self {
++            Self::Undecided | Self::Serial => true,
++            // Only the bulk stage has rows to delete.
++            Self::Discarding { .. } => matches!(stored, StoredScan::Bulk(_)),
++            // The scan the build was to start.
++            Self::Fresh { stored: held, .. } => held == stored,
++            // An attempt whose count did not land never started.
++            Self::Starting(starting) => stored.is_bulk(&starting.attempt),
++            Self::Preparing(preparation) => stored.is_bulk(&preparation.attempt),
++            // The stored rows are discarded where the graph is left behind.
++            Self::Writing(writing) => stored.is_bulk(&writing.committed),
++            Self::Blocking(_) => stored.is_unstarted(),
++        }
++    }
++
+     /// What the status reports of a build in this state.
+     fn activity(&self) -> Option<Activity> {
+         match self {
+@@ -1583,6 +1613,9 @@ pub(super) struct ScanStep<'a> {
+     pub(super) scope: DataScope,
+     pub(super) operation: &'a IndexOperationRecord,
+     pub(super) record: &'a IndexRecordV2,
++    /// The physical layout `record` gives the generation, resolved once for
++    /// the step.
++    pub(super) layout: VectorPhysicalLayout,
+     pub(super) definition: &'a ValidatedVectorIndexDefinition,
+     pub(super) stored: &'a StoredScan,
+     pub(super) limits: SearchIndexBatchLimits,
+@@ -1808,6 +1841,9 @@ impl BulkBuilds {
+         let operation_id = step.operation.operation_id();
+         let ran = |result: VectorStepResult| Ok(Stepped::Ran(ScanOutcome::Bulk(Box::new(result))));
+         'steps: loop {
++            if !state.holds(step.stored) {
++                *state = BuildState::Undecided;
++            }
+             let next = match &mut *state {
+                 BuildState::Serial => {
+                     return Ok(Stepped::Ran(match step.stored {
+@@ -1827,8 +1863,9 @@ impl BulkBuilds {
+                     resume,
+                     ..
+                 } => match step.stored {
+-                    // Only th
+```
+
+**File**: `crates/db/src/index_lifecycle/vector/driver/source_row.rs` (added, +129/-0)
+```diff
+@@ -0,0 +1,129 @@
++//! The rules a vector build applies to each source row and each planned
++//! entity, the same in its serial scan ([`super::scan_source`]) and in every
++//! pass of a bulk build ([`super::bulk`]).
++//!
++//! A step blocks only while it has staged nothing (see
++//! [`crate::index_lifecycle::outbox::IndexOperationStepResult::Blocked`]): a
++//! row or an entity that would block a step behind admitted ones ends that
++//! step instead, and the next step, which starts at it, blocks on it.
++//!
++//! [`input_bytes`] is also what every other row a vector step reads, in
++//! validation and cleanup, charges against the step's input limit.
++
++use crate::encoding::v2::values::property::view;
++use crate::index_lifecycle::vector::{stored_vector_document, VectorIndexedDocument};
++use crate::index_lifecycle::{
++    IndexElementKind, IndexEntityId, IndexOperationBlocker, OperationCounters, PrefixScanProgress,
++    ValidatedVectorIndexDefinition, VectorBuildStage,
++};
++use crate::search::vector::VectorWriteMeasurement;
++
++use super::VectorBatchAccounting;
++
++/// Bytes a row that a step reads charges against the step's input limit: its
++/// key and its value.
++#[inline]
++pub(super) fn input_bytes(key: &[u8], value: &[u8]) -> u64 {
++    key.len().saturating_add(value.len()) as u64
++}
++
++/// The vector document of the source row of `entity_id`, whose stored value
++/// is `value` and whose [`input_bytes`] are `input_bytes`, or the blocker the
++/// row gives a step that has read nothing.
++///
++/// A row larger than `input_room`, the input bytes the step may still read,
++/// is [`IndexOperationBlocker::OversizedEntity`] and is not decoded; a row
++/// that does not decode to what `definition` requires is
++/// [`IndexOperationBlocker::InvalidSourceData`]. `input_room` is the whole
++/// input limit for a step that has read nothing, the only step a row blocks,
++/// so that is the limit the blocker names. `Ok(None)` is a row the index
++/// does not hold.
++#[inline]
++pub(super) fn document(
++    definition: &ValidatedVectorIndexDefinition,
++    input_room: u64,
++    entity_id: IndexEntityId,
++    input_bytes: u64,
++    value: &[u8],
++    scratch: &mut view::Scratch,
++) -> Result<Option<VectorIndexedDocument>, IndexOperationBlocker> {
++    let entity_kind = definition.element_kind();
++    if input_bytes > input_room {
++        return Err(IndexOperationBlocker::OversizedEntity {
++            entity_kind,
++            entity_id,
++            observed: input_bytes,
++            limit: input_room,
++        });
++    }
++    stored_vector_document(definition, value, scratch).map_err(|_| {
++        IndexOperationBlocker::InvalidSourceData {
++            entity_kind,
++            entity_id,
++        }
++    })
++}
++
++/// What a step does with an entity it has planned.
++#[derive(Debug, PartialEq, Eq)]
++pub(super) enum Admission {
++    /// The plan fits beside what the step staged.
++    Admit,
++    /// The plan does not fit beside what the step staged: the step ends
++    /// before the entity.
++    BatchFull,
++    /// No step can admit the plan, and this one staged nothing.
++    Blocked(IndexOperationBlocker),
++}
++
++/// The admission of the entity `entity_id` of `entity_kind` whose plan writes
++/// `entity_bytes`, into a step whose vector writes with the plan come to
++/// `cumulative`, and which stages `lifecycle_operations` and
++/// `lifecycle_bytes` of lifecycle rows beside it.
++///
++/// A plan over the single-vector limit fits no step. Otherwise the step's
++/// output with the plan must fit the output limits, operations and bytes; a
++/// step that staged nothing blocks on what does not, naming its bytes even
++/// where operations are what ran out.
++pub(super) fn admission(
++    accounting: &VectorBatchAccounting,
++    entity_kind: IndexElementKind,
++    entity_id: IndexEntityId,
++    entity_bytes: u64,
++    cumulative: VectorWriteMeasurement,
++    lifecycle_operations: u64,
++    lifecycle_bytes: u64,
++) -> Admission {
++    let limits = accounting.limits;
++    let (observed, limit) = if entity_bytes > limits.max_single_vector_output_bytes().get() {
++        (entity_bytes, limits.max_single_vector_output_bytes().get())
++    } else if !accounting.can_admit_output(cumulative, lifecycle_operations, lifecycle_bytes) {
++        (
++            cumulative
++                .encoded_bytes()
++                .saturating_add(accounting.lifecycle_bytes)
++                .saturating_add(lifecycle_bytes),
++            limits.max_output_bytes().get(),
++        )
++    } else {
++        return Admission::Admit;
++    };
++    if !accounting.nothing_staged() {
++        return Admission::BatchFull;
++    }
++    Admission::Blocked(IndexOperationBlocker::OversizedEntity {
++        entity_kind,
++        entity_id,
++        observed,
++        limit,
++    })
++}
++
++/// The stage a build's scan stores once it has read its whole source:
++/// validation from the start, with the scan's `counters`.
++pub(super) fn scan_finished(counters: OperationCounters) -> Vector
+```
+
+**File**: `crates/db/tests/unit/vector_bulk_build_contracts.rs` (modified, +270/-0)
+```diff
+@@ -3427,6 +3427,276 @@ async fn a_row_invalid_after_the_read_pass_blocks_at_its_entity() {
+     db.close().await.expect("vector test database closes");
+ }
+ 
++/// The blocker `operation_id` is blocked with.
++async fn stored_blocker(db: &Db, operation_id: IndexOperationId) -> IndexOperationBlocker {
++    let operation = read_operation(db, SCOPE, operation_id).await;
++    let IndexOperationExecutionState::Blocked(blocker) = operation.execution_state() else {
++        panic!("the build is blocked: {:?}", operation.execution_state());
++    };
++    blocker.clone()
++}
++
++/// Builds the standard source with entity 100's row replaced by `row`, with
++/// `driver` and `limits`, and returns the blocker the build blocks with. The
++/// row is written before the build starts, or, with `after_read`, once the
++/// build has counted its attempt and written its first step, so that only
++/// the write pass of a bulk build meets it.
++async fn blocker_of_row(
++    name: &str,
++    driver: &VectorIndexDriver,
++    row: Bytes,
++    limits: SearchIndexBatchLimits,
++    after_read: bool,
++) -> (IndexOperationBlocker, Option<VectorBuildPath>) {
++    let db = test_db(name).await;
++    let definition = definition(None);
++    seed_standard(&db).await;
++    let mut claim_sequence = 1;
++    if !after_read {
++        db.put(source_key(SCOPE, 100), row.clone())
++            .await
++            .expect("the blocking row is written");
++    }
++    let (build_id, _, _) = create_build(&db, SCOPE, &definition, SOURCE - 1).await;
++    if after_read {
++        drive_steps(
++            &db,
++            driver,
++            build_id,
++            &mut claim_sequence,
++            limits,
++            COUNT + 1,
++        )
++        .await;
++        db.put(source_key(SCOPE, 100), row)
++            .await
++            .expect("the blocking row is written");
++    }
++    assert_eq!(
++        drive(&db, driver, build_id, &mut claim_sequence, limits)
++            .await
++            .0,
++        CommittedOperationStep::Blocked,
++        "{name}"
++    );
++    let blocked = (
++        stored_blocker(&db, build_id).await,
++        driver.build_reports().path(build_id),
++    );
++    db.close().await.expect("vector test database closes");
++    blocked
++}
++
++/// A source row the serial scan blocks on blocks a bulk build with the very
++/// blocker the serial scan stores, field for field, whichever pass meets it:
++/// a row that does not decode, and a row larger than a step may read, met by
++/// the read pass or, written after it, by the write pass.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_bulk_build_blocks_on_a_source_row_with_the_serial_scans_blocker() {
++    let defaults = SearchIndexBackfillLimits::default().batch();
++    let small_input = SearchIndexBatchLimits::try_new(
++        defaults.max_entities(),
++        NonZeroU64::new(512).expect("input limit is positive"),
++        defaults.max_output_operations(),
++        defaults.max_output_bytes(),
++        defaults.max_single_vector_output_bytes(),
++    )
++    .expect("small input limits validate");
++    let mut padded = properties(vector_of(100), None);
++    padded.push(Property::new(
++        "padding",
++        PropertyValue::String("x".repeat(2_048)),
++    ));
++    let oversized = encode_properties(&padded);
++    let oversized_bytes = (source_key(SCOPE, 100).len() + oversized.len()) as u64;
++    let invalid = Bytes::from_static(b"malformed");
++    for (name, row, limits, expected) in [
++        (
++            "invalid",
++            invalid,
++            entity_limits(16),
++            IndexOperationBlocker::InvalidSourceData {
++                entity_kind: IndexElementKind::Node,
++                entity_id: IndexEntityId::new(100),
++            },
++        ),
++        (
++            "oversized",
++            oversized,
++            small_input,
++            IndexOperationBlocker::OversizedEntity {
++                entity_kind: IndexElementKind::Node,
++                entity_id: IndexEntityId::new(100),
++                observed: oversized_bytes,
++                limit: 512,
++            },
++        ),
++    ] {
++        let serial = blocker_of_row(
++            &format!("vector-serial-row-blocker-{name}"),
++            &driver(),
++            row.clone(),
++            limits,
++            false,
++        )
++        .await;
++        assert_eq!(
++            serial,
 +            (
-+                secondary_entry_key(
-+                    handle.scope(),
-+                    handle.index_id(),
-+                    handle.generation(),
-+                    definition,
-+                    CanonicalSecondaryValue::range(value),
-+                    id,
-+                )
-+                .unwrap(),
-+                encode_secondary_entry(&SecondaryEntryValue {
-+                    index_id: handle.index_id(),
-+                    generation: handle.generation(),
-+                    lane: definition_lane(definition),
-+                    entity_id: id,
-+                }),
++                expected.clone(),
++                Some(VectorBuildPath::Serial(
++                    VectorSerialBuildReason::BulkBuildsDisabled
++                ))
++            ),
++            "{name}"
++        );
++        for (pass, after_read, path) in [
++            ("read", false, None),
++            ("write", true, Some(VectorBuildPath::Bulk)),
++        ] {
++            let bulk = blocker_of_row(
++                &format!("vector-bulk-row-blocker-{name}-{pass}"),
++                &bulk_driver(2, BUDGET, 16),
++                row.clone(),
++                limits,
++                after_read,
 +            )
-+        };
-+        let definition = self.name.secondary_definition().unwrap();
-+        [
-+            entry(&self.name, &row.name()),
-+            entry(&self.age, &PropertyValue::I64(row.age)),
-+            (
-+                authoritative_property_key(
-+                    self.name.scope(),
-+                    IndexEntity {
-+                        kind: definition.element_kind(),
-+                        id,
-+                    },
-+                ),
-+                encode_properties(&[
-+                    Property::string("$label", definition.label().as_str()),
-+                    Property::new("name", row.name()),
-+                   
++  
+```
+
+---
+
+### Incident Patch 3: `9a0e4d55` (2026-12-27)
+**Commit Message**: Build vector cache stores once and publish them immutable (#1455)
+
+A cache load filled the same mutable store type that searches read. So
+lookups carried a fallback branch for chunks still being filled, and
+unpublished or retired stores had to be cleared by hand. A load now
+fills a `VectorMemoryStoreBuilder`. `build()` seals every chunk, and the
+finished store is handed to the registry by value.
+
+```diff
+ load
+-  store = Arc::new(VectorMemoryStore::new(..)); store.insert_*(..)
+-  reservation.finish(store) -> bool
+-  not published, or retired: store.clear()
++  builder = VectorMemoryStoreBuilder::new(..); builder.insert_*(..)
++  reservation.finish(builder.build())
++  not published, or retired: the registry drops it
+
+ chunks a lookup reads
+-  SealedChunks { buckets: [OnceLock<..>; 33] }, then open: Mutex<OpenChunk>
++  SealedChunks(Box<[Bytes]>)            // fixed after build
+```
+
+A replaced store is now dropped after the entry locks are released.
+Before, readers waiting on the entry lock could wait for that free.
+`VectorCacheRetirement` and the retirement count are gone; no production
+caller read them.
+
+**Stored bytes:** unchanged. The cache is memory only, and the vector
+goldens pin
+
+**File**: `crates/db/src/execution/interpreter/access/search/storage.rs` (modified, +3/-3)
+```diff
+@@ -1633,16 +1633,16 @@ mod tests {
+         >(identity)
+         .unwrap();
+         let snapshot = writer.inner_db().snapshot().unwrap();
+-        let store = Arc::new(crate::search::vector::VectorMemoryStore::new(
++        let mut store = crate::search::vector::VectorMemoryStoreBuilder::new(
+             DataScope::LegacyUnscoped,
+             generation.physical_index_id(),
+             snapshot.seq(),
+-        ));
++        );
+         store.insert_upper_vector(7, Bytes::from_static(b"invalid cached vector row"));
+         assert!(
+             writer
+                 .vector_cache_registry()
+-                .publish_hydrated(&generation, store)
++                .publish_hydrated(&generation, store.build())
+                 .await
+         );
+         drop(snapshot);
+```
+
+**File**: `crates/db/src/search/vector/access/read.rs` (modified, +9/-5)
+```diff
+@@ -129,7 +129,9 @@ mod tests {
+     use crate::encoding::keys::scope::DataScope;
+     use crate::search::vector::distance::{Cosine, Euclidean};
+     use crate::search::vector::VectorCacheRole;
+-    use crate::search::vector::{VectorDimension, VectorGenerationIdentity, VectorMemoryStore};
++    use crate::search::vector::{
++        VectorDimension, VectorGenerationIdentity, VectorMemoryStoreBuilder,
++    };
+ 
+     /// Builds one complete validated generation for factory boundary tests.
+     fn handle() -> ValidatedVectorGenerationHandle {
+@@ -158,11 +160,12 @@ mod tests {
+             registry
+                 .publish_hydrated(
+                     &handle,
+-                    Arc::new(VectorMemoryStore::new(
++                    VectorMemoryStoreBuilder::new(
+                         DataScope::LegacyUnscoped,
+                         handle.physical_index_id(),
+                         9,
+-                    ))
++                    )
++                    .build()
+                 )
+                 .await
+         );
+@@ -215,11 +218,12 @@ mod tests {
+             registry
+                 .publish_hydrated(
+                     &handle,
+-                    Arc::new(VectorMemoryStore::new(
++                    VectorMemoryStoreBuilder::new(
+                         DataScope::LegacyUnscoped,
+                         handle.physical_index_id(),
+                         9,
+-                    ))
++                    )
++                    .build()
+                 )
+                 .await
+         );
+```
+
+**File**: `crates/db/src/search/vector/cache/benchmark.rs` (modified, +9/-8)
+```diff
+@@ -192,15 +192,16 @@ impl VectorMemoryBenchmarkFixture {
+ 
+     /// Hydrates a fresh unbounded store from the reopened SSTs.
+     pub async fn hydrate(&self) -> Result<VectorMemoryBenchmarkStore, HelixDbError> {
+-        let store = VectorMemoryStore::new(self.scope, self.index_id, u64::MAX);
+         let started = Instant::now();
+-        let summary = store
+-            .load_descriptor_bound_with_budget(
+-                &self.db,
+-                VectorMemoryAdmissionBudget::Unbounded,
+-                None,
+-            )
+-            .await?;
++        let (store, summary) = VectorMemoryStore::load(
++            &self.db,
++            self.scope,
++            self.index_id,
++            u64::MAX,
++            VectorMemoryAdmissionBudget::Unbounded,
++            None,
++        )
++        .await?;
+         Ok(VectorMemoryBenchmarkStore {
+             store,
+             charged_bytes: summary.estimated_bytes,
+```
+
+**File**: `crates/db/src/search/vector/cache/commit.rs` (modified, +6/-9)
+```diff
+@@ -275,7 +275,7 @@ mod tests {
+     use slatedb::{DbTransaction, IsolationLevel};
+ 
+     use super::super::registry::{VectorCacheRegistry, VectorCacheRole};
+-    use super::super::store::VectorMemoryStore;
++    use super::super::store::{VectorMemoryStore, VectorMemoryStoreBuilder};
+     use super::*;
+     use crate::encoding::keys::scope::DataScope;
+     use crate::search::vector::distance::Cosine;
+@@ -450,18 +450,15 @@ mod tests {
+                 .unwrap();
+             let registry = VectorCacheRegistry::new(VectorCacheRole::Writer);
+             let handle = handle(1);
+-            let resident = Arc::new(VectorMemoryStore::new(
++            let mut builder = VectorMemoryStoreBuilder::new(
+                 DataScope::LegacyUnscoped,
+                 handle.physical_index_id(),
+                 db.snapshot().unwrap().seq(),
+-            ));
+-            resident.insert_upper_vector(7, Bytes::from_static(b"stale"));
+-            resident.insert_upper_vector(8, Bytes::from_static(b"untouched"));
+-            assert!(
+-                registry
+-                    .publish_hydrated(&handle, Arc::clone(&resident))
+-                    .await
+             );
++            builder.insert_upper_vector(7, Bytes::from_static(b"stale"));
++            builder.insert_upper_vector(8, Bytes::from_static(b"untouched"));
++            assert!(registry.publish_hydrated(&handle, builder.build()).await);
++            let resident = Arc::clone(registry.resident_guard_for(&handle).unwrap().store());
+             Self {
+                 gate,
+                 db,
+```
+
+**File**: `crates/db/src/search/vector/cache/hydration.rs` (modified, +4/-6)
+```diff
+@@ -216,13 +216,11 @@ pub(crate) async fn hydrate_active_generations(
+             match reservation.retain_if_current(snapshot.seq()).await {
+                 Ok(retained_bytes) => (retained_bytes, None),
+                 Err(reservation) => {
+-                    let store = Arc::new(VectorMemoryStore::new(
++                    let load = VectorMemoryStore::load(
++                        snapshot.as_ref(),
+                         handle.scope(),
+                         handle.physical_index_id(),
+                         snapshot.seq(),
+-                    ));
+-                    let load = store.load_descriptor_bound_with_budget(
+-                        snapshot.as_ref(),
+                         admission,
+                         shutdown.as_deref_mut(),
+                     );
+@@ -250,8 +248,8 @@ pub(crate) async fn hydrate_active_generations(
+                         outcome = VectorCacheHydrationOutcome::Outrun;
+                         continue;
+                     };
+-                    let summary = match loaded {
+-                        Ok(summary) => summary,
++                    let (store, summary) = match loaded {
++                        Ok(loaded) => loaded,
+                         // Dropping the reservation returns an initial entry to
+                         // `Vacant` or keeps a refreshed entry's published store.
+                         Err(error) => return Err(error),
+```
+
+**File**: `crates/db/src/search/vector/cache/node_tests.rs` (modified, +4/-4)
+```diff
+@@ -899,10 +899,10 @@ async fn publication_that_reclaims_a_partition_retires_its_cache_store() {
+         .vector_cache_registry()
+         .resident_guard_for(&source)
+         .is_err());
+-    assert_eq!(store.estimated_bytes(), 0, "retirement clears the store");
+-    assert!(
+-        store.get_simhash(id).is_none(),
+-        "retirement drops the doc's row"
++    assert_eq!(
++        Arc::strong_count(&store),
++        1,
++        "retirement releases the registry's store"
+     );
+     let (destination, _, _) = only_partition(&writer).await;
+     assert_ne!(
+```
+
+**File**: `crates/db/src/search/vector/cache/registry.rs` (modified, +168/-186)
+```diff
+@@ -12,8 +12,9 @@
+ //! Retirement changes the entry to retiring, which refuses new reservations and
+ //! guards, then takes the hydration slot and the reader lease exclusively, so it
+ //! waits until every reservation and guard has been dropped. It then acquires
+-//! the independent all-dirty publication guard, clears the exact store, and
+-//! closes the entry. Dropping a reservation or a guard touches no entry state.
++//! the independent all-dirty publication guard and closes the entry, dropping
++//! the registry's reference to its store. Dropping a reservation or a guard
++//! touches no entry state.
+ //! The observable lifecycle is `Vacant <-> Hydrating -> Ready -> Retiring ->
+ //! Closed` ([`VectorCacheLifecycle`]).
+ //!
+@@ -45,6 +46,8 @@ use parking_lot::{Mutex, RwLock};
+ use tokio::sync::{OwnedRwLockReadGuard, OwnedSemaphorePermit, Semaphore};
+ 
+ use super::store;
++#[cfg(test)]
++use super::store::VectorMemoryStoreBuilder;
+ use super::store::{
+     VectorMemoryDirtyRows, VectorMemoryPendingDirtyGuard, VectorMemoryPendingDirtyRows,
+     VectorMemoryStore,
+@@ -193,7 +196,7 @@ pub(crate) enum VectorCacheLifecycle {
+     Ready,
+     /// New reservations and guards are refused while existing ones drain.
+     Retiring,
+-    /// The store is cleared and may no longer issue guards or be hydrated.
++    /// The store is released and may no longer issue guards or be hydrated.
+     Closed,
+ }
+ 
+@@ -218,7 +221,8 @@ enum VectorCacheEntryState {
+     /// Refuses reservations and guards while they drain. A published store is
+     /// kept so commits resolving meanwhile still evict from it.
+     Retiring(Option<ResidentVectorCache>),
+-    /// Cleared; admits nothing until physical cleanup forgets the tombstone.
++    /// Store released; admits nothing until physical cleanup forgets the
++    /// tombstone.
+     Closed,
+ }
+ 
+@@ -362,12 +366,13 @@ impl VectorMemoryCacheEntry {
+         })
+     }
+ 
+-    /// Retires, drains, clears, and closes this exact generation entry.
++    /// Retires, drains, and closes this exact generation entry.
+     ///
+     /// The first call atomically refuses new reservations and guards. It then
+     /// waits for the live reservation and every guard, independently acquires
+-    /// the all-dirty guard plus publication lock, clears the store, and closes
+-    /// the entry. Cancellation leaves it retiring, so a retry resumes safely.
++    /// the all-dirty guard plus publication lock, and closes the entry. No
++    /// guard is left, so the store is freed with the registry's reference.
++    /// Cancellation leaves it retiring, so a retry resumes safely.
+     async fn retire(&self) {
+         {
+             let mut state = self.state.lock();
+@@ -386,12 +391,8 @@ impl VectorMemoryCacheEntry {
+         let _readers = self.readers.write().await;
+         let _all_dirty = self.pending_dirty.acquire_all();
+         let _publication = self.pending_dirty.lock_publish().await;
+-        let closed = std::mem::replace(&mut *self.state.lock(), VectorCacheEntryState::Closed);
+-        // `Closed` means a concurrent retirement finished while this one waited.
+-        let VectorCacheEntryState::Retiring(Some(resident)) = closed else {
+-            return;
+-        };
+-        resident.store.clear();
++        // Bound so the store is freed after the entry lock is released.
++        let _retired = std::mem::replace(&mut *self.state.lock(), VectorCacheEntryState::Closed);
+     }
+ }
+ 
+@@ -441,24 +442,33 @@ impl VectorCacheReservation {
+         retained.ok_or(self)
+     }
+ 
+-    /// Atomically publishes an immutable store under the commit lock.
++    /// Atomically publishes a built store under the commit lock.
+     ///
+     /// Existing guards keep their previous `Arc`. A store of equal visibility
+     /// replaces the published one, so a smaller admission share takes effect;
+     /// an older one is discarded. A commit that advanced the fence since the
+     /// reservation, or retirement, always wins. A store that is not published
+-    /// is cleared. Returns whether it was published.
+-    pub(crate) async fn finish(self, store: Arc<VectorMemoryStore>) -> bool {
+-        assert_eq!(store.scope(), self.entry.identity.scope());
+-        assert_eq!(store.index_id(), self.entry.identity.physical_index_id());
++    /// is dropped, and the registry is its only owner, so it is freed.
++    pub(crate) async fn finish(self, store: VectorMemoryStore) {
++        assert_eq!(
++            store.scope(),
++            self.entry.identity.scope(),
++            "a reservation publishes only a store of its own scope"
++        );
++        assert_eq!(
++            store.index_id(),
++            self.entry.identity.physical_index_id(),
++            "a reservation publishes only a store of its own physical index"
++        );
+         let visible_seq = store.visible_seq();
+         let resident = ResidentVectorCache {
+-            store,
++            store: Arc::new(store),
+             admission: self.admission,
+             hydrated_dirty_g
+```
+
+**File**: `crates/db/src/search/vector/cache/store.rs` (modified, +347/-466)
+```diff
+@@ -10,6 +10,11 @@
+ //! at a time. A bounded partial store remains correct because absent rows fall
+ //! back to the caller's stable storage view without mutating the snapshot.
+ //!
++//! A [`VectorMemoryStoreBuilder`] owns the rows while a load admits them.
++//! Building seals every slab chunk, so readers only ever see a finished
++//! [`VectorMemoryStore`]; afterwards commit eviction can remove rows but
++//! nothing adds one. A store's memory is freed when its last `Arc` drops.
++//!
+ //! # Resident layout
+ //!
+ //! Upper-row bytes are copied into slab chunks ([`VectorMemorySlab`])
+@@ -38,7 +43,7 @@
+ use std::collections::HashMap;
+ use std::ops::Range;
+ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+-use std::sync::{Arc, OnceLock};
++use std::sync::Arc;
+ use std::time::Instant;
+ 
+ use bytes::Bytes;
+@@ -74,9 +79,11 @@ const VECTOR_MEMORY_LOAD_MAX_FETCH_TASKS: usize = 4;
+ /// enough that concurrent searches spread over many counters; sealing trims
+ /// each chunk to its length, so the size costs no tail waste.
+ const VECTOR_MEMORY_SLAB_CHUNK_BYTES: usize = 16 * 1024;
+-/// Charged bytes for one chunk's handle: at most two table slots (buckets
+-/// double) and the `Bytes` shared header, rounded up to a 32-byte class.
+-const SLAB_CHUNK_HANDLE_BYTES: u64 = 2 * core::mem::size_of::<OnceLock<Bytes>>() as u64 + 32;
++/// Charged bytes for one chunk's handle: two 40-byte slots, which cover the
++/// chunk's `Bytes` handle in a chunk list that doubles while a load fills it,
++/// and the `Bytes` shared header, rounded up to a 32-byte class.
++const SLAB_CHUNK_HANDLE_BYTES: u64 = 2 * 40 + 32;
++const _: () = assert!(core::mem::size_of::<Bytes>() <= 40);
+ /// Charged index bytes for one SimHash entry.
+ const SIMHASH_INDEX_ENTRY_BYTES: u64 = hash_index_entry_bytes::<NodeId, SimHash>();
+ /// Charged index bytes for one node's upper-row entry.
+@@ -140,14 +147,32 @@ impl VectorMemoryAdmissionBudget {
+ }
+ 
+ /// Resident snapshot of upper-layer and SimHash rows for one physical index.
++///
++/// Only [`VectorMemoryStoreBuilder::build`] makes one, so a store never gains
++/// a row once readers can reach it; commit eviction only removes rows.
+ pub(crate) struct VectorMemoryStore {
++    scope: DataScope,
++    index_id: u64,
++    visible_seq: u64,
++    simhashes: DashMap<NodeId, SimHash>,
++    upper_nodes: DashMap<NodeId, UpperNodeRows>,
++    chunks: SealedChunks,
++    estimated_bytes: u64,
++}
++
++/// Exclusive owner of one store while its rows are admitted.
++///
++/// [`VectorMemoryStore::load`] fills one from storage; tests insert fixture
++/// rows directly. [`Self::build`] seals its slab into the store readers see.
++pub(crate) struct VectorMemoryStoreBuilder {
+     scope: DataScope,
+     index_id: u64,
+     visible_seq: u64,
+     simhashes: DashMap<NodeId, SimHash>,
+     upper_nodes: DashMap<NodeId, UpperNodeRows>,
+     slab: VectorMemorySlab,
+-    estimated_bytes: AtomicU64,
++    /// Bytes admitted rows were charged; fixture rows are not charged.
++    charged: u64,
+ }
+ 
+ /// Transaction-local set of memory-store rows modified by vector writes.
+@@ -610,9 +635,9 @@ impl Drop for VectorMemoryPendingDirtyGuard {
+     }
+ }
+ 
+-impl VectorMemoryStore {
+-    /// Create an empty memory store for `index_id`.
+-    pub fn new(scope: DataScope, index_id: u64, visible_seq: u64) -> Self {
++impl VectorMemoryStoreBuilder {
++    /// Starts an empty store for `index_id` in `scope`, hydrated at `visible_seq`.
++    pub(crate) fn new(scope: DataScope, index_id: u64, visible_seq: u64) -> Self {
+         Self {
+             scope,
+             index_id,
+@@ -627,85 +652,45 @@ impl VectorMemoryStore {
+                     .next_power_of_two(),
+             ),
+             slab: VectorMemorySlab::default(),
+-            estimated_bytes: AtomicU64::new(0),
++            charged: 0,
+         }
+     }
+ 
+-    /// Return the index id for this store.
+-    pub fn index_id(&self) -> u64 {
+-        self.index_id
+-    }
+-
+-    /// Data namespace this cache is isolated to.
+-    pub fn scope(&self) -> DataScope {
+-        self.scope
+-    }
+-
+-    /// Highest DB sequence this store may contain rows from.
+-    pub fn visible_seq(&self) -> u64 {
+-        self.visible_seq
+-    }
+-
+-    /// Return whether this store is safe for a transaction snapshot.
+-    pub fn is_visible_to_snapshot(&self, snapshot_seq: u64) -> bool {
+-        self.visible_seq == snapshot_seq
+-    }
+-
+-    /// Return whether this store is old enough for a commit-fenced snapshot.
+-    ///
+-    /// This is only the sequence half of writer visibility; the registry must
+-    /// also prove through the commit fence that no newer write is missing.
+-    pub fn is_usable_for_writer_snapshot(&self, snapshot_seq: u64) -> bool {
+-        self.visible_seq <= snapshot_seq
+-    }
+-
+-    /// Return the resident bytes charged by the last load.
+-    ///
+-    /// The charge is exact for row bytes and chunk handles and an upper bound
+-    /// for index memory (see the module's accounting notes). Rows evicted
+-    ///
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1494** (2026-12-27): Vector search reads in batches and learns what to skip from each query (HEL-1145) (@xav-db)
+- **PR #1493** (2026-12-27): Keep vectors, and copies of them, within reach of search (HEL-1117) (@xav-db)
+- **PR #1492** (2026-12-27): Report write conflicts as transaction errors in the UniFFI bindings (@xav-db)
+- **PR #1491** (2026-12-27): Retry unique key claims on every transaction conflict (@xav-db)
+- **PR #1490** (2026-12-27): Pin SlateDB: batch reads seek to each key (@xav-db)
 - **PR #1489** (2026-12-24): Read wide ranges beside a null check 64 KB at a time (@xav-db)
-- **PR #1487** (2026-12-24): Limit the memory a query over several ranges holds (@xav-db)
-- **PR #1486** (2026-12-24): Wake the index worker when an abort's caller goes away (@xav-db)
-- **PR #1485** (2026-12-24): Plan branches and repeats over a source known to be empty (@xav-db)
-- **PR #1484** (2026-12-23): Skip indexed rows when a wide range checks for null (@xav-db)
-- **PR #1478** (2026-12-23): Report the reads of Cypher counts served by a range index (@xav-db)
 
 ---
 
@@ -2922,21 +3323,45 @@ with rows missing.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. neo4j-migrate: bound index waits and fail cutover on incomplete builds
+## X. Move vector kernels, SimHash and bench fixtures into their own modules
 
 **RULE**:
-When implementing operations in `crates/ast/src/nesting.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/bench_internals/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2dacd113`: neo4j-migrate: bound index waits and fail cutover on incomplete builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d0f1ac3`: Move vector kernels, SimHash and bench fixtures into their own modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ast/src/nesting.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/bench_internals/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        | AstNode::GetIndexBuild { .. }
+//! Internal fixtures driven by the `db` benchmarks.
+//!
+//! Benchmarks are separate crates and cannot reach `cfg(test)` code, so the
+//! `bench-internals` feature exposes exactly the fixtures they measure. It is
+//! not part of the supported API and no production build enables it. Test
+//! builds compile the vector memory fixture too, so its own test runs with
+//! the library's.
+
+pub(crate) mod vector;
+
+#[cfg(all(feature = "bench-internals", feature = "index-lifecycle-testing"))]
+pub use crate::execution::interpreter::text_transaction_benchmark::{
+    run_text_transaction_batch_benchmark_sample, TextTransactionBatchBenchmarkCase,
+    TextTransactionBatchBenchmarkSample,
+};
+#[cfg(feature = "bench-internals")]
+pub use crate::index_lifecycle::secondary::hot_path_benchmark::{
+    benchmark_million_sequential_id_bitmap, SecondaryEqualityHotPathFixture,
+    SecondaryEqualityInsertMode, SecondaryEqualityInsertSample, SecondaryEqualityInspection,
+    SecondaryEqualityLookupInspection, SecondaryEqualityMillionBitmapSample,
+    SecondaryEqualityReadMode, SecondaryEqualityReadSample,
+};
+#[cfg(feature = "bench-internals")]
+pub use crate::search::text::{
+    FtsPrefilterBenchmarkCase, FtsPrefi
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2946,4 +3371,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2dacd113` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d0f1ac3` are properly handled with clean fallback behavior.

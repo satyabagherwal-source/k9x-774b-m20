@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "cc1e11d6",
+    "sourceVersion": "79313511",
     "license": "Apache-2.0",
-    "contentHash": "a5a730ffb493b201b990dcbaa6976d5420c9c281a0a423ad09c072c17802d05d",
-    "lastHarvestedAt": "2026-12-25T18:49:17.346Z",
+    "contentHash": "f901d5be28279bfce7affe5ced662ea8a787f82747b15abf8fef8355fb200548",
+    "lastHarvestedAt": "2026-12-28T19:19:37.262Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {

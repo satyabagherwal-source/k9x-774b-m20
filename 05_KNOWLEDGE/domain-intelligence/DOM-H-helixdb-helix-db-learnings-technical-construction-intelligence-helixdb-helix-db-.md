@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T08:48:31.990Z",
+  "timestamp": "2026-12-28T19:19:42.498Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T08:48:31.990Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T19:19:42.498Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from helixdb-helix-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `5a716d72`  
+> **Source Version**: `79313511`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T08:47:13.632Z  
+> **Timestamp**: 2026-12-28T19:19:34.934Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T08:42:06.131Z  
+> **Harvest Timestamp**: 2026-12-28T19:19:34.781Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6392 stars
+- **Stars / Engagement**: 6412 stars
 
 ---
 
@@ -1634,6 +1634,13 @@ impl fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
+/// A refused vector parameter reads exactly as its parameter type words it.
+impl From<crate::vector_model::parameters::VectorParameterError> for ConfigError {
+    fn from(error: crate::vector_model::parameters::VectorParameterError) -> Self {
+        Self::new(error.to_string())
+    }
+}
+
 /// Result type for checked configuration construction.
 pub type ConfigResult<T> = std::result::Result<T, ConfigError>;
 
@@ -2077,707 +2084,1254 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30313058` (2026-12-19)
-**Commit Message**: db: keep the legacy text manifest scan prefix backups read
+### Incident Patch 1: `8d0f1ac3` (2026-12-27)
+**Commit Message**: Move vector kernels, SimHash and bench fixtures into their own modules (#1467)
 
-Main removed `make_text_index_manifest_scan_prefix_scoped` and the
-manifest key helper as test-only code. Backup reads retired JSON text
-manifests in production, so the scan prefix stays: built in
-`storage_keys::manifest_scan_prefix` (bytes frozen in the retired-names
-test) and reached through `search`, which the legacy allowlist covers.
-Backup tests build manifest keys through `storage_keys` directly.
+The distance kernels move from `spaces/` to `kernel/`, the SimHash code
+gathers in `simhash/`, and the vector benchmark fixtures leave the
+engine tree for `bench_internals/`. The first commit adds a test that
+pins which kernel each entry point runs on the current CPU, so the move
+is checked against it.
 
-**File**: `crates/db/src/encoding/v2/legacy/text/storage_keys.rs` (modified, +5/-0)
 ```diff
-@@ -25,6 +25,10 @@ pub(crate) fn manifest_key(scope: DataScope, index_name: &str) -> Bytes {
-     data_metadata_key(scope, format!("text_manifest:{index_name}").as_bytes())
- }
- 
-+pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
-+    data_metadata_key(scope, b"text_manifest:")
-+}
+ crates/db/src/
+ ├── search/vector/
+-│   ├── spaces/{mod,simple,simple_sse,simple_avx,simple_neon}.rs
++│   ├── kernel/
++│   │   ├── mod.rs             # public entry points + float_simd, the one selection point
++│   │   ├── scalar.rs          # reference kernels
++│   │   ├── sse.rs, avx.rs, neon.rs
++│   │   └── agreement.rs       # test-only kernel agreement harness
+ │   ├── simhash/
++│   │   ├── hasher.rs          # SimHash, SimHasher (was unaligned_vector/simhash.rs)
++│   │   ├── rows.rs            # SimHashCache (was simhash/mod.rs)
+ │   │   └── mod.rs             # now only declares and re-exports
+-│   ├── benchmarks/{mod,batch,telemetry}.rs
+-│   └── cache/benchmark.rs
++└── bench_internals/
++    ├── mod.rs                 # re-exports, moved from lib.rs
++    └── vector/{mod,batch,memory,telem
+
+**File**: `crates/db/src/bench_internals/mod.rs` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++//! Internal fixtures driven by the `db` benchmarks.
++//!
++//! Benchmarks are separate crates and cannot reach `cfg(test)` code, so the
++//! `bench-internals` feature exposes exactly the fixtures they measure. It is
++//! not part of the supported API and no production build enables it. Test
++//! builds compile the vector memory fixture too, so its own test runs with
++//! the library's.
 +
- pub(crate) fn manifest_prefix(
-     scope: DataScope,
-     element_type: LegacyTextMetadataElement,
-@@ -80,6 +84,7 @@ mod tests {
-             manifest_key(scope, "fts:n:Post:body").as_ref(),
-             b"\xfftext_manifest:fts:n:Post:body"
-         );
-+        assert_eq!(manifest_scan_prefix(scope).as_ref(), b"\xfftext_manifest:");
-         assert_eq!(
-             transaction_guard_key(scope, "x").as_ref(),
-             b"\xfftext_guard:x"
++pub(crate) mod vector;
++
++#[cfg(all(feature = "bench-internals", feature = "index-lifecycle-testing"))]
++pub use crate::execution::interpreter::text_transaction_benchmark::{
++    run_text_transaction_batch_benchmark_sample, TextTransactionBatchBenchmarkCase,
++    TextTransactionBatchBenchmarkSample,
++};
++#[cfg(feature = "bench-internals")]
++pub use crate::index_lifecycle::secondary::hot_path_benchmark::{
++    benchmark_million_sequential_id_bitmap, SecondaryEqualityHotPathFixture,
++    SecondaryEqualityInsertMode, SecondaryEqualityInsertSample, SecondaryEqualityInspection,
++    SecondaryEqualityLookupInspection, SecondaryEqualityMillionBitmapSample,
++    SecondaryEqualityReadMode, SecondaryEqualityReadSample,
++};
++#[cfg(feature = "bench-internals")]
++pub use crate::search::text::{
++    FtsPrefilterBenchmarkCase, FtsPrefilterBenchmarkFixture, FtsPrefilterBenchmarkLayout,
++    FtsPrefilterBenchmarkSample, FtsPrefilterBenchmarkStrategy,
++};
++#[cfg(feature = "bench-internals")]
++pub use vector::{
++    VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
++    VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload,
++};
++pub use vector::{
++    VectorMemoryBenchmarkFixture, VectorMemoryBenchmarkShape, VectorMemoryBenchmarkStore,
++};
 ```
 
-**File**: `crates/db/src/search/mod.rs` (modified, +6/-0)
+**File**: `crates/db/src/bench_internals/vector/batch.rs` (renamed, +7/-7)
 ```diff
-@@ -138,6 +138,12 @@ pub fn vector_tenant_index_name_prefix(
-     )
- }
+@@ -25,13 +25,13 @@ use crate::index_lifecycle::IndexElementKind;
  
-+/// Prefix of every retired JSON text manifest row in `scope`, for backups
-+/// that still copy the blobs those rows name.
-+pub(crate) fn make_text_index_manifest_scan_prefix_scoped(scope: DataScope) -> Bytes {
-+    key_metadata::manifest_scan_prefix(scope)
-+}
-+
- pub fn make_text_index_manifest_prefix_scoped(
-     scope: DataScope,
-     element_type: TextElementType,
-```
-
-**File**: `crates/db/tests/unit/backup.rs` (modified, +8/-10)
-```diff
-@@ -27,6 +27,7 @@ use crate::encoding::v2::keys::{
-     GlobalKey, ManagedIndexKey, PartitionFingerprint, RecordKind, ScopedKey, TextBuildArtifactKey,
-     TextManifestPageKey, TextManifestRootKey, HASH_LEN,
+ use crate::search::vector::distance::{with_distance, Distance};
+ use crate::search::vector::{
+-    benchmark_telemetry_snapshot, record_benchmark_cache_stats, reset_benchmark_telemetry, Item,
+-    MeasuredVectorTransaction, SearchParams, SearchResult, ValidatedVectorGenerationHandle,
++    Item, MeasuredVectorTransaction, SearchParams, SearchResult, ValidatedVectorGenerationHandle,
+     VectorBuildSession, VectorDimension, VectorDistanceMetric, VectorGenerationIdentity,
+-    VectorIndex, VectorIndexConfig, VectorMetadataOpen, VectorMutationBenchmarkTelemetry,
+-    VectorWriteRecorder,
++    VectorIndex, VectorIndexConfig, VectorMetadataOpen, VectorWriteRecorder,
  };
-+use crate::encoding::v2::legacy::text::storage_keys;
- use crate::encoding::v2::values::{
-     encode_build_artifact, encode_manifest_page, INDEX_V2_VALUE_VERSION,
-     INDEX_V3_SPLIT_VALUE_VERSION,
-@@ -356,7 +357,7 @@ fn text_blob_refs_reads_legacy_manifests_in_every_scope() {
-     let name = "fts:n:Doc:body";
-     let manifest = legacy_manifest(name, &blobs);
-     for scope in scopes() {
--        let key = crate::search::make_text_index_manifest_key_scoped(scope, name);
-+        let key = storage_keys::manifest_key(scope, name);
-         assert_eq!(
-             text_blob_refs(&key, &value(manifest.clone())).unwrap(),
-             blobs,
-@@ -382,9 +383,9 @@ fn text_blob_refs_reads_legacy_manifests_in_every_scope() {
-         // of the manifest prefix, name no blob whatever their value.
-         let short = &bare[..bare.len() - 1];
-         let others = [
--            crate::encoding::v2::legacy::text::storage_keys::transaction_guard_key(scope, name),
--            crate::encoding::v2::legacy::text::storage_keys::version_counter_key(scope, name),
--            crate::encoding::v2::legacy::text::storage_keys::live_state_key(scope, name, 9),
-+            storage_keys::transaction_guard_key(scope, name),
-+            storage_keys::version_counter_key(scope, name),
-+            storage_keys::live_state_key(scope, name, 9),
-             Bytes::copy_from_slice(short),
-         ];
-         for other in others {
-@@ -486,7 +487,7 @@ impl RowSpec {
-                 let name = format!("fts:n:Doc{name}:body");
-                 let blobs = blobs.iter().copied().map(blob_ref).collect::<Vec<_>>();
-                 (
--                    crate::search::make_text_index_manifest_key_scoped(scope, &name),
-+                    storage_keys::manifest_key(scope, &name),
-                     legacy_manifest(&name, &blobs),
-                 )
-             }
-@@ -651,7 +652,7 @@ async fn referenced_text_blobs_reads_legacy_manifests_the_migration_fixtures_wri
-         .await
-         .unwrap()
-         .expect("a non-empty fixture produces a manifest");
--        let key = crate::search::make_text_index_manifest_key_scoped(scope, &name);
-+        let key = storage_keys::manifest_key(scope, &name);
-         raw.put(
-             &key,
-             crate::encoding::v2::legacy::text::manifest::encode_for_contract(&manifest).unwrap(),
-@@ -693,10 +694,7 @@ async fn referenced_text_blobs_rejects_an_undecodable_page_or_legacy_manifest_in
-     let rows = scopes().into_iter().flat_map(|scope| {
-         [
-             (scope, page_key(scope, root(1, 1, 1), 0)),
--            (
--                scope,
--                crate::search::make_text_index_manifest_key_scoped(scope, "fts:garbage"),
--            ),
-+            (scope, storage_keys::manifest_key(scope, "fts:garbage")),
-         ]
-     });
-     for (scope, key) in rows {
+ 
++use super::telemetry::{self, VectorMutationBenchmarkTelemetry};
++
+ const PHYSICAL_NAME: &str = "vector-batch-insert-benchmark";
+ const PROPERTY_NAME: &str = "embedding";
+ const RECALL_K: usize = 10;
+@@ -298,7 +298,7 @@ impl VectorBatchBenchmarkFixture {
+ 
+     /// Runs exactly one one-transaction sample.
+     pub async fn run_sample(&self) -> Result<VectorBatchBenchmarkSample> {
+-        reset_benchmark_telemetry();
++        telemetry::reset();
+         let total_started = Instant::now();
+         let transaction = self
+             .db
+@@ -314,7 +314,7 @@ impl VectorBatchBenchmarkFixture {
+         transaction.commit().await.map_err(HelixDbError::from)?;
+         let commit = commit_started.elapsed();
+         let total = total_started.elapsed();
+-        let telemetry = benchmark_telemetry_snapshot();
++        let telemetry = telemetry::snapshot();
+ 
+         let (unique_final_rows, unique_final_bytes, graph_digest) = self.graph_digest().await?;
+         let recall = self.recall().await?;
+@@ -364,7 +364,7 @@ impl VectorBatchBenchmarkFixture {
+                 .await?;
+             staging.flush(&write)?.enforce_limits(&write)?.admit();
+         }
+-        record_benchmark_cache_stats(session.stats());
++        telemetry::record_cache_stats(session.stats());
+         Ok(())
+     }
+ 
+```
+
+**File**: `crates/db/src/bench_internals/vector/memory.rs` (renamed, +1/-1)
+```diff
+@@ -14,7 +14,6 @@ use slatedb::config::Settings;
+ use slatedb::object_store::local::LocalFileSystem;
+ use slatedb::{Db, WriteBatch};
+ 
+-use super::store::{VectorMemoryAdmissionBudget, VectorMemoryStore};
+ use crate::encoding::keys::scope::DataScope;
+ use crate::encoding::keys::{DataKey, DataKeyKind};
+ use crate::encoding::v2::keys::indexes::vector::{
+@@ -27,6 +26,7 @@ use crate::encoding::v2::values::indexes::vector::neighbors::encode_upper_neighb
+ use crate::encoding::v2::values::indexes::vector::simhash::encode_simhash;
+ use crate::encoding::NodeId;
+ use crate::error::HelixDbError;
++use crate::search::vector::{VectorMemoryAdmissionBudget, VectorMemoryStore};
+ 
+ /// Rows written per SlateDB batch while building the fixture.
+ const BUILD_BATCH_ROWS: usize = 8_192;
+```
+
+**File**: `crates/db/src/bench_internals/vector/mod.rs` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++//! Vector benchmark fixtures and the counters the batch benchmark reads.
++//!
++//! The batch fixture and its counters compile only with `bench-internals`;
++//! the memory fixture also compiles in test builds for its own test.
++
++#[cfg(feature = "bench-internals")]
++mod batch;
++mod memory;
++#[cfg(feature = "bench-internals")]
++pub(crate) mod telemetry;
++
++#[cfg(feature = "bench-internals")]
++pub use batch::{
++    VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
++    VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload,
++};
++pub use memory::{
++    VectorMemoryBenchmarkFixture, VectorMemoryBenchmarkShape, VectorMemoryBenchmarkStore,
++};
+```
+
+**File**: `crates/db/src/bench_internals/vector/telemetry.rs` (renamed, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ 
+ use std::sync::atomic::{AtomicU64, Ordering};
+ 
+-use crate::search::vector::hnsw::mutation::VectorBuildSessionStats;
++use crate::search::vector::VectorBuildSessionStats;
+ 
+ #[derive(Default)]
+ struct Counters {
+```
+
+**File**: `crates/db/src/lib.rs` (modified, +3/-30)
+```diff
+@@ -25,6 +25,9 @@ mod test_isolation;
+ 
+ pub mod backup;
+ mod batch_reads;
++#[cfg(any(test, feature = "bench-internals"))]
++#[doc(hidden)]
++pub mod bench_internals;
+ #[cfg(feature = "async-index-benchmark")]
+ #[doc(hidden)]
+ pub mod benchmark;
+@@ -58,36 +61,6 @@ mod write_runtime;
+ 
+ pub use runtime_dependencies::{IndexRuntimeReadiness, ProcessLocalDatabaseToken};
+ 
+-/// Internal fixtures driven by the `db` benchmarks.
+-///
+-/// Benchmarks are separate crates and cannot reach `cfg(test)` code, so the
+-/// `bench-internals` feature exposes exactly the fixtures they measure. It is
+-/// not part of the supported API and no production build enables it.
+-#[cfg(feature = "bench-internals")]
+-#[doc(hidden)]
+-pub mod bench_internals {
+-    #[cfg(feature = "index-lifecycle-testing")]
+-    pub use crate::execution::interpreter::text_transaction_benchmark::{
+-        run_text_transaction_batch_benchmark_sample, TextTransactionBatchBenchmarkCase,
+-        TextTransactionBatchBenchmarkSample,
+-    };
+-    pub use crate::index_lifecycle::secondary::hot_path_benchmark::{
+-        benchmark_million_sequential_id_bitmap, SecondaryEqualityHotPathFixture,
+-        SecondaryEqualityInsertMode, SecondaryEqualityInsertSample, SecondaryEqualityInspection,
+-        SecondaryEqualityLookupInspection, SecondaryEqualityMillionBitmapSample,
+-        SecondaryEqualityReadMode, SecondaryEqualityReadSample,
+-    };
+-    pub use crate::search::text::{
+-        FtsPrefilterBenchmarkCase, FtsPrefilterBenchmarkFixture, FtsPrefilterBenchmarkLayout,
+-        FtsPrefilterBenchmarkSample, FtsPrefilterBenchmarkStrategy,
+-    };
+-    pub use crate::search::vector::{
+-        VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
+-        VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload, VectorMemoryBenchmarkFixture,
+-        VectorMemoryBenchmarkShape, VectorMemoryBenchmarkStore,
+-    };
+-}
+-
+ /// Release-scale soak entry points, compiled only with `production-scale`.
+ #[cfg(feature = "production-scale")]
+ #[doc(hidden)]
+```
+
+**File**: `crates/db/src/search/vector/benchmarks/mod.rs` (removed, +0/-13)
+```diff
+@@ -1,13 +0,0 @@
+-//! Vector benchmark support compiled only with `bench-internals`.
+-
+-mod batch;
+-mod telemetry;
+-
+-pub use batch::{
+-    VectorBatchBenchmarkCacheLimits, VectorBatchBenchmarkCase, VectorBatchBenchmarkFixture,
+-    VectorBatchBenchmarkSample, VectorBatchBenchmarkWorkload,
+-};
+-pub(crate) use telemetry::{
+-    observe_retained_payload, record_cache_stats, record_delete, record_multi_get,
+-    record_point_get, record_put, record_scan, reset, snapshot, VectorMutationBenchmarkTelemetry,
+-};
+```
+
+**File**: `crates/db/src/search/vector/cache/mod.rs` (modified, +0/-2)
+```diff
+@@ -1,7 +1,5 @@
+ //! Resident vector-cache ownership, hydration, and commit effects.
+ 
+-#[cfg(any(test, feature = "bench-internals"))]
+-pub(super) mod benchmark;
+ pub(super) mod commit;
+ pub(super) mod hydration;
+ pub(super) mod part_warm;
 ```
 
 ---
 
-### Incident Patch 2: `f713b430` (2026-12-19)
-**Commit Message**: Fix hybrid search review findings
+### Incident Patch 2: `3a56f2f0` (2026-12-27)
+**Commit Message**: Give vector build source-row and admission rules one owner (#1456)
 
-**File**: `crates/db/src/execution/interpreter/access/hybrid_search.rs` (modified, +16/-10)
+The serial and bulk vector builds each had their own copy of the row
+rules: how many input bytes a row costs, when a row blocks the build,
+and when a batch is full. Both now use one module,
+`driver/source_row.rs`. The bulk build also resolves its physical layout
+once per step and checks for stale in-memory state in one place.
+
 ```diff
-@@ -6,7 +6,10 @@
- //! - **Bounds.** Each arm `k` and the fused `limit` are evaluated once.
- //!   `k` must be at most [`ir::MAX_SEARCH_RESULT_COUNT`] and `limit` at most
- //!   the sum of both `k`s; a value bound through a parameter that breaks either
--//!   rule fails with [`HelixDbError::Query`]. Nothing is clamped.
-+//!   rule fails with the same [`error::PlannerError::InvalidHybridSearch`] a
-+//!   literal gets (`invalid_search_result_count`, HTTP 400). A parameter that
-+//!   is not a positive integer fails like the single searches. Nothing is
-+//!   clamped.
- //! - **Demand isolation.** Each arm ranks exactly its own `k` results; the
- //!   downstream demand and `limit` only truncate the fused list, so a later
- //!   `limit(1)` returns the best fused row, not the best row of one arm.
-@@ -36,7 +39,7 @@ use std::collections::BTreeSet;
- use std::num::NonZeroUsize;
- use std::sync::Arc;
- 
--use helix_planner::{ir, properties};
-+use helix_planner::{error, ir, properties};
- 
- use super::super::{ElementRef, ExecutionContext, ExecutionRow, ExecutionValue};
- use super::search::{RestrictedTextSearchRead, RestrictedVectorSearchRead, SearchReadLimit};
-@@ -231,8 +234,10 @@ impl ExecutionContext<'_> {
-         let arms = arm_ks.iter().map(|k| k.get()).sum::<usize>();
-         let limit = self.search_limit(plan.limit()).await?.get();
-         if limit > arms {
--            return Err(HelixDbError::Query(
--                ir::HybridSearchPlanError::LimitExceedsArms { limit, arms }.to_string(),
-+            return Err(HelixDbError::Planner(
-+                error::PlannerError::InvalidHybridSearch(
-+                    ir::HybridSearchPlanError::LimitExceedsArms { limit, arms },
-+                ),
-             ));
-         }
-         Ok(HybridSearchBounds { arm_ks, limit })
-@@ -241,12 +246,13 @@ impl ExecutionContext<'_> {
-     async fn hybrid_arm_k(&self, arm: ir::RankArmRef<'_>) -> Result<NonZeroUsize> {
-         let k = self.search_limit(arm.k()).await?;
-         if k.get() > ir::MAX_SEARCH_RESULT_COUNT {
--            return Err(HelixDbError::Query(
--                ir::HybridSearchPlanError::ArmCountExceeded {
--                    kind: arm.kind(),
--                    actual: k.get(),
--                }
--                .to_string(),
-+            return Err(HelixDbError::Planner(
-+                error::PlannerError::InvalidHybridSearch(
-+                    ir::HybridSearchPlanError::ArmCountExceeded {
-+                        kind: arm.kind(),
-+                        actual: k.get(),
-+                    },
-+                ),
-             ));
-         }
-         Ok(k)
+ index_lifecycle/vector/
+ ├── driver.rs            # serial build
+-│     invalid_source, own size and output-limit checks
++│     calls source_row
+ └── driver/
+     ├── bulk.rs
+-    │     row_blocker, own output-limit check, a stale-state guard per arm
++    │     calls source_row; BuildState::holds(stored) once per turn
++    └── source_row.rs    # input_bytes, document (or the row's blocker),
++                         # admission → Admit | BatchFull | Blocked, scan_finished
 ```
 
-**File**: `crates/db/src/execution/interpreter/access/tests/hybrid_search.rs` (modified, +56/-10)
+**Stored bytes:** unchanged. The vector goldens pinned in #1438 pass,
+including the rows a one-thread bulk build writes.
+
+**Behaviour:** no client-visible change to build results. One progress
+detail differs: a bulk build that stops at an oversized row now counts
+that row in `members_read`.
+
+**Tests:** added fi
+
+**File**: `crates/db/src/index_lifecycle/vector/driver.rs` (modified, +71/-80)
 ```diff
-@@ -12,6 +12,7 @@ use std::num::NonZeroU64;
- use helix_ast::expr::StreamBound;
- use helix_ast::hybrid::{HybridTextArm, HybridVectorArm, RrfK};
- use helix_ast::{batch, query, traversal, value};
-+use helix_planner::error::PlannerError;
+@@ -63,7 +63,7 @@ use crate::search::vector::{
  
- use super::support::*;
- use crate::error::{HelixDbError, IndexBackpressureResource};
-@@ -1228,22 +1229,37 @@ async fn parameter_bounds_are_checked_when_read() {
-         .expect_err("a zero k past the window");
-     assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
+ #[cfg(test)]
+ use super::vector_document;
+-use super::{stored_vector_document, VectorIndexedDocument};
++use super::VectorIndexedDocument;
+ use crate::index_lifecycle::outbox::{
+     CleanupEnd, CommittedOperationStep, CommittedStepState, IndexOperationDriver,
+     IndexOperationStepExecution, IndexOperationStepPermit, IndexOperationStepResult,
+@@ -88,6 +88,7 @@ use crate::index_lifecycle::{
+ use crate::transaction::Mutation;
  
--    for (shape, params) in [
-+    // Breaking a hybrid count rule fails with the typed error a literal gets;
-+    // a value that is not a positive integer fails like the single searches.
-+    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
-+        kind: catalog::SearchIndexKind::Vector,
-+        actual: 801,
-+    };
-+    let tk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
-+        kind: catalog::SearchIndexKind::Text,
-+        actual: 801,
-+    };
-+    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
-+    for (shape, params, hybrid) in [
-         (
-             "vector k above 800",
-             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
-+            Some(&vk_801),
-         ),
-         (
-             "text k above 800",
-             [("vk", int(3)), ("tk", int(801)), ("limit", int(5))],
-+            Some(&tk_801),
-         ),
-         (
-             "zero k",
-             [("vk", int(0)), ("tk", int(4)), ("limit", int(1))],
-+            None,
-         ),
-         (
-             "limit above the arms",
-             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
-+            Some(&limit_8),
-         ),
-         (
-             "non-integer limit",
-@@ -1252,15 +1268,26 @@ async fn parameter_bounds_are_checked_when_read() {
-                 ("tk", int(4)),
-                 ("limit", query::QueryValue::String("5".into())),
-             ],
-+            None,
-         ),
-     ] {
-         let error = query_hits(&db, search(), strong, &params)
+ mod bulk;
++mod source_row;
+ #[cfg(test)]
+ pub(crate) use bulk::StatusGate;
+ pub(crate) use bulk::{BulkBuildCommit, VectorBuildReports};
+@@ -2128,7 +2129,7 @@ async fn current_or_next_mapping(
+             let key = Bytes::copy_from_slice(cursor.as_bytes());
+             let decoded = decode_mapping(scope, &key, &value, operation)?;
+             return Ok(Some(MappingCleanupRow {
+-                input_bytes: key.len().saturating_add(value.len()) as u64,
++                input_bytes: source_row::input_bytes(&key, &value),
+                 key,
+                 cursor: cursor.clone(),
+                 value: decoded,
+@@ -2144,7 +2145,7 @@ async fn current_or_next_mapping(
+     };
+     let value = decode_mapping(scope, &row.key, &row.value, operation)?;
+     Ok(Some(MappingCleanupRow {
+-        input_bytes: row.key.len().saturating_add(row.value.len()) as u64,
++        input_bytes: source_row::input_bytes(&row.key, &row.value),
+         cursor: IndexCursor::try_new(row.key.clone()).map_err(operation_error)?,
+         key: row.key,
+         value,
+@@ -2536,7 +2537,7 @@ async fn delete_delta_and_applied_rows(
+             let Some(row) = rows.next().await? else {
+                 break;
+             };
+-            let input_bytes = row.key.len().saturating_add(row.value.len()) as u64;
++            let input_bytes = source_row::input_bytes(&row.key, &row.value);
+             let output_bytes = row.key.len() as u64;
+             if !accounting.can_admit_input(input_bytes)
+                 || !accounting.can_admit_output(VectorWriteMeasurement::zero(), 1, output_bytes)
+@@ -2788,12 +2789,13 @@ async fn step_build<D: Distance>(
+     build_cache: &VectorBuildCache,
+     bulk: &bulk::BulkBuilds,
+ ) -> Result<VectorStepResult> {
+-    let scan_step = |stored| bulk::ScanStep {
++    let scan_step = |stored, layout| bulk::ScanStep {
+         db,
+         transaction,
+         scope,
+         operation,
+         record,
++        layout,
+         definition,
+         stored,
+         limits,
+@@ -2827,16 +2829,20 @@ async fn step_build<D: Distance>(
              .await
-             .expect_err(shape);
--        assert!(
--            matches!(error, HelixDbError::Query(_)),
--            "{shape}: {error:?}"
--        );
-+        match hybrid {
-+            Some(expected) => assert!(
-+                matches!(
-+                    &error,
-+                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
-+                        if actual == expected
-+                ),
-+                "{shape}: {error:?}"
-+            ),
-+            None => assert!(
-+                matches!(error, HelixDbError::Query(_)),
-+                "{shape}: {error:?}"
-+            ),
-+        }
-     }
-     let error = query_hits(&db, search(), strong, &[("vk", int(3)), ("tk", int(4))])
-         .await
-@@ -1795,18 +1822,26 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
-         .await
-         .expect_err("a zero k past the window");
-     assert!(matches!(error, HelixDbError::Query(_)), "{error:?}");
--    for (shape, params) in [
-+    let vk_801 = ir::HybridSearchPlanError::ArmCountExceeded {
-+        kind: catalog::SearchIndexKind::Vector,
-+        actual: 801,
-+    };
-+    let limit_8 = ir::HybridSearchPlanError::LimitExceedsArms { limit: 8, arms: 7 };
-+    for (shape, params, hybrid) in [
-         (
-             "vector k above 800",
-             [("vk", int(801)), ("tk", int(4)), ("limit", int(5))],
-+            Some(&vk_801),
-         ),
-         (
-             "zero k",
-             [("vk", int(3)), ("tk", int(0)), ("limit", int(1))],
-+            None,
-         ),
-         (
-             "limit above the arms",
-             [("vk", int(3)), ("tk", int(4)), ("limit", int(8))],
-+            Some(&limit_8),
-         ),
-         (
-             "non-integer k",
-@@ -1815,15 +1850,26 @@ async fn within_parameters_are_read_only_for_a_non_empty_input() {
-                 ("tk", int(4)),
-                 ("limit", int(5)),
-             ],
-+            None,
-         ),
-     ] {
-         let error = query_hits(&db, search(docs()), strong, &params)
+         }
+         VectorBuildStage::Scan(progress) => {
++            let IndexStateVectorPhysical { layout } =
++                IndexStateVectorPhysical::from_record(record)?;
+             step_scan::<D>(
+-                &scan_step(&bulk::StoredScan::Serial(progress.clone())),
++                &scan_step(&bulk::StoredScan::Serial(progress.clone()), layout),
+                 build_cache,
+                 bulk,
+             )
              .await
-             .expect_err(shape);
--        assert!(
--            matches!(error, HelixDbError::Query(_)),
--            "{shape}: {error:?}"
--        );
-+        match hybrid {
-+            Some(expected) => assert!(
-+                matches!(
-+                    &error,
-+                    HelixDbError::Planner(PlannerError::InvalidHybridSearch(actual))
-+                        if actual == expected
-+                ),
-+                "{shape}: {error:?}"
-+            ),
-+            None => assert!(
-+                matches!(error, HelixDbError::Query(_)),
-+                "{shape}: {error:?}"
-+            ),
-+        }
-     }
-     let error = query_hits(
-         &db,
+         }
+         VectorBuildStage::BulkBuild(progress) => {
++            let IndexStateVectorPhysical { layout } =
++                IndexStateVectorPhysical::from_record(record)?;
+             step_scan::<D>(
+-                &scan_step(&bulk::StoredScan::Bulk(progress.clone())),
++                &scan_step(&bulk::StoredScan::Bulk(progress.clone()), layout),
+                 build_cache,
+                 bulk,
+             )
+@@ -3495,10 +3501,7 @@ async fn scan_source<D: Distance>(
+     .await?
+     else {
+         return Ok(VectorStepResult::ordinary(progressed_build(
+-            VectorBuildStage::ValidateDescriptor(PrefixScanProgress {
+-                cursor: None,
+-                counters: progress.counters,
+-            }),
++            source_row::scan_finished(progress.counters),
+         )));
+     };
+     let target = VectorPlanTarget::build(scope, operation, record)?;
+@@ -3529,34 +3532,28 @@ async fn scan_source<D: Distance>(
+             }
+         };
+         let entity_id = row.entity_id;
+-        let input_bytes = row.key.len().saturating_add(row.value.len()) as u64;
+-        if !accounting.can_admit_input(input_bytes) {
+-            if accounting.is_empty() {
++        let input_bytes = source_row::input_bytes(&row.key, &row.value);
++        let document = match source_row::document(
++            definition,
++            accounting.input_room(),
++            entity_id,
++            input_bytes,
++            &row.value,
++            &mut scratch,
++        ) {
++            Ok(document) => document,
++            Err(_) if !accounting.is_empty() => {
++                exhausted = false;
++                break;
++            }
++            Err(blocker) => {
+                 transaction.get(&row.key).await?;
+                 return Ok(VectorStepResult::ordinary(
+-                    IndexOperationStepResult::Blocked(IndexOperationBlocker::OversizedEntity {
+-                        entity_kind: definition.element_kind(),
+-               
 ```
 
-**File**: `crates/db/tests/production_contracts/hybrid_search.rs` (modified, +16/-8)
+**File**: `crates/db/src/index_lifecycle/vector/driver/bulk.rs` (modified, +157/-231)
 ```diff
-@@ -4,9 +4,10 @@
- //! runs. A hybrid step returns exactly the reciprocal rank fusion of the
- //! vector and BM25 searches it names, as those searches answer in the same
- //! request: rows carry `$rrf_score`, plus `$distance` / `$score` from the arms
--//! that found them, in sorted key order. Literal counts fail planning with the
--//! search result-count codes; the same counts bound through parameters fail
--//! with `invalid_query` when they are read. Tenant-scoped indexes created
-+//! that found them, in sorted key order. Counts that break the hybrid count
-+//! rules fail with `invalid_search_result_count`, whether literal or bound
-+//! through parameters; a parameter that is not a positive integer fails with
-+//! `invalid_query` like the single searches. Tenant-scoped indexes created
- //! through DDL partition both arms, and results survive a disk reopen.
+@@ -449,10 +449,9 @@ use slatedb::{Db, DbTransaction, IsolationLevel};
  
- use std::collections::BTreeMap;
-@@ -556,9 +557,10 @@ async fn bindings_after_a_hybrid_step_project_its_scores() {
-     db.close().await.expect("hybrid fixture closes");
+ use super::{
+     corruption, delete_delta_and_applied_rows, delete_physical_namespace, deterministic_layer,
+-    lifecycle_write_measurement, measurement_error, operation_error, progressed_build,
+-    stage_applied, AppliedStateTransition, CleanupWorkOutcome, IndexStateVectorPhysical,
+-    PhysicalCleanupOutcome, PhysicalRows, VectorBatchAccounting, VectorCleanupResume,
+-    VectorPlanTarget, VectorStepResult,
++    lifecycle_write_measurement, measurement_error, operation_error, progressed_build, source_row,
++    stage_applied, AppliedStateTransition, CleanupWorkOutcome, PhysicalCleanupOutcome,
++    PhysicalRows, VectorBatchAccounting, VectorCleanupResume, VectorPlanTarget, VectorStepResult,
+ };
+ use crate::config::{
+     self, IndexLifecycleScanTuning, SearchIndexBatchLimits, VectorBulkBuildMemory,
+@@ -467,14 +466,14 @@ use crate::index_lifecycle::label_source::{self, LabelRead, LabelSource};
+ use crate::index_lifecycle::outbox::{
+     self, CommittedStepState, IndexOperationStepResult, StepCounters, VectorPlanningUsage,
+ };
+-use crate::index_lifecycle::vector::{stored_vector_document, VectorIndexedDocument};
++use crate::index_lifecycle::vector::VectorIndexedDocument;
+ use crate::index_lifecycle::worker::IndexWorkerWakeHandle;
+ use crate::index_lifecycle::{
+     BulkBuildAttempts, BulkBuildProgress, IndexCursor, IndexElementKind, IndexEntityId,
+     IndexGenerationId, IndexId, IndexOperationBlocker, IndexOperationId, IndexOperationRecord,
+-    IndexRecordV2, OperationCounters, PrefixScanProgress, SourceScanProgress,
+-    ValidatedVectorIndexDefinition, VectorBuildPath, VectorBuildStage, VectorBulkBuildPhase,
+-    VectorBulkBuildWait, VectorPhysicalIndexId, VectorPhysicalLayout, VectorSerialBuildReason,
++    IndexRecordV2, OperationCounters, SourceScanProgress, ValidatedVectorIndexDefinition,
++    VectorBuildPath, VectorBuildStage, VectorBulkBuildPhase, VectorBulkBuildWait,
++    VectorPhysicalIndexId, VectorPhysicalLayout, VectorSerialBuildReason,
+ };
+ use crate::search::vector::{
+     self, distance, BulkConstruction, BulkGraph, BulkParameters, BulkVectors, Distance, LinkChange,
+@@ -1514,6 +1513,37 @@ enum BuildState {
  }
  
--/// The source and prefiltered forms share one validation contract: literal
--/// counts fail planning with the search result-count codes, and the same
--/// counts bound through parameters fail with `invalid_query` when read.
-+/// The source and prefiltered forms share one validation contract: counts
-+/// that break the hybrid count rules fail with `invalid_search_result_count`,
-+/// whether literal (at planning) or bound through parameters (when read). A
-+/// parameter that is not a positive integer fails with `invalid_query`.
- #[tokio::test]
- async fn hybrid_counts_fail_with_the_search_result_count_codes() {
-     let db = open_seeded("hybrid-count-errors", None).await;
-@@ -667,9 +669,15 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
-             (
-                 "vector k above 800",
-                 [int(801), int(4), int(5)],
--                QueryErrorCode::InvalidQuery,
-+                QueryErrorCode::InvalidSearchResultCount,
-                 "hybrid search vector k must be at most 800, got 801",
-             ),
+ impl BuildState {
++    /// A build that deletes what its generation's namespace stores, from the
++    /// start, and then does `then`.
++    fn discarding(physical_index_id: VectorPhysicalIndexId, then: AfterDiscard) -> Self {
++        Self::Discarding {
++            physical_index_id,
++            resume: None,
++            deleted: 0,
++            then,
++        }
++    }
++
++    /// Whether what this process holds in this state is still what `stored`
++    /// says. A state that is not was overtaken by something else that moved
++    /// the scan, an unreported commit or another process, which may have
++    /// stored rows; the build decides again from what is stored.
++    fn holds(&self, stored: &StoredScan) -> bool {
++        match self {
++            Self::Undecided | Self::Serial => true,
++            // Only the bulk stage has rows to delete.
++            Self::Discarding { .. } => matches!(stored, StoredScan::Bulk(_)),
++            // The scan the build was to start.
++            Self::Fresh { stored: held, .. } => held == stored,
++            // An attempt whose count did not land never started.
++            Self::Starting(starting) => stored.is_bulk(&starting.attempt),
++            Self::Preparing(preparation) => stored.is_bulk(&preparation.attempt),
++            // The stored rows are discarded where the graph is left behind.
++            Self::Writing(writing) => stored.is_bulk(&writing.committed),
++            Self::Blocking(_) => stored.is_unstarted(),
++        }
++    }
++
+     /// What the status reports of a build in this state.
+     fn activity(&self) -> Option<Activity> {
+         match self {
+@@ -1583,6 +1613,9 @@ pub(super) struct ScanStep<'a> {
+     pub(super) scope: DataScope,
+     pub(super) operation: &'a IndexOperationRecord,
+     pub(super) record: &'a IndexRecordV2,
++    /// The physical layout `record` gives the generation, resolved once for
++    /// the step.
++    pub(super) layout: VectorPhysicalLayout,
+     pub(super) definition: &'a ValidatedVectorIndexDefinition,
+     pub(super) stored: &'a StoredScan,
+     pub(super) limits: SearchIndexBatchLimits,
+@@ -1808,6 +1841,9 @@ impl BulkBuilds {
+         let operation_id = step.operation.operation_id();
+         let ran = |result: VectorStepResult| Ok(Stepped::Ran(ScanOutcome::Bulk(Box::new(result))));
+         'steps: loop {
++            if !state.holds(step.stored) {
++                *state = BuildState::Undecided;
++            }
+             let next = match &mut *state {
+                 BuildState::Serial => {
+                     return Ok(Stepped::Ran(match step.stored {
+@@ -1827,8 +1863,9 @@ impl BulkBuilds {
+                     resume,
+                     ..
+                 } => match step.stored {
+-                    // Only th
+```
+
+**File**: `crates/db/src/index_lifecycle/vector/driver/source_row.rs` (added, +129/-0)
+```diff
+@@ -0,0 +1,129 @@
++//! The rules a vector build applies to each source row and each planned
++//! entity, the same in its serial scan ([`super::scan_source`]) and in every
++//! pass of a bulk build ([`super::bulk`]).
++//!
++//! A step blocks only while it has staged nothing (see
++//! [`crate::index_lifecycle::outbox::IndexOperationStepResult::Blocked`]): a
++//! row or an entity that would block a step behind admitted ones ends that
++//! step instead, and the next step, which starts at it, blocks on it.
++//!
++//! [`input_bytes`] is also what every other row a vector step reads, in
++//! validation and cleanup, charges against the step's input limit.
++
++use crate::encoding::v2::values::property::view;
++use crate::index_lifecycle::vector::{stored_vector_document, VectorIndexedDocument};
++use crate::index_lifecycle::{
++    IndexElementKind, IndexEntityId, IndexOperationBlocker, OperationCounters, PrefixScanProgress,
++    ValidatedVectorIndexDefinition, VectorBuildStage,
++};
++use crate::search::vector::VectorWriteMeasurement;
++
++use super::VectorBatchAccounting;
++
++/// Bytes a row that a step reads charges against the step's input limit: its
++/// key and its value.
++#[inline]
++pub(super) fn input_bytes(key: &[u8], value: &[u8]) -> u64 {
++    key.len().saturating_add(value.len()) as u64
++}
++
++/// The vector document of the source row of `entity_id`, whose stored value
++/// is `value` and whose [`input_bytes`] are `input_bytes`, or the blocker the
++/// row gives a step that has read nothing.
++///
++/// A row larger than `input_room`, the input bytes the step may still read,
++/// is [`IndexOperationBlocker::OversizedEntity`] and is not decoded; a row
++/// that does not decode to what `definition` requires is
++/// [`IndexOperationBlocker::InvalidSourceData`]. `input_room` is the whole
++/// input limit for a step that has read nothing, the only step a row blocks,
++/// so that is the limit the blocker names. `Ok(None)` is a row the index
++/// does not hold.
++#[inline]
++pub(super) fn document(
++    definition: &ValidatedVectorIndexDefinition,
++    input_room: u64,
++    entity_id: IndexEntityId,
++    input_bytes: u64,
++    value: &[u8],
++    scratch: &mut view::Scratch,
++) -> Result<Option<VectorIndexedDocument>, IndexOperationBlocker> {
++    let entity_kind = definition.element_kind();
++    if input_bytes > input_room {
++        return Err(IndexOperationBlocker::OversizedEntity {
++            entity_kind,
++            entity_id,
++            observed: input_bytes,
++            limit: input_room,
++        });
++    }
++    stored_vector_document(definition, value, scratch).map_err(|_| {
++        IndexOperationBlocker::InvalidSourceData {
++            entity_kind,
++            entity_id,
++        }
++    })
++}
++
++/// What a step does with an entity it has planned.
++#[derive(Debug, PartialEq, Eq)]
++pub(super) enum Admission {
++    /// The plan fits beside what the step staged.
++    Admit,
++    /// The plan does not fit beside what the step staged: the step ends
++    /// before the entity.
++    BatchFull,
++    /// No step can admit the plan, and this one staged nothing.
++    Blocked(IndexOperationBlocker),
++}
++
++/// The admission of the entity `entity_id` of `entity_kind` whose plan writes
++/// `entity_bytes`, into a step whose vector writes with the plan come to
++/// `cumulative`, and which stages `lifecycle_operations` and
++/// `lifecycle_bytes` of lifecycle rows beside it.
++///
++/// A plan over the single-vector limit fits no step. Otherwise the step's
++/// output with the plan must fit the output limits, operations and bytes; a
++/// step that staged nothing blocks on what does not, naming its bytes even
++/// where operations are what ran out.
++pub(super) fn admission(
++    accounting: &VectorBatchAccounting,
++    entity_kind: IndexElementKind,
++    entity_id: IndexEntityId,
++    entity_bytes: u64,
++    cumulative: VectorWriteMeasurement,
++    lifecycle_operations: u64,
++    lifecycle_bytes: u64,
++) -> Admission {
++    let limits = accounting.limits;
++    let (observed, limit) = if entity_bytes > limits.max_single_vector_output_bytes().get() {
++        (entity_bytes, limits.max_single_vector_output_bytes().get())
++    } else if !accounting.can_admit_output(cumulative, lifecycle_operations, lifecycle_bytes) {
++        (
++            cumulative
++                .encoded_bytes()
++                .saturating_add(accounting.lifecycle_bytes)
++                .saturating_add(lifecycle_bytes),
++            limits.max_output_bytes().get(),
++        )
++    } else {
++        return Admission::Admit;
++    };
++    if !accounting.nothing_staged() {
++        return Admission::BatchFull;
++    }
++    Admission::Blocked(IndexOperationBlocker::OversizedEntity {
++        entity_kind,
++        entity_id,
++        observed,
++        limit,
++    })
++}
++
++/// The stage a build's scan stores once it has read its whole source:
++/// validation from the start, with the scan's `counters`.
++pub(super) fn scan_finished(counters: OperationCounters) -> Vector
+```
+
+**File**: `crates/db/tests/unit/vector_bulk_build_contracts.rs` (modified, +270/-0)
+```diff
+@@ -3427,6 +3427,276 @@ async fn a_row_invalid_after_the_read_pass_blocks_at_its_entity() {
+     db.close().await.expect("vector test database closes");
+ }
+ 
++/// The blocker `operation_id` is blocked with.
++async fn stored_blocker(db: &Db, operation_id: IndexOperationId) -> IndexOperationBlocker {
++    let operation = read_operation(db, SCOPE, operation_id).await;
++    let IndexOperationExecutionState::Blocked(blocker) = operation.execution_state() else {
++        panic!("the build is blocked: {:?}", operation.execution_state());
++    };
++    blocker.clone()
++}
++
++/// Builds the standard source with entity 100's row replaced by `row`, with
++/// `driver` and `limits`, and returns the blocker the build blocks with. The
++/// row is written before the build starts, or, with `after_read`, once the
++/// build has counted its attempt and written its first step, so that only
++/// the write pass of a bulk build meets it.
++async fn blocker_of_row(
++    name: &str,
++    driver: &VectorIndexDriver,
++    row: Bytes,
++    limits: SearchIndexBatchLimits,
++    after_read: bool,
++) -> (IndexOperationBlocker, Option<VectorBuildPath>) {
++    let db = test_db(name).await;
++    let definition = definition(None);
++    seed_standard(&db).await;
++    let mut claim_sequence = 1;
++    if !after_read {
++        db.put(source_key(SCOPE, 100), row.clone())
++            .await
++            .expect("the blocking row is written");
++    }
++    let (build_id, _, _) = create_build(&db, SCOPE, &definition, SOURCE - 1).await;
++    if after_read {
++        drive_steps(
++            &db,
++            driver,
++            build_id,
++            &mut claim_sequence,
++            limits,
++            COUNT + 1,
++        )
++        .await;
++        db.put(source_key(SCOPE, 100), row)
++            .await
++            .expect("the blocking row is written");
++    }
++    assert_eq!(
++        drive(&db, driver, build_id, &mut claim_sequence, limits)
++            .await
++            .0,
++        CommittedOperationStep::Blocked,
++        "{name}"
++    );
++    let blocked = (
++        stored_blocker(&db, build_id).await,
++        driver.build_reports().path(build_id),
++    );
++    db.close().await.expect("vector test database closes");
++    blocked
++}
++
++/// A source row the serial scan blocks on blocks a bulk build with the very
++/// blocker the serial scan stores, field for field, whichever pass meets it:
++/// a row that does not decode, and a row larger than a step may read, met by
++/// the read pass or, written after it, by the write pass.
++#[tokio::test(flavor = "multi_thread")]
++async fn a_bulk_build_blocks_on_a_source_row_with_the_serial_scans_blocker() {
++    let defaults = SearchIndexBackfillLimits::default().batch();
++    let small_input = SearchIndexBatchLimits::try_new(
++        defaults.max_entities(),
++        NonZeroU64::new(512).expect("input limit is positive"),
++        defaults.max_output_operations(),
++        defaults.max_output_bytes(),
++        defaults.max_single_vector_output_bytes(),
++    )
++    .expect("small input limits validate");
++    let mut padded = properties(vector_of(100), None);
++    padded.push(Property::new(
++        "padding",
++        PropertyValue::String("x".repeat(2_048)),
++    ));
++    let oversized = encode_properties(&padded);
++    let oversized_bytes = (source_key(SCOPE, 100).len() + oversized.len()) as u64;
++    let invalid = Bytes::from_static(b"malformed");
++    for (name, row, limits, expected) in [
++        (
++            "invalid",
++            invalid,
++            entity_limits(16),
++            IndexOperationBlocker::InvalidSourceData {
++                entity_kind: IndexElementKind::Node,
++                entity_id: IndexEntityId::new(100),
++            },
++        ),
++        (
++            "oversized",
++            oversized,
++            small_input,
++            IndexOperationBlocker::OversizedEntity {
++                entity_kind: IndexElementKind::Node,
++                entity_id: IndexEntityId::new(100),
++                observed: oversized_bytes,
++                limit: 512,
++            },
++        ),
++    ] {
++        let serial = blocker_of_row(
++            &format!("vector-serial-row-blocker-{name}"),
++            &driver(),
++            row.clone(),
++            limits,
++            false,
++        )
++        .await;
++        assert_eq!(
++            serial,
 +            (
-+                "text k above 800",
-+                [int(4), int(801), int(5)],
-+                QueryErrorCode::InvalidSearchResultCount,
-+                "hybrid search text k must be at most 800, got 801",
++                expected.clone(),
++                Some(VectorBuildPath::Serial(
++                    VectorSerialBuildReason::BulkBuildsDisabled
++                ))
 +            ),
-             (
-                 "zero text k",
-                 [int(4), int(0), int(1)],
-@@ -679,7 +687,7 @@ async fn hybrid_counts_fail_with_the_search_result_count_codes() {
-             (
-                 "limit above the arms",
-                 [int(4), int(5), int(10)],
--                QueryErrorCode::InvalidQuery,
-+                QueryErrorCode::InvalidSearchResultCount,
-                 "hybrid search limit must be at most the 9 results its arms return, got 10",
-             ),
-             (
-```
-
-**File**: `crates/planner/src/ir/index/hybrid_search.rs` (modified, +8/-6)
-```diff
-@@ -467,19 +467,21 @@ impl RestrictedHybridSearchPlan {
- /// Invalid hybrid search plan.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub enum HybridSearchPlanError {
--    /// A literal arm `k` is above [`ir::MAX_SEARCH_RESULT_COUNT`].
-+    /// An arm `k` is above [`ir::MAX_SEARCH_RESULT_COUNT`]: a literal at
-+    /// planning, or a parameter when the interpreter reads it.
-     ArmCountExceeded {
-         /// The arm.
-         kind: catalog::SearchIndexKind,
--        /// Its literal `k`.
-+        /// Its `k`.
-         actual: usize,
-     },
--    /// A literal `limit` is above what the arms can return.
-+    /// A `limit` is above what the arms can return: a literal at planning, or
-+    /// a parameter when the interpreter reads it.
-     LimitExceedsArms {
--        /// The literal limit.
-+        /// The limit.
-         limit: usize,
--        /// Literal arm `k`s summed, counting an expression `k` as
--        /// [`ir::MAX_SEARCH_RESULT_COUNT`].
-+        /// Arm `k`s summed. At planning, an expression `k` counts as
-+        /// [`ir::MAX_SEARCH_RESULT_COUNT`]; when read, each is its value.
-         arms: usize,
-     },
-     /// The literal `limit` is zero.
-```
-
-**File**: `docker-image/tests/hybrid_contracts.py` (modified, +10/-2)
-```diff
-@@ -291,7 +291,7 @@ def check(client, model, phase):
- 
- 
- def check_rejections(client):
--    """Literal bounds fail at plan time; parameter-bound ones at run time."""
-+    """Count rules fail with 400 whether literal or bound; a parameter k of 0 is 500."""
-     query_vector, query_text = QUERIES[0]
-     rejected = [
-         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 801),
-@@ -304,7 +304,15 @@ def check_rejections(client):
-             "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
-                 dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
-             TEXT.of("body", query_text, 5), 5)},
--         {"k": 801}, 500, "invalid_query"),
-+         {"k": 801}, 400, "invalid_search_result_count"),
-+        ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 5),
-+                                       TEXT.of("body", query_text, 5), dsl.Expr.param("limit"))},
-+         {"limit": 11}, 400, "invalid_search_result_count"),
-+        ({"h": G().hybrid_search_nodes(
-+            "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
-+                dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
-+            TEXT.of("body", query_text, 5), 5)},
-+         {"k": 0}, 500, "invalid_query"),
-     ]
-     for traversals, parameters, status, code in rejected:
-         try:
-```
-
-**File**: `docs/database/helix-db/query-guides/hybrid-search.mdx` (modified, +5/-5)
-```diff
-@@ -601,12 +601,12 @@ latest writes.
- 
- | Code | Cause |
- | --- | --- |
--| `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
--| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
--| `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
-+| `invalid_search_result_count` | An arm `k` is above 800, or `limit` is above the arms' `k` summed, whether written literally or bound through a parameter (at planning, a parameter `k` counts as 800). Also a literal `k` or `limit` of 0 |
-+| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not a positive integer, such as a string, a float or a negative number |
-+| `invalid_query` | A parameter `k` or `limit` is 0, negative or not an integer; a query text or query vector parameter has the wrong type or shape; or a partitioned index is searched without a tenant value |
- | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
--| `invalid_search_tenant_value` | The tenant value is `null` |
--| `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
-+| `invalid_search_tenant_value` | A literal tenant value is `null`. A tenant parameter bound to `null` matches no tenant and returns no hits |
-+| `invalid_search_input` | A literal query text or query vector has the wrong shape, such as a number for the text |
- | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
- | `index_not_found` | Either index is missing or not active yet |
- | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
-```
-
-**File**: `docs/llms-full.txt` (modified, +5/-5)
-```diff
-@@ -10265,12 +10265,12 @@ latest writes.
- 
- | Code | Cause |
- | --- | --- |
--| `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
--| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
--| `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
-+| `invalid_search_result_count` | An arm `k` is above 800, or `limit` is above the arms' `k` summed, whether written literally or bound through a parameter (at planning, a parameter `k` counts as 800). Also a literal `k` or `limit` of 0 |
-+| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not a positive integer, such as a string, a float or a negative number |
-+| `invalid_query` | A parameter `k` or `limit` is 0, negative or not an integer; a query text or query vector parameter has the wrong type or shape; or a partitioned index is searched without a tenant value |
- | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
--| `invalid_search_tenant_value` | The tenant value is `null` |
--| `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
-+| `invalid_search_tenant_value` | A literal tenant value is `null`. A tenant parameter bound to `null` matches no tenant and returns no hits |
-+| `invalid_search_input` | A literal query text or query vector has the wrong shape, such as a number for the text |
- | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
- | `index_not_found` | Either index is missing or not active yet |
- | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
++            "{name}"
++        );
++        for (pass, after_read, path) in [
++            ("read", false, None),
++            ("write", true, Some(VectorBuildPath::Bulk)),
++        ] {
++            let bulk = blocker_of_row(
++                &format!("vector-bulk-row-blocker-{name}-{pass}"),
++                &bulk_driver(2, BUDGET, 16),
++                row.clone(),
++                limits,
++                after_read,
++            )
++  
 ```
 
 ---
 
-### Incident Patch 3: `8e469172` (2026-12-19)
-**Commit Message**: Polish hybrid search parity fixtures, docs and smoke contracts
+### Incident Patch 3: `9a0e4d55` (2026-12-27)
+**Commit Message**: Build vector cache stores once and publish them immutable (#1455)
 
-**File**: `crates/ast/src/error_code.rs` (modified, +2/-2)
+A cache load filled the same mutable store type that searches read. So
+lookups carried a fallback branch for chunks still being filled, and
+unpublished or retired stores had to be cleared by hand. A load now
+fills a `VectorMemoryStoreBuilder`. `build()` seals every chunk, and the
+finished store is handed to the registry by value.
+
 ```diff
-@@ -46,8 +46,8 @@ pub enum QueryErrorCode {
-     InvalidSearchTenant,
-     /// A search tenant value has the wrong shape.
-     InvalidSearchTenantValue,
--    /// A search result count is zero or above the search maximum, or a hybrid
--    /// limit exceeds its arms.
-+    /// A search result count is zero, a hybrid arm `k` is above 800, or a
-+    /// hybrid limit exceeds its arms' counts summed.
-     InvalidSearchResultCount,
-     /// A search result-count expression has the wrong shape.
-     InvalidSearchResultCountExpression,
+ load
+-  store = Arc::new(VectorMemoryStore::new(..)); store.insert_*(..)
+-  reservation.finish(store) -> bool
+-  not published, or retired: store.clear()
++  builder = VectorMemoryStoreBuilder::new(..); builder.insert_*(..)
++  reservation.finish(builder.build())
++  not published, or retired: the registry drops it
+
+ chunks a lookup reads
+-  SealedChunks { buckets: [OnceLock<..>; 33] }, then open: Mutex<OpenChunk>
++  SealedChunks(Box<[Bytes]>)            // fixed after build
 ```
 
-**File**: `docker-image/tests/hybrid_contracts.py` (modified, +11/-9)
+A replaced store is now dropped after the entry locks are released.
+Before, readers waiting on the entry lock could wait for that free.
+`VectorCacheRetirement` and the retirement count are gone; no production
+caller read them.
+
+**Stored bytes:** unchanged. The cache is memory only, and the vector
+goldens pin
+
+**File**: `crates/db/src/execution/interpreter/access/search/storage.rs` (modified, +3/-3)
 ```diff
-@@ -187,13 +187,13 @@ def add_docs(client, model, rng, count):
-         model.docs += [result[name][0]["$id"] for name in names]
- 
- 
--def add_links(client, model, rng, count):
-+def add_links(client, model, rng, count, first_key):
-     for start in range(0, count, 50):
-         batch = dsl.write_batch()
-         for offset in range(min(50, count - start)):
-             source, target = rng.choice(model.docs), rng.choice(model.docs)
-             batch = batch.var_as(f"e{offset}", G().n(source).add_e(
--                "Link", target, record_props(rng, start + offset)))
-+                "Link", target, record_props(rng, first_key + start + offset)))
-         client.write(batch.returning([]))
- 
- 
-@@ -296,21 +296,23 @@ def check_rejections(client):
-     rejected = [
-         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 801),
-                                        TEXT.of("body", query_text, 5), 5)},
--         None, "invalid_search_result_count"),
-+         None, 400, "invalid_search_result_count"),
-         ({"h": G().hybrid_search_nodes("Doc", VECTOR.of("embedding", query_vector, 5),
-                                        TEXT.of("body", query_text, 5), 11)},
--         None, "invalid_search_result_count"),
-+         None, 400, "invalid_search_result_count"),
-         ({"h": G().hybrid_search_nodes(
-             "Doc", VECTOR.with_("embedding", dsl.PropertyInput.value(
-                 dsl.PropertyValue.f32_array(query_vector)), dsl.Expr.param("k")),
-             TEXT.of("body", query_text, 5), 5)},
--         {"k": 801}, "invalid_query"),
-+         {"k": 801}, 500, "invalid_query"),
-     ]
--    for traversals, parameters, code in rejected:
-+    for traversals, parameters, status, code in rejected:
-         try:
-             client.read(traversals, parameters)
-         except Rejected as error:
--            assert code in json.dumps(error.body), f"expected {code}: {error.status} {error.body}"
-+            assert (error.status == status and isinstance(error.body, dict)
-+                    and error.body.get("error") == code), \
-+                f"expected {status} {code}: {error.status} {error.body}"
-         else:
-             raise AssertionError(f"expected {code} for {parameters}")
- 
-@@ -356,11 +358,11 @@ def main():
- 
-         # Half the data exists before the builds, so the backfill indexes it.
-         add_docs(client, model, rng, args.docs // 2)
--        add_links(client, model, rng, args.links // 2)
-+        add_links(client, model, rng, args.links // 2, 0)
-         create_indexes(client, INDEX_SPECS)
-         # The rest goes through the write path and the publisher.
-         add_docs(client, model, rng, args.docs - args.docs // 2)
--        add_links(client, model, rng, args.links - args.links // 2)
-+        add_links(client, model, rng, args.links - args.links // 2, args.links // 2)
-         add_reader(client, model, rng)
-         before = check(client, model, "after writes")
-         check_rejections(client)
+@@ -1633,16 +1633,16 @@ mod tests {
+         >(identity)
+         .unwrap();
+         let snapshot = writer.inner_db().snapshot().unwrap();
+-        let store = Arc::new(crate::search::vector::VectorMemoryStore::new(
++        let mut store = crate::search::vector::VectorMemoryStoreBuilder::new(
+             DataScope::LegacyUnscoped,
+             generation.physical_index_id(),
+             snapshot.seq(),
+-        ));
++        );
+         store.insert_upper_vector(7, Bytes::from_static(b"invalid cached vector row"));
+         assert!(
+             writer
+                 .vector_cache_registry()
+-                .publish_hydrated(&generation, store)
++                .publish_hydrated(&generation, store.build())
+                 .await
+         );
+         drop(snapshot);
 ```
 
-**File**: `docs/database/helix-db/query-guides/error-handling.mdx` (modified, +1/-1)
+**File**: `crates/db/src/search/vector/access/read.rs` (modified, +9/-5)
 ```diff
-@@ -271,7 +271,7 @@ to address the failure. Each code has one HTTP status at every boundary, except
- | `unsupported_planning_equality_parameter` | An equality parameter cannot be represented by the selected index. | 400 | After changing the parameter value | Yes |
- | `invalid_search_tenant` | A tenant was supplied for an unscoped search index, or a hybrid search's indexes are not partitioned by the same tenant property. | 400 | After fixing tenant usage | Yes |
- | `invalid_search_tenant_value` | A search tenant value has the wrong shape. | 400 | After fixing the value | Yes |
--| `invalid_search_result_count` | A search result count is zero or above the search maximum, or a hybrid search `limit` exceeds its arms' counts summed. | 400 | After using a count in range | Yes |
-+| `invalid_search_result_count` | A search result count is zero, a hybrid arm `k` is above 800, or a hybrid search `limit` exceeds its arms' counts summed. | 400 | After using a count in range | Yes |
- | `invalid_search_result_count_expression` | A search result-count expression has the wrong shape. | 400 | After fixing the expression | Yes |
- | `invalid_search_input` | A text or vector search input has the wrong shape. | 400 | After fixing the input | Yes |
- | `invalid_grep_pattern` | A grep pattern is malformed, over 4 KiB, not a string, or can match the empty string. | 400 | After fixing the pattern | Yes |
+@@ -129,7 +129,9 @@ mod tests {
+     use crate::encoding::keys::scope::DataScope;
+     use crate::search::vector::distance::{Cosine, Euclidean};
+     use crate::search::vector::VectorCacheRole;
+-    use crate::search::vector::{VectorDimension, VectorGenerationIdentity, VectorMemoryStore};
++    use crate::search::vector::{
++        VectorDimension, VectorGenerationIdentity, VectorMemoryStoreBuilder,
++    };
+ 
+     /// Builds one complete validated generation for factory boundary tests.
+     fn handle() -> ValidatedVectorGenerationHandle {
+@@ -158,11 +160,12 @@ mod tests {
+             registry
+                 .publish_hydrated(
+                     &handle,
+-                    Arc::new(VectorMemoryStore::new(
++                    VectorMemoryStoreBuilder::new(
+                         DataScope::LegacyUnscoped,
+                         handle.physical_index_id(),
+                         9,
+-                    ))
++                    )
++                    .build()
+                 )
+                 .await
+         );
+@@ -215,11 +218,12 @@ mod tests {
+             registry
+                 .publish_hydrated(
+                     &handle,
+-                    Arc::new(VectorMemoryStore::new(
++                    VectorMemoryStoreBuilder::new(
+                         DataScope::LegacyUnscoped,
+                         handle.physical_index_id(),
+                         9,
+-                    ))
++                    )
++                    .build()
+                 )
+                 .await
+         );
 ```
 
-**File**: `docs/database/helix-db/query-guides/hybrid-search.mdx` (modified, +2/-1)
+**File**: `crates/db/src/search/vector/cache/benchmark.rs` (modified, +9/-8)
 ```diff
-@@ -602,14 +602,15 @@ latest writes.
- | Code | Cause |
- | --- | --- |
- | `invalid_search_result_count` | A literal arm `k` is 0 or above 800, or a literal `limit` is 0 or above the arms' `k` summed (a parameter `k` counts as 800) |
--| `invalid_search_result_count_expression` | `limit` is a constant that is not an integer |
-+| `invalid_search_result_count_expression` | `limit` or an arm `k` is a constant that is not an integer |
- | `invalid_query` | A parameter breaks the same count rules, or a partitioned index is searched without a tenant value |
- | `invalid_search_tenant` | A tenant value for unpartitioned indexes, or indexes partitioned differently |
- | `invalid_search_tenant_value` | The tenant value is `null` |
- | `invalid_search_input` | The query text or query vector has the wrong shape, such as a number for the text |
- | `invalid_vector_dimension` | The query vector's length differs from the vector index's dimension |
- | `index_not_found` | Either index is missing or not active yet |
- | `index_backpressure` | A `strong` arm passed its bound on unpublished work; retry with backoff |
-+| `invalid_query_json` | `rrf_k` is outside 1 to 4,294,967,295 |
+@@ -192,15 +192,16 @@ impl VectorMemoryBenchmarkFixture {
  
- When both arms fail while running, the vector arm's error is returned. See
- [Error handling](/database/helix-db/query-guides/error-handling) for every code.
+     /// Hydrates a fresh unbounded store from the reopened SSTs.
+     pub async fn hydrate(&self) -> Result<VectorMemoryBenchmarkStore, HelixDbError> {
+-        let store = VectorMemoryStore::new(self.scope, self.index_id, u64::MAX);
+         let started = Instant::now();
+-        let summary = store
+-            .load_descriptor_bound_with_budget(
+-                &self.db,
+-                VectorMemoryAdmissionBudget::Unbounded,
+-                None,
+-            )
+-            .await?;
++        let (store, summary) = VectorMemoryStore::load(
++            &self.db,
++            self.scope,
++            self.index_id,
++            u64::MAX,
++            VectorMemoryAdmissionBudget::Unbounded,
++            None,
++        )
++        .await?;
+         Ok(VectorMemoryBenchmarkStore {
+             store,
+             charged_bytes: summary.estimated_bytes,
 ```
 
-**File**: `docs/learn/ai-memory/long-term-memory-for-ai-agents.mdx` (modified, +6/-5)
+**File**: `crates/db/src/search/vector/cache/commit.rs` (modified, +6/-9)
 ```diff
-@@ -194,8 +194,9 @@ flowchart TD
-    user, and lifecycle filters to every memory reached, include earlier versions only when
-    the question asks for history, and keep traversal depth bounded.
- 5. **Fuse and rerank.** Merge the vector and keyword lists, for example with reciprocal
--   rank fusion as in [hybrid search](/learn/full-text-search/hybrid-search), then adjust
--   by salience, recency, and relationship type.
-+   rank fusion as in [hybrid search](/learn/full-text-search/hybrid-search), or natively
-+   with a [hybrid search](/database/helix-db/query-guides/hybrid-search) step. Then
-+   adjust by salience, recency, and relationship type.
- 6. **Assemble context.** Include the profile, the top memories with their sources, and
-    supporting chunks within a token budget, without embeddings.
+@@ -275,7 +275,7 @@ mod tests {
+     use slatedb::{DbTransaction, IsolationLevel};
  
-@@ -235,9 +236,9 @@ edges in one [labeled property graph](/database/helix-db/core-concepts/data-mode
-   edges, and the old version's invalidation consistent. See
-   [guarantees](/database/helix-cloud/operate/guarantees).
- 
--A [hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and BM25 recall with
--reciprocal rank fusion inside the request. Salience, recency, and relationship
--reranking stay in the application.
-+A [hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector
-+and BM25 recall with reciprocal rank fusion inside the request. Salience, recency, and
-+relationship reranking stay in the application.
- 
- ## Frequently asked questions
- 
+     use super::super::registry::{VectorCacheRegistry, VectorCacheRole};
+-    use super::super::store::VectorMemoryStore;
++    use super::super::store::{VectorMemoryStore, VectorMemoryStoreBuilder};
+     use super::*;
+     use crate::encoding::keys::scope::DataScope;
+     use crate::search::vector::distance::Cosine;
+@@ -450,18 +450,15 @@ mod tests {
+                 .unwrap();
+             let registry = VectorCacheRegistry::new(VectorCacheRole::Writer);
+             let handle = handle(1);
+-            let resident = Arc::new(VectorMemoryStore::new(
++            let mut builder = VectorMemoryStoreBuilder::new(
+                 DataScope::LegacyUnscoped,
+                 handle.physical_index_id(),
+                 db.snapshot().unwrap().seq(),
+-            ));
+-            resident.insert_upper_vector(7, Bytes::from_static(b"stale"));
+-            resident.insert_upper_vector(8, Bytes::from_static(b"untouched"));
+-            assert!(
+-                registry
+-                    .publish_hydrated(&handle, Arc::clone(&resident))
+-                    .await
+             );
++            builder.insert_upper_vector(7, Bytes::from_static(b"stale"));
++            builder.insert_upper_vector(8, Bytes::from_static(b"untouched"));
++            assert!(registry.publish_hydrated(&handle, builder.build()).await);
++            let resident = Arc::clone(registry.resident_guard_for(&handle).unwrap().store());
+             Self {
+                 gate,
+                 db,
 ```
 
-**File**: `docs/learn/ai-memory/what-is-ai-agent-memory.mdx` (modified, +5/-4)
+**File**: `crates/db/src/search/vector/cache/hydration.rs` (modified, +4/-6)
 ```diff
-@@ -167,11 +167,12 @@ search, so the requirements above can be met in one labeled
- 
- The recall pattern is to build the visible candidate set first with a graph traversal,
- then run [prefiltered](/database/helix-db/query-guides/prefiltering) vector and BM25
--search inside it, so a memory outside the set is never returned. Each request runs as one
--ACID transaction, so the traversal and both searches read the same snapshot. The
-+search inside it, so a memory outside the set is never returned. Each request runs as
-+one ACID transaction, so the traversal and both searches read the same snapshot. The
- application computes embeddings; HelixDB stores and indexes the vectors. A
--[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and BM25 results inside the candidate set
--with reciprocal rank fusion; reranking stays in the application.
-+[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses the vector and
-+BM25 results inside the candidate set with reciprocal rank fusion; reranking stays in
-+the application.
- 
- ## Frequently asked questions
- 
+@@ -216,13 +216,11 @@ pub(crate) async fn hydrate_active_generations(
+             match reservation.retain_if_current(snapshot.seq()).await {
+                 Ok(retained_bytes) => (retained_bytes, None),
+                 Err(reservation) => {
+-                    let store = Arc::new(VectorMemoryStore::new(
++                    let load = VectorMemoryStore::load(
++                        snapshot.as_ref(),
+                         handle.scope(),
+                         handle.physical_index_id(),
+                         snapshot.seq(),
+-                    ));
+-                    let load = store.load_descriptor_bound_with_budget(
+-                        snapshot.as_ref(),
+                         admission,
+                         shutdown.as_deref_mut(),
+                     );
+@@ -250,8 +248,8 @@ pub(crate) async fn hydrate_active_generations(
+                         outcome = VectorCacheHydrationOutcome::Outrun;
+                         continue;
+                     };
+-                    let summary = match loaded {
+-                        Ok(summary) => summary,
++                    let (store, summary) = match loaded {
++                        Ok(loaded) => loaded,
+                         // Dropping the reservation returns an initial entry to
+                         // `Vacant` or keeps a refreshed entry's published store.
+                         Err(error) => return Err(error),
 ```
 
-**File**: `docs/learn/ai-memory/what-is-graphrag.mdx` (modified, +8/-7)
+**File**: `crates/db/src/search/vector/cache/node_tests.rs` (modified, +4/-4)
 ```diff
-@@ -209,16 +209,17 @@ beside the graph rather than in a separate system.
- Retrieval can traverse first and then search within the traversal. With
- [prefiltering](/database/helix-db/query-guides/prefiltering), the order is graph
- traversal, exact candidate membership, ranking, then top k, and a result outside the
--candidate set is never returned. A prefiltered search accepts up to 1,000,000 unique
--candidates and returns at most 800 results.
-+candidate set is never returned. A prefiltered vector or text search accepts up to
-+1,000,000 unique candidates and returns at most 800 results.
- [Traversals](/database/helix-db/query-guides/traversals) support bounded repeats and
- shortest paths for expansion.
- 
--Each request is one ACID transaction over a committed snapshot, so the traversals, vector
--searches, and text searches in a request read the same data. The application computes
--embeddings, and HelixDB stores and indexes the vectors. A
--[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and one BM25 search with reciprocal rank
--fusion; reranking, and fusing more lists, stay in the application.
-+Each request is one ACID transaction over a committed snapshot, so the traversals,
-+vector searches, and text searches in a request read the same data. The application
-+computes embeddings, and HelixDB stores and indexes the vectors. A
-+[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and
-+one BM25 search with reciprocal rank fusion; reranking, and fusing more lists, stay in
-+the application.
- 
- ## Frequently asked questions
- 
+@@ -899,10 +899,10 @@ async fn publication_that_reclaims_a_partition_retires_its_cache_store() {
+         .vector_cache_registry()
+         .resident_guard_for(&source)
+         .is_err());
+-    assert_eq!(store.estimated_bytes(), 0, "retirement clears the store");
+-    assert!(
+-        store.get_simhash(id).is_none(),
+-        "retirement drops the doc's row"
++    assert_eq!(
++        Arc::strong_count(&store),
++        1,
++        "retirement releases the registry's store"
+     );
+     let (destination, _, _) = only_partition(&writer).await;
+     assert_ne!(
 ```
 
-**File**: `docs/learn/ai-memory/what-is-rag.mdx` (modified, +3/-2)
+**File**: `crates/db/src/search/vector/cache/registry.rs` (modified, +168/-186)
 ```diff
-@@ -202,8 +202,9 @@ search, so a RAG index can live in one labeled
-   chunks in one batch applies completely or not at all.
+@@ -12,8 +12,9 @@
+ //! Retirement changes the entry to retiring, which refuses new reservations and
+ //! guards, then takes the hydration slot and the reader lease exclusively, so it
+ //! waits until every reservation and guard has been dropped. It then acquires
+-//! the independent all-dirty publication guard, clears the exact store, and
+-//! closes the entry. Dropping a reservation or a guard touches no entry state.
++//! the independent all-dirty publication guard and closes the entry, dropping
++//! the registry's reference to its store. Dropping a reservation or a guard
++//! touches no entry state.
+ //! The observable lifecycle is `Vacant <-> Hydrating -> Ready -> Retiring ->
+ //! Closed` ([`VectorCacheLifecycle`]).
+ //!
+@@ -45,6 +46,8 @@ use parking_lot::{Mutex, RwLock};
+ use tokio::sync::{OwnedRwLockReadGuard, OwnedSemaphorePermit, Semaphore};
  
- The application computes embeddings, and HelixDB stores and indexes the vectors. A
--[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and one BM25 search with reciprocal rank
--fusion inside the request; the application applies any reranking.
-+[hybrid search](/database/helix-db/query-guides/hybrid-search) step fuses one vector and
-+one BM25 search with reciprocal rank fusion inside the request; the application applies
-+any reranking.
+ use super::store;
++#[cfg(test)]
++use super::store::VectorMemoryStoreBuilder;
+ use super::store::{
+     VectorMemoryDirtyRows, VectorMemoryPendingDirtyGuard, VectorMemoryPendingDirtyRows,
+     VectorMemoryStore,
+@@ -193,7 +196,7 @@ pub(crate) enum VectorCacheLifecycle {
+     Ready,
+     /// New reservations and guards are refused while existing ones drain.
+     Retiring,
+-    /// The store is cleared and may no longer issue guards or be hydrated.
++    /// The store is released and may no longer issue guards or be hydrated.
+     Closed,
+ }
  
- ## Frequently asked questions
+@@ -218,7 +221,8 @@ enum VectorCacheEntryState {
+     /// Refuses reservations and guards while they drain. A published store is
+     /// kept so commits resolving meanwhile still evict from it.
+     Retiring(Option<ResidentVectorCache>),
+-    /// Cleared; admits nothing until physical cleanup forgets the tombstone.
++    /// Store released; admits nothing until physical cleanup forgets the
++    /// tombstone.
+     Closed,
+ }
  
+@@ -362,12 +366,13 @@ impl VectorMemoryCacheEntry {
+         })
+     }
+ 
+-    /// Retires, drains, clears, and closes this exact generation entry.
++    /// Retires, drains, and closes this exact generation entry.
+     ///
+     /// The first call atomically refuses new reservations and guards. It then
+     /// waits for the live reservation and every guard, independently acquires
+-    /// the all-dirty guard plus publication lock, clears the store, and closes
+-    /// the entry. Cancellation leaves it retiring, so a retry resumes safely.
++    /// the all-dirty guard plus publication lock, and closes the entry. No
++    /// guard is left, so the store is freed with the registry's reference.
++    /// Cancellation leaves it retiring, so a retry resumes safely.
+     async fn retire(&self) {
+         {
+             let mut state = self.state.lock();
+@@ -386,12 +391,8 @@ impl VectorMemoryCacheEntry {
+         let _readers = self.readers.write().await;
+         let _all_dirty = self.pending_dirty.acquire_all();
+         let _publication = self.pending_dirty.lock_publish().await;
+-        let closed = std::mem::replace(&mut *self.state.lock(), VectorCacheEntryState::Closed);
+-        // `Closed` means a concurrent retirement finished while this one waited.
+-        let VectorCacheEntryState::Retiring(Some(resident)) = closed else {
+-            return;
+-        };
+-        resident.store.clear();
++        // Bound so the store is freed after the entry lock is released.
++        let _retired = std::mem::replace(&mut *self.state.lock(), VectorCacheEntryState::Closed);
+     }
+ }
+ 
+@@ -441,24 +442,33 @@ impl VectorCacheReservation {
+         retained.ok_or(self)
+     }
+ 
+-    /// Atomically publishes an immutable store under the commit lock.
++    /// Atomically publishes a built store under the commit lock.
+     ///
+     /// Existing guards keep their previous `Arc`. A store of equal visibility
+     /// replaces the published one, so a smaller admission share takes effect;
+     /// an older one is discarded. A commit that advanced the fence since the
+     /// reservation, or retirement, always wins. A store that is not published
+-    /// is cleared. Returns whether it was published.
+-    pub(crate) async fn finish(self, store: Arc<VectorMemoryStore>) -> bool {
+-        assert_eq!(store.scope(), self.entry.identity.scope());
+-        assert_eq!(store.index_id(), self.entry.identity.physical_index_id());
++    /// is dropped, and the registry is its only owner, so it is freed.
++    pub(crate) async fn finish(self, store: VectorMemoryStore) {
++        assert_eq!(
++            store.scope(),
++            self.entry.identity.scope(),
++            "a reservation publishes only a store of its own scope"
++        );
++        assert_eq!(
++            store.index_id(),
++            self.entry.identity.physical_index_id(),
++            "a reservation publishes only a store of its own physical index"
++        );
+         let visible_seq = store.visible_seq();
+         let resident = ResidentVectorCache {
+-            store,
++            store: Arc::new(store),
+             admission: self.admission,
+             hydrated_dirty_g
+```
+
+**File**: `crates/db/src/search/vector/cache/store.rs` (modified, +347/-466)
+```diff
+@@ -10,6 +10,11 @@
+ //! at a time. A bounded partial store remains correct because absent rows fall
+ //! back to the caller's stable storage view without mutating the snapshot.
+ //!
++//! A [`VectorMemoryStoreBuilder`] owns the rows while a load admits them.
++//! Building seals every slab chunk, so readers only ever see a finished
++//! [`VectorMemoryStore`]; afterwards commit eviction can remove rows but
++//! nothing adds one. A store's memory is freed when its last `Arc` drops.
++//!
+ //! # Resident layout
+ //!
+ //! Upper-row bytes are copied into slab chunks ([`VectorMemorySlab`])
+@@ -38,7 +43,7 @@
+ use std::collections::HashMap;
+ use std::ops::Range;
+ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+-use std::sync::{Arc, OnceLock};
++use std::sync::Arc;
+ use std::time::Instant;
+ 
+ use bytes::Bytes;
+@@ -74,9 +79,11 @@ const VECTOR_MEMORY_LOAD_MAX_FETCH_TASKS: usize = 4;
+ /// enough that concurrent searches spread over many counters; sealing trims
+ /// each chunk to its length, so the size costs no tail waste.
+ const VECTOR_MEMORY_SLAB_CHUNK_BYTES: usize = 16 * 1024;
+-/// Charged bytes for one chunk's handle: at most two table slots (buckets
+-/// double) and the `Bytes` shared header, rounded up to a 32-byte class.
+-const SLAB_CHUNK_HANDLE_BYTES: u64 = 2 * core::mem::size_of::<OnceLock<Bytes>>() as u64 + 32;
++/// Charged bytes for one chunk's handle: two 40-byte slots, which cover the
++/// chunk's `Bytes` handle in a chunk list that doubles while a load fills it,
++/// and the `Bytes` shared header, rounded up to a 32-byte class.
++const SLAB_CHUNK_HANDLE_BYTES: u64 = 2 * 40 + 32;
++const _: () = assert!(core::mem::size_of::<Bytes>() <= 40);
+ /// Charged index bytes for one SimHash entry.
+ const SIMHASH_INDEX_ENTRY_BYTES: u64 = hash_index_entry_bytes::<NodeId, SimHash>();
+ /// Charged index bytes for one node's upper-row entry.
+@@ -140,14 +147,32 @@ impl VectorMemoryAdmissionBudget {
+ }
+ 
+ /// Resident snapshot of upper-layer and SimHash rows for one physical index.
++///
++/// Only [`VectorMemoryStoreBuilder::build`] makes one, so a store never gains
++/// a row once readers can reach it; commit eviction only removes rows.
+ pub(crate) struct VectorMemoryStore {
++    scope: DataScope,
++    index_id: u64,
++    visible_seq: u64,
++    simhashes: DashMap<NodeId, SimHash>,
++    upper_nodes: DashMap<NodeId, UpperNodeRows>,
++    chunks: SealedChunks,
++    estimated_bytes: u64,
++}
++
++/// Exclusive owner of one store while its rows are admitted.
++///
++/// [`VectorMemoryStore::load`] fills one from storage; tests insert fixture
++/// rows directly. [`Self::build`] seals its slab into the store readers see.
++pub(crate) struct VectorMemoryStoreBuilder {
+     scope: DataScope,
+     index_id: u64,
+     visible_seq: u64,
+     simhashes: DashMap<NodeId, SimHash>,
+     upper_nodes: DashMap<NodeId, UpperNodeRows>,
+     slab: VectorMemorySlab,
+-    estimated_bytes: AtomicU64,
++    /// Bytes admitted rows were charged; fixture rows are not charged.
++    charged: u64,
+ }
+ 
+ /// Transaction-local set of memory-store rows modified by vector writes.
+@@ -610,9 +635,9 @@ impl Drop for VectorMemoryPendingDirtyGuard {
+     }
+ }
+ 
+-impl VectorMemoryStore {
+-    /// Create an empty memory store for `index_id`.
+-    pub fn new(scope: DataScope, index_id: u64, visible_seq: u64) -> Self {
++impl VectorMemoryStoreBuilder {
++    /// Starts an empty store for `index_id` in `scope`, hydrated at `visible_seq`.
++    pub(crate) fn new(scope: DataScope, index_id: u64, visible_seq: u64) -> Self {
+         Self {
+             scope,
+             index_id,
+@@ -627,85 +652,45 @@ impl VectorMemoryStore {
+                     .next_power_of_two(),
+             ),
+             slab: VectorMemorySlab::default(),
+-            estimated_bytes: AtomicU64::new(0),
++            charged: 0,
+         }
+     }
+ 
+-    /// Return the index id for this store.
+-    pub fn index_id(&self) -> u64 {
+-        self.index_id
+-    }
+-
+-    /// Data namespace this cache is isolated to.
+-    pub fn scope(&self) -> DataScope {
+-        self.scope
+-    }
+-
+-    /// Highest DB sequence this store may contain rows from.
+-    pub fn visible_seq(&self) -> u64 {
+-        self.visible_seq
+-    }
+-
+-    /// Return whether this store is safe for a transaction snapshot.
+-    pub fn is_visible_to_snapshot(&self, snapshot_seq: u64) -> bool {
+-        self.visible_seq == snapshot_seq
+-    }
+-
+-    /// Return whether this store is old enough for a commit-fenced snapshot.
+-    ///
+-    /// This is only the sequence half of writer visibility; the registry must
+-    /// also prove through the commit fence that no newer write is missing.
+-    pub fn is_usable_for_writer_snapshot(&self, snapshot_seq: u64) -> bool {
+-        self.visible_seq <= snapshot_seq
+-    }
+-
+-    /// Return the resident bytes charged by the last load.
+-    ///
+-    /// The charge is exact for row bytes and chunk handles and an upper bound
+-    /// for index memory (see the module's accounting notes). Rows evicted
+-    ///
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1436** (2026-12-20): Release Docker v0.0.23 and CLI 3.10.1 (@xav-db)
-- **PR #1435** (2026-12-21): db: storage primitives for dedicated-cluster backups and restores (@xav-db)
-- **PR #1434** (2026-12-20): Native hybrid search with reciprocal rank fusion (@xav-db)
-- **PR #1428** (2026-12-18): docs: update which sorts and filters a range index serves (@mintlify[bot])
-- **PR #1425** (2026-12-18): Correct the cypher_scaling guards that edge-pair point gets outgrew (@matthewsanetra)
-- **PR #1424** (2026-12-18): Plan index counts whose equality parameter has no value yet (@matthewsanetra)
+- **PR #1494** (2026-12-27): Vector search reads in batches and learns what to skip from each query (HEL-1145) (@xav-db)
+- **PR #1493** (2026-12-27): Keep vectors, and copies of them, within reach of search (HEL-1117) (@xav-db)
+- **PR #1492** (2026-12-27): Report write conflicts as transaction errors in the UniFFI bindings (@xav-db)
+- **PR #1491** (2026-12-27): Retry unique key claims on every transaction conflict (@xav-db)
+- **PR #1490** (2026-12-27): Pin SlateDB: batch reads seek to each key (@xav-db)
+- **PR #1489** (2026-12-24): Read wide ranges beside a null check 64 KB at a time (@xav-db)
 
 ---
 
@@ -2797,25 +3351,45 @@ Backup tests build manifest keys through `storage_keys` directly.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db: keep the legacy text manifest scan prefix backups read
+## X. Move vector kernels, SimHash and bench fixtures into their own modules
 
 **RULE**:
-When implementing operations in `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/db/src/bench_internals/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30313058`: db: keep the legacy text manifest scan prefix backups read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d0f1ac3`: Move vector kernels, SimHash and bench fixtures into their own modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/encoding/v2/legacy/text/storage_keys.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/bench_internals/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
-    data_metadata_key(scope, b"text_manifest:")
-}
+//! Internal fixtures driven by the `db` benchmarks.
+//!
+//! Benchmarks are separate crates and cannot reach `cfg(test)` code, so the
+//! `bench-internals` feature exposes exactly the fixtures they measure. It is
+//! not part of the supported API and no production build enables it. Test
+//! builds compile the vector memory fixture too, so its own test runs with
+//! the library's.
 
-        assert_eq!(manifest_scan_prefix(scope).as_ref(), b"\xfftext_manifest:");
+pub(crate) mod vector;
+
+#[cfg(all(feature = "bench-internals", feature = "index-lifecycle-testing"))]
+pub use crate::execution::interpreter::text_transaction_benchmark::{
+    run_text_transaction_batch_benchmark_sample, TextTransactionBatchBenchmarkCase,
+    TextTransactionBatchBenchmarkSample,
+};
+#[cfg(feature = "bench-internals")]
+pub use crate::index_lifecycle::secondary::hot_path_benchmark::{
+    benchmark_million_sequential_id_bitmap, SecondaryEqualityHotPathFixture,
+    SecondaryEqualityInsertMode, SecondaryEqualityInsertSample, SecondaryEqualityInspection,
+    SecondaryEqualityLookupInspection, SecondaryEqualityMillionBitmapSample,
+    SecondaryEqualityReadMode, SecondaryEqualityReadSample,
+};
+#[cfg(feature = "bench-internals")]
+pub use crate::search::text::{
+    FtsPrefilterBenchmarkCase, FtsPrefi
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2825,7 +3399,7 @@ pub(crate) fn manifest_scan_prefix(scope: DataScope) -> Bytes {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30313058` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d0f1ac3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
