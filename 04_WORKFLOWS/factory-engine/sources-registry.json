@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T12:26:16.074Z",
-    "lastVerified": "2026-12-28T12:26:16.074Z",
+    "lastChecked": "2026-12-28T12:50:35.068Z",
+    "lastVerified": "2026-12-28T12:50:35.068Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -147,22 +147,21 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T10:38:31.036Z",
-    "lastVerified": "2026-12-28T10:38:31.036Z",
+    "lastChecked": "2026-12-28T12:50:29.180Z",
+    "lastVerified": "2026-12-28T12:50:29.180Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
+    "contentHash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "404d7c34"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -246,9 +245,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-26T08:10:32.686Z",
+    "lastChecked": "2026-12-28T12:50:10.993Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-26T08:10:32.686Z"
+    "lastVerified": "2026-12-28T12:50:10.993Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -912,9 +911,9 @@
   "provablehq-snarkos": {
     "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-12-28T02:52:14.468Z",
+    "lastChecked": "2026-12-28T12:50:21.052Z",
     "revisionIdentifier": "1432af00",
-    "lastVerified": "2026-12-28T02:52:14.468Z"
+    "lastVerified": "2026-12-28T12:50:21.052Z"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2710,14 +2709,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-26T22:08:58.412Z",
-    "lastVerified": "2026-12-26T22:08:58.412Z",
+    "lastChecked": "2026-12-28T12:50:27.571Z",
+    "lastVerified": "2026-12-28T12:50:27.571Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
+    "contentHash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3341,9 +3340,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-12-27T01:20:46.311Z",
+    "lastChecked": "2026-12-28T12:50:18.490Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-12-27T01:20:46.311Z"
+    "lastVerified": "2026-12-28T12:50:18.490Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -8478,5 +8477,19 @@
     "lastChecked": "2026-12-28T12:25:18.989Z",
     "revisionIdentifier": "12f1f084",
     "lastVerified": "2026-12-28T12:25:18.989Z"
+  },
+  "jeffli1993-seo-audit-skill": {
+    "name": "seo-audit-skill",
+    "officialUrl": "https://github.com/JeffLi1993/seo-audit-skill",
+    "lastChecked": "2026-12-28T12:50:13.482Z",
+    "revisionIdentifier": "523bdfb2",
+    "lastVerified": "2026-12-28T12:50:13.482Z"
+  },
+  "igorescodro-alkaa": {
+    "name": "alkaa",
+    "officialUrl": "https://github.com/igorescodro/alkaa",
+    "lastChecked": "2026-12-28T12:50:15.992Z",
+    "revisionIdentifier": "73563f72",
+    "lastVerified": "2026-12-28T12:50:15.992Z"
   }
 }

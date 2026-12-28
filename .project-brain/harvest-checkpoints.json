@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T12:26:12.595Z",
+  "last_updated": "2026-12-28T12:50:31.127Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
-      "verified_at": "2026-12-27T13:43:38.773Z",
+      "content_hash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
+      "verified_at": "2026-12-28T12:50:31.126Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T13:43:38.773Z"
+      "last_updated": "2026-12-28T12:50:31.126Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
-      "verified_at": "2026-12-26T22:09:00.899Z",
+      "content_hash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
+      "verified_at": "2026-12-28T12:50:29.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T22:09:00.899Z"
+      "last_updated": "2026-12-28T12:50:29.028Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",

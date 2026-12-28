@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-DLJ5",
-    "timestamp": "2026-12-25T14:06:41.729Z",
-    "repository": "modelcontextprotocol/kotlin-sdk",
-    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-    "contentHash": "c5f7c79a672eab706ffc85552fcecaf23564947ddbc30a6c1c0c1c47cf95556d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-DRJ6",
-    "timestamp": "2026-12-25T14:06:49.506Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "703a5f8a0ce2eb5e7c8a15c48581f081dc9e800dbe63bf4be1e211f8c8326d7a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-DTEE",
     "timestamp": "2026-12-25T14:06:51.926Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7462,36 @@
     "contentHash": "c1a8864b052db2432bdde6decd8653a8681d29498343f7dd9e20ea045a64b88c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-Z578",
+    "timestamp": "2026-12-28T12:50:29.012Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-Z6TI",
+    "timestamp": "2026-12-28T12:50:31.110Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

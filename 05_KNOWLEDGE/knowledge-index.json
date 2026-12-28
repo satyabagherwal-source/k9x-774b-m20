@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T12:26:59.670Z",
+  "last_updated": "2026-12-28T12:50:43.289Z",
   "total_verified_learnings": 9430,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 41944,
+  "total_items": 41947,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf8a50d8e3883fca69a001f61ddd8a457bf6ce26da3581f9e64f886e55f601e9",
+      "content_hash": "bb97d95b409ae64bbc91d96b940f5ce34cad9f8e0f2083206297c363e80105ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T12:26:55.744Z"
+      "persisted_at": "2026-12-28T12:50:42.685Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3155f5177dbc63fc1a21b85ea2c8df18600474aa1d99c098e7b9275fcff68e8d",
+      "content_hash": "a963f029c0995c170307636d58a7f44d6b9be4794b4e3754c4f0bee331f554e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T12:26:56.223Z"
+      "persisted_at": "2026-12-28T12:50:43.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d72f23240b1f57cf16e06a65b04a72343e862cb89cce55841d41310e27e60358",
+      "content_hash": "93197ca959899dac4473d1bb185119d96f0fa4f4cf6fe9bb7ee447208c6fead4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T12:26:56.659Z"
+      "persisted_at": "2026-12-28T12:50:43.289Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "404d7c34",
-      "content_hash": "39ec069eb23e3b32fcfb4913abdf843425354b2f19234a11665a3284093889ee",
+      "source_version": "9a4c1ee8",
+      "content_hash": "337ba4c4f2ec439fff741f440a04b506be6308bcf4df56dd1f346b9a48619a60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T13:43:40.272Z"
+      "persisted_at": "2026-12-28T12:50:32.266Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a091bbfb1bb62b583d6b64f49fed1e84e61a537dc4c089d4248813e15d498d5",
+      "content_hash": "b9061e9a8ccc20c9fd94817d643b3e422559232766b868cf9a30b0511fe0c6ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T13:43:50.212Z"
+      "persisted_at": "2026-12-28T12:50:40.441Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224863,8 +224863,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "404d7c34",
-      "content_hash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
+      "source_version": "9a4c1ee8",
+      "content_hash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225522,6 +225522,11 @@
           "number": 16165,
           "title": "report total_matches in --json without --flag",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16276,
+          "title": "run SQL that quotes the table name; reject files with no data rows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225529,7 +225534,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T13:43:38.238Z",
+      "verified_at": "2026-12-28T12:50:30.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227357,10 +227362,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "404d7c34",
-      "content_hash": "607a2768033c4b9d09fa2aeb737c56893b37ae08b487df9812d166b1f7916225",
+      "source_version": "9a4c1ee8",
+      "content_hash": "494fb7afbc8352d4730eb3f7b88ec49b1a4470c59c7257f88463bbaf57e8fdfd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T13:43:39.751Z"
+      "persisted_at": "2026-12-28T12:50:31.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227430,9 +227435,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "f17edc427d8227a486f1ba8bc5a48a9b650961716494e8b004d44efd7898f3fb",
+      "content_hash": "f574d12a66eef5e44860e004871ce81ddb0b8bcb8831e1fcca726871f3f1e70b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T13:43:49.767Z"
+      "persisted_at": "2026-12-28T12:50:40.108Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -228199,8 +228204,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "fcf12517",
-      "content_hash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
+      "source_version": "0b1cf7e4",
+      "content_hash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -228375,7 +228380,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T22:09:00.230Z",
+      "verified_at": "2026-12-28T12:50:28.604Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228417,10 +228422,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "3649b7a1",
-      "content_hash": "3b468e121c9226e95a8ae5694397f903a9654338b60acf861be715f1b968c101",
+      "source_version": "0b1cf7e4",
+      "content_hash": "f1ff06dc04abded241357a64f9d6604fcd6b7767c1d9809afea0534cd8813e77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T03:50:21.997Z"
+      "persisted_at": "2026-12-28T12:50:29.824Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -228429,10 +228434,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "fcf12517",
-      "content_hash": "c87c04709b6d38151bd0861637bdf0ac924b9e83730c127918ba7baaec493a8a",
+      "source_version": "0b1cf7e4",
+      "content_hash": "a35a0dbbdde0f18cb2b6cbda86c407c7e16e262fc2e857e2c0661bb27d4d1b17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T22:09:02.418Z"
+      "persisted_at": "2026-12-28T12:50:30.158Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -268586,9 +268591,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "174c57a074b3821432634f56a7bc037bdc04fe9e9959c936d30bbadaf1d1e894",
+      "content_hash": "c95bc45fcaaa3c5ae8a159f4628483a1fec1fea3581612e575a473b17597a0c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T03:50:30.130Z"
+      "persisted_at": "2026-12-28T12:50:36.238Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -268598,9 +268603,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "c30c2c56218f3819a8a3d29f1d482ac77befc9565148b6481663f00c6ad1e821",
+      "content_hash": "6c7511f418918464e17225781f3369b40dd947352f748def583e9a848df729e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T01:54:39.876Z"
+      "persisted_at": "2026-12-28T12:50:36.561Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -288165,25 +288170,25 @@
       "rule_number": 8822,
       "title": "Empirical Invariant Guard in config.env.example",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "5781b467",
+      "source_version": "0b1cf7e4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T13:53:38.643Z"
+      "verified_at": "2026-12-28T12:50:28.604Z"
     },
     "candidate_directive-empirical-invariant-guard-in-config-env-example": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-config-env-example",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SC1H-empirical-invariant-guard-in-config-env-example.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAHT-empirical-invariant-guard-in-config-env-example.md",
       "title": "Empirical Invariant Guard in config.env.example",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce085559f147e9ba4ddcd9228565e30ee1075ac841e9798345327257ce301b11",
+      "content_hash": "f6f59ff822ccad3b44e4b31812c8616da98e1c9ce9bb09088475cd9400a41038",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T13:53:43.928Z"
+      "persisted_at": "2026-12-28T12:50:35.874Z"
     },
     "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic": {
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
@@ -588342,13 +588347,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4U9Q-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZFH4-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b46088bf2c15d4e5887e14bb4318b80e818337a05d8664b50832bed22302c350",
+      "content_hash": "dc39f3b4390e76a4de7243b4e40505e8da4933ae14e8d0636f93eb0825351d1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T12:26:55.167Z"
+      "persisted_at": "2026-12-28T12:50:42.330Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -591248,6 +591253,44 @@
       "content_hash": "90538c8b947ef87a3f28210ea4060eb2fae5f8fb73e2a2e9e896231d8bbdec01",
       "domain_letter": "K",
       "persisted_at": "2026-12-28T11:49:54.505Z"
+    },
+    "rule-16276": {
+      "learning_id": "rule-16276",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16276,
+      "title": "run SQL that quotes the table name; reject files with no data rows",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9a4c1ee8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T12:50:30.708Z"
+    },
+    "candidate_directive-run-sql-that-quotes-the-table-name-reject-files-with-no-data-rows": {
+      "item_id": "candidate_directive-run-sql-that-quotes-the-table-name-reject-files-with-no-data-rows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z74X-run-sql-that-quotes-the-table-name-reject-files-with-no-data-rows.md",
+      "title": "run SQL that quotes the table name; reject files with no data rows",
+      "repository": "dathere/qsv",
+      "source_version": "9a4c1ee8",
+      "content_hash": "368bd6c852a32058a904578e4295a6a4b965ae90d4ea11b24071b98d6e71e1c4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T12:50:31.523Z"
+    },
+    "candidate_directive-describegpt-run-sql-that-quotes-the-table-name-reject-files-with-no-data-rows": {
+      "item_id": "candidate_directive-describegpt-run-sql-that-quotes-the-table-name-reject-files-with-no-data-rows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZDGX-describegpt-run-sql-that-quotes-the-table-name-reject-files-with-no-data-rows.md",
+      "title": "describegpt): run SQL that quotes the table name; reject files with no data rows",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d73e6f0311e22fa6c63e502ade6fc3b82b94e4f7295b4d11d2bf038f5073d36",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-28T12:50:39.730Z"
     }
   },
   "ai-builder-brain": {

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "404d7c34",
+    "sourceVersion": "9a4c1ee8",
     "license": "NOASSERTION",
-    "contentHash": "0840172001cafc712303557d39543cf547eb2335d617859cee900496c99a13ad",
-    "lastHarvestedAt": "2026-12-27T13:43:38.762Z",
+    "contentHash": "fc866ffa485009245d3ef9c830310d2cdfb564160557abc8b73959a49bc36e00",
+    "lastHarvestedAt": "2026-12-28T12:50:31.117Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "fcf12517",
+    "sourceVersion": "0b1cf7e4",
     "license": "NOASSERTION",
-    "contentHash": "0bd2239dcd992911e22f3051579a41ed5d0b164337ba9f24b828ead4a2354bb9",
-    "lastHarvestedAt": "2026-12-26T22:09:00.886Z",
+    "contentHash": "5f1ba5b13a7bf5c86549816162ac7d4b7bdafe15a77d3ef65df8185eb5d26cba",
+    "lastHarvestedAt": "2026-12-28T12:50:29.018Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {

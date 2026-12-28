@@ -22381,3 +22381,5 @@
 | `CYCLE-20261228-T4S7` | `2026-12-28T11:49:49.303Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16275` | Yes (`05e8bd4b...`) |
 | `CYCLE-20261228-3XEP` | `2026-12-28T12:26:12.577Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md` | Yes (`c1a8864b...`) |
 | `CYCLE-2026-12-28-PROJ-EVOLVE` | `2026-12-28T12:26:50.048Z` | `sxyazi-yazi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E47C3100` [Domain D] | Yes (`46576c6a...`) |
+| `CYCLE-20261228-Z578` | `2026-12-28T12:50:29.012Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8822` | Yes (`5f1ba5b1...`) |
+| `CYCLE-20261228-Z6TI` | `2026-12-28T12:50:31.110Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16276` | Yes (`fc866ffa...`) |

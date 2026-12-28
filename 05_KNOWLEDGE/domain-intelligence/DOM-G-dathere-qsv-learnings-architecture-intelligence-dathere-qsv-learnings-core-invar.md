@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T13:43:48.992Z",
+  "timestamp": "2026-12-28T12:50:39.527Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T13:43:48.992Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T12:50:39.527Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `404d7c34`  
+> **Source Version**: `9a4c1ee8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T13:43:36.709Z  
+> **Timestamp**: 2026-12-28T12:50:29.186Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T13:43:36.703Z  
+> **Harvest Timestamp**: 2026-12-28T12:50:29.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3937 stars
+- **Stars / Engagement**: 3940 stars
 
 ---
 
@@ -1608,6 +1608,7 @@ scoresql arguments:
 scoresql options:
     --json                    Output results as JSON instead of human-readable report.
     --duckdb                  Use DuckDB for query plan analysis instead of Polars.
+                              Requires DuckDB 1.2 or later.
                               Uses the QSV_DUCKDB_PATH environment variable if set,
                               otherwise looks for "duckdb" in PATH.
     --try-parsedates          Automatically try to parse dates/datetimes and time.
@@ -1801,9 +1802,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         }
         inputs.push(path);
     }
-    args.arg_input = inputs;
-
-    if args.arg_input.is_empty() 
+   
 ```
 
 ### Core Architecture Module: `src/llmutil.rs`
@@ -2253,229 +2252,519 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f2b403e6` (2026-12-27)
-**Commit Message**: fix(searchset): report total_matches in --json without --flag (#5257)
+### Incident Patch 1: `9a4c1ee8` (2026-12-28)
+**Commit Message**: fix(describegpt): run SQL that quotes the table name; reject files with no data rows (#5258)
 
-* fix(searchset): report total_matches in --json without --flag
+* fix(describegpt): run SQL that quotes the table name; reject files with no data rows
 
-`searchset --json` always printed `"total_matches":0` unless `--flag` was
-also given, because matches were only counted for the flag column. Count
-them for `--json` too, in both the sequential and the parallel path.
+--prompt --sql-results scores the LLM's SQL with scoresql before running it,
+swapping the {INPUT_TABLE_NAME} placeholder for the file stem and back:
 
-The parallel path now counts in the workers, so `--flag` with
-`--invert-match` gives the same total with and without an index.
+- The way back left the closing quote behind when a retried query quoted the
+  table name, so the query failed with a syntax error in both engines.
+- The bare stem doesn't parse in Polars for names like boston311-100, so a
+  good query was sent back to the LLM for repair. Use the quoted stem.
+- In DuckDB mode, the read_csv_auto(<placeholder>) form that the guidance asks
+  for could never be scored. Score it against the view scoresql registers.
+
+A file with a header and no data rows is now an error before any LLM call.
+describegpt_empty_dataset expected that, but only ran with a local LLM.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs: add PR number to CHANGELOG entry
+* fix(describegpt): keep the query to run beside the one being scored
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Converting the scored SQL back changed string literals that look like a table
+reference, and missed comma-joined read_csv_auto calls. Only LLM-refin
 
----------
-
-Co-authored-by: dayfarer <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.claude/skills/qsv/qsv-describegpt.json` (modified, +1/-1)
 ```diff
-@@ -82,6 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -132,7 +132,7 @@
+       {
+         "flag": "--no-score-sql",
+         "type": "flag",
+-        "description": "Disable scoresql validation of generated SQL queries before execution. By default, when --prompt generates a SQL query and --sql-results is set, the query is scored and iteratively improved if below threshold."
++        "description": "Disable scoresql validation of generated SQL queries before execution. By default, when --prompt generates a SQL query and --sql-results is set, the query is scored and iteratively improved if below threshold. Builds without the scoresql command (e.g. qsvdp) never score queries, so the scoring options have no effect there."
+       },
+       {
+         "flag": "--num-examples",
+```
+
+**File**: `CHANGELOG.md` (modified, +10/-0)
+```diff
+@@ -74,13 +74,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - deps: `viz` vendors DataTables 3.1.8 (from 3.1.6) for the Data Schematic data viewer. 3.1.7 fixes a possible XSS when filtering data escaped by the `text` renderer, by decoding filter text in an inert document. The data viewer already escapes every cell's search text, so it puts no markup through that step. A browser A/B test with `onerror` payloads (raw, entity-encoded and `&`-prefixed) fired under neither 3.1.6 nor 3.1.8, so qsv was not exposed; the fix adds defense in depth. 3.1.8 fixes an infinite loop in event `stopPropagation()`. Buttons stays at 4.1.3: the fix for its popover Tab-focus regression ([DataTables/Buttons#218](https://github.com/DataTables/Buttons/issues/218)) is committed upstream but not yet released. ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1 are unchanged. The seven vendored DataTables locales are byte-identical at 3.1.8, so they are unchanged too. The gallery is regenerated. ([#5194](https://github.com/dathere/qsv/pull/5194))
+ - `self_update` 1.4.0 ([changelog](https://github.com/jaemk/self_update/blob/master/CHANGELOG.md)): `--update` now refuses to download a release asset larger than 1 GiB, so a runaway or malicious response can't fill the disk. The server's `Content-Length` is checked before anything is written, and no more than 1 GiB is ever written. The largest prebuilt zip is ~450 MB as of 30.0.0. An oversized download fails with a message pointing to the GitHub releases page for a manual download ([#5195](https://github.com/dathere/qsv/pull/5195)).
+ - `qsv-stats` 0.59.0 ([release](https://github.com/dathere/qsv-stats/releases/tag/0.59.0)): `stats` tracks each column's text min/max and sort order faster, by comparing an 8-byte prefix first and copying short values inline, and numeric min/max uses a branch-free path. On 1M rows, `--everything` is about 3% faster (aarch64; x86 not measured); default runs are unchanged, since CSV parsing is the limit there. Output is byte-identical. A leading NaN no longer poisons a MinMax's bounds, which qsv already avoided by skipping NaN. The `csvs_convert` fork moves to 0.59 too, so qsv builds one copy ([#5215](https://github.com/dathere/qsv/pull/5215)).
++- `scoresql --duckdb` now needs DuckDB 1.2 or later, as `describegpt` already did. Both now read CSVs with `strict_mode=false` ([#5258](https://github.com/dathere/qsv/pull/5258)).
+ 
+ ### Deprecated
+ 
+ - `stats --cache-threshold` with a negative value (auto-index when the file is larger than abs(value) bytes) is deprecated and now prints a warning. It still works, and will be removed in a future release. Since unindexed `stats` got faster, building the index usually costs more than it saves on a single run: on 1M rows, auto-indexing made a fresh run 20–70% slower at default settings, and won only with 2 jobs and `--everything`. Use `qsv index` once, or `QSV_AUTOINDEX_SIZE`, for repeated runs. Neither deletes the index afterwards the way a value ending in 5 does: to get the same cleanup, also pass `--cache-threshold 0` so the stats cache is deleted after the run, and delete the `.idx` file ([#5213](https://github.com/dathere/qsv/pull/5213)).
+ 
  ### Fixed
  
- - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
-+- `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
- - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
- - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
-   - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
++- `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
++- `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
++  - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
++  - Queries on files whose names need quoting, such as `boston311-100.csv`, failed validation in Polars mode, so a good query was sent back to the LLM for repair.
++  - With DuckDB, the `read_csv_auto` queries that the LLM is told to write always failed validation, which cost an LLM call per query.
++  - With DuckDB, a query is now run with the same tables and quoting that it was scored with. A query that passed scoring could still fail if it used `_t_1`, or the file name as a column qualifier.
++  - With DuckDB, a file whose path contains a backslash can be queried.
++  - With DuckDB, a retried query that named a CTE after the input file (`WITH data AS (... FROM data WHERE ...)` on `data.csv`) read the whole file instead of the CTE, and returned wrong results without an error.
++  - `qsvdp` no longer tries to score queries, as it has no `scoresql` command. Every query cost three LLM calls for repairs that could never pass.
+ - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` 
 ```
 
-**File**: `src/cmd/searchset.rs` (modified, +17/-4)
+**File**: `docs/help/describegpt.md` (modified, +1/-1)
 ```diff
-@@ -170,11 +170,13 @@ struct SearchSetResult {
- // ChunkOutput is what each parallel worker sends back over the channel.
- // In --quick mode, `results` is empty and only `first_match_row` is populated.
- // In normal mode, `first_match_row` is None; `results` holds the rows the worker
--// retained for writing, and `match_row_count` is the worker's tally of matched rows.
-+// retained for writing, `match_row_count` is the worker's tally of matched rows, and
-+// `total_matches` is its tally of regex matches (only counted for --flag and --json).
- struct ChunkOutput {
-     chunk_index:     usize,
-     results:         Vec<SearchSetResult>,
-     match_row_count: u64,
-+    total_matches:   u64,
-     first_match_row: Option<u64>,
- }
+@@ -278,7 +278,7 @@ qsv describegpt --help
+ | &nbsp;`‑‑fewshot‑examples`&nbsp; | flag | By default, few-shot examples are NOT included in the LLM prompt when generating SQL queries. When this option is set, few-shot examples in the default prompt file are included. Though this will increase the quality of the generated SQL, it comes at a cost - increased LLM API call cost in terms of tokens and execution time. See <https://en.wikipedia.org/wiki/Prompt_engineering> for more info. |  |
+ | &nbsp;`‑‑session`&nbsp; | string | Enable stateful session mode for iterative SQL RAG refinement. The session name is the file path of the markdown file where session messages will be stored. When used with --prompt, subsequent queries in the same session will refine the baseline SQL query. SQL query results (10-row sample) and errors are automatically included in subsequent messages for context. |  |
+ | &nbsp;`‑‑session‑len`&nbsp; | integer | Maximum number of recent messages to keep in session context before summarizing older messages. Only used when --session is specified. | `10` |
+-| &nbsp;`‑‑no‑score‑sql`&nbsp; | flag | Disable scoresql validation of generated SQL queries before execution. By default, when --prompt generates a SQL query and --sql-results is set, the query is scored and iteratively improved if below threshold. |  |
++| &nbsp;`‑‑no‑score‑sql`&nbsp; | flag | Disable scoresql validation of generated SQL queries before execution. By default, when --prompt generates a SQL query and --sql-results is set, the query is scored and iteratively improved if below threshold. Builds without the scoresql command (e.g. qsvdp) never score queries, so the scoring options have no effect there. |  |
+ | &nbsp;`‑‑score‑threshold`&nbsp; | integer | Minimum scoresql score for a SQL query to be accepted. Typical range is 0-100; values >100 will always trigger retries and the below-threshold warning. | `50` |
+ | &nbsp;`‑‑score‑max‑retries`&nbsp; | integer | Max LLM re-prompts to improve a low-scoring SQL query. | `3` |
  
-@@ -285,6 +287,9 @@ impl Args {
-             true
-         });
- 
-+        // --json reports total_matches, even without --flag
-+        let count_matches = do_match_list || self.flag_json;
-+
-         if !rconfig.no_headers && !flag_quick {
-             wtr.write_record(&headers)?;
-         }
-@@ -337,7 +342,7 @@ impl Args {
-             }
-             m = sel.select(&record).any(|f| {
-                 matched = pattern.is_match(f);
--                if matched && do_match_list {
-+                if matched && count_matches {
-                     matches = pattern.matches(f).into_iter().collect();
-                     total_matches += matches.len() as u64;
-                     for j in &mut matches {
-@@ -467,6 +472,9 @@ impl Args {
-             true
-         });
- 
-+        // --json reports total_matches, even without --flag
-+        let count_matches = do_match_list || self.flag_json;
-+
-         // Decide whether non-matched rows must be retained by workers:
-         //   - flag mode without --flag-matches-only: every row is written to the main output (with
-         //     the flag column), so non-matched are needed.
-@@ -557,6 +565,7 @@ impl Args {
-                                     chunk_index,
-                                     results: Vec::new(),
-                                     match_row_count: 1,
-+                                    total_matches: 0,
-                                     first_match_row: Some(row_number),
-                                 });
-                             }
-@@ -565,25 +574,28 @@ impl Args {
-                             chunk_index,
-                             results: Vec::new(),
-                             match_row_count: 0,
-+                            total_matches: 0,
-                             first_match_row: None,
-                         });
-                     }
- 
-                     // Normal mode: only retain records that need to be written.
-                     let mut results: Vec<SearchSetResult> = Vec::new();
-                     let mut match_row_count: u64 = 0;
-+                    let mut total_matches: u64 = 0;
-                     for (row_number, record_result) in (start_row..).zip(it) {
-                         let record = record_result?;
-                         let mut match_list = Vec::with_capacity(pattern.len());
-                         let row_matched = sel.select(&record).any(|f| {
-                             let is_match = pattern.is_match(f);
--                            if is_match && do_match_list {
-+                            if is_match && count_matches {
-                                 for m in pattern.matches(f) {
-                                     match_list.push(m + 1); // 1-based for human readability
-                                 }
-                             }
-                             is_match
-                         });
-+                        total_matches += match_list.len() as u64;
-                         let final_matched = if invert_match {
-                             !row_matched
-                         } else {
-@@ -605,6 +617,7 @@ impl Args {
-                         chunk_index,
-                         results,
-                         match_row_count,
-+                        total_matches,
-                         first_match_row: None,
-                     })
-                 })();
-@@ -675,6 +688,7 @@ impl Args {
- 
-             while let Some(chunk) = pending.remove(&next_chunk) {
-                 match_row_ctr += chunk.match_row_count;
-+                total_matches += chunk.total_matches;
-                 for result in chunk.results {
-                     let mut record = result.record;
-                     let matched = result.matched;
-@@ -688,7 +702,6 @@ impl Args {
-                             if self.flag_invert_match {
-                                 matched_rows.as_bytes().to_vec()
-                             } else {
--                                total_matches += match_list.len() as u64;
-                                 // builds format!("{matched_rows};{match_list}")
-                                 // without intermediate Vec allocation
-                                 match_list_with_row.clear();
 ```
 
-**File**: `tests/test_searchset.rs` (modified, +59/-0)
+**File**: `docs/help/scoresql.md` (modified, +1/-1)
 ```diff
-@@ -211,6 +211,65 @@ fn searchset_indexed_parallel_quick_json() {
-     );
+@@ -91,7 +91,7 @@ qsv scoresql --help
+ | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
+ |--------|------|-------------|--------|
+ | &nbsp;`‑‑json`&nbsp; | flag | Output results as JSON instead of human-readable report. |  |
+-| &nbsp;`‑‑duckdb`&nbsp; | flag | Use DuckDB for query plan analysis instead of Polars. Uses the QSV_DUCKDB_PATH environment variable if set, otherwise looks for "duckdb" in PATH. |  |
++| &nbsp;`‑‑duckdb`&nbsp; | flag | Use DuckDB for query plan analysis instead of Polars. Requires DuckDB 1.2 or later. Uses the QSV_DUCKDB_PATH environment variable if set, otherwise looks for "duckdb" in PATH. |  |
+ | &nbsp;`‑‑try‑parsedates`&nbsp; | flag | Automatically try to parse dates/datetimes and time. |  |
+ | &nbsp;`‑‑infer‑len`&nbsp; | integer | Number of rows to scan when inferring schema. | `10000` |
+ | &nbsp;`‑‑ignore‑errors`&nbsp; | flag | Ignore errors when parsing CSVs. |  |
+```
+
+**File**: `src/cmd/describegpt.rs` (modified, +169/-63)
+```diff
+@@ -447,6 +447,8 @@ describegpt options:
+     --no-score-sql         Disable scoresql validation of generated SQL queries before execution.
+                            By default, when --prompt generates a SQL query and --sql-results is set,
+                            the query is scored and iteratively improved if below threshold.
++                           Builds without the scoresql command (e.g. qsvdp) never score queries,
++                           so the scoring options have no effect there.
+     --score-threshold <n>  Minimum scoresql score for a SQL query to be accepted.
+                            Typical range is 0-100; values >100 will always trigger retries
+                            and the below-threshold warning.
+@@ -692,8 +694,9 @@ use dictionary::{
+     parse_llm_dictionary_response_quiet, parse_stats_csv,
+ };
+ use duckdb_sql::{
+-    build_score_refinement_prompt, escape_sql_string, extract_sql_sample, handle_sql_error,
+-    run_duckdb_query, score_sql_query, should_use_duckdb,
++    build_score_refinement_prompt, extract_sql_sample, handle_sql_error, input_table_ref,
++    restore_table_placeholder, run_duckdb_query, score_sql_query, should_use_duckdb,
++    to_scoring_sql, unquote_table_placeholder,
+ };
+ use session::{
+     SessionMessage, SessionState, apply_sliding_window, check_message_relevance, load_session,
+@@ -1212,7 +1215,9 @@ static QSV_DUCKDB_PATH_ENV: &str = "QSV_DUCKDB_PATH";
+ 
+ // Shared regex for matching read_csv_auto function calls
+ static READ_CSV_AUTO_REGEX: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+-    regex::Regex::new("read_csv_auto\\([^)]*\\)").expect("Invalid regex pattern")
++    // a `)` inside a quoted argument (`'data(1).csv'`) doesn't end the call
++    regex::Regex::new(r#"(?i)\bread_csv_auto\s*\((?:'[^']*'|"[^"]*"|[^)'"])*\)"#)
++        .expect("Invalid regex pattern")
+ });
+ 
+ static DEFAULT_REDIS_CONN_STRING: OnceLock<String> = OnceLock::new();
+@@ -4825,14 +4830,13 @@ fn format_phase_markdown(
+         formatted_output = {
+             let input_path = args.arg_input.as_deref().unwrap_or("input.csv");
+             if READ_CSV_AUTO_REGEX.is_match(&formatted_output) {
+-                let escaped_path = escape_sql_string(input_path);
+                 READ_CSV_AUTO_REGEX
+                     .replace_all(
+                         &formatted_output,
+-                        format!(
+-                            "read_csv_auto('{escaped_path}', strict_mode=false{})",
+-                            crate::config::duckdb_skip_arg(Path::new(input_path))
+-                        ),
++                        // a path can contain `$`
++                        regex::NoExpand(&crate::config::duckdb_read_csv_call(Path::new(
++                            input_path,
++                        ))),
+                     )
+                     .into_owned()
+             } else {
+@@ -5701,12 +5705,13 @@ fn execute_sql_query_phase(
+         return fail_clierror!("Failed to extract SQL query from custom prompt response");
+     };
+ 
++    sql_query = unquote_table_placeholder(&sql_query);
++
+     // Score SQL before execution (enabled by default, disable with --no-score-sql)
+-    // When polars feature is disabled, scoresql only works with --duckdb
+-    #[cfg(feature = "polars")]
+-    let can_score = !args.flag_no_score_sql;
+-    #[cfg(not(feature = "polars"))]
+-    let can_score = !args.flag_no_score_sql && should_use_duckdb();
++    // Only in builds that have the scoresql command, which qsvdp doesn't. Without it, every attempt
++    // fails and costs an LLM call.
++    let can_score =
++        cfg!(all(feature = "polars", feature = "feature_capable")) && !args.flag_no_score_sql;
+ 
+     if can_score {
+         let use_duckdb = should_use_duckdb();
+@@ -5726,21 +5731,22 @@ fn execute_sql_query_phase(
+             .file_stem()
+             .and_then(|s| s.to_str())
+             .unwrap_or("input");
+-        let mut scoring_sql = sql_query.replace(INPUT_TABLE_NAME, file_stem);
++        let table_name = input_table_ref(file_stem, use_duckdb);
++        // DuckDB runs a repair as it was scored. Putting the placeholder back would also replace
++        // references to a CTE named after the stem, silently bypassing its filters.
++        let to_candidate_sql = |scoring_sql: &str| {
++            if use_duckdb {
++                scoring_sql.to_string()
++            } else {
++                restore_table_placeholder(scoring_sql, file_stem)
++            }
++        };
++        // The query to run is kept beside the one to score, as converting back is lossy
++        let mut candidate_sql = sql_query.clone();
++        let mut scoring_sql = to_scoring_sql(&sql_query, file_stem, use_duckdb);
+         let mut best_sql_template = sql_query.clone();
+         let mut best_score: u32 = 0;
+ 
+-        // Targeted regex: only replace file_stem when it appears as a table name
+-        // (after FROM/JOIN/INTO/UPDATE), optionally quoted, to avoid corrupting column
+-        // names or liter
+```
+
+**File**: `src/cmd/describegpt/duckdb_sql.rs` (modified, +65/-18)
+```diff
+@@ -7,30 +7,14 @@
+ use std::{env, fs, path::Path, process::Command, time::Instant};
+ 
+ use super::{
+-    Args, CacheType, DUCKDB_PATH, PromptType, QSV_DUCKDB_PATH_ENV, invalidate_cache_entry,
++    Args, CacheType, DUCKDB_PATH, INPUT_TABLE_NAME, PromptType, QSV_DUCKDB_PATH_ENV,
++    READ_CSV_AUTO_REGEX, invalidate_cache_entry,
+ };
+ use crate::{
+     CliError, CliResult,
+     util::{self, print_status},
+ };
+ 
+-/// Escape a string for safe usage as a SQL **string literal** (i.e. inside
+-/// `'…'`). Do not use for identifiers — those need a separate escape that
+-/// doubles `"` inside `"…"`.
+-///
+-/// - Single quotes are escaped by doubling (`'` → `''`), per the SQL standard.
+-/// - Backslashes are doubled (`\` → `\\`) — non-standard but matches `DuckDB` and prevents C-style
+-///   escape injection. Must be applied first.
+-/// - Newline, CR, and null byte are replaced with their `\n` / `\r` / `\0` escape-sequence
+-///   spellings.
+-pub(super) fn escape_sql_string(s: &str) -> String {
+-    s.replace('\\', "\\\\") // Backslash must be first!
+-        .replace('\'', "''")
+-        .replace('\n', "\\n")
+-        .replace('\r', "\\r")
+-        .replace('\0', "\\0")
+-}
+-
+ /// Extract the header row plus the first 10 data rows from a CSV file.
+ /// Used to show the LLM a tiny sample of its own SQL query's result.
+ pub(super) fn extract_sql_sample(csv_path: &Path) -> CliResult<String> {
+@@ -152,6 +136,69 @@ pub(super) fn run_duckdb_query(
+     Ok((stdout_str.to_string(), stderr_str.to_string()))
  }
  
-+fn searchset_json_summary(wrk: &Workdir, extra: &[&str]) -> String {
-+    let mut cmd = wrk.command("searchset");
-+    cmd.args(["regexset.txt", "data.csv", "--json"]).args(extra);
-+    wrk.stderr_on_success(&mut cmd).trim().to_string()
++/// Quote a file stem as a SQL identifier. Quoted is the one form that `scoresql` accepts for
++/// every stem in both engines: `boston311-100` or `order` don't parse bare.
++pub(super) fn quote_table_name(file_stem: &str) -> String {
++    format!(r#""{}""#, file_stem.replace('"', "\"\""))
 +}
 +
-+#[test]
-+fn searchset_json_total_matches_without_flag() {
-+    // regression: total_matches was always 0 unless --flag was also given
-+    let wrk = Workdir::new("searchset_json_total_matches_without_flag");
-+    wrk.create("data.csv", data(true));
-+    wrk.create("regexset.txt", regexset_file());
++/// Matches a FROM/JOIN/INTO/UPDATE table reference to `name`, bare or in any quote style, so
++/// that column names and literals containing `name` are left alone.
++fn table_ref_regex(name: &str) -> regex::Regex {
++    let bare = regex::escape(name);
++    let in_double_quotes = regex::escape(&name.replace('"', "\"\""));
++    // `\b` needs a word character on one side, so it can't end a name like `data(1)`
++    let end = if name.ends_with(|c: char| c.is_alphanumeric() || c == '_') {
++        r"\b"
++    } else {
++        ""
++    };
++    regex::Regex::new(&format!(
++        r#"(?i)\b(FROM|JOIN|INTO|UPDATE)\s+(?:"{in_double_quotes}"|'{bare}'|`{bare}`|{bare}{end})"#
++    ))
++    .expect("Invalid table-name regex")
++}
 +
-+    // "foobar" matches both ^foo and bar$, so there are more matches than matching rows
-+    let expected = r#"{"rows_with_matches":3,"total_matches":5,"record_count":6}"#;
++/// The input as it's named in the SQL that `scoresql` plans: its quoted file stem. In `DuckDB`
++/// mode it's schema-qualified, so that a CTE named after the file can't shadow it.
++pub(super) fn input_table_ref(file_stem: &str, use_duckdb: bool) -> String {
++    let quoted = quote_table_name(file_stem);
++    if use_duckdb {
++        format!("main.{quoted}")
++    } else {
++        quoted
++    }
++}
 +
-+    // sequential (no index yet)
-+    assert_eq!(searchset_json_summary(&wrk, &[]), expected);
-+    assert_eq!(searchset_json_summary(&wrk, &["--flag", "f"]), expected);
++/// Rewrite LLM-generated SQL so that `scoresql` can plan it, naming the input as
++/// `input_table_ref` does. In `DuckDB` mode, that includes the `read_csv_auto` calls the guidance
++/// asks for, as their argument is a placeholder and not a path, and the result is also the SQL to
++/// run.
++pub(super) fn to_scoring_sql(sql: &str, file_stem: &str, use_duckdb: bool) -> String {
++    let table_ref = input_table_ref(file_stem, use_duckdb);
++    if use_duckdb {
++        let sql = READ_CSV_AUTO_REGEX.replace_all(sql, INPUT_TABLE_NAME);
++        let sql = unquote_table_placeholder(&sql).replace(INPUT_TABLE_NAME, &table_ref);
++        crate::config::duckdb_quote_table_names(&sql, &[file_stem.to_string()]).into_owned()
++    } else {
++        unquote_table_placeholder(sql).replace(INPUT_TABLE_NAME, &table_ref)
++    }
++}
 +
-+    let mut idx_cmd = wrk.command("index");
-+    idx_cmd.arg("data.csv");
-+    wrk.assert_success(&mut idx_cmd);
++/// Drop quotes that the LLM put around `{INPUT_TABLE_NAME}`, as what replaces it brings its own.
++pub(super) fn unquote_table_placeholder(sql: &str) -> String {
++    table_ref_regex(INPUT_TABLE_NAME)
++        .replace_all(sql, format!("${{1}} {INPUT_TABLE_NAME}"))
++        .replace(&format!(r#""{INPUT_TABLE_NAME}""#), INPUT_TABLE_NAME)
++}
 +
-+    // parallel
-+    let jobs = ["--jobs", "4"];
-+    assert_eq!(searchset_json_summary(&wrk, &jobs), expected);
-+    assert_eq!(
-+        searchset_json_summary(&wrk, &[&jobs[..], &["--flag", "f"]].concat()),
-+        expected
++/// Undo `to_scoring_sql`: put `{INPUT_TABLE_NAME}` back wherever the file stem is used as a table.
++pub(super) fn restore_table_placeholder(sql: &str, file_stem: &str) -> String {
++    table_ref_regex(file_stem)
++        .replace_all(sql, format!("${{1}} {INPUT_TABLE_NAME}"))
++        .into_owned()
++}
++
+ /// Invoke `qsv scoresql` on a SQL query, returning `(score, rating, raw_report_json)`.
+ pub(super) fn score_sql_query(
+     input_path: &str,
+```
+
+**File**: `src/cmd/scoresql.rs` (modified, +9/-64)
+```diff
+@@ -61,6 +61,7 @@ scoresql arguments:
+ scoresql options:
+     --json                    Output results as JSON instead of human-readable report.
+     --duckdb                  Use DuckDB for query plan analysis instead of Polars.
++                              Requires DuckDB 1.2 or later.
+                               Uses the QSV_DUCKDB_PATH environment variable if set,
+                               otherwise looks for "duckdb" in PATH.
+     --try-parsedates          Automatically try to parse dates/datetimes and time.
+@@ -1216,72 +1217,16 @@ fn get_polars_plan(
+ fn get_duckdb_plan(args: &Args, table_names: &[String]) -> CliResult<String> {
+     let duckdb_path = get_duckdb_path()?;
+ 
+-    // Register each input as views named after its table name and its _t_N alias, then
+-    // EXPLAIN the query unchanged. Rewriting names in the SQL text instead turned qualified
+-    // column references (`data.id`) into `read_csv_auto('...').id`, which DuckDB rejects.
+-    let mut setup = String::new();
+-    let mut registered: foldhash::HashSet<String> = foldhash::HashSet::default();
+-    for (idx, input) in args.arg_input.iter().enumerate() {
+-        let escaped = input.to_string_lossy().replace('\'', "''");
+-        let skip = crate::config::duckdb_skip_arg(input);
+-        for name in [table_names[idx].clone(), format!("_t_{}", idx + 1)] {
+-            if registered.insert(name.to_ascii_lowercase()) {
+-                let _ = write!(
+-                    setup,
+-                    r#"CREATE VIEW "{}" AS SELECT * FROM read_csv_auto('{escaped}'{skip}); "#,
+-                    name.replace('"', "\"\"")
+-                );
+-            }
+-        }
+-    }
+-
+-    // A table name that isn't a plain identifier (`nyc-311`) only parses quoted. Callers such as
+-    // describegpt substitute the bare file stem, so quote it, leaving literals and quoted names.
+-    let mut odd_names: Vec<&String> = table_names
++    let inputs: Vec<(&str, &Path)> = table_names
+         .iter()
+-        .filter(|n| {
+-            !n.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
+-                || !n.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+-        })
++        .map(String::as_str)
++        .zip(args.arg_input.iter().map(PathBuf::as_path))
+         .collect();
+-    let query = if odd_names.is_empty() {
+-        Cow::Borrowed(args.arg_sql.as_str())
+-    } else {
+-        odd_names.sort_by_key(|n| std::cmp::Reverse(n.len()));
+-        let alternatives = odd_names
+-            .iter()
+-            .map(|n| {
+-                let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '_');
+-                let start = if word(n.chars().next()) { r"\b" } else { "" };
+-                let end = if word(n.chars().last()) { r"\b" } else { "" };
+-                format!("{start}{}{end}", regex::escape(n))
+-            })
+-            .collect::<Vec<_>>()
+-            .join("|");
+-        let re = regex::Regex::new(&format!(r#"'(?:[^']|'')*'|"(?:[^"]|"")*"|{alternatives}"#))
+-            .map_err(|e| format!("Failed to compile DuckDB table-name regex: {e}"))?;
+-        // only in table positions — after FROM/JOIN, or as a qualifier (`nyc-311.id`) — so a
+-        // numeric stem (`2024.csv`) doesn't quote the literal in `WHERE year > 2024`
+-        let sql = args.arg_sql.as_str();
+-        re.replace_all(sql, |caps: &regex::Captures| {
+-            let m = caps.get(0).unwrap();
+-            let before = sql[..m.start()].trim_end().to_ascii_uppercase();
+-            let is_table = ["FROM", "JOIN"].iter().any(|kw| {
+-                before.strip_suffix(kw).is_some_and(|rest| {
+-                    !rest.ends_with(|c: char| c.is_ascii_alphanumeric() || c == '_')
+-                })
+-            }) || sql[m.end()..].strip_prefix('.').is_some_and(|rest| {
+-                rest.starts_with(|c: char| c.is_alphabetic() || matches!(c, '_' | '"' | '*'))
+-            });
+-            if m.as_str().starts_with(['\'', '"']) || !is_table {
+-                m.as_str().to_string()
+-            } else {
+-                format!(r#""{}""#, m.as_str().replace('"', "\"\""))
+-            }
+-        })
+-    };
+-
+-    let explain_query = format!("{setup}EXPLAIN {query}");
++    let explain_query = format!(
++        "{}EXPLAIN {}",
++        crate::config::duckdb_views(&inputs),
++        crate::config::duckdb_quote_table_names(&args.arg_sql, table_names)
 +    );
+     let output = Command::new(duckdb_path)
+         .arg("-csv")
+         .arg("-c")
+```
+
+**File**: `src/config.rs` (modified, +98/-1)
+```diff
+@@ -144,13 +144,98 @@ pub fn sniffed_preamble_rows(path: &Path) -> u64 {
+ /// The `, skip=N` argument for `DuckDB`'s `read_csv_auto` that skips `path`'s sniffed preamble
+ /// lines (see [`sniffed_preamble_lines`]), or "" when there are none.
+ #[cfg(not(feature = "lite"))]
+-pub fn duckdb_skip_arg(path: &Path) -> String {
++fn duckdb_skip_arg(path: &Path) -> String {
+     match sniffed_preamble_lines(path) {
+         0 => String::new(),
+         n => format!(", skip={n}"),
+     }
+ }
+ 
++/// The `DuckDB` table function call that reads the CSV at `path`.
++#[cfg(not(feature = "lite"))]
++pub fn duckdb_read_csv_call(path: &Path) -> String {
++    // backslashes are literal in a DuckDB string, so only quotes need escaping
++    format!(
++        "read_csv_auto('{}', strict_mode=false{})",
++        path.to_string_lossy().replace('\'', "''"),
++        duckdb_skip_arg(path)
++    )
 +}
 +
-+#[test]
-+fn searchset_json_total_matches_flag_invert_match() {
-+    // regression: with an index, --flag --invert-match reported 0 total_matches,
-+    // unlike the same run without an index
-+    let wrk = Workdir::new("searchset_json_total_matches_flag_invert_match");
-+    wrk.create("data.csv", data(true));
-+    wrk.create(
-+        "regexset.txt",
-+        vec![svec!["^foo"], svec!["bar$"], svec!["oob"]],
-+    );
-+
-+    // 2 rows match all 3 regexes, and the 4 other rows are written
-+    let expected = r#"{"rows_with_matches":4,"total_matches":6,"record_count":6}"#;
-+    let args = ["--flag", "f", "--invert-match", "--jobs", "4"];
-+
-+    // sequential (no index yet)
-+    assert_eq!(searchset_json_summary(&wrk, &args), expected);
-+
-+    let mut idx_cmd = wrk.command("index");
-+    idx_cmd.arg("data.csv");
-+    wrk.assert_success(&mut idx_cmd);
-+
-+    // parallel
-+    assert_eq!(searchset_json_summary(&wrk, &args), expected);
++/// The `DuckDB` statements that register each `(table name, path)` input as views named after its
++/// table name and its `_t_N` alias. `scoresql` plans a query and `describegpt` runs it with these
++/// same views, so that a query that can be planned can also be run.
++/// Views and not text substitution, as `read_csv_auto('...').id` isn't a valid column reference.
++#[cfg(not(feature = "lite"))]
++pub fn duckdb_views(inputs: &[(&str, &Path)]) -> String {
++    let mut setup = String::new();
++    let mut registered: foldhash::HashSet<String> = foldhash::HashSet::default();
++    for (idx, (table_name, path)) in inputs.iter().enumerate() {
++        let read_csv_call = duckdb_read_csv_call(path);
++        for name in [(*table_name).to_string(), format!("_t_{}", idx + 1)] {
++            if registered.insert(name.to_ascii_lowercase()) {
++                setup.push_str(&format!(
++                    "CREATE VIEW \"{}\" AS SELECT * FROM {read_csv_call}; ",
++                    name.replace('"', "\"\"")
++                ));
++            }
++        }
++    }
++    setup
 +}
 +
- #[test]
- fn searchset_indexed_parallel_invert_match() {
-     // covers: the parallel filter-mode optimization that drops non-matched
++/// Quote the bare table names in `sql` that aren't plain identifiers (`nyc-311`), as they only
++/// parse quoted. Literals and names that are already quoted are left alone.
++#[cfg(not(feature = "lite"))]
++pub fn duckdb_quote_table_names<'a>(
++    sql: &'a str,
++    table_names: &[String],
++) -> std::borrow::Cow<'a, str> {
++    use std::borrow::Cow;
++
++    let mut odd_names: Vec<&String> = table_names
++        .iter()
++        .filter(|n| {
++            !n.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
++                || !n.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
++        })
++        .collect();
++    if odd_names.is_empty() {
++        return Cow::Borrowed(sql);
++    }
++    odd_names.sort_by_key(|n| std::cmp::Reverse(n.len()));
++    let alternatives = odd_names
++        .iter()
++        .map(|n| {
++            let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '_');
++            let start = if word(n.chars().next()) { r"\b" } else { "" };
++            let end = if word(n.chars().last()) { r"\b" } else { "" };
++            format!("{start}{}{end}", regex::escape(n))
++        })
++        .collect::<Vec<_>>()
++        .join("|");
++    let re = regex::Regex::new(&format!(r#"'(?:[^']|'')*'|"(?:[^"]|"")*"|{alternatives}"#))
++        .expect("Invalid DuckDB table-name regex");
++    // only in table positions — after FROM/JOIN, or as a qualifier (`nyc-311.id`) — so a
++    // numeric stem (`2024.csv`) doesn't quote the literal in `WHERE year > 2024`
++    re.replace_all(sql, |caps: &regex::Captures| {
++        let m = caps.get(0).unwrap();
++        let before = sql[..m.start()].trim_end().to_ascii_uppercase();
++        let is_table = ["FROM", "JOIN"].iter().any(|kw| {
++            before.strip_suffix(kw).is_some_and(|rest| {
++                !rest.ends_with(|c: char| c.is_ascii_alphanumeric() || c == '_')
++            })
++        }) || sql[m.end()..].strip_prefix('.').is_some_and(|rest| {
++            rest.starts_with(|c: char| c.is_alphabetic() || matches!(c, '_' | '"' | '*'))
++        });
++        if m.as_str().starts_with(['\'', '"']) || !is_table {
++            m.as_str().to_string()
++        } else {
++            format!(r#""{}""#, m.as_str().replace('"', "\"\""))
++        }
++    })
++}
++
+ /// Whether `path` is the stdin spool (`stdin_spool`). Compared canonicalized, as some commands
+ /// canonicalize their input and macOS temp dirs are symlinked, but only for files named like
+ /// the spool.
+@@ -2002,4 +2087,16 @@ mod tests {
+             "a rebuild must preserve the existing index's permissions (got {after:o})"
+         );
+     }
++
++    #[cfg(not(feature = "lite"))]
++    #[test]
++    fn duckdb_views_escape_paths_and_register_each_name_once() {
++        assert_eq!(
++            super::duckdb_views(&[
++                ("it's", std::path::Path::new(r"C:\dir\it's.csv")),
++                ("_T_2", std::path::Path::new("_T_2.csv")),
++            ]),
++            r#"CREATE VIEW "it's" AS SELECT * FROM read_csv_auto('C:\dir\it''s.csv', strict_
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5261** (closed): build(deps): bump smallvec from 1.16.7 to 2.0.0 (@dependabot[bot])
+- **PR #5258** (2026-12-28): fix(describegpt): run SQL that quotes the table name; reject files with no data rows (@jqnatividad)
 - **PR #5257** (2026-12-27): fix(searchset): report total_matches in --json without --flag (@dayfarer)
 - **PR #5256** (2026-12-27): fix(apply): don't read `$.50` as 50.00 in currencytonum (@jqnatividad)
 - **PR #5254** (2026-12-27): fix(apply): keep the sign of `-$5` and `(£5)` in currencytonum (@dayfarer)
 - **PR #5253** (2026-12-26): deps: bump mimalloc to 3.7.3 (@jqnatividad)
-- **PR #5252** (2026-12-25): deps: bump polars to dd45107 (41 commits past fb0949a) (@jqnatividad)
-- **PR #5251** (2026-12-25): deps: bump calamine to 0.41 (@jqnatividad)
 
 ---
 
@@ -2495,31 +2784,31 @@ Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. searchset): report total_matches in --json without --flag
+## X. describegpt): run SQL that quotes the table name; reject files with no data rows
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-describegpt.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f2b403e6`: searchset): report total_matches in --json without --flag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a4c1ee8`: describegpt): run SQL that quotes the table name; reject files with no data rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-describegpt.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+        "description": "Disable scoresql validation of generated SQL queries before execution. By default, when --prompt generates a SQL query and --sql-results is set, the query is scored and iteratively improved if below threshold. Builds without the scoresql command (e.g. qsvdp) never score queries, so the scoring options have no effect there."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "Disable scoresql validation of generated SQL queries before execution. By default, when --prompt generates a SQL query and --sql-results is set, the query is scored and iteratively improved if below threshold."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f2b403e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a4c1ee8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

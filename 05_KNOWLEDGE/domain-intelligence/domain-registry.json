@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T12:26:59.256Z",
+  "last_updated": "2026-12-28T12:50:42.685Z",
   "total_records": 4935,
   "domains": {
     "A": {
@@ -10705,8 +10705,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "bf8a50d8e3883fca69a001f61ddd8a457bf6ce26da3581f9e64f886e55f601e9",
-      "created_at": "2026-12-28T12:26:55.744Z"
+      "content_hash": "bb97d95b409ae64bbc91d96b940f5ce34cad9f8e0f2083206297c363e80105ce",
+      "created_at": "2026-12-28T12:50:42.685Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -14992,8 +14992,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "607a2768033c4b9d09fa2aeb737c56893b37ae08b487df9812d166b1f7916225",
-      "created_at": "2026-12-27T13:43:39.751Z"
+      "content_hash": "494fb7afbc8352d4730eb3f7b88ec49b1a4470c59c7257f88463bbaf57e8fdfd",
+      "created_at": "2026-12-28T12:50:31.884Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15061,8 +15061,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f17edc427d8227a486f1ba8bc5a48a9b650961716494e8b004d44efd7898f3fb",
-      "created_at": "2026-12-27T13:43:49.767Z"
+      "content_hash": "f574d12a66eef5e44860e004871ce81ddb0b8bcb8831e1fcca726871f3f1e70b",
+      "created_at": "2026-12-28T12:50:40.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -15193,8 +15193,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "3b468e121c9226e95a8ae5694397f903a9654338b60acf861be715f1b968c101",
-      "created_at": "2026-12-21T03:50:21.997Z"
+      "content_hash": "f1ff06dc04abded241357a64f9d6604fcd6b7767c1d9809afea0534cd8813e77",
+      "created_at": "2026-12-28T12:50:29.824Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -24313,8 +24313,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "174c57a074b3821432634f56a7bc037bdc04fe9e9959c936d30bbadaf1d1e894",
-      "created_at": "2026-12-21T03:50:30.130Z"
+      "content_hash": "c95bc45fcaaa3c5ae8a159f4628483a1fec1fea3581612e575a473b17597a0c8",
+      "created_at": "2026-12-28T12:50:36.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
