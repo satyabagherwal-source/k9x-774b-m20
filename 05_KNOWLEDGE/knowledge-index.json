@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T19:50:53.964Z",
+  "last_updated": "2026-12-28T20:03:21.664Z",
   "total_verified_learnings": 9434,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42051,
+  "total_items": 42060,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "35499480c2a1cbac8662f781ae27eb533404195321da7800d20ff4ef59635599",
+      "content_hash": "d987d1c8a531891207845634c87a66f64bb8e792656168d7b76325fe39413465",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:54:04.392Z"
+      "persisted_at": "2026-12-28T20:03:19.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -237627,8 +237627,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "4693b760",
-      "content_hash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
+      "source_version": "98cf0944",
+      "content_hash": "988c211c617f275d04b084fc81819d88fd0a609424a3e71956e2f12f788b66b5",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -237711,6 +237711,11 @@
           "number": 15952,
           "title": "server crash on integer modulo by zero",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16311,
+          "title": "relation index missing players added by concurrent transactions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237718,7 +237723,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T19:47:54.494Z",
+      "verified_at": "2026-12-28T20:03:07.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237760,10 +237765,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "4693b760",
-      "content_hash": "bd95a9d6962d12dbdabfa4b8dd04c770c6c6cce2074d5f6224169239ba0b467b",
+      "source_version": "98cf0944",
+      "content_hash": "f262278aea0455cec475f471aa4b137386f7505dfa795f3e31243e608d2b95ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T19:47:55.830Z"
+      "persisted_at": "2026-12-28T20:03:08.647Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -237772,10 +237777,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "4693b760",
-      "content_hash": "39b3260321f95b4b7109d4e2b64e515fcbc7d18063db7ffe00cdb32cd1b1bb45",
+      "source_version": "98cf0944",
+      "content_hash": "577035001d1ff96d93688b23873541fad4f58a5b0096606d4406c9fa9759669b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T19:47:56.173Z"
+      "persisted_at": "2026-12-28T20:03:09.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -237809,9 +237814,9 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8d23efba0d830df2378b0dda6a9766757fa776a3254002f9dca11137b6421d2",
+      "content_hash": "463048422a4b969520f9b06453740c977301ff57515e41221849c53bc3b0ac96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T19:48:09.691Z"
+      "persisted_at": "2026-12-28T20:03:21.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings",
@@ -237821,9 +237826,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "85063828eeb0cc8dce5f88741111aed41dd0ead149cd3137a8f24b2acc2f7e74",
+      "content_hash": "d57e7e414a16003cdc56b2e37fcb3daec63d537f080565e2640ef66f18053f8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T19:48:10.049Z"
+      "persisted_at": "2026-12-28T20:03:21.664Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -239898,8 +239903,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "14158eb5",
-      "content_hash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
+      "source_version": "10644a93",
+      "content_hash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241022,6 +241027,11 @@
           "number": 16307,
           "title": "Add ARC dataset for puzzle 6430c8c4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16312,
+          "title": "Update README to clarify human mortality statement",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241029,7 +241039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T19:03:06.937Z",
+      "verified_at": "2026-12-28T20:03:10.063Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241083,10 +241093,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14158eb5",
-      "content_hash": "b8c5233b1a28ec0ab7fcb08a8f58b042cb4edf7821f1133327c661aaf380b842",
+      "source_version": "10644a93",
+      "content_hash": "fc45e3ec60dea715123085a4012cab378aebf7afaf2ade68db1d3ab9c8441a33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T19:03:09.736Z"
+      "persisted_at": "2026-12-28T20:03:12.154Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243394,10 +243404,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14158eb5",
-      "content_hash": "4b730ed92cef0792f62f8f8a204fc37357fe390a9331736c0ff69331cc3419a6",
+      "source_version": "10644a93",
+      "content_hash": "7f2ae8628cc89cdf68b8e766ea404c5bcbe4e215e65927e0da0c64e93c6ed9fe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:03:08.781Z"
+      "persisted_at": "2026-12-28T20:03:11.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -253723,8 +253733,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "343efd96",
-      "content_hash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
+      "source_version": "37244ccb",
+      "content_hash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -253937,6 +253947,11 @@
           "number": 16126,
           "title": "Empirical Invariant Guard in import-export-designs.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16310,
+          "title": "keep the provider status on remote design read errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253944,7 +253959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T06:53:54.141Z",
+      "verified_at": "2026-12-28T20:03:03.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253998,10 +254013,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "343efd96",
-      "content_hash": "d7452cc572345a70f04736e6a2b4354435bd1d7d1e5d9daab339bc2996a4027f",
+      "source_version": "37244ccb",
+      "content_hash": "c4cf8466d86aaa2d5861223469f9f6088137557906efdd281ab6c8415f72dad9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:53:56.306Z"
+      "persisted_at": "2026-12-28T20:03:05.563Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -260396,8 +260411,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "1ebc336e",
-      "content_hash": "c2c8097145e8714a1ac7e8aa0496d3e2aeb89abf5f27d08b3cfd6dabf2246bbc",
+      "source_version": "e417bba6",
+      "content_hash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -260507,7 +260522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T18:23:28.386Z",
+      "verified_at": "2026-12-28T20:02:54.552Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260547,10 +260562,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "1ebc336e",
-      "content_hash": "5e9025001441baf163e9ef94f8393b83b90c550a99336f413867a38c10db5932",
+      "source_version": "e417bba6",
+      "content_hash": "88e9c737838c722a8d297ecacf111e340161669c7cbacf8ca941ac6fb7cf6d48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:23:29.868Z"
+      "persisted_at": "2026-12-28T20:02:56.421Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -260684,9 +260699,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e284a5709240c7ca9363ab9fb0d1ace5ed455148e3dee086fa13a03e93b53abc",
+      "content_hash": "eb45797bf6a0c952e88e95c2554397f68abf65f152eee454b23266d4bde94297",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:23:47.054Z"
+      "persisted_at": "2026-12-28T20:03:17.328Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -286655,10 +286670,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "1ebc336e",
-      "content_hash": "598fcc27f145cc395b6faf1b5cd381cb50e79f5b7c8efdcea11bf84f11d21917",
+      "source_version": "e417bba6",
+      "content_hash": "a423303aaf1e24fe78a3662112cc5c72afb0814df05cf4467f095f1175a52b40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:23:29.562Z"
+      "persisted_at": "2026-12-28T20:02:55.960Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -286819,9 +286834,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "e53d0e05aaccadf1eaf7cc98db482d54896c483dedba1b31c0b49bc7de59cae7",
+      "content_hash": "e505055006399573bd49a78a765eb45f9cbebc9f724436c5636b3325142debdd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T18:23:46.661Z"
+      "persisted_at": "2026-12-28T20:03:16.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -348274,10 +348289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-meshery-meshery-content-information-intelligence-meshery-meshery-core-invariants.md",
       "title": "Content & Information Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "03883b4b",
-      "content_hash": "931dad4725c6cd41ba4bc3b19ecc44fd8f3532a68440f34030deadd36167321f",
+      "source_version": "37244ccb",
+      "content_hash": "9021205a2e21aff695e5fa48dc894dc13d77143c5079e854b285fa9d2ae376c4",
       "domain_letter": "I",
-      "persisted_at": "2026-11-22T07:27:40.301Z"
+      "persisted_at": "2026-12-28T20:03:05.198Z"
     },
     "rule-9905": {
       "learning_id": "rule-9905",
@@ -348364,9 +348379,9 @@
       "title": "Content & Information Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "7977624d287db516b1fda5513d3144bd377efcb3329102bb407c6f4867156665",
+      "content_hash": "273be8fedae3283406e4743ccbdab412a73d069821b5585b43a10e513177ea13",
       "domain_letter": "I",
-      "persisted_at": "2026-11-22T07:29:05.132Z"
+      "persisted_at": "2026-12-28T20:03:19.419Z"
     },
     "rule-9906": {
       "learning_id": "rule-9906",
@@ -377031,10 +377046,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "14158eb5",
-      "content_hash": "02e5967b215bdd6932b1e282e7821d959760a6701e99376009ac4c26d260ee07",
+      "source_version": "10644a93",
+      "content_hash": "2aec8987efbac7d2c14e9520064878dfaa91a579c7bc569e005db9dc82af60d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T19:03:09.286Z"
+      "persisted_at": "2026-12-28T20:03:11.794Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -592833,6 +592848,120 @@
       "content_hash": "783d51cf5b26c8f07c0f7c9ed93eda58e3f80fd47fd6d08006a515c71ffa704a",
       "domain_letter": "H",
       "persisted_at": "2026-12-28T19:34:11.156Z"
+    },
+    "candidate_directive-leave-out-tests-that-are-not-weak": {
+      "item_id": "candidate_directive-leave-out-tests-that-are-not-weak",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F9P4-leave-out-tests-that-are-not-weak.md",
+      "title": "leave out tests that are not weak",
+      "repository": "fallow-rs/fallow",
+      "source_version": "e417bba6",
+      "content_hash": "54f7b5b583a4ca1bada03a8408d8c3489d47daddea6d800befae4f9e94ea2e93",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T20:02:55.577Z"
+    },
+    "rule-16310": {
+      "learning_id": "rule-16310",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16310,
+      "title": "keep the provider status on remote design read errors",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "37244ccb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:03:03.772Z"
+    },
+    "candidate_directive-keep-the-provider-status-on-remote-design-read-errors": {
+      "item_id": "candidate_directive-keep-the-provider-status-on-remote-design-read-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FGSM-keep-the-provider-status-on-remote-design-read-errors.md",
+      "title": "keep the provider status on remote design read errors",
+      "repository": "meshery/meshery",
+      "source_version": "37244ccb",
+      "content_hash": "236af81b0b4fa77e65cc3cf570f867d29d0b3ccb4f8bb1d9af249812cc2210d2",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-28T20:03:04.775Z"
+    },
+    "rule-16311": {
+      "learning_id": "rule-16311",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16311,
+      "title": "relation index missing players added by concurrent transactions",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "98cf0944",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:03:07.238Z"
+    },
+    "candidate_directive-relation-index-missing-players-added-by-concurrent-transactions": {
+      "item_id": "candidate_directive-relation-index-missing-players-added-by-concurrent-transactions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FT86-relation-index-missing-players-added-by-concurrent-transactions.md",
+      "title": "relation index missing players added by concurrent transactions",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3209a5266e051f8c22203f5e2dbb6f43ccde6af2bc68dec86612b031c4675c7a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-28T20:03:20.887Z"
+    },
+    "rule-16312": {
+      "learning_id": "rule-16312",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16312,
+      "title": "Update README to clarify human mortality statement",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "10644a93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-28T20:03:10.063Z"
+    },
+    "candidate_directive-update-readme-to-clarify-human-mortality-statement": {
+      "item_id": "candidate_directive-update-readme-to-clarify-human-mortality-statement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FLJ4-update-readme-to-clarify-human-mortality-statement.md",
+      "title": "Update README to clarify human mortality statement",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "10644a93",
+      "content_hash": "664a1ac238a1297f0e74dd2e482d06e76b85c9637b1b6d0f1ffe10e04df21926",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-28T20:03:10.913Z"
+    },
+    "candidate_directive-low-signal-test-leave-out-tests-that-are-not-weak": {
+      "item_id": "candidate_directive-low-signal-test-leave-out-tests-that-are-not-weak",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FPUY-low-signal-test-leave-out-tests-that-are-not-weak.md",
+      "title": "low-signal-test): leave out tests that are not weak",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "37a150f8be69cb5878217c1d1eb2eb75b1f188131233f57cd740fe95f181efe8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-28T20:03:16.523Z"
+    },
+    "candidate_directive-server-keep-the-provider-status-on-remote-design-read-errors": {
+      "item_id": "candidate_directive-server-keep-the-provider-status-on-remote-design-read-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FRT1-server-keep-the-provider-status-on-remote-design-read-errors.md",
+      "title": "server): keep the provider status on remote design read errors",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "407f6c101a88cf10fc78e184fe5f4e75dc43ad87f099948b0079708fd55a54bc",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-28T20:03:19.045Z"
     }
   },
   "ai-builder-brain": {

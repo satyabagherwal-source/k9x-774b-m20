@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `1ebc336e`  
+> **Source Version**: `e417bba6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T18:23:27.094Z  
+> **Timestamp**: 2026-12-28T20:02:54.099Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T18:23:27.087Z  
+> **Harvest Timestamp**: 2026-12-28T20:02:53.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5600 stars
+- **Stars / Engagement**: 5606 stars
 
 ---
 
@@ -47,12 +47,14 @@ command that only *mentions* `fallow` as data (a heredoc, an echo, a test
 fixture) is never flagged, while chained or env-prefixed real invocations
 (`cargo fmt && fallow`, `A=1 fallow`, `cat x | fallow`) still are.
 """
+import functools
 import json
 import os
 import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 # Shell tokens that separate one command from the next.
@@ -64,6 +66,32 @@ BOUNDING_PAGERS = {"tail", "head", "less", "more", "wc", "grep", "rg"}
 # npm-style wrappers that fetch and run a *different* fallow binary.
 WRAPPERS = {"npx", "bunx"}
 ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+# Folders where a package manager installs the released binary. The guard adds
+# the folders of `PATH`.
+INSTALLED_PATH = re.compile(
+    r"(?:/homebrew/bin|/usr/local/bin|/\.(?:cargo|bun|volta)/bin|/shims|/mise/installs/.+)/fallow$"
+)
+VERSION_FLAGS = {"--version", "-V", "-v"}
+CD_OPTIONS = {"--", "-L", "-P"}
+# The gitignored folder for probe projects and saved builds.
+SCRATCH_FOLDER = ".plans"
+VARIABLE = re.compile(r"\$(?:\{(\w+)\}|(\w+))")
+MKTEMP = re.compile(r"^\$\(mktemp -d(?: (?P<template>[^-\s)][^\s)]*))?\)(?P<rest>[^\s;]*)")
+
+GATE_LOG = Path(__file__).resolve().parents[2] / "scripts" / "gate-log.sh"
+SKIP_FLAG = "SKIP_FALLOW_AGENT_GUARD=1"
+# Gate names in the ledger. See docs/development/quality-gates.md#gate-ledger.
+INSTALLED_FALLOW = "command-guard/installed-fallow"
+CARGO_OUTPUT = "command-guard/cargo-output"
+HOOK_SKIP_HINT = re.compile(
+    r"--no-verify|\bHK=0|HK_SKIP_HOOK|core\.hooksPath|\s-[a-z]*n", re.IGNORECASE
+)
+# `git commit -n`, also in a group after options that take no value.
+COMMIT_NO_VERIFY = re.compile(r"^-[aeqsv]*n[A-Za-z]*$")
+# Group 3 is the rest of the line that opens the heredoc.
+HEREDOC = re.compile(
+    r"(?<!<)<<-?\s*(['\"]?)(\w+)\b\1([^\n]*)\n.*?^[ \t]*\2[ \t]*$", re.DOTALL | re.MULTILINE
+)
 
 
 def main() -> int:
@@ -79,10 +107,13 @@ def main() -> int:
     if not command:
         return 0
 
-    if "SKIP_FALLOW_AGENT_GUARD=1" in command:
+    cwd = Path(str(payload.get("cwd") or os.getcwd())).resolve()
+    log_hook_skips(command, cwd)
+
+    if SKIP_FLAG in command:
+        log_guard_skip(command, cwd)
         return 0
 
-    cwd = Path(str(payload.get("cwd") or os.getcwd())).resolve()
     repo = find_repo_root(cwd)
     if repo is None:
         return 0
@@ -91,12 +122,16 @@ def main() -> int:
     if commands is None:
         return 0
 
-    if uses_foreign_fallow(commands):
+    if runs_foreign_fallow(command, cwd):
         deny(
-            "Use `cargo run --bin fallow --` (builds if needed) or `./target/debug/fallow` "
-            "inside this checkout instead of an installed `fallow`. "
-            "Set `SKIP_FALLOW_AGENT_GUARD=1` only when you intentionally need a different binary."
+            "This command runs an installed `fallow` on this checkout. Use "
+            "`cargo run --bin fallow --` (builds if needed) or `./target/debug/fallow`. "
+            "To compare with another build, run a saved copy by its path, for example "
+            "`.plans/<task>/fallow-base`, or `cd` to a project outside this checkout with a "
+            "path that the command shows. Set `SKIP_FALLOW_AGENT_GUARD=1` only to run the "
+            "installed binary on this checkout on purpose."
         )
+        log_gate(repo, INSTALLED_FALLOW, "fail")
         return 0
 
     if uses_unbounded_workspace_cargo(command, commands):
@@ -105,126 +140,188 @@ def main() -> int:
             "`cargo test --workspace --lib --bins --tests --examples "
             "> /tmp/fallow-test.log 2>&1; tail -80 /tmp/fallow-test.log`."
         )
+        log_gate(repo, CARGO_OUTPUT, "fail")
+        return 0
 
+    for gate in applicable_gates(commands):
+        log_gate(repo, gate, "pass")
     return 0
+
+
+def best_effort(function):
+    """Keep the verdict of the guard when the gate ledger cannot be written."""
+
+    @functools.wraps(function)
+    def wrapper(*args) -> None:
+        try:
+            function(*args)
+        except Exception:
+            pass
+
+    return wrapper
+
+
+@best_effort
+def log_gate(repo: Path, gate: str, result: str, reason: str = "", note: str = "") -> None:
+    """Append one line to the gate ledger. The line never holds the command.
+
+    `repo` can be another clone that the command names, so the guard runs the
+    script of its own checkout. The script finds the log from its directory.
+    """
+    env = dict(os.environ)
+    if note:
+        env["GATE_SKIP_REASON"] = note
+    subprocess.run(
+        ["sh", str(GATE_LOG), gate, result, reason],
+        cwd=repo,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        timeout=5,
+        check=False,
+    )
+
+
+@best_effort
+def log_guard_skip(command: str, cwd: Path) -> None:
+    repo = find_repo_root(cwd)
+    if repo is None:
+        return
+    segments = shell_segments(command)
+    commands = [argv for argv in map(strip_env, segments) if argv]
+    gates = []
+    # `runs_foreign_fallow` does not split at a newline or at a glued `;`.
+    if runs_foreign_fallow(" && ".join(map(shlex.join, segments)), cwd):
+        gates.append(INSTALLED_FALLOW)
+    if uses_unbounded_workspace_cargo(command, commands):
+        gates.append(CARGO_OUTPUT)
+    # No gate stops the command without the flag.
+    for gate in gates or ["command-guard/*"]:
+        log_gate(repo, gate, "skip", "SKIP_FALLOW_AGENT_GUARD", skip_note(command))
+
+
+@best_effort
+def log_hook_skips(command: str, cwd: Path) -> None:
+    """Record a `git commit` or `git push` that skips a whole git hook.
+
+    git or hk does not start the hook then, so only this guard sees the skip.
+    hk itself records HK_SKIP_STEPS, because it still runs the other steps.
+    """
+    if "git" not in command or not HOOK_SKIP_HINT.search(command):
+        return
+    for hook, flag, directory in skipped_hooks(command):
+        repo = find_repo_root((cwd / directory).resolve())
+        if repo is not None:
+            log_gate(repo, f"{hook}/*", "skip", flag, skip_note(command))
+
+
+def skip_note(command: str) -> str:
+    for segment in shell_segments(command):
+        for token in segment:
+            if token.startswith("GATE_SKIP_REASON="):
+                return token.partition("=")[2]
+    return ""
+
+
+def shell_segments(command: str) -> list[list[str]]:
+    """Split at list operators and newlines, without the heredoc bodies."""
+    text = HEREDOC.sub(r"\3\n", command)
+    lexer = shlex.shlex(text, posix=True, punctuation_chars=";&|\n")
+    lexer.whitespace = " \t\r"
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    segments: list[list[str]] = [[]]
+    for token in lexer:
+        if token and set(token) <= set(";&|\n"):
+            segments.append([])
+        else:
+            segments[-1].append(token)
+    return [segment for segment in segments if segment]
+
+
+def skipped_hooks(command: str) -> list[tuple[str, str, Path]]:
+    found = []
+    exported: list[str] = []
+    directory = Path()
+    for segment in shell_segments(command):
+        argv = strip_env(segment)
+        env = exported + segment[: len(segment) - len(argv)]
+        if not argv:
+            continue
+        name = Path(argv[0]).name
+        if name == "export":
+            exported += argv[1:]
+        elif name == "cd" and len(argv) > 1:
+            directory = directory / os.path.expanduser(argv[1])
+        elif name == "git":
+            skip = git_hook_skip(argv[1:], env, directory)
+            if skip is not None:
+                found.append(skip)
+    return found
+
+
+def git_hook_skip(args: list[str], env: list[str], directory: Path) -> tuple[str, str, Path] | None:
+    config = []
+    while args and args[0].startswith("-"):
+        if args[0] in {"-C", "-c"} and len(args) > 1:
+            if args[0] == "-C":
+                directory = directory / os.path.expanduser(args[1])
+            else:
+                config.append(args[1].lower())
+            args = args[2:]
+        else:
+            args = args[1:]
+    hook = {"commit": "pre-commit", "push": "pre-push"}.get(args[0]) if args else None
+    if hook is None:
+        return None
+    options = args[1 : args.index("--")] if "--" in args else args[1:]
+    short = hook == "pre-commit" and any(COMMIT_NO_VERIFY.match(option) for option in options)
+    if "--no-verify" in options or short:
+        return hook, "--no-verify", directory
+    if "HK=0" in env:
+        return hook, "HK=0", directory
+    for assignment in env:
+        key, _, value = assignment.partition("=")
+        if key in {"HK_SKIP_HOOK", "HK_SKIP_HOOKS"} and hook in value.split(","):
+            return hook, key, directory
+    if any(entry.startswith("core.hookspath=") for entry in config):
+        return hook, "core.hooksPath", directory
+    return None
+
+
+def applicable_gates(commands: list[list[str]]) -> list[str]:
+    """The gates that had a command to judge. Other commands add no line."""
+    gates = []
+    if any(runs_fallow(argv) for argv in commands):
+        gates.append(INSTALLED_FALLOW)
+    if any(is_workspace_cargo(argv) for argv in commands):
+        gates.append(CARGO_OUTPUT)
+    return gates
+
+
+def runs_fallow(argv: list[str]) -> bool:
+    name = Path(argv[0]).name
+    if name == "cargo":
+        own = argv[: argv.index("--")] if "--" in argv else argv
+        return own[1:2] == ["run"] and "fallow" in own
+    return name == "fallow"
+
+
+def is_workspace_cargo(argv: list[str]) -> bool:
+    return (
+        Path(argv[0]).name == "cargo"
+        and len(argv) >= 2
+        and argv[1] in CARGO_NOISY
+        and "--workspace" in argv
+    )
 
 
 def find_repo_root(cwd: Path) -> Path | None:
     try:
         out = subprocess.check_output(
             ["git", "rev-parse", "--show-toplevel"],
-            cwd=cwd,
-            text=True,
-            stderr=subprocess.DEVNULL,
-        ).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
-
-    root = Path(out).resolve()
-    # Gate on a file that only this repository tracks, so the guard runs in
-    # every clone and in CI, and stays off in other repositories.
-    if (root / "crates" / "cli" / "AGENTS.md").is_file():
-        return root
-    return None
-
-
-def command_positions(command: str) -> list[list[str]] | None:
-    """Split a command line into the argv of each pipeline/list segment.
-
-    shlex is quote-aware, so `echo "a && fallow b"` yields a single data token
-    and never a command-position `fallow`. Returns None when the line cannot be
-    tokenized (an unbalanced quote means we should not guess).
-    """
-    try:
-        tokens = shlex.split(command, posix=True)
-    except ValueError:
-        return None
-
-    segments: list[list[str]] = []
-    current: list[str] = []
-    for token in tokens:
-        if token in SEPARATORS:
-            if current:
-                segments.append(current)
-                current = []
-        else:
-            current.append(token)
-    if current:
-        segments.append(current)
-
-    return [argv for argv in (strip_env(seg) for seg in segments) if argv]
-
-
-def strip_env(segment: list[str]) -> list[str]:
-    index = 0
-    while index < len(segment) and ENV_ASSIGN.match(segment[index]):
-        index += 1
-    return segment[index:]
-
-
-def uses_foreign_fallow(commands: list[list[str]]) -> bool:
-    for argv in commands:
-        name = Path(argv[0]).name
-        if name == "fallow" and not is_local_target(argv[0]):
-            return True
-        if name in WRAPPERS and len(argv) >= 2 and argv[1] == "fallow":
-            return True
-    return False
-
-
-def is_local_target(executable: str) -> bool:
-    normalized = executable.replace("\\", "/")
-    return (
-        normalized.startswith("./target/")
-        or normalized.startswith("target/")
-        or "/target/" in normalized
-    )
-
-
-def uses_unbounded_workspace_cargo(command: str, commands: list[list[str]]) -> bool:
-    cargo = next(
-        (
-            argv
-            for argv in commands
-            if Path(argv[0]).name == "cargo"
-            and len(argv) >= 2
-            and argv[1] in CARGO_NOISY
-            and "--workspace" in argv
-        ),
-        None,
-    )
-    if cargo is None:
-        return False
-    return not output_is_bounded(command, commands)
-
-
-def output_is_bounded(command: str, commands: list[list[str]]) -> bool:
-    # A redirect (`> log`, `2>&1`) keeps output off the terminal entirely.
-    if ">" in command:
-        return True
-    # A trailing pager (`| tail -80`) keeps only a slice in context. `tee` does
-    # not count: it passes everything through to stdout.
-    last = commands[-1]
-    return Path(last[0]).name in BOUNDING_PAGERS
-
-
-def deny(reason: str) -> None:
-    print(
-        json.dumps(
-            {
-                "hookSpecificOutput": {
-                    "hookEventName": "PreToolUse",
-                    "permissionDecision": "deny",
-                    "permissionDecisionReason": reason,
-                }
-            }
-        )
-    )
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-
+         
 ```
 
 ### Core Architecture Module: `assets/demo-project/src/utils/format.ts`
@@ -309,6 +406,10 @@ const GUARD_RULE_COUNT: usize = 8;
 const TRACE_CALLER_COUNT: usize = 128;
 const SUPPRESSION_FILE_COUNT: usize = 128;
 const SUPPRESSIONS_PER_FILE: usize = 4;
+const STATEMENT_MAP_FILE_COUNT: usize = 64;
+const STATEMENT_MAP_FUNCTIONS_PER_FILE: usize = 200;
+const STATEMENT_MAP_STATEMENTS_PER_FUNCTION: usize = 10;
+const V8_SOURCE_COUNT: usize = 300;
 const ISTANBUL_CRAP_FILE_COUNT: usize = 128;
 const ISTANBUL_FUNCTIONS_PER_FILE: usize = 2;
 const ISTANBUL_MATCHED_FUNCTION_COUNT: usize =
@@ -561,14 +662,7 @@ fn create_suppression_inventory_fixture() -> WarmEngineFixture {
             writeln!(
                 &mut source,
                 "// fallow-ignore-next-line unused-export -- benchmark migration\nexport const unused_{file_index}_{marker_index} = {marker_index};"
-            )
-            .unwrap();
-        }
-        write_file(&root, &format!("src/legacy/module-{file_index}.ts"), source);
-    }
-
-    let fixture = EngineFixture {
-        _temp_dir: temp_
+    
 ```
 
 ### Core Architecture Module: `crates/cli/src/agent_install/hooks.rs`
@@ -1156,8 +1250,7 @@ fn format_finding(finding: &Finding<'_>) -> String {
             "/hops/0/line",
         ],
     )
-    .map(|line| format!(":{}", clean(&text(line))))
-    .unwrap_or_default();
+    .map_or_default(|line| format!(":{}", clean(&text(line))));
     let detail = first(
         value,
         &[
@@ -1173,8 +1266,7 @@ fn format_finding(finding: &Finding<'_>) -> String {
             "/message",
         ],
     )
-    .map(text)
-    .unwrap_or_default();
+    .map_or_default(text);
     let detail = if detail.is_empty() {
         String::new()
     } else {
@@ -1777,9 +1869,9 @@ const HOOK_SCRIPT_MARKER: &str = "# Generated by fallow setup-hooks.";
 /// from the cwd, so the gate audits that tree.
 const PROJECT_FALLOW_HANDLER_COMMAND: &str = "r=\"$(cd -P \"$CLAUDE_PROJECT_DIR\" 2>/dev/null && pwd -P)\" || exit 0; d=\"$(pwd -P)\"; until [ \"$d\" = \"$r\" ] || [ -e \"$d/.git\" ] || [ \"$d\" = / ]; do d=\"$(dirname \"$d\")\"; done; if [ \"$d\" = \"$r\" ]; then cd -P \"$r\"; fi; exec \"$r/.claude/hooks/fallow-gate.sh\"";
 const USER_FALLOW_HANDLER_COMMAND: &str = "\"$HOME\"/.claude/hooks/fallow-gate.sh";
-const FALLOW_GATE_POSIX_SUFFIX: &str = "/.claude/hooks/fallow-gate.sh";
-const FALLOW_GATE_WINDOWS_SUFFIX: &str = "\\.claude\\hooks\\fallow-gate.sh";
-const CLAUDE_HOOK_MATCHER: &str = "Bash";
+/// The Claude Code tools that take a shell command. Claude Code versions before
+/// 2.1.314 do not run a `Bash` hook for a command of the `Monitor` tool.
+const CLAUDE_HOOK_MATCHER: &str = "Bash|Monitor";
 
 /// Codex runs hook commands from the session cwd and sets no project-dir variable. The
 /// project handler finds the install root at run time: the git top level of the cwd, from
@@ -1816,8 +1908,6 @@ const CODEX_USER_HANDLER_COMMAND: &str = "cd -P \"./$(git -c safe.bareRepository
 /// The user-scope handler of earlier fallow versions.
 const LEGACY_CODEX_USER_HANDLER_COMMAND: &str =
     "cd \"./$(git rev-parse --show-cdup 2>/dev/null)\" && \"$HOME\"/.codex/hooks/fallow-gate.sh";
-const CODEX_GATE_POSIX_SUFFIX: &str = "/.codex/hooks/fallow-gate.sh";
-const CODEX_GATE_WINDOWS_SUFFIX: &str = "\\.codex\\hooks\\fallow-gate.sh";
 /// Codex matchers are regular expressions; anchor so only the Bash tool runs
 /// the gate.
 const CODEX_HOOK_MATCHER: &str = "^Bash$";
@@ -1892,7 +1982,10 @@ struct Plan {
 }
 
 #[derive(Debug)]
-st
+struct CodexTargets {
+    /// `None` under `--user`: the routing block lives in the project only.
+    agents_path: Option<PathBuf>,
+ 
 ```
 
 
@@ -1901,11 +1994,11 @@ st
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7707** (2026-12-26): **facts.imports: deduplicate dynamic import rows expanded from local loader helpers**
-  *Symptoms*: ### Problem  `facts.imports` emits multiple rows at the same `(path, line, col, source)` when a module calls a local dynamic-import loader helper more than once.  The extractor expands each call site of a local loader helper into a separate `dynamic_imports` entry with the same expression span and that call site's destructured names. `collect_runtime_import_facts` in `crates/engine/src/graph_queries.rs` emits one row per entry instead of grouping entries that share a non-empty span and source.  ### Example  ```ts async function loadAnalytics() {   return import('./analytics-signals'); }  export async function a() {   const { normalizeLedger } = await loadAnalytics();   return normalizeLedger(); }  export async function b() {   const { normalizeSignals } = await loadAnalytics();   return normalizeSignals(); } ```  Querying `facts.imports` for `src/lib/loader.ts` returns two `dynamic` rows at the same line and column with separate `names` arrays instead of one row with the merged imported names.  ### Expected behavior  Group `dynamic` rows in `collect_runtime_import_facts` by non-empty `(span.start, span.end, source)`:  - Merge distinct destructured names into one `names` array. - Keep `["*"]` when any call site uses whole-module access (empty `destructured_names`).
+- **Issue #7861** (2026-12-28): **test(mcp): read the feedback body in the GitHub CLI stub**
+  *Symptoms*: [CI on main](https://github.com/fallow-rs/fallow/actions/runs/52342785732/job/161890469765) failed in `feedback_confirmation::feedback_submit_asks_the_person`. The client received a manual report with `Broken pipe (os error 32)` after it accepted the form.  ## Cause  `install_stub_gh` records the arguments and prints a URL. It can exit before the caller writes the issue body to stdin. The real command reads stdin for `--body-file -`.  ## Reproduction  Run `cargo test -p fallow-mcp --test integration feedback_confirmation::feedback_submit_asks_the_person -- --exact` repeatedly. The failure depends on process timing.  A local probe used the same Rust writer and a body larger than the pipe buffer. The stub that exited early caused the same broken pipe. The stub that read stdin reached the expected result.  ## Expected result  Make the stub consume stdin before it prints the URL. Keep the checks for confirmation, the issue URL and the invocation count. 
 
-- **Issue #7664** (2026-12-25): **typeof import() in a JSDoc comment does not credit the exports of the module**
-  *Symptoms*: In a JavaScript file, a JSDoc comment with `/** @type {typeof import("./a.js")} */` uses every export of `a.js`.  ### Current behavior Fallow reports each export of `a.js` as `unused-export`, and `fallow fix` offers to remove them.  ### Expected behavior The JSDoc `typeof import("./a.js")` form credits the exports of `a.js`, matching the TypeScript form (`let whole: typeof import("./a.js")`), which credits the exports since #7602.  Note: a JSDoc type that names one export (`typeof import("./a.js").name`) already credits that export.
+- **Issue #7860** (2026-12-28): **test(mcp): wait for the timeout worker to release its slot before the next case**
+  *Symptoms*: The [CI test shard](https://github.com/fallow-rs/fallow/actions/runs/52337206401/job/161871326123) failed in `a_timeout_says_whether_the_file_writes_started` with `the worker reports: RecvError`. Repeated local runs of the same test reproduced the failure.  ## Reproduction  Run this test repeatedly.  ```sh cargo test -p fallow-mcp --lib tools::api_runtime::tests::a_timeout_says_whether_the_file_writes_started -- --exact ```  ## Cause  Both cases share one `AbandonedApiCalls` counter. The first worker can send its observation before it drops `ApiCallCompletion`. The next call can then see a full queue and return before it starts a worker. The receiver has no sender and panics.  ## Expected result  Each case must exercise its own write gate. Wait for the counter to drain between cases and assert that it drained. Keep the assertions for both timeout messages and the write gate. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1922,1687 +2015,1470 @@ st
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55135545` (2026-12-26)
-**Commit Message**: fix: harden code-config evaluation, graph queries, pagination, and LSP staleness (#7736)
+### Incident Patch 1: `99bf226f` (2026-12-28)
+**Commit Message**: fix(low-signal-test): leave out tests that are not weak (#7831)
 
-* fix: harden code-config evaluation, graph queries, pagination, and LSP staleness
+* fix(low-signal-test): leave out tests that are not weak
 
-Keep original workspace hints across custom rule execution and reject manifest drift or missing rule results. Track workspace lists in code-config memoization and run snapshots. Capture local extends chains (including symlinks) on code configs and retain failed evaluation inputs so LSP invalidates cached failures when missing files appear. Reconstruct glob-only files during base config replay and report unresolved comparisons when reconstruction fails. Propagate is_type_only for import type = require(...) and exclude OutOfThread URL references from dynamic import facts. Add a stable occurrence tie-breaker to trace_usage pagination cursors. Track hoisted ancestor node_modules declarations with unique absolute keys. Re-verify LSP document versions after code_lens spawn_blocking completes.
+Independent reviews of the findings on public projects named five causes
+of noise:
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+- a Chai `should` assertion inside `expect()` counted as an `expect()`
+  without a matcher;
+- a bare Playwright `test.skip()` or `test.fixme()` skips its suite or
+  file, but the rule still reported the tests in it;
+- a type test for a compiler declares its own `test` function and calls
+  it without a title;
+- an empty test that is the only content of an `if` or `else` branch
+  stands in for a suite that the condition leaves out;
+- an `expect().resolves` or `expect().rejects` assertion without `await`
+  cannot fail unseen in Vitest. Vitest 4 awaits it at the end of the test,
+  and Vitest 5 fails the test.
 
-* fix: harden worker source sync, base replay staging, extends snapshots, and LSP staleness
+The rule no longer reports these tests. `CACHE_VERSION` moves to 4071,
+because the stored facts change.
 
-Apply tracked-input error frames to the source code worker. Box WorkerError locati
-
-**File**: `crates/cli/tests/integration/snapshots/integration__trace_dependency_usage_tests__trace_dependency_usage_human.snap` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ expression: "redact_paths(&output.stdout, &root)"
-     src/components/Badge.tsx:3:31  useSelector call via src/store/hooks.ts:useAppSelector
-     src/components/Counter.tsx:5:16  useSelector call via src/store/hooks.ts:useAppSelector
-     src/components/Counter.tsx:6:16  useSelector call via src/store/hooks.ts:useAppSelector
--  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f7200
-+  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f72000030
- 
-   Files that import the users (depth 1, 4 file(s)):
-     [1] src/components/Badge.tsx
-```
-
-**File**: `crates/code-mode/src/protocol.rs` (modified, +2/-0)
-```diff
-@@ -226,6 +226,8 @@ pub enum WorkerPayload {
-         hint: Option<String>,
-         #[serde(default)]
-         location: Option<WireErrorLocation>,
-+        #[serde(default)]
-+        inputs: Option<WorkerInputs>,
-     },
-     Log {
-         level: String,
-```
-
-**File**: `crates/code-mode/src/worker/fallow-code-worker.mjs` (modified, +34/-29)
-```diff
-@@ -863,6 +863,38 @@ async function handleEvalConfig(req, runtimeInfo) {
-     fs: Object.freeze(createFsApi(canonicalRoot, recordedFiles, recordedGlobs, isSealed)),
-   });
- 
-+  async function collectInputs() {
-+    const moduleEntries = [];
-+    for (const modPath of [...trackedModules].toSorted()) {
-+      try {
-+        const bytes = await fsp.readFile(modPath);
-+        moduleEntries.push({ path: modPath, sha256: sha256Hex(bytes) });
-+      } catch {
-+        moduleEntries.push({ path: modPath, sha256: null });
-+      }
-+    }
-+
-+    const fileEntries = [...recordedFiles.entries()]
-+      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-+      .map(([filePath, hash]) => ({ path: filePath, sha256: hash }));
-+
-+    const globEntries = [...recordedGlobs.entries()]
-+      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-+      .map(([pattern, hash]) => ({ pattern, sha256: hash }));
-+
-+    const envEntries = [...recordedEnv.entries()]
-+      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-+      .map(([name, hash]) => ({ name, sha256: hash }));
-+
-+    return {
-+      modules: moduleEntries,
-+      files: fileEntries,
-+      globs: globEntries,
-+      env: envEntries,
-+      bare_imports: bareImportSeen,
-+    };
-+  }
-+
-   try {
-     const modUrl = pathToFileURL(canonicalConfig).href;
-     const mod = await import(modUrl);
-@@ -980,42 +1012,14 @@ async function handleEvalConfig(req, runtimeInfo) {
-     await resolveFrameworkPlugins(working, ctx, configRelPath);
-     const cleanedConfig = sanitizeJsonValue(working, "config", new Set());
- 
--    const moduleEntries = [];
--    for (const modPath of [...trackedModules].toSorted()) {
--      try {
--        const bytes = await fsp.readFile(modPath);
--        moduleEntries.push({ path: modPath, sha256: sha256Hex(bytes) });
--      } catch {
--        moduleEntries.push({ path: modPath, sha256: null });
--      }
--    }
--
--    const fileEntries = [...recordedFiles.entries()]
--      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
--      .map(([filePath, hash]) => ({ path: filePath, sha256: hash }));
--
--    const globEntries = [...recordedGlobs.entries()]
--      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
--      .map(([pattern, hash]) => ({ pattern, sha256: hash }));
--
--    const envEntries = [...recordedEnv.entries()]
--      .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
--      .map(([name, hash]) => ({ name, sha256: hash }));
--
-     sendFrame({
-       kind: "eval_result",
-       id: req.id,
-       config: cleanedConfig,
-       manifest: {
-         rules: manifestRules,
-       },
--      inputs: {
--        modules: moduleEntries,
--        files: fileEntries,
--        globs: globEntries,
--        env: envEntries,
--        bare_imports: bareImportSeen,
--      },
-+      inputs: await collectInputs(),
-     });
-   } catch (err) {
-     const code = err?.fallowCode ?? "eval_failed";
-@@ -1028,6 +1032,7 @@ async function handleEvalConfig(req, runtimeInfo) {
-       message: err instanceof Error ? err.message : String(err),
-       hint,
-       location,
-+      inputs: await collectInputs(),
-     });
-   } finally {
-     evalSealed = true;
-```
-
-**File**: `crates/code-mode/src/worker_host.rs` (modified, +233/-10)
-```diff
-@@ -80,6 +80,7 @@ pub struct WorkerErrorLocation {
- pub struct RunRulesRequest {
-     pub eval: EvalConfigRequest,
-     pub rules: Vec<RuleTarget>,
-+    pub expected_manifest: Option<WorkerManifest>,
-     pub rules_timeout: Duration,
-     pub cancellation: Option<Arc<AtomicBool>>,
- }
-@@ -91,11 +92,20 @@ impl RunRulesRequest {
-         Self {
-             eval,
-             rules,
-+            expected_manifest: None,
-             rules_timeout: RULES_TIMEOUT,
-             cancellation: None,
-         }
-     }
- 
-+    /// Require the worker's re-evaluated custom-rule manifest to match
-+    /// `manifest` before executing rules.
-+    #[must_use]
-+    pub fn with_expected_manifest(mut self, manifest: WorkerManifest) -> Self {
-+        self.expected_manifest = Some(manifest);
-+        self
-+    }
-+
-     /// Attach a cooperative cancellation flag that terminates the worker
-     /// process tree when set.
-     #[must_use]
-@@ -132,8 +142,9 @@ pub struct WorkerError {
-     pub kind: WorkerErrorKind,
-     pub message: String,
-     pub hint: Option<String>,
--    pub location: Option<WorkerErrorLocation>,
-+    pub location: Option<Box<WorkerErrorLocation>>,
-     pub stderr_tail: Option<String>,
-+    pub inputs: Option<Box<WorkerInputs>>,
- }
- 
- impl std::fmt::Display for WorkerError {
-@@ -262,6 +273,7 @@ fn recv_frame_with_deadline(
-                 )),
-                 location: None,
-                 stderr_tail: None,
-+                inputs: None,
-             });
-         }
-         match rx.recv_timeout(deadline - now) {
-@@ -278,6 +290,7 @@ fn recv_frame_with_deadline(
-                     hint: None,
-                     location: None,
-                     stderr_tail: None,
-+                    inputs: None,
-                 });
-             }
-             Ok(ReaderEvent::InvalidFrame(err)) => {
-@@ -287,6 +300,7 @@ fn recv_frame_with_deadline(
-                     hint: None,
-                     location: None,
-                     stderr_tail: None,
-+                    inputs: None,
-                 });
-             }
-             Ok(ReaderEvent::Eof) => {
-@@ -296,6 +310,7 @@ fn recv_frame_with_deadline(
-                     hint: None,
-                     location: None,
-                     stderr_tail: None,
-+                    inputs: None,
-                 });
-             }
-             Ok(ReaderEvent::IoError(err)) => {
-@@ -305,6 +320,7 @@ fn recv_frame_with_deadline(
-                     hint: None,
-                     location: None,
-                     stderr_tail: None,
-+                    inputs: None,
-                 });
-             }
-             Err(mpsc::RecvTimeoutError::Timeout) => {
-@@ -320,6 +336,7 @@ fn recv_frame_with_deadline(
-                     )),
-                     location: None,
-                     stderr_tail: None,
-+                    inputs: None,
-                 });
-             }
-             Err(mpsc::RecvTimeoutError::Disconnected) => {
-@@ -329,6 +346,7 @@ fn recv_frame_with_deadline(
-                     hint: None,
-                     location: None,
-                     stderr_tail: None,
-+                    inputs: None,
-                 });
-             }
-         }
-@@ -362,6 +380,7 @@ fn resolve_supported_runtime()
-             )),
-             location: None,
-             stderr_tail: None,
-+            inputs: None,
-         }),
-         RuntimeLookup::NotFound => Err(WorkerError {
-             kind: WorkerErrorKind::RuntimeNotFound,
-@@ -373,6 +392,7 @@ fn resolve_supported_runtime()
-             ),
-             location: None,
-             stderr_tail: None,
-+            inputs: None,
-         }),
-     }
- }
-@@ -399,6 +419,7 @@ where
-         hint: None,
-         location: None,
-         stderr_tail: None,
-+        inputs: None,
-     })?;
- 
-     let mut command = build_worker_command(&runtime, parsed_version, &installed.entry());
-@@ -417,6 +438,7 @@ where
-         hint: None,
-         location: None,
-         stderr_tail: None,
-+        inputs: None,
-     })?;
- 
-     let terminator = child.process_tree_terminator();
-@@ -508,18 +530,90 @@ where
-     F: FnMut(&HostQueryItem) -> Result<serde_json::Value, String>,
- {
-     with_worker_process(&request.eval, |stdin, stdout_rx, nonce, terminator| {
--        let _eval = run_eval_exchange(
-+        let eval = run_eval_exchange(
-             stdin,
-             stdout_rx,
-             nonce,
-             &request.eval,
-             terminator.clone(),
-             request.cancellation.as_ref(),
-         )?;
--        run_rules_exchange(stdin, stdout_rx, nonce, request, terminator, &mut on_query)
-+        validate_rules_manifest(&eval.manifest, request)?;
-+        let result =
-+            run_rules_exchange(stdin, stdout_rx, nonce, request, terminator, &mut on_query)?;
-+        validate_rules_result(&result, request)?;
-+        Ok(result)
-     })
- }
- 
-+fn validate_rules_manifest(
-+    actual: &WorkerManifest,
-+    request: &RunRulesRequest,
-+) -> Result<(), WorkerError> {
-+    if let Some(expected) = &request.e
-```
-
-**File**: `crates/config/src/config/code_config.rs` (modified, +37/-1)
-```diff
-@@ -114,7 +114,18 @@ pub struct CodeEnvInput {
-     pub sha256: Option<String>,
- }
- 
--/// All filesystem, module, and environment inputs observed while evaluating a code config.
-+/// One discovered workspace passed to `ctx.workspaces` during code-config
-+/// evaluation.
-+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-+pub struct CodeWorkspaceInput {
-+    /// Workspace package name.
-+    pub name: String,
-+    /// Root-relative workspace path using forward slashes.
-+    pub root: String,
-+}
-+
-+/// All filesystem, module, environment, and workspace inputs observed while
-+/// evaluating a code config.
- #[derive(Debug, Clone, Default, PartialEq, Eq)]
- pub struct CodeInputs {
-     /// Local module files loaded by the config, sorted by path.
-@@ -125,6 +136,8 @@ pub struct CodeInputs {
-     pub globs: Vec<CodeGlobInput>,
-     /// Environment variables read through `ctx.env.get`, sorted by name.
-     pub env: Vec<CodeEnvInput>,
-+    /// Discovered workspaces passed to `ctx.workspaces`, sorted by `(root, name)`.
-+    pub workspaces: Vec<CodeWorkspaceInput>,
-     /// Whether the config imported at least one bare package specifier.
-     pub bare_imports: bool,
- }
-@@ -138,6 +151,18 @@ pub struct CodeRuntimeInfo {
-     pub version: String,
- }
- 
-+/// One local `extends` file observed while loading a code config, capturing
-+/// its lexical path, resolved canonical target, and read-time bytes.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub struct CodeExtendsSnapshot {
-+    /// Lexical absolute path as referenced in `extends` (preserves symlinks).
-+    pub path: PathBuf,
-+    /// Resolved canonical target at parse time, if resolvable.
-+    pub canonical: Option<PathBuf>,
-+    /// File bytes captured at parse time, if readable within the size bound.
-+    pub bytes: Option<Vec<u8>>,
-+}
-+
- /// Non-JSON state attached to a loaded [`crate::FallowConfig`] and
- /// [`crate::ResolvedConfig`] produced from a code config.
- #[derive(Debug, Clone, PartialEq, Eq)]
-@@ -152,6 +177,9 @@ pub struct CodeConfigState {
-     pub config_path: PathBuf,
-     /// Additional module-resolution fallback roots captured from the host.
-     pub fallback_roots: Vec<PathBuf>,
-+    /// Local `extends` files resolved after evaluating the code config,
-+    /// capturing each lexical entry path, canonical target, and parse-time bytes.
-+    pub extends_files: Vec<CodeExtendsSnapshot>,
-     /// Whether the worker had `module.registerHooks` active during evaluation.
-     pub load_hook: bool,
- }
-@@ -217,6 +245,9 @@ impl CodeConfigState {
-                 env.sha256.as_deref().unwrap_or("<unset>"),
-             ));
-         }
-+        for ws in &self.inputs.workspaces {
-+            parts.push(format!("ws:{}:{}", ws.root, ws.name));
-+        }
-         let refs: Vec<&str> = parts.iter().map(String::as_str).collect();
-         Some(fallow_types::identity::fnv1a64_parts(&refs))
-     }
-@@ -243,6 +274,7 @@ pub fn validate_code_custom_rules(
-             hint: None,
-             location: None,
-             stderr_tail: None,
-+            inputs: None,
-         })
-     };
-     let mut seen: rustc_hash::FxHashSet<(&str, &str)> = rustc_hash::FxHashSet::default();
-@@ -376,6 +408,8 @@ pub struct CodeConfigError {
-     pub location: Option<CodeConfigErrorLocation>,
-     /// Optional bounded stderr tail (never exposed on MCP or LSP).
-     pub stderr_tail: Option<String>,
-+    /// Tracked config inputs observed before an evaluation failure, when available.
-+    pub inputs: Option<Box<CodeInputs>>,
- }
- 
- impl CodeConfigError {
-@@ -395,6 +429,7 @@ impl CodeConfigError {
-             ),
-             location: None,
-             stderr_tail: None,
-+            inputs: None,
-         }
-     }
- 
-@@ -411,6 +446,7 @@ impl CodeConfigError {
-             hint: Some("Import the file from fallow.config.ts instead.".to_owned()),
-             location: None,
-             stderr_tail: None,
-+            inputs: None,
-         }
-     }
- }
-```
-
-**File**: `crates/config/src/config/extends_resolver.rs` (modified, +53/-2)
-```diff
-@@ -11,7 +11,7 @@ use super::extends_entry::{
- };
- use super::{
-     ConfigFormat, ConfigLoadOptions, HTTP_PREFIX, HTTPS_PREFIX, MAX_EXTENDS_DEPTH, NPM_PREFIX,
--    RemoteExtendsFetcher, migration, normalize_url_for_dedup, parse_config_to_value_in,
-+    RemoteExtendsFetcher, migration, normalize_url_for_dedup, parse_config_to_value_and_bytes_in,
-     remote_config_display, resolve_npm_package, starts_with_url_prefix,
- };
- 
-@@ -39,6 +39,11 @@ pub(super) struct ExtendsResolver {
-     pub(super) resolved: FxHashMap<ConfigResourceId, ResolvedConfig>,
-     /// The canonical local files that the walk reads, in read order.
-     pub(super) local_files: Vec<PathBuf>,
-+    /// Lexical local `extends` targets with their canonical targets and
-+    /// parse-time bytes, recorded before canonical deduplication or reuse.
-+    pub(super) local_extends_snapshots: Vec<crate::config::CodeExtendsSnapshot>,
-+    /// Exact raw bytes read when parsing each canonical local config file.
-+    parsed_local_bytes: FxHashMap<PathBuf, Vec<u8>>,
-     /// The merge order of each source that is resolving now, innermost
-     /// last. It is empty when the walk does not record the merge order. See
-     /// [`MergeOrder`].
-@@ -111,6 +116,8 @@ impl ExtendsResolver {
-             active: FxHashSet::default(),
-             resolved: FxHashMap::default(),
-             local_files: Vec::new(),
-+            local_extends_snapshots: Vec::new(),
-+            parsed_local_bytes: FxHashMap::default(),
-             order_frames: Vec::new(),
-             merge_order: MergeOrder::default(),
-             record_merge_order: false,
-@@ -185,6 +192,37 @@ impl ExtendsResolver {
-         parent.append(&order.0);
-     }
- 
-+    fn record_local_extends_entry(&mut self, path: &Path) {
-+        let abs = std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
-+        if self
-+            .local_extends_snapshots
-+            .iter()
-+            .any(|entry| entry.path == abs)
-+        {
-+            return;
-+        }
-+        let canonical = dunce::canonicalize(&abs).ok();
-+        let bytes = canonical
-+            .as_ref()
-+            .and_then(|canon| self.parsed_local_bytes.get(canon).cloned());
-+        self.local_extends_snapshots
-+            .push(crate::config::CodeExtendsSnapshot {
-+                path: abs,
-+                canonical,
-+                bytes,
-+            });
-+    }
-+
-+    fn record_parsed_local_bytes(&mut self, canonical: &Path, bytes: Vec<u8>) {
-+        for entry in &mut self.local_extends_snapshots {
-+            if entry.canonical.as_deref() == Some(canonical) {
-+                entry.bytes = Some(bytes.clone());
-+            }
-+        }
-+        self.parsed_local_bytes
-+            .insert(canonical.to_path_buf(), bytes);
-+    }
-+
-     pub(super) fn resolve_local(
-         &mut self,
-         path: &Path,
-@@ -196,13 +234,19 @@ impl ExtendsResolver {
-                 path.display()
-             ));
-         }
-+        if depth > 0 {
-+            self.record_local_extends_entry(path);
-+        }
-         let canonical = dunce::canonicalize(path).map_err(|e| {
-             miette::miette!(
-                 "Config file not found or unresolvable: {}: {}",
-                 path.display(),
-                 e
-             )
-         })?;
-+        if depth > 0 {
-+            self.record_local_extends_entry(&canonical);
-+        }
-         if let Some(confined) = &self.confined_root
-             && depth > 0
-             && !canonical.starts_with(confined)
-@@ -314,7 +358,9 @@ impl ExtendsResolver {
-                 }
-             }
-         } else {
--            parse_config_to_value_in(path, inside)?
-+            let (parsed, bytes) = parse_config_to_value_and_bytes_in(path, inside)?;
-+            self.record_parsed_local_bytes(path, bytes);
-+            parsed
-         };
-         let extends = extract_extends(&mut value, &path.display().to_string())?;
-         self.local_values
-@@ -361,6 +407,11 @@ impl ExtendsResolver {
-             })
-             .collect::<Result<Vec<_>, _>>()
-             .map_err(outside_error)?;
-+        for target in &targets {
-+            if let ExtendsTarget::Local(target_path) = target {
-+                self.record_local_extends_entry(target_path);
-+            }
-+        }
-         let targets = keep_last_entries(targets, extends_target_key);
-         check_extends_count(targets.len(), &path.display().to_string()).map_err(outside_error)?;
-         let mut merged = serde_json::Value::Object(serde_json::Map::new());
-```
-
-**File**: `crates/config/src/config/mod.rs` (modified, +3/-3)
-```diff
-@@ -71,9 +71,9 @@ pub(crate) use boundaries::{expand_boundary_preset, wildcard_placement_error};
- pub use code_config::{
-     CODE_CONFIG_ENV, CodeConfigAccess, CodeConfigError, CodeConfigErrorKind,
-     CodeConfigErrorLocation, CodeConfigEvaluation, CodeConfigEvaluator, CodeConfigRequest,
--    CodeConfigState, CodeConfigTrust, CodeEnvInput, CodeFileInput, CodeGlobInput, CodeInputs,
--    CodeManifest, CodeRuleMeta, CodeRuntimeInfo, code_error_from_report,
--    parse_code_config_trust_value, validate_code_custom_rules,
-+    CodeConfigState, CodeConfigTrust, CodeEnvInput, CodeExtendsSnapshot, CodeFileInput,
-+    CodeGlobInput, CodeInputs, CodeManifest, CodeRuleMeta, CodeRuntimeInfo, CodeWorkspaceInput,
-+    code_error_from_report, parse_code_config_trust_value, validate_code_custom_rules,
- };
- pub use config_globs::{ConfigGlobs, path_below};
- pub use config_regex::{compile_config_regex, config_regex_error_reason};
-```
-
-**File**: `crates/config/src/config/parsing.rs` (modified, +35/-2)
-```diff
-@@ -147,16 +147,39 @@ fn parse_config_to_value_in(
-     path: &Path,
-     inside: bool,
- ) -> Result<serde_json::Value, miette::Report> {
-+    parse_config_to_value_and_bytes_in(path, inside).map(|(value, _)| value)
-+}
-+
-+/// Reads `path` once and returns both the parsed JSON value and the exact raw
-+/// bytes that were parsed.
-+fn parse_config_to_value_and_bytes_in(
-+    path: &Path,
-+    inside: bool,
-+) -> Result<(serde_json::Value, Vec<u8>), miette::Report> {
-     // An `extends` target can be outside the project by design, so the read
-     // has no root check. It still refuses devices and very large files, and
-     // the parse errors below name a position but never quote the file.
--    let content = fallow_io::read_guard::read_to_string_bounded(
-+    let bytes = fallow_io::read_guard::read_bytes_bounded(
-         path,
-         fallow_io::read_guard::DEFAULT_MAX_READ_BYTES,
-     )
-     .map_err(|e| miette::miette!("Failed to read config file: {e}"))?;
-+    let content = String::from_utf8(bytes.clone()).map_err(|e| {
-+        miette::miette!(
-+            "Failed to read config file {}: invalid UTF-8: {e}",
-+            path.display()
-+        )
-+    })?;
-     let content = content.trim_start_matches('\u{FEFF}');
-+    let value = parse_config_str_to_value_in(path, content, inside)?;
-+    Ok((value, bytes))
-+}
- 
-+fn parse_config_str_to_value_in(
-+    path: &Path,
-+    content: &str,
-+    inside: bool,
-+) -> Result<serde_json::Value, miette::Report> {
-     match ConfigFormat::from_path(path) {
-         ConfigFormat::Toml => {
-             let toml_value: toml::Value = crate::toml_input::from_str(content).map_err(|e| {
-@@ -952,7 +975,17 @@ impl FallowConfig {
-         resolver.project_root = Some(source_root);
-         let mut merged = resolver.resolve_local(path, 0)?;
-         let production_sources = std::mem::take(&mut resolver.production_sources);
--        let code_state = resolver.code_state.take();
-+        let mut code_state = resolver.code_state.take();
-+        if let Some(state) = &mut code_state {
-+            let mut extends_files: Vec<super::CodeExtendsSnapshot> = resolver
-+                .local_extends_snapshots
-+                .into_iter()
-+                .filter(|entry| entry.path.as_path() != state.config_path.as_path())
-+                .collect();
-+            extends_files.sort_by(|a, b| a.path.cmp(&b.path));
-+            extends_files.dedup_by(|a, b| a.path == b.path);
-+            state.extends_files = extends_files;
-+        }
-         if base == root {
-             super::path_base::normalize_anchors(&mut merged);
-             let mut config =
-```
-
----
-
-### Incident Patch 2: `89f2612b` (2026-12-26)
-**Commit Message**: feat(security): track named oRPC handlers and RPC middleware inputs (#7722)
-
-Extend named RPC handler tracking from tRPC to oRPC .handler and .route
-callbacks so module-scope functions and arrows reading opts.input or
-destructuring input emit source-backed orpc.input candidates while
-keeping opts.context and shadowed builders or callback names silent.
-
-Classify top-level oRPC builder calls before tRPC in both inline and
-named dispatch so *Procedure oRPC builders stay orpc.input and ignored
-oRPC calls never fall through to tRPC. Track the second input parameter
-of inline and named oRPC .use and .middleware callbacks, support
-standalone t.middleware / trpc.middleware callbacks in tRPC, and bump
-CACHE_VERSION to 4060 and SECURITY_BASE_SNAPSHOT_CACHE_VERSION to 4008.
+Refs #7814
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/feat-7315-orpc-named-handler-middleware-input.md` (added, +6/-0)
+* fix(low-signal-test): narrow the exceptions for tests that are not weak
+
+Some exceptions also left out weak tests:
+
+- An unawaited Vitest assertion in a nested callback can run after the
+  end of the test, s
+
+**File**: `changelog.d/fix-low-signal-test-noise.md` (added, +15/-0)
 ```diff
-@@ -0,0 +1,6 @@
-+### Added
+@@ -0,0 +1,15 @@
++### Fixed
 +
-+- **`fallow security` tracks named oRPC procedure handlers, oRPC middleware inputs, and standalone tRPC middleware.**
-+  Named module-scope callbacks passed to oRPC `.handler` and `.route` methods now emit source-backed `orpc.input` candidates for parameter-object and destructured `input` reads, while keeping `opts.context` and shadowed bindings silent.
-+  Inline and named callbacks passed to oRPC `.use` and `.middleware` record their second `input` parameter as `orpc.input`, and standalone `t.middleware` callbacks record `trpc.input` for parameter-object, destructured, and named callbacks.
-+  (Fixes [#7315](https://github.com/fallow-rs/fallow/issues/7315))
++- **`low-signal-test` reports fewer tests that are not weak.** The rule no
++  longer reports these tests:
++  - a Chai `should` assertion inside `expect()`, such as
++    `expect(value.should.be.eql(1))`;
++  - a test in a Playwright suite or file that a bare `test.skip()` or
++    `test.fixme()` skips;
++  - a call without a title of a `test` function that the file declares;
++  - an empty test that is the only content of an `if` or `else` branch, such as
++    `if (isDev) { it("is skipped", () => {}); return }`;
++  - an async `expect` assertion without `await` (`resolves`, `rejects`, `poll`
++    or `element`) in the body of a Vitest test. Vitest 4 awaits it or fails the
++    test, and Vitest 5 fails the test. The file must import a value from
++    `vitest`, and no other module can give it its `expect`.
 ```
 
-**File**: `crates/core/tests/integration_test/security_request_receivers.rs` (modified, +131/-0)
+**File**: `crates/extract/src/cache/types.rs` (modified, +3/-1)
 ```diff
-@@ -203,3 +203,134 @@ export const orpcProc = os.handler((opts) => {
-         );
-     }
- }
-+
-+#[test]
-+fn trpc_and_orpc_param_object_named_handlers_and_middleware_produce_source_backed_candidates() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let root = dir.path();
-+    std::fs::create_dir(root.join("src")).expect("src dir");
-+    std::fs::write(
-+        root.join("package.json"),
-+        r#"{"name":"rpc-param-object","main":"src/index.ts","dependencies":{"@trpc/server":"^11.0.0","@orpc/server":"^1.0.0"}}"#,
-+    )
-+    .expect("package.json");
-+    let source = r#"import { exec } from "node:child_process";
-+import { initTRPC } from "@trpc/server";
-+import { os } from "@orpc/server";
-+
-+const t = initTRPC.create();
-+
-+function runTrpc(opts) {
-+  exec(opts.input.cmd); // trpc-named-hit
-+}
-+
-+function runOrpc(opts) {
-+  exec(opts.input.cmd); // orpc-named-hit
-+}
-+
-+function runOrpcCtx(opts) {
-+  exec(opts.context.cmd); // orpc-ctx-safe
-+}
-+
-+function orpcMw({ context, next }, input) {
-+  exec(input.cmd); // orpc-mw-named-hit
-+  return next();
-+}
-+
-+export const router = t.router({
-+  foundDestructured: t.procedure.mutation(({ input }) => exec(input.cmd)),
-+  foundParamObj: t.procedure.mutation((opts) => exec(opts.input.cmd)),
-+  foundQuery: t.procedure.query((opts) => exec(opts.input.cmd)),
-+  foundSub: t.procedure.subscription((opts) => exec(opts.input.cmd)),
-+  foundMw: t.procedure.use((opts) => exec(opts.input.cmd)),
-+  foundNamed: t.procedure.mutation(runTrpc),
-+  safeCtx: t.procedure.mutation((opts) => exec(opts.ctx.cmd)),
-+});
-+
-+export const orpcInline = os.handler((opts) => exec(opts.input.cmd));
-+export const orpcNamed = os.input(schema).handler(runOrpc);
-+export const orpcCtxSafe = os.handler(runOrpcCtx);
-+export const orpcMwInline = os.use(({ context, next }, input) => {
-+  exec(input.cmd); // orpc-mw-inline-hit
-+  return next();
-+});
-+export const orpcMwNamed = os.use(orpcMw);
-+"#;
-+    std::fs::write(root.join("src/index.ts"), source).expect("index.ts");
-+
-+    let config = create_config_with_rules(root.to_path_buf(), |rules| {
-+        super::common::enable_security_group(rules, "security-sinks");
-+    });
-+    let results = crate::run(&config).expect("analysis should succeed");
-+
-+    let source_backed_lines: Vec<u32> = results
-+        .security_findings
-+        .iter()
-+        .filter(|finding| finding.source_backed)
-+        .map(|finding| finding.line)
-+        .collect();
-+
-+    let line_for = |needle: &str| -> u32 {
-+        let idx = source
-+            .lines()
-+            .position(|line| line.contains(needle))
-+            .unwrap_or_else(|| panic!("`{needle}` not found"));
-+        u32::try_from(idx + 1).expect("line fits u32")
-+    };
-+
-+    for expected in [
-+        "trpc-named-hit",
-+        "orpc-named-hit",
-+        "orpc-mw-named-hit",
-+        "foundDestructured:",
-+        "foundParamObj:",
-+        "foundQuery:",
-+        "foundSub:",
-+        "foundMw:",
-+        "orpcInline =",
-+        "orpc-mw-inline-hit",
-+    ] {
-+        assert!(
-+            source_backed_lines.contains(&line_for(expected)),
-+            "expected `{expected}` to be source-backed, got lines {source_backed_lines:?}"
-+        );
-+    }
-+
-+    for excluded in ["orpc-ctx-safe", "safeCtx:"] {
-+        assert!(
-+            !source_backed_lines.contains(&line_for(excluded)),
-+            "`{excluded}` must not produce a source-backed finding, got lines {source_backed_lines:?}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn non_trpc_mutation_without_package_dependency_stays_silent() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let root = dir.path();
-+    std::fs::create_dir(root.join("src")).expect("src dir");
-+    std::fs::write(
-+        root.join("package.json"),
-+        r#"{"name":"no-rpc","main":"src/index.ts","dependencies":{}}"#,
-+    )
-+    .expect("package.json");
-+    std::fs::write(
-+        root.join("src/index.ts"),
-+        r#"import { exec } from "node:child_process";
-+export const run = custom.procedure.mutation((opts) => exec(opts.input.cmd));
-+"#,
-+    )
-+    .expect("index.ts");
-+    let config = create_config_with_rules(root.to_path_buf(), |rules| {
-+        super::common::enable_security_group(rules, "security-sinks");
-+    });
-+    let results = crate::run(&config).expect("analysis should succeed");
-+    assert!(
-+        results
-+            .security_findings
-+            .iter()
-+            .all(|finding| !finding.source_backed),
-+        "non-tRPC `.mutation((opts) => ...)` without `@trpc/server` must stay silent: {:#?}",
-+        results.security_findings
-+    );
-+}
-```
-
-**File**: `crates/engine/src/programmatic/runtime/security.rs` (modified, +2/-1)
-```diff
-@@ -753,7 +753,8 @@ fn apply_security_gate(
- /// Version 4006 adds `@orpc/server` procedure input sources and validation
- /// controls (#6751). A snapshot without them misses oRPC tainted sinks.
- /// Version 4007 tracks optional-chained parameter-object input reads (#7334).
--const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4007;
-+/// Version 4008 tracks named oRPC procedure handlers and oRPC middleware inputs (#7315).
-+const SECURITY_BASE_SNAPSHOT_CACHE_VERSION: u32 = 4008;
- 
- #[derive(Debug, Clone, Default)]
- struct SecurityKeySnapshot {
-```
-
-**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ use crate::MemberKind;
- /// extraction semantics change, and give the reason in the commit message and
- /// the CHANGELOG. A stale version serves old extraction results from a warm
- /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 4059;
-+pub(super) const CACHE_VERSION: u32 = 4060;
+@@ -21,7 +21,9 @@ use crate::MemberKind;
+ /// 4068: record whether the header of a file marks it as generated code.
+ /// 4069: retain the class of each guarded or local member read.
+ /// 4070: store the low-signal test facts of a file.
+-pub const CACHE_VERSION: u32 = 4070;
++/// 4071: leave out placeholder, skipped and non-runner tests, and assertions that Vitest awaits,
++/// from the low-signal test facts.
++pub const CACHE_VERSION: u32 = 4071;
  
  /// Duplication token cache version. Bump it when duplicate tokenization,
  /// normalization, or the on-disk token cache schema changes, and give the
 ```
 
-**File**: `crates/extract/src/tests/js_ts/security_sources.rs` (modified, +73/-0)
+**File**: `crates/extract/src/test_signals/inactive.rs` (added, +99/-0)
 ```diff
-@@ -732,6 +732,79 @@ fn trpc_procedure_param_object_bindings_and_destructuring() {
-     );
- }
- 
-+#[test]
-+fn trpc_standalone_middleware_tracks_param_object_destructured_and_named_callbacks() {
-+    let info = parse_ts(
-+        r"
-+        import { initTRPC } from '@trpc/server';
-+        import { exec } from 'node:child_process';
+@@ -0,0 +1,99 @@
++//! Calls that look like a weak test to `low-signal-test`, but that do not run
++//! as a test or only stand in for one.
 +
-+        const t = initTRPC.create();
++use crate::JsText;
++use oxc_ast::ast::{Argument, Declaration, Expression, Program, Statement};
++use rustc_hash::FxHashSet;
 +
-+        function runMw(opts) {
-+            exec(opts.input.cmd);
-+            return opts.next();
-+        }
++use super::integrity::is_empty_callback_body;
++use super::{TestOrSuiteKind, classify_call_kind, collect_member_chain, extract_callback};
 +
-+        export const mwParamObj = t.middleware((opts) => {
-+            exec(opts.input.cmd);
-+            return opts.next();
-+        });
-+        export const mwDestructured = t.middleware(({ input, next }) => {
-+            exec(input.cmd);
-+            return next();
-+        });
-+        export const mwNamed = t.middleware(runMw);
-+        export const mwCtxOnly = t.middleware((opts) => {
-+            exec(opts.ctx.cmd);
-+            return opts.next();
-+        });
-+        ",
-+    );
-+    let trpc_sinks: Vec<_> = info
-+        .security_sinks()
++/// Runners in which a bare `test.skip()` does not skip the other tests:
++/// `node:test` registers one skipped test, and the others need a title.
++const OTHER_RUNNERS: &[&str] = &["node:test", "vitest", "@jest/globals", "bun:test"];
++
++/// Whether the file imports from a runner of [`OTHER_RUNNERS`].
++pub(super) fn uses_other_runner(program: &Program<'_>) -> bool {
++    program.body.iter().any(|statement| {
++        matches!(
++            statement,
++            Statement::ImportDeclaration(import)
++                if OTHER_RUNNERS.contains(&&*import.source.value.text())
++        )
++    })
++}
++
++/// Whether a suite or file body skips all its tests with a bare Playwright
++/// `test.skip()` or `test.fixme()`. A call with a condition does not count, and
++/// neither does a call after an `if` or a `return`, which can leave it out.
++pub(super) fn skips_its_tests(statements: &[Statement<'_>]) -> bool {
++    statements
 +        .iter()
-+        .filter(|s| s.arg_source_paths.iter().any(|p| p == "trpc.input"))
-+        .collect();
-+    assert_eq!(
-+        trpc_sinks.len(),
-+        2,
-+        "expected 2 trpc.input sinks (mwParamObj and mwNamed), got {}: {:#?}",
-+        trpc_sinks.len(),
-+        info.security_sinks()
-+    );
-+    assert!(
-+        info.tainted_bindings()
-+            .iter()
-+            .any(|b| b.local == "input" && b.source_path == "trpc.input"),
-+        "expected destructured input binding from t.middleware"
-+    );
++        .take_while(|statement| {
++            !matches!(
++                statement,
++                Statement::IfStatement(_) | Statement::ReturnStatement(_)
++            )
++        })
++        .any(is_bare_skip)
 +}
 +
-+#[test]
-+fn non_trpc_middleware_receivers_stay_silent() {
-+    let info = parse_ts(
-+        r"
-+        import { exec } from 'node:child_process';
-+
-+        export const a = pipeline.middleware((ctx) => exec(ctx.input.cmd));
-+        export const b = builder.middleware(({ input }) => exec(input));
-+        ",
-+    );
-+    assert!(
-+        info.security_sinks()
-+            .iter()
-+            .all(|s| s.arg_source_paths.iter().all(|p| p != "trpc.input")),
-+        "unrelated .middleware receiver must not emit trpc.input sink"
-+    );
-+    assert!(
-+        info.tainted_bindings()
-+            .iter()
-+            .all(|b| b.source_path != "trpc.input"),
-+        "unrelated .middleware receiver must not emit trpc.input binding"
-+    );
++fn is_bare_skip(statement: &Statement<'_>) -> bool {
++    let Statement::ExpressionStatement(statement) = statement else {
++        return false;
++    };
++    let Expression::CallExpression(call) = statement.expression.without_parentheses() else {
++        return false;
++    };
++    let is_unconditional = match call.arguments.first() {
++        None => true,
++        Some(Argument::BooleanLiteral(literal)) => literal.value,
++        Some(_) => false,
++    };
++    is_unconditional
++        && collect_member_chain(&call.callee)
++            .is_some_and(|chain| matches!(chain.as_slice(), ["test", "skip" | "fixme"]))
 +}
 +
- /// Issue #1843: dense minified bundles reuse short identifiers across thousands
- /// of scopes, so the module-wide, name-keyed `tainted_bindings` set grew
- /// super-linearly (the O(n) dedup + per-ident chain scans compounding into a
++/// The functions named `it`, `test` or `specify` that the file declares, as a
++/// type test for a compiler does.
++pub(super) fn declared_test_functions(program: &Program<'_>) -> FxHashSet<String> {
++    program
++        .body
++        .iter()
++        .filter_map(|statement| match statement {
++            Statement::FunctionDeclaration(function) => function.id.as_ref(),
++            Statement::ExportDeclaration(export) => match &export.declaration {
++                Declaration::FunctionDeclaration(function) => function.id.as_ref(),
++                _ => None,
++            },
++            _ => None,
++        })
++        .map(|id| id.name.as_str())
++        .filter(|name| matches!(*name, "it" | "test" | "specify"))
++        .map(str::to_owned)
++        .collect()
++}
++
++/// The start offset of the empty test that is the only content of a branch,
++/// apart from a `return`. Such a test keeps a runner from a failure on a
++/// file without tests, when a condition leaves out the suite:
++/// `if (isDev) { it("is skipped", () => {}); return }`.
++pub(super) fn branch_placeholder(branch: &Statement<'_>) -> Option<u32> {
++    let statements = match branch {
++        Statement::BlockStatement(block) => block.body.as_slice(),
++        other => std::slice::from_ref(other),
++    };
++    let (Statement::ExpressionStatement(statement), rest) = statements.split_first()? else {
++        return None;
++    };
++    let Expression::CallExpression(call) = statement.expression.without_parentheses() else {
++        return None;
++    };
++    let is_only_test = rest
++        .iter()
++        .all(|statement| matches!(statement, Statement::ReturnStatement(_)));
++    let is_test = matches!(classify_call_kind(call), Some(TestOrSuiteKind::Test { .. }));
++    (is_only_test && is_test && extract_callback(call).is_some_and(is_empty_callback_body))
++        .then_some(call.span.start)
++}
 ```
 
-**File**: `crates/extract/src/tests/orpc_security.rs` (modified, +263/-0)
+**File**: `crates/extract/src/test_signals/integrity.rs` (modified, +99/-5)
 ```diff
-@@ -233,3 +233,266 @@ fn parameter_object_input_reaches_a_sink() {
-         assert_eq!(sink_reads_orpc_input(call), expected, "{call}");
+@@ -5,7 +5,7 @@ use crate::JsText;
+ use oxc_ast::ast::{
+     Argument, ArrayExpressionElement, ArrowFunctionBody, BinaryOperator, BindingPattern,
+     CallExpression, Expression, ForStatement, ForStatementInit, FormalParameters, IfStatement,
+-    Program, Statement, UnaryOperator,
++    ImportDeclaration, ImportDeclarationSpecifier, Program, Statement, UnaryOperator,
+ };
+ use rustc_hash::{FxHashMap, FxHashSet};
+ 
+@@ -36,7 +36,7 @@ pub(super) fn assertion_import_names(
+         }
+         for specifier in import.specifiers.iter().flatten() {
+             let local = specifier.local().name.to_string();
+-            if let oxc_ast::ast::ImportDeclarationSpecifier::ImportSpecifier(named) = specifier {
++            if let ImportDeclarationSpecifier::ImportSpecifier(named) = specifier {
+                 let imported = named.imported.name().as_str();
+                 if matches!(imported, "rejects" | "doesNotReject") {
+                     async_names.insert(local.clone(), imported.to_string());
+@@ -48,6 +48,43 @@ pub(super) fn assertion_import_names(
+     (names, async_names)
+ }
+ 
++/// Whether the `expect` of the file is the one of Vitest: the file imports a
++/// value from `vitest`, and no other module gives it a binding named `expect`.
++/// A type import does not show which runner runs the file.
++///
++/// Vitest tracks the promise of each async assertion that the test body makes.
++/// When the test does not await one, Vitest 4 awaits it at the end of the test,
++/// and Vitest 5 fails the test. So such an assertion cannot fail unseen.
++pub(super) fn uses_vitest_expect(program: &Program<'_>) -> bool {
++    let mut imports_vitest = false;
++    for statement in &program.body {
++        let Statement::ImportDeclaration(import) = statement else {
++            continue;
++        };
++        if import.source.value == "vitest" {
++            imports_vitest |= imports_a_value(import);
++        } else if import
++            .specifiers
++            .iter()
++            .flatten()
++            .any(|specifier| specifier.local().name == "expect")
++        {
++            return false;
++        }
++    }
++    imports_vitest
++}
++
++fn imports_a_value(import: &ImportDeclaration<'_>) -> bool {
++    !import.import_kind.is_type()
++        && import.specifiers.iter().flatten().any(|specifier| {
++            !matches!(
++                specifier,
++                ImportDeclarationSpecifier::ImportSpecifier(named) if named.import_kind.is_type()
++            )
++        })
++}
++
+ pub(super) fn is_expect_root_callee(callee: &Expression<'_>) -> bool {
+     match callee.without_parentheses() {
+         Expression::Identifier(id) => id.name == "expect",
+@@ -253,12 +290,14 @@ pub(super) fn is_empty_callback_body(body: CallbackBody<'_, '_>) -> bool {
+ }
+ 
+ /// Detect a discarded assertion or unawaited async assertion in a statement
+-/// expression inside a test body.
++/// expression inside a test body. `expect_tracks_promises` leaves out the
++/// unawaited `expect` promises, see [`uses_vitest_expect`].
+ pub(super) fn detect_discarded_statement_result(
+     expr: &Expression<'_>,
+     assert_imports: &FxHashSet<String>,
+     async_assert_imports: &FxHashMap<String, String>,
+     expect_shadowed: bool,
++    expect_tracks_promises: bool,
+ ) -> Option<String> {
+     let inner = expr.without_parentheses();
+     if let Expression::AwaitExpression(await_expr) = inner {
+@@ -271,7 +310,10 @@ pub(super) fn detect_discarded_statement_result(
+         return Some(evidence);
+     }
+     if let Expression::CallExpression(call) = inner {
+-        if !expect_shadowed && let Some(evidence) = detect_unawaited_async_expect(call) {
++        if !expect_shadowed
++            && !expect_tracks_promises
++            && let Some(evidence) = detect_unawaited_async_expect(call)
++        {
+             return Some(evidence);
+         }
+         if let Some(evidence) =
+@@ -310,10 +352,62 @@ fn is_uncalled_matcher_property(prop: &str) -> bool {
+         .is_some_and(u8::is_ascii_uppercase)
+ }
+ 
++/// Whether an argument is a Chai `should` assertion, such as
++/// `expect(value.should.be.eql(1))`. It throws before `expect` runs, so the
++/// call needs no matcher.
++fn has_should_argument(call: &CallExpression<'_>) -> bool {
++    call.arguments
++        .iter()
++        .filter_map(Argument::as_expression)
++        .any(is_should_assertion)
++}
++
++/// Whether `expr` is a complete Chai `should` assertion: a chain through
++/// `should` that ends in a call, or in a property that asserts when it is read.
++fn is_should_assertion(expr: &Expression<'_>) -> bool {
++    let mut current = match expr.without_parentheses() {
++        Expression::CallExpression(call) => call.callee.without_parentheses(),
++        Expression::StaticMemberExpression(member)
++            if CHAI_PROPERTY_ASSERTIONS.contains(&member.property.name.as_str()) =>
++        {
++            member.object.without_parentheses()
++        }
++        _ => return false,
++    };
++    loop {
++        current = match current {
++  
+```
+
+**File**: `crates/extract/src/test_signals/mod.rs` (modified, +92/-6)
+```diff
+@@ -6,7 +6,7 @@ use fallow_types::results::LowSignalTestCategory;
+ use oxc_ast::ast::{
+     Argument, ArrayExpressionElement, ArrowFunctionBody, AwaitExpression, BinaryOperator,
+     BindingPattern, CallExpression, Expression, FunctionBody, NewExpression, ObjectPropertyKind,
+-    Program, UnaryOperator, VariableDeclaration,
++    Program, Statement, UnaryOperator, VariableDeclaration,
+ };
+ use oxc_ast_visit::{Visit, walk};
+ use oxc_span::GetSpan;
+@@ -23,12 +23,13 @@ use integrity::{
+     is_potentially_empty_for_each, is_property_assertion, is_same_file_helper_call, is_should_call,
+     length_assignment_target, member_chain_has_should, mutated_collection_target,
+     non_empty_guard_target, parse_expect_call, program_shadows_expect,
+-    top_level_non_empty_array_vars,
++    top_level_non_empty_array_vars, uses_vitest_expect,
+ };
+ use queries::{
+     QueryBindings, TestingLibraryImports, collect_file_query_bindings, is_throwing_query_call,
+ };
+ 
++use inactive::{branch_placeholder, declared_test_functions, skips_its_tests, uses_other_runner};
+ use names::{NameTree, Rows, TitleText};
+ 
+ /// One match, before the names of all tests in the file are known.
+@@ -100,7 +101,9 @@ pub fn collect(
+         names: NameTree::new(),
+         skipped_depth: 0,
+         uncertain_depth: 0,
++        placeholders: FxHashSet::default(),
+     };
++    collector.skipped_depth = u32::from(collector.skips_its_tests(&program.body));
+     collector.visit_program(program);
+     if collector.pending.is_empty() && collector.first_active_test.is_none() {
+         return None;
+@@ -142,6 +145,10 @@ fallow_types::flag_set! {
+         HAS_OPAQUE_LOAD,
+         HAS_TYPE_ASSERTIONS,
+         SHADOWS_EXPECT,
++        /// The file imports from a runner in which a bare `test.skip()` does
++        /// not skip the other tests.
++        USES_OTHER_RUNNER,
++        USES_VITEST_EXPECT,
      }
  }
+ 
+@@ -150,11 +157,14 @@ fallow_types::flag_set! {
+         HAS_SUBTESTS,
+         ADVANCES_TIMERS,
+         EXPECT_SHADOWED,
++        EXPECT_TRACKS_PROMISES,
+     }
+ }
+ 
+ struct FileFacts {
+     flags: FileFactFlags,
++    /// Functions with the name of a test function that the file declares.
++    own_test_functions: FxHashSet<String>,
+     assertion_helpers: FxHashSet<String>,
+     /// Names that the file binds to a function double of its own, see
+     /// [`is_function_double`].
+@@ -222,8 +232,15 @@ fn collect_file_facts(program: &Program<'_>) -> FileFacts {
+     if file_shadows_expect {
+         flags.insert(FileFactFlags::SHADOWS_EXPECT);
+     }
++    if uses_vitest_expect(program) {
++        flags.insert(FileFactFlags::USES_VITEST_EXPECT);
++    }
++    if uses_other_runner(program) {
++        flags.insert(FileFactFlags::USES_OTHER_RUNNER);
++    }
+     FileFacts {
+         flags,
++        own_test_functions: declared_test_functions(program),
+         assertion_helpers: scanner.assertion_helpers,
+         callback_doubles: scanner.callback_doubles,
+         double_factories,
+@@ -338,6 +355,18 @@ enum CallbackBody<'b, 'a> {
+     Arrow(&'b ArrowFunctionBody<'a>),
+ }
+ 
++impl<'b, 'a> CallbackBody<'b, 'a> {
++    /// The statements of the body. Empty for an arrow function that returns
++    /// an expression.
++    fn statements(self) -> &'b [Statement<'a>] {
++        match self {
++            Self::Function(body) => &body.statements,
++            Self::Arrow(ArrowFunctionBody::FunctionBody(body)) => &body.statements,
++            Self::Arrow(_) => &[],
++        }
++    }
++}
 +
-+fn module_has_orpc_input_source(source: &str) -> bool {
-+    let module = parse_ts(source);
-+    let sink_has_source = module.security_sinks().iter().any(|sink| {
-+        sink.arg_source_paths
-+            .iter()
-+            .any(|path| path == "orpc.input")
-+    });
-+    let binding_has_source = module
-+        .tainted_bindings()
+ fn expr_function_has_direct_assertion(
+     expr: &Expression<'_>,
+     assert_imports: &FxHashSet<String>,
+@@ -787,6 +816,9 @@ struct FileCollector<'a> {
+     /// around the current call. A test in them can register zero times,
+     /// more than once, or out of source order.
+     uncertain_depth: u32,
++    /// Start offsets of the empty tests that stand in for a suite, see
++    /// [`branch_placeholder`].
++    placeholders: FxHashSet<u32>,
+ }
+ 
+ impl<'a> FileCollector<'a> {
+@@ -858,12 +890,21 @@ impl<'a> FileCollector<'a> {
+             return;
+         };
+         let (line, col) = byte_offset_to_line_col(self.line_offsets, call.span.start);
+-        self.first_active_test.get_or_insert((line, col));
++        let is_placeholder = self.placeholders.contains(&call.span.start);
++        if !is_placeholder {
++            self.first_active_test.get_or_insert((line, col));
++        }
+ 
+         let title = extract_title(call);
+         let mut title_path = self.suite_titles.clone();
+         title_path.push(title);
+ 
++        if is_placeholder {
++            if let Some(table) = each.table() {
++                self.check_duplicate_table_rows(table, &title_path, call.span.start, false);
++            }
++            return;
++        }
+         let is_empty_body = is_empty_callback_body(body);
+         let mut analyzer = self.build_body_analyzer(body, params, context_param);
+         match body {
+@@ -937,6 +978,13 @@ impl<'a> FileCollector<'a> {
+         {
+             body_flags.insert(BodyFlags::EXP
+```
+
+**File**: `crates/extract/src/test_signals/tests.rs` (modified, +135/-0)
+```diff
+@@ -1380,3 +1380,138 @@ it('loop-assign', () => {
+         "nested helper return must pass while mutated and conditional arrays must warn: {findings:?}"
+     );
+ }
++
++fn first_active_test(source: &str) -> Option<(u32, u32)> {
++    let file_id = fallow_types::discover::FileId(0);
++    crate::parse_source_to_module(file_id, Path::new("a.test.ts"), source, 0, false)
++        .test_signals
++        .and_then(|facts| facts.first_active_test)
++}
++
++/// The categories that a run with every category reports, in source order.
++fn reported(source: &str) -> Vec<LowSignalTestCategory> {
++    classify(source, Path::new("a.test.ts"), LowSignalTestCategory::ALL)
 +        .iter()
-+        .any(|binding| binding.source_path == "orpc.input");
-+    sink_has_source || binding_has_source
++        .map(|signal| signal.category)
++        .collect()
 +}
 +
 +#[test]
-+fn named_handlers_record_orpc_input_sources() {
-+    for (form, source, expected) in [
-+        (
-+            "named function handler with parameter object",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            function run(opts) { execSync(opts.input.cmd); }
-+            export const p = os.handler(run);"#,
-+            true,
-+        ),
-+        (
-+            "named arrow handler after input chain",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            const run = (opts) => execSync(opts.input.cmd);
-+            export const p = os.input(schema).handler(run);"#,
-+            true,
-+        ),
-+        (
-+            "named function handler with destructured input",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            function run({ input }) { execSync(input.cmd); }
-+            export const p = os.handler(run);"#,
-+            true,
-+        ),
-+        (
-+            "named handler on derived const builder",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            const authed = os.use(auth);
-+            function run(opts) { execSync(opts.input.cmd); }
-+            export const p = authed.input(schema).handler(run);"#,
-+            true,
-+        ),
-+        (
-+            "named handler on contract implementer",
-+            r#"import { execSync } from "node:child_process";
-+            import { implement } from "@orpc/server";
-+            const implementer = implement(contract);
-+            function run(opts) { execSync(opts.input.cmd); }
-+            export const p = implementer.users.find.handler(run);"#,
-+            true,
-+        ),
-+        (
-+            "named handler on route",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            function run(opts) { execSync(opts.input.cmd); }
-+            export const p = os.route({ path: "/x" }, run);"#,
-+            true,
-+        ),
-+        (
-+            "named handler on required builder",
-+            r#"const { execSync } = require("node:child_process");
-+            const { os: o } = require("@orpc/server");
-+            function run(opts) { execSync(opts.input.cmd); }
-+            exports.p = o.handler(run);"#,
-+            true,
-+        ),
-+        (
-+            "named handler reading context stays silent",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            function run(opts) { execSync(opts.context.cmd); }
-+            export const p = os.handler(run);"#,
-+            false,
-+        ),
-+        (
-+            "shadowed parameter os does not register named handler",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            function run(opts) { execSync(opts.input.cmd); }
-+            export const f = (os) => os.handler(run);"#,
-+            false,
-+        ),
-+        (
-+            "block-shadowed os does not register named handler",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            function run(opts) { execSync(opts.input.cmd); }
-+            { const os = other(); os.handler(run); }"#,
-+            false,
-+        ),
++fn a_should_assertion_inside_expect_is_not_discarded() {
++    let source = "it('a', () => { expect(user.name.should.be.eql('x')); });";
++    assert_eq!(reported(source), []);
++    for complete in [
++        "user.should.have.property('name').equal('x')",
++        "user.active.should.be.true",
 +    ] {
-+        assert_eq!(module_has_orpc_input_source(source), expected, "{form}");
++        let source = format!("it('a', () => {{ expect({complete}); }});");
++        assert_eq!(reported(&source), [], "{complete}");
++    }
++    for control in ["user.name.eql('x')", "user.name.should.be.eql"] {
++        let source = format!("it('a', () => {{ expect({control}); }});");
++        assert!(
++            reported(&source).contains(&LowSignalTestCategory::DiscardedTestResult),
++            "{control}"
++        );
 +    }
 +}
 +
 +#[test]
-+fn middleware_records_second_param_orpc_input_and_excludes_context() {
-+    for (form, source, expected) in [
-+        (
-+            "inline use middleware reads second input parameter",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            export const p = os.use(({ context, next }, input) => {
-+                execSync(input.cmd);
-+                return next();
-+            });"#,
-+            true,
-+        ),
-+        (
-+            "inline middleware helper destructures second input parameter",
-+            r#"import { execSync } from "node:child_process";
-+            import { os } from "@orpc/server";
-+            export const mw = os.middleware((opts, { cmd }) => {
-+        
-```
-
-**File**: `crates/extract/src/visitor/mod.rs` (modified, +2/-2)
-```diff
-@@ -1350,8 +1350,8 @@ pub(crate) struct ModuleInfoExtractor {
-     param_object_sources: Vec<ParamObjectFrame>,
-     /// Pending parameter-object sources keyed by callback `span.start`.
-     pending_param_object_sources: FxHashMap<u32, (String, &'static str, &'static str)>,
--    /// Module-scope identifiers passed as tRPC procedure handler callbacks.
--    trpc_named_handlers: FxHashSet<String>,
-+    /// Module-scope identifiers passed as tRPC or oRPC handler/middleware callbacks.
-+    named_rpc_handlers: FxHashMap<String, visit_impl::NamedRpcHandlerKind>,
-     /// Direct sink arguments recognized as sanitizer calls.
-     sanitized_sink_args: Vec<SanitizedSinkArg>,
-     /// Defensive control call sites for security surface output.
-```
-
-**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +1/-0)
-```diff
-@@ -98,6 +98,7 @@ mod visit_object_helpers;
- mod visit_package_resolution;
- #[path = "visit_impl_param_sources.rs"]
- mod visit_param_sources;
-+pub(in crate::visitor) use visit_param_sources::NamedRpcHandlerKind;
- #[path = "visit_impl_passed_on_locals.rs"]
- mod visit_passed_on_locals;
- #[path = "visit_impl_pinia.rs"]
++fn a_bare_playwright_skip_leaves_out_the_tests_of_its_suite() {
++    let suite = |skip: &str| {
++        format!("test.describe('s', () => {{ {skip}; test('a', async () => {{}}); }});")
++    };
++    for skip in ["test.fixme()", "test.skip()", "test.skip(true, 'later')"] {
++        assert_eq!(reported(&suite(skip)), [], "{skip}");
++        let file = format!("{skip};\ntest('a', async () => {{}});");
++        assert_eq!(reported(&file), [], "{skip} at the top of the file");
++    }
++    for control in ["test.skip(isMobile, 'later')", "test.slow()"] {
++        assert_eq!(
++            reported(&suite(control)),
++            [LowSignalTestCategory::EmptyTestBody],
++            "{control}"
++        );
++    }
++    for control in [
++        "test.describe('s', () => { test.fixme(); });\ntest('a', async () => {});",
++        "test.describe('s', () => { if (isCi) return; test.skip(); test('a', () => {}); });",
++        "import { test } from 'node:test';\ntest.skip();\ntest('a', () => {});",
++    ] {
++        assert_eq!(
++            reported(control),
++            [LowSignalTestCategory::EmptyTestBody],
++            "{control}"
++        );
++    }
++}
++
++#[test]
++fn a_call_of_a_declared_function_without_a_title_is_not_a_test() {
++    for declaration in ["declare function", "export function"] {
++        let source =
++            format!("{declaration} test<T>(callback: (value: T) => void): T;\ntest(() => {{}});");
++        assert_eq!(reported(&source), [], "{declaration}");
++    }
++    let titled =
++        "declare function test(title: string, run: () => void): void;\ntest('a', () => {});";
++    assert_eq!(reported(titled), [LowSignalTestCategory::EmptyTestBody]);
++    let imported = "import { test } from 'node:test';\nfunction it() {}\ntest(() => {});";
++    assert_eq!(reported(imported), [LowSignalTestCategory::EmptyTestBody]);
++}
++
++#[test]
++fn an_empty_test_that_stands_in_for_a_suite_is_not_reported() {
++    for source in [
++        "describe('s', () => { if (isDev) { it('is skipped', () => {}); return } });",
++        "if (!hasDb) it('is skipped', () => {}); else { describe('s', suite); }",
++        "if (hasDb) { suite(); } else { it('is skipped', () => {}); }",
++    ] {
++        assert_eq!(reported(source), [], "{source}");
++        assert_eq!(first_active_test(source), None, "{source}");
++    }
++    let table = "if (isDev) { it.each([1, 1])('a %i', () => {}); }";
++    assert_eq!(reported(table), [LowSignalTestCategory::DuplicateTableCase]);
++    for control in [
++        "if (isDev) { it('a', () => {}); it('b', () => { expect(run()).toBe(1); }); }",
++        "if (isDev) { it('a', () => { run(); }); return }",
++        "for (const x of xs) { it('a', () => {}); }",
++    ] {
++        assert_eq!(reported(control).len(), 1, "{control}");
++    }
++}
++
++#[test]
++fn an_unawaited_vitest_assertion_is_not_discarded() {
++    let test = "it('a', () => { expect(load()).rejects.toThrow(); });";
++    assert_eq!(
++        reported(&format!("import {{ expect, it }} from 'vitest';\n{test}")),
++        []
++    );
++    for other in [
++        "import { expect, it } from '@jest/globals';",
++        "import { vi } from 'vitest';\nimport { expect } from '@playwright/test';",
++        "import type { Mock } from 'vitest';",
++        "import { type Mock } from 'vitest';",
++        "",
++    ] {
++        assert_eq!(
++            reported(&format!("{other}\n{test}")),
++            [LowSignalTestCategory::DiscardedTestResult],
++            "{other}"
++        );
++    }
++ 
 ```
 
 ---
 
-### Incident Patch 3: `581ba4a8` (2026-12-26)
-**Commit Message**: fix: resolve CLI, watch, JUnit, coverage, hook, and plugin edge cases (#7738)
+### Incident Patch 2: `1d83d496` (2026-12-28)
+**Commit Message**: fix(mcp): confirm feedback submits, bound concurrency and gate remote extends (#7850)
 
-* fix: resolve CLI, watch, JUnit, coverage, hook, and plugin edge cases
+* fix(mcp): confirm feedback submits, bound concurrency and gate remote extends
 
-Check package subpaths in has_only_types so fallow fix drops erased imports of declarations-only subpaths instead of writing broken bare imports.
+Require MCP form elicitation before feedback runs gh issue create, returning the prefilled new_issue_url with zero gh starts when the client does not support form elicitation.
 
-Resolve relative baseline paths in watch so bare filenames do not pass an empty parent directory to the file watcher.
+Enforce the abandoned-call queue limit in run_api_call (FALLOW_MCP_QUEUE_FULL) and share a 4-slot concurrency semaphore between direct typed calls and code_execute.
 
-Preserve JUnit suite durations when testcases omit time, reject truncated JUnit XML, reject reversed Vitest/Jest timestamps and empty test file rows, canonicalize symlinked absolute timing paths, reject all-dot git SHAs, count Unicode characters for length limits, and validate the test-cost-report response envelope.
+Gate allow_remote_extends: true on the MCP server behind FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1 (or true), refusing disallowed calls with FALLOW_MCP_REMOTE_EXTENDS_DISABLED before any network request.
 
-Mark filesystem read path references (readFileSync, readFile, and related APIs) as AssetReference so text reads do not grant transitive test execution coverage. Bump CACHE_VERSION to 4066 and GRAPH_CACHE_VERSION to 4055.
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-Skip quoted read-only arguments in fallow-gate.sh, strip carriage returns before command classification, and surface missing gate launchers in setup agent status when jq is installed.
+* fix(mcp): tighten feedback replay, deadline and content checks
 
-Normalize relative Jest --config paths, apply script --r
+Reject non-object elicitation content instead of treating it as an omitted checkbox, issue single-use confirmation tokens for feedback on protocol 2026-07-28, carry one shared wall-clock deadline across semaphore wait and Code Mode execution, enforce the server output cap on unsubmitted feedback replies, and align tests and docs.
 
-**File**: `action/scripts/check-run.sh` (modified, +2/-1)
+Signed-off-by: Bart Waardenburg <[REDACTE
+
+**File**: `.agents/skills/fallow/references/mcp.md` (modified, +3/-1)
 ```diff
-@@ -137,7 +137,8 @@ if [ "${FALLOW_WORKFLOW_ANNOTATIONS:-false}" = "true" ] \
-     POST_DECISION_FILE="$CHECK_RUN_DECISION_FILE"
-   else
-     rm -f -- "$CHECK_RUN_DECISION_FILE"
--    POST_DECISION_FILE="$PR_DECISION_FILE"
-+    echo "::warning::Skipped the Fallow check run: failed to strip annotations from decision file"
-+    exit 0
-   fi
- fi
+@@ -38,6 +38,8 @@ Read `cli_commands` in `fallow schema` for each operation. Read `structuredConte
+ 
+ If the client supports form elicitation, `fix_apply` asks the user to confirm the plan before it writes. Read `confirmation` when `applied` is false. If the plan changed, run `fix_preview` again and get approval for the new plan. If the user declined or cancelled, or the request timed out or failed, stop and tell the user which fixes still need approval.
+ 
++`feedback` with `submit: true` asks the user to confirm the issue title and body through form elicitation before creating a public GitHub issue. When the client does not support form elicitation, the server starts no `gh` process and returns `submitted: false` with the prefilled `new_issue_url` for the user to open.
++
+ ## Resource catalogue
+ 
+ Resources contain read-only, compile-time reference documents. Use your client's resource tool to list them (`resources/list`, `resources/templates/list`) and read them (`resources/read`). These reads start no subprocess or analysis. The catalogue is static (no `subscribe`, no `listChanged`).
+@@ -169,7 +171,7 @@ For `inspect`, only `kind: "target"` accepts `workspace`. It scopes analysis evi
+ 
+ MCP subprocesses default to 120 seconds, except similar-code discovery and inspection which default to 15 minutes for cold local inference. A request that declares the MCP tasks extension (`io.modelcontextprotocol/tasks`) in its `_meta` client capabilities gets a task handle from `audit`, `mutation` with `kind = plan`, `similar_code` with `kind = find`, and `analyze` with type-aware analysis (from a parameter, `FALLOW_TYPE_AWARE` or `typeAware.enabled`). Poll `tasks/get` for the result and stop the run with `tasks/cancel`. A task run defaults to 30 minutes. `FALLOW_TIMEOUT_SECS` overrides each default. A tool response over 1,000,000 bytes is refused with `isError: true` and `code: FALLOW_MCP_SUBPROCESS_OUTPUT_LIMIT`; call again with the parameters in its `narrow` list. `FALLOW_MCP_MAX_OUTPUT_BYTES` sets that cap for the server, up to 16 MiB. Code Mode does not expose similar-code because its 30-second cap cannot satisfy that contract.
+ 
+-The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`.
++The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`. To permit `allow_remote_extends: true` on MCP calls, start the server with `FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1`; without it, those calls fail with `code: FALLOW_MCP_REMOTE_EXTENDS_DISABLED` before any network request.
+ 
+ Every dead-code, health, and duplication finding in JSON responses includes a structured `actions` array for programmatic fixes or suppression.
  
 ```
 
-**File**: `crates/cli/src/agent_install/status.rs` (modified, +66/-2)
+**File**: `.claude/skills/fallow/references/mcp.md` (modified, +3/-1)
 ```diff
-@@ -27,6 +27,8 @@ enum GateBlocker {
-     NativeReaderUnverified,
-     /// The installed native gate differs from the verified managed template.
-     ModifiedNativeGate,
-+    /// `jq` is available, but no `fallow` launcher exists for the gate to run.
-+    LauncherMissing { local_only: bool },
-     /// PATH resolves a different fallow than this build, and the gate runs
-     /// what PATH resolves because the project has no local launcher.
-     PathVersion(String),
-@@ -102,6 +104,7 @@ impl GateRuntime {
-         if matches!(native, Some((_, NativeGateState::Modified))) {
-             return Some(GateBlocker::ModifiedNativeGate);
-         }
-+        let local_only = self.local_only_gates.iter().any(|gate| gate == path);
-         if self.jq_missing {
-             match native {
-                 Some((_, NativeGateState::Available)) => {}
-@@ -111,8 +114,10 @@ impl GateRuntime {
-                 }
-                 _ => return Some(GateBlocker::JqMissing),
-             }
-+        } else if matches!(native, Some((_, NativeGateState::Missing))) {
-+            return Some(GateBlocker::LauncherMissing { local_only });
-         }
--        if self.local_only_gates.iter().any(|gate| gate == path) {
-+        if local_only {
-             return None;
-         }
-         self.path_version.clone().map(GateBlocker::PathVersion)
-@@ -894,6 +899,14 @@ fn hook_row(
-         Some(GateBlocker::NativeReaderUnverified) => {
-             parts.push("a native reader launcher is present, but its runtime is unverified; status does not execute project launchers or package managers".to_string());
-         }
-+        Some(GateBlocker::LauncherMissing { local_only: true }) => {
-+            parts.push("local-only gate cannot find a project-local fallow launcher (node_modules/.bin/fallow), so git writes will fail until fallow is installed in the project".to_string());
-+        }
-+        Some(GateBlocker::LauncherMissing { local_only: false }) => {
-+            parts.push(
-+                "the gate cannot find a fallow launcher in the project or on PATH".to_string(),
-+            );
-+        }
-         Some(GateBlocker::PathVersion(version)) => {
-             parts.push(format!(
-                 "PATH resolves fallow {version}, and the gate runs that, not this build"
-@@ -1003,6 +1016,27 @@ fn push_gate_next_actions(surfaces: &[SurfaceStatus], scope: &str, next: &mut Ve
-             mutating: false,
-         });
-     }
-+    if let Some(local_only) = surfaces.iter().find_map(|row| match &row.blocker {
-+        Some(GateBlocker::LauncherMissing { local_only }) => Some(*local_only),
-+        _ => None,
-+    }) {
-+        next.push(NextAction {
-+            id: "gate-launcher-missing",
-+            command: if local_only {
-+                "npm install --save-dev fallow".to_string()
-+            } else {
-+                "fallow --version".to_string()
-+            },
-+            reason: if local_only {
-+                "The local-only agent gate requires a project-local fallow launcher (node_modules/.bin/fallow) or Yarn PnP. Install fallow in this project so git commits and pushes can be audited."
-+                    .to_string()
-+            } else {
-+                "The agent gate cannot find a fallow binary in the project or on PATH. Install fallow so git commits and pushes can be audited."
-+                    .to_string()
-+            },
-+            mutating: local_only,
+@@ -38,6 +38,8 @@ Read `cli_commands` in `fallow schema` for each operation. Read `structuredConte
+ 
+ If the client supports form elicitation, `fix_apply` asks the user to confirm the plan before it writes. Read `confirmation` when `applied` is false. If the plan changed, run `fix_preview` again and get approval for the new plan. If the user declined or cancelled, or the request timed out or failed, stop and tell the user which fixes still need approval.
+ 
++`feedback` with `submit: true` asks the user to confirm the issue title and body through form elicitation before creating a public GitHub issue. When the client does not support form elicitation, the server starts no `gh` process and returns `submitted: false` with the prefilled `new_issue_url` for the user to open.
++
+ ## Resource catalogue
+ 
+ Resources contain read-only, compile-time reference documents. Use your client's resource tool to list them (`resources/list`, `resources/templates/list`) and read them (`resources/read`). These reads start no subprocess or analysis. The catalogue is static (no `subscribe`, no `listChanged`).
+@@ -169,7 +171,7 @@ For `inspect`, only `kind: "target"` accepts `workspace`. It scopes analysis evi
+ 
+ MCP subprocesses default to 120 seconds, except similar-code discovery and inspection which default to 15 minutes for cold local inference. A request that declares the MCP tasks extension (`io.modelcontextprotocol/tasks`) in its `_meta` client capabilities gets a task handle from `audit`, `mutation` with `kind = plan`, `similar_code` with `kind = find`, and `analyze` with type-aware analysis (from a parameter, `FALLOW_TYPE_AWARE` or `typeAware.enabled`). Poll `tasks/get` for the result and stop the run with `tasks/cancel`. A task run defaults to 30 minutes. `FALLOW_TIMEOUT_SECS` overrides each default. A tool response over 1,000,000 bytes is refused with `isError: true` and `code: FALLOW_MCP_SUBPROCESS_OUTPUT_LIMIT`; call again with the parameters in its `narrow` list. `FALLOW_MCP_MAX_OUTPUT_BYTES` sets that cap for the server, up to 16 MiB. Code Mode does not expose similar-code because its 30-second cap cannot satisfy that contract.
+ 
+-The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`.
++The server accepts a `root` only inside a root that the MCP client declares, or inside the working directory of the server when the client declares no root. A call without `root` uses the working directory of the server and gets the same check. A call with another `root` fails with `isError: true` and `code: FALLOW_MCP_ROOT_OUTSIDE_SCOPE`; a Code Mode host call with such a root fails too. When the client declares roots but the server cannot read them, the call fails with `code: FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE`. On protocol `2026-07-28`, the first call can return `input_required` with a `roots/list` request; answer it and call again. To analyze a sibling directory on purpose, start the server with `FALLOW_MCP_ALLOW_ANY_ROOT=1`. To permit `allow_remote_extends: true` on MCP calls, start the server with `FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1`; without it, those calls fail with `code: FALLOW_MCP_REMOTE_EXTENDS_DISABLED` before any network request.
+ 
+ Every dead-code, health, and duplication finding in JSON responses includes a structured `actions` array for programmatic fixes or suppression.
+ 
+```
+
+**File**: `changelog.d/fix-mcp-feedback-elicitation-concurrency-and-remote-extends.md` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++### Fixed
++
++- **MCP `feedback` confirms submissions through form elicitation.** When a
++  client declares form elicitation, `feedback` with `submit: true` shows the
++  repository, issue title, and full body in a confirmation form before calling
++  `gh issue create`. When a client does not support form elicitation, the
++  server starts no `gh` process and returns `submitted: false` with the
++  prefilled `new_issue_url`.
++- **Direct MCP tools and `code_execute` share concurrency limits.** Direct
++  typed calls now check the abandoned-call queue limit (`FALLOW_MCP_QUEUE_FULL`
++  with retry guidance), and direct typed calls and `code_execute` share one
++  active concurrency semaphore of 4 slots.
++- **MCP `allow_remote_extends` requires server environment opt-in.** Direct
++  tool calls and Code Mode host calls that pass `allow_remote_extends: true`
++  fail with `FALLOW_MCP_REMOTE_EXTENDS_DISABLED` before any network request
++  unless the server environment sets `FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1` (or
++  `true`).
+```
+
+**File**: `crates/cli/src/schema/environment.rs` (modified, +6/-0)
+```diff
+@@ -404,6 +404,12 @@ pub(super) const ENVIRONMENT_VARIABLES: &[EnvironmentVariable] = &[
+         None,
+         "MCP server: set to 1 or true to accept a tool-call root outside the roots that the MCP client declares (or outside the server working directory when the client declares no roots). Use it only to analyze a sibling directory on purpose.",
+     ),
++    var(
++        "FALLOW_MCP_ALLOW_REMOTE_EXTENDS",
++        MCP,
++        None,
++        "MCP server: set to 1 or true to permit tool calls and Code Mode host calls that pass allow_remote_extends: true. Without it, the server refuses allow_remote_extends: true with FALLOW_MCP_REMOTE_EXTENDS_DISABLED before any network request.",
++    ),
+     var(
+         "FALLOW_DIFF_FILE",
+         MCP,
+```
+
+**File**: `crates/mcp/src/lib.rs` (modified, +1/-3)
+```diff
+@@ -186,9 +186,7 @@ async fn serve_stdio(scope: scope::ServerScope) -> Result<(), Box<dyn std::error
+     let server = server::FallowMcp::with_scope(scope);
+     let tasks = server.task_store();
+     let (stdin, stdout) = rmcp::transport::stdio();
+-    let service = server
+-        .serve(stdio::StdioTransport::new(stdin, stdout))
+-        .await?;
++    let service = Box::pin(server.serve(stdio::StdioTransport::new(stdin, stdout))).await?;
+     let waited = service.waiting().await;
+     tasks.shutdown().await;
+     drop(warm_sessions);
+```
+
+**File**: `crates/mcp/src/root_scope.rs` (modified, +53/-0)
+```diff
+@@ -35,13 +35,19 @@ use tokio::sync::Mutex;
+ 
+ /// The environment variable that turns the root check off.
+ pub const ALLOW_ANY_ROOT_ENV: &str = "FALLOW_MCP_ALLOW_ANY_ROOT";
++/// The environment variable that permits MCP tool calls to enable
++/// `allow_remote_extends`.
++pub const ALLOW_REMOTE_EXTENDS_ENV: &str = "FALLOW_MCP_ALLOW_REMOTE_EXTENDS";
+ 
+ /// The `code` of a refused `root`.
+ pub const ROOT_OUTSIDE_SCOPE_CODE: &str = "FALLOW_MCP_ROOT_OUTSIDE_SCOPE";
+ /// The `code` of a call refused because the client roots cannot be read.
+ pub const ROOTS_UNAVAILABLE_CODE: &str = "FALLOW_MCP_CLIENT_ROOTS_UNAVAILABLE";
+ /// The `code` for an input that does not resolve to a regular file.
+ pub const INPUT_NOT_A_FILE_CODE: &str = "FALLOW_MCP_INPUT_NOT_A_FILE";
++/// The `code` of a call refused because `allow_remote_extends` is disabled by
++/// the server environment.
++pub const REMOTE_EXTENDS_DISABLED_CODE: &str = "FALLOW_MCP_REMOTE_EXTENDS_DISABLED";
+ 
+ /// The key of the roots request in `inputRequests` and `inputResponses`.
+ pub const ROOTS_INPUT_KEY: &str = "fallow_client_roots";
+@@ -173,6 +179,29 @@ pub fn allows_any_root(value: Option<&str>) -> bool {
+     value.is_some_and(|value| matches!(value.trim(), "1" | "true"))
+ }
+ 
++/// Whether the value of [`ALLOW_REMOTE_EXTENDS_ENV`] permits MCP tool calls to
++/// enable `allow_remote_extends`.
++pub fn allows_remote_extends(value: Option<&str>) -> bool {
++    value.is_some_and(|value| matches!(value.trim(), "1" | "true"))
++}
++
++/// Refuse `allow_remote_extends: true` unless the MCP server environment opted
++/// in with [`ALLOW_REMOTE_EXTENDS_ENV`].
++pub fn check_remote_extends(
++    arguments: &Map<String, Value>,
++    allow_remote_extends: bool,
++) -> Result<(), Refusal> {
++    if arguments.get("allow_remote_extends") == Some(&Value::Bool(true)) && !allow_remote_extends {
++        return Err(Refusal {
++            code: REMOTE_EXTENDS_DISABLED_CODE,
++            message: "allow_remote_extends is disabled on this MCP server.".to_string(),
++            help: "Start the MCP server with FALLOW_MCP_ALLOW_REMOTE_EXTENDS=1 to permit HTTPS \
++                   config extends, or omit allow_remote_extends.",
 +        });
 +    }
-     if let Some(version) = surfaces.iter().find_map(|row| match &row.blocker {
-         Some(GateBlocker::PathVersion(version)) => Some(version.clone()),
-         _ => None,
-@@ -1504,7 +1538,7 @@ mod tests {
-             jq_missing: false,
-             native_gates: vec![(
-                 ".claude/hooks/fallow-gate.sh".to_string(),
--                NativeGateState::Missing,
-+                NativeGateState::Available,
-             )],
-             local_only_gates: vec![".claude/hooks/fallow-gate.sh".to_string()],
-             path_version: Some("3.17.0".to_string()),
-@@ -1517,6 +1551,36 @@ mod tests {
-         );
-         assert_eq!(row.state, SurfaceState::Installed);
-         assert_eq!(row.blocker, None);
++    Ok(())
++}
 +
-+        let missing_runtime = GateRuntime {
-+            jq_missing: false,
-+            native_gates: vec![(
-+                ".claude/hooks/fallow-gate.sh".to_string(),
-+                NativeGateState::Missing,
-+            )],
-+            local_only_gates: vec![".claude/hooks/fallow-gate.sh".to_string()],
-+            path_version: Some("3.17.0".to_string()),
-+        };
-+        let missing_row = hook_row(
-+            Some(Harness::Claude),
-+            &claude_gate(Some(env!("CARGO_PKG_VERSION"))),
-+            false,
-+            &missing_runtime,
-+        );
-+        assert_eq!(missing_row.state, SurfaceState::Stale);
-+        assert_eq!(
-+            missing_row.blocker,
-+            Some(GateBlocker::LauncherMissing { local_only: true })
-+        );
-+        let actions = status_next_actions(&[missing_row], None);
-+        let mi
+ /// The path of a `file://` root of the client. Other schemes give `None`.
+ pub fn root_uri_path(uri: &str) -> Option<PathBuf> {
+     let url = url::Url::parse(uri).ok()?;
+@@ -864,4 +893,28 @@ mod tests {
+             check(&link);
+         }
+     }
++
++    #[test]
++    fn remote_extends_requires_server_env_opt_in() {
++        assert!(allows_remote_extends(Some("1")));
++        assert!(allows_remote_extends(Some(" 1 ")));
++        assert!(allows_remote_extends(Some("true")));
++        assert!(!allows_remote_extends(None));
++        assert!(!allows_remote_extends(Some("")));
++        assert!(!allows_remote_extends(Some("0")));
++        assert!(!allows_remote_extends(Some("false")));
++        assert!(!allows_remote_extends(Some("yes")));
++
++        let enabled = args(json!({ "allow_remote_extends": true }));
++        let disabled = args(json!({ "allow_remote_extends": false }));
++        let omitted = args(json!({}));
++
++        let refusal = check_remote_extends(&enabled, false).unwrap_err();
++        assert_eq!(refusal.code, REMOTE_EXTENDS_DISABLED_CODE);
++        assert!(refusal.help.contains(ALLOW_REMOTE_EXTENDS_ENV));
++
++        assert!(check_remote_extends(&enabled, true).is_ok());
++        assert!(check_remote_extends(&disabled, false).is_ok());
++        assert!(check_remote_extends(&omitted, false).is_ok());
++    }
+ }
 ```
 
-**File**: `crates/cli/src/doctor/sequential.rs` (modified, +19/-2)
+**File**: `crates/mcp/src/server/mod.rs` (modified, +127/-80)
 ```diff
-@@ -45,6 +45,7 @@ struct RunScope {
-     changed_workspaces: Option<String>,
-     changed_since: Option<String>,
-     production: bool,
-+    positional_paths: Vec<String>,
+@@ -25,19 +25,20 @@ use crate::params::{
+ };
+ use crate::routes::{Arguments, GROUPS, group};
+ use crate::tools::{
+-    analyze_call, architecture_call, duplication_call, execute_code_mode_isolated, health_call,
+-    inspect_target, mutation_inspect_call, mutation_plan_call, request_cancellation,
+-    resolve_cargo_fallow, run_analyze, run_architecture, run_audit, run_check_runtime_coverage,
+-    run_decision_surface, run_explain, run_feature_flags, run_find_duplication,
+-    run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
++    ANALYSIS_CONCURRENCY, CodeModeRun, FeedbackConfirmContext, PendingFeedbackConfirmations,
++    analyze_call, architecture_call, duplication_call, health_call, inspect_target,
++    mutation_inspect_call, mutation_plan_call, request_cancellation, resolve_cargo_fallow,
++    run_analyze, run_architecture, run_audit, run_check_runtime_coverage,
++    run_code_mode_isolated_limited, run_decision_surface, run_explain, run_feature_flags,
++    run_find_duplication, run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
+     run_get_cloud_deployment_changes, run_get_cloud_review_packet, run_get_cloud_runtime_context,
+     run_graph_query, run_guard, run_health, run_impact_closure, run_inspect_similar_code,
+     run_list_boundaries, run_list_suppressions, run_mutation_inspect, run_mutation_plan,
+     run_mutation_tasks, run_project_info, run_rust_call, run_security_candidates,
+-    run_submit_feedback, run_symbol_impact, run_symbol_trace, run_trace_clone_tool,
++    run_submit_feedback_confirmed, run_symbol_impact, run_symbol_trace, run_trace_clone_tool,
+     run_trace_dependency_tool, run_trace_error_tool, run_trace_export_tool, run_trace_file_tool,
+     run_trace_import_path_tool, rust_manifest, track_call, unsupported_tool_body,
+-    with_mixed_root_warning, with_request_cancellation,
++    with_call_concurrency, with_mixed_root_warning, with_request_cancellation,
+ };
+ 
+ mod rust_dispatch;
+@@ -87,6 +88,12 @@ pub struct FallowMcp {
+     roots: crate::root_scope::RootGuard,
+     /// The tools that the server configuration enables.
+     scope: crate::scope::ServerScope,
++    /// Shared concurrency limiter across direct typed calls and `code_execute`.
++    concurrency: std::sync::Arc<tokio::sync::Semaphore>,
++    /// Single-use confirmation tokens for `feedback` on protocol `2026-07-28`.
++    feedback_confirmations: PendingFeedbackConfirmations,
++    /// Whether the server environment permits `allow_remote_extends: true`.
++    allow_remote_extends: bool,
  }
  
- type ScopeBuckets = Vec<(RunScope, Vec<&'static str>)>;
-@@ -184,6 +185,13 @@ fn check_github_workflow_file(root: &Path, rel_path: &str, checks: &mut Vec<Doct
-     let Ok(doc) = fallow_config::yaml::parse(&text) else {
-         return;
-     };
-+    let workflow_default_dir = doc
-+        .root()
-+        .get("defaults")
-+        .and_then(|d| d.get("run"))
-+        .and_then(|r| r.get("working-directory"))
-+        .and_then(YamlNode::as_str)
-+        .map_or("", str::trim);
-     let Some(jobs) = doc.root().get("jobs").and_then(YamlNode::as_mapping) else {
-         return;
-     };
-@@ -194,13 +202,20 @@ fn check_github_workflow_file(root: &Path, rel_path: &str, checks: &mut Vec<Doct
-         let Some(steps) = job_val.get("steps").and_then(YamlNode::as_sequence) else {
-             continue;
-         };
--        check_github_job_steps(rel_path, job_name, steps, checks);
-+        let job_default_dir = job_val
-+            .get("defaults")
-+            .and_then(|d| d.get("run"))
-+            .and_then(|r| r.get("working-directory"))
-+            .and_then(YamlNode::as_str)
-+            .map_or(workflow_default_dir, str::trim);
-+        check_github_job_steps(rel_path, job_name, job_default_dir, steps, checks);
+ fn operation(request: &CallToolRequestParams) -> &'static str {
+@@ -124,6 +131,13 @@ impl FallowMcp {
+             code_mode_worker: crate::tools::CodeModeWorker::current(),
+             roots: crate::root_scope::RootGuard::from_env(),
+             scope,
++            concurrency: std::sync::Arc::clone(&ANALYSIS_CONCURRENCY),
++            feedback_confirmations: PendingFeedbackConfirmations::new(),
++            allow_remote_extends: crate::root_scope::allows_remote_extends(
++                std::env::var(crate::root_scope::ALLOW_REMOTE_EXTENDS_ENV)
++                    .ok()
++                    .as_deref(),
++            ),
+         }
      }
- }
  
- fn check_github_job_steps<'a>(
-     rel_path: &str,
-     job_name: &str,
-+    default_working_dir: &str,
-     steps: impl Iterator<Item = YamlNode<'a>>,
-     checks: &mut Vec<DoctorCheck>,
- ) {
-@@ -212,7 +227,7 @@ fn check_github_job_steps<'a>(
-         let working_dir = step
-             .get("working-directory")
-             .and_then(YamlNode::as_str)
--            .map_or("", str::trim);
-+            .map_or(default_working_dir, str::trim);
-         let condition = normalize_github_if(step.get("if").and_then(YamlNode::scalar_text));
-         for (scope, invocations) in extract_scoped_invocations(run_script, working_dir) {
-             merge_job_bucket(&mut buckets, &condition, scope, invocations);
-@@ -531,6 +546,8 @@ fn parse_subcommand_and_scope<'a>(args: &[(usize, &'a str)]) -> (Option<&'a str>
+@@ -148,12 +162,15 @@ impl FallowMcp {
+             Box::pin(async move {
+                 let config = config_argument(&request);
+                 let call = ToolCallContext::new(&server, request, context);
+-                let work =
+-                    with_request_cancellation(cancellation.clone(), server.tool_router.call(call));
++                let work = Box::pin(with_request_cancellation(
++                    cancellation.clone(),
++                    server.tool_router.call(call),
++                ));
++                let work = with_call_concurrency(std::sync::Arc::clone(&server.concurrency), work);
+                 let work = crate::root_scope::with_call_scope(scope.clone(), work);
+                 let work = crate::outside_config::with_redacted_config(config, &scope, work);
+                 let work = track_call(&server.binary, &tool, operation, work);
+-                crate::tasks::drive_task(task, &tool, cancellation, work).await
++                Box::pin(crate::tasks::drive_task(task, &tool, cancellation, work)).await
+             })
+         });
+         CallToolResponse::Task(CreateTaskResult::new(task))
+@@ -268,55 +285,57 @@ impl FallowMcp {
+             args.remove("summary");
          }
-         if subcommand.is_none() {
-             subcommand = Some(word);
-+        } else {
-+            scope.positional_paths.push(normalize_path(word));
-         }
-         index += 1;
-     }
+         crate::tools::PRESENTATION
+-            .scope(presentation, async move {
+-                match (name, kind) {
+-                    ("analyze", "combined") => with_mixed_root_warning(
+-                        root.as_deref(),
+-                        crate::tools::run_combined_tool(args).await,
+-                    ),
+-                    ("analyze", "dead-code") => invoke!(run_analyze),
+-                    ("analyze", "architecture") => invoke!(check_architecture),
+-                    ("analyze", "duplication") => invoke!(find_duplication),
+-                    (
 ```
 
-**File**: `crates/cli/src/doctor/sequential_shell.rs` (modified, +29/-1)
+**File**: `crates/mcp/src/server/tests/cancellation.rs` (modified, +3/-0)
 ```diff
-@@ -148,7 +148,35 @@ impl<'a> ShellScanner<'a> {
-             self.handle_newline();
-             return;
-         }
--        if matches!(byte, b';' | b'|' | b'&' | b'(' | b')') {
-+        if byte == b'&' {
-+            if self.i > 0 && matches!(self.bytes[self.i - 1], b'>' | b'<') {
-+                self.current.push('&');
-+                self.i += 1;
-+                self.at_word_start = false;
-+                return;
-+            }
-+            match self.bytes.get(self.i + 1) {
-+                Some(&b'&') => {
-+                    self.flush();
-+                    self.i += 2;
-+                    self.at_word_start = true;
-+                }
-+                Some(&b'>') => {
-+                    self.current.push_str("&>");
-+                    self.i += 2;
-+                    self.at_word_start = false;
-+                }
-+                _ => {
-+                    // Single `&` runs the preceding command in the background
-+                    // in parallel rather than sequentially.
-+                    self.current.clear();
-+                    self.i += 1;
-+                    self.at_word_start = true;
-+                }
-+            }
-+            return;
+@@ -113,6 +113,9 @@ async fn cancel_tool_call(name: &str, arguments: serde_json::Value) -> (u32, boo
+         code_mode_worker: Some(code_mode_worker()),
+         roots: crate::root_scope::RootGuard::with_allow_any(true),
+         scope: crate::scope::ServerScope::all(),
++        concurrency: std::sync::Arc::new(tokio::sync::Semaphore::new(4)),
++        feedback_confirmations: crate::tools::PendingFeedbackConfirmations::new(),
++        allow_remote_extends: false,
+     };
+     let (client, server_io) = tokio::io::duplex(64 * 1024);
+     let (server_read, server_write) = tokio::io::split(server_io);
+```
+
+---
+
+### Incident Patch 3: `458c7a5f` (2026-12-28)
+**Commit Message**: fix(hooks): find more git writes and keep the script after a failed uninstall (#7836)
+
+* refactor(hooks): move the settings merge and the target tests to own files
+
+`setup_hooks.rs` and `setup_hooks_gate_tests.rs` have more than 2000 lines, so
+they must not grow.
+
+- `setup_hooks_settings.rs` holds the code that adds the fallow handler to the
+  `PreToolUse` groups and removes it.
+- `setup_hooks_gate_target_tests.rs` holds the tests for the trees that a git
+  write outside the strict form audits.
+
+The code does not change.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(hooks): find git writes in nested commands and in here-document bodies
+
+The agent gate did not audit some commands that write to git:
+
+- a quoted command that git runs, for example `git submodule foreach 'git push'`
+  or `git rebase --exec 'git commit --amend'`;
+- a quoted here-document body that a program of the same command runs, for
+  example `python3 - <<'EOF'`, `ssh host <<'EOF'`, or a script that the command
+  writes and then starts;
+- a `case` pattern with parentheses, and the output of a group or a loop that a
+  shell reads;
+- `git subtree push`.
+
+The gate now reads these forms. It removes a here-do
+
+**File**: `.agents/skills/fallow/references/patterns.md` (modified, +9/-8)
+```diff
+@@ -753,15 +753,15 @@ Manual files:
+ 
+ ### `.claude/settings.json`
+ 
+-This is the handler that the install writes for a project. When your file holds another handler, run the install again.
++This is the handler that the install writes for a project. When your file holds another handler, run the install again. The matcher names the two Claude Code tools that run a shell command. The install replaces the fallow handler in each matcher group with one handler. It keeps a wider matcher on the fallow group (for example `Bash|Monitor|PowerShell`), and it does not change your own handlers or their matcher.
+ 
+ ```json
+ {
+   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+   "hooks": {
+     "PreToolUse": [
+       {
+-        "matcher": "Bash",
++        "matcher": "Bash|Monitor",
+         "hooks": [
+           {
+             "type": "command",
+@@ -780,9 +780,10 @@ Prefer `fallow setup hooks install --target agent` to install this file. The scr
+ 
+ Behavior you can rely on:
+ - The handler runs only the script under `$CLAUDE_PROJECT_DIR`, never a `.claude/hooks/fallow-gate.sh` that a nested repository, submodule or package supplies. It walks up from the session directory and checks for a `.git` entry before it reaches `$CLAUDE_PROJECT_DIR`. When it reaches that directory, it runs the script there, so a session in a package directory audits the install root. When a nested worktree or repository comes first, it runs the same script from the session directory.
+-- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
++- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. The walk accepts only a `fallow-gate.sh` with the marker line of a generated script. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
+ - A `git commit` or `git push` can name another work tree. The script audits only that target when the command has the strict form `[cd <dir> &&] git [-C <dir>]... commit|push [<option or name>]...` and git reports another work tree for the target (`git rev-parse --show-toplevel --absolute-git-dir` gives a different top level and a different git directory than for the session directory). For a push, the common git directory must differ too: linked worktrees share refs, so a push from another linked worktree of the session repository audits the session tree and the target. The one exception is a push that cannot send the session branch: the options are only `-u`, `-q`, `--set-upstream`, `--force-with-lease` and `--force-if-includes`, `git rev-parse --symbolic-full-name` gives the checked-out branch of the target for each refspec source, that branch is not the session branch, and a push without a refspec has `push.default` unset or `simple`, `current`, `upstream` or `nothing` and no remote `push` or `mirror` setting. That push audits only the target. A git error during this check keeps the session audit. A target in the same work tree keeps the session audit, because `git commit` commits the whole index. Each word in the strict form must be inert: a `-C` directory resolves physically as in git, a `cd` directory starts with `/`, `./` or `../`, a double-quoted word holds no `$`, backquote or backslash, and only a short list of options such as `-m`, `--amend`, `-S` and `-u` is allowed. Any other command audits the session tree as before, plus each directory that it names in another work tree. The gate blocks when one audit fails.
+-- Runs only when the intercepted command is a `git commit` or `git push`, including invocations that pass git-level options before the subcommand (`git -c user.name=x commit`, `git --no-pager commit`, `git 
+```
+
+**File**: `.claude/skills/fallow/references/patterns.md` (modified, +9/-8)
+```diff
+@@ -753,15 +753,15 @@ Manual files:
+ 
+ ### `.claude/settings.json`
+ 
+-This is the handler that the install writes for a project. When your file holds another handler, run the install again.
++This is the handler that the install writes for a project. When your file holds another handler, run the install again. The matcher names the two Claude Code tools that run a shell command. The install replaces the fallow handler in each matcher group with one handler. It keeps a wider matcher on the fallow group (for example `Bash|Monitor|PowerShell`), and it does not change your own handlers or their matcher.
+ 
+ ```json
+ {
+   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+   "hooks": {
+     "PreToolUse": [
+       {
+-        "matcher": "Bash",
++        "matcher": "Bash|Monitor",
+         "hooks": [
+           {
+             "type": "command",
+@@ -780,9 +780,10 @@ Prefer `fallow setup hooks install --target agent` to install this file. The scr
+ 
+ Behavior you can rely on:
+ - The handler runs only the script under `$CLAUDE_PROJECT_DIR`, never a `.claude/hooks/fallow-gate.sh` that a nested repository, submodule or package supplies. It walks up from the session directory and checks for a `.git` entry before it reaches `$CLAUDE_PROJECT_DIR`. When it reaches that directory, it runs the script there, so a session in a package directory audits the install root. When a nested worktree or repository comes first, it runs the same script from the session directory.
+-- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
++- The hook process can start in a directory that is not the session directory, for example in the main checkout when the session works in a nested git worktree. The script reads the session directory from the `cwd` field of the hook input and finds the audit root from it with the same walk. The walk accepts only a `fallow-gate.sh` with the marker line of a generated script. When the walk finds no script, for example with the user-scope script in `$HOME`, the audit root is the directory of the hook process when it is in the git work tree of the session. Else it is the git top level of the session directory, or the session directory outside a git repository. The audit root is never `$HOME`. The script compares physical paths, so a symlink does not change the walk. When the hook input has no usable `cwd`, the audit runs in the directory of the hook process.
+ - A `git commit` or `git push` can name another work tree. The script audits only that target when the command has the strict form `[cd <dir> &&] git [-C <dir>]... commit|push [<option or name>]...` and git reports another work tree for the target (`git rev-parse --show-toplevel --absolute-git-dir` gives a different top level and a different git directory than for the session directory). For a push, the common git directory must differ too: linked worktrees share refs, so a push from another linked worktree of the session repository audits the session tree and the target. The one exception is a push that cannot send the session branch: the options are only `-u`, `-q`, `--set-upstream`, `--force-with-lease` and `--force-if-includes`, `git rev-parse --symbolic-full-name` gives the checked-out branch of the target for each refspec source, that branch is not the session branch, and a push without a refspec has `push.default` unset or `simple`, `current`, `upstream` or `nothing` and no remote `push` or `mirror` setting. That push audits only the target. A git error during this check keeps the session audit. A target in the same work tree keeps the session audit, because `git commit` commits the whole index. Each word in the strict form must be inert: a `-C` directory resolves physically as in git, a `cd` directory starts with `/`, `./` or `../`, a double-quoted word holds no `$`, backquote or backslash, and only a short list of options such as `-m`, `--amend`, `-S` and `-u` is allowed. Any other command audits the session tree as before, plus each directory that it names in another work tree. The gate blocks when one audit fails.
+-- Runs only when the intercepted command is a `git commit` or `git push`, including invocations that pass git-level options before the subcommand (`git -c user.name=x commit`, `git --no-pager commit`, `git 
+```
+
+**File**: `changelog.d/fix-hooks-parser-and-installer-hardening.md` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++### Changed
++
++- **The Claude Code gate also covers the `Monitor` tool.** The installed handler
++  now has the matcher `Bash|Monitor`. Claude Code versions before 2.1.314 do not
++  run a `Bash` hook for a `Monitor` command. Run
++  `fallow setup hooks install --target agent` again to get the new matcher. Your
++  own handlers keep their matcher, and a wider matcher on the fallow group stays.
++
++### Fixed
++
++- **The agent gate finds more git writes.** It now audits these commands:
++  - a quoted command that git runs, for example
++    `git submodule foreach 'git push'` or `git rebase --exec='git commit --amend'`;
++  - a quoted here-document that a program of the same command runs, for example
++    `python3 - <<'EOF' && echo done`, `ssh host <<'EOF'`, or a script that the
++    command writes and then starts;
++  - a write in a `case` pattern with parentheses, and the output of a group or a
++    loop that a shell reads;
++  - `git subtree push`.
++- **The agent gate audits the tree that a quoted, wrapped or nested command
++  names.** `git -C ../other -c user.name="A B" commit`,
++  `env -C ../other git commit` and `bash -c 'git -C ../other commit'` now audit
++  `../other` too.
++- **The agent gate no longer audits a command because of a `[ ... ]` test.** A
++  command such as `[ "$x" = 1 ] && echo "commit"` started an audit.
++- **A file with the name of the gate script no longer changes the audit root.**
++  The gate now accepts only a `fallow-gate.sh` with the marker line of a
++  generated script.
++- **`fallow setup hooks uninstall` no longer leaves a handler without its
++  script.** It removes the fallow handler from each matcher group. When the
++  settings file is not valid JSON and can hold the handler, the command stops
++  and keeps the script.
++- **Install and uninstall keep a handler that only names the gate script as an
++  argument**, for example `/usr/bin/wc -l ./.claude/hooks/fallow-gate.sh`.
++
++### Performance
++
++- **The agent gate reads a long command faster in bash 3.2.** The scan time now
++  grows with the length of the command, not with its square.
+```
+
+**File**: `crates/cli/src/setup_hooks.rs` (modified, +34/-341)
+```diff
+@@ -78,9 +78,9 @@ const HOOK_SCRIPT_MARKER: &str = "# Generated by fallow setup-hooks.";
+ /// from the cwd, so the gate audits that tree.
+ const PROJECT_FALLOW_HANDLER_COMMAND: &str = "r=\"$(cd -P \"$CLAUDE_PROJECT_DIR\" 2>/dev/null && pwd -P)\" || exit 0; d=\"$(pwd -P)\"; until [ \"$d\" = \"$r\" ] || [ -e \"$d/.git\" ] || [ \"$d\" = / ]; do d=\"$(dirname \"$d\")\"; done; if [ \"$d\" = \"$r\" ]; then cd -P \"$r\"; fi; exec \"$r/.claude/hooks/fallow-gate.sh\"";
+ const USER_FALLOW_HANDLER_COMMAND: &str = "\"$HOME\"/.claude/hooks/fallow-gate.sh";
+-const FALLOW_GATE_POSIX_SUFFIX: &str = "/.claude/hooks/fallow-gate.sh";
+-const FALLOW_GATE_WINDOWS_SUFFIX: &str = "\\.claude\\hooks\\fallow-gate.sh";
+-const CLAUDE_HOOK_MATCHER: &str = "Bash";
++/// The Claude Code tools that take a shell command. Claude Code versions before
++/// 2.1.314 do not run a `Bash` hook for a command of the `Monitor` tool.
++const CLAUDE_HOOK_MATCHER: &str = "Bash|Monitor";
+ 
+ /// Codex runs hook commands from the session cwd and sets no project-dir variable. The
+ /// project handler finds the install root at run time: the git top level of the cwd, from
+@@ -117,8 +117,6 @@ const CODEX_USER_HANDLER_COMMAND: &str = "cd -P \"./$(git -c safe.bareRepository
+ /// The user-scope handler of earlier fallow versions.
+ const LEGACY_CODEX_USER_HANDLER_COMMAND: &str =
+     "cd \"./$(git rev-parse --show-cdup 2>/dev/null)\" && \"$HOME\"/.codex/hooks/fallow-gate.sh";
+-const CODEX_GATE_POSIX_SUFFIX: &str = "/.codex/hooks/fallow-gate.sh";
+-const CODEX_GATE_WINDOWS_SUFFIX: &str = "\\.codex\\hooks\\fallow-gate.sh";
+ /// Codex matchers are regular expressions; anchor so only the Bash tool runs
+ /// the gate.
+ const CODEX_HOOK_MATCHER: &str = "^Bash$";
+@@ -484,6 +482,12 @@ mod files;
+ use files::GateTargets;
+ pub use files::gate_script_refusal;
+ 
++#[path = "setup_hooks_settings.rs"]
++mod settings;
++#[cfg(test)]
++use settings::is_owned_fallow_command;
++use settings::{is_fallow_handler, strip_fallow_handlers};
++
+ #[derive(Debug, Default)]
+ pub struct Report {
+     pub claude: Option<GateReport>,
+@@ -642,7 +646,6 @@ fn desired_codex_hooks(user: bool, root: &Path) -> serde_json::Value {
+ /// deleted instead of rewritten.
+ fn uninstall_hook_settings(
+     path: &Path,
+-    matcher: &str,
+     delete_when_empty: bool,
+     dry_run: bool,
+ ) -> Result<SettingsOutcome, String> {
+@@ -656,14 +659,23 @@ fn uninstall_hook_settings(
+     }
+     let current: serde_json::Value = match serde_json::from_str(&raw) {
+         Ok(v) => v,
++        // The caller removes the script after this step. A handler that stays
++        // in the file would then run a script that does not exist. A JSON
++        // escape can hide the name of the script.
++        Err(err) if raw.contains("fallow-gate.sh") || raw.contains("\\u") => {
++            return Err(format!(
++                "{} is not valid JSON ({err}) and can hold the fallow handler. Correct the file, then run the uninstall again.",
++                path.display()
++            ));
 +        }
-+        if matches!(byte, b';' | b'|' | b'(' | b')') {
-             self.flush();
-             self.i += 1;
-             self.at_word_start = true;
-```
-
-**File**: `crates/cli/src/doctor/sequential_tests.rs` (modified, +72/-0)
-```diff
-@@ -443,3 +443,75 @@ fn ignores_trace_queries_and_line_continuations() {
-     let warnings = run_check(root.path());
-     assert!(warnings.is_empty(), "got: {warnings:#?}");
- }
-+
-+#[test]
-+fn preserves_positional_paths_background_jobs_and_github_job_defaults() {
-+    let root = tempfile::tempdir().expect("temp root");
-+    std::fs::write(
-+        root.path().join("package.json"),
-+        r#"{
-+  "scripts": {
-+    "distinct-paths": "fallow dead-code foo && fallow health bar",
-+    "parallel-jobs": "fallow health & fallow dead-code & wait"
-+  }
-+}"#,
-+    )
-+    .expect("write package.json");
-+    let wf_dir = root.path().join(".github/workflows");
-+    std::fs::create_dir_all(&wf_dir).expect("create workflows dir");
-+    std::fs::write(
-+        wf_dir.join("defaults.yml"),
-+        r"on: push
-+jobs:
-+  distinct-dirs:
-+    runs-on: ubuntu-latest
-+    defaults:
-+      run:
-+        working-directory: x
-+    steps:
-+      - run: fallow health
-+      - run: fallow dead-code
-+        working-directory: .
-+  same-dirs:
-+    runs-on: ubuntu-latest
-+    defaults:
-+      run:
-+        working-directory: x
-+    steps:
-+      - run: fallow health
-+      - run: fallow dead-code
-+        working-directory: x
-+",
-+    )
-+    .expect("write workflow");
-+
-+    let warnings = run_check(root.path());
-+    assert_eq!(warnings.len(), 1, "got: {warnings:#?}");
-+    assert!(
-+        warnings[0].message.contains("job 'same-dirs'"),
-+        "expected only same-dirs warning, got: {}",
-+        warnings[0].message
-+    );
-+}
-+
-+#[test]
-+fn fd_redirection_with_ampersand_is_not_treated_as_background_job() {
-+    let root = tempfile::tempdir().expect("temp root");
-+    std::fs::write(
-+        root.path().join("package.json"),
-+        r#"{
-+  "scripts": {
-+    "check": "fallow dead-code 2>&1 && fallow health 2>&1"
-+  }
-+}"#,
-+    )
-+    .expect("write package.json");
-+
-+    let warnings = run_check(root.path());
-+    assert_eq!(warnings.len(), 1, "got: {warnings:#?}");
-+    assert!(
-+        warnings[0].message.contains("dead-code, health"),
-+        "{}",
-+        warnings[0].message
-+    );
-+}
-```
-
-**File**: `crates/cli/src/global_option_support.rs` (modified, +96/-52)
-```diff
-@@ -1124,59 +1124,103 @@ pub fn rejected_option(
-         path.as_str()
+         Err(_) => {
+             return Ok(SettingsOutcome::Unchanged {
+                 handlers_preserved: 0,
+             });
+         }
      };
-     let decisions = command == "audit" && leaf.get_flag("decisions");
--    GLOBAL_OPTION_SUPPORT.iter().find_map(|row| {
--        // The decision report shares the audit scope but does not use
--        // the audit baseline or file sinks.
--        let (support, decided_by) = if decisions {
--            let support = match row.option {
--                "--report-only"
--                | "--type-aware-project"
--                | "--diff-stdin"
--                | "--ci"
--                | "--fail-on-findings"
--                | "--fail-on-stale-baseline"
--                | "--fail-on-parse-error" => Support::Supported,
--                "--summary" => Support::Rejected {
--                    message: "Use --summary with the audit report or --brief. Remove --summary for --decisions.",
--                },
--                _ if modes::analysis_option(row.option) => row.support_for("audit"),
--                _ => row.default,
--            };
--            (support, "audit --decisions")
--        } else if command.starts_with("hooks gate-runtime") {
--            (row.support_for("setup hooks"), "hooks gate-runtime")
--        } else {
--            row.lookup(command)
-+    let ctx = OptionCheckContext {
-+        root,
-+        leaf,
-+        command,
-+        decisions,
-+        output,
-+    };
-+    GLOBAL_OPTION_SUPPORT
-+        .iter()
-+        .find_map(|row| check_option_row(row, &ctx, true))
-+        .or_else(|| {
-+            GLOBAL_OPTION_SUPPORT
-+                .iter()
-+                .find_map(|row| check_option_row(row, &ctx, false))
-+        })
-+}
-+
-+struct OptionCheckContext<'a> {
-+    root: &'a clap::Command,
-+    leaf: &'a ArgMatches,
-+    command: &'a str,
-+    decisions: bool,
-+    output: OutputFormat,
-+}
-+
-+fn resolve_row_support<'a>(
-+    row: &GlobalOptionSupport,
-+    command: &'a str,
-+    decisions: bool,
-+) -> (Support, &'a str) {
-+    if decisions {
-+        let support = match row.option {
-+            "--report-only"
-+            | "--type-aware-project"
-+            | "--diff-stdin"
-+            | "--ci"
-+            | "--fail-on-findings"
-+            | "--fail-on-stale-baseline"
-+            | "--fail-on-parse-error" => Support::Supported,
-+            "--summary" => Support::Rejected {
-+                message: "Use --summary with the audit report or --brief. Remove --summary for --decisions.",
-+            },
-+            _ if modes::analysis_option(row.option) => row.support_for("audit"),
-+            _ => row.default,
-         };
--        let id = global_arg_id(root, row.option)?;
--        if row.option == "--format"
--            && let Some(message) = modes::format_rejection(command, leaf, output)
--        {
--            return Some(message);
--        }
--        let on_cli = leaf.value_source(id) == Some(ValueSource::CommandLine);
--        if !should_check_option(row.option, decided_by, on_cli) {
--            return None;
--        }
--        if let Some(message) = mode_rejection_for_option(on_cli, command, leaf, row.option) {
--            return Some(message);
--        }
--        let effective_output = effective_output_for_option(row.option, leaf, id, on_cli, output);
--        let message = rejected_support_message(support, effective_output)?;
--        let analysis = modes::analysis_option(row.option);
--        let path = if analysis && !decisions { command } else { decided_by };
--        let message = render(message, row.option, path)
--            .replace("<formats>", &formats_text(support));
--        if analysis && !message.contains(path) {
--            return Some(render(SUBCOMMAND_MESSAGE, row.option, path));
--        }
--        if matches!(command, "security" | "inspect" | "project info")
--            && (!message.contains(command) || !message.contains(row.option))
--        {
--            return Some(format!("`fallow {command}` does not accept {}. {message}", row.option));
--        }
--        Some(message)
--    })
-+        (support, "audit --decisions")
-+    } else if command.starts_with("hooks gate-runtime") {
-+        (row.support_for("setup hooks"), "hooks gate-runtime")
-+    } else {
-+        row.lookup(command)
-+    }
-+}
-+
-+fn check_option_row(
-+    row: &GlobalOptionSupport,
-+    ctx: &OptionCheckContext<'_>,
-+    explicit_only: bool,
-+) -> Option<String> {
-+    let (support, decided_by) = resolve_row_support(row, ctx.command, ctx.decisions);
-+    let id = global_arg_id(ctx.root, row.option)?;
-+    let on_cli = ctx.leaf.value_source(id) == Some(ValueSource::CommandLine);
-+    if explicit_only != on_cli {
-+        return None;
-+    }
-+    if row.option == "--format"
-+        && let Some(message) = modes::format_rejection(ctx.command, ctx.leaf, ctx.output)
-+    {
-+        return Some(message);
-+    }
-+    if !should_check_option(row.option, decided_by, on_cli) {
-+        return None;
-+    }
-+    if let Some(message) = mode_rejection_for_option(on_cli, ctx.command, ctx.leaf, row.option) {
-+     
-```
-
-**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +50/-7)
-```diff
-@@ -1449,7 +1449,7 @@ gate_git_word() {
+ 
+-    let (next, removed, preserved) = strip_fallow_handlers(&current, matcher)?;
++    let (next, removed, preserved) = strip_fallow_handlers(&current)?;
+     if removed == 0 {
+         return Ok(SettingsOutcome::Unchanged {
+             handlers_preserved: preserved,
+@@ -692,306 +704,6 @@ fn uninstall_hook_settings(
+     })
  }
  
- is_git_write_command() {
--  local cmd="$1" segment cd_dir="" dir value found=1 track=1 separators=';|&'
-+  local cmd="${1//$'\r'/}" segment cd_dir="" dir value found=1 track=1 separators=';|&'
-   local open_mark=$'\001(' close_mark=$'\001)' reset_mark=$'\001R' joined=""
-   local cd_steps=0 cd_read=0
-   local -a saved_dirs=() pushed_dirs=()
-@@ -1683,6 +1683,7 @@ gate_write_finish_token() {
-   tok_seen=0
-   tok_quoted=0
-   [ "$seen" -eq 1 ] || return 0
-+  gw_pipe_pending=0
- 
-   if [ "$seg_after_redir" -eq 2 ]; then
-     seg_after_redir=0
-@@ -1694,7 +1695,11 @@ gate_write_finish_token() {
-   fi
- 
-   if gate_token_has_git_write "$val"; then
--    gw_hit=1
-+    if [ "$seg_state" = git_read ] || [ "$seg_state" = read_only_args ]; then
-+      gw_deferred_write=1
-+    else
-+      gw_hit=1
-+    fi
-     return 0
-   fi
- 
-@@ -1724,7 +1729,7 @@ gate_write_finish_token() {
-   esac
-   shopt -u nocasematch
- 
--  if [ "$seg_state" = git_read ]; then
-+  if [ "$seg_state" = git_read ] || [ "$seg_state" = read_only_args ]; then
-     return 0
-   fi
- 
-@@ -1992,6 +1997,9 @@ gate_write_finish_token() {
-   case "$val" in
-     eval | source | '.' | trap)
-       shopt -u nocasematch
-+      if [ "$gw_deferred_write" -eq 1 ]; then
-+        gw_hit=1
-+      fi
-       seg_state=shell_code
-       return 0
-       ;;
-@@ -2009,12 +2017,22 @@ gate_write_finish_token() {
-     sh | bash | rbash | zsh | dash | ksh | ash | mksh | csh | tcsh | fish | \
-       sh[0-9]* | bash[0-9]* | rbash[0-9]* | zsh[0-9]* | dash[0-9]* | ksh[0-9]* | ash[0-9]* | mksh[0-9]* | csh[0-9]* | tcsh[0-9]* | fish[0-9]*)
-       shopt -u nocasematch
-+      if [ "$gw_deferred_write" -eq 1 ]; then
-+        gw_hit=1
-+      fi
-       seg_state=shell_args
-       return 0
-       ;;
-   esac
-   shopt -u nocasematch
- 
-+  case "$base" in
-+    echo | printf | grep | egrep | fgrep | rg | ag)
-+      seg_state=read_only_args
-+      return 0
-+      ;;
-+  esac
-+
-   case "$val" in
-     builtin | command | exec)
-       seg_state=wrapper
-@@ -2089,11 +2107,11 @@ gate_write_pop_nested() {
- # `grep -rn "push(" app/*.vue` are skipped.
- gate_quoted_write() {
-   local LC_ALL=C
--  local cmd="$1" n i=0 c next top_tag="" GW_POPPED="" tab=$'\t'
-+  local cmd="${1//$'\r'/}" n i=0 c next top_tag="" GW_POPPED="" tab=$'\t'
-   local quote="" param_depth=0 case_depth=0
-   local tok_val="" tok_dyn=0 tok_assign=0 tok_dollar=0 tok_seen=0 tok_quoted=0
-   local seg_state=cmd seg_wrapper="" seg_skip=0 seg_need_arg=0 seg_after_redir=0
--  local cmd_has_write=0 cmd_has_git=0 gw_hit=0
-+  local cmd_has_write=0 cmd_has_git=0 gw_hit=0 gw_deferred_write=0 gw_pipe_pending=0
-   local in_hd=0 hd_idx=0 gw_hd_next_strip=0 hd_line_end hd_line hd_body_end hd_prefix hd_matched
-   local -a quote_stack=() param_stack=() seg_stack=() tok_val_stack=() tok_meta_stack=()
-   local -a gw_hd_delim=() gw_hd_strip=() gw_hd_quoted=()
-@@ -2325,6 +2343,9 @@ gate_quoted_write() {
-         seg_skip=0
-         seg_need_arg=0
-         seg_after_redir=0
-+        if [ "$gw_pipe_pending" -eq 0 ]; then
-+          gw_deferred_write=0
-+        fi
-         if [ "${#gw_hd_delim[@]}" -gt 0 ] && [ "${#quote_stack[@]}" -eq 0 ]; then
-           in_hd=1
-           hd_idx=0
-@@ -2342,9 +2363,31 @@ gate_quoted_write() {
-         seg_skip=0
-         seg_need_arg=0
-         seg_after_redir=0
-+        gw_deferred_write=0
-+        gw_pipe_pending=0
-+        ;;
-+      '&')
-+        gate_write_finish_token
-+        seg_state=cmd
-+        seg_wrapper=""
-+        seg_skip=0
-+        seg_need_arg=0
-+        seg_after_redir=0
-+        gw_deferred_write=0
-+        gw_pipe_pending=0
-         ;;
--      '|' | '&')
-+      '|')
-         gate_write_finish_token
-+        if [ "${cmd:i+1:1}" = '|' ]; then
-+          i=$((i + 1))
-+          gw_deferred_write=0
-+          gw_pipe_pending=0
-+        elif [ "${cmd:i+1:1}" = '&' ]; then
-+          i=$((i + 1))
-+          gw_pipe_pending=1
-+        else
-+          gw_pipe_pending=1
-+        fi
-         seg_state=cmd
-         seg_wrapper=""
-         seg_skip=0
-@@ -3216,7 +3259,7 @@ fi
- 
- set -f
- gate_strip_quoted_heredocs "$CMD"
--GATE_SCAN_CMD="$GATE_OUT"
-+GATE_SCAN_CMD="${GATE_OUT//$'\r'/}"
+-/// Merge desired hook handlers into an existing settings `serde_json::Value`.
+-///
+-/// Ensures `$schema` sits at position 0, `hooks.PreToolUse` exists as an
+-/// array, and the `{"matcher": <matcher>}` group is present. Any pre-existing
+-/// fallow handlers (identified by command path ending in `/fallow-gate.sh`)
+-/// are replaced by the desired handler so upgrades from earlier fallow
+-/// versions do not leave stale or duplicate entries.
+-///
+-/// Returns the merged value and the tuple `(added, removed, preserved)`
+-/// where `preserved` counts handlers in the matcher group that are
+-/// NOT owned by fallow (the existing typecheck/lint / user's own handlers).
+-fn merge_settings_value(
+-    current: &serde_json::Value,
+-    desired: &serde_json::Value,
+-    matcher: &str,
+-) -> Result<(serde_json::Value, usize, usize, usize), String> {
+-    let current_obj = current
+-        .as_object()
+-        .ok_or_else(|| "hook config must be a JSON object".to_string())?
+-        .clone();
+-    let mut out = rebuild_settings_object(current_obj, desired);
+-    let pretool_arr = settings_pretool_array(&mut out)?;
+-    let desired_handlers = desired_pretool_handlers(desired);
+-    let (removed_existing, preserved, first_bash_idx) =
+-        clean_bash_pretool_groups(pretool_arr, matcher)?;
+-    let added_now = desired_handlers.len();
+-    merge_desired_bash_handlers(pretool_arr, first_bash_idx, desired_handlers, matcher)?;
+-
+-    Ok((out, added_now, removed_existing, preserved))
+-}
+-
+-f
+```
+
+**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +936/-139)
+```diff
+@@ -64,6 +64,9 @@ GATE_CD_OVERFLOW=0
+ # square of the word length.
+ GATE_CD_WORD_LIMIT=1024
+ GATE_CD_READ_BUDGET=4096
++# The most words that a quoted path can span. Each word takes one character
++# and one blank or more of GATE_CD_WORD_LIMIT.
++GATE_PATH_SPAN=512
+ # The longest command, in characters, that the scan reads a second time with
+ # its continued lines joined. The second reading doubles the time of the
+ # scan, and a replacement in bash 3.2 takes time that grows with the square
+@@ -75,7 +78,18 @@ GATE_CD_PATH_LIMIT=4096
+ # The most command-line characters outside here-document bodies that
+ # gate_strip_quoted_heredocs scans. A command past this limit stays unstripped.
+ GATE_HEREDOC_SCAN_LIMIT=8192
++# The most characters of here-document bodies that gate_quoted_write reads as
++# shell commands. A body can hold more here-documents, so the scan of one
++# command can read the same text many times.
++GATE_BODY_SCAN_BUDGET=16384
++# The longest here-document body, in characters, that the gate reads as the text
++# of another language, for example Python. A longer body counts as a write when
++# it has the words of one.
++GATE_BODY_TEXT_LIMIT=65536
+ GATE_NL=$'\n'
++# Starts the line that stands for a removed here-document body.
++GATE_BODY_MARK=$'\003'
++GATE_BODIES=()
+ GATE_TMP_FIX="check that TMPDIR names a directory that the gate can write."
+ # Becomes 1 when the gate knows that the command is a git commit or push.
  GIT_WRITE=0
- if is_git_write_command "$GATE_SCAN_CMD"; then
-   GIT_WRITE=1
+@@ -257,13 +271,16 @@ gate_invalid_input() {
+   exit 0
+ }
+ 
+-# Returns 0 when the hook input names no tool or the `Bash` tool. A hook group
+-# that also selects other tools sends inputs that hold no shell command, for
+-# example an edit of a file with the text `git push`.
++# Returns 0 when the hook input names no tool, or the `Bash` or `Monitor` tool.
++# A hook group that also selects other tools sends inputs that hold no shell
++# command, for example an edit of a file with the text `git push`.
+ GATE_TOOL_RE='[{,][[:space:]]*"tool_name"[[:space:]]*:[[:space:]]*"([^"\\]*)"'
+ gate_input_is_shell() {
+   [[ "$INPUT" =~ $GATE_TOOL_RE ]] || return 0
+-  [ "${BASH_REMATCH[1]}" = Bash ]
++  case "${BASH_REMATCH[1]}" in
++    Bash | Monitor) return 0 ;;
++  esac
++  return 1
+ }
+ 
+ gate_skip_not_git_write() {
+@@ -1397,17 +1414,50 @@ gate_join() {
+   fi
+ }
+ 
++# Returns 0 when the quote at index $2 of the text $1 starts the value of a
++# `git -c` option, for example `-c user.name="A B"` or `-c "user.name=A B"`.
++gate_quotes_config_value() {
++  local from=$(($2 > 128 ? $2 - 128 : 0)) before key
++  before="${1:from:$2-from}"
++  key="${before##*[[:blank:]]}"
++  case "${before%"$key"}" in
++    *[[:blank:]]-c[[:blank:]]) ;;
++    *) return 1 ;;
++  esac
++  if [ -z "$key" ]; then
++    key="${1:$2+1:128}"
++    case "$key" in
++      *=*) key="${key%%=*}=" ;;
++    esac
++  fi
++  case "$key" in
++    *[!A-Za-z0-9.=-]*) return 1 ;;
++    *.*=) return 0 ;;
++  esac
++  return 1
++}
++
+ # Sets GATE_OUT to $1 with each `(` and `)` of a subshell or a command substitution on
+ # its own line as $2 or $3. A parenthesis inside single or double quotes, or
+ # after a backslash, stays text. A `$(` inside double quotes starts a command
+-# substitution, and its `)` returns to the double quotes.
++# substitution, and its `)` returns to the double quotes. A control operator in
++# a quoted value of `git -c`, for example `-c user.name="R&D Bot"`, does not end
++# the command, so it becomes `_`. A quote in a comment stays text.
+ gate_mark_subshells() {
+   local LC_ALL=C
+-  local s="$1" open="$2" close="$3" nl=$'\n' quote="" stack="" c
++  local s="$1" open="$2" close="$3" nl=$'\n' quote="" stack="" c config=0
+   local i=0 start=0 n=${#1}
+   local -a parts=()
+   while [ "$i" -lt "$n" ]; do
+     c="${s:i:1}"
++    if [ "$config" -eq 1 ] && [ -n "$quote" ]; then
++      case "$c" in
++        ';' | '|' | '&')
++          parts+=("${s:start:i-start}" _)
++          start=$((i + 1))
++          ;;
++      esac
++    fi
+     if [ "$quote" = "'" ]; then
+       [ "$c" != "'" ] || quote=""
+     elif [ "$quote" = '"' ]; then
+@@ -1426,8 +1476,22 @@ gate_mark_subshells() {
+       esac
+     else
+       case "$c" in
+-        "'" | '"') quote="$c" ;;
++        "'" | '"')
++          quote="$c"
++          config=0
++          ! gate_quotes_config_value "$s" "$i" || config=1
++          ;;
+         \\) i=$((i + 1)) ;;
++        '#')
++          # A `#` at the start of a word starts a comment.
++          case "${s:i>0?i-1:0:1}" in
++            '#' | [[:space:]] | ';' | '|' | '&' | '(' | ')')
++              while [ "$i" -lt "$n" ] && [ "${s:i:1}" != "$nl" ]; do
++                i=$((i + 1))
++              done
++              ;;
++          esac
++          ;;
+         '(')
+           parts+=("${s:start:i-start}" "$nl$open$nl")
+           start=$((i + 1))
+@@ -1457,18 +1521,48 @@ gate_git_word() {
+   return 1
+ }
+ 
++# Sets BARE_WORD to the word $1 without quotes and backslashes. A quote can start
++# in one word and end in a later one, as in `bash -c 'git push'`. A longer word
++# c
 ```
 
-**File**: `crates/cli/src/setup_hooks_heredoc_tests.rs` (modified, +9/-0)
+**File**: `crates/cli/src/setup_hooks/settings.json` (modified, +1/-1)
 ```diff
-@@ -230,6 +230,12 @@ fn gate_skips_quoted_non_write_arguments_and_keeps_dynamic_writes() {
-         "xargs -I{} grep \"push(\" {}",
-         "git log --format=\"%s\" | grep \"push(\"",
-         "echo \"push to $BRANCH\"",
-+        "echo \"git push\"",
-+        "echo \"git push\" && bash scripts/check.sh",
-+        "echo \"git push\" || bash scripts/check.sh",
-+        "echo \"git push\"; bash scripts/check.sh",
-+        "echo \"git push\"\nbash scripts/check.sh",
-+        "git log --grep \"git push\"",
-         "cat \"${dir}/push.ts\"",
-         "echo \"commit\" && bash scripts/check.sh",
-     ]);
-@@ -278,6 +284,8 @@ fn gate_skips_quoted_non_write_arguments_and_keeps_dynamic_writes() {
-         "bash -c 'git push'",
-         "bash -c \"git $x\"",
-         "echo \"git push\" | bash",
-+        "echo \"git push\" |& bash",
-+        "echo \"git push\" |\nbash",
-         "bash <<< \"git push\"",
-         "eval \"git commit\"",
-         "eval \"git $x\"",
-@@ -292,5 +300,6 @@ fn gate_skips_quoted_non_write_arguments_and_keeps_dynamic_writes() {
-         ">& \"x\" \"git\" push",
-         "2>/dev/null git -C \"a b\" commit",
-         "git \\\ncommit -m x",
-+        "git push\r\n",
-     ]);
- }
+@@ -3,7 +3,7 @@
+   "hooks": {
+     "PreToolUse": [
+       {
+-        "matcher": "Bash",
++        "matcher": "Bash|Monitor",
+         "hooks": [
+           {
+             "type": "command",
+```
+
+**File**: `crates/cli/src/setup_hooks_files.rs` (modified, +6/-6)
+```diff
+@@ -3,14 +3,16 @@ use super::{
+     CLAUDE_HOOK_MATCHER, CODEX_HOOK_MATCHER, GateReport, GateScope, HookAgentArg, Mode, Plan,
+     ScriptOutcome, SettingsOutcome, SetupHooksFlags, SetupHooksOptions, desired_claude_settings,
+     desired_codex_hooks, grok, is_generated_gate_script, is_unmodified_gate_script,
+-    merge_settings_value, read_optional_text,
++    read_optional_text,
+     render::user_fallow_bin,
+     render_event_script,
+     script::{
+         existing_gate_is_local_only, existing_gate_is_strict, remove_gate_script,
+         write_executable_script,
+     },
+-    serialize_settings, uninstall_hook_settings,
++    serialize_settings,
++    settings::merge_settings_value,
++    uninstall_hook_settings,
+ };
+ use std::io::Write;
+ use std::path::{Path, PathBuf};
+@@ -331,11 +333,9 @@ impl GateTargets {
+                 dry_run,
+             )?,
+             (HookAgentArg::Claude, Mode::Uninstall) => {
+-                uninstall_hook_settings(path, CLAUDE_HOOK_MATCHER, false, dry_run)?
+-            }
+-            (HookAgentArg::Codex, Mode::Uninstall) => {
+-                uninstall_hook_settings(path, CODEX_HOOK_MATCHER, true, dry_run)?
++                uninstall_hook_settings(path, false, dry_run)?
+             }
++            (HookAgentArg::Codex, Mode::Uninstall) => uninstall_hook_settings(path, true, dry_run)?,
+         };
+         let script_outcome = match mode {
+             Mode::Install => {
+```
+
+**File**: `crates/cli/src/setup_hooks_gate_target_tests.rs` (added, +292/-0)
+```diff
+@@ -0,0 +1,292 @@
++//! Tests for the trees that the gate audits when a git write is not in the
++//! strict form.
++
++use std::path::Path;
++
++use super::{assert_cases, skip_without_tools, two_worktrees};
++
++/// Every other git write audits the session tree, plus each candidate
++/// directory that the scan finds and that exists. A command that the scan
++/// reads wrong can only add audits, never move the audit to a clean tree.
++#[test]
++fn gate_audits_the_session_tree_for_other_git_writes() {
++    if skip_without_tools() {
++        return;
++    }
++    let trees = two_worktrees();
++    let (a, c) = (trees.a.as_path(), trees.c.as_path());
++    let bq = trees.b.display().to_string();
++    let gone = trees.root.join("gone").display().to_string();
++    let a_file = trees.a.join("README.md");
++    std::fs::write(&a_file, "readme\n").unwrap();
++    let cases: Vec<(&str, String, Vec<&Path>)> = vec![
++        (
++            "missing target",
++            format!("git -C \"{gone}\" commit -m x"),
++            vec![a],
++        ),
++        (
++            "file target",
++            format!("git -C \"{}\" commit -m x", a_file.display()),
++            vec![a],
++        ),
++        (
++            "escaped space",
++            format!("git -C {} commit -m x", bq.replace(' ', "\\ ")),
++            vec![a, trees.b.as_path()],
++        ),
++        (
++            "quoted -C before another command",
++            "git -C \"../../wt b\" commit -m x && echo ok".to_owned(),
++            vec![a, trees.b.as_path()],
++        ),
++        (
++            "quoted --git-dir and --work-tree",
++            "git --git-dir='../../wt b/.git' --work-tree \"../../wt b\" commit; true".to_owned(),
++            vec![a, trees.b.as_path()],
++        ),
++        (
++            "quoted GIT_WORK_TREE",
++            "GIT_WORK_TREE=\"../../wt b\" git commit".to_owned(),
++            vec![a, trees.b.as_path()],
++        ),
++        (
++            "line continuation inside commit",
++            "git com\\\nmit -m x".to_owned(),
++            vec![a],
++        ),
++        (
++            "cd and ;",
++            format!("cd \"{bq}\"; git commit -m x"),
++            // The quoted `cd` target is a candidate.
++            vec![a, trees.b.as_path()],
++        ),
++        (
++            "--git-dir and --work-tree",
++            "git --git-dir=../../wt-c/.git --work-tree=../../wt-c commit".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "-C with a glued redirection",
++            "git -C ../../wt-c push>/dev/null".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "-C of another git command",
++            "git -C ../../wt-c status && git commit".to_owned(),
++            vec![a],
++        ),
++        (
++            "cd -",
++            "cd ../../wt-c && cd - && git commit".to_owned(),
++            // Each `cd` target is a candidate, so the first `cd` adds an audit.
++            vec![a, c],
++        ),
++        (
++            "cd ..",
++            "cd ../../wt-c/src; cd ..; git commit".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "pushd and popd",
++            "pushd ../../wt-c; popd; git commit".to_owned(),
++            // Like a `cd`, the `pushd` target is a candidate.
++            vec![a, c],
++        ),
++        (
++            "cd $OLDPWD",
++            "cd \"$OLDPWD\" && git commit".to_owned(),
++            vec![a],
++        ),
++        ("cd ~", "cd ~ && git commit".to_owned(), vec![a]),
++        ("bare cd", "cd && git commit".to_owned(), vec![a]),
++        (
++            "a cd that fails",
++            format!("cd \"{gone}\"; git commit"),
++            vec![a],
++        ),
++    ];
++    assert_cases(&trees, &cases);
++}
++
++/// Quoted words and wrapper options do not hide the tree that a git write
++/// names.
++#[test]
++fn gate_audits_the_tree_that_a_quoted_or_wrapped_write_names() {
++    if skip_without_tools() {
++        return;
++    }
++    let trees = two_worktrees();
++    let (a, c) = (trees.a.as_path(), trees.c.as_path());
++    let cases: Vec<(&str, String, Vec<&Path>)> = vec![
++        (
++            "quoted -c value with a space",
++            "git -C ../../wt-c -c user.name=\"A B\" commit -m x".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "quoted -c value with a shell separator",
++            "git -c user.name='R&D (Bot)' -c user.email=a@b -C ../../wt-c commit".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "quoted git and quoted subcommand",
++            "\"git\" -C ../../wt-c 'commit' -m x".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "cd before a quoted git",
++            "cd ../../wt-c && \"git\" commit -m x; true".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "env -C",
++            "env -C ../../wt-c X=1 git commit".to_owned(),
++            vec![a, c],
++        ),
++        (
++            "env --chdir with a quoted path",
++            "env --chdir=\"../../wt b\" git commit".t
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7739** (2026-12-26): fix(graph): bound recursive tsconfig and alias directory traversal (@BartWaardenburg)
-- **PR #7738** (2026-12-26): fix: resolve CLI, watch, JUnit, coverage, hook, and plugin edge cases (@BartWaardenburg)
-- **PR #7737** (2026-12-26): fix(core,extract,mcp): harden dead-code detectors and Code Mode responses (@BartWaardenburg)
-- **PR #7736** (2026-12-26): fix: harden code-config evaluation, graph queries, pagination, and LSP staleness (@BartWaardenburg)
-- **PR #7735** (2026-12-26): fix: harden type-aware gap detection, RPC shadow tracking, and status schema (@BartWaardenburg)
-- **PR #7731** (2026-12-26): ci: warn on skill drift on main and gate it in release validation (@BartWaardenburg)
+- **PR #7866** (2026-12-28): test(mutation): check task locations in isolated and reused Vitest workers (@BartWaardenburg)
+- **PR #7865** (2026-12-28): docs: link rule precision ledger to fallow-rs/evals outcome ledger (@BartWaardenburg)
+- **PR #7864** (2026-12-28): perf(dead-code): measure and reuse production work in test-side import scan (@BartWaardenburg)
+- **PR #7863** (2026-12-28): feat(instrument): upgrade oxc-coverage to 0.26.0 and expose compact coverage (@BartWaardenburg)
+- **PR #7862** (2026-12-28): test(mcp): wait for timeout slot release and read the feedback body (@BartWaardenburg)
+- **PR #7859** (2026-12-28): fix(mutation): preserve TanStack Start builders across project modules (@BartWaardenburg)
 
 ---
 
@@ -3622,28 +3498,42 @@ Normalize relative Jest --config paths, apply script --r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. harden code-config evaluation, graph queries, pagination, and LSP staleness
+## X. low-signal-test): leave out tests that are not weak
 
 **RULE**:
-When implementing operations in `crates/cli/tests/integration/snapshots/integration__trace_dependency_usage_tests__trace_dependency_usage_human.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-low-signal-test-noise.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55135545`: harden code-config evaluation, graph queries, pagination, and LSP staleness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99bf226f`: low-signal-test): leave out tests that are not weak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/tests/integration/snapshots/integration__trace_dependency_usage_tests__trace_dependency_usage_human.snap`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-low-signal-test-noise.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f72000030
+### Fixed
+
+- **`low-signal-test` reports fewer tests that are not weak.** The rule no
+  longer reports these tests:
+  - a Chai `should` assertion inside `expect()`, such as
+    `expect(value.should.be.eql(1))`;
+  - a test in a Playwright suite or file that a bare `test.skip()` or
+    `test.fixme()` skips;
+  - a call without a title of a `test` function that the file declares;
+  - an empty test that is the only content of an `if` or `else` branch, such as
+    `if (isDev) { it("is skipped", () => {}); return }`;
+  - an async `expect` assertion without `await` (`resolves`, `rejects`, `poll`
+    or `element`) in the body of a Vitest test. Vitest 4 awaits it or fails the
+    test, and Vitest 5 fails the test. The file must import a value from
+    `vitest`, and no other module can give it its `expect`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  Next page: --cursor v1.65623334313337366165393762313737007372632f636f6d706f6e656e74732f436f756e7465722e74737800360031360063616c6c0075736553656c6563746f72007372632f73746f72652f686f6f6b732e74733a75736541707053656c6563746f720075736541707053656c6563746f7200
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55135545` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99bf226f` are properly handled with clean fallback behavior.

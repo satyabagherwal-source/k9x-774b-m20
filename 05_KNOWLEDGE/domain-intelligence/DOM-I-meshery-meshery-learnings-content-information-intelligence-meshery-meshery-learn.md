@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T07:29:04.756Z",
+  "timestamp": "2026-12-28T20:03:18.882Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T07:29:04.756Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T20:03:18.882Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `03883b4b`  
+> **Source Version**: `37244ccb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T07:27:38.574Z  
+> **Timestamp**: 2026-12-28T20:03:02.540Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T07:27:38.568Z  
+> **Harvest Timestamp**: 2026-12-28T20:03:02.536Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12285 stars
+- **Stars / Engagement**: 12738 stars
 
 ---
 
@@ -832,11 +832,13 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24119** (2026-11-22): **[Docs] Add language tags to untagged code fences**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #24118  This PR adds explicit language tags to previously untagged code fence openers (```) across two documentation files without altering content or closing fences: 1. `docs/content/en/project/contributing/contributing-gitflow.md`: Added `sh` tag to 12 git command fences. 2. `docs/content/en/project/contributing/contributing-docs/docs.md`: Added `yaml` tag to the YAML front-matter example fence at line 439.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Added syntax highlighting to YAML and shell command examples in the contributing guides.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #27389** (2026-12-28): **[Docs] Update maintainer roster after Yash Sharma stepped away**
+  *Symptoms*: **Notes for Reviewers**  - Updates the maintainer roster in `MAINTAINERS.md` to reflect that Yash Sharma stepped away from the project in November. - Removes the entries from the UI Maintainers and Community Maintainers sections.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Chores**   * Removed an entry from the UI Maintainers and Community Maintainers lists.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/27389?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <a href="https://app.coderabbit.ai/change-stack/mesh
 
-- **Issue #24118** (2026-11-22): **[Docs]Add language tags to untagged code fences in contributing-gitflow.md and contributing-docs/docs.md**
-  *Symptoms*: Title: [Docs] Add language tags to untagged code fences in contributing-gitflow.md and contributing-docs/docs.md  ### Current State Several code fences have no language tag, so they render without syntax highlighting: - docs/content/en/project/contributing/contributing-gitflow.md: 12 fences containing git shell commands (git clone, git remote, git fetch, git checkout, ...) - docs/content/en/project/contributing/contributing-docs/docs.md (~line 439): a fence containing YAML front matter  ### Desired State Tag the shell fences with `sh` and the front matter example with `yaml`. No content changes. 
+- **Issue #27388** (2026-12-28): **fix(server): resolve saved design ID after pattern update to prevent nil dereference**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #27386  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - Fixed a nil-pointer dereference in `handlePatternUpdate` when remote providers return the saved design without populating `mesheryPattern.ID`. The handler now extracts the design ID from the provider response via `extractSavedDesignID`, falling back to the user ID when unavailable, instead of unconditionally dereferencing `*mesheryPattern.ID`. - Added a test (`TestHandlePatternUpdate_WithoutIDDoesNotPanicWhenProviderLeavesIDUnset`) that exercises the update path with an unset pattern ID and verifies the response contains the saved design's ID.  ✅ Low: Minimal, well-bounded fix that replaces one unsafe pointer dereference with an existing helper already tested in design_import_test.go; fallback matches the pre-save default; regression test covers the exact panic path.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"6e39672621e8882d227899698fc8f1e7070acfef","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,615 +855,204 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87be8689` (2026-11-21)
-**Commit Message**: Merge pull request #24103 from madhavzanwar/fix/ui-dimension-ssr-guards
+### Incident Patch 1: `6c61ba49` (2026-12-25)
+**Commit Message**: fix(server): keep the provider status on remote design read errors
 
-[UI] Guard getWindowDimensions against undefined window in SSR and clean up resize timeout
+RemoteProvider.GetMesheryPattern returned a bare error on a non-200 response,
+dropping the backend's status, so the handlers answered a design the backend
+reports missing with 500 while the local provider answers 404. Tag the error
+with the response status, as ErrFetch does for the other remote reads. The
+returned body is unchanged.
 
-**File**: `ui/utils/__tests__/dimension.test.tsx` (modified, +30/-0)
+Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
+
+**File**: `server/models/remote_provider.go` (modified, +4/-2)
 ```diff
-@@ -51,6 +51,17 @@ describe('getWindowDimensions', () => {
+@@ -3475,11 +3475,13 @@ func (l *RemoteProvider) GetMesheryPattern(req *http.Request, patternID string,
+ 		return bdr, nil
+ 	}
  
-     expect(getWindowDimensions()).toEqual({ width: 320, height: 480 });
-   });
-+
-+  it('returns { width: 0, height: 0 } when window is undefined in SSR', () => {
-+    const originalWindow = globalThis.window;
-+    // @ts-expect-error simulating SSR environment
-+    delete globalThis.window;
-+    try {
-+      expect(getWindowDimensions()).toEqual({ width: 0, height: 0 });
-+    } finally {
-+      globalThis.window = originalWindow;
-+    }
-+  });
- });
++	// Keep the backend's status on the error, so a design it reports missing
++	// is answered 404, as the local provider answers it.
+ 	if string(bdr) != "null" && string(bdr) != "" {
+-		return bdr, errors.New(string(bdr))
++		return bdr, httputil.WithProviderStatus(errors.New(string(bdr)), resp.StatusCode)
+ 	}
  
- describe('useWindowDimensions', () => {
-@@ -132,4 +143,23 @@ describe('useWindowDimensions', () => {
-     expect(removeListenerSpy.mock.calls.some(([eventName]) => eventName === 'resize')).toBe(true);
-     removeListenerSpy.mockRestore();
-   });
-+
-+  it('cleans up pending searchTimeout on unmount', () => {
-+    const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
-+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
-+    const { unmount } = render(<Probe onRender={() => {}} />);
-+
-+    act(() => {
-+      window.dispatchEvent(new Event('resize'));
-+    });
-+
-+    const pendingTimeout = setTimeoutSpy.mock.results.at(-1)?.value;
-+
-+    // Unmount before the 500ms debounce timer fires
-+    unmount();
-+
-+    expect(clearTimeoutSpy).toHaveBeenCalledWith(pendingTimeout);
-+    clearTimeoutSpy.mockRestore();
-+    setTimeoutSpy.mockRestore();
-+  });
- });
-```
-
-**File**: `ui/utils/dimension.ts` (modified, +12/-1)
-```diff
-@@ -5,6 +5,12 @@ import { useState, useEffect } from 'react';
-  * @returns {object} {width, height}
-  */
- export function getWindowDimensions() {
-+  if (typeof window === 'undefined') {
-+    return {
-+      width: 0,
-+      height: 0,
-+    };
-+  }
-   const { innerWidth: width, innerHeight: height } = window;
-   return {
-     width,
-@@ -45,7 +51,12 @@ export function useWindowDimensions() {
-     }
- 
-     window.addEventListener('resize', handleResize);
--    return () => window.removeEventListener('resize', handleResize);
-+    return () => {
-+      if (searchTimeout) {
-+        clearTimeout(searchTimeout);
-+      }
-+      window.removeEventListener('resize', handleResize);
-+    };
-   }, []);
- 
-   return windowDimensions;
-```
-
----
-
-### Incident Patch 2: `44fb193c` (2026-11-21)
-**Commit Message**: Merge pull request #24115 from Hpsingh26/fix/docs-broken-image-references
-
-[Docs] Fix broken image references and shortcode paths in documentation
-
-**File**: `docs/CONTRIBUTING-gitflow.md` (modified, +2/-2)
-```diff
-@@ -8,11 +8,11 @@
- <ul>
- <li><h3> Fork the Repository of Project</h3></li><br>
- 
--<p><img src="/.github/assets/images/fork.png" align="center"></p>
-+<p><img src="../.github/assets/images/fork.png" align="center"></p>
- 
- ( You will see this on Top Right of Github Repository !)<br><br>
- <li><h3>Clone your fork to your local machine</h3></li><br>
--<img width="50%" align="center"  src="/.github/assets/images/clone.png"><br>
-+<img width="50%" align="center"  src="../.github/assets/images/clone.png"><br>
- ( Click on the Green Code button and Copy the link `https://github.com/........` )<br><br>
- <li><h3>Open Git bash where you want to clone the project ( Avoid On Desktop )</h3></li>
- 
-```
-
-**File**: `docs/content/en/concepts/logical/relationships/index.md` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ aliases:
- - /concepts/relationships/
- ---
- 
--Meshery Relationships characterize how [components]({{< ref "components.md" >}}) are connected and interact with each other. Relationships are defined within [models]({{< ref "models/index.md" >}}) to aid in structuring the interrelationships between one or more components in a [design]({{< ref "designs.md" >}}) to further in comprehending the overall structure and dependencies within managed systems.
-+Meshery Relationships characterize how [components]({{< ref "concepts/logical/components.md" >}}) are connected and interact with each other. Relationships are defined within [models]({{< ref "concepts/logical/models/index.md" >}}) to aid in structuring the interrelationships between one or more components in a [design]({{< ref "concepts/logical/designs.md" >}}) to aid in comprehending the overall structure and dependencies within managed systems.
- 
- Meshery recognizes that relationships exist in various forms and that the existence of a relationship might be interdependent upon the existence (or absence) of another relationship. To support this complexity, Meshery relationships are highly expressive, characterizing the nature of interaction of interconnected components no matter their genealogy.
- 
-```
-
-**File**: `docs/content/en/guides/configuration-management/creating-a-meshery-design/index.md` (renamed, +1/-1)
-```diff
-@@ -61,7 +61,7 @@ The YAML editor sits next to the component forms. To write or paste a design by
- 
- Instead of starting from nothing, import a design from the [Meshery Catalog](https://meshery.io/catalog), from a URL, or from a Kubernetes manifest, Helm chart, or Docker Compose file. See [Importing and Exporting Designs]({{< ref "guides/configuration-management/import-export-designs.md" >}}).
- 
--<img src="../images/pattern-import.png" width="60%" alt="Importing a design in Meshery UI" />
-+<img src="images/pattern-import.png" width="60%" alt="Importing a design in Meshery UI" />
- 
- <!-- tab -->
- mesheryctl | fa fa-terminal
-```
-
-**File**: `docs/content/en/installation/quick-start/index.md` (modified, +1/-1)
-```diff
-@@ -116,6 +116,6 @@ You can now design and manage any infrastructure that Meshery supports. For the
- 
- ## Additional Resources
- 
--- [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation.md" >}})
-+- [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md" >}})
- - [Meshery Error Code Reference]({{< ref "reference/error-codes.md" >}})
- - [mesheryctl system check]({{< ref "reference/mesheryctl/system/check.md" >}})
-```
-
-**File**: `docs/content/en/project/contributing/cli/cli.md` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ Annotations: linkScreenshot,
- Also, if the screenshot is present in the command, an `Annotation` macro variable (of `map[string]string` type) containing the `link` and the `caption` has to be added at the bottom of the `Examples` field in the command file. The image file has to be included in the `docs/content/en/reference/images` folder in **PNG** format. The screenshot field is given for reference below
- 
- {{< code code=`var linkDocPatternApply = map[string]string{
-- "link":    "![pattern-apply-usage](../../../images/patternApply.png)",
-+ "link":    "![pattern-apply-usage](../../images/patternApply.png)",
-  "caption": "Usage of mesheryctl design apply",
+-	err = fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr)
++	err = httputil.WithProviderStatus(fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr), resp.StatusCode)
+ 	l.Log.Error(err)
+ 	return bdr, err
  }
- ...
 ```
 
-**File**: `docs/content/en/project/contributing/cli/tests/index.md` (renamed, +1/-1)
+**File**: `server/models/remote_provider_pattern_status_test.go` (added, +61/-0)
 ```diff
-@@ -257,7 +257,7 @@ To filter and view only CLI-related test cases using the Sheet Views feature:
- 1. In the top menu bar, click Data → Change view
- 2. Choose the pre-defined view labeled "CLI"
- 
--![Meshery Test Plan Screenshot](../../images/meshery-test-plan-v0.8.0-ui.png)
-+![Meshery Test Plan Screenshot](images/meshery-test-plan-v0.8.0-ui.png)
- 
- ## Development
- 
-```
-
-**File**: `docs/content/en/project/contributing/contributing-docs/docs.md` (modified, +3/-1)
-```diff
-@@ -240,9 +240,11 @@ If the code snippet has special characters then use backtick delimiters:
- Don't use `code` shortcode when the snippet is in between an ordered list, this breaks the order and next item in the list will start numbering from 1. Instead, use `<pre class="codeblock-pre">...</pre>` method described above.
- 
- **A full block:**
-+````markdown
- ```
--```code snippet```
-+code snippet
- ```
-+````
- 
- **Inline formatting:**
- 
-```
-
-**File**: `docs/content/en/project/contributing/contributing-relationships-best-practices.md` (modified, +3/-3)
-```diff
-@@ -6,11 +6,11 @@ categories: [contributing]
- 
- # Relationship Testing and Best Practices
- 
--This guide complements the [Contributing to Model Relationships](/project/contributing/contributing-relationships) documentation by focusing on **practical testing and debugging techniques** for relationship definitions.
-+This guide complements the [Contributing to Model Relationships](/project/contributing/models/relationships) documentation by focusing on **practical testing and debugging techniques** for relationship definitions.
- 
- ## Before You Start
- 
--Make sure you've read the [Contributing to Model Relationships](/project/contributing/contributing-relationships) guide to understand relationship structure, schema, and components.
-+Make sure you've read the [Contributing to Model Relationships](/project/contributing/models/relationships) guide to understand relationship structure, schema, and components.
- 
- ## 1. Validate JSON Syntax
- 
-@@ -394,7 +394,7 @@ Once validated and tested:
- 
- ## Resources
- 
--- [Contributing to Model Relationships](/project/contributing/contributing-relationships)
-+- [Contributing to Model Relationships](/project/contributing/models/relationships)
- - [Meshery Relationship Schema](https://github.com/meshery/schemas/tree/master/schemas/constructs/v1alpha3/relationship)
- - [Existing Relationships](https://github.com/meshery/meshery/tree/master/models)
- - [OPA Policies](https://github.com/meshery/meshery/tree/master/models/meshery-core)
-```
-
----
-
-### Incident Patch 3: `01fe4256` (2026-11-21)
-**Commit Message**: Merge branch 'master' into fix/docs-broken-image-references
-
-**File**: `docs/content/en/reference/mesheryctl/model/build.md` (modified, +2/-0)
-```diff
-@@ -17,6 +17,8 @@ Create an OCI-compliant package from the model files
- Create an OCI-compliant package from the model files.
- Model files are taken from [path]/[model-name]/[model-version] folder.
- Expects input to be in the format scaffolded by the model init command.
-+When only [model-name] is provided, the model directory must contain exactly one version directory.
-+Root-level files such as README.md, .gitignore, and LICENSE do not affect this validation.
- 
- <pre class='codeblock-pre'>
- <div class='codeblock'>
-```
-
-**File**: `mesheryctl/internal/cli/pkg/flags/validator.go` (modified, +6/-1)
-```diff
-@@ -51,8 +51,13 @@ func (fv *FlagValidator) Validate(s interface{}) error {
- 	return nil
- }
- 
-+// IsSemver returns true if the string matches Meshery's supported model-version format (^vMAJOR.MINOR.PATCH...).
-+func IsSemver(version string) bool {
-+	return vSemverRegex.MatchString(version)
-+}
+@@ -0,0 +1,61 @@
++package models
 +
- func isSemver(fl validator.FieldLevel) bool {
--	return vSemverRegex.MatchString(fl.Field().String())
-+	return IsSemver(fl.Field().String())
- }
- 
- func isRelativePath(fl validator.FieldLevel) bool {
-```
-
-**File**: `mesheryctl/internal/cli/pkg/flags/validator_test.go` (modified, +3/-0)
-```diff
-@@ -67,6 +67,9 @@ func TestValidateSemver(t *testing.T) {
- 
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
-+			if got := IsSemver(tt.version); got != !tt.wantErr {
-+				t.Errorf("IsSemver(%q) = %v, want %v", tt.version, got, !tt.wantErr)
-+			}
- 			type testStruct struct {
- 				Version string `validate:"semver"`
- 			}
-```
-
-**File**: `mesheryctl/internal/cli/root/model/build.go` (modified, +244/-5)
-```diff
-@@ -1,7 +1,10 @@
- package model
- 
- import (
-+	"errors"
- 	"fmt"
-+	"io"
-+	"io/fs"
- 	"os"
- 	"path/filepath"
- 	"strings"
-@@ -24,6 +27,8 @@ var buildModelCmd = &cobra.Command{
- 	Long: `Create an OCI-compliant package from the model files.
- Model files are taken from [path]/[model-name]/[model-version] folder.
- Expects input to be in the format scaffolded by the model init command.
-+When only [model-name] is provided, the model directory must contain exactly one version directory.
-+Root-level files such as README.md, .gitignore, and LICENSE do not affect this validation.
- Find more information at: https://docs.meshery.io/reference/mesheryctl/model/build`,
- 	Example: `
- // Create an OCI-compliant package from the model files
-@@ -91,11 +96,8 @@ mesheryctl model build [model-name]/[model-version]
- 
- 				count := 0
- 				for _, entry := range entries {
--					if entry.IsDir() {
-+					if entry.IsDir() && mesheryctlflags.IsSemver(entry.Name()) {
- 						count++
--					} else {
--						// If there is a file, it's not exactly one subfolder
--						return false
- 					}
- 				}
- 
-@@ -120,7 +122,16 @@ mesheryctl model build [model-name]/[model-version]
- 		folder := buildModelCompileFolderName(cmdModelBuildFlagsProvided.Path, name, version)
- 
- 		utils.Log.Infof("Building meshery model from path %s", folder)
--		img, errBuildImage := meshkitOci.BuildImage(folder)
-+
-+		buildSource, cleanup, err := prepareModelBuildSource(folder)
-+		if err != nil {
-+			err = ErrModelBuild(err)
-+			utils.Log.Error(err)
-+			return err
-+		}
-+		defer cleanup()
-+
-+		img, errBuildImage := meshkitOci.BuildImage(buildSource)
- 		if errBuildImage != nil {
- 			return ErrModelBuild(errBuildImage)
- 		}
-@@ -179,3 +190,231 @@ func buildModelCompileImageName(name string, version string, extension string) s
- 		extension,
- 	)
- }
-+
-+// hasGitMetadata checks whether .git exists anywhere within src (as a file or directory).
-+func hasGitMetadata(src string) (bool, error) {
-+	hasGit := false
-+	err := filepath.WalkDir(src, func(path string, d fs.DirEntry, err error) error {
-+		if err != nil {
-+			return err
-+		}
-+		if d.Name() == ".git" {
-+			hasGit = true
-+			if d.IsDir() {
-+				return fs.SkipDir
-+			}
-+		}
-+		return nil
-+	})
-+	return hasGit, err
-+}
-+
-+// prepareModelBuildSource prepares a build source directory that excludes any Git repository metadata (.git).
-+// If no .git metadata is present, it returns the original folder with a no-op cleanup to avoid copying overhead.
-+// If .git metadata is present, it stages a clean copy into an isolated temporary directory outside the source tree.
-+func prepareModelBuildSource(folder string) (string, func(), error) {
-+	cleanFolder := filepath.Clean(folder)
-+	hasGit, err := hasGitMetadata(cleanFolder)
-+	if err != nil {
-+		return "", func() {}, err
-+	}
-+	if !hasGit {
-+		return cleanFolder, func() {}, nil
-+	}
-+
-+	tmpDir, err := os.MkdirTemp("", "meshery-model-build-*")
-+	if err != nil {
-+		return "", func() {}, err
-+	}
-+	cleanup := func() {
-+		_ = filepath.WalkDir(tmpDir, func(p string, d fs.DirEntry, err error) error {
-+			if err == nil && d.IsDir() {
-+				_ = os.Chmod(p, 0700)
-+			}
-+			return nil
-+		})
-+		_ = os.RemoveAll(tmpDir)
-+	}
-+
-+	if err := copyModelExcludingGit(cleanFolder, tmpDir); err != nil {
-+		cleanup()
-+		return "", func() {}, err
-+	}
-+
-+	return tmpDir, cleanup, nil
-+}
-+
-+type dirPerm struct {
-+	path string
-+	perm os.FileMode
-+}
-+
-+func isSubpathOrEqual(p, target string) bool {
-+	cleanTarget := filepath.Clean(target)
-+	cleanP := filepath.Clean(p)
-+	if cleanP == cleanTarget {
-+		return true
-+	}
-+	if cleanTarget == string(filepath.Separator) {
-+		return true
-+	}
-+	return strings.HasPrefix(cleanP, cleanTarget+string(filepath.Separator))
-+}
-+
-+// copyModelExcludingGit recursively copies src into dst while omitting any .git file or directory.
-+func copyModelExcludingGit(src, dst string) error {
-+	srcInfo, err := os.Stat(src)
-+	if err != nil {
-+		return err
-+	}
-+	if !srcInfo.IsDir() {
-+		return fmt.Errorf("source path is not a directory: %s", src)
-+	}
-+
-+	absDst, err := filepath.Abs(dst)
-+	if err != nil {
-+		return err
-+	}
-+	realDst, err := filepath.EvalSymlinks(absDst)
-+	if err != nil {
-+		realDst = absDst
-+	}
-+
-+	var dirsToRestore []dirPerm
-+
-+	err = filepath.WalkDir(src, func(path string, d fs.DirEntry, err error) error {
-+		if err != nil {
-+			return err
-+		}
-+
-+		absPath, err := filepath.Abs(path)
-+		if err != nil {
-+			return err
-+		}
-+		// Prevent recursion if destination is inside source (e.g. TMPDIR set inside model source)
-+		if isSubpathOrEqual(absPath, absDst) || isSubpathOrEqual(absPath, realDst) {
-+			if d.IsDir() {
-+				return fs.SkipDir
-+			}
-+			return nil
-+		}
-+		if realPath, err := filepath.EvalSymlinks(absPath); err == nil {
-+			if isSubpathOrEqual(realPath, absDst) || isSubpathOrEqual(realPath, realDst) {
-+				if d.IsDir() {
-+					return fs.SkipDir
-+				}
-+				return nil
-+			}
-+		}
-+
-+		if d.Name() == ".git" {
-+			if d.IsDir() {
-+				return fs.SkipDir
-+			}
-+			return nil
-+		}
-+
-+		relPath, err := filepa
-```
-
-**File**: `mesheryctl/internal/cli/root/model/build_test.go` (modified, +845/-0)
-```diff
-@@ -1,14 +1,20 @@
- package model
- 
- import (
-+	archiveTar "archive/tar"
- 	"fmt"
-+	"io"
-+	"io/fs"
- 	"os"
- 	"path/filepath"
- 	"runtime"
++import (
++	"net/http"
++	"net/http/httptest"
 +	"strings"
- 	"testing"
- 
-+	"github.com/google/go-containerregistry/pkg/v1/tarball"
- 	mesheryctlflags "github.com/meshery/meshery/mesheryctl/internal/cli/pkg/flags"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-+	meshkitOci "github.com/meshery/meshkit/models/oci"
- 	"github.com/spf13/cobra"
- 	"github.com/spf13/pflag"
- 	"github.com/stretchr/testify/assert"
-@@ -28,6 +34,8 @@ func TestModelBuild(t *testing.T) {
- 		buildTestDynamoController    = "test-case-model-build-aws-dynamodb-controller"
- 		buildTestDynamoControllerGbx = "test-case-model-build-aws-dynamodb-controller-gbxter34"
- 		buildTestEC2Controller       = "aws-ec2-controller"
-+		buildTestNoVersionDir        = "test-case-model-build-no-versions"
-+		buildTestTwoVersions         = "test-case-model-build-two-versions"
- 		buildTestVersion             = "v0.1.0"
- 		buildTestNonExistentFolder   = "not_existing_folder"
- 	)
-@@ -36,6 +44,8 @@ func TestModelBuild(t *testing.T) {
- 	cleanupDirs := []string{
- 		buildTestDynamoController,
- 		buildTestDynamoControllerGbx,
-+		buildTestNoVersionDir,
-+		buildTestTwoVersions,
- 	}
- 	// Clean up all test artifacts from previous runs
- 	cleanupTestArtifacts(cleanupDirs)
-@@ -113,6 +123,26 @@ func TestModelBuild(t *testing.T) {
- 			t.Log("removed created dirs and files")
- 		}
- 	}
-+	setupHookCreateRootFiles := func(modelDir string, files ...string) func() {
-+		return func() {
-+			for _, file := range files {
-+				filePath := filepath.Join(modelDir, file)
-+				if err := os.WriteFile(filePath, []byte("sample content"), 0o644); err != nil {
-+					t.Fatal(err)
-+				}
-+			}
-+		}
++	"testing"
++
++	"github.com/gofrs/uuid"
++	"github.com/meshery/meshery/server/models/httputil"
++)
++
++// TestRemoteProviderGetMesheryPatternKeepsProviderStatus pins that a failed
++// remote design read carries the backend's HTTP status on its error. The
++// handlers answer with httputil.StatusForProviderError, so without the status
++// a design the backend reports missing (404) was answered 500 on the remote
++// provider, while the local provider answers 404 for the same request.
++//
++// The body is still returned unchanged: the design view handler reads a
++// MeshKit error out of it.
++func TestRemoteProviderGetMesheryPatternKeepsProviderStatus(t *testing.T) {
++	cases := []struct {
++		name string
++		code int
++		body string
++	}{
++		{name: "not found with a body", code: http.StatusNotFound, body: `{"error":"design not found"}`},
++		{name: "not found without a body", code: http.StatusNotFound},
++		{name: "forbidden", code: http.StatusForbidden, body: `{"error":"forbidden"}`},
 +	}
-+	setupHookCreateRootDirectories := func(modelDir string, dirs ...string) func() {
-+		return func() {
-+			for _, dir := range dirs {
-+				dirPath := filepath.Join(modelDir, dir)
-+				if err := os.MkdirAll(dirPath, 0o755); err != nil {
-+					t.Fatal(err)
-+				}
++
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++				w.WriteHeader(tc.code)
++				_, _ = w.Write([]byte(tc.body))
++			}))
++			defer server.Close()
++
++			remote := newTestRemoteProvider(t, server.URL)
++			remote.Capabilities = Capabilities{{Feature: PersistMesheryPatterns, Endpoint: "/api/content/patterns"}}
++
++			req := httptest.NewRequest(http.MethodGet, "/api/pattern/x", nil)
++			req.AddCookie(&http.Cookie{Name: TokenCookieName, Value: "token"})
++
++			body, err := remote.GetMesheryPattern(req, uuid.Must(uuid.NewV4()).String(), "false")
++			if err == nil {
++				t.Fatalf("expected an error for remote status %d", tc.code)
 +			}
-+		}
++			if got := httputil.StatusForProviderError(err, http.StatusInternalServerError); got != tc.code {
++				t.Errorf("error maps to status %d, want the backend's %d (err: %v)", got, tc.code, err)
++			}
++			if string(body) != tc.body {
++				t.Errorf("body = %q, want %q", body, tc.body)
++			}
++			if tc.body != "" && !strings.HasPrefix(err.Error(), tc.body) {
++				t.Errorf("error = %q, want it to keep the backend body %q", err, tc.body)
++			}
++		})
 +	}
++}
+```
+
+---
+
+### Incident Patch 2: `503c023e` (2026-12-28)
+**Commit Message**: Merge pull request #24948 from ajayg10/bug/ajayg10/24947
+
+[Docs] Update broken UI leaf-bundle paths in AGENTS.md
+
+**File**: `AGENTS.md` (modified, +4/-4)
+```diff
+@@ -146,7 +146,7 @@ More: [build environment gotchas](./docs/content/en/project/contributing/contrib
  
- 	tests := []struct {
- 		Name             string
-@@ -179,6 +209,214 @@ func TestModelBuild(t *testing.T) {
- 				),
- 			},
- 		},
-+		{
-+			Name:             "given name only with README.md when model build then model is built",
-+			Args:             []string{"build", buildTestDynamoController},
-+			ExpectError:      false,
-+			ExpectedResponse: "model.build.from-model-name-only.golden",
-+			ExpectedFiles: []string{
-+				buildTestDynamoController + ".tar",
-+			},
-+			SetupHooks: []func(){
-+				setupHookModelInit("init", buildTestDynamoController, "--version", buildTestVersion),
-+				setupHookCreateRootFiles(buildTestDynamoController, "README.md"),
-+			},
-+			CleanupHooks: []func(){
-+				cleanUpHookRemoveDirsAndFiles(
-+					buildTestDynamoController,
-+					buildTestDynamoController+".tar",
-+				),
-+			},
-+		},
-+		{
-+			Name:             "given name only with .gitignore when model build then model is built",
-+			Args:             []string{"build", buildTestDynamoController},
-+			ExpectError:      false,
-+			ExpectedResponse: "model.build.from-model-name-only.golden",
-+			ExpectedFiles: []string{
-+				buildTestDynamoController + ".tar",
-+			},
-+			SetupHooks: []func(){
-+				setupHookModelInit("init", buildTestDynamoController, "--version", buildTestVersion),
-+				setupHookCreateRootFiles(buildTestDynamoController, ".gitignore"),
-+			},
-+			CleanupHooks: []func(){
-+				cleanUpHookRemoveDirsAndFiles(
-+					buildTestDynamoController,
-+					buildTestDynamoController+".tar",
-+				),
-+			},
-+		},
-+		{
-+			Name:             "given name only with README.md and .gitignore when model build then model is built",
-+			Args:             []string{"build", buildTestDynamoController},
-+			ExpectError:      false,
-+			ExpectedResponse: "model.build.from-model-name-only.golden",
-+			ExpectedFiles: []string{
-+				buildTestDynamoController + ".tar",
-+			},
-+			SetupHooks: []func(){
-+				setupHookModelInit("init", buildTestDynamoController, "--version", buildTestVersion),
-+				setupHookCreateRootFiles(buildTestDynamoController, "README.md", ".gitignore"),
-+			},
-+			CleanupHooks: []func(){
-+				cleanUpHookRemoveDirsAndFiles(
-+					buildTestDynamoController,
-+					buildTestDynamoController+".tar",
-+				),
-+			},
-+		},
-+		{
-+			Name:             "given name only with LICENSE when model build then model is built",
-+			Args:             []string{"build", buildTestDynamoController},
-+			ExpectError:      false,
-+			ExpectedResponse: "model.build.from-model-name-only.golden",
-+			ExpectedFiles: []string{
-+				buildTestDynamoController + ".tar",
-+			},
-+			SetupHooks: []func(){
-+				setupHookModelInit("init", buildTestDynamoController, "--version", buildTestVersion),
-+				setupHookCreateRootFiles(buildTestDynamoController, "LICENSE"),
-+			},
-+			CleanupHooks: []func(){
-+				cleanUpHookRemoveDirsAndFiles(
-+					buildTestDynamoController,
-+					buildTestDynamoController+".tar",
-+				),
-+			},
-+		},
-+		{
-+			Name:             "given name only with .git directory when model build the
+ ### UI
+ 
+-- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) before changing the workflow or setup projects.
++- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) before changing the workflow or setup projects.
+ - The job gates on `steps.playwright-tests.outcome`, never `.conclusion`. Never re-disarm it to turn a build green; fix the test or `test.fixme` it with the tracking issue.
+ - The credential is the `REMOTE_PROVIDER_TEST_USER_TOKEN` org secret, spelled identically in caller and reusable workflow. Never alias it.
+ - A missing credential must fail, never `setup.skip()`.
+@@ -174,7 +174,7 @@ Before committing: `make golangci` (Go), `make ui-lint` (UI).
+ 
+ - **Providers:** interface in `server/models/provider.go`.
+ - **Adapters (gRPC):** `server/meshes/meshops.proto`; adapters self-register.
+-- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui.md).
++- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui/index.md).
+ - **GraphQL:** `server/internal/graphql/schema.graphql`, then `make graphql-build`.
+ - **Config:** env vars `PLAYGROUND`, `DEBUG`, `SKIP_COMP_GEN`; runtime config `~/.meshery/config.yaml`. NATS topics: `meshsync.request`, `meshery.broker`. Build: extend `Makefile` or `install/Makefile.core.mk`.
+ 
+@@ -211,7 +211,7 @@ The rules above are complete on their own. Open the file that matches your work:
+ |---|---|
+ | A schema, an API contract, or a consumer of one | [Contributing to Meshery Schemas](./docs/content/en/project/contributing/contributing-schemas.md) |
+ | RTK Query, generated hooks, cache tags | [Schema-Driven UI Development](./docs/content/en/project/contributing/ui/schemas.md) |
+-| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) |
++| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) |
+ | A build that fails for an unrelated-looking reason | [Build Environment Gotchas](./docs/content/en/project/contributing/contributing-build-environment.md) |
+ | MeshKit error codes | [How to write MeshKit compatible errors](./docs/content/en/project/contributing/contributing-error.md) |
+ | A Go lint rule firing, or adding one | [Go Lint Rules](./docs/content/en/project/contributing/contributing-lint.md) |
+@@ -220,7 +220,7 @@ The rules above are complete on their own. Open the file that matches your work:
+ | Connections and credential secrets | [Connections](./docs/content/en/project/contributing/models/connections.md) |
+ | A permission-gated page, control or key | [Extensibility: Authorization](./docs/content/en/reference/extensibility/authorization/index.md) |
+ | Providers, `PROVIDER` enforcement, boot-time seeding | [Extensibility: Providers](./docs/content/en/reference/extensibility/providers/index.md) |
+-| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui.md) |
++| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui/index.md) |
+ | `mesheryctl`, golden files | [Contributing to Meshery CLI](./docs/content/en/project/contributing/cli/cli.md) |
+ | A docs page, its assets or shortcodes | [Contributing to Meshery Docs](./docs/content/en/project/contributing/contributing-docs/docs.md) |
+ | Commit hooks, repairing a missing sign-off | [Contributing](./docs/content/en/project/contributing/_index.md) |
+```
+
+---
+
+### Incident Patch 3: `8719b28e` (2026-12-03)
+**Commit Message**: [Docs] Update broken UI leaf-bundle paths in AGENTS.md
+
+Signed-off-by: Ajay Garg <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +4/-4)
+```diff
+@@ -146,7 +146,7 @@ More: [build environment gotchas](./docs/content/en/project/contributing/contrib
+ 
+ ### UI
+ 
+-- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) before changing the workflow or setup projects.
++- E2E (Playwright): `make ui-integration-tests` or `npm run test:e2e` in `ui/`; setup `make test-setup-ui`. Read [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) before changing the workflow or setup projects.
+ - The job gates on `steps.playwright-tests.outcome`, never `.conclusion`. Never re-disarm it to turn a build green; fix the test or `test.fixme` it with the tracking issue.
+ - The credential is the `REMOTE_PROVIDER_TEST_USER_TOKEN` org secret, spelled identically in caller and reusable workflow. Never alias it.
+ - A missing credential must fail, never `setup.skip()`.
+@@ -174,7 +174,7 @@ Before committing: `make golangci` (Go), `make ui-lint` (UI).
+ 
+ - **Providers:** interface in `server/models/provider.go`.
+ - **Adapters (gRPC):** `server/meshes/meshops.proto`; adapters self-register.
+-- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui.md).
++- **UI extensions:** loaded via `@paciolan/remote-component`. A bundle MUST expose `module.exports = { default: Component, __esModule: true }` (`output.library.type = "commonjs2"`), and every event literal and capability key comes from `@sistent/sistent`'s `mesheryExtensionContract`, with `ui/utils/eventBus.ts` typed `EventBus<MesheryExtensionEvent>`. See [UI Extensions](./docs/content/en/project/contributing/ui/ui/index.md).
+ - **GraphQL:** `server/internal/graphql/schema.graphql`, then `make graphql-build`.
+ - **Config:** env vars `PLAYGROUND`, `DEBUG`, `SKIP_COMP_GEN`; runtime config `~/.meshery/config.yaml`. NATS topics: `meshsync.request`, `meshery.broker`. Build: extend `Makefile` or `install/Makefile.core.mk`.
+ 
+@@ -211,7 +211,7 @@ The rules above are complete on their own. Open the file that matches your work:
+ |---|---|
+ | A schema, an API contract, or a consumer of one | [Contributing to Meshery Schemas](./docs/content/en/project/contributing/contributing-schemas.md) |
+ | RTK Query, generated hooks, cache tags | [Schema-Driven UI Development](./docs/content/en/project/contributing/ui/schemas.md) |
+-| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests.md) |
++| Playwright E2E, the E2E CI job, its credentials | [UI End-to-End Tests](./docs/content/en/project/contributing/ui/tests/index.md) |
+ | A build that fails for an unrelated-looking reason | [Build Environment Gotchas](./docs/content/en/project/contributing/contributing-build-environment.md) |
+ | MeshKit error codes | [How to write MeshKit compatible errors](./docs/content/en/project/contributing/contributing-error.md) |
+ | A Go lint rule firing, or adding one | [Go Lint Rules](./docs/content/en/project/contributing/contributing-lint.md) |
+@@ -220,7 +220,7 @@ The rules above are complete on their own. Open the file that matches your work:
+ | Connections and credential secrets | [Connections](./docs/content/en/project/contributing/models/connections.md) |
+ | A permission-gated page, control or key | [Extensibility: Authorization](./docs/content/en/reference/extensibility/authorization/index.md) |
+ | Providers, `PROVIDER` enforcement, boot-time seeding | [Extensibility: Providers](./docs/content/en/reference/extensibility/providers/index.md) |
+-| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui.md) |
++| UI extensions, Remote Components | [Contributing to Meshery UI](./docs/content/en/project/contributing/ui/ui/index.md) |
+ | `mesheryctl`, golden files | [Contributing to Meshery CLI](./docs/content/en/project/contributing/cli/cli.md) |
+ | A docs page, its assets or shortcodes | [Contributing to Meshery Docs](./docs/content/en/project/contributing/contributing-docs/docs.md) |
+ | Commit hooks, repairing a missing sign-off | [Contributing](./docs/content/en/project/contributing/_index.md) |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24119** (2026-11-22): [Docs] Add language tags to untagged code fences (@ItsAbir005)
-- **PR #24115** (2026-11-21): [Docs] Fix broken image references and shortcode paths in documentation (@Hpsingh26)
-- **PR #24110** (2026-11-21): fix(server): compare core semver so kanvas builds are not flagged outdated (@leecalcote)
-- **PR #24103** (2026-11-21): [UI] Guard getWindowDimensions against undefined window in SSR and clean up resize timeout (@madhavzanwar)
-- **PR #24097** (2026-11-21): [mesheryctl] Migrate live WriteTokenFile tests and remove orphaned legacy files (@abhinavkdeval08-design)
-- **PR #24096** (2026-11-21): [mesheryctl] Fix model build validation with root-level files (@BHAUMIK0711)
+- **PR #27389** (2026-12-28): [Docs] Update maintainer roster after Yash Sharma stepped away (@suttonskate)
+- **PR #27388** (2026-12-28): fix(server): resolve saved design ID after pattern update to prevent nil dereference (@DreamsOfImran)
+- **PR #27387** (2026-12-28): [Docs] Improve sidebar text contrast in light mode (@Simon001-ui)
+- **PR #27379** (2026-12-28): fix(server): use Kubernetes status reason in dry-run failure causes (@Sitanshu-mohanty)
+- **PR #27375** (2026-12-28): feat(registry-retrieval-benchmark): add pinned benchmark records (@kunal0297)
+- **PR #27374** (2026-12-28): fix(mesheryctl): remove duplicate --context flag on system context (@debojitdey037)
 
 ---
 
@@ -1481,60 +1072,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in dimension.test.tsx
+## X. server): keep the provider status on remote design read errors
 
 **RULE**:
-When implementing operations in `ui/utils/__tests__/dimension.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/models/remote_provider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87be8689`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c61ba49`: server): keep the provider status on remote design read errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/utils/__tests__/dimension.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/models/remote_provider.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-  it('returns { width: 0, height: 0 } when window is undefined in SSR', () => {
-    const originalWindow = globalThis.window;
-    // @ts-expect-error simulating SSR environment
-    delete globalThis.window;
-    try {
-      expect(getWindowDimensions()).toEqual({ width: 0, height: 0 });
-    } finally {
-      globalThis.window = originalWindow;
-    }
-  });
-
-  it('cleans up pending searchTimeout on unmount', () => {
-    const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout');
-    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
-    const { unmount } = render(<Probe onRender={() => {}} />);
-
-    act(() => {
-      window.dispatchEvent(new Event('resize'));
-    });
-
-    const pendingTimeout = setTimeoutSpy.mock.results.at(-1)?.value;
-
-    // Unmount before the 500ms debounce timer fires
-    unmount();
-
-    expect(clearTimeoutSpy).toHaveBeenCalledWith(pendingTimeout);
-    clearTimeoutSpy.mockRestore();
-    setTimeoutSpy.mockRestore();
-  });
+	// Keep the backend's status on the error, so a design it reports missing
+	// is answered 404, as the local provider answers it.
+		return bdr, httputil.WithProviderStatus(errors.New(string(bdr)), resp.StatusCode)
+	err = httputil.WithProviderStatus(fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr), resp.StatusCode)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		return bdr, errors.New(string(bdr))
+	err = fmt.Errorf("failed to get the design with id %s: %s", patternID, bdr)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87be8689` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c61ba49` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

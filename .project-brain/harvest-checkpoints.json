@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T19:50:40.937Z",
+  "last_updated": "2026-12-28T20:03:10.482Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
-      "verified_at": "2026-12-28T19:03:07.758Z",
+      "content_hash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
+      "verified_at": "2026-12-28T20:03:10.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T19:03:07.758Z"
+      "last_updated": "2026-12-28T20:03:10.482Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "c2c8097145e8714a1ac7e8aa0496d3e2aeb89abf5f27d08b3cfd6dabf2246bbc",
-      "verified_at": "2026-12-26T18:23:28.800Z",
+      "content_hash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
+      "verified_at": "2026-12-28T20:02:55.190Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T18:23:28.800Z"
+      "last_updated": "2026-12-28T20:02:55.190Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
-      "verified_at": "2026-12-25T19:47:55.009Z",
+      "content_hash": "988c211c617f275d04b084fc81819d88fd0a609424a3e71956e2f12f788b66b5",
+      "verified_at": "2026-12-28T20:03:07.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T19:47:55.009Z"
+      "last_updated": "2026-12-28T20:03:07.861Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
-      "verified_at": "2026-12-27T06:53:54.791Z",
+      "content_hash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
+      "verified_at": "2026-12-28T20:03:04.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T06:53:54.791Z"
+      "last_updated": "2026-12-28T20:03:04.358Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

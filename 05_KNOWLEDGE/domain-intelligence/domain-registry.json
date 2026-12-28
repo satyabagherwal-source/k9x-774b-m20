@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T19:50:53.533Z",
+  "last_updated": "2026-12-28T20:03:21.313Z",
   "total_records": 4945,
   "domains": {
     "A": {
@@ -17407,8 +17407,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "bd95a9d6962d12dbdabfa4b8dd04c770c6c6cce2074d5f6224169239ba0b467b",
-      "created_at": "2026-12-25T19:47:55.830Z"
+      "content_hash": "f262278aea0455cec475f471aa4b137386f7505dfa795f3e31243e608d2b95ec",
+      "created_at": "2026-12-28T20:03:08.647Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -17467,8 +17467,8 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-learnings-technical-construction-intelligence-typedb-typedb-learni.md",
       "repository": "typedb-typedb-learnings",
-      "content_hash": "e8d23efba0d830df2378b0dda6a9766757fa776a3254002f9dca11137b6421d2",
-      "created_at": "2026-12-25T19:48:09.691Z"
+      "content_hash": "463048422a4b969520f9b06453740c977301ff57515e41221849c53bc3b0ac96",
+      "created_at": "2026-12-28T20:03:21.313Z"
     },
     "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants",
@@ -18708,8 +18708,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4b730ed92cef0792f62f8f8a204fc37357fe390a9331736c0ff69331cc3419a6",
-      "created_at": "2026-12-28T19:03:08.781Z"
+      "content_hash": "7f2ae8628cc89cdf68b8e766ea404c5bcbe4e215e65927e0da0c64e93c6ed9fe",
+      "created_at": "2026-12-28T20:03:11.306Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27677,8 +27677,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "598fcc27f145cc395b6faf1b5cd381cb50e79f5b7c8efdcea11bf84f11d21917",
-      "created_at": "2026-12-26T18:23:29.562Z"
+      "content_hash": "a423303aaf1e24fe78a3662112cc5c72afb0814df05cf4467f095f1175a52b40",
+      "created_at": "2026-12-28T20:02:55.960Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27695,8 +27695,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "e53d0e05aaccadf1eaf7cc98db482d54896c483dedba1b31c0b49bc7de59cae7",
-      "created_at": "2026-12-26T18:23:46.661Z"
+      "content_hash": "e505055006399573bd49a78a765eb45f9cbebc9f724436c5636b3325142debdd",
+      "created_at": "2026-12-28T20:03:16.943Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -42004,8 +42004,8 @@
       "title": "Content & Information Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-meshery-meshery-content-information-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "931dad4725c6cd41ba4bc3b19ecc44fd8f3532a68440f34030deadd36167321f",
-      "created_at": "2026-11-22T07:27:40.301Z"
+      "content_hash": "9021205a2e21aff695e5fa48dc894dc13d77143c5079e854b285fa9d2ae376c4",
+      "created_at": "2026-12-28T20:03:05.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lakonik-pi-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lakonik-pi-h3-core-invariants",
@@ -42073,8 +42073,8 @@
       "title": "Content & Information Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-meshery-meshery-learnings-content-information-intelligence-meshery-meshery-learn.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "7977624d287db516b1fda5513d3144bd377efcb3329102bb407c6f4867156665",
-      "created_at": "2026-11-22T07:29:05.132Z"
+      "content_hash": "273be8fedae3283406e4743ccbdab412a73d069821b5585b43a10e513177ea13",
+      "created_at": "2026-12-28T20:03:19.419Z"
     },
     "domain_intelligence-design-intelligence-meituan-longcat-longcat-2-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-meituan-longcat-longcat-2-5-core-invariants",

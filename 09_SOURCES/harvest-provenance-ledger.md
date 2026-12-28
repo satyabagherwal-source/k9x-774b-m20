@@ -22457,3 +22457,7 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `2f818990` | Multi-dimensional audit evidence | 2026-12-28T19:34:00.049Z |
 | `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `ee60cdbd` | Multi-dimensional audit evidence | 2026-12-28T19:50:31.219Z |
 | `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `c1f4455a` | Multi-dimensional audit evidence | 2026-12-28T19:50:40.923Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `e417bba6` | Multi-dimensional audit evidence | 2026-12-28T20:02:55.087Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `37244ccb` | Multi-dimensional audit evidence | 2026-12-28T20:03:04.349Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `98cf0944` | Multi-dimensional audit evidence | 2026-12-28T20:03:07.852Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `10644a93` | Multi-dimensional audit evidence | 2026-12-28T20:03:10.472Z |

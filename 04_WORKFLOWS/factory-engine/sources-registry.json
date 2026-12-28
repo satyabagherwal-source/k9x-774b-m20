@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-28T19:50:45.410Z",
-    "lastVerified": "2026-12-28T19:50:45.410Z",
+    "lastChecked": "2026-12-28T20:03:15.080Z",
+    "lastVerified": "2026-12-28T20:03:15.080Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -300,12 +300,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T19:03:05.288Z",
-    "lastVerified": "2026-12-28T19:03:05.288Z",
+    "lastChecked": "2026-12-28T20:03:08.726Z",
+    "lastVerified": "2026-12-28T20:03:08.726Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
+    "contentHash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -455,9 +455,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-28T09:11:53.414Z",
+    "lastChecked": "2026-12-28T20:02:59.477Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-28T09:11:53.414Z"
+    "lastVerified": "2026-12-28T20:02:59.477Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -1973,14 +1973,14 @@
     "officialUrl": "https://github.com/fallow-rs/fallow",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T18:23:27.087Z",
-    "lastVerified": "2026-12-26T18:23:27.087Z",
+    "lastChecked": "2026-12-28T20:02:53.926Z",
+    "lastVerified": "2026-12-28T20:02:53.926Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "c2c8097145e8714a1ac7e8aa0496d3e2aeb89abf5f27d08b3cfd6dabf2246bbc",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "contentHash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4028,11 +4028,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "typedb-typedb": {
-    "name": "typedb",
+    "name": "typedb/typedb",
     "officialUrl": "https://github.com/typedb/typedb",
-    "lastChecked": "2026-12-27T03:54:49.563Z",
-    "revisionIdentifier": "4693b760",
-    "lastVerified": "2026-12-27T03:54:49.563Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-28T20:03:05.962Z",
+    "lastVerified": "2026-12-28T20:03:05.962Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "988c211c617f275d04b084fc81819d88fd0a609424a3e71956e2f12f788b66b5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mtkennerly-ludusavi": {
     "name": "mtkennerly/ludusavi",
@@ -4695,12 +4705,12 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T06:53:52.365Z",
-    "lastVerified": "2026-12-27T06:53:52.365Z",
+    "lastChecked": "2026-12-28T20:03:02.536Z",
+    "lastVerified": "2026-12-28T20:03:02.536Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
+    "contentHash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
     "promotedRulesCount": 1,
     "recentFixesCount": 14,
     "closedIssuesCount": 2,
@@ -9009,5 +9019,19 @@
     "lastChecked": "2026-12-28T19:50:29.004Z",
     "revisionIdentifier": "0a30967a",
     "lastVerified": "2026-12-28T19:50:29.004Z"
+  },
+  "ilamaaa-hreflang-checker": {
+    "name": "hreflang-checker",
+    "officialUrl": "https://github.com/ilamaaa/hreflang-checker",
+    "lastChecked": "2026-12-28T20:02:51.983Z",
+    "revisionIdentifier": "f146b56172",
+    "lastVerified": "2026-12-28T20:02:51.983Z"
+  },
+  "touchlab-skie": {
+    "name": "SKIE",
+    "officialUrl": "https://github.com/touchlab/SKIE",
+    "lastChecked": "2026-12-28T20:02:54.498Z",
+    "revisionIdentifier": "573bcae6",
+    "lastVerified": "2026-12-28T20:02:54.498Z"
   }
 }

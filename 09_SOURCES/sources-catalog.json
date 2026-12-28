@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "14158eb5",
+    "sourceVersion": "10644a93",
     "license": "Apache-2.0",
-    "contentHash": "3e33f01a6a12e224c73722d78d4a703eeba9432083e1d7326a9c1e6e1e84f838",
-    "lastHarvestedAt": "2026-12-28T19:03:07.746Z",
+    "contentHash": "7ba8c54fe16cae91a5b691496ee15914cfddf65fbfe8b5e038cbbfef033250b1",
+    "lastHarvestedAt": "2026-12-28T20:03:10.472Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "1ebc336e",
+    "sourceVersion": "e417bba6",
     "license": "MIT",
-    "contentHash": "c2c8097145e8714a1ac7e8aa0496d3e2aeb89abf5f27d08b3cfd6dabf2246bbc",
-    "lastHarvestedAt": "2026-12-26T18:23:28.792Z",
+    "contentHash": "3a3a9c695faba9bee270a9ef13aaf36121544fd046630a28a3d1944e93d67b63",
+    "lastHarvestedAt": "2026-12-28T20:02:55.087Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "4693b760",
+    "sourceVersion": "98cf0944",
     "license": "MPL-2.0",
-    "contentHash": "5e0f78d423f0f85d41d25cb5f601d10780abd39b1154b7d22367c90675af5ded",
-    "lastHarvestedAt": "2026-12-25T19:47:55.000Z",
+    "contentHash": "988c211c617f275d04b084fc81819d88fd0a609424a3e71956e2f12f788b66b5",
+    "lastHarvestedAt": "2026-12-28T20:03:07.852Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "343efd96",
+    "sourceVersion": "37244ccb",
     "license": "Apache-2.0",
-    "contentHash": "fb562b53e8590dfbb48f8a5f47da0bc9a4e9aeb578e2a097597669bd2db1b4bf",
-    "lastHarvestedAt": "2026-12-27T06:53:54.778Z",
+    "contentHash": "88df7144614cfa58e938c95de297c28aa59216cf21445260649c880bbbe78767",
+    "lastHarvestedAt": "2026-12-28T20:03:04.349Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

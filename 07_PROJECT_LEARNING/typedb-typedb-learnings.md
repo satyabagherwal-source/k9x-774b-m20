@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source**: github ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
-> **Source Version**: `4693b760`  
+> **Source Version**: `98cf0944`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T19:47:53.253Z  
+> **Timestamp**: 2026-12-28T20:03:05.966Z  
 > **Learning ID**: `learn-github-typedb-typedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T19:47:53.249Z  
+> **Harvest Timestamp**: 2026-12-28T20:03:05.962Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4560 stars
+- **Stars / Engagement**: 4564 stars
 
 ---
 
@@ -1673,11 +1673,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8129** (2026-12-27): **Fix relation index missing players added by concurrent transactions**
+  *Symptoms*: ## Product change and motivation  When two concurrent transactions add players to different roles of the same existing relation, both commit, but the relation index has no entry for the pair of the two new players, because neither transaction sees the other's player. Queries that use the index then miss an answer. In the same way, adding a player while another transaction removes one leaves an index entry for a player that is no longer linked.  With this change, the second of the two transactions fails to commit with an isolation conflict and can be retried, so the index stays complete.  Fixes #8122  ## Implementation  On commit, a transaction that changes the links of an existing relation takes an exclusive lock on that relation, if its type has a relation index. This follows the commit locks for cardinality in `create_links_commit_locks`.  The index requires every role to have a bounded cardinality, so concurrent changes to the same role of one relation already conflict today. The new conflicts are only between different roles of the same relation, and include two removals, which would be harmless. Relations created in the same transaction, relation types without an index and schema transactions (which rebuild the index on commit) take no new lock.  The issue notes that it is correct for both transactions to commit. Keeping that would mean adding the missing pairs after the commit order is known, when the writes are already in the WAL, which is a larger change to commit and
+
 - **Issue #8126** (2026-12-24): **Fix server crash on integer modulo by zero**
   *Symptoms*: ## Product change and motivation  `match let $x = 5 % 0;` crashed the server with `attempt to calculate the remainder with a divisor of zero`. It now fails the query with the existing `[EEV2] Checked operation failed: mod`, the same way integer overflow in `+`, `-` and `*` does.  The minimum integer `% -1` hit the same panic through overflow, and now returns the same error.  Fixes #8115  ## Implementation  `OpIntegerModuloInteger` called `i64::rem_euclid`, which panics on both inputs. It now uses `i64::checked_rem_euclid` through `check_operation`, like the neighbouring integer operators. Results for all other operands are unchanged. Double modulo does not panic, so it is untouched.  Tests in `executor/tests/execute_expression.rs`: modulo by zero, the overflow case, and the sign handling of `%` for negative operands. The first two panic without the fix. 
-
-- **Issue #8123** (2026-12-21): **Avoid pointless loop when building analyze annotations response**
-  *Symptoms*: ## Implementation Currently loops over all ScopeIds, though the call itself is recursive.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1694,95 +1694,208 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4693b760` (2026-12-24)
-**Commit Message**: Fix server crash on integer modulo by zero (#8126)
+### Incident Patch 1: `98cf0944` (2026-12-27)
+**Commit Message**: Fix relation index missing players added by concurrent transactions (#8129)
 
 ## Product change and motivation
 
-`match let $x = 5 % 0;` crashed the server with `attempt to calculate
-the remainder with a divisor of zero`. It now fails the query with the
-existing `[EEV2] Checked operation failed: mod`, the same way integer
-overflow in `+`, `-` and `*` does.
+When two concurrent transactions add players to different roles of the
+same existing relation, both commit, but the relation index has no entry
+for the pair of the two new players, because neither transaction sees
+the other's player. Queries that use the index then miss an answer. In
+the same way, adding a player while another transaction removes one
+leaves an index entry for a player that is no longer linked.
 
-The minimum integer `% -1` hit the same panic through overflow, and now
-returns the same error.
+With this change, the second of the two transactions fails to commit
+with an isolation conflict and can be retried, so the index stays
+complete.
 
-Fixes #8115
+Fixes #8122
 
 ## Implementation
 
-`OpIntegerModuloInteger` called `i64::rem_euclid`, which panics on both
-inputs. It now uses `i64::checked_rem_euclid` through `check_operation`,
-like the neighbouring integer operators. Results for all other operands
-are unchanged. Double modulo does not panic, so it is untouched.
+On commit, a transaction that changes the links of an existing relation
+takes an exclusive lock on that relation, if its type has a relation
+index. This follows the commit locks for cardinality in
+`create_links_commit_locks`.
 
-Tests in `executor/tests/execute_expression.rs`: modulo by zero, the
-overflow case, and the sign handling of `%` for negative operands. The
-first two panic without the fix.
+The index requires every role to have a bounded cardinality, so
+concurrent changes to the same role of one relation already conflict
+today. The new conflicts are only between different roles of the same
+relation, and include two removals, which would be harmless. Relat
 
-**File**: `compiler/annotation/expression/instructions/operators.rs` (modified, +1/-1)
+**File**: `concept/thing/thing_manager.rs` (modified, +21/-1)
 ```diff
-@@ -25,7 +25,7 @@ binary_instruction! { 'a
-     OpIntegerSubtractInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_sub(a1, a2), "sub") }
-     OpIntegerMultiplyInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_mul(a1, a2), "mul") }
-     OpIntegerDivideInteger(a1: i64, a2: i64) -> f64 { checked_div(a1 as f64, a2 as f64) }
--    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { Ok(i64::rem_euclid(a1, a2)) }
-+    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_rem_euclid(a1, a2), "mod") }
-     OpIntegerPowerInteger(a1: i64, a2: i64) -> f64 { Ok(f64::powf(a1 as f64, a2 as f64)) }
+@@ -2253,7 +2253,8 @@ impl ThingManager {
+         let role_type = RoleType::build_from_type_id(role_player.role_id());
  
-     OpDoubleAddDouble(a1: f64, a2: f64) -> f64 { Ok(a1 + a2) }
+         self.add_exclusive_lock_for_plays_cardinality_constraint(snapshot, &player, role_type)?;
+-        self.add_exclusive_lock_for_relates_cardinality_constraint(snapshot, &relation, role_type)
++        self.add_exclusive_lock_for_relates_cardinality_constraint(snapshot, &relation, role_type)?;
++        self.add_exclusive_lock_for_relation_index(snapshot, &relation)
+     }
+ 
+     fn collect_cleanup_intervals(snapshot: &impl ReadableSnapshot) -> CleanupIntervals {
+@@ -2372,6 +2373,25 @@ impl ThingManager {
+         Ok(())
+     }
+ 
++    /// The index holds an entry for each pair of players in a relation, and a transaction only writes the pairs it can see
++    /// in its own snapshot. Concurrent changes to the links of the same relation, even through different roles, would
++    /// leave the index without the pairs between their players, or with pairs to a player that was removed.
++    fn add_exclusive_lock_for_relation_index(
++        &self,
++        snapshot: &mut impl WritableSnapshot,
++        relation: &Relation,
++    ) -> Result<(), Box<ConceptReadError>> {
++        if ObjectOrigin::of(snapshot, relation).is_this_transaction()
++            || !relation.type_().relation_index_available(snapshot, self.type_manager())?
++        {
++            return Ok(());
++        }
++        let lock_key =
++            concat_bytes([&Prefix::EdgeLinksIndex.prefix_id().to_bytes(), &*relation.vertex().to_bytes()].into_iter());
++        snapshot.exclusive_lock_add(lock_key);
++        Ok(())
++    }
++
+     fn cleanup_relations<Snapshot: WritableSnapshot + Sync>(
+         &self,
+         snapshot: &mut Snapshot,
 ```
 
-**File**: `executor/tests/execute_expression.rs` (modified, +25/-0)
+**File**: `database/tests/BUILD` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,7 @@ use compiler::annotation::expression::{
-     ExpressionCompileError,
-     compiled_expression::{ExecutableExpression, ExpressionValueType},
-     expression_compiler::ExpressionCompilationContext,
-+    instructions::ExpressionEvaluationError,
+@@ -171,6 +171,7 @@ rust_test(
+         "//encoding",
+         "//executor",
+         "//query",
++        "//resource",
+         "//storage",
+ 
+         ":test_utils_database",
+```
+
+**File**: `database/tests/test_transaction_isolation.rs` (modified, +160/-2)
+```diff
+@@ -11,12 +11,17 @@ use database::{
+     query::{execute_schema_query, execute_write_query_in_write},
+     transaction::{CommitIntent, DataCommitError, TransactionSchema, TransactionWrite},
  };
- use encoding::value::{value::Value, value_type::ValueTypeCategory};
- use executor::read::expression_executor::{ExpressionValue, evaluate_expression};
-@@ -235,6 +236,30 @@ fn test_ops_integer_double() {
-     }
+-use encoding::graph::thing::vertex_attribute::StringAttributeID;
++use encoding::graph::thing::{edge::ThingEdgeIndexedRelation, vertex_attribute::StringAttributeID};
+ use executor::ExecutionInterrupt;
+ use options::{QueryOptions, TransactionOptions};
+ use query::given_rows::GivenRowsSimple;
++use resource::profile::StorageCounters;
+ use storage::{
+-    StorageCommitError, durability_client::WALClient, isolation_manager::IsolationConflict, snapshot::SnapshotError,
++    StorageCommitError,
++    durability_client::WALClient,
++    isolation_manager::IsolationConflict,
++    key_range::KeyRange,
++    snapshot::{ReadableSnapshot, SnapshotError},
+ };
+ use test_utils::{TempDir, init_logging};
+ use test_utils_database::create_db;
+@@ -566,6 +571,159 @@ fn concurrent_player_links_via_super_and_specialised_sub_role_one_fails() {
+     assert_eq!(get_isolation_conflict(&err), &IsolationConflict::ExclusiveLock);
  }
  
-+#[test]
-+fn test_integer_modulo_is_euclidean() {
-+    for (expression, expected) in [("12 % 5", 2), ("-12 % 5", 3), ("12 % -5", 2), ("-12 % -5", 3)] {
-+        let (_, expr, params) = compile_expression_via_match(expression, HashMap::new()).unwrap();
-+        let result = evaluate_expression(&expr, HashMap::new(), &params).unwrap();
-+        assert_eq!(as_value!(result), Value::Integer(expected), "{expression}");
-+    }
++////////////////////////////////////////
++// Concurrent relation index updates  //
++////////////////////////////////////////
++
++// `casting` has a relation index, as all of its roles have the default cardinality of 0..1
++const INDEXED_CASTING_SCHEMA: &str = r#"define
++    entity movie, owns id @key, plays casting:movie;
++    entity person, owns id @key, plays casting:actor;
++    entity character, owns id @key, plays casting:character;
++    relation casting, relates movie, relates actor, relates character, owns id @key;
++    attribute id, value integer;
++"#;
++
++fn count_relation_index_entries(database: Arc<Database<WALClient>>) -> usize {
++    let tx = open_write(database);
++    let range =
++        KeyRange::new_within(ThingEdgeIndexedRelation::prefix(), ThingEdgeIndexedRelation::FIXED_WIDTH_ENCODING);
++    let entries = tx.snapshot.iterate_range(&range, StorageCounters::DISABLED).collect_cloned_vec(|_, _| ()).unwrap();
++    tx.close();
++    entries.len()
 +}
 +
 +#[test]
-+fn test_integer_modulo_by_zero_errors() {
-+    let (_, expr, params) = compile_expression_via_match("12 % 0", HashMap::new()).unwrap();
-+    let result = evaluate_expression(&expr, HashMap::new(), &params);
-+    assert!(matches!(result, Err(ExpressionEvaluationError::CheckedOperationFailed { .. })));
++fn concurrent_links_to_different_roles_of_indexed_relation_one_fails() {
++    // The roles are different, so the cardinality commit locks don't overlap. But neither transaction sees the player
++    // added by the other one, so if both committed, the index would have no entry for the (actor, character) pair.
++    let (_tmp, database) = create_reset_database();
++    commit_schema(database.clone(), INDEXED_CASTING_SCHEMA);
++    commit_write_query(
++        database.clone(),
++        r#"insert
++            $m isa movie, has id 1;
++            $p isa person, has id 2;
++            $c isa character, has id 3;
++            $r isa casting, links (movie: $m), has id 100;
++        "#,
++    );
++    let link_actor = r#"match $r isa casting, has id 100; $p isa person, has id 2; insert $r links (actor: $p);"#;
++    let link_character =
++        r#"match $r isa casting, has id 100; $c isa character, has id 3; insert $r links (character: $c);"#;
++
++    let mut tx1 = open_write(database.clone());
++    let mut tx2 = open_write(database.clone());
++    tx1 = run_write(tx1, link_actor);
++    tx2 = run_write(tx2, link_character);
++
++    try_commit(tx1).expect("tx1 commit");
++    let err = try_commit(tx2).expect_err("tx2 commit");
++    assert_eq!(get_isolation_conflict(&err), &IsolationConflict::ExclusiveLock);
++
++    // after a retry, the index has each pair of the three players, in both directions
++    commit_write_query(database.clone(), link_character);
++    assert_eq!(count_relation_index_entries(database), 6);
 +}
 +
 +#[test]
-+fn test_integer_modulo_overflow_errors() {
-+    // i64::MIN % -1
-+    let (_, expr, params) = compile_expression_via_match("(-9223372036854775807 - 1) % -1", HashMap::new()).unwrap();
-+    let result = evaluate_expression(&expr, HashMap::new(), &params);
-+    assert!(matches!(result, Err(ExpressionEvaluationError::CheckedOperationFailed { .. })));
-+}
++fn concurrent_link_and_unlink_of_different_roles_of_indexed_relation_one_fails() {
++    // If both committed, the index would keep an entry for the (actor, character) pair without the actor being linked.
++    let (_tmp, database) = create_reset_database();
++    commit_schema(database.clone(), INDEXED_CASTING_SCHEMA);
++    commit_write_query(
++        database.clone(),
++        r#"insert
++            $m isa movie, has id 1;
++            $p isa person, has id 2;
++            $c isa character, has id 3;
++            $r isa casting, links (movie: $m, actor: $p), has id 100;
++        "#,
++    );
++    let unlink_actor = r#"match $r isa casting, has id 100, links (actor: $p); delete links ($p) of $r;"#;
++    let link_character =
++        r#"match $r isa casting, has id 100; $c isa character, has id 3; insert $r links (character: $c);"#;
 +
- #[test]
- fn test_functions() {
-     {
++    let mut tx1 = open_write(database.clone());
++    let mut tx2 = open_write(database.clone());
++    tx1 = run_write(tx1, unlink_actor);
++    tx2 = run_write(tx2, link_character);
++
++    try_commit(tx1).expect("tx1 commit");
++    let err = try_commit(tx2).expect_err("tx2 commit");
++    assert_eq!(get_isolation_conflict(&err), &IsolationConflict::ExclusiveLock);
++
++    // after a retry, the index only has the (movie, character) pair, in both directions
++    commit_write_query(database.clone(), link_character);
++    asser
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8129** (2026-12-27): Fix relation index missing players added by concurrent transactions (@jssrom)
 - **PR #8126** (2026-12-24): Fix server crash on integer modulo by zero (@kvnloo)
 - **PR #8123** (2026-12-21): Avoid pointless loop when building analyze annotations response (@krishnangovindraj)
 - **PR #8120** (2026-12-18): Move negation, disjunction and distinct tests out of the function tests (@flyingsilverfin)
 - **PR #8119** (2026-12-17): Report disk space for the filesystem holding the data directory (@flyingsilverfin)
 - **PR #8118** (2026-12-17): Keep default log levels for partially set RUST_LOG (@genovoselov)
-- **PR #8116** (2026-12-21): GitHub actions windows arm (@genovoselov)
 
 ---
 
@@ -1802,28 +1915,48 @@ first two panic without the fix.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server crash on integer modulo by zero
+## X. relation index missing players added by concurrent transactions
 
 **RULE**:
-When implementing operations in `compiler/annotation/expression/instructions/operators.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `concept/thing/thing_manager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4693b760`: server crash on integer modulo by zero. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98cf0944`: relation index missing players added by concurrent transactions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `compiler/annotation/expression/instructions/operators.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `concept/thing/thing_manager.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { check_operation(i64::checked_rem_euclid(a1, a2), "mod") }
+        self.add_exclusive_lock_for_relates_cardinality_constraint(snapshot, &relation, role_type)?;
+        self.add_exclusive_lock_for_relation_index(snapshot, &relation)
+    /// The index holds an entry for each pair of players in a relation, and a transaction only writes the pairs it can see
+    /// in its own snapshot. Concurrent changes to the links of the same relation, even through different roles, would
+    /// leave the index without the pairs between their players, or with pairs to a player that was removed.
+    fn add_exclusive_lock_for_relation_index(
+        &self,
+        snapshot: &mut impl WritableSnapshot,
+        relation: &Relation,
+    ) -> Result<(), Box<ConceptReadError>> {
+        if ObjectOrigin::of(snapshot, relation).is_this_transaction()
+            || !relation.type_().relation_index_available(snapshot, self.type_manager())?
+        {
+            return Ok(());
+        }
+        let lock_key =
+            concat_bytes([&Prefix::EdgeLinksIndex.prefix_id().to_bytes(), &*relation.vertex().to_bytes()].into_iter());
+        snapshot.exclusive_lock_add(lock_key);
+        Ok(())
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    OpIntegerModuloInteger(a1: i64, a2: i64) -> i64 { Ok(i64::rem_euclid(a1, a2)) }
+        self.add_exclusive_lock_for_relates_cardinality_constraint(snapshot, &relation, role_type)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4693b760` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98cf0944` are properly handled with clean fallback behavior.
