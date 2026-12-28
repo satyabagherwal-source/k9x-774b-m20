@@ -22373,3 +22373,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-28T05:54:15.678Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `695a495a` | Multi-dimensional audit evidence | 2026-12-28T05:54:21.820Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `4eb6f5b3` | Multi-dimensional audit evidence | 2026-12-28T05:54:33.456Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-28T06:06:29.782Z |

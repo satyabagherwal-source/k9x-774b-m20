@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T05:54:45.586Z",
+  "last_updated": "2026-12-28T06:06:46.096Z",
   "total_verified_learnings": 9429,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2acdb44f8ee6d9e68c186969f681f6637a5f65fe796466ab71d39f84829cb442",
+      "content_hash": "a13ffefd332e9022e48a6a92b7b4ded923d7621f75d2f83ac91601d1cae83552",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:42:14.652Z"
+      "persisted_at": "2026-12-28T06:06:45.716Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb5c64d3af9634b1dfcb02ffb9ea12df4d415737d3e7d750b7e659d3506a00cd",
+      "content_hash": "fb3f5c02524c4064ffb6b32c07e3f92e22e9f5282b2d5f54e53fdc9dd67f96e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:42:15.099Z"
+      "persisted_at": "2026-12-28T06:06:46.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d9a69d6868a1e853ae3010797f667d6c425e80043e92b5b5aecfef42675a39f",
+      "content_hash": "cf76a9da0e811054186fd48b222abdd09e286e452894c3b0b45f86d411e763dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:06:11.083Z"
+      "persisted_at": "2026-12-28T06:06:44.221Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262693,7 +262693,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "24a537a1c4b7c5c6ef3a0d37a4f3cd03617dae251cc2b15a95a935d4beea2d3c",
+      "content_hash": "c6f9dc79eeff4aa31d3f77ae2ba6dc3f4123c2d74748420bd54001727196d87e",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "promoted_rules": [],
@@ -262702,7 +262702,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T05:47:39.939Z",
+      "verified_at": "2026-12-28T06:06:29.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262719,9 +262719,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "7c481c326426ce9ee56c6c98b18f21336c241642a5c1852e1bc58f5ebf190fce",
+      "content_hash": "be30cbae3b2ec689ac4c89050eff756d04ccf01a8180db8132177dfbffbb39d1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:47:41.004Z"
+      "persisted_at": "2026-12-28T06:06:30.186Z"
     },
     "learn-github-crosspaste-crosspaste-desktop": {
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
@@ -262916,9 +262916,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "6364f2aec1654eb457f08943e593f1f1709e6728521019e3591b6bdfff877e14",
+      "content_hash": "210ccecd4637c8c86c1f7d30f2ba02e7fb667ef7bb5e43c5bd1b5b8717e77801",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T05:48:34.904Z"
+      "persisted_at": "2026-12-28T06:06:41.861Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -570971,9 +570971,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "03351cb136e9a1e2379b61ad1936656e4772a7a3b2a6bb2b01234e0d00fe5b88",
+      "content_hash": "efa3341d7ff4e7a2f4d8034d80bbc46700a19f35388bf299b1be3d8b9e285c5d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:06:10.588Z"
+      "persisted_at": "2026-12-28T06:06:43.835Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583125,13 +583125,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E3AY-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JY2A-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f13e577fea33a83489f3a59ee8787aaf2bfeb4060490bf0c98cc31e55b233ab2",
+      "content_hash": "db9d2521aacca3f028776e42d4173f8720e3268cb89ec00b9f40da4cc2705ab4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T03:42:14.075Z"
+      "persisted_at": "2026-12-28T06:06:45.299Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585338,13 +585338,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E12G-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JWKZ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7595d165d786e50aaa0dfe2c9aa2ff57c321ab9cce2e41622db389ef702271c7",
+      "content_hash": "2c26b1ee52e46a46dfff5b06fa081b3c65f9448ba8311e5a5b0d03732a74155a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T05:06:10.025Z"
+      "persisted_at": "2026-12-28T06:06:43.379Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",

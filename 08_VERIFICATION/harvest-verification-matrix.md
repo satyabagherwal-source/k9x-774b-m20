@@ -22340,3 +22340,4 @@
 | `CYCLE-20261228-3VNA` | `2026-12-28T05:54:15.670Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`b4f0d2ab...`) |
 | `CYCLE-20261228-40DX` | `2026-12-28T05:54:21.813Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16240` | Yes (`2680b0aa...`) |
 | `CYCLE-20261228-49D4` | `2026-12-28T05:54:33.448Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16241` | Yes (`1b43fd94...`) |
+| `CYCLE-20261228-JM35` | `2026-12-28T06:06:29.777Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`c6f9dc79...`) |

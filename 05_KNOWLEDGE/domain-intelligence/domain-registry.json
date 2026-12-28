@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T05:54:45.087Z",
+  "last_updated": "2026-12-28T06:06:45.716Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -10735,8 +10735,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "2acdb44f8ee6d9e68c186969f681f6637a5f65fe796466ab71d39f84829cb442",
-      "created_at": "2026-12-28T03:42:14.652Z"
+      "content_hash": "a13ffefd332e9022e48a6a92b7b4ded923d7621f75d2f83ac91601d1cae83552",
+      "created_at": "2026-12-28T06:06:45.716Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -22584,8 +22584,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-base-research-knowledge-intelligence-openmoss-team-m.md",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
-      "content_hash": "7c481c326426ce9ee56c6c98b18f21336c241642a5c1852e1bc58f5ebf190fce",
-      "created_at": "2026-12-25T05:47:41.004Z"
+      "content_hash": "be30cbae3b2ec689ac4c89050eff756d04ccf01a8180db8132177dfbffbb39d1",
+      "created_at": "2026-12-28T06:06:30.186Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -22644,8 +22644,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-base-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
-      "content_hash": "6364f2aec1654eb457f08943e593f1f1709e6728521019e3591b6bdfff877e14",
-      "created_at": "2026-12-25T05:48:34.904Z"
+      "content_hash": "210ccecd4637c8c86c1f7d30f2ba02e7fb667ef7bb5e43c5bd1b5b8717e77801",
+      "created_at": "2026-12-28T06:06:41.861Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -86016,8 +86016,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "03351cb136e9a1e2379b61ad1936656e4772a7a3b2a6bb2b01234e0d00fe5b88",
-      "created_at": "2026-12-28T05:06:10.588Z"
+      "content_hash": "efa3341d7ff4e7a2f4d8034d80bbc46700a19f35388bf299b1be3d8b9e285c5d",
+      "created_at": "2026-12-28T06:06:43.835Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
