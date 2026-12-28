@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T04:34:30.291Z",
+  "timestamp": "2026-12-28T06:21:04.766Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T04:34:30.291Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-28T06:21:04.766Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-rust-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `8b704046`  
+> **Source Version**: `65e1d1d4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T04:33:42.939Z  
+> **Timestamp**: 2026-12-28T06:20:51.414Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:33:42.797Z  
+> **Harvest Timestamp**: 2026-12-28T06:20:51.214Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17766 stars
+- **Stars / Engagement**: 18586 stars
 
 ---
 
@@ -1968,232 +1968,214 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24533bec` (2026-12-20)
-**Commit Message**: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync the guide copies (#2754)
+### Incident Patch 1: `4f066d89` (2026-12-27)
+**Commit Message**: Merge pull request #3086 from x7/fix/mime-last-soft-break
 
-Co-authored-by: iQuantum <[REDACTED_EMAIL]>
+fix(mime): drop the soft line break at the end of a quoted-printable part
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/mime.rs` (modified, +12/-0)
 ```diff
-@@ -69,6 +69,7 @@
- - Go `diff` treats nil and empty string-keyed maps as equal while reports keep the recorded values. A struct field whose JSON tag name is invalid falls back to the Go field name, and a field tagged `omitzero` keeps its type in Go. Test capture records a nil map as `null` again instead of dropping the call. (#2681)
- - Python: `record` leaves out an input whose recorded line would be over 64 MiB (`RUST_ANYTHING_CASE_MAX_BYTES`) and lists it as dropped, so `record` fails unless `--allow-dropped` accepts it. Before this, a width or precision argument of `2147483647` wrote a 2 GB case into `cases.jsonl` (`humanize`'s `intcomma`; 671 inputs gave a 12.9 GB recording), and every `diff` and `gate` replayed it (#2751).
- - Python: a type alias inside a module-level block (`if TYPE_CHECKING:`, `try:`) is read like one at the top level. Before this, a parameter annotated with it got values of any type: `humanize`'s `ordinal`, typed with `NumberOrString` under `if TYPE_CHECKING:`, recorded 79 `None` arguments in 140 cases, and 13 calls reached its suffixes. Now 131 of its 140 arguments are a `str` or a `float`, and 47 calls reach them (#2756).
-+- A call that was cancelled while it waited for another `app wire` or `app lift` stops waiting, and does not go on once the lock is free (#2759).
- - The MCP server refuses a request line over 32 MiB with `-32600` instead of holding it whole, and refuses a `tools/call` with `-32000` while 32 calls are already running. Before this, a client could make the server buffer a line of any length and start one thread per call without limit. A line that is not UTF-8 is a parse error, not the end of the server.
- - The HTTP effect sink reads at most 256 KiB of request line and headers together, and the same for the trailers after a chunked body. A longer head is answered `431 Request Header Fields Too Large`, and a chunk size line or trailer section past the limit is answered `400`. Before this, a client could grow the sink's memory without bound through headers alone, while the body was already capped at 16 MiB. The number of chunks is not limited.
- - `diff`, `fuzz` and `gate` no longer tell a TypeScript/JavaScript or Python port where the recorded answers or the result file are, and refuse a result their own driver did not write. Before this, a port written to cheat could read the answers, or write its own passing result, and pass `gate` without computing anything. The other languages still hand the port's process a file with the answers, and `canary` catches a port that returns them.
-```
-
-**File**: `directory/skills/rust-anything/SKILL.md` (modified, +2/-1)
-```diff
-@@ -343,7 +343,8 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
- `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
- and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
- `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
--whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
-+whose original result is an int beyond `i64`, or whose int argument the port refuses with an
-+`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
- If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
- Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
- the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
-```
-
-**File**: `directory/skills/rust-anything/languages/python.md` (modified, +4/-3)
-```diff
-@@ -29,9 +29,10 @@ a string. Only a plain parameter name as an operand or call argument counts: `(x
-   `crate::pynum::Num` (`true_div`, `modulo`, `max`, `min`), not `f64` or `serde_json::Value`.
-   When the user decides `i64` is enough for the real inputs, one line in `known-diffs.jsonl` says
-   so for the whole function: `{"fn": "add", "when": "int-beyond-i64", "reason": "..."}`, with no
--  `args` or `actual`. It explains every mismatch of that function whose original result holds an
--  int outside `i64` (a `{"$int": "..."}` that does not fit), including the ones `gate`'s `held-out`
--  draws; a mismatch whose result fits in `i64` still fails.
-+  `args` or `actual`. It explains mismatches of that function when the original result holds an
-+  int outside `i64` (a `{"$int": "..."}` that does not fit), or when an argument does and the port
-+  refuses it with an `OverflowError`. `record` adds these argument values for typed `int`
-+  parameters, so a port that takes `i64` reports the difference until this line accepts it.
- - **Strings**: `len`, indexes and slices count code points: use `chars()`, never byte offsets.
- - **Collections**: `dict` keeps insertion order (`indexmap` where order reaches output). Tuples,
-   sets, bytes and dicts with non-string keys cross as `$tuple`, `$set`, `$bytes` and `$dict`
-```
-
-**File**: `plugin/skills/rust-anything/SKILL.md` (modified, +2/-1)
-```diff
-@@ -357,7 +357,8 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
- `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
- and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
- `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
--whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
-+whose original result is an int beyond `i64`, or whose int argument the port refuses with an
-+`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
- If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
- Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
- the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
-```
-
-**File**: `plugin/skills/rust-anything/languages/python.md` (modified, +4/-3)
-```diff
-@@ -29,9 +29,10 @@ a string. Only a plain parameter name as an operand or call argument counts: `(x
-   `crate::pynum::Num` (`true_div`, `modulo`, `max`, `min`), not `f64` or `serde_json::Value`.
-   When the user decides `i64` is enough for the real inputs, one line in `known-diffs.jsonl` says
-   so for the whole function: `{"fn": "add", "when": "int-beyond-i64", "reason": "..."}`, with no
--  `args` or `actual`. It explains every mismatch of that function whose original result holds an
--  int outside `i64` (a `{"$int": "..."}` that does not fit), including the ones `gate`'s `held-out`
--  draws; a mismatch whose result fits in `i64` still fails.
-+  `args` or `actual`. It explains mismatches of that function when the original result holds an
-+  int outside `i64` (a `{"$int": "..."}` that does not fit), or when an argument does and the port
-+  refuses it with an `OverflowError`. `record` adds these argument values for typed `int`
-+  parameters, so a port that takes `i64` reports the difference until this line accepts it.
- - **Strings**: `len`, indexes and slices count code points: use `chars()`, never byte offsets.
- - **Collections**: `dict` keeps insertion order (`indexmap` where order reaches output). Tuples,
-   sets, bytes and dicts with non-string keys cross as `$tuple`, `$set`, `$bytes` and `$dict`
-```
-
-**File**: `src/selftest.rs` (modified, +2/-0)
-```diff
-@@ -292,6 +292,8 @@ const PY_ORIGINAL: &str = r#"def shout(text: str) -> str:
- 
- 
- def grade(score: int) -> str:
-+    if not -(2**63) <= score < 2**63:
-+        raise OverflowError("score must fit in 64 bits")
-     if score < 0:
-         raise ValueError("score must not be negative")
-     if score > 300000 and score % 9973 == 7608:
-```
-
-**File**: `tests/fuzz.rs` (modified, +2/-5)
-```diff
-@@ -796,6 +796,8 @@ fn pinned_clock_and_random_numbers_are_recorded_and_matched_by_a_python_port() {
-          today = date.today().isoformat()\n    \
-          return f\"{utc}@{t1}/{t2}|{dt_utc}|{dt_naive}|{today}#{n}\"\n\n\n\
-          def roll(low: int, high: int) -> int:\n    \
-+         if not all(-(2**63) <= n < 2**63 for n in (low, high)):\n        \
-+         raise OverflowError('a range fits in 64 bits')\n    \
-          if low < 0 or high < low or high > 1_000_000:\n        \
-          return 0\n    \
-          span = high - low + 1\n    \
-@@ -836,11 +838,6 @@ fn pinned_clock_and_random_numbers_are_recorded_and_matched_by_a_python_port() {
-     );
-     let helper = rust_anything::pin::set(&dir, true).unwrap();
-     assert_eq!(helper, Some(dir.join(rust_anything::pin::HELPER)));
--    std::fs::write(
--        dir.join(rust_anything::recording::KNOWN_DIFFS),
--        "{\"fn\":\"roll\",\"when\":\"int-beyond-i64\",\"reason\":\"i64 is enough for a range\"}\n",
--    )
--    .unwrap();
-     let first = record(&dir, 20);
-     assert_eq!(first.pinned, Some(rust_anything::pin::Pin::default()));
-     let cases = std::fs::read_to_string(dir.join(harness::CASES)).unwrap();
-```
-
----
-
-### Incident Patch 2: `0e1c1aa5` (2026-12-20)
-**Commit Message**: Merge pull request #2759 from rjaysolamo/fix/cancel-wire-lock-wait
-
-**File**: `src/front_door.rs` (modified, +49/-2)
-```diff
-@@ -197,8 +197,24 @@ impl WireLock {
-             .write(true)
-             .open(&path)
-             .with_context(|| format!("opening {}", path.display()))?;
--        file.lock()
--            .with_context(|| format!("locking {}", path.display()))?;
-+        loop {
-+            if crate::mcp::cancelled() {
-+                bail!("the wait for the wire lock was stopped: the call was cancelled");
+@@ -622,6 +622,10 @@ fn decode_quoted_printable(input: &[u8]) -> Vec<u8> {
+                 i = j + 1;
+                 continue;
+             }
++            // The line end after the last `=` belongs to the boundary that follows the part.
++            if j == input.len() {
++                break;
 +            }
-+            match file.try_lock() {
-+                Ok(()) => {
-+                    if crate::mcp::cancelled() {
-+                        let _ = file.unlock();
-+                        bail!("the wait for the wire lock was stopped: the call was cancelled");
-+                    }
-+                    break;
-+                }
-+                Err(std::fs::TryLockError::WouldBlock) => {
-+                    std::thread::sleep(std::time::Duration::from_millis(50));
-+                }
-+                Err(std::fs::TryLockError::Error(error)) => return Err(error.into()),
-+            }
-+        }
-         Ok(Self(file))
-     }
- }
-@@ -2079,6 +2095,37 @@ mod tests {
-         assert!(blocked, "the lift did not wait");
+             if i + 2 < input.len()
+                 && let (Some(hi), Some(lo)) = (hex_val(input[i + 1]), hex_val(input[i + 2]))
+             {
+@@ -1126,6 +1130,14 @@ JVBERi0xLjQ=\r\n\
+         );
      }
  
 +    #[test]
-+    fn a_cancelled_call_stops_waiting_for_the_wire_lock() {
-+        let repo = crate::app::temp_dir("wire-lock-cancel").unwrap();
-+        let first = WireLock::take(&repo).unwrap();
-+        let waiter = {
-+            let repo = repo.clone();
-+            std::thread::spawn(move || {
-+                let call = crate::mcp::as_call();
-+                let cancel = call.canceller();
-+                std::thread::spawn(move || {
-+                    std::thread::sleep(std::time::Duration::from_millis(200));
-+                    cancel();
-+                });
-+                let taken = WireLock::take(&repo).map(|_| ());
-+                drop(call);
-+                taken
-+            })
-+        };
-+        let (done_tx, done_rx) = std::sync::mpsc::channel();
-+        std::thread::spawn(move || done_tx.send(waiter.join().unwrap()).unwrap());
-+        let taken = done_rx
-+            .recv_timeout(std::time::Duration::from_secs(5))
-+            .expect("the cancelled call still waits for the wire lock");
-+        assert!(
-+            taken.unwrap_err().to_string().contains("cancelled"),
-+            "a cancelled call does not go on with the wire lock"
-+        );
-+        drop(first);
-+        std::fs::remove_dir_all(&repo).unwrap();
++    fn a_soft_break_before_the_boundary_is_not_text() {
++        assert_eq!(decode_quoted_printable(b"long line="), b"long line");
++        assert_eq!(decode_quoted_printable(b"long line= "), b"long line");
++        assert_eq!(decode_quoted_printable(b"a=3D"), b"a=");
++        assert_eq!(decode_quoted_printable(b"a=\r\nb=3"), b"ab=3");
 +    }
 +
      #[test]
-     fn wires_running_at_once_all_land() {
-         let units = ["u0-rs", "u1-rs", "u2-rs", "u3-rs", "u4-rs", "u5-rs"];
+     fn rfc2047_split_multibyte_and_latin1_decode() {
+         // UTF-8 é (0xC3 0xA9) split across two encoded words:
 ```
 
 ---
 
-### Incident Patch 3: `231df19d` (2026-12-20)
-**Commit Message**: website: link the comparison and migration guides from the home page
+### Incident Patch 2: `39dfd515` (2026-12-27)
+**Commit Message**: Merge pull request #3085 from x7/fix/http-curl-get
 
-**File**: `website/components/landing/Home.tsx` (modified, +10/-0)
+fix(http): put the data of curl -G in the query
+
+**File**: `src/http.rs` (modified, +48/-8)
 ```diff
-@@ -288,6 +288,16 @@ export default function Home({ hero, install, locale = 'en' }: { hero: React.Rea
-           <p className="vs-more">
-             <a href={L('/verify')}>{m.vsLink}</a>
-           </p>
-+          {locale === 'en' && (
-+            <p className="vs-more">
-+              Coming from <a href="/docs/compare/pyo3">PyO3</a>, <a href="/docs/compare/napi-rs">napi-rs</a>,{' '}
-+              <a href="/docs/compare/trycmd-snapbox">trycmd</a>, <a href="/docs/compare/hurl">Hurl</a> or{' '}
-+              <a href="/docs/compare/goreplay">GoReplay</a>? See <a href="/docs/compare/overview">how they compare</a>, or
-+              start a migration from <a href="/docs/migrate/python-to-rust">Python</a>,{' '}
-+              <a href="/docs/migrate/typescript-to-rust">TypeScript</a> or <a href="/docs/migrate/go-to-rust">Go</a>,{' '}
-+              <a href="/docs/migrate/incremental-rewrite">one piece at a time</a>.
-+            </p>
-+          )}
-         </div>
-       </section>
+@@ -2033,6 +2033,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+     let mut data: Vec<Vec<u8>> = Vec::new();
+     let mut form_parts: Vec<FormPart> = Vec::new();
+     let mut json = false;
++    let mut as_query = false;
+     let mut url: Option<String> = None;
+     let mut cookies: Vec<String> = Vec::new();
+     let mut i = 0;
+@@ -2118,6 +2119,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+                 let spec = next()?;
+                 form_parts.push(parse_form_part(&spec, true, &read_file_bytes)?);
+             }
++            "-G" | "--get" => as_query = true,
+             "-A" | "--user-agent" => {
+                 headers.insert("User-Agent".to_string(), next()?);
+             }
+@@ -2188,7 +2190,32 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+         return None;
+     }
+     let rest = rest.split('#').next()?;
+-    let (host, path) = split_authority(rest);
++    let join = |chunks: &[Vec<u8>]| {
++        let mut joined = Vec::new();
++        for chunk in chunks {
++            if !joined.is_empty() {
++                joined.push(b'&');
++            }
++            joined.extend_from_slice(chunk);
++        }
++        joined
++    };
++    let (host, mut path) = split_authority(rest);
++    // `-G` sends the data as the query of a GET.
++    if as_query && !data.is_empty() {
++        let query = String::from_utf8(join(&data)).ok()?;
++        // curl refuses a URL with a space or a line break in it
++        if query.contains(|c: char| c.is_ascii_whitespace() || c.is_ascii_control()) {
++            return None;
++        }
++        let separator = match path.split_once('?') {
++            None => "?",
++            Some((_, "")) => "",
++            Some(_) => "&",
++        };
++        path = format!("{path}{separator}{query}");
++        data.clear();
++    }
+     if host.contains('@') {
+         return None;
+     }
+@@ -2230,13 +2257,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+         }
+         Req::from_body_bytes(raw)
+     } else if !data.is_empty() {
+-        let mut joined = Vec::new();
+-        for chunk in data {
+-            if !joined.is_empty() {
+-                joined.push(b'&');
+-            }
+-            joined.extend_from_slice(&chunk);
+-        }
++        let joined = join(&data);
+         if !headers
+             .keys()
+             .chain(&removed)
+@@ -4287,6 +4308,25 @@ binary = true
+         assert_eq!(request.path, "/health?full=1");
+     }
  
++    #[test]
++    fn curl_get_moves_the_data_into_the_query() {
++        let here = Path::new(".");
++        for (args, method, path) in [
++            ("-G -d a=1 -d b=2 http://localhost/x", "GET", "/x?a=1&b=2"),
++            ("--get http://localhost/x?z=0 -d a=1", "GET", "/x?z=0&a=1"),
++            ("-G -d a=1 'http://localhost/x?'", "GET", "/x?a=1"),
++            ("-G -d a=1 'http://localhost/x#top'", "GET", "/x?a=1"),
++            ("-X POST -G -d a=1 http://localhost/x", "POST", "/x?a=1"),
++            ("-G http://localhost/x", "GET", "/x"),
++            ("-G -d '' -d a=1 http://localhost/x", "GET", "/x?a=1"),
++        ] {
++            let req = parse_curl(&format!("curl {args}"), here, here).unwrap();
++            assert_eq!((&req.method[..], &req.path[..]), (method, path), "{args}");
++            assert!(req.body.is_none() && req.headers.is_empty(), "{args}");
++        }
++        assert!(parse_curl("curl -G -d 'a=b c' http://localhost/x", here, here).is_none());
++    }
++
+     #[test]
+     fn curl_localhost_hostname_is_case_insensitive() {
+         let here = Path::new(".");
+```
+
+---
+
+### Incident Patch 3: `18585373` (2026-12-27)
+**Commit Message**: Merge pull request #3084 from x7/fix/http-curl-urlencode
+
+fix(http): read curl's --data-urlencode
+
+**File**: `src/http.rs` (modified, +39/-0)
+```diff
+@@ -2079,6 +2079,23 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+             "-d" | "--data" | "--data-raw" | "--data-binary" | "--data-ascii" => {
+                 data.push(data_bytes(arg, next()?)?);
+             }
++            "--data-urlencode" => {
++                let value = next()?;
++                // `name=text`, `name@file`, or either without a name.
++                let at = value.find(['=', '@']);
++                let (name, text) =
++                    at.map_or(("", &value[..]), |at| (&value[..at], &value[at + 1..]));
++                let text = match at.is_some_and(|at| value[at..].starts_with('@')) {
++                    true => String::from_utf8(read_file_bytes(text)?).ok()?,
++                    false => text.to_string(),
++                };
++                let encoded = percent_encode(&text).replace("%20", "+");
++                let piece = match name {
++                    "" => encoded,
++                    _ => format!("{name}={encoded}"),
++                };
++                data.push(piece.into_bytes());
++            }
+             "--json" => {
+                 let d = next()?;
+                 let bytes = if let Some(path) = d.strip_prefix('@') {
+@@ -4241,6 +4258,28 @@ binary = true
+         assert_eq!(request.path, "/health");
+     }
+ 
++    #[test]
++    fn curl_data_urlencode_escapes_the_value_only() {
++        let root = app::temp_dir("curl-urlencode").unwrap();
++        std::fs::write(root.join("text.txt"), "a b\nc\n").unwrap();
++        let body = |args: &str| {
++            parse_curl(&format!("curl {args} http://localhost/x"), &root, &root)
++                .and_then(|req| req.body)
++        };
++        // Each expected body is what curl 8 sent to a local server.
++        for (args, sent) in [
++            ("--data-urlencode 'q=a b&c'", "q=a+b%26c"),
++            ("--data-urlencode '=a=b'", "a%3Db"),
++            ("--data-urlencode 'a b'", "a+b"),
++            ("--data-urlencode q@text.txt", "q=a+b%0Ac%0A"),
++            ("-d a=1 --data-urlencode 'q=x y'", "a=1&q=x+y"),
++        ] {
++            assert_eq!(body(args).as_deref(), Some(sent), "{args}");
++        }
++        assert_eq!(body("--data-urlencode q@gone.txt"), None);
++        std::fs::remove_dir_all(&root).unwrap();
++    }
++
+     #[test]
+     fn curl_local_hosts_are_case_insensitive() {
+         let here = Path::new(".");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2784** (2026-12-20): Add migration and comparison guides, and explain Pro better (@erkamyaman)
-- **PR #2767** (closed): fix(python): keep a member of a container enum as the member (@AyhamJo7)
-- **PR #2766** (2026-12-20): fix(python): record container enum members as members, not bare containers (@XiaoBinGan)
-- **PR #2765** (2026-12-20): Fix the review findings on drift, app handoff, dumped files and the status commands (@erkamyaman)
-- **PR #2764** (2026-12-20): fix(python): read every store form when binding module functions (@AyhamJo7)
-- **PR #2761** (2026-12-20): fix(http): validate response transfer encodings (@rjaysolamo)
+- **PR #3086** (2026-12-27): fix(mime): drop the soft line break at the end of a quoted-printable part (@x7)
+- **PR #3085** (2026-12-27): fix(http): put the data of curl -G in the query (@x7)
+- **PR #3084** (2026-12-27): fix(http): read curl's --data-urlencode (@x7)
+- **PR #3083** (2026-12-27): fix(http): read curl flags written together, as in -sX POST (@x7)
+- **PR #3082** (2026-12-27): fix(crates): match Python libraries by the name their code imports (@x7)
+- **PR #3081** (2026-12-27): fix(java,kotlin): read dependencies named through a Gradle version catalog (@x7)
 
 ---
 
@@ -2213,21 +2195,32 @@ Co-authored-by: iQuantum <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Accept numbers beyond 64 bits in the self-test sample and the clock test, sync t
+## X. Empirical Invariant Guard in mime.rs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/mime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24533bec`: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync the guide copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f066d89`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A call that was cancelled while it waited for another `app wire` or `app lift` stops waiting, and does not go on once the lock is free (#2759).
+            // The line end after the last `=` belongs to the boundary that follows the part.
+            if j == input.len() {
+                break;
+            }
+    #[test]
+    fn a_soft_break_before_the_boundary_is_not_text() {
+        assert_eq!(decode_quoted_printable(b"long line="), b"long line");
+        assert_eq!(decode_quoted_printable(b"long line= "), b"long line");
+        assert_eq!(decode_quoted_printable(b"a=3D"), b"a=");
+        assert_eq!(decode_quoted_printable(b"a=\r\nb=3"), b"ab=3");
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2237,7 +2230,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24533bec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f066d89` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

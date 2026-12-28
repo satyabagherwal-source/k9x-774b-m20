@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T06:06:29.787Z",
-  "total_cycles_completed": 20957,
-  "total_learnings_persisted": 20957,
-  "total_rules_promoted": 17564,
+  "last_updated": "2026-12-28T06:21:00.022Z",
+  "total_cycles_completed": 20959,
+  "total_learnings_persisted": 20959,
+  "total_rules_promoted": 17565,
   "history": [
-    {
-      "timestamp": "2026-12-27T05:20:39.234Z",
-      "repository": "openai/gpt-oss-20b",
-      "learningId": "learn-huggingface-openai-gpt-oss-20b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T05:20:42.581Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T05:20:51.590Z",
       "repository": "bee-san/Ciphey",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-28T06:06:29.787Z",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T06:20:53.601Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-28T06:21:00.022Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

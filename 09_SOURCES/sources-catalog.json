@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "7a868c6296136c7dad141b5700b9b5363fcfdef989d87b5d803618d454b3eb9a",
-    "lastHarvestedAt": "2026-12-25T06:04:49.735Z",
+    "contentHash": "1fa9be7aef5aa69e4bfde9578662076c4d74861d9503a39afaa7aafc4a238dca",
+    "lastHarvestedAt": "2026-12-28T06:21:00.014Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "17cbe624",
+    "sourceVersion": "65e1d1d4",
     "license": "MIT",
-    "contentHash": "fa1ded4ce2c721865e6b8fdf1de88141cfd7e2d6183445baf2c7a64e9989c5fc",
-    "lastHarvestedAt": "2026-12-25T07:46:30.455Z",
+    "contentHash": "62066fe04e96f64af336b0d34336ec56a0b3c8b36d036d6d21fb9bebf4559299",
+    "lastHarvestedAt": "2026-12-28T06:20:53.593Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

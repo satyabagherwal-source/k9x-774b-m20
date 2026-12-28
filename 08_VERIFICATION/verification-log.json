@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261225-9ZNM",
-    "timestamp": "2026-12-25T07:59:58.402Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "e08c913b2fa8300b6870a5995a9b9aa3cb1f0a3ee8149276046f48cdf88404ce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261225-K8ON",
-    "timestamp": "2026-12-25T08:35:56.279Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf",
-    "contentHash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261225-KUDQ",
     "timestamp": "2026-12-25T08:36:24.398Z",
     "repository": "Maatify/php-seo",
@@ -7490,6 +7460,36 @@
     "repository": "OpenMOSS-Team/MOSS-Image-Base",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base",
     "contentHash": "c6f9dc79eeff4aa31d3f77ae2ba6dc3f4123c2d74748420bd54001727196d87e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-24LV",
+    "timestamp": "2026-12-28T06:20:53.587Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "62066fe04e96f64af336b0d34336ec56a0b3c8b36d036d6d21fb9bebf4559299",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261228-29K8",
+    "timestamp": "2026-12-28T06:21:00.008Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+    "contentHash": "1fa9be7aef5aa69e4bfde9578662076c4d74861d9503a39afaa7aafc4a238dca",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

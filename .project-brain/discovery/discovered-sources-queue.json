@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-28T05:54:39.495Z",
+  "updated_at": "2026-12-28T06:21:04.364Z",
   "stats": {
-    "total_discovered": 23418,
+    "total_discovered": 23420,
     "approved_pending_harvest": 22275,
     "harvested_count": 0,
-    "rejected_count": 1143,
+    "rejected_count": 1145,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22231,
+      "COMMUNITY_AND_EXPERT": 22233,
       "OFFICIAL_DOCUMENTATION": 696,
       "STANDARDS_AND_SPECIFICATIONS": 269,
       "ENGINEERING_BLOGS": 16,
@@ -507227,6 +507227,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
         "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-0197819F7BE2": {
+      "id": "SRC-0197819F7BE2",
+      "url": "http://localhost/x",
+      "title": "http://localhost/x",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T06:21:04.073Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-6A144344249A": {
+      "id": "SRC-6A144344249A",
+      "url": "http://localhost/x?z=0",
+      "title": "http://localhost/x?z=0",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-28T06:21:04.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
       }
     }
   }

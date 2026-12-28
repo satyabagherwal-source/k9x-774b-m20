@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "17cbe624",
+  "source_version": "65e1d1d4",
   "license": "MIT",
-  "timestamp": "2026-12-25T07:46:30.995Z",
+  "timestamp": "2026-12-28T06:20:54.069Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `17cbe624`).  
-> **License**: MIT | **Timestamp**: `2026-12-25T07:46:30.995Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `65e1d1d4`).  
+> **License**: MIT | **Timestamp**: `2026-12-28T06:20:54.069Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/rust-anything` (Commit: `17cbe624`)
+- **Target Repository**: `erkamyaman/rust-anything` (Commit: `65e1d1d4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T07:46:28.001Z  
+> **Harvest Timestamp**: 2026-12-28T06:20:51.214Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 18316 stars
+- **Stars / Engagement**: 18586 stars
 
 ---
 
@@ -1951,498 +1951,214 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a0b55424` (2026-12-24)
-**Commit Message**: Merge pull request #2910 from brixtonpham/fix/go-require-block-closing-paren-and-dedup
+### Incident Patch 1: `4f066d89` (2026-12-27)
+**Commit Message**: Merge pull request #3086 from x7/fix/mime-last-soft-break
 
-fix(go): close inline require() closing paren and deduplicate go.mod requirements
+fix(mime): drop the soft line break at the end of a quoted-printable part
 
-**File**: `src/lang/go.rs` (modified, +27/-4)
+**File**: `src/mime.rs` (modified, +12/-0)
 ```diff
-@@ -49,6 +49,7 @@ fn module_name(path: &str) -> Option<String> {
- 
- fn requirements(go_mod: &str) -> Vec<String> {
-     let mut out = Vec::new();
-+    let mut seen = HashSet::new();
-     let mut in_block = false;
-     for raw in super::without_bom(go_mod).lines() {
-         let (code, comment) = raw
-@@ -70,11 +71,14 @@ fn requirements(go_mod: &str) -> Vec<String> {
-                 let trimmed = rest.trim();
-                 (!trimmed.is_empty()).then_some(trimmed)
+@@ -622,6 +622,10 @@ fn decode_quoted_printable(input: &[u8]) -> Vec<u8> {
+                 i = j + 1;
+                 continue;
              }
--        } else if in_block && line == ")" {
--            in_block = false;
--            continue;
-         } else if in_block {
--            Some(line)
-+            if let Some((before, _)) = line.split_once(')') {
-+                in_block = false;
-+                let trimmed = before.trim();
-+                (!trimmed.is_empty()).then_some(trimmed)
-+            } else {
-+                Some(line)
++            // The line end after the last `=` belongs to the boundary that follows the part.
++            if j == input.len() {
++                break;
 +            }
-         } else if let Some(after) = line.strip_prefix("require")
-             && after.starts_with(char::is_whitespace)
-         {
-@@ -95,6 +99,7 @@ fn requirements(go_mod: &str) -> Vec<String> {
-             && !is_indirect
-             && let Some(name) = spec.split_whitespace().next()
-             && let Some(name) = module_name(name).filter(|n| !n.is_empty())
-+            && seen.insert(name.clone())
-         {
-             out.push(name);
-         }
-@@ -6002,4 +6007,22 @@ func Total(o Order) int { return o.Qty + len(o.Note) }"#,
-             ("Note".into(), "string".into(), "-".into())
+             if i + 2 < input.len()
+                 && let (Some(hi), Some(lo)) = (hex_val(input[i + 1]), hex_val(input[i + 2]))
+             {
+@@ -1126,6 +1130,14 @@ JVBERi0xLjQ=\r\n\
          );
      }
-+
-+    #[test]
-+    fn requirements_close_inline_paren_and_deduplicate() {
-+        let go_mod = "\
-+module example.com/app
-+
-+require (
-+    golang.org/x/sync v0.8.0
-+    github.com/pkg/errors v0.9.1)
-+
-+replace github.com/pkg/errors => ../errors
-+require golang.org/x/sync v0.8.0
-+";
-+        assert_eq!(
-+            requirements(go_mod),
-+            vec!["golang.org/x/sync", "github.com/pkg/errors"]
-+        );
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `a7fc8e92` (2026-12-24)
-**Commit Message**: Merge pull request #2916 from xfurqan0/fix/array-copy-dest-argument
-
-fix(effects): mark the destination of an array copy as changed, not the source
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@
- - `gate` no longer fails its `clippy` check on a unit whose exports all take no arguments, in the languages whose crate has the JSON dispatcher (Go, Java, Kotlin, PHP, C#, PowerShell and Swift). The generated `src/lib.rs` had an unused `args` (#2921).
- - Windows: `app record`, `app replay`, `record --from-tests`, `fuzz --generator` and `profile` (also inside `go`) start a `.cmd` or `.bat` tool named without its extension, such as `npm`, `npx`, `tsc` or `gradle`. `record <crate> --from-tests -- npx jest` used to stop with "program not found".
- - C#: `analyze`, `bridge` and the other commands that read a project's exports no longer copy the list of all its type names for every file, so their time no longer grows with files times types on large projects. The output is unchanged.
-+- C#, Java and Kotlin: the array a library copy writes to is the one marked as changed. `Array.Copy(src, dst, n)` marked `src`, so the generated port took the source by `&mut` and not the destination; `System.arraycopy`, `Array.ConstrainedCopy` and `Buffer.BlockCopy` marked nothing.
- 
- ## 6.4.0 (2026-12-23)
- 
-```
-
-**File**: `src/lang/csharp.rs` (modified, +13/-0)
-```diff
-@@ -2353,6 +2353,19 @@ mod tests {
-         assert!(exports("M.cs", src)[0].mutates.is_empty(), "{src}");
-     }
  
 +    #[test]
-+    fn an_array_copy_changes_the_destination_parameter() {
-+        for call in [
-+            "Array.Copy(src, dst, src.Length)",
-+            "Array.Copy(src, 0, dst, 0, src.Length)",
-+        ] {
-+            let src = format!(
-+                "using System; public static class M {{ public static int Run(int[] src, int[] dst) {{ {call}; return dst.Length; }} }}"
-+            );
-+            assert_eq!(exports("M.cs", &src)[0].mutates, ["dst"], "{src}");
-+        }
++    fn a_soft_break_before_the_boundary_is_not_text() {
++        assert_eq!(decode_quoted_printable(b"long line="), b"long line");
++        assert_eq!(decode_quoted_printable(b"long line= "), b"long line");
++        assert_eq!(decode_quoted_printable(b"a=3D"), b"a=");
++        assert_eq!(decode_quoted_printable(b"a=\r\nb=3"), b"ab=3");
 +    }
 +
      #[test]
-     fn same_file_using_aliases_map_like_their_targets() {
-         let src = "global using Row = System.Collections.Generic.List<int>;\n\
-```
-
-**File**: `src/lang/effects.rs` (modified, +265/-17)
-```diff
-@@ -2165,40 +2165,57 @@ impl JdkHelpers {
-     }
- }
- 
--/// Grouping, Java array casts and Kotlin non-null assertions retain the
--/// caller's object. A clone, an index or another expression need not.
-+/// Grouping, Java and C# array casts and Kotlin and C# non-null assertions retain
-+/// the caller's object. A clone, an index or another expression need not.
- fn jvm_mutation_target(lang: Lang, args: &str) -> Option<&str> {
-     let mut arg = args.trim_start();
-     let mut depth = 0;
-     while let Some(tail) = arg.strip_prefix('(') {
-         arg = tail.trim_start();
--        if lang == Lang::Java
-+        if matches!(lang, Lang::Java | Lang::Csharp)
-             && !arg.starts_with('(')
-             && let Some((ty, value)) = arg.split_once(')')
--            && ty.trim_end().ends_with(']')
--            && ty
--                .chars()
--                .all(|c| is_ident(c) || c.is_whitespace() || matches!(c, '.' | '[' | ']'))
--            && (value.trim_start().starts_with(is_ident) || value.trim_start().starts_with('('))
-+            && (ty.trim_end().ends_with(']')
-+                || lang == Lang::Csharp && matches!(ty.trim_end(), "Array" | "System.Array"))
-+            && ty.chars().all(|c| {
-+                is_ident(c)
-+                    || c.is_whitespace()
-+                    || matches!(c, '.' | '[' | ']' | '<' | '>' | ',' | '?')
-+            })
-+            && value
-+                .trim_start()
-+                .starts_with(|c| is_ident(c) || matches!(c, '(' | '@'))
-         {
-             arg = value.trim_start();
-             continue;
-         }
-         depth += 1;
-     }
-+    // C# `@to` is the name `to`.
-+    if lang == Lang::Csharp {
-+        arg = arg.strip_prefix('@').unwrap_or(arg);
-+    }
-     let mut tail = arg.trim_start_matches(is_ident);
-     let name = &arg[..arg.len() - tail.len()];
-     loop {
-         tail = tail.trim_start();
--        if lang == Lang::Kotlin
--            && let Some(rest) = tail.strip_prefix("!!")
-+        let not_null = if lang == Lang::Csharp { "!" } else { "!!" };
-+        if lang != Lang::Java
-+            && let Some(rest) = tail.strip_prefix(not_null)
-         {
-             tail = rest;
-+        } else if lang == Lang::Csharp
-+            && let Some(ty) = tail.strip_prefix("as ")
-+        {
-+            // `xs as int[]` is a cast too.
-+            tail = ty.trim_start_matches(|c| is_ident(c) || matches!(c, ' ' | '.' | '[' | ']'));
-         } else if depth > 0 {
-             tail = tail.strip_prefix(')')?;
-             depth -= 1;
-         } else {
--            return (!name.is_empty() && tail.starts_with([',', ')'])).then_some(name);
-+            let ends =
-+                tail.starts_with([',', ')']) || lang == Lang::Csharp && tail.starts_with("??");
-+            return (!name.is_empty() && ends).then_some(name);
-         }
-     }
- }
-@@ -2424,7 +2441,6 @@ fn mutation(
-         (Lang::Csharp, "Array.Sort("),
-         (Lang::Csharp, "Array.Reverse("),
-         (Lang::Csharp, "Array.Fill("),
--        (Lang::Csharp, "Array.Copy("),
-     ];
-     // Go exports already have a syntax tree and the package's declarations.
-     // A second match here by name would undo their shadow and alias checks.
-@@ -2490,7 +2506,38 @@ fn mutation(
-             }
-         }
-     }
--    None
-+    copy_destination(lang, params, code)
-+}
-+
-+/// The array parameter a library copy writes to. The copy reads its first argument and changes
-+/// the destination: the third one, or the second in the short `Array.Copy(from, to, length)`.
-+fn copy_destination(lang: Lang, params: &[&str], code: &str) -> Option<String> {
-+    let copies: &[&str] = match lang {
-+        Lang::Csharp => &["Array.Copy(", "Array.ConstrainedCopy(", "Buffer.BlockCopy("],
-+        Lang::Java | Lang::Kotlin => &["System.arraycopy("],
-+        _ => return None,
-+    };
-+    copies.iter().find_map(|f| {
-+        let name = call_name(f);
-+        find_all(lang, code, f).find_map(|at| {
-+            let args = call_args(&call_text(code, at)[name.len()..])?.strip_suffix(')')?;
-+            let args = top_level_args(lang, args);
-+            // C# may name it: `destinationArray: to`, or `dst: to` for `Buffer.BlockCopy`.
-+            let named = args.iter().find_map(|arg| {
-+                let (label, value) = arg.split_once(':')?;
-+                matches!(
-+                    label.trim().trim_start_matches('@'),
-+                    "destinationArray" | "dst"
-+                )
-+                .then_some(value)
-+            });
-+            let at = if args.len() == 3 { 1 } else { 2 };
-+            let to = format!("{})", named.or_else(|| args.get(at).copied())?);
-+            let to = jvm_mutation_target(lang, &to)?;
-+            let p = params.iter().find(|p| **p == to)?;
-+            Some(format!("mutates its argument `{p}` in place ({name})"))
-+        })
-+    })
- }
- 
- /// Whether `record` keeps what a call of a top-level function did besides returning (the
-@@ -2707,15 +2754,70 @@ fn returns_text(lang: Lang,
+     fn rfc2047_split_multibyte_and_latin1_decode() {
+         // UTF-8 é (0xC3 0xA9) split across two encoded words:
 ```
 
 ---
 
-### Incident Patch 3: `8d692521` (2026-12-24)
-**Commit Message**: Merge pull request #2915 from XiaoBinGan/fix/python-class-opaque-class-params
+### Incident Patch 2: `39dfd515` (2026-12-27)
+**Commit Message**: Merge pull request #3085 from x7/fix/http-curl-get
 
-fix(python): keep class methods and constructors taking an opaque class in Python
+fix(http): put the data of curl -G in the query
 
-**File**: `src/lang/python.rs` (modified, +132/-17)
+**File**: `src/http.rs` (modified, +48/-8)
 ```diff
-@@ -696,6 +696,22 @@ fn enclosing_function(node: Node) -> Option<Node> {
-     std::iter::successors(node.parent(), |n| n.parent()).find(|n| n.kind() == "function_definition")
- }
- 
-+/// Whether a class decorator names `dataclasses.dataclass` (through an import alias too).
-+fn is_dataclass_decorator(
-+    decorator: &str,
-+    imports: &HashMap<String, String>,
-+    all_imports: &HashMap<String, String>,
-+) -> bool {
-+    let base = decorator.split('(').next().unwrap_or(decorator).trim();
-+    let first = base.split('.').next().unwrap_or(base);
-+    // A conditional import before the class can rebind the decorator; the binding is then not
-+    // certainly `dataclass`.
-+    if all_imports.get(first) != imports.get(first) {
-+        return false;
-+    }
-+    resolve_alias(base, imports).rsplit('.').next() == Some("dataclass")
-+}
-+
- /// `callee` with its first segment replaced by what that name was imported as.
- fn resolve_alias(callee: &str, aliases: &HashMap<String, String>) -> String {
-     let (first, rest) = callee.split_once('.').map_or((callee, ""), |(f, r)| (f, r));
-@@ -3096,10 +3112,18 @@ pub fn exports_in(
-             continue;
-         };
-         let name = text(name, source).to_string();
--        let dataclass = decorators.iter().any(|decorator| {
--            let base = decorator.split('(').next().unwrap_or(decorator).trim();
--            base == "dataclass" || base.ends_with(".dataclass")
-+        // Resolve decorator names through the imports in effect at the class definition:
-+        // a later re-import of the same name does not change an earlier class.
-+        let imported_aliases = import_aliases(root, source, &|node| {
-+            node.parent().is_some_and(|parent| parent.id() == root.id())
-+                && node.start_byte() < definition.start_byte()
-+        });
-+        let all_imports = import_aliases(root, source, &|node| {
-+            at_module_level(node, root) && node.start_byte() < definition.start_byte()
-         });
-+        let dataclass = decorators
-+            .iter()
-+            .any(|decorator| is_dataclass_decorator(decorator, &imported_aliases, &all_imports));
-         let typed_dict = definition
-             .child_by_field_name("superclasses")
-             .is_some_and(|bases| text(bases, source).contains("TypedDict"));
-@@ -3166,7 +3190,9 @@ pub fn exports_in(
-                         source,
-                         &opaque_class_names,
-                         &type_aliases,
-+                        &type_aliases,
-                         &type_params,
-+                        false,
-                     )
-                 {
-                     f.blocker = Some(format!(
-@@ -3180,6 +3206,7 @@ pub fn exports_in(
-                         text(hint, source),
-                         &class_names,
-                         &type_aliases,
-+                        &type_aliases,
-                         &type_params,
-                     )
-                 {
-@@ -3200,6 +3227,7 @@ pub fn exports_in(
-                     &type_aliases,
-                     &aliases,
-                     &definition_reads,
-+                    &opaque_class_names,
-                 ) else {
-                     continue;
-                 };
-@@ -3462,8 +3490,21 @@ pub fn dataclass_types(source: &str) -> Vec<crate::ts::exports::LocalType> {
-     let mut out = Vec::new();
-     for item in named_children(tree.root_node()) {
-         let (decorators, definition) = unwrap_decorated(item, source);
--        if definition.kind() != "class_definition"
--            || !decorators.iter().any(|d| d.contains("dataclass"))
-+        if definition.kind() != "class_definition" {
-+            continue;
+@@ -2033,6 +2033,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+     let mut data: Vec<Vec<u8>> = Vec::new();
+     let mut form_parts: Vec<FormPart> = Vec::new();
+     let mut json = false;
++    let mut as_query = false;
+     let mut url: Option<String> = None;
+     let mut cookies: Vec<String> = Vec::new();
+     let mut i = 0;
+@@ -2118,6 +2119,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+                 let spec = next()?;
+                 form_parts.push(parse_form_part(&spec, true, &read_file_bytes)?);
+             }
++            "-G" | "--get" => as_query = true,
+             "-A" | "--user-agent" => {
+                 headers.insert("User-Agent".to_string(), next()?);
+             }
+@@ -2188,7 +2190,32 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+         return None;
+     }
+     let rest = rest.split('#').next()?;
+-    let (host, path) = split_authority(rest);
++    let join = |chunks: &[Vec<u8>]| {
++        let mut joined = Vec::new();
++        for chunk in chunks {
++            if !joined.is_empty() {
++                joined.push(b'&');
++            }
++            joined.extend_from_slice(chunk);
 +        }
-+        // Resolve decorator names through the imports in effect at the class definition.
-+        let imports = import_aliases(tree.root_node(), source, &|node| {
-+            node.parent()
-+                .is_some_and(|parent| parent.id() == tree.root_node().id())
-+                && node.start_byte() < definition.start_byte()
-+        });
-+        let all_imports = import_aliases(tree.root_node(), source, &|node| {
-+            at_module_level(node, tree.root_node()) && node.start_byte() < definition.start_byte()
-+        });
-+        if !decorators
-+            .iter()
-+            .any(|decorator| is_dataclass_decorator(decorator, &imports, &all_imports))
-         {
-             continue;
++        joined
++    };
++    let (host, mut path) = split_authority(rest);
++    // `-G` sends the data as the query of a GET.
++    if as_query && !data.is_empty() {
++        let query = String::from_utf8(join(&data)).ok()?;
++        // curl refuses a URL with a space or a line break in it
++        if query.contains(|c: char| c.is_ascii_whitespace() || c.is_ascii_control()) {
++            return None;
++        }
++        let separator = match path.split_once('?') {
++            None => "?",
++            Some((_, "")) => "",
++            Some(_) => "&",
++        };
++        path = format!("{path}{separator}{query}");
++        data.clear();
++    }
+     if host.contains('@') {
+         return None;
+     }
+@@ -2230,13 +2257,7 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
          }
-@@ -5499,6 +5540,7 @@ fn parameters(
-     (params, blocker)
- }
+         Req::from_body_bytes(raw)
+     } else if !data.is_empty() {
+-        let mut joined = Vec::new();
+-        for chunk in data {
+-            if !joined.is_empty() {
+-                joined.push(b'&');
+-            }
+-            joined.extend_from_slice(&chunk);
+-        }
++        let joined = join(&data);
+         if !headers
+             .keys()
+             .chain(&removed)
+@@ -4287,6 +4308,25 @@ binary = true
+         assert_eq!(request.path, "/health?full=1");
+     }
  
-+#[allow(clippy::too_many_arguments)]
- fn class(
-     path: &str,
-     node: Node,
-@@ -5507,10 +5549,12 @@ fn class(
-     file_aliases: &[super::TypeAlias],
-     module_aliases: &ImportedBindings,
-     definition_reads: &HashMap<usize, String>,
-+    opaque_classes: &[String],
- ) -> Option<ExportedClass> {
-     let visible_aliases = without_type_parameter_aliases(node, source, file_aliases);
-     let visible_aliases = class_aliases(node, source, &visible_aliases);
-     let name = text(node.child_by_field_name("name")?, source).to_st
++    #[test]
++    fn curl_get_moves_the_data_into_the_query() {
++        let here = Path::new(".");
++        for (args, method, path) in [
++            ("-G -d a=1 -d b=2 http://localhost/x", "GET", "/x?a=1&b=2"),
++            ("--get http://localhost/x?z=0 -d a=1", "GET", "/x?z=0&a=1"),
++            ("-G -d a=1 'http://localhost/x?'", "GET", "/x?a=1"),
++            ("-G -d a=1 'http://localhost/x#top'", "GET", "/x?a=1"),
++            ("-X POST -G -d a=1 http://localhost/x", "POST", "/x?a=1"),
++            ("-G http://localhost/x", "GET", "/x"),
++            ("-G -d '' -d a=1 http://localhost/x", "GET", "/x?a=1"),
++        ] {
++            let req = parse_curl(&format!("curl {args}"), here, here).unwrap();
++            assert_eq!((&req.method[..], &req.path[..]), (method, path), "{args}");
++            assert!(req.body.is_none() && req.headers.is_empty(), "{args}");
++        }
++        assert!(parse_curl("curl -G -d 'a=b c' http://localhost/x", here, here).is_none());
++    }
++
+     #[test]
+     fn curl_localhost_hostname_is_case_insensitive() {
+         let here = Path::new(".");
 ```
 
-**File**: `tests/audit2_python.rs` (modified, +168/-0)
+---
+
+### Incident Patch 3: `18585373` (2026-12-27)
+**Commit Message**: Merge pull request #3084 from x7/fix/http-curl-urlencode
+
+fix(http): read curl's --data-urlencode
+
+**File**: `src/http.rs` (modified, +39/-0)
 ```diff
-@@ -345,3 +345,171 @@ fn generic_factories_preserve_type_arguments_before_dialect_mapping() {
-     );
-     assert_eq!(exported[1].blocker, None);
- }
+@@ -2079,6 +2079,23 @@ fn parse_curl(line: &str, repo: &Path, doc_dir: &Path) -> Option<Req> {
+             "-d" | "--data" | "--data-raw" | "--data-binary" | "--data-ascii" => {
+                 data.push(data_bytes(arg, next()?)?);
+             }
++            "--data-urlencode" => {
++                let value = next()?;
++                // `name=text`, `name@file`, or either without a name.
++                let at = value.find(['=', '@']);
++                let (name, text) =
++                    at.map_or(("", &value[..]), |at| (&value[..at], &value[at + 1..]));
++                let text = match at.is_some_and(|at| value[at..].starts_with('@')) {
++                    true => String::from_utf8(read_file_bytes(text)?).ok()?,
++                    false => text.to_string(),
++                };
++                let encoded = percent_encode(&text).replace("%20", "+");
++                let piece = match name {
++                    "" => encoded,
++                    _ => format!("{name}={encoded}"),
++                };
++                data.push(piece.into_bytes());
++            }
+             "--json" => {
+                 let d = next()?;
+                 let bytes = if let Some(path) = d.strip_prefix('@') {
+@@ -4241,6 +4258,28 @@ binary = true
+         assert_eq!(request.path, "/health");
+     }
+ 
++    #[test]
++    fn curl_data_urlencode_escapes_the_value_only() {
++        let root = app::temp_dir("curl-urlencode").unwrap();
++        std::fs::write(root.join("text.txt"), "a b\nc\n").unwrap();
++        let body = |args: &str| {
++            parse_curl(&format!("curl {args} http://localhost/x"), &root, &root)
++                .and_then(|req| req.body)
++        };
++        // Each expected body is what curl 8 sent to a local server.
++        for (args, sent) in [
++            ("--data-urlencode 'q=a b&c'", "q=a+b%26c"),
++            ("--data-urlencode '=a=b'", "a%3Db"),
++            ("--data-urlencode 'a b'", "a+b"),
++            ("--data-urlencode q@text.txt", "q=a+b%0Ac%0A"),
++            ("-d a=1 --data-urlencode 'q=x y'", "a=1&q=x+y"),
++        ] {
++            assert_eq!(body(args).as_deref(), Some(sent), "{args}");
++        }
++        assert_eq!(body("--data-urlencode q@gone.txt"), None);
++        std::fs::remove_dir_all(&root).unwrap();
++    }
 +
-+#[test]
-+fn a_method_that_takes_the_units_plain_class_keeps_it_in_python() {
-+    let classes = classes(
-+        "class Point:\n    def __init__(self, x: int):\n        self._x = x\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("Line is exported");
-+    let reason = rust_anything::bridge::class_reason(line, &[], false)
-+        .expect("a plain class argument cannot cross as data");
-+    assert!(
-+        reason.contains("`touches`: takes an instance of `Point`"),
-+        "reason was {reason:?}"
-+    );
-+}
-+
-+#[test]
-+fn a_constructor_that_takes_the_units_plain_class_keeps_it_in_python() {
-+    let classes = classes(
-+        "class Point:\n    def __init__(self, x: int):\n        self._x = x\n\nclass Line:\n    def __init__(self, start: Point):\n        self._start = start\n",
-+    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("Line is exported");
-+    let reason = rust_anything::bridge::class_reason(line, &[], false)
-+        .expect("a plain class argument cannot cross as data");
-+    assert!(
-+        reason.contains("constructor takes an instance of `Point`"),
-+        "reason was {reason:?}"
-+    );
-+}
-+
-+#[test]
-+fn a_method_that_takes_the_units_dataclass_can_cross() {
-+    let classes = classes(
-+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("Line is exported");
-+    assert_eq!(rust_anything::bridge::class_reason(line, &[], false), None);
-+}
-+
-+#[test]
-+fn an_annotated_receiver_is_not_an_opaque_parameter() {
-+    let classes = classes(
-+        "class Counter:\n    def __init__(self: \"Counter\") -> None:\n        self._n = 0\n\n    def value(self: \"Counter\") -> int:\n        return self._n\n",
-+    );
-+    let counter = classes.first().expect("the class is exported");
-+    assert_eq!(counter.blocker, None, "{:?}", counter.blocker);
-+    let method = counter
-+        .methods
-+        .iter()
-+        .find(|m| m.name == "value")
-+        .expect("the method is exported");
-+    assert_eq!(method.blocker, None, "{:?}", method.blocker);
-+}
-+
-+#[test]
-+fn a_class_type_parameter_named_like_a_plain_class_is_masked() {
-+    let classes = classes(
-+        "class User:\n    pass\n\nclass Box[User]:\n    def __init__(self, value: User):\n        self._value = value\n\n    def accept(self, value: User) -> int:\n        return 1\n",
-+    );
-+    let box_ = classes
-+        .iter()
-+        .find(|c| c.name == "Box")
-+        .expect("the class is exported");
-+    assert_eq!(box_.blocker, None, "{:?}", box_.blocker);
-+    let method = box_
-+        .methods
-+        .iter()
-+        .find(|m| m.name == "accept")
-+        .expect("the method is exported");
-+    assert_eq!(method.blocker, None, "{:?}", method.blocker);
-+}
-+
-+#[test]
-+fn a_class_bound_name_does_not_break_alias_target_resolution() {
-+    let classes = classes(
-+        "from typing import TypeAlias\n\nclass Point:\n    pass\n\nA: TypeAlias = Point\nB: TypeAlias = A\n\nclass Line:\n    def A(self) -> int:\n        return 1\n\n    def touch(self, p: B) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+        .iter()
-+        .find(|c| c.name == "Line")
-+        .expect("the class is exported");
-+    let reason = rust_anything::bridge::class_reason(line, &[], false)
-+        .expect("a plain class argument cannot cross as data");
-+    assert!(
-+        reason.contains("`touch`: takes an instance of `Point`"),
-+        "reason was {reason:?}"
-+    );
-+}
-+
-+#[test]
-+fn an_aliased_dataclass_decorator_is_not_an_opaque_class() {
-+    let classes = classes(
-+        "from dataclasses import dataclass as my_dataclass\n\n@my_dataclass\nclass Point:\n    x: int\n\nclass Mover:\n    def move(self, p: Point) -> bool:\n        return True\n",
-+    );
-+    let mover = classes
-+        .iter()
-+        .find(|c| c.name == "Mover")
-+        .expect("the class is exported");
-+    assert_eq!(mover.blocker, None, "{:?}", mover.blocker);
-+    let method = mover
-+        .methods
-+        .iter()
-+        .find(|m| m.name == "move")
-+        .expect("the method is exported");
-+    assert_eq!(method.blocker, None, "{:?}", method.blocker);
-+}
-+
-+#[test]
-+fn a_later_import_alias_does_not_change_an_earlier_dataclass() {
-+    let classes = classes(
-+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n\nfrom functools import cache as dataclass\n\nclass Line:\n    def touches(self, point: Point) -> bool:\n        return True\n",
-+    );
-+    let line = classes
-+ 
+     #[test]
+     fn curl_local_hosts_are_case_insensitive() {
+         let here = Path::new(".");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2942** (2026-12-24): fix(windows): start `.cmd` tools such as `npx` when named without the extension (@eyverop)
-- **PR #2939** (2026-12-24): release: publish musl Linux binaries and use them on musl hosts (@leninworld)
-- **PR #2935** (2026-12-24): Fix gate literals counting recording provenance line numbers as recorded values (@ducnt3)
-- **PR #2933** (2026-12-24): fix(c): treat a struct field naming a tagged enum as a scalar field (@XiaoBinGan)
-- **PR #2932** (2026-12-24): fix(obligations): read a front-door state saved with a UTF-8 BOM (@XiaoBinGan)
-- **PR #2928** (2026-12-24): fix(gate): allow hand-ported apps to include repository files (@iorl566)
+- **PR #3086** (2026-12-27): fix(mime): drop the soft line break at the end of a quoted-printable part (@x7)
+- **PR #3085** (2026-12-27): fix(http): put the data of curl -G in the query (@x7)
+- **PR #3084** (2026-12-27): fix(http): read curl's --data-urlencode (@x7)
+- **PR #3083** (2026-12-27): fix(http): read curl flags written together, as in -sX POST (@x7)
+- **PR #3082** (2026-12-27): fix(crates): match Python libraries by the name their code imports (@x7)
+- **PR #3081** (2026-12-27): fix(java,kotlin): read dependencies named through a Gradle version catalog (@x7)
 
 ---
 
@@ -2462,60 +2178,42 @@ fix(python): keep class methods and constructors taking an opaque class in Pytho
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in go.rs
+## X. Empirical Invariant Guard in mime.rs
 
 **RULE**:
-When implementing operations in `src/lang/go.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/mime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a0b55424`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f066d89`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lang/go.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let mut seen = HashSet::new();
-            if let Some((before, _)) = line.split_once(')') {
-                in_block = false;
-                let trimmed = before.trim();
-                (!trimmed.is_empty()).then_some(trimmed)
-            } else {
-                Some(line)
+            // The line end after the last `=` belongs to the boundary that follows the part.
+            if j == input.len() {
+                break;
             }
-            && seen.insert(name.clone())
-
     #[test]
-    fn requirements_close_inline_paren_and_deduplicate() {
-        let go_mod = "\
-module example.com/app
-
-require (
-    golang.org/x/sync v0.8.0
-    github.com/pkg/errors v0.9.1)
-
-replace github.com/pkg/errors => ../errors
-require golang.org/x/sync v0.8.0
-";
-        assert_eq!(
-            requirements(go_mod),
-            vec!["golang.org/x/sync", "github.com/pkg/errors"]
-        );
+    fn a_soft_break_before_the_boundary_is_not_text() {
+        assert_eq!(decode_quoted_printable(b"long line="), b"long line");
+        assert_eq!(decode_quoted_printable(b"long line= "), b"long line");
+        assert_eq!(decode_quoted_printable(b"a=3D"), b"a=");
+        assert_eq!(decode_quoted_printable(b"a=\r\nb=3"), b"ab=3");
     }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        } else if in_block && line == ")" {
-            in_block = false;
-            continue;
-            Some(line)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a0b55424` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f066d89` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

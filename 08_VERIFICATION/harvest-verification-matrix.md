@@ -22341,3 +22341,5 @@
 | `CYCLE-20261228-40DX` | `2026-12-28T05:54:21.813Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16240` | Yes (`2680b0aa...`) |
 | `CYCLE-20261228-49D4` | `2026-12-28T05:54:33.448Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16241` | Yes (`1b43fd94...`) |
 | `CYCLE-20261228-JM35` | `2026-12-28T06:06:29.777Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`c6f9dc79...`) |
+| `CYCLE-20261228-24LV` | `2026-12-28T06:20:53.587Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16242` | Yes (`62066fe0...`) |
+| `CYCLE-20261228-29K8` | `2026-12-28T06:21:00.008Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`1fa9be7a...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T06:06:45.716Z",
+  "last_updated": "2026-12-28T06:21:09.413Z",
   "total_records": 4920,
   "domains": {
     "A": {
@@ -22671,8 +22671,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "8f77682805a2e1575674c84874e437a7fcb5a8fd29062b8f8d04feca6f7d7cce",
-      "created_at": "2026-12-25T06:04:50.255Z"
+      "content_hash": "d4410393d756e65aab8838f4efceb93b6f1da135af51f1ab9046b6aae1c199ec",
+      "created_at": "2026-12-28T06:21:00.514Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -22731,8 +22731,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "61a4298ba2ca6009a352154e2948747332fccf6b784ce9b65aea748aa9c9cb7d",
-      "created_at": "2026-12-25T06:05:05.381Z"
+      "content_hash": "5353a223c9369201d871a313659d067b009ce015d2f9ccabca12cb7ea204736e",
+      "created_at": "2026-12-28T06:21:06.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -42801,8 +42801,8 @@
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "e61d2ca21f20dd31e2f5b3ffbc489808ab398e25b69270efb963c3cc90b49eca",
-      "created_at": "2026-12-21T04:33:45.879Z"
+      "content_hash": "8d8a220273e0164983553b16333c71cd0796f9f8596e9126f56b350899d93748",
+      "created_at": "2026-12-28T06:20:54.535Z"
     },
     "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants",
@@ -42810,8 +42810,8 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-learnings-architecture-intelligence-erkamyaman-rust-any.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "29da3a486a64defe965c087e9d392893e55330a67660d7eff24f65feee3f438e",
-      "created_at": "2026-12-21T04:34:31.025Z"
+      "content_hash": "5c3a1d7272fae62aedd18a4f7fe057c3ec9d5160449e4686733d9c589ce660eb",
+      "created_at": "2026-12-28T06:21:05.480Z"
     },
     "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants",
@@ -81327,8 +81327,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "fe199f2c20ce0bec9e6f5002979dc39f76eb5d9e64f05088cef156fc5a6c0a8f",
-      "created_at": "2026-12-28T01:46:25.206Z"
+      "content_hash": "e50c8af498d0927dba1e73b5d5137799fe7cc0dbdc6c123a15abee4064ccb816",
+      "created_at": "2026-12-28T06:21:09.413Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

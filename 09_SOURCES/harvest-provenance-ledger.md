@@ -22374,3 +22374,5 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `695a495a` | Multi-dimensional audit evidence | 2026-12-28T05:54:21.820Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `4eb6f5b3` | Multi-dimensional audit evidence | 2026-12-28T05:54:33.456Z |
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-28T06:06:29.782Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `65e1d1d4` | Multi-dimensional audit evidence | 2026-12-28T06:20:53.593Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-28T06:21:00.014Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T06:06:29.791Z",
+  "last_updated": "2026-12-28T06:21:00.027Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2661,14 +2661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-sft",
-      "content_hash": "7a868c6296136c7dad141b5700b9b5363fcfdef989d87b5d803618d454b3eb9a",
-      "verified_at": "2026-12-25T06:04:49.748Z",
+      "content_hash": "1fa9be7aef5aa69e4bfde9578662076c4d74861d9503a39afaa7aafc4a238dca",
+      "verified_at": "2026-12-28T06:21:00.026Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T06:04:49.748Z"
+      "last_updated": "2026-12-28T06:21:00.026Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "fa1ded4ce2c721865e6b8fdf1de88141cfd7e2d6183445baf2c7a64e9989c5fc",
-      "verified_at": "2026-12-25T07:46:30.468Z",
+      "content_hash": "62066fe04e96f64af336b0d34336ec56a0b3c8b36d036d6d21fb9bebf4559299",
+      "verified_at": "2026-12-28T06:20:53.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T07:46:30.468Z"
+      "last_updated": "2026-12-28T06:20:53.604Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
