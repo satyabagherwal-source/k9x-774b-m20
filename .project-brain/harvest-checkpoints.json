@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T00:03:37.435Z",
+  "last_updated": "2026-12-29T00:21:21.253Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9a33ff5ccf91ea08ae02187cce64e7e340e103d4d10a8fd00a8dc65c296a2d52",
-      "verified_at": "2026-12-28T22:08:23.127Z",
+      "content_hash": "6a1e59002fa2283f319804e60c3c818406a8b7a98fb15462eb5fecbfb48311b4",
+      "verified_at": "2026-12-29T00:21:21.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T22:08:23.127Z"
+      "last_updated": "2026-12-29T00:21:21.252Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "57e863309d80565888cf451ef34c7cf838cd9fe4d804e5e9300ed4bacad3a704",
-      "verified_at": "2026-12-26T23:05:24.629Z",
+      "content_hash": "608e1ea6e30bf3114f05fccc7018452481988019b707285df537922a4eaf1669",
+      "verified_at": "2026-12-29T00:21:05.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T23:05:24.629Z"
+      "last_updated": "2026-12-29T00:21:05.812Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "dc574946c86d610751b5c912d210aea2b3391c53ef40c427bd9645f9cf9406ee",
-      "verified_at": "2026-12-27T07:50:42.265Z",
+      "content_hash": "38e34dbfce827e96b2bec876ed2b7e5822785f64b36a1dd361c122ff846bfcc9",
+      "verified_at": "2026-12-29T00:21:17.941Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T07:50:42.265Z"
+      "last_updated": "2026-12-29T00:21:17.941Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
-      "verified_at": "2026-12-26T00:08:14.228Z",
+      "content_hash": "c789c25b906a3a4d9a832ce31774daaa927e5b76b2ba9874b4bd10bba8d7306d",
+      "verified_at": "2026-12-29T00:21:11.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T00:08:14.228Z"
+      "last_updated": "2026-12-29T00:21:11.591Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",

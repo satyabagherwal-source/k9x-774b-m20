@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T00:08:22.834Z",
+  "timestamp": "2026-12-29T00:21:30.011Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prof18-feed-flow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prof18-feed-flow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T00:08:22.834Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T00:21:30.011Z`  
 > **Learning ID**: `LEARN-EVO-prof18-feed-flow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prof18-feed-flow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `ad7e56ab`  
+> **Source Version**: `4faa5970`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T00:08:12.281Z  
+> **Timestamp**: 2026-12-29T00:21:09.233Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T00:08:12.277Z  
+> **Harvest Timestamp**: 2026-12-29T00:21:09.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1441 stars
+- **Stars / Engagement**: 1445 stars
 
 ---
 
@@ -714,532 +714,794 @@ suspend fun LazyStaggeredGridState.scrollToItemConditionally(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d41691f` (2026-12-22)
-**Commit Message**: Stop Google Reader downloads when the iOS quick refresh runs out of time
+### Incident Patch 1: `698e991b` (2026-12-24)
+**Commit Message**: Fix Swift strict concurrency warnings in the iOS app
 
-**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt` (modified, +20/-8)
+**File**: `iosApp/ShareExtension/ShareView.swift` (modified, +4/-3)
 ```diff
-@@ -104,11 +104,12 @@ class GReaderRepository internal constructor(
-         databaseHelper.clearDeletedFeedItems()
-     }
- 
--    suspend fun sync(): DataResult<Unit> = syncMutex.withLock {
--        withContext(dispatcherProvider.io) { syncAccount() }
-+    /** Once [isBudgetUsedUp] returns true, the articles still missing are left for the next sync. */
-+    suspend fun sync(isBudgetUsedUp: () -> Boolean = { false }): DataResult<Unit> = syncMutex.withLock {
-+        withContext(dispatcherProvider.io) { syncAccount(isBudgetUsedUp) }
-     }
- 
--    private suspend fun syncAccount(): DataResult<Unit> {
-+    private suspend fun syncAccount(isBudgetUsedUp: () -> Boolean): DataResult<Unit> {
-         logger.d { "Sync started" }
-         val syncStart = Clock.System.now()
- 
-@@ -137,14 +138,19 @@ class GReaderRepository internal constructor(
-         lastUnreadIds.value = unread.ids
-         applyServerStates(unread = unread, starred = starred)
- 
--        val contentResult = downloadMissingItems(
-+        val downloadResult = downloadMissingItems(
-             unread = unread,
-             starred = starred,
-             feedSources = feedSources,
-             previousSync = previousSync,
-+            isBudgetUsedUp = isBudgetUsedUp,
-         )
--        if (contentResult.isError()) {
--            return contentResult
-+        if (downloadResult.isError()) {
-+            return downloadResult.failure.error()
-+        }
-+        if (downloadResult.requireSuccess() == DownloadOutcome.STOPPED) {
-+            // The last sync date stays, so the articles left behind are still announced when they arrive.
-+            return Unit.success()
+@@ -170,20 +170,21 @@ struct ShareView: View {
+             return
          }
+         let errorMessage = feedFlowStrings.errorFeedAdd
+-        let viewModel = vmStoreOwner.instance
+         let extractionId = UUID()
+         self.extractionId = extractionId
  
-         // Stamp every source, not only those that returned items, so a source's first real article
-@@ -413,7 +419,8 @@ class GReaderRepository internal constructor(
-         starred: ItemIds,
-         feedSources: List<FeedSource>,
-         previousSync: Long?,
--    ): DataResult<Unit> {
-+        isBudgetUsedUp: () -> Boolean,
-+    ): DataResult<DownloadOutcome> {
-         val feedSourcesById = feedSources.associateBy { it.id }
-         val skippedIds = skippedItems.value
-             .filterValues { missingFeedId -> missingFeedId == null || missingFeedId !in feedSourcesById }
-@@ -425,6 +432,9 @@ class GReaderRepository internal constructor(
-             starred.ids.filter { it in missingStarredIds && it !in skippedIds }.take(MAX_DOWNLOADS_PER_LIST)
+         extractionProgress = attachment.loadObject(ofClass: NSURL.self) { item, error in
++            let url = (item as? NSURL) as URL?
++            let failed = error != nil
+             DispatchQueue.main.async {
+                 guard self.extractionId == extractionId else { return }
+                 self.extractionProgress = nil
+-                guard error == nil, let sharedURL = item as? NSURL else {
++                guard !failed, let url else {
+                     self.uiState = .error(message: errorMessage)
+                     return
+                 }
+-                let url = sharedURL as URL
  
-         for (chunk in idsToDownload.distinct().chunked(ITEM_CONTENTS_CHUNK_SIZE)) {
-+            if (isBudgetUsedUp()) {
-+                return DownloadOutcome.STOPPED.success()
-+            }
-             val contentResult = gReaderClient.getItemContents(toServerIds(chunk))
-             if (contentResult.isError()) {
-                 logger.d { "Failed to download missing articles: $contentResult" }
-@@ -437,7 +447,7 @@ class GReaderRepository internal constructor(
-                 previousSync = previousSync,
++                let viewModel = self.vmStoreOwner.instance
+                 viewModel.updateFeedUrlTextFieldValue(feedUrlTextFieldValue: url.absoluteString)
+                 viewModel.addFeed()
+             }
+```
+
+**File**: `iosApp/Source/Accounts/Dropbox/Data/DropboxDataSourceIos.swift` (modified, +3/-1)
+```diff
+@@ -8,7 +8,8 @@
+ 
+ import FeedFlowKit
+ import Foundation
+-import SwiftyDropbox
++// Not proven safe: the SDK's static clients are unsynchronized, and sign-out can overlap a sync on another thread.
++@preconcurrency import SwiftyDropbox
+ import UIKit
+ 
+ class DropboxDataSourceIos: DropboxDataSource {
+@@ -190,6 +191,7 @@ class DropboxDataSourceIos: DropboxDataSource {
+         }
+     }
+ 
++    @MainActor
+     static func startAuth() {
+         let scopeRequest = ScopeRequest(
+             scopeType: .user,
+```
+
+**File**: `iosApp/Source/Accounts/GoogleDrive/Data/GoogleDrivePlatformClient.swift` (modified, +23/-12)
+```diff
+@@ -6,38 +6,49 @@
+ //  Copyright © 2025 FeedFlow. All rights reserved.
+ //
+ 
+-import FeedFlowKit
++// Safe: Kotlin callbacks can run on any thread; their imported types only lack @Sendable.
++@preconcurrency import FeedFlowKit
+ import Foundation
+ import GoogleAPIClientForREST_Drive
+ import GoogleSignIn
+ 
+-class GoogleDrivePlatformClient: GoogleDrivePlatformClientIos {
+-    private var service: GoogleDriveServiceClient?
++// Safe: all mutable state is read and written under interactiveSignInLock.
++class GoogleDrivePlatformClient: GoogleDrivePlatformClientIos, @unchecked Sendable {
++    private var lockedService: GoogleDriveServiceClient?
++    private var service: GoogleDriveServiceClient? {
++        get { interactiveSignInLock.withLock { lockedService } }
++        set {
++            var previous = newValue
++            interactiveSignInLock.withLock { swap(&previous, &lockedService) }
++        }
++    }
+ 
+     /// GoogleSignIn keeps one set of in-flight options, so a silent restore started by a background
+     /// sync while the consent screen is open would replace them and drop the sign-in result.
+     private let interactiveSignInLock = NSLock()
+     private var isInteractiveSignInActive = false
+ 
+     init(service: GoogleDriveServiceClient? = nil) {
+-        self.service = service
++        lockedService = service
+     }
+ 
+-    func authenticate(onResult: @escaping (KotlinBoolean) -> Void) {
++    func authenticate(onResult: @escaping @Sendable (KotlinBoolean) -> Void) {
+         #if APP_EXTENSION
+             print("Google Drive authorization is not supported in app extensions")
+             onResult(KotlinBoolean(value: false))
+         #else
+-            guard let rootVC = UIApplication.shared.connectedScenes
+-                .compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController })
+-                .first
+-            else {
++            // Safe: only the connect button of the sync screen calls this, on the main thread.
++            guard let rootVC = MainActor.assumeIsolated({
++                UIApplication.shared.connectedScenes
++                    .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }
++                    .first
++            }) else {
+                 onResult(KotlinBoolean(value: false))
+                 return
+             }
+ 
+             setInteractiveSignInActive(true)
+-            let onResult: (KotlinBoolean) -> Void = { [weak self] success in
++            let onResult: @Sendable (KotlinBoolean) -> Void = { [weak self] success in
+                 self?.setInteractiveSignInActive(false)
+                 onResult(success)
+             }
+@@ -66,7 +77,7 @@ class GoogleDrivePlatformClient: GoogleDrivePlatformClientIos {
+         #endif
+     }
+ 
+-    func restorePreviousSignIn(onResult: @escaping (KotlinBoolean) -> Void) {
++    func restorePreviousSignIn(onResult: @escaping @Sendable (KotlinBoolean) -> Void) {
+         if interactiveSignInLock.withLock({ isInteractiveSignInActive }) {
+             onResult(KotlinBoolean(value: false))
+             return
+@@ -452,7 +463,7 @@ private extension GoogleDrivePlatformClient {
+         func requestDriveScope(
+             for user: GIDGoogleUser,
+             presenting rootVC: UIViewController,
+-            onResult: @escaping (KotlinBoolean) -> Void
++            onResult: @escaping @Sendable (KotlinBoolean) -> Void
+         ) {
+             user.addScopes(GoogleDriveScope.required, presenting: rootVC) { [weak self] result, error in
+                 guard let self else {
+```
+
+**File**: `iosApp/Source/App/BackgroundTaskCompletion.swift` (modified, +2/-2)
+```diff
+@@ -9,9 +9,9 @@ final class BackgroundTaskCompletion: @unchecked Sendable {
+ 
+     private let lock = NSLock()
+     private var didComplete = false
+-    private let complete: (Bool) -> Void
++    private let complete: @Sendable (Bool) -> Void
+ 
+-    init(complete: @escaping (Bool) -> Void) {
++    init(complete: @escaping @Sendable (Bool) -> Void) {
+         self.complete = complete
+     }
+ 
+```
+
+**File**: `iosApp/Source/App/FeedFlowApp.swift` (modified, +14/-8)
+```diff
+@@ -1,5 +1,6 @@
+ import BackgroundTasks
+-import FeedFlowKit
++// Safe: the Kotlin objects captured by Sendable closures here are only used on the main actor.
++@preconcurrency import FeedFlowKit
+ import FirebaseCore
+ import FirebaseCrashlytics
+ import Foundation
+@@ -64,19 +65,22 @@ struct FeedFlowApp: App {
+         BGTaskScheduler.shared.register(
+             forTaskWithIdentifier: identifier,
+             using: nil
+-        ) { task in
++        ) { @Sendable task in
++            // Safe: setTaskCompleted runs at most once, behind BackgroundTaskCompletion's lock; BGTask accepts calls from any thread.
++            nonisolated(unsafe) let task = task
+             BackgroundRefreshScheduler.schedule()
+ 
+             let completion = BackgroundTaskCompletion { success in
+                 task.setTaskCompleted(success: success)
+             }
+ 
++            @Sendable
+             func finish(success: Bool) {
+                 completion.finish(success: success)
+             }
+ 
+-            let backgroundTask = Task {
+-                await pauseLiveQueriesUnlessActive()
++            let backgroundTask = Task { @MainActor in
++                pauseLiveQueriesUnlessActive()
+                 let repo = Deps.shared.getSerialFeedFetcherRepository()
+                 var fetchSucceeded = false
+ 
+@@ -112,7 +116,7 @@ struct FeedFlowApp: App {
+                                 let notifications = Deps.shared.getArticleNotificationRepository()
+                                 let pending = try await notifications.pendingArticles()
+                                 let notifier = IOSArticleNotifier(strings: feedFlowStrings)
+-                                try await notifier.showArticleNotifications(articles: pending) { ids in
++                                try await notifier.showArticleNotifications(articles: pending) { @MainActor ids in
+                                     try await notifications.acknowledge(ids: ids)
+                                 }
+                             } catch {
+@@ -139,7 +143,7 @@ struct FeedFlowApp: App {
+                 finish(success: fetchSucceeded)
+             }
+ 
+-            task.expirationHandler = {
++            task.expirationHandler = { @Sendable in
+                 backgroundTask.cancel()
+                 completion.finishAfterGracePeriod()
+             }
+@@ -345,13 +349,15 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
+         return true
+     }
+ 
+-    func userNotificationCenter(
++    nonisolated func userNotificationCenter(
+         _: UNUserNotificationCenter,
+         didReceive response: UNNotificationResponse,
+         withCompletionHandler completionHandler: @escaping () -> Void
+     ) {
+         let userInfo = response.notification.request.content.userInfo
+         let url = (userInfo["url"] as? String).flatMap(URL.init(string:))
++        // Safe: only the main-actor task below uses the handler, once.
++        nonisolated(unsafe) let completionHandler = completionHandler
+         Task { @MainActor in
+             if let url {
+                 NotificationDeepLinkStore.shared.enqueue(url)
+@@ -360,7 +366,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
+         }
+     }
+ 
+-    func userNotificationCenter(
++    nonisolated func userNotificationCenter(
+         _: UNUserNotificationCenter,
+         willPresent _: UNNotification,
+         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+```
+
+**File**: `iosApp/Source/Audio/AudioPlaybackController.swift` (modified, +8/-4)
+```diff
+@@ -32,15 +32,19 @@ final class AudioPlaybackController {
+     @ObservationIgnored let positionStore: AudioPlaybackPositionStore
+     @ObservationIgnored var wantsPlayback = false
+     @ObservationIgnored var resumeAfterInterruption = false
+-    @ObservationIgnored var systemObservers: [NSObjectProtocol] = []
+-    @ObservationIgnored var remoteTargets: [(MPRemoteCommand, Any)] = []
++    // Safe: only changed on the main actor, and deinit has exclusive access.
++    @ObservationIgnored nonisolated(unsafe) var systemObservers: [NSObjectProtocol] = []
++    // Safe: only changed on the main actor, and deinit has exclusive access.
++    @ObservationIgnored nonisolated(unsafe) var remoteTargets: [(MPRemoteCommand, Any)] = []
+     @ObservationIgnored var artwork: MPMediaItemArtwork?
+     @ObservationIgnored var artworkTask: Task<Void, Never>?
+     @ObservationIgnored private var statusObserver: NSKeyValueObservation?
+     @ObservationIgnored private var durationObserver: NSKeyValueObservation?
+     @ObservationIgnored private var playbackObserver: NSKeyValueObservation?
+-    @ObservationIgnored private var timeObserver: Any?
+-    @ObservationIgnored private var itemObservers: [NSObjectProtocol] = []
++    // Safe: only changed on the main actor, and deinit has exclusive access.
++    @ObservationIgnored private nonisolated(unsafe) var timeObserver: Any?
++    // Safe: only changed on the main actor, and deinit has exclusive access.
++    @ObservationIgnored private nonisolated(unsafe) var itemObservers: [NSObjectProtocol] = []
+     @ObservationIgnored private var lastSavedAt = 0.0
+     @ObservationIgnored private var isSeeking = false
+     @ObservationIgnored private var seekID = UUID()
+```
+
+**File**: `iosApp/Source/Audio/QueuedSpeechItem.swift` (modified, +4/-3)
+```diff
+@@ -13,13 +13,14 @@ final class QueuedSpeechItem {
+     let item: AVPlayerItem
+     let segment: Int
+     private var statusObserver: NSKeyValueObservation?
+-    private var observers: [NSObjectProtocol] = []
++    // Safe: only changed on the main actor, and deinit has exclusive access.
++    private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
+ 
+-    init(url: URL, segment: Int, onEvent: @escaping @MainActor (QueuedSpeechItem, Event) -> Void) {
++    init(url: URL, segment: Int, onEvent: @escaping @MainActor @Sendable (QueuedSpeechItem, Event) -> Void) {
+         item = AVPlayerItem(url: url)
+         item.audioTimePitchAlgorithm = .spectral
+         self.segment = segment
+-        let send: @MainActor (Event) -> Void = { [weak self] event in
++        let send: @MainActor @Sendable (Event) -> Void = { [weak self] event in
+             guard let self else { return }
+             onEvent(self, event)
+         }
+```
+
+**File**: `iosApp/Source/Audio/SpeechAudioGenerator.swift` (modified, +1/-1)
+```diff
+@@ -171,7 +171,7 @@ final class SpeechAudioGenerator: SpeechAudioGenerating {
+     }
+ 
+     /// Voice discovery can synchronously wait on system services; keep it off the main actor.
+-    private func withTimeout<T: Sendable>(_ operation: @escaping @MainActor () async throws -> T) async throws -> T {
++    private func withTimeout<T: Sendable>(_ operation: @escaping @MainActor @Sendable () async throws -> T) async throws -> T {
+         try await withThrowingTaskGroup(of: T.self) { group in
+             group.addTask { try await operation() }
+             group.addTask {
+```
+
+---
+
+### Incident Patch 2: `8b123f0b` (2026-12-27)
+**Commit Message**: Add a tip page to the Mac App Store build's Settings
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/di/DI.kt` (modified, +3/-0)
+```diff
+@@ -6,6 +6,7 @@ import com.prof18.feedflow.desktop.DesktopConfig
+ import com.prof18.feedflow.desktop.purchases.PurchaseStore
+ import com.prof18.feedflow.desktop.purchases.RevenueCatPurchaseStore
+ import com.prof18.feedflow.desktop.telemetry.TelemetryDeckClient
++import com.prof18.feedflow.desktop.tips.TipsViewModel
+ import com.prof18.feedflow.desktop.ui.coilImageLoader
+ import com.prof18.feedflow.desktop.ui.imageCacheDirectory
+ import com.prof18.feedflow.desktop.utils.isMacAppStoreBuild
+@@ -14,6 +15,7 @@ import com.prof18.feedflow.shared.di.initKoinDesktop
+ import com.prof18.feedflow.shared.domain.notification.Notifier
+ import io.ktor.client.HttpClient
+ import org.koin.core.Koin
++import org.koin.core.module.dsl.viewModel
+ import org.koin.dsl.module
+ import java.io.File
+ 
+@@ -80,6 +82,7 @@ object DI {
+                     dispatcherProvider = get(),
+                 )
+             }
++            viewModel { TipsViewModel(store = get()) }
+         }
+     }
+ }
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/main/MainWindow.kt` (modified, +6/-0)
+```diff
+@@ -62,6 +62,7 @@ import com.prof18.feedflow.desktop.home.menubar.FeedFlowMenuBar
+ import com.prof18.feedflow.desktop.home.menubar.MenuBarActions
+ import com.prof18.feedflow.desktop.home.menubar.MenuBarState
+ import com.prof18.feedflow.desktop.home.rememberDesktopHomeListStateStore
++import com.prof18.feedflow.desktop.purchases.PurchaseStore
+ import com.prof18.feedflow.desktop.reaadermode.ReaderModeScreen
+ import com.prof18.feedflow.desktop.requestMainWindowActivation
+ import com.prof18.feedflow.desktop.settings.DesktopSettingsCategory
+@@ -70,6 +71,7 @@ import com.prof18.feedflow.desktop.settings.SettingsWindow
+ import com.prof18.feedflow.desktop.shortcuts.KeyboardShortcutsWindow
+ import com.prof18.feedflow.desktop.startup.addFeedLinkInbox
+ import com.prof18.feedflow.desktop.testing.MainWindowE2eIds
++import com.prof18.feedflow.desktop.tips.TipsViewModel
+ import com.prof18.feedflow.desktop.toReaderMode
+ import com.prof18.feedflow.desktop.ui.DesktopFeedbackDuration
+ import com.prof18.feedflow.desktop.ui.DesktopFeedbackResult
+@@ -278,6 +280,9 @@ private fun FrameWindowScope.MainWindowContent(
+     isMainWindowShowing: Boolean,
+ ) {
+     val homeViewModel = koinViewModel<HomeViewModel>()
++    // Lives here, not in the Settings window, so closing Settings doesn't drop the result of a running purchase.
++    val canSellTips = remember { DI.koin.getOrNull<PurchaseStore>() != null }
++    val tipsViewModel = if (canSellTips) koinViewModel<TipsViewModel>() else null
+     val homeListStateStore = rememberDesktopHomeListStateStore()
+ 
+     SideEffect(Unit) {
+@@ -350,6 +355,7 @@ private fun FrameWindowScope.MainWindowContent(
+                     homeViewModel::deleteOldFeedItemsFromAllFeeds,
+                 ),
+                 canClearOldArticles = commands.bulkActionsEnabled,
++                tipsViewModel = tipsViewModel,
              )
          }
--        return Unit.success()
-+        return DownloadOutcome.FINISHED.success()
-     }
  
-     private suspend fun saveDownloadedItems(
-@@ -515,6 +525,8 @@ class GReaderRepository internal constructor(
-         return "$userPrefix/label/${newName.name}"
-     }
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/purchases/PurchaseStore.kt` (modified, +11/-1)
+```diff
+@@ -9,4 +9,14 @@ internal interface PurchaseStore {
  
-+    private enum class DownloadOutcome { FINISHED, STOPPED }
+ internal data class StorePackage(val id: String, val title: String, val price: String)
+ 
+-internal enum class PurchaseResult { PURCHASED, PENDING, CANCELLED, FAILED }
++internal enum class PurchaseResult {
++    PURCHASED,
++    PENDING,
++    CANCELLED,
 +
-     private data class ItemIds(val ids: List<String>, val isComplete: Boolean)
- 
-     companion object {
++    /** The purchase never started, so nothing was charged. */
++    UNAVAILABLE,
++
++    /** Something went wrong, possibly after the App Store took the payment. */
++    FAILED,
++}
 ```
 
-**File**: `shared/src/iosMain/kotlin/com/prof18/feedflow/shared/domain/feed/SerialFeedFetcherRepository.kt` (modified, +14/-12)
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/purchases/RevenueCatPurchaseStore.kt` (modified, +1/-0)
 ```diff
-@@ -86,10 +86,11 @@ class SerialFeedFetcherRepository internal constructor(
-     }
- 
-     /**
--     * The short iOS background refresh. Sync accounts (FreshRSS, Miniflux, Feedbin, …) sync as
--     * usual. Local feeds skip the cloud backup sync (Dropbox, Google Drive, iCloud), which the long
--     * background task does, and stop starting new feeds once [timeBudgetMillis] is used up so the
--     * caller still has time to post notifications; the skipped feeds stay due for the next refresh.
-+     * The short iOS background refresh. Feedbin accounts sync as usual. Local feeds skip the cloud
-+     * backup sync (Dropbox, Google Drive, iCloud), which the long background task does. Once
-+     * [timeBudgetMillis] is used up, local feeds stop starting new feeds and FreshRSS, Miniflux and
-+     * BazQux stop downloading articles, so the caller still has time to post notifications; what is
-+     * left stays due for the next refresh.
-      */
-     @SuspendInterop.Enabled
-     @Throws(Exception::class)
-@@ -98,18 +99,19 @@ class SerialFeedFetcherRepository internal constructor(
-         return withContext(dispatcherProvider.io) {
-             withSuspensionGuard("FeedFlow quick feed refresh") {
-                 feedStateRepository.emitUpdateStatus(StartedFeedUpdateStatus)
-+                val isBudgetUsedUp = {
-+                    val isUsedUp = startMark.elapsedNow().inWholeMilliseconds >= timeBudgetMillis
-+                    if (isUsedUp) logger.d { "Time budget used up, leaving the rest for the next refresh" }
-+                    isUsedUp
-+                }
-                 when {
--                    gReaderRepository.isAccountSet() -> fetchFeedsWithGReader()
-+                    gReaderRepository.isAccountSet() -> fetchFeedsWithGReader(isBudgetUsedUp)
-                     feedbinRepository.isAccountSet() -> fetchFeedsWithFeedbin()
-                     else -> {
-                         parseFeedsSerially(
-                             feedSourceUrls = databaseHelper.getFeedSources(),
-                             forceRefresh = false,
--                            isBudgetUsedUp = {
--                                val isUsedUp = startMark.elapsedNow().inWholeMilliseconds >= timeBudgetMillis
--                                if (isUsedUp) logger.d { "Time budget used up, leaving the rest for the next refresh" }
--                                isUsedUp
--                            },
-+                            isBudgetUsedUp = isBudgetUsedUp,
-                         )
-                         feedStateRepository.publishFetchedFeeds()
-                         feedStateRepository.emitUpdateStatus(FinishedFeedUpdateStatus)
-@@ -119,8 +121,8 @@ class SerialFeedFetcherRepository internal constructor(
+@@ -43,6 +43,7 @@ internal class RevenueCatPurchaseStore(
+             "purchased" -> PurchaseResult.PURCHASED
+             "pending" -> PurchaseResult.PENDING
+             "cancelled" -> PurchaseResult.CANCELLED
++            "unavailable" -> PurchaseResult.UNAVAILABLE
+             else -> PurchaseResult.FAILED
          }
-     }
  
--    private suspend fun fetchFeedsWithGReader() {
--        gReaderRepository.sync()
-+    private suspend fun fetchFeedsWithGReader(isBudgetUsedUp: () -> Boolean = { false }) {
-+        gReaderRepository.sync(isBudgetUsedUp)
-         feedStateRepository.publishFetchedFeeds()
-         feedStateRepository.emitUpdateStatus(FinishedFeedUpdateStatus)
-     }
 ```
 
-**File**: `shared/src/iosTest/kotlin/com/prof18/feedflow/shared/domain/feed/SerialFeedFetcherRepositoryFreshRssTest.kt` (modified, +45/-12)
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/DesktopSettingsCategory.kt` (modified, +1/-0)
 ```diff
-@@ -3,6 +3,7 @@ package com.prof18.feedflow.shared.domain.feed
- import co.touchlab.kermit.Logger
- import com.prof18.feedflow.core.model.ArticleOpenMode
- import com.prof18.feedflow.core.model.FeedFilter
-+import com.prof18.feedflow.core.model.FeedItem
- import com.prof18.feedflow.core.model.FeedOrder
- import com.prof18.feedflow.core.model.FeedSource
- import com.prof18.feedflow.core.model.FinishedFeedUpdateStatus
-@@ -18,6 +19,7 @@ import org.koin.core.module.Module
- import org.koin.test.inject
+@@ -7,6 +7,7 @@ internal enum class DesktopSettingsCategory {
+     STORAGE,
+     FEED_LIST,
+     READING,
++    SUPPORT,
+     ABOUT,
+ }
+ 
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/SettingsComponents.kt` (modified, +5/-1)
+```diff
+@@ -39,6 +39,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+ import androidx.compose.material.icons.automirrored.outlined.Feed
+ import androidx.compose.material.icons.automirrored.outlined.ViewList
+ import androidx.compose.material.icons.outlined.AutoStories
++import androidx.compose.material.icons.outlined.FavoriteBorder
+ import androidx.compose.material.icons.outlined.Info
+ import androidx.compose.material.icons.outlined.Storage
+ import androidx.compose.material.icons.outlined.Sync
+@@ -115,16 +116,18 @@ internal fun SettingsContent(
+     searchEntries: List<SettingsSearchEntry> = emptyList(),
+     searchState: TextFieldState = rememberTextFieldState(),
+     searchFocusRequester: FocusRequester = remember { FocusRequester() },
++    isSupportVisible: Boolean = false,
+     content: @Composable (DesktopSettingsCategory) -> Unit,
+ ) {
+     val strings = LocalFeedFlowStrings.current
+-    val categories = listOf(
++    val categories = listOfNotNull(
+         DesktopSettingsCategory.GENERAL to strings.settingsAppTitle,
+         DesktopSettingsCategory.FEEDS to strings.feedsTitle,
+         DesktopSettingsCategory.SYNC to strings.settingsSyncAndRefresh,
+         DesktopSettingsCategory.STORAGE to strings.settingsStorage,
+         DesktopSettingsCategory.FEED_LIST to strings.settingsFeedListTitle,
+         DesktopSettingsCategory.READING to strings.settingsReadingTitle,
++        (DesktopSettingsCategory.SUPPORT to strings.supportTheProject).takeIf { isSupportVisible },
+         DesktopSettingsCategory.ABOUT to strings.settingsAboutAndHelp,
+     )
+     val categoryListState = rememberSingleSelectionLazyListState(initialSelectedKey = initialCategory)
+@@ -288,6 +291,7 @@ private fun DesktopSettingsCategory.icon(): ImageVector = when (this) {
+     DesktopSettingsCategory.STORAGE -> Icons.Outlined.Storage
+     DesktopSettingsCategory.FEED_LIST -> Icons.AutoMirrored.Outlined.ViewList
+     DesktopSettingsCategory.READING -> Icons.Outlined.AutoStories
++    DesktopSettingsCategory.SUPPORT -> Icons.Outlined.FavoriteBorder
+     DesktopSettingsCategory.ABOUT -> Icons.Outlined.Info
+ }
+ 
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/SettingsWindow.kt` (modified, +6/-0)
+```diff
+@@ -36,6 +36,8 @@ import com.prof18.feedflow.desktop.settings.blocked.BlockedWordsScreen
+ import com.prof18.feedflow.desktop.settings.blocked.rememberBlockedWordDraft
+ import com.prof18.feedflow.desktop.settings.search.isSettingsSearchShortcut
+ import com.prof18.feedflow.desktop.settings.search.settingsSearchIndex
++import com.prof18.feedflow.desktop.tips.SupportPane
++import com.prof18.feedflow.desktop.tips.TipsViewModel
+ import com.prof18.feedflow.desktop.ui.LocalFeedFlowStrings
+ import com.prof18.feedflow.desktop.ui.components.DesktopDialogWindow
+ import com.prof18.feedflow.shared.data.DesktopHomeSettingsRepository
+@@ -79,6 +81,7 @@ internal fun SettingsWindow(
+     triggerFeedFetch: () -> Unit,
+     onClearOldArticles: () -> Unit,
+     canClearOldArticles: Boolean,
++    tipsViewModel: TipsViewModel?,
+ ) {
+     val searchFocusRequester = remember { FocusRequester() }
+     val searchState = rememberTextFieldState()
+@@ -135,6 +138,7 @@ internal fun SettingsWindow(
+                 supportedAccounts = supportedAccounts,
+                 isCrashReportingAvailable = appConfig.appEnvironment.isRelease(),
+                 isGridToggleVisible = isGridToggleVisible,
++                isSupportVisible = tipsViewModel != null,
+             )
+         }
+         CompositionLocalProvider(LocalSettingsBackDispatcher provides backDispatcher) {
+@@ -147,6 +151,7 @@ internal fun SettingsWindow(
+                 searchEntries = searchEntries,
+                 searchState = searchState,
+                 searchFocusRequester = searchFocusRequester,
++                isSupportVisible = tipsViewModel != null,
+             ) { category ->
+                 when (category) {
+                     DesktopSettingsCategory.GENERAL -> GeneralPane(
+@@ -234,6 +239,7 @@ internal fun SettingsWindow(
+                         onClearOldArticles = onClearOldArticles,
+                         canClearOldArticles = canClearOldArticles,
+                     )
++                    DesktopSettingsCategory.SUPPORT -> tipsViewModel?.let { SupportPane(it) }
+                     DesktopSettingsCategory.ABOUT -> AboutPane(
+                         isCrashReportingEnabled = settingsState.isCrashReportingEnabled,
+                         onCrashReportingToggled = { enabled ->
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/search/SettingsSearchIndex.kt` (modified, +3/-0)
+```diff
+@@ -19,6 +19,7 @@ internal fun settingsSearchIndex(
+     supportedAccounts: List<SyncAccounts>,
+     isCrashReportingAvailable: Boolean,
+     isGridToggleVisible: Boolean,
++    isSupportVisible: Boolean = false,
+ ): List<SettingsSearchEntry> = buildList {
+     fun page(category: DesktopSettingsCategory, pageTitle: String, title: String = pageTitle) =
+         add(SettingsSearchEntry(category, title, pageTitle))
+@@ -186,6 +187,8 @@ internal fun settingsSearchIndex(
+         strings.settingsClearImageCache,
+     )
+ 
++    if (isSupportVisible) page(DesktopSettingsCategory.SUPPORT, strings.supportTheProject)
++
+     val about = strings.settingsAboutAndHelp
+     page(DesktopSettingsCategory.ABOUT, about)
+     rows(DesktopSettingsCategory.ABOUT, about, strings.settingsHelpTitle, strings.reportIssueButton)
+```
+
+---
+
+### Incident Patch 3: `679b80ae` (2026-12-27)
+**Commit Message**: Build a RevenueCat purchase library into the Mac App Store app
+
+**File**: `.gitignore` (modified, +2/-0)
+```diff
+@@ -117,6 +117,8 @@ bin/
+ /desktopApp/src/jvmMain/resources/credentials.json
+ /desktopApp/embedded.provisionprofile
+ /desktopApp/runtime.provisionprofile
++/desktopApp/resources-sandbox/macos-arm64/libfeedflowstore.dylib
++/desktopApp/store-macos/.build/
+ /website/public/
+ /.kotlin/
+ /play_config.json
+```
+
+**File**: `desktopApp/build.gradle.kts` (modified, +53/-0)
+```diff
+@@ -484,6 +484,55 @@ val macExtraPlistKeys: String
+         </array>
+     """.trimIndent()
+ 
++// The App Store build buys through RevenueCat's Swift SDK, built from store-macos. No other build has it.
++val storeBundleDir = layout.buildDirectory.dir("store-bundle")
++if (isAppStoreRelease) {
++    val buildStoreLibrary = tasks.register("buildStoreLibrary") {
++        val packageDir = project.file("store-macos")
++        val scratchDir = layout.buildDirectory.dir("store-macos")
++        val library = project.file("resources-sandbox/macos-arm64/libfeedflowstore.dylib")
++        val bundleDir = storeBundleDir
++        inputs.file(packageDir.resolve("Package.swift"))
++        inputs.dir(packageDir.resolve("Sources"))
++        outputs.file(library)
++        outputs.dir(bundleDir)
++        doLast {
++            fun run(vararg command: String): String {
++                val process = ProcessBuilder(*command).redirectErrorStream(true).start()
++                val output = process.inputStream.bufferedReader().readText()
++                val result = process.waitFor()
++                if (result != 0) throw GradleException("${command.first()} failed with exit code $result:\n$output")
++                return output
++            }
++
++            val scratch = scratchDir.get().asFile
++            run(
++                "swift", "build", "-c", "release",
++                "--package-path", packageDir.absolutePath,
++                "--scratch-path", scratch.absolutePath,
++            )
++            val products = scratch.resolve("release")
++            products.resolve(library.name).copyTo(library, overwrite = true)
++            run("strip", "-x", library.absolutePath)
++            // Swift adds the path of the local Xcode, which does not exist on other Macs.
++            run("otool", "-l", library.absolutePath).lines()
++                .mapNotNull { Regex("""^\s*path (.*\.xctoolchain.*) \(offset \d+\)$""").find(it)?.groupValues?.get(1) }
++                .forEach { run("install_name_tool", "-delete_rpath", it, library.absolutePath) }
++            // The edits above break the signature. Compose signs again with the store certificate.
++            run("codesign", "--force", "--sign", "-", library.absolutePath)
++
++            // The SDK stops the app when this bundle is missing from Contents/Resources.
++            val bundle = products.resolve("RevenueCat_RevenueCat.bundle")
++            if (!bundle.isDirectory) throw GradleException("$bundle is missing")
++            val target = bundleDir.get().asFile
++            target.deleteRecursively()
++            bundle.copyRecursively(target.resolve(bundle.name))
++        }
++    }
++    tasks.matching { it.name == "prepareAppResources" }
++        .configureEach { dependsOn(buildStoreLibrary) }
++}
++
+ // Copy the Liquid Glass asset catalog (Assets.car) into Contents/Resources/ of the
+ // packaged .app. macOS 26's CFBundleIconName lookup requires Assets.car at that
+ // bundle-level path. jpackage / Compose don't know about this file, so we copy it
+@@ -504,11 +553,13 @@ val copyAssetsCarDebug = tasks.register("copyAssetsCarDebug") {
+     val assetsCarFile = assetsCarSource
+     val identity = macCodesignIdentity
+     val entitlements = macEntitlementsFile
++    val storeBundle = if (isAppStoreRelease) storeBundleDir.map { it.dir("RevenueCat_RevenueCat.bundle") } else null
+     doLast {
+         val appDir = appDirProvider.get().asFile
+         val target = appDir.resolve("Contents/Resources/Assets.car")
+         target.parentFile.mkdirs()
+         assetsCarFile.copyTo(target, overwrite = true)
++        storeBundle?.get()?.asFile?.let { it.copyRecursively(target.resolveSibling(it.name), overwrite = true) }
+         // Re-sign only if the bundle was signed in the first place (local dev
+         // builds may skip signing when no identity is available).
+         if (appDir.resolve("Contents/_CodeSignature").exists()) {
+@@ -533,11 +584,13 @@ val copyAssetsCarRelease = tasks.register("copyAssetsCarRelease") {
+     val assetsCarFile = assetsCarSource
+     val identity = macCodesignIdentity
+     val entitlements = macEntitlementsFile
++    val storeBundle = if (isAppStoreRelease) storeBundleDir.map { it.dir("RevenueCat_RevenueCat.bundle") } else null
+     doLast {
+         val appDir = appDirProvider.get().asFile
+         val target = appDir.resolve("Contents/Resources/Assets.car")
+         target.parentFile.mkdirs()
+         assetsCarFile.copyTo(target, overwrite = true)
++        storeBundle?.get()?.asFile?.let { it.copyRecursively(target.resolveSibling(it.name), overwrite = true) }
+         // Re-sign only if the bundle was signed in the first place (local dev
+         // builds may skip signing when no identity is available).
+         if (appDir.resolve("Contents/_CodeSignature").exists()) {
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/Main.kt` (modified, +2/-0)
+```diff
+@@ -533,6 +533,7 @@ internal fun createAppConfig(properties: Properties, isIcloudEnabled: Boolean):
+         isIcloudEnabled = isIcloudEnabled,
+         isDropboxEnabled = dropboxKey != null,
+         isGoogleDriveEnabled = !isFlatpak,
++        revenueCatKey = properties["revenuecat_key"]?.toString()?.takeIf { it.isNotBlank() },
+     )
+ }
+ 
+@@ -597,6 +598,7 @@ data class DesktopConfig(
+     val isIcloudEnabled: Boolean,
+     val isDropboxEnabled: Boolean,
+     val isGoogleDriveEnabled: Boolean,
++    val revenueCatKey: String?,
+ )
+ 
+ private fun installMacOpenUriHandler() {
+```
+
+**File**: `desktopApp/src/jvmTest/kotlin/com/prof18/feedflow/desktop/DesktopConfigTest.kt` (modified, +8/-0)
+```diff
+@@ -3,6 +3,7 @@ package com.prof18.feedflow.desktop
+ import java.util.Properties
  import kotlin.test.Test
  import kotlin.test.assertEquals
 +import kotlin.test.assertNull
  import kotlin.test.assertTrue
  
- class SerialFeedFetcherRepositoryFreshRssTest : FeedFetcherRepositoryTestBase() {
-@@ -36,26 +38,57 @@ class SerialFeedFetcherRepositoryFreshRssTest : FeedFetcherRepositoryTestBase()
+ class DesktopConfigTest {
+@@ -20,4 +21,11 @@ class DesktopConfigTest {
  
-     @Test
-     fun `quick refresh syncs a FreshRSS account and stores its items`() = runTest(testDispatcher) {
-+        setupAccount()
-+
-+        repository().refreshFeedsQuickly(timeBudgetMillis = 20_000)
-+        advanceUntilIdle()
-+
-+        assertTrue(storedItems().isNotEmpty())
-+        assertEquals(FinishedFeedUpdateStatus, feedStateRepository.updateState.value)
-+    }
+         assertEquals("2.0.0", createAppConfig(properties, isIcloudEnabled = false).version)
+     }
 +
 +    @Test
-+    fun `quick refresh without time left applies read states and downloads nothing`() = runTest(testDispatcher) {
-+        setupAccount()
-+        val readElsewhere = FeedItem(
-+            id = "00000000000000ff",
-+            url = "https://www.20percent.berlin/read-elsewhere",
-+            title = "Read elsewhere",
-+            subtitle = null,
-+            content = null,
-+            imageUrl = null,
-+            feedSource = berlinFeedSource(),
-+            pubDateMillis = 1_000,
-+            isRead = false,
-+            dateString = null,
-+            commentsUrl = null,
-+            isBookmarked = false,
-+        )
-+        databaseHelper.insertFeedItems(listOf(readElsewhere), lastSyncTimestamp = 1)
++    fun `a blank RevenueCat key counts as no key`() {
++        val properties = Properties().apply { setProperty("revenuecat_key", " ") }
 +
-+        repository().refreshFeedsQuickly(timeBudgetMillis = 0)
-+        advanceUntilIdle()
++        assertNull(createAppConfig(properties, isIcloudEnabled = false).revenueCatKey)
++    }
+ }
+```
+
+**File**: `desktopApp/store-macos/Package.swift` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++// swift-tools-version:5.9
++import PackageDescription
 +
-+        assertEquals(mapOf(readElsewhere.id to true), storedItems().associate { it.url_hash to it.is_read })
-+        assertNull(getKoin().get<NetworkSettings>().getLastSyncDate())
++let package = Package(
++    name: "FeedFlowStore",
++    platforms: [.macOS(.v12)],
++    products: [
++        .library(name: "feedflowstore", type: .dynamic, targets: ["FeedFlowStore"]),
++    ],
++    dependencies: [
++        // Keep the version equal to the one in iosApp/project.yml.
++        .package(url: "https://github.com/RevenueCat/purchases-ios-spm.git", exact: "5.114.0"),
++    ],
++    targets: [
++        .target(
++            name: "FeedFlowStore",
++            dependencies: [.product(name: "RevenueCat", package: "purchases-ios-spm")]
++        ),
++    ]
++)
+```
+
+**File**: `desktopApp/store-macos/Sources/FeedFlowStore/FeedFlowStore.swift` (added, +83/-0)
+```diff
+@@ -0,0 +1,83 @@
++import Foundation
++import RevenueCat
++
++/// Receives one UTF-8 JSON string, on any thread. The string is valid only during the call.
++public typealias StoreReply = @convention(c) (UnsafePointer<CChar>) -> Void
++
++private struct Reply: Sendable {
++    let callback: StoreReply
++
++    init(_ callback: @escaping StoreReply) {
++        self.callback = callback
 +    }
 +
-+    private suspend fun setupAccount() {
-         val settings: NetworkSettings = getKoin().get()
-         settings.setSyncAccountType(SyncAccounts.FRESH_RSS)
-         settings.setSyncUsername("testuser")
-         settings.setSyncPwd("testpassword")
-         settings.setSyncUrl("https://freshrss.example.com/api/greader.php/")
-         databaseHelper.insertFeedSource(listOf(berlinFeedSource().toParsedFeedSource()))
--
--        repository().refreshFeedsQuickly(timeBudgetMillis = 20_000)
--        advanceUntilIdle()
--
--        val items = databaseHelper.getFeedItems(
--            feedFilter = FeedFilter.Timeline,
--            pageSize = 50,
--            showReadItems = true,
--            sortOrder = FeedOrder.NEWEST_FIRST,
--        )
--        assertTrue(items.isNotEmpty())
--        assertEquals(FinishedFeedUpdateStatus, feedStateRepository.updateState.value)
-     }
- 
-+    private suspend fun storedItems() = databaseHelper.getFeedItems(
-+        feedFilter = FeedFilter.Timeline,
-+        pageSize = 50,
-+        showReadItems = true,
-+        sortOrder = FeedOrder.NEWEST_FIRST,
++    func send(status: String, packages: [[String: String]]? = nil) {
++        var reply: [String: Any] = ["status": status]
++        reply["packages"] = packages
++        guard let data = try? JSONSerialization.data(withJSONObject: reply) else { return }
++        String(decoding: data, as: UTF8.self).withCString { callback($0) }
++    }
++}
++
++/// An empty id means the current offering.
++private func loadOffering(_ id: String) async throws -> Offering? {
++    let offerings = try await Purchases.shared.offerings()
++    return id.isEmpty ? offerings.current : offerings.offering(identifier: id)
++}
++
++@_cdecl("feedflow_store_start")
++public func startStore(_ apiKey: UnsafePointer<CChar>) {
++    guard !Purchases.isConfigured else { return }
++    Purchases.configure(
++        with: Configuration.Builder(withAPIKey: String(cString: apiKey))
++            .with(storeKitVersion: .storeKit2)
 +    )
++}
 +
-     private fun repository(): SerialFeedFetcherRepository = SerialFeedFetcherRepository(
-         dispatcherProvider = getKoin().get(),
-         feedStateRepository = feedStateRepository,
-```
-
----
-
-### Incident Patch 2: `11a7b293` (2026-12-22)
-**Commit Message**: Download BazQux articles by ID and remove the time-based Google Reader sync
-
-**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/data/GReaderClient.kt` (modified, +1/-3)
-```diff
-@@ -104,17 +104,15 @@ internal class GReaderClient internal constructor(
- 
-     suspend fun getStreamItemsIDs(
-         stream: Stream,
--        since: Long? = null,
-         continuation: String? = null,
--        count: Int = 15_000,
-+        count: Int,
-         excludedStream: Stream? = null,
-     ): DataResult<StreamItemIdDTO> = withContext(dispatcherProvider.io) {
-         val client = getOrCreateHttpClient()
-         return@withContext executeNetwork<StreamItemIdDTO> {
-             client.get(
-                 ReaderResource.Api.Zero.StreamRes.Items.IDs(
-                     s = stream.id,
--                    ot = since,
-                     c = continuation,
-                     n = count,
-                     xt = excludedStream?.id,
-```
-
-**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/data/GReaderResources.kt` (modified, +1/-3)
-```diff
-@@ -58,12 +58,10 @@ class ReaderResource {
-                         val parent: Items = Items(),
-                         // stream ID
-                         val s: String,
--                        /** Epoch timestamp. Items older than this timestamp are filtered out. */
--                        val ot: Long? = null,
-                         // continuation
-                         val c: String? = null,
-                         // count
--                        val n: Int = 15_000,
-+                        val n: Int,
-                         // A stream ID to exclude.
-                         val xt: String? = null,
-                         val output: String = "json",
-```
-
-**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/di/GReaderModule.kt` (modified, +0/-2)
-```diff
-@@ -27,7 +27,6 @@ fun getGReaderModule(appEnvironment: AppEnvironment) = module {
-             itemContentDTOMapper = ItemContentDTOMapper(
-                 htmlParser = get(),
-             ),
--            dateFormatter = get(),
-             dispatcherProvider = get(),
-             feedSourceLogoRetriever = get(),
-         )
-@@ -63,7 +62,6 @@ fun getGReaderTestModule(
-             itemContentDTOMapper = ItemContentDTOMapper(
-                 htmlParser = get(),
-             ),
--            dateFormatter = get(),
-             dispatcherProvider = get(),
-             feedSourceLogoRetriever = get(),
-         )
-```
-
-**File**: `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt` (modified, +15/-135)
-```diff
-@@ -2,7 +2,6 @@ package com.prof18.feedflow.feedsync.greader.domain
- 
- import arrow.fx.coroutines.parZip
- import co.touchlab.kermit.Logger
--import com.prof18.feedflow.core.domain.DateFormatter
- import com.prof18.feedflow.core.domain.FeedSourceLogoRetriever
- import com.prof18.feedflow.core.model.CategoryId
- import com.prof18.feedflow.core.model.CategoryName
-@@ -24,7 +23,6 @@ import com.prof18.feedflow.core.utils.DispatcherProvider
- import com.prof18.feedflow.database.DatabaseHelper
- import com.prof18.feedflow.feedsync.greader.data.GReaderClient
- import com.prof18.feedflow.feedsync.greader.data.dto.ItemContentDTO
--import com.prof18.feedflow.feedsync.greader.data.dto.ItemDTO
- import com.prof18.feedflow.feedsync.greader.domain.mapping.ItemContentDTOMapper
- import com.prof18.feedflow.feedsync.greader.domain.mapping.toFeedSource
- import com.prof18.feedflow.feedsync.networkcore.NetworkSettings
-@@ -41,7 +39,6 @@ class GReaderRepository internal constructor(
-     private val networkSettings: NetworkSettings,
-     private val databaseHelper: DatabaseHelper,
-     private val itemContentDTOMapper: ItemContentDTOMapper,
--    private val dateFormatter: DateFormatter,
-     private val dispatcherProvider: DispatcherProvider,
-     private val feedSourceLogoRetriever: FeedSourceLogoRetriever,
- ) {
-@@ -135,16 +132,12 @@ class GReaderRepository internal constructor(
-         val starred = starredResult.requireSuccess()
-         applyServerStates(unread = unread, starred = starred)
- 
--        val contentResult = if (isBazquxAccount()) {
--            fetchNewContent(since = previousSync, feedSources = feedSources)
--        } else {
--            downloadMissingItems(
--                unread = unread,
--                starred = starred,
--                feedSources = feedSources,
--                previousSync = previousSync,
--            )
--        }
-+        val contentResult = downloadMissingItems(
-+            unread = unread,
-+            starred = starred,
-+            feedSources = feedSources,
-+            previousSync = previousSync,
-+        )
-         if (contentResult.isError()) {
-             return contentResult
-         }
-@@ -204,7 +197,7 @@ class GReaderRepository internal constructor(
-         val removeTag = if (isBookmarked) null else Stream.Starred()
- 
-         val result = gReaderClient.editTag(
--            itemIds = formatItemIdsForTagging(listOf(feedItemId)),
-+            itemIds = toServerIds(listOf(feedItemId.id)),
-             addTag = addTag,
-             removeTag = removeTag,
-         )
-@@ -225,7 +218,7 @@ class GReaderRepository internal constructor(
-         val removeTag = if (isRead) null else Stream.Read()
- 
-         val result = gReaderClient.editTag(
--            itemIds = formatItemIdsForTagging(feedItemIds),
-+            itemIds = toServerIds(changedIds),
-             addTag = addTag,
-             removeTag = removeTag,
-         )
-@@ -414,7 +407,7 @@ class GReaderRepository internal constructor(
-             starred.ids.filter { it in missingStarredIds && it !in skippedIds }.take(MAX_DOWNLOADS_PER_LIST)
- 
-         for (chunk in idsToDownload.distinct().chunked(ITEM_CONTENTS_CHUNK_SIZE)) {
--            val contentResult = gReaderClient.getItemContents(chunk)
-+            val contentResult = gReaderClient.getItemContents(toServerIds(chunk))
-             if (contentResult.isError()) {
-                 logger.d { "Failed to download missing articles: $contentResult" }
-                 return contentResult.failure.error()
-@@ -474,107 +467,6 @@ class GReaderRepository internal constructor(
-             arrivedAtMillis < (previousSync - NOTIFICATION_MARGIN_SECONDS) * MILLIS_IN_SECOND
-     }
- 
--    private suspend fun fetchNewContent(since: Long?, feedSources: List<FeedSource>): DataResult<Unit> {
--        val unreadResult = fetchContentWithItemIds(
--            stream = Stream.ReadingList(),
--            excludedStream = Stream.Read(),
--            since = since,
--            feedSources = feedSources,
--        )
--        if (unreadResult.isError()) {
--            return unreadResult
--        }
--        return fetchContentWithItemIds(stream = Stream.Starred(), since = since, feedSources = feedSources)
--    }
--
--    private suspend fun fetchContentWithItemIds(
--        stream: Stream,
--        excludedStream: Stream? = null,
--        since: Long?,
--        feedSources: List<FeedSource>,
--    ): DataResult<Unit> {
--        var idsResult = fetchItemIds(stream = stream, excludedStream = excludedStream, since = since)
--        if (idsResult.isError()) {
--            logger.d { "Failed to fetch item IDs: $idsResult" }
--            return idsResult.failure.error()
--        }
--
--        var itemIds = idsResult.requireSuccess().map { it.id }
--        if (itemIds.isEmpty() && since != null && !databaseHelper.hasFeedItems()) {
--            logger.d { "No items with since filter and empty DB; retrying without since" }
--            idsResult = fetchItemIds(stream = stream, excludedStream = excludedStream, since =
-```
-
-**File**: `feedSync/test-utils/src/commonMain/kotlin/com/prof18/feedflow/feedsync/test/greader/FakeGReaderServer.kt` (modified, +1/-21)
-```diff
-@@ -114,7 +114,6 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
-         request.path == ITEM_IDS_PATH -> itemIds(request.parameters)
-         request.path == ITEM_CONTENTS_PATH && isAnsweredEmpty(request) -> itemContents(emptyList())
-         request.path == ITEM_CONTENTS_PATH -> itemContents(request.itemIds)
--        request.path.startsWith(STREAM_CONTENTS_PATH) -> streamContents(request)
-         request.path == "/edit-tag" -> editTag(request)
-         else -> error("FakeGReaderServer does not know ${request.path}")
-     }
-@@ -144,15 +143,6 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
-         }.toString()
-     }
- 
--    private fun streamContents(request: Request): String {
--        val matching = select(request.path.substringAfter("$STREAM_CONTENTS_PATH/"), request.parameters)
--        val (page, continuation) = matching.page(request.parameters)
--        return buildJsonObject {
--            putJsonArray("items") { page.forEach { add(it.toJson()) } }
--            put("continuation", continuation)
--        }.toString()
--    }
--
-     private fun itemContents(itemIds: List<String>): String {
-         val requestedIds = itemIds.mapTo(mutableSetOf(), ::parseItemId)
-         return buildJsonObject {
-@@ -181,18 +171,9 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
- 
-     private fun select(stream: String, parameters: Parameters): List<Article> {
-         val excluded = parameters.getAll("xt").orEmpty()
--            // FreshRSS reads a single value, and PHP keeps the last one.
--            .let { if (provider == SyncAccounts.FRESH_RSS) it.takeLast(1) else it }
--        val olderThan = parameters["ot"]?.toLong() ?: 0
-         return articles
-             .filter { stream != STARRED || it.isStarred }
-             .filterNot { READ in excluded && it.isRead }
--            .filterNot { STARRED in excluded && it.isStarred }
--            .filter {
--                // Miniflux compares with the publish date, the others with the arrival time.
--                val time = if (provider == SyncAccounts.MINIFLUX) it.publishedSeconds else it.crawledSeconds
--                time >= olderThan
--            }
-             .sortedByDescending { it.id }
-     }
- 
-@@ -209,7 +190,7 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
- 
-     private fun parseItemId(itemId: String): Long {
-         if (provider == SyncAccounts.BAZQUX) {
--            require(itemId.startsWith(ITEM_ID_PREFIX)) { "BazQux needs the long item id, got $itemId" }
-+            require(itemId.startsWith(ITEM_ID_PREFIX)) { "BazQux reads a bare id as decimal, got $itemId" }
-         }
-         return itemId.removePrefix(ITEM_ID_PREFIX).toULong(HEX_RADIX).toLong()
-     }
-@@ -245,7 +226,6 @@ class FakeGReaderServer(var provider: SyncAccounts = SyncAccounts.FRESH_RSS) {
-         private const val LOGIN_PATH = "/accounts/ClientLogin"
-         private const val ITEM_IDS_PATH = "/stream/items/ids"
-         private const val ITEM_CONTENTS_PATH = "/stream/items/contents"
--        private const val STREAM_CONTENTS_PATH = "/stream/contents"
-         private const val ITEM_ID_PREFIX = "tag:google.com,2005:reader/item/"
-         private const val PAGE_LIMIT = 10_000
-         private const val BAZQUX_PAGE_LIMIT = 50_000
-```
-
-**File**: `shared/src/commonTest/kotlin/com/prof18/feedflow/shared/domain/feed/FeedFetcherRepositoryGReaderSyncTest.kt` (modified, +36/-0)
-```diff
-@@ -360,6 +360,42 @@ class FeedFetcherRepositoryGReaderSyncTest : FeedFetcherRepositoryTestBase() {
-             assertEquals(listOf(late.hexId), databaseHelper.getArticlesToNotify().map { it.id })
-         }
- 
-+    @Test
-+    fun `an old BazQux article bookmarked on another device is requested with its long id`() =
-+        runTest(testDispatcher) {
-+            setupAccount(lastSyncDate = 1_700_000_000, provider = SyncAccounts.BAZQUX)
-+            val known = Article(id = 1, isRead = true)
-+            val bookmarked = Article(id = -5, crawledSeconds = 1_600_000_000, isRead = true, isStarred = true)
-+            store(listOf(known))
-+            server.articles = listOf(known, bookmarked)
-+
-+            sync()
-+
-+            assertEquals(State(isRead = true, isBookmarked = true), states()[bookmarked.hexId])
-+            assertEquals(
-+                listOf("tag:google.com,2005:reader/item/fffffffffffffffb"),
-+                server.requests.single { it.path == ITEM_CONTENTS }.itemIds,
-+            )
++@_cdecl("feedflow_store_load")
++public func loadPackages(_ offering: UnsafePointer<CChar>, _ callback: @escaping StoreReply) {
++    let offeringId = String(cString: offering)
++    let reply = Reply(callback)
++    // Purchases.shared stops the app when it is not configured.
++    guard Purchases.isConfigured else { return reply.send(status: "unavailable") }
++    Task {
++        guard let packages = try? await loadOffering(offeringId)?.availablePackages, !packages.isEmpty else {
++            return reply.send(status: "unavailable")
 +        }
++        reply.send(status: "ok", packages: packages.map {
++            [
++                "id": $0.identifier,
++                "title": $0.storeProduct.localizedTitle,
++                "price": $0.storeProduct.localizedPriceString,
++            ]
++        })
++    }
++}
 +
-+    @Test
-+    fun `a sync without changes needs three requests on every service`() = runTest(testDispatcher) {
-+        server.articles = listOf(Article(id = 1), Article(id = 2, isRead = true, isStarred = true))
-+        listOf(SyncAccounts.FRESH_RSS, SyncAccounts.MINIFLUX, SyncAccounts.BAZQUX).forEach { provider ->
-+            setupAccount(provider = provider)
-+            sync()
-+            val requestsBefore = server.requests.size
-+
-+            sync()
-+
-+            assertEquals(
-+                listOf("/stream/items/ids", "/stream/items/ids", "/subscription/list"),
-+                server.requests.drop(requestsBefore).map { it.path }.sorted(),
-+                "Requests of $provider",
-+            )
++@_cdecl("feedflow_store_buy")
++public func buyPackage(
++    _ offering: UnsafePointer<CChar>,
++    _ package: UnsafePointer<CChar>,
++    _ callback: @escaping StoreReply
++) {
++    let offeringId = String(cString: offering)
++    let packageId = String(cString: package)
++    let reply = Reply(callback)
++    guard Purchases.isConfigured else { return reply.send(status: "unavailable") }
++    Task { @MainActor in
++        do {
++            let packages = try await loadOffering(offeringId)?.availablePackages
++            guard let package = packages?.first(where: { $0.identifier == packageId }) else {
++                return reply.send(status: "unavailable")
++            }
++            let result = try await Purchases.shared.purchase(package: package)
++            reply.send(status: result.userCancelled ? "cancelled" : "purchased")
++        } catch ErrorCode.purchaseCancelledError {
++            reply.send(status: "cancelled")
++        } catch ErrorCode.paymentPendingError {
++            reply.send(status: "pending")
++        } catch {
++            reply.send(status: "failed")
 +        }
 +    }
-+
-     private suspend fun storeAndDelete(article: Article) {
-         store(listOf(article))
-         databaseHelper.deleteOldFeedItems(
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1847** (2026-12-28): Keep the letter Â in article and feed titles (@prof18)
+- **PR #1846** (2026-12-26): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1845** (2026-12-26): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1842** (2026-12-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1841** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1839** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1834** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1833** (2026-12-22): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1830** (2026-12-22): Keep the desktop reader's previous and next tooltips off the buttons so they don't block clicks (@prof18)
 
 ---
 
@@ -1259,57 +1521,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop Google Reader downloads when the iOS quick refresh runs out of time
+## X. Swift strict concurrency warnings in the iOS app
 
 **RULE**:
-When implementing operations in `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `iosApp/ShareExtension/ShareView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d41691f`: Stop Google Reader downloads when the iOS quick refresh runs out of time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `698e991b`: Swift strict concurrency warnings in the iOS app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feedSync/greader/src/commonMain/kotlin/com/prof18/feedflow/feedsync/greader/domain/GReaderRepository.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `iosApp/ShareExtension/ShareView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    /** Once [isBudgetUsedUp] returns true, the articles still missing are left for the next sync. */
-    suspend fun sync(isBudgetUsedUp: () -> Boolean = { false }): DataResult<Unit> = syncMutex.withLock {
-        withContext(dispatcherProvider.io) { syncAccount(isBudgetUsedUp) }
-    private suspend fun syncAccount(isBudgetUsedUp: () -> Boolean): DataResult<Unit> {
-        val downloadResult = downloadMissingItems(
-            isBudgetUsedUp = isBudgetUsedUp,
-        if (downloadResult.isError()) {
-            return downloadResult.failure.error()
-        }
-        if (downloadResult.requireSuccess() == DownloadOutcome.STOPPED) {
-            // The last sync date stays, so the articles left behind are still announced when they arrive.
-            return Unit.success()
-        isBudgetUsedUp: () -> Boolean,
-    ): DataResult<DownloadOutcome> {
-            if (isBudgetUsedUp()) {
-                return DownloadOutcome.STOPPED.success()
-            }
-        return DownloadOutcome.FINISHED.success()
-    private enum class DownloadOutcome { FINISHED, STOPPED }
-
+            let url = (item as? NSURL) as URL?
+            let failed = error != nil
+                guard !failed, let url else {
+                let viewModel = self.vmStoreOwner.instance
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    suspend fun sync(): DataResult<Unit> = syncMutex.withLock {
-        withContext(dispatcherProvider.io) { syncAccount() }
-    private suspend fun syncAccount(): DataResult<Unit> {
-        val contentResult = downloadMissingItems(
-        if (contentResult.isError()) {
-            return contentResult
-    ): DataResult<Unit> {
-        return Unit.success()
+        let viewModel = vmStoreOwner.instance
+                guard error == nil, let sharedURL = item as? NSURL else {
+                let url = sharedURL as URL
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d41691f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `698e991b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

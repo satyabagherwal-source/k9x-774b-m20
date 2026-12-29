@@ -22496,3 +22496,7 @@ Every entry in this ledger must capture:
 | `learn-github-crawlcove-xml-sitemap-validator` | `https://github.com/CrawlCove/crawlcove-sitemap-validator` | `b4e3fa19` | Multi-dimensional audit evidence | 2026-12-28T23:47:46.888Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `7fb3d119` | Multi-dimensional audit evidence | 2026-12-29T00:03:34.617Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `3e824ece` | Multi-dimensional audit evidence | 2026-12-29T00:03:37.424Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `071b4390` | Multi-dimensional audit evidence | 2026-12-29T00:21:05.801Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `4faa5970` | Multi-dimensional audit evidence | 2026-12-29T00:21:11.579Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a502f930` | Multi-dimensional audit evidence | 2026-12-29T00:21:17.930Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ef868611` | Multi-dimensional audit evidence | 2026-12-29T00:21:21.242Z |

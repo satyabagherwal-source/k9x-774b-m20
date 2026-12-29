@@ -4,22 +4,22 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "a20f3d5c",
+  "source_version": "a502f930",
   "license": "MIT",
-  "timestamp": "2026-12-27T07:50:42.790Z",
+  "timestamp": "2026-12-29T00:21:18.410Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `a20f3d5c`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T07:50:42.790Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `a502f930`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T00:21:18.410Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rqlite/rqlite` (Commit: `a20f3d5c`)
+- **Target Repository**: `rqlite/rqlite` (Commit: `a502f930`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T07:50:40.780Z  
+> **Harvest Timestamp**: 2026-12-29T00:21:15.620Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18037 stars
+- **Stars / Engagement**: 18043 stars
 
 ---
 
@@ -2076,11 +2076,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3215** (2026-12-27): **Block changing the value of `query_only`**
+- **Issue #3227** (2026-12-28): **tcp/pool: add optional max idle timeout for pooled connections**
   *Symptoms*: 
 
-- **Issue #3212** (2026-12-25): **Verify unique tracking IDs and fourth-node catch-up in the cluster load testing**
-  *Symptoms*: Check tracking IDs on the leader before restarting the cluster. Once the original nodes have recovered, join a fresh node and compare its local reads with the rows saved before the restart.  Assisted-by: OpenAI Codex  
+- **Issue #3224** (2026-12-28): **Dump SQLite virtual tables without writable_schema**
+  *Symptoms*: ## Why  Restoring a SQL dump that contains a virtual table currently requires `PRAGMA writable_schema`. The dump writes the virtual table definition directly into `sqlite_schema` and restores its shadow tables as ordinary tables. #3218 will deny that PRAGMA on both connection types.  This PR makes new dumps compatible with that restriction and can be merged first. It leaves the SQLite authorizer and client permissions unchanged.  ## How it works  - Join `sqlite_master` with `pragma_table_list()` to distinguish ordinary tables, virtual tables, and shadow tables. - Emit the original `CREATE VIRTUAL TABLE` statement. The SQLite module creates its own shadow tables and may insert initial rows. - Clear those initial rows and reload the saved shadow data. Skip the virtual table's logical rows so the restore does not insert the same data twice. - Return SQLite errors encountered while reading the schema or table data during a dump.  ## Compatibility  Restoring virtual tables requires their corresponding SQLite modules. This change applies to full and selected-table SQL dumps. It leaves binary backups and existing restore permissions unchanged. Older dumps that contain `writable_schema` should be regenerated before deploying #3218.  ## Verification  - The existing FTS5 round-trip test passed for both full and filtered dumps. The restored table remains searchable and writable. - Passed `go test -count=1 ./db/...`, all dump tests with the race detector, `go vet ./...`, formatting and d
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2097,454 +2097,376 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a20f3d5c` (2026-12-27)
-**Commit Message**: Block changing the value of `query_only`
+### Incident Patch 1: `a502f930` (2026-12-28)
+**Commit Message**: tcp/pool: add optional max idle timeout for pooled connections
 
-**File**: `CHANGELOG.md` (modified, +4/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1,8 +1,11 @@
--## v10.11.1 (unreleased)
-+## v10.11.1 (December 26th 2026)
-+This release addresses a _moderate_ severity security vulnerability. A user with [query-only permissions](https://rqlite.io/docs/guides/security/) could craft a query that would allow them to create temporary views. The main database would not be affected, but query results for all users could be. If you use rqlite _Permissions_ you should upgrade.
-+
+@@ -1,5 +1,6 @@
+ ## v10.11.2 (unreleased)
  ### Implementation changes and bug fixes
- - [PR #3202](https://github.com/rqlite/rqlite/pull/3202): Restore the default snapshot _autoreap_ threshold to 8. Analysis shows it amortized fixed costs better.
- - [PR #3206](https://github.com/rqlite/rqlite/pull/3206): Explicitly remove clean snapshot file before incremental snapshot. Fixes issue [#3205](https://github.com/rqlite/rqlite/issues/3205). Thanks @JahanzaibMohsin9
- - [PR #3204](https://github.com/rqlite/rqlite/pull/3204): Optimize WAL compaction.
-+- [PR #3125](https://github.com/rqlite/rqlite/pull/3125): Block changing the value of `query_only`. Thanks @0xWaidwerk
- - [PR #3209](https://github.com/rqlite/rqlite/pull/3209): Add more _Autoreap_ timing information to the Monitoring tab.
- 
- ## v10.11.0 (December 24th 2026)
++- [PR #3227](https://github.com/rqlite/rqlite/pull/3227): Add optional max idle timeout to TCP connection pool.
+ - [PR #3224](https://github.com/rqlite/rqlite/pull/3224): Dump virtual tables without `PRAGMA writable_schema`.
+ - [PR #3219](https://github.com/rqlite/rqlite/pull/3219): Centralize SQLite connection pool initialization.
+ - [PR #3216](https://github.com/rqlite/rqlite/pull/3216): Upgrade dependencies via `go get`.
 ```
 
-**File**: `db/db_execution_test.go` (modified, +114/-0)
+**File**: `tcp/pool/DESIGN.md` (added, +39/-0)
 ```diff
-@@ -1333,6 +1333,120 @@ func Test_DB_ReadOnlyStatements(t *testing.T) {
+@@ -0,0 +1,39 @@
++# TCP Connection Pool Design
++
++## Purpose
++
++Package `pool` provides a bounded, thread-safe pool of `net.Conn` connections (`Pool` interface, implemented by `channelPool`) used to amortize TCP and TLS handshake costs across repeated requests to the same peer.
++
++Borrowing a connection via `Get` returns a `*Conn` wrapper. Calling `Close` on that wrapper returns the underlying connection to the pool (unless the pool is full or closed). Calling `MarkUnusable` before `Close` discards and closes the connection instead — callers use this whenever an exchange fails or the remote peer asks to close the connection.
++
++## Watching Idle Connections
++
++A naive connection pool only learns that a remote peer died after handing the connection out and writing a request to it. For non-idempotent operations (such as forwarded database writes), a failure on the subsequent read is ambiguous: the caller cannot tell whether the peer closed the connection before reading the request or applied it and crashed before replying.
++
++To avoid handing out dead connections, every connection sitting in the pool is wrapped in an `idleConn` with a dedicated watcher goroutine that blocks in `Read`:
++
++- Nothing is expected to arrive on an idle connection, so any `EOF`, reset, error, or unexpected byte marks the connection dead and closes it immediately.
++- Reading through the `net.Conn` interface (rather than peeking at the raw socket) allows `*tls.Conn` to consume idle post-handshake messages such as TLS 1.3 session tickets without falsely marking the connection dead.
++- When `Get` borrows an idle connection, `activate` wakes the watcher by setting a read deadline in the past (`aLongTimeAgo`), waits for the watcher to exit, checks whether the connection is still usable, and clears the read deadline before returning it.
++
++## Client-Owned Idle Expiration (`WithMaxIdleTime`)
++
++A watcher can only observe a remote close after the peer's `FIN` reaches the local kernel. If the remote server is responsible for closing idle connections after timeout $T$, there is an unavoidable race window roughly one round-trip ($2L$) wide: a client can borrow a connection whose server `FIN` is still in flight, write a request that arrives after the server has already closed, and fail with `EOF`. No local socket check or watcher can close that window because the packet is physically in transit.
++
++The standard industry pattern for persistent connection pools (load balancers, HTTP proxies, database drivers) is to invert ownership of normal idle closes:
++
++- **The client pool owns idle cleanup**, using `WithMaxIdleTime` set well below the remote server's idle timeout (with a margin far larger than worst-case RTT and scheduling jitter). Because the client removes and closes the connection *before* the server's timer fires, no request can race an idle-timeout `FIN`.
++- **The server's idle timeout remains as a defensive safety net** against misbehaving, hung, or blackholed clients — not as the primary idle reaper.
++
++`WithMaxIdleTime` defaults to `0` (disabled). When a positive duration is configured:
++
++1. `newIdleConn` computes `expiresAt = time.Now().Add(maxIdleTime)` and sets it as the connection's read deadline before starting the watcher.
++2. When `expiresAt` elapses while the connection is idle, the watcher's `Read` returns `os.ErrDeadlineExceeded` with `activating == false`. The watcher proactively closes the socket right away — releasing both client resources and the remote server's handler goroutine without waiting for the next `Get` — and records the retirement in `idle_expired`.
++3. `activate` checks `expired()` both before waking the watcher and again after the watcher exits, closing the boundary race where `expiresAt` elapses at the same instant `Get` tries to borrow the connection.
++
++## Key Invariants and Trade-offs
++
++- **No lock acquisition in the watcher.** `pool.Close` holds `channelPool.mu` while draining the channel and waiting for each watcher to exit (`<-ic.done`). `watch` therefore never touches `channelPool.mu` and only uses atomics and `sync.Once`.
++- **Single-close and accurate accounting.** `idleConn` guards leaving the idle count (`leaveOnce`) and closing the underlying socket / decrementing `nOpenConns` (`closeOnce`) with `sync.Once`, so `Len()` and `Stats()` stay exact across concurrent expiry, `Get`, and `pool.Close`. Counters are updated before `ic.Conn.Close()` so stats are already consistent the moment a peer observes `EOF`.
++- **Tombstones in the channel.** Proactively closed `idleConn` entries remain in the buffered channel until drained by `Get` (or `pool.Close`), which skips them without extra syscalls. `Len()` and `Stats()["idle"]` track live idle connections via `nIdle`, not raw channel length.
++- **Scope of the guarantee.** Client-side idle expiration eliminates the planned idle-timeout race. An *unplanned* close (server crash, process kill, or network drop) while a `FIN`/`RST` is in flight remains inherentl
+```
+
+**File**: `tcp/pool/channel.go` (modified, +134/-45)
+```diff
+@@ -20,9 +20,12 @@ type channelPool struct {
+ 	conns chan *idleConn
+ 
+ 	// net.Conn generator
+-	factory    Factory
+-	nOpenConns atomic.Int64
+-	nStale     atomic.Int64
++	factory     Factory
++	maxIdleTime time.Duration
++	nOpenConns  atomic.Int64
++	nIdle       atomic.Int64
++	nStale      atomic.Int64
++	nExpired    atomic.Int64
+ 
+ 	// deadHook, if set, is called by a watcher that has found its idle
+ 	// connection unusable. Tests use it to wait for that moment.
+@@ -32,28 +35,53 @@ type channelPool struct {
+ // Factory is a function to create new connections.
+ type Factory func() (net.Conn, error)
+ 
+-// NewChannelPool returns a new pool based on buffered channels with a maximum capacity.
+-// During a Get(), if there is no new connection available in the pool, a new connection
+-// will be created via the Factory() method.
+-func NewChannelPool(maxCap int, factory Factory) (Pool, error) {
++// Option configures a channelPool created by NewChannelPool.
++type Option func(*channelPool)
++
++// WithMaxIdleTime sets the maximum duration a connection may sit idle in the
++// pool before the pool proactively closes it and refuses to hand it out again.
++// A duration of zero disables idle expiration, which is the default. Negative
++// durations are rejected by NewChannelPool.
++func WithMaxIdleTime(d time.Duration) Option {
++	return func(c *channelPool) {
++		c.maxIdleTime = d
++	}
++}
++
++// NewChannelPool returns a new pool based on buffered channels with a maximum
++// capacity. By default idle connections do not expire; pass WithMaxIdleTime to
++// proactively close connections that remain unused past a limit. During a Get(),
++// if no usable connection is available in the pool, a new connection is created
++// via factory.
++func NewChannelPool(maxCap int, factory Factory, opts ...Option) (Pool, error) {
+ 	if factory == nil {
+ 		return nil, errors.New("factory is nil")
  	}
+ 	if maxCap <= 0 {
+ 		return nil, errors.New("invalid capacity settings")
+ 	}
+-	return &channelPool{
++	c := &channelPool{
+ 		conns:   make(chan *idleConn, maxCap),
+ 		factory: factory,
+-	}, nil
++	}
++	for _, opt := range opts {
++		if opt != nil {
++			opt(c)
++		}
++	}
++	if c.maxIdleTime < 0 {
++		return nil, errors.New("invalid max idle time")
++	}
++	return c, nil
  }
  
-+// Test_DB_QueryOnlyTempView verifies that a read-only connection rejects
-+// CREATE TEMP VIEW even after an attempt to change the query_only setting.
-+func Test_DB_QueryOnlyTempView(t *testing.T) {
-+	db, _ := mustCreateOnDiskDatabaseWAL(t)
-+	defer db.Close()
-+	mustExecute(db, "CREATE TABLE foo (id INTEGER PRIMARY KEY)")
-+	mustExecute(db, "INSERT INTO foo VALUES (1)")
+ // Get implements the Pool interface's Get() method. If there is no new
+ // connection available in the pool, a new connection will be created via the
+ // Factory() method. Do not call Get() on a closed pool.
+ //
+-// An idle connection whose remote side has gone away is closed and skipped,
+-// so a connection returned by Get is one the pool has no reason to doubt.
++// An idle connection whose remote side has gone away or that has exceeded
++// maxIdleTime is closed and skipped, so a connection returned by Get is one
++// the pool has no reason to doubt.
+ func (c *channelPool) Get() (net.Conn, error) {
+ 	conns, factory := c.getConnsAndFactory()
+ 	if conns == nil {
+@@ -70,7 +98,6 @@ func (c *channelPool) Get() (net.Conn, error) {
+ 			}
+ 			conn, ok := ic.activate()
+ 			if !ok {
+-				c.discard(conn)
+ 				continue
+ 			}
+ 			return c.wrapConn(conn), nil
+@@ -101,23 +128,24 @@ func (c *channelPool) Close() {
+ 	for ic := range conns {
+ 		ic.Close()
+ 	}
++	c.nIdle.Store(0)
+ 	c.nOpenConns.Store(0)
+ }
+ 
+-// Len returns the number of idle connections.
++// Len returns the number of live idle connections.
+ func (c *channelPool) Len() int {
+-	conns, _ := c.getConnsAndFactory()
+-	return len(conns)
++	return int(c.nIdle.Load())
+ }
+ 
+ // Stats returns stats for the pool.
+ func (c *channelPool) Stats() (map[string]any, error) {
+ 	conns, _ := c.getConnsAndFactory()
+ 	return map[string]any{
+-		"idle":                 len(conns),
++		"idle":                 c.nIdle.Load(),
+ 		"open_connections":     c.nOpenConns.Load(),
+ 		"max_open_connections": cap(conns),
+ 		"stale_discarded":      c.nStale.Load(),
++		"idle_expired":         c.nExpired.Load(),
+ 	}, nil
+ }
+ 
+@@ -136,7 +164,8 @@ func (c *channelPool) put(conn net.Conn) error {
+ 	if c.conns == nil || len(c.conns) == cap(c.conns) {
+ 		return c.discard(conn)
+ 	}
+-	c.conns <- newIdleConn(conn, c.connDead)
++	c.nIdle.Add(1)
++	c.conns <- newIdleConn(c, conn)
+ 	return nil
+ }
+ 
+@@ -170,38 +199,67 @@ func (c *channelPool) wrapConn(conn net.Conn) net.Conn {
+ // idleConn is a connection sitting in the pool. While it is idle a watcher
+ // goroutine blocks reading from it. Nothing is expected to arrive on an idle
+ // connection, so that read only returns when the remote side has closed it,
+-// reset it, or sent something unexpected -- in every case the connection must
+-// not be handed out again. The watcher is stopped, and its verdict read, when
+-// the connection is activated for use.
++// reset it, sent something unexpected, or the pool's idle timeout has elapsed
++// -- in every case the connection is closed proactively and will not be handed
++// out again. The watcher is stopped, and its verdict read, when the connection
++// is activated for use.
+ //
+-// The watcher learns of the remote s
+```
+
+**File**: `tcp/pool/idle_test.go` (added, +276/-0)
+```diff
+@@ -0,0 +1,276 @@
++package pool
 +
-+	// Both query_only and the temporary view are local to one connection.
-+	const createView = "CREATE TEMP VIEW v AS SELECT id FROM foo"
-+	req := &command.Request{Statements: []*command.Statement{
-+		{Sql: createView},
-+		{Sql: "PRAGMA query_only=0"},
-+		{Sql: createView},
-+		{Sql: "SELECT id FROM temp.v"},
-+	}}
-+	rows, err := db.Query(req, false)
++import (
++	"crypto/tls"
++	"crypto/x509/pkix"
++	"io"
++	"net"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/rqlite/rqlite/v10/internal/rtls"
++)
++
++// Test_NewChannelPool_RejectsNegativeMaxIdleTime verifies that constructing a
++// pool with a negative idle timeout fails with an error.
++func Test_NewChannelPool_RejectsNegativeMaxIdleTime(t *testing.T) {
++	if _, err := NewChannelPool(4, factory, WithMaxIdleTime(-time.Second)); err == nil {
++		t.Fatal("expected error for negative maxIdleTime, got nil")
++	}
++}
++
++// Test_Get_DefaultPoolDoesNotExpireIdleConn verifies that a pool created
++// without WithMaxIdleTime keeps idle connections open without expiring them.
++func Test_Get_DefaultPoolDoesNotExpireIdleConn(t *testing.T) {
++	srv := newTCPWatchedServer(t)
++	p, err := NewChannelPool(4, srv.factory())
 +	if err != nil {
 +		t.Fatal(err)
 +	}
-+	if len(rows) != len(req.Statements) {
-+		t.Fatalf("expected %d results, got %d", len(req.Statements), len(rows))
++	defer p.Close()
++
++	conn, err := p.Get()
++	if err != nil {
++		t.Fatal(err)
 +	}
++	serverSide := srv.next(t)
++	conn.Close()
 +
-+	if rows[1].GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
-+		t.Fatalf("expected SQLITE_AUTH for PRAGMA query_only=0, got %s", asJSON(rows[1]))
++	time.Sleep(50 * time.Millisecond)
++
++	conn, err = p.Get()
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	for _, i := range []int{0, 2} {
-+		if rows[i].Error != ErrQueryWrite.Error() {
-+			t.Fatalf("statement %d: expected CREATE TEMP VIEW to fail with %v, got %s", i, ErrQueryWrite, asJSON(rows[i]))
-+		}
-+	}
++	defer conn.Close()
++	mustExchange(t, conn, serverSide) // Same underlying connection, not redialed.
 +
-+	if exp, got := `{"error":"no such table: temp.v","error_v2":{"message":"no such table: temp.v","sqlite":{"code":1,"extended_code":1}}}`, asJSON(rows[3]); exp != got {
-+		t.Fatalf("expected SELECT on non-existent view to fail, exp %s, got %s", exp, got)
-+	}
-+}
-+
-+// Test_DB_QueryOnlyPragma verifies that readers and writers reject all
-+// assignments to query_only and still report their original setting.
-+func Test_DB_QueryOnlyPragma(t *testing.T) {
-+	db, _ := mustCreateOnDiskDatabaseWAL(t)
-+	defer db.Close()
-+
-+	for _, stmt := range []string{
-+		"PRAGMA query_only=0",
-+		"PRAGMA query_only=1",
-+		"pragma QUERY_ONLY = OFF;",
-+		"PRAGMA query_only(ON)",
-+		`PRAGMA main."query_only" = true`,
-+		"PRAGMA temp.query_only('false')",
-+		"PRAGMA query_only = ''",
-+	} {
-+		// Read back the setting in the same request so both statements
-+		// run on the same connection.
-+		req := &command.Request{Statements: []*command.Statement{
-+			{Sql: stmt},
-+			{Sql: "PRAGMA query_only", ForceQuery: true},
-+		}}
-+
-+		t.Run(stmt+"/reader", func(t *testing.T) {
-+			rows, err := db.Query(req, false)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if len(rows) != 2 || rows[0].GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
-+				t.Fatalf("expected SQLITE_AUTH for %s, got %s", stmt, asJSON(rows))
-+			}
-+			if got := asJSON(rows[1].GetValues()); got != `[[1]]` {
-+				t.Fatalf("expected query_only=1, got %s", asJSON(rows[1]))
-+			}
-+		})
-+
-+		t.Run(stmt+"/writer", func(t *testing.T) {
-+			results, err := db.Execute(req, false)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if len(results) != 2 || results[0].GetE().GetErrorV2().GetSqlite().GetCode() != int32(sqlite3.ErrAuth) {
-+				t.Fatalf("expected SQLITE_AUTH for %s, got %s", stmt, asJSON(results))
-+			}
-+			if got := asJSON(results[1].GetQ().GetValues()); got != `[[0]]` {
-+				t.Fatalf("expected query_only=0, got %s", asJSON(results[1]))
-+			}
-+		})
++	stats, _ := p.Stats()
++	if exp, got := int64(0), stats["idle_expired"]; exp != got {
++		t.Fatalf("expected %d idle_expired, got %v", exp, got)
 +	}
 +}
 +
-+func Test_DB_QueryOnlyPragma_Multi(t *testing.T) {
-+	db, _ := mustCreateOnDiskDatabaseWAL(t)
-+	defer db.Close()
++// Test_Get_ProactivelyClosesIdleConnAfterMaxIdleTime verifies that an idle
++// connection exceeding maxIdleTime is closed proactively by the client without
++// waiting for Get, freeing the peer side and dialing a fresh connection on the
++// next Get.
++func Test_Get_ProactivelyClosesIdleConnAfterMaxIdleTime(t *testing.T) {
++	srv := newTCPWatchedServer(t)
++	p, err := NewChannelPool(4, srv.factory(), WithMaxIdleTime(50*time.Millisecond))
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer p.Close()
 +
-+	for _, stmt := range []string{
-+		"SELECT 1; ----; PRAGMA query_only=0",
-+	} {
-+		// Read back the setting in the same request so both statements
-+		// run on the same connection.
-+		req := &command.Request{Statements: []*command.Statement{
-+			{Sql: stmt},
-+			{Sql: "PRAGMA query_only", ForceQuery: true},
-+		}}
++	conn, err := p.Get()
++	if err != nil {
++		t.Fatal(err)
++	}
++	serverSide := srv.next(t)
++	conn.Close() // Return to pool; idle timer starts now.
 +
-+		t.Run(stmt+"/reader", func(t *testing.T) {
-+			rows, err := db.Query(req, false)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if exp, got := `[{},{"columns":["query_only"],"types":["integer"],"values":[[1]]}]`, asJSON(rows); exp != got {
-+				t.Fatalf("expected %s, got %s", exp, got)
-+			}
-+		})
++	// The client must close the socket once maxIdleTime elapses, so the server
++	// observes EOF without Get ever being called.
++	serverSide.SetReadDeadline(time.Now().Add(2 * time.Second))
++	var b [1]byte
++	if _, err := serverSide.Read(b[:]); err != io.EOF {
++		t.Fatalf("expected server to observe io.EOF after client idle expiry, got %v", err)
++	}
++
++	// Pool accounting reflects that the idle connection is already closed.
++	if got := p.Len(); got != 0 {
++		t.Fatalf("expected 0 live idle conns after expiry, got %d", got)
++	}
++	stats, _ := p.Stats()
++	if exp, got := int64(1), stats["idle_expired"]; exp != got {
++		t.Fatalf("expected %d idle_expired, got %v", exp, got)
++	}
++	if exp, got := int64(0), stats["stale_discarded"]; exp != got {
++		t.Fatalf("expected %d stale_discarded, got %v", exp, got)
++	}
++	if exp, got := int64(0), stats["open_connections"]; exp != got {
++		t.Fatalf("expected %d open_connections before next Get, got %v", exp, got)
++	}
++
++	// The next Get skips the expired entry and dials a fresh connection.
++	conn, err = p.Get()
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer conn.Close()
++	mustExchange(t, conn, srv.next(t))
++
++	stats, _ = p.Stats()
++	if exp, got := int64(1), stats["open_connections"]; exp != got {
++		t.Fatalf("expected %d open_connections after fresh dial, got %v", exp, got)
 +	}
 +}
 +
- func Test_DB_WriteOnQueryDatabaseShouldFail(t *testing.T) {
- 	db, _ := mustCreateOnDiskDatabaseWAL(t)
- 	defer db.Close()
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/mkideal/cli v0.2.7
- 	github.com/mkideal/pkg v0.1.3
- 	github.com/peterh/liner v1.2.3
--	github.com/rqlite/go-sqlite3 v1.63.0
-+	github.com/rqlite/go-sqlite3 v1.64.0
- 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
- 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
- 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
- github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
- github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
- github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
--github.com/rqlite/go-sqlite3 v1.63.0 h1:ldpxBi0Jq2NvM6ptL2Ar0A+EpbNfbgCjuBH/fddEJyU=
--github.com/rqlite/go-sqlite3 v1.63.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
-+github.com/rqlite/go-sqlite3 v1.64.0 h1:P0w4bqEPrO08/79ephdxcEcu9R4G2WtPQ8YKjwMFq/k=
-+github.com/rqlite/go-sqlite3 v1.64.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
- github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
-```
-
----
-
-### Incident Patch 2: `b5875c37` (2026-12-26)
-**Commit Message**: Add some ideas for future work
-
-**File**: `RESEARCH/AUTOREAP_IDEAS.md` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+# Speeding up snapshot autoreaping
++// Test_Get_ReusesConnBeforeMaxIdleTime verifies that an idle connection
++// borrowed before maxIdleTime elapses is reused and has its read deadline
++// cleared so subsequent reads do not time out at the old idle deadline.
++func Test_Get_ReusesConnBeforeMaxIdleTime(t *testing.T) {
++	srv := newTCPWatchedServer(t)
++	maxIdle := 200 * time.Millisecond
++	p, err := NewChannelPool(4, srv.factory(), WithMaxIdleTime(maxIdle))
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer p.Close()
 +
-+**Try parallel CRC32C first if checksumming accounts for a significant share of autoreap time.** In a local benchmark with a 513 MiB database, four workers cut the median checksum stage from 132 ms to 71 ms. This approach preserves the existing sidecar format, SQLite durability settings, and reap recovery plan.
++	conn, err := p.Get()
++	if err != nil {
++		t.Fatal(err)
++	}
++	serverSide := srv.next(t)
++	conn.Close()
 +
-+## Where the time goes
++	// Borrow immediately, well before maxIdle elapses.
++	conn, err = p.Get()
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer conn.Close()
++	mustExchange(t, conn, serverSide) // Same underlying connection, not a new dial.
 +
-+After a successful snapshot persist, the [background reaper](snapshot/store.go#L789) checks whether the snapshot count has reached the [default threshold of four](snapshot/store.go#L30). Three costs are worth measuring separately.
++	// Wait past maxIdle and confirm the borrowed connection has no leftover
++	// idle read deadline.
++	time.Sleep(maxIdle + 50*time.Millisecond)
++	if _, err := serverSide.Write([]byte{'y'}); err != nil {
++		t.Fatal(err)
++	}
++	var b [1]byte
++	if _, err := io.ReadFull(conn, b[:]); err != nil {
++		t.Fatalf("client read on borrowed conn after maxIdle: %s", err)
++	}
++	stats, _ := p.Stats()
++	if exp, got := int64(0), stats["idle_expired"]; exp != got {
++		t.Fatalf("expected %d idle_expired, got %v", exp, got)
++	}
++}
 +
-+1. **Waiting for readers.** The autoreap timer starts before the reaper [acquires the exclusive write lock](snapshot/store.go#L810). A follower streaming a snapshot can increase the reported duration while the reaper waits.
-+2. **Checkpointing WALs.** The [plan executor](snapshot/plan/executor.go#L73) applies each WAL in order. For each one, [`db.CheckpointRemove`](db/state.go#L469) opens the database, sets `synchronous=FULL`, runs a truncating checkpoint, closes the database, and confirms the WAL is gone.
-+3. **Updating the database checksum.** After checkpointing, [`CalcCRC32`](snapshot/plan/executor.go#L171) reads the entire database and writes and syncs its checksum sidecar. A 10 GiB database with 1 MiB of changes still requires a 10 GiB read.
-+
-+The total also includes scanning snapshots, preparing and persisting the [crash recovery plan](snapshot/DESIGN.md#crash-safety-plan-execute-pattern), updating metadata, and cleaning up directories. The first reap after startup can also pay for [one-time integrity verification](snapshot/store.go#L549) if it has not already run.
-+
-+## Local benchmark
-+
-+The benchmark exercised the background reaper with a 513 MiB SQLite database, one full snapshot, and three incremental snapshots. Each WAL updated a separate range of rows. There were no competing snapshot readers. The one-time verification had already run, and the benchmark used the [same setting as rqlited](cmd/rqlited/main.go#L493) to skip the optional SQLite integrity check after consolidation.
-+
-+Each figure is the median of seven runs per configuration. The baseline and parallel checksum runs were interleaved. WAL sizes are totals across all three files.
-+
-+| Stage | 3 MiB of WALs | 48 MiB of WALs |
-+| --- | ---: | ---: |
-+| Checkpointing | 120 ms | 653 ms |
-+| CRC32C calculation and sidecar update | 132 ms | 132 ms |
-+| **Total autoreap** | **305 ms** | **849 ms** |
-+
-+The larger WALs made checkpointing the dominant cost. Checksum time stayed roughly constant because the database size stayed the same.
-+
-+## 1. Parallelize CRC32C
-+
-+The current [checksum implementation](internal/rsum/crc.go#L217) reads the file sequentially with `io.Copy`. A parallel implementation can divide the stable, checkpointed database into contiguous regions, calculate a CRC32C for each region concurrently, and combine them in file order using the exact length of each region. The result must match the sequential Castagnoli CRC32C byte for byte.
-+
-+| Metric | Current | Four workers |
-+| --- | ---: | ---: |
-+| CRC32C calculation and sidecar update, both workloads | 132 ms | 71 ms |
-+| Total autoreap, 3 MiB of WALs | 305 ms | 248 ms |
-+| Total autoreap, 48 MiB of WALs | 849 ms | 698 ms |
-+
-+The checksum stage improved by **46%**, saving about **60 ms** in both workloads. Checkpoint timings also varied, particularly for the larger WALs, so the checksum change alone cannot explain the full difference in total duration.
-+
-+Keep the existing write lock, operation order, sidecar format, and sync points. Bound the worker count and use the sequential path for small files. Any read error or short read must fail the operation before the sidecar is published.
-+
-+Parallel reads consume more CPU and memory bandwidth and still read every byte. Measure write latency and throughput under representative load before choosing a worker count. The same implementation could also accelerate [`createSnapshotFingerprint`](store/store.go#L3274), which checksums the live database separately.
-+
-+The snapshot test suite passed with the temporary prototype. Its results matched the sequential checksum across different file sizes, including uneven splits. The benchmark also verified the sidecars and compared each consolidated database's checksum with the live database's checksum. These checks did not include crash injection or production load testing.
-+
-+## 2. Investigate incremental CRC32C
-+
-+For workloads that repeatedly update a small part of a large database, caching checksums could eliminate most of the database reread. With 1 MiB regions, a 10 GiB database needs only 40 KiB for the raw CRC32C values, plus bookkeeping.
-+
-+1. Identify every database region that the pending checkpoints may change.
-+2. Run the existing SQLite checkpoints in order.
-+3. Recalculate checksums for the affected regions from the resulting database.
-+4. Combine all reg
-```
-
-**File**: `RESEARCH/FSM_SNAPSHOT_OPT.md` (added, +106/-0)
-```diff
-@@ -0,0 +1,106 @@
-+# Reducing write pauses during FSM snapshots
-+
-+Incremental snapshots paused Raft applies for **139.91 ms on average** in this
-+test. The SQLite checkpoint call and four explicit filesystem syncs accounted
-+for **98% of that time**. WAL compaction took only 2.16 ms.
-+
-+The first optimization worth testing is to defer the durability work in
-+[`WALWriter.Close()`](snapshot/staging.go) until persistence, when Raft can
-+apply writes again. Moving the entire close off the write path could reduce the
-+mean pause to about **108 ms**, assuming other costs stay the same.
-+
-+## Test window
-+
-+During the five-minute test, the node handled approximately 12,456 HTTP
-+queries and 143 HTTP execute requests per second.
-+
-+The node completed 34 incremental snapshots with no snapshot or persistence
-+failures. The `/metrics/samples` endpoint recorded the latest stage durations
-+every 10 seconds. Deduplicating by `store/num_snapshots` yielded **29 distinct
-+snapshot timings**. Five snapshots were superseded between samples. The
-+analysis excludes the earlier run and the subsequent restart.
-+
-+## Where the write pause goes
-+
-+The pause covers the full [`fsmSnapshot()`](store/store.go) call, including
-+subscriber synchronization, setup and deferred cleanup. The table uses
-+non-overlapping stages. Persistence and sink close happen after applies resume.
-+
-+| Stage | Mean | Median | Maximum | Share of mean pause |
-+|---|---:|---:|---:|---:|
-+| SQLite checkpoint call | 85.12 ms | 83.33 ms | 174.45 ms | 60.84% |
-+| Raft directory sync | 20.42 ms | 19.48 ms | 32.43 ms | 14.60% |
-+| Staged WAL file sync | 16.37 ms | 16.12 ms | 25.87 ms | 11.70% |
-+| CRC32 sidecar sync | 14.46 ms | 14.84 ms | 32.26 ms | 10.33% |
-+| WAL compaction | 2.16 ms | 2.12 ms | 2.97 ms | 1.54% |
-+| Staging directory sync | 0.75 ms | 0.03 ms | 21.18 ms | 0.54% |
-+| All remaining work | 0.63 ms | 0.58 ms | 1.46 ms | 0.45% |
-+| **Total write pause** | **139.91 ms** | **135.58 ms** | **258.70 ms** | **100%** |
-+
-+The slowest observed snapshot spent 174.45 ms inside SQLite and 63.83 ms
-+closing the staged WAL. The staging directory sync alone took 21.18 ms in
-+that snapshot, compared with a median of 0.025 ms.
-+
-+## Optimization priorities
-+
-+| Priority | Investigation | Potential reduction in mean pause |
-+|---|---|---:|
-+| 1 | Defer staged WAL and sidecar syncs to persistence | Up to ~32 ms |
-+| 2 | Revisit clean-snapshot fingerprint invalidation | Up to ~20 ms |
-+| 3 | Separate SQLite reader contention from disk I/O | Unknown |
-+| 4 | Overlap WAL compaction with checkpointing | Up to ~2 ms |
-+
-+These estimates are upper bounds based on measured stage durations. The first
-+two stages together account for about 52 ms per snapshot. Any change must
-+preserve crash recovery and the chain of incremental snapshots.
-+
-+### 1. Defer staged WAL durability work
-+
-+`WALWriter.Close()` averaged **31.69 ms**, nearly 23% of the write pause.
-+Syncing the staged WAL and its CRC32 sidecar consumed 30.82 ms combined.
-+Writing the compacted frames averaged only 0.21 ms.
-+
-+The key question is whether the staged files must already be durable when
-+`fsmSnapshot()` returns. A crash before snapshot installation already requires
-+recovery from the previous snapshot and the Raft log. Investigate whether
-+[`Persist()`](store/fsm.go) can perform the syncs after writes resume.
-+
-+Before adopting this change, verify that the WAL and sidecar are durable
-+before the sink publishes the snapshot. Test crashes at each handoff, sync
-+failures, failed persistence, and release without a call to `Persist()`. A
-+retry must retain every required WAL or force a full snapshot.
-+
-+### 2. Revisit fingerprint invalidation
-+
-+Clearing the snapshot baseline averaged 20.49 ms. Syncing the Raft directory
-+after removing `clean_snapshot` accounted for 20.42 ms of that time.
-+
-+The directory sync makes the marker deletion durable before checkpointing
-+changes the database. Any replacement must still prevent fast startup from
-+accepting a database that no longer matches the installed snapshot. Keep the
-+existing ordering until a replacement has passed crash-recovery tests.
-+
-+### 3. Isolate the cost inside SQLite
-+
-+The SQLite checkpoint call was the largest contributor to the pause. Its
-+duration had a Pearson correlation of **0.96** with the total pause across
-+the 29 observations.
-+
-+SQLite reported zero busy errors and zero partial checkpoints. A successful
-+checkpoint can still spend time waiting for readers. The current timer
-+includes those waits, page movement and SQLite's internal filesystem syncs.
-+
-+Repeat the same write workload with read traffic disabled. Keep the write
-+rate, WAL size, snapshot settings and storage comparable. Compare the SQLite
-+call duration and total pause across the two runs to estimate how much read
-+traffic contributes.
-+
-+### 4. Deprioritize parallel compaction for this workload
-+
-+The average source WAL was 5.22 MiB and the compacted WAL averaged 186 KiB.
-+Eve
-```
-
-**File**: `RESEARCH/SNAPSHOT_OPT_IDEAS.md` (added, +164/-0)
-```diff
-@@ -0,0 +1,164 @@
-+# Reducing write pauses during incremental snapshots
-+
-+Raft stops calling `Apply()` while [`fsmSnapshot()`](store/store.go) runs. It
-+can resume applying writes during [`Persist()`](store/fsm.go). The goal is to
-+shorten that pause while preserving fast restart, keeping the live WAL small,
-+and retaining compact incremental snapshots.
-+
-+Two changes are worth testing independently. A `FULL` checkpoint followed by
-+an immediate attempt to truncate can avoid a 250 ms wait for readers at the
-+latest state. Moving staged WAL finalization to `Persist()` shortened the
-+simulated pause by about 30–35% on a local SSD. The measurements below cover
-+different parts of the snapshot path and their savings cannot be added.
-+
-+## Constraints
-+
-+- The snapshot store must reconstruct exactly the state at the snapshot's
-+  Raft index before Raft can discard the corresponding log entries.
-+- Fast restart depends on the main SQLite file matching the newest snapshot.
-+  The [fingerprint](store/file_fingerprint.go) records its modification time,
-+  size, CRC32, index and term. Startup removes the live WAL and SHM files even
-+  when it skips restore. The binary backup path also relies on a checkpointed
-+  main file.
-+- If Raft skips persistence, the next incremental snapshot must include any
-+  changes already checkpointed out of the WAL. On process restart, rqlite
-+  discards the staging directory and relies on the snapshot store and Raft log.
-+
-+See [DB checkpointing](db/DESIGN.md#checkpointing),
-+[Store snapshot orchestration](store/DESIGN.md#snapshot-orchestration),
-+[WAL staging](snapshot/DESIGN.md#wal-staging) and
-+[Taking control of the SQLite WAL](https://philipotoole.com/taking-control-of-the-sqlite-wal/).
-+
-+## 1. Wait for a complete checkpoint, then try truncation without waiting
-+
-+SQLite distinguishes copying committed pages into the main database from
-+making the WAL available for reuse. A reader at the latest state can allow
-+the first operation while preventing the second.
-+
-+| Checkpoint mode | Waits for readers at older states | Waits for readers using the latest WAL state |
-+| --- | --- | --- |
-+| `PASSIVE` | No | No |
-+| `FULL` | Yes | No |
-+| `RESTART` | Yes | Yes |
-+| `TRUNCATE` | Yes | Yes |
-+
-+The [SQLite checkpoint API](https://sqlite.org/c3ref/wal_checkpoint_v2.html)
-+documents these guarantees. A successful `FULL` checkpoint copies all frames
-+and syncs the database. Checkpoint mode and `PRAGMA synchronous` are separate
-+settings. Keep `synchronous=FULL` throughout both operations.
-+
-+For incremental snapshots, change [CheckpointManager](db/checkpoint_manager.go)
-+to use the following sequence while writes are still excluded.
-+
-+1. Compact the WAL and record its generation as today.
-+2. Request `FULL` with the current 250 ms busy timeout. If readers prevent
-+   complete backfill, preserve the existing retry behavior. Check for errors
-+   and valid frame counts before treating any result as complete.
-+3. After a successful `FULL`, save the frame count. On the same writer,
-+   disable the busy handler, try `TRUNCATE`, and restore the busy timeout.
-+4. On success, clear the reset watch. If truncation is busy after the complete
-+   checkpoint, arm [WALResetWatch](db/wal_reset_watch.go) with the saved salts
-+   and frame count. Handle other failures explicitly.
-+
-+The driver already exposes `CheckpointFull`. The [connection wrapper](db/conn.go)
-+would need to accept it. Passing zero to [DB.CheckpointWithTimeout](db/db.go)
-+leaves the connection's existing timeout unchanged. Explicitly set the
-+[SQLite busy timeout](https://sqlite.org/c3ref/busy_timeout.html) to zero for
-+the truncation attempt. This removes lock retries. Disk I/O can still take time.
-+
-+### Checkpoint experiment
-+
-+Ten transactions updated the same 102 rows, producing 1,020 frames with
-+4,096-byte pages. A reader established its snapshot with a SELECT after
-+transaction five or ten and held it through the checkpoint. Each cell is the
-+median of six trials with alternating mode order. Times cover checkpoint calls
-+and the temporary busy timeout change.
-+
-+| Reader | Current TRUNCATE | FULL then try TRUNCATE |
-+| --- | ---: | ---: |
-+| None | 63.34 ms | 64.18 ms |
-+| Latest state | 313.44 ms | 66.14 ms |
-+| Older state | 297.27 ms | 297.21 ms |
-+
-+With a latest-state reader, both paths moved all frames and left the WAL in
-+place. The proposed sequence saved about 247 ms. The older reader prevented
-+complete backfill in both cases. For complete checkpoints, the experiment
-+also replayed a subsequent incremental change and compared the resulting
-+database byte for byte with the checkpointed source. The latest reader was
-+released either before or after the next write.
-+
-+Under sustained read traffic, track WAL growth, generation changes and
-+repeated WAL-size snapshot triggers. An untruncated WAL can contain frames
-+already included in a snapshot. SQLite documents how [WAL resets change the
-+salts](https://www.sqlite.org/fil
++// Test_Get_ProactivelyClosesIdleTLSConnAfterMaxIdleTime verifies that TLS
++// connections in the pool are proactively closed once maxIdleTime elapses and
++// replaced with a fresh TLS connection on the next Get.
++func Test_Get_ProactivelyClosesIdleTLSConnAfterMaxIdleTime(t *testing.T) {
++	certPEM, keyPEM, err := rtls.GenerateSelfSigne
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3215** (2026-12-27): Block changing the value of `query_only` (@otoolep)
-- **PR #3212** (2026-12-25): Verify unique tracking IDs and fourth-node catch-up in the cluster load testing (@otoolep)
-- **PR #3211** (2026-12-25): Add end-to-end load test (@otoolep)
-- **PR #3209** (2026-12-25): Add Autoreap timing to Monitoring tab (@otoolep)
-- **PR #3208** (2026-12-25): Unit test WAL reader at checksum level (@otoolep)
-- **PR #3206** (2026-12-25): Remove clean snapshot file before incremental snapshot (@otoolep)
+- **PR #3227** (2026-12-28): tcp/pool: add optional max idle timeout for pooled connections (@otoolep)
+- **PR #3224** (2026-12-28): Dump SQLite virtual tables without writable_schema (@otoolep)
+- **PR #3223** (2026-12-28): Decouple SQLite test setup from client PRAGMA permissions (@otoolep)
+- **PR #3222** (closed): pool: evict idle connections that exceed maxIdleTime before handing them out (@shreyasdube1293)
+- **PR #3220** (2026-12-28): Centralize internal SQLite maintenance PRAGMAs (@otoolep)
+- **PR #3219** (2026-12-28): Centralize SQLite connection pool initialization (@otoolep)
 
 ---
 
@@ -2564,13 +2486,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Block changing the value of `query_only`
+## X. tcp/pool: add optional max idle timeout for pooled connections
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a20f3d5c`: Block changing the value of `query_only`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a502f930`: tcp/pool: add optional max idle timeout for pooled connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2578,20 +2500,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## v10.11.1 (December 26th 2026)
-This release addresses a _moderate_ severity security vulnerability. A user with [query-only permissions](https://rqlite.io/docs/guides/security/) could craft a query that would allow them to create temporary views. The main database would not be affected, but query results for all users could be. If you use rqlite _Permissions_ you should upgrade.
-
-- [PR #3125](https://github.com/rqlite/rqlite/pull/3125): Block changing the value of `query_only`. Thanks @0xWaidwerk
+- [PR #3227](https://github.com/rqlite/rqlite/pull/3227): Add optional max idle timeout to TCP connection pool.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-## v10.11.1 (unreleased)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a20f3d5c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a502f930` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

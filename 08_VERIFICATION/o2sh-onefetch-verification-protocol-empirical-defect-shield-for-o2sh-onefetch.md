@@ -4,22 +4,22 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "89b622d3",
+  "source_version": "071b4390",
   "license": "MIT",
-  "timestamp": "2026-12-26T23:05:25.091Z",
+  "timestamp": "2026-12-29T00:21:06.320Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `89b622d3`).  
-> **License**: MIT | **Timestamp**: `2026-12-26T23:05:25.091Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `071b4390`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T00:21:06.320Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `o2sh/onefetch` (Commit: `89b622d3`)
+- **Target Repository**: `o2sh/onefetch` (Commit: `071b4390`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T23:05:22.467Z  
+> **Harvest Timestamp**: 2026-12-29T00:21:03.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12128 stars
+- **Stars / Engagement**: 12129 stars
 
 ---
 
@@ -1102,637 +1102,50 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54b249f4` (2026-12-26)
-**Commit Message**: fix(manifest): tolerate legacy object-form npm license (#1974)
+### Incident Patch 1: `071b4390` (2026-12-27)
+**Commit Message**: fix(title): read the username from user.name (#2004)
 
-Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `src/data/manifest.rs` (modified, +9/-2)
+**File**: `src/data/title.rs` (modified, +3/-3)
 ```diff
-@@ -65,7 +65,7 @@ struct PackageJson {
-     name: Option<String>,
-     description: Option<String>,
-     version: Option<String>,
--    license: Option<String>,
-+    license: Option<serde_json::Value>,
-     #[serde(default)]
-     dependencies: HashMap<String, serde_json::Value>,
+@@ -18,9 +18,9 @@ impl Title {
  }
-@@ -83,7 +83,14 @@ fn parse_npm_manifest(path: &Path) -> Result<Manifest> {
-         name: pkg.name,
-         description: pkg.description,
-         version: pkg.version,
--        license: pkg.license,
-+        license: pkg
-+            .license
-+            .as_ref()
-+            .and_then(|v| {
-+                v.as_str()
-+                    .or_else(|| v.get("type").and_then(serde_json::Value::as_str))
-+            })
-+            .map(str::to_owned),
-     })
+ 
+ fn get_git_username(repo: &Repository) -> String {
+-    repo.committer()
+-        .and_then(Result::ok)
+-        .map(|c| c.name.to_string())
++    repo.config_snapshot()
++        .string("user.name")
++        .map(|name| name.to_string())
+         .unwrap_or_default()
  }
  
 ```
 
-**File**: `tests/fixtures/manifest/npm_legacy/package.json` (added, +7/-0)
+**File**: `tests/fixtures/make_repo.sh` (modified, +1/-3)
 ```diff
-@@ -0,0 +1,7 @@
-+{
-+    "name": "legacy_package",
-+    "description": "description for legacy_package",
-+    "version": "2.0.0",
-+    "dependencies": { "left-pad": "^1.3.0" },
-+    "license": { "type": "MIT", "url": "https://example.com/license" }
-+}
-```
-
-**File**: `tests/manifest.rs` (modified, +13/-0)
-```diff
-@@ -52,3 +52,16 @@ fn should_detect_and_parse_pyproject_manifest() -> Result<()> {
-     assert_eq!(pyproject_manifest.license, Some("MIT".into()));
-     Ok(())
- }
-+
-+#[test]
-+fn should_parse_npm_manifest_with_legacy_license_object() -> Result<()> {
-+    let manifests = get_manifests("tests/fixtures/manifest/npm_legacy")?;
-+    assert_eq!(manifests.len(), 1);
-+    let npm_manifest = manifests.first().unwrap();
-+    assert_eq!(npm_manifest.manifest_type, ManifestType::Npm);
-+    assert_eq!(npm_manifest.name, Some(String::from("legacy_package")));
-+    assert_eq!(npm_manifest.version, Some(String::from("2.0.0")));
-+    assert_eq!(npm_manifest.number_of_dependencies, 1);
-+    assert_eq!(npm_manifest.license, Some(String::from("MIT")));
-+    Ok(())
-+}
-```
-
----
-
-### Incident Patch 2: `9552b2c7` (2026-12-26)
-**Commit Message**: fix(head): show the upstream branch instead of the push target (#1997)
-
-**File**: `src/data/fields/head.rs` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ fn get_head_refs(repo: &Repository) -> Result<HeadRefs> {
-         ref_names.push(head_ref_name);
+@@ -5,9 +5,7 @@ cd repo
  
-         if let Some(Ok(remote_tracking_ref)) =
--            repo.branch_remote_tracking_ref_name(head_ref.name(), gix::remote::Direction::Push)
-+            repo.branch_remote_tracking_ref_name(head_ref.name(), gix::remote::Direction::Fetch)
-         {
-             let remote_tracking_ref_name = remote_tracking_ref.shorten().to_string();
-             ref_names.push(remote_tracking_ref_name);
-```
-
-**File**: `tests/fixtures/make_repos_with_upstreams.sh` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+set -eu -o pipefail
-+
-+make_repo() {
-+  mkdir "$1"
-+  cd "$1"
-+
-+  git init -q
-+  git remote add origin https://github.com/user/repo.git
-+  git checkout -b topic
-+  touch code.rs
-+  git add code.rs
-+  git commit -q -m c1
-+}
-+
-+# Like `git checkout -b topic origin/main`
-+make_repo upstream_with_another_name
-+git update-ref refs/remotes/origin/main HEAD
-+git branch -q --set-upstream-to=origin/main
-+cd ..
-+
-+make_repo no_upstream
-+git config push.default current
-+cd ..
-```
-
-**File**: `tests/repo.rs` (modified, +22/-0)
-```diff
-@@ -116,6 +116,28 @@ fn test_repo_with_non_origin_remote() -> Result<()> {
-     Ok(())
- }
+ git init -q
  
-+#[rstest]
-+#[case::upstream_with_another_name("upstream_with_another_name", &["topic", "origin/main"])]
-+#[case::no_upstream("no_upstream", &["topic"])]
-+fn test_head_shows_the_upstream_branch(
-+    #[case] name: &str,
-+    #[case] expected: &[&str],
-+) -> Result<()> {
-+    let repo = named_repo("make_repos_with_upstreams.sh", name)?;
-+    let cli = Cli {
-+        input: repo.path().to_path_buf(),
-+        ..Default::default()
-+    };
-+    let (info_options, _) = options::new(cli, Config::default())?;
-+    let info = serde_json::to_value(build_info(&info_options)?)?;
-+    let refs = info["infoFields"]
-+        .as_array()
-+        .and_then(|fields| fields.iter().find_map(|field| field.get("HeadInfo")))
-+        .map(|head| &head["headRefs"]["refs"]);
-+    assert_eq!(refs, Some(&serde_json::json!(expected)));
-+    Ok(())
-+}
-+
- #[test]
- fn test_partial_repo() -> Result<()> {
-     let repo = named_repo("make_partial_repo.sh", "partial_repo/partial")?;
-```
-
----
-
-### Incident Patch 3: `9cfcafd1` (2026-12-26)
-**Commit Message**: refactor(render): replace text() with Segment::new()
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `src/render/ascii.rs` (modified, +11/-6)
-```diff
-@@ -35,7 +35,7 @@
- //!
+-# BOTH NAME AND EMAIL ARE NEEDED FOR RECOGNITION
+-git config --local --add "committer.name" "onefetch-committer-name"
+-git config --local --add "committer.email" "onefetch-committer-email@onefetch.com"
++git config --local --add "user.name" "onefetch-committer-name"
  
- use super::colors::DEFAULT;
--use super::text::{Line, text};
-+use super::text::{Line, Segment};
- use owo_colors::DynColors;
+ git remote add origin https://github.com/user/repo.git
  
- /// The lines of an ascii template, truncated to the correct width.
-@@ -204,7 +204,7 @@ impl<'a> Tokens<'a> {
- 
-         let mut push_segment = |chars: &mut String, color| {
-             if !chars.is_empty() {
--                segments.push(text(std::mem::take(chars)).color(color).bold());
-+                segments.push(Segment::new(std::mem::take(chars)).color(color).bold());
-             }
-         };
- 
-@@ -227,7 +227,7 @@ impl<'a> Tokens<'a> {
- 
-         push_segment(&mut chars, color);
-         if width > 0 {
--            segments.push(text(" ".repeat(width)));
-+            segments.push(Segment::new(" ".repeat(width)));
-         }
-         Line::from(segments)
-     }
-@@ -276,7 +276,6 @@ fn char_token<'a>(s: &'a str) -> ParseResult<'a, Token> {
- mod test {
-     use super::*;
-     use crate::render::colors::ansi_color;
--    use crate::render::text::Segment;
- 
-     #[test]
-     fn test_get_min_start_max_end() {
-@@ -345,7 +344,9 @@ mod test {
-     }
- 
-     fn ascii(art: &str, color: Option<u8>) -> Segment {
--        text(art).color(color.map_or(DEFAULT, ansi_color)).bold()
-+        Segment::new(art)
-+            .color(color.map_or(DEFAULT, ansi_color))
-+            .bold()
-     }
- 
-     #[test]
-@@ -389,7 +390,11 @@ mod test {
- 
-         assert_eq!(
-             Tokens("  {1} {5}  {9} a").render(4, 10, &colors()),
--            Line::from(vec![ascii(" ", Some(5)), ascii(" a", Some(9)), text("   ")])
-+            Line::from(vec![
-+                ascii(" ", Some(5)),
-+                ascii(" a", Some(9)),
-+                Segment::new("   ")
-+            ])
-         );
-     }
- 
-```
-
-**File**: `src/render/fields/activity.rs` (modified, +5/-5)
-```diff
-@@ -2,7 +2,7 @@ use super::FieldView;
- use crate::data::fields::activity::Activity;
- use crate::render::RenderOptions;
- use crate::render::colors::ansi_color;
--use crate::render::text::{Line, text};
-+use crate::render::text::{Line, Segment};
- 
- const BARS: [char; 8] = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
- 
-@@ -18,8 +18,8 @@ impl FieldView for Activity {
-         };
-         vec![Line::from(vec![
-             // Green, like a contribution graph, whatever the language.
--            text(sparkline(&self.commits_by_month)).color(ansi_color(2)),
--            text(format!(" {summary}")),
-+            Segment::new(sparkline(&self.commits_by_month)).color(ansi_color(2)),
-+            Segment::new(format!(" {summary}")),
-         ])]
-     }
- 
-@@ -75,8 +75,8 @@ mod test {
-         assert_eq!(
-             activity.value(&RenderOptions::default()),
-             vec![Line::from(vec![
--                text(bars).color(ansi_color(2)),
--                text(summary),
-+                Segment::new(bars).color(ansi_color(2)),
-+                Segment::new(summary),
-             ])]
-         );
-     }
-```
-
-**File**: `src/render/fields/languages.rs` (modified, +14/-12)
-```diff
-@@ -3,7 +3,7 @@ use crate::data::fields::languages::{LanguageWithPercentage, Languages};
- use crate::language::{DEFAULT_CHIP_ICON, Language};
- use crate::render::RenderOptions;
- use crate::render::colors::ansi_color;
--use crate::render::text::{Line, text};
-+use crate::render::text::{Line, Segment};
- use owo_colors::DynColors;
- 
- const LANGUAGES_BAR_LENGTH: usize = 26;
-@@ -81,7 +81,7 @@ fn build_language_bar(languages: &[LanguageDisplayData]) -> Line {
-         .iter()
-         .map(|language| {
-             let width = (language.percentage / 100. * LANGUAGES_BAR_LENGTH as f64).round() as usize;
--            text(" ".repeat(width.max(1))).background(language.color)
-+            Segment::new(" ".repeat(width.max(1))).background(language.color)
-         })
-         .collect::<Vec<_>>()
-         .into()
-@@ -91,11 +91,11 @@ fn build_legend_line(languages: &[LanguageDisplayData]) -> Line {
-     let mut segments = Vec::new();
-     for language in languages {
-         if !segments.is_empty() {
--            segments.push(text(" "));
-+            segments.push(Segment::new(" "));
-         }
--        segments.push(text(language.chip_icon).color(language.color));
--        segments.push(text(" "));
--        segments.push(text(language.label()));
-+        segments.push(Segment::new(language.chip_icon).color(language.color));
-+        segments.push(Segment::new(" "));
-+        segments.push(Segment::new(language.label()));
-     }
-     segments.into()
- }
-@@ -142,11 +142,13 @@ mod test {
-         assert_eq!(
-             languages.value(&RenderOptions::default()),
-             vec![
--                Line::from(vec![text(" ".repeat(LANGUAGES_BAR_LENGTH)).background(red)]),
-                 Line::from(vec![
--                    text(DEFAULT_CHIP_ICON).color(red),
--                    text(" "),
--                    text("Go (100.0 %)"),
-+                    Segment::new(" ".repeat(LANGUAGES_BAR_LENGTH)).background(red)
-+                ]),
-+                Line::from(vec![
-+                    Segment::new(DEFAULT_CHIP_ICON).color(red),
-+                    Segment::new(" "),
-+                    Segment::new("Go (100.0 %)"),
-                 ]),
-             ]
-         );
-@@ -176,8 +178,8 @@ mod test {
-         let python_bar_width = (0.4 * LANGUAGES_BAR_LENGTH as f64).round() as usize;
- 
-         let expected_result = Line::from(vec![
--            text(" ".repeat(rust_bar_width)).background(rust),
--            text(" ".repeat(python_bar_width)).background(python),
-+            Segment::new(" ".repeat(rust_bar_width)).background(rust),
-+            Segment::new(" ".repeat(python_bar_width)).background(python),
-         ]);
- 
-         assert_eq!(result, expected_result);
-```
-
-**File**: `src/render/fields/pending.rs` (modified, +11/-5)
-```diff
-@@ -2,7 +2,7 @@ use super::FieldView;
- use crate::data::fields::pending::{FileChanges, Pending};
- use crate::render::RenderOptions;
- use crate::render::colors::ansi_color;
--use crate::render::text::{Line, text};
-+use crate::render::text::{Line, Segment};
- use owo_colors::DynColors;
- 
- impl FieldView for Pending {
-@@ -42,8 +42,8 @@ fn changes_line(
- 
-     (!counts.is_empty()).then(|| {
-         Line::from(vec![
--            text(counts.join(" ")).color(color),
--            text(format!(" ({label})")),
-+            Segment::new(counts.join(" ")).color(color),
-+            Segment::new(format!(" ({label})")),
-         ])
-     })
- }
-@@ -54,11 +54,17 @@ mod test {
-     use crate::render::format::NumberSeparator;
- 
-     fn staged_line(counts: &str) -> Line {
--        Line::from(vec![text(counts).color(ansi_color(2)), text(" (staged)")])
-+        Line::from(vec![
-+            Segment::new(counts).color(ansi_color(2)),
-+            Segment::new(" (staged)"),
-+        ])
-     }
- 
-     fn unstaged_line(counts: &str) -> Line {
--        Line::from(vec![text(counts).color(ansi_color(1)), text(" (unstaged)")])
-+        Line::from(vec![
-+            Segment::new(counts).color(ansi_color(1)),
-+            Segment::new(" (unstaged)"),
-+        ])
-     }
- 
-     #[test]
-```
-
-**File**: `src/render/info.rs` (modified, +35/-26)
-```diff
-@@ -3,7 +3,7 @@ use crate::data::title::Title;
- use crate::render::RenderOptions;
- use crate::render::colors::{TextColors, ansi_color};
- use crate::render::fields::{FieldView, view};
--use crate::render::text::{Line, text};
-+use crate::render::text::{Line, Segment};
- 
- pub fn info_lines(info: &Info, options: &RenderOptions) -> Vec<Line> {
-     let colors = TextColors::new(options, info.main_language);
-@@ -26,7 +26,7 @@ fn title_lines(title: &Title, colors: &TextColors) -> Vec<Line> {
-     if title.is_empty() {
-         return Vec::new();
-     }
--    let underline = text("-".repeat(title.width())).color(colors.underline);
-+    let underline = Segment::new("-".repeat(title.width())).color(colors.underline);
-     vec![title, Line::from(vec![underline])]
- }
- 
-@@ -37,11 +37,11 @@ fn title_line(title: &Title, colors: &TextColors) -> Line {
-             continue;
-         }
-         if !segments.is_empty() {
--            segments.push(text(" "));
--            segments.push(text("~").color(colors.tilde).bold());
--            segments.push(text(" "));
-+            segments.push(Segment::new(" "));
-+            segments.push(Segment::new("~").color(colors.tilde).bold());
-+            segments.push(Segment::new(" "));
-         }
--        segments.push(text(part).color(colors.title).bold());
-+        segments.push(Segment::new(part).color(colors.title).bold());
-     }
-     Line::from(segments)
- }
-@@ -61,12 +61,12 @@ fn field_lines(field: &dyn FieldView, options: &RenderOptions, colors: &TextColo
-         .map(|(i, line)| {
-             let mut segments = if i == 0 {
-                 vec![
--                    text(&key).color(colors.key).bold(),
--                    text(":").color(colors.separator).bold(),
--                    text(" "),
-+                    Segment::new(&key).color(colors.key).bold(),
-+                    Segment::new(":").color(colors.separator).bold(),
-+                    Segment::new(" "),
-                 ]
-             } else {
--                vec![text(&indent)]
-+                vec![Segment::new(&indent)]
-             };
-             for mut segment in line.0 {
-                 // The value color, unless the field set another one.
-@@ -81,7 +81,7 @@ fn field_lines(field: &dyn FieldView, options: &RenderOptions, colors: &TextColo
- /// The 8 standard terminal colors.
- fn color_blocks() -> Line {
-     (0..8)
--        .map(|index| text("   ").background(ansi_color(index)))
-+        .map(|index| Segment::new("   ").background(ansi_color(index)))
-         .collect::<Vec<_>>()
-         .into()
- }
-@@ -130,12 +130,15 @@ mod test {
-             field_lines(&field, &RenderOptions::default(), &colors),
-             vec![
-                 Line::from(vec![
--                    text("key").color(colors.key).bold(),
--                    text(":").color(colors.separator).bold(),
--                    text(" "),
--                    text("one").color(colors.value),
-+                    Segment::new("key").color(colors.key).bold(),
-+                    Segment::new(":").color(colors.separator).bold(),
-+                    Segment::new(" "),
-+                    Segment::new("one").color(colors.value),
-+                ]),
-+                Line::from(vec![
-+                    Segment::new("     "),
-+                    Segment::new("two").color(colors.value)
-                 ]),
--                Line::from(vec![text("     "), text("two").color(colors.value)]),
-             ]
-         );
-     }
-@@ -158,11 +161,15 @@ mod test {
-         assert_eq!(
-             title_line(&title, &colors),
-             Line::from(vec![
--                text("onefetch-committer-name").color(colors.title).bold(),
--                text(" "),
--                text("~").color(colors.tilde).bold(),
--                text(" "),
--                text("git version 2.37.2").color(colors.title).bold(),
-+                Segment::new("onefetch-committer-name")
-+                    .color(colors.title)
-+                    .bold(),
-+                Segment::new(" "),
-+                Segment::new("~").color(colors.tilde).bold(),
-+                Segment::new(" "),
-+                Segment::new("git version 2.37.2")
-+                    .color(colors.title)
-+                    .bold(),
-             ])
-         );
-     }
-@@ -174,7 +181,9 @@ mod test {
-         assert_eq!(
-             title_line(&title, &colors),
-             Line::from(vec![
--                text("onefetch-committer-name").color(colors.title).bold()
-+                Segment::new("onefetch-committer-name")
-+                    .color(colors.title)
-+                    .bold()
-             ])
-         );
-     }
-@@ -190,8 +199,8 @@ mod test {
-         assert_eq!(
-             title_lines(&title("user", ""), &colors),
-             vec![
--                Line::from(vec![text("user").color(colors.title).bold()]),
--                Line::from(vec![text("----").color(colors.underline)]),
-+                Line::from(vec![Segment::new("user").color(colors.title).bold()]),
-+                L
-```
-
-**File**: `src/render/printer.rs` (modified, +18/-14)
-```diff
-@@ -5,7 +5,7 @@ use super::ascii::AsciiArt;
- use super::colors::ascii_colors;
- use super::image::{self, ImageBackend};
- use super::info::info_lines;
--use super::text::{Line, Segment, text};
-+use super::text::{Line, Segment};
- use super::{RenderOptions, SerializationFormat};
- use crate::data::Info;
- use crate::language::Language;
-@@ -118,7 +118,7 @@ impl Printer {
- 
- /// The space between the ascii art or image and the info.
- fn center_pad() -> Segment {
--    text(" ".repeat(CENTER_PAD_LENGTH))
-+    Segment::new(" ".repeat(CENTER_PAD_LENGTH))
- }
- 
- /// Puts the ascii art on the left of the info lines.
-@@ -136,7 +136,7 @@ fn ascii_beside_info(mut ascii: AsciiArt, info: Vec<Line>) -> Vec<Line> {
-             }
-             (Some(art), None) => art.0,
-             (None, Some(info)) => {
--                let mut segments = vec![text(" ".repeat(ascii.width())), center_pad()];
-+                let mut segments = vec![Segment::new(" ".repeat(ascii.width())), center_pad()];
-                 segments.extend(info.0);
-                 segments
-             }
-@@ -329,14 +329,14 @@ mod tests {
-         let colors = [ansi_color(1)];
-         let ascii = AsciiArt::new("{0}ab\n{0}cd\n{0}ef", &colors);
-         let info = vec![Line::from("one"), Line::from("two")];
--        let art = |art| text(art).color(ansi_color(1)).bold();
--        let pad = || text("   ");
-+        let art = |art| Segment::new(art).color(ansi_color(1)).bold();
-+        let pad = || Segment::new("   ");
- 
-         assert_eq!(
-             ascii_beside_info(ascii, info),
-             vec![
--                Line::from(vec![art("ab"), pad(), text("one")]),
--                Line::from(vec![art("cd"), pad(), text("two")]),
-+                Line::from(vec![art("ab"), pad(), Segment::new("one")]),
-+                Line::from(vec![art("cd"), pad(), Segment::new("two")]),
-                 Line::from(vec![art("ef")]),
-             ]
-         );
-@@ -352,17 +352,21 @@ mod tests {
-         assert_eq!(lines.len(), 2);
-         assert_eq!(
-             lines[1],
--            Line::from(vec![text("  "), text("   "), text("two")])
-+            Line::from(vec![
-+                Segment::new("  "),
-+                Segment::new("   "),
-+                Segment::new("two")
-+            ])
-         );
-     }
- 
-     #[test]
-     fn test_paint() {
-         let line = Line::from(vec![
--            text("title").color(ansi_color(7)).bold(),
--            text(":").color(DEFAULT).bold(),
--            text(" "),
--            text("test").color(DEFAULT),
-+            Segment::new("title").color(ansi_color(7)).bold(),
-+            Segment::new(":").color(DEFAULT).bold(),
-+            Segment::new(" "),
-+            Segment::new("test").color(DEFAULT),
-         ]);
-         assert_eq!(
-             paint(&[line], false),
-@@ -372,13 +376,13 @@ mod tests {
- 
-     #[test]
-     fn test_paint_no_bold() {
--        let line = Line::from(vec![text("title").color(ansi_color(7)).bold()]);
-+        let line = Line::from(vec![Segment::new("title").color(ansi_color(7)).bold()]);
-         assert_eq!(paint(&[line], true), "\u{1b}[37mtitle\u{1b}[0m\n");
-     }
- 
-     #[test]
-     fn test_paint_background() {
--        let line = Line::from(vec![text("  ").background(ansi_color(1))]);
-+        let line = Line::from(vec![Segment::new("  ").background(ansi_color(1))]);
-         assert_eq!(paint(&[line], false), "\u{1b}[41m  \u{1b}[0m\n");
-     }
- 
-```
-
-**File**: `src/render/text.rs` (modified, +10/-10)
-```diff
-@@ -12,16 +12,16 @@ pub struct Segment {
-     pub bold: bool,
- }
- 
--pub fn text(text: impl Into<String>) -> Segment {
--    Segment {
--        text: text.into(),
--        color: None,
--        background: None,
--        bold: false,
-+impl Segment {
-+    pub fn new(text: impl Into<String>) -> Self {
-+        Self {
-+            text: text.into(),
-+            color: None,
-+            background: None,
-+            bold: false,
-+        }
-     }
--}
- 
--impl Segment {
-     pub fn color(mut self, color: DynColors) -> Self {
-         self.color = Some(color);
-         self
-@@ -59,12 +59,12 @@ impl From<Vec<Segment>> for Line {
- 
- impl From<String> for Line {
-     fn from(value: String) -> Self {
--        Self(vec![text(value)])
-+        Self(vec![Segment::new(value)])
-     }
- }
- 
- impl From<&str> for Line {
-     fn from(value: &str) -> Self {
--        Self(vec![text(value)])
-+        Self(vec![Segment::new(value)])
-     }
- }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2004** (2026-12-27): fix(title): read the username from user.name (@o2sh)
 - **PR #2000** (2026-12-26): chore(deps): Update site (@renovate[bot])
 - **PR #1999** (2026-12-26): chore(deps): Update Rust crate rustix to 1.1.7 (@renovate[bot])
 - **PR #1998** (2026-12-26): refactor(pending): remove colors from staged and unstaged counts (@o2sh)
 - **PR #1997** (2026-12-26): fix(head): show the upstream branch instead of the push target (@karthikodes)
 - **PR #1996** (2026-12-25): refactor(render): simplify text styling (@o2sh)
-- **PR #1995** (2026-12-25): feat(pending): show staged and unstaged changes separately (@karthikodes)
 
 ---
 
@@ -1752,40 +1165,35 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. manifest): tolerate legacy object-form npm license
+## X. title): read the username from user.name
 
 **RULE**:
-When implementing operations in `src/data/manifest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/data/title.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54b249f4`: manifest): tolerate legacy object-form npm license. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `071b4390`: title): read the username from user.name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/manifest.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/title.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    license: Option<serde_json::Value>,
-        license: pkg
-            .license
-            .as_ref()
-            .and_then(|v| {
-                v.as_str()
-                    .or_else(|| v.get("type").and_then(serde_json::Value::as_str))
-            })
-            .map(str::to_owned),
+    repo.config_snapshot()
+        .string("user.name")
+        .map(|name| name.to_string())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    license: Option<String>,
-        license: pkg.license,
+    repo.committer()
+        .and_then(Result::ok)
+        .map(|c| c.name.to_string())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54b249f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `071b4390` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

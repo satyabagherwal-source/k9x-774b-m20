@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "42ac5df9",
+    "sourceVersion": "ef868611",
     "license": "Apache-2.0",
-    "contentHash": "9a33ff5ccf91ea08ae02187cce64e7e340e103d4d10a8fd00a8dc65c296a2d52",
-    "lastHarvestedAt": "2026-12-28T22:08:23.115Z",
+    "contentHash": "6a1e59002fa2283f319804e60c3c818406a8b7a98fb15462eb5fecbfb48311b4",
+    "lastHarvestedAt": "2026-12-29T00:21:21.242Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "89b622d3",
+    "sourceVersion": "071b4390",
     "license": "MIT",
-    "contentHash": "57e863309d80565888cf451ef34c7cf838cd9fe4d804e5e9300ed4bacad3a704",
-    "lastHarvestedAt": "2026-12-26T23:05:24.618Z",
+    "contentHash": "608e1ea6e30bf3114f05fccc7018452481988019b707285df537922a4eaf1669",
+    "lastHarvestedAt": "2026-12-29T00:21:05.801Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "a20f3d5c",
+    "sourceVersion": "a502f930",
     "license": "MIT",
-    "contentHash": "dc574946c86d610751b5c912d210aea2b3391c53ef40c427bd9645f9cf9406ee",
-    "lastHarvestedAt": "2026-12-27T07:50:42.092Z",
+    "contentHash": "38e34dbfce827e96b2bec876ed2b7e5822785f64b36a1dd361c122ff846bfcc9",
+    "lastHarvestedAt": "2026-12-29T00:21:17.930Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "ad7e56ab",
+    "sourceVersion": "4faa5970",
     "license": "Apache-2.0",
-    "contentHash": "cc9019c9b36d9402ad914bf85e1512b344b5eb5b46dcc9857ddcd55703bb6ed1",
-    "lastHarvestedAt": "2026-12-26T00:08:14.218Z",
+    "contentHash": "c789c25b906a3a4d9a832ce31774daaa927e5b76b2ba9874b4bd10bba8d7306d",
+    "lastHarvestedAt": "2026-12-29T00:21:11.579Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {

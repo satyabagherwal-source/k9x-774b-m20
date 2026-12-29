@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T00:03:51.215Z",
+  "last_updated": "2026-12-29T00:21:35.554Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T23:47:57.807Z",
@@ -1253,7 +1253,7 @@
       "staged_for_review": 1
     },
     "prof18-feed-flow-learnings.md": {
-      "processed_at": "2026-12-26T00:08:21.901Z",
+      "processed_at": "2026-12-29T00:21:28.848Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3108,7 +3108,7 @@
       "staged_for_review": 1
     },
     "rqlite-rqlite-learnings.md": {
-      "processed_at": "2026-12-27T07:50:48.930Z",
+      "processed_at": "2026-12-29T00:21:31.681Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3413,7 +3413,7 @@
       "staged_for_review": 0
     },
     "o2sh-onefetch-learnings.md": {
-      "processed_at": "2026-12-26T23:05:39.962Z",
+      "processed_at": "2026-12-29T00:21:26.378Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14469,
+  "total_dossiers_evaluated": 14472,
   "total_canonical_promoted": 1260,
-  "total_staged_for_review": 10699
+  "total_staged_for_review": 10702
 }
