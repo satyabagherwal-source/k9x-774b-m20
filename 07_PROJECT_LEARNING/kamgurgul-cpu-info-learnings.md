@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source**: github ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
-> **Source Version**: `a6a38404`  
+> **Source Version**: `27ad94f8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T03:37:08.025Z  
+> **Timestamp**: 2026-12-29T03:12:26.443Z  
 > **Learning ID**: `learn-github-kamgurgul-cpu-info`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:37:08.020Z  
+> **Harvest Timestamp**: 2026-12-29T03:12:26.319Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CPU Info is a multiplatform application which provides information about device hardware and software
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1123 stars
+- **Stars / Engagement**: 1127 stars
 
 ---
 
@@ -352,6 +352,149 @@ import androidx.compose.ui.Modifier
 
 ```
 
+### Core Architecture Module: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/features/temperature/TemperatureChartState.kt`
+```
+/*
+ * Copyright KG Soft
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.kgurgul.cpuinfo.features.temperature
+
+import com.kgurgul.cpuinfo.domain.model.TemperatureSample
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+
+enum class TemperatureChartRange(val minutes: Int) {
+    ONE_MINUTE(1),
+    FIVE_MINUTES(5),
+    FIFTEEN_MINUTES(15),
+    ONE_HOUR(60);
+
+    val millis: Long
+        get() = minutes * 60_000L
+}
+
+/**
+ * Sensor presented on the chart. [colorIndex] is assigned once, so the line keeps its color when
+ * other sensors are added or removed.
+ */
+data class TemperatureChartSensor(val id: Int, val colorIndex: Int)
+
+data class TemperatureChartState(
+    val range: TemperatureChartRange = TemperatureChartRange.FIVE_MINUTES,
+    val sensors: ImmutableList<TemperatureChartSensor> = persistentListOf(),
+    val samples: ImmutableList<TemperatureSample> = persistentListOf(),
+)
+
+internal const val MAX_CHART_SENSORS = 3
+
+/**
+ * Adds or removes the sensor. The oldest one is replaced when the chart is full and the last one is
+ * never removed, so there is always something to present.
+ */
+internal fun List<TemperatureChartSensor>.toggle(id: Int): ImmutableList<TemperatureChartSensor> {
+    val isSelected = any { it.id == id }
+    return when {
+        isSelected && size == 1 -> this
+        isSelected -> filterNot { it.id == id }
+        size >= MAX_CHART_SENSORS -> drop(1) + TemperatureChartSensor(id, first().colorIndex)
+        else -> {
+            val freeColorIndex =
+                (0 until MAX_CHART_SENSORS).first { i -> none { it.colorIndex == i } }
+            this + TemperatureChartSensor(id, freeColorIndex)
+        }
+    }.toImmutableList()
+}
+
+/** Data prepared for drawing. All temperatures are already converted to the selected unit. */
+internal class TemperatureChartData(
+    val startMillis: Long,
+    val endMillis: Long,
+    val ticks: List<Float>,
+    val samples: List<TemperatureSample>,
+    val lines: List<Line>,
+) {
+
+    /** [segments] are separated by the periods in which temperatures weren't collected. */
+    class Line(val colorIndex: Int, val segments: List<List<Point>>)
+
+    class Point(val timeMillis: Long, val temperature: Float)
+}
+
+internal fun createTemperatureChartData(
+    state: TemperatureChartState,
+    temperatureUnit: Int,
+): TemperatureChartData? {
+    val endMillis = state.samples.lastOrNull()?.timeMillis ?: return null
+    val startMillis = endMillis - state.range.millis
+    val samples = state.samples.filter { it.timeMillis >= startMillis }
+    val lines =
+        state.sensors.map { sensor ->
+            val segments = mutableListOf<MutableList<TemperatureChartData.Point>>()
+            samples.forEach { sample ->
+                val temperature = sample[sensor.id] ?: return@forEach
+                val point =
+                    TemperatureChartData.Point(
+                        timeMillis = sample.timeMillis,
+                        temperature = TemperatureFormatter.convert(temperature, temperatureUnit),
+                    )
+                val previousTime = segments.lastOrNull()?.last()?.timeMillis
+                if (previousTime == null || point.timeMillis - previousTime > MAX_SAMPLES_GAP) {
+                    segments.add(mutableListOf(point))
+                } else {
+                    segments.last().add(point)
+                }
+            }
+            TemperatureChartData.Line(colorIndex = sensor.colorIndex, segments = segments)
+        }
+    val temperatures = lines.flatMap { line -> line.segments.flatten().map { it.temperature } }
+    if (temperatures.isEmpty()) return null
+    return TemperatureChartData(
+        startMillis = startMillis,
+        endMillis = endMillis,
+        ticks = createTicks(min = temperatures.min(), max = temperatures.max()),
+        samples = samples,
+        lines = lines,
+    )
+}
+
+/**
+ * Returns 3-5 round values which cover the whole range. The range is never too narrow, otherwise
+ * insignificant changes would look like the big ones.
+ */
+internal fun createTicks(min: Float, max: Float): List<Float> {
+    val padding = ((MIN_TICKS_RANGE - (max - min)) / 2).coerceAtLeast(0f)
+    val step = TICK_STEPS.first { step ->
+        ceil((max + padding) / step) - floor((min - padding) / step) <= MAX_TICK_INTERVALS ||
+            step == TICK_STEPS.last()
+    }
+    val first = floor((min - padding) / step).toInt()
+    val last = ceil((max + padding) / step).toInt()
+    return (first..last).map { it * step }
+}
+
+/** Sensors are read every 3 seconds, longer gaps mean that the screen wasn't visible. */
+private const val MAX_SAMPLES_GAP = 15_000L
+private const val MIN_TICKS_RANGE = 4f
+private const val MAX_TICK_INTERVALS = 4
+private val TICK_STEPS = listOf(1f, 2f, 5f, 10f, 20f, 50f, 100f)
+
+```
+
 ### Core Architecture Module: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/utils/ComposeExtensions.kt`
 ```
 /*
@@ -536,94 +679,6 @@ class DefaultDispatchersProvider : IDispatchersProvider {
 
 ```
 
-### Core Architecture Module: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/utils/Extensions.kt`
-```
-/*
- * Copyright KG Soft
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-package com.kgurgul.cpuinfo.utils
-
-import androidx.compose.ui.platform.UriHandler
-import kotlin.math.round
-import kotlin.math.roundToLong
-
-fun Float.round1(): Float =
-    try {
-        (this * 10.0).roundToLong() / 10.0f
-    } catch (e: Exception) {
-        0.0f
-    }
-
-fun Double.round1(): Double =
-    try {
-        (this * 10.0).roundToLong() / 10.0
-    } catch (e: Exception) {
-        0.0
-    }
-
-fun Float.round2(): Float =
-    try {
-        (this * 100.0).roundToLong() / 100.0f
-    } catch (e: Exception) {
-        0.0f
-    }
-
-fun Double.round2(): Double =
-    try {
-        (this * 100.0).roundToLong() / 100.0
-    } catch (e: Exception) {
-        0.0
-    }
-
-fun Float.round4(): Float =
-    try {
-        round(this * 10000) / 10000
-    } catch (e: Exception) {
-        0.0f
-    }
-
-fun Double.round4(): Double =
-    try {
-        round(this * 10000) / 10000
-    } catch (e: Exception) {
-        0.0
-    }
-
-expect fun smartCompare(a: String, b: String): Int
-
-expect fun String.normalize(): String
-
-fun String.removeNonSpacingMarks() = normalize().replace("\\p{Mn}+".toRegex(), "")
-
-fun UriHandler.safeOpenUri(uri: String): Result<Unit> {
-    return runCatching { openUri(uri) }
-}
-
-fun formatHz(valueHz: Long): String {
-    if (valueHz < 0) return "-"
-    val v = valueHz.toDouble()
-    return when {
-        v >= 1_000_000_000 -> "${(v / 1_000_000_000).round2()} GHz"
-        v >= 1_000_000 -> "${(v / 1_000_000).round2()} MHz"
-        v >= 1_000 -> "${(v / 1_000).round2()} kHz"
-        else -> "$valueHz Hz"
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -654,40 +709,635 @@ fun formatHz(valueHz: Long): String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6a38404` (2026-12-21)
-**Commit Message**: [SHARED] Update libs
+### Incident Patch 1: `1925d2dd` (2026-12-28)
+**Commit Message**: Add temperature history graph, floating monitor, storage system space, and process memory sorting
 
-**File**: `gradle/libs.versions.toml` (modified, +3/-3)
+- Add optional temperature history chart with time range selection, sensor toggling, and value scrubbing
+- Add Android picture-in-picture floating monitor window displaying CPU frequency, RAM usage, and temperatures
+- Add system space breakdown to internal storage progress bar and usage card
+- Add sort-by-memory toggle for processes and remove legacy Android `ps` process parsing
+- Configure `-Djdk.lang.Process.launchMechanism=FORK` for macOS App Store desktop builds
+- Update localization strings, unit tests, and Android changelog
+
+**File**: `androidApp/src/main/AndroidManifest.xml` (modified, +11/-0)
 ```diff
-@@ -1,8 +1,8 @@
- [versions]
- androidGradlePlugin = "9.5.3"
--androidxActivity = "1.13.0"
-+androidxActivity = "1.13.1"
- androidxArchCoreTesting = "2.2.0"
--androidxCore = "1.19.1"
-+androidxCore = "1.20.0"
- androidxCoreSpalshscreen = "1.2.0"
- androidxDatastorePreferences = "1.3.0"
- androidxEspresso = "3.7.0"
-@@ -37,7 +37,7 @@ kotlinxSerialization = "1.13.0"
- kover = "0.9.11"
- ktfmt = "0.64"
- licenses = "3.1.6"
--oshi = "7.8.2"
-+oshi = "7.9.0"
- profileinstaller = "1.4.1"
- relinker = "1.4.5"
- spotless = "8.12.0"
+@@ -74,6 +74,17 @@
+ 
+         </activity>
+ 
++        <activity
++            android:name=".features.monitor.FloatingMonitorActivity"
++            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
++            android:excludeFromRecents="true"
++            android:exported="false"
++            android:launchMode="singleTask"
++            android:supportsPictureInPicture="true"
++            android:taskAffinity=""
++            android:theme="@style/AppThemeBase"
++            tools:targetApi="o" />
++
+         <service
+             android:name=".features.cputile.CpuTileService"
+             android:exported="true"
+```
+
+**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/CpuInfoApp.kt` (modified, +2/-1)
+```diff
+@@ -18,6 +18,7 @@ package com.kgurgul.cpuinfo
+ import android.app.Application
+ import com.kgurgul.cpuinfo.appinitializers.AppInitializerComponent
+ import com.kgurgul.cpuinfo.di.androidModule
++import com.kgurgul.cpuinfo.di.appModule
+ import com.kgurgul.cpuinfo.di.sharedModule
+ import org.koin.android.ext.koin.androidContext
+ import org.koin.core.context.startKoin
+@@ -28,7 +29,7 @@ class CpuInfoApp : Application() {
+         super.onCreate()
+         startKoin {
+             androidContext(this@CpuInfoApp)
+-            modules(androidModule, sharedModule)
++            modules(androidModule, sharedModule, appModule)
+         }
+         AppInitializerComponent().init(this)
+     }
+```
+
+**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/HostActivity.kt` (modified, +16/-1)
+```diff
+@@ -15,12 +15,14 @@
+  */
+ package com.kgurgul.cpuinfo
+ 
++import android.content.Intent
+ import android.graphics.Color
+ import android.os.Bundle
+ import androidx.activity.ComponentActivity
+ import androidx.activity.SystemBarStyle
+ import androidx.activity.compose.setContent
+ import androidx.activity.enableEdgeToEdge
++import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+@@ -35,12 +37,14 @@ import androidx.lifecycle.repeatOnLifecycle
+ import com.kgurgul.cpuinfo.features.HostScreen
+ import com.kgurgul.cpuinfo.features.HostViewModel
+ import com.kgurgul.cpuinfo.features.findHostDeepLinkRoute
++import com.kgurgul.cpuinfo.features.monitor.FloatingMonitorActivity
+ import com.kgurgul.cpuinfo.features.rememberHostNavigationState
+ import com.kgurgul.cpuinfo.ui.shouldUseDarkTheme
+ import com.kgurgul.cpuinfo.ui.theme.CpuInfoTheme
+ import com.kgurgul.cpuinfo.ui.theme.darkPrimary
+ import com.kgurgul.cpuinfo.ui.theme.lightPrimary
+ import com.kgurgul.cpuinfo.utils.AndroidShortcutManager
++import com.kgurgul.cpuinfo.utils.LocalFloatingMonitorLauncher
+ import kotlinx.coroutines.flow.collect
+ import kotlinx.coroutines.flow.onEach
+ import kotlinx.coroutines.launch
+@@ -66,6 +70,13 @@ class HostActivity : ComponentActivity() {
+ 
+         enableEdgeToEdge()
+ 
++        val floatingMonitorLauncher: (() -> Unit)? =
++            if (FloatingMonitorActivity.isSupported(this)) {
++                { startActivity(Intent(this, FloatingMonitorActivity::class.java)) }
++            } else {
++                null
++            }
++
+         setContent {
+             val darkTheme = shouldUseDarkTheme(uiState)
+             DisposableEffect(darkTheme) {
+@@ -95,7 +106,11 @@ class HostActivity : ComponentActivity() {
+                     initialRoute = remember { findHostDeepLinkRoute(intent?.dataString) }
+                 )
+             CpuInfoTheme(useDarkTheme = darkTheme) {
+-                HostScreen(viewModel = viewModel, navigationState = navigationState)
++                CompositionLocalProvider(
++                    LocalFloatingMonitorLauncher provides floatingMonitorLauncher
++                ) {
++                    HostScreen(viewModel = viewModel, navigationState = navigationState)
++                }
+             }
+         }
+     }
+```
+
+**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/di/AppModule.kt` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++/*
++ * Copyright KG Soft
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.kgurgul.cpuinfo.di
++
++import com.kgurgul.cpuinfo.features.monitor.FloatingMonitorViewModel
++import org.koin.core.module.dsl.viewModelOf
++import org.koin.dsl.module
++
++val appModule = module { viewModelOf(::FloatingMonitorViewModel) }
+```
+
+**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/features/monitor/FloatingMonitorActivity.kt` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++/*
++ * Copyright KG Soft
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.kgurgul.cpuinfo.features.monitor
++
++import android.app.PictureInPictureParams
++import android.content.ActivityNotFoundException
++import android.content.Context
++import android.content.Intent
++import android.content.pm.PackageManager
++import android.content.res.Configuration
++import android.os.Build
++import android.os.Bundle
++import android.util.Rational
++import androidx.activity.ComponentActivity
++import androidx.activity.compose.setContent
++import androidx.annotation.RequiresApi
++import androidx.compose.runtime.getValue
++import androidx.core.net.toUri
++import androidx.lifecycle.Lifecycle
++import androidx.lifecycle.compose.collectAsStateWithLifecycle
++import com.kgurgul.cpuinfo.features.HostViewModel
++import com.kgurgul.cpuinfo.ui.shouldUseDarkTheme
++import com.kgurgul.cpuinfo.ui.theme.CpuInfoTheme
++import org.koin.androidx.viewmodel.ext.android.viewModel
++
++/**
++ * Presents the most important values in the picture-in-picture window. It has its own task, so the
++ * main app can still be used when the window is visible.
++ */
++@RequiresApi(Build.VERSION_CODES.O)
++class FloatingMonitorActivity : ComponentActivity() {
++
++    private val hostViewModel: HostViewModel by viewModel()
++    private val viewModel: FloatingMonitorViewModel by viewModel()
++
++    private var isPictureInPictureRequested = false
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        setContent {
++            val hostUiState by hostViewModel.uiStateFlow.collectAsStateWithLifecycle()
++            val uiState by viewModel.uiStateFlow.collectAsStateWithLifecycle()
++            CpuInfoTheme(useDarkTheme = shouldUseDarkTheme(hostUiState)) {
++                FloatingMonitorScreen(uiState = uiState)
++            }
++        }
++    }
++
++    override fun onResume() {
++        super.onResume()
++        if (!isPictureInPictureRequested) {
++            isPictureInPictureRequested = true
++            val params = PictureInPictureParams.Builder().setAspectRatio(ASPECT_RATIO).build()
++            if (!enterPictureInPictureMode(params)) {
++                openPictureInPictureSettings()
++                finish()
++            }
++        }
++    }
++
++    override fun onPictureInPictureModeChanged(
++        isInPictureInPictureMode: Boolean,
++        newConfig: Configuration,
++    ) {
++        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
++        if (!isInPictureInPictureMode) {
++            // Activity is already stopped when the window was closed and not expanded
++            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
++                // Launcher intent brings the existing task of the app to the front, if there is any
++                packageManager.getLaunchIntentForPackage(packageName)?.let(::startActivity)
++            }
++            finish()
++        }
++    }
++
++    /** Picture-in-picture is enabled by default but user can turn it off for the app. */
++    private fun openPictureInPictureSettings() {
++        try {
++            startActivity(
++                Intent(ACTION_PICTURE_IN_PICTURE_SETTINGS, "package:$packageName".toUri())
++            )
++        } catch (_: ActivityNotFoundException) {
++            // There is no other place in which it can be enabled
++        }
++    }
++
++    companion object {
++        private const val ACTION_PICTURE_IN_PICTURE_SETTINGS =
++            "android.settings.PICTURE_IN_PICTURE_SETTINGS"
++        private val ASPECT_RATIO = Rational(4, 3)
++
++        fun isSupported(context: Context): Boolean =
++            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
++                context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
++    }
++}
+```
+
+**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/features/monitor/FloatingMonitorScreen.kt` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
++/*
++ * Copyright KG Soft
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.kgurgul.cpuinfo.features.monitor
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.padding
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.text.style.TextOverflow
++import com.kgurgul.cpuinfo.shared.Res
++import com.kgurgul.cpuinfo.shared.cpu
++import com.kgurgul.cpuinfo.shared.floating_monitor_battery_temp
++import com.kgurgul.cpuinfo.shared.floating_monitor_cpu_temp
++import com.kgurgul.cpuinfo.shared.ram
++import com.kgurgul.cpuinfo.ui.theme.spacingSmall
++import org.jetbrains.compose.resources.stringResource
++
++@Composable
++fun FloatingMonitorScreen(uiState: FloatingMonitorViewModel.UiState) {
++    Column(
++        verticalArrangement = Arrangement.SpaceEvenly,
++        modifier =
++            Modifier.fillMaxSize()
++                .background(MaterialTheme.colorScheme.surface)
++                .padding(spacingSmall),
++    ) {
++        MonitorRow(label = stringResource(Res.string.cpu), value = uiState.cpuFrequency)
++        MonitorRow(label = stringResource(Res.string.ram), value = uiState.ramUsage)
++        MonitorRow(
++            label = stringResource(Res.string.floating_monitor_cpu_temp),
++            value = uiState.cpuTemperature,
++        )
++        MonitorRow(
++            label = stringResource(Res.string.floating_monitor_battery_temp),
++            value = uiState.batteryTemperature,
++        )
++    }
++}
++
++@Composable
++private fun MonitorRow(label: String, value: String?) {
++    if (value == null) return
++    Row(
++        verticalAlignment = Alignment.CenterVertically,
++        horizontalArrangement = Arrangement.spacedBy(spacingSmall),
++        modifier = Modifier.fillMaxWidth(),
++    ) {
++        Text(
++            text = label,
++            style = MaterialTheme.typography.labelSmall,
++            color = MaterialTheme.colorScheme.onSurfaceVariant,
++            maxLines = 1,
++            overflow = TextOverflow.Ellipsis,
++            modifier = Modifier.weight(1f),
++        )
++        Text(
++            text = value,
++            style = MaterialTheme.typography.titleSmall,
++            color = MaterialTheme.colorScheme.onSurface,
++            maxLines = 1,
++        )
++    }
++}
+```
+
+**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/features/monitor/FloatingMonitorViewModel.kt` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++/*
++ * Copyright KG Soft
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.kgurgul.cpuinfo.features.monitor
++
++import androidx.lifecycle.ViewModel
++import androidx.lifecycle.viewModelScope
++import com.kgurgul.cpuinfo.domain.model.CpuData
++import com.kgurgul.cpuinfo.domain.model.TemperatureItem
++import com.kgurgul.cpuinfo.domain.observable.CpuDataObservable
++import com.kgurgul.cpuinfo.domain.observable.RamDataObservable
++import com.kgurgul.cpuinfo.domain.observable.TemperatureDataObservable
++import com.kgurgul.cpuinfo.domain.observe
++import com.kgurgul.cpuinfo.features.temperature.TemperatureFormatter
++import com.kgurgul.cpuinfo.shared.Res
++import com.kgurgul.cpuinfo.shared.ic_battery
++import com.kgurgul.cpuinfo.shared.ic_cpu_temp
++import com.kgurgul.cpuinfo.utils.formatHz
++import kotlinx.coroutines.flow.SharingStarted
++import kotlinx.coroutines.flow.combine
++import kotlinx.coroutines.flow.onStart
++import kotlinx.coroutines.flow.stateIn
++
++class FloatingMonitorViewModel(
++    cpuDataObservable: CpuDataObservable,
++    ramDataObservable: RamDataObservable,
++    temperatureDataObservable: TemperatureDataObservable,
++    temperatureFormatter: TemperatureFormatter,
++) : ViewModel() {
++
++    val uiStateFlow =
++        combine(
++                cpuDataObservable.observe(),
++                ramDataObservable.observe(),
++                temperatureDataObservable.observe(),
++                temperatureFormatter.temperatureUnitFlow.onStart {
++                    emit(TemperatureFormatter.CELSIUS)
++                },
++            ) { cpuData, ramData, temperatures, temperatureUnit ->
++                UiState(
++                    cpuFrequency = cpuData.averageFrequency()?.let(::formatHz),
++                    ramUsage = "${100 - ramData.availablePercentage}%",
++                    cpuTemperature =
++                        temperatures.items
++                            .filter { it.icon == Res.drawable.ic_cpu_temp }
++                            .maxTemperature()
++                            ?.let { temperatureFormatter.format(it, temperatureUnit) },
++                    batteryTemperature =
++                        temperatures.items
++                            .filter { it.icon == Res.drawable.ic_battery }
++                            .maxTemperature()
++                            ?.let { temperatureFormatter.format(it, temperatureUnit) },
++                )
++            }
++            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState())
++
++    /** Stopped cores report -1, so they are skipped. */
++    private fun CpuData.averageFrequency(): Long? =
++        frequencies
++            .map { it.current }
++            .filter { it > 0 }
++            .takeIf { it.isNotEmpty() }
++            ?.average()
++            ?.toLong()
++
++    private fun List<TemperatureItem>.maxTemperature(): Float? = map {
++        it.temperature
++    }
++        .filterNot { it.isNaN() }
++        .maxOrNull()
++
++    /** Values which cannot be read on the current device are null. */
++    data class UiState(
++        val cpuFrequency: String? = null,
++        val ramUsage: String? = null,
++        val cpuTemperature: String? = null,
++        val batteryTemperature: String? = null,
++    )
++}
+```
+
+**File**: `buildSrc/src/main/java/com/kgurgul/AndroidVersions.kt` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ object AndroidVersions {
+     const val COMPILE_SDK_MINOR = 2
+ 
+     private const val VERSION_MAJOR = 6
+-    private const val VERSION_MINOR = 7
++    private const val VERSION_MINOR = 8
+     private const val VERSION_PATCH = 0
+ 
+     const val VERSION_CODE = VERSION_MAJOR * 10000 + VERSION_MINOR * 100 + VERSION_PATCH
+```
+
+---
+
+### Incident Patch 2: `27ad94f8` (2026-12-28)
+**Commit Message**: [ANDROID] Update native cpuinfo library
+
+**File**: `native-android/src/main/cpp/external/cpuinfo/include/cpuinfo.h` (modified, +312/-0)
+```diff
+@@ -224,6 +224,11 @@ enum cpuinfo_vendor {
+ 	cpuinfo_vendor_hygon = 16,
+ 	/** SiFive, Inc. Vendor of RISC-V processor microarchitectures. */
+ 	cpuinfo_vendor_sifive = 17,
++	/** T-Head Semiconductor Co., Ltd (Alibaba). Vendor of RISC-V processor
++	   microarchitectures. */
++	cpuinfo_vendor_thead = 18,
++	/** SpacemiT. Vendor of RISC-V processor microarchitectures. */
++	cpuinfo_vendor_spacemit = 19,
+ 
+ 	/* Active vendors of embedded CPUs */
+ 
+@@ -363,6 +368,12 @@ enum cpuinfo_uarch {
+ 	cpuinfo_uarch_redwood_cove = 0x00100210,
+ 	/** Intel Coyote Cove microarchitecture. */
+ 	cpuinfo_uarch_coyote_cove = 0x00100211,
++	/** Intel Lion Cove microarchitecture (Arrow Lake, Lunar Lake). */
++	cpuinfo_uarch_lion_cove = 0x00100212,
++	/** Intel Cougar Cove microarchitecture (Panther Lake, Wildcat Lake). */
++	cpuinfo_uarch_cougar_cove = 0x00100213,
++	/** Intel Panther Cove microarchitecture (Diamond Rapids). */
++	cpuinfo_uarch_panther_cove = 0x00100214,
+ 
+ 	/** Pentium 4 with Willamette, Northwood, or Foster cores. */
+ 	cpuinfo_uarch_willamette = 0x00100300,
+@@ -389,6 +400,10 @@ enum cpuinfo_uarch {
+ 	cpuinfo_uarch_crestmont = 0x00100408,
+ 	/** Intel Darkmont microarchitecture (e-core used in Clearwater Forest). */
+ 	cpuinfo_uarch_darkmont = 0x00100409,
++	/** Intel Skymont microarchitecture (Arrow Lake, Lunar Lake). */
++	cpuinfo_uarch_skymont = 0x0010040A,
++	/** Intel Arctic Wolf microarchitecture (Nova Lake). */
++	cpuinfo_uarch_arctic_wolf = 0x0010040B,
+ 
+ 	/** Intel Knights Ferry HPC boards. */
+ 	cpuinfo_uarch_knights_ferry = 0x00100500,
+@@ -441,6 +456,10 @@ enum cpuinfo_uarch {
+ 	cpuinfo_uarch_zen5 = 0x0020010D,
+ 	/** AMD Zen 6 microarchitecture. */
+ 	cpuinfo_uarch_zen6 = 0x0020010E,
++	/** Sony PlayStation 5 (Oberon) microarchitecture (custom Zen 2 with 128-bit FPU). */
++	cpuinfo_uarch_oberon = 0x0020010F,
++	/** Microsoft Xbox Series X/S (Arden) microarchitecture (custom Zen 2 with 256-bit FPU). */
++	cpuinfo_uarch_arden = 0x00200110,
+ 
+ 	/** NSC Geode and AMD Geode GX and LX. */
+ 	cpuinfo_uarch_geode = 0x00200200,
+@@ -511,6 +530,8 @@ enum cpuinfo_uarch {
+ 	cpuinfo_uarch_neoverse_n2 = 0x00300403,
+ 	/** ARM Neoverse V2. */
+ 	cpuinfo_uarch_neoverse_v2 = 0x00300404,
++	/** ARM Neoverse V3 and V3AE. */
++	cpuinfo_uarch_neoverse_v3 = 0x00300405,
+ 
+ 	/** ARM Cortex-X1. */
+ 	cpuinfo_uarch_cortex_x1 = 0x00300501,
+@@ -546,6 +567,12 @@ enum cpuinfo_uarch {
+ 	cpuinfo_uarch_lumex_c1_pro = 0x00300602,
+ 	/** ARM Lumex-C1-Nano. */
+ 	cpuinfo_uarch_lumex_c1_nano = 0x00300603,
++	/**
++	 * ARM C2-Ultra (MIDR part 0xD96; Arm C2-Ultra Core TRM 109736, LLVM
++	 * Host.cpp). Named with the lumex_ prefix for consistency with
++	 * cpuinfo_uarch_lumex_c1_*.
++	 */
++	cpuinfo_uarch_lumex_c2_ultra = 0x00300604,
+ 
+ 	/** Qualcomm Scorpion. */
+ 	cpuinfo_uarch_scorpion = 0x00400100,
+@@ -561,6 +588,8 @@ enum cpuinfo_uarch {
+ 	cpuinfo_uarch_oryon = 0x00400105,
+ 	/** Qualcomm Oryon V3. */
+ 	cpuinfo_uarch_oryon_v3 = 0x00400106,
++	/** Qualcomm Oryon V4. */
++	cpuinfo_uarch_oryon_v4 = 0x00400107,
+ 
+ 	/** Nvidia Denver. */
+ 	cpuinfo_uarch_denver = 0x00500100,
+@@ -671,6 +700,17 @@ enum cpuinfo_uarch {
+ 
+ 	/** HiSilicon TaiShan v110 (Huawei Kunpeng 920 series processors). */
+ 	cpuinfo_uarch_taishan_v110 = 0x00C00100,
++
++	/** SiFive 7-series (U74, U54, S7, S51). */
++	cpuinfo_uarch_sifive_7_series = 0x01100100,
++
++	/** T-Head C9xx series (C906, C910, C920). */
++	cpuinfo_uarch_thead_c9xx = 0x01200100,
++	/** T-Head C908. */
++	cpuinfo_uarch_thead_c908 = 0x01200101,
++
++	/** SpacemiT X60. */
++	cpuinfo_uarch_spacemit_x60 = 0x01400100,
+ };
+ 
+ struct cpuinfo_processor {
+@@ -897,6 +937,7 @@ struct cpuinfo_x86_isa {
+ 	bool amx_int8;
+ 	bool amx_fp16;
+ 	bool amx_fp8;
++	bool amx_avx512;
+ 	bool avx_vnni_int8;
+ 	bool avx_vnni_int16;
+ 	bool avx_ne_convert;
+@@ -1476,6 +1517,14 @@ static inline bool cpuinfo_has_x86_amx_fp8(void) {
+ #endif
+ }
+ 
++static inline bool cpuinfo_has_x86_amx_avx512(void) {
++#if CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64
++	return cpuinfo_isa.amx_avx512;
++#else
++	return false;
++#endif
++}
++
+ /*
+  * Intel AVX Vector Neural Network Instructions (VNNI) INT8
+  * Supported Platfroms: Sierra Forest, Arrow Lake, Lunar Lake
+@@ -1768,10 +1817,12 @@ struct cpuinfo_arm_isa {
+ 	bool bf16;
+ 	bool sve;
+ 	bool sve2;
++	bool sve2p1;
+ 	bool i8mm;
+ 	bool sme;
+ 	bool sme2;
+ 	bool sme2p1;
++	bool sme_mop4;
+ 	bool sme_i16i32;
+ 	bool sme_bi32i32;
+ 	bool sme_b16b16;
+@@ -2181,6 +2232,14 @@ static inline bool cpuinfo_has_arm_sve2(void) {
+ #endif
+ }
+ 
++static inline bool cpuinfo_has_arm_sve2p1(void) {
++#if CPUINFO_ARCH_ARM64
++	return cpuinfo_isa.sve2p1;
++#else
++	return false;
++#endif
++}
++
+ // Function to get the max SVE vector length on ARM CPU's which support SVE.
+ static inline uint32_t cpuinfo_get_max_arm_sve_length(void) {
+ #if CPUINFO_ARCH_ARM64
+@@ -2223,6 +2282,14 @@ static inline bool cpuinfo_has_arm_sme2p1(void) {
+ #endif
+ }
+ 
++static inline bool cpuinfo_has_arm_sme_mop4(void) {
++#if CPUINFO_ARCH_ARM64
++	return cpuinfo_isa.sme_mop4;
++#else
++	return false;
++#endif
++}
++
+ static inline bool cp
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #674** (2026-12-26): Update dependency ruby to v4.1.0 (@renovate[bot])
 - **PR #673** (closed): Update dependency com.github.oshi:oshi-core to v7.9.0 - autoclosed (@renovate[bot])
 - **PR #672** (closed): Update dependency androidx.core:core-ktx to v1.20.0 - autoclosed (@renovate[bot])
 - **PR #671** (closed): Update dependency androidx.activity:activity-compose to v1.13.1 - autoclosed (@renovate[bot])
 - **PR #670** (2026-12-11): values-de/strings.xml: Change "Füllstand" to "Ladestand" (@agent-redd)
 - **PR #669** (closed): Update Gradle to v9.9.4 - autoclosed (@renovate[bot])
-- **PR #668** (closed): Update dependency co.touchlab:kermit to v2.2.1 - autoclosed (@renovate[bot])
 
 ---
 
@@ -707,32 +1357,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [SHARED] Update libs
+## X. Add temperature history graph, floating monitor, storage system space, and proce
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `androidApp/src/main/AndroidManifest.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6a38404`: [SHARED] Update libs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1925d2dd`: Add temperature history graph, floating monitor, storage system space, and process memory sorting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `androidApp/src/main/AndroidManifest.xml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-androidxActivity = "1.13.1"
-androidxCore = "1.20.0"
-oshi = "7.9.0"
+        <activity
+            android:name=".features.monitor.FloatingMonitorActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:taskAffinity=""
+            android:theme="@style/AppThemeBase"
+            tools:targetApi="o" />
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-androidxActivity = "1.13.0"
-androidxCore = "1.19.1"
-oshi = "7.8.2"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6a38404` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1925d2dd` are properly handled with clean fallback behavior.

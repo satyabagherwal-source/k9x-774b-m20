@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T02:58:30.769Z",
-  "total_cycles_completed": 21095,
-  "total_learnings_persisted": 21095,
-  "total_rules_promoted": 17695,
+  "last_updated": "2026-12-29T03:12:44.272Z",
+  "total_cycles_completed": 21097,
+  "total_learnings_persisted": 21097,
+  "total_rules_promoted": 17697,
   "history": [
-    {
-      "timestamp": "2026-12-27T23:51:56.083Z",
-      "repository": "pamburus/hl",
-      "learningId": "learn-github-pamburus-hl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T23:52:01.781Z",
-      "repository": "CrossPaste/crosspaste-desktop",
-      "learningId": "learn-github-crosspaste-crosspaste-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T00:07:03.692Z",
       "repository": "microsoft/FrogNano-4B-2609",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T02:58:30.769Z",
       "repository": "opentofu/opentofu",
       "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T03:12:28.471Z",
+      "repository": "kamgurgul/cpu-info",
+      "learningId": "learn-github-kamgurgul-cpu-info",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T03:12:44.272Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

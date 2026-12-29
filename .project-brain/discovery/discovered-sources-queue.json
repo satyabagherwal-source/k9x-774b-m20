@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T02:58:41.235Z",
+  "updated_at": "2026-12-29T03:12:51.338Z",
   "stats": {
-    "total_discovered": 23777,
-    "approved_pending_harvest": 22618,
+    "total_discovered": 23781,
+    "approved_pending_harvest": 22622,
     "harvested_count": 0,
     "rejected_count": 1159,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22585,
+      "COMMUNITY_AND_EXPERT": 22589,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -515013,6 +515013,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
         "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-E2C9F6B96727": {
+      "id": "SRC-E2C9F6B96727",
+      "url": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/query/query_extr.cpp",
+      "title": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/query/query_extr.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:12:50.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
+        "fileName": "ydb-platform-ydb-learnings.md"
+      }
+    },
+    "SRC-9B85B74DEB3A": {
+      "id": "SRC-9B85B74DEB3A",
+      "url": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/scrub/restore_corrupted_blob_actor.cpp",
+      "title": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/scrub/restore_corrupted_blob_actor.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:12:50.909Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
+        "fileName": "ydb-platform-ydb-learnings.md"
+      }
+    },
+    "SRC-99F3BC28C01B": {
+      "id": "SRC-99F3BC28C01B",
+      "url": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/dsproxy/group_sessions.cpp",
+      "title": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/dsproxy/group_sessions.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:12:51.112Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
+        "fileName": "ydb-platform-ydb-learnings.md"
+      }
+    },
+    "SRC-20BB497EC24F": {
+      "id": "SRC-20BB497EC24F",
+      "url": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/backpressure/queue_backpressure_client.cpp",
+      "title": "https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/backpressure/queue_backpressure_client.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:12:51.338Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
+        "fileName": "ydb-platform-ydb-learnings.md"
       }
     }
   }

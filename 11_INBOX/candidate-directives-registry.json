@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T02:58:41.775Z",
+  "last_updated": "2026-12-29T03:12:54.092Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-12VI",
+      "id": "CD-S7YJ",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-12VI-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-S7YJ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -200998,6 +200998,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-S4C8",
+      "directive_title": "Add temperature history graph, floating monitor, storage system space, and proce",
+      "source_repo": "kamgurgul-cpu-info-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S4C8-add-temperature-history-graph-floating-monitor-storage-system-space-and-proce.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-S67R",
+      "directive_title": "ydbd_slice PDisk readiness checks for YDB 26.3",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S67R-ydbd_slice-pdisk-readiness-checks-for-ydb-26-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BE90B7",
+      "directive_title": "Add temperature history graph, floating monitor, storage system space, and proce",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kamgurgul-cpu-info",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BE90B7-add-temperature-history-graph-floating-m.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-29854D",
+      "directive_title": "ydbd_slice PDisk readiness checks for YDB 26.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-29854D-ydbd-slice-pdisk-readiness-checks-for-yd.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-4947E2",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4947E2-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-29"
     }
   ]
 }

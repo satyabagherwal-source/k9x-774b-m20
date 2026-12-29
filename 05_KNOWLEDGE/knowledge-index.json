@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T02:58:42.627Z",
+  "last_updated": "2026-12-29T03:12:54.814Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42197,
+  "total_items": 42201,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4ef2d9b0462388763a83830b5c52ad18b3fecacc4cdcb3772ce386093faf459",
+      "content_hash": "f8f6bcf80820fb0421df4d62181ae0cd387139ec35a6340620ea694280f43cf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:03:50.874Z"
+      "persisted_at": "2026-12-29T03:12:54.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -250283,8 +250283,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "047aae2c",
-      "content_hash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
+      "source_version": "ac6f6044",
+      "content_hash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -250452,6 +250452,11 @@
           "number": 16161,
           "title": "[BlobStorage] Fix delayed synchronization of a bridge pile after a pool is made",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16364,
+          "title": "ydbd_slice PDisk readiness checks for YDB 26.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250459,7 +250464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T12:41:16.460Z",
+      "verified_at": "2026-12-29T03:12:43.828Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250501,10 +250506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "047aae2c",
-      "content_hash": "805e4747be6e1d30566bb2035509707518b5ecd506e189dfad06bff0d821d455",
+      "source_version": "ac6f6044",
+      "content_hash": "f2047e0c0e4442d256e2a2125657fbff54e001d35e42dadc4e1cee5eabc96a75",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T12:41:18.221Z"
+      "persisted_at": "2026-12-29T03:12:45.060Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -250513,10 +250518,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "39c1025b",
-      "content_hash": "cfbd520fdde30b57af1aac56fa96f1f4e8df6e0d0fec855d05a55f8739d91132",
+      "source_version": "ac6f6044",
+      "content_hash": "d01bbdc9db3ad9f3ff102dd32101cc807e6c22114a48ff94f76cad3d2a8de22d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T01:56:39.992Z"
+      "persisted_at": "2026-12-29T03:12:45.458Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -276643,9 +276648,9 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "10bb43d25857926edba7f1fd0d33119d6f0d12d582c4f363e38751df2b80c5f3",
+      "content_hash": "fb99abc42180f267fa7a71b398ff0f28d546cf46335b6d8540a3d1589c86e0a1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T12:41:30.927Z"
+      "persisted_at": "2026-12-29T03:12:52.214Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb-learnings",
@@ -276655,9 +276660,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "44dda48fd36d7d047ee091c679ba76d1092b751cfca6ae820c42626d3a9ee4bd",
+      "content_hash": "55e93277840e23b8b663657bcb5607f8298ad3ce56ec417f8ca807b60d01d9d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T12:41:31.371Z"
+      "persisted_at": "2026-12-29T03:12:52.543Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -278722,8 +278727,8 @@
       "slug": "kamgurgul-cpu-info",
       "platform": "github",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "a6a38404",
-      "content_hash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
+      "source_version": "27ad94f8",
+      "content_hash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
       "dossier_path": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "promoted_rules": [
@@ -278751,6 +278756,11 @@
           "number": 14119,
           "title": "[SHARED] Update gradle",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16363,
+          "title": "Add temperature history graph, floating monitor, storage system space, and proce",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278758,7 +278768,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T03:37:09.076Z",
+      "verified_at": "2026-12-29T03:12:27.950Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278800,10 +278810,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kamgurgul-cpu-info-content-information-intelligence-kamgurgul-cpu-info-core-inva.md",
       "title": "Content & Information Intelligence: kamgurgul/cpu-info Core Invariants",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "750ff240",
-      "content_hash": "7f8eac8fe8729e26c3462841e8b6bac2f1c4a07871e831060dc1cc39abd69570",
+      "source_version": "27ad94f8",
+      "content_hash": "541b5398923f72848d2f804b37241471faf4259e386ba097f242baa61786f392",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T23:08:19.351Z"
+      "persisted_at": "2026-12-29T03:12:29.284Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info",
@@ -278812,10 +278822,10 @@
       "relative_path": "08_VERIFICATION/kamgurgul-cpu-info-verification-protocol-empirical-defect-shield-for-kamgurgul-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul/cpu-info",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "a6a38404",
-      "content_hash": "19f0a78ca4bed5359a44f8837f781265407b49e8683bdc177a9452f84a11defc",
+      "source_version": "27ad94f8",
+      "content_hash": "73fab8ad5358beba417838db516f495e751fe047758aecc5860873f7a4791efc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T03:37:11.076Z"
+      "persisted_at": "2026-12-29T03:12:29.639Z"
     },
     "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases",
@@ -279041,9 +279051,9 @@
       "title": "Content & Information Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "51ccc9ac870a708b23c734ff17d567369b8ff30be54003f3652f471b54e8af8e",
+      "content_hash": "6b2c5ea3452588cede889ed7f09576883ac62e1cacceb6bcc9625bf7c197c1fd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T23:08:32.336Z"
+      "persisted_at": "2026-12-29T03:12:49.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info-learnings",
@@ -279053,9 +279063,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul-cpu-info-learnings",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "d91fe11c3a305041dbe392136a546b7c114ca11a107600f5db94a49e4f0851e0",
+      "content_hash": "13477d267ef36eb01417224cd9f98219fef6ffcb984cedfe53bb9b4683879d5f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T03:37:17.309Z"
+      "persisted_at": "2026-12-29T03:12:50.106Z"
     },
     "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases",
@@ -571511,9 +571521,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c18632b6361755a463600678fd3ac3c4e95f7967ec136e3233e381e7f069857b",
+      "content_hash": "5c13a368e180da21adb1b17346184ef79bf1df60afadd38adf68d7c6a3940352",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:03:50.500Z"
+      "persisted_at": "2026-12-29T03:12:54.482Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585903,13 +585913,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-12VI-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S7YJ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f1695f20a077e6dbe407c919c5a8af3d038da3b8f5ffead856a8a23355bc9ac",
+      "content_hash": "9b0da2fc2d547cd53fa2ba3446ff3d8506f971695973174ff43cba4688507e0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:03:50.095Z"
+      "persisted_at": "2026-12-29T03:12:54.092Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -594988,6 +594998,58 @@
       "content_hash": "2152a7ee86c02f787faecbb2251e16c321f2cdfa4f0ab453dcdf3b68195c39e1",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T02:58:41.775Z"
+    },
+    "rule-16363": {
+      "learning_id": "rule-16363",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16363,
+      "title": "Add temperature history graph, floating monitor, storage system space, and proce",
+      "source_url": "https://github.com/kamgurgul/cpu-info",
+      "source_version": "27ad94f8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T03:12:27.950Z"
+    },
+    "candidate_directive-add-temperature-history-graph-floating-monitor-storage-system-space-and-proce": {
+      "item_id": "candidate_directive-add-temperature-history-graph-floating-monitor-storage-system-space-and-proce",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S4C8-add-temperature-history-graph-floating-monitor-storage-system-space-and-proce.md",
+      "title": "Add temperature history graph, floating monitor, storage system space, and proce",
+      "repository": "kamgurgul-cpu-info-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db8a2b3d24a481a8fe78690be745e0cc434341ad22de7c2450b25147c208f3c0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T03:12:49.401Z"
+    },
+    "rule-16364": {
+      "learning_id": "rule-16364",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16364,
+      "title": "ydbd_slice PDisk readiness checks for YDB 26.3",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "ac6f6044",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T03:12:43.828Z"
+    },
+    "candidate_directive-ydbd_slice-pdisk-readiness-checks-for-ydb-26-3": {
+      "item_id": "candidate_directive-ydbd_slice-pdisk-readiness-checks-for-ydb-26-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S67R-ydbd_slice-pdisk-readiness-checks-for-ydb-26-3.md",
+      "title": "ydbd_slice PDisk readiness checks for YDB 26.3",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e961ba35d61442164d15953e3fec857473a9761e555599c64a7b1ad5559ed51",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T03:12:51.831Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T02:58:42.196Z",
+  "last_updated": "2026-12-29T03:12:54.482Z",
   "total_records": 4961,
   "domains": {
     "A": {
@@ -20053,8 +20053,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "805e4747be6e1d30566bb2035509707518b5ecd506e189dfad06bff0d821d455",
-      "created_at": "2026-12-27T12:41:18.221Z"
+      "content_hash": "f2047e0c0e4442d256e2a2125657fbff54e001d35e42dadc4e1cee5eabc96a75",
+      "created_at": "2026-12-29T03:12:45.060Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -26114,8 +26114,8 @@
       "title": "Technical Construction Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-learnings-technical-construction-intelligence-ydb-platform-ydb-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "10bb43d25857926edba7f1fd0d33119d6f0d12d582c4f363e38751df2b80c5f3",
-      "created_at": "2026-12-27T12:41:30.927Z"
+      "content_hash": "fb99abc42180f267fa7a71b398ff0f28d546cf46335b6d8540a3d1589c86e0a1",
+      "created_at": "2026-12-29T03:12:52.214Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -26510,8 +26510,8 @@
       "title": "Content & Information Intelligence: kamgurgul/cpu-info Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kamgurgul-cpu-info-content-information-intelligence-kamgurgul-cpu-info-core-inva.md",
       "repository": "kamgurgul/cpu-info",
-      "content_hash": "7f8eac8fe8729e26c3462841e8b6bac2f1c4a07871e831060dc1cc39abd69570",
-      "created_at": "2026-12-02T23:08:19.351Z"
+      "content_hash": "541b5398923f72848d2f804b37241471faf4259e386ba097f242baa61786f392",
+      "created_at": "2026-12-29T03:12:29.284Z"
     },
     "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -26537,8 +26537,8 @@
       "title": "Content & Information Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kamgurgul-cpu-info-learnings-content-information-intelligence-kamgurgul-cpu-info.md",
       "repository": "kamgurgul-cpu-info-learnings",
-      "content_hash": "51ccc9ac870a708b23c734ff17d567369b8ff30be54003f3652f471b54e8af8e",
-      "created_at": "2026-12-02T23:08:32.336Z"
+      "content_hash": "6b2c5ea3452588cede889ed7f09576883ac62e1cacceb6bcc9625bf7c197c1fd",
+      "created_at": "2026-12-29T03:12:49.773Z"
     },
     "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-learnings-core-invariant",
@@ -86057,8 +86057,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c18632b6361755a463600678fd3ac3c4e95f7967ec136e3233e381e7f069857b",
-      "created_at": "2026-12-29T00:03:50.500Z"
+      "content_hash": "5c13a368e180da21adb1b17346184ef79bf1df60afadd38adf68d7c6a3940352",
+      "created_at": "2026-12-29T03:12:54.482Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

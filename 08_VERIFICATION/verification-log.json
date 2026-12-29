@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-VIJ2",
-    "timestamp": "2026-12-26T07:36:23.438Z",
-    "repository": "convaiinnovations/laya",
-    "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "324d43d51b2448ad6fe98c59f69a61da62c59e52aea517e9d60a691e3274c24b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-GKD1",
-    "timestamp": "2026-12-26T07:52:45.589Z",
-    "repository": "Edge0/Audio8-ASR-Infinite",
-    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-    "contentHash": "17eec7d799a8c557d7daafadbfee189bfd49be920570fefb61bc853d0de5c2c2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-GQPJ",
     "timestamp": "2026-12-26T07:52:53.815Z",
     "repository": "storybookjs/storybook",
@@ -7490,6 +7460,36 @@
     "repository": "opentofu/opentofu",
     "learningId": "learn-github-opentofu-opentofu",
     "contentHash": "0253e2839e0029e14bc0063dde7a302f6546f3d5cc3c3fb95242e7997db09b02",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-RO6H",
+    "timestamp": "2026-12-29T03:12:28.457Z",
+    "repository": "kamgurgul/cpu-info",
+    "learningId": "learn-github-kamgurgul-cpu-info",
+    "contentHash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-S0DE",
+    "timestamp": "2026-12-29T03:12:44.258Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T02:58:30.773Z",
+  "last_updated": "2026-12-29T03:12:44.275Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
-      "verified_at": "2026-12-27T12:41:17.145Z",
+      "content_hash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
+      "verified_at": "2026-12-29T03:12:44.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T12:41:17.145Z"
+      "last_updated": "2026-12-29T03:12:44.275Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -13311,14 +13311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kamgurgul-cpu-info",
-      "content_hash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
-      "verified_at": "2026-12-22T03:37:09.610Z",
+      "content_hash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
+      "verified_at": "2026-12-29T03:12:28.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T03:37:09.610Z"
+      "last_updated": "2026-12-29T03:12:28.475Z"
     },
     "ugolbck/seofordev": {
       "repository": "ugolbck/seofordev",

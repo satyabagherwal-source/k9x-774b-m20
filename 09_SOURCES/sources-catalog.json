@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "047aae2c",
+    "sourceVersion": "ac6f6044",
     "license": "Apache-2.0",
-    "contentHash": "713ede251705d9ca85069b8272e73527be7f0a0a085ca1b53fd31d3637771419",
-    "lastHarvestedAt": "2026-12-27T12:41:17.132Z",
+    "contentHash": "7d01d20a48570fa9ecfce3649a7acd3e1fa08d421b01d927641ea2e2422369b7",
+    "lastHarvestedAt": "2026-12-29T03:12:44.265Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -8843,10 +8843,10 @@
     "repository": "kamgurgul/cpu-info",
     "platform": "github",
     "sourceUrl": "https://github.com/kamgurgul/cpu-info",
-    "sourceVersion": "a6a38404",
+    "sourceVersion": "27ad94f8",
     "license": "Apache-2.0",
-    "contentHash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
-    "lastHarvestedAt": "2026-12-22T03:37:09.598Z",
+    "contentHash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
+    "lastHarvestedAt": "2026-12-29T03:12:28.464Z",
     "learningId": "learn-github-kamgurgul-cpu-info"
   },
   "ugolbck-seofordev": {
