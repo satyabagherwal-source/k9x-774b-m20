@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T08:04:18.588Z",
+  "last_updated": "2026-12-29T08:38:52.012Z",
   "directives": [
     {
       "id": "CD-001",
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-N17K",
+      "id": "CD-FEY3",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-N17K-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-FEY3-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -201925,6 +201925,70 @@
       "source_repo": "open-source-legal-opencontracts",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8B9051-close-three-gaps-that-the-last-fixes-lef.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-3UH9",
+      "directive_title": "require function declarations",
+      "source_repo": "inikulin/parse5",
+      "source_commit": "bac9bc17",
+      "staged_file": "11_INBOX/candidate-directives/CD-3UH9-require-function-declarations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FBVK",
+      "directive_title": "Declarative UI Collection Unique-Key Integrity Invariant",
+      "source_repo": "tickernelz-opencode-mem-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FBVK-declarative-ui-collection-unique-key-integrity-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<script>\"",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FBVJ",
+      "directive_title": "Multi-Byte Unicode Boundary Preservation in Byte-Budgeted Truncations",
+      "source_repo": "tickernelz-opencode-mem-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FBVJ-multi-byte-unicode-boundary-preservation-in-byte-budgeted-truncations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-F3W8",
+      "directive_title": "Multi-Byte Unicode Boundary Preservation in Byte-Budgeted Truncations",
+      "source_repo": "tickernelz/opencode-mem",
+      "source_commit": "6befa228",
+      "staged_file": "11_INBOX/candidate-directives/CD-F3W8-multi-byte-unicode-boundary-preservation-in-byte-budgeted-truncations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FA8B",
+      "directive_title": "lint): require function declarations",
+      "source_repo": "inikulin-parse5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FA8B-lint-require-function-declarations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E9BCD6",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E9BCD6-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-29"
     }
   ]

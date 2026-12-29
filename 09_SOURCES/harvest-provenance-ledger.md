@@ -22574,3 +22574,5 @@ Every entry in this ledger must capture:
 | `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `6a83b603` | Multi-dimensional audit evidence | 2026-12-29T08:03:20.727Z |
 | `learn-dom-h-b901776a` | `project://fb55-htmlparser2` | `6a83b603` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md` | 2026-12-29T08:04:05.434Z |
 | `learn-dom-d-ab6853d4` | `project://hf-timm-tf_efficientnetv2_s.in21k_ft_in1k` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md` | 2026-12-29T08:05:11.168Z |
+| `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `bac9bc17` | Multi-dimensional audit evidence | 2026-12-29T08:29:51.659Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `6befa228` | Multi-dimensional audit evidence | 2026-12-29T08:38:36.979Z |

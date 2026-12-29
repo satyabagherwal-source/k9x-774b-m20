@@ -22541,3 +22541,5 @@
 | `CYCLE-20261229-5QFK` | `2026-12-29T08:03:20.720Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16400` | Yes (`60d0613f...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T08:04:05.434Z` | `fb55-htmlparser2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B901776A` [Domain H] | Yes (`4e3e4c2f...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T08:05:11.168Z` | `hf-timm-tf_efficientnetv2_s.in21k_ft_in1k` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AB6853D4` [Domain D] | Yes (`eba74d5b...`) |
+| `CYCLE-20261229-3U04` | `2026-12-29T08:29:51.652Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16401` | Yes (`146e15cc...`) |
+| `CYCLE-20261229-F3CC` | `2026-12-29T08:38:36.972Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16402, Rule 16403, Rule null` | Yes (`9889d954...`) |

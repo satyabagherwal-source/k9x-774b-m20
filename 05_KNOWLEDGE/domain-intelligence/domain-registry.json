@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T08:05:12.145Z",
+  "last_updated": "2026-12-29T08:38:52.515Z",
   "total_records": 4972,
   "domains": {
     "A": {
@@ -27374,8 +27374,8 @@
       "title": "Technical Construction Intelligence: inikulin/parse5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-technical-construction-intelligence-inikulin-parse5-core-invaria.md",
       "repository": "inikulin/parse5",
-      "content_hash": "131470fc51aaa307d93b76a1ba353860649c1c7b749972b22b9b0c60715e2d0a",
-      "created_at": "2026-12-21T06:24:45.639Z"
+      "content_hash": "460449bee94dee438302ff44e4a07d94e1e107b6375bd802fa5d11044ba1f3c2",
+      "created_at": "2026-12-29T08:29:52.761Z"
     },
     "domain_intelligence-architecture-intelligence-wquguru-cicada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wquguru-cicada-core-invariants",
@@ -27392,8 +27392,8 @@
       "title": "Technical Construction Intelligence: inikulin-parse5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-learnings-technical-construction-intelligence-inikulin-parse5-le.md",
       "repository": "inikulin-parse5-learnings",
-      "content_hash": "c26696c0d35a3bddb4c4207c1728d560dbceb1ab9b224cd3ba6207c470339245",
-      "created_at": "2026-12-21T06:24:57.562Z"
+      "content_hash": "851740b88df6413649ba98adb0b0181c8cfd03dc8ca014acab6d3fe2ae3d066e",
+      "created_at": "2026-12-29T08:38:46.399Z"
     },
     "domain_intelligence-architecture-intelligence-wquguru-cicada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wquguru-cicada-learnings-core-invariants",
@@ -30745,8 +30745,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "ec6a80fa9a5ffd99389a48749d6ef251b17171d508c08141e70e46924539e4e1",
-      "created_at": "2026-12-27T20:51:05.022Z"
+      "content_hash": "9b9a81aef69252a2be232bbc461b3292dd9afb6fcef5372e66d99ee5b75428d0",
+      "created_at": "2026-12-29T08:38:39.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -30763,8 +30763,8 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-learnings-technical-construction-intelligence-tickernelz.md",
       "repository": "tickernelz-opencode-mem-learnings",
-      "content_hash": "8c6a9c57fabf85652d4a985f2fe866518cf59422a73d3a598d540ef6c337c1f9",
-      "created_at": "2026-12-24T21:21:42.061Z"
+      "content_hash": "cbef8cb7a21d74191eaa18532debfdc3c7b89e2bbdf34ca0631669791b5ff3c7",
+      "created_at": "2026-12-29T08:38:49.485Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants",
@@ -86068,8 +86068,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6113b1bdd0a55fc2b484ac2b50476af9aeea264e0d558456b963154923600fb8",
-      "created_at": "2026-12-29T05:28:50.666Z"
+      "content_hash": "4620ae28bfe4297b94cd27f83bf07cd49d33a0377c432fceec35148d2c078b5f",
+      "created_at": "2026-12-29T08:38:52.515Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

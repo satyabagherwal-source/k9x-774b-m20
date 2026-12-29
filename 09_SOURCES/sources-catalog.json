@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "531e860c",
+    "sourceVersion": "6befa228",
     "license": "MIT",
-    "contentHash": "4e357476bba834469b11982c913ea8518f56434f41eeecee4c0dfa0d013183ef",
-    "lastHarvestedAt": "2026-12-27T20:51:04.229Z",
+    "contentHash": "9889d9542f409a621321c9aa30f48b12e30aed29ef7973e07877c6089be14bfe",
+    "lastHarvestedAt": "2026-12-29T08:38:36.979Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -9373,10 +9373,10 @@
     "repository": "inikulin/parse5",
     "platform": "github",
     "sourceUrl": "https://github.com/inikulin/parse5",
-    "sourceVersion": "141b781b",
+    "sourceVersion": "bac9bc17",
     "license": "MIT",
-    "contentHash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
-    "lastHarvestedAt": "2026-12-21T06:24:44.620Z",
+    "contentHash": "146e15ccb0ed94790c0e9c8ed57cfbbd442e529b3525ddf7c1c02ba6eb41a7ac",
+    "lastHarvestedAt": "2026-12-29T08:29:51.659Z",
     "learningId": "learn-github-inikulin-parse5"
   },
   "kitlangton-hex": {

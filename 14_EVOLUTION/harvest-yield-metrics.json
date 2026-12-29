@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T08:03:20.736Z",
-  "total_cycles_completed": 21136,
-  "total_learnings_persisted": 21136,
-  "total_rules_promoted": 17736,
+  "last_updated": "2026-12-29T08:38:37.145Z",
+  "total_cycles_completed": 21138,
+  "total_learnings_persisted": 21138,
+  "total_rules_promoted": 17740,
   "history": [
-    {
-      "timestamp": "2026-12-28T04:00:06.153Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T04:00:08.209Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T04:14:28.503Z",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "fb55/htmlparser2",
       "learningId": "learn-github-fb55-htmlparser2",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T08:29:51.669Z",
+      "repository": "inikulin/parse5",
+      "learningId": "learn-github-inikulin-parse5",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T08:38:37.145Z",
+      "repository": "tickernelz/opencode-mem",
+      "learningId": "learn-github-tickernelz-opencode-mem",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

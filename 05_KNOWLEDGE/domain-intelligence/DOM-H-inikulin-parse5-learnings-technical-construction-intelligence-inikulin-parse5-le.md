@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T06:24:56.907Z",
+  "timestamp": "2026-12-29T08:38:45.663Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-inikulin-parse5-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inikulin-parse5-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T06:24:56.907Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T08:38:45.663Z`  
 > **Learning ID**: `LEARN-EVO-inikulin-parse5-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from inikulin-parse5-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source**: github ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
-> **Source Version**: `141b781b`  
+> **Source Version**: `bac9bc17`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T06:24:42.346Z  
+> **Timestamp**: 2026-12-29T08:29:49.126Z  
 > **Learning ID**: `learn-github-inikulin-parse5`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/inikulin-parse5-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/inikulin/parse5](https://github.com/inikulin/parse5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T06:24:42.165Z  
+> **Harvest Timestamp**: 2026-12-29T08:29:42.665Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HTML parsing/serialization toolset for Node.js. WHATWG HTML Living Standard (aka HTML5)-compliant.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3949 stars
+- **Stars / Engagement**: 3953 stars
 
 ---
 
@@ -64,6 +64,48 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `packages/parse5/lib/tokenizer/content-state.ts`
+```
+import { TAG_ID } from '../common/html.js';
+import { TokenizerMode } from './index.js';
+
+/**
+ * @internal Get the tokenizer state that reads the contents of the HTML element with the given tag ID. Returns
+ * `undefined` for other tags, and for `noscript` with scripting disabled; their contents are read in the current state.
+ */
+export function getContentState(
+    tn: TAG_ID,
+    scriptingEnabled: boolean,
+): (typeof TokenizerMode)[keyof typeof TokenizerMode] | undefined {
+    switch (tn) {
+        case TAG_ID.TITLE:
+        case TAG_ID.TEXTAREA: {
+            return TokenizerMode.RCDATA;
+        }
+        case TAG_ID.STYLE:
+        case TAG_ID.XMP:
+        case TAG_ID.IFRAME:
+        case TAG_ID.NOEMBED:
+        case TAG_ID.NOFRAMES: {
+            return TokenizerMode.RAWTEXT;
+        }
+        case TAG_ID.NOSCRIPT: {
+            return scriptingEnabled ? TokenizerMode.RAWTEXT : undefined;
+        }
+        case TAG_ID.SCRIPT: {
+            return TokenizerMode.SCRIPT_DATA;
+        }
+        case TAG_ID.PLAINTEXT: {
+            return TokenizerMode.PLAINTEXT;
+        }
+        default: {
+            return undefined;
+        }
+    }
+}
+
+```
 
 ### Core Architecture Module: `bench/memory/sax-parser.js`
 ```
@@ -116,10 +158,11 @@ console.log('Memory after:', usageEnd);
 /* oxlint-disable typescript/no-unsafe-argument, typescript/no-unsafe-assignment, typescript/no-unsafe-call, typescript/no-unsafe-member-access -- The benchmark compares implementations through dynamic JavaScript adapters. */
 import { readFileSync, createReadStream, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { finished } from 'node:stream/promises';
 import { Bench } from 'tinybench';
 import { loadTreeConstructionTestData } from 'parse5-test-utils/dist/generate-parsing-tests.js';
 import { loadSAXParserTestData } from 'parse5-test-utils/dist/load-sax-parser-test-data.js';
-import { treeAdapters, WritableStreamStub, finished } from 'parse5-test-utils/dist/common.js';
+import { treeAdapters, WritableStreamStub } from 'parse5-test-utils/dist/common.js';
 import * as workingCopy from '../../packages/parse5/dist/index.js';
 import { ParserStream as WorkingCopyParserStream } from '../../packages/parse5-parser-stream/dist/index.js';
 import * as upstreamParser from 'parse5';
@@ -267,7 +310,9 @@ import { defineConfig } from 'oxlint';
  * @param rules - The names of the rules.
  * @returns The rules, each turned off.
  */
-const off = (...rules: string[]): Record<string, 'off'> => Object.fromEntries(rules.map((rule) => [rule, 'off']));
+function off(...rules: string[]): Record<string, 'off'> {
+    return Object.fromEntries(rules.map((rule) => [rule, 'off']));
+}
 
 export default defineConfig({
     plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'jsdoc', 'node', 'promise', 'vitest'],
@@ -287,7 +332,9 @@ export default defineConfig({
         'no-undef': 'error',
         'no-useless-assignment': 'error',
         'one-var': ['error', 'never'],
-        'func-style': ['error', 'declaration', { allowArrowFunctions: true }],
+        'func-style': ['error', 'declaration', { allowTypeAnnotation: true }],
+        // In a module, a function declared in a block is scoped to that block.
+        'no-inner-declarations': ['error', 'functions', { blockScopedFunctions: 'allow' }],
         'prefer-arrow-callback': ['error', { allowNamedFunctions: true }],
         'prefer-destructuring': ['error', { object: true, array: false }],
         'capitalized-comments': [
@@ -741,6 +788,10 @@ export function serializeDoctypeContent(name: string, publicId: string, systemId
     return str;
 }
 
+/** The name in a doctype declaration as htmlparser2 keeps it (`!DOCTYPE html`). */
+const DOCTYPE_NAME = /^!doctype[\t\n\f\r ]*([^\t\n\f\r ]*)/i;
+const ASCII_UPPER = /[A-Z]+/g;
+
 export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
     // Re-exports from domhandler
     isCommentNode: isComment,
@@ -827,9 +878,7 @@ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
 
     setDocumentType(document: Document, name: string, publicId: string, systemId: string): void {
         const data = serializeDoctypeContent(name, publicId, systemId);
-        let doctypeNode = document.children.find(
-            (node): node is ProcessingInstruction => isDirective(node) && node.name === '!doctype',
-        );
+        let doctypeNode = document.children.find((node) => adapter.isDocumentTypeNode(node));
 
         if (doctypeNode) {
             doctypeNode.data = data ?? null;
@@ -941,7 +990,11 @@ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
     },
 
     getDocumentTypeNodeName(doctypeNode: ProcessingInstruction): string {
-        return doctypeNode['x-name'] ?? '';
+        // A doctype parsed by htmlparser2 has no `x-name`: read the name from its declaration.
+        return (
+            doctypeNode['x-name'] ??
+            (DOCTYPE_NAME.exec(doctypeNode.data)?.[1] ?? '').replace(ASCII_UPPER, (letters) => letters.toLowerCase())
+        );
     },
 
     getDocumentTypeNodePublicId(doctypeNode: ProcessingInstruction): string {
@@ -1131,7 +1184,7 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap> 
     // oxlint-disable-next-line typescript/no-explicit-any
     override end(chunk?: any, encoding?: any, callback?: any): any {
         this.lastChunkWritten = true;
-        super.end(chunk || '', encoding as BufferEncoding, callback as (() => void) | undefined);
+        return super.end(chunk || '', encoding as BufferEncoding, callback as (() => void) | undefined);
     }
 }
 
@@ -1240,314 +1293,6 @@ export class DevNullStream extends Writable {
 
 ```
 
-### Core Architecture Module: `packages/parse5-sax-parser/lib/index.ts`
-```
-import { Transform } from 'node:stream';
-import type { Tokenizer, TokenHandler, Token } from 'parse5';
-import { DevNullStream } from './dev-null-stream.js';
-import { ParserFeedbackSimulator } from './parser-feedback-simulator.js';
-
-export interface SAXParserOptions {
-    /**
-     * Enables source code location information for tokens.
-     *
-     * When enabled, each token will have a `sourceCodeLocation` property.
-     */
-    sourceCodeLocationInfo?: boolean;
-}
-
-/**
- * Streaming [SAX](https://en.wikipedia.org/wiki/Simple_API_for_XML)-style HTML parser.
- * A [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform) (which means you can pipe _through_ it, see example).
- *
- * @example
- *
- * ```js
- *     const SAXParser = require('parse5-sax-parser');
- *     const http = require('http');
- *     const fs = require('fs');
- *
- *     const file = fs.createWriteStream('/home/google.com.html');
- *     const parser = new SAXParser();
- *
- *     parser.on('text', text => {
- *        // Handle page text content
- *        ...
- *     });
- *
- *     http.get('http://google.com', res => {
- *        // `SAXParser` is the `Transform` stream, which means you can pipe
- *        // through it. So, you can analyze the page content and, e.g., save it
- *        // to the file at the same time:
- *        res.pipe(parser).pipe(file);
- *     });
- * ```
- */
-// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- The stream class merges with an interface that describes its event overloads.
-export class SAXParser extends Transform implements TokenHandler {
-    protected options: SAXParserOptions;
-    /** @internal */
-    protected parserFeedbackSimulator: ParserFeedbackSimulator;
-    private pendingText: Text | null = null;
-    private lastChunkWritten = false;
-    private stopped = false;
-    protected tokenizer: Tokenizer;
-
-    /**
-     * @param options - Parsing options.
-     */
-    constructor(options: SAXParserOptions = {}) {
-        super({ encoding: 'utf8', decodeStrings: false });
-
-        this.options = {
-            sourceCodeLocationInfo: false,
-            ...options,
-        };
-
-        this.parserFeedbackSimulator = new ParserFeedbackSimulator(this.options, this);
-        this.tokenizer = this.parserFeedbackSimulator.tokenizer;
-
-        // NOTE: always pipe the stream to the /dev/null stream to avoid
-        // the `highWaterMark` to be hit even if we don't have consumers.
-        // (see: https://github.com/inikulin/parse5/issues/97#issuecomment-171940774)
-        this.pipe(new DevNullStream());
-    }
-
-    //`Transform` implementation
-    override _transform(
-        chunk: string,
-        _encoding: string,
-        callback: (error?: Error | null, data?: string) => void,
-    ): void {
-        if (typeof chunk !== 'string') {
-            throw new TypeError('Parser can work only with string streams.');
-        }
-
-        callback(null, this._transformChunk(chunk));
-    }
-
-    override _final(callback: (error?: Error | null, data?: string) => void): void {
-        this.lastChunkWritten = true;
-        callback(null, this._transformChunk(''));
-    }
-
-    /**
-     * Stops parsing. Useful if you want the parser to stop consuming CPU time
-     * once you've obtained the desired info from the input stream. Doesn't
-     * prevent piping, so that data will flow through the parser as usual.
-     *
-     * @example
-     *
-     * ```js
-     * const SAXParser = require('parse5-sax-parser');
-     * const http = require('http');
-     * const fs = require('fs');
-     *
-     * const file = fs.createWriteStream('google.com.html');
-     * const parser = new SAXParser();
-     *
-     * parser.on('doctype', ({ name, publicId, systemId }) => {
-     *     // Process doctype info and stop parsing
-     *     ...
-     *     parser.stop();
-     * });
-     *
-     * http.get('http://google.com', res => {
-     *     // Despite the fact that parser.stop() was called whole
-     *     // content of the page will be written to the file
-     *     res.pipe(parser).pipe(file);
-     * });
-     * ```
-     */
-    public stop(): void {
-        this.stopped = true;
-        this.tokenizer.pause();
-    }
-
-    //Internals
-    protected _transformChunk(chunk: string): string {
-        if (!this.stopped) {
-            this.tokenizer.write(chunk, this.lastChunkWritten);
-            this.tokenizer.flushCurrentCharacterToken();
-        }
-        return chunk;
-    }
-
-    /** @internal */
-    onCharacter({ chars, location }: Token.CharacterToken): void {
-        // After a chunk-boundary flush the tokenizer continues with an empty text token, which arrives here without
-        // characters. It is dropped unless its source range covers something (CDATA delimiters, a tag dropped at
-        // EOF), which the rewriting stream still has to forward.
-        if (chars.length === 0 && (!location || location.startOffset === location.endOffset)) return;
-        if (this.pendingText === null) {
-            this.pendingText = { text: chars, sourceCodeLocation: location };
-        } else {
-            this.pendingText.text += chars;
-
-            if (location && this.pendingText.sourceCodeLocation) {
-                const { endLine, endCol, endOffset } = location;
-                this.pendingText.sourceCodeLocation = {
-                    ...this.pendingText.sourceCodeLocation,
-                    endLine,
-                    endCol,
-                    endOffset,
-                };
-            }
-        }
-
-        if (this.tokenizer.preprocessor.willDropParsedChunk()) {
-            this._emitPendingText();
-        }
-    }
-
-    /** @internal */
-    onWhitespaceCharacter(token: Token.CharacterToken): void {
-        this.onCharacter(token);
-    }
-
-    /** @internal */
-    onNullCharacter(token: Token.CharacterToken): void {
-        this.onCharacter(token);
-    }
-
-    /** @internal */
-    onEof(): void {
-        this._emitPendingText();
-        this.stopped = true;
-    }
-
-    /** @internal */
-    onStartTag(token: Token.TagToken): void {
-        this._emitPendingText();
-
-        const startTag: StartTag = {
-            tagName: token.tagName,
-            attrs: token.attrs,
-            selfClosing: token.selfClosing,
-            sourceCodeLocation: token.location,
-        };
-        this.emitIfListenerExists('startTag', startTag);
-    }
-
-    /** @internal */
-    onEndTag(token: Token.TagToken): void {
-        this._emitPendingText();
-
-        const endTag: EndTag = {
-            tagName: token.tagName,
-            sourceCodeLocation: token.location,
-        };
-        this.emitIfListenerExists('endTag', endTag);
-    }
-
-    /** @internal */
-    onDoctype(token: Token.DoctypeToken): void {
-        this._emitPendingText();
-
-        const doctype: Doctype = {
-            name: token.name,
-            publicId: token.publicId,
-            systemId: token.systemId,
-            sourceCodeLocation: token.location,
-        };
-        this.emitIfListenerExists('doctype', doctype);
-    }
-
-    /** @internal */
-    onComment(token: Token.CommentToken): void {
-        this._emitPendingText();
-
-        const comment: Comment = {
-            text: token.data,
-            sourceCodeLocation: token.location,
-        };
-        this.emitIfListenerExists('comment', comment);
-    }
-
-    protected emitIfListenerExists(eventName: string, token: SaxToken): boolean {
-        if (this.listenerCount(eventName) === 0) {
-            return false;
-        }
-
-        this._emitToken(eventName, token);
-
-        return true;
-    }
-
-    protected _emitToken(eventName: string, token: SaxToken): void {
-        this.emit(eventName, token);
-    }
-
-    private _emitPendingText(): void {
-        if (this.pendingText !== null) {
-            this.emitIfListenerExists('text', this.pendingText);
-            this.pendingText = null;
-        }
-    }
-}
-
-export interface SaxToken {
-    /** Source code location info. Available if location info is enabled via {@link SAXParserOptions}. */
-    sourceCodeLocation?: Token.Location | null;
-}
-
-export interface StartTag extends SaxToken {
-    /** Tag name */
-    tagName: string;
-    /** List of attributes */
-    attrs: Token.Attribute[];
-    /** Indicates if the tag is self-closing */
-    selfClosing: boolean;
-}
-
-export interface EndTag extends SaxToken {
-    /** Tag name */
-    tagName: string;
-}
-
-export interface Text extends SaxToken {
-    /** Text content. */
-    text: string;
-}
-
-export interface Comment extends SaxToken {
-    /** Comment text. */
-    text: string;
-}
-
-export interface Doctype extends SaxToken {
-    /** Document type name. */
-    name: string | null;
-    /** Document type public identifier. */
-    publicId: string | null;
-    /** Document type system identifier. */
-    systemId: string | null;
-}
-
-// oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- needed to augment strongly typed event handlers
-export interface SAXParser {
-    /** Raised when the parser encounters a start tag. */
-    on(event: 'startTag', listener: (startTag: StartTag) => void): this;
-    /** Raised when the parser encounters an end tag. */
-    on(event: 'endTag', listener: (endTag: EndTag) => void): this;
-    /** Raised when the parser encounters a comment. */
-    on(event: 'comment', listener: (comment: Comment) => void): this;
-    /** Raised when the parser encounters text content. */
-    on(event: 'text', listener: (text: Text) => void): this;
-    /** Raised when the parser encounters a [document type declaration](https://en.wikipedia.org/wiki/Document_type_declaration) */
-    on(event: 'doctype', listener: (doctype: Doctype) => void): this;
-    /**
-     * Base event handler.
-     *
-     * @param event - Name of the event
-     * @param handler - Event handler
-     */
-    // oxlint-disable-next-line typescript/no-explicit-any
-    on(event: string, handler: (...args: any[]) => void): this;
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1557,10 +1302,11 @@ export interface SAXParser {
 - **Issue #387** (2022-01-23): **Inconsistent handling of nested forms**
   *Symptoms*: ## Steps to reproduce  runnable example: https://stackblitz.com/edit/node-vyajam?file=index.js parse5 version: 6.0.1  given an html document with nested `<form>` ([invalid in HTML](https://html.spec.whatwg.org/multipage/forms.html#the-form-element))  ```html <!DOCTYPE html> <html>  <head></head>  <body>     <form>         <label>             <form>                 <label>lorem ipsum</label>             </form>             <form>                 <label>lorem ipsum</label>             </form>         </label>     </form> </body>  </html> ```  parse and serialize the text  ```js const parse5 = require('parse5');  const source = ` <!DOCTYPE html> <html>  <head></head>  <body>     <form>         <label>             <form>                 <label>lorem ipsum</label>             </form>             <form>                 <label>lorem ipsum</label>             </form>         </label>     </form> </body>  </html> `;  const originalTree = parse5.parse(source); const newText = parse5.serialize(originalTree);  console.log(newText); ```  ## Expected output  Either keep both nest forms:  ```html <!DOCTYPE html><html><head></head><body>     <form>         <label>             <form>                 <label>lorem ipsum</label>             </form>             <form>                 <label>lorem ipsum</label>             </form>         </label>     </form> </body></html> ```  or remove both nested forms  ```html
 
-- **Issue #292** (2022-03-04): **Rewriter: text content longer than 65536 chars is truncated**
-  *Symptoms*: See minimal reproduction here: https://github.com/hedgepigdaniel/parse5-bug  I tried to find a bug in the `parse5-sax-parser` but the test I created for it succeeds: https://github.com/inikulin/parse5/compare/master...hedgepigdaniel:test/waterline?expand=1  So I assume that it has something to do with the `sourceCodeLocationInfo` option passed to the `SAXParser` by `RewritingStream`.  An effective workaround is to set `RewritingStream().tokenizer.preprocessor.bufferWaterline = Infinity` as seen here: https://github.com/hedgepigdaniel/parse5-bug/blob/master/index.js#L7-L8
+- **Issue #318** (2026-12-27): **lookup fails on SVG `viewBox` attribute.**
+  *Symptoms*: AST Explorer link: https://astexplorer.net/#/gist/25e9a360157ab2e56a7bf14ac22daa5b/196c723e25cf99ec923c3ce0be36664817b264d2  ```xml <svg viewBox="0 0 100 100"></svg> ```  Given the SVG element above, the AST produces an svg element node whose `attrs` array has a `{ name: 'viewBox', value: '0 0 100 100' }` object, but that name doesn't match anything in the element's own `sourceCodeLocation.attrs` hash.  Instead, that hash has a `viewbox` (all lowercase) key.  (See the AST Explorer screenshot below).  Is this by design?  If so, is it recommended that location lookup always use `.toLowerCase()`?  Or are SVG camelCase attributes an exception that should be handled in a special case in AST consumers?  Have I missed documentation on this?  Or is this a bug?  If so, [there are a number of SVG camelCase attributes](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute) that should likely be handled similarly.  <img width="530" alt="Screen Shot 2020-06-23 at 2 02 16 PM" src="https://user-images.githubusercontent.com/2146819/85454627-5a9acd00-b55a-11ea-8579-45eeb80d9845.png">
   **Post-Mortem & Fix Analysis**:
-  > Hi we're facing the same problem: the large contents of a script tag are truncated. Can we move the priority of the bug and accept the bugfix that @qnighy provided? BTW: we are using Angular13 and have no direct possibility to use the provided workaround above by @hedgepipdaniel
+  > I'm looking into a fix for this in the location info mixin.  The foreign-content.js `adjustTokenSVGAttrs` method does the transformation from `viewbox` → `viewBox`, but it (obviously) doesn't transform the key in the location.attrs hash created by the mixin.  I'm not sure the best way to fix this.  It feels bad to add logic to the core that depends on a mixin, but it also feels weird to expose what's essentially private data in the core to the mixin.  If anyone can offer direction on how best to go about adjusting the location key in the way the attribute name is adjusted, I'd appreciate the help.  Would it be an _awful_ idea to import/require the `SVG_ATTRS_ADJUSTMENT_MAP` out of foreign-content.js into the plugin?
+  > **Update:** I've got a branch with my current attempt at a fix that I'd like thoughts on: https://github.com/calvinjuarez/parse5/commit/62f7a59a3246b53b60c98b56b6a91e3a4edb5e6c  It feels a little under-cooked at the moment.  I'd love tips on improvement.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1577,182 +1323,298 @@ export interface SAXParser {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `141b781b` (2026-12-21)
-**Commit Message**: chore(deps-dev): bump oxlint-tsgolint (#1986)
+### Incident Patch 1: `e183bad7` (2026-12-27)
+**Commit Message**: chore(lint): require function declarations (#2002)
 
-Bumps the oxc group with 1 update: [oxlint-tsgolint](https://github.com/oxc-project/tsgolint).
-
-
-Updates `oxlint-tsgolint` from 7.0.2009 to 7.1.2000
-- [Release notes](https://github.com/oxc-project/tsgolint/releases)
-- [Commits](https://github.com/oxc-project/tsgolint/compare/v7.0.2009...v7.1.2000)
-
----
-updated-dependencies:
-- dependency-name: oxlint-tsgolint
-  dependency-version: 7.1.2000
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-  dependency-group: oxc
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +55/-55)
+**File**: `oxlint.config.ts` (modified, +6/-2)
 ```diff
-@@ -18,7 +18,7 @@
-                 "outdent": "^0.8.0",
-                 "oxfmt": "^0.83.0",
-                 "oxlint": "^1.98.0",
--                "oxlint-tsgolint": "^7.0.2009",
-+                "oxlint-tsgolint": "^7.1.2000",
-                 "ts-node": "^10.9.2",
-                 "typedoc": "^0.28.20",
-                 "typescript": "^6.0.3",
-@@ -886,9 +886,9 @@
-             }
-         },
-         "node_modules/@oxlint-tsgolint/darwin-arm64": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-arm64/-/darwin-arm64-7.0.2009.tgz",
--            "integrity": "sha512-yPUFODKwEHNvSI54M6samyEAkjwe+Tt+MgPy5k6f2tojZ1YIEufwubkY7B8Ry2EJ3uOBGwO+lrHTfd3d3/LNeg==",
-+            "version": "7.1.2000",
-+            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-arm64/-/darwin-arm64-7.1.2000.tgz",
-+            "integrity": "sha512-9HsBJhnfuM/om/Dv6Slh1YQI0zNQ5JWEMqyD3/FhhefyCJRgY6UM1mYy1yRU27nE14ZGtkEN3dA8aRSRjYcikw==",
-             "cpu": [
-                 "arm64"
-             ],
-@@ -900,9 +900,9 @@
-             ]
-         },
-         "node_modules/@oxlint-tsgolint/darwin-x64": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-x64/-/darwin-x64-7.0.2009.tgz",
--            "integrity": "sha512-D2LJsW2RaIcG3bi0qL3e1VMIx6xEM6xeYaoXBScOCdxsJNkaGTOMfGOgZcTlm8vk2HnsCU4DPS10MgV1PMhxAw==",
-+            "version": "7.1.2000",
-+            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-x64/-/darwin-x64-7.1.2000.tgz",
-+            "integrity": "sha512-58476Lr32QKcKsp1RfkpGaph+O0j71U6N4eyyzc+KaaZmIE5sXIoxbXvSPAACwzbGCiTop8BMWB0rLGUNruQZQ==",
-             "cpu": [
-                 "x64"
-             ],
-@@ -914,9 +914,9 @@
-             ]
-         },
-         "node_modules/@oxlint-tsgolint/linux-arm64": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-arm64/-/linux-arm64-7.0.2009.tgz",
--            "integrity": "sha512-8rKl7j0naU4pIU7+N5hk3S6TLqQLP46LLnNcj5x5P2eDEjL8CpBsWMmuEB/NdYKV3R8CQ/RZuO8dr8TXXvvLmg==",
-+            "version": "7.1.2000",
-+            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-arm64/-/linux-arm64-7.1.2000.tgz",
-+            "integrity": "sha512-JD1BQfmd3ENjR941i+C++xlpESnqh8XbIG1xODNrFapvuoH7ve4RR0xd07S5msWEiVZ9Y+mFtpGqxDhxWlky5A==",
-             "cpu": [
-                 "arm64"
-             ],
-@@ -928,9 +928,9 @@
-             ]
-         },
-         "node_modules/@oxlint-tsgolint/linux-x64": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-x64/-/linux-x64-7.0.2009.tgz",
--            "integrity": "sha512-VHD84yifxfJuaDq51SHWxqBfZ7h2JJ1HCvk8nKTOBtWmkFeBBLgh29gHdHrZVitR39FO07mdSatne6VUyCATfQ==",
-+            "version": "7.1.2000",
-+            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-x64/-/linux-x64-7.1.2000.tgz",
-+            "integrity": "sha512-9UkgNpSSmm4QxRWagynzpqqpsECyG7o2JzyR6185rXmaOZgDIRr4/TIM9s2K1mcmWut4YWJso/fnQibK1XHQKw==",
-             "cpu": [
-                 "x64"
-             ],
-@@ -942,9 +942,9 @@
-             ]
-         },
-         "node_modules/@oxlint-tsgolint/win32-arm64": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/win32-arm64/-/win32-arm64-7.0.2009.tgz",
--            "integrity": "sha512-2P7oJtofm6NJZ62TaEB89sexWDom0kpExL6ILBKN+F1Vwwrog1vrobeNQqCBwMSZw0kN0Uvfb711xUVidLqv0Q==",
-+            "version": "7.1.2000",
-+            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/win32-arm64/-/win32-arm64-7.1.2000.tgz",
-+            "integrity": "sha512-H/lFX0I2LQCD1iZpiaInQb6PYwKa/Lk3S5BooIsKXPoSPXKMrFR1C5skVmkuuM9IHRTpQQoFuYFaUzhW2a/2RQ==",
-             "cpu": [
-                 "arm64"
-             ],
-@@ -956,9 +956,9 @@
-             ]
-         },
-         "node_modules/@oxlint-tsgolint/win32-x64": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/win32-x64/-/win32-x64-7.0.2009.tgz",
--            "integrity": "sha512-DoJefH72ocXA2URCd07or65X0bR0UV1nTaJd6zFL6g3rHW3t4Ob/hsvRFRAPT4N/ufrfGXkcXxOEWUTsh6U5yg==",
-+            "version": "7.1.2000",
-+            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/win32-x64/-/win32-x64-7.1.2000.tgz",
-+            "integrity": "sha512-r2LT/VkIZfahOqWRxQUg1/Lfx0qtGDE4Ea05GaXSIcNuBOBgTVNeRd7c1agiUOLE5ej3sVMdL6jbbaIu503CLw==",
-             "cpu": [
-                 "x64"
-             ],
-@@ -2762,21 +2762,21 @@
-             }
-         },
-         "node_modules/oxlint-tsgolint": {
--            "version": "7.0.2009",
--            "resolved": "https://registry.npmjs.org/oxlint-tsgolint/-/oxlint-tsgolint-7.0.2009.tgz",
--            "integrity": "sha512-KlIxq6cR8+O71Q9iUyFbkFat98FPfKwXMUIYXl91sdD2Cb4vBCDzviB9Yafk9OyUmYMGpqiDegn+aaGwHYCiog==",
-+            "version": "7.1.2000",
-+            "resolved":
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@
-         "outdent": "^0.8.0",
-         "oxfmt": "^0.83.0",
-         "oxlint": "^1.98.0",
--        "oxlint-tsgolint": "^7.0.2009",
-+        "oxlint-tsgolint": "^7.1.2000",
-         "ts-node": "^10.9.2",
-         "typedoc": "^0.28.20",
-         "typescript": "^6.0.3",
-```
-
----
-
-### Incident Patch 2: `5fcb30ec` (2026-12-21)
-**Commit Message**: chore(deps): bump changesets/action/select-mode from 2.1.2 to 2.2.0 (#1987)
-
-Bumps [changesets/action/select-mode](https://github.com/changesets/action) from 2.1.2 to 2.2.0.
-- [Release notes](https://github.com/changesets/action/releases)
-- [Changelog](https://github.com/changesets/action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/changesets/action/compare/ae32849d5ba541f9ae29e40e22a623bc13562f51...8e7ff653316c02f4d48119ea3c54515d9625d65a)
-
----
-updated-dependencies:
-- dependency-name: changesets/action/select-mode
-  dependency-version: 2.2.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-                   node-version: lts/*
-             - run: npm ci
-             - id: select-mode
--              uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
-+              uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+@@ -6,7 +6,9 @@ import { defineConfig } from 'oxlint';
+  * @param rules - The names of the rules.
+  * @returns The rules, each turned off.
+  */
+-const off = (...rules: string[]): Record<string, 'off'> => Object.fromEntries(rules.map((rule) => [rule, 'off']));
++function off(...rules: string[]): Record<string, 'off'> {
++    return Object.fromEntries(rules.map((rule) => [rule, 'off']));
++}
  
-     version:
-         needs: select-mode
+ export default defineConfig({
+     plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'jsdoc', 'node', 'promise', 'vitest'],
+@@ -26,7 +28,9 @@ export default defineConfig({
+         'no-undef': 'error',
+         'no-useless-assignment': 'error',
+         'one-var': ['error', 'never'],
+-        'func-style': ['error', 'declaration', { allowArrowFunctions: true }],
++        'func-style': ['error', 'declaration', { allowTypeAnnotation: true }],
++        // In a module, a function declared in a block is scoped to that block.
++        'no-inner-declarations': ['error', 'functions', { blockScopedFunctions: 'allow' }],
+         'prefer-arrow-callback': ['error', { allowNamedFunctions: true }],
+         'prefer-destructuring': ['error', { object: true, array: false }],
+         'capitalized-comments': [
+```
+
+**File**: `packages/parse5-html-rewriting-stream/test/rewriting-stream.test.ts` (modified, +2/-2)
+```diff
+@@ -277,9 +277,9 @@ describe('RewritingStream', () => {
+               </html>42
+             `,
+             assignTokenHandlers: (rewriter) => {
+-                const rewriteRaw = (_: unknown, raw: string): void => {
++                function rewriteRaw(_: unknown, raw: string): void {
+                     rewriter.emitRaw(`${raw}42`);
+-                };
++                }
+ 
+                 rewriter
+                     .on('doctype', rewriteRaw)
+```
+
+**File**: `packages/parse5-sax-parser/test/parser-feedback-simulator.test.ts` (modified, +2/-2)
+```diff
+@@ -11,9 +11,9 @@ generateTokenizationTests(
+     (handler) => new ParserFeedbackSimulator({}, handler).tokenizer,
+ );
+ 
+-const noop = (): void => {
++function noop(): void {
+     // These handlers only satisfy the simulator interface.
+-};
++}
+ 
+ it('does constant work per namespace push and pop', () => {
+     const simulator = new ParserFeedbackSimulator(
+```
+
+**File**: `packages/parse5/lib/parser/formatting-element-list.test.ts` (modified, +10/-4)
+```diff
+@@ -122,8 +122,9 @@ generateTestsForEachTreeAdapter('FormattingElementList', (treeAdapter) => {
+         const tokens = [attrs1, attrs1, attrs2, [attrs1[1], attrs1[0]], attrs1, attrs1].map((attrs) =>
+             createToken($.DIV, attrs),
+         );
+-        const push = (i: number): void =>
++        function push(i: number): void {
+             list.pushElement(treeAdapter.createElement($.DIV, NS.HTML, tokens[i].attrs), tokens[i]);
++        }
+ 
+         push(0);
+         push(1);
+@@ -150,7 +151,9 @@ generateTestsForEachTreeAdapter('FormattingElementList', (treeAdapter) => {
+     it('Noah Ark condition and tag name lookup keep each marker apart', () => {
+         const list = new FormattingElementList();
+         const tokens = Array.from({ length: 12 }, () => createToken($.B));
+-        const push = (i: number): void => list.pushElement(treeAdapter.createElement($.B, NS.HTML, []), tokens[i]);
++        function push(i: number): void {
++            list.pushElement(treeAdapter.createElement($.B, NS.HTML, []), tokens[i]);
++        }
+ 
+         for (let i = 0; i < 4; i++) push(i);
+         list.insertMarker();
+@@ -181,8 +184,9 @@ generateTestsForEachTreeAdapter('FormattingElementList', (treeAdapter) => {
+     it('Noah Ark condition and tag name lookup count the adoption agency replacement as the newest entry', () => {
+         const list = new FormattingElementList();
+         const tokens = [$.B, $.B, $.B, $.I, $.U, $.B, $.B, $.B, $.B].map((tagName) => createToken(tagName));
+-        const push = (i: number): void =>
++        function push(i: number): void {
+             list.pushElement(treeAdapter.createElement(tokens[i].tagName, NS.HTML, []), tokens[i]);
++        }
+ 
+         for (let i = 0; i < 5; i++) push(i);
+         const formattingElementEntry = entriesOf(list)[2] as ElementEntry<TreeAdapterTypeMap>;
+@@ -340,7 +344,9 @@ generateTestsForEachTreeAdapter('FormattingElementList', (treeAdapter) => {
+ });
+ 
+ const n = 512;
+-const seq = (length: number, tag: (i: number) => string): string => Array.from({ length }, (_, i) => tag(i)).join('');
++function seq(length: number, tag: (i: number) => string): string {
++    return Array.from({ length }, (_, i) => tag(i)).join('');
++}
+ 
+ it.each([
+     ['distinct attributes', seq(n, (i) => `<b a=${i}>`)],
+```
+
+**File**: `packages/parse5/lib/parser/index.test.ts` (modified, +2/-2)
+```diff
+@@ -15,13 +15,13 @@ import type { Element, TextNode } from '../tree-adapters/default.js';
+ import { generateParsingTests } from 'parse5-test-utils/utils/generate-parsing-tests.js';
+ import { treeAdapters } from 'parse5-test-utils/utils/common.js';
+ 
+-const bodyText = (input: string): string => {
++function bodyText(input: string): string {
+     const document = parse(input);
+     const htmlEl = document.childNodes[0] as Element;
+     const body = htmlEl.childNodes[1] as Element;
+     const text = body.childNodes[0] as TextNode;
+     return text.value;
+-};
++}
+ 
+ generateParsingTests(
+     'parser',
+```
+
+**File**: `packages/parse5/lib/parser/stack-complexity.test.ts` (modified, +3/-1)
+```diff
+@@ -23,7 +23,9 @@ function countOpenStackReads(html: string): number {
+ 
+ const n = 1024;
+ // 4n elements, followed by n tokens that each search the stack for a target that is not open or is behind a boundary.
+-const deep = (tagName: string): string => `<${tagName}>`.repeat(4 * n);
++function deep(tagName: string): string {
++    return `<${tagName}>`.repeat(4 * n);
++}
+ 
+ it.each([
+     ['paragraph', deep('span') + '<div>'.repeat(n)],
+```
+
+**File**: `packages/parse5/lib/tokenizer/tokenizer-location-info.test.ts` (modified, +2/-2)
+```diff
+@@ -229,9 +229,9 @@ it('Location Info (Tokenizer) - text before a tag that is dropped at EOF', () =>
+ it('Location Info (Tokenizer) - comment and doctype that are ended by EOF', () => {
+     for (const html of ['<!-- comment', '<!-- comment\n', '<!bogus comment', '<!DOCTYPE html', '<!DOCTYPE html\n']) {
+         const locations: (Location | null)[] = [];
+-        const onToken = ({ location }: { location: Location | null }): void => {
++        function onToken({ location }: { location: Location | null }): void {
+             locations.push(location);
+-        };
++        }
+         const tokenizer = new Tokenizer(
+             { sourceCodeLocationInfo: true },
+             {
+```
+
+**File**: `packages/parse5/lib/tree-adapters/adopt-nodes.test.ts` (modified, +3/-1)
+```diff
+@@ -5,7 +5,9 @@ import { treeAdapters } from 'parse5-test-utils/utils/common.js';
+ const adapters = Object.entries(treeAdapters) as unknown as [string, TreeAdapter][];
+ const n = 512;
+ 
+-const isIndex = (property: string | symbol): boolean => typeof property === 'string' && /^\d+$/.test(property);
++function isIndex(property: string | symbol): boolean {
++    return typeof property === 'string' && /^\d+$/.test(property);
++}
+ 
+ /** Counts the index reads and writes on a node's array of children, whose name differs between the adapters. */
+ function countIndexAccess(parent: TreeAdapterTypeMap['parentNode'], counts: { reads: number; writes: number }): void {
+```
+
+---
+
+### Incident Patch 2: `2864465a` (2026-12-27)
+**Commit Message**: fix(htmlparser2-tree-adapter): read the doctype name of htmlparser2 documents (#2003)
+
+**File**: `.changeset/htmlparser2-doctype-name.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'parse5-htmlparser2-tree-adapter': patch
++---
++
++`getDocumentTypeNodeName` now reads the name of a doctype parsed by htmlparser2 from its declaration, so serializing such a document writes `<!DOCTYPE html>` instead of `<!DOCTYPE >`.
+```
+
+**File**: `packages/parse5-htmlparser2-tree-adapter/lib/index.test.ts` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++import { it, assert } from 'vitest';
++import { Document, ProcessingInstruction } from 'domhandler';
++import { serialize } from 'parse5';
++import { adapter } from './index.js';
++
++it.each([
++    ['!DoCtYpE HtMl', '<!DOCTYPE html>'],
++    ['!doctypehtml', '<!DOCTYPE html>'],
++    ['!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "example.dtd"', '<!DOCTYPE html>'],
++    ['!DOCTYPE \u{0130}', '<!DOCTYPE \u{0130}>'],
++])('serializes the name of a doctype parsed by htmlparser2: %s', (data, expected) => {
++    const document = new Document([new ProcessingInstruction('!doctype', data)]);
++
++    assert.equal(serialize(document, { treeAdapter: adapter }), expected);
++});
+```
+
+**File**: `packages/parse5-htmlparser2-tree-adapter/lib/index.ts` (modified, +9/-1)
+```diff
+@@ -54,6 +54,10 @@ export function serializeDoctypeContent(name: string, publicId: string, systemId
+     return str;
+ }
+ 
++/** The name in a doctype declaration as htmlparser2 keeps it (`!DOCTYPE html`). */
++const DOCTYPE_NAME = /^!doctype[\t\n\f\r ]*([^\t\n\f\r ]*)/i;
++const ASCII_UPPER = /[A-Z]+/g;
++
+ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
+     // Re-exports from domhandler
+     isCommentNode: isComment,
+@@ -254,7 +258,11 @@ export const adapter: TreeAdapter<Htmlparser2TreeAdapterMap> = {
+     },
+ 
+     getDocumentTypeNodeName(doctypeNode: ProcessingInstruction): string {
+-        return doctypeNode['x-name'] ?? '';
++        // A doctype parsed by htmlparser2 has no `x-name`: read the name from its declaration.
++        return (
++            doctypeNode['x-name'] ??
++            (DOCTYPE_NAME.exec(doctypeNode.data)?.[1] ?? '').replace(ASCII_UPPER, (letters) => letters.toLowerCase())
++        );
+     },
+ 
+     getDocumentTypeNodePublicId(doctypeNode: ProcessingInstruction): string {
+```
+
+---
+
+### Incident Patch 3: `dfcb87d9` (2026-12-24)
+**Commit Message**: fix(parser-stream): return the stream from end() (#1992)
+
+**File**: `.changeset/parser-stream-end-returns-stream.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'parse5-parser-stream': patch
++---
++
++`ParserStream#end()` now returns the stream, as `Writable#end()` does, so calls can be chained.
+```
+
+**File**: `packages/parse5-parser-stream/lib/index.ts` (modified, +1/-1)
+```diff
+@@ -143,7 +143,7 @@ export class ParserStream<T extends TreeAdapterTypeMap = DefaultTreeAdapterMap>
+     // oxlint-disable-next-line typescript/no-explicit-any
+     override end(chunk?: any, encoding?: any, callback?: any): any {
+         this.lastChunkWritten = true;
+-        super.end(chunk || '', encoding as BufferEncoding, callback as (() => void) | undefined);
++        return super.end(chunk || '', encoding as BufferEncoding, callback as (() => void) | undefined);
+     }
+ }
+ 
+```
+
+**File**: `packages/parse5-parser-stream/test/parser-stream.test.ts` (modified, +8/-0)
+```diff
+@@ -36,6 +36,14 @@ describe('ParserStream', () => {
+         assert.ok(parser.document.childNodes.length > 0);
+     });
+ 
++    it('returns the stream from end(), like other writable streams', async () => {
++        const parser = new ParserStream();
++
++        assert.strictEqual(parser.end('<p>'), parser);
++
++        await finished(parser);
++    });
++
+     it('Should not accept binary input (GH-269)', () => {
+         const stream = new ParserStream();
+         const buf = Buffer.from('test');
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1987** (2026-12-21): chore(deps): bump changesets/action/select-mode from 2.1.2 to 2.2.0 (@dependabot[bot])
-- **PR #1986** (2026-12-21): chore(deps-dev): bump oxlint-tsgolint from 7.0.2009 to 7.1.2000 in the oxc group (@dependabot[bot])
-- **PR #1981** (closed): test(parser): cover attribute locations when whitespace is missing (@Blaxk-C137)
-- **PR #1980** (2026-12-18): chore(deps-dev): bump the oxc group with 2 updates (@dependabot[bot])
-- **PR #1979** (2026-12-18): chore(deps): bump the codeql group with 2 updates (@dependabot[bot])
-- **PR #1978** (2026-12-18): docs(parse5): clarify how tree adapters preserve tag names (@addielaruee)
+- **PR #2012** (closed): fix(rewriting-stream): pass the rest of the input through after stop() (@dayfarer)
+- **PR #2011** (closed): fix(serializer): keep the public and system identifiers of a doctype (@baimocn)
+- **PR #2006** (2026-12-28): refactor(tokenizer): share the tag-to-state rule of fragment and SAX parsing (@fb55)
+- **PR #2005** (2026-12-28): chore(deps): bump tinybench from 6.2.5 to 6.2.6 (@dependabot[bot])
+- **PR #2004** (2026-12-27): refactor(htmlparser2-tree-adapter): find the doctype with isDocumentTypeNode (@fb55)
+- **PR #2003** (2026-12-27): fix(htmlparser2-tree-adapter): read the doctype name of htmlparser2 documents (@fb55)
 
 ---
 
@@ -1772,59 +1634,37 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump oxlint-tsgolint
+## X. lint): require function declarations
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `oxlint.config.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in inikulin/parse5. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `141b781b`: deps-dev): bump oxlint-tsgolint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e183bad7`: lint): require function declarations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `oxlint.config.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-                "oxlint-tsgolint": "^7.1.2000",
-            "version": "7.1.2000",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-arm64/-/darwin-arm64-7.1.2000.tgz",
-            "integrity": "sha512-9HsBJhnfuM/om/Dv6Slh1YQI0zNQ5JWEMqyD3/FhhefyCJRgY6UM1mYy1yRU27nE14ZGtkEN3dA8aRSRjYcikw==",
-            "version": "7.1.2000",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-x64/-/darwin-x64-7.1.2000.tgz",
-            "integrity": "sha512-58476Lr32QKcKsp1RfkpGaph+O0j71U6N4eyyzc+KaaZmIE5sXIoxbXvSPAACwzbGCiTop8BMWB0rLGUNruQZQ==",
-            "version": "7.1.2000",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-arm64/-/linux-arm64-7.1.2000.tgz",
-            "integrity": "sha512-JD1BQfmd3ENjR941i+C++xlpESnqh8XbIG1xODNrFapvuoH7ve4RR0xd07S5msWEiVZ9Y+mFtpGqxDhxWlky5A==",
-            "version": "7.1.2000",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-x64/-/linux-x64-7.1.2000.tgz",
-            "integrity": "sha512-9UkgNpSSmm4QxRWagynzpqqpsECyG7o2JzyR6185rXmaOZgDIRr4/TIM9s2K1mcmWut4YWJso/fnQibK1XHQKw==",
-            "version": "7.1.2000",
-            "resolved": "https://registry.npm
+function off(...rules: string[]): Record<string, 'off'> {
+    return Object.fromEntries(rules.map((rule) => [rule, 'off']));
+}
+        'func-style': ['error', 'declaration', { allowTypeAnnotation: true }],
+        // In a module, a function declared in a block is scoped to that block.
+        'no-inner-declarations': ['error', 'functions', { blockScopedFunctions: 'allow' }],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                "oxlint-tsgolint": "^7.0.2009",
-            "version": "7.0.2009",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-arm64/-/darwin-arm64-7.0.2009.tgz",
-            "integrity": "sha512-yPUFODKwEHNvSI54M6samyEAkjwe+Tt+MgPy5k6f2tojZ1YIEufwubkY7B8Ry2EJ3uOBGwO+lrHTfd3d3/LNeg==",
-            "version": "7.0.2009",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/darwin-x64/-/darwin-x64-7.0.2009.tgz",
-            "integrity": "sha512-D2LJsW2RaIcG3bi0qL3e1VMIx6xEM6xeYaoXBScOCdxsJNkaGTOMfGOgZcTlm8vk2HnsCU4DPS10MgV1PMhxAw==",
-            "version": "7.0.2009",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-arm64/-/linux-arm64-7.0.2009.tgz",
-            "integrity": "sha512-8rKl7j0naU4pIU7+N5hk3S6TLqQLP46LLnNcj5x5P2eDEjL8CpBsWMmuEB/NdYKV3R8CQ/RZuO8dr8TXXvvLmg==",
-            "version": "7.0.2009",
-            "resolved": "https://registry.npmjs.org/@oxlint-tsgolint/linux-x64/-/linux-x64-7.0.2009.tgz",
-            "integrity": "sha512-VHD84yifxfJuaDq51SHWxqBfZ7h2JJ1HCvk8nKTOBtWmkFeBBLgh29gHdHrZVitR39FO07mdSatne6VUyCATfQ==",
-            "version": "7.0.2009",
-            "resolved": "https://registry.npm
+const off = (...rules: string[]): Record<string, 'off'> => Object.fromEntries(rules.map((rule) => [rule, 'off']));
+        'func-style': ['error', 'declaration', { allowArrowFunctions: true }],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `141b781b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e183bad7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

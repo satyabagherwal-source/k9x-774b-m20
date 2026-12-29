@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T08:05:12.633Z",
+  "last_updated": "2026-12-29T08:38:53.360Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T06:46:35.914Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-29T05:28:48.787Z",
+      "processed_at": "2026-12-29T08:38:50.465Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -703,7 +703,7 @@
       "staged_for_review": 1
     },
     "inikulin-parse5-learnings.md": {
-      "processed_at": "2026-12-21T06:24:50.284Z",
+      "processed_at": "2026-12-29T08:38:43.018Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3323,9 +3323,9 @@
       "staged_for_review": 1
     },
     "tickernelz-opencode-mem-learnings.md": {
-      "processed_at": "2026-12-24T21:21:40.742Z",
+      "processed_at": "2026-12-29T08:38:47.230Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "dalance-procs-learnings.md": {
       "processed_at": "2026-12-02T03:43:39.943Z",
@@ -5458,7 +5458,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14556,
+  "total_dossiers_evaluated": 14559,
   "total_canonical_promoted": 1269,
-  "total_staged_for_review": 10778
+  "total_staged_for_review": 10780
 }
