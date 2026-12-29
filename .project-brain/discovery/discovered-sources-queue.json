@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T21:37:46.465Z",
+  "updated_at": "2026-12-29T21:51:58.799Z",
   "stats": {
-    "total_discovered": 24232,
-    "approved_pending_harvest": 23048,
+    "total_discovered": 24252,
+    "approved_pending_harvest": 23068,
     "harvested_count": 0,
     "rejected_count": 1184,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23027,
+      "COMMUNITY_AND_EXPERT": 23047,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -524851,6 +524851,446 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
         "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-7E83D7472B3D": {
+      "id": "SRC-7E83D7472B3D",
+      "url": "https://github.com/cross-rs/cross/releases/download/v0.2.4/cross-x86_64-unknown-linux-musl.tar.gz",
+      "title": "https://github.com/cross-rs/cross/releases/download/v0.2.4/cross-x86_64-unknown-linux-musl.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:49.121Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-8474D5516DD3": {
+      "id": "SRC-8474D5516DD3",
+      "url": "https://github.com/ouch-org/ouch/releases",
+      "title": "https://github.com/ouch-org/ouch/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:49.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-A6854174D8F6": {
+      "id": "SRC-A6854174D8F6",
+      "url": "https://github.com/ouch-org/ouch/.github/workflows/draft-release-automatic-trigger.yml@refs/tags",
+      "title": "https://github.com/ouch-org/ouch/.github/workflows/draft-release-automatic-trigger.yml@refs/tags",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:49.984Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-CC8BCFEDAC61": {
+      "id": "SRC-CC8BCFEDAC61",
+      "url": "https://github.com/AppImage/appimagetool/releases/download/$%7BAPPIMAGETOOL_VERSION",
+      "title": "https://github.com/AppImage/appimagetool/releases/download/$%7BAPPIMAGETOOL_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:50.255Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-460192115CF3": {
+      "id": "SRC-460192115CF3",
+      "url": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$APPIMAGE_ARCH",
+      "title": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$APPIMAGE_ARCH",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:50.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-8CEA6A8B06E0": {
+      "id": "SRC-8CEA6A8B06E0",
+      "url": "https://github.com/AppImage/type2-runtime/releases/download/$%7BRUNTIME_VERSION",
+      "title": "https://github.com/AppImage/type2-runtime/releases/download/$%7BRUNTIME_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:50.719Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-28E3FEDDA4B1": {
+      "id": "SRC-28E3FEDDA4B1",
+      "url": "https://app.greptile.com/api/retrigger?id=162270561&amp%3BreviewId=56903948&amp%3Bsig=ffc440a6a48af51d3505c4402fcf72c21940b1826b117c716a5fa36846fa47ab",
+      "title": "https://app.greptile.com/api/retrigger?id=162270561&amp%3BreviewId=56903948&amp%3Bsig=ffc440a6a48af51d3505c4402fcf72c21940b1826b117c716a5fa36846fa47ab",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:52.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-7DFF083AA3F3": {
+      "id": "SRC-7DFF083AA3F3",
+      "url": "https://app.greptile.com/-/switch-tenant?tenant=webdriverio&amp%3Bnext=%2Fwebdriverio%2Fwebdriverio%2Fpull%2F16731&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "title": "https://app.greptile.com/-/switch-tenant?tenant=webdriverio&amp%3Bnext=%2Fwebdriverio%2Fwebdriverio%2Fpull%2F16731&amp%3Butm_source=greptile_review&amp%3Butm_medium=github&amp%3Butm_campaign=view_in_greptile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:53.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-3E45A7B96FC3": {
+      "id": "SRC-3E45A7B96FC3",
+      "url": "https://pkg.pr.new/template/0d70155e-75a0-49f2-a6ed-710470dca0e3",
+      "title": "https://pkg.pr.new/template/0d70155e-75a0-49f2-a6ed-710470dca0e3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:53.830Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-A0CCAEB32812": {
+      "id": "SRC-A0CCAEB32812",
+      "url": "https://pkg.pr.new/webdriverio/webdriverio/create-wdio@16731",
+      "title": "https://pkg.pr.new/webdriverio/webdriverio/create-wdio@16731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:54.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-C110ABDD2F29": {
+      "id": "SRC-C110ABDD2F29",
+      "url": "https://pkg.pr.new/webdriverio/webdriverio/eslint-plugin-wdio@16731",
+      "title": "https://pkg.pr.new/webdriverio/webdriverio/eslint-plugin-wdio@16731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:54.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-6EFF0FA95B0B": {
+      "id": "SRC-6EFF0FA95B0B",
+      "url": "https://pkg.pr.new/webdriverio/webdriverio/wdio@16731",
+      "title": "https://pkg.pr.new/webdriverio/webdriverio/wdio@16731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:54.579Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-B4E38E3097CC": {
+      "id": "SRC-B4E38E3097CC",
+      "url": "https://pkg.pr.new/webdriverio/webdriverio/@wdio/ai-service@16731",
+      "title": "https://pkg.pr.new/webdriverio/webdriverio/@wdio/ai-service@16731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:54.844Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-7CD19B41E5FA": {
+      "id": "SRC-7CD19B41E5FA",
+      "url": "https://pkg.pr.new/webdriverio/webdriverio/@wdio/allure-reporter@16731",
+      "title": "https://pkg.pr.new/webdriverio/webdriverio/@wdio/allure-reporter@16731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:55.071Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-C010BBDC1568": {
+      "id": "SRC-C010BBDC1568",
+      "url": "https://webdriver.io/docs/parallel-tests.md",
+      "title": "https://webdriver.io/docs/parallel-tests.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:55.344Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-AF055B545B56": {
+      "id": "SRC-AF055B545B56",
+      "url": "https://webdriver.io/docs/frameworks.md",
+      "title": "https://webdriver.io/docs/frameworks.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:55.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-299DC29158F9": {
+      "id": "SRC-299DC29158F9",
+      "url": "https://webdriver.io/docs/vitest-framework.md",
+      "title": "https://webdriver.io/docs/vitest-framework.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:55.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
+        "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-48E3E7273BD7": {
+      "id": "SRC-48E3E7273BD7",
+      "url": "https://ucsbplse.github.io/",
+      "title": "https://ucsbplse.github.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:58.317Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-28133EF2A46B": {
+      "id": "SRC-28133EF2A46B",
+      "url": "https://github.com/crate/crate/issues/17016",
+      "title": "https://github.com/crate/crate/issues/17016",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:58.582Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-7555E5F79F38": {
+      "id": "SRC-7555E5F79F38",
+      "url": "https://github.com/crate/crate/issues/20120",
+      "title": "https://github.com/crate/crate/issues/20120",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:51:58.799Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
       }
     }
   }

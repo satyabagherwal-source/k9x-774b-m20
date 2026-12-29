@@ -1953,10 +1953,10 @@
     "repository": "webdriverio/webdriverio",
     "platform": "github",
     "sourceUrl": "https://github.com/webdriverio/webdriverio",
-    "sourceVersion": "e6f19623",
+    "sourceVersion": "29005535",
     "license": "MIT",
-    "contentHash": "752e9ba31bf5d15a2795f38a1bb9f4a67b32a268c2ccae3d2813a33c409b9318",
-    "lastHarvestedAt": "2026-12-21T19:31:46.870Z",
+    "contentHash": "2046bac44cee54d1dede8c5907abd651d9d3c36d0e8b0e20afdc9ff12aec1b8a",
+    "lastHarvestedAt": "2026-12-29T21:51:34.388Z",
     "learningId": "learn-github-webdriverio-webdriverio"
   },
   "rubenverborgh-sparql.js": {
@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "44a2af87",
+    "sourceVersion": "7ca603eb",
     "license": "Apache-2.0",
-    "contentHash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
-    "lastHarvestedAt": "2026-12-23T23:41:14.171Z",
+    "contentHash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
+    "lastHarvestedAt": "2026-12-29T21:51:44.008Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "47b84bb4",
+    "sourceVersion": "a4d9696d",
     "license": "NOASSERTION",
-    "contentHash": "92640e2af7e9bc4dd90a45901d43a5ab88f55776d10973f95327d101d6b47c66",
-    "lastHarvestedAt": "2026-12-27T21:39:45.595Z",
+    "contentHash": "be6e43b6021ed9c084f90d2940aaac9584f576893c545fbca2203d2c07735e95",
+    "lastHarvestedAt": "2026-12-29T21:51:33.054Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {

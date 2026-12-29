@@ -86,8 +86,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T21:37:39.308Z",
-    "lastVerified": "2026-12-29T21:37:39.308Z",
+    "lastChecked": "2026-12-29T21:51:48.341Z",
+    "lastVerified": "2026-12-29T21:51:48.341Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,9 +248,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T20:42:42.987Z",
+    "lastChecked": "2026-12-29T21:51:40.574Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T20:42:42.987Z"
+    "lastVerified": "2026-12-29T21:51:40.574Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -485,9 +485,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-29T13:17:58.708Z",
+    "lastChecked": "2026-12-29T21:51:35.982Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-29T13:17:58.708Z"
+    "lastVerified": "2026-12-29T21:51:35.982Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -2431,11 +2431,21 @@
     "lastVerified": "2026-12-29T14:58:01.191Z"
   },
   "crate-crate": {
-    "name": "crate",
+    "name": "crate/crate",
     "officialUrl": "https://github.com/crate/crate",
-    "lastChecked": "2026-12-28T08:18:11.042Z",
-    "revisionIdentifier": "44a2af87",
-    "lastVerified": "2026-12-28T08:18:11.042Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-29T21:51:41.815Z",
+    "lastVerified": "2026-12-29T21:51:41.815Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuddev-pebrel": {
     "name": "Kuddev/pebrel",
@@ -3821,9 +3831,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-28T14:03:50.292Z",
+    "lastChecked": "2026-12-29T21:51:32.908Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-28T14:03:50.292Z"
+    "lastVerified": "2026-12-29T21:51:32.908Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -7142,12 +7152,12 @@
     "officialUrl": "https://github.com/ouch-org/ouch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T21:39:43.150Z",
-    "lastVerified": "2026-12-27T21:39:43.150Z",
+    "lastChecked": "2026-12-29T21:51:30.592Z",
+    "lastVerified": "2026-12-29T21:51:30.592Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "92640e2af7e9bc4dd90a45901d43a5ab88f55776d10973f95327d101d6b47c66",
+    "contentHash": "be6e43b6021ed9c084f90d2940aaac9584f576893c545fbca2203d2c07735e95",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
@@ -11346,5 +11356,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "webdriverio-webdriverio": {
+    "name": "webdriverio/webdriverio",
+    "officialUrl": "https://github.com/webdriverio/webdriverio",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T21:51:32.884Z",
+    "lastVerified": "2026-12-29T21:51:32.884Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webdriverio-webdriverio",
+    "contentHash": "2046bac44cee54d1dede8c5907abd651d9d3c36d0e8b0e20afdc9ff12aec1b8a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mijick-popups": {
+    "name": "Popups",
+    "officialUrl": "https://github.com/Mijick/Popups",
+    "lastChecked": "2026-12-29T21:51:30.337Z",
+    "revisionIdentifier": "3aa55233",
+    "lastVerified": "2026-12-29T21:51:30.337Z"
   }
 }

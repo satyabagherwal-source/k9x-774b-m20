@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T21:37:34.897Z",
+  "last_updated": "2026-12-29T21:51:44.020Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3066,14 +3066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webdriverio-webdriverio",
-      "content_hash": "752e9ba31bf5d15a2795f38a1bb9f4a67b32a268c2ccae3d2813a33c409b9318",
-      "verified_at": "2026-12-21T19:31:46.881Z",
+      "content_hash": "2046bac44cee54d1dede8c5907abd651d9d3c36d0e8b0e20afdc9ff12aec1b8a",
+      "verified_at": "2026-12-29T21:51:34.663Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T19:31:46.881Z"
+      "last_updated": "2026-12-29T21:51:34.663Z"
     },
     "RubenVerborgh/SPARQL.js": {
       "repository": "RubenVerborgh/SPARQL.js",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "9a78818d8995d1720d832a1e940b0253a04906edbbfe9e32b8b0b6def8127f5b",
-      "verified_at": "2026-12-23T23:41:14.180Z",
+      "content_hash": "11836d41affc3a7b387cb758d448618b8362ca6c83ff175ec759660eddb922d0",
+      "verified_at": "2026-12-29T21:51:44.019Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T23:41:14.180Z"
+      "last_updated": "2026-12-29T21:51:44.019Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -10806,14 +10806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "92640e2af7e9bc4dd90a45901d43a5ab88f55776d10973f95327d101d6b47c66",
-      "verified_at": "2026-12-27T21:39:45.608Z",
+      "content_hash": "be6e43b6021ed9c084f90d2940aaac9584f576893c545fbca2203d2c07735e95",
+      "verified_at": "2026-12-29T21:51:33.065Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T21:39:45.608Z"
+      "last_updated": "2026-12-29T21:51:33.065Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",

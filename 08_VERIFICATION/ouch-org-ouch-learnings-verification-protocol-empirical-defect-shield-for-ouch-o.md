@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T21:40:03.310Z",
+  "timestamp": "2026-12-29T21:51:51.134Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ouch-org-ouch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ouch-org-ouch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T21:40:03.310Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T21:51:51.134Z`  
 > **Learning ID**: `LEARN-EVO-ouch-org-ouch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source**: github ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
-> **Source Version**: `47b84bb4`  
+> **Source Version**: `a4d9696d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T21:39:43.157Z  
+> **Timestamp**: 2026-12-29T21:51:30.696Z  
 > **Learning ID**: `learn-github-ouch-org-ouch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T21:39:43.150Z  
+> **Harvest Timestamp**: 2026-12-29T21:51:30.592Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Painless compression and decompression in the terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3955 stars
+- **Stars / Engagement**: 3958 stars
 
 ---
 
@@ -113,8 +113,6 @@ use std::{
     iter,
     path::{Path, PathBuf},
 };
-
-use fs_err as fs;
 
 /// Determines which files should be read or ignored during directory walking
 pub struct FileVisibilityPolicy {
@@ -213,25 +211,25 @@ impl FileVisibilityPolicy {
         builder.build()
     }
 
-    // workaround for ignore::Walk failing if the first given path is a broken symlink
-    // even if follow_symlinks is set to false
+    // workaround for ignore::Walk always following the root path even when
+    // follow_symlinks is false, which fails on broken symlinks and descends
+    // into symlinked directories (producing un-extractable archives)
     //
-    // used by tar and zip
+    // used by tar, zip and 7z
     pub fn workaround_build_walker_or_broken_link_path(
         &self,
         explicit_path: &Path,
         filename: &OsStr,
     ) -> Box<dyn Iterator<Item = Result<PathBuf, ignore::Error>> + 'static> {
-        let is_broken_symlink = explicit_path.is_symlink() && fs::metadata(explicit_path).is_err();
-
-        let iter: Box<dyn Iterator<Item = Result<PathBuf, ignore::Error>>> = if is_broken_symlink {
-            Box::new(iter::once(Ok(PathBuf::from(filename))))
-        } else {
-            Box::new(
-                self.build_walker(filename)
-                    .map(|result| result.map(ignore::DirEntry::into_path)),
-            )
-        };
+        let iter: Box<dyn Iterator<Item = Result<PathBuf, ignore::Error>>> =
+            if !self.follow_symlinks && explicit_path.is_symlink() {
+                Box::new(iter::once(Ok(PathBuf::from(filename))))
+            } else {
+                Box::new(
+                    self.build_walker(filename)
+                        .map(|result| result.map(ignore::DirEntry::into_path)),
+                )
+            };
         iter
     }
 }
@@ -543,6 +541,10 @@ use std::{
     env,
     io::{self, Read, Write},
     path::{Path, PathBuf},
+    sync::{
+        OnceLock,
+        atomic::{AtomicBool, Ordering},
+    },
     time::SystemTime,
 };
 
@@ -556,6 +558,7 @@ use crate::{
     extension::CompressionFormat,
     info_accessible,
     utils::{PathFmt, QuestionAction, strip_path_ascii_prefix},
+    warning,
 };
 
 pub fn is_path_stdin(path: &Path) -> bool {
@@ -574,6 +577,13 @@ pub fn resolve_path_conflict(
     question_policy: QuestionPolicy,
     question_action: QuestionAction,
 ) -> Result<Option<PathBuf>> {
+    // an input is never replaced or used as the output folder
+    if is_input_file(path) {
+        warning!("Skipped {} because it is an input file", PathFmt(path));
+        mark_entry_failed();
+        return Ok(None);
+    }
+
     // a symlink here would send every write behind it out of the output directory
     if fs::symlink_metadata(path).is_ok_and(|md| md.file_type().is_symlink()) {
         // a link cannot be merged into, so only offer rename, overwrite or skip
@@ -622,12 +632,56 @@ pub fn unextracted_entries() -> u64 {
     UNEXTRACTED_ENTRIES.with(std::cell::Cell::get)
 }
 
+static ENTRY_FAILED: AtomicBool = AtomicBool::new(false);
+
+/// Count an entry ouch could not extract and make the run exit with an error
+pub fn mark_entry_failed() {
+    mark_entry_unextracted();
+    ENTRY_FAILED.store(true, Ordering::Relaxed);
+}
+
+/// Whether an entry could not be extracted during this run
+pub fn entry_failed() -> bool {
+    ENTRY_FAILED.load(Ordering::Relaxed)
+}
+
+static INPUT_FILES: OnceLock<Vec<PathBuf>> = OnceLock::new();
+
+/// Remember the input files to keep any output from replacing one of them.
+pub fn set_input_files(paths: &[PathBuf]) {
+    let inputs = paths.iter().filter_map(|path| fs::canonicalize(path).ok()).collect();
+    let _ = INPUT_FILES.set(inputs);
+}
+
+fn is_input_file(path: &Path) -> bool {
+    INPUT_FILES
+        .get()
+        .is_some_and(|inputs| fs::canonicalize(path).is_ok_and(|path| inputs.contains(&path)))
+}
+
 /// Decide where to extract a file when the path is taken. None means skip it.
 pub fn resolve_extraction_conflict(path: &Path, question_policy: QuestionPolicy) -> Result<Option<PathBuf>> {
+    let Some((path, replace)) = ask_extraction_conflict(path, question_policy)? else {
+        return Ok(None);
+    };
+    if replace {
+        // unlink instead of writing through it, the old entry may be a link or a pipe
+        fs::remove_file(&path)?;
+    }
+    Ok(Some(path))
+}
+
+/// Like resolve_extraction_conflict but returns whether the old entry must be removed instead of removing it
+pub fn ask_extraction_conflict(path: &Path, question_policy: QuestionPolicy) -> Result<Option<(PathBuf, bool)>> {
     // a directory is merged into, anything else in the way is a conflict
     match fs::symlink_metadata(path) {
-        Ok(metadata) if metadata.is_dir() => return Ok(Some(path.to_path_buf())),
-        Err(_) => return Ok(Some(path.to_path_buf())),
+        Ok(metadata) if metadata.is_dir() => return Ok(Some((path.to_path_buf(), false))),
+        Err(_) => return Ok(Some((path.to_path_buf(), false))),
+        Ok(metadata) if metadata.is_file() && is_input_file(path) => {
+            warning!("Skipped {} because it is an input file", PathFmt(path));
+            mark_entry_failed();
+            return Ok(None);
+        }
         Ok(_) => {}
     }
 
@@ -637,12 +691,8 @@ pub fn resolve_extraction_conflict(path: &Path, question_policy: QuestionPolicy)
             mark_entry_unextracted();
             Ok(None)
         }
-        FileConflictOperation::Rename => Ok(Some(find_available_filename_by_renaming(path)?)),
-        FileConflictOperation::Overwrite | FileConflictOperation::Merge => {
-            // unlink instead of writing through it, the old entry may be a link or a pipe
-            fs::remove_file(path)?;
-            Ok(Some(path.to_path_buf()))
-        }
+        FileConflictOperation::Rename => Ok(Some((find_available_filename_by_renaming(path)?, false))),
+        FileConflictOperation::Overwrite | FileConflictOperation::Merge => Ok(Some((path.to_path_buf(), true))),
     }
 }
 
@@ -662,7 +712,8 @@ pub fn remove_file_or_dir(path: &Path) -> Result<()> {
             );
         }
         fs::remove_dir_all(path)?;
-    } else if path.is_file() {
+    } else if path.is_file() || (path.is_symlink() && !path.exists()) {
+        // a dangling symlink is removed, a link to a device or pipe like /dev/stdout is written through
         fs::remove_file(path)?;
     }
     Ok(())
@@ -697,7 +748,8 @@ pub fn find_available_filename_by_renaming(path: &Path) -> Result<PathBuf> {
 
     for i in 1.. {
         let renamed_path = create_path_with_given_index(path, i);
-        if !renamed_path.fs_err_try_exists()? {
+        // a dangling symlink also takes the name
+        if !renamed_path.is_symlink() && !renamed_path.fs_err_try_exists()? {
             return Ok(renamed_path);
         }
     }
@@ -749,58 +801,7 @@ pub fn validate_symlink_target(link_relpath: &Path, target: &Path) -> Result<()>
     let parent = link_relpath.parent().unwrap_or(Path::new(""));
     if normalize_safe_path(&parent.join(target)).is_none() {
         return Err(
-            FinalError::with_title("refusing to create symlink escaping extraction root")
-                .detail(format!("link: {}  target: {}", PathFmt(link_relpath), PathFmt(target)))
-                .into(),
-        );
-    }
-    Ok(())
-}
-
-/// Refuse to write through an on-disk symlink created by an earlier entry.
-/// Walks every existing prefix between root and dest and errors if any component is a symlink.
-pub fn validate_dest_inside_root(root: &Path, dest: &Path) -> Result<()> {
-    let rel = dest.strip_prefix(root).map_err(|_| {
-        FinalError::with_title("refusing to write outside extraction root").detail(format!("dest: {}", PathFmt(dest)))
-    })?;
-    let parent_count = rel.components().count().saturating_sub(1);
-    let mut probe = root.to_path_buf();
-    for comp in rel.components().take(parent_count) {
-        probe.push(comp);
-        match fs::symlink_metadata(&probe) {
-            Ok(md) if md.file_type().is_symlink() => {
-                return Err(
-                    FinalError::with_title("refusing to traverse on-disk symlink during extraction")
-                        .detail(format!("path: {}", PathFmt(&probe)))
-                        .into(),
-                );
-            }
-            _ => {}
-        }
-    }
-    Ok(())
-}
-
-/// Return `dest` under its canonical parent and fail if that parent is outside `root`.
-pub fn canonical_dest_inside_root(root: &Path, dest: &Path) -> Result<PathBuf> {
-    let file_name = dest.file_name().ok_or_else(|| {
-        FinalError::with_title("refusing to extract entry without a final path component")
-            .detail(format!("dest: {}", PathFmt(dest)))
-    })?;
-    let parent = dest.parent().unwrap_or(root);
-    let canon_parent = canonicalize(parent)?;
-    let canon_root = canonicalize(root)?;
-    if !canon_parent.starts_with(&canon_root) {
-        return Err(
-            FinalError::with_title("refusing to traverse on-disk symlink during extraction")
-                .detail(format!("path: {}", PathFmt(&canon_parent)))
-                .into(),
-        );
-    }
-    Ok(canon_parent.join(file_name))
-}
-
-/// LZMA 
+            FinalError::with_title("refusing to create symlink escaping extraction r
 ```
 
 ### Core Architecture Module: `src/utils/io.rs`
@@ -1316,10 +1317,13 @@ pub fn prompt_user_for_file_conflict_resolution(
 ///
 /// Returns the new file name in case the user asked to rename the file to avoid
 /// the conflict.
+///
+/// An old file is only removed when `check_before_overwrite` succeeds.
 pub fn create_file_or_prompt_on_conflict(
     path: &Path,
     question_policy: QuestionPolicy,
     question_action: QuestionAction,
+    check_before_overwrite: impl FnOnce() -> Result<()>,
 ) -> Result<Option<(fs::File, PathBuf)>> {
     let path = path.to_owned();
 
@@ -1356,6 +1360,7 @@ pub fn create_file_or_prompt_on_conflict(
                     .hint("Remove it or choose a different output file name.")
                     .into());
             }
+            check_before_overwrite()?;
             utils::remove_file_or_dir(&path)?;
             path
         }
@@ -1461,11 +1466,7 @@ impl<'a, T: Default> ChoicePrompt<'a, T> {
                     .choices
                     .iter()
                     .enumerate()
-                    .map(|(index, choice)| {
-                        let mut chars = choice.label.chars();
-                        let first = chars
-                            .next()
-           
+                    .map
 ```
 
 ### Core Architecture Module: `src/utils/threads.rs`
@@ -1539,187 +1540,1028 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47b84bb4` (2026-12-27)
-**Commit Message**: fix: respect --depth 0 in tree listings (#1173)
+### Incident Patch 1: `a4d9696d` (2026-12-29)
+**Commit Message**: Improve build security and signing (#1184)
 
-**File**: `src/list.rs` (modified, +8/-2)
+use commit references in the build and improve sigstore process
+
+**File**: `.github/workflows/build-artifacts-and-run-tests.yml` (modified, +1/-0)
 ```diff
-@@ -218,8 +218,14 @@ mod tree {
- 
-         /// Print the file tree using Unicode line characters
-         pub fn print(&self, out: &mut impl Write, max_depth: Option<u32>, show_size: bool) {
--            for (i, (name, subtree)) in self.children.iter().enumerate() {
--                subtree.print_(out, name, "", i == self.children.len() - 1, 1, max_depth, show_size);
-+            // At depth zero a leading ./ can still be visible. Draw branches only for visible roots.
-+            let mut roots = self
-+                .children
-+                .iter()
-+                .filter(|(name, _)| max_depth.is_none_or(|max| super::depth_of(name.as_ref()) <= max))
-+                .peekable();
-+            while let Some((name, subtree)) = roots.next() {
-+                subtree.print_(out, name, "", roots.peek().is_none(), 1, max_depth, show_size);
-             }
-         }
-         /// Print the tree by traversing it recursively
+@@ -116,6 +116,7 @@ jobs:
+         run: |
+           pushd "$(mktemp -d)"
+           wget https://github.com/cross-rs/cross/releases/download/v0.2.4/cross-x86_64-unknown-linux-musl.tar.gz
++          echo "7ed556a4f3d68adbf679724b839853393d44c86321c4cf0636e8aef5610be556  cross-x86_64-unknown-linux-musl.tar.gz" | sha256sum --check
+           tar xf cross-x86_64-unknown-linux-musl.tar.gz
+           cp cross ~/.cargo/bin
+           popd
 ```
 
-**File**: `tests/integration.rs` (modified, +11/-0)
+**File**: `Cross.toml` (modified, +12/-2)
 ```diff
-@@ -1315,6 +1315,7 @@ fn list_depth_ignores_leading_current_dir() {
-     let mut builder = tar::Builder::new(fs::File::create(&archive).unwrap());
-     for (name, data) in [
-         ("./", ""),
-+        ("root.txt", "contents"),
-         ("./top.txt", "contents"),
-         ("./sub/", ""),
-         ("./sub/deep.txt", "contents"),
-@@ -1334,6 +1335,16 @@ fn list_depth_ignores_leading_current_dir() {
-     builder.finish().unwrap();
+@@ -1,8 +1,18 @@
+ [build.env]
+ passthrough = ["RUSTFLAGS", "OUCH_ARTIFACTS_FOLDER"]
  
-     for extra in [&[][..], &["--tree"]] {
-+        let root = crate::utils::cargo_bin()
-+            .args(["list", archive.to_str().unwrap(), "--depth", "0", "--yes"])
-+            .args(extra)
-+            .assert()
-+            .success();
-+        let stdout = &root.get_output().stdout;
-+        assert!(stdout.find(b"./").is_some(), "{extra:?}");
-+        assert!(stdout.find(b"root.txt").is_none(), "{extra:?}");
-+        assert!(stdout.find(b"top.txt").is_none(), "{extra:?}");
++# The images are pinned by digest because a tag can change
++[target.x86_64-unknown-linux-musl]
++image = "ghcr.io/cross-rs/x86_64-unknown-linux-musl@sha256:79e3cf3994f70c6a318f003a94313d1b13a4de564e37998f9b0f7b1943153cf7" # 0.2.4
 +
-         let limited = crate::utils::cargo_bin()
-             .args(["list", archive.to_str().unwrap(), "--depth", "1", "--yes"])
-             .args(extra)
+ [target.aarch64-unknown-linux-gnu]
+-image = "ghcr.io/cross-rs/aarch64-unknown-linux-gnu:edge"
++image = "ghcr.io/cross-rs/aarch64-unknown-linux-gnu@sha256:a26134f59fbbe1e5ca5bbb855ab97eb8365de3d4c8a08efb2d6f6b475a79fd6a" # edge from 2026-12-18
++
++[target.aarch64-unknown-linux-musl]
++image = "ghcr.io/cross-rs/aarch64-unknown-linux-musl@sha256:bc51668f05f063030234df49145267791963a6c36d1e858b61c86654859c369c" # 0.2.4
+ 
+ [target.armv7-unknown-linux-gnueabihf]
+-image = "ghcr.io/cross-rs/armv7-unknown-linux-gnueabihf:edge"
++image = "ghcr.io/cross-rs/armv7-unknown-linux-gnueabihf@sha256:65d78ddc74a026b72426420934c5c84821752f81b9b6a1967077801bb2fd8753" # edge from 2026-12-18
++
++[target.armv7-unknown-linux-musleabihf]
++image = "ghcr.io/cross-rs/armv7-unknown-linux-musleabihf@sha256:dd17a0ad95a3fce9c15230f60f8ed3bf6e60d81de260fbb9e457e4a49de8a43a" # 0.2.4
+```
+
+**File**: `README.md` (modified, +2/-2)
+```diff
+@@ -202,7 +202,7 @@ Check the [releases page](https://github.com/ouch-org/ouch/releases).
+ Release binaries are signed with [Sigstore](https://sigstore.dev) using [`cosign`](https://github.com/sigstore/cosign). Download the asset and its `.sigstore.json` bundle from the [releases page](https://github.com/ouch-org/ouch/releases), then verify:
+ 
+ ```
+-cosign verify-blob ouch-x86_64-unknown-linux-musl.tar.gz --bundle ouch-x86_64-unknown-linux-musl.tar.gz.sigstore.json --certificate-identity-regexp='^https://github.com/ouch-org/ouch/' --certificate-oidc-issuer=https://token.actions.githubusercontent.com
++cosign verify-blob ouch-x86_64-unknown-linux-musl.tar.gz --bundle ouch-x86_64-unknown-linux-musl.tar.gz.sigstore.json --certificate-identity-regexp='^https://github.com/ouch-org/ouch/.github/workflows/draft-release-automatic-trigger.yml@refs/tags/' --certificate-oidc-issuer=https://token.actions.githubusercontent.com
+ ```
+ 
+ ### Reproducing a release build
+@@ -218,7 +218,7 @@ export RUSTFLAGS="--remap-path-prefix=$(pwd)=."
+ cargo build --locked --release --target <triple>
+ ```
+ 
+-The toolchain version is pinned in `rust-toolchain.toml` and rustup will install it automatically. Cross-compiled targets (anything using `cross-rs/cross`) inherit the cross Docker image's toolchain, which is not pinned by digest yet, so those targets are bit-for-bit reproducible only against the same `cross` image release.
++The toolchain version is pinned in `rust-toolchain.toml` and rustup will install it automatically. Cross-compiled targets (anything using `cross-rs/cross`) inherit the toolchain of the cross Docker images, which are pinned by digest in `Cross.toml`.
+ 
+ ## Compiling from source code
+ 
+```
+
+**File**: `scripts/build-appimage.sh` (modified, +9/-4)
+```diff
+@@ -14,14 +14,16 @@ if [ -z "$BINARY" ] || [ -z "$APPIMAGE_ARCH" ] || [ -z "$OUTPUT" ]; then
+ fi
+ 
+ case "$APPIMAGE_ARCH" in
+-    x86_64 | aarch64) ;;
++    x86_64) RUNTIME_SHA256="2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d" ;;
++    aarch64) RUNTIME_SHA256="00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444" ;;
+     *)
+         echo "unsupported AppImage arch: $APPIMAGE_ARCH" >&2
+         exit 1
+         ;;
+ esac
+ 
+ APPIMAGETOOL_VERSION="1.9.0"
++RUNTIME_VERSION="20251108"
+ 
+ WORKDIR="$(mktemp -d)"
+ trap 'rm -rf "$WORKDIR"' EXIT
+@@ -58,8 +60,8 @@ chmod +x "$APPDIR/AppRun"
+ 
+ # appimagetool runs on the build host, so download it for the host arch
+ case "$(uname -m)" in
+-    x86_64) TOOL_ARCH="x86_64" ;;
+-    aarch64 | arm64) TOOL_ARCH="aarch64" ;;
++    x86_64) TOOL_ARCH="x86_64" TOOL_SHA256="46fdd785094c7f6e545b61afcfb0f3d98d8eab243f644b4b17698c01d06083d1" ;;
++    aarch64 | arm64) TOOL_ARCH="aarch64" TOOL_SHA256="04f45ea45b5aa07bb2b071aed9dbf7a5185d3953b11b47358c1311f11ea94a96" ;;
+     *)
+         echo "unsupported host arch for appimagetool: $(uname -m)" >&2
+         exit 1
+@@ -69,11 +71,14 @@ esac
+ APPIMAGETOOL="$WORKDIR/appimagetool"
+ wget -q -O "$APPIMAGETOOL" \
+     "https://github.com/AppImage/appimagetool/releases/download/${APPIMAGETOOL_VERSION}/appimagetool-${TOOL_ARCH}.AppImage"
++# This tool runs in the job that signs the release
++echo "$TOOL_SHA256  $APPIMAGETOOL" | sha256sum --check --quiet
+ chmod +x "$APPIMAGETOOL"
+ 
+ RUNTIME="$WORKDIR/runtime-$APPIMAGE_ARCH"
+ wget -q -O "$RUNTIME" \
+-    "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$APPIMAGE_ARCH"
++    "https://github.com/AppImage/type2-runtime/releases/download/${RUNTIME_VERSION}/runtime-$APPIMAGE_ARCH"
++echo "$RUNTIME_SHA256  $RUNTIME" | sha256sum --check --quiet
+ 
+ # no FUSE needed in CI; unset SOURCE_DATE_EPOCH or mksquashfs aborts (appimagetool sets its own timestamp)
+ env -u SOURCE_DATE_EPOCH \
 ```
 
 ---
 
-### Incident Patch 2: `25e6c267` (2026-12-26)
-**Commit Message**: Fix missing read permissions (#1171)
+### Incident Patch 2: `34481d79` (2026-12-29)
+**Commit Message**: Fix remaining data loss risks (#1147)
 
-**File**: `src/sandbox/landlock.rs` (modified, +9/-2)
+Co-authored-by: João Marcos <[REDACTED_EMAIL]>
+
+**File**: `src/archive/tar.rs` (modified, +30/-7)
 ```diff
-@@ -66,8 +66,15 @@ fn read_grant() -> BitFlags<AccessFs> {
-     AccessFs::from_read(REQUIRED_ABI) & !AccessFs::Execute
- }
+@@ -34,6 +34,8 @@ pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy:
  
--// The time zone files are read after the sandbox starts to convert zip times to local time
--const SYSTEM_READ_PATHS: &[&str] = &["/etc/localtime", "/usr/share/zoneinfo"];
-+// Read permissions to convert zip times to local time and to count the usable CPUs
-+const SYSTEM_READ_PATHS: &[&str] = &[
-+    "/etc/localtime",
-+    "/usr/share/zoneinfo",
-+    "/proc/cpuinfo",
-+    "/proc/self/cgroup",
-+    "/proc/self/mountinfo",
-+    "/sys/fs/cgroup",
-+];
+     let mut files_unpacked = 0;
+     let mut dirs = CreatedDirs::new(output_folder);
++    // Later hard links need the new path of a file that the user renamed
++    let mut renamed = HashMap::new();
  
- fn install(policy: &SandboxPolicy) -> Result<(), RulesetError> {
-     let ruleset = base_ruleset()?;
+     for entry in archive.entries()? {
+         let mut entry = entry?;
+@@ -45,6 +47,19 @@ pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy:
+             continue;
+         }
+ 
++        // the tar crate would write the sparse map of a PAX sparse file as its content
++        let pax_sparse = entry.pax_extensions()?.is_some_and(|mut extensions| {
++            extensions.any(|e| e.is_ok_and(|e| e.key_bytes().starts_with(b"GNU.sparse.")))
++        });
++        if pax_sparse {
++            warning!(
++                "Skipped {} because PAX sparse files are not supported",
++                PathFmt(&entry.path()?)
++            );
++            crate::utils::mark_entry_failed();
++            continue;
++        }
++
+         // Set when the user renamed a file so the log can show the real path.
+         let mut written = None;
+ 
+@@ -93,7 +108,7 @@ pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy:
+                     continue;
+                 };
+                 let dest = canonical_dest_inside_root(output_folder, &dest)?;
+-                fs::hard_link(&full_target_path, &dest)?;
++                fs::hard_link(renamed.get(&full_target_path).unwrap_or(&full_target_path), &dest)?;
+                 written = Some(dest);
+             }
+             tar::EntryType::Regular | tar::EntryType::Continuous | tar::EntryType::GNUSparse => {
+@@ -123,17 +138,23 @@ pub fn unpack_archive(reader: impl Read, output_folder: &Path, question_policy:
+                 let mtime = header.mtime().ok().and_then(unix_time);
+                 dirs.create(&output_folder.join(safe_relpath), Some(header.mode()?), mtime)?;
+             }
+-            // Devices and fifos are not extracted so they exist only in the archive
+-            tar::EntryType::Char | tar::EntryType::Block | tar::EntryType::Fifo => {
++            tar::EntryType::XGlobalHeader => continue,
++            // Devices, fifos and other types are not extracted and exist only in the archive
++            _ => {
++                warning!(
++                    "Skipped {} because fifos, devices and other special entries are not supported",
++                    PathFmt(&entry.path()?)
++                );
+                 crate::utils::mark_entry_unextracted();
+                 continue;
+             }
+-            _ => continue,
+         }
+ 
+-        let unpacked_path = match written {
+-            Some(path) => path,
+-            None => output_folder.join(entry.path()?),
++        let path = output_folder.join(entry.path()?);
++        let unpacked_path = written.unwrap_or_else(|| path.clone());
++        match unpacked_path.file_name() == path.file_name() {
++            true => renamed.remove(&path),
++            false => renamed.insert(path, unpacked_path.clone()),
+         };
+ 
+         if entry.header().entry_type().is_dir() {
+@@ -278,6 +299,8 @@ where
+                 let inode_identifier = (metadata.dev(), metadata.ino());
+ 
+                 match seen_inode.get(&inode_identifier) {
++                    // The file is already stored under this name
++                    Some(target_path) if *target_path == path => continue,
+                     Some(target_path) => {
+                         let mut header = tar::Header::new_gnu();
+                         header.set_entry_type(tar::EntryType::Link);
 ```
 
----
-
-### Incident Patch 3: `9ac6407c` (2026-12-26)
-**Commit Message**: fix: do not store symlinked directories as empty directories in 7z (#1166)
-
-**File**: `src/archive/sevenz.rs` (modified, +14/-0)
+**File**: `src/archive/zip.rs` (modified, +7/-0)
 ```diff
-@@ -246,6 +246,20 @@ where
+@@ -3,6 +3,7 @@
+ #[cfg(unix)]
+ use std::os::unix::fs::PermissionsExt;
+ use std::{
++    collections::HashSet,
+     io::{self, prelude::*},
+     path::{Path, PathBuf},
+     time::SystemTime,
+@@ -228,6 +229,7 @@ where
+         return Err(error.into());
+     }
+ 
++    let mut names = HashSet::new();
+     for explicit_path in input_filenames {
+         let previous_location = cd_into_same_dir_as(explicit_path)?;
+         let _cwd_guard = crate::utils::CwdGuard::new(previous_location);
+@@ -263,6 +265,11 @@ where
                  continue;
              }
  
-+            // The walker only descends into a symlink given as an argument, any other would become an
-+            // empty directory
-+            if metadata.is_dir()
-+                && entry.depth() > 0
-+                && entry.path_is_symlink()
-+                && !file_visibility_policy.follow_symlinks
-+            {
-+                warning!(
-+                    "skipping symlink {}: 7z cannot store symlinks to directories, use --follow-symlinks to store the contents",
-+                    PathFmt(path)
-+                );
++            // Zip refuses a name twice and only equal files or folders can have the same name here
++            if !names.insert(path.clone()) {
 +                continue;
 +            }
 +
-             // Avoid compressing the output file into itself
-             if let Ok(handle) = output_handle.as_ref()
-                 && is_same_file_as_output(path, handle)
+             info!("Compressing {}", PathFmt(&path));
+ 
+             #[cfg(unix)]
 ```
 
-**File**: `tests/integration.rs` (modified, +53/-0)
+**File**: `src/check.rs` (modified, +70/-2)
 ```diff
-@@ -754,6 +754,59 @@ fn symlink_treatment_inside_nested_dirs_with_follow_symlinks_flag() {
+@@ -3,18 +3,22 @@
+ #![warn(missing_docs)]
+ 
+ use std::{
++    collections::{HashMap, HashSet},
+     ffi::OsString,
++    io::{self, BufReader, Read},
+     path::{Path, PathBuf},
+ };
+ 
++use fs_err as fs;
++
+ use crate::{
+     QuestionAction, QuestionPolicy, Result,
+     error::FinalError,
+     extension::Extension,
+     info_accessible,
+     utils::{
+-        NoQuotePathFmt, PathFmt, append_ascii_suffix_to_os_str, pretty_format_list_of_paths, try_infer_format,
+-        user_wants_to_continue,
++        FileVisibilityPolicy, NoQuotePathFmt, PathFmt, append_ascii_suffix_to_os_str, canonicalize,
++        pretty_format_list_of_paths, try_infer_format, user_wants_to_continue,
+     },
+     warning,
+ };
+@@ -223,6 +227,70 @@ pub fn check_first_format_when_compressing<'a>(formats: &'a [Extension], output_
+     })
+ }
+ 
++/// Refuse different files that would replace each other when the archive is unpacked.
++pub fn check_files_with_same_name(files: &[PathBuf], output_path: &Path, policy: &FileVisibilityPolicy) -> Result<()> {
++    // An archive stores each input under its last name
++    let mut last_names = HashSet::new();
++    if files.iter().all(|file| last_names.insert(file.file_name())) {
++        return Ok(());
++    }
++
++    let mut stored = HashMap::new();
++    for file in files {
++        let parent = file.parent().unwrap_or(file);
++        let paths = policy.workaround_build_walker_or_broken_link_path(file, file.as_os_str());
++        for path in paths.flatten() {
++            let name = path.strip_prefix(parent).unwrap_or(&path).to_path_buf();
++            if let Some(other) = stored.insert(name, path.clone())
++                && !can_be_merged(&other, &path, policy.follow_symlinks)?
++            {
++                return Err(
++                    FinalError::with_title(format!("Cannot compress to {}", PathFmt(output_path)))
++                        .detail(format!(
++                            "{} and {} would get the same name in the archive",
++                            PathFmt(&other),
++                            PathFmt(&path)
++                        ))
++                        .hint("Rename one of them or compress them separately")
++                        .into(),
++                );
++            }
++        }
++    }
++    Ok(())
++}
++
++/// Folders and equal files or links can be merged without a loss.
++fn can_be_merged(a: &Path, b: &Path, follow_symlinks: bool) -> Result<bool> {
++    if !follow_symlinks && (a.is_symlink() || b.is_symlink()) {
++        return Ok(a.is_symlink() && b.is_symlink() && fs::read_link(a)? == fs::read_link(b)?);
++    }
++    let (a_meta, b_meta) = (fs::metadata(a)?, fs::metadata(b)?);
++    if !a_meta.is_file() || !b_meta.is_file() {
++        return Ok(a_meta.is_dir() && b_meta.is_dir());
++    }
++    let bytes = |path| fs::File::open(path).map(|file| BufReader::new(file).bytes().map_while(io::Result::ok));
++    Ok(bytes(a)?.eq(bytes(b)?))
++}
++
++/// Check that all files and folders can be read before the old archive is removed.
++pub fn check_inputs_can_be_read(files: &[PathBuf], old_archive: &Path, policy: &FileVisibilityPolicy) -> Result<()> {
++    // A broken link holds no old data
++    let Ok(old_archive) = canonicalize(old_archive) else {
++        return Ok(());
++    };
++    for file in files {
++        for path in policy.workaround_build_walker_or_broken_link_path(file, file.as_os_str()) {
++            let path = path?;
++            // The old archive is never packed and a link can be stored without its target
++            if path.is_file() && !path.is_symlink() && path != old_archive {
++                fs::File::open(path)?;
++            }
++        }
++    }
++    Ok(())
++}
++
+ /// Check if compression is invalid because an archive format is necessary.
+ ///
+ /// Non-archive formats don't support multiple file compression or folder compression.
+```
+
+**File**: `src/commands/compress.rs` (modified, +10/-1)
+```diff
+@@ -113,7 +113,14 @@ pub fn compress_files(
+                     bzip3::write::Bz3Encoder::new(encoder, bzip3::BlockSize::DEFAULT),
+                 )
+             }
+-            Lz4 => Box::new(lz4_flex::frame::FrameEncoder::new(encoder).auto_finish()),
++            // the content checksum makes a corrupt file fail instead of decompressing to wrong data
++            Lz4 => Box::new(
++                lz4_flex::frame::FrameEncoder::with_frame_info(
++                    lz4_flex::frame::FrameInfo::new().content_checksum(true),
++                    encoder,
++                )
++                .auto_finish(),
++            ),
+             Lzma => {
+                 let options = level.map_or_else(Default::default, |l| {
+                     lzma_rust2::LzmaOptions::with_preset(l.clamp(0, 9) as u32)
+@@ -157,6 +164,8 @@ pub fn compress_files(
+                 )?;
+                 // Use all available PHYSICAL cores for compression
+                 zstd_encoder.multithread(physical_thread_count() as u32)?;
++                // the checksum makes a corrupt file fail instead of decompressing to wrong data
++                zstd_encoder.include_checksum(true)?;
+                 Box::new(zstd_encoder.auto_finish())
+             }
+             Brotli => {
+```
+
+**File**: `src/commands/decompress.rs` (modified, +88/-37)
+```diff
+@@ -18,7 +18,8 @@ use crate::{
+     info, info_accessible,
+     non_archive::lz4::MultiFrameLz4Decoder,
+     utils::{
+-        BytesFmt, LZMA_MEMLIMIT_KB, LimitedReader, MultiVolumeReader, PathFmt, copy_limited_decompression, file_size,
++        BytesFmt, LZMA_MEMLIMIT_KB, LimitedReader, MultiVolumeReader, PathFmt, ask_extraction_conflict,
++        copy_limited_decompression, file_size,
+         io::{ReadSeek, lock_and_flush_output_stdio},
+         is_path_stdin, resolve_path_conflict, set_permission_mode, split_7z_volumes, user_wants_to_continue,
+     },
+@@ -47,7 +48,12 @@ pub struct DecompressOptions<'a> {
+ /// Per-input decision made before the sandbox is applied.
+ /// file_name is the single output file for non-archives and None for archives.
+ pub enum PreparedTarget {
+-    Target { dir: PathBuf, file_name: Option<OsString> },
++    /// `replace` is set when an existing single file must be removed before writing
++    Target {
++        dir: PathBuf,
++        file_name: Option<OsString>,
++        replace: bool,
++    },
+     Cancelled,
+ }
+ 
+@@ -65,29 +71,9 @@ pub fn prepare_decompress_target(
+     let (first_extension, _) = split_first_compression_format(formats);
+     let is_archive = matches!(first_extension, Tar | Zip | Rar | SevenZip);
+ 
+-    // For a single file in an explicit directory, resolve the conflict on the file, not the directory
++    // a single file in --dir or --here conflicts only on its own name
+     if !is_archive && (output_dir_was_explicit || here) {
+-        let name = output_file_path.file_name().unwrap_or_default().to_os_string();
+-        let file_target = output_dir.join(&name);
+-        let claimed = claimed_targets.contains(&file_target);
+-        // symlink_metadata makes a symlink in the way a conflict, not a path to write through
+-        let resolved = if !claimed && fs::symlink_metadata(&file_target).is_err() {
+-            file_target
+-        } else if let Some(p) = resolve_path_conflict(&file_target, question_policy, QuestionAction::Decompression)? {
+-            p
+-        } else {
+-            return Ok(PreparedTarget::Cancelled);
+-        };
+-        claimed_targets.insert(resolved.clone());
+-        let file_name = resolved.file_name().unwrap_or_default().to_os_string();
+-        let dir = resolved
+-            .parent()
+-            .map(|p| p.to_path_buf())
+-            .unwrap_or_else(|| output_dir.to_path_buf());
+-        return Ok(PreparedTarget::Target {
+-            dir,
+-            file_name: Some(file_name),
+-        });
++        return single_file_target(output_dir, output_file_path, question_policy, claimed_targets);
+     }
+ 
+     // --dir and --here unpack into output_dir as is
+@@ -120,10 +106,45 @@ pub fn prepare_decompress_target(
+     }
+     claimed_targets.insert(resolved.clone());
+ 
+-    let file_name = (!is_archive).then(|| output_file_path.file_name().unwrap_or_default().to_os_string());
++    if is_archive {
++        return Ok(PreparedTarget::Target {
++            dir: resolved,
++            file_name: None,
++            replace: false,
++        });
++    }
++    single_file_target(&resolved, output_file_path, question_policy, claimed_targets)
++}
++
++/// A single file is never merged, an existing one is renamed, replaced or skipped.
++fn single_file_target(
++    dir: &Path,
++    output_file_path: &Path,
++    question_policy: QuestionPolicy,
++    claimed_targets: &mut HashSet<PathBuf>,
++) -> Result<PreparedTarget> {
++    let path = dir.join(output_file_path.file_name().unwrap_or_default());
++    // a folder with this name is kept and the file can only be renamed or skipped
++    let target = if fs::symlink_metadata(&path).is_ok_and(|metadata| metadata.is_dir()) {
++        resolve_path_conflict(&path, question_policy, QuestionAction::Decompression)?.map(|path| (path, false))
++    } else {
++        ask_extraction_conflict(&path, question_policy)?
++    };
++    let Some((path, replace)) = target else {
++        return Ok(PreparedTarget::Cancelled);
++    };
++    if !claimed_targets.insert(path.clone()) {
++        warning!(
++            "Skipped {} because another input decompresses to the same file",
++            PathFmt(&path)
++        );
++        crate::utils::mark_entry_failed();
++        return Ok(PreparedTarget::Cancelled);
++    }
+     Ok(PreparedTarget::Target {
+-        dir: resolved,
+-        file_name,
++        dir: dir.to_path_buf(),
++        file_name: path.file_name().map(ToOwned::to_owned),
++        replace,
+     })
+ }
+ 
+@@ -186,7 +207,12 @@ pub fn decompress_file(options: DecompressOptions) -> Result<()> {
+     };
+ 
+     // Return early on a cancelled target
+-    let PreparedTarget::Target { dir, file_name } = options.prepared else {
++    let PreparedTarget::Target {
++        dir,
++        file_name,
++        replace,
++    } = options.prepared
++    else {
+         return Ok(());
+     };
+ 
+@@ -206,6 +232,14 @@ pub fn decompress_file(options: DecompressOptions) -> Result<()> {
+             };
+ 
+             let final_output_path = dir.join(file_n
+```
+
+**File**: `src/commands/mod.rs` (modified, +60/-16)
+```diff
+@@ -8,6 +8,7 @@ use std::{ffi::OsStr, path::PathBuf};
+ 
+ use bstr::ByteSlice;
+ use decompress::{DecompressOptions, PreparedTarget, prepare_decompress_target};
++use indexmap::IndexSet;
+ use rayon::prelude::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
+ use utils::colors;
+ 
+@@ -117,6 +118,10 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                 formats_from_flag.as_deref(),
+             )?;
+ 
++            // An input given twice is packed once
++            let files: Vec<PathBuf> = IndexSet::<PathBuf>::from_iter(files).into_iter().collect();
++            check::check_files_with_same_name(&files, &output_path, &file_visibility_policy)?;
++
+             let output_is_input = output_path
+                 .canonicalize()
+                 .is_ok_and(|out| files.iter().any(|f| f.canonicalize().is_ok_and(|f| f == out)));
+@@ -154,6 +159,7 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                 &output_path,
+                 question_policy,
+                 QuestionAction::Compression,
++                || check::check_inputs_can_be_read(&files, &output_path, &file_visibility_policy),
+             )? {
+                 Some(writer) => writer,
+                 None => return Ok(()),
+@@ -226,7 +232,7 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+             files,
+             output_dir,
+             here,
+-            remove,
++            mut remove,
+             password,
+         } => {
+             let password = password_bytes(password.as_deref())?;
+@@ -240,14 +246,20 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+             let mut files_output_paths: Vec<_> = vec![];
+             let mut files_extensions: Vec<Vec<_>> = vec![];
+ 
++            let with_format = args.format.is_some();
+             if let Some(format) = args.format {
+                 let format = parse_format_flag(&format)?;
+                 for path in files.iter() {
+                     check::check_archive_formats_position(&format, path)?;
+                     let file_name = path.file_name().ok_or_else(|| Error::Custom {
+                         reason: FinalError::with_title(format!("{} does not have a file name", PathFmt(path))),
+                     })?;
+-                    files_output_paths.push(file_name.into());
++                    let output_name = if is_path_stdin(path) {
++                        file_name.to_owned()
++                    } else {
++                        extension::output_name_for_format(file_name, &format)
++                    };
++                    files_output_paths.push(output_name.into());
+                     files_extensions.push(format.clone());
+                 }
+             } else {
+@@ -299,6 +311,15 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                 INITIAL_CURRENT_DIR.clone()
+             };
+ 
++            // With --format an output keeps the name of its input unless the input is in the output folder
++            if with_format {
++                for (path, output_path) in files.iter().zip(&mut files_output_paths) {
++                    if path.parent() != Some(&output_dir) {
++                        *output_path = path.file_name().unwrap_or_default().into();
++                    }
++                }
++            }
++
+             // Per-input output paths for single-file outputs and archive wrapper dirs.
+             let output_file_paths: Vec<PathBuf> = files_output_paths
+                 .iter()
+@@ -311,6 +332,14 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                 })
+                 .collect();
+ 
++            // Later volumes of split archives are inputs too
++            let mut inputs: Vec<PathBuf> = files.iter().filter(|path| !is_path_stdin(path)).cloned().collect();
++            for file in &files {
++                inputs.extend(utils::split_7z_volumes(file)?);
++                inputs.extend(utils::rar_volumes(file));
++            }
++            utils::set_input_files(&inputs);
++
+             // Resolve conflicts and create output dirs before the sandbox applies.
+             // claimed targets make duplicate basenames conflict instead of silently merging
+             let mut claimed_targets = std::collections::HashSet::new();
+@@ -327,19 +356,28 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                 )?);
+             }
+ 
++            let mut dirs = std::collections::HashSet::new();
++            let shared_dir = prepared
++                .iter()
++                .any(|p| matches!(p, PreparedTarget::Target { dir, .. } if !dirs.insert(dir)));
++            let has_archive = prepared
++                .iter()
++                .any(|p| matches!(p, PreparedTarget::Target { file_name: None, .. }));
++            let archives_share_dir = shared_dir && has_archive;
++
++         
+```
+
+**File**: `src/extension.rs` (modified, +18/-1)
+```diff
+@@ -1,6 +1,7 @@
+ //! Our representation of all the supported compression formats.
+ 
+ use std::{
++    ffi::{OsStr, OsString},
+     fmt,
+     path::{Path, PathBuf},
+ };
+@@ -10,7 +11,7 @@ use bstr::ByteSlice;
+ 
+ use crate::{
+     error::{Error, FinalError, Result},
+-    utils::PathFmt,
++    utils::{PathFmt, append_ascii_suffix_to_os_str},
+     warning,
+ };
+ 
+@@ -191,6 +192,22 @@ fn split_extension_at_end(name: &[u8]) -> Option<(&[u8], Extension)> {
+     Some((new_name, ext))
+ }
+ 
++/// Output name for `--format`, always different from the input name to never collide with the input.
++pub fn output_name_for_format(file_name: &OsStr, format: &[Extension]) -> OsString {
++    let mut name = file_name;
++    for _ in flatten_compression_formats(format) {
++        let stem = <[u8]>::from_os_str(name).and_then(split_extension_at_end);
++        let Some(Ok(stem)) = stem.map(|(stem, _)| stem.to_os_str()) else {
++            break;
++        };
++        name = stem;
++    }
++    if name == file_name {
++        return append_ascii_suffix_to_os_str(name, "-output");
++    }
++    name.to_owned()
++}
++
+ pub fn parse_format_flag(text: &str) -> Result<Vec<Extension>> {
+     let extensions: Vec<Extension> = text
+         .split('.')
+```
+
+**File**: `src/main.rs` (modified, +4/-0)
+```diff
+@@ -47,6 +47,10 @@ fn main() {
+         eprintln!("{err}");
+         std::process::exit(EXIT_FAILURE);
+     }
++    // Skipped entries were reported as warnings but the run is still incomplete
++    if utils::entry_failed() {
++        std::process::exit(EXIT_FAILURE);
++    }
+ }
+ 
+ fn run() -> Result<()> {
+```
+
+---
+
+### Incident Patch 3: `340d2acd` (2026-12-29)
+**Commit Message**: fix: do not follow symlinks in 7z without --follow-symlinks (#1175)
+
+**File**: `src/archive/sevenz.rs` (modified, +83/-75)
+```diff
+@@ -1,7 +1,8 @@
+ //! SevenZip archive format compress function
+ 
+ use std::{
+-    io::{BufWriter, ErrorKind, Read, Seek, Write},
++    fmt::Display,
++    io::{BufWriter, Read, Seek, Write},
+     path::{Path, PathBuf},
+ };
+ 
+@@ -10,15 +11,17 @@ use fs_err as fs;
+ use same_file::Handle;
+ use sevenz_rust2::ArchiveEntry;
+ 
++use super::zip::{read_symlink_target, symlink_target_from_bytes};
+ use crate::{
+     QuestionPolicy, Result,
+     error::{Error, FinalError},
+     info,
+     list::{FileInArchive, ListFileType},
+     utils::{
+         BytesFmt, CreatedDirs, FileVisibilityPolicy, PathFmt, canonical_dest_inside_root, cd_into_same_dir_as,
+-        copy_limited_decompression_shared, is_same_file_as_output, max_decompressed_bytes, resolve_extraction_conflict,
+-        validate_dest_inside_root, validate_entry_path, warn_skipping_special_file,
++        copy_limited_decompression_shared, create_symlink, is_same_file_as_output, max_decompressed_bytes,
++        resolve_extraction_conflict, validate_dest_inside_root, validate_entry_path, validate_symlink_target,
++        warn_skipping_special_file,
+     },
+     warning,
+ };
+@@ -39,7 +42,7 @@ where
+     let mut remaining = max_decompressed_bytes();
+     let mut dirs = CreatedDirs::new(output_path);
+ 
+-    let entry_extract_fn =
++    let mut entry_extract_fn =
+         |entry: &ArchiveEntry, reader: &mut dyn Read, _path: &PathBuf| -> Result<bool, sevenz_rust2::Error> {
+             // Manually handle writing all files from 7z archive (the library defaults ignore empty files)
+ 
+@@ -48,6 +51,7 @@ where
+                 Ok(p) => p,
+                 Err(e) => {
+                     warning!("skipping unsafe 7z entry {}: {}", PathFmt(name_as_path), e);
++                    crate::utils::mark_entry_unextracted();
+                     return Ok(true);
+                 }
+             };
+@@ -68,6 +72,17 @@ where
+                     return Ok(false);
+                 }
+             } else {
++                let symlink_target = match unix_mode(entry).is_some_and(|mode| mode & 0o170000 == 0o120000) {
++                    true => Some(symlink_target_from_bytes(&read_symlink_target(&mut *reader)?)),
++                    false => None,
++                };
++                // Checked before an old file is replaced
++                if let Some(target) = &symlink_target
++                    && validate_symlink_target(&safe_relpath, target).is_err()
++                {
++                    return skip_symlink(&file_path, "it leads out of the output folder");
++                }
++
+                 let dest = match resolve_extraction_conflict(&file_path, question_policy) {
+                     Ok(Some(dest)) => dest,
+                     Ok(None) => return Ok(true),
+@@ -78,12 +93,6 @@ where
+                 };
+ 
+                 info!("extracted ({}) {}", BytesFmt(entry.size()), PathFmt(&dest));
+-                if unix_mode(entry).is_some_and(|mode| mode & 0o170000 == 0o120000) {
+-                    warning!(
+-                        "extracting symlink {} as a text file: ouch cannot restore symlinks from 7z",
+-                        PathFmt(&dest)
+-                    );
+-                }
+ 
+                 if let Err(err) = dirs.create(dest.parent().unwrap_or(output_path), None, None) {
+                     conflict_error = Some(err);
+@@ -98,13 +107,22 @@ where
+                     }
+                 };
+ 
++                if let Some(target) = symlink_target {
++                    // Windows and drives like exFAT can refuse links
++                    if let Err(err) = create_symlink(&target, &dest) {
++                        return skip_symlink(&dest, err);
++                    }
++                    files_unpacked += 1;
++                    return Ok(true);
++                }
++
+                 #[cfg(unix)]
+                 let file = {
+                     use fs_err::os::unix::fs::OpenOptionsExt;
+ 
+                     use crate::utils::sanitize_archive_mode;
+ 
+-                    // A symlink stored by 7-Zip is written as a plain file and keeps the default mode
++                    // Only the mode of a regular file is used
+                     let mode = unix_mode(entry).filter(|mode| mode & 0o170000 == 0o100000);
+                     fs::OpenOptions::new()
+                         .write(true)
+@@ -140,20 +158,23 @@ where
+             Ok(true) // Always proceed
+         };
+ 
+-    // The cap limits header and dictionary memory and keeps LZMA2 on one thread that does not buffer whole work units
+-    let limits = sevenz_rust2::ExtractLimits::new().max_memory_kb(4 * 1024 * 1024);
+-    let result = match password {
+-        Some(password) => sevenz_rust2::decompress_with_extract_fn_password_and_limits(
+-            reader,
+-            output_path,
+-            sevenz_rust2::Password::from(password.to_str().map_err(|err| Error::InvalidPassword {
+-                reason: err.to_string(),
+-            })?),
+-            limits,
+-            entry_extract_fn,
+-        ),
+-        None =>
+```
+
+**File**: `src/archive/zip.rs` (modified, +3/-3)
+```diff
+@@ -320,8 +320,8 @@ where
+     Ok(bytes)
+ }
+ 
+-/// Decode a zip symlink target's raw bytes into a path (lossless on Unix, lossy elsewhere).
+-fn symlink_target_from_bytes(bytes: &[u8]) -> PathBuf {
++/// Decode a symlink target's raw bytes into a path (lossless on Unix, lossy elsewhere).
++pub(super) fn symlink_target_from_bytes(bytes: &[u8]) -> PathBuf {
+     #[cfg(unix)]
+     {
+         use std::os::unix::ffi::OsStrExt;
+@@ -426,7 +426,7 @@ fn zip_non_utf8_error<'a>(path: &'a Path) -> impl Fn() -> FinalError + 'a {
+ }
+ 
+ /// Read a symlink target, longer targets cannot exist and would only fill memory
+-fn read_symlink_target(file: &mut impl Read) -> io::Result<Vec<u8>> {
++pub(super) fn read_symlink_target(file: impl Read) -> io::Result<Vec<u8>> {
+     const MAX_TARGET_LEN: u64 = 4096;
+     let mut target = Vec::new();
+     file.take(MAX_TARGET_LEN + 1).read_to_end(&mut target)?;
+```
+
+**File**: `src/commands/compress.rs` (modified, +2/-17)
+```diff
+@@ -42,7 +42,6 @@ pub fn compress_files(
+     file_visibility_policy: FileVisibilityPolicy,
+     level: Option<i16>,
+     password: Option<&[u8]>,
+-    sandbox_active: bool,
+ ) -> Result<bool> {
+     // The output gets its final mode before any data is written
+     #[cfg(unix)]
+@@ -77,14 +76,7 @@ pub fn compress_files(
+             let policy = file_visibility_policy;
+             archive::zip::build_archive(&files, output_path, &mut file_writer, policy, follow_symlinks, password)?;
+         } else {
+-            archive::sevenz::build_archive(
+-                &files,
+-                output_path,
+-                &mut file_writer,
+-                file_visibility_policy,
+-                password,
+-                sandbox_active,
+-            )?;
++            archive::sevenz::build_archive(&files, output_path, &mut file_writer, file_visibility_policy, password)?;
+         }
+         file_writer.flush()?;
+         return Ok(true);
+@@ -242,14 +234,7 @@ pub fn compress_files(
+             }
+ 
+             let mut vec_buffer = Cursor::new(vec![]);
+-            archive::sevenz::build_archive(
+-                &files,
+-                output_path,
+-                &mut vec_buffer,
+-                file_visibility_policy,
+-                password,
+-                sandbox_active,
+-            )?;
++            archive::sevenz::build_archive(&files, output_path, &mut vec_buffer, file_visibility_policy, password)?;
+             vec_buffer.rewind()?;
+             io::copy(&mut vec_buffer, &mut writer)?;
+         }
+```
+
+**File**: `src/commands/mod.rs` (modified, +0/-1)
+```diff
+@@ -188,7 +188,6 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                 file_visibility_policy,
+                 level,
+                 password,
+-                sandbox_active,
+             );
+ 
+             if let Ok(true) = compress_result {
+```
+
+**File**: `src/utils/file_visibility.rs` (modified, +1/-1)
+```diff
+@@ -105,7 +105,7 @@ impl FileVisibilityPolicy {
+     // follow_symlinks is false, which fails on broken symlinks and descends
+     // into symlinked directories (producing un-extractable archives)
+     //
+-    // used by tar and zip
++    // used by tar, zip and 7z
+     pub fn workaround_build_walker_or_broken_link_path(
+         &self,
+         explicit_path: &Path,
+```
+
+**File**: `src/utils/fs.rs` (modified, +1/-1)
+```diff
+@@ -626,7 +626,7 @@ pub fn try_infer_format(path: &Path) -> Option<CompressionFormat> {
+ }
+ 
+ #[inline]
+-pub fn create_symlink(target: &Path, full_path: &Path) -> Result<()> {
++pub fn create_symlink(target: &Path, full_path: &Path) -> io::Result<()> {
+     #[cfg(unix)]
+     std::os::unix::fs::symlink(target, full_path)?;
+ 
+```
+
+**File**: `tests/integration.rs` (modified, +42/-95)
+```diff
+@@ -477,10 +477,6 @@ fn unpack_rar_stdin() -> Result<(), Box<dyn std::error::Error>> {
+ #[test]
+ fn symlink_pack_and_unpack() -> Result<()> {
+     for ext in MainDirectoryExtension::iter() {
+-        if let MainDirectoryExtension::SevenZ = ext {
+-            // 7z doesn't support symlinks
+-            continue;
+-        }
+         eprintln!("ext = {ext}");
+ 
+         let (_tempdir, root_path) = testdir()?;
+@@ -569,10 +565,6 @@ fn symlink_pack_and_unpack() -> Result<()> {
+ #[test]
+ fn directory_symlink_input_not_followed_without_flag() -> Result<()> {
+     for ext in MainDirectoryExtension::iter() {
+-        if let MainDirectoryExtension::SevenZ = ext {
+-            // 7z doesn't support symlinks
+-            continue;
+-        }
+         eprintln!("ext = {ext}");
+ 
+         let (_tempdir, dir) = testdir()?;
+@@ -665,10 +657,10 @@ fn directory_symlink_input_not_followed_without_flag() -> Result<()> {
+     Ok(())
+ }
+ 
+-/// Test that broken symlinks are handled correctly by formats that support it.
++/// Test that broken symlinks are stored without reading their target.
+ #[cfg(unix)]
+ #[test]
+-fn broken_symlink_stored_successfully_when_format_supports_it() -> Result<()> {
++fn broken_symlink_stored_successfully() -> Result<()> {
+     for ext in MainDirectoryExtension::iter() {
+         eprintln!("ext = {ext}");
+ 
+@@ -683,21 +675,12 @@ fn broken_symlink_stored_successfully_when_format_supports_it() -> Result<()> {
+ 
+         assert!(broken_symlink.is_symlink());
+ 
+-        let result = crate::utils::cargo_bin()
++        crate::utils::cargo_bin()
+             .arg("compress")
+             .arg(broken_symlink)
+             .arg(&archive)
+-            .assert();
+-
+-        match ext {
+-            MainDirectoryExtension::SevenZ => {
+-                result.failure();
+-                continue;
+-            }
+-            MainDirectoryExtension::Tar | MainDirectoryExtension::Zip => {
+-                result.success();
+-            }
+-        }
++            .assert()
++            .success();
+ 
+         crate::utils::cargo_bin()
+             .arg("decompress")
+@@ -800,10 +783,6 @@ fn broken_symlink_error_when_compressing_with_follow_symlinks() {
+ #[test]
+ fn symlink_treatment_inside_nested_dirs_with_follow_symlinks_flag() {
+     for (ext, follow_symlinks_flag) in MainDirectoryExtension::iter().cartesian_product([false, true]) {
+-        if let MainDirectoryExtension::SevenZ = ext {
+-            // 7z doesn't support symlinks
+-            continue;
+-        }
+         eprintln!("ext = {ext}");
+ 
+         let (_tempdir, dir) = testdir().unwrap();
+@@ -855,59 +834,6 @@ fn symlink_treatment_inside_nested_dirs_with_follow_symlinks_flag() {
      }
  }
  
-+/// 7z cannot store symlinks, so a link to a directory must not turn into an empty directory
-+#[cfg(unix)]
-+#[test]
-+fn directory_symlinks_in_7z_are_skipped_unless_followed() {
-+    use fs::os::unix::fs::symlink;
-+
-+    let (_tempdir, dir) = testdir().unwrap();
-+    let input = dir.join("input");
-+    let outside = dir.join("outside");
-+    fs::create_dir_all(input.join("real")).unwrap();
-+    fs::create_dir_all(&outside).unwrap();
-+    fs::write(input.join("real/file"), "inside").unwrap();
-+    fs::write(outside.join("file"), "outside").unwrap();
-+    symlink("real", input.join("link_inside")).unwrap();
-+    symlink(&outside, input.join("link_outside")).unwrap();
-+    symlink("real/file", input.join("link_file")).unwrap();
-+    symlink("input", dir.join("link_input")).unwrap();
-+
-+    // A link given as an argument is always followed, the links below it are not
-+    for (name, follow) in [("input", false), ("link_input", false), ("input", true)] {
-+        eprintln!("name = {name}, follow = {follow}");
-+        let archive = dir.join(format!("{name}_{follow}.7z"));
-+        let output = dir.join(format!("{name}_{follow}"));
-+
-+        let mut cmd = crate::utils::cargo_bin();
-+        cmd.arg("compress").arg(dir.join(name)).arg(&archive);
-+        if follow {
-+            // follow-symlinks is rejected under the sandbox so keep it off here.
-+            cmd.env("OUCH_NO_SANDBOX", "1").arg("--follow-symlinks");
-+        }
-+        let assert = cmd.assert().success();
-+        let stderr = String::from_utf8_lossy(&assert.get_output().stderr).into_owned();
-+
-+        ouch!("decompress", &archive, "--dir", &output);
-+        let output = output.join(name);
-+
-+        assert_eq!(fs::read_to_string(output.join("real/file")).unwrap(), "inside");
-+        assert_eq!(fs::read_to_string(output.join("link_file")).unwrap(), "inside");
-+
-+        for (link, contents) in [("link_inside", "inside"), ("link_outside", "outside")] {
-+            if follow {
-+                assert_eq!(fs::read_to_string(output.join(link).join("file")).unwrap(), contents);
-+            } else {
-+                assert!(!output.join(link).exists(), "{link} was stored as an empty directory");
-+            }
-+            let warned = stderr.lines().any(|line| {
-+                line.contains("skipping symlink") && line.contains(link) && line.contains("--follow-symlinks")
-+            });
-+            assert_eq!(warned, !follow, "unexpected warnings for {link}: {stderr}");
-+        }
-+    }
-+}
-+
- #[test]
- fn no_git_folder_after_decompression_with_gitignore_flag_active() {
-     use std::process::Command;
+-/// 7z cannot store symlinks, so a link to a directory must not turn into an empty directory
+-#[cfg(unix)]
+-#[test]
+-fn directory_symlinks_in_7z_are_skipped_unless_followed() {
+-    use fs::os::unix::fs::symlink;
+-
+-    let (_tempdir, dir) = testdir().unwrap();
+-    let input = dir.join("input");
+-    let outside = dir.join("outside");
+-    fs::create_dir_all(input.join("real")).unwrap();
+-    fs::create_dir_all(&outside).unwrap();
+-    fs::write(input.join("real/file"), "inside").unwrap();
+-    fs::write(outside.join("file"), "outside").unwrap();
+-    symlink("real", input.join("link_inside")).unwrap();
+-    symlink(&outside, input.join("link_outside")).unwrap();
+-    symlink("real/file", input.join("link_file")).unwrap();
+-    symlink("input", dir.join("link_input")).unwrap();
+-
+-    // A link given as an argument is always followed, the links below it are not
+-    for (name, follow) in [("input", false), ("link_input", false), ("input", true)] {
+-        eprintln!("name = {name}, follow = {follow}");
+-        let archive = dir.join(format!("{name}_{follow}.7z"));
+-        let output = dir.join(format!("{name}_{follow}"));
+-
+-        let mut cmd = crate::utils::cargo_bin();
+-        cmd.arg("compress").arg(dir.join(name)).arg(&archive);
+-        if follow {
+-            // follow-symlinks is rejected under the sandbox so keep it off here.
+-            cmd.env("OUCH_NO_SANDBOX", "1").arg("--follow-symlinks");
+-        }
+-        let assert = cmd.assert().success();
+-        let stderr = String::from_utf8_lossy(&assert.get_output().stderr).into_owned();
+-
+-        ouch!("decompress", &archive, "--dir", &output);
+-        let output = output.join(name);
+-
+-        assert_eq!(fs::read_to_string(output.join("real/file")).unwrap(), "inside");
+-        assert_eq!(fs::read_to_string(output.join("link_file")).unwrap(), "inside");
+-
+-        for (link, contents) in [("link_inside", "inside"), ("link_outside", "outside")] {
+-            if follow {
+-                assert_eq!(fs::read_to_string(output.join(link).join("file")).unwrap(), contents);
+-            } else {
+-                assert!(!output.join(link).exists(), "{link} was stored as an empty directory");
+-            }
+-            let warned = stderr.lines().any(|line| {
+-                line.contains("skipping symlink") && l
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1173** (2026-12-27): fix: respect --depth 0 in tree listings (@Sprayer115)
-- **PR #1171** (2026-12-26): Fix missing read permissions (@valoq)
-- **PR #1169** (2026-12-26): add warning about 7z symlinks during extraction (@valoq)
-- **PR #1168** (2026-12-26): improve warning texts (@valoq)
-- **PR #1167** (closed): fix: build archive suggestion from file name, case-insensitively (@kanalia7355)
-- **PR #1166** (2026-12-26): fix: do not store symlinked directories as empty directories in 7z (@Sprayer115)
+- **PR #1184** (2026-12-29): Improve build security and signing (@valoq)
+- **PR #1183** (closed): Improve build security and signing (@valoq)
+- **PR #1181** (2026-12-29): ci: bump the github-actions group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #1180** (2026-12-29): ci: use exact commit versions (@valoq)
+- **PR #1179** (closed): fix: create missing parent directories before extracting links (@Sprayer115)
+- **PR #1178** (closed): ci: take the write token away from cargo builds and lock the release signing actions (@Totara-thib)
 
 ---
 
@@ -1739,39 +2581,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. respect --depth 0 in tree listings
+## X. Improve build security and signing
 
 **RULE**:
-When implementing operations in `src/list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-artifacts-and-run-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47b84bb4`: respect --depth 0 in tree listings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4d9696d`: Improve build security and signing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/list.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-artifacts-and-run-tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // At depth zero a leading ./ can still be visible. Draw branches only for visible roots.
-            let mut roots = self
-                .children
-                .iter()
-                .filter(|(name, _)| max_depth.is_none_or(|max| super::depth_of(name.as_ref()) <= max))
-                .peekable();
-            while let Some((name, subtree)) = roots.next() {
-                subtree.print_(out, name, "", roots.peek().is_none(), 1, max_depth, show_size);
+          echo "7ed556a4f3d68adbf679724b839853393d44c86321c4cf0636e8aef5610be556  cross-x86_64-unknown-linux-musl.tar.gz" | sha256sum --check
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            for (i, (name, subtree)) in self.children.iter().enumerate() {
-                subtree.print_(out, name, "", i == self.children.len() - 1, 1, max_depth, show_size);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47b84bb4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4d9696d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T21:37:47.762Z",
+  "last_updated": "2026-12-29T21:51:59.825Z",
   "total_records": 5014,
   "domains": {
     "A": {
@@ -27674,8 +27674,8 @@
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "6df28f1aa066bae6da11dda17dcbd41c16b2adcd9056352d88f88526bbee4efd",
-      "created_at": "2026-12-15T23:23:59.864Z"
+      "content_hash": "5573d8e8f20140bf84127b0a6778d9c95fbe3d11a3f34a9334c068556510881b",
+      "created_at": "2026-12-29T21:51:44.874Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -39874,8 +39874,8 @@
       "title": "Quality & Verification Intelligence: webdriverio/webdriverio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-quality-verification-intelligence-webdriverio-webdriveri.md",
       "repository": "webdriverio/webdriverio",
-      "content_hash": "d568af50b8d825ce9c4c3c0e88f4cead5c56b8b997a4ef2111970cf92b4ed570",
-      "created_at": "2026-12-21T19:31:48.271Z"
+      "content_hash": "4848a3bab8146b89055e44a92f0586013bfb6e4cb7bd17bd23c74b9d1079f757",
+      "created_at": "2026-12-29T21:51:35.625Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria",
@@ -39883,8 +39883,8 @@
       "title": "Quality & Verification Intelligence: webdriverio-webdriverio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-learnings-quality-verification-intelligence-webdriverio-.md",
       "repository": "webdriverio-webdriverio-learnings",
-      "content_hash": "230c800432025ad4438694fb927aa98a7bc0f4f2ed1ef164cf288a0980f572af",
-      "created_at": "2026-12-21T19:32:05.639Z"
+      "content_hash": "abf982c9d4f7a5cece00c64e656499bb856d578a3ffe331b914386974635fa69",
+      "created_at": "2026-12-29T21:51:56.966Z"
     },
     "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants",
@@ -54241,8 +54241,8 @@
       "title": "Quality & Verification Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-learnings-quality-verification-intelligence-crate-crate-learnings-co.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "f202103b39fef97c949ba2dde403e2c3eee00479b8fab5caa2b1ba2d3491e352",
-      "created_at": "2026-12-15T23:24:10.373Z"
+      "content_hash": "d3783654ddef6ed5246544973f285816634b2ce4b6ba769bc13a23daccbfd8fc",
+      "created_at": "2026-12-29T21:51:59.825Z"
     },
     "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian",
@@ -77501,8 +77501,8 @@
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "repository": "ouch-org/ouch",
-      "content_hash": "296b77c191bae736d84eee546b6d5a10341bd4bb737bb99f6a2099c2ad54cf0b",
-      "created_at": "2026-12-27T21:39:46.679Z"
+      "content_hash": "82bfebd8efc745b5b31745302b7b7d53cc370e27f113317f2217ffcde6067cf4",
+      "created_at": "2026-12-29T21:51:34.194Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -77510,8 +77510,8 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
       "repository": "ouch-org-ouch-learnings",
-      "content_hash": "e17e05770d2b3fe996d28e0f0aeda71038c534e4f012be76bb79628f875575e1",
-      "created_at": "2026-12-27T21:40:04.039Z"
+      "content_hash": "e2f4b0aaab5c1e459d93bb68a10a5692ec5c2276d0d54259451339644b9699e1",
+      "created_at": "2026-12-29T21:51:51.839Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
