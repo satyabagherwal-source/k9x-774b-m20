@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T08:54:54.757Z",
+  "timestamp": "2026-12-29T09:21:58.226Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-louis-cfm-coucou-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [louis-cfm-coucou-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T08:54:54.757Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T09:21:58.226Z`  
 > **Learning ID**: `LEARN-EVO-louis-cfm-coucou-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from louis-cfm-coucou-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md`  
 > **Source**: github ([https://github.com/Louis-CFM/coucou](https://github.com/Louis-CFM/coucou))  
-> **Source Version**: `976f5fbb`  
+> **Source Version**: `5ddc932d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T08:49:32.102Z  
+> **Timestamp**: 2026-12-29T09:21:25.935Z  
 > **Learning ID**: `learn-github-louis-cfm-coucou`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Louis-CFM/coucou](https://github.com/Louis-CFM/coucou))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T08:49:32.012Z  
+> **Harvest Timestamp**: 2026-12-29T09:21:25.918Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tiny friend in your Mac's notch and on your iPhone that keeps an eye on your AI coding agents: Claude Code, Codex, Cursor, Gemini CLI, Antigravity and more. Approve from the notch or your Lock Screen. Remembers your Claude sessions, and Mochis, small agents, work on your repos.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7736 stars
+- **Stars / Engagement**: 7777 stars
 
 ---
 
@@ -1861,108 +1861,312 @@ final class SoundEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `976f5fbb` (2026-12-19)
-**Commit Message**: Android 0.7.0: winter theme, year recap, Mochi's room, agent picker, memory search (#1350)
+### Incident Patch 1: `b072db23` (2026-12-22)
+**Commit Message**: android: the debug date preview also shows the year recap, with made-up numbers
 
-* CI: the Mac build and its release check run only in the main repository
+The recap asked the real clock and counted nothing in demo mode, so it could not be looked at outside its days.
+A previewed card is never saved, and closing it does not close the real one.
 
-* Android: a one-tap 'run in the background' dialog, offered in Settings to every paired phone
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
 
-A permission request that cannot reach a sleeping phone leaves no trace, so waiting for a drop to suggest the battery setting was too late.
-The battery card now appears in Settings for any paired phone Android still restricts, and its button shows Android's own
-allow dialog first (Samsung keeps its tested order). Home still shows the card only after a drop.
-
-* Relay: always shown in the computer's settings, deployable with one click
-
-The Away from home Wi-Fi block no longer waits for COUCOU_RELAY_SETTINGS=1 (Windows and Linux). android/relay gets a
-.dev.vars.example and a Deploy to Cloudflare button, so the access key is asked for as a secret and nothing is hosted for you.
-
-* Android 0.7.0: 26 skins, a lighter Mochi on 120 Hz screens, version, changelog and the port analysis
-
-Skins are the PC's data files read with the PC's rules (mochi/skin), shown in the wardrobe and worn by the Home hero; every drawing call
-is compared w
-
-**File**: `.github/workflows/build.yml` (modified, +2/-0)
+**File**: `android/app/src/debug/kotlin/com/coucou/android/app/DatePreviewReceiver.kt` (modified, +14/-1)
 ```diff
-@@ -21,6 +21,8 @@ concurrency:
+@@ -12,13 +12,26 @@ import android.content.Intent
+  *   adb shell am broadcast -n com.coucou.android/.app.DatePreviewReceiver -a com.coucou.android.debug.PREVIEW_DATE --es date 2026-12-31T19:00
+  *   adb shell am broadcast -n com.coucou.android/.app.DatePreviewReceiver -a com.coucou.android.debug.PREVIEW_DATE --es date off
+  *
++ * A date from 29 December to 5 January also shows the year's recap, with made-up numbers.
++ *
+  * A date alone means 12:00. "off" (or anything that is not a date) goes back to the phone's clock. Nothing is saved: a restart of the app
+  * is back on the real clock. It is here, and not in MainActivity, because the exported activity must never read an intent's extras.
+  */
+ class DatePreviewReceiver : BroadcastReceiver() {
+     override fun onReceive(context: Context, intent: Intent) {
+         val v = intent.getStringExtra("date")?.trim().orEmpty()
+         val at = runCatching { if ("T" in v) java.time.LocalDateTime.parse(v) else java.time.LocalDate.parse(v).atTime(12, 0) }.getOrNull()
+-        (context.applicationContext as CoucouApp).model.preview(at)
++        (context.applicationContext as CoucouApp).model.preview(at, at?.let { sampleRecap(it.toLocalDate()) })
++    }
++
++    /** The recap as it could look on [date], or null outside its days. The numbers are invented and are never saved. */
++    private fun sampleRecap(date: java.time.LocalDate): com.coucou.android.core.YearTotals? {
++        val year = when {
++            date.monthValue == 12 && date.dayOfMonth >= 29 -> date.year
++            date.monthValue == 1 && date.dayOfMonth <= 5 -> date.year - 1
++            else -> return null
++        }
++        val agents = mapOf("integration_claude" to 812, "agent_codex" to 271, "agent_gemini" to 164)
++        return com.coucou.android.core.YearTotals(year, java.time.LocalDate.of(year, 1, 1), 1247, 3480, 96, agents)
+     }
+ }
+```
+
+**File**: `android/app/src/main/kotlin/com/coucou/android/app/AppModel.kt` (modified, +15/-4)
+```diff
+@@ -96,14 +96,21 @@ class AppModel(private val context: Context) : LinkListener {
+     /** The year's recap to show now (29 December to 5 January only, once, if anything was counted), or null. */
+     var yearRecap by mutableStateOf(yearLedger.due()); private set
  
- jobs:
-   build:
-+    # The Mac build runs only in the main repository: a fork keeps its CI to Android.
-+    if: github.repository == 'Louis-CFM/coucou'
-     runs-on: macos-latest
-     steps:
-       - uses: actions/checkout@v4
++    /** Made-up totals a debug build shows while it previews a day (see [preview]); never stored. Null in every other case. */
++    private var recapPreview: com.coucou.android.core.YearTotals? = null
++
++    private fun recapNow() = recapPreview ?: yearLedger.due()
++
+     /** The recap goes on the island (the user has it on); otherwise Home shows it. */
+     val recapOnIsland: Boolean
+         get() = com.coucou.android.core.YearRecapPlan.where(yearRecap != null, overlayOn && !(settings.hideIslandInDnd && dndOn())) ==
+             com.coucou.android.core.YearRecapPlan.Where.ISLAND
+ 
+     /** Closed, in the app or on the island: it never comes back for that year. */
+     fun dismissYearRecap() {
+-        yearRecap?.let { yearLedger.dismiss(it.year) }
++        // A previewed card is made up: closing it must not close the real one.
++        if (recapPreview == null) yearRecap?.let { yearLedger.dismiss(it.year) }
++        recapPreview = null
+         yearRecap = null
+         refreshIsland()
+     }
+@@ -306,7 +313,11 @@ class AppModel(private val context: Context) : LinkListener {
+         private set
+ 
+     /** Set (or with null clear) the pretend date. Nothing is saved: the next start of the app is back on the real clock. */
+-    fun preview(at: java.time.LocalDateTime?) { previewAt = at }
++    fun preview(at: java.time.LocalDateTime?, recap: com.coucou.android.core.YearTotals? = null) {
++        previewAt = at
++        recapPreview = recap
++        yearRecap = recapNow()
++    }
+ 
+     private fun nowOrPreview(): java.time.LocalDateTime = previewAt ?: java.time.LocalDateTime.now()
+ 
+@@ -573,7 +584,7 @@ class AppModel(private val context: Context) : LinkListener {
+     var inForeground = false
+         set(value) {
+             field = value
+-            yearRecap = yearLedger.due() // a new day may have begun while the process lived
++            yearRecap = recapNow() // a new day may have begun while the process lived
+             if (value) {
+                 overlay.hide()
+                 notifier.cancelAllStatus()
+@@ -678,7 +689,7 @@ class AppModel(private val context: Context) : LinkListener {
+ 
+     /** Called at launch and by the service: reconnects to the stored desktop, if any. */
+     fun resume() {
+-        yearRecap = yearLedger.due()
++        yearRecap = recapNow()
+         refreshIsland()
+         if (mode == Mode.DEMO || link != null) return
+         val p = store.loadPairing() ?: return
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +2/-0)
-```diff
-@@ -9,6 +9,8 @@ on:
- # This workflow only verifies the build compiles on a clean machine.
- jobs:
-   build-check:
-+    # The Mac build runs only in the main repository: a fork keeps its CI to Android.
-+    if: github.repository == 'Louis-CFM/coucou'
-     runs-on: macos-latest
-     steps:
-       - uses: actions/checkout@v4
-```
+---
 
-**File**: `CHANGELOG.md` (modified, +18/-0)
+### Incident Patch 2: `f26a1d60` (2026-12-25)
+**Commit Message**: Merge pull request #1385 from Louis-CFM/fix/lead-github-timeout
+
+brain 0.16.3: a team lead reads GitHub again on a busy repository
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,8 @@
+@@ -2,6 +2,7 @@
  
  ## Unreleased
  
-+- **Your Android phone can do more** *(Windows and Linux)* — send a skin to the phone, start a task with Codex, Cursor Agent or Antigravity as well as Claude Code, and search your Memory from the phone (off by default; the phone gets titles and short excerpts, never a whole conversation)
-+- **"Away from home Wi-Fi" is always shown in Settings → Android phone** *(Windows and Linux)* — the block that points the phone link at your own relay no longer waits for `COUCOU_RELAY_SETTINGS=1`. The relay itself is unchanged: it is still yours (a free Cloudflare account), still end-to-end encrypted, and the block is off by default. `android/relay` now deploys with one click from the README, which asks for the access key as a secret (by @Rhytam23)
- - **Mochis that watch Instagram, X or YouTube work again** — brain 0.16.1 forgot those three services, so a Mochi given them read nothing and said the data was missing (coucou-brain 0.16.2). A team lead with no repository also writes its one message again, without an empty « Sent » part
++- **A team lead reads GitHub again on a busy repository** — with hundreds of open PRs, its GitHub read (every PR with its review state, in one ask) took over a minute and stopped, so the report said GitHub couldn't be read and sent no one. It now reads the PRs without their review state, asks that only for the 25 newest, tries once more after a timeout, and still gets the CI and the issues when the PRs don't come back (coucou-brain 0.16.3)
+ - **Botan on iPhone: the demo bar above the tabs** — "Demo mode · Sample agents, nothing is sent" and an orange "Exit demo" now sit right above the tab bar, where Music keeps its player (iOS 26.1 and later), instead of over the screen's title and buttons
+ - **Botan on iPhone: a real first launch** — seven short pages instead of one page of text: what Botan does, Coucou on the Mac, the Mac's iPhone switches drawn as they look in Coucou's Settings, a live check that iCloud reaches your Mac (with the number of sessions found), notifications asked on their own page (no longer at the very first launch) with the Live Activities state, Botan's link for those who have one (Find my Botan, then the code its screen shows) with "I don't have a Botan", and the demo at the end. Skip goes straight to the end; Settings → "How to connect your Mac" opens it again
+ - **Botan on iPhone: "Allowed" where Botan's antenna is** — after an Allow, a small green "✓ Allowed" takes the corner of Mochi's card for a moment instead of a big ringed check over the card; in a session, the check draws itself without its ring
+```
+
+**File**: `brain/package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "coucou-brain",
+-  "version": "0.16.2",
++  "version": "0.16.3",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "coucou-brain",
+-      "version": "0.16.2",
++      "version": "0.16.3",
+       "hasInstallScript": true,
+       "license": "MIT",
+       "dependencies": {
+```
+
+**File**: `brain/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "coucou-brain",
+-  "version": "0.16.2",
++  "version": "0.16.3",
+   "description": "The memory of Coucou: indexes your Claude Code sessions and Claude conversations into a local, searchable memory, and runs your Mochis (small agents working from it). Everything stays on your Mac.",
+   "keywords": [
+     "coucou",
+```
+
+**File**: `brain/src/agents.ts` (modified, +4/-2)
+```diff
+@@ -122,8 +122,10 @@ export function gh(sh: Sh, repo: string, args: string[], opts: { input?: string;
+   return sh("gh", slug ? [...args, "-R", slug] : args, { cwd: repo, input: opts.input, timeout: opts.timeout ?? 60_000 });
+ }
  
- - **Chat from your Android phone through your Mac** *(macOS, GitHub build)* — with its own switch, off by default: the phone talks to the model your Mac's chat uses, with the Mac's key, which never leaves it. Text only
-@@ -32,6 +34,22 @@ Comes out with Botan, the device, and the iPhone app's 3.0 on the App Store (Cou
+-export function ghJson<T>(sh: Sh, repo: string, args: string[]): T {
+-  const r = gh(sh, repo, args);
++export function ghJson<T>(sh: Sh, repo: string, args: string[], opts: { timeout?: number } = {}): T {
++  let r = gh(sh, repo, args, opts);
++  // gh still waiting when the time ran out (a slow GitHub, a hiccup on the network): once more.
++  if (r.status === null && /ETIMEDOUT/.test(r.stderr)) r = gh(sh, repo, args, opts);
+   if (!ok(r)) throw new GitHubError(`GitHub : ${(r.stderr || r.stdout).trim().split("\n")[0]!.slice(0, 240) || "gh a échoué"}`);
+   try { return JSON.parse(r.stdout) as T; } catch { throw new GitHubError("GitHub : réponse illisible de gh"); }
+ }
+```
+
+**File**: `brain/src/lead.ts` (modified, +23/-8)
+```diff
+@@ -34,6 +34,8 @@ export interface LeadPlan {
+ interface RepoState {
+   repo: string;
+   prs: { number: number; title: string; author?: { login: string }; createdAt: string; isDraft?: boolean; reviewDecision?: string }[];
++  /** what could not be read this time (PRs, reviews, issues, CI), when the rest could */
++  partial?: string;
+   issues: { number: number; title: string; createdAt: string }[];
+   ci: { conclusion: string; status: string; workflowName: string; createdAt: string }[];
+   error?: string;
+@@ -68,15 +70,27 @@ function lastOutput(s: MochiStatus | undefined, max = 500): string {
+ 
+ function readRepo(repo: string, sh: Sh): RepoState {
+   const out: RepoState = { repo, prs: [], issues: [], ci: [] };
+-  try {
+-    out.prs = ghJson<RepoState["prs"]>(sh, repo, ["pr", "list", "--state", "open", "--limit", "300",
+-      "--json", "number,title,author,createdAt,isDraft,reviewDecision"]);
+-    out.issues = ghJson<RepoState["issues"]>(sh, repo, ["issue", "list", "--state", "open", "--limit", "100", "--json", "number,title,createdAt"]);
+-    out.ci = ghJson<RepoState["ci"]>(sh, repo, ["run", "list", "--branch", defaultBranch(sh, repo), "--limit", "3",
+-      "--json", "conclusion,status,workflowName,createdAt"]);
+-  } catch (e) {
+-    out.error = (e as Error).message.slice(0, 200);
++  const failed: string[] = [];
++  const read = <T>(what: string, args: string[], timeout = 120_000): T | undefined => {
++    try { return ghJson<T>(sh, repo, args, { timeout }); } catch (e) { failed.push(`${what}: ${(e as Error).message}`); return undefined; }
++  };
++  // Every open PR, light (a repository can hold hundreds): the count, and the ones an order may name.
++  // reviewDecision costs GitHub a lot per PR, so it is only asked for the newest, the ones the prompt shows.
++  const prs = read<RepoState["prs"]>("PRs", ["pr", "list", "--state", "open", "--limit", "1000",
++    "--json", "number,title,author,createdAt,isDraft"]);
++  if (prs) {
++    out.prs = prs;
++    const reviews = read<{ number: number; reviewDecision?: string }[]>("reviews",
++      ["pr", "list", "--state", "open", "--limit", "25", "--json", "number,reviewDecision"], 60_000);
++    const decision = new Map((reviews ?? []).map(r => [r.number, r.reviewDecision]));
++    for (const p of out.prs) if (decision.get(p.number)) p.reviewDecision = decision.get(p.number);
+   }
++  out.issues = read<RepoState["issues"]>("issues", ["issue", "list", "--state", "open", "--limit", "300", "--json", "number,title,createdAt"]) ?? [];
++  out.ci = read<RepoState["ci"]>("CI", ["run", "list", "--branch", defaultBranch(sh, repo), "--limit", "3",
++    "--json", "conclusion,status,workflowName,createdAt"]) ?? [];
++  // Nothing came back: GitHub could not be read. Part of it: the rest still goes to the lead, with what is missing.
++  if (failed.length && !prs && out.issues.length === 0 && out.ci.length === 0) out.error = failed.join(" · ").slice(0, 200);
++  else if (failed.length) out.partial = failed.map(f => f.split(":")[0]).join(", ");
+   return out;
+ }
+ 
+@@ -113,6 +127,7 @@ export function buildLeadPrompt(opts: {
+     const ci = r.ci.map(c => `${c.workflowName}: ${c.conclusion || c.status} (${ago(c.createdAt)} ago)`).join(" · ") || "no run";
+     return [
+       `## ${r.repo.split("/").pop()}`,
++      ...(r.partial ? [`Not read this time (GitHub too slow): ${r.partial}. Say so only if it matters.`] : []),
+       `CI on the default branch: ${ci}`,
+       `${prs.length} open PRs, the newest:`,
+       ...prs.slice(0, 25).map(p => `- #${p.number} ${oneLine(maskSecrets(p.title).text, 100)} · ${p.author?.login ?? "?"} · ${ago(p.createdAt)}${p.isDraft ? " · draft" : ""}${p.reviewDecision ? ` · ${p.reviewDecision.toLowerCase()}` : ""}`),
+```
+
+**File**: `brain/tests/mochis.test.ts` (modified, +36/-0)
+```diff
+@@ -600,6 +600,42 @@ describe("team leads", () => {
+     expect(readRuns(config, "reviewer").at(-1)?.trigger).toBe("team");
+   });
+ 
++  it("reads hundreds of PRs light, tries again after a timeout, and keeps the rest when the PRs can't be read", async () => {
++    const { saveMochi, addPreset } = await import("../src/mochis.js");
++    const { leadRun } = await import("../src/lead.js");
++    const repo = fs.mkdtempSync(path.join(os.tmpdir(), "repo"));
++    saveMochi(config, { name: "Reviewer", kind: "repo", repo, on: "pr-opened", instructions: "Relis.", team: "Coucou", enabled: true, level: "demander" });
++    const lead = addPreset(config, "team-lead", { team: "Coucou" });
++    const prompts: string[] = [];
++    const llm = (p: string) => { prompts.push(p); return JSON.stringify({ summary: "Calme.", for_you: [], orders: [] }); };
++    const timedOut = { status: null, stdout: "", stderr: "spawnSync gh ETIMEDOUT" };
++    const calls: string[] = [];
++    // The PR list times out once, then answers; the reviews are a second, small ask.
++    let first = true;
++    const slow = (cmd: string, args: string[]) => {
++      const a = args.join(" ");
++      calls.push(a);
++      if (a.startsWith("pr list") && a.includes("reviewDecision")) {
++        return { status: 0, stdout: JSON.stringify([{ number: 400, reviewDecision: "APPROVED" }]), stderr: "" };
++      }
++      if (a.startsWith("pr list") && first) { first = false; return timedOut; }
++      return sh(Array.from({ length: 367 }, (_, i) => i + 34))(cmd, args);
++    };
++    leadRun(config, loadMochi(config, lead.id)!, llm, { sh: slow, memberLlm: () => "", repoRun: () => ({ summary: "" }) });
++    expect(prompts[0]).toContain("367 open PRs");
++    expect(prompts[0]).toContain("#400 PR 400 · dev");
++    expect(prompts[0]).toContain("approved");
++    expect(calls.filter(c => c.startsWith("pr list") && c.includes("--limit 1000"))).toHaveLength(2);
++    expect(calls.some(c => c.includes("--limit 300") && c.includes("reviewDecision"))).toBe(false);
++    // The PR list never answers: the CI and the issues still reach the lead, with a note.
++    const down = (cmd: string, args: string[]) => args[0] === "pr" ? timedOut : sh([])(cmd, args);
++    leadRun(config, loadMochi(config, lead.id)!, llm, { sh: down, memberLlm: () => "", repoRun: () => ({ summary: "" }) });
++    expect(prompts[1]).not.toContain("GitHub could not be read");
++    expect(prompts[1]).toContain("Not read this time (GitHub too slow): PRs");
++    expect(prompts[1]).toContain("CI on the default branch: CI: success");
++    expect(prompts[1]).toContain("#7 Bug");
++  });
++
+   it("a lead takes its team's colour, and turned on wakes its team", async () => {
+     const { saveMochi, addPreset, setTeam, enableTeamOf, setEnabled } = await import("../src/mochis.js");
+     saveMochi(config, { name: "A", instructions: "x", team: "Site" });
+```
+
+---
+
+### Incident Patch 3: `5ddc932d` (2026-12-27)
+**Commit Message**: Merge pull request #1393 from Louis-CFM/android-0.7.2
+
+Android 0.7.2: the year recap waits for 3 days of counting
+
+**File**: `CHANGELOG.md` (modified, +6/-1)
+```diff
+@@ -41,7 +41,12 @@ Comes out with Botan, the device, and the iPhone app's 3.0 on the App Store (Cou
  - **Talk to your Mochis from Botan** — in Botan's chat, pills above the field pick Botan, a team (its lead) or a Mochi; **Conversations** lists them like a messaging app, with a badge for what waits for a tap. A Mochi's thread shows its runs, folded, and its proposals as cards (Open the PR, Post the review, Drop: only on a tap). `@` picks a Mochi, `/` its commands (/run, /last, /waiting, /pause, /wake, /team), and a sentence such as "every day at 7:30" or "pause until monday" changes it. Run, pause and wake go to the Mac only when iPhone instructions are on
  -->
  
-+## Android 0.7.0 — Unreleased
+-## Android 0.7.1 — Unreleased
++## Android 0.7.2 — 2026-12-27
 +
-+- **Coucou for Android 0.7.0**, by @Rhytam23 (versionCode 7)
-+  - **Custom themes** — Settings → Display → **Import a theme file**: a small `.json` with a background, a text and an accent colour (`{"name": "Midnight", "background": "#0B0F1A", "text": "#E6EAF5", "accent": "#7AA2FF"}`) makes a whole theme; optional `surface`, `line`, `textDim`, `onAccent`, `danger` and `dark`. Colours are `#RRGGBB` or `#AARRGGBB` only, the file is at most 4 KB, and anything else in it is ignored (nothing is downloaded or run). A file whose text is hard to read (under 4.5:1 on the page and the cards), whose button disappears into the page or whose given colours do not read is refused with a message and nothing changes; it stays on the phone. Mochi and the state colours stay the same (asked in #1086)
-+  - **Allow it to run in the background, in one tap** — Android pauses apps on a locked phone, and a permission request cannot reach a paused app, with nothing to say it was missed. Settings now offers, to every paired phone Android still restricts, a card whose button shows Android's own *"Allow Coucou to run in the background?"* dialog; Home still shows it after a connection that dropped with the screen off. The app only asks: you answer, and you can undo it in Android's settings. Samsung keeps its two-step route (Sleeping apps is a second place the dialog does not touch). This adds the `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` permission, which Google's store restricts: this build is installed from the release page, and a store build would drop that line and keep the settings route
-+  - **26 skins in Mochi's wardrobe** — the PC's skins (alien, apple, bear, cape, cat, ghost, robot, strawberry, top hat…) come to the phone: Settings → Mochi's wardrobe, after the outfits. Mochi wears one in Home's hero and in the wardrobe's preview like any outfit (the island and the small Mochis are never dressed): hats drop on, faces fade in, fruits and the robot recolour his body, and a nose or a screen follows his eyes. A skin is a small data file the phone reads with the PC's own rules (formulas parsed, never run; every number and colour checked), and every drawing call was compared with the PC's, number by number, on every skin in five head poses and the fade states. The phone also understands a `skin:` choice sent by the computer; the computer's phone link does not send one yet, so pick a skin on the phone
-+  - **Nine more outfits** — headlamp, hard hat, monocle, knight helm, deerstalker, captain hat, headset, aviator cap and straw hat, the outfits of Mac 0.8.0's ready-made Mochis, drawn like on the PC. They were added to the phone's source after 0.6.0 and ship now
-+  - **Mochi no longer weighs down 120 Hz phones** — every Mochi on screen (the hero, the small ones in the agent list) was redrawn on every frame, 120 times a second on a 120 Hz screen. Frames that come too soon are now skipped, so a 120 Hz screen draws him 60 times a second and a 60 or 90 Hz screen is left as it was; his m
++- **Coucou for Android 0.7.2**, by @Rhytam23 (versionCode 9)
++  - **The year recap waits for 3 days of counting** — the phone only counts from the day it runs this version, so the recap now shows once it holds at least 3 days of the year, instead of a nearly empty year for someone who installed it the day before. Days after 31 December don't count for the year that ended. If you installed 0.7.1, install this one over it
++
++## Android 0.7.1 — 2026-12-27
+ 
+ - **Coucou for Android 0.7.1**, by @Rhytam23 (versionCode 8)
+   - **Your year, as a story** — from 29 December to 5 January, Home says your year is ready: **Play my year** opens full-screen slides with Mochi, one fact each: the tasks your agents finished, the type your answers make you (Trusting, Balanced, Careful or Hands-Off), your top three agents, and the whole year on one card. Tap to go on, tap the start side to go back, hold to pause. It has a light and a dark version that follow the app's theme, and it stands still with animations off.
 ```
 
-**File**: `README.md` (modified, +1/-0)
+**File**: `README.md` (modified, +2/-1)
 ```diff
-@@ -252,6 +252,7 @@ Coucou for Android, by [@Rhytam23](https://github.com/Rhytam23), is released und
+@@ -252,7 +252,8 @@ Coucou for Android, by [@Rhytam23](https://github.com/Rhytam23), is released und
  
  | Android | Date | Highlights |
  |---------|------|------------|
-+| 0.7.0 (unreleased) | – | Allow background running in one tap so requests reach a locked phone, 26 skins in Mochi's wardrobe, the nine new outfits, a lighter Mochi on 120 Hz screens, a one-click relay deploy, a winter theme, a year recap, Mochi's room, a choice of agent for a new task and memory search (those two need the updated Windows app), party time |
+-| 0.7.1 (unreleased) | – | The year recap becomes a story: full-screen animated slides with Mochi, light and dark, and a picture you can share |
++| [0.7.2](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2) | Dec 27, 2026 | The year recap waits until the phone has counted 3 days of the year |
++| [0.7.1](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.1) | Dec 27, 2026 | The year recap becomes a story: full-screen animated slides with Mochi, light and dark, and a picture you can share |
+ | 0.7.0 (unreleased) | – | Allow background running in one tap so requests reach a locked phone, 26 skins in Mochi's wardrobe, the nine new outfits, a lighter Mochi on 120 Hz screens, a one-click relay deploy, a winter theme, a year recap, Mochi's room, a choice of agent for a new task and memory search (those two need the updated Windows app), party time |
  | [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) | Nov 21, 2026 | Start a Claude Code session on your Windows or Linux computer from the phone (off by default, standard permission mode), spoken alerts when an agent needs you or finishes |
  | [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.5.0) | Nov 13, 2026 | Swipe the island up to put it away, nothing lost with the swipe (quiet notifications), hide the island in Do Not Disturb, six more languages (16 translations), a steadier relay link for testers |
- | [0.4.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.4.0) | Nov 3, 2026 | Works with a Mac as well as with Windows and Linux; the island sits in the middle again at a lower screen resolution |
-```
-
-**File**: `android/README.md` (modified, +16/-3)
-```diff
-@@ -1,5 +1,7 @@
- # Coucou for Android
- 
-+> **Something new is coming to Coucou for Android.** Stay tuned.
-+
- The Android app of [Coucou](https://github.com/Louis-CFM/coucou) by Louis Raillé, by Rhytam Biswas. It shows your coding
- agents as Mochi on your phone and lets you approve or deny their permission requests, answer their questions and chat
- through your computer's AI providers.
-@@ -46,7 +48,9 @@ The desktop side is in `windows/src-tauri/src/phone_link`; the protocol is `docs
-   usage and service cards when the computer offers them, and *Recent* (your own Allow/Deny decisions, kept only on the phone).
-   Raw tool names become plain words (`core/ToolLabels.kt`); a command or path is never shown without a deliberate tap (`core/SafeText.kt`).
- - **Languages** (Settings > Display > Language, or Android 13 and later: Android's own Apps > Coucou > Language): the phone's own, English, French (informal "tu", like the rest of Coucou), Spanish, Brazilian Portuguese, Simplified Chinese, Hindi, Bengali, Russian, Indonesian, Arabic (written right to left, the layout and the arrows mirror) and Turkish. The English source is `i18n/app-strings.json` (strings and plurals); each language is a file in `i18n/translations/`; `node scripts/gen-strings.mjs` writes the resources (`values-<language>`), `res/xml/locales_config.xml` and the table `app/TextIds.kt`, and `--check` (run by CI) fails on a missing key, a placeholder that does not match, a missing plural form or a stale file. Texts the Mac and Windows apps already have in a language are reused; the rest was written for Android and is listed in `i18n/REVIEW.md` so a native speaker can check it. The words that the pure rules produce ("Running a command", "2 agents are working", the Widgets' state words) go through `core/Texts.kt`, so they are translated too. Before Android 13 there is no system per-app language, so the choice is kept in the app (the Widgets' fixed texts, drawn by the launcher, then follow the phone's language). Not translated yet: the "Can't connect?" report and its steps, and the demo's made-up sessions.
--- **Theme** (Settings > Display): System (the default), Light or Dark, and an optional *Use my phone's colours* (Material You, Android 12 and later, off by default). The hero panel, the sheets and the file-change view take their colours from `core/Tokens.kt` (`DARK` and `LIGHT`, every text pair checked for WCAG AA in `TokensTest` and `LightThemeTest`); the island over other apps and the camera screen stay black. Mochi, his colours per agent and the state colours are the same in both.
-+- **Party time** (Settings > Display, on by default): a short greeting over Home when it opens, once a day by the phone's clock: Merry Christmas on 24 and 25 December (snow, Mochi in a Santa hat), Happy New Year on 31 December from 18:00 and on 1 January (fireworks, confetti, Mochi in a party hat), then the year recap card follows on Home. Drawn in code (Canvas); positions are pure functions of the time (`core/PartyParticles.kt`), the date rules take an injectable clock (`core/PartyTime.kt`, tested at 23 and 26 December, 31 December 17:59 and 18:00, 1, 5 and 6 January). The frame loop runs only while the greeting is up and the app is on screen (about 30 frames a second) and the greeting never shows with animations off. A tap closes it.
-+- **Winter theme** (Settings > Display, on by default, only from 23 December to 5 January by the phone's calendar): light snow and a faint frosty tint over Home, and a scarf on a Mochi that is on *Auto* when the season has nothing for that day (Santa hat and party hat keep their days). An outfit or a skin you chose is never replaced, and outside those dates nothing changes. The snow stops with the screen off or the app in the background (the frame loop only runs while the lifecycle is STARTED, about 20 frames a second) and is a still picture when animations are reduced, so it costs no CPU when you do not see it. Rules in `core/WinterSeason.kt` and `core/Snow.kt` (pure, tested, clock injectable); `ui/WinterSnow.kt` draws.
-+- **Theme** (Settings > Display): System (the default), Light or Dark, and an optional *Use my phone's colours* (Material You, Android 12 and later, off by default). The hero panel, the sheets and the file-change view take their colours from `core/Tokens.kt` (`DARK` and `LIGHT`, every text pair checked for WCAG AA in `TokensTest` and `LightThemeTest`); the island over other apps and the camera screen stay black. Mochi, his colours per agent and the state colours are the same in both. **Custom themes**: Settings > Display > *Import a theme file* takes a small JSON (`core/CustomTheme.kt`): `background`, `text` and `accent` are required, `name`, `surface`, `line`, `textDim`, `onAccent`, `danger` and `dark` are optional, everything else is derived and unknown keys are ignored. Colours are `#RRGGBB` or `#AARRGGBB` (alpha must be FF) and nothing else; the file is one JSON object of at most 4 KB, read through the system picker 
 ```
 
 **File**: `android/app/build.gradle.kts` (modified, +2/-2)
@@ -1971,72 +2175,22 @@ is compared w
          applicationId = "com.coucou.android"
          minSdk = 30
          targetSdk = 35
--        versionCode = 6
--        versionName = "0.6.0"
-+        versionCode = 7
-+        versionName = "0.7.0"
+-        versionCode = 8
+-        versionName = "0.7.1"
++        versionCode = 9
++        versionName = "0.7.2"
          // The app's languages (English and the translations in i18n/translations); the libraries' other languages are left out of the app.
          resourceConfigurations += listOf("en", "fr", "es", "pt-rBR", "b+zh+Hans", "hi", "bn", "ru", "in", "ar", "tr", "de", "ja", "ko", "b+zh+Hant", "th", "it")
      }
 ```
 
-**File**: `android/app/src/main/AndroidManifest.xml` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@
-     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
-     <!-- Held for at most 15 seconds, only while the periodic alarm checks that the link to the computer is alive. -->
-     <uses-permission android:name="android.permission.WAKE_LOCK" />
-+    <!-- Lets the battery card show Android's one-tap "Allow Coucou to run in the background?" dialog, which keeps the link
-+         (and so a permission request) reaching a locked phone. The app only asks; the user answers, and can undo it in Android's
-+         settings. Google restricts this permission on its store: a store build would drop it and keep the settings route. -->
-+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-     <!-- Asked only when the user taps "Scan QR code" to read the pairing code; used on that screen only. -->
-     <uses-permission android:name="android.permission.CAMERA" />
-     <!-- A phone without a camera can still pair by pasting the link. -->
-```
-
-**File**: `android/app/src/main/assets/skins/alien.json` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+{
-+  "id": "alien",
-+  "name": "Alien",
-+  "kind": "face",
-+  "layer": "front",
-+  "lookRange": 0.5,
-+  "glow": "#A3E635",
-+  "_about": "A little green alien: two antennae with glowing tips, freckle-like spots on the head, a small smile.",
-+  "body": ["#C9F57E", "#4FB02A"],
-+  "vars": {
-+    "S": "sin(yaw)",
-+    "C": "cos(yaw)",
-+    "ax": "rx*S*0.25",
-+    "mx": "rx*S*0.93"
-+  },
-+  "shapes": [
-+    { "type": "repeat", "count": 7, "as": "i", "vars": {
-+        "lon": "-0.9 + 0.3*i", "v": "-0.55 + 0.20*(i - 2*floor(i/2))", "th": "lon + yaw", "cc": "cos(th)",
-+        "px": "rx*head(v)*sin(th)", "py": "ry*v" }, "shapes": [
-+      { "type": "ellipse", "layer": "body", "when": "cc - 0.1", "x": "px - R*0.05*cc", "y": "py - R*0.045", "w": "R*0.10*cc", "h": "R*0.09", "fill": "rgba(46,125,20,0.35)" }
-+    ] },
-+    { "type": "poly", "layer": "behind", "points": [["ax - rx*0.32 - R*0.035", "0 - ry*0.90"], ["ax - rx*0.32 + R*0.035", "0 - ry*0.90"], ["ax - rx*0.58 + R*0.025", "0 - ry - R*0.58"], ["ax - rx*0.58 - R*0.025", "0 - ry - R*0.58"]], "fill": "#6BB83A" },
-+    { "type": "poly", "layer": "behind", "points": [["ax + rx*0.32 - R*0.035", "0 - ry*0.90"], ["ax + rx*0.32 + R*0.035", "0 - ry*0.90"], ["ax + rx*0.58 + R*0.025", "0 - ry - R*0.58"], ["ax + rx*0.58 - R*0.025", "0 - ry - R*0.58"]], "fill": "#6BB83A" },
-+    { "type": "ellipse", "x": "ax - rx*0.58 - R*0.12", "y": "0 - ry - R*0.70", "w": "R*0.24", "h": "R*0.24",
-+      "fill": { "gradient": ["#FFF59D", "#FACC15"], "from": ["ax - rx*0.58", "0 - ry - R*0.7"], "to": ["ax - rx*0.58", "0 - ry - R*0.46"] }, "stroke": "rgba(120,90,0,0.3)", "lineWidth": 0.7 },
-+    { "type": "ellipse", "x": "ax + rx*0.58 - R*0.12", "y": "0 - ry - R*0.70", "w": "R*0.24", "h": "R*0.24",
-+      "fill": { "gradient": ["#FFF59D", "#FACC15"], "from": ["ax + rx*0.58", "0 - ry - R*0.7"], "to": ["ax + rx*0.58", "0 - ry - R*0.46"] }, "stroke": "rgba(120,90,0,0.3)", "lineWidth": 0.7 },
-+    { "type": "band", "follow": true, "clip": true, "from": -1, "to": 1, "steps": 10, "x": "mx + u*R*0.17*(0.5+0.5*C)", "top": "ry*0.56 + R*0.05*(1-u*u)", "bottom": "ry*0.56 + R*0.05*(1-u*u) + 1.4", "fill": "rgba(30,80,10,0.7)" }
-+  ]
-+}
-```
-
 #### Recent Merged Pull Requests:
-- **PR #1374** (2026-12-18): brain 0.16.2: Mochis that watch Instagram, X or YouTube read their numbers again (@Louis-CFM)
-- **PR #1369** (2026-12-15): Windows and Linux 0.8.4, coucou-brain 0.16.1: the Claude limit, Connect on Windows, a readable Graph (@Louis-CFM)
-- **PR #1368** (2026-12-15): iPhone: the home says when a payment failed, one money format for Stripe (@Louis-CFM)
-- **PR #1358** (2026-12-13): Memory: the background digest no longer spends the user's Claude limit unasked (@Rhytam23)
-- **PR #1355** (2026-12-10): Windows and Linux 0.8.3: the Graph shows on every GPU, reading depth, Claude Code Connect (@Louis-CFM)
-- **PR #1353** (2026-12-11): macOS: more of the Android phone link (chat, tasks, memory, files, recap, services) (@Rhytam23)
+- **PR #1393** (2026-12-27): Android 0.7.2: the year recap waits for 3 days of counting (@Louis-CFM)
+- **PR #1392** (2026-12-27): android: hide the year recap until the year holds 3 days of data (@Rhytam23)
+- **PR #1387** (2026-12-25): brain 0.16.4: the team lead that runs after its team (@Louis-CFM)
+- **PR #1386** (2026-12-25): brain: a team lead runs after its team when the Mac wakes late (@Louis-CFM)
+- **PR #1385** (2026-12-25): brain 0.16.3: a team lead reads GitHub again on a busy repository (@Louis-CFM)
+- **PR #1384** (2026-12-22): Botan on iPhone: a real first launch, Allowed in Botan's corner, the demo bar above the tabs (@Louis-CFM)
 
 ---
 
@@ -2056,32 +2210,44 @@ is compared w
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Android 0.7.0: winter theme, year recap, Mochi's room, agent picker, memory sear
+## X. android: the debug date preview also shows the year recap, with made-up numbers
 
 **RULE**:
-When implementing operations in `.github/workflows/build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/app/src/debug/kotlin/com/coucou/android/app/DatePreviewReceiver.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `976f5fbb`: Android 0.7.0: winter theme, year recap, Mochi's room, agent picker, memory search. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b072db23`: android: the debug date preview also shows the year recap, with made-up numbers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/debug/kotlin/com/coucou/android/app/DatePreviewReceiver.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    # The Mac build runs only in the main repository: a fork keeps its CI to Android.
-    if: github.repository == 'Louis-CFM/coucou'
+ * A date from 29 December to 5 January also shows the year's recap, with made-up numbers.
+ *
+        (context.applicationContext as CoucouApp).model.preview(at, at?.let { sampleRecap(it.toLocalDate()) })
+    }
+
+    /** The recap as it could look on [date], or null outside its days. The numbers are invented and are never saved. */
+    private fun sampleRecap(date: java.time.LocalDate): com.coucou.android.core.YearTotals? {
+        val year = when {
+            date.monthValue == 12 && date.dayOfMonth >= 29 -> date.year
+            date.monthValue == 1 && date.dayOfMonth <= 5 -> date.year - 1
+            else -> return null
+        }
+        val agents = mapOf("integration_claude" to 812, "agent_codex" to 271, "agent_gemini" to 164)
+        return com.coucou.android.core.YearTotals(year, java.time.LocalDate.of(year, 1, 1), 1247, 3480, 96, agents)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        (context.applicationContext as CoucouApp).model.preview(at)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `976f5fbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b072db23` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

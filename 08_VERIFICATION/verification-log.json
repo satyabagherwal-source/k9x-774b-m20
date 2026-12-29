@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-TFCU",
-    "timestamp": "2026-12-26T15:02:39.870Z",
-    "repository": "Sauers/daughter-eim1",
-    "learningId": "learn-huggingface-sauers-daughter-eim1",
-    "contentHash": "5872d301d543066c8206b88879d029fab209e3d29d4ffc3989cf2fd77b234d78",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-THE1",
-    "timestamp": "2026-12-26T15:02:42.505Z",
-    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-    "contentHash": "fa0993a03517b38da2d653d7542af82e4588b01883cf12706f03da08e447c673",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-TN55",
-    "timestamp": "2026-12-26T15:02:49.961Z",
-    "repository": "pubkey/rxdb",
-    "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "432e9fda3f3d2e259dfecffb1a9a51cb35727d4795ed87226df1ed3440c32d62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-DJAD",
-    "timestamp": "2026-12-26T15:18:18.085Z",
-    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "aeb3af7511adaa94e9b9ee7513a9ff764065bdea2bf6b74f78771b02b81e2574",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-DUUI",
     "timestamp": "2026-12-26T15:18:33.066Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7430,66 @@
     "repository": "pingcap/tidb",
     "learningId": "learn-github-pingcap-tidb",
     "contentHash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-Y41N",
+    "timestamp": "2026-12-29T09:21:23.963Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "72489a27673a5e6b1e369b3b48c236f98c7b004ae1d759c00ddd11f6767366a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-Y5SZ",
+    "timestamp": "2026-12-29T09:21:26.243Z",
+    "repository": "cheeriojs/dom-serializer",
+    "learningId": "learn-github-cheeriojs-dom-serializer",
+    "contentHash": "78b586cf657a15d52e6f2db785917f713ba9ff6696341b8baf679567ef351fbb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-Y7X4",
+    "timestamp": "2026-12-29T09:21:28.984Z",
+    "repository": "Louis-CFM/coucou",
+    "learningId": "learn-github-louis-cfm-coucou",
+    "contentHash": "894a03b922801daf38cb40d037ae6e1ecd94fe81a7e500170dde6b916a8192a7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-YDI0",
+    "timestamp": "2026-12-29T09:21:36.216Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

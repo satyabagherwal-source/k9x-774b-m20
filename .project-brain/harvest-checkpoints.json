@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T08:59:29.913Z",
+  "last_updated": "2026-12-29T09:21:36.240Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
-      "verified_at": "2026-12-27T21:22:41.490Z",
+      "content_hash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
+      "verified_at": "2026-12-29T09:21:36.239Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T21:22:41.490Z"
+      "last_updated": "2026-12-29T09:21:36.239Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
-      "verified_at": "2026-12-27T07:07:27.047Z",
+      "content_hash": "72489a27673a5e6b1e369b3b48c236f98c7b004ae1d759c00ddd11f6767366a5",
+      "verified_at": "2026-12-29T09:21:23.983Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T07:07:27.047Z"
+      "last_updated": "2026-12-29T09:21:23.983Z"
     },
     "react/metro": {
       "repository": "react/metro",
@@ -14001,14 +14001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-louis-cfm-coucou",
-      "content_hash": "b58ae984c0a205f37e22c14c672019741fdb1c6c3702ccebaa9bdbd45a790b36",
-      "verified_at": "2026-12-22T08:49:34.005Z",
+      "content_hash": "894a03b922801daf38cb40d037ae6e1ecd94fe81a7e500170dde6b916a8192a7",
+      "verified_at": "2026-12-29T09:21:29.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T08:49:34.005Z"
+      "last_updated": "2026-12-29T09:21:29.004Z"
     },
     "lxml/lxml": {
       "repository": "lxml/lxml",
@@ -14166,14 +14166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cheeriojs-dom-serializer",
-      "content_hash": "065365ddaf98b5e2a9015ad8746bafef21825bffa4b6138b6b0745675479a47c",
-      "verified_at": "2026-12-21T06:56:38.206Z",
+      "content_hash": "78b586cf657a15d52e6f2db785917f713ba9ff6696341b8baf679567ef351fbb",
+      "verified_at": "2026-12-29T09:21:26.271Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T06:56:38.206Z"
+      "last_updated": "2026-12-29T09:21:26.271Z"
     },
     "paololeonardi/WaterfallGrid": {
       "repository": "paololeonardi/WaterfallGrid",

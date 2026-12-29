@@ -22546,3 +22546,7 @@
 | `CYCLE-20261229-5VH5` | `2026-12-29T08:59:26.489Z` | `fb55/css-select` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16404` | Yes (`b02a10e7...`) |
 | `CYCLE-20261229-5VU4` | `2026-12-29T08:59:26.956Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16405` | Yes (`aaa3d1bd...`) |
 | `CYCLE-20261229-5Y3P` | `2026-12-29T08:59:29.893Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16406` | Yes (`06b17bff...`) |
+| `CYCLE-20261229-Y41N` | `2026-12-29T09:21:23.963Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16407` | Yes (`72489a27...`) |
+| `CYCLE-20261229-Y5SZ` | `2026-12-29T09:21:26.243Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16408` | Yes (`78b586cf...`) |
+| `CYCLE-20261229-Y7X4` | `2026-12-29T09:21:28.984Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16409` | Yes (`894a03b9...`) |
+| `CYCLE-20261229-YDI0` | `2026-12-29T09:21:36.216Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16410` | Yes (`f5fb77d4...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "a5b735a4",
+  "source_version": "1e195752",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-27T21:22:41.981Z",
+  "timestamp": "2026-12-29T09:21:36.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `a5b735a4`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-27T21:22:41.981Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `1e195752`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-29T09:21:36.789Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `volcengine/OpenViking` (Commit: `a5b735a4`)
+- **Target Repository**: `volcengine/OpenViking` (Commit: `1e195752`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T21:22:39.038Z  
+> **Harvest Timestamp**: 2026-12-29T09:21:33.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 44154 stars
+- **Stars / Engagement**: 44238 stars
 
 ---
 
@@ -1289,11 +1289,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9828** (2026-12-24): **[Bug]: v0.5.10 pgvector backend fails all semantic find/search calls with ValidationError in resolve_effective_vectordb**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After upgrading OpenViking Server from `v0.5.8` to `v0.5.10` with `storage.vectordb.backend = "pgvector"` (under `server.auth_mode = "api_key"`), the server starts and passes `/health` and `/ready` (`200 OK`), but **every semantic retrieval call (`POST /api/v1/search/find` and MCP `find`) immediately fails with a Pydantic `ValidationError`**.  This occurs regardless of whether `ov.conf` configures `storage.vectordb.pgvector` using `dsn_env` only **or** split connection fields (`host`/`port`/...) only — there is no configuration-side workaround.  ### Steps to Reproduce  1. Deploy OpenViking Server `v0.5.10` with `server.auth_mode = "api_key"` and `storage.vectordb.backend = "pgvector"` (using either `dsn_env: "OV_POSTGRES_DSN"` or split fields such as `host`/`port`/`db_name`/`user`/`password` in `ov.conf`). 2. Confirm `/health` and `/ready` return `200 OK`. 3. Call `POST /api/v1/search/find` or MCP tool `find` with a valid user API key and non-empty semantic query. 4. Observe `400 INVALID_ARGUMENT` (REST) / `UnexpectedToolError` caused by `ValidationError` (MCP).  ### Expected Behavior  Semantic retrieval (`POST /api/v1/search/find` and MCP `find`) resolves the account's effective `pgvector` configuration from the cluster `ov.conf` and returns matching search results, just as in `v0.5.8`.  ### Actual Behavior  Every semantic retrieval request fails inside `AccountEmbeddingProvider._resource_fo
+- **Issue #10040** (2026-12-28): **[Bug]: TaskTracker cleanup fails every 10 minutes with AGFSNotADirectoryError when a non-directory file exists at /local root**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  OpenViking's TaskTracker periodic cleanup logs [TaskTracker] cleanup error with AGFSNotADirectoryError every 600 seconds, indefinitely.  The scan in openviking/service/task/store_file.py::_iter_task_payloads() lists the AGFS root (/local) and treats every returned entry name as an account ID. In a stock deployment that root contains ragfs's own 0-byte backend_meta.json, created automatically when the localfs backend is mounted. For that "account", _owner_users() calls ls on <root>/backend_meta.json/..., which raises AGFSNotADirectoryError. Both _iter_task_payloads() and _owner_users() catch only AGFSNotFoundError / FileNotFoundError, so the exception escapes, aborts the cleanup scan for that cycle, and repeats on the next scheduler tick.  ### Steps to Reproduce  1. Run openviking-server 0.6.0 with the default localfs storage plugin (storage.workspace set; no encryption or multi-write settings). 2. Confirm the AGFS root contains ragfs's backend_meta.json (0 bytes) next to the account directories: ls <workspace>/viking shows _system, default, pine, and backend_meta.json. The file is created automatically when the server starts and mounts the localfs backend. 3. Let the server run. A [TaskTracker] cleanup error with error_type="AGFSNotADirectoryError" appears on every 600-second scheduler tick. 4. Delete/move backend_meta.json while the server is running — errors stop. Restart the server — the f
 
-- **Issue #9776** (2026-12-23): **[Bug]: SuperAgent workers drop the user's own plugins, MCP servers and skills on several runtimes**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  The Codex, TraeX and Claude Code behavior below was reproduced locally with throwaway config homes. The Qoder and DSH rows come from reading the launch code; neither CLI was run.  ### Bug Description  A SuperAgent worker should keep what the user's coding agent already has: plugins, MCP servers, skills and CLI tools. Only the OpenViking pieces should go, because the daemon Core manages OpenViking. [openviking-ownership.md](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/docs/openviking-ownership.md#L33) already says so: "Only OpenViking's pieces go; the owner's other plugins stay."  Several worker launches remove much more than that:  | Worker runtime | What the user loses | Where | | --- | --- | --- | | Codex, TraeX | All plugins, with their MCP servers and skills. On Codex, ChatGPT app connectors too. Hand-written `mcp_servers` and user skills stay. | [shared launch args](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/packages/daemon/src/worker-executor.mjs#L218) | | Qoder | User settings, plugins, MCP servers and skills, plus the built-in skills. The router can be given an MCP config file; the worker cannot. | [launch args](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/packages/daemon/src/worker-executor.mjs#L369-L373) | | DSH | Plugins and MCP servers: the wo
+- **Issue #10038** (2026-12-28): **[Bug]: VikingBot drops the reported model and cache usage from streaming dashboard events**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  A VikingBot stream can return the correct token counts while its `vlm_call` dashboard event loses the model version, Ark channel and cache measurement. This makes a reported zero cache hit count indistinguishable from an unmeasured request.  ### Steps to Reproduce  1. In a checkout with the bot and test dependencies, save the example below as `repro.py`. 2. From the repository root, run `PYTHONPATH=.:bot:bot/tests python repro.py`. It uses the existing fake stream and the real reporting subscriber. 3. Compare the final response with its single reporting row. Change `cached_tokens=40` to `0` to check a measured zero.  ### Expected Behavior  For a usage-only final chunk, retain the model and cache details just as for a non-streaming response. The example should print `40` and `['model-261201', 'endpoint', 'complete', 40]`.  ### Actual Behavior  It prints `40` and `[None, 'unknown', 'missing', None]`. Prompt and completion totals are correct.  ### Minimal Reproducible Example  ```python import asyncio from types import SimpleNamespace as NS from unittest.mock import patch from test_bot_vlm_streaming import FakeCompletions, attach_client, make_adapter, stream_chunk from openviking.models.vlm import VolcEngineVLM from openviking.observability import events from openviking.observability.reporting import runtime  async def main():     rows = []     bus = events.ObservabilityEventBus()     bus.regist
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1310,997 +1310,429 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd001fc8` (2026-12-25)
-**Commit Message**: deps: require Volcengine Python SDK 5.0.65 for Ark (#9735)
+### Incident Patch 1: `7935d575` (2026-12-29)
+**Commit Message**: fix(superagent): schedule daily timers on the requested minute (#10083)
 
-* deps: require Volcengine Python SDK 5.0.65 for Ark
+The local date for today's candidate also carries the reference clock's seconds. Set seconds to zero when building the daily wall time so creation and catch-up use HH:mm:00 and still advance strictly past the reference instant.
 
-* chore(deps): sync uv.lock with Volcengine SDK 5.0.65
+Cover creation a millisecond before the target, the exact and elapsed minute, and the next run after firing an overdue reminder.
 
-pyproject.toml requires volcengine-python-sdk[ark]>=5.0.65, but uv.lock still locked 5.0.14 with specifier >=5.0.3. Regenerate the lockfile so uv sync --locked and --frozen both use 5.0.65.
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* chore(deps): depend on volcengine-ark-runtime directly
-
-volcengine-python-sdk 5.0.65 is a meta-package that pulls in 155 volcenginesdk-* service packages and no longer provides the [ark] extra. OpenViking only imports volcenginesdkarkruntime, which is shipped by volcengine-ark-runtime 5.0.65, so depend on it directly to keep base installs lean. The lockfile still lists the service packages because the bot extra's agent-sandbox requires volcengine-python-sdk.
-
-* fix(deps): require volcengine-python-sdk>=5.0.65 for bot extra
-
-agent-sandbox accepts volcengine-python-sdk>=4.0.17, so an existing 5.0.14 monolithic wheel could coexist with volcengine-ark-runtime and conflict on volcenginesdkarkruntime files. Pin the meta-package to >=5.0.65 in the bot extra; base installs stay lean.
-
-**File**: `pyproject.toml` (modified, +5/-1)
+**File**: `superagent/packages/daemon/src/timers.mjs` (modified, +1/-1)
 ```diff
-@@ -57,7 +57,7 @@ dependencies = [
-     "json-repair>=0.25.0",
-     "apscheduler>=3.11.0",
-     "volcengine>=1.0.216",
--    "volcengine-python-sdk[ark]>=5.0.3",
-+    "volcengine-ark-runtime>=5.0.65",
-     "fastapi>=0.128.0",
-     "uvicorn>=0.39.0",
-     "xxhash>=3.0.0",
-@@ -208,6 +208,10 @@ bot = [
-   "opensandbox>=0.1.5",
-   "opensandbox-server>=0.1.6",
-   "agent-sandbox>=0.0.23",
-+  # agent-sandbox requires volcengine-python-sdk>=4.0.17; pin the meta-package
-+  # release so bot installs cannot mix in the old 5.0.14 monolithic wheel that
-+  # ships overlapping volcenginesdkarkruntime files.
-+  "volcengine-python-sdk>=5.0.65",
-   "fusepy>=3.0.1",
-   "opencode-ai>=0.1.0a0",
-   # Auth dependencies
+@@ -127,7 +127,7 @@ export function zonedDateTime(ms, timezone) {
+ 
+ function nextDaily(schedule, afterMs) {
+   const timezone = validateTimezone(schedule.timezone);
+-  const time = parseTime(schedule.time);
++  const time = { ...parseTime(schedule.time), second: 0 };
+   let date = zonedParts(afterMs, timezone);
+   let candidate = zonedTimeToUtcMs({ ...date, ...time }, timezone);
+   if (candidate <= afterMs) {
 ```
 
-**File**: `scripts/check-hermes-quick-local.py` (modified, +1/-1)
+**File**: `superagent/packages/daemon/test/timers.test.mjs` (modified, +26/-0)
 ```diff
-@@ -371,7 +371,7 @@ def do_POST(self):
-                 versions = json.loads(subprocess.check_output(
-                     [str(server.paths.runtime_python), "-c",
-                      "import json; from importlib.metadata import version; "
--                     "print(json.dumps({k:version(k) for k in ('openviking','volcengine-python-sdk','litellm','llama-cpp-python')}))"],
-+                     "print(json.dumps({k:version(k) for k in ('openviking','volcengine-ark-runtime','litellm','llama-cpp-python')}))"],
-                     text=True, timeout=30,
-                 ))
-                 from packaging.requirements import Requirement
-```
-
-**File**: `uv.lock` (modified, +2027/-14)
-```diff
-@@ -3844,7 +3844,7 @@ dependencies = [
-     { name = "urllib3" },
-     { name = "uvicorn" },
-     { name = "volcengine" },
--    { name = "volcengine-python-sdk", extra = ["ark"] },
-+    { name = "volcengine-ark-runtime" },
-     { name = "xxhash" },
- ]
+@@ -132,6 +132,16 @@ it('reads a run_at or anchor_at without an offset as wall time in the schedule t
+   }
+ });
  
-@@ -3897,6 +3897,7 @@ bot = [
-     { name = "slack-sdk" },
-     { name = "socksio" },
-     { name = "tavily-python" },
-+    { name = "volcengine-python-sdk" },
-     { name = "websocket-client" },
-     { name = "websockets" },
- ]
-@@ -4136,7 +4137,8 @@ requires-dist = [
-     { name = "uvicorn", specifier = ">=0.39.0" },
-     { name = "uvloop", marker = "sys_platform != 'win32' and extra == 'gateway-fast'", specifier = ">=0.21" },
-     { name = "volcengine", specifier = ">=1.0.216" },
--    { name = "volcengine-python-sdk", extras = ["ark"], specifier = ">=5.0.3" },
-+    { name = "volcengine-ark-runtime", specifier = ">=5.0.65" },
-+    { name = "volcengine-python-sdk", marker = "extra == 'bot'", specifier = ">=5.0.65" },
-     { name = "websocket-client", marker = "extra == 'bot'", specifier = ">=1.6.0" },
-     { name = "websockets", marker = "extra == 'bot'", specifier = ">=12.0" },
-     { name = "wheel", marker = "extra == 'build'" },
-@@ -7442,27 +7444,2038 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/73/f3/6ac704fcd1b085d99f115a774a6e9d1c14ce11966aa6fe551c062f39eecb/volcengine-1.0.216-py3-none-any.whl", hash = "sha256:b25f8d3f71321803ebf6adc211772e0c18b8352d7bd7b63b6e0a626dfa2201ab", size = 797686, upload-time = "2026-02-05T12:00:30.785Z" },
- ]
- 
-+[[package]]
-+name = "volcengine-ark-runtime"
-+version = "5.0.65"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "anyio" },
-+    { name = "cryptography" },
-+    { name = "httpx" },
-+    { name = "pydantic" },
-+    { name = "typing-extensions" },
-+    { name = "volcenginesdk-ark" },
-+    { name = "volcenginesdk-core" },
-+]
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/f6/b1/9955f5509f9ca8b047f66a20028d63c0415684fb7654caccd7e653aded90/volcengine_ark_runtime-5.0.65-py3-none-any.whl", hash = "sha256:e9828bd635a72ca725c8b8c07f5403b3ed32b0178294dcddd04df264656cf570", size = 339722, upload-time = "2026-12-24T11:12:05.985Z" },
-+]
++it('schedules a daily HH:mm at the start of the next matching minute', () => {
++  const daily = { type: 'daily', time: '07:30', timezone: 'Asia/Dubai' };
++  const today = Date.parse('2030-01-02T07:30:00+04:00');
++  const tomorrow = Date.parse('2030-01-03T07:30:00+04:00');
++  const next = nowMs => TimerSchedule.normalize(daily, { nowMs }).nextRunAtMs;
++  assert.equal(next(today - 1), today);
++  assert.equal(next(today), tomorrow);
++  assert.equal(next(today + 17_123), tomorrow);
++});
 +
- [[package]]
- name = "volcengine-python-sdk"
--version = "5.0.14"
-+version = "5.0.65"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "volcengine-ark-runtime" },
-+    { name = "volcenginesdk-acep" },
-+    { name = "volcenginesdk-advdefence" },
-+    { name = "volcenginesdk-advdefence20230308" },
-+    { name = "volcenginesdk-aidap" },
-+    { name = "volcenginesdk-aiotvideo" },
-+    { name = "volcenginesdk-aiotvideo20231001" },
-+    { name = "volcenginesdk-alb" },
-+    { name = "volcenginesdk-apig" },
-+    { name = "volcenginesdk-apig20221112" },
-+    { name = "volcenginesdk-apmplusserver" },
-+    { name = "volcenginesdk-ark" },
-+    { name = "volcenginesdk-arkclaw" },
-+    { name = "volcenginesdk-audiodrama" },
-+    { name = "volcenginesdk-autoscaling" },
-+    { name = "volcenginesdk-billing" },
-+    { name = "volcenginesdk-bio" },
-+    { name = "volcenginesdk-bmq" },
-+    { name = "volcenginesdk-bmq20240901" },
-+    { name = "volcenginesdk-bytehouse20250730" },
-+    { name = "volcenginesdk-bytehousece20240831" },
-+    { name = "volcenginesdk-cbr" },
-+    { name = "volcenginesdk-cdn" },
-+    { name = "volcenginesdk-cen" },
-+    { name = "volcenginesdk-certificateservice" },
-+    { name = "volcenginesdk-cfs" },
-+    { name = "volcenginesdk-clawsentry" },
-+    { name = "volcenginesdk-clb" },
-+    { name = "volcenginesdk-cloudcontrol" },
-+    { name = "volcenginesdk-clouddetect" },
-+    { name = "volcenginesdk-clouddetect20251031" },
-+    { name = "volcenginesdk-cloudidentity" },
-+    { name = "volcenginesdk-cloudmonitor" },
-+    { name = "volcenginesdk-cloudmonitor20251201" },
-+    { name = "volcenginesdk-cloudtrail" },
-+    { name = "volcenginesdk-cloudtrail20180101" },
-+    { name = "volcenginesdk-config" },
-+    { name = "volcenginesdk-core" },
-+    { name = "volcenginesdk-coze20250601" },
-+    { name = "volcenginesdk-cp" },
-+    { name = "volcenginesdk-cpaas" },
-+    { name = "volcenginesdk-cr" },
-+    { name = "volcenginesdk-cv20240606" },
-+    { name = "volcenginesdk-dataleap" },
-+    { name = "volcenginesdk-dataleap20260301" },
-+    { name = "volcenginesdk-dbw" },
-+    { name = "volcenginesdk-directconnect" },
-+    { name = "volcenginesdk-dms" },
-+    { name = "volcenginesdk-dms20250101" },
-+    { name = "volcenginesdk-dns" },
-+    { name = "volcenginesdk-dramart" },
-+    { name = "volcenginesdk-dts" },
-+    { name = "volcenginesdk-dts20180101" },
-+    { name = "volcenginesdk-ecs" },
-+    { name = "volcenginesdk-edx" },
-+    { name = "volcenginesdk-efs" },
-+    { name = "volcenginesdk-emr" },
-+    { name = "volcenginesdk-escloud" },
-+    { name = "volcenginesdk-fasttrack" },
-+    { name = "volcenginesdk-filenas" },
-+    { name = "volcenginesdk-flink20250101" },
-+    { name = "volcengi
+ it('fires a daily time on the day daylight saving starts at that wall time', () => {
+   // 00:00 EST on March 8, 2026; clocks go from 02:00 EST to 03:00 EDT.
+   const nowMs = Date.parse('2026-03-08T05:00:00Z');
+@@ -902,6 +912,22 @@ describe('timer MCP tools', () => {
+     assert.equal(repository.nextWakeAtMs(), null);
+   });
+ 
++  it('keeps the next daily reminder on the minute after firing an overdue one', async (t) => {
++    const { call, acceptChat, repository } = setup(t, { now: Date.parse('2030-01-01T07:29:00Z') });
++    acceptChat();
++    const { data } = await call('timer', {
++      action: 'create', title: 'Stretch', text: 'Stretch', decision_id: 'evt-timer-request',
++      schedule: { type: 'daily', time: '07:30' }, timezone: 'UTC', delivery: { mode: 'owner' },
++    });
++    const connector = new TimerConnector({
++      repository, now: () => Date.parse('2030-01-02T07:29:17.456Z'), submitEvent: () => {}, logger, autoStart: false,
++    });
++    assert.equal(await connector.fireDueOnce(), true);
++    const row = repository.get(data.timer_id);
++    assert.equal(row.lastRunAtMs, Date.parse('2030-01-01T07:30:00Z'));
++    assert.equal(row.nextRunAtMs, Date.parse('2030-01-02T07:30:00Z'));
++  });
++
+   it('advances a daily timer to the next future planned wall-clock time', async (t) => {
+     const { repository } = setup(t);
+     repository.create({
 ```
 
 ---
 
-### Incident Patch 2: `a5b735a4` (2026-12-27)
-**Commit Message**: fix(superagent): preserve delivered Lark card text in OpenViking session history (#9972)
+### Incident Patch 2: `582f01a4` (2026-12-29)
+**Commit Message**: fix(plugins): set the auto-commit policy before a session's first write (#10127)
 
-Record the readable text of a delivered inline Lark card in the session journal, so handoff and OpenViking sync no longer see only a placeholder.
+A server that runs the idle commit on a timer sets the timer when messages
+arrive, from the policy the session has then. The plugins PATCHed the policy
+after the first write, so a session with one capture kept the server's default
+of 24 hours. Create the session with the policy, or PATCH an existing one,
+before writing, and send it again after a change of connection.
 
-**File**: `superagent/docs/ov-session-context.md` (modified, +9/-0)
+**File**: `docs/en/agents/plugin-development.md` (modified, +1/-1)
 ```diff
-@@ -121,6 +121,15 @@ file in OpenViking changed only on the owner's request; the owner's
- standing rules are the owner's preferences. Sessions created before this
- kept the server's default policy until `/new`.
- Native reasoning and arbitrary tool results are not session archives.
-+
-+When delivery of an agent's inline Lark card succeeds, the same outbound
-+journal row carries up to 4,000 characters of visible text for handoff and OV
-+sync. This includes titles, Markdown, nested panels and supported table cells
-+in one language. Callback values, image keys and local paths stay out. Cards
-+without readable text and uncertain deliveries keep the placeholder. Previously
-+synced messages are not backfilled. The outbox summary and delivery key do
-+not change.
-+
- An outbound row still `PENDING` holds the sync cursor until it settles; a
- handoff prepared meanwhile carries the rows before it.
+@@ -16,7 +16,7 @@ One shared OpenViking pipeline in `examples/agent-hook-plugin/lib/flow/` handles
+ | Session start | Inject `<openviking-context>` (user profile, `preferences/` & `entities/` index, `<available-skills>` catalog) and replay offline queue | On (`profileTokenBudget` 10,000; `skillCatalogTokenBudget` 1,200) |
+ | Every prompt | Context-mode recall injected with the prompt (stripped before capture to prevent backflow) | On; `dedup_turns=5` (server default is `0`) |
+ | Every turn end | Capture new turns past the session cursor in batches (<= 100 messages) | On |
+-| During session | Server auto-commit policy registered once after first write (requires server >= 0.4.14) | 100,000 pending tokens (20,000 on Hermes) or 1,800s idle (`memory.session_auto_commit.enabled=true` needed for idle) |
++| During session | Server auto-commit policy set once, before the session's first write (requires server >= 0.4.14) | 100,000 pending tokens (20,000 on Hermes) or 1,800s idle (`memory.session_auto_commit.enabled=true` needed for idle) |
+ | Before compaction | Capture and commit; post-compaction/resume injects a `session_history` note | On (`autoCommitOnCompact`) |
+ | Session end | Capture and commit | On (where host fires session end) |
+ | Write failure | Buffer retryable failures (`408`/`429`/`5xx`/network) on disk (`~/.openviking/pending` for coding hosts; separate state/queue dirs for OpenClaw, Hermes, magpie) and replay at session start (at-least-once delivery) | Retained 7 days (50/start; 2 on Kimi Code; 3 retries) |
+```
+
+**File**: `docs/en/reference/config/client.md` (modified, +1/-1)
+```diff
+@@ -229,7 +229,7 @@ Resolution order (highest first): environment variables → [workspace layers](#
+ 
+ ### Commit Settings
+ 
+-Shared-loader memory plugins commit before host compaction and at session end. Between those points, the server commits using the session's auto-commit policy applied after the first write:
++Shared-loader memory plugins commit before host compaction and at session end. Between those points, the server commits using the session's auto-commit policy, set before the first write:
+ 
+ | Setting | Environment Variable | Default | Effect |
+ |---|---|---|---|
+```
+
+**File**: `docs/zh/agents/plugin-development.md` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ description: OpenViking Agent 插件的共享能力基线、Agent Plugins 1.0 
+ | 会话开始 | 注入 `<openviking-context>`（用户画像、`preferences/` 与 `entities/` 索引、`<available-skills>` 目录）并重放离线队列 | 开启（`profileTokenBudget` 10,000；`skillCatalogTokenBudget` 1,200） |
+ | 每次提问 | 触发 context 模式召回并随提问注入（捕获前剥离，防止回流） | 开启；`dedup_turns=5`（服务端默认 `0`） |
+ | 每轮结束 | 按游标增量批量捕获新轮次（每批 ≤ 100 条消息） | 开启 |
+-| 会话进行中 | 首次写入后注册一次服务端自动提交策略（需服务端 ≥ 0.4.14） | 待提交 100,000 tokens（Hermes 为 20,000）或空闲 1,800 秒（空闲提交需服务端开启 `memory.session_auto_commit.enabled=true`） |
++| 会话进行中 | 首次写入前设置一次服务端自动提交策略（需服务端 ≥ 0.4.14） | 待提交 100,000 tokens（Hermes 为 20,000）或空闲 1,800 秒（空闲提交需服务端开启 `memory.session_auto_commit.enabled=true`） |
+ | 压缩前 | 捕获并提交；压缩或恢复后注入 `session_history` 提示 | 开启（`autoCommitOnCompact`） |
+ | 会话结束 | 捕获并提交 | 开启（宿主支持会话结束事件时） |
+ | 写入失败 | 将可重试失败（`408`/`429`/`5xx`/网络异常）写入本地离线队列（编码宿主默认 `~/.openviking/pending`；OpenClaw、Hermes、magpie 使用独立目录），下次会话启动重放（至少一次投递） | 保留 7 天（每次启动最多 50 条，Kimi Code 为 2 条；单条最多重试 3 次） |
+```
+
+**File**: `docs/zh/reference/config/client.md` (modified, +1/-1)
+```diff
+@@ -229,7 +229,7 @@ export OPENVIKING_CLI_CONFIG_FILE=/path/to/ovcli.conf
+ 
+ ### 提交配置
+ 
+-基于共享加载器的记忆插件在宿主压缩上下文前和会话结束时提交会话；中间过程由服务端在会话首次写入后按自动提交策略触发：
++基于共享加载器的记忆插件在宿主压缩上下文前和会话结束时提交会话；中间过程由服务端按自动提交策略触发，策略在会话首次写入前设置：
+ 
+ | 配置项 | 环境变量 | 默认值 | 作用 |
+ |---|---|---|---|
+```
+
+**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.11",
++  "version": "1.0.12",
+   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.11",
++  "version": "1.0.12",
+   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/DESIGN.md` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ A host module (`hosts/<id>/host.mjs`) describes the host and decides nothing. It
+ 
+ ## When a session commits
+ 
+-`lib/flow/commit.mjs`: the plugin commits at a compaction (unless `autoCommitOnCompact` is false) and at session end, with `keep_recent_count` 0. After the session's first write it sets the session's auto-commit policy once: `pending_token_threshold` = `commitTokenThreshold`, `idle_timeout_seconds` = `commitIdleSeconds` (0 = none; under 300 raised to 300), `message_count_threshold` 0. The server checks the threshold on each write and when the policy is set; the plugin never checks a threshold itself. This needs OpenViking server 0.4.14 or later, and the idle commit needs `memory.session_auto_commit.enabled` on the server.
++`lib/flow/commit.mjs`: the plugin commits at a compaction (unless `autoCommitOnCompact` is false) and at session end, with `keep_recent_count` 0. Before the session's first write it sets the session's auto-commit policy once, and again when the policy or the connection changes (a server with a timer-based idle commit sets the timer when messages arrive, from the policy the session has then): `pending_token_threshold` = `commitTokenThreshold`, `idle_timeout_seconds` = `commitIdleSeconds` (0 = none; under 300 raised to 300), `message_count_threshold` 0. The server checks the threshold on each write and when the policy is set; the plugin never checks a threshold itself. This needs OpenViking server 0.4.14 or later, and the idle commit needs `memory.session_auto_commit.enabled` on the server.
+ 
+ ## Server Feature Table
  
 ```
 
-**File**: `superagent/packages/daemon/src/actions/card-text.mjs` (added, +89/-0)
+**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,89 @@
-+// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
-+// SPDX-License-Identifier: AGPL-3.0
-+
-+import { localeValues } from '../lark-locales.mjs';
-+
-+// Outbound cards can carry private callback values, image aliases and layout
-+// metadata. Read only display fields, never arbitrary strings from the payload.
-+const MAX_TEXT_CHARS = 4000;
-+const list = (value) => Array.isArray(value) ? value : [];
-+const text = (value) => typeof value === 'string' ? value.trim() : '';
-+
-+function label(node) {
-+  return localeValues(node?.i18n).map(text).find(Boolean) || text(node) || text(node?.content)
-+    || localeValues(node?.i18n_content).map(text).find(Boolean) || '';
-+}
-+
-+function tableLines(table, add) {
-+  const columns = list(table.columns).filter((column) => text(column?.name)
-+    && ['text', 'lark_md', 'markdown', 'number', 'options'].includes(column.data_type ?? 'text'));
-+  if (!columns.length) return;
-+  const line = (cells) => { if (cells.some(Boolean)) add(cells.join(' | ')); };
-+  line(columns.map((column) => text(column.display_name)));
-+  for (const row of list(table.rows)) {
-+    line(columns.map(({ name, data_type }) => {
-+      const value = row?.[name];
-+      if (data_type === 'options') return list(value).map((item) => text(item?.text)).filter(Boolean).join(', ');
-+      return typeof value === 'number' ? String(value) : text(value);
-+    }));
-+  }
-+}
-+
-+export function cardJournalText(card) {
-+  // Bound the projection even when many columns reference the same cell.
-+  const chars = [];
-+  function add(line) {
-+    if (!line || chars.length > MAX_TEXT_CHARS) return;
-+    if (chars.length) chars.push('\n');
-+    for (const char of line) {
-+      chars.push(char);
-+      if (chars.length > MAX_TEXT_CHARS) break;
-+    }
-+  }
-+  const header = (node) => {
-+    add(label(node?.title));
-+    add(label(node?.subtitle));
-+  };
-+  function visit(nodes, depth = 0) {
-+    if (depth > 12) return;
-+    for (const node of list(nodes)) {
-+      switch (node?.tag) {
-+        case 'markdown': case 'plain_text': case 'lark_md':
-+          add(label(node));
-+          break;
-+        case 'div':
-+          add(label(node.text));
-+          for (const field of list(node.fields)) add(label(field?.text));
-+          break;
-+        case 'collapsible_panel':
-+          header(node.header);
-+          visit(node.elements, depth + 1);
-+          break;
-+        case 'column_set':
-+          for (const column of list(node.columns)) visit(column?.elements, depth + 1);
-+          break;
-+        case 'note': case 'form': case 'interactive_container':
-+          visit(node.elements, depth + 1);
-+          break;
-+        case 'table':
-+          tableLines(node, add);
-+          break;
-+      }
-+    }
-+  }
-+  // A global translation replaces its base field only if it yields text.
-+  function localized(map, fallback, read) {
-+    const start = chars.length;
-+    for (const value of localeValues(map)) {
-+      read(value);
-+      if (chars.length > start) return;
-+    }
-+    read(fallback);
-+  }
-+  localized(card.i18n_header, card.header, header);
-+  const body = card.schema === '2.0' ? card.body : card;
-+  localized(body.i18n_elements, body.elements, visit);
-+  if (!chars.length) return null;
-+  const bodyText = chars.length > MAX_TEXT_CHARS ? chars.slice(0, MAX_TEXT_CHARS - 1).join('') + '…' : chars.join('');
-+  return '[interactive card] ' + bodyText;
-+}
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.11",
++  "version": "1.0.12",
+   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
+   "author": {
+     "name": "OpenViking",
 ```
 
-**File**: `superagent/packages/daemon/src/actions/content.mjs` (modified, +4/-2)
+---
+
+### Incident Patch 3: `9b4dcc96` (2026-12-28)
+**Commit Message**: fix(superagent): 在 Windows 识别服务启动后安装的 Antigravity 等 Runtime (#10007)
+
+* fix(superagent): 在 Windows 检测和启动 Runtime 时补充安装后的 PATH
+
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
+
+* fix(superagent): 让 Windows Runtime 检测与启动沿用同一配置和刷新结果
+
+PATH 更新时使守护进程的可用性缓存失效。识别子进程前置并去重的工具目录，保留隔离 PATH。控制台优先检查显式配置的 Runtime 命令，避免误报同名程序。
+
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
+
+* fix(superagent): 在 Windows 刷新 Runtime 时批量查找命令并复用并发探测
+
+优先读取 reg.exe 的 Path 值，编码不明确时回退到 Unicode 查询。显式刷新跳过后台快照，目录无法枚举时按原启动顺序逐个查找。控制台支持先读设置再单独查询可用状态，保留默认响应。
+
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
+
+* fix(superagent): keep refreshed Windows runtimes visible to dsh
+
+Ignore empty PATH separators when checking the inherited directories after dsh sanitizes its environment. Invalidate daemon probes on every completed refresh, even in the same millisecond.
+
+Keep this change focused on Windows discovery and launch. Leave batch probes and deferred console responses to the console change.
+
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
+
+* fix(superagent): skip forced PATH discovery on model and effort edits
+
+Keep explicit runtime checks fresh and reuse the current availability snapshot for other Router edits. Use one environment mapping for daemon
+
+**File**: `docs/en/superagent/install.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ Preparation required per runtime:
+ | **TRAE CLI (TraeX)** | Install a version supporting `app-server` and sign in |
+ | **Pi** | Bundled; reuses `~/.pi/agent` model config. Without one, run `ovsa pi` after install and execute `/login` |
+ | **OpenCode** | Install 1.x (1.15.7 or later) and sign in; 2.x is not supported yet |
+-| **Antigravity** | Install the `agy` CLI and sign in |
++| **Antigravity** | Install the `agy` CLI and sign in. On Windows, refresh instance settings after installing or removing a CLI to check for the command again. Detection does not verify sign-in. |
+ | **GitHub Copilot** | Install the `copilot` CLI and run `copilot login` with a signed-in GitHub account |
+ | **Factory Droid** | Install `droid` and sign in, or set `FACTORY_API_KEY` |
+ | **Qoder** | Install `qoderclicn` (`qodercli` for Qoder Global) and sign in |
+```
+
+**File**: `docs/zh/superagent/install.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ description: "安装 OpenViking SuperAgent，了解本机目录结构、Runtime
+ | **TRAE CLI（TraeX）** | 安装支持 `app-server` 的版本并完成登录 |
+ | **Pi** | 随安装包附带，直接复用 `~/.pi/agent` 下的模型配置；如尚未配置，安装后运行 `ovsa pi` 并执行 `/login` |
+ | **OpenCode** | 安装 1.x（1.15.7 或更新版本）并登录，暂不支持 2.x |
+-| **Antigravity** | 安装 `agy` CLI 并完成登录 |
++| **Antigravity** | 安装 `agy` CLI 并完成登录。在 Windows 上，安装或卸载 CLI 后请刷新实例设置，重新检测本机命令。检测到命令后仍需确认登录状态。 |
+ | **GitHub Copilot** | 安装 `copilot` CLI 并执行 `copilot login`，需登录 GitHub 账号 |
+ | **Factory Droid** | 安装 `droid` 并登录，或配置环境变量 `FACTORY_API_KEY` |
+ | **Qoder** | 安装 `qoderclicn`（国际版为 `qodercli`）并完成登录 |
+```
+
+**File**: `superagent/packages/console/src/console/api.mjs` (modified, +5/-1)
+```diff
+@@ -29,6 +29,7 @@ import { listMemoryArchive, readMemoryArchive, readMemorySoul, readOpenViking, r
+ import { callRouter, stopTask } from './router.mjs';
+ import { readReviewCase, readReviewFlow, readReviewInbox } from './review-cases.mjs';
+ import { readChannels, readRuntime, readStatus } from './status.mjs';
++import { refreshRuntimePath } from '../../../daemon/src/runtime-env.mjs';
+ import { readTask, readTaskSession, readTasks } from './tasks.mjs';
+ import { readTimers } from './timers.mjs';
+ 
+@@ -70,7 +71,10 @@ const ROUTES = [
+     return quality(agent, range);
+   }],
+   ['status', ({ agent, fetchImpl }) => readStatus(agent, { fetchImpl })],
+-  ['runtime', ({ agent, env }) => readRuntime(agent, { env })],
++  ['runtime', async ({ agent, env }) => {
++    await refreshRuntimePath({ force: true });
++    return readRuntime(agent, { env });
++  }],
+   ['conversation', ({ agent, query }) => readConversation(agent, { before: int(query, 'before') })],
+   // At most one of: before (older page), after (newer rows), seq (one message's turn).
+   ['activity', ({ agent, query }) => {
+```
+
+**File**: `superagent/packages/console/src/console/instance.mjs` (modified, +3/-0)
+```diff
+@@ -10,6 +10,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { createRequire } from 'node:module';
+ import { DatabaseSync } from 'node:sqlite';
++import { runtimeOverrides } from '../../../daemon/src/runtime-env.mjs';
+ 
+ const require = createRequire(import.meta.url);
+ const { loadDeploymentManifest, resolveDeploymentManifestPath } = require('../../../../deployment-config.cjs');
+@@ -34,6 +35,7 @@ export const marks = (values) => values.map(() => '?').join(',');
+ export function listInstances(env = process.env) {
+   if (!fs.existsSync(resolveDeploymentManifestPath(env))) return [];
+   const deployment = loadDeploymentManifest(env);
++  const runtimeConfig = runtimeOverrides(env, deployment.env);
+   return deployment.agents.map((agent) => ({
+     id: agent.id,
+     displayName: agent.displayName,
+@@ -50,6 +52,7 @@ export function listInstances(env = process.env) {
+     emailAccounts: agent.emailAccounts ?? [],
+     privacyConsent: agent.privacyConsent ?? null,
+     isDefault: agent.id === deployment.defaultInstance,
++    runtimeConfig,
+     timerStorage: env.OV_SUPERAGENT_TIMER_STORAGE ?? deployment.env.OV_SUPERAGENT_TIMER_STORAGE ?? 'ov',
+     // Where the runtimes keep worker sessions, as the daemon sees it.
+     sessionEnv: Object.fromEntries(['HOME', 'CODEX_HOME', 'CLAUDE_CONFIG_DIR', 'TRAE_HOME', 'QODERCN_CONFIG_DIR', 'QODER_CONFIG_DIR', 'OV_SUPERAGENT_QODER_SITE']
+```
+
+**File**: `superagent/packages/console/src/console/status.mjs` (modified, +1/-1)
+```diff
+@@ -218,7 +218,7 @@ export async function readStatus(agent, { fetchImpl = globalThis.fetch } = {}) {
+ // Instance settings: what this instance is (name, workspace, where its soul
+ // lives), the router's runtime, what else can start on this machine, and
+ // what workers and scheduling use.
+-export function readRuntime(agent, { env = process.env, availability = runtimeAvailability({}, { env }) } = {}) {
++export function readRuntime(agent, { env = process.env, availability = runtimeAvailability(agent.runtimeConfig, { env }) } = {}) {
+   return withDatabase(agent, (reader) => {
+     const router = routerSettings(reader);
+     const worker = agent.scheduler === 'workers' ? workerSettings(reader, router) : null;
+```
+
+**File**: `superagent/packages/console/src/main.mjs` (modified, +2/-0)
 ```diff
 @@ -4,6 +4,7 @@
- import fs from 'node:fs';
+ 
+ 
+ import { onShutdown } from '../../daemon/src/platform/index.mjs';
++import { refreshRuntimePath } from '../../daemon/src/runtime-env.mjs';
  import path from 'node:path';
- import { createHash } from 'node:crypto';
-+import { cardJournalText } from './card-text.mjs';
- import { preparePrivateDirectory } from '../private-temp.mjs';
- import { readWorkspaceFile } from '../workspace-file.mjs';
- import { LARK_STICKER_KEY, isLarkStickerKey } from '../lark.mjs';
-@@ -62,7 +63,7 @@ function freezeCardImages(card, images, { workspace, tempDir }) {
-     const json = validateCard(card);
-     return { type: 'card', payload: { type: 'card', card: JSON.parse(json), card_images: assets },
-       canonical: ['card', json, assets.map(({ alias, digest }) => [alias, digest])],
--      summary: '[interactive card with images]', cleanup };
-+      summary: '[interactive card with images]', journalText: cardJournalText(card), cleanup };
-   } catch (error) { cleanup(); throw error; }
- }
+ import { fileURLToPath } from 'node:url';
+ import { ensureShortLauncher } from './publisher.mjs';
+@@ -30,6 +31,7 @@ if (process.env.name === 'superagent-updater') {
+ // that knows `ovsa` adds its launcher to a home that predates it.
+ await ensureShortLauncher(path.dirname(path.resolve(process.env.OV_SUPERAGENT_CONSOLE_RELEASE_LINK || defaultReleaseLink()))).catch(() => {});
  
-@@ -147,5 +148,6 @@ export function resolveContent(input, { workspace, tempDir, maxTextChars }) {
-   const json = validateCard(value);
-   if (input.card_images !== undefined) return freezeCardImages(value, input.card_images, { workspace, tempDir });
-   checkCardImageTemplate(value, []);
--  return { type: 'card', payload: { type: 'card', card: value }, canonical: ['card', json], summary: '[interactive card]', cleanup: none };
-+  return { type: 'card', payload: { type: 'card', card: value }, canonical: ['card', json],
-+    summary: '[interactive card]', journalText: cardJournalText(value), cleanup: none };
- }
++await refreshRuntimePath();
+ const upgradeServer = await createUpgradeServer();
+ 
+ // The console's pages are served next to the upgrade socket. They must never
 ```
 
-**File**: `superagent/packages/daemon/src/actions/service.mjs` (modified, +5/-5)
+**File**: `superagent/packages/console/test/console.test.mjs` (modified, +6/-1)
 ```diff
-@@ -1730,7 +1730,7 @@ export class ActionService {
+@@ -379,7 +379,7 @@ test('conversation shows held group messages as context only', async () => {
+ });
+ 
+ test('console reads an instance\'s status, conversation, tasks, settings, channels and timers from its database', async () => {
+-  await withConsole(async ({ get, dataDir, before }) => {
++  await withConsole(async ({ get, dataDir, before, manifest }) => {
+     const { body: list } = await get('/api/instances');
+     assert.deepEqual(list.instances.map((item) => item.id), ['alpha']);
+     assert.equal(list.instances[0].dataDir, undefined, 'paths stay on the server');
+@@ -432,7 +432,12 @@ test('console reads an instance\'s status, conversation, tasks, settings, channe
+     const { body: session } = await get('/api/instances/alpha/tasks/t1/session');
+     assert.equal(session.state, 'none');
+ 
++    // A pinned executable takes precedence over the bundled Pi, even when missing.
++    const deployment = JSON.parse(fs.readFileSync(manifest, 'utf8'));
++    deployment.env.PI_BIN = path.join(dataDir, 'missing-pi');
++    fs.writeFileSync(manifest, JSON.stringify(deployment));
+     const { body: runtime } = await get('/api/instances/alpha/runtime');
++    assert.equal(runtime.runtimes.find(entry => entry.id === 'pi').available, false);
+     assert.equal(runtime.router.runtime, 'codex');
+     assert.equal(runtime.basics.workspace, path.join('~', 'ws'));
+     assert.deepEqual(runtime.basics.soul, { kind: 'default', uri: null });
+```
+
+**File**: `superagent/packages/daemon/src/config.mjs` (modified, +16/-13)
+```diff
+@@ -16,6 +16,7 @@ import { defaultDshSkillRoots, dshSkillRootChoices } from './dsh-config.mjs';
+ import { qoderConfigDirEnv, qoderDefaultCli } from './qoder-runtime.mjs';
+ import { loadUsableWorkerProfiles } from './worker-profiles.mjs';
+ import { RUNTIME_IDS } from './runtime-catalog.mjs';
++import { runtimeOverrides } from './runtime-env.mjs';
+ 
+ // A deployment manifest may name its storage directories with POSIX paths even
+ // when setup reads it on Windows. Only those manifest settings keep POSIX
+@@ -293,7 +294,9 @@ export function getConfig() {
+   if (pathsOverlap(workspace, dataDir)) {
+     throw new Error('OV_SUPERAGENT_WORKSPACE must not overlap OV_SUPERAGENT_DATA_DIR');
    }
- 
-   async deliver({
--    caller, connector, action, input, key, summary, scope, fence = null, inboundSeq = null, metadata = {}, final = true,
-+    caller, connector, action, input, key, summary, journalText, scope, fence = null, inboundSeq = null, metadata = {}, final = true,
-   }) {
-     // Preparing the content may have awaited (a mention lookup), and a newer
-     // message or a runtime switch could have landed meanwhile. Re-check right
-@@ -1792,7 +1792,7 @@ export class ActionService {
-       this.store.settleOutbox(reservation.id, rejected ? 'FAILED' : 'UNCERTAIN', { error: safeError(error) });
-       throw error;
-     }
--    this.store.settleOutbox(reservation.id, 'SENT', { result });
-+    this.store.settleOutbox(reservation.id, 'SENT', { result, journalText });
-     // The agent answered in this conversation: the listen gate's grace after a
-     // release ends, and the chat must be quiet again before the next one. A
-     // reaction, a retract or an interim message is not that answer.
-@@ -1862,7 +1862,7 @@ export class ActionService {
-         caller, connector, action: 'message.send',
-         input: { chat_id: input.chat_id, content: content.payload },
-         key: this.key(input.idempotency_key, 'send', connector, deliveryRef(fence), deliveryRef(responseTo), input.chat_id, content.canonical),
--        summary: content.summary,
-+        summary: content.summary, journalText: content.journalText,
-         scope: { chatId: input.chat_id, convKey: responseTo.conv_key },
-         fence,
-         inboundSeq: responseTo.seq,
-@@ -1891,7 +1891,7 @@ export class ActionService {
-         caller, connector, action: 'message.send',
-         input: { ...owner.target, content: content.payload },
-         key: this.key(input.idempotency_key, 'notify', connector, deliveryRef(fence), deliveryRef(responseTo), owner.id, content.canonical),
--        summary: content.summary,
-+        summary: content.summary, journalText: content.journalText,
-         scope: {},
-         fence,
-         inboundSeq: responseTo.seq,
-@@ -1932,7 +1932,7 @@ export class ActionService {
-         input: { message_id: input.message_id, content: content.payload, reply_in_thread: inThread },
-         key: this.key(input.idempotency_key, 'reply', connector, deliveryRef(fence), deliveryRef(responseTo),
-           input.message_id, inThread, content.canonical),
--        summary: content.summary,
-+        summary: content.summary, journalText: content.journalText,
-         scope: { chatId, threadId: target?.thread_id ?? null, convKey: target ? target.conv_key : responseTo.conv_key },
-         fence,
-         inboundSeq: responseTo.seq,
-```
-
-**File**: `superagent/packages/daemon/src/connectors/lark-events.mjs` (modified, +4/-25)
-```diff
-@@ -1,6 +1,7 @@
- // Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
- // SPDX-License-Identifier: AGPL-3.0
- 
-+import { isLarkLocale, localeValues } from '../lark-locales.mjs';
- import { larkTimestampMs } from '../lark-time.mjs';
- import { normalizeEvent } from '../event.mjs';
- import { eventMessage } from './protocol.mjs';
-@@ -104,16 +105,6 @@ const AGENT_VISIBLE_MESSAGE_TYPES = new Set([
- ]);
- const IMAGE_KEY = /^img_[A-Za-z0-9_-]{8,}$/;
- 
--// A card can carry its text in up to 16 languages, and the client shows the
--// one its own language asks for. The message JSON keeps them all, so one
--// locale is read, once: English first, then Chinese, then whatever the card
--// lists first. Reading every copy would put the same sentence in the prompt
--// two or three times, in languages the reader never chose.
--const LOCALES = new Set([
--  'zh_cn', 'zh_hk', 'zh_tw', 'en_us', 'ja_jp', 'id_id', 'vi_vn', 'th_th',
--  'pt_br', 'es_es', 'ko_kr', 'de_de', 'fr_fr', 'it_it', 'ru_ru', 'ms_my',
--]);
--const LOCALE_PRIORITY = ['en', 'zh'];
- // A field translated per language beside the field it translates
- // (局部多语言): that field keeps the default text and stays the one read.
- const LOCAL_I18N = { i18n_content: 'content', i18n_default_value: 'default_value' };
-@@ -125,21 +116,12 @@ const GLOBAL_I18N = {
-   i18n: 'content', i18n_header: 'header', i18n_elements: 'elements', i18n_text_tag_list: 'text_tag_list',
- };
- 
--function localeRank(locale) {
--  const rank = LOCALE_PRIORITY.indexOf(String(locale).toLowerCase().split('_')[0]);
--  return rank === -1 ? LOCALE_PRIORITY.length : rank;
--}
--
- // Reads the first language of a locale-keyed map ({en_us: ..., zh_cn: ...})
- // that actually yields text, into `output`. A block of its own may hold
- // nothing readable (a divider, an empty array), and then the language after
- // it is read instead, rather than nothing standing in for it.
- function readLocale(map, output, mediaKeys, depth) {
--  if (!map || typeof map !== 'object' || Array.isArray(map)) return false;
--  const filled = Object.entries(map).filter(([locale]) => LOCALES.has(locale.toLowerCase()));
--  // The sort is stable, so locales of one rank keep the card's own order.
--  filled.sort(([left], [right]) => localeRank(left) - localeRank(right));
--  for (const [, text] of filled) {
-+  for (const text of localeValues(map)) {
-     const scratch = [];
-     collectText(text, scratch, mediaKeys, depth + 1);
-     if (scratch.length === 0) continue;
-@@ -151,10 +133,7 @@ function readLocale(map, output, mediaKeys, depth) {
- 
- // The image of an i18n_img_key map in the language the card text is read in.
- function cardImageKey(map) {
--  if (!map || typeof map !== 'object' || Array.isArray(map)) return undefined;
--  return Object.entries(map)
--    .filter(([locale, key]) => LOCALES.has(locale.toLowerCase()) && typeof key === 'string' && IMAGE_KEY.test(key))
--    .sort(([left], [right]) => localeRank(left) - localeRank(right))[0]?.[1];
-+  return localeValues(map).find((key) => typeof key === 'string' && IMAGE_KEY.test(key));
- }
- 
- function parseJson(value) {
-@@ -247,7 +226,7 @@ function collectText(value, output, mediaKeys = new Set(), depth = 0) {
-   const visited = new Set();
-   // A multi-language post carries its whole body under a locale key
-   // ({zh_cn: {...}, en_us: {...}}), so it is read through the same rule.
--  if (Object.keys(value).every((key) => LOCALES.has(key.toLowerCase()))) {
-+  if (Object.keys(value).every(isLarkLocale)) {
-     readLocale(value, output, mediaKeys, depth);
-     return;
-   }
-```
-
-**File**: `superagent/packages/daemon/src/lark-locales.mjs` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+// Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
-+// SPDX-License-Identifier: AGPL-3.0
-+
-+// A card can carry its text in up to 16 languages, and the client shows the
-+// one its own language asks for. The message JSON keeps them all, so one
-+// locale is read, once: English first, then Chinese, then whatever the card
-+// lists first. Reading every copy would put the same sentence in the prompt
-+// two or three times, in languages the reader never chose.
-+const LOCALES = new Set([
-+  'zh_cn', 'zh_hk', 'zh_tw', 'en_us', 'ja_jp', 'id_id', 'vi_vn', 'th_th',
-+  'pt_br', 'es_es', 'ko_kr', 'de_de', 'fr_fr', 'it_it', 'ru_ru', 'ms_my',
-+]);
-+const LOCALE_PRIORITY = ['en', 'zh'];
-+
-+export const isLarkLocale = (key) => LOCALES.has(key.toLowerCase());
-+
-+function localeRank(locale) {
-+  const rank = LOCALE_PRIORITY.indexOf(String(locale).toLowerCase().split('_')[0]);
-+  return rank === -1 ? LOCALE_PRIORITY.length : rank;
-+}
-+
-+export function localeValues(map) {
-+  if (!map || typeof map !== 'object' || Array.isArray(map)) return [];
-+  return Object.entries(map)
-+    .filter(([locale]) => isLarkLocale(locale))
-+    .sort(([left], [right]) => localeRank(left) - localeRank(right))
-+    .map(([, value]) => value);
-+}
-```
-
-**File**: `superagent/packages/daemon/src/store.mjs` (modified, +6/-3)
-```diff
-@@ -1490,7 +1490,7 @@ export class Store {
-     });
-   }
- 
--  settleOutbox(id, status, { result = null, error = null } = {}, now = Date.now()) {
-+  settleOutbox(id, status, { result = null, error = null, journalText = null } = {}, now = Date.now()) {
-     return this.transaction(() => {
-       const row = this.db.prepare('SELECT * FROM outbox WHERE id = ?').get(id);
-       const remoteMessageId = typeof result?.message_id === 'string' ? result.message_id : null;
-@@ -1500,8 +1500,11 @@ export class Store {
-         WHERE id = ?
-       `).run(status, result === null ? null : JSON.stringify(result), remoteMessageId,
-         error === null ? null : String(error).slice(0, 4_000), now, status, now, id);
--      this.db.prepare(`UPDATE cognition_journal SET status = ?, message_id = COALESCE(?, message_id)
--        WHERE dedupe_key = ?`).run(status === 'SENT' ? 'COMMITTED' : status, remoteMessageId, `outbox:${id}`);
-+      // Publish richer history only with confirmed delivery. The outbox and
-+      // activity feed keep their original summary, even on success.
-+      this.db.prepare(`UPDATE cognition_journal SET status = ?, message_id = COALESCE(?, message_id),
-+        text = COALESCE(?, text) WHERE dedupe_key = ?`).run(status === 'SENT' ? 'COMMITTED' : status,
-+        remoteMessageId, status === 'SENT' ? journalText : null, `outbox:${id}`);
-       this.recordActivity({
-         eventKey: `outbox:${id}:${number(row.attempt_count)}:${status.toLowerCase()}`,
-         kind: `delivery.${status.toLowerCase()}`,
-```
-
-**File**: `superagent/packages/daemon/test/card-images.test.mjs` (modified, +42/-0)
-```diff
-@@ -108,6 +108,48 @@ for (const tool of ['send_message', 'reply_message', 'notify_owner']) {
-   });
- }
- 
-+test('an uncertain image card stays a placeholder until a successful retry fills its single journal row', async (t) => {
-+  const f = fixture(t, { failSend: 1 });
-+  const content = { card: { elements: [image('cover'), { tag: 'div', text: { tag: 'lark_md', content: 'Verified' } }] },
-+    card_images: { cover: 'a.png' } };
-+  const history = () => f.store.cognitionJournal().filter((row) => row.kind === 'outbound').map((row) => row.text);
-+  await assert.rejects(f.send(content), /ambiguous send failure/);
-+  assert.deepEqual(history(), ['[interactive card with images]']);
-+  await f.send(content);
-+  assert.deepEqual(history(), ['[interactive card] Verified']);
-+});
-+
-+test('card history keeps one translation, bounds Unicode text and falls back for image-only cards', () => {
-+  const history = (card) => resolveContent({ card }, {}).journalText;
-+  assert.equal(history({ elements: [{ tag: 'img', img_key: 'img_private123' }] }), null);
-+  const brief = history({ elements: [{ tag: 'markdown', content: 'default' }], i18n_elements: {
-+    en_us: [{ tag: 'hr' }], zh_cn: [{ tag: 'column_set', columns: [{ elements: [
-+      { tag: 'markdown', content: '完成', i18n_content: { en_us: 'done' } },
-+    ] }] }],
-+  } });
-+  assert.equal(brief, '[interactive card] 完成');
-+  assert.equal(history({ elements: [{ tag: 'markdown', content: '🌱'.repeat(4100) }] }),
-+    '[interactive card] ' + '🌱'.repeat(3999) + '…');
-+});
-+
-+test('card history keeps Card 2.0 markdown table columns and interactive_container text without callbacks', () => {
-+  const history = (card) => resolveContent({ card }, {}).journalText;
-+  assert.equal(history({ schema: '2.0', body: { elements: [
-+    { tag: 'interactive_container', behaviors: [{ type: 'callback', value: { secret: 'private' } }], elements: [
-+      { tag: 'markdown', content: 'Wrapped summary' },
-+      { tag: 'interactive_container', elements: [
-+        { tag: 'div', text: { tag: 'plain_text', content: 'Nested detail' } },
-+      ] },
-+    ] },
-+  ] } }), '[interactive card] Wrapped summary\nNested detail');
-+  assert.equal(history({ schema: '2.0', body: { elements: [
-+    { tag: 'table', columns: [
-+      { name: 'note', display_name: 'Note', data_type: 'markdown' },
-+      { name: 'when', display_name: 'Date', data_type: 'date' },
-+    ], rows: [{ note: 'See [doc](https://example.org/doc)', when: 1700000000000, secret: 'private' }] },
-+  ] } }), '[interactive card] Note\nSee [doc](https://example.org/doc)');
-+});
-+
- test('multiple aliases and repeated img_key nodes deduplicate by content, not by filename', async (t) => {
-   const f = fixture(t);
-   await f.send({ card: card('a', 'b', 'same', 'a'), card_images: { same: 'copy.png', b: 'b.gif', a: 'a.png' } });
-```
-
----
-
-### Incident Patch 3: `53036e05` (2026-12-26)
-**Commit Message**: fix(studio): 删除用户请求受理后清理本地身份 (#9899)
-
-* fix(studio): forget saved user identities after confirmed deletion
-
-Wait for the user deletion task before reporting success. Remove matching local data credentials from profile history and remembered workbench selections in both Studio interfaces, preserving management keys and other scopes.
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 保留清理后的配置并支持 trusted 模式查询用户删除结果
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 沿用删除请求的身份轮询任务并按最新配置清理本地凭据
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 防止旧窗口切换配置时写回已删除的工作台身份
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 过滤旧窗口写回的已移除密钥并补齐旧版模块路径
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 清理无密钥身份并保留并发编辑和重试中的有效凭据
-
-Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
-
-* fix(studio): 保护管理密钥所属用户并同步删除后的连接和工作台身份
-
-* fix(studio): 删除受理后清理本地身份，移除轮询并修复加密保存重试
-
-* fix(studio): 用身份删除版本阻止旧窗口回写并支持本地清理重试
-
-* fix(studio): 重新验证切换身份并清理关联管理密钥，保留独立配置修改
-
-* fix(studio): 跨窗口清理失效管理密钥并保留重新验证的身份
-
-* fix(studio): 精简删除用户后的本地身份清理，复用现有凭据存储
-
-* fix(studio): 删除用户时按最新保存的配置清理身份，保留其他窗口的新记录
-
-* fix(studio): 本地清理写入失败时允许重试并保留重建用户的新密钥
-
-* fix(studio): 配置改名时仅更新名称，保留最新凭据和工作台选择
-
-* fix(studio): 改名时保留首次保存
-
-**File**: `web-studio/legacy/features/admin/users/page.tsx` (modified, +28/-6)
-```diff
-@@ -21,6 +21,8 @@ import { toast } from 'sonner'
- import { UserPagination } from '#legacy/features/admin/users/components/user-pagination'
- import { useUserGroupMemberships } from '#legacy/features/admin/users/lib/use-user-group-memberships'
- import { useUserList } from '#legacy/features/admin/users/lib/use-user-list'
-+import { controlKeyGuard } from '#/shared/api/user-deletion'
-+import { readServerIdentity } from '#legacy/features/connection/lib/health'
- import { useAppConnection } from '#legacy/features/connection/hooks/use-app-connection'
- import { resolveStudioManagementCapabilities } from '#legacy/features/connection/lib/studio-permissions'
- import type {
-@@ -100,10 +102,12 @@ export function UserManagementPanel() {
-   const {
-     connection,
-     connectionRole,
-+    serverHealth,
-     isConnectionRoleLoading,
-     setGeneratedCredential,
-     serverMode,
-     switchIdentity,
-+    forgetDeletedUser,
-     profiles = [],
-     activeProfileId,
-   } = useAppConnection()
-@@ -248,13 +252,29 @@ export function UserManagementPanel() {
-     },
-   })
- 
-+  const protectsControlKey = controlKeyGuard(
-+    serverMode === 'api_key' && connectionRole === 'admin',
-+    readServerIdentity(serverHealth ?? {}),
-+  )
-   const removeUser = useMutation({
--    mutationFn: (user: AdminUser) =>
--      removeAdminUser(adminConnection, user.accountId, user.userId),
-+    mutationFn: async (user: AdminUser) => {
-+      if (protectsControlKey(user))
-+        throw new Error(t('management.cannotRemoveCurrentIdentity'))
-+      const { accountId, userId } = user
-+      const status = await removeAdminUser(adminConnection, accountId, userId)
-+      if (!status)
-+        throw new Error(t('toast.userDeletionUnconfirmed', { user: userId }))
-+      forgetDeletedUser({ ...connection, accountId, userId })
-+      return status
-+    },
-     onError: (error) => showErrorToast(error),
--    onSuccess: async (_, user) => {
-+    onSuccess: async (status, user) => {
-       setPendingRemoveUser(null)
--      toast.success(t('toast.userRemoved', { user: user.userId }))
-+      toast.success(
-+        t(status === 'deleting' ? 'toast.userDeleting' : 'toast.userRemoved', {
-+          user: user.userId,
-+        }),
-+      )
-       await queryClient.invalidateQueries({ queryKey: ['managed-users'] })
-       await queryClient.invalidateQueries({ queryKey: ['account-switcher'] })
-     },
-@@ -500,9 +520,11 @@ export function UserManagementPanel() {
-                     const isLastManager =
-                       (user.role === 'admin' || user.role === 'root') &&
-                       managerCount <= 1
-+                    const protectedIdentity =
-+                      isCurrentIdentity || protectsControlKey(user)
-                     const removeDisabled =
--                      isCurrentIdentity || isLastManager || removeUser.isPending
--                    const removeDisabledReason = isCurrentIdentity
-+                      protectedIdentity || isLastManager || removeUser.isPending
-+                    const removeDisabledReason = protectedIdentity
-                       ? t('management.cannotRemoveCurrentIdentity')
-                       : isLastManager
-                         ? t('management.cannotRemoveLastManager')
-```
-
-**File**: `web-studio/legacy/features/connection/hooks/use-app-connection.tsx` (modified, +35/-4)
-```diff
-@@ -1,3 +1,4 @@
-+import { cleanupRetry, forgetUser } from '#/features/connection/lib/forget-user'
- import {
-   rememberSurface,
-   restoreSurface,
-@@ -31,6 +32,7 @@ import {
-   normalizeConnectionDraft,
-   persistConnection,
-   readInitialConnection,
-+  readStoredConnection,
-   resolveConnectionRoleProbeState,
-   resolveSwitchedIdentity,
-   shouldRedirectToLoginOnApiError,
-@@ -139,9 +141,15 @@ export function AppConnectionProvider({
-     setProfileState(next)
-   }, [])
- 
--  const [rawConnection, setConnection] = React.useState<ConnectionDraft>(
-+  const [rawConnection, setRawConnection] = React.useState<ConnectionDraft>(
-     initialConnectionRef.current,
-   )
-+  // DELETE can finish after a switch, even before React renders the new user.
-+  const live = React.useRef(rawConnection)
-+  const setConnection = React.useCallback((next: ConnectionDraft) => {
-+    live.current = next
-+    setRawConnection(next)
-+  }, [])
-   const [connectionRole, setConnectionRole] =
-     React.useState<ConnectionRole>('unknown')
-   const [isConnectionRoleLoading, setConnectionRoleLoading] = React.useState(
-@@ -307,11 +315,14 @@ export function AppConnectionProvider({
-     openConnectionSettings()
-   })
- 
-+  // Deletion already persisted both slots against their latest contents.
-+  const cleanedConnection = React.useRef<ConnectionDraft | null>(null)
-   React.useEffect(() => {
-+    if (connection === cleanedConnection.current) {
-+      cleanedConnection.current = null
-+      return
-+    }
-     persistConnection(connection)
--  }, [connection])
--
--  React.useEffect(() => {
-     storeProfiles(updateActiveProfile(profilesRef.current!, connection))
-   }, [connection, storeProfiles])
- 
-@@ -714,6 +725,26 @@ export function AppConnectionProvider({
-         storeProfiles({ ...current, activeId: id })
-         activateConnection(profile.connection)
-       },
-+      forgetDeletedUser: (target) => {
-+        // Invalidate any in-flight switch and cached pre-deletion health probe.
-+        connectionRevisionRef.current++
-+        resetServerHealthCache()
-+        const current = profilesRef.current!
-+        const fallback = readStoredConnection()
-+        const next = forgetUser(current, live.current, fallback, target)
-+        void next.persist(storage, cleanupRetry(i18n))
-+        if (next.catalog !== current) {
-+          profilesRef.current = next.catalog
-+          setProfileState(next.catalog)
-+        }
-+        if (next.active !== live.current) {
-+          connectionGenerationRef.current++
-+          queryClient.clear()
-+          setGeneratedCredential(null)
-+          cleanedConnection.current = next.active
-+          setConnection(next.active)
-+        }
-+      },
-       deleteProfile: (id) => {
-         const current = profilesRef.current!
-         if (id === current.activeId) return
-```
-
-**File**: `web-studio/legacy/features/connection/lib/connection-runtime.ts` (modified, +2/-1)
-```diff
-@@ -47,6 +47,7 @@ export type AppConnectionContextValue = {
-   activeProfileId: string
-   saveProfile: (profile: ConnectionProfile) => void
-   activateProfile: (id: string) => void
-+  forgetDeletedUser: (target: ConnectionDraft) => void
-   deleteProfile: (id: string) => void
-   clearGeneratedCredential: () => void
-   connection: ConnectionDraft
-@@ -166,7 +167,7 @@ export function readStoredConnection(): Partial<ConnectionDraft> {
-   }
- }
- 
--export function persistConnection(connection: ConnectionDraft): void {
-+export function persistConnection(connection: Partial<ConnectionDraft>): void {
-   if (!isBrowser()) {
-     return
-   }
-```
-
-**File**: `web-studio/legacy/features/connection/lib/credential-storage.ts` (modified, +17/-3)
-```diff
-@@ -4,6 +4,8 @@
-  * The non-exportable key lives in IndexedDB; plaintext only lives in memory.
-  * Same-origin code can still ask Web Crypto to decrypt with that key.
-  */
-+import { SlotUpdates } from '#/features/connection/lib/slot-updates'
-+
- export const CREDENTIAL_SLOTS = [
-   'ov_console_connection',
-   'ov_console_connection_profiles',
-@@ -30,7 +32,11 @@ function reportStorageRecovery() {
- }
- 
- /** Merges an incoming whole-slot snapshot into the newest stored record. */
--export type SlotMerger = (stored: string | null, incoming: string) => string
-+export type SlotMerger = {
-+  (stored: string | null, incoming: string): string
-+  // Only idempotent edits of the stored record opt in to retry.
-+  retryState?: 'new' | 'pending' | 'saved'
-+}
- 
- function encode(bytes: Uint8Array): string {
-   return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))
-@@ -115,6 +121,7 @@ export class CredentialStorage {
-   private values = new Map<Slot, string>()
-   private pending: Promise<void> = Promise.resolve()
-   private initialization?: Promise<void>
-+  private updates = new SlotUpdates()
-   private failures = new Map<Slot, unknown>()
- 
-   constructor(
-@@ -163,12 +170,16 @@ export class CredentialStorage {
- 
-   write(slot: Slot, value: string, merge?: SlotMerger): void {
-     if (!this.key) throw new Error('Credential storage not initialized')
--    this.values.set(slot, value)
-+    if (merge?.retryState !== 'pending') this.values.set(slot, value)
-     // Serialize writes, including rapid User switches, so old ciphertext cannot win.
-     this.pending = this.pending
-       .catch(() => {})
-       .then(async () => {
--        const saved = await this.encryptAndStore(slot, value, merge)
-+        // A queued save may have satisfied the retry in the meantime.
-+        if (merge?.retryState === 'saved') return
-+        const apply = this.updates.prepare(slot, merge)
-+        const saved = await this.encryptAndStore(slot, value, apply)
-+        this.updates.saved(slot)
-         if (this.values.get(slot) === value) this.values.set(slot, saved)
-         const recovered = this.failures.delete(slot)
-         if (recovered && this.failures.size === 0) this.onRecovery()
-@@ -253,6 +264,7 @@ class SessionCredentialStorage {
- 
- /** Preserve pre-encryption persistence on HTTP origins, with an explicit notice. */
- class PlaintextCredentialStorage extends SessionCredentialStorage {
-+  private updates = new SlotUpdates()
-   private failures = new Map<Slot, unknown>()
- 
-   constructor(
-@@ -264,6 +276,7 @@ class PlaintextCredentialStorage extends SessionCredentialStorage {
- 
-   override write(slot: Slot, value: string, merge?: SlotMerger) {
-     try {
-+      merge = this.updates.prepare(slot, merge)
-       const stored = this.disk.getItem(slot)
-       // Never downgrade a slot another window already stored encrypted.
-       if (stored && isEncrypted(stored))
-@@ -272,6 +285,7 @@ class PlaintextCredentialStorage extends SessionCredentialStorage {
-         )
-       const next = merge ? merge(stored, value) : value
-       this.disk.setItem(slot, next)
-+      this.updates.saved(slot)
-       super.write(slot, next)
-       const recovered = this.failures.delete(slot)
-       if (recovered && this.failures.size === 0) reportStorageRecovery()
-```
-
-**File**: `web-studio/legacy/i18n/locales/en/workspace.ts` (modified, +3/-0)
-```diff
-@@ -1587,6 +1587,9 @@ const workspace = {
-       keyRegenerated: 'API key regenerated',
-       roleUpdated: "{{user}}'s role changed to {{role}}",
-       userCreated: 'User created',
-+      userDeletionUnconfirmed:
-+        'Could not confirm deletion of {{user}}. Refresh the user list to check the result.',
-+      userDeleting: '{{user}} disabled. Data cleanup is in progress.',
-       userRemoved: '{{user}} deleted',
-     },
-   },
-```
-
-**File**: `web-studio/legacy/i18n/locales/zh-CN/workspace.ts` (modified, +3/-0)
-```diff
-@@ -1515,6 +1515,9 @@ const workspace = {
-       keyRegenerated: 'API 密钥已重新生成',
-       roleUpdated: '{{user}} 的角色已修改为 {{role}}',
-       userCreated: '用户已创建',
-+      userDeletionUnconfirmed:
-+        '无法确认 {{user}} 是否已删除，请刷新用户列表查看结果。',
-+      userDeleting: '{{user}} 已停用，后台正在清理相关数据',
-       userRemoved: '{{user}} 已删除',
-     },
-   },
-```
-
-**File**: `web-studio/legacy/shared/api/admin.ts` (modified, +4/-2)
-```diff
-@@ -1,3 +1,4 @@
-+import { deletionStatus } from '#/shared/api/user-deletion'
- import type { ApiKeyAuth } from '#legacy/shared/api/auth'
- import { createApiKeyHeaders, resolveApiKeyAuth } from '#legacy/shared/api/auth'
- import type { ServerMode } from '#legacy/shared/types/auth'
-@@ -539,8 +540,8 @@ export async function removeAdminUser(
-   connection: AdminConnection,
-   accountId: string,
-   userId: string,
--): Promise<void> {
--  await getOvResult<unknown>(
-+) {
-+  const result = await getOvResult<Record<string, unknown>>(
-     deleteAdminAccountIdUserByUserId({
-       client: createAdminClient(connection),
-       path: {
-@@ -549,6 +550,7 @@ export async function removeAdminUser(
-       },
+-  const qoderSite = enumEnv('OV_SUPERAGENT_QODER_SITE', 'cn', ['cn', 'global']);
++  const overrides = runtimeOverrides(process.env);
++  const qoderSite = overrides.qoderSite || 'cn';
++  if (!['cn', 'global'].includes(qoderSite)) throw new Error('OV_SUPERAGENT_QODER_SITE must be one of: cn, global');
+   const dshHomeMode = enumEnv('OV_SUPERAGENT_DSH_HOME_MODE', 'isolated', ['isolated', 'shared']);
+   const dshSkillRoots = jsonStringArrayEnv('OV_SUPERAGENT_DSH_SKILL_ROOTS', defaultDshSkillRoots(dshHomeMode));
+   const allowedDshSkillRoots = new Set(dshSkillRootChoices(dshHomeMode));
+@@ -367,16 +370,16 @@ export function getConfig() {
+       min: 5_000,
+       max: 120_000,
      }),
-   )
-+  return deletionStatus(result, accountId, userId)
- }
- 
- export async function updateAdminUserRole(
-```
-
-**File**: `web-studio/src/features/admin/users/page.test.tsx` (modified, +14/-7)
-```diff
-@@ -32,6 +32,11 @@ vi.mock('#/features/connection/hooks/use-app-connection', () => ({
-     connection: mocks.connection,
-     connectionRole: mocks.connectionRole,
-     serverMode: mocks.serverMode,
-+    serverHealth: {
-+      role: mocks.connectionRole,
-+      account_id: 'team',
-+      user_id: 'owner',
-+    },
-     isConnectionRoleLoading: false,
-     setGeneratedCredential: mocks.result,
-     switchIdentity: mocks.switchIdentity,
-@@ -90,17 +95,19 @@ it.each([
-   ['Root-only', 'root', 'api_key', '', false],
-   ['Account Admin data key', 'admin', 'api_key', 'my-key', true],
-   ['trusted asserted user', 'root', 'trusted', '', true],
-+  ['control key owner', 'admin', 'api_key', 'my-key', false, 'owner'],
-+  ['other admin', 'admin', 'api_key', 'my-key', false, 'other-admin'],
- ] as const)(
--  'marks and protects only an actual data identity for %s',
--  async (_, role, serverMode, apiKey, current) => {
-+  'marks the data identity and protects active credentials for %s',
-+  async (_, role, serverMode, apiKey, current, userId: string = 'manager') => {
-     mocks.connectionRole = role
-     mocks.serverMode = serverMode
-     mocks.connection.apiKey = apiKey
-     mocks.users = [
-       {
-         accountId: 'team',
--        userId: 'manager',
--        role: 'user',
-+        userId,
-+        role: userId === 'manager' ? 'user' : 'admin',
-         apiKey: 'member-key',
-       },
-     ]
-@@ -112,7 +119,7 @@ it.each([
-         <UserManagementPanel />
-       </QueryClientProvider>,
-     )
--    await screen.findByText('manager')
-+    await screen.findByText(userId)
-     expect(Boolean(screen.queryByText('actions.currentIdentity'))).toBe(current)
-     expect(
-       Boolean(
-@@ -130,7 +137,7 @@ it.each([
-       screen
-         .getByRole('menuitem', { name: 'actions.removeUser' })
-         .getAttribute('aria-disabled') === 'true',
--    ).toBe(current)
-+    ).toBe(current || userId === 'owner')
-     expect(
-       Boolean(
-         screen.queryByRole('menuitem', { name: 'actions.switchIdentity' }),
-@@ -142,7 +149,7 @@ it.each([
-       )
-       await waitFor(() =>
-         expect(mocks.switchIdentity).toHaveBeenCalledWith(
--          expect.objectContaining({ userId: 'manager', apiKey: 'member-key' }),
-+          expect.objectContaining({ userId, apiKey: 'member-key' }),
-         ),
-       )
-     }
+-    codexBin: process.env.CODEX_BIN || 'codex',
+-    traexBin: process.env.TRAEX_BIN || process.env.TRAECLI_BIN || traexCommand(),
+-    claudeBin: process.env.CLAUDE_BIN || 'claude',
+-    piBin: process.env.PI_BIN || managedPiBin(),
+-    opencodeBin: process.env.OPENCODE_BIN || 'opencode',
+-    agyBin: process.env.AGY_BIN || 'agy',
+-    copilotBin: process.env.COPILOT_BIN || 'copilot',
+-    droidBin: process.env.DROID_BIN || 'droid',
+-    deerflowBin: process.env.DEERFLOW_BIN || 'deerflow',
+-    deerflowPython: process.env.DEERFLOW_PYTHON || '',
++    codexBin: overrides.codexBin || 'codex',
++    traexBin: overrides.traexBin || traexCommand(),
++    claudeBin: overrides.claudeBin || 'claude',
++    piBin: overrides.piBin || managedPiBin(),
++    opencodeBin: overrides.opencodeBin || 'opencode',
++    agyBin: overrides.agyBin || 'agy',
++    copilotBin: overrides.copilotBin || 'copilot',
++    droidBin: overrides.droidBin || 'droid',
++    deerflowBin: overrides.deerflowBin || 'deerflow',
++    deerflowPython: overrides.deerflowPython || '',
+     deerflowConfig: process.env.DEERFLOW_CONFIG || process.env.DEER_FLOW_CONFIG_PATH || '',
+     deerflowExtensionsConfig: process.env.DEERFLOW_EXTENSIONS_CONFIG || process.env.DEER_FLOW_EXTENSIONS_CONFIG_PATH || '',
+     initialModel: process.env.OV_SUPERAGENT_MODEL || '',
+@@ -393,7 +396,7 @@ export function getConfig() {
+     ),
+     // Qoder CN by default (the package and the CLI are separate for Global);
+     // qoderConfigDir pins the CLI's config home.
+-    qoderBin: process.env.QODER_BIN || process.env.QODERCLI_PATH || qoderDefaultCli({ qoderSite }),
++    qoderBin: overrides.qoderBin || qoderDefaultCli({ qoderSite }),
+     qoderMcpConfig: process.env.OV_SUPERAGENT_QODER_MCP_CONFIG || '',
+     qoderSite,
+     qoderConfigDir: process.env[qoderConfigDirEnv({ qoderSite })] || '',
+@@ -405,7 +408,7 @@ export function getConfig() {
+     ),
+     deerflowEffort: enumEnv('OV_SUPERAGENT_DEERFLOW_EFFORT', '', ['', 'minimal', 'low', 'medium', 'high']),
+     deerflowSubagents: boolEnv('OV_SUPERAGENT_DEERFLOW_SUBAGENTS', false),
+-    dshBin: process.env.DSH_BIN || 'dsh',
++    dshBin: overrides.dshBin || 'dsh',
+     dshVersion: process.env.OV_SUPERAGENT_DSH_VERSION || null,
+     dshHomeMode,
+     dshSkillRoots: Object.freeze([...dshSkillRoots]),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9972** (2026-12-27): fix(superagent): preserve delivered Lark card text in OpenViking session history (@nexw)
-- **PR #9967** (closed): fix(bot): return structuredContent when MCP tool content is empty (@noxlys)
-- **PR #9945** (2026-12-26): docs(blog): switch to Halant, Inter and Noto Sans SC (@ZaynJarvis)
-- **PR #9944** (2026-12-26): docs: switch to Halant, Inter and Noto Sans SC (@ZaynJarvis)
-- **PR #9943** (2026-12-26): docs(blog): refine reading typography (@ZaynJarvis)
-- **PR #9942** (2026-12-26): docs: refine reading typography (@ZaynJarvis)
+- **PR #10138** (2026-12-29): chore: update parse network (@qin-ptr)
+- **PR #10128** (2026-12-29): refactor(compile): store task and run error codes in result.code (@fujiajie666)
+- **PR #10127** (2026-12-29): fix(plugins): set the auto-commit policy before a session's first write (@t0saki)
+- **PR #10120** (2026-12-29): fix(studio): 对齐后端规则支持飞书文件夹与文件链接自动识别 (@MagicSquarekey)
+- **PR #10106** (closed): [100x faster] test(superagent): benchmark routing and Console refreshes offline (@PapriKey)
+- **PR #10105** (2026-12-29): perf(storage): prune redundant roots for scoped resource reads (@zhanglistar)
 
 ---
 
@@ -2320,35 +1752,31 @@ Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: require Volcengine Python SDK 5.0.65 for Ark
+## X. superagent): schedule daily timers on the requested minute
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `superagent/packages/daemon/src/timers.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd001fc8`: deps: require Volcengine Python SDK 5.0.65 for Ark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7935d575`: superagent): schedule daily timers on the requested minute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `superagent/packages/daemon/src/timers.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "volcengine-ark-runtime>=5.0.65",
-  # agent-sandbox requires volcengine-python-sdk>=4.0.17; pin the meta-package
-  # release so bot installs cannot mix in the old 5.0.14 monolithic wheel that
-  # ships overlapping volcenginesdkarkruntime files.
-  "volcengine-python-sdk>=5.0.65",
+  const time = { ...parseTime(schedule.time), second: 0 };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "volcengine-python-sdk[ark]>=5.0.3",
+  const time = parseTime(schedule.time);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd001fc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7935d575` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

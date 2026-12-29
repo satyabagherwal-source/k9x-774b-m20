@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T07:07:39.044Z",
+  "timestamp": "2026-12-29T09:21:43.521Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-salvo-rs-salvo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [salvo-rs-salvo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T07:07:39.044Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T09:21:43.521Z`  
 > **Learning ID**: `LEARN-EVO-salvo-rs-salvo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from salvo-rs-salvo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
-> **Source Version**: `905b16c8`  
+> **Source Version**: `006ca08b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T07:07:25.052Z  
+> **Timestamp**: 2026-12-29T09:21:21.435Z  
 > **Learning ID**: `learn-github-salvo-rs-salvo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T07:07:25.047Z  
+> **Harvest Timestamp**: 2026-12-29T09:21:21.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4490 stars
+- **Stars / Engagement**: 4489 stars
 
 ---
 
@@ -2008,495 +2008,565 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f71a574` (2026-12-26)
-**Commit Message**: fix(proxy): discard untrusted forwarding headers before proxying (#2133)
+### Incident Patch 1: `a91883a2` (2026-12-28)
+**Commit Message**: fix(core): avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors (#2178)
 
-* fix(proxy): discard untrusted forwarding headers before proxying
+* fix(core): avoid logging client-cancelled or timed-out HTTP/3 streams as server errors
 
-* test(proxy): check that disabled forwarding strips inbound headers
+* fix(core): classify HTTP/3 timeouts by error type on connections and streams
 
-**File**: `crates/proxy/README.md` (modified, +5/-4)
+* fix(core): handle idle HTTP/3 closure during setup and shutdown
+
+**File**: `crates/core/src/conn/quinn/builder.rs` (modified, +205/-18)
 ```diff
-@@ -136,10 +136,11 @@ upstream host and includes a non-default port, for example `example.com:8080`
- (per RFC 7230 / RFC 9110). Configure `default_host_header_getter` if you want to
- forward only the bare host name without the port.
- 
--Client IP forwarding overwrites any inbound `X-Forwarded-For` value with the
--direct client IP from the connection. This avoids trusting a client-supplied
--forwarding chain. When the peer has no IP address, such as a Unix socket, the
--header is omitted instead of forwarding the inbound value.
-+The proxy strips inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*` headers
-+even when client IP forwarding is disabled (the default). Enable
-+`client_ip_forwarding(true)` to send a single `X-Forwarded-For` value derived
-+from the direct peer. If the peer has no IP address, as with a Unix socket,
-+the proxy omits the header.
- 
- ### Request bodies
- 
-```
-
-**File**: `crates/proxy/src/lib.rs` (modified, +32/-3)
-```diff
-@@ -619,7 +619,8 @@ where
- 
-     /// Enable x-forwarded-for header forwarding.
-     ///
--    /// When enabled, the proxy overwrites any inbound `X-Forwarded-For` value with the direct
-+    /// In both modes, inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*`
-+    /// fields are stripped. Enabling this setting generates `X-Forwarded-For` from the direct
-     /// client IP from the connection instead of trusting a client-supplied forwarding chain.
-     /// If the peer has no IP address (for example, a Unix socket), the header is omitted.
-     #[inline]
-@@ -741,7 +742,9 @@ where
-             if key == HOST
-                 || key == CONTENT_LENGTH
-                 || is_hop_by_hop_header(key, &connection_headers)
--                || (self.client_ip_forwarding_enabled && key == X_FORWARDED_FOR_HEADER_NAME)
-+                || key == "forwarded"
-+                || key == "x-real-ip"
-+                || key.as_str().starts_with("x-forwarded-")
-             {
-                 continue;
-             }
-@@ -1802,15 +1805,41 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
-         let mut request = Request::new();
-         let depot = Depot::new();
- 
--        // Test functionality not broken
-+        let forwarded = [
-+            "forwarded",
-+            "x-real-ip",
-+            "x-forwarded-for",
-+            "x-forwarded-proto",
-+            "x-forwarded-host",
-+            "x-forwarded-port",
-+        ];
-+        for name in forwarded {
-+            request
-+                .headers_mut()
-+                .append(name, HeaderValue::from_static("untrusted"));
-+        }
-         let proxy_without_forwarding =
-             Proxy::new(vec!["http://example.com"], HyperClient::default());
- 
-         assert!(!proxy_without_forwarding.client_ip_forwarding_enabled);
-+        let outgoing = proxy_without_forwarding
-+            .build_proxied_request(&mut request, &depot)
-+            .await
-+            .unwrap();
-+        for name in forwarded {
-+            assert!(!outgoing.headers().contains_key(name));
-+        }
- 
-         let proxy_with_forwarding = proxy_without_forwarding.client_ip_forwarding(true);
- 
-         assert!(proxy_with_forwarding.client_ip_forwarding_enabled);
-+        let outgoing = proxy_with_forwarding
-+            .build_proxied_request(&mut request, &depot)
-+            .await
-+            .unwrap();
-+        for name in forwarded {
-+            assert!(!outgoing.headers().contains_key(name));
-+        }
- 
-         let proxy =
-             Proxy::with_client_ip_forwarding(vec!["http://example.com"], HyperClient::default());
-```
-
-**File**: `crates/proxy/tests/forwarded_client_ip.rs` (modified, +6/-10)
-```diff
-@@ -63,16 +63,12 @@ async fn ip_peer_replaces_the_entire_untrusted_chain() {
- }
- 
- #[tokio::test]
--async fn disabled_forwarding_preserves_both_original_header_values() {
--    let response = forwarded_response(SocketAddr::Unknown, false).await;
--    let values = response.headers().get_all("x-upstream-xff");
--    assert_eq!(
--        values
--            .iter()
--            .map(|value| value.to_str().unwrap())
--            .collect::<Vec<_>>(),
--        ["127.0.0.1", "10.0.0.1, 127.0.0.1"]
--    );
-+async fn disabled_forwarding_drops_inbound_values_and_omits_the_peer_ip() {
-+    let address = "192.0.2.7:12345".parse::<std::net::SocketAddr>().unwrap();
-+    for remote in [SocketAddr::Unknown, address.into()] {
-+        let response = forwarded_response(remote, false).await;
-+        assert!(!response.headers().contains_key("x-upstream-xff"));
-+    }
- }
- 
- #[cfg(unix)]
-```
-
----
-
-### Incident Patch 2: `df47ed06` (2026-12-26)
-**Commit Message**: fix(core): handle missing files without a blocking existence check (#2131)
-
-* fix(core): handle missing files without a blocking existence check
-
-* fix(core): return 404 for non-directory path components
-
-**File**: `crates/core/src/fs/named_file.rs` (modified, +23/-7)
-```diff
-@@ -2,7 +2,7 @@ use std::borrow::Cow;
- use std::cmp;
- use std::ffi::OsStr;
- use std::fs::Metadata;
--use std::io::{Read as StdRead, Seek as StdSeek, SeekFrom};
-+use std::io::{ErrorKind, Read as StdRead, Seek as StdSeek, SeekFrom};
+@@ -2,7 +2,7 @@
+ use std::borrow::Cow;
+ use std::fmt::{self, Debug, Formatter};
+ use std::future::{Future, pending};
+-use std::io::{Error as IoError, Result as IoResult};
++use std::io::{Error as IoError, ErrorKind, Result as IoResult};
  use std::ops::{Deref, DerefMut};
- #[cfg(unix)]
- use std::os::unix::fs::MetadataExt;
-@@ -346,13 +346,14 @@ impl NamedFileBuilder {
- 
-     /// Build a new `NamedFile` and send it.
-     pub async fn send(self, req_headers: &HeaderMap, res: &mut Response) {
--        if self.file.is_none() && !self.path.exists() {
--            res.render(StatusError::not_found());
--        } else {
--            match self.build().await {
--                Ok(file) => file.send(req_headers, res).await,
--                Err(_) => res.render(StatusError::internal_server_error()),
-+        match self.build().await {
-+            Ok(file) => file.send(req_headers, res).await,
-+            Err(Error::Io(error))
-+                if matches!(error.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) =>
-+            {
-+                res.render(StatusError::not_found())
-             }
-+            Err(_) => res.render(StatusError::internal_server_error()),
-         }
-     }
- 
-@@ -1171,6 +1172,21 @@ mod tests {
- 
-     use super::*;
- 
-+    #[tokio::test]
-+    async fn builder_send_missing_file_returns_not_found() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let file = dir.path().join("file");
-+        std::fs::write(&file, b"contents").unwrap();
-+
-+        for path in [dir.path().join("missing"), file.join("child")] {
-+            let mut res = Response::new();
-+            NamedFile::builder(path)
-+                .send(&HeaderMap::new(), &mut res)
-+                .await;
-+            assert_eq!(res.status_code, Some(StatusCode::NOT_FOUND));
-+        }
-+    }
-+
-     #[tokio::test]
-     async fn supplied_file_uses_handle_bytes_and_logical_name() {
-         use crate::test::ResponseExt;
-```
-
----
-
-### Incident Patch 3: `6ff6548e` (2026-12-26)
-**Commit Message**: Fix HTTP/3 Content-Length assertions and workspace formatting checks (#2154)
-
-* test(core): distinguish missing HTTP/3 content lengths from invalid ones
-
-* style: apply nightly rustfmt to recently merged changes
-
-**File**: `crates/cache/src/lib.rs` (modified, +3/-10)
-```diff
-@@ -942,16 +942,9 @@ where
-                 }
-                 FlightPermit::Bypass => None,
-             };
--            let cached_data = call_next_and_cache(
--                &self.store,
--                key,
--                self.cache_private,
--                req,
--                depot,
--                res,
--                ctrl,
--            )
--            .await;
-+            let cached_data =
-+                call_next_and_cache(&self.store, key, self.cache_private, req, depot, res, ctrl)
-+                    .await;
-             if let Some(guard) = guard {
-                 guard.finish(cached_data);
-             }
-```
-
-**File**: `crates/core/tests/h3_request_body_size_hint.rs` (modified, +40/-29)
-```diff
-@@ -12,6 +12,7 @@ use rustls::pki_types::pem::PemObject;
- use salvo_core::conn::quinn::QuinnAcceptor;
- use salvo_core::conn::rustls::{Keycert, RustlsConfig, default_crypto_provider};
- use salvo_core::prelude::*;
-+use salvo_http3::error::{Code, StreamError};
- use serde_json::{Value, json};
- use tokio::time::timeout;
+ use std::sync::{Arc, Mutex};
+ use std::task::Poll;
+@@ -11,7 +11,9 @@ use bytes::Bytes;
+ use futures_util::future::poll_fn;
+ use futures_util::stream::{FuturesUnordered, StreamExt};
+ use salvo_http3::ConnectionState;
++use salvo_http3::error::{Code, ConnectionError, LocalError, StreamError};
+ use salvo_http3::ext::Protocol;
++use salvo_http3::quic::ConnectionErrorIncoming;
+ use salvo_http3::server::RequestStream;
+ use tokio::task::JoinSet;
  use tokio_util::sync::CancellationToken;
-@@ -48,8 +49,11 @@ async fn inspect_body(req: &mut Request, res: &mut Response) {
-     })));
+@@ -138,11 +140,14 @@ impl Builder {
+         if let Some(tls_info) = crate::conn::TlsInfo::from_quinn(&raw_conn) {
+             conn_ctrl.set_tls_info(tls_info);
+         }
+-        let mut conn = self
++        let mut conn = match self
+             .inner
+             .build::<salvo_http3::quinn::Connection, bytes::Bytes>(inner)
+             .await
+-            .map_err(|e| IoError::other(format!("invalid connection: {e}")))?;
++        {
++            Ok(conn) => conn,
++            Err(error) => return finish_connection("invalid connection", error),
++        };
+ 
+         // Own every request task for the connection's entire lifetime. Dropping
+         // this future (including a server force-stop) or aborting the connection
+@@ -190,7 +195,9 @@ impl Builder {
+                         Ok(Some(resolver)) => resolving.push(resolver.resolve_request()),
+                         Ok(None) => break,
+                         Err(error) => {
+-                            if !error.is_h3_no_error() {
++                            if is_benign_connection_close(&error) {
++                                tracing::debug!(%error, "HTTP/3 connection closed");
++                            } else {
+                                 tracing::error!("Connection errored with {}", error);
+                             }
+                             return Ok(());
+@@ -222,7 +229,9 @@ impl Builder {
+                             // graceful shutdown to an abort, which must still close promptly.
+                             tokio::select! {
+                                 result = conn.shutdown(0) => {
+-                                    result.map_err(|e| IoError::other(format!("failed to shutdown HTTP/3 connection: {e}")))?;
++                                    if let Err(error) = result {
++                                        return finish_connection("failed to shutdown HTTP/3 connection", error);
++                                    }
+                                     shutting_down = true;
+                                 }
+                                 _ = conn_ctrl.aborted() => {
+@@ -247,7 +256,9 @@ impl Builder {
+                     // must still tear the connection down immediately.
+                     tokio::select! {
+                         result = conn.shutdown(0) => {
+-                            result.map_err(|e| IoError::other(format!("failed to shutdown HTTP/3 connection: {e}")))?;
++                            if let Err(error) = result {
++                                return finish_connection("failed to shutdown HTTP/3 connection", error);
++                            }
+                             shutting_down = true;
+                         }
+                         _ = conn_ctrl.aborted() => {
+@@ -318,7 +329,11 @@ impl Builder {
+                                 tokio::select! {
+                                     result = process_request(request, stream, hyper_handler, length) => {
+                                         if let Err(error) = result {
+-                                            tracing::error!(?error, "process request failed");
++                                            if error.kind() == ErrorKind::ConnectionAborted {
++                                                tracing::debug!(?error, "HTTP/3 request cancelled or closed by peer");
++                                            } else {
++                                                tracing::error!(?error, "process request failed");
++                                            }
+                                         }
+                                     }
+                                     _ = request_conn_ctrl.aborted() => {
+@@ -332,7 +347,11 @@ impl Builder {
+                     }
+                 }
+                 Err(error) => {
+-                    tracing::error!("error resolving request: {error:?}");
++                    if is_benign_stream_close(&error) {
++                        tracing::debug!(?error, "HTTP/3 request stream closed before headers completed");
++                    } else {
++                        tracing::error!("error resolving request: {error:?}");
++                    }
+                 }
+             }
+         }
+@@ -413,7 +432,11 @@ async fn pro
+```
+
+**File**: `crates/core/tests/h3_request_lifecycle.rs` (modified, +97/-17)
+```diff
+@@ -66,15 +66,41 @@ enum Stop {
+     HandlerAbort,
  }
  
--/// Sends the chunks as separate DATA frames and returns what the handler observed.
--async fn observe(content_lengths: &[&str], chunks: &'static [&'static str]) -> Value {
-+/// Sends separate DATA frames and returns the handler's observations or a stream error.
-+async fn observe(
-+    content_lengths: &[&str],
-+    chunks: &'static [&'static str],
-+) -> Result<Value, StreamError> {
-     let server_config = RustlsConfig::new(
+-async fn requests_are_released(stop: Stop) {
+-    let server_config = RustlsConfig::new(
++fn endpoints(idle_timeout: Option<Duration>) -> (quinn::Endpoint, quinn::Endpoint) {
++    let mut server_config = RustlsConfig::new(
          Keycert::new()
              .cert(include_bytes!("../certs/cert.pem").as_slice())
-@@ -99,26 +103,20 @@ async fn observe(content_lengths: &[&str], chunks: &'static [&'static str]) -> V
-         for content_length in content_lengths {
-             request = request.header("content-length", *content_length);
-         }
--        let mut stream = sender
--            .send_request(request.body(()).unwrap())
--            .await
--            .unwrap();
-+        let mut stream = sender.send_request(request.body(()).unwrap()).await?;
-         for chunk in chunks {
-             stream
-                 .send_data(Bytes::from_static(chunk.as_bytes()))
--                .await
--                .unwrap();
-+                .await?;
-         }
--        stream.finish().await.unwrap();
--        let response = stream.recv_response().await.unwrap();
-+        stream.finish().await?;
-+        let response = stream.recv_response().await?;
-+        assert_eq!(response.status(), StatusCode::OK);
-         let mut body = Vec::new();
--        while let Some(mut chunk) = stream.recv_data().await.unwrap() {
-+        while let Some(mut chunk) = stream.recv_data().await? {
-             body.extend_from_slice(&chunk.copy_to_bytes(chunk.remaining()));
-         }
--        (
--            response.status(),
--            serde_json::from_slice::<Value>(&body).unwrap(),
--        )
-+        Ok(serde_json::from_slice::<Value>(&body).unwrap())
-     })
-     .await;
- 
-@@ -130,14 +128,12 @@ async fn observe(content_lengths: &[&str], chunks: &'static [&'static str]) -> V
-         .unwrap();
-     connection.close(0u32.into(), b"test complete");
-     driver_task.abort();
--    let (status, observation) = observation.expect("the request must finish");
--    assert_eq!(status, StatusCode::OK);
--    observation
-+    observation.expect("the request must finish")
- }
- 
- #[tokio::test]
- async fn announced_length_is_reported_and_counts_down() {
--    let observed = observe(&["7"], &["payload"]).await;
-+    let observed = observe(&["7"], &["payload"]).await.unwrap();
-     assert_eq!(observed["body"], "payload");
-     assert_eq!(observed["before"], 7);
-     assert_eq!(observed["after"], 0);
-@@ -150,34 +146,49 @@ async fn announced_length_is_reported_and_counts_down() {
- 
- #[tokio::test]
- async fn announced_empty_body_has_an_exact_length_of_zero() {
--    let observed = observe(&["0"], &[]).await;
-+    let observed = observe(&["0"], &[]).await.unwrap();
-     assert_eq!(observed["before"], 0);
-     assert_eq!(observed["after"], 0);
- }
- 
- #[tokio::test]
--async fn length_stays_unknown_without_a_usable_content_length() {
--    for content_lengths in [&[][..], &["7", "7"][..], &["seven"][..], &["+7"][..]] {
--        let observed = observe(content_lengths, &["payload"]).await;
--        assert_eq!(observed["body"], "payload", "{content_lengths:?}");
--        assert_eq!(observed["before"], Value::Null, "{content_lengths:?}");
--        assert_eq!(observed["after"], Value::Null, "{content_lengths:?}");
--        assert_eq!(observed["error"], Value::Null, "{content_lengths:?}");
-+async fn length_stays_unknown_without_content_length() {
-+    let observed = observe(&[], &["payload"]).await.unwrap();
-+    assert_eq!(observed["body"], "payload");
-+    assert_eq!(observed["before"], Value::Null);
-+    assert_eq!(observed["after"], Value::Null);
-+    assert_eq!(observed["error"], Value::Null);
+             .key(include_bytes!("../certs/key.pem").as_slice()),
+     )
+     .build_quinn_config()
+     .unwrap();
++    if let Some(duration) = idle_timeout {
++        let mut transport = quinn::TransportConfig::default();
++        transport.max_idle_timeout(Some(duration.try_into().expect("valid idle timeout")));
++        server_config.transport_config(Arc::new(transport));
++    }
+     let endpoint = quinn::Endpoint::server(server_config, "127.0.0.1:0".parse().unwrap()).unwrap();
++
++    let mut roots = rustls::RootCertStore::empty();
++    for certificate in CertificateDer::pem_slice_iter(include_bytes!("../certs/chain.pem")) {
++        roots.add(certificate.unwrap()).unwrap();
++    }
++    let mut tls = rustls::ClientConfig::builder_with_provider(default_crypto_provider())
++        .with_safe_default_protocol_versions()
++        .unwrap()
++        .with_root_certificates(roots)
++        .with_no_client_auth();
++    tls.alpn_protocols = vec![b"h3".to_vec()];
++    let config = quinn::ClientConfig::new(Arc::new(
++        quinn::crypto::rustls::QuicClientConfig::try_from(tls).unwrap(),
++    ));
++    let mut client = quinn::Endpoint::client("127.0.0.1:0".parse().unwrap()).unwrap();
++    client.set_default_client_config(config);
++    (endpoint, client)
 +}
 +
++async fn requests_are_released(stop: Stop) {
++    let (endpoint, client) = endpoints(None);
+     let address = endpoint.local_addr().unwrap();
+     let server = Server::new(QuinnAcceptor::new(
+         endpoint,
+@@ -92,21 +118,6 @@ async fn requests_are_released(stop: Stop) {
+         abort: matches!(stop, Stop::HandlerAbort),
+     })));
+ 
+-    let mut roots = rustls::RootCertStore::empty();
+-    for certificate in CertificateDer::pem_slice_iter(include_bytes!("../certs/chain.pem")) {
+-        roots.add(certificate.unwrap()).unwrap();
+-    }
+-    let mut tls = rustls::ClientConfig::builder_with_provider(default_crypto_provider())
+-        .with_safe_default_protocol_versions()
+-        .unwrap()
+-        .with_root_certificates(roots)
+-        .with_no_client_auth();
+-    tls.alpn_protocols = vec![b"h3".to_vec()];
+-    let config = quinn::ClientConfig::new(Arc::new(
+-        quinn::crypto::rustls::QuicClientConfig::try_from(tls).unwrap(),
+-    ));
+-    let mut client = quinn::Endpoint::client("127.0.0.1:0".parse().unwrap()).unwrap();
+-    client.set_default_client_config(config);
+     let connection = timeout(DEADLINE, client.connect(address, "testserver.com").unwrap())
+         .await
+         .unwrap()
+@@ -215,6 +226,75 @@ async fn requests_are_released(stop: Stop) {
+     driver_task.abort();
+ }
+ 
 +#[tokio::test]
-+async fn repeated_or_invalid_content_length_resets_the_stream() {
-+    for lengths in [&["7", "7"][..], &["7", "8"], &["seven"], &["+7"]] {
-+        let error = observe(lengths, &["payload"]).await.unwrap_err();
-+        assert!(
++async fn first_request_on_a_new_connection_succeeds_after_idle_timeout() {
++    #[handler]
++    async fn hello() -> &'static str {
++        "ok"
++    }
++
++    let (endpoint, client) = endpoints(Some(Duration::from_secs(1)));
++    let address = endpoint.local_addr().expect("bound endpoint");
++    let server = Server::new(QuinnAcceptor::new(
++        endpoint,
++        address,
++        CancellationToken::new(),
++    ));
++    let handle = server.handle();
++    let task = tokio::spawn(server.try_serve(Router::new().get(hello)));
++
++    for round in 0..2 {
++        let (connection, driver_task, _sender) = timeout(DEADLINE, async {
++            let connection = client
++                .connect(address, "testserver.com")
++                .expect("connect")
++                .await
++                .expect("QUIC handshake");
++            let (mut driver, mut sender) =
++                salvo_http3::client::new(salvo_http3::quinn::Connection::new(connection.clone()))
++                    .await
++                    .expect("HTTP/3 handshake");
++            let driver_task = tokio::spawn(async move { driver.wait_idle().await });
++            let request = http::Request::get("https://testserver.com/")
++                .body(())
++                .expect("request");
++            let mut stream = sender.send_request(request).await.expect("first request");
++            stream.finish().await.expect("finish request");
++            let response = stream.recv_response().await.expect("response headers");
++            assert_eq!(response.status(), StatusCode::OK);
++            let mut body = Vec::new();
++            while let Some(mut data) = stream.recv_data().await.expect("response body") {
++                body.extend_from_slice(&data.copy_to_bytes(data.remaining()));
++            }
++            assert_eq!(body, b"ok");
++            (connection, driver_task, sender)
++        })
++        .await
++        .expect("first response before deadline");
++
++        // Keep the sender alive until QUIC reports ex
+```
+
+---
+
+### Incident Patch 2: `6b62ca35` (2026-12-28)
+**Commit Message**: Fix handler delegation and call_next results after FlowCtrl replacement (#2177)
+
+* fix(core): track delegation per handler across FlowCtrl replacement
+
+Scope the delegation flag to each handler future and match calls on the supplied controller slot. Preserve explicit delegation across replacements and count dispatches independently of the final cursor.
+
+* fix(core): keep delegation state on FlowCtrl with a boolean
+
+Use a fresh flag for each handler and propagate delegation to enclosing tuple handlers. Document how replacing the controller changes delegation and test calls before and after replacement.
+
+**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +154/-13)
+```diff
+@@ -44,6 +44,17 @@ impl HandlerChain {
+ /// [`FlowCtrl::call_next`] also ends the flow. Call [`FlowCtrl::call_next`]
+ /// explicitly when setting a successful status ahead of downstream handlers.
+ ///
++/// # Replacing a controller
++///
++/// Delegation state belongs to the controller. Replacing `*ctrl` also replaces
++/// that state. A call to [`FlowCtrl::call_next`] on the old controller does
++/// not carry over, and a saved controller can bring its own delegation state.
++/// Running a separate local chain does not delegate on the supplied controller.
++///
++/// To run pending handlers after setting a successful status, install the
++/// replacement first, then call [`FlowCtrl::call_next`] on it. To discard
++/// the remaining handlers explicitly, call [`FlowCtrl::skip_rest`] on it.
++///
+ /// # Example
+ ///
+ /// ```
+@@ -72,7 +83,7 @@ pub struct FlowCtrl {
+     baseline_status: Option<StatusCode>,
+     is_ceased: bool,
+     is_skipped: bool,
+-    call_next_count: u64,
++    delegated: bool,
+     pub(crate) cursor: usize,
+     pub(crate) handlers: HandlerChain,
+     conn: ConnCtrl,
+@@ -105,7 +116,7 @@ impl FlowCtrl {
+             baseline_status: None,
+             is_ceased: false,
+             is_skipped: false,
+-            call_next_count: 0,
++            delegated: false,
+             cursor: 0,
+             handlers: HandlerChain::Owned(handlers),
+             conn,
+@@ -121,7 +132,7 @@ impl FlowCtrl {
+             baseline_status: None,
+             is_ceased: false,
+             is_skipped: false,
+-            call_next_count: 0,
++            delegated: false,
+             cursor: 0,
+             handlers: HandlerChain::Shared(chain),
+             conn,
+@@ -137,7 +148,7 @@ impl FlowCtrl {
+             baseline_status: None,
+             is_ceased: false,
+             is_skipped: false,
+-            call_next_count: 0,
++            delegated: false,
+             cursor: 0,
+             handlers: HandlerChain::Owned(handlers),
+             conn,
+@@ -158,7 +169,7 @@ impl FlowCtrl {
+             baseline_status: Some(baseline),
+             is_ceased: false,
+             is_skipped: false,
+-            call_next_count: 0,
++            delegated: false,
+             cursor: 0,
+             handlers: HandlerChain::Shared(chain),
+             conn,
+@@ -222,10 +233,12 @@ impl FlowCtrl {
+ 
+         let previous_status = res.status_code;
+         let previous_status_modified = std::mem::take(&mut res.status_modified);
+-        let previous_call_next_count = self.call_next_count;
++        let previous_delegated = std::mem::take(&mut self.delegated);
+         handler.handle(req, depot, res, self).await;
+         let status_modified = res.status_modified || res.status_code != previous_status;
+-        let called_next = self.call_next_count != previous_call_next_count;
++        let called_next = self.delegated;
++        // Check this handler in isolation, then propagate delegation to enclosing tuples.
++        self.delegated |= previous_delegated;
+         res.status_modified |= previous_status_modified;
+ 
+         if self.should_skip_after_handler(res, called_next, status_modified) {
+@@ -256,8 +269,8 @@ impl FlowCtrl {
+ 
+     /// Runs the next handler in the chain.
+     ///
+-    /// Returns `true` if at least one handler ran, and `false` if there was no
+-    /// remaining handler to dispatch to.
++    /// Returns `true` if this call ran at least one handler, even if a handler
++    /// moved or replaced the controller. Returns `false` if no handler ran.
+     ///
+     /// **NOTE**: If the response is already in a terminal state (an error or
+     /// redirection status code, as reported by [`Response::is_stamped`]) when this
+@@ -274,23 +287,24 @@ impl FlowCtrl {
+         depot: &mut Depot,
+         res: &mut Response,
+     ) -> bool {
+-        self.call_next_count = self.call_next_count.wrapping_add(1);
++        self.delegated = true;
+         if self.catching.is_none() {
+             self.catching = Some(res.is_stamped());
+         }
+         if self.should_skip_stamped(res) {
+             self.skip_rest();
+             return false;
+         }
+-        let start = self.cursor;
++        let mut ran = false;
+         while self.cursor < self.handlers.len() {
+             let handler = self.handlers.as_slice()[self.cursor].clone();
+             self.cursor += 1;
++            ran = true;
+             if self.call_handler(handler.as_ref(), req, depot, res).await {
+-                return true;
++                break;
+             }
+         }
+-        self.cursor > start
++        ran
+     }
+ 
+     /// Skip all remaining handlers.
+@@ -339,6 +353,133 @@ mod tests {
+     use crate::routing::FlowCtrl;
+     use crate::{Depot, Handler, Request, Response};
+ 
++    #[handler]
++    async fn stash(depot: &mut Depot, ctrl: &mut FlowCtrl) {
++        depot.insert_typed(std::mem::take(ctrl));
++    }
++
++    #[tokio::test]
++    async fn call_next_reports_a_handler_that_takes_the_controller() {
++        let mut ctrl = FlowCtrl::new(vec![Arc::ne
+```
+
+---
+
+### Incident Patch 3: `0c6e2203` (2026-12-28)
+**Commit Message**: fix(core): disambiguate literal keys in request error paths (#2183)
+
+**File**: `crates/core/src/http/errors/parse_error.rs` (modified, +5/-1)
+```diff
+@@ -11,7 +11,11 @@ use crate::{BoxedError, Depot, Writer};
+ /// Result type with `ParseError` as its error type.
+ pub type ParseResult<T> = Result<T, ParseError>;
+ 
+-/// Errors happened when read data from http request.
++/// Errors encountered while reading an HTTP request.
++///
++/// Deserialization diagnostics can include a field path such as `items[0].name`.
++/// A literal key containing path delimiters uses a quoted subscript, so
++/// `["user.age"]` identifies one key while `user.age` identifies a nested field.
+ #[derive(Error, Debug)]
+ #[non_exhaustive]
+ pub enum ParseError {
+```
+
+**File**: `crates/core/src/serde/path_tracker.rs` (modified, +92/-17)
+```diff
+@@ -1,3 +1,4 @@
++use std::borrow::Cow;
+ use std::fmt::Write as _;
+ 
+ use serde::de::{
+@@ -17,6 +18,41 @@ struct PathNode<'a> {
+     segment: PathSegment<'a>,
+ }
+ 
++// Preserve familiar dotted paths for ordinary names. Quote keys that could
++// introduce another segment or break out of the surrounding diagnostic.
++fn write_field(out: &mut String, name: &str) {
++    if !name.is_empty()
++        && !name.chars().any(|c| {
 +            matches!(
-+                error,
-+                StreamError::RemoteTerminate {
-+                    code: Code::H3_MESSAGE_ERROR,
-+                    ..
-+                }
-+            ),
-+            "{lengths:?}: {error:?}"
-+        );
++                c,
++                '.' | '[' | ']' | '"' | '\\' | '`' | '\u{2028}' | '\u{2029}'
++            ) || c.is_control()
++        })
++    {
++        if !out.is_empty() {
++            out.push('.');
++        }
++        out.push_str(name);
++        return;
++    }
++
++    out.push_str("[\"");
++    for c in name.chars() {
++        match c {
++            '"' => out.push_str("\\\""),
++            '\\' => out.push_str("\\\\"),
++            '\n' => out.push_str("\\n"),
++            '\r' => out.push_str("\\r"),
++            '\t' => out.push_str("\\t"),
++            c if c.is_control() || matches!(c, '`' | '\u{2028}' | '\u{2029}') => {
++                let _ = write!(out, "\\u{:04x}", u32::from(c));
++            }
++            _ => out.push(c),
++        }
++    }
++    out.push_str("\"]");
++}
++
+ fn format_path(leaf: &PathNode<'_>) -> String {
+     let mut segments = Vec::new();
+     let mut cursor = Some(leaf);
+@@ -29,12 +65,7 @@ fn format_path(leaf: &PathNode<'_>) -> String {
+     let mut out = String::new();
+     for segment in segments {
+         match segment {
+-            PathSegment::Field(name) => {
+-                if !out.is_empty() {
+-                    out.push('.');
+-                }
+-                out.push_str(name);
+-            }
++            PathSegment::Field(name) => write_field(&mut out, name),
+             PathSegment::Index(idx) => {
+                 let _ = write!(out, "[{idx}]");
+             }
+@@ -639,7 +670,7 @@ where
+     A: EnumAccess<'de>,
+ {
+     type Error = A::Error;
+-    type Variant = TrackedVariantAccess<'a, A::Variant>;
++    type Variant = TrackedVariantAccess<'a, 'de, A::Variant>;
+ 
+     fn variant_seed<V>(self, seed: V) -> Result<(V::Value, Self::Variant), Self::Error>
+     where
+@@ -657,9 +688,9 @@ where
+         match res {
+             Ok((val, variant)) => {
+                 let variant_name = if let Some(b) = borrowed_variant {
+-                    Some(b.to_owned())
++                    Some(Cow::Borrowed(b))
+                 } else if has_owned_variant {
+-                    Some(owned_variant)
++                    Some(Cow::Owned(owned_variant))
+                 } else {
+                     None
+                 };
+@@ -681,14 +712,14 @@ where
      }
  }
  
- #[tokio::test]
- async fn content_that_does_not_match_the_announced_length_is_an_error() {
-     // The reported length is only exact if it is enforced.
--    let longer = observe(&["3"], &["payload"]).await;
-+    
-```
-
-**File**: `crates/jwt-auth/src/decoder.rs` (modified, +2/-1)
-```diff
-@@ -213,7 +213,8 @@ mod tests {
-         assert!(decoder.validation.validate_nbf);
-         let mut custom = Validation::default();
-         custom.validate_nbf = false;
--        let decoder = ConstDecoder::with_validation(DecodingKey::from_secret(b"secret").unwrap(), custom);
-+        let decoder =
-+            ConstDecoder::with_validation(DecodingKey::from_secret(b"secret").unwrap(), custom);
-         assert!(!decoder.validation.validate_nbf);
-     }
+-struct TrackedVariantAccess<'a, V> {
++struct TrackedVariantAccess<'a, 'de, V> {
+     variant: V,
+     parent: Option<&'a PathNode<'a>>,
+     captured_path: &'a mut Option<String>,
+-    variant_name: Option<String>,
++    variant_name: Option<Cow<'de, str>>,
+ }
  
-```
-
-**File**: `crates/proxy/src/lib.rs` (modified, +26/-7)
-```diff
-@@ -1475,10 +1475,21 @@ mod tests {
-     async fn upgrade_without_downstream_transport_is_rejected_locally() {
-         let proxy = Proxy::new("http://127.0.0.1:0", HyperClient::default());
-         let mut request = Request::new();
--        request.headers_mut().insert(CONNECTION, HeaderValue::from_static("upgrade"));
--        request.headers_mut().insert(UPGRADE, HeaderValue::from_static("websocket"));
-+        request
-+            .headers_mut()
-+            .insert(CONNECTION, HeaderValue::from_static("upgrade"));
-+        request
-+            .headers_mut()
-+            .insert(UPGRADE, HeaderValue::from_static("websocket"));
-         let mut res = Response::new();
--        proxy.handle(&mut request, &mut Depot::new(), &mut res, &mut FlowCtrl::new(vec![])).await;
-+        proxy
-+            .handle(
-+                &mut request,
-+                &mut Depot::new(),
-+                &mut res,
-+                &mut FlowCtrl::new(vec![]),
-+            )
-+            .await;
-         assert_eq!(res.status_code, Some(StatusCode::BAD_REQUEST));
-     }
- 
-@@ -2107,15 +2118,23 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
-             "http://backend.example/api?x=1&y=2"
+-impl<'a, 'de, V> VariantAccess<'de> for TrackedVariantAccess<'a, V>
++impl<'a, 'de, V> VariantAccess<'de> for TrackedVariantAccess<'a, 'de, V>
+ where
+     V: VariantAccess<'de>,
+ {
+@@ -709,7 +740,7 @@ where
+         if let Some(ref name) = self.variant_name {
+             let node = PathNode {
+                 parent: self.parent,
+-                segment: PathSegment::Field(name.as_str()),
++                segment: PathSegment::Field(name),
+             };
+             let res = self.variant.newtype_variant_seed(TrackedSeed {
+                 seed,
+@@ -736,7 +767,7 @@ where
+         if let Some(ref name) = self.variant_name {
+             let node = PathNode {
+                 parent: self.parent,
+-                segment: PathSegment::Field(name.as_str()),
++                segment: PathSegment::Field(name),
+             };
+             let res = self.variant.tuple_variant(
+                 len,
+@@ -775,7 +806,7 @@ where
+         if let Some(ref name) = self.variant_name {
+             let node = PathNode {
+                 parent: self.parent,
+-                segment: PathSegment::Field(name.as_str()),
++                segment: PathSegment::Field(name),
+             };
+             let res = self.variant.struct_variant(
+                 fields,
+@@ -1235,6 +1266,42 @@ mod tests {
          );
- 
--        let fixed = Proxy::new("http://backend.example/api?key=a%2Fb", HyperClient::default())
--            .url_path_prefix("/items");
-+        let fixed = Proxy::new(
-+            "http://backend.example/api?key=a%2Fb",
-+            HyperClient::default(),
-+        )
-+        .url_path_prefix("/items");
-         for (suffix, expected) in [
-             ("/42", "/api/42?key=a%2Fb"),
-             ("/42?x=1", "/api/42?key=a%2Fb&x=1"),
-             ("?x=1", "/api?key=a%2Fb&x=1"),
-         ] {
--            let mut request = salvo_core::test::TestClient::get(format!("http://local.example/items{suffix}")).build();
--            let outgoing = fixed.build_proxied_request(&mut request, &depot).await.unwrap();
-+            let mut request =
-+                salvo_core::test::TestClient::get(format!("http://local.example/items{suffix}"))
-+                    .build();
-+            let outgoing = fixed
-+                .build_proxied_request(&mut request, &depot)
-+                .await
-+                .unwrap();
-             assert_eq!(outgoing.uri().path_and_query().unwrap().as_str(), expected);
-         }
- 
-```
-
-**File**: `crates/session/src/lib.rs` (modified, +13/-9)
-```diff
-@@ -459,13 +459,12 @@ where
-             key,
-             fallback_keys,
-         } = self;
--        let secure_cookie_policy = if cookie_name.starts_with("__Host-")
--            || cookie_name.starts_with("__Secure-")
--        {
--            SecureCookiePolicy::Always
--        } else {
--            secure_cookie_policy
--        };
-+        let secure_cookie_policy =
-+            if cookie_name.starts_with("__Host-") || cookie_name.starts_with("__Secure-") {
-+                SecureCookiePolicy::Always
-+            } else {
-+                secure_cookie_policy
-+            };
-         let signing = match key {
-             Some(key) => {
-                 let hmac = primed_cookie_hmac(key.signing(), &cookie_name)?;
-@@ -1174,11 +1173,16 @@ mod tests {
- 
-     #[test]
-     fn prefixed_cookies_enforce_scope_and_secure() {
--        let builder = || HandlerBuilder::new(MemoryStore::new(), &[42; 64]).cookie_name("__Host-id");
-+        let builder =
-+            || HandlerBuilder::new(MemoryStore::new(), &[42; 64]).cookie_name("__Host-id");
-         assert!(builder().cookie_domain("example.com").build().is_err());
-         assert!(builder().cookie_path("/app").build().is_err());
-         for name in ["__Host-id", "__Secure-id"] {
--            let handler = builder().cookie_name(name).secure_cookie(false).build().unwrap();
-+            let handler = builder()
-+                .cookie_name(name)
-+                .secure_cookie(false)
-+                .build()
-+                .unwrap();
-             assert_eq!(handler.secure_cookie_policy, SecureCookiePolicy::Always);
-         }
      }
-```
-
-**File**: `crates/tus/src/handlers/post.rs` (modified, +5/-4)
-```diff
-@@ -85,13 +85,14 @@ async fn create(req: &mut Request, depot: &mut Depot, res: &mut Response) {
  
-     // Retrieve and parse metadata
-     let metadata = upload_metadata.map(|first| {
--        let mut value = std::borrow::Cow::Borrowed(
--            first.to_str().map_err(|_| ProtocolError::InvalidMetadata)?,
--        );
-+        let mut value =
-+            std::borrow::Cow::Borrowed(first.to_str().map_err(|_| ProtocolError::InvalidMetadata)?);
-         // Treat repeated list fields as one value so duplicate-key checks
-         // and the naming callback see every entry.
-         for field in metadata_fields {
--            if value.len().saturating_add(field.as_bytes().len()) >= super::MAX_UPLOAD_METADATA_HEADER_LEN {
-+            if value.len().saturating_add(field.as_bytes().len())
-+                >= super::MAX_UPLOAD_METADATA_HEADER_LEN
-+            {
-                 return Err(ProtocolError::InvalidMetadata);
-             }
-             let joined = value.to_mut();
++    #[test]
++    fn distinguishes_literal_keys_from_fields_and_indices() {
++        use std::collections::BTreeMap;
++
++        type Map = BTreeMap<String, u32>;
++        for (key, path) in [
++            ("user.age", r#"["user.age"]"#),
++            ("items[0]", r#"["items[0]"]"#),
++            ("", r#"[""]"#),
++            ("a\"b\\c", r#"["a\"b\\c"]"#),
++            ("a\nb", r#"["a\nb"]"#),
++            ("\0", r#"["\u0000"]"#),
++            ("行\u{2028}名", r#"["行\u2028名"]"#),
++            ("a`b", r#"["a\u0060b"]"#),
++            ("normal-key", "normal-key"),
++        ] {
++            let json = serde_json::json!({ (key): false }).to_string();
++            let err = from_json_slice_with_path::<Map>(json.as_bytes()).e
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2173** (2026-12-27): Resolve handler macros through salvo_core when salvo is a dev-dependency (@chrislearn)
-- **PR #2172** (2026-12-27): fix(core): clean up Unix socket paths after failed listener setup (@chrislearn)
-- **PR #2171** (2026-12-27): fix(core): align incoming Host with the request target authority (@chrislearn)
-- **PR #2170** (2026-12-27): fix(flash): bind signed flash messages to the cookie name (@chrislearn)
-- **PR #2169** (2026-12-27): fix(auth): require opt-in for multipart token extraction (@chrislearn)
-- **PR #2168** (2026-12-27): ci: run coverage for Rust and manifest changes in pull requests (@chrislearn)
+- **PR #2184** (2026-12-29): chore(deps): update smallvec requirement from 1 to 2 (@dependabot[bot])
+- **PR #2183** (2026-12-28): fix(core): disambiguate literal keys in request error paths (@chrislearn)
+- **PR #2182** (2026-12-29): feat(core,macros,oapi): add Validated extractor and unified #[derive(Validate)] (@chrislearn)
+- **PR #2181** (2026-12-28): docs(oapi): add OAuth2 password bearer + Swagger UI example and guide (@chrislearn)
+- **PR #2180** (2026-12-28): feat(core): include field paths in request deserialization errors (@chrislearn)
+- **PR #2179** (2026-12-28): feat(core,oapi): add DepotParam extractor for parameter-level Depot extraction (@chrislearn)
 
 ---
 
@@ -2516,38 +2586,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): discard untrusted forwarding headers before proxying
+## X. core): avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors
 
 **RULE**:
-When implementing operations in `crates/proxy/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/conn/quinn/builder.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f71a574`: proxy): discard untrusted forwarding headers before proxying. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a91883a2`: core): avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/proxy/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/conn/quinn/builder.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The proxy strips inbound `Forwarded`, `X-Real-IP` and `X-Forwarded-*` headers
-even when client IP forwarding is disabled (the default). Enable
-`client_ip_forwarding(true)` to send a single `X-Forwarded-For` value derived
-from the direct peer. If the peer has no IP address, as with a Unix socket,
-the proxy omits the header.
+use std::io::{Error as IoError, ErrorKind, Result as IoResult};
+use salvo_http3::error::{Code, ConnectionError, LocalError, StreamError};
+use salvo_http3::quic::ConnectionErrorIncoming;
+        let mut conn = match self
+        {
+            Ok(conn) => conn,
+            Err(error) => return finish_connection("invalid connection", error),
+        };
+                            if is_benign_connection_close(&error) {
+                                tracing::debug!(%error, "HTTP/3 connection closed");
+                            } else {
+                                    if let Err(error) = result {
+                                        return finish_connection("failed to shutdown HTTP/3 connection", error);
+                                    }
+                            if let Err(error) = result {
+                                return finish_connection("failed to shutdown HTTP/3 connection", error);
+                            }
+                                            if error.kind() == ErrorKind::ConnectionAborted {
+                                                tracing::debug!(?error, "HTTP/3 request cancelled or closed by peer");
+                                     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Client IP forwarding overwrites any inbound `X-Forwarded-For` value with the
-direct client IP from the connection. This avoids trusting a client-supplied
-forwarding chain. When the peer has no IP address, such as a Unix socket, the
-header is omitted instead of forwarding the inbound value.
+use std::io::{Error as IoError, Result as IoResult};
+        let mut conn = self
+            .map_err(|e| IoError::other(format!("invalid connection: {e}")))?;
+                            if !error.is_h3_no_error() {
+                                    result.map_err(|e| IoError::other(format!("failed to shutdown HTTP/3 connection: {e}")))?;
+                            result.map_err(|e| IoError::other(format!("failed to shutdown HTTP/3 connection: {e}")))?;
+                                            tracing::error!(?error, "process request failed");
+                    tracing::error!("error resolving request: {error:?}");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f71a574` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a91883a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

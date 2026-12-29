@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "a5b735a4",
+    "sourceVersion": "1e195752",
     "license": "AGPL-3.0",
-    "contentHash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
-    "lastHarvestedAt": "2026-12-27T21:22:41.476Z",
+    "contentHash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
+    "lastHarvestedAt": "2026-12-29T09:21:36.223Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "905b16c8",
+    "sourceVersion": "006ca08b",
     "license": "Apache-2.0",
-    "contentHash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
-    "lastHarvestedAt": "2026-12-27T07:07:27.038Z",
+    "contentHash": "72489a27673a5e6b1e369b3b48c236f98c7b004ae1d759c00ddd11f6767366a5",
+    "lastHarvestedAt": "2026-12-29T09:21:23.970Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -9303,10 +9303,10 @@
     "repository": "Louis-CFM/coucou",
     "platform": "github",
     "sourceUrl": "https://github.com/Louis-CFM/coucou",
-    "sourceVersion": "976f5fbb",
+    "sourceVersion": "5ddc932d",
     "license": "MIT",
-    "contentHash": "b58ae984c0a205f37e22c14c672019741fdb1c6c3702ccebaa9bdbd45a790b36",
-    "lastHarvestedAt": "2026-12-22T08:49:33.995Z",
+    "contentHash": "894a03b922801daf38cb40d037ae6e1ecd94fe81a7e500170dde6b916a8192a7",
+    "lastHarvestedAt": "2026-12-29T09:21:28.991Z",
     "learningId": "learn-github-louis-cfm-coucou"
   },
   "lxml-lxml": {
@@ -9413,10 +9413,10 @@
     "repository": "cheeriojs/dom-serializer",
     "platform": "github",
     "sourceUrl": "https://github.com/cheeriojs/dom-serializer",
-    "sourceVersion": "86fbd30e",
+    "sourceVersion": "105f8251",
     "license": "MIT",
-    "contentHash": "065365ddaf98b5e2a9015ad8746bafef21825bffa4b6138b6b0745675479a47c",
-    "lastHarvestedAt": "2026-12-21T06:56:38.196Z",
+    "contentHash": "78b586cf657a15d52e6f2db785917f713ba9ff6696341b8baf679567ef351fbb",
+    "lastHarvestedAt": "2026-12-29T09:21:26.252Z",
     "learningId": "learn-github-cheeriojs-dom-serializer"
   },
   "paololeonardi-waterfallgrid": {

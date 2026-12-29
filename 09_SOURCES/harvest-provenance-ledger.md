@@ -22579,3 +22579,7 @@ Every entry in this ledger must capture:
 | `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `e10557b6` | Multi-dimensional audit evidence | 2026-12-29T08:59:26.496Z |
 | `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `d2695f51` | Multi-dimensional audit evidence | 2026-12-29T08:59:26.962Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `9446c338` | Multi-dimensional audit evidence | 2026-12-29T08:59:29.900Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `006ca08b` | Multi-dimensional audit evidence | 2026-12-29T09:21:23.970Z |
+| `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `105f8251` | Multi-dimensional audit evidence | 2026-12-29T09:21:26.252Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `5ddc932d` | Multi-dimensional audit evidence | 2026-12-29T09:21:28.991Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1e195752` | Multi-dimensional audit evidence | 2026-12-29T09:21:36.223Z |

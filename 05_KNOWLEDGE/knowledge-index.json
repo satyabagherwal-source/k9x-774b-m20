@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T08:59:47.049Z",
+  "last_updated": "2026-12-29T09:21:59.825Z",
   "total_verified_learnings": 9438,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42307,
+  "total_items": 42315,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "f0b6cdcd",
-      "content_hash": "37a73cbf758c14e3e87a7dec767e73e5a6e1521ccfe4588b61d57a8a2b5f940e",
+      "source_version": "1e195752",
+      "content_hash": "b3e076cc2174c1ea25d8e2da7e706e2ff06e3fdca6bb125e2cf04500f83f067d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T21:56:51.987Z"
+      "persisted_at": "2026-12-29T09:21:37.278Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "a5b735a4",
-      "content_hash": "7d2fd3b43f4052912be925657ae66d77614d8200243ab4d2eca6c72e2b87ac32",
+      "source_version": "1e195752",
+      "content_hash": "de6119c8758f5224e139a399e7253312c868c833031f6c66e4f3768448784eb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:22:43.005Z"
+      "persisted_at": "2026-12-29T09:21:37.817Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -217034,8 +217034,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "905b16c8",
-      "content_hash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
+      "source_version": "006ca08b",
+      "content_hash": "72489a27673a5e6b1e369b3b48c236f98c7b004ae1d759c00ddd11f6767366a5",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -217098,6 +217098,11 @@
           "number": 16128,
           "title": "discard untrusted forwarding headers before proxying",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16407,
+          "title": "avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217105,7 +217110,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T07:07:26.575Z",
+      "verified_at": "2026-12-29T09:21:23.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217133,10 +217138,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "905b16c8",
-      "content_hash": "a956c41ae800bcec391e70713578af37ba2a7ebf2f825460cc42fd75dce7f5b8",
+      "source_version": "006ca08b",
+      "content_hash": "b4f5978391464078820553c84e62d823d4a8bce8d9b832fec0887b8fd478d8c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:07:27.788Z"
+      "persisted_at": "2026-12-29T09:21:25.109Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -217145,10 +217150,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "905b16c8",
-      "content_hash": "89c98dd639acefa96435e4aca0c752a96e05fb2d8c14bb722fde631721b019cb",
+      "source_version": "006ca08b",
+      "content_hash": "6fe3cb984176dc4477f3153bf499365c45ce1cd8714c37aaa823e9927f3a50c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:07:28.104Z"
+      "persisted_at": "2026-12-29T09:21:25.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -217157,10 +217162,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "905b16c8",
-      "content_hash": "e03b0e89d7eb105461bdcdb8527ecd1b42f69c924fec53a03900133d68edccd4",
+      "source_version": "006ca08b",
+      "content_hash": "3ef7a69ed02ef1217b22135d5de94b0ae66f868ecc6c1ae7a499aa860ae89799",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:07:28.386Z"
+      "persisted_at": "2026-12-29T09:21:26.143Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -217536,9 +217541,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "166f4a4863a556bf53303eaf4b76e9cf54aa14ddd29e8e720b315d8120023068",
+      "content_hash": "b42350df3507e7d7088fd0b2cef3ab560f3ef81cb26ff2fdfd27a98789634762",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:07:39.592Z"
+      "persisted_at": "2026-12-29T09:21:44.256Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -217548,9 +217553,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "088c7ae0e236bbd1dc54a16e78db1d27cd9d31eadf4031ceccee4f63771d6594",
+      "content_hash": "4f4e48a241cc5c1b9e521de893d6e446a084b2b6791a3b28f016b0084c8d9cce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T07:07:39.894Z"
+      "persisted_at": "2026-12-29T09:21:44.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -217560,9 +217565,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "da40736cf62d42a88ec909556322411ee965bebee386946940201244340bdc82",
+      "content_hash": "42cff3c1d176fbd7325acd33d266909c4fe048332fdb28e8d9f04c6b2613dd6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:07:40.163Z"
+      "persisted_at": "2026-12-29T09:21:45.084Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -258520,8 +258525,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "a5b735a4",
-      "content_hash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
+      "source_version": "1e195752",
+      "content_hash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -258669,6 +258674,11 @@
           "number": 16195,
           "title": "require Volcengine Python SDK 5.0.65 for Ark",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16410,
+          "title": "schedule daily timers on the requested minute",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258676,7 +258686,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T21:22:40.809Z",
+      "verified_at": "2026-12-29T09:21:35.696Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282301,10 +282311,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-louis-cfm-coucou-architecture-intelligence-louis-cfm-coucou-core-invariants.md",
       "title": "Architecture Intelligence: Louis-CFM/coucou Core Invariants",
       "repository": "Louis-CFM/coucou",
-      "source_version": "976f5fbb",
-      "content_hash": "65b4e63679356db2dba79a75a71139212565a22bf80caea9653b55df6781f5bb",
+      "source_version": "5ddc932d",
+      "content_hash": "c84b571ed6c6dac3c8e950b2d891b892145558b56bae427487a43668efc9ae80",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T08:49:34.743Z"
+      "persisted_at": "2026-12-29T09:21:30.116Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou",
@@ -282313,10 +282323,10 @@
       "relative_path": "12_DECISIONS/ADR-louis-cfm-coucou-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "976f5fbb",
-      "content_hash": "93869ac4ee85dd28f407f7673129e8a3a2919ac2a21ad6061ef68d5f500a92de",
+      "source_version": "5ddc932d",
+      "content_hash": "dc5c51c5520e217c1328bc5cb513e8e73c654f65fdbc4c1c387a7f0dc99ea21b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T08:49:35.071Z"
+      "persisted_at": "2026-12-29T09:21:30.580Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou",
@@ -282325,10 +282335,10 @@
       "relative_path": "08_VERIFICATION/louis-cfm-coucou-verification-protocol-empirical-defect-shield-for-louis-cfm-cou.md",
       "title": "Verification Protocol: Empirical Defect Shield for Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "976f5fbb",
-      "content_hash": "1b2403b3d8dd458fa7f454c6244c423ff377fb71bbbd8e5769613547acbf35db",
+      "source_version": "5ddc932d",
+      "content_hash": "37d55afb5d1fdc8e09b4debe98d8a6e122ead319ed2713763d4aea22e5cb9459",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:49:35.407Z"
+      "persisted_at": "2026-12-29T09:21:31.123Z"
     },
     "rule-8757": {
       "learning_id": "rule-8757",
@@ -282441,9 +282451,9 @@
       "title": "Architecture Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "b32101dfd89bab110f6133d72260f5f385add9eb2fb7a192bd3360f1278f6abe",
+      "content_hash": "93300109742054bd926a292b1768a601f76029476fe3c8fc4c46955f4554a20e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T08:54:55.385Z"
+      "persisted_at": "2026-12-29T09:21:58.976Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou-learnings",
@@ -282453,9 +282463,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "c822a8faff37bcd218c804df84b2676c618130551c921fa0e88a5d6f98952db3",
+      "content_hash": "a893b27c430500dd35769e7e40fee1dfe02348e07d0a04a90b28b6a3fa1e7c4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T08:54:55.750Z"
+      "persisted_at": "2026-12-29T09:21:59.420Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings",
@@ -282465,9 +282475,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "46646fe5de05ed72394c6deeb52020212798c6d594779b0a1eaba2fa0e4e1098",
+      "content_hash": "28efa6f5d6f86185f3b9d400abc10bd1981c827176e8d3955f925d4a17d0c96f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:54:56.075Z"
+      "persisted_at": "2026-12-29T09:21:59.825Z"
     },
     "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql": {
       "item_id": "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql",
@@ -285328,10 +285338,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-technical-construction-intelligence-cheeriojs-dom-seria.md",
       "title": "Technical Construction Intelligence: cheeriojs/dom-serializer Core Invariants",
       "repository": "cheeriojs/dom-serializer",
-      "source_version": "86fbd30e",
-      "content_hash": "878dea3a1ce477ca5b3a871967829bf7ec9f37c17b3c1cb91c4d55a224ea828e",
+      "source_version": "105f8251",
+      "content_hash": "4f9a76d45bd3c7b0c4b4b77508e85add1de55bba8d281714896beada44283bb4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T06:56:39.079Z"
+      "persisted_at": "2026-12-29T09:21:27.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer",
@@ -285340,10 +285350,10 @@
       "relative_path": "08_VERIFICATION/cheeriojs-dom-serializer-verification-protocol-empirical-defect-shield-for-cheer.md",
       "title": "Verification Protocol: Empirical Defect Shield for cheeriojs/dom-serializer",
       "repository": "cheeriojs/dom-serializer",
-      "source_version": "86fbd30e",
-      "content_hash": "89d805d33e6bb4e8367cda46cc4e95c2f10db133c2b2b964a69dd9720a399149",
+      "source_version": "105f8251",
+      "content_hash": "56c165cdcffe3257664affc9a6e84e39d006b4a109b84fa6a0eca0b56bc5166e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:56:39.530Z"
+      "persisted_at": "2026-12-29T09:21:28.375Z"
     },
     "learn-github-superhighfives-pika": {
       "learning_id": "learn-github-superhighfives-pika",
@@ -285472,9 +285482,9 @@
       "title": "Technical Construction Intelligence: cheeriojs-dom-serializer-learnings Core Invariants",
       "repository": "cheeriojs-dom-serializer-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc27946c75e5d6a1741dc8e516065b79cbd90b2f127f430ade5fc96eba5dff53",
+      "content_hash": "040d57551fb5b25e037d888ad83d7ec07b268110e6ed0c53cc9220adb47f883a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T06:56:53.179Z"
+      "persisted_at": "2026-12-29T09:21:55.492Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer-learn",
@@ -285484,9 +285494,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cheeriojs-dom-serializer-learnings",
       "repository": "cheeriojs-dom-serializer-learnings",
       "source_version": "HEAD",
-      "content_hash": "f106dc448c525afb6a2297a8b9667b848bc42978e54b4508ed08dd9b325641d1",
+      "content_hash": "51e099f96622eedd12aec152929d3ae5b3972905d4e374938e75d454930e6a92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:56:53.594Z"
+      "persisted_at": "2026-12-29T09:21:55.946Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants",
@@ -596634,6 +596644,106 @@
       "content_hash": "f0137605a34ba2826edc453d003ac68131abfc66695381bd5a95f8fb0827bf70",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T08:59:46.605Z"
+    },
+    "rule-16407": {
+      "learning_id": "rule-16407",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16407,
+      "title": "avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "006ca08b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T09:21:23.298Z"
+    },
+    "candidate_directive-avoid-logging-peer-cancelled-or-timed-out-http-3-streams-as-server-errors": {
+      "item_id": "candidate_directive-avoid-logging-peer-cancelled-or-timed-out-http-3-streams-as-server-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y4IS-avoid-logging-peer-cancelled-or-timed-out-http-3-streams-as-server-errors.md",
+      "title": "avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors",
+      "repository": "salvo-rs/salvo",
+      "source_version": "006ca08b",
+      "content_hash": "9caf605963a1824fc313c34832634193f30529c78e4164c5bd5cb5b91aa9a5c1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:21:24.582Z"
+    },
+    "candidate_directive-render-every-text-child-of-a-cdata-section": {
+      "item_id": "candidate_directive-render-every-text-child-of-a-cdata-section",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YRZ9-render-every-text-child-of-a-cdata-section.md",
+      "title": "render every text child of a CDATA section",
+      "repository": "cheeriojs-dom-serializer-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe61548aa2e5fbfa4ecfb2f7766fb061e59694f73e5695271ca72e16457709a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:21:54.982Z"
+    },
+    "candidate_directive-the-debug-date-preview-also-shows-the-year-recap-with-made-up-numbers": {
+      "item_id": "candidate_directive-the-debug-date-preview-also-shows-the-year-recap-with-made-up-numbers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y8EO-the-debug-date-preview-also-shows-the-year-recap-with-made-up-numbers.md",
+      "title": "the debug date preview also shows the year recap, with made-up numbers",
+      "repository": "Louis-CFM/coucou",
+      "source_version": "5ddc932d",
+      "content_hash": "a6a7e0ec8e66becb4f04b14ec312de1291c70796f0f598416c62064aa99c6d5c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T09:21:29.618Z"
+    },
+    "rule-16410": {
+      "learning_id": "rule-16410",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16410,
+      "title": "schedule daily timers on the requested minute",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "1e195752",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T09:21:35.696Z"
+    },
+    "candidate_directive-schedule-daily-timers-on-the-requested-minute": {
+      "item_id": "candidate_directive-schedule-daily-timers-on-the-requested-minute",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YDXW-schedule-daily-timers-on-the-requested-minute.md",
+      "title": "schedule daily timers on the requested minute",
+      "repository": "volcengine/OpenViking",
+      "source_version": "1e195752",
+      "content_hash": "399781edad2a99542c4e270abc9b6d2c074b1d383a21abbabec5ce62ca311ba8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:21:36.790Z"
+    },
+    "candidate_directive-core-avoid-logging-peer-cancelled-or-timed-out-http-3-streams-as-server-errors": {
+      "item_id": "candidate_directive-core-avoid-logging-peer-cancelled-or-timed-out-http-3-streams-as-server-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YJBL-core-avoid-logging-peer-cancelled-or-timed-out-http-3-streams-as-server-errors.md",
+      "title": "core): avoid logging peer-cancelled or timed-out HTTP/3 streams as server errors",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a1e08263d0b431781c5c352be1924c08b6d67838166178c80af83bb3a5cd433",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:21:43.763Z"
+    },
+    "candidate_directive-android-the-debug-date-preview-also-shows-the-year-recap-with-made-up-numbers": {
+      "item_id": "candidate_directive-android-the-debug-date-preview-also-shows-the-year-recap-with-made-up-numbers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YUO6-android-the-debug-date-preview-also-shows-the-year-recap-with-made-up-numbers.md",
+      "title": "android: the debug date preview also shows the year recap, with made-up numbers",
+      "repository": "louis-cfm-coucou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "263f149beed6931c196d694b7260d36c47240ab3354f79291e8793016c462f6f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T09:21:58.471Z"
     }
   },
   "ai-builder-brain": {

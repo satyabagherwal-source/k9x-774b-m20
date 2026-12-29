@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T08:59:34.370Z",
-    "lastVerified": "2026-12-29T08:59:34.370Z",
+    "lastChecked": "2026-12-29T09:21:40.748Z",
+    "lastVerified": "2026-12-29T09:21:40.748Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T07:43:18.498Z",
+    "lastChecked": "2026-12-29T09:21:31.267Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T07:43:18.498Z"
+    "lastVerified": "2026-12-29T09:21:31.267Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1172,12 +1172,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeromicro-go-zero": {
-    "name": "zeromicro/go-zero",
+    "name": "go-zero",
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T00:42:10.912Z",
-    "lastVerified": "2026-12-28T00:42:10.912Z",
+    "lastChecked": "2026-12-29T09:21:23.405Z",
+    "lastVerified": "2026-12-29T09:21:23.405Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
@@ -1186,7 +1186,8 @@
     "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "16726c79"
   },
   "cryfs-cryfs": {
     "name": "cryfs",
@@ -1878,9 +1879,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-29T00:54:24.283Z",
+    "lastChecked": "2026-12-29T09:21:27.697Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-29T00:54:24.283Z"
+    "lastVerified": "2026-12-29T09:21:27.697Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -4889,14 +4890,14 @@
     "officialUrl": "https://github.com/salvo-rs/salvo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T07:07:25.047Z",
-    "lastVerified": "2026-12-27T07:07:25.047Z",
+    "lastChecked": "2026-12-29T09:21:21.251Z",
+    "lastVerified": "2026-12-29T09:21:21.251Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "26c0223140ac333d9d5220cde16a7d5ee43781f1ed5ef2f5f84e0d64768fe6cf",
+    "contentHash": "72489a27673a5e6b1e369b3b48c236f98c7b004ae1d759c00ddd11f6767366a5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 24,
+    "recentFixesCount": 6,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7008,14 +7009,14 @@
     "officialUrl": "https://github.com/volcengine/OpenViking",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-27T21:22:39.038Z",
-    "lastVerified": "2026-12-27T21:22:39.038Z",
+    "lastChecked": "2026-12-29T09:21:33.849Z",
+    "lastVerified": "2026-12-29T09:21:33.849Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "71fb82985ab3b2c8bcefa580c4f5f48965e4e035afcbf188d12b67b3e6020589",
+    "contentHash": "f5fb77d465ee3d26795495118828abc2ae1fd9c55f72e548a90e59dab32a5b11",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10210,6 +10211,40 @@
     "contentHash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
     "promotedRulesCount": 1,
     "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "cheeriojs-dom-serializer": {
+    "name": "cheeriojs/dom-serializer",
+    "officialUrl": "https://github.com/cheeriojs/dom-serializer",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T09:21:23.335Z",
+    "lastVerified": "2026-12-29T09:21:23.335Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cheeriojs-dom-serializer",
+    "contentHash": "78b586cf657a15d52e6f2db785917f713ba9ff6696341b8baf679567ef351fbb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "louis-cfm-coucou": {
+    "name": "Louis-CFM/coucou",
+    "officialUrl": "https://github.com/Louis-CFM/coucou",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T09:21:25.918Z",
+    "lastVerified": "2026-12-29T09:21:25.918Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-louis-cfm-coucou",
+    "contentHash": "894a03b922801daf38cb40d037ae6e1ecd94fe81a7e500170dde6b916a8192a7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

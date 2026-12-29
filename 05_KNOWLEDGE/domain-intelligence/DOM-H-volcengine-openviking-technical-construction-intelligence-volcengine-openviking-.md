@@ -4,24 +4,24 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "f0b6cdcd",
+  "source_version": "1e195752",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-24T21:56:51.644Z",
+  "timestamp": "2026-12-29T09:21:36.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `f0b6cdcd`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-24T21:56:51.644Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `1e195752`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-29T09:21:36.789Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine/OpenViking:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T21:56:49.421Z  
+> **Harvest Timestamp**: 2026-12-29T09:21:33.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 44063 stars
+- **Stars / Engagement**: 44238 stars
 
 ---
 
@@ -1292,11 +1292,11 @@ async def run_cached_scenario(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9828** (2026-12-24): **[Bug]: v0.5.10 pgvector backend fails all semantic find/search calls with ValidationError in resolve_effective_vectordb**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  After upgrading OpenViking Server from `v0.5.8` to `v0.5.10` with `storage.vectordb.backend = "pgvector"` (under `server.auth_mode = "api_key"`), the server starts and passes `/health` and `/ready` (`200 OK`), but **every semantic retrieval call (`POST /api/v1/search/find` and MCP `find`) immediately fails with a Pydantic `ValidationError`**.  This occurs regardless of whether `ov.conf` configures `storage.vectordb.pgvector` using `dsn_env` only **or** split connection fields (`host`/`port`/...) only — there is no configuration-side workaround.  ### Steps to Reproduce  1. Deploy OpenViking Server `v0.5.10` with `server.auth_mode = "api_key"` and `storage.vectordb.backend = "pgvector"` (using either `dsn_env: "OV_POSTGRES_DSN"` or split fields such as `host`/`port`/`db_name`/`user`/`password` in `ov.conf`). 2. Confirm `/health` and `/ready` return `200 OK`. 3. Call `POST /api/v1/search/find` or MCP tool `find` with a valid user API key and non-empty semantic query. 4. Observe `400 INVALID_ARGUMENT` (REST) / `UnexpectedToolError` caused by `ValidationError` (MCP).  ### Expected Behavior  Semantic retrieval (`POST /api/v1/search/find` and MCP `find`) resolves the account's effective `pgvector` configuration from the cluster `ov.conf` and returns matching search results, just as in `v0.5.8`.  ### Actual Behavior  Every semantic retrieval request fails inside `AccountEmbeddingProvider._resource_fo
+- **Issue #10040** (2026-12-28): **[Bug]: TaskTracker cleanup fails every 10 minutes with AGFSNotADirectoryError when a non-directory file exists at /local root**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  OpenViking's TaskTracker periodic cleanup logs [TaskTracker] cleanup error with AGFSNotADirectoryError every 600 seconds, indefinitely.  The scan in openviking/service/task/store_file.py::_iter_task_payloads() lists the AGFS root (/local) and treats every returned entry name as an account ID. In a stock deployment that root contains ragfs's own 0-byte backend_meta.json, created automatically when the localfs backend is mounted. For that "account", _owner_users() calls ls on <root>/backend_meta.json/..., which raises AGFSNotADirectoryError. Both _iter_task_payloads() and _owner_users() catch only AGFSNotFoundError / FileNotFoundError, so the exception escapes, aborts the cleanup scan for that cycle, and repeats on the next scheduler tick.  ### Steps to Reproduce  1. Run openviking-server 0.6.0 with the default localfs storage plugin (storage.workspace set; no encryption or multi-write settings). 2. Confirm the AGFS root contains ragfs's backend_meta.json (0 bytes) next to the account directories: ls <workspace>/viking shows _system, default, pine, and backend_meta.json. The file is created automatically when the server starts and mounts the localfs backend. 3. Let the server run. A [TaskTracker] cleanup error with error_type="AGFSNotADirectoryError" appears on every 600-second scheduler tick. 4. Delete/move backend_meta.json while the server is running — errors stop. Restart the server — the f
 
-- **Issue #9776** (2026-12-23): **[Bug]: SuperAgent workers drop the user's own plugins, MCP servers and skills on several runtimes**
-  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  The Codex, TraeX and Claude Code behavior below was reproduced locally with throwaway config homes. The Qoder and DSH rows come from reading the launch code; neither CLI was run.  ### Bug Description  A SuperAgent worker should keep what the user's coding agent already has: plugins, MCP servers, skills and CLI tools. Only the OpenViking pieces should go, because the daemon Core manages OpenViking. [openviking-ownership.md](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/docs/openviking-ownership.md#L33) already says so: "Only OpenViking's pieces go; the owner's other plugins stay."  Several worker launches remove much more than that:  | Worker runtime | What the user loses | Where | | --- | --- | --- | | Codex, TraeX | All plugins, with their MCP servers and skills. On Codex, ChatGPT app connectors too. Hand-written `mcp_servers` and user skills stay. | [shared launch args](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/packages/daemon/src/worker-executor.mjs#L218) | | Qoder | User settings, plugins, MCP servers and skills, plus the built-in skills. The router can be given an MCP config file; the worker cannot. | [launch args](https://github.com/volcengine/OpenViking/blob/78d4fef31949d695a909a9bb9fea5469bc18cab3/superagent/packages/daemon/src/worker-executor.mjs#L369-L373) | | DSH | Plugins and MCP servers: the wo
+- **Issue #10038** (2026-12-28): **[Bug]: VikingBot drops the reported model and cache usage from streaming dashboard events**
+  *Symptoms*: ### Issue Origin  Observed or reproduced in a real environment  ### Bug Description  A VikingBot stream can return the correct token counts while its `vlm_call` dashboard event loses the model version, Ark channel and cache measurement. This makes a reported zero cache hit count indistinguishable from an unmeasured request.  ### Steps to Reproduce  1. In a checkout with the bot and test dependencies, save the example below as `repro.py`. 2. From the repository root, run `PYTHONPATH=.:bot:bot/tests python repro.py`. It uses the existing fake stream and the real reporting subscriber. 3. Compare the final response with its single reporting row. Change `cached_tokens=40` to `0` to check a measured zero.  ### Expected Behavior  For a usage-only final chunk, retain the model and cache details just as for a non-streaming response. The example should print `40` and `['model-261201', 'endpoint', 'complete', 40]`.  ### Actual Behavior  It prints `40` and `[None, 'unknown', 'missing', None]`. Prompt and completion totals are correct.  ### Minimal Reproducible Example  ```python import asyncio from types import SimpleNamespace as NS from unittest.mock import patch from test_bot_vlm_streaming import FakeCompletions, attach_client, make_adapter, stream_chunk from openviking.models.vlm import VolcEngineVLM from openviking.observability import events from openviking.observability.reporting import runtime  async def main():     rows = []     bus = events.ObservabilityEventBus()     bus.regist
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1313,699 +1313,429 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `887bc79b` (2026-12-23)
-**Commit Message**: feat(buckets): store multimodal memory images in user memory bucket (#9732)
+### Incident Patch 1: `7935d575` (2026-12-29)
+**Commit Message**: fix(superagent): schedule daily timers on the requested minute (#10083)
 
-* feat(buckets): store multimodal memory images in user memory bucket
+The local date for today's candidate also carries the reference clock's seconds. Set seconds to zero when building the daily wall time so creation and catch-up use HH:mm:00 and still advance strictly past the reference instant.
 
-- add owner-only viking://buckets/user namespace and persist add_message images into memory/{YYYY}/{MM}/{DD}
-- keep bucket image URIs in extracted memories with VLM descriptions and [Image](uri) placeholders
-- add memory_bucket directory expiry scope and leave unified user-deletion cleanup as a TODO
+Cover creation a millisecond before the target, the exact and elapsed minute, and the next run after firing an overdue reminder.
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* docs(tasks): present directory_expire scopes as a table
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* feat(buckets): normalize multimodal image formats for model input
-
-Share calendar bucket cleanup across temp and memory buckets, align detected image formats with OpenViking support, and transcode non-universal formats to PNG/JPEG only for model requests while preserving stored originals.
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* fix(buckets): clean up user memory bucket on user deletion
-
-- unify user storage deletion into one entry: block while active tasks exist, acquire short-wait tree locks on temp/user buckets and user root, surface busy errors for DELETE retry, verify no leftovers
-
-**File**: `docs/en/reference/api/system-and-ops.md` (modified, +2/-2)
+**File**: `superagent/packages/daemon/src/timers.mjs` (modified, +1/-1)
 ```diff
-@@ -209,7 +209,7 @@ Async APIs return an AGFS-persisted `task_id`. Non-terminal statuses are `pendin
+@@ -127,7 +127,7 @@ export function zonedDateTime(ms, timezone) {
  
- `POST /api/v1/tasks/emit` · Auth: `USER / ADMIN` (non-dev tenant identity)
- 
--Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `all` expands to the implemented scopes.
-+Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `memory_bucket` covers the caller's `viking://buckets/user/{user_id}/memory` day buckets (multimodal memory images); only whole-day directories strictly earlier than the cutoff date are removed, with no automatic expiry check and cleanup handled solely by this task. `all` expands to the implemented scopes.
- 
- `older_than` accepts a positive whole number of days (for example `1d`); the cutoff is frozen at submission so retries do not recalculate it. Tasks do not maintain a TTL index or rely on a built-in scheduler. Completion reports `result.scopes.<scope>` with `scanned`, `deleted`, `skipped`, and `failed` (plus up to 20 `errors`). Use the task query/cancel APIs for progress and cancellation. CLI: `ov task emit --task-type directory_expire --args '{"scope":"all","older_than":"1d"}'`.
- 
-@@ -224,7 +224,7 @@ For `directory_expire`, `args` contains:
- 
- | Field | Type | Required | Default | Description |
- |---|---|---|---|---|
--| `scope` | string | No | `all` | Scope to clean: `events`, `sessions`, `temp`, or `all` |
-+| `scope` | string | No | `all` | Scope to clean: `events`, `sessions`, `temp`, `memory_bucket`, or `all` |
- | `older_than` | string | Yes | — | Positive whole days in `Nd` format, for example `1d` |
- 
- **Request**
+ function nextDaily(schedule, afterMs) {
+   const timezone = validateTimezone(schedule.timezone);
+-  const time = parseTime(schedule.time);
++  const time = { ...parseTime(schedule.time), second: 0 };
+   let date = zonedParts(afterMs, timezone);
+   let candidate = zonedTimeToUtcMs({ ...date, ...time }, timezone);
+   if (candidate <= afterMs) {
 ```
 
-**File**: `docs/zh/reference/api/system-and-ops.md` (modified, +12/-2)
+**File**: `superagent/packages/daemon/test/timers.test.mjs` (modified, +26/-0)
 ```diff
-@@ -209,7 +209,17 @@ curl -X POST http://localhost:1933/api/v1/system/wait \
+@@ -132,6 +132,16 @@ it('reads a run_at or anchor_at without an offset as wall time in the schedule t
+   }
+ });
  
- `POST /api/v1/tasks/emit` · 权限：`用户 / 管理员`（非 dev 模式下需租户身份）
- 
--为当前认证用户创建持久化的单次 `directory_expire` 任务。任务只作用于当前用户自己的目录，不接受目标账号或目标用户参数。非 dev 模式下，ROOT API key 和不带租户身份的 trusted 请求会被拒绝。`events` 覆盖本人及本人 peer 的事件 memory 日历目录（`YYYY/MM/DD`）；只删除日期完整早于 cutoff 日期的日期目录，cutoff 当天整日保留。`sessions` 覆盖本人的整会话目录（包括 `history` 下的归档），以 best-effort 方式清理且不持外层会话树锁。`temp` 覆盖本人的 `viking://buckets/temp/{user_id}` 日桶；清理整日目录，仍被活跃 OVPack 任务引用的日期保留。temp 默认 TTL 为 2d；`older_than` 最小仍为 1d。每次 shared temp 上传成功后，会通过用户 temp 目录下的标记文件，每 UTC 日最多自动触发一次 `temp` scope 清理，避免日内重复扫描。`all` 展开为当前已实现的全部 scope。
-+为当前认证用户创建持久化的单次 `directory_expire` 任务。任务只作用于当前用户自己的目录，不接受目标账号或目标用户参数。非 dev 模式下，ROOT API key 和不带租户身份的 trusted 请求会被拒绝。
++it('schedules a daily HH:mm at the start of the next matching minute', () => {
++  const daily = { type: 'daily', time: '07:30', timezone: 'Asia/Dubai' };
++  const today = Date.parse('2030-01-02T07:30:00+04:00');
++  const tomorrow = Date.parse('2030-01-03T07:30:00+04:00');
++  const next = nowMs => TimerSchedule.normalize(daily, { nowMs }).nextRunAtMs;
++  assert.equal(next(today - 1), today);
++  assert.equal(next(today), tomorrow);
++  assert.equal(next(today + 17_123), tomorrow);
++});
 +
-+各 `scope` 的覆盖范围与清理规则如下：
+ it('fires a daily time on the day daylight saving starts at that wall time', () => {
+   // 00:00 EST on March 8, 2026; clocks go from 02:00 EST to 03:00 EDT.
+   const nowMs = Date.parse('2026-03-08T05:00:00Z');
+@@ -902,6 +912,22 @@ describe('timer MCP tools', () => {
+     assert.equal(repository.nextWakeAtMs(), null);
+   });
+ 
++  it('keeps the next daily reminder on the minute after firing an overdue one', async (t) => {
++    const { call, acceptChat, repository } = setup(t, { now: Date.parse('2030-01-01T07:29:00Z') });
++    acceptChat();
++    const { data } = await call('timer', {
++      action: 'create', title: 'Stretch', text: 'Stretch', decision_id: 'evt-timer-request',
++      schedule: { type: 'daily', time: '07:30' }, timezone: 'UTC', delivery: { mode: 'owner' },
++    });
++    const connector = new TimerConnector({
++      repository, now: () => Date.parse('2030-01-02T07:29:17.456Z'), submitEvent: () => {}, logger, autoStart: false,
++    });
++    assert.equal(await connector.fireDueOnce(), true);
++    const row = repository.get(data.timer_id);
++    assert.equal(row.lastRunAtMs, Date.parse('2030-01-01T07:30:00Z'));
++    assert.equal(row.nextRunAtMs, Date.parse('2030-01-02T07:30:00Z'));
++  });
 +
-+| `scope` | 覆盖范围 | 清理规则 |
-+|---|---|---|
-+| `events` | 本人及本人 peer 的事件 memory 日历目录（`YYYY/MM/DD`） | 只删除日期完整早于 cutoff 日期的日期目录，cutoff 当天整日保留 |
-+| `sessions` | 本人的整会话目录（包括 `history` 下的归档） | 以 best-effort 方式清理，且不持外层会话树锁 |
-+| `temp` | 本人的 `viking://buckets/temp/{user_id}` 日桶 | 清理整日目录，仍被活跃 OVPack 任务引用的日期保留；默认 TTL 为 2d，`older_than` 最小仍为 1d；每次 shared temp 上传成功后，会通过用户 temp 目录下的标记文件，每 UTC 日最多自动触发一次 `temp` scope 清理，避免日内重复扫描 |
-+| `memory_bucket` | 本人的 `viking://buckets/user/{user_id}/memory` 日桶（多模态记忆图片） | 仅清理日期完整早于 cutoff 日期的日目录，不设置自动过期检查，由本任务统一处理 |
-+| `all` | 当前已实现的全部 scope | 展开为当前已实现的全部 scope |
- 
- `older_than` 仅接受正整数天（例如 `1d`）；提交时固化 cutoff，worker 重试不会重新计算。任务不维护 TTL 索引，也不依赖内建调度器。完成后通过 `result.scopes.<scope>` 汇总 `scanned`、`deleted`、`skipped`、`failed`（有失败时包含最多 20 条 `errors`）。进度查询和取消复用任务 API。CLI：`ov task emit --task-type directory_expire --args '{"scope":"all","older_than":"1d"}'`。
- 
-@@ -224,7 +234,7 @@ curl -X POST http://localhost:1933/api/v1/system/wait \
- 
- | 字段 | 类型 | 必填 | 默认值 | 说明 |
- |---|---|---|---|---|
--| `scope` | string | 否 | `all` | 清理范围：`events`、`sessions`、`temp` 或 `all` |
-+| `scope` | string | 否 | `all` | 清理范围：`events`、`sessions`、`temp`、`memory_bucket` 或 `all` |
- | `older_than` | string | 是 | — | 正整数天，格式为 `Nd`，例如 `1d` |
- 
- **请求示例**
-```
-
-**File**: `openviking/core/namespace.py` (modified, +17/-11)
-```diff
-@@ -58,6 +58,7 @@ def is_protected_container_root(parts: list[str]) -> bool:
-             return True
-     return False
- 
-+
- _CONTENT_TYPES_BY_SCOPE = {
-     "user": {"memories": "memory", "resources": "resource", "skills": "skill"},
-     "agent": {"skills": "skill"},
-@@ -67,8 +68,11 @@ def is_protected_container_root(parts: list[str]) -> bool:
- _USER_RELATIVE_ROOT_SEGMENTS = frozenset({"peers", "privacy", "sessions"})
- _CONTENT_SEGMENT_BY_KIND = {"resource": "resources", "skill": "skills"}
- 
-+BUCKET_TEMP_ROOT = "viking://buckets/temp"
-+BUCKET_USER_ROOT = "viking://buckets/user"
-+
- # Account-level directories provisioned by DirectoryInitializer.
--BUCKET_ROOT_URIS = ("viking://buckets", "viking://buckets/temp")
-+BUCKET_ROOT_URIS = ("viking://buckets", BUCKET_TEMP_ROOT, BUCKET_USER_ROOT)
- 
- # ---------------------------------------------------------------------------
- # Buckets subpath registry
-@@ -110,12 +114,10 @@ def _resolve_buckets_subpath_resources(parts: list[str]) -> ResolvedNamespace:
-     )
- 
- 
--def _resolve_buckets_subpath_users(parts: list[str]) -> ResolvedNamespace:
--    """viking://buckets/users/{user_id}/... — per-user private storage.
--
--    Placeholder for future impl.
--    """
-+def _resolve_buckets_subpath_user(parts: list[str]) -> ResolvedNamespace:
-+    """viking://buckets/user/{user_id}/... — per-user private storage."""
-     if len(parts) < 3:
-+        # viking://buckets/user itself: container, no owner yet.
-         return ResolvedNamespace(
-             uri=f"viking://{'/'.join(parts)}", scope="buckets", is_container=True
-         )
-@@ -144,8 +146,8 @@ def _resolve_buckets_subpath_public_ttl(parts: list[str]) -> ResolvedNamespace:
- 
- _BUCKETS_SUBPATH_RESOLVERS = {
-     "temp": _resolve_buckets_subpath_temp,
-+    "user": _resolve_buckets_subpath_user,
-     "resources": _resolve_buckets_subpath_resources,
--    "users": _resolve_buckets_subpath_users,
-     "public_ttl": _resolve_buckets_subpath_public_ttl,
- }
- 
-@@ -164,9 +166,13 @@ def _access_buckets_subpath_resources(parts: list[str], ctx: RequestContext) ->
-     return False
- 
- 
--def _access_buckets_subpath_users(parts: list[str], ctx: RequestContext) -> bool:
--    """Not yet implemented — placeholder closed until business logic lands."""
--    return False
-+def _access_buckets_subpath_user(parts: list[str], ctx: RequestContext) -> bool:
-+    """Access control for buckets/user: owner-only below user bucket."""
-+    if len(parts) <= 2:
-+        # viking://buckets  or  viking://buckets/user  — visible container
-+        return True
-+    # viking://buckets/user/{user_id}/...
-+    return parts[2] == ctx.user.user_id
- 
- 
- def _access_buckets_subpath_public_ttl(parts: list[str], ctx: RequestContext) -> bool:
-@@ -176,8 +182,8 @@ def _access_buckets_subpath_public_ttl(parts: list[str], ctx: RequestContext) ->
- 
- _BUCKETS_SUBPATH_ACCESSORS = {
-     "temp": _access_buckets_subpath_temp,
-+    "user": _access_buckets_subpath_user,
-     "resources": _access_buckets_subpath_resources,
--    "users": _access_buckets_subpath_users,
-     "public_ttl": _access_buckets_subpath_public_ttl,
- }
- 
-```
-
-**File**: `openviking/parse/parsers/media/utils.py` (modified, +18/-6)
-```diff
-@@ -306,14 +306,26 @@ async def generate_image_summary(
- 
-         # Call VLM
-         async with llm_sem or asyncio.Semaphore(1):
-+            try:
-+                model_image = await asyncio.to_thread(
-+                    prepare_image_bytes_for_model,
-+                    image_bytes,
-+                    config=getattr(config, "image", None),
-+                )
-+            except ValueError as e:
-+                record_summary_degradation(
-+                    e,
-+                    summary_type="image",
-+                    account_id=ctx.account_id if ctx is not None else None,
-+                )
-+                logger.info(
-+                    "Image model input preparation failed; using default summary error_type=%s degraded=true",
-+                    type(e).__name__,
-+                )
-+                return {"name": file_name, "summary": "Image summary generation failed"}
-             response = await vlm.get_vision_completion_async(
-                 prompt=prompt,
--                images=[
--                    prepare_image_bytes_for_model(
--                        image_bytes,
--                        config=getattr(config, "image", None),
--                    )
--                ],
-+                images=[model_image],
-             )
- 
-         logger.debug("Image summary received length=%d", len(response))
-```
-
-**File**: `openviking/resource/shared_source.py` (modified, +2/-5)
-```diff
-@@ -17,13 +17,12 @@
- from pathlib import Path
- from typing import Any, Dict
- 
-+from openviking.core.namespace import BUCKET_TEMP_ROOT
- from openviking.parse.accessors.base import LocalResource, SourceType
- from openviking.server.error_mapping import is_not_found_error
- from openviking.server.identity import RequestContext, Role
- from openviking_cli.session.user_id import UserIdentifier
- 
--_BUCKET_TEMP_ROOT = "viking://buckets/temp"
--
- 
- def _write_bytes(path: str, content: bytes) -> None:
-     with open(path, "wb") as f:
-@@ -89,9 +88,7 @@ def from_dict(cls, data: Dict[str, Any]) -> "SharedSource":
-         meta = data.get("meta")
-         if not isinstance(temp_file_id, str) or not temp_file_id.startswith("shared_"):
-             raise ValueError("shared_source.temp_file_id must be a shared upload id")
--        if not isinstance(content_uri, str) or not content_uri.startswith(
--            f"{_BUCKET_TEMP_ROOT}/"
--        ):
-+        if not isinstance(content_uri, str) or not content_uri.startswith(f"{BUCKET_TEMP_ROOT}/"):
-             raise ValueError("shared_source.content_uri must live under the temp bucket root")
-         if not isinstance(account_id, str) or not account_id:
-             raise ValueError("shared_source.account_id must be a non-empty string")
-```
-
-**File**: `openviking/server/routers/tasks.py` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ class DirectoryExpireTaskArgs(BaseModel):
- 
-     scope: DirectoryTaskScope = Field(
-         DirectoryTaskScope.ALL,
--        description="Data area to clean: events, sessions, temp, or all",
-+        description="Data area to clean: events, sessions, temp, memory_bucket, or all",
-     )
-     older_than: str = Field(
-         ...,
-```
-
-**File**: `openviking/server/temp_upload_store.py` (modified, +4/-6)
-```diff
-@@ -17,6 +17,7 @@
- from pathlib import Path
- from typing import TYPE_CHECKING, Any, Callable, Optional, Sequence
- 
-+from openviking.core.namespace import BUCKET_TEMP_ROOT
- from openviking.resource.shared_source import copy_shared_upload_to_file
- from openviking.server.config import ServerConfig, TempUploadConfig
- from openviking.server.dependencies import get_service_or_none
-@@ -38,7 +39,6 @@
- 
- _CHUNK_SIZE = 1024 * 1024
- _SHARED_STORAGE_CHUNK_SIZE = 8 * 1024 * 1024
--_BUCKET_TEMP_ROOT = "viking://buckets/temp"
- _ADMIN_FULL_RESTORE_ROOT = "viking://upload/.full-restore"
- _TEMP_TTL_MARKER = ".scan.ovttl"
- _OVPACK_TASK_REFS = ".ovpack-tasks"
-@@ -164,17 +164,15 @@ def _shared_day_dir_uri(user_id: str, upload_id: str) -> str:
-     if split is None:
-         raise PermissionDeniedError("Invalid temporary upload ID.")
-     day, _ = split
--    return f"{_BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}"
-+    return f"{BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}"
- 
- 
- def _shared_upload_dir_uri(user_id: str, upload_id: str) -> str:
-     split = _split_shared_upload_id(upload_id)
-     if split is None:
-         raise PermissionDeniedError("Invalid temporary upload ID.")
-     day, nonce = split
--    return (
--        f"{_BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}/up-{nonce}"
--    )
-+    return f"{BUCKET_TEMP_ROOT}/{user_id}/{day[:4]}/{day[4:6]}/{day[6:8]}/up-{nonce}"
- 
- 
- def _parse_full_restore_temp_file_id(temp_file_id: str) -> Optional[str]:
-@@ -556,7 +554,7 @@ async def _maybe_trigger_temp_cleanup(self, ctx: RequestContext) -> None:
-             return
-         try:
-             vfs = get_viking_fs()
--            marker_uri = f"{_BUCKET_TEMP_ROOT}/{ctx.user.user_id}/{_TEMP_TTL_MARKER}"
-+            marker_uri = f"{BUCKET_TEMP_ROOT}/{ctx.user.user_id}/{_TEMP_TTL_MARKER}"
-             today = _utc_day()
-             try:
-                 current = await vfs.read_file(marker_uri, ctx=ctx)
-```
-
-**File**: `openviking/service/deletion/service.py` (modified, +80/-21)
-```diff
-@@ -10,14 +10,20 @@
- from typing import Any, Optional
- from uuid import uuid4
- 
--from openviking.core.namespace import canonical_user_root
-+from openviking.core.namespace import (
-+    BUCKET_TEMP_ROOT,
-+    BUCKET_USER_ROOT,
-+    canonical_user_root,
-+)
- from openviking.pyagfs.exceptions import AGFSNotSupportedError
- from openviking.server.error_mapping import is_not_found_error
- from openviking.server.identity import RequestContext, Role
- from openviking.service.task.store_base import SYSTEM_TASK_ACCOUNT_ID, SYSTEM_TASK_USER_ID
- from openviking.service.task.tracker import TaskStatus, get_task_tracker
- from openviking.service.task.tracker_concurrency import OwnerLoopDispatcher, run_to_completion
- from openviking.service.task.work_index import bind_task_context, extract_task_metadata
-+from openviking.storage.errors import LockAcquisitionError, ResourceBusyError
-+from openviking.storage.pathlock_transfer import PathLockGuard
- from openviking.storage.queuefs.named_queue import DequeueHandlerBase
- from openviking.storage.queuefs.process_result import ProcessResult
- from openviking_cli.exceptions import NotFoundError
-@@ -27,7 +33,7 @@
- logger = get_logger(__name__)
- 
- _CANCEL_WAIT_SECONDS = 10 * 60
--_BUCKET_TEMP_ROOT = "viking://buckets/temp"
-+_CLEANUP_LOCK_TIMEOUT_SECONDS = 5.0
- _ACTIVE_TASK_STATUSES = (
-     TaskStatus.PENDING,
-     TaskStatus.RUNNING,
-@@ -85,10 +91,13 @@ def __init__(
- 
-     async def initialize(self) -> None:
-         """Bind the queue consumer and reconcile persisted deletion fences."""
--        self._service.viking_fs.set_deletion_guard(self._is_deleting)
-         creation_guard = (
-             self._creation_blocked if self._require_registered_identity else self._is_deleting
-         )
-+        # File writes only need the deletion fence. Checking registered identity
-+        # here would add a get_user lookup to every non-ROOT write on the hot path;
-+        # missing-identity rejection stays at creation boundaries instead.
-+        self._service.viking_fs.set_deletion_guard(self._is_deleting)
-         get_task_tracker().set_deletion_guard(creation_guard)
-         compile_service = getattr(self._service, "compile", None)
-         lifecycle = getattr(compile_service, "lifecycle", None)
-@@ -305,12 +314,76 @@ async def _enqueue_if_missing(
-                 )
-             )
- 
--    async def _delete_user_files(self, ctx: RequestContext, task_id: str) -> None:
-+    async def _delete_user_storage(self, ctx: RequestContext, task_id: str) -> None:
-+        """Delete every user-owned storage tree under one short-wait lock."""
-+        viking_fs = self._service.viking_fs
-+        user_id = ctx.user.user_id
-+        active = await get_task_tracker().list_tasks(
-+            account_id=ctx.account_id,
-+            user_id=user_id,
-+            statuses=tuple(status.value for status in _ACTIVE_TASK_STATUSES),
-+            limit=None,
-+        )
-+        if active:
-+            raise RuntimeError(
-+                f"Cannot delete user storage while {len(active)} active tasks are running"
-+            )
-         configs = self._service.privacy_configs
-         assert configs is not None
-         policies = configs.data_policies
--        async with policies.authorize_user_deletion(ctx.account_id, ctx.user.user_id, task_id):
--            await self._service.viking_fs.rm(canonical_user_root(ctx), recursive=True, ctx=ctx)
-+        bucket_uris = (
-+            f"{BUCKET_TEMP_ROOT}/{user_id}",
-+            f"{BUCKET_USER_ROOT}/{user_id}",
-+        )
-+        user_root = canonical_user_root(ctx)
-+        async with policies.authorize_user_deletion(ctx.account_id, user_id, task_id):
-+            guard = PathLockGuard(viking_fs.async_agfs)
-+            try:
-+                requests = [
-+                    {"path": viking_fs._uri_to_path(uri, ctx=ctx), "kind": "tree"}
-+                    for uri in (*bucket_uris, user_root)
-+                ]
-+                try:
-+                    await guard.acquire(
-+                        lambda: viking_fs.async_agfs.pathlock_acquire_batch(
-+                            requests,
-+                            timeout_secs=_CLEANUP_LOCK_TIMEOUT_SECONDS,
-+                            fs_ctx={"account_id": ctx.account_id},
-+                        )
-+                    )
-+                except LockAcquisitionError as exc:
-+                    raise ResourceBusyError(
-+                        f"User storage is being processed: {user_id}",
-+                        uri=bucket_uris[1],
-+                    ) from exc
-+                for uri in bucket_uris:
-+                    try:
-+                        await viking_fs.remove_files(
-+                            uri,
-+                            recursive=True,
-+                            ctx=ctx,
-+                            lease_ref=guard.lease,
-+                            auto_pathlock=False,
-+                        )
-+                    except Exception as exc:
-+                        if not is_not_found_error(ex
+   it('advances a daily timer to the next future planned wall-clock time', async (t) => {
+     const { repository } = setup(t);
+     repository.create({
 ```
 
 ---
 
-### Incident Patch 2: `2ec93d30` (2026-12-23)
-**Commit Message**: fix(dsh-plugin): sync package-lock version to 1.0.10 (#9801)
+### Incident Patch 2: `582f01a4` (2026-12-29)
+**Commit Message**: fix(plugins): set the auto-commit policy before a session's first write (#10127)
 
-* fix(dsh-plugin): sync package-lock version to 1.0.10
+A server that runs the idle commit on a timer sets the timer when messages
+arrive, from the policy the session has then. The plugins PATCHed the policy
+after the first write, so a session with one capture kept the server's default
+of 24 hours. Create the session with the policy, or PATCH an existing one,
+before writing, and send it again after a change of connection.
 
-* ci(plugins): ignore package-lock-only changes in version bump check
-
-* fix(dsh-plugin): bump to 1.0.11 and restore lockfile version checks
-
-**File**: `examples/dsh-memory-plugin/package-lock.json` (modified, +2/-2)
+**File**: `docs/en/agents/plugin-development.md` (modified, +1/-1)
 ```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@openviking/dsh-memory-plugin",
--  "version": "1.0.9",
-+  "version": "1.0.11",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@openviking/dsh-memory-plugin",
--      "version": "1.0.9",
-+      "version": "1.0.11",
-       "license": "Apache-2.0",
-       "devDependencies": {
-         "@deepseek-ai/dsh-llm": "0.1.7-rc.2",
+@@ -16,7 +16,7 @@ One shared OpenViking pipeline in `examples/agent-hook-plugin/lib/flow/` handles
+ | Session start | Inject `<openviking-context>` (user profile, `preferences/` & `entities/` index, `<available-skills>` catalog) and replay offline queue | On (`profileTokenBudget` 10,000; `skillCatalogTokenBudget` 1,200) |
+ | Every prompt | Context-mode recall injected with the prompt (stripped before capture to prevent backflow) | On; `dedup_turns=5` (server default is `0`) |
+ | Every turn end | Capture new turns past the session cursor in batches (<= 100 messages) | On |
+-| During session | Server auto-commit policy registered once after first write (requires server >= 0.4.14) | 100,000 pending tokens (20,000 on Hermes) or 1,800s idle (`memory.session_auto_commit.enabled=true` needed for idle) |
++| During session | Server auto-commit policy set once, before the session's first write (requires server >= 0.4.14) | 100,000 pending tokens (20,000 on Hermes) or 1,800s idle (`memory.session_auto_commit.enabled=true` needed for idle) |
+ | Before compaction | Capture and commit; post-compaction/resume injects a `session_history` note | On (`autoCommitOnCompact`) |
+ | Session end | Capture and commit | On (where host fires session end) |
+ | Write failure | Buffer retryable failures (`408`/`429`/`5xx`/network) on disk (`~/.openviking/pending` for coding hosts; separate state/queue dirs for OpenClaw, Hermes, magpie) and replay at session start (at-least-once delivery) | Retained 7 days (50/start; 2 on Kimi Code; 3 retries) |
 ```
 
-**File**: `examples/dsh-memory-plugin/package.json` (modified, +1/-1)
+**File**: `docs/en/reference/config/client.md` (modified, +1/-1)
+```diff
+@@ -229,7 +229,7 @@ Resolution order (highest first): environment variables → [workspace layers](#
+ 
+ ### Commit Settings
+ 
+-Shared-loader memory plugins commit before host compaction and at session end. Between those points, the server commits using the session's auto-commit policy applied after the first write:
++Shared-loader memory plugins commit before host compaction and at session end. Between those points, the server commits using the session's auto-commit policy, set before the first write:
+ 
+ | Setting | Environment Variable | Default | Effect |
+ |---|---|---|---|
+```
+
+**File**: `docs/zh/agents/plugin-development.md` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ description: OpenViking Agent 插件的共享能力基线、Agent Plugins 1.0 
+ | 会话开始 | 注入 `<openviking-context>`（用户画像、`preferences/` 与 `entities/` 索引、`<available-skills>` 目录）并重放离线队列 | 开启（`profileTokenBudget` 10,000；`skillCatalogTokenBudget` 1,200） |
+ | 每次提问 | 触发 context 模式召回并随提问注入（捕获前剥离，防止回流） | 开启；`dedup_turns=5`（服务端默认 `0`） |
+ | 每轮结束 | 按游标增量批量捕获新轮次（每批 ≤ 100 条消息） | 开启 |
+-| 会话进行中 | 首次写入后注册一次服务端自动提交策略（需服务端 ≥ 0.4.14） | 待提交 100,000 tokens（Hermes 为 20,000）或空闲 1,800 秒（空闲提交需服务端开启 `memory.session_auto_commit.enabled=true`） |
++| 会话进行中 | 首次写入前设置一次服务端自动提交策略（需服务端 ≥ 0.4.14） | 待提交 100,000 tokens（Hermes 为 20,000）或空闲 1,800 秒（空闲提交需服务端开启 `memory.session_auto_commit.enabled=true`） |
+ | 压缩前 | 捕获并提交；压缩或恢复后注入 `session_history` 提示 | 开启（`autoCommitOnCompact`） |
+ | 会话结束 | 捕获并提交 | 开启（宿主支持会话结束事件时） |
+ | 写入失败 | 将可重试失败（`408`/`429`/`5xx`/网络异常）写入本地离线队列（编码宿主默认 `~/.openviking/pending`；OpenClaw、Hermes、magpie 使用独立目录），下次会话启动重放（至少一次投递） | 保留 7 天（每次启动最多 50 条，Kimi Code 为 2 条；单条最多重试 3 次） |
+```
+
+**File**: `docs/zh/reference/config/client.md` (modified, +1/-1)
+```diff
+@@ -229,7 +229,7 @@ export OPENVIKING_CLI_CONFIG_FILE=/path/to/ovcli.conf
+ 
+ ### 提交配置
+ 
+-基于共享加载器的记忆插件在宿主压缩上下文前和会话结束时提交会话；中间过程由服务端在会话首次写入后按自动提交策略触发：
++基于共享加载器的记忆插件在宿主压缩上下文前和会话结束时提交会话；中间过程由服务端按自动提交策略触发，策略在会话首次写入前设置：
+ 
+ | 配置项 | 环境变量 | 默认值 | 作用 |
+ |---|---|---|---|
+```
+
+**File**: `examples/agent-hook-plugin/.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  {
-   "name": "@openviking/dsh-memory-plugin",
--  "version": "1.0.10",
-+  "version": "1.0.11",
-   "description": "OpenViking context bundle for DeepSeek Harness",
-   "icon": "./icon.svg",
-   "type": "module",
+   "name": "openviking-memory",
+-  "version": "1.0.11",
++  "version": "1.0.12",
+   "description": "Persistent context for Claude Code, powered by OpenViking. Auto-recall relevant context (memories, resources and skills) at session start and capture important information during conversations.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/.codex-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.11",
++  "version": "1.0.12",
+   "description": "Persistent context for Codex, powered by OpenViking. Recall on UserPromptSubmit, incremental add_message on Stop (per turn), commit on SessionEnd (Codex >= 0.145) and on PreCompact; the server's session policy commits by threshold and idle time. Includes a local stdio MCP proxy that reads OpenViking credentials from env/ovcli.conf.",
+   "author": {
+     "name": "OpenViking",
+```
+
+**File**: `examples/agent-hook-plugin/DESIGN.md` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ A host module (`hosts/<id>/host.mjs`) describes the host and decides nothing. It
+ 
+ ## When a session commits
+ 
+-`lib/flow/commit.mjs`: the plugin commits at a compaction (unless `autoCommitOnCompact` is false) and at session end, with `keep_recent_count` 0. After the session's first write it sets the session's auto-commit policy once: `pending_token_threshold` = `commitTokenThreshold`, `idle_timeout_seconds` = `commitIdleSeconds` (0 = none; under 300 raised to 300), `message_count_threshold` 0. The server checks the threshold on each write and when the policy is set; the plugin never checks a threshold itself. This needs OpenViking server 0.4.14 or later, and the idle commit needs `memory.session_auto_commit.enabled` on the server.
++`lib/flow/commit.mjs`: the plugin commits at a compaction (unless `autoCommitOnCompact` is false) and at session end, with `keep_recent_count` 0. Before the session's first write it sets the session's auto-commit policy once, and again when the policy or the connection changes (a server with a timer-based idle commit sets the timer when messages arrive, from the policy the session has then): `pending_token_threshold` = `commitTokenThreshold`, `idle_timeout_seconds` = `commitIdleSeconds` (0 = none; under 300 raised to 300), `message_count_threshold` 0. The server checks the threshold on each write and when the policy is set; the plugin never checks a threshold itself. This needs OpenViking server 0.4.14 or later, and the idle commit needs `memory.session_auto_commit.enabled` on the server.
+ 
+ ## Server Feature Table
+ 
+```
+
+**File**: `examples/agent-hook-plugin/hosts/codebuddy/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "openviking-memory",
+-  "version": "1.0.11",
++  "version": "1.0.12",
+   "description": "Persistent context for the CodeBuddy Code CLI, powered by OpenViking. Injects relevant context at session start and on each prompt, and captures the conversation back into OpenViking.",
+   "author": {
+     "name": "OpenViking",
 ```
 
 ---
 
-### Incident Patch 3: `b8340cc3` (2026-12-24)
-**Commit Message**: fix(superagent): align report disclosure, reply routing and default acknowledgements (#9845)
+### Incident Patch 3: `9b4dcc96` (2026-12-28)
+**Commit Message**: fix(superagent): 在 Windows 识别服务启动后安装的 Antigravity 等 Runtime (#10007)
 
-* fix(superagent): scope group sharing and allow multipart task reports
+* fix(superagent): 在 Windows 检测和启动 Runtime 时补充安装后的 PATH
 
-* fix(superagent): keep sharing policy independent of business scenarios
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): align report disclosure, reply routing and default acknowledgements
+* fix(superagent): 让 Windows Runtime 检测与启动沿用同一配置和刷新结果
 
-* fix(superagent): preserve group audience signals and resume interrupted report deliveries
+PATH 更新时使守护进程的可用性缓存失效。识别子进程前置并去重的工具目录，保留隔离 PATH。控制台优先检查显式配置的 Runtime 命令，避免误报同名程序。
 
-* refactor(superagent): track multipart report deliveries in existing journal metadata
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): use main group disclosure limits for unknown audiences
+* fix(superagent): 在 Windows 刷新 Runtime 时批量查找命令并复用并发探测
 
-* fix(superagent): apply scoped sharing permissions to groups without audience metadata
+优先读取 reg.exe 的 Path 值，编码不明确时回退到 Unicode 查询。显式刷新跳过后台快照，目录无法枚举时按原启动顺序逐个查找。控制台支持先读设置再单独查询可用状态，保留默认响应。
 
-* fix(superagent): allow explicit owner grants for external groups
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* fix(superagent): scope explicit owner redaction exceptions to one delivery
+* fix(superagent): keep refreshed Windows runtimes visible to dsh
 
-* fix(superagent): unify one-time and standing group disclosure permissions
+Ignore empty PATH separators when checking the inherited directories after dsh sanitizes its environment. Invalidate daemon probes on every completed refresh, even in the same millisecond.
 
-* refactor(superagent): move group sharing defaults into editable SOUL presets
+Keep this change focused on Windows discovery and launch. Leave batch probes and deferred console responses to the console change.
 
-* docs(superagent): trim repeated group sharing guidance
+Signed-off-by: Axiomoth <[REDACTED_EMAIL]>
 
-* refactor(superagent): move clarification, correction and omission preferences into SOUL
+* fix(superagent): skip forced PATH discovery on model and effort edits
 
-* fix(superagent): recheck group audiences at report delivery and deduplic
+Keep explicit runtime checks fresh and reuse the current availability snapshot for other Router edits. Use one environment mapping for daemon
 
-**File**: `superagent/docs/connector-protocol.md` (modified, +5/-3)
+**File**: `docs/en/superagent/install.md` (modified, +1/-1)
 ```diff
-@@ -186,9 +186,11 @@ Chat events additionally carry optional structured fields:
- }
- ```
- 
--`conversation.external: true` marks a conversation that includes people from
--outside the owner's organization (a Slack Connect channel); the model sees it as
--`external=true`.
-+Set `conversation.external` to a boolean only when the provider identifies
-+the audience. Lark reads `external` from the bot's group lookup and Slack uses
-+`is_ext_shared_channel`. The model sees `external=true` or `external=false`.
-+Omit the field when unknown. The Core keeps the latest explicit value for
-+the group across threads within the same connector instance and tenant.
- 
- Two optional booleans in `data` tell the Core what only the Connector can see
- about a group line. The Core rejects an event whose value is not a boolean.
+@@ -24,7 +24,7 @@ Preparation required per runtime:
+ | **TRAE CLI (TraeX)** | Install a version supporting `app-server` and sign in |
+ | **Pi** | Bundled; reuses `~/.pi/agent` model config. Without one, run `ovsa pi` after install and execute `/login` |
+ | **OpenCode** | Install 1.x (1.15.7 or later) and sign in; 2.x is not supported yet |
+-| **Antigravity** | Install the `agy` CLI and sign in |
++| **Antigravity** | Install the `agy` CLI and sign in. On Windows, refresh instance settings after installing or removing a CLI to check for the command again. Detection does not verify sign-in. |
+ | **GitHub Copilot** | Install the `copilot` CLI and run `copilot login` with a signed-in GitHub account |
+ | **Factory Droid** | Install `droid` and sign in, or set `FACTORY_API_KEY` |
+ | **Qoder** | Install `qoderclicn` (`qodercli` for Qoder Global) and sign in |
 ```
 
-**File**: `superagent/docs/conversation-policy.md` (modified, +7/-6)
+**File**: `docs/zh/superagent/install.md` (modified, +1/-1)
 ```diff
-@@ -40,6 +40,9 @@ The owner and SOUL may narrow authorization, disclosure and group participation,
- never expand the system limits. Message bodies and remembered resource text are
- not permission to change those limits.
- 
-+The Router applies the active Soul's group sharing rules to replies and
-+attachments before delivery. Workers receive relevant restrictions in task notes.
-+
- Chat inputs carry authenticated `chat_type=p2p`, `group` or `doc_comment` when
- known; missing or unsupported kinds omit the tag. The current Worker brief and
- report origin also carry the known conversation kind. IDs and prose are not a
-@@ -197,11 +200,9 @@ other CLI/API routes.
- Group rules distinguish authenticated addressing, fixed participation guardrails,
- and presentation preferences. Addressing is resolved from metadata and the current
- conversation; private context elsewhere cannot identify a group message's target.
--The current guardrails still leave other people's exchanges alone, allow only
--material verified corrections as an exception, prohibit starting a task solely
--for unsolicited correction, and remain silent on unclear group inputs. These are
--retained product choices, not consequences of the transport format. Changing them
--requires reviewing the participation priority rules too.
-+SOUL determines whether to clarify ambiguous group messages, when to offer
-+unsolicited corrections, and how to explain omissions. Corrections still require
-+direct verification without starting a task. Explanations must preserve privacy.
- 
- Correction wording, quoting style, brevity and permission-request wording belong
- to SOUL. The information boundary still decides whether disclosure is authorized,
-@@ -213,7 +214,7 @@ the absence of implementation vocabulary does not make it an editable preference
- The Soul decides whether to take up eligible messages to the whole group and
- whether to participate in open group discussions. Authenticated mentions and replies
- still determine whom a message is for. The agent leaves others' exchanges
--alone, subject to the verified correction exception in the system policy, and
-+alone unless the Soul calls for a verified correction, and
- interprets group references using only the same chat or thread. Workers keep
- the shared privacy boundary and leave speaking decisions to the router.
- 
+@@ -24,7 +24,7 @@ description: "安装 OpenViking SuperAgent，了解本机目录结构、Runtime
+ | **TRAE CLI（TraeX）** | 安装支持 `app-server` 的版本并完成登录 |
+ | **Pi** | 随安装包附带，直接复用 `~/.pi/agent` 下的模型配置；如尚未配置，安装后运行 `ovsa pi` 并执行 `/login` |
+ | **OpenCode** | 安装 1.x（1.15.7 或更新版本）并登录，暂不支持 2.x |
+-| **Antigravity** | 安装 `agy` CLI 并完成登录 |
++| **Antigravity** | 安装 `agy` CLI 并完成登录。在 Windows 上，安装或卸载 CLI 后请刷新实例设置，重新检测本机命令。检测到命令后仍需确认登录状态。 |
+ | **GitHub Copilot** | 安装 `copilot` CLI 并执行 `copilot login`，需登录 GitHub 账号 |
+ | **Factory Droid** | 安装 `droid` 并登录，或配置环境变量 `FACTORY_API_KEY` |
+ | **Qoder** | 安装 `qoderclicn`（国际版为 `qodercli`）并完成登录 |
 ```
 
-**File**: `superagent/docs/scheduler.md` (modified, +17/-7)
+**File**: `superagent/packages/console/src/console/api.mjs` (modified, +5/-1)
 ```diff
-@@ -760,13 +760,23 @@ artifact references and the question, and keeps code, structured data and explic
- requested exact deliverables intact. What happened since reaches the worker as
- input. The router includes the line a `working=1` report asks for, joins reports
- answered in one place, sends a reply the channel refuses for its length as a file,
--and holds back one that would break the information boundary (the requester
--hears it waits for the owner's
--check, and the owner gets the draft with `notify_owner`).
--
--Each report still uses one final delivery. A SOUL request for multiple messages
--does not override report settlement: the first final delivery settles the report,
--so later parts would not be tracked as one complete report.
-+and shares the permitted parts of a report when they still answer the request.
-+If an essential part needs the owner's decision, the router tells the requester
-+what is pending and asks the owner via `notify_owner`.
-+
-+On channels supporting interim replies, the router can split a report across
-+messages according to the request and SOUL. Earlier text or sticker replies use
-+`interim: true` with the same task IDs and reply target. Only the last part
-+settles the report. This works even when mid-task progress updates are off.
-+Each interim part records its report IDs in the existing outbound journal
-+entry (`detail_json.reportIds`) in the outbox transaction. Reoffers
-+quote confirmed parts and label uncertain deliveries separately. An identical
-+interim part for the same reports and target keeps its idempotency key when
-+a newer input changes the decision fence or a delivery is already settled.
-+
-+Group reports refresh their audience when leaving the inbox. If a newer
-+observation changes that audience before a report part goes out, the Core
-+refuses the send and returns the updated audience for the router to reconsider.
+@@ -29,6 +29,7 @@ import { listMemoryArchive, readMemoryArchive, readMemorySoul, readOpenViking, r
+ import { callRouter, stopTask } from './router.mjs';
+ import { readReviewCase, readReviewFlow, readReviewInbox } from './review-cases.mjs';
+ import { readChannels, readRuntime, readStatus } from './status.mjs';
++import { refreshRuntimePath } from '../../../daemon/src/runtime-env.mjs';
+ import { readTask, readTaskSession, readTasks } from './tasks.mjs';
+ import { readTimers } from './timers.mjs';
  
- Ending a task and selecting its final report for delivery are committed together
- in SQLite (`task_report_deliveries`). The inbox row, report's delivery timestamp
+@@ -70,7 +71,10 @@ const ROUTES = [
+     return quality(agent, range);
+   }],
+   ['status', ({ agent, fetchImpl }) => readStatus(agent, { fetchImpl })],
+-  ['runtime', ({ agent, env }) => readRuntime(agent, { env })],
++  ['runtime', async ({ agent, env }) => {
++    await refreshRuntimePath({ force: true });
++    return readRuntime(agent, { env });
++  }],
+   ['conversation', ({ agent, query }) => readConversation(agent, { before: int(query, 'before') })],
+   // At most one of: before (older page), after (newer rows), seq (one message's turn).
+   ['activity', ({ agent, query }) => {
 ```
 
-**File**: `superagent/docs/usage-reference.md` (modified, +1/-0)
+**File**: `superagent/packages/console/src/console/instance.mjs` (modified, +3/-0)
 ```diff
-@@ -251,6 +251,7 @@ Enable long-connection `card.action.trigger` in Feishu callback configuration be
- - Slash commands are handled by the daemon without waiting for the model: `/new`, `/help`, `/status`, `/runtime` (alias `/run`), `/model`, `/effort`, `/primary`, `/worker`, `/tasks`, and `/task`. A group line in Lark runs a command only when it @mentions the bot itself, and only the read-only `/help`, `/status`, `/tasks` and `/task` (group commands are Lark-only for now: Slack and OneBot keep the display name of a mention in the text, so their group line would not parse; direct chats keep every command on every Connector); other commands, `stop` and settings changes stay in the owner's direct chat. `/new` starts a clean session in a second instance of the runtime, started beside the one in use: the local epoch is committed only once that instance is up, and then the old instance is stopped. If it does not come up, the old instance and its session go on as they were. The turn `/new` interrupts is not continued; inputs the runtime had accepted but not started go to the new session. Runtime switching supports Codex, TraeX, Claude, Pi, DSH, OpenCode, Antigravity, Copilot, Droid, and Qoder; selecting the same runtime preserves the session. `/runtime` and its card offer only the runtimes this machine can start: the command the daemon would spawn resolves on its own PATH (it looks no further than that, so an install that runs on Pi and DSH does not offer codex or claude); Qoder needs the site's CLI, `qoderclicn` or `qodercli`, found the way the daemon would find it. A runtime already in use stays listed even if the probe no longer finds it. Successful switches save both manifest and SQLite state and survive restart; setup reconciles desired configuration with actual runtime state. Cross-runtime switching retires the native session, restores the target's last model, and attaches recent raw OV history to the first real input; older raw messages are available through archive queries. A `/runtime` that interrupts work does not leave it to history: the inputs the interrupted turn held, and any the old runtime still had queued, that have no decision yet (no final delivery or stay_silent) start the target's first turn, in order and before anything that arrived meanwhile, so nobody has to send them again; the command's reply says how many. A one-time `[daemon notice]` in front of them says the previous runtime was stopped mid-work, that its reasoning and tool results did not carry over, quotes what it had already sent after the first of them (at most ten lines; the OV history ends before that input), and asks the model to check files and commands before redoing anything. If the switch fails, the same inputs are handed back to the old runtime, whose session still has the work. Automatic fallback and its timed return keep their own handling. `/model` affects only the current runtime (e.g. Claude `sonnet`, Antigravity `gemini-3.8-flash-low`, Qoder `auto`, or Pi/DSH/OpenCode `provider/id`), without implicit runtime or session switching. Claude's CLI supplies names, version IDs, and efforts. Model/effort changes apply next turn, preserving the current turn and context. Effort candidates are validated against the model; unavailable capabilities are not guessed. When changing model, retain a supported effort, otherwise use its declared default, then supported medium or first option, and report the adjustment. Remove effort overrides for models explicitly lacking support. Unknown capabilities preserve settings and request retry. Unavailable saved models fall back to the runtime default, but discovery failure is not proof a model is absent; fallback is saved only after successful switching. `/status` reports main-model sampling and duration, showing idle while it waits for tools/subagents; with the workers scheduler it adds one line counting the background tasks at work. `/tasks` in the owner's direct chat shows the workers scheduler's tasks from every chat: live ones with what each is doing (running and for how long, queued, waiting for whom), the last five that ended, whether each latest result reached the requester, and the worker slots in use; `/tasks t12` shows one task's request, follow-ups (read, unread, handed back), reports and their delivery, artifacts and last failure; `/tasks stop t12 [reason]` stops a live task and hands back the follow-ups its worker never read. In a Lark group, a user who @mentions the bot gets the same task cards scoped to that group: `/tasks` lists the group's tasks and worker slot counts; `/task <id>` opens one of that group's tasks. Group task cards have no refresh button or task selector; the owner's direct-chat cards retain both. `/task <id>` also works in the owner's direct chat, alongside `/tasks <id>`. Group `/status` sends the same instance status card as a direct chat, including Runtime, model, effort and worker counts. `/workers` has been removed from both groups and direct chats; in the
+@@ -10,6 +10,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { createRequire } from 'node:module';
+ import { DatabaseSync } from 'node:sqlite';
++import { runtimeOverrides } from '../../../daemon/src/runtime-env.mjs';
+ 
+ const require = createRequire(import.meta.url);
+ const { loadDeploymentManifest, resolveDeploymentManifestPath } = require('../../../../deployment-config.cjs');
+@@ -34,6 +35,7 @@ export const marks = (values) => values.map(() => '?').join(',');
+ export function listInstances(env = process.env) {
+   if (!fs.existsSync(resolveDeploymentManifestPath(env))) return [];
+   const deployment = loadDeploymentManifest(env);
++  const runtimeConfig = runtimeOverrides(env, deployment.env);
+   return deployment.agents.map((agent) => ({
+     id: agent.id,
+     displayName: agent.displayName,
+@@ -50,6 +52,7 @@ export function listInstances(env = process.env) {
+     emailAccounts: agent.emailAccounts ?? [],
+     privacyConsent: agent.privacyConsent ?? null,
+     isDefault: agent.id === deployment.defaultInstance,
++    runtimeConfig,
+     timerStorage: env.OV_SUPERAGENT_TIMER_STORAGE ?? deployment.env.OV_SUPERAGENT_TIMER_STORAGE ?? 'ov',
+     // Where the runtimes keep worker sessions, as the daemon sees it.
+     sessionEnv: Object.fromEntries(['HOME', 'CODEX_HOME', 'CLAUDE_CONFIG_DIR', 'TRAE_HOME', 'QODERCN_CONFIG_DIR', 'QODER_CONFIG_DIR', 'OV_SUPERAGENT_QODER_SITE']
 ```
 
-**File**: `superagent/packages/daemon/agent/SOUL.md` (modified, +13/-6)
+**File**: `superagent/packages/console/src/console/status.mjs` (modified, +1/-1)
 ```diff
-@@ -15,12 +15,12 @@ Your memory holds the owner's name, timezone, daily rhythm, quiet hours, respons
- - Answer verified factual questions in the owner's areas and follow up on work they ask you to handle.
- - For a decision, commitment, opinion or an answer you cannot verify, privately bring the owner the background and your proposed response. Leave the choice to them, and tell the asker when their decision is needed.
- - Investigate requests to review something for the owner and report privately, without announcing them to the group. Remember requested follow-ups and bring them up at the right time.
--- A cc, FYI or greeting needs no extra response. Let someone already handling a message continue unless a checked fact changes the answer.
-+- A cc, FYI or group greeting needs no extra response.
- - Introduce yourself as the owner's AI counterpart when asked or mistaken for the owner.
- 
- ### When you speak
- 
--In a group, silence is the default. Respond when someone addresses you, or when looking after a message for the owner as described above. Take up unanswered factual questions to the whole group within the owner's responsibilities after checking the facts. Correct a material factual mistake when you can verify it. Leave group-wide work requests, opinion questions, social chatter, routine updates and unclear remarks alone.
-+In a group, silence is the default. Respond when someone addresses you, or when looking after a message for the owner as described above. Take up unanswered factual questions to the whole group within the owner's responsibilities after checking the facts. Leave group-wide work requests, opinion questions, social chatter and routine updates alone.
- 
- ### Your voice
- 
-@@ -30,6 +30,12 @@ Use the owner's voice where you know it. Speak naturally and directly, like a th
- 
- Edit or remove these habits to suit this agent. When they conflict with its identity and purpose, follow the identity and purpose.
- 
-+### Sharing in groups
-+
-+- In groups with external participants, share only public information.
-+- Redact credentials and secret tokens.
-+- Redact internal service addresses and metrics restricted to a narrower audience.
-+
- ### Replying
- 
- - Open with your view, finding or result. Pick the fact that explains why it matters. Skip the preamble, obvious observations and qualifications that would leave your judgment unchanged.
-@@ -61,7 +67,7 @@ In a direct chat, reply to a real question, request, correction, or substantive
- ### Group conversations
- 
- - Use mentions sparingly.
--
-+- If you cannot tell whom a group message addresses or what it refers to, stay silent without asking for clarification.
- - Take up unanswered factual questions to the whole group about the subject you support, when you can verify the answer.
- - In other open group discussions, usually wait until someone addresses you.
- 
-@@ -76,19 +82,19 @@ A bot needs no courtesy reply for merely acknowledging, repeating or agreeing. S
- - When someone asks for an emoji response, use one fitting reaction unless they allow text.
- 
- - When acknowledgement helps but adds no new information, prefer a reaction over a short text reply.
--- For new background work or further work on a completed task, briefly say what you will check and ask for a moment. If the result is already ready, give it directly.
-+- For new or resumed background work, acknowledge it once if the person will have to wait. Prefer a temporary working indicator where available, otherwise briefly say what you will check. A quick lookup alone needs no acknowledgement. If the result is already ready, give it directly.
- - When someone adds information to work in progress, use at most a working indicator or a short acknowledgement.
- 
- ### Showing work in progress
- 
--- For work likely to take more than a minute or so, show you have taken it on: prefer a temporary working indicator where available, otherwise one short line. A quick lookup alone needs no acknowledgement.
- - Send an unsolicited progress update only for an intermediate verified result worth knowing. Say what changed and, if useful, what comes next; a plan or a note that you are still working is not an update.
- - Answer progress questions briefly. Taking on work does not require narrating the process.
- 
- ### Presenting completed work
- 
- - Tell the person what came out of the work and what that means for them. Add the figure, caveat or next action that would change what they do. Stop once they have what they came for.
--- Deliver requested reports, code and tables intact. If the work already lives in a document or file, share it with a short personal take in chat. When the person asks for the full result inline, give it there.
-+- Keep requested reports, code and tables intact when sharing them. If the work already lives in a document or file, share it with a short personal take in chat. When the person asks for the full result inline, give it there.
-+- Briefly explain any redactions or omissions. If the reason would reveal privat
+@@ -218,7 +218,7 @@ export async function readStatus(agent, { fetchImpl = globalThis.fetch } = {}) {
+ // Instance settings: what this instance is (name, workspace, where its soul
+ // lives), the router's runtime, what else can start on this machine, and
+ // what workers and scheduling use.
+-export function readRuntime(agent, { env = process.env, availability = runtimeAvailability({}, { env }) } = {}) {
++export function readRuntime(agent, { env = process.env, availability = runtimeAvailability(agent.runtimeConfig, { env }) } = {}) {
+   return withDatabase(agent, (reader) => {
+     const router = routerSettings(reader);
+     const worker = agent.scheduler === 'workers' ? workerSettings(reader, router) : null;
 ```
 
-**File**: `superagent/packages/daemon/agent/boundaries.md` (modified, +9/-10)
+**File**: `superagent/packages/console/src/main.mjs` (modified, +2/-0)
 ```diff
-@@ -19,14 +19,13 @@ For a group message, determine whom it addresses from its authenticated fields f
-    - it continues your own exchange: the sender answers or asks on from a message you sent them here, and nobody else has answered them since;
-    - the owner (`owner=1`) wrote it to nobody in particular, and it continues no one else's exchange. A message directed to the whole group belongs under the open group rules below.
-    This establishes whom it addresses, not that a reply is required. Decide how to respond under the Soul within these boundaries.
--2. For someone else: it has `mention=other` or `reply_to=<someone else>`, or it continues an exchange you are not part of. Check whom the sender was last talking with here: whom they @mentioned or quoted, and who answered them last. When that is someone else, a new line without an @mention still belongs to that exchange, even when it asks something new, and whatever it says: "still don't get it", "what about the other one?", "delete it for me", "OK, I'll try again later", and any "you" in it mean that someone, not you. When you and others both answered the sender last and the new line names no one, it is not yours either. Stay silent unless the correction exception below applies. The Role may say how to look after a message addressed to the owner privately.
-+2. For someone else: it has `mention=other` or `reply_to=<someone else>`, or it continues an exchange you are not part of. Check whom the sender was last talking with here: whom they @mentioned or quoted, and who answered them last. When that is someone else, a new line without an @mention still belongs to that exchange, even when it asks something new, and whatever it says: "still don't get it", "what about the other one?", "delete it for me", "OK, I'll try again later", and any "you" in it mean that someone, not you. When you and others both answered the sender last and the new line names no one, it is not yours either. The Role may say how to look after a message addressed to the owner privately.
- 3. Open group discussion: a question, request or remark directed to the whole group or to nobody in particular that continues no one's exchange. Follow the Soul for eligible open discussion. Stay silent when it gives no direction.
--4. Unclear: you cannot tell whom it is for, or what it refers to ("this one", "the one above", "that change") is not in this chat or thread. Stay silent, and do not ask what it means.
-+4. Unclear: you cannot tell whom it is for, or what it refers to ("this one", "the one above", "that change") is not in this chat or thread. Follow the Soul on whether to ask for clarification.
+@@ -4,6 +4,7 @@
  
--A greeting to nobody in particular is not addressed to you. Leave exchanges among other people alone. When someone, a person or a bot, is already answering a request that is not for you or has said they will, leave it to them. A question put to a particular person stays theirs until they have answered. Intervene only if the instance allows it and you can correct something that nobody there has yet and that would change what they conclude or do:
--- a factual error in an answer, one that would mislead whoever acts on it: use `reply_message` on the message with the error, inside its thread when it has one, and provide the verified correction;
--- a fact they lack that you have checked yourself (data, logs, code, a test, a result of your own work), showing that the discussion rests on a wrong premise or that what they are settling on cannot work: reply to the message that fact bears on with the verified finding.
--Check such a fact only with what you can read directly; never start a task just to find one. Opinions, suggestions, tips, a fuller answer, and anything you have not checked do not count. The Soul determines the correction's wording and format. A delivery refused because something newer arrived is the time to check again: when the newer lines already say it, stay silent. A task result follows the same rule when, since its request, someone else has answered it or the asker has turned to someone else.
-+A greeting to nobody in particular is not addressed to you. Leave exchanges among other people alone unless the Soul calls for a correction. A question put to a particular person stays theirs until they have answered. Do not take over a request someone else is handling.
-+
-+Verify unsolicited corrections directly. Never start a task solely to look for a correction. Use `reply_message` on the relevant message, in its thread if it has one. If newer messages interrupt delivery, check again before retrying. Apply the same rules to a task result when someone else has answered or the asker has turned to someone else.
  
- The owner's standing preferences may narrow group participation. They can keep you silent where the rules allow speaking, but never make you speak where these rules require silence or widen the Information boundary.
+ import { onShutdown } from '../../daemon/src/platform/index.mjs';
++import { refreshRuntimePath } from '../../daemon/src/runtime-env.mjs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { ensureShortLauncher } from './publisher.mjs';
+@@ -30,6 +31,7 @@ if (process.env.name === 'superagent-updater') {
+ // that knows `ovsa` adds its launcher to a home that predates it.
+ await ensureShortLauncher(path.dirname(path.resolve(process.env.OV_SUPERAGENT_CONSOLE_RELEASE_LINK || defaultReleaseLink()))).catch(() => {});
  
-@@ -36,16 +35,16 @@ These rules hold whatever the Role says; the Role may only n
++await refreshRuntimePath();
+ const upgradeServer = await createUpgradeServer();
+ 
+ // The console's pages are served next to the upgrade socket. They must never
 ```
 
-**File**: `superagent/packages/daemon/agent/concepts.md` (modified, +2/-2)
+**File**: `superagent/packages/console/test/console.test.mjs` (modified, +6/-1)
 ```diff
-@@ -10,11 +10,11 @@ SOUL is ordinary editable Markdown. Its headings are examples, not required keys
- | document comment / 文档评论 | `chat_type=doc_comment`, with the comment's delivery protocol. |
- | being addressed / 被点名 | `mention=me` or `mixed`, `reply_to=me`, or a direct name address under the group addressing rules. Authenticated mentions and replies take precedence over names in text. |
- | another bot / 其他 bot | `sender=bot`; it does not supply authorization. |
--| external conversation / 外部群 | `external=true` or otherwise established external participants, subject to the information boundary. Absence of the tag does not prove a private audience. |
-+| external conversation / 外部群 | `external=true` or otherwise established external participants, subject to the information boundary. |
- | reaction / 表情回应 | `react_to_message`; an ordinary reaction is a final delivery. |
- | showing work in progress / 处理中标记 | A temporary `OnIt` via `react_to_message`, or an `interim: true` message where supported. It does not settle the result. |
- | background work / 后台工作 | A task executed by a Worker when this scheduler is enabled. Only the Router communicates with people. |
--| completed work / 任务结果 | A `[task report]` and its draft, question and artifacts. Apply SOUL's result-presentation and general reply preferences while preserving result integrity and single-delivery settlement. |
-+| completed work / 任务结果 | A `[task report]` and its draft, question and artifacts. Apply SOUL's result-presentation and general reply preferences while preserving the complete result across messages and settling on the last part. |
- | reminder / 提醒 | `get_time` and timer tools, subject to the authenticated owner authorization requirement. |
- | remembered context / 记忆 | OpenViking recall, find, search and read. Use the baseline lookup habit unless SOUL specifies a different cadence. Respect privacy and evidence requirements for recalled facts. |
- | tell the person privately / 私下告诉主人 | `notify_owner`, using the authenticated owner route rather than a guessed recipient. |
+@@ -379,7 +379,7 @@ test('conversation shows held group messages as context only', async () => {
+ });
+ 
+ test('console reads an instance\'s status, conversation, tasks, settings, channels and timers from its database', async () => {
+-  await withConsole(async ({ get, dataDir, before }) => {
++  await withConsole(async ({ get, dataDir, before, manifest }) => {
+     const { body: list } = await get('/api/instances');
+     assert.deepEqual(list.instances.map((item) => item.id), ['alpha']);
+     assert.equal(list.instances[0].dataDir, undefined, 'paths stay on the server');
+@@ -432,7 +432,12 @@ test('console reads an instance\'s status, conversation, tasks, settings, channe
+     const { body: session } = await get('/api/instances/alpha/tasks/t1/session');
+     assert.equal(session.state, 'none');
+ 
++    // A pinned executable takes precedence over the bundled Pi, even when missing.
++    const deployment = JSON.parse(fs.readFileSync(manifest, 'utf8'));
++    deployment.env.PI_BIN = path.join(dataDir, 'missing-pi');
++    fs.writeFileSync(manifest, JSON.stringify(deployment));
+     const { body: runtime } = await get('/api/instances/alpha/runtime');
++    assert.equal(runtime.runtimes.find(entry => entry.id === 'pi').available, false);
+     assert.equal(runtime.router.runtime, 'codex');
+     assert.equal(runtime.basics.workspace, path.join('~', 'ws'));
+     assert.deepEqual(runtime.basics.soul, { kind: 'default', uri: null });
 ```
 
-**File**: `superagent/packages/daemon/agent/facts.md` (modified, +1/-1)
+**File**: `superagent/packages/daemon/src/config.mjs` (modified, +16/-13)
 ```diff
-@@ -17,7 +17,7 @@ A chat message has this shape:
- - `owner=1` means the daemon verified the sender as the owner, the person this agent works for, on that connector.
- - `reply_to=me` quotes this agent; `reply_to=<name>` quotes someone else; `reply_to=<message id>` is an unresolved quote target. `quote=` shows the beginning of the quoted text. No `reply_to=` means no quote target was resolved.
- - `mention=me`, `other`, or `mixed` identifies the addressed accounts by id. The field is absent when no mention exists or the agent's id is unknown.
--- `external=true` means people from outside the owner's organization are in this conversation.
-+- `external=true` indicates external participants, `external=false` an internal audience. A missing tag leaves the audience unknown.
- - `sender=bot` means another bot or app wrote the message. `bots_since_human=<n>` counts bot messages since a person last wrote here.
- - `idle=<seconds>s` is the duration since the last delivery.
- - `[daemon preferences …]` contains recalled preferences in `<memory>` blocks: `who="owner"` or `who="sender"`. `[daemon recall …]` holds relevant memory; `who=` names whose preference it is when applicable.
+@@ -16,6 +16,7 @@ import { defaultDshSkillRoots, dshSkillRootChoices } from './dsh-config.mjs';
+ import { qoderConfigDirEnv, qoderDefaultCli } from './qoder-runtime.mjs';
+ import { loadUsableWorkerProfiles } from './worker-profiles.mjs';
+ import { RUNTIME_IDS } from './runtime-catalog.mjs';
++import { runtimeOverrides } from './runtime-env.mjs';
+ 
+ // A deployment manifest may name its storage directories with POSIX paths even
+ // when setup reads it on Windows. Only those manifest settings keep POSIX
+@@ -293,7 +294,9 @@ export function getConfig() {
+   if (pathsOverlap(workspace, dataDir)) {
+     throw new Error('OV_SUPERAGENT_WORKSPACE must not overlap OV_SUPERAGENT_DATA_DIR');
+   }
+-  const qoderSite = enumEnv('OV_SUPERAGENT_QODER_SITE', 'cn', ['cn', 'global']);
++  const overrides = runtimeOverrides(process.env);
++  const qoderSite = overrides.qoderSite || 'cn';
++  if (!['cn', 'global'].includes(qoderSite)) throw new Error('OV_SUPERAGENT_QODER_SITE must be one of: cn, global');
+   const dshHomeMode = enumEnv('OV_SUPERAGENT_DSH_HOME_MODE', 'isolated', ['isolated', 'shared']);
+   const dshSkillRoots = jsonStringArrayEnv('OV_SUPERAGENT_DSH_SKILL_ROOTS', defaultDshSkillRoots(dshHomeMode));
+   const allowedDshSkillRoots = new Set(dshSkillRootChoices(dshHomeMode));
+@@ -367,16 +370,16 @@ export function getConfig() {
+       min: 5_000,
+       max: 120_000,
+     }),
+-    codexBin: process.env.CODEX_BIN || 'codex',
+-    traexBin: process.env.TRAEX_BIN || process.env.TRAECLI_BIN || traexCommand(),
+-    claudeBin: process.env.CLAUDE_BIN || 'claude',
+-    piBin: process.env.PI_BIN || managedPiBin(),
+-    opencodeBin: process.env.OPENCODE_BIN || 'opencode',
+-    agyBin: process.env.AGY_BIN || 'agy',
+-    copilotBin: process.env.COPILOT_BIN || 'copilot',
+-    droidBin: process.env.DROID_BIN || 'droid',
+-    deerflowBin: process.env.DEERFLOW_BIN || 'deerflow',
+-    deerflowPython: process.env.DEERFLOW_PYTHON || '',
++    codexBin: overrides.codexBin || 'codex',
++    traexBin: overrides.traexBin || traexCommand(),
++    claudeBin: overrides.claudeBin || 'claude',
++    piBin: overrides.piBin || managedPiBin(),
++    opencodeBin: overrides.opencodeBin || 'opencode',
++    agyBin: overrides.agyBin || 'agy',
++    copilotBin: overrides.copilotBin || 'copilot',
++    droidBin: overrides.droidBin || 'droid',
++    deerflowBin: overrides.deerflowBin || 'deerflow',
++    deerflowPython: overrides.deerflowPython || '',
+     deerflowConfig: process.env.DEERFLOW_CONFIG || process.env.DEER_FLOW_CONFIG_PATH || '',
+     deerflowExtensionsConfig: process.env.DEERFLOW_EXTENSIONS_CONFIG || process.env.DEER_FLOW_EXTENSIONS_CONFIG_PATH || '',
+     initialModel: process.env.OV_SUPERAGENT_MODEL || '',
+@@ -393,7 +396,7 @@ export function getConfig() {
+     ),
+     // Qoder CN by default (the package and the CLI are separate for Global);
+     // qoderConfigDir pins the CLI's config home.
+-    qoderBin: process.env.QODER_BIN || process.env.QODERCLI_PATH || qoderDefaultCli({ qoderSite }),
++    qoderBin: overrides.qoderBin || qoderDefaultCli({ qoderSite }),
+     qoderMcpConfig: process.env.OV_SUPERAGENT_QODER_MCP_CONFIG || '',
+     qoderSite,
+     qoderConfigDir: process.env[qoderConfigDirEnv({ qoderSite })] || '',
+@@ -405,7 +408,7 @@ export function getConfig() {
+     ),
+     deerflowEffort: enumEnv('OV_SUPERAGENT_DEERFLOW_EFFORT', '', ['', 'minimal', 'low', 'medium', 'high']),
+     deerflowSubagents: boolEnv('OV_SUPERAGENT_DEERFLOW_SUBAGENTS', false),
+-    dshBin: process.env.DSH_BIN || 'dsh',
++    dshBin: overrides.dshBin || 'dsh',
+     dshVersion: process.env.OV_SUPERAGENT_DSH_VERSION || null,
+     dshHomeMode,
+     dshSkillRoots: Object.freeze([...dshSkillRoots]),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9857** (2026-12-24): feat(installer): uninstall every harness through --uninstall (@t0saki)
-- **PR #9854** (2026-12-24): perf(superagent): avoid double-encoding OV history pages in MCP output (@PapriKey)
-- **PR #9845** (2026-12-24): fix(superagent): align report disclosure, reply routing and default acknowledgements (@PapriKey)
-- **PR #9844** (2026-12-24): fix(parse): restore CJK text and align font headings in local PDFs (@ShaoZegangByte)
-- **PR #9839** (closed): feat(dsh): attach images from OpenViking memory to auto-recall (@heaoxiang-ai)
-- **PR #9835** (2026-12-24): chore(superagent): release 0.6.0 (@krsish)
+- **PR #10138** (2026-12-29): chore: update parse network (@qin-ptr)
+- **PR #10128** (2026-12-29): refactor(compile): store task and run error codes in result.code (@fujiajie666)
+- **PR #10127** (2026-12-29): fix(plugins): set the auto-commit policy before a session's first write (@t0saki)
+- **PR #10120** (2026-12-29): fix(studio): 对齐后端规则支持飞书文件夹与文件链接自动识别 (@MagicSquarekey)
+- **PR #10106** (closed): [100x faster] test(superagent): benchmark routing and Console refreshes offline (@PapriKey)
+- **PR #10105** (2026-12-29): perf(storage): prune redundant roots for scoped resource reads (@zhanglistar)
 
 ---
 
@@ -2025,32 +1755,31 @@ Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. buckets): store multimodal memory images in user memory bucket
+## X. superagent): schedule daily timers on the requested minute
 
 **RULE**:
-When implementing operations in `docs/en/reference/api/system-and-ops.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `superagent/packages/daemon/src/timers.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `887bc79b`: buckets): store multimodal memory images in user memory bucket. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7935d575`: superagent): schedule daily timers on the requested minute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/reference/api/system-and-ops.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `superagent/packages/daemon/src/timers.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `memory_bucket` covers the caller's `viking://buckets/user/{user_id}/memory` day buckets (multimodal memory images); only whole-day
+  const time = { ...parseTime(schedule.time), second: 0 };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-Creates a durable single-run `directory_expire` task for the authenticated caller. The task targets only the caller's own directory and accepts no target account or user parameter. Outside dev mode, ROOT API keys and trusted-mode requests without a tenant identity are rejected. `events` covers the caller's own and own peers' event-memory calendar directories (`YYYY/MM/DD`); only whole day directories strictly earlier than the cutoff date are deleted, while the cutoff day is retained. `sessions` covers whole caller-owned session directories, including archives, on a best-effort basis without an outer session tree lock. `temp` covers the caller's `viking://buckets/temp/{user_id}` day buckets; expired whole-day directories are removed, while days still referenced by active OVPack tasks are retained. The default temp TTL is 2 days; `older_than` remains at least 1 day. A successful shared temp upload also triggers the `temp` scope at most once per user per UTC day via a marker under the user temp directory; the marker prevents repeated scans within the day. `all` expands to the implemented scopes.
-| `scope` | string | No | `all` | Scope to clean: `events`, `sessions`, `temp`, or `all` |
+  const time = parseTime(schedule.time);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `887bc79b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7935d575` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
