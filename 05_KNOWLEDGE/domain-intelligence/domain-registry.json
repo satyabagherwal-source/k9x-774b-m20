@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T22:52:04.168Z",
-  "total_records": 5016,
+  "last_updated": "2026-12-29T23:06:20.055Z",
+  "total_records": 5018,
   "domains": {
     "A": {
       "total": 62,
@@ -2756,7 +2756,7 @@
       ]
     },
     "H": {
-      "total": 1370,
+      "total": 1372,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4127,7 +4127,9 @@
         "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants",
         "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv",
         "DOM-H-6A65142F",
-        "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant"
       ]
     },
     "I": {
@@ -16932,10 +16934,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "b7f19f6854efd99d2bbc71abb6353d3a0929e069752abee0a707b8958721c3c6",
-      "created_at": "2026-12-27T01:34:36.373Z"
+      "content_hash": "a7e6d7c630af47223cf0a74858d7bd2bd8c863ed3b4e8a8d9ff90160c4a992b0",
+      "created_at": "2026-12-29T23:05:59.392Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -18779,8 +18781,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "40471fba4f3ef9272fd9e84c0bba2c75e060e60c4e154e2f0393641fe9c2074d",
-      "created_at": "2026-12-29T22:05:36.489Z"
+      "content_hash": "afde185164ea11104deb7013d91c4127c6131f10b5a398298cf036fd5e49439b",
+      "created_at": "2026-12-29T23:06:09.541Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -28569,8 +28571,8 @@
       "title": "Technical Construction Intelligence: wcandillon-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-learnings-technical-construction-intelligence-wcand.md",
       "repository": "wcandillon-react-native-skia-learnings",
-      "content_hash": "f68b92e34c6f9d9cc01ea13ac783d8f398d1e91dd49c50df7c18ae0e1b2e7ffc",
-      "created_at": "2026-12-22T22:58:00.455Z"
+      "content_hash": "7f09a19bff9c0202466c1b505258fd25b42d38bf999c8b3848e39973ae8decb2",
+      "created_at": "2026-12-29T23:06:20.055Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants",
@@ -74842,8 +74844,8 @@
       "title": "Quality & Verification Intelligence: jestjs/jest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jestjs-jest-quality-verification-intelligence-jestjs-jest-core-invariants.md",
       "repository": "jestjs/jest",
-      "content_hash": "dba080963dc2f20d3e035f2319daff4a9cdf8baf1053146aa372c6de7f1b925b",
-      "created_at": "2026-12-16T00:50:39.217Z"
+      "content_hash": "15a89a8fa2e91f8ae024e609500cfccfa599ca350e5271a444145a064660d8aa",
+      "created_at": "2026-12-29T23:05:58.283Z"
     },
     "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants",
@@ -74851,8 +74853,8 @@
       "title": "Quality & Verification Intelligence: jestjs-jest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jestjs-jest-learnings-quality-verification-intelligence-jestjs-jest-learnings-co.md",
       "repository": "jestjs-jest-learnings",
-      "content_hash": "797bbb63d2e283cdc3954ccd3ed25151c6d7233d0a0d53ad32eea9e9e12530ed",
-      "created_at": "2026-12-16T00:50:56.398Z"
+      "content_hash": "b48107039b2123169f5eeb7125128446ab4bb0c06c45da09daad3e3fc16692b7",
+      "created_at": "2026-12-29T23:06:17.619Z"
     },
     "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants",
@@ -91492,6 +91494,24 @@
       "repository": "sweetpad-dev-sweetpad-learnings",
       "content_hash": "8b80fa010b908784e5b9a13b0f62ded2d8fcef9520f83c70e8ccf82d5ecd974e",
       "created_at": "2026-12-29T22:52:00.269Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openbot-hub/openbot Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openbot-hub-openbot-technical-construction-intelligence-openbot-hub-openbot-core.md",
+      "repository": "openbot-hub/openbot",
+      "content_hash": "9375df76c2aad24eb5d3af8e75bb6fbcdfe4ae53af137a97d831e6a821e45f14",
+      "created_at": "2026-12-29T23:05:48.699Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openbot-hub-openbot-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openbot-hub-openbot-learnings-technical-construction-intelligence-openbot-hub-op.md",
+      "repository": "openbot-hub-openbot-learnings",
+      "content_hash": "416d8acd235b1c61bcbb7b97b9a5bc0fb6ff4e5b9d2acd0e9ec389ada6586038",
+      "created_at": "2026-12-29T23:06:15.270Z"
     }
   }
 }

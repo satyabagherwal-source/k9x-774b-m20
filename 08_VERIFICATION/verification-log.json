@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-H2M0",
-    "timestamp": "2026-12-27T05:20:51.576Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "c5377f742f995f6892b4c722e6c61cd00e0fc640d9b0d08259ec74903b9aab3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-H4BC",
-    "timestamp": "2026-12-27T05:20:53.784Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "e825bcf8fbb54abc613ce6f1ee3b1a373c16fb41a84dea58a9f711c105d87e81",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-H75Y",
-    "timestamp": "2026-12-27T05:20:57.478Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cba4e492704a9b7207da19b6a4c74e2ff330e9ac33cfa1fe796e8a46f04d3ebd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-ZGHK",
-    "timestamp": "2026-12-27T05:35:09.368Z",
-    "repository": "bigscience/bloom",
-    "learningId": "learn-huggingface-bigscience-bloom",
-    "contentHash": "1a92ed5825cb5c36acb11656865a83a7b2e552b8878b770ea5ac6025b9f5bae6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-ZIR0",
     "timestamp": "2026-12-27T05:35:12.300Z",
     "repository": "embassy-rs/embassy",
@@ -7490,6 +7430,66 @@
     "repository": "bee-san/Ciphey",
     "learningId": "learn-github-bee-san-ciphey",
     "contentHash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EALZ",
+    "timestamp": "2026-12-29T23:05:47.831Z",
+    "repository": "openbot-hub/openbot",
+    "learningId": "learn-github-openbot-hub-openbot",
+    "contentHash": "b0dee12d10434e08676a8a0aa54666f49d88194cb987ce9beaa2f7ef28cbf603",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EI1U",
+    "timestamp": "2026-12-29T23:05:57.474Z",
+    "repository": "jestjs/jest",
+    "learningId": "learn-github-jestjs-jest",
+    "contentHash": "edf412c61d7f613472b19399ffed751fdee7249b926edd38000a4d1773f9a03f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EIWD",
+    "timestamp": "2026-12-29T23:05:58.573Z",
+    "repository": "wcandillon/react-native-skia",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "66ddeaf2a394d69b614bba5c161e17ffba0b4ce287d39d2ec1576abcffc361da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EQRX",
+    "timestamp": "2026-12-29T23:06:08.781Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

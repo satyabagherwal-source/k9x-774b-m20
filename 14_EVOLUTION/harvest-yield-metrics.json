@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T22:51:50.567Z",
-  "total_cycles_completed": 21259,
-  "total_learnings_persisted": 21259,
-  "total_rules_promoted": 17847,
+  "last_updated": "2026-12-29T23:06:08.794Z",
+  "total_cycles_completed": 21263,
+  "total_learnings_persisted": 21263,
+  "total_rules_promoted": 17850,
   "history": [
-    {
-      "timestamp": "2026-12-28T22:54:39.928Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T23:12:03.064Z",
-      "repository": "sqlpage/SQLPage",
-      "learningId": "learn-github-sqlpage-sqlpage",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T23:31:07.620Z",
-      "repository": "CrawlCove/robots-txt-tester",
-      "learningId": "learn-github-crawlcove-robots-txt-tester",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T23:31:17.597Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T23:31:20.174Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-29T22:51:50.567Z",
       "repository": "bee-san/Ciphey",
       "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T23:05:47.957Z",
+      "repository": "openbot-hub/openbot",
+      "learningId": "learn-github-openbot-hub-openbot",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T23:05:57.488Z",
+      "repository": "jestjs/jest",
+      "learningId": "learn-github-jestjs-jest",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T23:05:58.587Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T23:06:08.794Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -25369,5 +25369,20 @@
     "qualityScore": 5332,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-29T21:17:57.368Z"
+  },
+  {
+    "name": "openbot",
+    "fullName": "openbot-hub/openbot",
+    "url": "https://github.com/openbot-hub/openbot",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "OpenBot — Run a team of AI agents on your computer. Bring Codex, Claude Code, Gemini and Grok together in one local-first desktop workspace.",
+    "stars": 20397,
+    "forks": 2025,
+    "openIssues": 8756,
+    "language": "TypeScript",
+    "qualityScore": 11256,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-29T23:02:25.758Z"
   }
 ]

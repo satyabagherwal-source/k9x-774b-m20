@@ -22709,3 +22709,7 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `fdd2efff` | Multi-dimensional audit evidence | 2026-12-29T22:51:40.875Z |
 | `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `e7576a51` | Multi-dimensional audit evidence | 2026-12-29T22:51:46.683Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `527edcc4` | Multi-dimensional audit evidence | 2026-12-29T22:51:50.559Z |
+| `learn-github-openbot-hub-openbot` | `https://github.com/openbot-hub/openbot` | `f1f8313b` | Multi-dimensional audit evidence | 2026-12-29T23:05:47.838Z |
+| `learn-github-jestjs-jest` | `https://github.com/jestjs/jest` | `b77da25a` | Multi-dimensional audit evidence | 2026-12-29T23:05:57.481Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `28bc9bca` | Multi-dimensional audit evidence | 2026-12-29T23:05:58.580Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c34931d0` | Multi-dimensional audit evidence | 2026-12-29T23:06:08.787Z |

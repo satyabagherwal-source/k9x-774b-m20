@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b9578a20",
+    "sourceVersion": "c34931d0",
     "license": "Apache-2.0",
-    "contentHash": "166d55fa63a2a2061a7af2f1c2cd5018936254e95fa892cff91537fa4077faac",
-    "lastHarvestedAt": "2026-12-29T22:05:35.374Z",
+    "contentHash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
+    "lastHarvestedAt": "2026-12-29T23:06:08.787Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -10193,10 +10193,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/wcandillon/react-native-skia",
-    "sourceVersion": "010b0faf",
+    "sourceVersion": "28bc9bca",
     "license": "MIT",
-    "contentHash": "819a2228912eb66074c47e7a1e563657e129b2e4ed0610bd9b67a97e33022ead",
-    "lastHarvestedAt": "2026-12-22T22:57:12.082Z",
+    "contentHash": "66ddeaf2a394d69b614bba5c161e17ffba0b4ce287d39d2ec1576abcffc361da",
+    "lastHarvestedAt": "2026-12-29T23:05:58.580Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "testing-library-dom-testing-library": {
@@ -10213,10 +10213,10 @@
     "repository": "jestjs/jest",
     "platform": "github",
     "sourceUrl": "https://github.com/jestjs/jest",
-    "sourceVersion": "a47fa649",
+    "sourceVersion": "b77da25a",
     "license": "MIT",
-    "contentHash": "72a9900a82ec630e3510f4fc04cb13af85485707681575ccc21d0387f80fef98",
-    "lastHarvestedAt": "2026-12-16T00:50:38.538Z",
+    "contentHash": "edf412c61d7f613472b19399ffed751fdee7249b926edd38000a4d1773f9a03f",
+    "lastHarvestedAt": "2026-12-29T23:05:57.481Z",
     "learningId": "learn-github-jestjs-jest"
   },
   "avajs-ava": {
@@ -15768,5 +15768,15 @@
     "contentHash": "731d5a5d218a1e83468c4537b86c3d0a01ad616e433722ddb9e77afab3876864",
     "lastHarvestedAt": "2026-12-29T21:20:45.508Z",
     "learningId": "learn-github-bergside-flowbite"
+  },
+  "openbot-hub-openbot": {
+    "repository": "openbot-hub/openbot",
+    "platform": "github",
+    "sourceUrl": "https://github.com/openbot-hub/openbot",
+    "sourceVersion": "f1f8313b",
+    "license": "NOASSERTION",
+    "contentHash": "b0dee12d10434e08676a8a0aa54666f49d88194cb987ce9beaa2f7ef28cbf603",
+    "lastHarvestedAt": "2026-12-29T23:05:47.838Z",
+    "learningId": "learn-github-openbot-hub-openbot"
   }
 }

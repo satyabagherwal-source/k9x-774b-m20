@@ -22676,3 +22676,7 @@
 | `CYCLE-20261229-W53A` | `2026-12-29T22:51:40.870Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16502` | Yes (`1c26b558...`) |
 | `CYCLE-20261229-W9KI` | `2026-12-29T22:51:46.675Z` | `sweetpad-dev/sweetpad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16503` | Yes (`0634cdad...`) |
 | `CYCLE-20261229-WCK9` | `2026-12-29T22:51:50.553Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16504` | Yes (`bbf795a4...`) |
+| `CYCLE-20261229-EALZ` | `2026-12-29T23:05:47.831Z` | `openbot-hub/openbot` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md` | Yes (`b0dee12d...`) |
+| `CYCLE-20261229-EI1U` | `2026-12-29T23:05:57.474Z` | `jestjs/jest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16505` | Yes (`edf412c6...`) |
+| `CYCLE-20261229-EIWD` | `2026-12-29T23:05:58.573Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15718` | Yes (`66ddeaf2...`) |
+| `CYCLE-20261229-EQRX` | `2026-12-29T23:06:08.781Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16506` | Yes (`dde94250...`) |

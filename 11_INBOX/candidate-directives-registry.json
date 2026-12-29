@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T22:52:03.661Z",
+  "last_updated": "2026-12-29T23:06:19.704Z",
   "directives": [
     {
       "id": "CD-001",
@@ -185461,14 +185461,14 @@
       "staged_date": "2026-12-24"
     },
     {
-      "id": "CD-1903",
+      "id": "CD-EZ7C",
       "directive_title": "🤖): ask for the highest refresh rate from a TextureView",
-      "source_repo": "shopify-react-native-skia-learnings",
+      "source_repo": "wcandillon-react-native-skia-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1903-ask-for-the-highest-refresh-rate-from-a-textureview.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EZ7C-ask-for-the-highest-refresh-rate-from-a-textureview.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-24",
+      "date_staged": "2026-12-29",
       "domain_letter": "H"
     },
     {
@@ -204446,6 +204446,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-26C783-claude-directory-the-icon-where-the-port.md",
       "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-EVHW",
+      "directive_title": "Speed up SQLite boot recovery, search, streaming writes, and memory lookups",
+      "source_repo": "openbot-hub-openbot-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EVHW-speed-up-sqlite-boot-recovery-search-streaming-writes-and-memory-lookups.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EIDR",
+      "directive_title": "keep changes made while the watchman connection is lost",
+      "source_repo": "jestjs/jest",
+      "source_commit": "b77da25a",
+      "staged_file": "11_INBOX/candidate-directives/CD-EIDR-keep-changes-made-while-the-watchman-connection-is-lost.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ER36",
+      "directive_title": "Add ARC dataset for puzzle f9012d9b",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "c34931d0",
+      "staged_file": "11_INBOX/candidate-directives/CD-ER36-add-arc-dataset-for-puzzle-f9012d9b.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E572EB",
+      "directive_title": "Speed up SQLite boot recovery, search, streaming writes, and memory lookups",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "openbot-hub-openbot",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E572EB-speed-up-sqlite-boot-recovery-search-str.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-EXB6",
+      "directive_title": "jest-haste-map): keep changes made while the watchman connection is lost",
+      "source_repo": "jestjs-jest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EXB6-jest-haste-map-keep-changes-made-while-the-watchman-connection-is-lost.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
     }
   ]
 }

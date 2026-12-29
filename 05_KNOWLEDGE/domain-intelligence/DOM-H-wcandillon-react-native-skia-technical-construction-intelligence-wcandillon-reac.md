@@ -4,24 +4,24 @@
 {
   "source_repository": "wcandillon/react-native-skia",
   "source_url": "https://github.com/wcandillon/react-native-skia",
-  "source_version": "010b0faf",
+  "source_version": "28bc9bca",
   "license": "MIT",
-  "timestamp": "2026-12-22T22:57:12.452Z",
+  "timestamp": "2026-12-29T23:05:59.005Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-wcandillon-react-native-skia",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/wcandillon/react-native-skia) (Revision: `010b0faf`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T22:57:12.452Z`  
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/wcandillon/react-native-skia) (Revision: `28bc9bca`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T23:05:59.005Z`  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from wcandillon/react-native-skia:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wcandillon/react-native-skia](https://github.com/wcandillon/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:57:10.436Z  
+> **Harvest Timestamp**: 2026-12-29T23:05:57.124Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**:  High performance 2D graphics. Powered by WebGPU.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8817 stars
+- **Stars / Engagement**: 8828 stars
 
 ---
 
@@ -1704,376 +1704,504 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1144837` (2026-12-19)
-**Commit Message**: fix(🐛): dispose native objects with Symbol.dispose
+### Incident Patch 1: `b6ed0dbf` (2026-12-23)
+**Commit Message**: fix(🤖): ask for the highest refresh rate from a TextureView (#4653)
 
-**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +16/-3)
+* fix(android): ask for the highest refresh rate from a TextureView
+
+Without touch, SurfaceFlinger picks the refresh rate of a window from the
+frames it presented. A canvas animating at a steady 60 fps on a
+TextureView is then taken for 60 Hz content: the app only gets every
+other vsync of a 120 Hz display and can never draw more.
+
+The canvas now votes for the display's highest refresh rate while it
+animates, as it does on a SurfaceView. The vote is cast on a transparent
+pixel in the window, one per window, that only exists meanwhile. A refresh
+rate the app set on the window takes precedence.
+
+* fix(android): make the TextureView refresh rate vote count, and keep it right
+
+SurfaceFlinger weighs a vote by the share of the display its layer covers.
+On a Pixel 8, the vote of a 1 pixel layer held the app at 20 Hz, below what
+it gets without a vote. The layer is now 128 pixels a side.
+
+The present thread now only notes when the canvas animated. A single
+update() on the main thread casts the vote the canvas should have, and runs
+again while it animates. A vote that could not be cast is tried again, a
+late update cannot
+
+**File**: `apps/docs/content/docs/canvas/canvas.mdx` (modified, +3/-1)
 ```diff
-@@ -337,13 +337,26 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
-   }
+@@ -195,6 +195,9 @@ Reanimated values and worklets run at the display's rate, so a canvas animated w
  
-   /**
--   * Installs dispose() on the prototype (the shared pieces — __typename__ and
--   * the boxing reconstructor — are installed by
--   * NativeObject::installPrototype). Must be called from definePrototype().
-+   * Installs dispose() on the prototype, also under the symbol that `using`
-+   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
-+   * are installed by NativeObject::installPrototype). Must be called from
-+   * definePrototype().
-    */
-   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
-     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
-                                                   &Derived::dispose);
-+    const auto dispose = prototype.getProperty(runtime, "dispose");
-+    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-+    auto symbol = symbolCtor.getProperty(runtime, "dispose");
-+    if (symbol.isSymbol()) {
-+      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
-+    }
-+    // What the helpers of Babel use when the runtime has no Symbol.dispose
-+    Derived::defineSymbolProperty(
-+        runtime, prototype,
-+        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
-+            runtime, symbolCtor, "Symbol.dispose"),
-+        dispose);
-   }
+ An app created from an Expo or React Native template before React Native 0.82 may still carry iOS's 60 Hz cap for iPhone: [Reanimated's performance guide](https://docs.swmansion.com/react-native-reanimated/docs/guides/performance/#-enable-120-fps) covers the `Info.plist` opt-in.
  
- protected:
++On Android, the canvas asks for the display's highest refresh rate while it animates, and lets the rate drop again once the animation stops: from Android 11 on a `SurfaceView`, from Android 12 on a `TextureView`.
++On a `TextureView`, a refresh rate the app sets on the window (`preferredRefreshRate` or `preferredDisplayModeId`) takes precedence.
++
+ React Native's `requestAnimationFrame` on the JS thread runs at 60 Hz on iOS, so frames recorded from it, as in a [Graphite View](/docs/canvas/graphite) fed from the JS thread, are presented at that rate.
+ 
+ ## Android rendering options
+@@ -218,7 +221,6 @@ That routing costs an extra texture copy and typically a frame of latency, and i
+ Each frame goes straight to the system compositor as its own layer, with no extra copy and no involvement of the React Native view hierarchy.
+ The price is that it is not really view content: it punches a hole through the window, so parent transforms, clipping, rounded corners, and z-ordering with sibling views do not apply to it.
+ Use it for a canvas that is a plain rectangle: a full-screen scene, a game, a video-like surface.
+-On an adaptive display (Android 11 and later) the canvas asks for the display's highest refresh rate while it animates, as the window does for regular views, and lets the rate drop again once the animation stops.
+ 
+ | | `TextureView` | `SurfaceView` |
+ | --- | --- | --- |
 ```
 
-**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +22/-12)
+**File**: `packages/skia/android/src/main/java/com/reactnative/skia/SkiaView.java` (modified, +12/-3)
 ```diff
-@@ -122,19 +122,9 @@ class NativeObject : public NativeObjectBase,
-     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
-     if (!toStringTag.isUndefined()) {
--      // Use Object.defineProperty to set symbol property since setProperty
--      // doesn't support symbols directly
--      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
--      auto defineProperty =
--          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
--      jsi::Object descriptor(runtime);
--      descriptor.setProperty(
--          runtime, "value",
-+      defineSymbolProperty(
-+          runtime, prototype, toStringTag,
-           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
--      descriptor.setProperty(runtime, "writable", false);
--      descriptor.setProperty(runtime, "enumerable", false);
--      descriptor.setProperty(runtime, "configurable", true);
--      defineProperty.call(runtime, prototype, toStringTag, descriptor);
+@@ -335,9 +335,8 @@ protected void onLayout(boolean changed, int left, int top, int right, int botto
+     // Frames --------------------------------------------------------------
+ 
+     /**
+-     * A frame went to the window. Only a SurfaceView votes (attached in
+-     * onSurfaceCreated): a TextureView is composited into its window, which
+-     * votes for it. Present thread; called from native.
++     * A frame went to the window: the display is asked for its highest refresh
++     * rate while they keep coming. Present thread; called from native.
+      */
+     @DoNotStrip
+     public void onFramePresented() {
+@@ -378,6 +377,14 @@ protected void onDetachedFromWindow() {
+         PresentThread.post(mCancelFrames);
      }
  
-     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
-@@ -343,6 +333,26 @@ class NativeObject : public NativeObjectBase,
-   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
- 
- protected:
-+  /**
-+   * Defines a property of the prototype under a symbol. Goes through
-+   * Object.defineProperty, as setProperty does not take symbols.
-+   */
-+  static void defineSymbolProperty(jsi::Runtime &runtime,
-+                                   jsi::Object &prototype,
-+                                   const jsi::Value &symbol,
-+                                   const jsi::Value &value) {
-+    auto defineProperty =
-+        runtime.global()
-+            .getPropertyAsObject(runtime, "Object")
-+            .getPropertyAsFunction(runtime, "defineProperty");
-+    jsi::Object descriptor(runtime);
-+    descriptor.setProperty(runtime, "value", value);
-+    descriptor.setProperty(runtime, "writable", false);
-+    descriptor.setProperty(runtime, "enumerable", false);
-+    descriptor.setProperty(runtime, "configurable", true);
-+    defineProperty.call(runtime, prototype, symbol, descriptor);
-+  }
++    // A TextureView votes in its window, whose surface goes while the window is
++    // hidden (see WindowFrameRateLayer).
++    @Override
++    protected void onWindowVisibilityChanged(int visibility) {
++        super.onWindowVisibilityChanged(visibility);
++        mFrameRateVote.update();
++    }
 +
-   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
+     // Surfaces ------------------------------------------------------------
  
-   virtual ~NativeObject() {}
+     // The callbacks come on the main thread, and post to the present thread,
+@@ -462,6 +469,7 @@ public void onSurfaceDestroyed() {
+ 
+     @Override
+     public void onSurfaceTextureCreated(SurfaceTexture surface, int width, int height) {
++        mFrameRateVote.attachToWindow();
+         if (!hasNativeView()) {
+             return;
+         }
+@@ -484,6 +492,7 @@ public void onSurfaceTextureChanged(SurfaceTexture surface, int width, int heigh
+     // for nothing, and the SurfaceTexture outlives the present in flight.
+     @Override
+     public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
++        mFrameRateVote.detach();
+         // An attach or a resize still posted for this SurfaceTexture is stale:
+         // the window over it goes below, and the SurfaceTexture with it.
+         mSurfaceGeneration++;
 ```
 
-**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +16/-0)
+**File**: `packages/skia/android/src/main/java/com/reactnative/skia/SurfaceFrameRateVote.java` (modified, +101/-79)
 ```diff
-@@ -332,6 +332,22 @@ describe("Paths", () => {
-       return path;
-     });
-   });
-+  it("should dispose a path with the symbol that `using` looks up", async () => {
-+    // Called by hand: the e2e app replaces the helpers `using` compiles to.
-+    const isDisposed = await surface.eval((Skia) => {
-+      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
-+      const symbol: typeof Symbol.dispose =
-+        Symbol.dispose ?? Symbol.for("Symbol.dispose");
-+      path[symbol]();
-+      try {
-+        path.getBounds();
-+        return false;
-+      } catch (e) {
-+        return true;
-+      }
-+    });
-+    expect(isDisposed).toBe(true);
-+  });
-   it("Path with default fillType", async () => {
-     const { Skia } = importSkia();
-     const path = star(Skia);
+@@ -9,24 +9,62 @@
+ import android.view.View;
+ 
+ import androidx.annotation.Nullable;
++import androidx.annotation.RequiresApi;
+ 
+ /**
+- * Votes the display's refresh rate for a SurfaceView canvas while it animates.
++ * Votes the display's refresh rate for a canvas while it animates.
+  *
+  * A SurfaceView is composited in a layer of its own, outside the window that
+- * votes for the app's views, so SurfaceFlinger picks the layer's refresh rate
+- * from its present history alone: a canvas drawing every frame on a display
+- * idling at 60 Hz looks like 60 Hz content and never gets more. Since Android
+- * 11 a layer can say what it wants with Surface.setFrameRate. Once the canvas
++ * votes for the app's views, and a TextureView is drawn into a window that may
++ * not vote at all (see WindowFrameRateLayer), so SurfaceFlinger picks the
++ * refresh rate from the present history alone: a canvas drawing every frame on
++ * a display idling at 60 Hz looks like 60 Hz content and never gets more. Since
++ * Android 11 a layer can say what it wants with a frame rate. Once the canvas
+  * presents frames back to back, this asks for the highest rate the display can
+  * switch to seamlessly, as the window does for its own views, and takes the
+  * vote back once the animation stops, whether the canvas stops drawing or
+  * drops back to a few redraws a second: a layer with a vote counts as active
+- * for SurfaceFlinger even when it no longer draws. The surface comes and goes
+- * on the main thread, frames are presented on the present thread, and the
+- * idle check runs on the main looper: the methods are synchronized.
++ * for SurfaceFlinger even when it no longer draws.
++ *
++ * The present thread only notes when the canvas animated. Everything else is
++ * on the main thread, where update() casts the vote the canvas should have now
++ * and runs again for as long as it animates: running it late, or once more than
++ * needed, does no harm, and a vote that could not be cast is tried again.
+  */
+ final class SurfaceFrameRateVote {
++    /** What the vote is cast on. Main thread. */
++    interface Layer {
++        /**
++         * Makes this frame rate the vote, or withdraws the vote (0). Called
++         * again and again with the same rate while the canvas animates.
++         */
++        void setFrameRate(float frameRate);
++    }
++
++    /**
++     * The layer of a SurfaceView: its surface. This form only switches when the
++     * display can do so seamlessly, like the vote a window casts for its own
++     * views: a canvas animation is not worth a blank screen.
++     */
++    @RequiresApi(Build.VERSION_CODES.R)
++    private static final class SurfaceLayer implements Layer {
++        private final Surface mSurface;
++        private float mFrameRate = 0;
++
++        SurfaceLayer(Surface surface) {
++            mSurface = surface;
++        }
++
++        @Override
++        public void setFrameRate(float frameRate) {
++            if (frameRate == mFrameRate || !mSurface.isValid()) {
++                return;
++            }
++            mSurface.setFrameRate(frameRate, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT);
++            mFrameRate = frameRate;
++        }
++    }
++
+     private static final String TAG = "SurfaceFrameRateVote";
+ 
+     // Presents this close together are an animation (faster than 40 fps). The
+@@ -45,12 +83,14 @@ final class SurfaceFrameRateVote {
+ 
+     private final View mView;
+     private final Handler mHandler = new Handler(Looper.getMainLooper());
+-    private final Runnable mIdleCheck = this::checkIdle;
++    private final Runnable mUpdate = this::update;
+ 
++    // Set on the main thread; the present thread only looks whether there is one.
+     @Nullable
+-    private Surface mSurface;
+-    private boolean mVoting = false;
+-    private boolean mIdleCheckPending = false;
++    private volatile Layer mLayer;
++
++    // Shared with the present thread, under the lock.
++    private boolean mUpdatePending = false;
+     // 0 before the first present on the surface.
+     private long mLastPresentNanos = 0;
+     // The last present that followed its predecessor within
+@@ -62,100 +102,82 @@ final class SurfaceFrameRateVote {
+         mView = view;
+     }
+ 
+-    /** The surface was created: it is voted on until detach(). */
+-    synchronized void attach(Surface surface) {
++    /** The surface of a SurfaceView was created: it is voted on until detach(). */
++    void attach(Surface surface) {
+         detach();
+-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+-            return;
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
++            mLayer = new SurfaceLayer(surface);
+         }
+-        mSurface = surface;
+     }
+ 
+-    /** A frame was presented on the surface. */
++    /** The TextureView can draw: its window is voted on until detach(). */
++    void attachToWindow() {
++        detach();
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
++            mLayer = new WindowFrameRateLayer(mView);
++
+```
+
+**File**: `packages/skia/android/src/main/java/com/reactnative/skia/WindowFrameRateLayer.java` (added, +193/-0)
+```diff
+@@ -0,0 +1,193 @@
++package com.reactnative.skia;
++
++import android.graphics.Canvas;
++import android.graphics.PixelFormat;
++import android.graphics.PorterDuff;
++import android.os.Build;
++import android.view.AttachedSurfaceControl;
++import android.view.Surface;
++import android.view.SurfaceControl;
++import android.view.View;
++import android.view.ViewGroup;
++import android.view.WindowManager;
++
++import androidx.annotation.Nullable;
++import androidx.annotation.RequiresApi;
++
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.Map;
++import java.util.Set;
++
++/**
++ * Where the canvases on a TextureView vote (see SurfaceFrameRateVote).
++ *
++ * A TextureView is drawn into its window, and nothing public votes on the
++ * window's own layer but the window's preferred refresh rate, which is the
++ * app's to set. View.setRequestedFrameRate is ignored by the displays that do
++ * not vary their refresh rate (the Galaxy S25). Without a vote,
++ * SurfaceFlinger goes by the frames the window presented: a canvas animating at
++ * 60 fps is 60 Hz content, the app then gets every other vsync of a 120 Hz
++ * display, and can never draw more. So the vote is cast on a layer of our own,
++ * a transparent patch in the window: SurfaceFlinger counts the votes of the
++ * layers in a window for the window.
++ *
++ * SurfaceFlinger weighs a vote by the share of the display its layer covers, and
++ * takes scores that are close for equal, the lowest rate then wins: on a Pixel 8,
++ * a layer of 16 pixels a side or less held the app at 20 Hz, below what it gets
++ * without a vote. Hence the size of the patch.
++ *
++ * There is one per window, whatever the number of canvases, for as long as one
++ * of them votes. Main thread.
++ */
++@RequiresApi(Build.VERSION_CODES.S)
++final class WindowFrameRateLayer implements SurfaceFrameRateVote.Layer {
++    /** In pixels. 32 is enough on a Pixel 8 (1080 x 2400); the rest is for larger displays. */
++    private static final int PATCH_SIZE = 128;
++
++    /**
++     * By the root view of the window. An entry holds on to its window, and goes
++     * with its last voter: at the latest half a second after it animated.
++     */
++    private static final Map<View, Patch> sPatches = new HashMap<>();
++
++    private final View mView;
++    /** The root view of the window this votes in, while it does. */
++    @Nullable
++    private View mRoot;
++
++    WindowFrameRateLayer(View view) {
++        mView = view;
++    }
++
++    @Override
++    public void setFrameRate(float frameRate) {
++        View root = frameRate > 0 ? findRoot() : null;
++        if (root != mRoot) {
++            withdraw();
++        }
++        if (root != null) {
++            vote(root, frameRate);
++        }
++    }
++
++    /**
++     * The root view of the window to vote in, or null when there is none to
++     * vote in now. The surface of a window goes when the window is hidden, and
++     * the patch in it with it: the vote is cast again in the next one.
++     */
++    @Nullable
++    private View findRoot() {
++        if (!mView.isAttachedToWindow() || mView.getWindowVisibility() != View.VISIBLE) {
++            return null;
++        }
++        View root = mView.getRootView();
++        return hasPreference(root) ? null : root;
++    }
++
++    private void vote(View root, float frameRate) {
++        Patch patch = sPatches.get(root);
++        if (patch == null) {
++            AttachedSurfaceControl window = mView.getRootSurfaceControl();
++            patch = window == null ? null : Patch.create(window, frameRate);
++            if (patch == null) {
++                // The window has no surface yet: the next update tries again.
++                return;
++            }
++            sPatches.put(root, patch);
++        }
++        patch.setFrameRate(frameRate);
++        patch.voters.add(this);
++        mRoot = root;
++    }
++
++    private void withdraw() {
++        if (mRoot == null) {
++            return;
++        }
++        Patch patch = sPatches.get(mRoot);
++        if (patch != null) {
++            patch.voters.remove(this);
++            if (patch.voters.isEmpty()) {
++                sPatches.remove(mRoot);
++                patch.release();
++            }
++        }
++        mRoot = null;
++    }
++
++    /** Whether the app chose the refresh rate of the window. */
++    private static boolean hasPreference(View root) {
++        ViewGroup.LayoutParams params = root.getLayoutParams();
++        if (!(params instanceof WindowManager.LayoutParams)) {
++            return false;
++        }
++        WindowManager.LayoutParams window = (WindowManager.LayoutParams) params;
++        return window.preferredRefreshRate != 0 || window.preferredDisplayModeId != 0;
++    }
++
++    /** The layer. It needs a buffer: SurfaceFlinger ignores the votes of a layer it does not show. */
++    private static final class Patch {
++        final Set<WindowFrameRateLayer> voters = new HashSet<>();
++        private final SurfaceControl mLayer;
++        private final Surface mSurface;
++    
 ```
 
 ---
 
-### Incident Patch 2: `790adcee` (2026-12-20)
-**Commit Message**: Revert "fix(🐛): dispose native objects with Symbol.dispose"
+### Incident Patch 2: `9b1b3e06` (2026-12-23)
+**Commit Message**: chore(deps): bump postcss-selector-parser from 7.1.6 to 7.2.1 (#4656)
 
-Moved back to #4635, to be reviewed on its own.
+Bumps [postcss-selector-parser](https://github.com/postcss/postcss-selector-parser) from 7.1.6 to 7.2.1.
+- [Release notes](https://github.com/postcss/postcss-selector-parser/releases)
+- [Changelog](https://github.com/postcss/postcss-selector-parser/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/postcss/postcss-selector-parser/compare/7.1.6...7.2.1)
 
-**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +3/-16)
+---
+updated-dependencies:
+- dependency-name: postcss-selector-parser
+  dependency-version: 7.2.1
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: William Candillon <[REDACTED_EMAIL]>
+
+**File**: `yarn.lock` (modified, +3/-13)
 ```diff
-@@ -337,26 +337,13 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
-   }
+@@ -10187,15 +10187,6 @@ __metadata:
+   languageName: node
+   linkType: hard
  
-   /**
--   * Installs dispose() on the prototype, also under the symbol that `using`
--   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
--   * are installed by NativeObject::installPrototype). Must be called from
--   * definePrototype().
-+   * Installs dispose() on the prototype (the shared pieces — __typename__ and
-+   * the boxing reconstructor — are installed by
-+   * NativeObject::installPrototype). Must be called from definePrototype().
-    */
-   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
-     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
-                                                   &Derived::dispose);
--    const auto dispose = prototype.getProperty(runtime, "dispose");
--    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
--    auto symbol = symbolCtor.getProperty(runtime, "dispose");
--    if (symbol.isSymbol()) {
--      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
--    }
--    // What the helpers of Babel use when the runtime has no Symbol.dispose
--    Derived::defineSymbolProperty(
--        runtime, prototype,
--        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
--            runtime, symbolCtor, "Symbol.dispose"),
--        dispose);
-   }
- 
- protected:
-```
-
-**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +12/-22)
-```diff
-@@ -122,9 +122,19 @@ class NativeObject : public NativeObjectBase,
-     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
-     if (!toStringTag.isUndefined()) {
--      defineSymbolProperty(
--          runtime, prototype, toStringTag,
-+      // Use Object.defineProperty to set symbol property since setProperty
-+      // doesn't support symbols directly
-+      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
-+      auto defineProperty =
-+          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
-+      jsi::Object descriptor(runtime);
-+      descriptor.setProperty(
-+          runtime, "value",
-           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
-+      descriptor.setProperty(runtime, "writable", false);
-+      descriptor.setProperty(runtime, "enumerable", false);
-+      descriptor.setProperty(runtime, "configurable", true);
-+      defineProperty.call(runtime, prototype, toStringTag, descriptor);
-     }
- 
-     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
-@@ -333,26 +343,6 @@ class NativeObject : public NativeObjectBase,
-   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
- 
- protected:
--  /**
--   * Defines a property of the prototype under a symbol. Goes through
--   * Object.defineProperty, as setProperty does not take symbols.
--   */
--  static void defineSymbolProperty(jsi::Runtime &runtime,
--                                   jsi::Object &prototype,
--                                   const jsi::Value &symbol,
--                                   const jsi::Value &value) {
--    auto defineProperty =
--        runtime.global()
--            .getPropertyAsObject(runtime, "Object")
--            .getPropertyAsFunction(runtime, "defineProperty");
--    jsi::Object descriptor(runtime);
--    descriptor.setProperty(runtime, "value", value);
--    descriptor.setProperty(runtime, "writable", false);
--    descriptor.setProperty(runtime, "enumerable", false);
--    descriptor.setProperty(runtime, "configurable", true);
--    defineProperty.call(runtime, prototype, symbol, descriptor);
--  }
+-"cssesc@npm:^3.0.0":
+-  version: 3.0.0
+-  resolution: "cssesc@npm:3.0.0"
+-  bin:
+-    cssesc: bin/cssesc
+-  checksum: f8c4ababffbc5e2ddf2fa9957dda1ee4af6048e22aeda1869d0d00843223c1b13ad3f5d88b51caa46c994225eacb636b764eb807a8883e2fb6f99b4f4e8c48b2
+-  languageName: node
+-  linkType: hard
 -
-   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
+ "cssstyle@npm:^4.2.1":
+   version: 4.6.0
+   resolution: "cssstyle@npm:4.6.0"
+@@ -19975,12 +19966,11 @@ __metadata:
+   linkType: hard
  
-   virtual ~NativeObject() {}
-```
-
-**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +0/-16)
-```diff
-@@ -332,22 +332,6 @@ describe("Paths", () => {
-       return path;
-     });
-   });
--  it("should dispose a path with the symbol that `using` looks up", async () => {
--    // Called by hand: the e2e app replaces the helpers `using` compiles to.
--    const isDisposed = await surface.eval((Skia) => {
--      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
--      const symbol: typeof Symbol.dispose =
--        Symbol.dispose ?? Symbol.for("Symbol.dispose");
--      path[symbol]();
--      try {
--        path.getBounds();
--        return false;
--      } catch (e) {
--        return true;
--      }
--    });
--    expect(isDisposed).toBe(true);
--  });
-   it("Path with default fillType", async () => {
-     const { Skia } = importSkia();
-     const path = star(Skia);
+ "postcss-selector-parser@npm:^7.0.0":
+-  version: 7.1.6
+-  resolution: "postcss-selector-parser@npm:7.1.6"
++  version: 7.2.1
++  resolution: "postcss-selector-parser@npm:7.2.1"
+   dependencies:
+-    cssesc: ^3.0.0
+     util-deprecate: ^1.0.2
+-  checksum: 4588a63d378cc46b85e19bdbcd157431094bfad096d022deadf81569a804ce3d3aa80257b1f4f81206d50f10f952472438243a8e916f5b6f905ba5fbb052e4a1
++  checksum: 96c6bc63202a833f8ba1735faffacafab6e3535b3d5278b54b641b33342f38841d237c4c19ebb1ef38d857034611a056fe1910709c39761d9095036d9405e0d3
+   languageName: node
+   linkType: hard
+ 
 ```
 
 ---
 
-### Incident Patch 3: `5c453686` (2026-12-19)
-**Commit Message**: fix(🐛): dispose native objects with Symbol.dispose
+### Incident Patch 3: `9e3fed76` (2026-12-23)
+**Commit Message**: fix(🍏): accept device binaries when plutil prints errors to stdout (#4659)
 
-From #4635.
+Device and native macOS metadata omits variant. Emit the value read by plutil only on success, and handle its failure inside the substitution so Bash 3.2 does not record an absent optional key as a failure.
 
-Co-authored-by: Mad Dinh <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01XNB5YQgnMeyzkpoDghQZA1
-
-**File**: `packages/skia/cpp/api/JsiSkNativeObjects.h` (modified, +16/-3)
+**File**: `packages/skia/scripts/__tests__/prepare-apple-binaries.spec.ts` (modified, +38/-0)
 ```diff
-@@ -337,13 +337,26 @@ class JsiSkWrappingNativeObject : public JsiSkNativeObject<Derived> {
-   }
+@@ -40,6 +40,30 @@ stage_module`,
+     { stdio: "pipe" }
+   );
  
-   /**
--   * Installs dispose() on the prototype (the shared pieces — __typename__ and
--   * the boxing reconstructor — are installed by
--   * NativeObject::installPrototype). Must be called from definePrototype().
-+   * Installs dispose() on the prototype, also under the symbol that `using`
-+   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
-+   * are installed by NativeObject::installPrototype). Must be called from
-+   * definePrototype().
-    */
-   static void installCommon(jsi::Runtime &runtime, jsi::Object &prototype) {
-     JsiSkNativeObject<Derived>::installHostMethod(runtime, prototype, "dispose",
-                                                   &Derived::dispose);
-+    const auto dispose = prototype.getProperty(runtime, "dispose");
-+    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-+    auto symbol = symbolCtor.getProperty(runtime, "dispose");
-+    if (symbol.isSymbol()) {
-+      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
-+    }
-+    // What the helpers of Babel use when the runtime has no Symbol.dispose
-+    Derived::defineSymbolProperty(
-+        runtime, prototype,
-+        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
-+            runtime, symbolCtor, "Symbol.dispose"),
-+        dispose);
-   }
- 
- protected:
-```
-
-**File**: `packages/skia/cpp/jsi/NativeObject.h` (modified, +22/-12)
-```diff
-@@ -122,19 +122,9 @@ class NativeObject : public NativeObjectBase,
-     auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-     auto toStringTag = symbolCtor.getProperty(runtime, "toStringTag");
-     if (!toStringTag.isUndefined()) {
--      // Use Object.defineProperty to set symbol property since setProperty
--      // doesn't support symbols directly
--      auto objectCtor = runtime.global().getPropertyAsObject(runtime, "Object");
--      auto defineProperty =
--          objectCtor.getPropertyAsFunction(runtime, "defineProperty");
--      jsi::Object descriptor(runtime);
--      descriptor.setProperty(
--          runtime, "value",
-+      defineSymbolProperty(
-+          runtime, prototype, toStringTag,
-           jsi::String::createFromUtf8(runtime, Derived::CLASS_NAME));
--      descriptor.setProperty(runtime, "writable", false);
--      descriptor.setProperty(runtime, "enumerable", false);
--      descriptor.setProperty(runtime, "configurable", true);
--      defineProperty.call(runtime, prototype, toStringTag, descriptor);
-     }
- 
-     // `__typename__` (CLASS_NAME) is what the JS type guards read. Worklet
-@@ -343,6 +333,26 @@ class NativeObject : public NativeObjectBase,
-   jsi::Runtime *getCreationRuntime() const { return _creationRuntime; }
- 
- protected:
-+  /**
-+   * Defines a property of the prototype under a symbol. Goes through
-+   * Object.defineProperty, as setProperty does not take symbols.
-+   */
-+  static void defineSymbolProperty(jsi::Runtime &runtime,
-+                                   jsi::Object &prototype,
-+                                   const jsi::Value &symbol,
-+                                   const jsi::Value &value) {
-+    auto defineProperty =
-+        runtime.global()
-+            .getPropertyAsObject(runtime, "Object")
-+            .getPropertyAsFunction(runtime, "defineProperty");
-+    jsi::Object descriptor(runtime);
-+    descriptor.setProperty(runtime, "value", value);
-+    descriptor.setProperty(runtime, "writable", false);
-+    descriptor.setProperty(runtime, "enumerable", false);
-+    descriptor.setProperty(runtime, "configurable", true);
-+    defineProperty.call(runtime, prototype, symbol, descriptor);
-+  }
++// Reads the `variant` of a metadata file the way validate_metadata does, with
++// the ERR trap of the script installed. plutil is stubbed to print its error on
++// stdout, as some versions do. Reports the value and whether the read left the
++// marker that silences the diagnostic of a later failure.
++const readVariant = (root: string, plutil: string) =>
++  execFileSync(
++    "/bin/bash",
++    [
++      "-c",
++      `source "$1"
++plutil() { ${plutil}; }
++WORK_DIR="$2"
++trap 'report_failure "$?" "$LINENO" "$BASH_COMMAND"' ERR
++variant=$(json_string "$2/source/metadata.json" variant 2>/dev/null || true)
++marked=no
++if [[ -f "$WORK_DIR/failed" ]]; then marked=yes; fi
++printf 'variant=[%s] marked=%s' "$variant" "$marked"`,
++      "read-variant",
++      script,
++      root,
++    ],
++    { stdio: "pipe", encoding: "utf8" }
++  );
 +
-   explicit NativeObject(const char *name) : NativeObjectBase(name) {}
+ const describeUnix = process.platform === "win32" ? describe.skip : describe;
  
-   virtual ~NativeObject() {}
+ // Xcode collects *.signature files from build products into the archive, and
+@@ -92,4 +116,18 @@ describeUnix("prepare-apple-binaries.sh", () => {
+     prepare(root);
+     expect(signatures()).toEqual([]);
+   });
++
++  it("reads an absent optional key as empty when plutil prints to stdout", () => {
++    // Device metadata omits variant: the error text must not become its value,
++    // nor may Bash 3.2 record the expected absence as a failure.
++    expect(readVariant(root, "echo 'Could not extract value'; return 1")).toBe(
++      "variant=[] marked=no"
++    );
++  });
++
++  it("reads an optional key that is present", () => {
++    expect(readVariant(root, "echo simulator")).toBe(
++      "variant=[simulator] marked=no"
++    );
++  });
+ });
 ```
 
-**File**: `packages/skia/src/renderer/__tests__/e2e/Paths.spec.tsx` (modified, +16/-0)
+**File**: `packages/skia/scripts/apple-binaries-utils.sh` (modified, +6/-1)
 ```diff
-@@ -332,6 +332,22 @@ describe("Paths", () => {
-       return path;
-     });
-   });
-+  it("should dispose a path with the symbol that `using` looks up", async () => {
-+    // Called by hand: the e2e app replaces the helpers `using` compiles to.
-+    const isDisposed = await surface.eval((Skia) => {
-+      const path = Skia.PathBuilder.Make().lineTo(10, 10).build();
-+      const symbol: typeof Symbol.dispose =
-+        Symbol.dispose ?? Symbol.for("Symbol.dispose");
-+      path[symbol]();
-+      try {
-+        path.getBounds();
-+        return false;
-+      } catch (e) {
-+        return true;
-+      }
-+    });
-+    expect(isDisposed).toBe(true);
-+  });
-   it("Path with default fillType", async () => {
-     const { Skia } = importSkia();
-     const path = star(Skia);
+@@ -50,10 +50,15 @@ note() {
+ 
+ # Read typed JSON values without Node or an optional package such as jq.
+ json_string() {
+-  if ! plutil -extract "$2" raw -expect string -o - "$1"; then
++  local value
++  # Some plutil versions print errors on stdout: emit the value only on success.
++  # Bash 3.2 fires the inherited ERR trap inside $(...) even under `if !`.
++  # Handle the failure there so an absent optional key does not mark a failure.
++  if ! value=$(plutil -extract "$2" raw -expect string -o - "$1" || exit 1); then
+     printf 'error: [react-native-skia] Cannot read string %s in %s. Check the package/SDK metadata.\n' "$2" "$1" >&2
+     return 1
+   fi
++  printf '%s\n' "$value"
+ }
+ 
+ # json_strings FILE KEY: emit one array element per line, preserving JSON types.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4654** (2026-12-22): perf: compare the props of a node by what they contain (@wcandillon)
-- **PR #4652** (2026-12-22): perf: only record the nodes a commit changes (@wcandillon)
-- **PR #4651** (2026-12-22): perf: keep the shared values of a canvas in a store that outlives commits (@wcandillon)
-- **PR #4650** (2026-12-21): feat: expose frame timings and surface memory via CanvasRef.getStats() (@wcandillon)
-- **PR #4649** (2026-12-21): refactor: standardize acronym casing in the RN Skia API (@wcandillon)
-- **PR #4648** (2026-12-21): feat(🔭): expose adapter and device capabilities with Skia.getGpuCapabilities() (@wcandillon)
+- **PR #4670** (closed): chore(deps-dev): bump tar from 8.0.2 to 8.1.4 (@dependabot[bot])
+- **PR #4666** (2026-12-25): refactor: record a DisplayList and present it in one call (@wcandillon)
+- **PR #4663** (2026-12-24): chore(example): fix the font of the notes in the color font example (@wcandillon)
+- **PR #4662** (2026-12-24): chore(example): turn the color font example into animated shader tutorials (@wcandillon)
+- **PR #4660** (2026-12-24): chore(example): add a color font example with Geist Mono Highlight (@wcandillon)
+- **PR #4659** (2026-12-23): fix(🍏): accept device binaries when plutil prints errors to stdout (@wcandillon)
 
 ---
 
@@ -2093,48 +2221,33 @@ Claude-Session: https://claude.ai/code/session_01XNB5YQgnMeyzkpoDghQZA1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐛): dispose native objects with Symbol.dispose
+## X. 🤖): ask for the highest refresh rate from a TextureView
 
 **RULE**:
-When implementing operations in `packages/skia/cpp/api/JsiSkNativeObjects.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/docs/content/docs/canvas/canvas.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1144837`: 🐛): dispose native objects with Symbol.dispose. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6ed0dbf`: 🤖): ask for the highest refresh rate from a TextureView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/cpp/api/JsiSkNativeObjects.h`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/docs/content/docs/canvas/canvas.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-   * Installs dispose() on the prototype, also under the symbol that `using`
-   * looks up (the shared pieces — __typename__ and the boxing reconstructor —
-   * are installed by NativeObject::installPrototype). Must be called from
-   * definePrototype().
-    const auto dispose = prototype.getProperty(runtime, "dispose");
-    auto symbolCtor = runtime.global().getPropertyAsObject(runtime, "Symbol");
-    auto symbol = symbolCtor.getProperty(runtime, "dispose");
-    if (symbol.isSymbol()) {
-      Derived::defineSymbolProperty(runtime, prototype, symbol, dispose);
-    }
-    // What the helpers of Babel use when the runtime has no Symbol.dispose
-    Derived::defineSymbolProperty(
-        runtime, prototype,
-        symbolCtor.getPropertyAsFunction(runtime, "for").callWithThis(
-            runtime, symbolCtor, "Symbol.dispose"),
-        dispose);
+On Android, the canvas asks for the display's highest refresh rate while it animates, and lets the rate drop again once the animation stops: from Android 11 on a `SurfaceView`, from Android 12 on a `TextureView`.
+On a `TextureView`, a refresh rate the app sets on the window (`preferredRefreshRate` or `preferredDisplayModeId`) takes precedence.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-   * Installs dispose() on the prototype (the shared pieces — __typename__ and
-   * the boxing reconstructor — are installed by
-   * NativeObject::installPrototype). Must be called from definePrototype().
+On an adaptive display (Android 11 and later) the canvas asks for the display's highest refresh rate while it animates, as the window does for regular views, and lets the rate drop again once the animation stops.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1144837` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6ed0dbf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

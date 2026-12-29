@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T22:51:50.572Z",
+  "last_updated": "2026-12-29T23:06:08.797Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "166d55fa63a2a2061a7af2f1c2cd5018936254e95fa892cff91537fa4077faac",
-      "verified_at": "2026-12-29T22:05:35.515Z",
+      "content_hash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
+      "verified_at": "2026-12-29T23:06:08.796Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T22:05:35.515Z"
+      "last_updated": "2026-12-29T23:06:08.796Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7251,14 +7251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wcandillon-react-native-skia",
-      "content_hash": "77f7c475f17ff46a439ebebf81128a79aba6f4a9b947e1324581fbd13c702c9b",
-      "verified_at": "2026-12-27T01:34:35.568Z",
+      "content_hash": "66ddeaf2a394d69b614bba5c161e17ffba0b4ce287d39d2ec1576abcffc361da",
+      "verified_at": "2026-12-29T23:05:58.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T01:34:35.568Z"
+      "last_updated": "2026-12-29T23:05:58.590Z"
     },
     "saltstack/salt": {
       "repository": "saltstack/salt",
@@ -15351,14 +15351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jestjs-jest",
-      "content_hash": "72a9900a82ec630e3510f4fc04cb13af85485707681575ccc21d0387f80fef98",
-      "verified_at": "2026-12-16T00:50:38.548Z",
+      "content_hash": "edf412c61d7f613472b19399ffed751fdee7249b926edd38000a4d1773f9a03f",
+      "verified_at": "2026-12-29T23:05:57.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:50:38.548Z"
+      "last_updated": "2026-12-29T23:05:57.491Z"
     },
     "avajs/ava": {
       "repository": "avajs/ava",
@@ -23864,6 +23864,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T21:20:45.523Z"
+    },
+    "openbot-hub/openbot": {
+      "repository": "openbot-hub/openbot",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-openbot-hub-openbot",
+      "content_hash": "b0dee12d10434e08676a8a0aa54666f49d88194cb987ce9beaa2f7ef28cbf603",
+      "verified_at": "2026-12-29T23:05:47.960Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T23:05:47.960Z"
     }
   },
   "repos": {

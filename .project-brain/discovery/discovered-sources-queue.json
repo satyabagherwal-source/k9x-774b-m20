@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T22:52:03.062Z",
+  "updated_at": "2026-12-29T23:06:19.220Z",
   "stats": {
-    "total_discovered": 24274,
-    "approved_pending_harvest": 23090,
+    "total_discovered": 24285,
+    "approved_pending_harvest": 23098,
     "harvested_count": 0,
-    "rejected_count": 1184,
+    "rejected_count": 1187,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23069,
+      "COMMUNITY_AND_EXPERT": 23080,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -525775,6 +525775,227 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
         "fileName": "bee-san-ciphey-learnings.md"
+      }
+    },
+    "SRC-82A7E0E328BE": {
+      "id": "SRC-82A7E0E328BE",
+      "url": "https://github.com/openbot-hub/openbot",
+      "title": "https://github.com/openbot-hub/openbot",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:13.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md",
+        "fileName": "openbot-hub-openbot-learnings.md"
+      }
+    },
+    "SRC-DF162D6229DA": {
+      "id": "SRC-DF162D6229DA",
+      "url": "https://probe.test/upload",
+      "title": "https://probe.test/upload",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:13.559Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md",
+        "fileName": "openbot-hub-openbot-learnings.md"
+      }
+    },
+    "SRC-F7CE1D28BB7D": {
+      "id": "SRC-F7CE1D28BB7D",
+      "url": "https://${site.hostname/",
+      "title": "https://${site.hostname/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:13.782Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md",
+        "fileName": "openbot-hub-openbot-learnings.md"
+      }
+    },
+    "SRC-A81139658FDE": {
+      "id": "SRC-A81139658FDE",
+      "url": "http://probe.test/",
+      "title": "http://probe.test/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T23:06:13.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md",
+        "fileName": "openbot-hub-openbot-learnings.md"
+      }
+    },
+    "SRC-8277C26A501B": {
+      "id": "SRC-8277C26A501B",
+      "url": "http://probe/",
+      "title": "http://probe/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T23:06:14.177Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md",
+        "fileName": "openbot-hub-openbot-learnings.md"
+      }
+    },
+    "SRC-2E25B9952174": {
+      "id": "SRC-2E25B9952174",
+      "url": "http://127.0.0.1:8081/health/live%60",
+      "title": "http://127.0.0.1:8081/health/live%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T23:06:14.405Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openbot-hub-openbot-learnings.md",
+        "fileName": "openbot-hub-openbot-learnings.md"
+      }
+    },
+    "SRC-99FD8DA49C43": {
+      "id": "SRC-99FD8DA49C43",
+      "url": "https://app.netlify.com/projects/jestjs/deploys/6b3423736e8ea425ea0eb436",
+      "title": "https://app.netlify.com/projects/jestjs/deploys/6b3423736e8ea425ea0eb436",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:16.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-52497FE64403": {
+      "id": "SRC-52497FE64403",
+      "url": "https://deploy-preview-16941--jestjs.netlify.app/",
+      "title": "https://deploy-preview-16941--jestjs.netlify.app/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:16.379Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-04CC31B18735": {
+      "id": "SRC-04CC31B18735",
+      "url": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE2OTQxLS1qZXN0anMubmV0bGlmeS5hcHAifQ.feqGIl6KVdL-I_0RsfyaKbCTkH07cuYPRx3rBWYhQxk",
+      "title": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE2OTQxLS1qZXN0anMubmV0bGlmeS5hcHAifQ.feqGIl6KVdL-I_0RsfyaKbCTkH07cuYPRx3rBWYhQxk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:16.573Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-B9C87D46B900": {
+      "id": "SRC-B9C87D46B900",
+      "url": "https://app.netlify.c/",
+      "title": "https://app.netlify.c/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:16.766Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-40B64DD917B4": {
+      "id": "SRC-40B64DD917B4",
+      "url": "https://github.com/postcss/postcss-selector-parser/compare/7.1.6...7.2.1",
+      "title": "https://github.com/postcss/postcss-selector-parser/compare/7.1.6...7.2.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:06:19.220Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md",
+        "fileName": "wcandillon-react-native-skia-learnings.md"
       }
     }
   }
