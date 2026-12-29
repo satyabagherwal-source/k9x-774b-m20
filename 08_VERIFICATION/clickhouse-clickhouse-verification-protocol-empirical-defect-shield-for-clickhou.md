@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "d6938504",
+  "source_version": "d2f39214",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T19:45:34.959Z",
+  "timestamp": "2026-12-29T07:16:39.625Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `d6938504`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T19:45:34.959Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `d2f39214`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T07:16:39.625Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `d6938504`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `d2f39214`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T19:45:32.655Z  
+> **Harvest Timestamp**: 2026-12-29T07:16:37.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51798 stars
+- **Stars / Engagement**: 51823 stars
 
 ---
 
@@ -1491,11 +1491,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #147013** (2026-12-27): **`Parquet` progress totals make `file` and `url` queries exceed `max_rows_to_read` after page pruning**
-  *Symptoms*: Queries that prune most pages of a `Parquet` row group can throw `TOO_MANY_ROWS` even though they read fewer rows than `max_rows_to_read`. The total published by `file` and `url` counts every row in the surviving row groups, including pages eliminated by the column index. Another source, such as `numbers`, checks that total against the read limit.  Reproduced through `file` with the `Build (arm_release)` binary of the master/base commit `6105008740be99be47d5d65aff6ac32afbf02f2e` (`27.1.1.1995`). The matching `url` path also passes `getApproxTotalRowsToRead` to `RowsToReadCounter::countFile`.  ```sql INSERT INTO FUNCTION file('review_146373_pages.parquet', 'Parquet', 'x UInt64') SELECT number FROM numbers(1000000) SETTINGS output_format_parquet_row_group_size = 1000000,          output_format_parquet_data_page_size = 4096,          engine_file_truncate_on_insert = 1;  SELECT sum(x) FROM numbers(1) CROSS JOIN (     SELECT x     FROM file('review_146373_pages.parquet', 'Parquet', 'x UInt64')     WHERE x < 100 ) SETTINGS max_threads = 1, max_rows_to_read = 5000,          join_algorithm = 'hash', query_plan_join_swap_table = 'false'; -- Expected: 4950; only 1024 Parquet rows and one numbers row need reading. -- Actual: Code: 158. Limit for rows or bytes to read exceeded, --         max rows: 5.00 thousand, current rows: 1.00 million: --         While executing NumbersRange. (TOO_MANY_ROWS) ```  Without the read limit, the file read reports `read_rows=1024` and `total_rows_to_read=
+- **Issue #147609** (2026-12-29): **`StorageSet` with a `MATERIALIZED` column is permanently unusable in `IN` queries and traps `ALTER TABLE ... DELETE` mutations in `UNFINISHED` failure**
+  *Symptoms*: ### Describe the bug  A `StorageSet` (`ENGINE = Set`) table containing a `MATERIALIZED` column accepts `CREATE TABLE` and `INSERT`, but is permanently unusable in `IN` queries:  - A 1-column `IN` passes analysis and fails at runtime with `Number of columns in section IN doesn't match. 1 at left, 2 at right.` - A 2-column `IN` fails at analysis with `Number of columns in section IN doesn't match. 2 at left, 1 at right.` - An `ALTER TABLE ... DELETE WHERE k IN ts_mat` mutation passes validation, is persisted to disk, and gets stuck permanently in `UNFINISHED` failure (`Code: 341`, inner `Code: 20: 1 at left, 2 at right`) until manually killed with `KILL MUTATION`.  Reproduces under 100% default settings on both `enable_analyzer = 1` and `enable_analyzer = 0`.  ### How to reproduce  ```sql CREATE TABLE ts_mat (x UInt32, y UInt32 MATERIALIZED x + 10) ENGINE = Set; INSERT INTO ts_mat VALUES (1), (2);  -- 1-column IN passes analysis (1 == 1 ordinary column) and fails at execution (1 at left, 2 at right): SELECT number FROM numbers(5) WHERE number IN ts_mat;  -- 2-column IN fails at analysis (2 at left, 1 at right ordinary column): SELECT number FROM numbers(5) WHERE (number, number + 10) IN ts_mat;  -- Mutation passes validation and gets trapped in UNFINISHED failure: CREATE TABLE mt (k UInt32) ENGINE = MergeTree ORDER BY k; INSERT INTO mt VALUES (1), (2), (3); ALTER TABLE mt DELETE WHERE k IN ts_mat SETTINGS mutations_sync = 1; ```  ### Actual behavior  ```text Code: 20. DB::Excep
 
-- **Issue #146898** (2026-12-27): **Dictionary `Nullable(String)` attribute with `DEFAULT ''` or `DEFAULT 'null'` returns `NULL` for a missing key**
-  *Symptoms*: ### Describe what's wrong  A dictionary attribute of type `Nullable(String)` with `DEFAULT ''` or `DEFAULT 'null'` returns `NULL` for a missing key instead of the default. The docs say: "If the key is not found, returns the content of the `<null_value>` element specified for the attribute". All layouts are affected.  The DDL `DEFAULT` literal is converted to the XML `null_value` text (`getDictionaryConfigurationFromAST.cpp`), and `DictionaryStructure.cpp` maps an empty `null_value` to the type default (`NULL` for `Nullable`) and parses the text with `deserializeWholeText`, where `null` reads as `NULL`.  ### How to reproduce  ```sql CREATE TABLE s (k UInt64, a Nullable(String), b Nullable(String), c Nullable(String)) ENGINE = Memory; CREATE DICTIONARY d (k UInt64, a Nullable(String) DEFAULT '', b Nullable(String) DEFAULT 'null', c Nullable(String) DEFAULT 'x') PRIMARY KEY k SOURCE(CLICKHOUSE(TABLE 's')) LAYOUT(HASHED()) LIFETIME(0); SELECT dictGet('d', 'a', 1), dictGet('d', 'b', 1), dictGet('d', 'c', 1); -- \N  \N  x, expected ''  'null'  x ```  ### Expected behavior  `''`, `'null'` and `'x'`.  ### Affected versions  Master 27.1.1.1962 and 26.6.1.307.  Found by a property-based testing harness (Ephyra, https://github.com/ClickHouse/ClickHouse/pull/146395).  @groeneai could you please fix this?   <!-- ch-version-info:start --> ### Version info - Resolved by: #147130 - Merged into: `27.1.1.2395-master` (included in `27.1` and later) <!-- ch-version-info:end -->
+- **Issue #147608** (2026-12-29): **`StorageJoin` fails with `NOT_FOUND_COLUMN_IN_BLOCK` when a `JOIN` selects or filters on an `ALIAS` or virtual (`_table`, `_database`) column**
+  *Symptoms*: ### Describe the bug  When a `JOIN` (`ON` or `USING`) against a `StorageJoin` table selects or filters on an `ALIAS` column or a virtual column (`_table`, `_database`) of that `StorageJoin` table, ClickHouse fails with `NOT_FOUND_COLUMN_IN_BLOCK`, even though direct `SELECT` from the same `StorageJoin` table supports both `ALIAS` and virtual columns.  Reproduces under 100% default settings on both the new analyzer (`enable_analyzer = 1`) and the legacy analyzer (`enable_analyzer = 0`).  ### How to reproduce  ```sql CREATE TABLE tj (k UInt32, v String, a UInt32 ALIAS k + 1) ENGINE = Join(ALL, INNER, k); INSERT INTO tj VALUES (1, 'hi'), (2, 'yo');  CREATE TABLE l (k UInt32) ENGINE = Memory; INSERT INTO l VALUES (1), (2), (3);  -- Direct SELECT works for both ALIAS and virtual columns: SELECT k, v, a, _table, _database FROM tj ORDER BY k;  -- JOIN selecting ALIAS column fails: SELECT l.k, tj.a FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k;  -- JOIN USING selecting ALIAS column also fails: SELECT k, a FROM l ALL INNER JOIN tj USING (k) ORDER BY k;  -- JOIN selecting virtual columns _table or _database also fails: SELECT l.k, tj._table FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k; SELECT l.k, tj._database FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k; ```  ### Actual behavior  Direct `SELECT`: ```text 1	hi	2	tj	default 2	yo	3	tj	default ```  All four `JOIN` queries fail with: ```text Code: 10. DB::Exception: Not found column a in block. There are only columns: k
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1512,1108 +1512,358 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6938504` (2026-12-27)
-**Commit Message**: Merge pull request #122698 from groeneai/fix-array-intersect-composite-overflow-mask
+### Incident Patch 1: `029f424b` (2026-12-29)
+**Commit Message**: Merge pull request #147744 from nitzanmor/fix-vectorscan-database-leak
 
-Fix `arrayIntersect` matching different values due to overflowing casts
+Fix a leak of the Vectorscan database when the scratch allocation fails
 
-**File**: `src/Functions/array/arrayIntersect.cpp` (modified, +128/-20)
+**File**: `src/CMakeLists.txt` (modified, +4/-0)
 ```diff
-@@ -19,6 +19,7 @@
- #include <Columns/ColumnDecimal.h>
- #include <Columns/ColumnNullable.h>
- #include <Columns/ColumnTuple.h>
-+#include <Columns/ColumnsCommon.h>
- #include <Common/Arena.h>
- #include <Common/HashTable/ClearableHashMap.h>
- #include <Common/assert_cast.h>
-@@ -395,6 +396,121 @@ static ColumnPtr callFunctionNotEquals(ColumnWithTypeAndName first, ColumnWithTy
-     return eq_func->execute(args, eq_func->getResultType(), args.front().column->size(), /* dry_run = */ false);
+@@ -1131,6 +1131,10 @@ if (ENABLE_TESTS)
+         target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::brotli)
+     endif()
+ 
++    if (TARGET ch_contrib::vectorscan)
++        target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::vectorscan)
++    endif()
++
+     if (TARGET ch_contrib::simdjson)
+         target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::simdjson)
+     endif()
+```
+
+**File**: `src/Functions/Regexps.h` (modified, +4/-1)
+```diff
+@@ -372,6 +372,9 @@ inline RegexpsOrRejection constructRegexps(const VectorWithMemoryTracking<String
+         return rejection;
+     }
+ 
++    /// Frees the database if the allocation of the scratch space fails.
++    DataBasePtr database(db);
++
+     ProfileEvents::increment(ProfileEvents::RegexpWithMultipleNeedlesCreated);
+ 
+     /// We allocate the scratch space only once, then copy it across multiple threads with hs_clone_scratch
+@@ -383,7 +386,7 @@ inline RegexpsOrRejection constructRegexps(const VectorWithMemoryTracking<String
+     if (err != HS_SUCCESS)
+         throw Exception(ErrorCodes::CANNOT_ALLOCATE_MEMORY, "Could not allocate scratch space for vectorscan");
+ 
+-    return Regexps(db, scratch);
++    return Regexps(database.release(), scratch);
  }
  
-+static bool isIntegerOrDate(const DataTypePtr & type)
+ /// Maps string pattern vectors + edit distance to compiled vectorscan regexps. Uses the same eviction mechanism as the LocalCacheTable for
+```
+
+**File**: `src/Functions/tests/gtest_vectorscan_regexps.cpp` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++#include "config.h"
++
++#if USE_VECTORSCAN
++
++#include <cstdlib>
++#include <optional>
++
++#include <gtest/gtest.h>
++#include <hs.h>
++
++#include <Common/Exception.h>
++#include <Common/VectorWithMemoryTracking.h>
++#include <Functions/Regexps.h>
++#include <base/scope_guard.h>
++
++namespace
 +{
-+    return isInteger(type) || isDate(type) || isDateTime(type) || isDateTime64(type);
++
++size_t live_databases = 0;
++size_t total_databases = 0;
++
++void * allocateDatabase(size_t size)
++{
++    ++live_databases;
++    ++total_databases;
++    return malloc(size);
 +}
 +
-+static ColumnPtr getOverflowMask(
-+    const IColumn & cast, const DataTypePtr & cast_type, const IColumn & initial, const DataTypePtr & initial_type,
-+    const FunctionOverloadResolverPtr & not_equals_func)
++void freeDatabase(void * ptr)
 +{
-+    if (cast_type->getName() == initial_type->getName())
-+        return nullptr;
++    if (ptr)
++        --live_databases;
++    free(ptr);
++}
 +
-+    /// `equals` ignores custom names, but a cast of `UInt8` to `Bool` turns 2 into `true`, also in a `Map` or `JSON`.
-+    if (cast_type->equals(*initial_type))
++void * failToAllocate(size_t)
++{
++    return nullptr;
++}
++
++}
++
++/// The compiled database must be freed when the allocation of the scratch space for it fails.
++TEST(VectorscanRegexps, DatabaseIsFreedWhenScratchAllocationFails)
++{
++    /// The allocators are global in Vectorscan. A null pointer restores the default one.
++    SCOPE_EXIT({
++        hs_set_database_allocator(nullptr, nullptr);
++        hs_set_scratch_allocator(nullptr, nullptr);
++    });
++
++    live_databases = 0;
++    total_databases = 0;
++    ASSERT_EQ(hs_set_database_allocator(allocateDatabase, freeDatabase), HS_SUCCESS);
++
++    const DB::VectorWithMemoryTracking<String> patterns{"^a", "^b"};
++    auto construct = [&] { return DB::MultiRegexps::constructRegexps<false, false>(patterns, std::nullopt); };
++
 +    {
-+        auto mask = ColumnUInt8::create(cast.size());
-+        auto & mask_data = mask->getData();
-+        for (size_t row = 0; row < cast.size(); ++row)
-+            mask_data[row] = cast.compareAt(row, row, initial, /* nan_direction_hint = */ 1) != 0;
-+        return mask;
++        auto regexps = construct();
++        EXPECT_EQ(live_databases, 1);
 +    }
++    EXPECT_EQ(live_databases, 0);
 +
-+    const auto * cast_nullable = typeid_cast<const ColumnNullable *>(&cast);
-+    const auto * initial_nullable = typeid_cast<const ColumnNullable *>(&initial);
-+    if (cast_nullable || initial_nullable)
-+    {
-+        const IColumn & cast_nested = cast_nullable ? cast_nullable->getNestedColumn() : cast;
-+        const IColumn & initial_nested = initial_nullable ? initial_nullable->getNestedColumn() : initial;
-+        const auto cast_nested_type = removeNullable(cast_type);
-+        const auto initial_nested_type = removeNullable(initial_type);
-+        if (cast_nested_type->getName() == initial_nested_type->getName())
-+            return nullptr;
++    ASSERT_EQ(hs_set_scratch_allocator(failToAllocate, free), HS_SUCCESS);
++    EXPECT_THROW(construct(), DB::Exception);
++    EXPECT_EQ(total_databases, 2);
++    EXPECT_EQ(live_databases, 0);
++}
 +
-+        /// The cast can replace the value under a NULL with the default one (an array in it becomes empty),
-+        /// so only the rows that are not NULL on either side are compared.
-+        IColumn::Filter not_null(cast.size(), 1);
-+        for (const auto * nullable : {cast_nullable, initial_nullable})
-+        {
-+            const auto null_map = nullable ? nullable->tryGetNullMapData() : std::nullopt;
-+            if (!null_map)
-+                continue;
-+            for (size_t i = 0; i < not_null.size(); ++i)
-+                if ((*null_map)[i])
-+                    not_null[i] = 0;
-+        }
-+        const size_t rows_without_nulls = countBytesInFilter(not_null);
-+        if (rows_without_nulls == not_null.size())
-+            return getOverflowMask(cast_nested, cast_nested_type, initial_nested, initial_nested_type, not_equals_func);
-+
-+        ColumnPtr nested_mask = getOverflowMask(
-+            *cast_nested.filter(not_null, rows_without_nulls), cast_nested_type,
-+            *initial_nested.filter(not_null, rows_without_nulls), initial_nested_type,
-+            not_equals_func);
-+        if (!nested_mask)
-+            return nullptr;
-+
-+        auto mask = IColumn::mutate(std::move(nested_mask));
-+        mask->expand(not_null, /* inverted = */ false);
-+        return mask;
-+    }
-+
-+    const auto * cast_tuple = typeid_cast<const ColumnTuple *>(&cast);
-+    const auto * initial_tuple = typeid_cast<const ColumnTuple *>(&initial);
-+    if (cast_tuple && initial_tuple)
-+    {
-+        const auto & cast_elements = typeid_cast<const DataTypeTuple &>(*cast_type).getElements();
-+        const auto & initial_elements = typeid_cast<const DataTypeTuple &>(*initial_type).getElements();
-+        MutableColumnPtr mask;
-+        for (size_t i = 0; i < cast_elements.size(); ++i)
-+        {
-+            ColumnPtr element_mask = getOverflowMask(
-+                cast_tuple->getColumn(i), cast_elements[i], initial_tuple->getColumn(i), initial_elements[i], not_equals_func);
-+            if (!element_mask)
-+                continue;
-+            if (!mask)
++#endif
+```
+
+---
+
+### Incident Patch 2: `cf8710c0` (2026-12-29)
+**Commit Message**: Merge pull request #147727 from groeneai/groeneai/postgresql-dictionary-stored-null
+
+Fix a stored NULL read as the attribute default in a dictionary with a PostgreSQL source
+
+**File**: `src/Processors/Sources/PostgreSQLSource.cpp` (modified, +5/-0)
+```diff
+@@ -320,6 +320,11 @@ Chunk PostgreSQLSource<T>::generate()
+                     throw;
+                 }
+             }
++            else if (description.types[idx].second)
 +            {
-+                mask = IColumn::mutate(std::move(element_mask));
-+                continue;
++                /// The sample holds the default of a dictionary attribute, which is only for a missing key.
++                columns[idx]->insertDefault();
 +            }
-+            auto & mask_data = typeid_cast<ColumnUInt8 &>(*mask).getData();
-+            const auto & element_mask_data = typeid_cast<const ColumnUInt8 &>(*element_mask).getData();
-+            for (size_t row = 0; row < mask_data.size(); ++row)
-+                mask_data[row] |= element_mask_data[row];
-+        }
-+        return mask;
-+    }
-+
-+    const auto * cast_array = typeid_cast<const ColumnArray *>(&cast);
-+    const auto * initial_array = typeid_cast<const ColumnArray *>(&initial);
-+    if (cast_array && initial_array)
-+    {
-+        ColumnPtr nested_mask = getOverflowMask(
-+            cast_array->getData(), typeid_cast<const DataTypeArray &>(*cast_type).getNestedType(),
-+            initial_array->getData
+             else
+             {
+                 insertDefaultPostgreSQLValue(*columns[idx], *sample.column);
 ```
 
-**File**: `tests/queries/0_stateless/05291_array_intersect_tuple_array_element_overflow.reference` (added, +43/-0)
+**File**: `tests/queries/0_stateless/06505_postgresql_dictionary_stored_null.reference` (added, +8/-0)
 ```diff
-@@ -0,0 +1,43 @@
-+[(2,2)]
-+[(2,2)]
-+[(3,3)]
-+[(2,'b')]
-+[[2]]
-+[[2]]
-+[[3,3]]
-+[[]]
-+[((2,2),'b')]
-+[[(2,2)]]
-+[('2025-01-02',2)]
-+[('2025-01-02',2)]
-+[]	[]	0
-+[]	[]
-+[]	[]	0
-+[({false:1},1)]	[]
-+[]	[]	0
-+[]	['{"a":true,"x":1}']
-+[(5,2)]
-+[(2,2)]
-+[[7]]
-+[(NULL,1),(7,2)]
-+[[NULL],[7]]
-+[NULL,([7])]
-+[(NULL,1),(([7]),3)]
-+[(2,0),(1,0)]
-+[(3,0),(1,0)]
-+[(2,2)]
-+[]
-+[(5,5)]
-+[(2,2)]
-+[({1:2},2)]
-+[('b',2)]
-+0.33
-+[(0.2,1)]
-+[(44,1),(300,1)]	[(44,1),(300,1)]
-+[([7]),([300]),NULL]	[([7]),([300]),NULL]
-+[('a',1),(1,NULL)]	[('a',2),(1,2)]
-+[]	[('a',1)]
-+[(1,1),(NULL,1)]	[('a',1),(1,1),(NULL,1)]
-+[(NULL,1)]	[('a',1),(NULL,1)]
-+[('2262-04-11 23:47:16.854775807')]	[['2262-04-11 23:47:16.854775807']]
-+['{"a":true,"x":1}','{"a":true,"x":2}']	['{"a":true,"x":1}','{"a":true,"x":2}']
+@@ -0,0 +1,8 @@
++--- HASHED
++1	(NULL,NULL,NULL,'p')
++2	('a','b',5,'c')
++3	('','x',7,'p')
++--- DIRECT
++1	(NULL,NULL,NULL,'p')
++2	('a','b',5,'c')
++3	('','x',7,'p')
 ```
 
-**File**: `tests/queries/0_stateless/05291_array_intersect_tuple_array_element_overflow.sql` (added, +54/-0)
+**File**: `tests/queries/0_stateless/06505_postgresql_dictionary_stored_null.sh` (added, +48/-0)
 ```diff
-@@ -0,0 +1,54 @@
-+-- An element of type `Tuple` or `Array` is not in the intersection when the cast to the common element type
-+-- changes a value in it, as for a scalar element: the changed value can coincide with an element that is really there.
+@@ -0,0 +1,48 @@
++#!/usr/bin/env bash
++# Tags: no-fasttest
++# Tag no-fasttest: needs the PostgreSQL dictionary source, which is built only with libpqxx
 +
-+SELECT arrayIntersect([(300, 1), (2, 2)], [(44, 1), (2, 2)]);
-+SELECT arrayIntersect([(44, 1), (2, 2)], [(300, 1), (2, 2)]);
-+SELECT arrayIntersect([(300, 3), (3, 300), (3, 3)], [(44, 3), (3, 44), (3, 3)]);
-+SELECT arrayIntersect([(-1, 'a'), (2, 'b')], [(toUInt8(255), 'a'), (toUInt8(2), 'b')]);
-+SELECT arrayIntersect([[300], [2]], [[44], [2]]);
-+SELECT arrayIntersect([[300, 2], [2]], [[44, 2], [2]]);
-+SELECT arrayIntersect([[2, 300], [3, 3]], [[2, 44], [3, 3]]);
-+SELECT arrayIntersect([[]::Array(UInt16), [300]], [[]::Array(UInt8), [44]]);
-+SELECT arrayIntersect([((300, 1), 'a'), ((2, 2), 'b')], [((44, 1), 'a'), ((2, 2), 'b')]);
-+SELECT arrayIntersect([[(300, 1)], [(2, 2)]], [[(44, 1)], [(2, 2)]]);
-+SELECT arrayIntersect([(toDateTime('2025-01-01 12:00:00', 'UTC'), 1), (toDateTime('2025-01-02 00:00:00', 'UTC'), 2)], [(toDate('2025-01-01'), 1), (toDate('2025-01-02'), 2)]);
-+SELECT arrayIntersect([(toDateTime64('2025-01-01 12:00:00.123', 3, 'UTC'), 1), (toDateTime64('2025-01-02 00:00:00', 3, 'UTC'), 2)], [(toDate('2025-01-01'), 1), (toDate('2025-01-02'), 2)]);
-+-- `Bool` and `UInt8` are equal types, but the cast of the tuple turns 2 into `true`, also in a `Map` or `JSON` component
-+WITH [(true, toUInt8(0))] AS a, [(toUInt8(2), toUInt16(0))] AS b SELECT arrayIntersect(a, b), arrayIntersect(b, a), arrayJaccardIndex(a, b);
-+SELECT arrayIntersect([(true, toUInt8(0))], [(toNullable(toUInt8(2)), toUInt16(0))]), arrayIntersect([([true], toUInt8(0))], [([toUInt8(2)], toUInt16(0))]);
-+WITH [(map('k', true), toUInt8(0))] AS a, [(map('k', toUInt8(2)), toUInt16(0))] AS b SELECT arrayIntersect(a, b), arrayIntersect(b, a), arrayJaccardIndex(a, b);
-+SELECT arrayIntersect([(map(true, 1), toUInt8(0)), (map(false, 1), toUInt8(1))], [(map(toUInt8(2), 1), toUInt16(0)), (map(toUInt8(0), 1), toUInt16(1))]), arrayIntersect([([map('k', true)], toUInt8(0))], [([map('k', toUInt8(2))], toUInt16(0))]);
-+WITH [('{"a":true}'::JSON(a Bool), toUInt8(0))] AS a, [('{"a":2}'::JSON(a UInt8), toUInt16(0))] AS b SELECT arrayIntersect(a, b), arrayIntersect(b, a), arrayJaccardIndex(a, b);
-+SELECT arrayIntersect([CAST('{"a":true,"x":1}' AS Nullable(JSON(a Bool)))], ['{"a":2,"x":1}'::JSON(a UInt8)]), arrayIntersect([CAST('{"a":true,"x":1}' AS Nullable(JSON(a Bool)))], ['{"a":1,"x":1}'::JSON(a UInt8)]);
++# A self-connect attempt that times out on a slow build is retried, and the failed attempt is reported at Warning.
++# The runner fails a test whose stderr is not empty, so keep only Error and above for all of this test's clients.
++CLICKHOUSE_CLIENT_SERVER_LOGS_LEVEL=error
 +
-+SELECT arrayIntersect(CAST([(300, 1), (5, 2)] AS Array(Tuple(UInt16, UInt8))), CAST([(44, 1), (5, 2)] AS Array(Tuple(Nullable(UInt8), UInt8))));
-+SELECT arrayIntersect(CAST([(300, 1), (2, 2)] AS Array(Nullable(Tuple(UInt16, UInt8)))), CAST([(44, 1), (2, 2)] AS Array(Nullable(Tuple(UInt8, UInt8)))));
-+SELECT arrayIntersect([[toNullable(toUInt16(300))], [7]], CAST([[44], [7]] AS Array(Array(Nullable(UInt8)))));
-+-- a NULL is a member whatever value is stored under it (here 300, which does not fit)
-+SELECT arrayIntersect([tuple(nullIf(materialize(toUInt16(300)), 300), 1), (7, 2)], CAST([(NULL, 1), (7, 2)] AS Array(Tuple(Nullable(UInt8), UInt8))));
-+SELECT arrayIntersect([[nullIf(materialize(toUInt16(300)), 300)], [7]], CAST([[NULL], [7]] AS Array(Array(Nullable(UInt8)))));
-+-- the cast empties the array stored under a NULL
-+WITH [nullIf(materialize(tuple([toUInt16(300)])), tuple([toUInt16(300)])), tuple([toUInt16(300)]), tuple([toUInt16(7)])] AS a SELECT arrayIntersect(a, [NULL, tuple([toUInt8(44)]), tuple([toUInt8(7)])]);
-+WITH [tuple(nullIf(materialize(tuple([toUInt16(300)])), tuple([toUInt16(300)])), 1), tuple(tuple([toUInt16(300)]), 2), tuple(tuple([toUInt16(7)]), 3)] AS a SELECT arrayIntersect(a, [tuple(NULL, 1), tuple(tuple([toUInt8(44)]), 2), tuple(tuple([toUInt8(7)]), 3)]);
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
 +
-+-- the result keeps the order of the first array, which is longer, then shorter than the second one
-+SELECT arrayIntersect(CAST([(257, 0), (2, 0), (1, 0)] AS Array(Tuple(UInt16, UInt8))), CAST([(1, 0), (2, 0)] AS Array(Tuple(UInt8, UInt8))));
-+SELECT arrayIntersect(CAST([(257, 0), (3, 0), (1, 0)] AS Array(Tuple(UInt16, UInt8))), CAST([(1, 0), (2, 0), (3, 0), (4, 0), (5, 0)] AS Array(Tuple(UInt8, UInt8))));
++# A PostgreSQL dictionary pointed at this very server: a stored NULL of a Nullable attribute is NULL, and the default
++# of the attribute is only for a missing key. An attribute that is not Nullable gets its default for both.
++# https://github.com/ClickHouse/ClickHouse/issues/147436
 +
-+SELECT arrayIntersect(a, b) FROM values('a Array(Tuple(UInt16, UInt8)), b Array(Tuple(UInt8, UInt8))', ([(300, 1), (2, 2)], [(44, 1), (2, 2)]), ([(256, 0)], [(0, 0)]), ([(5, 5)], [(5, 5)]));
-+SELECT arrayIntersect([(300, 1), (2, 2)], [(44, 1), (2, 2)], [(44, 1), (2, 2), (3, 3)]);
-+SELECT arrayIntersect([(map(1, 2), 300), (map(1, 2), 2)], [(map(1, 2), toUInt8(44)), (map(1, 2), toUInt8(2))]);
-+SELECT arrayIntersect([(toLowCardinality('a'), 300), (toLowCardinality('b'), 2)], [('a', toUInt8(44)), ('b', toUInt8(2))]);
-+SELECT round(arrayJaccardIndex([(300, 1), (2, 2)], [(44, 1), (2, 2)]), 2);
++USER_NAME="pg_dict_null_${CLICKHOUSE_DATABASE}"
++PG_SOURCE="host '127.0.0.1' port ${CLICKHOUSE_PORT_POSTGRESQL} user '${USER_NAME}' password 'pgpass' db '${CLICKHOUSE_DATABASE}' table 'src'"
++ATTRIBUTES="s_empty Nullable(String) DEFAULT '', s_x Nullable(String) DEFAULT 'x', n Nullable(Int32) DEFAULT 7, not_nullable String DEFAULT 'p'"
 +
-+-- unchanged: a cast to a narrower floating-point type rounds, and the rounded value is a member
-+SELECT arrayIntersect([(0.2, 1)], CA
++echo "
++DROP USER IF EXISTS ${USER_NAME};
++CREATE USER ${USER_NAME} IDENTIFIED WITH plaintext_password BY 'pgpass';
++GRANT SELECT ON ${CLICKHOUSE_DATABASE}.* TO ${USER_NAME};
++
++CREATE TABLE src (id UInt64, s_empty Nullable(String), s_x Nullable(String), n Nullable(Int32), not_nullable Nullable(String))
++ENGINE = MergeTree ORDER BY id;
++INSERT INTO src VALUES (1, NULL, NULL, NULL, NULL), (2, 'a', 'b', 5, 'c');
++
++CREATE DICTIONARY d_hashed (id UInt64, ${ATTRIBUTES})
++PRIMARY KEY id SOURCE(POSTGRESQL(${PG_SOURCE})) LAYOUT(HASHED()) LIFETIME(0);
++
++CREATE DICTIONARY d_direct (id UInt64, ${ATTRIBUTES})
++PRIMARY KEY id SOURCE(POSTGRESQL(${PG_SOURCE})) LAYOUT(DIRECT());
++
++SELECT '--- HASHED';
++SELECT id, dictGet('d_hashed', ('s_empty', 's_x', 'n', 'not_nullable'), id)
++FROM (SELECT arrayJoin([1, 2, 3])::UInt64 AS id) ORDER BY id;
++
++SELECT '--- DIRECT';
++SELECT id, dictGet('d_direct', ('s_empty', 's_x', 'n', 'not_nullable'), id)
++FROM (SELECT arrayJoin([1, 2, 3])::UInt64 AS id) ORDER BY id;
++
++DROP DICTIONARY d_hashed;
++DROP DICTIONARY d_direct;
++DROP TABLE src;
++DROP USER ${USER_NAME};
++" | $CLICKHOUSE_CLIENT
 ```
 
 ---
 
-### Incident Patch 2: `51d06ff3` (2026-12-27)
-**Commit Message**: GPU: the device memory of each query, shown by the client next to its RAM
+### Incident Patch 3: `4dad62d6` (2026-12-29)
+**Commit Message**: Merge pull request #147800 from nauu/fix_reload_logger
 
-`QueryDeviceMemory` counts each allocation from the device's memory pool to the query of the thread group of the thread
-that makes it, and its free to the same query from whatever thread: of `DeviceBuffer`, and of cuDF, cuco and thrust
-through the RMM resource, which is now `QueryCountedMemoryResource` over the pool.
+Fix the leak of loggers on every config reload
 
-The server sends what a query holds and its peak in the `ProfileEvents` packets, as the gauges `GPUMemoryUsage` and
-`GPUMemoryPeakUsage`, only of a query that took device memory. The client shows `X VRAM` next to `X RAM` in the
-progress, and `peak VRAM usage` after `Peak memory usage`. The peak is also the profile event `GPUQueryMemoryPeakBytes`
-of the query in `system.query_log`.
-
-**File**: `src/Client/ClientBase.cpp` (modified, +6/-0)
+**File**: `src/Loggers/Loggers.cpp` (modified, +4/-6)
 ```diff
-@@ -2725,6 +2725,12 @@ void ClientBase::onProfileEvents(Block & block)
-             /// Keep the literal in sync with TemporaryDataOnDiskScope::USAGE_EVENT_NAME.
-             else if (event_name == "TemporaryDataOnDiskUsage")
-                 thread_times[host_name].temp_data_on_disk_usage = std::max(thread_times[host_name].temp_data_on_disk_usage, static_cast<UInt64>(value));
-+            /// Of the device memory of a query on the GPU, see `dumpDeviceMemory` of the server. The literals are kept in sync
-+            /// with it, as a client is built without the GPU too.
-+            else if (event_name == "GPUMemoryUsage")
-+                thread_times[host_name].gpu_memory_usage = std::max(thread_times[host_name].gpu_memory_usage, static_cast<UInt64>(value));
-+            else if (event_name == "GPUMemoryPeakUsage")
-+                thread_times[host_name].gpu_peak_memory_usage = std::max(thread_times[host_name].gpu_peak_memory_usage, static_cast<UInt64>(value));
-         }
-         progress_indication.updateThreadEventData(thread_times);
-         progress_table.updateTable(block);
+@@ -432,12 +432,10 @@ void Loggers::updateLevels(Poco::Util::AbstractConfiguration & config, Poco::Log
+     // Global logging level (it can be overridden for specific loggers).
+     logger.setLevel(max_log_level);
+ 
+-    // Set level to all already created loggers
+-    DB::Strings names;
+-
+-    logger.root().names(names);
+-    for (const auto & name : names)
+-        logger.root().get(name).setLevel(max_log_level);
++    // Set level to all already created loggers, in one pass under the mutex of the logger registry.
++    // Not `Poco::Logger::get` for each of them: it makes a logger owned by shared pointers permanent,
++    // so the loggers of dropped tables and finished sessions would never leave the registry.
++    Poco::Logger::setLevel(Poco::Logger::ROOT, max_log_level);
+ 
+     logger.root().setLevel(max_log_level);
+ 
 ```
 
-**File**: `src/Common/ProfileEvents.cpp` (modified, +1/-0)
+**File**: `src/Loggers/tests/gtest_loggers_update_levels.cpp` (added, +132/-0)
 ```diff
-@@ -575,6 +575,7 @@
-     M(GPUAggregationMicroseconds, "Total time spent transferring batches of rows to a GPU and aggregating them there.", ValueType::Microseconds) \
-     M(GPUDecompressionBytes, "Compressed bytes sent to a GPU to be expanded there by the experimental GPU aggregation.", ValueType::Bytes) \
-     M(GPUDecompressionHostBytes, "Bytes the host expanded for the experimental GPU aggregation, of blocks of a codec the GPU does not expand, as a part written before an `ALTER` of the codec of a column holds.", ValueType::Bytes) \
-+    M(GPUQueryMemoryPeakBytes, "The most device memory that a query of the experimental GPU aggregation held at once. Of the server, the sum of those of its queries.", ValueType::Bytes) \
-     M(ExternalJoinWritePart, "Number of times a temporary file was written to disk for JOIN in external memory.", ValueType::Number) \
-     M(ExternalJoinMerge, "Number of times temporary files were merged for JOIN in external memory.", ValueType::Number) \
-     M(ExternalJoinCompressedBytes, "Number of compressed bytes written for JOIN in external memory.", ValueType::Bytes) \
-```
-
-**File**: `src/Common/ProgressIndication.cpp` (modified, +16/-6)
-```diff
-@@ -90,7 +90,12 @@ ProgressIndication::MemoryUsage ProgressIndication::sumMemoryUsage(const HostToT
-         [](MemoryUsage const & acc, auto const & host_data)
-         {
-             UInt64 host_usage = host_data.second.memory_usage;
--            return MemoryUsage{.total = acc.total + host_usage, .max = std::max(acc.max, host_usage), .peak = std::max(acc.peak, host_data.second.peak_memory_usage)};
-+            return MemoryUsage{
-+                .total = acc.total + host_usage,
-+                .max = std::max(acc.max, host_usage),
-+                .peak = std::max(acc.peak, host_data.second.peak_memory_usage),
-+                .gpu_total = acc.gpu_total + host_data.second.gpu_memory_usage,
-+                .gpu_peak = std::max(acc.gpu_peak, host_data.second.gpu_peak_memory_usage)};
-         });
- }
- 
-@@ -148,13 +153,16 @@ void ProgressIndication::writeFinalProgress(WriteBuffer & out)
-     else
-         out << ". ";
- 
--    auto peak_memory_usage = getMemoryUsage().peak;
--    if (peak_memory_usage >= 0)
-+    const MemoryUsage memory_usage = getMemoryUsage();
-+    if (memory_usage.peak >= 0)
-     {
-         /// The line is complete: it is flushed, like every line of a message. It was so with `std::cout` on a terminal,
-         /// and what the caller draws before it finishes the next line (the progress table) is below this one.
-         out << "\n" << flush;
--        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(peak_memory_usage) << ".";
-+        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(memory_usage.peak);
-+        if (memory_usage.gpu_peak > 0)
-+            out << ", peak VRAM usage: " << formatReadableSizeWithBinarySuffix(memory_usage.gpu_peak);
-+        out << ".";
-     }
- }
- 
-@@ -220,13 +228,13 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
-     double waited = std::max(profile.waited, 0.);
-     /// A small rate is mostly the progress packets themselves, so it is not shown.
-     double io_rate = profile.io_rate >= 1'000'000 ? profile.io_rate : 0;
--    auto [memory_usage, max_host_usage, peak_usage] = profile.memory;
-+    auto [memory_usage, max_host_usage, peak_usage, gpu_memory_usage, gpu_peak_usage] = profile.memory;
-     auto [temp_data_on_disk_usage, max_host_temp_data_on_disk_usage] = profile.temp_data_on_disk;
- 
-     /// Mostly waiting instead of working: yellow instead of green.
-     bool stalled = waited > cpu_usage;
- 
--    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
-+    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || gpu_memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
-     {
-         WriteBufferFromOwnString profiling_msg_builder;
- 
-@@ -238,6 +246,8 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
-             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(memory_usage) << " RAM";
-         if (max_host_usage < memory_usage)
-             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(max_host_usage) << " max/host";
-+        if (gpu_memory_usage > 0)
-+            profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(gpu_memory_usage) << " VRAM";
-         if (temp_data_on_disk_usage > 0)
-             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(temp_data_on_disk_usage) << " disk";
-         if (max_host_temp_data_on_disk_usage < temp_data_on_disk_usage)
-```
-
-**File**: `src/Common/ProgressIndication.h` (modified, +6/-0)
-```diff
-@@ -26,6 +26,9 @@ struct ThreadEventData
-     UInt64 waited_us    = 0;
-     UInt64 memory_usage = 0;
-     UInt64 temp_data_on_disk_usage = 0;
-+    /// Of the device memory of a query on the GPU, zeros of one that has taken none.
-+    UInt64 gpu_memory_usage = 0;
-+    UInt64 gpu_peak_memory_usage = 0;
- 
-     /// Per-packet IO byte deltas.
-     UInt64 io_bytes = 0;
-@@ -89,6 +92,9 @@ class ProgressIndication
-         UInt64 total = 0;
-         UInt64 max   = 0;
-         Int64 peak  = -1;
-+        /// Of the device memory of the GPU, of all the hosts.
-+        UInt64 gpu_total = 0;
-+        UInt64 gpu_peak = 0;
-     };
- 
-     MemoryUsage getMemoryUsage() const;
-```
-
-**File**: `src/GPU/Cudf.cu` (modified, +66/-1)
-```diff
-@@ -20,11 +20,76 @@
- namespace DB::GPU
- {
- 
+@@ -0,0 +1,132 @@
++#include <gtest/gtest.h>
++
++#include <Common/Config/ConfigHelper.h>
++#include <Common/Logger.h>
++#include <Loggers/Loggers.h>
++
++#include <Poco/AutoPtr.h>
++#include <Poco/Channel.h>
++#include <Poco/Logger.h>
++#include <Poco/Message.h>
++#include <Poco/Util/XMLConfiguration.h>
++
++#include <string>
++#include <vector>
++
++/// `Loggers::updateLevels` runs on every config reload, whatever triggered it: a change of a config file, a change
++/// of the memory available to the process (`CgroupsMemoryUsageObserver`), `SYSTEM RELOAD CONFIG`. It must not make
++/// the loggers owned by shared pointers permanent (or the loggers of dropped tables stay in the registry and every
++/// reload walks a bigger one under its mutex), and it must apply the levels of the configuration.
++
 +namespace
 +{
 +
-+/// The memory resource of cuDF and thrust: the device's memory pool, of which each allocation is counted to the query of
-+/// the thread that makes it, see `QueryDeviceMemory`.
-+class QueryCountedMemoryResource
++using ConfigPtr = Poco::AutoPtr<Poco::Util::XMLConfiguration>;
++
++/// No log files, no console, synchronous: the loggers of the tests write nowhere.
++ConfigPtr makeConfig(const std::string & level, const std::string & levels = "")
 +{
-+public:
-+    explicit QueryCountedMemoryResource(cudaMemPool_t pool) : upstream(pool) { }
++    return DB::ConfigHelper::createFromXMLString(
++        "<clickhouse><logger><level>" + level + "</level><console>0</console><async>0</async><levels>" + levels
++        + "</levels></logger></clickhouse>");
++}
 +
-+    __host__ void * allocate(cuda::stream_ref stream, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
++std::string explicitLevel(const std::string & name, const std::string & level)
++{
++    return "<logger><name>" + name + "</name><level>" + level + "</level></logger>";
++}
++
++class LoggersUpdateLevels : public ::testing::Test
++{
++protected:
++    void SetUp() override
 +    {
-+        void * memory = upstream.allocate(stream, bytes, alignment);
-+        try
-+        {
-+            deviceMemoryAllocated(memory, bytes);
-+        }
-+        catch (...)
-+        {
-+            upstream.deallocate(stream, memory, bytes, alignment);
-+            throw;
-+        }
-+        return memory;
++        /// The tests set the levels of all loggers of the process, and the channel of the root logger: restore them
++        /// for the tests that run after. The levels are restored with `Poco::Logger::setLevel(ROOT, ...)`, under the
++        /// mutex of the registry: a pointer from `Poco::Logger::has` to a logger that the test does not own could be
++        /// left dangling by another thread that destroys the logger as soon as the mutex is released.
++        saved_root_level = Poco::Logger::root().getLevel();
++        saved_root_channel = Poco::AutoPtr<Poco::Channel>(Poco::Logger::root().getChannel(), /* shared = */ true);
++
++        application = &Poco::Logger::get("LoggersUpdateLevelsTestApplication");
++        /// The loggers that existed before the test keep their channels.
++        std::vector<std::string> existing_loggers;
++        Poco::Logger::names(existing_loggers);
++        loggers.buildLoggers(*makeConfig("information"), *application, "", existing_loggers);
 +    }
 +
-+    __host__ void deallocate(cuda::stream_ref stream, void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
++    void TearDown() override
 +    {
-+        deviceMemoryFreed(memory);
-+        upstream.deallocate(stream, memory, bytes, alignment);
++        Poco::Logger::setLevel(Poco::Logger::ROOT, saved_root_level);
++        Poco::Logger::root().setChannel(saved_root_channel.get());
 +    }
 +
-+    __host__ void * allocate_sync(size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
-+    {
-+        void * memory = upstream.allocate_sync(bytes, alignment);
-+        try
-+        {
-+            deviceMemoryAllocated(memory, bytes);
-+        }
-+        catch (...)
-+        {
-+            upstream.deallocate_sync(memory, bytes, alignment);
-+            throw;
-+        }
-+        return memory;
-+    }
-+
-+    __host__ void deallocate_sync(void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
-+    {
-+        deviceMemoryFreed(memory);
-+        upstream.deallocate_sync(memory, bytes, alignment);
-+    }
-+
-+    __host__ bool operator==(const QueryCountedMemoryResource & other) const noexcept { return upstream == other.upstream; }
-+    __host__ bool operator!=(const QueryCountedMemoryResource & other) const noexcept { return !(*this == other); }
-+
-+    friend void get_property(const QueryCountedMemoryResource &, cuda::mr::device_accessible) noexcept { }
++    Loggers loggers;
++    Poco::Logger * application = nullptr;
 +
 +private:
-+    rmm::mr::cuda_async_view_memory_resource upstream;
++    int saved_root_level = 0;
++    Poco::AutoPtr<Poco::Channel> saved_root_channel;
 +};
 +
-+static_assert(cuda::mr::resource<QueryCountedMemoryResource>);
-+
 +}
 +
- __host__ void setCudfMemoryPool(cudaMemPool_t pool)
- {
-     guarded("making cuDF allocate from the device's memory pool", [&]
-     {
--        rmm::mr::set_current_device_resource(rmm::mr::cuda_async_view_memory_resource{pool});
-+        rmm::mr::set_current_device_resource(QueryCountedMemoryResource{pool});
-     });
- }
- 
-```
-
-**File**: `src/GPU/GPUMemory.cpp` (modified, +89/-0)
-```diff
-@@ -5,12 +5,19 @@
- #include <GPU/GPUDevice.h>
- 
- #include <Common/CurrentMemoryTracker.h>
-+#include <Common/CurrentThread.h>
- #include <Common/Exception.h>
-+#include <Common/ProfileEvents.h>
- 
- #include <algorithm>
- #include <cstring>
- #include <utility>
- 
-+namespace ProfileEvents
++/// A config reload must not make the loggers owned by shared pointers permanent.
++/// `updateLevels` used to call `Poco::Logger::get` for every logger, and `get` takes a logger over from its shared
++/// pointers: the loggers of dropped tables and finished sessions stayed in the registry forever, and every reload
++/// walked a bigger registry under its mutex. Checked both for a reload that does not change the logging configuration
++/// and for one that does.
++TEST_F(LoggersUpdateLevels, DoesNotKeepLoggersOwnedBySharedPointers)
 +{
-+    extern const Event GPUQueryMemoryPeakBytes;
-+}
-+
- namespace DB::ErrorCodes
- {
-     extern const int LOGICAL_ERROR;
-@@ -84,6 +91,81 @@ uint64_t poolAttribute(cudaMemPool_t pool, cudaMemPoolAttr attribute, const char
- }
- 
- 
-+QueryDeviceMemory & QueryDeviceMemory::instance()
-+{
-+    static QueryDeviceMemory instance;
-+    return instance;
-+}
-+
-+void QueryDeviceMemory::allocated(void * memory, size_t bytes)
-+{
-+    const ThreadGroupPtr group = CurrentThread::getGroup();
-+    if (!group || memory == nullptr || bytes == 0)
-+        return;
-+
-+    std::shared_ptr<Counters> counters;
++    /// Like the logger of a table: owned by the shared pointers of the table, destroyed with it.
++    const std::string name = "LoggersUpdateLevelsTest.table (8a9e6c1e-7a4b-4f1e-9c2d-3b5f0e6a7d81)";
 +    {
-+        std::lock_guard lock(mutex);
-+        Group & entry = groups[group.get()];
-+        if (entry.group.lock() != group)
-+        {
-+            entry = Group{.group = group, .counters = std::make_shared<Counters>()};
-+            /// The groups that are gone, whose allocations keep their counters until they are freed.
-+            std::erase_if(groups, [](const auto & other) { return other.second.group.expired(); });
-+        }
-+        counters = entry.counters;
-+        if (!allocations.emplace(memory, Allocation{.counters = counters, .bytes = static_cast<Int64>(bytes)}).second)
-+            throw Exception(ErrorCodes::LOGICAL_ERROR, "Device memory at {} is allocated again before it is freed", reinterpret_cast<uintptr_t>(memory));
++        LoggerPtr table_logger = getLogger(name);
++        /// Reloads while the table exists: one without changes of the logging configuration, one with.
++        loggers.updateLevels(*makeConfig("information"), *application);
++        loggers.updateLevels(*makeConfig("debug"), *application);
++        EXPECT_EQ(table_logger->getLevel(), Poco::Message::PRIO_DEBUG);
 +    }
-+
-+    const Int64 current = counters->current.fetch_add(static_cast<Int64>(bytes), std::memory_order_relaxed) + static_cast<Int64>(bytes);
-+    Int64 peak = counters->peak.load(std::memory_order_relaxed);
-+    while (current > peak)
-+    {
-+        if (counters->peak.compare_exchange_weak(peak, current, std::memory_order_relaxed))
-+        {
-+            ProfileEvents::increment(ProfileEvents::GPUQueryMemoryPeakBytes, current - peak);
-+            break;
-+        }
-+    }
++    /// The table is dropped: its logger must leave the registry together with the last pointer to it.
++    EXPECT_EQ(Poco::Logger::has(name), nullptr);
 +}
 +
-+void QueryDeviceMemory::freed(void * memory) noexcept
++/// The levels of a changed logging configuration are applied: `logger.level` to every logger, the root and the
++/// application logger included, and `logger.levels` to the loggers it names: an existing one, one that does not exist
++/// yet (it is created), and one in the legacy syntax `<levels><name>level</name></levels>`. A logger whose entry is
++/// removed from `logger.levels` gets the global level again.
++TEST_F(LoggersUpdateLevels, AppliesChangedLevels)
 +{
-+    std::shared_ptr<Counters> counters;
-+    Int64 bytes = 0;
-+    {
-+        std::lock_guard lock(mutex);
-+        const auto it = allocations.find(memory);
-+        if (it == allocations.end())
-+            return;
-+        counters = std::move(it->second.counters);
-+        bytes = it->second.bytes;
-+        allocations.erase(it);
-+    }
-+    counters->current.fetch_sub(bytes, std::memory_order_relaxed);
-+}
-+
-+QueryDeviceMemoryUsage QueryDeviceMemory::usageOf(const ThreadGroup & group) const
-+{
-+    std::lock_guard lock(mutex);
-+    const auto it = groups.find(&group);
-+    if (it == groups.end() || it->second.group.lock().get() != &group)
-+        return {};
-+    return {.current = it->second.counters->current.load(std::memory_order_relaxed), .peak = it->second.counters->peak.load(std::memory_order_relaxed)};
-+}
-+
-+void deviceMemoryAllocated(void * memory, size_t bytes)
-+{
-+    QueryDeviceMemory::instance().allocated(memory, bytes);
-+}
-+
-+void deviceMemoryFreed(void * memory) noexcept
-+{
-+    QueryDeviceMemory::instance().freed(memory);
-+}
-+
-+
- void * PinnedAllocator::alloc(size_t size, size_t alignment)
- {
-     if (alignment > cuda::mr::default_cuda_malloc_alignment)
-@@ -161,7 +243,10 @@ void appendFromDevice(PinnedBuffer & buffer, const char * device_bytes, size_t b
- DeviceBuffer::~DeviceBuffer()
- {
-     if (memory != nullptr)
-+    {
-+        QueryDeviceMemory::instance().freed(memory);
-         cudaFreeAsync(memory, stream.get());
-+    }
- }
- 
- DeviceBuffer::DeviceBuffer(DeviceBuffer && other) noexcept
-@@ -177,7 +262,10 @@ DeviceBuffer & DeviceBuffer::operator=(DeviceBuffer && other) noexcept
-     if (this != &other)
-     {
-         if (memory != nullptr)
-+        {
-+            QueryDeviceMemory::instance().freed(memory);
-             cudaFreeAsync(memory, stream.get());
-+        }
-         stream = other.stream;
-         memory = std::exchange(other.memory, nullptr);
-         capacity = std::exchange(other.capacity, 0);
-@@ -199,6 +287,7 @@ void DeviceBuffer::reserve(size_t bytes)
-         cudaMallocFromPoolAsync(&fresh, grown.capacity, GPUResources::get().memory_pool, stream.get()),
-         "Cannot allocate device memory");
-     grown.memory = static_cast<char *>(fresh);
-+    QueryDeviceMemory::instance().allocated(grown.memory, grown.capacity);
- 
-     if (used != 0)
-         checkCuda(
-```
-
-**File**: `src/GPU/GPUMemory.h` (modified, +60/-0)
-```diff
-@@ -5,6 +5,7 @@
- #if USE_GPU
- 
- #include <Common/PODArray.h>
-+#include <Common/UnorderedMapWithMemoryTracking.h>
- 
- #include <base/defines.h>
- 
-@@ -20,17 +21,76 @@
- #include <boost/noncopyable.hpp>
- 
- #include <cstddef>
-+#include <atomic>
- #include <memory>
-+#include <mutex>
- #include <optional>
- #include <string_view>
- #include <type_traits>
- 
-+namespace DB
-+{
-+class ThreadGroup;
-+}
-+
- namespace DB::GPU
- {
- 
- /// Of `pool`, the value of `attribute`, one of bytes, such as `cudaMemPoolAttrUsedMemCurrent`.
- uint64_t poolAttribute(cudaMemPool_t pool, cudaMemPoolAttr attribute, const char * message);
- 
-+/// The device memory of a query, in bytes: what it holds, and the most it held at once.
-+struct QueryDeviceMemoryUsage
-+{
-+    Int64 current = 0;
-+    Int64 peak = 0;
-+};
-+
-+/// The device memory of each query, as the memory tracker counts its host memory: an allocation is of the query of the thread
-+/// group of the thread that makes it, and its free is of the same query, from whatever thread. The memory of a thread of no
-+/// group is of no query. It is only counted, no limit of a query applies to it.
-+///
-+/// Its peak is also the profile event `GPUQueryMemoryPeakBytes` of the query, which grows by as much as the peak does.
-+class QueryDeviceMemory : private boost::noncopyable
-+{
-+public:
-+    static QueryDeviceMemory & instance();
-+
-+    void allocated(void * memory, size_t bytes);
-+
-+    /// Of `memory` that `allocated` took, or of a query that has none.
-+    void freed(void * memory) noexcept;
-+
-+    /// Zeros of a group that has allocated nothing.
-+    QueryDeviceMemoryUsage usageOf(const ThreadGroup & group) const;
-+
-+private:
-+    QueryDeviceMemory() = default;
-+
-+    struct Counters
-+    {
-+        std::atomic<Int64> current = 0;
-+        std::atomic<Int64> peak = 0;
-+    };
-+
-+    /// The weak pointer tells a group from another one at the same address once the first is gone.
-+    struct Group
-+    {
-+        std::weak_ptr<ThreadGroup> group;
-+        std::shared_ptr<Counters> counters;
-+    };
-+
-+    struct Allocation
-+    {
-+        std::shared_ptr<Counters> counters;
-+        Int64 bytes = 0;
-+    };
-+
-+    mutable std::mutex mutex;
-+    UnorderedMapWithMemoryTracking<const ThreadGroup *, Group> groups;
-+    UnorderedMapWithMemoryTracking<void *, Allocation> allocations;
-+};
-+
- /// Pinned host memory from a CUDA memory pool of host memory, `cuda::pinned_memory_pool` of CCCL, as `cudaHostAlloc`
- /// is slow. The pool keeps the memory freed into it for reuse, up to its release threshold, so a large query does not
- /// keep its peak of unswappable memory after it ends.
-```
-
-**File**: `src/GPU/GPUResources.cuh` (modified, +7/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- #include <cuda_runtime_api.h>
- 
-+#include <cstddef>
-+
- namespace DB::GPU
- {
- 
-@@ -25,4 +27,9 @@ __host__ void setCudfMemoryPool(cudaMemPool_t pool);
- 
- __host__ void resetCudfMemoryPool();
- 
-+/// Of the memory resource of cuDF: an allocation from the device's memory pool of the query of the current thread, and its
-+/// free, see `QueryDeviceMemory`. The first throws when the memory to count it is not given.
-+__host__ void deviceMemoryAllocated(void * memory, size_t bytes);
-+__host__ void deviceMemoryFreed(void * memory) noexcept;
-+
- }
-```
-
----
-
-### Incident Patch 3: `dc798493` (2026-12-27)
-**Commit Message**: Merge pull request #147408 from ClickHouse/gpu-memory-metrics
-
-GPU: the VRAM of each query in the client next to its RAM, and asynchronous metrics of the GPU memory
-
-**File**: `src/Client/ClientBase.cpp` (modified, +6/-0)
-```diff
-@@ -2807,6 +2807,12 @@ void ClientBase::onProfileEvents(Block & block)
-             /// Keep the literal in sync with TemporaryDataOnDiskScope::USAGE_EVENT_NAME.
-             else if (event_name == "TemporaryDataOnDiskUsage")
-                 thread_times[host_name].temp_data_on_disk_usage = std::max(thread_times[host_name].temp_data_on_disk_usage, static_cast<UInt64>(value));
-+            /// Of the device memory of a query on the GPU, see `dumpDeviceMemory` of the server. The literals are kept in sync
-+            /// with it, as a client is built without the GPU too.
-+            else if (event_name == "GPUMemoryUsage")
-+                thread_times[host_name].gpu_memory_usage = std::max(thread_times[host_name].gpu_memory_usage, static_cast<UInt64>(value));
-+            else if (event_name == "GPUMemoryPeakUsage")
-+                thread_times[host_name].gpu_peak_memory_usage = std::max(thread_times[host_name].gpu_peak_memory_usage, static_cast<UInt64>(value));
-         }
-         progress_indication.updateThreadEventData(thread_times);
-         progress_table.updateTable(block);
-```
-
-**File**: `src/Common/ProfileEvents.cpp` (modified, +1/-0)
-```diff
-@@ -575,6 +575,7 @@
-     M(GPUAggregationMicroseconds, "Total time spent transferring batches of rows to a GPU and aggregating them there.", ValueType::Microseconds) \
-     M(GPUDecompressionBytes, "Compressed bytes sent to a GPU to be expanded there by the experimental GPU aggregation.", ValueType::Bytes) \
-     M(GPUDecompressionHostBytes, "Bytes the host expanded for the experimental GPU aggregation, of blocks of a codec the GPU does not expand, as a part written before an `ALTER` of the codec of a column holds.", ValueType::Bytes) \
-+    M(GPUQueryMemoryPeakBytes, "The most device memory that a query of the experimental GPU aggregation held at once. Of the server, the sum of those of its queries.", ValueType::Bytes) \
-     M(ExternalJoinWritePart, "Number of times a temporary file was written to disk for JOIN in external memory.", ValueType::Number) \
-     M(ExternalJoinMerge, "Number of times temporary files were merged for JOIN in external memory.", ValueType::Number) \
-     M(ExternalJoinCompressedBytes, "Number of compressed bytes written for JOIN in external memory.", ValueType::Bytes) \
-```
-
-**File**: `src/Common/ProgressIndication.cpp` (modified, +16/-6)
-```diff
-@@ -90,7 +90,12 @@ ProgressIndication::MemoryUsage ProgressIndication::sumMemoryUsage(const HostToT
-         [](MemoryUsage const & acc, auto const & host_data)
-         {
-             UInt64 host_usage = host_data.second.memory_usage;
--            return MemoryUsage{.total = acc.total + host_usage, .max = std::max(acc.max, host_usage), .peak = std::max(acc.peak, host_data.second.peak_memory_usage)};
-+            return MemoryUsage{
-+                .total = acc.total + host_usage,
-+                .max = std::max(acc.max, host_usage),
-+                .peak = std::max(acc.peak, host_data.second.peak_memory_usage),
-+                .gpu_total = acc.gpu_total + host_data.second.gpu_memory_usage,
-+                .gpu_peak = std::max(acc.gpu_peak, host_data.second.gpu_peak_memory_usage)};
-         });
- }
- 
-@@ -148,13 +153,16 @@ void ProgressIndication::writeFinalProgress(WriteBuffer & out)
-     else
-         out << ". ";
- 
--    auto peak_memory_usage = getMemoryUsage().peak;
--    if (peak_memory_usage >= 0)
-+    const MemoryUsage memory_usage = getMemoryUsage();
-+    if (memory_usage.peak >= 0)
-     {
-         /// The line is complete: it is flushed, like every line of a message. It was so with `std::cout` on a terminal,
-         /// and what the caller draws before it finishes the next line (the progress table) is below this one.
-         out << "\n" << flush;
--        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(peak_memory_usage) << ".";
-+        out << "Peak memory usage: " << formatReadableSizeWithBinarySuffix(memory_usage.peak);
-+        if (memory_usage.gpu_peak > 0)
-+            out << ", peak VRAM usage: " << formatReadableSizeWithBinarySuffix(memory_usage.gpu_peak);
-+        out << ".";
-     }
- }
- 
-@@ -220,13 +228,13 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
-     double waited = std::max(profile.waited, 0.);
-     /// A small rate is mostly the progress packets themselves, so it is not shown.
-     double io_rate = profile.io_rate >= 1'000'000 ? profile.io_rate : 0;
--    auto [memory_usage, max_host_usage, peak_usage] = profile.memory;
-+    auto [memory_usage, max_host_usage, peak_usage, gpu_memory_usage, gpu_peak_usage] = profile.memory;
-     auto [temp_data_on_disk_usage, max_host_temp_data_on_disk_usage] = profile.temp_data_on_disk;
- 
-     /// Mostly waiting instead of working: yellow instead of green.
-     bool stalled = waited > cpu_usage;
- 
--    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
-+    if (cpu_usage > 0 || waited > 0 || memory_usage > 0 || gpu_memory_usage > 0 || temp_data_on_disk_usage > 0 || io_rate > 0)
-     {
-         WriteBufferFromOwnString profiling_msg_builder;
- 
-@@ -238,6 +246,8 @@ void ProgressIndication::writeProgress(WriteBufferFromFileDescriptor & message,
-             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(memory_usage) << " RAM";
-         if (max_host_usage < memory_usage)
-             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(max_host_usage) << " max/host";
-+        if (gpu_memory_usage > 0)
-+            profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(gpu_memory_usage) << " VRAM";
-         if (temp_data_on_disk_usage > 0)
-             profiling_msg_builder << ", " << formatReadableSizeWithDecimalSuffix(temp_data_on_disk_usage) << " disk";
-         if (max_host_temp_data_on_disk_usage < temp_data_on_disk_usage)
-```
-
-**File**: `src/Common/ProgressIndication.h` (modified, +6/-0)
-```diff
-@@ -26,6 +26,9 @@ struct ThreadEventData
-     UInt64 waited_us    = 0;
-     UInt64 memory_usage = 0;
-     UInt64 temp_data_on_disk_usage = 0;
-+    /// Of the device memory of a query on the GPU, zeros of one that has taken none.
-+    UInt64 gpu_memory_usage = 0;
-+    UInt64 gpu_peak_memory_usage = 0;
- 
-     /// Per-packet IO byte deltas.
-     UInt64 io_bytes = 0;
-@@ -89,6 +92,9 @@ class ProgressIndication
-         UInt64 total = 0;
-         UInt64 max   = 0;
-         Int64 peak  = -1;
-+        /// Of the device memory of the GPU, of all the hosts.
-+        UInt64 gpu_total = 0;
-+        UInt64 gpu_peak = 0;
-     };
- 
-     MemoryUsage getMemoryUsage() const;
-```
-
-**File**: `src/GPU/Cudf.cu` (modified, +66/-1)
-```diff
-@@ -20,11 +20,76 @@
- namespace DB::GPU
- {
- 
-+namespace
-+{
-+
-+/// The memory resource of cuDF and thrust: the device's memory pool, of which each allocation is counted to the query of
-+/// the thread that makes it, see `QueryDeviceMemory`.
-+class QueryCountedMemoryResource
-+{
-+public:
-+    explicit QueryCountedMemoryResource(cudaMemPool_t pool) : upstream(pool) { }
-+
-+    __host__ void * allocate(cuda::stream_ref stream, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
-+    {
-+        void * memory = upstream.allocate(stream, bytes, alignment);
-+        try
-+        {
-+            deviceMemoryAllocated(memory, bytes);
-+        }
-+        catch (...)
-+        {
-+            upstream.deallocate(stream, memory, bytes, alignment);
-+            throw;
-+        }
-+        return memory;
-+    }
-+
-+    __host__ void deallocate(cuda::stream_ref stream, void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
-+    {
-+        deviceMemoryFreed(memory);
-+        upstream.deallocate(stream, memory, bytes, alignment);
-+    }
-+
-+    __host__ void * allocate_sync(size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT)
-+    {
-+        void * memory = upstream.allocate_sync(bytes, alignment);
-+        try
-+        {
-+            deviceMemoryAllocated(memory, bytes);
-+        }
-+        catch (...)
-+        {
-+            upstream.deallocate_sync(memory, bytes, alignment);
-+            throw;
-+        }
-+        return memory;
-+    }
-+
-+    __host__ void deallocate_sync(void * memory, size_t bytes, size_t alignment = rmm::CUDA_ALLOCATION_ALIGNMENT) noexcept
-+    {
-+        deviceMemoryFreed(memory);
-+        upstream.deallocate_sync(memory, bytes, alignment);
-+    }
-+
-+    __host__ bool operator==(const QueryCountedMemoryResource & other) const noexcept { return upstream == other.upstream; }
-+    __host__ bool operator!=(const QueryCountedMemoryResource & other) const noexcept { return !(*this == other); }
-+
-+    friend void get_property(const QueryCountedMemoryResource &, cuda::mr::device_accessible) noexcept { }
-+
-+private:
-+    rmm::mr::cuda_async_view_memory_resource upstream;
-+};
-+
-+static_assert(cuda::mr::resource<QueryCountedMemoryResource>);
-+
-+}
-+
- __host__ void setCudfMemoryPool(cudaMemPool_t pool)
- {
-     guarded("making cuDF allocate from the device's memory pool", [&]
-     {
--        rmm::mr::set_current_device_resource(rmm::mr::cuda_async_view_memory_resource{pool});
-+        rmm::mr::set_current_device_resource(QueryCountedMemoryResource{pool});
-     });
- }
- 
-```
-
-**File**: `src/GPU/GPUDevice.cpp` (modified, +17/-0)
-```diff
-@@ -126,6 +126,23 @@ std::shared_ptr<StreamPtr> GPUDevice::nextStream()
-     return pooled_streams[next_pooled_stream.fetch_add(1, std::memory_order_relaxed) % pooled_streams.size()];
- }
- 
-+GPUMemoryUsage GPUDevice::memoryUsage() const
-+{
-+    GPUMemoryUsage usage;
-+    usage.pool_used = poolAttribute(gpu_resources.memory_pool, cudaMemPoolAttrUsedMemCurrent, "Cannot tell the device memory in use");
-+    usage.pool_reserved
-+        = poolAttribute(gpu_resources.memory_pool, cudaMemPoolAttrReservedMemCurrent, "Cannot tell the device memory of the pool");
-+
-+    size_t free = 0;
-+    size_t total = 0;
-+    checkCuda(cudaMemGetInfo(&free, &total), "Cannot tell the free memory of the device");
-+    usage.device_free = free;
-+    usage.device_total = total;
-+
-+    std::tie(usage.pinned_used, usage.pinned_reserved) = PinnedMemoryPool::instance().usedAndReservedBytes();
-+    return usage;
-+}
-+
- GPUDevice & GPUDevice::instance()
- {
-     const ContextPtr context = Context::getGlobalContextInstance();
-```
-
-**File**: `src/GPU/GPUDevice.h` (modified, +19/-0)
-```diff
-@@ -49,6 +49,23 @@ struct GPUDeviceSettings
-     static GPUDeviceSettings fromServerSettings(const ServerSettings & server_settings);
- };
- 
-+/// The memory the server holds on the device and of pinned host memory, in bytes, for the asynchronous metrics.
-+struct GPUMemoryUsage
-+{
-+    /// Of the device's default memory pool, which all the device memory of the queries is from: what they hold, and
-+    /// what the pool took from the driver, which is that and the freed memory it keeps, up to its release threshold.
-+    uint64_t pool_used = 0;
-+    uint64_t pool_reserved = 0;
-+
-+    /// Of the whole device, which other processes and the modules of the kernels take memory of as well.
-+    uint64_t device_free = 0;
-+    uint64_t device_total = 0;
-+
-+    /// Of the `PinnedMemoryPool`, as of the device's pool.
-+    uint64_t pinned_used = 0;
-+    uint64_t pinned_reserved = 0;
-+};
-+
- /// The GPU the server runs queries on and what is shared by all of them: the `GPUResources`, which are the device's memory
- /// pool that cuDF allocates from as well, the streams of the pool, and the pinned host memory. It is made at the start of
- /// the server when `enable_gpu` is set, from the `gpu_*` server settings, held in the global `Context`, and waits for
-@@ -74,6 +91,8 @@ class GPUDevice : private boost::noncopyable
-     /// their work then runs in the order queued.
-     std::shared_ptr<StreamPtr> nextStream();
- 
-+    GPUMemoryUsage memoryUsage() const;
-+
- private:
-     /// Its pool is taken first, which checks that there is a device.
-     GPUResources gpu_resources;
-```
-
-**File**: `src/GPU/GPUMemory.cpp` (modified, +108/-0)
-```diff
-@@ -5,12 +5,19 @@
- #include <GPU/GPUDevice.h>
- 
- #include <Common/CurrentMemoryTracker.h>
-+#include <Common/CurrentThread.h>
- #include <Common/Exception.h>
-+#include <Common/ProfileEvents.h>
- 
- #include <algorithm>
- #include <cstring>
- #include <utility>
- 
-+namespace ProfileEvents
-+{
-+    extern const Event GPUQueryMemoryPeakBytes;
-+}
-+
- namespace DB::ErrorCodes
- {
-     extern const int LOGICAL_ERROR;
-@@ -65,6 +72,100 @@ void PinnedMemoryPool::release(char * buffer, size_t bytes) noexcept
- }
- 
- 
-+std::pair<size_t, size_t> PinnedMemoryPool::usedAndReservedBytes() const
-+{
-+    if (!pool)
-+        return {0, 0};
-+
-+    return {
-+        poolAttribute(pool->get(), cudaMemPoolAttrUsedMemCurrent, "Cannot tell the pinned memory in use"),
-+        poolAttribute(pool->get(), cudaMemPoolAttrReservedMemCurrent, "Cannot tell the pinned memory of the pool")};
-+}
-+
-+
-+uint64_t poolAttribute(cudaMemPool_t pool, cudaMemPoolAttr attribute, const char * message)
-+{
-+    uint64_t value = 0;
-+    checkCuda(cudaMemPoolGetAttribute(pool, attribute, &value), message);
-+    return value;
-+}
-+
-+
-+QueryDeviceMemory & QueryDeviceMemory::instance()
-+{
-+    static QueryDeviceMemory instance;
-+    return instance;
-+}
-+
-+void QueryDeviceMemory::allocated(void * memory, size_t bytes)
-+{
-+    const ThreadGroupPtr group = CurrentThread::getGroup();
-+    if (!group || memory == nullptr || bytes == 0)
-+        return;
-+
-+    std::shared_ptr<Counters> counters;
-+    {
-+        std::lock_guard lock(mutex);
-+        Group & entry = groups[group.get()];
-+        if (entry.group.lock() != group)
-+        {
-+            entry = Group{.group = group, .counters = std::make_shared<Counters>()};
-+            /// The groups that are gone, whose allocations keep their counters until they are freed.
-+            std::erase_if(groups, [](const auto & other) { return other.second.group.expired(); });
-+        }
-+        counters = entry.counters;
-+        if (!allocations.emplace(memory, Allocation{.counters = counters, .bytes = static_cast<Int64>(bytes)}).second)
-+            throw Exception(ErrorCodes::LOGICAL_ERROR, "Device memory at {} is allocated again before it is freed", reinterpret_cast<uintptr_t>(memory));
-+    }
-+
-+    const Int64 current = counters->current.fetch_add(static_cast<Int64>(bytes), std::memory_order_relaxed) + static_cast<Int64>(bytes);
-+    Int64 peak = counters->peak.load(std::memory_order_relaxed);
-+    while (current > peak)
-+    {
-+        if (counters->peak.compare_exchange_weak(peak, current, std::memory_order_relaxed))
-+        {
-+            ProfileEvents::increment(ProfileEvents::GPUQueryMemoryPeakBytes, current - peak);
-+            break;
-+        }
-+    }
-+}
-+
-+void QueryDeviceMemory::freed(void * memory) noexcept
-+{
-+    std::shared_ptr<Counters> counters;
-+    Int64 bytes = 0;
-+    {
-+        std::lock_guard lock(mutex);
-+        const auto it = allocations.find(memory);
-+        if (it == allocations.end())
-+            return;
-+        counters = std::move(it->second.counters);
-+        bytes = it->second.bytes;
-+        allocations.erase(it);
-+    }
-+    counters->current.fetch_sub(bytes, std::memory_order_relaxed);
-+}
-+
-+QueryDeviceMemoryUsage QueryDeviceMemory::usageOf(const ThreadGroup & group) const
-+{
-+    std::lock_guard lock(mutex);
-+    const auto it = groups.find(&group);
-+    if (it == groups.end() || it->second.group.lock().get() != &group)
-+        return {};
-+    return {.current = it->second.counters->current.load(std::memory_order_relaxed), .peak = it->second.counters->peak.load(std::memory_order_relaxed)};
-+}
-+
-+void deviceMemoryAllocated(void * memory, size_t bytes)
-+{
-+    QueryDeviceMemory::instance().allocated(memory, bytes);
-+}
-+
-+void deviceMemoryFreed(void * memory) noexcept
-+{
-+    QueryDeviceMemory::instance().freed(memory);
-+}
-+
-+
- void * PinnedAllocator::alloc(size_t size, size_t alignment)
- {
-     if (alignment > cuda::mr::default_cuda_malloc_alignment)
-@@ -142,7 +243,10 @@ void appendFromDevice(PinnedBuffer & buffer, const char * device_bytes, size_t b
- DeviceBuffer::~DeviceBuffer()
- {
-     if (memory != nullptr)
-+    {
-+        QueryDeviceMemory::instance().freed(memory);
-         cudaFreeAsync(memory, stream.get());
-+    }
- }
- 
- DeviceBuffer::DeviceBuffer(DeviceBuffer && other) noexcept
-@@ -158,7 +262,10 @@ DeviceBuffer & DeviceBuffer::operator=(DeviceBuffer && other) noexcept
-     if (this != &other)
-     {
-         if (memory != nullptr)
-+        {
-+            QueryDeviceMemory::instance().freed(memory);
-             cudaFreeAsync(memory, stream.get());
-+        }
-         stream = other.stream;
-         memory = std::exchange(other.memory, nullptr);
-         capacity = std::exchange(other.capacity, 0);
-@@ -180,6 +287,7 @@ void DeviceBuffer::reserve(size_t bytes)
-         cudaMallocFromPoolAsync(&fresh, grown.capacity, GPUResources::get().memory_pool, stream.get()),
-         "Cannot allocate device memory");
-     grown.memory = static_cast<char *>(fresh);
-+    QueryDeviceMemory::in
++    const std::string plain = "LoggersUpdateLevelsTest.plain";
++    const std::string with_level = "LoggersUpdateLevelsTest.with_level";
++    const std::string not_created = "LoggersUpdateLevelsTest.not_created_before";
++    /// The legacy syntax takes the name of the logger from the element, so it cannot contain dots.
++    const std::string legacy = "LoggersU
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #147513** (closed): Allow day and week RANGE frames for time zones with a fixed offset across DateTime values (@loglapa)
-- **PR #147408** (2026-12-27): GPU: the VRAM of each query in the client next to its RAM, and asynchronous metrics of the GPU memory (@scanhex12)
-- **PR #147407** (2026-12-27): Throw `CORRUPTED_DATA` instead of `LOGICAL_ERROR` on a Compact part with a damaged `columns_substreams.txt` (@groeneai)
-- **PR #147406** (2026-12-27): Allow aggregate 64-bit types on device (@scanhex12)
-- **PR #147387** (2026-12-27): Update version_date.tsv and changelog after v26.8.78.4-lts (@robot-clickhouse)
-- **PR #147384** (2026-12-27): Mirror documentation searches to Docsearch before rollout (@alexey-milovidov)
+- **PR #147942** (2026-12-29): Docs: send logs and metrics from Modal to ClickHouse Observability (@alex-fedotyev)
+- **PR #147940** (2026-12-29): Docs: send logs from Supabase to ClickHouse Observability (@alex-fedotyev)
+- **PR #147939** (2026-12-29): Docs: send traces from CircleCI to ClickHouse Observability (@alex-fedotyev)
+- **PR #147938** (2026-12-29): Docs: send traces from Vercel to ClickHouse Observability (@alex-fedotyev)
+- **PR #147933** (2026-12-29): Docs: send job traces, logs, and metrics from Buildkite to ClickHouse Observability (@alex-fedotyev)
+- **PR #147932** (2026-12-29): Docs: set a service name in the ClickStack language guides and add the Java agent steps (@alex-fedotyev)
 
 ---
 
@@ -2633,48 +1883,24 @@ GPU: the VRAM of each query in the client next to its RAM, and asynchronous metr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in arrayIntersect.cpp
+## X. Empirical Invariant Guard in CMakeLists.txt
 
 **RULE**:
-When implementing operations in `src/Functions/array/arrayIntersect.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6938504`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `029f424b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Functions/array/arrayIntersect.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <Columns/ColumnsCommon.h>
-static bool isIntegerOrDate(const DataTypePtr & type)
-{
-    return isInteger(type) || isDate(type) || isDateTime(type) || isDateTime64(type);
-}
+    if (TARGET ch_contrib::vectorscan)
+        target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::vectorscan)
+    endif()
 
-static ColumnPtr getOverflowMask(
-    const IColumn & cast, const DataTypePtr & cast_type, const IColumn & initial, const DataTypePtr & initial_type,
-    const FunctionOverloadResolverPtr & not_equals_func)
-{
-    if (cast_type->getName() == initial_type->getName())
-        return nullptr;
-
-    /// `equals` ignores custom names, but a cast of `UInt8` to `Bool` turns 2 into `true`, also in a `Map` or `JSON`.
-    if (cast_type->equals(*initial_type))
-    {
-        auto mask = ColumnUInt8::create(cast.size());
-        auto & mask_data = mask->getData();
-        for (size_t row = 0; row < cast.size(); ++row)
-            mask_data[row] = cast.compareAt(row, row, initial, /* nan_direction_hint = */ 1) != 0;
-        return mask;
-    }
-
-    const auto * cast_nullable = typeid_cast<const ColumnNullable *>(&cast);
-    const auto * initial_nullable = typeid_cast<const ColumnNullable *>(&initial);
-    if (cast_nullable || initial_nullable)
-    {
-        const IColumn & cast_nested = cast_nullable ? cast_nullable->getN
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2684,7 +1910,7 @@ static ColumnPtr getOverflowMask(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6938504` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `029f424b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

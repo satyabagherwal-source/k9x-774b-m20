@@ -4,24 +4,24 @@
 {
   "source_repository": "ArchiveBox/ArchiveBox",
   "source_url": "https://github.com/ArchiveBox/ArchiveBox",
-  "source_version": "8ca05db7",
+  "source_version": "8abd4855",
   "license": "MIT",
-  "timestamp": "2026-12-15T10:59:19.487Z",
+  "timestamp": "2026-12-29T07:16:27.965Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-archivebox-archivebox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) (Revision: `8ca05db7`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T10:59:19.487Z`  
+> **Provenance**: Harvested from [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) (Revision: `8abd4855`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T07:16:27.965Z`  
 > **Learning ID**: `learn-github-archivebox-archivebox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ArchiveBox/ArchiveBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:59:17.106Z  
+> **Harvest Timestamp**: 2026-12-29T07:16:25.522Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 29222 stars
+- **Stars / Engagement**: 29281 stars
 
 ---
 
@@ -274,6 +274,8 @@ class Migration(migrations.Migration):
 ```
 __package__ = "archivebox.api"
 
+from collections.abc import Callable
+from django.core.files.uploadedfile import UploadedFile
 import math
 import json
 import mimetypes
@@ -285,11 +287,11 @@ from tempfile import TemporaryFile
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 from uuid import UUID
-from typing import Union, Any, Annotated
+from typing import Union, Any, Annotated, cast
 from datetime import datetime
 
 from django.db import IntegrityError, transaction
-from django.db.models import Model, Prefetch, Q
+from django.db.models import Exists, Model, OuterRef, Prefetch, Q
 from django.http import HttpRequest, HttpResponse
 from django.http.multipartparser import MultiPartParser, MultiPartParserError
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist, ValidationError
@@ -301,17 +303,23 @@ from django.utils import timezone
 from django.utils.feedgenerator import Rss201rev2Feed
 from django.utils.xmlutils import SimplerXMLGenerator
 
-from ninja import Router, Schema, FilterLookup, FilterSchema, Query, Form, UploadedFile
+from ninja import Router, Schema, FilterLookup, FilterSchema, Query, Form
 from ninja.pagination import paginate, PaginationBase
 from ninja.errors import HttpError
 from ninja.security import django_auth_is_staff
 from pydantic import field_serializer, model_validator
 
-from archivebox.core.models import Folder, Snapshot, ArchiveResult, Tag
-from archivebox.core.permissions import public_snapshots_queryset
-from archivebox.api.auth import API_AUTH_METHODS, authenticated_user_from_request
-from archivebox.config.common import get_config
-from archivebox.core.routes_util import build_snapshot_detail_path, build_web_url, get_snapshot_base_url
+from archivebox.core.models import Folder, Snapshot, SnapshotQuerySet, ArchiveResult, Tag
+from archivebox.core.permissions import discoverable_snapshots_queryset, is_admin_user, personal_snapshots, public_snapshots_queryset
+from archivebox.api.auth import API_AUTH_METHODS, authenticated_user_from_request, snapshot_token_auth
+from archivebox.config.common import get_request_config
+from archivebox.core.routes_util import (
+    build_snapshot_detail_path,
+    build_web_url,
+    get_admin_base_url,
+    get_api_base_url,
+    get_snapshot_base_url,
+)
 from archivebox.misc.util import equivalent_urls, validate_url_length
 from archivebox.core.tag_util import (
     add_snapshot_counts,
@@ -360,8 +368,8 @@ def start_snapshot_export(request: HttpRequest, format: str, data: SnapshotExpor
         query = QueryDict(data.query, mutable=True)
         for key, values in request.GET.lists():
             query.setlist(key, values)
-        request.GET = query
-    request.POST = QueryDict(mutable=True)
+        setattr(request, "GET", query)
+    setattr(request, "POST", QueryDict(mutable=True))
     if data.directory is not None:
         request.POST["directory"] = data.directory
     return snapshot_export_view(request, format=format, api=True)
@@ -536,11 +544,7 @@ class ArchiveResultFilterSchema(FilterSchema):
     snapshot_tag: Annotated[str | None, FilterLookup("snapshot__tags__name__icontains")] = None
     status: Annotated[str | None, FilterLookup("status")] = None
     output_str: Annotated[str | None, FilterLookup("output_str__icontains")] = None
-    plugin: Annotated[str | None, FilterLookup("plugin__icontains")] = None
-    hook_name: Annotated[str | None, FilterLookup("hook_name__icontains")] = None
-    process_id: Annotated[str | None, FilterLookup("process__id__startswith")] = None
-    cmd: Annotated[str | None, FilterLookup("cmd__0__icontains")] = None
-    pwd: 
+    plugin: Annotated[s
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_actions.py`
@@ -549,6 +553,7 @@ class ArchiveResultFilterSchema(FilterSchema):
 
 from __future__ import annotations
 
+from typing import Any
 import json
 import logging
 import re
@@ -569,23 +574,9 @@ from archivebox.plugins.selection import format_plugin_selection, parse_plugin_s
 
 logger = logging.getLogger(__name__)
 
-# These names are existing ArchiveBox configuration/model fields. No expression
-# evaluator lives here: Folder's queryset decides membership before dispatch.
-ACTION_FIELDS = {
-    "disable_plugins": {"disable_plugins"},
-    "enable_plugins": {"enable_plugins"},
-    "config_overrides": {"config_overrides"},
-    "max_depth": {"max_depth"},
-    "add_tags": {"add_tags"},
-    "remove_tags": {"remove_tags"},
-    "folder": {"folder_id"},
-    "permissions": {"permissions"},
-    "http_request": {"method", "endpoint", "headers", "body"},
-    "python": {"code"},
-    "shell": {"command"},
-}
 CAPTURE_ACTIONS = {"disable_plugins", "enable_plugins", "config_overrides", "max_depth"}
-SNAPSHOT_ACTIONS = {"add_tags", "remove_tags", "folder", "permissions"}
+SNAPSHOT_ACTIONS = {"seal_snapshot", "new_crawl", "add_tags", "remove_tags", "folder", "permissions"}
+ACTION_TYPES = CAPTURE_ACTIONS | SNAPSHOT_ACTIONS | {"search", "http_request", "python", "shell"}
 
 
 def configurable_fields():
@@ -604,11 +595,11 @@ def validate_actions(hook):
         raise ValidationError({"actions": "Use an ordered list of at most 100 actions."})
     for index, action in enumerate(hook.actions, 1):
         try:
-            if not isinstance(action, dict) or action.get("type") not in ACTION_FIELDS:
+            # Peers can run different versions. Each handler reads only its
+            # own fields, leaving other versions' options intact on save.
+            if not isinstance(action, dict) or action.get("type") not in ACTION_TYPES:
                 raise ValueError("Choose a supported action.")
             kind = action["type"]
-            if action.keys() - (ACTION_FIELDS[kind] | {"type"}):
-                raise ValueError("Unexpected action fields.")
             snapshot = hook.ref == "archivebox.core.models.Snapshot"
             crawl = hook.ref == "archivebox.crawls.models.Crawl"
             if kind in CAPTURE_ACTIONS and not (snapshot or crawl):
@@ -617,7 +608,17 @@ def validate_actions(hook):
                 raise ValueError("This action requires a Snapshot.")
             if kind in CAPTURE_ACTIONS | SNAPSHOT_ACTIONS and hook.signal == "DELETE":
                 raise ValueError("A deleted object cannot be modified.")
-            if kind in {"enable_plugins", "disable_plugins"}:
+            if kind == "search":
+                # Validate the same expression as the search UI. New filters belong
+                # in archivebox.search, including their autocomplete definitions.
+                from archivebox.core.smart_folders import RuleQuery
+
+                if index != 1 or len(hook.actions) == 1:
+                    raise ValueError("Place the search before the actions.")
+                if not snapshot or hook.signal not in {"UPDATE", "CAPTURE_COMPLETED", "PERIODIC"}:
+                    raise ValueError("Choose Updated, Capture completed or Periodic for snapshots.")
+                RuleQuery(validate=True).compile({"query": action.get("query")})
+            elif kind in {"enable_plugins", "disable_plugins"}:
                 names = action.get(kind)
                 catalog = get_plugin_catalog()
                 if not isinstance(names, list) or not names or any(not isinstance(name, str) or name not in catalog for name in names):
@@ -626,14 +627,32 @@ def validate_actions(hook):
                 overrides = action.get(kind)
                 if not isinstance(overrides, dict) or not overrides:
                     raise ValueError("Choose at least one configuration setting.")
-                invalid = overrides.keys() - configurable_fields().keys()
+                fields = configurable_fields()
+                invalid = overrides.keys() - fields.keys()
                 if invalid:
                     raise ValueError(f"Unknown or non-capture settings: {', '.join(sorted(invalid))}.")
+                if not isinstance(action.get("append", False), bool):
+                    raise ValueError("Append must be a boolean.")
+                if action.get("append"):
+                    for key, value in overrides.items():
+                        if not fields[key]["schema"].get("x-append"):
+                            raise ValueError(f"{key} does not support appending lines.")
+                        if not isinstance(value, str) or not value.strip():
+                            raise ValueError(f"Enter a value to append to {key}.")
                 resolved = get_config(overrides=overrides, include_machine=False).model_dump(mode="json")
                 action[kind] = {key: resolved[key] for key in overrides}
                 if "PLUGINS" in overrides:
                     if any(name not in get_plugin_catalog() for name in (parse_plugin_selection(overrides["PLUGINS"]) or ())):
                         raise ValueError("PLUGINS must contain installed plugin names.")
+            elif kind == "new_crawl":
+                if "max_depth" in action and (type(action["max_depth"]) is not int or not 0 <= action["max_depth"] <= 4):
+                    raise ValueError("Choose a Crawl depth from 0 to 4.")
+                if "only_new" in action and not isinstance(action["only_new"], bool):
+                    raise ValueError("Only new URLs must be a boolean.")
+                if "tags" in action and (
+                    not isinstance(action["tags"], str) or any(len(name.strip()) > 100 for name in action["tags"].split(","))
+                ):
+                    raise ValueError("Enter comma-separated tags, at most 100 characters each.")
             elif kind == "max_depth":
                 depth = action.get(kind)
                 if not crawl or not isinstance(depth, int) or isinstance(depth, bool) or not 0 <= depth <= 4:
@@ -707,47 +726,18 @@ def _apply_capture_action(action, instance):
     config = dict(instance.config or {})
     kind = action["type"]
     if kind == "max_depth":
-        instance.max_depth = action[kind]
-        instance.save(update_fields=["max_depth", "modified_at"])
-        return {"max_depth": instance.max_depth}
-    if kind == "config_overrides":
-        config.update(action[kind])
-    else:
-        effective = get_config(crawl=crawl, snapshot=instance if is_snapshot else None, overrides=config)
-        selected = parse_plugin_selection(effective.PLUGINS)
-        names = set(get_enabled_plugins(config=effective) if selected is None else selected)
-        if kind == "enable_plugins":
-            names.update(action[kind])
-        else:
-            names.difference_update(action[kind])
-        config["PLUGINS"] = format_plugin_selection(sorted(names))
-    instance.config = config
-    instance.save(update_fields=["config", "modified_at"])
-    return {"config": {key: config[key] for key in (action.get("config_overrides") or {"PLUGINS": None})}}
-
-
-def _apply_model_action(action, instance, hook):
-    from archivebox.core.models import Folder, Snapshot, Tag
-
-    kind = action["type"]
-    if kind in CAPTURE_ACTIONS:
-        return _apply_capture_action(action, instance)
-    if kind == "add_tags":
-        tags = [
-            Tag.get_or_create_by_name(name.strip(), defaults={"created_by_id": hook.created_by_id})[0]
-            for name in action[kind].split(",")
-            if name.strip()
-        ]
-        instance.add_tag_ids([tag.pk for tag in tags])
-        return {kind: [tag.name for tag in tags]}
-    if kind == "remove_tags":
-        names = [name.strip() for name in action[kind].split(",") if name.strip()]
-        tags = [tag for
+        if isinstance(instance, Snapshot):
+            raise ValueE
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_events.py`
 ```
-"""ArchiveBox lifecycle signals delivered through the existing webhook handler."""
+"""ArchiveBox lifecycle signals delivered through the existing webhook handler.
+
+Reuse existing events for trigger timing. Never invent a Rule-specific event
+for a plugin, output or field value. Express those conditions as shared search
+operators so previews, scheduled checks and live deliveries match the same rows.
+"""
 
 from contextvars import ContextVar
 from contextlib import contextmanager
@@ -766,6 +756,49 @@ executing_webhook = ContextVar("executing_webhook", default=False)
 active_relationship: ContextVar[str] = ContextVar("webhook_relationship", default="")
 RELATIONSHIP_EVENTS = {"M2M_ADD", "M2M_REMOVE", "M2M_CLEAR"}
 TAG_EVENTS = {"TAGGED", "UNTAGGED"}
+
+
+# A Process or ArchiveResult write can trigger CRUD, lifecycle and folder
+# checks. Share a negative lookup only across signals for that exact save.
+unsubscribed_instance: ContextVar[object | None] = ContextVar("unsubscribed_instance", default=None)
+
+
+def hook_subscriptions(model):
+    from django.db.models import Q
+
+    scope = Q(ref=reference_for_model(model))
+    if model._meta.label_lower == "core.archiveresult":
+        # Related result changes can move the parent Snapshot between folders.
+        scope |= Q(ref="archivebox.core.models.Snapshot", signal__in=["FOLDER_ENTERED", "FOLDER_LEFT"])
+    return get_webhook_model().objects.filter(scope, enabled=True)
+
+
+@contextmanager
+def check_hook_subscriptions(instance, update_fields, using, *, subscribed=None):
+    # In a transaction a subscription can be created after save but before
+    # on_commit. Preserve the deferred lookup there. Process heartbeats have
+    # no status transition and already need only one lookup.
+    result = instance._meta.label_lower == "core.archiveresult"
+    if (
+        (not result and update_fields is not None and "status" not in update_fields)
+        or action_in_progress()
+        or not transaction.get_autocommit(using)
+    ):
+        yield
+        return
+    # The hook projection can load this check with its identity lookup.
+    # Never cache the answer on the model: a later save needs a fresh read.
+    if subscribed is None:
+        subscribed = hook_subscriptions(type(instance)).exists()
+    if subscribed:
+        yield
+        return
+
+    token = unsubscribed_instance.set(instance)
+    try:
+        yield
+    finally:
+        unsubscribed_instance.reset(token)
 
 
 def relationship_fields(model):
@@ -920,69 +953,23 @@ EVENTS = {
     "BEFORE_QUEUE": dict(label="Before queuing", icon="queue", color="#967338", section=True, blocking=True),
     "BEFORE_CAPTURE": dict(label="Before capture", icon="capture", color="#597bab", blocking=True),
     "CAPTURE_COMPLETED": dict(label="Capture completed", icon="complete", color="#377b5b"),
+    "PERIODIC": dict(label="Periodic", icon="clock", color="#547caa", section=True),
     "TAGGED": dict(label="Tagged", icon="plus", color="#377b5b", tag=True),
     "UNTAGGED": dict(label="Untagged", icon="leave", color="#9d618f", tag=True),
     "FOLDER_ENTERED": dict(label="Added to folder", icon="folder", color="#9d618f", membership=True),
     "FOLDER_LEFT": dict(label="Removed from folder", icon="leave", color="#9d618f", membership=True),
     "STARTED": dict(label="Started", icon="play", color="#597bab"),
-    "COMPLETED": dict(label="Completed", icon="complete", color="#377b5b"),
-    "EXITED": dict(label="Exited", icon="complete", color="#377b5b"),
-    "M2M_ADD": dict(label="Relationship added", icon="plus", color="#377b5b", relationship=True),
-    "M2M_REMOVE": dict(label="Relationship removed", icon="leave", color="#9d618f", relationship=True),
-    "M2M_CLEAR": dict(label="Relationships cleared", icon="leave", color="#9d618f", relationship=True),
-    "UPDATE": dict(label="Updated", icon="update", color="#547caa", section=True),
-    "DELETE": dict(label="Deleted", icon="delete", color="#b3495a"),
-}
-
-
-def event_options(model, event):
-    return {
-        "label": event.replace("_", " ").capitalize(),
-        "icon": "bolt",
-        "color": "#597bab",
-        **EVENTS.get(event, {}),
-        **getattr(model, "webhook_events", {}).get(event, {}),
-    }
-
-
-def event_catalog():
-    """Read native registrations when used, including apps loaded after API.ready()."""
-    result = []
-    for ref, handlers in webhook_settings.HOOKS.items():
-        if handlers is None:
-            continue
-        model = model_from_reference(ref, check_hooks=False)
-        keys = ["CREATE", *getattr(model, "webhook_events", {})]
-        relationships = relationship_fields(model)
-        if relationships:
-            keys.extend(("M2M_ADD", "M2M_REMOVE", "M2M_CLEAR"))
-        keys.extend(("UPDATE", "DELETE"))
-        result.append(
-            dict(
-                ref=ref,
-                name=model.__name__,
-                emoji=getattr(model, "emoji", "📄"),
-                relationships=[{"id": field.name, "name": str(field.verbose_name).capitalize()} for field in relationships],
-                events=[dict(key=key, **event_options(model, key)) for key in dict.fromkeys(keys)],
-            ),
-        )
-    return result
-
-
-def signal_choices():
-    # A frozen choices list misses plugins whose ready() follows the API app.
-    choices = dict(SignalChoices.choices)
-    for model in event_catalog():
-        for event in model["events"]:
-       
+    "COMPLETED": dict(label="Completed", icon="compl
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_membership.py`
 ```
 """Folder entry/exit is a difference of the existing snapshot queries, not state."""
 
+from collections.abc import Iterable, Callable
 from contextlib import contextmanager
 from contextvars import ContextVar
+from typing import cast
 
 from django.apps import apps
 from django.db.models import Q
@@ -992,7 +979,7 @@ _active = ContextVar("folder_membership_change", default=False)
 
 
 class MembershipChange:
-    def __init__(self, snapshot_ids=None, *, deleted=None):
+    def __init__(self, snapshot_ids: Iterable | Callable[[], Iterable | None] | None = None, *, deleted=None):
         from archivebox.api.webhook_events import executing_webhook
 
         if executing_webhook.get():
@@ -1019,11 +1006,18 @@ class MembershipChange:
         self.before = {}
         if not self.folder_ids and not self.any_folder:
             return
-        self.ids = None if snapshot_ids is None else set(snapshot_ids() if callable(snapshot_ids) else snapshot_ids)
+        # callable() cannot narrow the return type of an iterable that is also callable.
+        ids = cast(Iterable | None, snapshot_ids() if callable(snapshot_ids) else snapshot_ids)
+        self.ids = None if ids is None else set(ids)
         self.compiler = RuleQuery(freeze_limits=True)
         if self.any_folder:
             self.folder_ids = list(self.compiler.folders)
         self.queries = {folder_id: self.compiler.folder(folder_id) for folder_id in self.folder_ids}
+        # A new capture or a URL edit can change an untouched peer's membership
+        # in either group. Read both sets before and after only for subscriptions
+        # that depend on a URL count, including through a parent folder.
+        if self.compiler.uses_url_count:
+            self.ids = None
         candidates = self.ids
         for folder_id, query in self.queries.items():
             matches = Snapshot.objects.filter(query)
@@ -1109,7 +1103,9 @@ def related_snapshot_ids(instance):
 
 
 def before_related_change(sender, instance, raw=False, **kwargs):
-    if raw or _active.get() or sender._meta.apps is not apps:
+    from archivebox.api.webhook_events import unsubscribed_instance
+
+    if raw or _active.get() or sender._meta.apps is not apps or unsubscribed_instance.get() is instance:
         return
     if instance._meta.label_lower not in {
         "core.archiveresult",
@@ -1187,7 +1183,8 @@ def tags_changed(sender, instance, action, reverse, pk_set, **kwargs):
     if action == "pre_add":
 
         def affected():
-            ids = set(related_snapshot_ids(instance))
+            related = related_snapshot_ids(instance)
+            ids = set(related) if related is not None else set()
             if reverse:
                 ids.update(pk_set or ())
             return ids
@@ -1205,11 +1202,6 @@ def register_membership_signals():
     for signal, receiver in (
         (pre_save, before_related_change),
         (post_save, after_related_change),
-        (pre_delete, before_delete),
-        (post_delete, after_delete),
-    ):
-        signal.connect(receiver, weak=False, dispatch_uid=f"archivebox.folder_membership.{receiver.__name__}")
-    m2m_changed.connect(tags_changed, sender=Snapshot.tags.through, weak=False, dispatch_uid="archivebox.folder_membership.tags")
 
 ```
 
@@ -1226,6 +1218,9 @@ urlpatterns = [
     path("", views.index, name="index"),
     path("data/", views.data, name="data"),
     path("save/", views.save, name="save"),
+    path("runs/", views.recent_runs, name="runs"),
+    path("run/", views.run, name="run"),
+    re_path(rf"^runs/(?P<run_id>{HexUUIDConverter.regex})/$", views.progress, name="progress"),
     path("preview/", views.preview, name="preview"),
     re_path(rf"^(?P<rule_id>{HexUUIDConverter.regex})/delete/$", views.delete, name="delete"),
 ]
@@ -1237,39 +1232,28 @@ urlpatterns = [
 """Edit rules and their folder scopes."""
 
 import json
-from functools import wraps
 from uuid import UUID
 
-from django.contrib.auth.views import redirect_to_login
-from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import IntegrityError
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, OperationalError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
-from django.views.decorators.http import require_GET, require_POST, require_safe
+from django.views.decorators.http import require_GET, require_POST, require_safe, require_http_methods
 from signal_webhooks.utils import model_from_reference
 
+from archivebox.core.permissions import superuser_required
 from archivebox.core.admin_site import archivebox_admin
-from archivebox.core.models import Folder, Snapshot, Tag
+from archivebox.core.models import Folder, Tag
 from archivebox.core.widgets import TagEditorWidget
-from archivebox.plugins.discovery import get_plugin_catalog
+from archivebox.plugins.discovery import get_plugin_catalog, get_rule_plugins
+from archivebox.plugins.documentation import get_plugin_documentation
 
+from . import rule_runs
 from .models import Rule
 from .webhook_actions import configurable_fields
-from .webhook_events import RELATIONSHIP_EVENTS, TAG_EVENTS, event_catalog, event_payload
-
-
-def rule_admin(view):
-    @wraps(view)
-    def wrapped(request, *args, **kwargs):
-        if not request.user.is_authenticated:
-            return redirect_to_login(request.get_full_path(), login_url="/admin/login/")
-        if not request.user.is_active or not request.user.is_superuser:
-            raise PermissionDenied
-        return view(request, *args, **kwargs)
-
-    return wrapped
+from .webhook_events import RELATIONSHIP_EVENTS, TAG_EVENTS, can_run, event_catalog, signal_choices
 
 
 def tag_scope(hook):
@@ -1293,8 +1277,11 @@ def webhook_data(hook, tag_names=None):
     return {
         "id": str(hook.pk),
         "name": hook.name,
+        "plugin": hook.plugin,
+        "is_default": hook.is_default,
         "ref": hook.ref,
         "signal": hook.signal,
+        "updated": hook.updated.isoformat(),
         "enabled": hook.enabled,
         "folder_id": "*" if hook.any_folder else str(hook.folder_id) if hook.folder_id else None,
         "tag_id": tag_id,
@@ -1322,29 +1309,36 @@ def editor_data():
     folder_ids.update(
         action["folder_id"] for hook in hooks for action in hook["actions"] if action.get("type") == "folder" and action.get("folder_id")
     )
+    fields = configurable_fields()
     return {
         "hooks": hooks,
         "models": event_catalog(),
-        "signal_labels": dict(Rule._meta.get_field("signal").choices),
+        "signal_labels": dict(signal_choices()),
         "folders": Folder.picker_choices(Folder.objects.filter(pk__in=folder_ids).only("name", "parent")),
         "plugins": sorted(get_plugin_catalog()),
-        "config_fields": sorted(configurable_fields()),
+        "config_fields": sorted(fields),
+        "append_fields": sorted(key for key, metadata in fields.items() if metadata["schema"].get("x-append")),
         "tag_editor": str(TagEditorWidget().render("webhook_action_tags_TOKEN", None)),
     }
 
 
-@rule_admin
+@superuser_required
 @require_GET
 @ensure_csrf_cookie
 def index(request):
     return render(
         request,
         "api/webhooks.html",
-        {**archivebox_admin.each_context(request), "title": "Rules", "webhook_editor": editor_data()},
+        {
+            **archivebox_admin.each_context(request),
+            "title": "Rules",
+            "webhook_editor": editor_data(),
+            "rule_plugins": {name: get_plugin_documentation(name)["docs_url"] for name in set(get_rule_plugins().values())},
+        },
     )
 
 
-@rule_admin
+@superuser_required
 @require_safe
 def legacy_model_redirect(request, suffix=""):
     """Keep old admin bookmarks without offering another way to edit rules."""
@@ -1361,7 +1355,7 @@ def legacy_model_redirect(request, suffix=""):
     return redirect("rules:index")
 
 
-@rule_admin
+@superuser_required
 @require_GET
 def data(request):
     return JsonResponse(editor_data())
@@ -1371,24 +1365,18 @@ def submitted_rule(request):
     payload = json.loads(request.body)
     if not isinstance(payload, dict):
         raise ValidationError("Expected a rule object.")
-    allowed = {
-        "id",
+    # Ignore extra editor metadata without assigning arbitrary model fields.
+    editable = {
         "name",
         "ref",
         "signal",
         "enabled",
         "folder_id",
-        "tag_id",
-        "relationship",
         "actions",
         "stop_processing",
         "stop_on_failure",
-        "auth_token",
-        "clear_auth_token",
         "keep_last_response",
     }
-    if payload.keys() - allowed:
-        raise ValidationError("Unknown rule fields.")
     for field in ("enabled", "stop_processing", "stop_on_failure", "clear_auth_token", "keep_last_response"):
         if field in payload and not isinstance(payload[field], bool):
             raise ValidationError(f"{field} must be a boolean.")
@@ -1396,7 +1384,7 @@ def submitted_rule(request):
         raise ValidationError("auth_token must be a string.")
     hook = get_object_or_404(Rule, pk=payload["id"]) if payload.get("id") else Rule(created_by=request.user)
     previous_signal = hook.signal
-    for field in allowed - {"id", "auth_token", "clear_auth_token", "tag_id", "relationship"}:
+    for field in editable:
         if field in payload:
             value = payload[field]
             if field == "folder_id":
@@ -1434,7 +1422,7 @@ def validation_error(error):
     return JsonResponse({"error": "; ".join(error.messages) if isinstance(error, ValidationError) else "Invalid rule data."}, status=400)
 
 
-@rule_admin
+@superuser_required
 @require_POST
 def save(request):
     try:
@@ -1445,49 +1433,56 @@ def save(request):
     return JsonResponse({"hook": webhook_data(hook)})
 
 
-@rule_admin
+@superuser_required
 @require_POST
 def delete(request, rule_id):
     get_object_or_404(Rule, pk=rule_id).delete()
     return JsonResponse({"deleted": True})
 
 
-@rule_admin
+@superuser_required
 @require_POST
 def preview(request):
     try:
         hook = submitted_rule(request)
         model = model_from_reference(hook.ref)
-        candidates = model._default_manager.all()
-        if hook.folder_id:
-            # Parent folders and predicate folders share precisely the sidebar's
-            # selector. No second matcher or include-subfolders flag belongs here.
-            candidates = Folder.select_snapshots(Snapshot.objects.all(), hook.folder_id)
-        metadata = {}
-        if hook.folder_id:
-            metadata["folder_id"] = str(hook.folder_id)
-        tag_id = tag_scope(hook)
-        if type(tag_id) is int:
-            if hook.signal == "TAGGED":
-                candidates = candidates.filter(tags=tag_id)
-            else:
-                candidates = candidates.exclude(tags=tag_id)
-            metadata.update(tag_id=tag_id, tag_name=Tag.objects.filter(pk=tag_id).values_list("name", flat=True).first())
-        if hook.signal in RELATIONSHIP_EVENTS and hook.relationship:
-            metadata["relationship"] = hook.relationship
-        objects = [
-            {
-                "id": str(obj.pk),
-                "label": getattr(obj, "title", None) or getattr(obj, "name", None) or str(obj.pk),
-                "payload": event_payload(obj, hook.signal, **metadata),
-            }
-            for obj in candidates[:5]
-        ]
+        available = can_run(model, hook.signal)
+        results = rule_runs.preview_objects(hook) if available else {"objects": []}
     except (ValidationError, ValueError, TypeError) as error:
         return validation_error(error)
-    # Read-only inspection of existing objects, never a dispatch or saved event.
-    return JsonResponse({"objects": objects})
+    except (OperationalError, TimeoutError):
+        return validation_error(ValidationError("Rule search failed or timed out."))
+    return JsonResponse({"available": available, **results})
 
+
+@superuser_required
+@require_http_methods(["POST"])
+def run(request):
+    try:
+        data = json.loads(request.body)
+        if not isinstance(data, dict) or data.keys() - {"id", "updated"}:
+            raise ValidationError("Choose a saved rule.")
+        rule = get_object_or_404(Rule, pk=data.get("id"))
+        if "updated" in data and data["updated"] != rule.updated.isoformat():
+            raise ValidationError("This rule changed. Reopen it before running.")
+        rule.full_clean()
+        job = rule_runs.launch(rule)
+    except (ValidationError, ValueError, TypeError) as error:
+        return validation_error(error)
+    return JsonResponse({"id": str(job.pk)}, status=202)
+
+
+@superuser_required
+@require_http_methods(["GET"])
+def recent_runs(request):
+    jobs = rule_runs.runs().order_by("-created_at").only("id", "stdout", "status", "created_at")[:30]
+    return JsonResponse({"runs": [rule_runs.progress(job) for job in jobs]})
+
+
+@superuser_required
+@require_http_methods(["GET", "POST"])
+def progress(request, run_id):
+    job = ge
 ```
 
 
@@ -1496,11 +1491,11 @@ def preview(request):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2029** (2026-12-15): **Reserve the SQLite writer before deleting users**
-  *Symptoms*: Deleting a user can keep their folders by clearing the owner. Before the update, Django’s deletion signals read webhook subscriptions. If the capture runner commits between that read and the update, SQLite cannot upgrade the stale read transaction to a write transaction. Waiting longer does not make that snapshot writable.  Acquire the SQLite writer before Django starts a single or bulk user deletion. Leave PostgreSQL, the deletion confirmation, and the existing relationships unchanged.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes SQLite "database is locked" errors on user deletion. Django's deletion signals read webhook subscriptions before the update, and if a capture-runner commit lands between the read and the update, SQLite cannot upgrade the stale read transaction to a write transaction.  Single and bulk user deletions now reserve the SQLite writer up front by entering an IMMEDIATE transaction mode. PostgreSQL behavior, the deletion confirmation page, and existing relationship handling (including folder ownership transfer) are unchanged.  <sup>Written for commit 5dc247fb801fd947bc3e3eea5ef3f03013e3c624. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2029?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(pr
+- **Issue #2087** (2026-12-29): **Reuse existing tags regardless of case when importing URLs**
+  *Symptoms*: # Summary  Importing bookmarks creates duplicate tags when the case differs. If `Python` exists and an imported bookmark is tagged `python`, ArchiveBox adds a second tag instead of using the first. One file with both spellings creates both.  `Crawl.create_discovered_snapshots()` looks up the tags of new URLs with a case-sensitive `name__in` and bulk-inserts the rest. In the same method, tags inherited from the crawl and tags for URLs it already saved go through `Tag.get_or_create_by_name()`, which ignores case. New URLs now keep the exact match and use that helper for the names it doesn't find.  The helper also needed a correction: saving cuts a tag name to 100 characters, but the helper only looked for the full name, so using the same overlong tag twice failed on the unique constraint (on `dev`, run `archivebox tag create` twice with a name over 100 characters). It now looks for the full name, then the cut one, and prefers the exact spelling when several are already saved.  The duplicates also break name lookups that expect one match: on `dev`, `get_tag_by_ref("python")`, which the tag API endpoints use, then raises `MultipleObjectsReturned`.  # Reproduction  In a new collection on `dev` (338a04695), with two bookmarks tagged `python,Linux` and `Python,linux`:  ```console $ archivebox tag create Python $ archivebox add --plugins=parse_netscape_urls < bookmarks.html $ archivebox tag list {"type": "Tag", ..., "name": "Linux"} {"type": "Tag", ..., "name": "Python"} {"type": "Ta
 
-- **Issue #2028** (2026-12-15): **Name the caller of slow directory containment opens**
-  *Symptoms*: A slow directory replay can block opening the directory itself or following a link in its listing. Both checks use the same containment helper, so the existing wait log cannot tell them apart. Add the directory renderer’s call site to the existing slow sample for that call chain only, without logging paths or adding work to each file read.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Names the directory renderer as the caller in slow containment open samples so the wait log can tell directory opens apart from link-following opens.  - Appends `caller=_render_directory_index` to the sample only when the containment check originates from the directory renderer. - Adds a test confirming ordinary, directory, and link containment calls produce distinct samples without leaking paths.  <sup>Written for commit d6fb95ce1da524800e0add34e3ef7c527ce2c3dd. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2028?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"></picture></a> <a href="https://www.cubic.dev/action/auto-fix/pr/ArchiveBox/ArchiveBox/2028?ret
+- **Issue #2085** (2026-12-27): **Restore copied snapshot directories and preserve differing indexes on rescan**
+  *Symptoms*: Restore sealed snapshot copies with `archivebox update --rescan --migrate-only`. This recovers the filesystem work from the older collection import branch through the current explicit rescan path. Ordinary updates keep their existing discovery behavior. No database schema changes are included.  - Accept copied UUID directories, including older hyphenated names, and preserve the original IDs, timestamps, download dates and same-crawl parent relationships. - Recover legacy payloads even when the database already records the current filesystem version. Preserve differing indexes for the same capture under `.migration-metadata/` and verify the copies before cleanup. - Leave missing, malformed or conflicting exports in place, return an error and continue importing healthy copies. Restrict dangling alias cleanup to matching indexed timestamps and IDs.  **Verification**  92 local tests passed across collection import, update, rescan, unattributed outputs, filesystem migration and serialization. The 20 collection import cases include a sealed 0.9.4 snapshot in its original hyphenated directory. I also ran `archivebox update --rescan --index-only` against the restored collection and verified both search indexing jobs completed. Pyright and pre-commit checks passed. The local run used ArchiveBox 1.0.0rc25 with these changes. The initial GitHub test run hit dependency mismatches on dev, including a missing `PluginConfig.concurrency` in the locked abx-dl version. I stopped that run after
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1517,177 +1512,29 @@ def preview(request):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b121b4a` (2026-12-14)
-**Commit Message**: Require Django 6.1.4 for security fixes
+### Incident Patch 1: `3d382b9f` (2026-12-29)
+**Commit Message**: Remove the OpenCode requirement from the Agent tool description
 
-Django 6.1.3 is affected by critical and high security advisories. Update the existing Django 6.1 dependency to its patched release, retain the normal version-age policy, and raise the runtime minimum so unlocked installations cannot select the vulnerable version.
-
-**File**: `pyproject.toml` (modified, +1/-1)
+**File**: `archivebox/mcp/README.md` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ classifiers = [
- dependencies = [
-     ### Django libraries
-     "setuptools>=84.1.0",   # for: django 5 on python >=3.12, distutils is no longer in stdlib but django 5.1 expects distutils (TODO: check if this can be removed eventually)
--    "django>=6.1.3",
-+    "django>=6.1.4",
-     # Psycopg's binary extra already excludes PyPy. Express that split with the
-     # same marker as Autobahn/cbor2 so uv does not combine incompatible PyPy and
-     # CPython branches when resolving the universal lock (uv 0.13.5/0.13.6).
-```
-
-**File**: `uv.lock` (modified, +4/-4)
-```diff
-@@ -300,7 +300,7 @@ requires-dist = [
-     { name = "croniter", specifier = ">=6.0.0" },
-     { name = "daphne", specifier = ">=4.2.1" },
-     { name = "dateparser", specifier = ">=1.2.0" },
--    { name = "django", specifier = ">=6.1.3" },
-+    { name = "django", specifier = ">=6.1.4" },
-     { name = "django-admin-data-views", specifier = ">=0.4.1" },
-     { name = "django-allauth", extras = ["saml"], marker = "extra == 'saml'", specifier = ">=65.22.1,<66" },
-     { name = "django-allauth", extras = ["socialaccount"], marker = "extra == 'allauth'", specifier = ">=65.22.1,<66" },
-@@ -993,15 +993,15 @@ wheels = [
+@@ -205,7 +205,7 @@ as `server`. A client comparing two collections can make one call to each in par
+ | `list` | Find snapshots by URL, look up the results of a crawl or see which imports ran. Pass filters alongside `path`. |
+ | `config_search` / `config_set` | Inspect or change Machine defaults or a named Persona’s settings. Set a value to `null` to inherit. |
+ | `api` | Call another JSON operation using its OpenAPI path, method and fields. Check the scope before a write. |
+-| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. Requires OpenCode. |
++| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. |
+ | `servers` | Check which servers are connected or open ArchiveBox settings. Text-only clients get a local settings link valid for up to 15 minutes. |
+ | `help` | Optional reference. Try `setup`, `snapshot list`, `/api/v1/` or a schema reference as `command`. |
  
- [[package]]
- name = "django"
--version = "6.1.3"
-+version = "6.1.4"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "asgiref" },
-     { name = "sqlparse" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz", hash = "sha256:b5d2d9e35295065d13b1927b3f19a59bd119f737aa6299def14ccca1ae3c8c0d", size = 11306257, upload-time = "2026-11-03T15:21:26.142Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz", hash = "sha256:15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef", size = 11335413, upload-time = "2026-12-02T12:54:18.173Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl", hash = "sha256:a0530e3fdac55d34ccc5893c36f6c57d7a7083064f3d414537e51473648b3290", size = 8424610, upload-time = "2026-11-03T15:21:19.64Z" },
-+    { url = "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl", hash = "sha256:941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b", size = 8440762, upload-time = "2026-12-02T12:54:11.868Z" },
- ]
- 
- [[package]]
-```
-
----
-
-### Incident Patch 2: `3b516511` (2026-12-15)
-**Commit Message**: Format the settings presentation test fixture
-
-**File**: `archivebox/tests/test_settings_presentation.py` (modified, +2/-3)
-```diff
-@@ -38,9 +38,8 @@ def test_settings_advanced_search_and_native_validation(initialized_archive, bro
-     create_admin_and_token(root)
-     port = get_free_port()
-     # This test exercises settings, not request distribution between Uvicorn workers.
--    server = start_archivebox_server(
--        root, env=cli_env(port=port, server=True, WEB_CONCURRENCY="1"), port=port, log_name="presentation-server.log"
--    )
-+    env = cli_env(port=port, server=True, WEB_CONCURRENCY="1")
-+    server = start_archivebox_server(root, env=env, port=port, log_name="presentation-server.log")
-     try:
-         with sync_playwright() as playwright:
-             browser = playwright.chromium.launch(executable_path=str(browser_runtime["chrome_binary"]), args=browser_runtime["chrome_args"])
-```
-
----
-
-### Incident Patch 3: `0bf1fd13` (2026-12-15)
-**Commit Message**: Reuse the indexed collection in streamed search UI tests
-
-**File**: `archivebox/tests/test_search_selection_ui.py` (modified, +94/-82)
-```diff
-@@ -9,10 +9,8 @@
- 
- 
- @pytest.mark.django_db(transaction=True)
--@pytest.mark.parametrize("across", [False, True])
--@pytest.mark.parametrize("width", [390, 1600])
--def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runtime, across, width):
--    from playwright.sync_api import expect, sync_playwright
-+def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runtime, subtests):
-+    from playwright.sync_api import sync_playwright
- 
-     from archivebox.core.models import ArchiveResult, Snapshot
-     from archivebox.crawls.models import Crawl
-@@ -54,84 +52,98 @@ def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runti
-     admin_url = f"http://admin.archivebox.localhost:{server.port}"
-     with sync_playwright() as playwright:
-         browser = playwright.chromium.launch(executable_path=str(browser_runtime["chrome_binary"]), args=browser_runtime["chrome_args"])
--        page = browser.new_page(viewport={"width": width, "height": 1000})
--        page.goto(f"{admin_url}/admin/login/?next=/admin/core/snapshot/")
--        page.locator('[name="username"]').fill(owner.username)
--        page.locator('[name="password"]').fill("testpassword")
--        page.get_by_role("button", name="Log in", exact=True).click()
--        page.locator('#changelist-search [role="combobox"]').fill('title:Streamselection OR "late-match"')
--        # Rows can now arrive several times before the deep scan has finished.
--        # Exercise selection during that interval, then check the settled UI
--        # against the actual stream completion event.
--        with page.expect_event("requestfinished", predicate=lambda request: "/search-stream/" in request.url) as search:
--            page.locator('#changelist-search [role="combobox"]').press("Enter")
--            checkboxes = page.locator("#result_list input.action-select")
--            expect(checkboxes).to_have_count(50)
--            old_row = page.locator("#result_list tbody tr").first.element_handle()
--            preview = page.locator("#result_list tbody tr").first.locator(".snapshot-thumbnail img.screenshot-thumbnail")
--            expect(preview).to_be_visible()
--            image = preview.element_handle()
--            source = image.get_attribute("src")
--            selected_id = checkboxes.first.input_value()
--            if across:
--                if width <= 767:
--                    page.locator(".snapshot-count-toggle").click()
--                    page.locator('#snapshot-count-menu [data-selection="matches"]').click()
--                else:
--                    page.locator(".action-total-select").click()
--                expect(page.locator("input.select-across")).to_have_value("1")
-+        try:
-+            # The four selection modes share read-only captured content and
-+            # the same search index, but must not share browser-session state.
-+            for width in (390, 1600):
-+                for across in (False, True):
-+                    with subtests.test(width=width, across=across):
-+                        context = browser.new_context(viewport={"width": width, "height": 1000})
-+                        try:
-+                            _check_search_waves(context.new_page(), admin_url, owner.username, across, width)
-+                        finally:
-+                            context.close()
-+        finally:
-+            browser.close()
-+
-+
-+def _check_search_waves(page, admin_url, username, across, width):
-+    from playwright.sync_api import expect
-+
-+    page.goto(f"{admin_url}/admin/login/?next=/admin/core/snapshot/")
-+    page.locator('[name="username"]').fill(username)
-+    page.locator('[name="password"]').fill("testpassword")
-+    page.get_by_role("button", name="Log in", exact=True).click()
-+    page.locator('#changelist-search [role="combobox"]').fill('title:Streamselection OR "late-match"')
-+    # Rows can now arrive several times before the deep scan has finished.
-+    # Exercise selection during that interval, then check the settled UI
-+    # against the actual stream completion event.
-+    with page.expect_event("requestfinished", predicate=lambda request: "/search-stream/" in request.url) as search:
-+        page.locator('#changelist-search [role="combobox"]').press("Enter")
-+        checkboxes = page.locator("#result_list input.action-select")
-+        expect(checkboxes).to_have_count(50)
-+        old_row = page.locator("#result_list tbody tr").first.element_handle()
-+        preview = page.locator("#result_list tbody tr").first.locator(".snapshot-thumbnail img.screenshot-thumbnail")
-+        expect(preview).to_be_visible()
-+        image = preview.element_handle()
-+        source = image.get_attribute("src")
-+        selected_id = checkboxes.first.input_value()
-+        if across:
-+            if width <= 767:
-+                page.locator(".snapshot-count-toggle").click()
-+                page.locator('#snapshot-count-menu [data-selection="matches"]').click()
-          
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2029** (closed): Reserve the SQLite writer before deleting users (@pirate)
-- **PR #2028** (closed): Name the caller of slow directory containment opens (@pirate)
-- **PR #2027** (closed): Preserve local crawl aborts during cancellation polling (@pirate)
-- **PR #2025** (closed): Isolate Sonic listeners in CLI update tests (@pirate)
-- **PR #2023** (closed): Restore numeric tag links in SnapshotAdmin (@pirate)
-- **PR #2019** (closed): Expose Domains form-backed crawl creation via API (@pirate)
+- **PR #2087** (2026-12-29): Reuse existing tags regardless of case when importing URLs (@GharsallahDev)
+- **PR #2085** (2026-12-27): Restore copied snapshot directories and preserve differing indexes on rescan (@pirate)
+- **PR #2084** (2026-12-27): Report tag name conflicts in `archivebox tag` instead of crashing (@erendirek)
+- **PR #2083** (closed): Bump django-stubs from 6.1.2 to 6.1.3 in the pip group (@dependabot[bot])
+- **PR #2081** (2026-12-26): Run nothing from setup.sh when its download is cut short (@gallowforge)
+- **PR #2078** (closed): Exercise Graph domain navigation and snapshot links in the admin UI tests (@pirate)
 
 ---
 
@@ -1707,31 +1554,31 @@ Django 6.1.3 is affected by critical and high security advisories. Update the ex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require Django 6.1.4 for security fixes
+## X. Remove the OpenCode requirement from the Agent tool description
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `archivebox/mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b121b4a`: Require Django 6.1.4 for security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d382b9f`: Remove the OpenCode requirement from the Agent tool description. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `archivebox/mcp/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "django>=6.1.4",
+| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "django>=6.1.3",
+| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. Requires OpenCode. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b121b4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d382b9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

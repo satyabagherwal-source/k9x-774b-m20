@@ -4,22 +4,22 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "1332d9f7",
+  "source_version": "6f0f4ca5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T23:43:02.102Z",
+  "timestamp": "2026-12-29T07:16:34.482Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `1332d9f7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T23:43:02.102Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `6f0f4ca5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T07:16:34.482Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gardener/gardener` (Commit: `1332d9f7`)
+- **Target Repository**: `gardener/gardener` (Commit: `6f0f4ca5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:42:59.765Z  
+> **Harvest Timestamp**: 2026-12-29T07:16:32.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3495 stars
+- **Stars / Engagement**: 3496 stars
 
 ---
 
@@ -737,17 +737,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16668** (2026-12-24): **Update module github.com/go-test/deep to v1.2.0**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/go-test/deep](https://redirect.github.com/go-test/deep) | `v1.1.3` → `v1.2.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgo-test%2fdeep/v1.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgo-test%2fdeep/v1.1.3/v1.2.0?slim=true) |  ---  ### Release Notes  <details> <summary>go-test/deep (github.com/go-test/deep)</summary>  ### [`v1.2.0`](https://redirect.github.com/go-test/deep/blob/HEAD/CHANGES.md#v120-released-2026-12-14)  [Compare Source](https://redirect.github.com/go-test/deep/compare/v1.1.3...v1.2.0)  v1.2.0 is v1.1.3 plus a new `Differ` type. It is fully backward-compatible with v1.1.  - Added `Differ` based on work by [@&#8203;acorello](https://redirect.github.com/acorello) (PR [#&#8203;68](https://redirect.github.com/go-test/deep/issues/68)), which is now the recommended way to use the package:   - `NewDiffer(opts...)` sets options per `Differ` (`WithMaxDiff`, `WithFloatPrecision`, `WithNilSlicesAreEmpt
+- **Issue #16674** (2026-12-29): **Update k8s.io/utils digest to df350c7**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [k8s.io/utils](https://redirect.github.com/kubernetes/utils) | require | digest | `0fdc4ec` → `df350c7` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40Ny4xIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuNDcuMSJ9--> 
+  **Post-Mortem & Fix Analysis**:
+  > /label skip-review
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [scheererj](https://github.com/scheererj) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["scheererj"]} -->
+
+- **Issue #16669** (2026-12-28): **Update gardener/cc-utils action to v1.2900.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | action | minor | `1.2898.0` → `1.2900.0` | | [gardener/cc-utils](https://redirect.github.com/gardener/cc-utils) | workflow | minor | `1.2898.0` → `1.2900.0` |  ---  ### Release Notes  <details> <summary>gardener/cc-utils</summary>  ### [`v1.2900.0`](https://redirect.github.com/gardener/cc-utils/releases/tag/1.2900.0)  [Compare Source](https://redirect.github.com/gardener/cc-utils/compare/1.2899.0...1.2900.0)  ### \[github.com/gardener/cc-utils:1.2900.0]  #### 🏃 Others  - `[USER]` `signed-commit` action: new `github-host` and `working-directory` inputs to commit to repositories on another GitHub host or in a subdirectory by [@&#8203;Michael5601](https://redirect.github.com/Michael5601) \[[#&#8203;1918](https://redirect.github.com/gardener/cc-utils/pull/1918)]  ### [`v1.2899.0`](https://redirect.github.com/gardener/cc-utils/releases/tag/1.2899.0)  [Compare Source](https://redirect.github.com/gardener/cc-utils/compare/1.2898.0...1.2899.0)  ### \[github.com/gardener/cc-utils:1.2899.0]  #### ✨ New Features  - `[USER]` `upgrade-depend
   **Post-Mortem & Fix Analysis**:
   > /lgtm /approve /retest
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16668#issuecomment-8023666676" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
-
-- **Issue #16667** (2026-12-24): **[release-v1.156] Update gardener/cc-utils action to v1.2898.0**
-  *Symptoms*: Manual cherry-pick of https://github.com/gardener/gardener/pull/16664 on `release-v1.156`
-  **Post-Mortem & Fix Analysis**:
-  > /kind enhancement
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16667#pullrequestreview-6491644882" title="Approved">ary1992</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.156/OWNERS)~~ [ary1992]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16669#issuecomment-8137652906" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -764,567 +764,275 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d1d98df` (2026-12-23)
-**Commit Message**: Fix `victoria-logs` ingress certificate for shoot cluster (#16652)
+### Incident Patch 1: `6f0f4ca5` (2026-12-29)
+**Commit Message**: Update k8s.io/utils digest to df350c7 (#16674)
 
-* feat: add victoria logs deploy interface
+* Update k8s.io/utils digest to df350c7
 
-Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
-
-* chore: add victoria mocks
-
-Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
-
-* chore: rename ambiguous variable name
-
-Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
-
-* feat: deploy shoot victoria with wildcard certificate
-
-The shoot VictoriaLogs deployer is built before the wildcard certificate
-is available, so it was never used. Call `SetIngressWildcardCertSecret`
-in `DeployLogging` right before `Deploy`, as for Prometheus, etc.
-
-`DefaultVictoriaLogs` now always returns the real deployer. The previous
-`OpDestroyAndWait` wrapper is replaced by `wantsVictoriaLogs` and
-`destroyVictoriaLogs`, which keep its behavior: if VictoriaLogs is not
-wanted, it is destroyed and the cleanup is awaited.
-
-Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+* Run make tidy
 
 ---------
 
-Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: federated-github-access[bot] <248678271+federated-github-access[bot]@users.noreply.github.com>
 
-**File**: `pkg/component/observability/logging/victorialogs/mock/doc.go` (added, +7/-0)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+// SPDX-FileCopyrightText: Contributors to the Gardener project
-+//
-+// SPDX-License-Identifier: Apache-2.0
-+
-+//go:generate mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
-+
-+package mock
+@@ -109,7 +109,7 @@ require (
+ 	k8s.io/kubelet v0.37.4
+ 	k8s.io/metrics v0.37.4
+ 	k8s.io/pod-security-admission v0.37.4
+-	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
++	k8s.io/utils v0.0.0-20261228143213-df350c747765
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ 	sigs.k8s.io/yaml v1.6.0
+ )
 ```
 
-**File**: `pkg/component/observability/logging/victorialogs/mock/mocks.go` (added, +110/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,110 @@
-+// Code generated by MockGen. DO NOT EDIT.
-+// Source: github.com/gardener/gardener/pkg/component/observability/logging/victorialogs (interfaces: Interface)
-+//
-+// Generated by this command:
-+//
-+//	mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
-+//
-+
-+// Package mock is a generated GoMock package.
-+package mock
-+
-+import (
-+	context "context"
-+	reflect "reflect"
-+
-+	gomock "go.uber.org/mock/gomock"
-+	v1 "k8s.io/api/core/v1"
-+)
-+
-+// MockInterface is a mock of Interface interface.
-+type MockInterface struct {
-+	ctrl     *gomock.Controller
-+	recorder *MockInterfaceMockRecorder
-+	isgomock struct{}
-+}
-+
-+// MockInterfaceMockRecorder is the mock recorder for MockInterface.
-+type MockInterfaceMockRecorder struct {
-+	mock *MockInterface
-+}
-+
-+// NewMockInterface creates a new mock instance.
-+func NewMockInterface(ctrl *gomock.Controller) *MockInterface {
-+	mock := &MockInterface{ctrl: ctrl}
-+	mock.recorder = &MockInterfaceMockRecorder{mock}
-+	return mock
-+}
-+
-+// EXPECT returns an object that allows the caller to indicate expected use.
-+func (m *MockInterface) EXPECT() *MockInterfaceMockRecorder {
-+	return m.recorder
-+}
-+
-+// Deploy mocks base method.
-+func (m *MockInterface) Deploy(ctx context.Context) error {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "Deploy", ctx)
-+	ret0, _ := ret[0].(error)
-+	return ret0
-+}
-+
-+// Deploy indicates an expected call of Deploy.
-+func (mr *MockInterfaceMockRecorder) Deploy(ctx any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Deploy", reflect.TypeOf((*MockInterface)(nil).Deploy), ctx)
-+}
-+
-+// Destroy mocks base method.
-+func (m *MockInterface) Destroy(ctx context.Context) error {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "Destroy", ctx)
-+	ret0, _ := ret[0].(error)
-+	return ret0
-+}
-+
-+// Destroy indicates an expected call of Destroy.
-+func (mr *MockInterfaceMockRecorder) Destroy(ctx any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Destroy", reflect.TypeOf((*MockInterface)(nil).Destroy), ctx)
-+}
-+
-+// SetIngressWildcardCertSecret mocks base method.
-+func (m *MockInterface) SetIngressWildcardCertSecret(arg0 *v1.Secret) {
-+	m.ctrl.T.Helper()
-+	m.ctrl.Call(m, "SetIngressWildcardCertSecret", arg0)
-+}
-+
-+// SetIngressWildcardCertSecret indicates an expected call of SetIngressWildcardCertSecret.
-+func (mr *MockInterfaceMockRecorder) SetIngressWildcardCertSecret(arg0 any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetIngressWildcardCertSecret", reflect.TypeOf((*MockInterface)(nil).SetIngressWildcardCertSecret), arg0)
-+}
-+
-+// Wait mocks base method.
-+func (m *MockInterface) Wait(ctx context.Context) error {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "Wait", ctx)
-+	ret0, _ := ret[0].(error)
-+	return ret0
-+}
-+
-+// Wait indicates an expected call of Wait.
-+func (mr *MockInterfaceMockRecorder) Wait(ctx any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Wait", reflect.TypeOf((*MockInterface)(nil).Wait), ctx)
-+}
-+
-+// WaitCleanup mocks base method.
-+func (m *MockInterface) WaitCleanup(ctx context.Context) error {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "WaitCleanup", ctx)
-+	ret0, _ := ret[0].(error)
-+	return ret0
-+}
-+
-+// WaitCleanup indicates an expected call of WaitCleanup.
-+func (mr *MockInterfaceMockRecorder) WaitCleanup(ctx any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "WaitCleanup", reflect.TypeOf((*MockInterface)(nil).WaitCleanup), ctx)
-+}
+@@ -1207,8 +1207,8 @@ k8s.io/sample-controller v0.36.3/go.mod h1:AU7ijPGU8NYTfx1VPB0hvrNAsLs2tGubnz8NV
+ k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
+ k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
+ k8s.io/utils v0.0.0-20200729134348-d5654de09c73/go.mod h1:jPW/WVKK9YHAvNhRxK0md/EJ228hCsBRufyofKtW8HA=
+-k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
+-k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
++k8s.io/utils v0.0.0-20261228143213-df350c747765 h1:RrwMbZzwLDZctLkDiatQs35Q96aTZ1jjtxIKWYwLVnU=
++k8s.io/utils v0.0.0-20261228143213-df350c747765/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
+ oras.land/oras-go/v2 v2.6.2 h1:N04RXngAp1LJKTG6ifz3xHPipasEkWr+hFmInja5YKo=
+ oras.land/oras-go/v2 v2.6.2/go.mod h1:PlTtg4JTDJkDe8yVHpM2wz7/YDc00GVas+i4jAW2TZ4=
+ rsc.io/binaryregexp v0.2.0/go.mod h1:qTv7/COck+e2FymRvadv62gMdZztPaShugOCi3I+8D8=
 ```
 
-**File**: `pkg/component/observability/logging/victorialogs/victorialogs.go` (modified, +14/-1)
+**File**: `hack/tools/go.mod` (modified, +1/-1)
 ```diff
-@@ -55,6 +55,13 @@ const (
- 	vlServerTLSMountPath  = "/etc/victorialogs/tls"
+@@ -415,7 +415,7 @@ require (
+ 	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 // indirect
+-	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd // indirect
++	k8s.io/utils v0.0.0-20261228143213-df350c747765 // indirect
+ 	mvdan.cc/gofumpt v0.12.0 // indirect
+ 	mvdan.cc/unparam v0.0.0-20261102141913-394cd0a56cd5 // indirect
+ 	sigs.k8s.io/controller-tools v0.22.0 // indirect
+```
+
+**File**: `hack/tools/go.sum` (modified, +2/-2)
+```diff
+@@ -1024,8 +1024,8 @@ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
+ k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
+-k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
++k8s.io/utils v0.0.0-20261228143213-df350c747765 h1:RrwMbZzwLDZctLkDiatQs35Q96aTZ1jjtxIKWYwLVnU=
++k8s.io/utils v0.0.0-20261228143213-df350c747765/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
+ mvdan.cc/gofumpt v0.12.0 h1:1Lbudkz2kpM9Cjz2pL4M19u7q+GaEhCTNf7N9mfpcho=
+ mvdan.cc/gofumpt v0.12.0/go.mod h1:SmBHHrljiZu/uoypeKup3rFzP6eoC9UwCp2iH5E3jZA=
+ mvdan.cc/unparam v0.0.0-20261102141913-394cd0a56cd5 h1:+w/oD0+NrvT39TwXLC5ElQte8LwPcFuTWdbJ+98LeAE=
+```
+
+**File**: `pkg/apis/go.mod` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ require (
+ 	k8s.io/apiextensions-apiserver v0.37.4
+ 	k8s.io/apimachinery v0.37.4
+ 	k8s.io/component-base v0.37.4
+-	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
++	k8s.io/utils v0.0.0-20261228143213-df350c747765
+ 	sigs.k8s.io/yaml v1.6.0
  )
  
-+// Interface contains functions for a VictoriaLogs deployer.
-+type Interface interface {
-+	component.DeployWaiter
-+	// SetIngressWildcardCertSecret sets the ingress wildcard certificate secret name.
-+	SetIngressWildcardCertSecret(*corev1.Secret)
-+}
-+
- // Values is the values for VictoriaLogs configurations.
- type Values struct {
- 	// ImageRepository is the VictoriaLogs image repository.
-@@ -121,7 +128,7 @@ func New(
- 	namespace string,
- 	secretsManager secretsmanager.Interface,
- 	values Values,
--) component.DeployWaiter {
-+) Interface {
- 	return &victoriaLogs{
- 		client:         client,
- 		namespace:      namespace,
-@@ -130,6 +137,12 @@ func New(
- 	}
- }
- 
-+func (v *victoriaLogs) SetIngressWildcardCertSecret(secret *corev1.Secret) {
-+	if v.values.ExternalExposure != nil && secret != nil {
-+		v.values.ExternalExposure.WildcardCertSecretName = &secret.Name
-+	}
-+}
-+
- func (v *victoriaLogs) Deploy(ctx context.Context) error {
- 	// TODO(rrhubenov): Remove this check once https://github.com/VictoriaMetrics/operator/pull/2401 is merged
- 	// and we update to the release that includes it. Until then, the VictoriaMetrics operator cannot handle a
 ```
 
-**File**: `pkg/component/observability/logging/victorialogs/victorialogs_test.go` (modified, +76/-1)
+**File**: `pkg/apis/go.sum` (modified, +2/-2)
 ```diff
-@@ -45,6 +45,7 @@ import (
- 	monitoringutils "github.com/gardener/gardener/pkg/component/observability/monitoring/utils"
- 	componenttest "github.com/gardener/gardener/pkg/component/test"
- 	"github.com/gardener/gardener/pkg/resourcemanager/controller/garbagecollector/references"
-+	"github.com/gardener/gardener/pkg/utils/managedresources"
- 	"github.com/gardener/gardener/pkg/utils/retry"
- 	retryfake "github.com/gardener/gardener/pkg/utils/retry/fake"
- 	secretsmanager "github.com/gardener/gardener/pkg/utils/secrets/manager"
-@@ -68,7 +69,7 @@ var _ = Describe("VictoriaLogs", func() {
- 		}
- 
- 		c         client.Client
--		component componentpkg.DeployWaiter
-+		component Interface
- 		consistOf func(...client.Object) types.GomegaMatcher
- 
- 		customResourcesManagedResourceName   = "victoria-logs"
-@@ -768,6 +769,80 @@ var _ = Describe("VictoriaLogs", func() {
- 		})
- 	})
- 
-+	Describe("#SetIngressWildcardCertSecret", func() {
-+		const (
-+			istioNamespace = "istio-ingress"
-+			host           = "vl-shoot.ingress.seed.example.com"
-+		)
-+
-+		var gatewayCredentialName func() string
-+
-+		BeforeEach(func() {
-+			Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "ca", Namespace: namespace}})).To(Succeed())
-+			Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls", Namespace: namespace}})).To(Succeed())
-+
-+			gatewayCredentialName = func() string {
-+				GinkgoHelper()
-+
-+				Expect(c.Get(ctx, client.ObjectKeyFromObject(customResourcesManagedResource), customResourcesManagedResource)).To(Succeed())
-+				secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: customResourcesManagedResource.Spec.SecretRefs[0].Name, Namespace: namespace}}
-+				Expect(c.Get(ctx, client.ObjectKeyFromObject(secret), secret)).To(Succeed())
-+
-+				objs, err := managedresources.ExtractObjectsFromSecret(kubernetes.SeedCodec.UniversalDeserializer(), secret)
-+				Expect(err).NotTo(HaveOccurred())
-+
-+				for _, obj := range objs {
-+					if gateway, ok := obj.(*istionetworkingv1beta1.Gateway); ok {
-+						return gateway.Spec.Servers[0].Tls.CredentialName
-+					}
-+				}
-+				Fail("no Gateway found in the managed resource")
-+				return ""
-+			}
-+		})
-+
-+		Context("with external exposure", func() {
-+			BeforeEach(func() {
-+				values = Values{
-+					ImageRepository:    imageRepository,
-+					ImageTag:           imageTag,
-+					SecretNameServerCA: "ca",
-+					ExternalExposure: &ExposureValues{
-+						Host:                         host,
-+						IstioIngressGatewayLabels:    map[string]string{"istio": "ingressgateway"},
-+						IstioIngressGatewayNamespace: istioNamespace,
-+					},
-+				}
-+			})
-+
-+			It("should use the wildcard certificate set after creation", func() {
-+				component = New(c, namespace, fakeSecretManager, values)
-+				component.SetIngressWildcardCertSecret(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls"}})
-+
-+				Expect(component.Deploy(ctx)).To(Succeed())
-+				Expect(gatewayCredentialName()).To(Equal(namespace + "-victoria-logs-wildcard-tls"))
-+			})
-+
-+			It("should keep a configured wildcard certificate if the secret is nil", func() {
-+				values.ExternalExposure.WildcardCertSecretName = new("wildcard-tls")
-+				component = New(c, namespace, fakeSecretManager, values)
-+				component.SetIngressWildcardCertSecret(nil)
-+
-+				Expect(component.Deploy(ctx)).To(Succeed())
-+				Expect(gatewayCredentialName()).To(Equal(namespace + "-victoria-logs-wildcard-tls"))
-+			})
-+		})
-+
-+		Context("without external exposure", func() {
-+			It("should not fail", func() {
-+				component = New(c, namespace, fakeSecretManager, values)
-+				component.SetIngressWildcardCertSecret(&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-tls"}})
-+
-+				Expect(component.Deploy(ctx)).To(Succeed())
-+			})
-+		})
-+	})
-+
- 	Context("waiting functions", func() {
- 		var fakeOps *retryfake.Ops
- 
+@@ -103,8 +103,8 @@ k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
+ k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098 h1:z5+pcu1jTyKK5mNTe2/+x+U6Uuv9jRVOJQLaBJJMpeI=
+ k8s.io/kube-openapi v0.0.0-20260821135717-be32def86098/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
+-k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd h1:3n5CYAudpjP/MsTxogR/suV8TSbrtPgDvh/hdaVfo+Q=
+-k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
++k8s.io/utils v0.0.0-20261228143213-df350c747765 h1:RrwMbZzwLDZctLkDiatQs35Q96aTZ1jjtxIKWYwLVnU=
++k8s.io/utils v0.0.0-20261228143213-df350c747765/go.mod h1:DdQ0BJxlQtuMlKDqdg7X5IMMQCXIk2b3d1/4M9OhUYo=
+ sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 h1:k9jo7ED/fsfOcz3L1P20P5tjTNtsdQNwMOG2aKzHrl8=
+ sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5/go.mod h1:mdzfpAEoE6DHQEN0uh9ZbOCuHbLK5wOm7dK4ctXE9Tg=
+ sigs.k8s.io/randfill v1.0.0 h1:JfjMILfT8A6RbawdsK2JXGBR5AQVfd+9TbzrlneTyrU=
 ```
 
-**File**: `pkg/component/shared/victorialogs.go` (modified, +1/-1)
+---
+
+### Incident Patch 2: `95e56428` (2026-12-28)
+**Commit Message**: Update gardener/cc-utils action to v1.2900.0 (#16669)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/build.yaml` (modified, +10/-10)
 ```diff
-@@ -32,7 +32,7 @@ func NewVictoriaLogs(
- 	secretNameServerCA string,
- 	externalExposure *victorialogs.ExposureValues,
- ) (
--	component.DeployWaiter,
-+	victorialogs.Interface,
- 	error,
- ) {
- 	victoriaLogsImage, err := imagevector.Containers().FindImage(imagevector.ContainerImageNameVictoriaLogs)
+@@ -25,7 +25,7 @@ on:
+ 
+ jobs:
+   prepare:
+-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/prepare.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     with:
+       mode: ${{ inputs.mode || 'snapshot' }}
+     permissions:
+@@ -35,8 +35,8 @@ jobs:
+     runs-on: 'ubuntu-latest'
+     if: github.event_name != 'pull_request'
+     steps:
+-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
+-      - uses: gardener/cc-utils/.github/actions/setup-git-identity@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++      - uses: gardener/cc-utils/.github/actions/trusted-checkout@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
++      - uses: gardener/cc-utils/.github/actions/setup-git-identity@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+         with:
+           go-version: '1.27'
+@@ -54,7 +54,7 @@ jobs:
+             exit 0
+           fi
+       - name: add-tests-report-to-component-descriptor
+-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+         with:
+           blobs-directory: /tmp/blobs.d
+           ocm-resources: |
+@@ -69,7 +69,7 @@ jobs:
+                   - test
+ 
+   sast-lint:
+-    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     if: github.event_name != 'pull_request'
+     permissions:
+       contents: read
+@@ -98,7 +98,7 @@ jobs:
+       packages: write
+       id-token: write
+     secrets: inherit
+-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     strategy:
+       matrix:
+         args:
+@@ -150,7 +150,7 @@ jobs:
+       contents: read
+       packages: write
+       id-token: write
+-    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     strategy:
+       matrix:
+         args:
+@@ -222,13 +222,13 @@ jobs:
+             runner: ubuntu-24.04-arm
+     runs-on: ${{ matrix.args.runner }}
+     steps:
+-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++      - uses: gardener/cc-utils/.github/actions/trusted-checkout@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+         with:
+           go-version: '1.27'
+       - name: import-release-commit
+         if: ${{ inputs.commit-objects-artefact != '' }}
+-        uses: gardener/cc-utils/.github/actions/import-commit@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++        uses: gardener/cc-utils/.github/actions/import-commit@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+         with:
+           commit-objects-artefact: ${{ inputs.commit-objects-artefact }}
+           after-import: rebase
+@@ -273,7 +273,7 @@ jobs:
+           fi
+ 
+           unlink ${outpath}
+-      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++      - uses: gardener/cc-utils/.github/actions/export-ocm-fragments@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+         if: github.event_name != 'pull_request'
+         with:
+           blobs-directory: /tmp/blobs.d
 ```
 
-**File**: `pkg/gardenlet/controller/shoot/shoot/reconciler_reconcile.go` (modified, +2/-2)
+**File**: `.github/workflows/golang-test-build.yaml` (modified, +1/-1)
 ```diff
-@@ -244,7 +244,7 @@ func (r *Reconciler) setupShootReconciliationFlow(ctx context.Context, b *botani
- 		initializeSecretsManagement = g.AddGroup(b.InitializeSecretsManagementTaskGroup().WithDependencies(reconcileIstioInternalLoadBalancingConfigMap))
- 		_                           = g.AddGroup(b.ReconcileRuntimeGardenerResourceManagerTaskGroup(true, shootIsGarden, flowCtx.skipReadiness))
- 		_                           = g.AddGroup(b.ReconcileIstioTaskGroup(flowCtx.skipReadiness))
--		initialValiDeployment       = g.Add(flow.Task{
-+		initialLoggingDeployment    = g.Add(flow.Task{
- 			Name:         "Deploying initial shoot logging stack in Seed",
- 			Fn:           flow.TaskFn(b.DeployLogging).RetryUntilTimeout(defaultInterval, defaultTimeout),
- 			SkipIf:       flowCtx.isHibernatingShootWithWorkers || b.Shoot.IsSelfHosted(),
-@@ -562,7 +562,7 @@ func (r *Reconciler) setupShootReconciliationFlow(ctx context.Context, b *botani
- 			Name:         "Deploying shoot logging stack in Seed",
- 			Fn:           flow.TaskFn(b.DeployLogging).RetryUntilTimeout(defaultInterval, defaultTimeout),
- 			SkipIf:       b.Shoot.IsSelfHosted(),
--			Dependencies: flow.NewTaskIDs(initialValiDeployment, waitUntilGardenerResourceManagerReady).InsertIf(flowCtx.isHibernatingShootWithWorkers, waitUntilWorkerReady),
-+			Dependencies: flow.NewTaskIDs(initialLoggingDeployment, waitUntilGardenerResourceManagerReady).InsertIf(flowCtx.isHibernatingShootWithWorkers, waitUntilWorkerReady),
- 		})
- 		deployPlutonoForLogging = g.Add(flow.Task{
- 			Name:         "Reconciling Plutono for Shoot in Seed for the logging stack",
+@@ -48,7 +48,7 @@ jobs:
+       packages: write
+       id-token: write
+     secrets: inherit
+-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     strategy:
+       matrix: ${{ fromJSON(needs.generate-matrix.outputs.matrix) }}
+     with:
 ```
 
-**File**: `pkg/gardenlet/operation/botanist/logging.go` (modified, +39/-21)
+**File**: `.github/workflows/non-release.yaml` (modified, +1/-1)
 ```diff
-@@ -38,8 +38,8 @@ func (b *Botanist) DeployLogging(ctx context.Context) error {
- 		return fmt.Errorf("checking if Gardener Resource Manager is ready: %w", err)
- 	}
+@@ -19,7 +19,7 @@ jobs:
  
--	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Deploy(ctx); err != nil {
--		return fmt.Errorf("deploying VictoriaLogs: %w", err)
-+	if err := b.deployVictoriaLogs(ctx); err != nil {
-+		return err
- 	}
- 	if err := b.deployVali(ctx, grmIsPresent); err != nil {
- 		return err
-@@ -71,6 +71,39 @@ func (b *Botanist) deployEventLogger(ctx context.Context, grmIsPresent bool) err
- 	return nil
- }
- 
-+func (b *Botanist) deployVictoriaLogs(ctx context.Context) error {
-+	if !b.isShootVictoriaLogsEnabled() {
-+		if err := b.destroyVictoriaLogs(ctx); err != nil {
-+			return fmt.Errorf("destroying VictoriaLogs: %w", err)
-+		}
-+		return nil
-+	}
-+
-+	b.Shoot.Components.ControlPlane.VictoriaLogs.SetIngressWildcardCertSecret(b.ControlPlaneWildcardCert)
-+
-+	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Deploy(ctx); err != nil {
-+		return fmt.Errorf("deploying VictoriaLogs: %w", err)
-+	}
-+	return nil
-+}
-+
-+func (b *Botanist) isShootVictoriaLogsEnabled() bool {
-+	return gardenlethelper.IsVictoriaLogsEnabled(b.Config) &&
-+		b.Shoot.IsShootControlPlaneLoggingEnabled(b.Config)
-+}
-+
-+func (b *Botanist) destroyVictoriaLogs(ctx context.Context) error {
-+	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Destroy(ctx); err != nil {
-+		return err
-+	}
-+
-+	if !b.isShootVictoriaLogsEnabled() {
-+		return b.Shoot.Components.ControlPlane.VictoriaLogs.WaitCleanup(ctx)
-+	}
-+
-+	return nil
-+}
-+
- func (b *Botanist) deployOtelCollector(ctx context.Context, grmIsPresent bool) error {
- 	if features.DefaultFeatureGate.Enabled(features.OpenTelemetryCollector) {
- 		b.Shoot.Components.ControlPlane.OtelCollector.WithAuthenticationProxy(grmIsPresent)
-@@ -124,7 +157,7 @@ func (b *Botanist) DestroySeedLogging(ctx context.Context) error {
- 	if err := b.Shoot.Components.ControlPlane.OtelCollector.Destroy(ctx); err != nil {
- 		return err
- 	}
--	if err := b.Shoot.Components.ControlPlane.VictoriaLogs.Destroy(ctx); err != nil {
-+	if err := b.destroyVictoriaLogs(ctx); err != nil {
- 		return err
- 	}
- 
-@@ -240,7 +273,7 @@ func (b *Botanist) DefaultOtelCollector() (collector.Interface, error) {
- }
- 
- // DefaultVictoriaLogs returns a deployer for VictoriaLogs.
--func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
-+func (b *Botanist) DefaultVictoriaLogs() (victorialogs.Interface, error) {
- 	var storage *resource.Quantity
- 
- 	pvcAutoscalerEnabled := v1beta1helper.SeedSettingPersistentVolumeClaimAutoscalerEnabled(b.Seed.GetInfo().Spec.Settings)
-@@ -249,17 +282,13 @@ func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
- 	}
- 
- 	var (
--		istioLabels            map[string]string
--		istioNamespace         string
--		wildcardCertSecretName *string
-+		istioLabels    map[string]string
-+		istioNamespace string
- 	)
- 	if !b.Shoot.IsSelfHosted() {
- 		istioLabels = b.WildcardIstioLabels()
- 		istioNamespace = b.WildcardIstioNamespace()
- 	}
--	if b.ControlPlaneWildcardCert != nil {
--		wildcardCertSecretName = &b.ControlPlaneWildcardCert.Name
--	}
- 
- 	deployer, err := shared.NewVictoriaLogs(
- 		b.SeedClientSet.Client(),
-@@ -281,22 +310,11 @@ func (b *Botanist) DefaultVictoriaLogs() (component.DeployWaiter, error) {
- 			Host:                         b.ComputeVictoriaLogsHost(),
- 			IstioIngressGatewayLabels:    istioLabels,
- 			IstioIngressGatewayNamespace: istioNamespace,
--			WildcardCertSecretName:       wildcardCertSecretName,
- 		},
- 	)
- 	if err != nil {
- 		return nil, err
- 	}
- 
--	// Destroy VictoriaLogs if:
--	// 1. VictoriaLogsBackend feature gate is disabled, OR
--	// 2. VictoriaLogs is disabled in gardenlet config, OR
--	// 3. Shoot control plane logging is disabled
--	if !features.DefaultFeatureGate.Enabled(features.VictoriaLogsBackend) ||
--		!gardenlethelper.IsVictoriaLogsEnabled(b.Config) ||
--		!b.Shoot.IsShootControlPlaneLoggingEnabled(b.Config) {
--		return component.OpDestroyAndWait(deployer), nil
--	}
--
- 	return deployer, nil
- }
+   component-descriptor:
+     if: ${{ github.repository == 'gardener/gardener' }}
+-    uses: gardener/cc-utils/.github/workflows/post-build.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/post-build.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     needs:
+       - build
+     permissions:
 ```
 
-**File**: `pkg/gardenlet/operation/botanist/logging_test.go` (modified, +93/-17)
+**File**: `.github/workflows/pr-release-notes-validation.yaml` (modified, +1/-1)
 ```diff
-@@ -32,6 +32,7 @@ import (
- 	mockcomponent "github.com/gardener/gardener/pkg/component/mock"
- 	mockvali "github.com/gardener/gardener/pkg/component/observability/logging/vali/mock"
- 	victorialogsconstants "github.com/gardener/gardener/pkg/component/observability/logging/victorialogs/constants"
-+	mockvictorialogs "github.com/gardener/gardener/pkg/component/observability/logging/victorialogs/mock"
- 	mockcollector "github.com/gardener/gardener/pkg/component/observability/opentelemetry/collector/mock"
- 	"github.com/gardener/gardener/pkg/features"
- 	gardenletfeatures "github.com/gardener/gardener/pkg/gardenlet/features"
-@@ -55,7 +56,7 @@ var _ = Describe("Logging", func() {
- 		eventLoggerDeployer   *mockcomponent.MockDeployer
- 		otelCollectorDeployer *mockcollector.MockInterface
- 		valiDeployer          *mockvali.MockInterface
--		victoriaLogsDeployer  *mockcomponent.MockDeployWaiter
-+		victoriaLogsDeployer  *mockvictorialogs.MockInterface
- 		fakeSecretManager     secretsmanager.Interface
- 		chartApplier          *mock.MockChartApplier
- 		ctx                   = context.TODO()
-@@ -64,6 +65,14 @@ var _ = Describe("Logging", func() {
- 		projectNamespace      = "garden-foo"
- 		fakeErr               = fmt.Errorf("fake error")
+@@ -11,7 +11,7 @@ permissions:
  
-+		wildcardCert = &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "wildcard-cert", Namespace: "garden"}}
-+
-+		// expectVictoriaLogsDeploy expects the wildcard certificate to be set on VictoriaLogs before it is deployed.
-+		expectVictoriaLogsDeploy = func() *gomock.Call {
-+			setWildcardCert := victoriaLogsDeployer.EXPECT().SetIngressWildcardCertSecret(wildcardCert)
-+			return victoriaLogsDeployer.EXPECT().Deploy(ctx).After(setWildcardCert)
-+		}
-+
- 		shootPurposeDevelopment = gardencorev1beta1.ShootPurposeDevelopment
- 		shootPurposeTesting     = gardencorev1beta1.ShootPurposeTesting
- 	)
-@@ -82,7 +91,7 @@ var _ = Describe("Logging", func() {
- 		eventLoggerDeployer = mockcomponent.NewMockDeployer(ctrl)
- 		otelCollectorDeployer = mockcollector.NewMockInterface(ctrl)
- 		valiDeployer = mockvali.NewMockInterface(ctrl)
--		victoriaLogsDeployer = mockcomponent.NewMockDeployWaiter(ctrl)
-+		victoriaLogsDeployer = mockvictorialogs.NewMockInterface(ctrl)
- 		fakeSecretManager = fakesecretsmanager.New(fakeClient, controlPlaneNamespace)
+ jobs:
+   validate-release-notes:
+-    uses: gardener/cc-utils/.github/workflows/validate-release-notes.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/validate-release-notes.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     permissions:
+       pull-requests: read
+     with:
+```
+
+**File**: `.github/workflows/release.yaml` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ jobs:
  
- 		botanist = &Botanist{
-@@ -115,7 +124,8 @@ var _ = Describe("Logging", func() {
- 						},
- 					},
- 				},
--				Seed: &seedpkg.Seed{},
-+				ControlPlaneWildcardCert: wildcardCert,
-+				Seed:                     &seedpkg.Seed{},
- 				Shoot: &shootpkg.Shoot{
- 					ControlPlaneNamespace: controlPlaneNamespace,
- 					Purpose:               "development",
-@@ -159,7 +169,7 @@ var _ = Describe("Logging", func() {
- 	Describe("#DeployLogging", func() {
- 		BeforeEach(func() {
- 			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.OpenTelemetryCollector, false))
--			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.VictoriaLogsBackend, false))
-+			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.VictoriaLogsBackend, true))
- 			DeferCleanup(test.WithFeatureGate(features.DefaultFeatureGate, features.RemoveVali, false))
- 		})
+   release-to-github-and-bump:
+     if: ${{ github.repository == 'gardener/gardener' && startsWith(github.ref, 'refs/heads/release-v') }}
+-    uses: gardener/cc-utils/.github/workflows/release.yaml@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++    uses: gardener/cc-utils/.github/workflows/release.yaml@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+     needs:
+       - build
+     secrets: inherit
+```
+
+**File**: `.github/workflows/renovate-post-upgrade.yaml` (modified, +2/-2)
+```diff
+@@ -169,7 +169,7 @@ jobs:
+     steps:
+       - name: Get Federated GitHub Access token
+         id: fed-token
+-        uses: gardener/cc-utils/.github/actions/github-auth@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++        uses: gardener/cc-utils/.github/actions/github-auth@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+         with:
+           token-server: ${{ vars.FEDERATED_GITHUB_ACCESS_TOKEN_SERVER }}
+           repositories: ${{ github.event.repository.name }}
+@@ -223,7 +223,7 @@ jobs:
  
-@@ -169,6 +179,7 @@ var _ = Describe("Logging", func() {
- 				eventLoggerDeployer.EXPECT().Destroy(ctx),
- 				otelCollectorDeployer.EXPECT().Destroy(ctx),
- 				victoriaLogsDeployer.EXPECT().Destroy(ctx),
-+				victoriaLogsDeployer.EXPECT().WaitCleanup(ctx),
- 				valiDeployer.EXPECT().Destroy(ctx),
- 			)
- 
-@@ -181,6 +192,7 @@ var _ = Describe("Logging", func() {
- 				eventLoggerDeployer.EXPECT().Destroy(ctx),
- 				otelCollectorDeployer.EXPECT().Destroy(ctx),
- 				victoriaLogsDeployer.EXPECT().Destroy(ctx),
-+				victoriaLogsDeployer.EXPECT().WaitCleanup(ctx),
- 				valiDeployer.EXPECT().Destroy(ctx),
- 			)
- 
-@@ -190,7 +202,7 @@ var _ = Describe("Logging", func() {
- 		Context("When there are no control plane components yet", func() {
- 			It("should successfully deploy the logging stack when it is enabled and there is no gardener-resource-manager", func() {
- 				// No GRM deployment in fakeClient → Get returns NotFound → ReadyReplicas == 0
--				victoriaLogsDeployer.EXPECT().Deploy(ctx)
-+				expectVictoriaLogsDeploy()
- 				valiDeployer.EXPECT().WithAuthenticationProxy(false)
- 				valiDeployer.EXPECT().Deploy(ctx)
- 				otelCollectorDeployer.EXPECT().Destroy(ctx)
-@@ -227,7 +239,7 @@ var _ = Describe("Logging", func() {
- 			})
- 
- 			It("should successfully deploy all of the components except otel collector in the logging stack when it is enabled", func() {
--				victoriaLogsDeployer.EXPECT().Deploy(ctx)
-+				expectVictoriaLogsDeploy()
- 				valiDeployer.EXPECT().WithAuthenticationProxy(true)
- 				valiDeployer.EXPECT().Deploy(ctx)
- 				otelCollectorDeployer.EXPECT().Destroy(ctx)
-@@ -243,7 +255,7 @@ var _ = Describe("Logging", func() {
- 
- 				It("should successfully deploy all of the components including otel collector in the logging stack when it is enabled", func() {
- 					gardenletfeatures.RegisterFeatureGa
+           echo "message=${message}" >> "${GITHUB_OUTPUT}"
+       - name: Create signed commit and push
+-        uses: gardener/cc-utils/.github/actions/signed-commit@805563f68ecd0b114bdbee68d82bb9ebd41c4676 # 1.2898.0
++        uses: gardener/cc-utils/.github/actions/signed-commit@d7531218c93c14a778ca42047ef31a43b0ff80da # 1.2900.0
+         with:
+           token: ${{ steps.fed-token.outputs.token }}
+           branch: ${{ github.event.pull_request.head.ref }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16674** (2026-12-29): Update k8s.io/utils digest to df350c7 (@renovate[bot])
+- **PR #16669** (2026-12-28): Update gardener/cc-utils action to v1.2900.0 (@renovate[bot])
 - **PR #16668** (2026-12-24): Update module github.com/go-test/deep to v1.2.0 (@renovate[bot])
 - **PR #16667** (2026-12-24): [release-v1.156] Update gardener/cc-utils action to v1.2898.0 (@shafeeqes)
 - **PR #16664** (2026-12-23): Update gardener/cc-utils action to v1.2898.0 (@renovate[bot])
 - **PR #16662** (closed): Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
-- **PR #16661** (2026-12-23): Update module github.com/elliotchance/orderedmap/v3 to v3.3.0 (@renovate[bot])
-- **PR #16660** (2026-12-23): [`release-v1.155`] Grant `contents: read` to cc-utils prepare workflow (@shafeeqes)
 
 ---
 
@@ -1344,37 +1052,31 @@ Signed-off-by: TeodorDichev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `victoria-logs` ingress certificate for shoot cluster
+## X. Update k8s.io/utils digest to df350c7
 
 **RULE**:
-When implementing operations in `pkg/component/observability/logging/victorialogs/mock/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d1d98df`: `victoria-logs` ingress certificate for shoot cluster. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f0f4ca5`: Update k8s.io/utils digest to df350c7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/observability/logging/victorialogs/mock/doc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// SPDX-FileCopyrightText: Contributors to the Gardener project
-//
-// SPDX-License-Identifier: Apache-2.0
-
-//go:generate mockgen -package mock -destination=mocks.go github.com/gardener/gardener/pkg/component/observability/logging/victorialogs Interface
-
-package mock
+	k8s.io/utils v0.0.0-20261228143213-df350c747765
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d1d98df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f0f4ca5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

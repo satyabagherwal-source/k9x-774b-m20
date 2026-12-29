@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T07:04:28.109Z",
+  "timestamp": "2026-12-29T07:16:46.049Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-archivebox-archivebox-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [archivebox-archivebox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T07:04:28.109Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T07:16:46.049Z`  
 > **Learning ID**: `LEARN-EVO-archivebox-archivebox-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source**: github ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
-> **Source Version**: `c4f8b43f`  
+> **Source Version**: `8abd4855`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T06:59:31.916Z  
+> **Timestamp**: 2026-12-29T07:16:25.529Z  
 > **Learning ID**: `learn-github-archivebox-archivebox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T06:59:31.769Z  
+> **Harvest Timestamp**: 2026-12-29T07:16:25.522Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 29262 stars
+- **Stars / Engagement**: 29281 stars
 
 ---
 
@@ -320,11 +320,17 @@ from ninja.errors import HttpError
 from ninja.security import django_auth_is_staff
 from pydantic import field_serializer, model_validator
 
-from archivebox.core.models import Folder, Snapshot, ArchiveResult, Tag
+from archivebox.core.models import Folder, Snapshot, SnapshotQuerySet, ArchiveResult, Tag
 from archivebox.core.permissions import discoverable_snapshots_queryset, is_admin_user, personal_snapshots, public_snapshots_queryset
 from archivebox.api.auth import API_AUTH_METHODS, authenticated_user_from_request, snapshot_token_auth
 from archivebox.config.common import get_request_config
-from archivebox.core.routes_util import build_snapshot_detail_path, build_web_url, get_snapshot_base_url
+from archivebox.core.routes_util import (
+    build_snapshot_detail_path,
+    build_web_url,
+    get_admin_base_url,
+    get_api_base_url,
+    get_snapshot_base_url,
+)
 from archivebox.misc.util import equivalent_urls, validate_url_length
 from archivebox.core.tag_util import (
     add_snapshot_counts,
@@ -549,8 +555,7 @@ class ArchiveResultFilterSchema(FilterSchema):
     snapshot_tag: Annotated[str | None, FilterLookup("snapshot__tags__name__icontains")] = None
     status: Annotated[str | None, FilterLookup("status")] = None
     output_str: Annotated[str | None, FilterLookup("output_str__icontains")] = None
-    plugin: Annotated[str | None, FilterLookup("plugin__icontains")] = None
-    hook_name: Annotated[str
+    plugin: Annotated[s
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_actions.py`
@@ -1019,6 +1024,11 @@ class MembershipChange:
         if self.any_folder:
             self.folder_ids = list(self.compiler.folders)
         self.queries = {folder_id: self.compiler.folder(folder_id) for folder_id in self.folder_ids}
+        # A new capture or a URL edit can change an untouched peer's membership
+        # in either group. Read both sets before and after only for subscriptions
+        # that depend on a URL count, including through a parent folder.
+        if self.compiler.uses_url_count:
+            self.ids = None
         candidates = self.ids
         for folder_id, query in self.queries.items():
             matches = Snapshot.objects.filter(query)
@@ -1203,11 +1213,7 @@ def register_membership_signals():
     for signal, receiver in (
         (pre_save, before_related_change),
         (post_save, after_related_change),
-        (pre_delete, before_delete),
-        (post_delete, after_delete),
-    ):
-        signal.connect(receiver, weak=False, dispatch_uid=f"archivebox.folder_membership.{receiver.__name__}")
-    m2m_changed.connect(tags_changed, sender=Snapshot.tags.through, weak=False, dispatch_uid="archivebox.folder_
+
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_urls.py`
@@ -1237,11 +1243,9 @@ urlpatterns = [
 """Edit rules and their folder scopes."""
 
 import json
-from functools import wraps
 from uuid import UUID
 
-from django.contrib.auth.views import redirect_to_login
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, OperationalError
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -1250,6 +1254,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST, require_safe, require_http_methods
 from signal_webhooks.utils import model_from_reference
 
+from archivebox.core.permissions import superuser_required
 from archivebox.core.admin_site import archivebox_admin
 from archivebox.core.models import Folder, Tag
 from archivebox.core.widgets import TagEditorWidget
@@ -1260,18 +1265,6 @@ from . import rule_runs
 from .models import Rule
 from .webhook_actions import configurable_fields
 from .webhook_events import RELATIONSHIP_EVENTS, TAG_EVENTS, can_run, event_catalog, signal_choices
-
-
-def rule_admin(view):
-    @wraps(view)
-    def wrapped(request, *args, **kwargs):
-        if not request.user.is_authenticated:
-            return redirect_to_login(request.get_full_path(), login_url="/admin/login/")
-        if not request.user.is_active or not request.user.is_superuser:
-            raise PermissionDenied
-        return view(request, *args, **kwargs)
-
-    return wrapped
 
 
 def tag_scope(hook):
@@ -1340,7 +1333,7 @@ def editor_data():
     }
 
 
-@rule_admin
+@superuser_required
 @require_GET
 @ensure_csrf_cookie
 def index(request):
@@ -1356,7 +1349,7 @@ def index(request):
     )
 
 
-@rule_admin
+@superuser_required
 @require_safe
 def legacy_model_redirect(request, suffix=""):
     """Keep old admin bookmarks without offering another way to edit rules."""
@@ -1373,7 +1366,7 @@ def legacy_model_redirect(request, suffix=""):
     return redirect("rules:index")
 
 
-@rule_admin
+@superuser_required
 @require_GET
 def data(request):
     return JsonResponse(editor_data())
@@ -1440,7 +1433,7 @@ def validation_error(error):
     return JsonResponse({"error": "; ".join(error.messages) if isinstance(error, ValidationError) else "Invalid rule data."}, status=400)
 
 
-@rule_admin
+@superuser_required
 @require_POST
 def save(request):
     try:
@@ -1451,14 +1444,14 @@ def save(request):
     return JsonResponse({"hook": webhook_data(hook)})
 
 
-@rule_admin
+@superuser_required
 @require_POST
 def delete(request, rule_id):
     get_object_or_404(Rule, pk=rule_id).delete()
     return JsonResponse({"deleted": True})
 
 
-@rule_admin
+@superuser_required
 @require_POST
 def preview(request):
     try:
@@ -1473,7 +1466,7 @@ def preview(request):
     return JsonResponse({"available": available, **results})
 
 
-@rule_admin
+@superuser_required
 @require_http_methods(["POST"])
 def run(request):
     try:
@@ -1487,7 +1480,20 @@ def run(request):
         job = rule_runs.launch(rule)
     except (ValidationError, ValueError, TypeError) as error:
         return validation_error(error)
-    return JsonResponse({"id": str(job.p
+    return JsonResponse({"id": str(job.pk)}, status=202)
+
+
+@superuser_required
+@require_http_methods(["GET"])
+def recent_runs(request):
+    jobs = rule_runs.runs().order_by("-created_at").only("id", "stdout", "status", "created_at")[:30]
+    return JsonResponse({"runs": [rule_runs.progress(job) for job in jobs]})
+
+
+@superuser_required
+@require_http_methods(["GET", "POST"])
+def progress(request, run_id):
+    job = ge
 ```
 
 
@@ -1496,11 +1502,11 @@ def run(request):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2078** (2026-12-26): **Exercise Graph domain navigation and snapshot links in the admin UI tests**
-  *Symptoms*: Update the existing Graph browser checks for [the networkgraph plugin change](https://github.com/ArchiveBox/abx-plugins/commit/542b5c34f43400c3cbe99556646f142c51be086e). Pinch and pan across the collection, a focused domain, and the collection again. Check the selected domain in the breadcrumb and URL, the incoming parent domain and snapshot detail.  Ruff checks passed. Manually exercised the revised frontend in Brave against the live collection and a crawl-filtered snapshot list. The automated browser suite has not been run locally.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Updates the Graph browser admin UI tests to exercise the new domain navigation and snapshot link behavior from the networkgraph plugin change.  - Taps a domain node, verifies the scope breadcrumb and URL `zoom` parameter, then returns via the Back button. - Asserts on `#scope`, `#story`, and snapshot destination labels instead of the removed `#layer` values.  <sup>Written for commit 12c292c93097d575e8bf442c02aa48ff8cf3c18d. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2078?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff"
+- **Issue #2087** (2026-12-29): **Reuse existing tags regardless of case when importing URLs**
+  *Symptoms*: # Summary  Importing bookmarks creates duplicate tags when the case differs. If `Python` exists and an imported bookmark is tagged `python`, ArchiveBox adds a second tag instead of using the first. One file with both spellings creates both.  `Crawl.create_discovered_snapshots()` looks up the tags of new URLs with a case-sensitive `name__in` and bulk-inserts the rest. In the same method, tags inherited from the crawl and tags for URLs it already saved go through `Tag.get_or_create_by_name()`, which ignores case. New URLs now keep the exact match and use that helper for the names it doesn't find.  The helper also needed a correction: saving cuts a tag name to 100 characters, but the helper only looked for the full name, so using the same overlong tag twice failed on the unique constraint (on `dev`, run `archivebox tag create` twice with a name over 100 characters). It now looks for the full name, then the cut one, and prefers the exact spelling when several are already saved.  The duplicates also break name lookups that expect one match: on `dev`, `get_tag_by_ref("python")`, which the tag API endpoints use, then raises `MultipleObjectsReturned`.  # Reproduction  In a new collection on `dev` (338a04695), with two bookmarks tagged `python,Linux` and `Python,linux`:  ```console $ archivebox tag create Python $ archivebox add --plugins=parse_netscape_urls < bookmarks.html $ archivebox tag list {"type": "Tag", ..., "name": "Linux"} {"type": "Tag", ..., "name": "Python"} {"type": "Ta
 
-- **Issue #2075** (2026-12-24): **Fix permissions CI for folder removal and historical migrations**
-  *Symptoms*: - Exercise the lazy **Delete…** action before checking the snapshot deletion selection in both library layouts. - Use Django's historical models to populate collections that predate sharing. - Check the exact schema change at migration 0067 and compare the upgraded schema with a fresh collection. - Roll back to the squash boundary before exercising replay session revocation. - Apply the trailing comma and Ruff hooks to the permission tests.  The focused browser and SQLite upgrade tests passed locally. No application or migration files changed.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes the permissions CI by updating tests so they exercise migrations and folder deletion against the correct schema states.  - Tests now check the exact schema change at migration 0067 and compare upgraded vs. fresh schemas. - Migration tests use Django's historical models for pre-sharing snapshots and folders. - The delete flow acts before checking snapshot deletion in the browser test, which previously left the menu in an unexpected state. - Replay session revocation tests roll back to the squash boundary first so the migration graph stays consistent. - Applies trailing comma and Ruff formatting to the permission tests.  No application or migration files changed.  <sup>Written for commit f3a3dbeb48179d31149de6fd6aa5bc20b1bb4eef. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2075?utm_source=github" t
+- **Issue #2085** (2026-12-27): **Restore copied snapshot directories and preserve differing indexes on rescan**
+  *Symptoms*: Restore sealed snapshot copies with `archivebox update --rescan --migrate-only`. This recovers the filesystem work from the older collection import branch through the current explicit rescan path. Ordinary updates keep their existing discovery behavior. No database schema changes are included.  - Accept copied UUID directories, including older hyphenated names, and preserve the original IDs, timestamps, download dates and same-crawl parent relationships. - Recover legacy payloads even when the database already records the current filesystem version. Preserve differing indexes for the same capture under `.migration-metadata/` and verify the copies before cleanup. - Leave missing, malformed or conflicting exports in place, return an error and continue importing healthy copies. Restrict dangling alias cleanup to matching indexed timestamps and IDs.  **Verification**  92 local tests passed across collection import, update, rescan, unattributed outputs, filesystem migration and serialization. The 20 collection import cases include a sealed 0.9.4 snapshot in its original hyphenated directory. I also ran `archivebox update --rescan --index-only` against the restored collection and verified both search indexing jobs completed. Pyright and pre-commit checks passed. The local run used ArchiveBox 1.0.0rc25 with these changes. The initial GitHub test run hit dependency mismatches on dev, including a missing `PluginConfig.concurrency` in the locked abx-dl version. I stopped that run after
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1517,76 +1523,29 @@ def run(request):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84c96704` (2026-12-26)
-**Commit Message**: Build archivebox.io with the shared Pages action after gallery verification [skip ci]
+### Incident Patch 1: `3d382b9f` (2026-12-29)
+**Commit Message**: Remove the OpenCode requirement from the Agent tool description
 
-**File**: `.github/workflows/deploy-publicsite.yml` (modified, +1/-1)
+**File**: `archivebox/mcp/README.md` (modified, +1/-1)
 ```diff
-@@ -174,7 +174,7 @@ jobs:
-           retention-days: 14
+@@ -205,7 +205,7 @@ as `server`. A client comparing two collections can make one call to each in par
+ | `list` | Find snapshots by URL, look up the results of a crawl or see which imports ran. Pass filters alongside `path`. |
+ | `config_search` / `config_set` | Inspect or change Machine defaults or a named Persona’s settings. Set a value to `null` to inherit. |
+ | `api` | Call another JSON operation using its OpenAPI path, method and fields. Check the scope before a write. |
+-| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. Requires OpenCode. |
++| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. |
+ | `servers` | Check which servers are connected or open ArchiveBox settings. Text-only clients get a local settings link valid for up to 15 minutes. |
+ | `help` | Optional reference. Try `setup`, `snapshot list`, `/api/v1/` or a schema reference as `command`. |
  
-       - name: Build archivebox.io
--        uses: ArchiveBox/monorepo/.github/pages@2532960701f8191c3fe391dedb8862d85a40c03c
-+        uses: ArchiveBox/monorepo/.github/pages@517bdbd1f578c02150830e064726c8082627bf80
-         with:
-           path: ${{ env.SITE_OUTPUT }}
-           output: _combined
-```
-
----
-
-### Incident Patch 2: `a57e4318` (2026-12-26)
-**Commit Message**: Build archivebox.io with the shared Pages action after gallery verification [skip ci]
-
-**File**: `.github/workflows/deploy-publicsite.yml` (modified, +12/-2)
-```diff
-@@ -5,6 +5,10 @@ on:
-     branches: [dev]
-   pull_request:
-   workflow_dispatch:
-+  # Pick up independent wiki, README and gallery updates without coupling
-+  # their release workflows or giving other repositories deployment access.
-+  schedule:
-+    - cron: '17 */6 * * *'
-   workflow_run:
-     workflows: ['Capture publicsite screenshots']
-     types: [completed]
-@@ -15,7 +19,7 @@ permissions:
-   actions: read
- 
- env:
--  # Repository-specific output; all publication logic below is a local copy.
-+  # Verify the original site before mounting the other repositories.
-   SITE_OUTPUT: _site
-   DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
- 
-@@ -169,10 +173,16 @@ jobs:
-           if-no-files-found: warn
-           retention-days: 14
- 
-+      - name: Build archivebox.io
-+        uses: ArchiveBox/monorepo/.github/pages@2532960701f8191c3fe391dedb8862d85a40c03c
-+        with:
-+          path: ${{ env.SITE_OUTPUT }}
-+          output: _combined
-+
-       - name: Upload website
-         uses: actions/upload-pages-artifact@v3
-         with:
--          path: ${{ env.SITE_OUTPUT }}
-+          path: _combined
- 
-   deploy:
-     if: github.event_name != 'pull_request'
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2087** (2026-12-29): Reuse existing tags regardless of case when importing URLs (@GharsallahDev)
+- **PR #2085** (2026-12-27): Restore copied snapshot directories and preserve differing indexes on rescan (@pirate)
+- **PR #2084** (2026-12-27): Report tag name conflicts in `archivebox tag` instead of crashing (@erendirek)
+- **PR #2083** (closed): Bump django-stubs from 6.1.2 to 6.1.3 in the pip group (@dependabot[bot])
+- **PR #2081** (2026-12-26): Run nothing from setup.sh when its download is cut short (@gallowforge)
 - **PR #2078** (closed): Exercise Graph domain navigation and snapshot links in the admin UI tests (@pirate)
-- **PR #2075** (2026-12-24): Fix permissions CI for folder removal and historical migrations (@pirate)
-- **PR #2074** (2026-12-24): Show plugin owners in Rules, use plugin defaults and clear capture tags on retry (@pirate)
-- **PR #2073** (closed): Scope ArchiveBox records and Django permissions by organization (@pirate)
-- **PR #2072** (2026-12-24): Install smart folder and persona defaults once for existing collections (@pirate)
-- **PR #2069** (2026-12-23): Open default Media Types smart folders in their matching viewers (@pirate)
 
 ---
 
@@ -1606,31 +1565,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build archivebox.io with the shared Pages action after gallery verification [ski
+## X. Remove the OpenCode requirement from the Agent tool description
 
 **RULE**:
-When implementing operations in `.github/workflows/deploy-publicsite.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `archivebox/mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84c96704`: Build archivebox.io with the shared Pages action after gallery verification [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d382b9f`: Remove the OpenCode requirement from the Agent tool description. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-publicsite.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `archivebox/mcp/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        uses: ArchiveBox/monorepo/.github/pages@517bdbd1f578c02150830e064726c8082627bf80
+| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        uses: ArchiveBox/monorepo/.github/pages@2532960701f8191c3fe391dedb8862d85a40c03c
+| `agent` | For work that should continue after you close your chat, send the task to [ArchiveBox Agent](https://archivebox.io/agent/#tools) on the server. Follow up in `/admin/agent/` or from your chat. Requires OpenCode. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84c96704` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d382b9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

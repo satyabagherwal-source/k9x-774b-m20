@@ -22525,3 +22525,7 @@
 | `CYCLE-20261229-ETUX` | `2026-12-29T06:46:26.217Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16388` | Yes (`2315aff3...`) |
 | `CYCLE-20261229-1GJT` | `2026-12-29T07:04:02.057Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16389` | Yes (`26cedc33...`) |
 | `CYCLE-20261229-1QWD` | `2026-12-29T07:04:15.469Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16390` | Yes (`c3196802...`) |
+| `CYCLE-20261229-HE0Y` | `2026-12-29T07:16:25.282Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16391` | Yes (`95ecf598...`) |
+| `CYCLE-20261229-HFSF` | `2026-12-29T07:16:27.567Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16392` | Yes (`df7b55e6...`) |
+| `CYCLE-20261229-HKT6` | `2026-12-29T07:16:34.074Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16393` | Yes (`adbec48c...`) |
+| `CYCLE-20261229-HORV` | `2026-12-29T07:16:39.211Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16394` | Yes (`65151bed...`) |

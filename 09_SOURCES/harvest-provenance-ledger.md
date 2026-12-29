@@ -22558,3 +22558,7 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `c7657ad4` | Multi-dimensional audit evidence | 2026-12-29T06:46:26.223Z |
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `43679483` | Multi-dimensional audit evidence | 2026-12-29T07:04:02.066Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `963fdefc` | Multi-dimensional audit evidence | 2026-12-29T07:04:15.482Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `f25d3408` | Multi-dimensional audit evidence | 2026-12-29T07:16:25.287Z |
+| `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `8abd4855` | Multi-dimensional audit evidence | 2026-12-29T07:16:27.572Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `6f0f4ca5` | Multi-dimensional audit evidence | 2026-12-29T07:16:34.079Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `d2f39214` | Multi-dimensional audit evidence | 2026-12-29T07:16:39.216Z |

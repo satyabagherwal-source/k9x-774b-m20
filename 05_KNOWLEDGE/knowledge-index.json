@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T07:04:29.510Z",
+  "last_updated": "2026-12-29T07:16:50.779Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42263,
+  "total_items": 42271,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "d6938504",
-      "content_hash": "8e0fffdc98b2e25a1e1d7050e0a67142913099c3deb7adf55ab8801ca70e88bf",
+      "source_version": "d2f39214",
+      "content_hash": "1f0c0d7225dbe562dc7fe94a21696ba7eae63009f36dd07f1573911165c6edfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T19:45:35.613Z"
+      "persisted_at": "2026-12-29T07:16:40.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -213621,8 +213621,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "81c866f6",
-      "content_hash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
+      "source_version": "f25d3408",
+      "content_hash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213755,6 +213755,11 @@
           "number": 16121,
           "title": "tests/stm32: link ucpd to flash on stm32g071rb, it overflows the stack in RAM.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16391,
+          "title": "Empirical Invariant Guard in adc.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213762,7 +213767,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T05:35:11.635Z",
+      "verified_at": "2026-12-29T07:16:24.720Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213804,10 +213809,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "81c866f6",
-      "content_hash": "40fdf4e57ffade6fddfa009e5917421eef000de898f1c4bdb5f7c63a1d1924ff",
+      "source_version": "f25d3408",
+      "content_hash": "b57e0012ec4524d52b28cc9527c21fa9aef2451f83f766ad804688002ae6970d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T05:35:13.306Z"
+      "persisted_at": "2026-12-29T07:16:26.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -214954,9 +214959,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "1beb492914ab247230d0c44dec3f96c6aad12b2b3ba21efbae22c7a45c99d40a",
+      "content_hash": "71461f3cee0b527778f4327ccec2f399168340819d548085b30b32c55b454a97",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T05:35:21.642Z"
+      "persisted_at": "2026-12-29T07:16:44.646Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214966,9 +214971,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "13eb2f1a37ea2ed089af28f2bc939c3c34ccd2c567f83c1540bc55a0880f8ec4",
+      "content_hash": "8aae9b05bf9efd3b3e8c30d98e47ad76acb8a24d303df27491ff77569471837f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T05:35:22.112Z"
+      "persisted_at": "2026-12-29T07:16:45.039Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -224413,8 +224418,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "1332d9f7",
-      "content_hash": "b9952a9a886dc32bad44bb956fc5ac8b1d4d3034f7e5c86392df334575910112",
+      "source_version": "6f0f4ca5",
+      "content_hash": "adbec48c0f1a74c084e0bdd30fe489011e4450045c5882a015fa8dd0b2b525bf",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -224597,6 +224602,11 @@
           "number": 15827,
           "title": "`victoria-logs` ingress certificate for shoot cluster",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16393,
+          "title": "Update k8s.io/utils digest to df350c7",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224604,7 +224614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T23:43:01.241Z",
+      "verified_at": "2026-12-29T07:16:33.616Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224646,10 +224656,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "4fcc29b7",
-      "content_hash": "f7967a255abd1e8278d6e5ca13989ff088c833be76653e4828316894d230f17f",
+      "source_version": "6f0f4ca5",
+      "content_hash": "679d3c04394f14ce9e3e95cbb926b37aca1e654c8bd2b074e8f919874cf9bea3",
       "domain_letter": "L",
-      "persisted_at": "2026-12-23T18:17:49.829Z"
+      "persisted_at": "2026-12-29T07:16:34.928Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -224658,10 +224668,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "1332d9f7",
-      "content_hash": "c0a3f7b1e206be1efbd80a437a32f0d68b5e554233508252af7f3da12143eb31",
+      "source_version": "6f0f4ca5",
+      "content_hash": "ff66963bd3b9ce3b174f0a34c6a4c9d10865057fa1e16c85047b4047e0a54a5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T23:43:02.815Z"
+      "persisted_at": "2026-12-29T07:16:35.439Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -224850,9 +224860,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4bd7ffb3da666bac181012f70d08f98d6028a3664a601456c221f7b5115cead",
+      "content_hash": "35238421dd122d794e9910119f2a872bf9ff1998c4a1259320332920fea044b7",
       "domain_letter": "L",
-      "persisted_at": "2026-12-23T18:18:42.324Z"
+      "persisted_at": "2026-12-29T07:16:50.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -224862,9 +224872,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d04da992e36fa450ef232849dc44b139394cfde29a0cf26c4f2c5c67b33f7a7",
+      "content_hash": "272be91437f19616feb506c5f0c77bc3698c8e715a1312e4cbeea676d4135043",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T18:18:42.765Z"
+      "persisted_at": "2026-12-29T07:16:50.779Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -256379,8 +256389,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "d6938504",
-      "content_hash": "7e0296660e54810b05b7722689c29201bbc5ab2213eb049c6545707c9117c449",
+      "source_version": "d2f39214",
+      "content_hash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -256558,6 +256568,11 @@
           "number": 16185,
           "title": "Empirical Invariant Guard in arrayIntersect.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16394,
+          "title": "Empirical Invariant Guard in CMakeLists.txt",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256565,7 +256580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T19:45:34.100Z",
+      "verified_at": "2026-12-29T07:16:38.780Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282993,8 +283008,8 @@
       "slug": "archivebox-archivebox",
       "platform": "github",
       "source_url": "https://github.com/ArchiveBox/ArchiveBox",
-      "source_version": "c4f8b43f",
-      "content_hash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
+      "source_version": "8abd4855",
+      "content_hash": "df7b55e6de1fa49598f2de54985ed8aa64888343981da12105698812fd9088ed",
       "dossier_path": "07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
       "promoted_rules": [
@@ -283042,6 +283057,11 @@
           "number": 16007,
           "title": "Build archivebox.io with the shared Pages action after gallery verification [ski",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16392,
+          "title": "Remove the OpenCode requirement from the Agent tool description",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283049,7 +283069,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T06:59:33.118Z",
+      "verified_at": "2026-12-29T07:16:27.025Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283091,10 +283111,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-archivebox-archivebox-search-distribution-intelligence-archivebox-archivebox-cor.md",
       "title": "Search & Distribution Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "repository": "ArchiveBox/ArchiveBox",
-      "source_version": "8ca05db7",
-      "content_hash": "92f97dfbfcc3529e2a67b129ebac50867fe0c31b4aa7def2ef9f31d8a12ba616",
+      "source_version": "8abd4855",
+      "content_hash": "f10da0017da741f4afc3df90b6be1a68f4b3909c4e54a5f0ea6ac1b422bc13db",
       "domain_letter": "J",
-      "persisted_at": "2026-12-15T10:59:19.896Z"
+      "persisted_at": "2026-12-29T07:16:28.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox",
@@ -283103,10 +283123,10 @@
       "relative_path": "08_VERIFICATION/archivebox-archivebox-verification-protocol-empirical-defect-shield-for-archiveb.md",
       "title": "Verification Protocol: Empirical Defect Shield for ArchiveBox/ArchiveBox",
       "repository": "ArchiveBox/ArchiveBox",
-      "source_version": "f354d254",
-      "content_hash": "95ec033a0694170b5a7ef047cde510faac04d02f2155c72f1efc845c11950792",
+      "source_version": "8abd4855",
+      "content_hash": "3b5f35f852430e6aafeaff9df6b9e3a84b7108b1c550e1bd4408ef3ce65e1ab5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:15:42.715Z"
+      "persisted_at": "2026-12-29T07:16:28.823Z"
     },
     "rule-8763": {
       "learning_id": "rule-8763",
@@ -283142,9 +283162,9 @@
       "title": "Search & Distribution Intelligence: archivebox-archivebox-learnings Core Invariants",
       "repository": "archivebox-archivebox-learnings",
       "source_version": "HEAD",
-      "content_hash": "aab854fc952dcb198e5d8944b23d5d5baa9550ed654f0e0d35baa06bb66d1b6d",
+      "content_hash": "31bbe051ea6b7b7c2f0e7a9e43615e3e6a8a2eac1ca8196a0e0023e6ab717bc5",
       "domain_letter": "J",
-      "persisted_at": "2026-12-15T10:59:27.678Z"
+      "persisted_at": "2026-12-29T07:16:46.609Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-archivebox-archivebox-learning",
@@ -283154,9 +283174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for archivebox-archivebox-learnings",
       "repository": "archivebox-archivebox-learnings",
       "source_version": "HEAD",
-      "content_hash": "4865fb82545f25e5ff8e11f737142218fd47f92e108b99826494214b3c79271a",
+      "content_hash": "f01883768aa1932245d5c1149581176e0e4e29e505a6fb0544f58bb4eba97a46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T07:04:29.088Z"
+      "persisted_at": "2026-12-29T07:16:47.005Z"
     },
     "candidate_directive-core-require-create-on-the-schema-for-the-new-owner-of-alter-owner-to": {
       "item_id": "candidate_directive-core-require-create-on-the-schema-for-the-new-owner-of-alter-owner-to",
@@ -358160,10 +358180,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "2da943a6",
-      "content_hash": "27196c7a964861f8fa3f65a9153cc35c1b3223667a0389efbb90dbca20da5690",
+      "source_version": "d2f39214",
+      "content_hash": "74251a65bb4fd584b842bffc7dc8cdc8bc7ca1084fa05cd9bcfca9a2caf535b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T04:21:07.120Z"
+      "persisted_at": "2026-12-29T07:16:40.050Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -595981,6 +596001,110 @@
       "content_hash": "42517c305d20635380cf91a50a767007c02abf2b495a399a9d64d1b238fbb014",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T07:04:21.922Z"
+    },
+    "rule-16391": {
+      "learning_id": "rule-16391",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16391,
+      "title": "Empirical Invariant Guard in adc.rs",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "f25d3408",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:16:24.720Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-adc-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-adc-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HSN5-empirical-invariant-guard-in-adc-rs.md",
+      "title": "Empirical Invariant Guard in adc.rs",
+      "repository": "embassy-rs-embassy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aaf79a57bf95f682a36566ec3b5309bcd93e5db42c11f7199fd710d94163e428",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T07:16:44.226Z"
+    },
+    "rule-16392": {
+      "learning_id": "rule-16392",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16392,
+      "title": "Remove the OpenCode requirement from the Agent tool description",
+      "source_url": "https://github.com/ArchiveBox/ArchiveBox",
+      "source_version": "8abd4855",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:16:27.025Z"
+    },
+    "candidate_directive-remove-the-opencode-requirement-from-the-agent-tool-description": {
+      "item_id": "candidate_directive-remove-the-opencode-requirement-from-the-agent-tool-description",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HU68-remove-the-opencode-requirement-from-the-agent-tool-description.md",
+      "title": "Remove the OpenCode requirement from the Agent tool description",
+      "repository": "archivebox-archivebox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74efbec4a321dbab2f33eefa0a330592760b4fd6fa41573cfd19e9b58e969e24",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-29T07:16:46.209Z"
+    },
+    "rule-16393": {
+      "learning_id": "rule-16393",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16393,
+      "title": "Update k8s.io/utils digest to df350c7",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "6f0f4ca5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:16:33.616Z"
+    },
+    "candidate_directive-update-k8s-io-utils-digest-to-df350c7": {
+      "item_id": "candidate_directive-update-k8s-io-utils-digest-to-df350c7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HX3Q-update-k8s-io-utils-digest-to-df350c7.md",
+      "title": "Update k8s.io/utils digest to df350c7",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81f77c975817c101d1bb133f9e8519de890d5d7446c9e98449b169ab2e23a24f",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-29T07:16:50.007Z"
+    },
+    "rule-16394": {
+      "learning_id": "rule-16394",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16394,
+      "title": "Empirical Invariant Guard in CMakeLists.txt",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "d2f39214",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:16:38.780Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-cmakelists-txt": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-cmakelists-txt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HP3C-empirical-invariant-guard-in-cmakelists-txt.md",
+      "title": "Empirical Invariant Guard in CMakeLists.txt",
+      "repository": "ClickHouse/ClickHouse",
+      "source_version": "d2f39214",
+      "content_hash": "4630af85d2957a7ffac438f34c7d3df5c2fbe7a959196fde03ac1e6c47100a60",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T07:16:39.625Z"
     }
   },
   "ai-builder-brain": {

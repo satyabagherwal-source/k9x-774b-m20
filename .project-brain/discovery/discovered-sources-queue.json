@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T07:04:21.070Z",
+  "updated_at": "2026-12-29T07:16:49.522Z",
   "stats": {
-    "total_discovered": 23858,
-    "approved_pending_harvest": 22697,
+    "total_discovered": 23865,
+    "approved_pending_harvest": 22704,
     "harvested_count": 0,
     "rejected_count": 1161,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22664,
+      "COMMUNITY_AND_EXPERT": 22671,
       "OFFICIAL_DOCUMENTATION": 698,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -516781,6 +516781,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
         "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-C99594CD454D": {
+      "id": "SRC-C99594CD454D",
+      "url": "https://archivebox.io/agent",
+      "title": "https://archivebox.io/agent",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:45.627Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-63548B9DA274": {
+      "id": "SRC-63548B9DA274",
+      "url": "https://redirect.github.com/gardener/cc-utils/releases/tag/1.2900.0",
+      "title": "https://redirect.github.com/gardener/cc-utils/releases/tag/1.2900.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:48.313Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-9AA8C027C5D7": {
+      "id": "SRC-9AA8C027C5D7",
+      "url": "https://redirect.github.com/gardener/cc-utils/compare/1.2899.0...1.2900.0",
+      "title": "https://redirect.github.com/gardener/cc-utils/compare/1.2899.0...1.2900.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:48.554Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-A5D0389D0B05": {
+      "id": "SRC-A5D0389D0B05",
+      "url": "https://redirect.github.com/gardener/cc-utils/pull/1918",
+      "title": "https://redirect.github.com/gardener/cc-utils/pull/1918",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:48.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-C722613D8A41": {
+      "id": "SRC-C722613D8A41",
+      "url": "https://redirect.github.com/gardener/cc-utils/releases/tag/1.2899.0",
+      "title": "https://redirect.github.com/gardener/cc-utils/releases/tag/1.2899.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:49.116Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-ACC4335C42CB": {
+      "id": "SRC-ACC4335C42CB",
+      "url": "https://redirect.github.com/gardener/cc-utils/compare/1.2898.0...1.2899.0",
+      "title": "https://redirect.github.com/gardener/cc-utils/compare/1.2898.0...1.2899.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:49.332Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-7A3061A26A37": {
+      "id": "SRC-7A3061A26A37",
+      "url": "https://github.com/gardener/gardener/pull/16669",
+      "title": "https://github.com/gardener/gardener/pull/16669",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T07:16:49.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
       }
     }
   }

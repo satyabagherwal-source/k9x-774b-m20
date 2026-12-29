@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T07:04:15.496Z",
+  "last_updated": "2026-12-29T07:16:39.225Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
-      "verified_at": "2026-12-27T05:35:12.320Z",
+      "content_hash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
+      "verified_at": "2026-12-29T07:16:25.296Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T05:35:12.320Z"
+      "last_updated": "2026-12-29T07:16:25.296Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "7e0296660e54810b05b7722689c29201bbc5ab2213eb049c6545707c9117c449",
-      "verified_at": "2026-12-27T19:45:34.579Z",
+      "content_hash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
+      "verified_at": "2026-12-29T07:16:39.225Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:45:34.579Z"
+      "last_updated": "2026-12-29T07:16:39.225Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "b9952a9a886dc32bad44bb956fc5ac8b1d4d3034f7e5c86392df334575910112",
-      "verified_at": "2026-12-24T23:43:01.715Z",
+      "content_hash": "adbec48c0f1a74c084e0bdd30fe489011e4450045c5882a015fa8dd0b2b525bf",
+      "verified_at": "2026-12-29T07:16:34.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:43:01.716Z"
+      "last_updated": "2026-12-29T07:16:34.088Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -13971,14 +13971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-archivebox-archivebox",
-      "content_hash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
-      "verified_at": "2026-12-26T06:59:33.633Z",
+      "content_hash": "df7b55e6de1fa49598f2de54985ed8aa64888343981da12105698812fd9088ed",
+      "verified_at": "2026-12-29T07:16:27.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T06:59:33.633Z"
+      "last_updated": "2026-12-29T07:16:27.582Z"
     },
     "buriy/python-readability": {
       "repository": "buriy/python-readability",

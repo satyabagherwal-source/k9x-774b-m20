@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T07:04:29.926Z",
+  "last_updated": "2026-12-29T07:16:51.126Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T06:46:35.914Z",
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-23T18:18:38.297Z",
+      "processed_at": "2026-12-29T07:16:47.446Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -648,7 +648,7 @@
       "staged_for_review": 1
     },
     "archivebox-archivebox-learnings.md": {
-      "processed_at": "2026-12-26T07:04:26.893Z",
+      "processed_at": "2026-12-29T07:16:45.462Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -908,7 +908,7 @@
       "staged_for_review": 0
     },
     "embassy-rs-embassy-learnings.md": {
-      "processed_at": "2026-12-27T05:35:20.618Z",
+      "processed_at": "2026-12-29T07:16:43.710Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14544,
+  "total_dossiers_evaluated": 14547,
   "total_canonical_promoted": 1265,
-  "total_staged_for_review": 10770
+  "total_staged_for_review": 10773
 }

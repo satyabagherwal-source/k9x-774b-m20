@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "2da943a6",
+  "source_version": "d2f39214",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T04:21:06.655Z",
+  "timestamp": "2026-12-29T07:16:39.625Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `2da943a6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T04:21:06.655Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `d2f39214`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T07:16:39.625Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T04:21:03.831Z  
+> **Harvest Timestamp**: 2026-12-29T07:16:37.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51711 stars
+- **Stars / Engagement**: 51823 stars
 
 ---
 
@@ -1494,11 +1494,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #144893** (2026-12-22): **Unseen constant `GROUP BY` key after overflow causes a segmentation fault with `sum`**
-  *Symptoms*: A constant-key block containing a new key after `group_by_overflow_mode = 'any'` has stopped admitting keys causes a segmentation fault during aggregation with `sum`. The key should be discarded when no overflow row is requested.  Reproduced with `Build (arm_release)` of the exact base revision of PR #144083, `c961c6377bbfb0d0d05dcccc5bf4bab4825b65ff` (`27.1.1.785`). This is a separate pre-existing defect from the single-`count` accumulation error fixed by that PR. It was also reported in https://github.com/ClickHouse/ClickHouse/pull/144083#issuecomment-7914048527.  ### Reproducer  Run on a fresh server, or with `clickhouse local` using an explicit writable `--path`:  ```sql SELECT x, sum(x) FROM (     SELECT x FROM values('x UInt64', 1, 1, 0) WHERE x = 1     UNION ALL     SELECT x FROM values('x UInt64', 2, 2, 0) WHERE x = 2     UNION ALL     SELECT x FROM values('x UInt64', 3, 3, 0) WHERE x = 3 ) GROUP BY x ORDER BY x SETTINGS max_threads = 1, max_streams_for_union_step = 1,     optimize_constant_columns_after_filter = 1, enable_adaptive_aggregator = 0,     max_rows_to_group_by = 1, group_by_overflow_mode = 'any',     optimize_group_by_constant_keys = 1; ```  Expected output:  ```text 1	2 2	4 ```  Actual result: process exits with `SIGSEGV` (signal 11), reporting a read through a null pointer. Changing only `optimize_group_by_constant_keys` to `0` returns the expected output.  ### Cause and origin  In `Aggregator::executeImplBatch`, a miss in the `no_more_keys` branch store
+- **Issue #147609** (2026-12-29): **`StorageSet` with a `MATERIALIZED` column is permanently unusable in `IN` queries and traps `ALTER TABLE ... DELETE` mutations in `UNFINISHED` failure**
+  *Symptoms*: ### Describe the bug  A `StorageSet` (`ENGINE = Set`) table containing a `MATERIALIZED` column accepts `CREATE TABLE` and `INSERT`, but is permanently unusable in `IN` queries:  - A 1-column `IN` passes analysis and fails at runtime with `Number of columns in section IN doesn't match. 1 at left, 2 at right.` - A 2-column `IN` fails at analysis with `Number of columns in section IN doesn't match. 2 at left, 1 at right.` - An `ALTER TABLE ... DELETE WHERE k IN ts_mat` mutation passes validation, is persisted to disk, and gets stuck permanently in `UNFINISHED` failure (`Code: 341`, inner `Code: 20: 1 at left, 2 at right`) until manually killed with `KILL MUTATION`.  Reproduces under 100% default settings on both `enable_analyzer = 1` and `enable_analyzer = 0`.  ### How to reproduce  ```sql CREATE TABLE ts_mat (x UInt32, y UInt32 MATERIALIZED x + 10) ENGINE = Set; INSERT INTO ts_mat VALUES (1), (2);  -- 1-column IN passes analysis (1 == 1 ordinary column) and fails at execution (1 at left, 2 at right): SELECT number FROM numbers(5) WHERE number IN ts_mat;  -- 2-column IN fails at analysis (2 at left, 1 at right ordinary column): SELECT number FROM numbers(5) WHERE (number, number + 10) IN ts_mat;  -- Mutation passes validation and gets trapped in UNFINISHED failure: CREATE TABLE mt (k UInt32) ENGINE = MergeTree ORDER BY k; INSERT INTO mt VALUES (1), (2), (3); ALTER TABLE mt DELETE WHERE k IN ts_mat SETTINGS mutations_sync = 1; ```  ### Actual behavior  ```text Code: 20. DB::Excep
 
-- **Issue #144813** (2026-12-22): **`parseDateTime` accepts out-of-range hours and minutes in `%z` timezone offsets**
-  *Symptoms*: ### Describe what's wrong  The MySQL-format `%z` parser accepts invalid timezone offsets such as `+0060` and `+2400`. `parseDateTimeOrNull` and `parseDateTime64OrNull` treat them as valid timestamps instead of returning `NULL`. The equivalent Joda parser already rejects these out-of-range fields.  ### How to reproduce  ```sql SELECT     parseDateTimeOrNull('2024-01-02 +0060', '%F %z', 'UTC'),     parseDateTimeOrNull('2024-01-02 +2400', '%F %z', 'UTC');  SELECT     parseDateTimeInJodaSyntaxOrNull('2024-01-02 +0060', 'yyyy-MM-dd Z', 'UTC'),     parseDateTimeInJodaSyntaxOrNull('2024-01-02 +2400', 'yyyy-MM-dd Z', 'UTC'); ```  Expected: both queries return `NULL` for both columns.  Actual: the first query returns `2024-01-01 23:00:00` and `2024-01-01 00:00:00`; the second returns `NULL` for both columns.  ### Evidence and cause  Reproduced on the `Build (arm_release)` binary of master `930d7bcc2` (`27.1.1.1302`) and the `Fast test` binary of PR #127042 at `a74bf0801` (`26.12.1.1`). This predates that PR's digit-validation change: digit validation alone does not check the ranges of numeric offset components.  In `src/Functions/parseDateTime.cpp`, `mysqlTimezoneOffset` computes `sign * (hour * 3600 + minute * 60)` without checking either component. `jodaTimezoneOffset` checks hours against `[0, 23]` and minutes against `[0, 59]`.  The missing range checks are also present in the final head of the PR that introduced `parseDateTime`.  Caused by: https://github.com/ClickHouse/ClickHous
+- **Issue #147608** (2026-12-29): **`StorageJoin` fails with `NOT_FOUND_COLUMN_IN_BLOCK` when a `JOIN` selects or filters on an `ALIAS` or virtual (`_table`, `_database`) column**
+  *Symptoms*: ### Describe the bug  When a `JOIN` (`ON` or `USING`) against a `StorageJoin` table selects or filters on an `ALIAS` column or a virtual column (`_table`, `_database`) of that `StorageJoin` table, ClickHouse fails with `NOT_FOUND_COLUMN_IN_BLOCK`, even though direct `SELECT` from the same `StorageJoin` table supports both `ALIAS` and virtual columns.  Reproduces under 100% default settings on both the new analyzer (`enable_analyzer = 1`) and the legacy analyzer (`enable_analyzer = 0`).  ### How to reproduce  ```sql CREATE TABLE tj (k UInt32, v String, a UInt32 ALIAS k + 1) ENGINE = Join(ALL, INNER, k); INSERT INTO tj VALUES (1, 'hi'), (2, 'yo');  CREATE TABLE l (k UInt32) ENGINE = Memory; INSERT INTO l VALUES (1), (2), (3);  -- Direct SELECT works for both ALIAS and virtual columns: SELECT k, v, a, _table, _database FROM tj ORDER BY k;  -- JOIN selecting ALIAS column fails: SELECT l.k, tj.a FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k;  -- JOIN USING selecting ALIAS column also fails: SELECT k, a FROM l ALL INNER JOIN tj USING (k) ORDER BY k;  -- JOIN selecting virtual columns _table or _database also fails: SELECT l.k, tj._table FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k; SELECT l.k, tj._database FROM l ALL INNER JOIN tj ON l.k = tj.k ORDER BY l.k; ```  ### Actual behavior  Direct `SELECT`: ```text 1	hi	2	tj	default 2	yo	3	tj	default ```  All four `JOIN` queries fail with: ```text Code: 10. DB::Exception: Not found column a in block. There are only columns: k
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1515,408 +1515,358 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8dacc950` (2026-12-22)
-**Commit Message**: Merge pull request #145145 from ClickHouse/revert-144883-revert-129720
+### Incident Patch 1: `029f424b` (2026-12-29)
+**Commit Message**: Merge pull request #147744 from nitzanmor/fix-vectorscan-database-leak
 
-Revert "Revert "Fix `TRUNCATE` of `ReplicatedMergeTree` hanging with concurrent lightweight updates""
+Fix a leak of the Vectorscan database when the scratch allocation fails
 
-**File**: `src/Storages/StorageReplicatedMergeTree.cpp` (modified, +32/-28)
+**File**: `src/CMakeLists.txt` (modified, +4/-0)
 ```diff
-@@ -7813,6 +7813,16 @@ String getPartNamePossiblyFake(MergeTreeDataFormatVersion format_version, const
- bool StorageReplicatedMergeTree::getFakePartCoveringAllPartsInPartition(
-     const String & partition_id, MergeTreePartInfo & part_info,
-     std::optional<EphemeralLockInZooKeeper> & delimiting_block_lock, bool for_replace_range)
-+{
-+    delimiting_block_lock = allocateBlockNumber(
-+        partition_id,
-+        getZooKeeper(),
-+        {});
-+    return getFakePartCoveringAllPartsInPartition(partition_id, part_info, delimiting_block_lock->getNumber(), for_replace_range);
-+}
+@@ -1131,6 +1131,10 @@ if (ENABLE_TESTS)
+         target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::brotli)
+     endif()
+ 
++    if (TARGET ch_contrib::vectorscan)
++        target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::vectorscan)
++    endif()
 +
-+bool StorageReplicatedMergeTree::getFakePartCoveringAllPartsInPartition(
-+    const String & partition_id, MergeTreePartInfo & part_info, Int64 delimiting_block_number, bool for_replace_range)
- {
-     /// Even if there is no data in the partition, you still need to mark the range for deletion.
-     /// - Because before executing DETACH, tasks for downloading parts to this partition can be executed.
-@@ -7824,20 +7834,11 @@ bool StorageReplicatedMergeTree::getFakePartCoveringAllPartsInPartition(
-       * NOTE: If you need to similarly support a `DROP PART` request, you will have to think of some new mechanism for it,
-       *     to guarantee this invariant.
-       */
--    Int64 right = 0;
--    Int64 mutation_version = 0;
--
--    {
--        delimiting_block_lock = allocateBlockNumber(
--            partition_id,
--            getZooKeeper(),
--            {});
--        right = delimiting_block_lock->getNumber();
--        /// Make sure we cover all parts in drop range.
--        /// There might be parts with mutation version greater than current block number
--        /// if some part mutation has been assigned after block number allocation, but before creation of DROP_RANGE entry.
--        mutation_version = MergeTreePartInfo::MAX_BLOCK_NUMBER;
--    }
-+    Int64 right = delimiting_block_number;
-+    /// Make sure we cover all parts in drop range.
-+    /// There might be parts with mutation version greater than current block number
-+    /// if some part mutation has been assigned after block number allocation, but before creation of DROP_RANGE entry.
-+    Int64 mutation_version = MergeTreePartInfo::MAX_BLOCK_NUMBER;
+     if (TARGET ch_contrib::simdjson)
+         target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::simdjson)
+     endif()
+```
+
+**File**: `src/Functions/Regexps.h` (modified, +4/-1)
+```diff
+@@ -372,6 +372,9 @@ inline RegexpsOrRejection constructRegexps(const VectorWithMemoryTracking<String
+         return rejection;
+     }
  
-     if (for_replace_range)
-     {
-@@ -10060,7 +10061,9 @@ void StorageReplicatedMergeTree::clearLockedBlockNumbersInPartition(
-                 "probably it is created by a replica that running newer version of ClickHouse. "
-                 "Cannot remove it, will wait for this lock to disappear. Upgrade remaining hosts in the cluster to address this warning.";
++    /// Frees the database if the allocation of the scratch space fails.
++    DataBasePtr database(db);
++
+     ProfileEvents::increment(ProfileEvents::RegexpWithMultipleNeedlesCreated);
  
--            if (result.data.starts_with(zookeeper_path + EphemeralLockInZooKeeper::LEGACY_LOCK_PREFIX))
-+            if (auto op = deserializeCommittingBlockOpFromString(result.data); op != CommittingBlock::Op::Unknown)
-+                LOG_INFO(log, "Block {} is locked by a concurrent {} operation, will wait for it to finish", paths_to_get[i], op);
-+            else if (result.data.starts_with(zookeeper_path + EphemeralLockInZooKeeper::LEGACY_LOCK_PREFIX))
-                 LOG_WARNING(log, old_version_warning, paths_to_get[i], result.data);
-             else
-                 LOG_WARNING(log, new_version_warning, paths_to_get[i], result.data);
-@@ -11428,18 +11431,15 @@ bool StorageReplicatedMergeTree::dropPartImpl(
- bool StorageReplicatedMergeTree::addOpsToDropAllPartsInPartition(
-     zkutil::ZooKeeper & zookeeper,
-     const String & partition_id,
-+    Int64 delimiting_block_number,
-     bool detach,
-     Coordination::Requests & ops,
-     std::vector<LogEntryPtr> & entries,
--    std::vector<EphemeralLockInZooKeeper> & delimiting_block_locks,
-     std::vector<size_t> & log_entry_ops_idx)
- {
-     MergeTreePartInfo drop_range_info;
+     /// We allocate the scratch space only once, then copy it across multiple threads with hs_clone_scratch
+@@ -383,7 +386,7 @@ inline RegexpsOrRejection constructRegexps(const VectorWithMemoryTracking<String
+     if (err != HS_SUCCESS)
+         throw Exception(ErrorCodes::CANNOT_ALLOCATE_MEMORY, "Could not allocate scratch space for vectorscan");
  
--    /// It would prevent other replicas from assigning merges which intersect locked block number.
--    std::optional<EphemeralLockInZooKeeper> delimiting_block_lock;
--
--    if (!getFakePartCoveringAllPartsInPartition(partition_id, drop_range_info, delimiting_block_lock))
-+    if (!getFakePartCoveringAllPartsInPartition(partition_id, drop_range_info, delimiting_block_number))
-     {
-         LOG_INFO(log, "Will not drop partition {}, it is empty.", partition_id);
-         return false;
-@@ -11482,8 +11482,6 @@ bool StorageReplicatedMergeTree::addOpsToDropAllPartsInPartition(
-     log_entry_ops_idx.push_back(ops.size());
-     ops.emplace_back(zkutil::makeCreateRequest(zkutil::joinZooKeeperPath(zookeeper_path, "log/log-"), entry->toString(),
-                                                zkutil::CreateMode::PersistentSequential));
--    delimiting_block_lock->getUnlockOp(ops);
--    delimiting_block_locks.push_back(std::move(*delimiting_block_lock));
-     entries.push_back(std::move(entry));
-     return true;
+-    return Regexps(db, scratch);
++    return Regexps(database.release(), scratch);
  }
-@@ -11502,14 +11500,21 @@ void StorageReplicatedMergeTree::dropAllPartsInPartitions(
-         zookeeper.get(alter_partition_version_path, &alter_partition_version_stat);
  
-         Coordination::Requests ops;
--        std::vecto
+ /// Maps string pattern vectors + edit distance to compiled vectorscan regexps. Uses the same eviction mechanism as the LocalCacheTable for
 ```
 
-**File**: `src/Storages/StorageReplicatedMergeTree.h` (modified, +4/-2)
+**File**: `src/Functions/tests/gtest_vectorscan_regexps.cpp` (added, +71/-0)
 ```diff
-@@ -892,6 +892,9 @@ class StorageReplicatedMergeTree final : public MergeTreeData
-     /// Otherwise some replica may assign merge which intersects part_info.
-     bool getFakePartCoveringAllPartsInPartition(const String & partition_id, MergeTreePartInfo & part_info,
-                                                 std::optional<EphemeralLockInZooKeeper> & delimiting_block_lock, bool for_replace_range = false);
-+    /// The same for an already allocated delimiting block number.
-+    static bool getFakePartCoveringAllPartsInPartition(const String & partition_id, MergeTreePartInfo & part_info,
-+                                                       Int64 delimiting_block_number, bool for_replace_range = false);
- 
-     /// Check for a node in ZK. If it is, remember this information, and then immediately answer true.
-     mutable std::unordered_set<std::string> existing_nodes_cache;
-@@ -913,9 +916,8 @@ class StorageReplicatedMergeTree final : public MergeTreeData
-     ReplicatedMergeTreeAddress getReplicatedMergeTreeAddress() const;
- 
-     bool addOpsToDropAllPartsInPartition(
--        zkutil::ZooKeeper & zookeeper, const String & partition_id, bool detach,
-+        zkutil::ZooKeeper & zookeeper, const String & partition_id, Int64 delimiting_block_number, bool detach,
-         Coordination::Requests & ops, std::vector<LogEntryPtr> & entries,
--        std::vector<EphemeralLockInZooKeeper> & delimiting_block_locks,
-         std::vector<size_t> & log_entry_ops_idx);
- 
-     void dropPartitions(const zkutil::ZooKeeperPtr & zookeeper, const Strings & partition_ids, bool detach, ContextPtr query_context);
+@@ -0,0 +1,71 @@
++#include "config.h"
++
++#if USE_VECTORSCAN
++
++#include <cstdlib>
++#include <optional>
++
++#include <gtest/gtest.h>
++#include <hs.h>
++
++#include <Common/Exception.h>
++#include <Common/VectorWithMemoryTracking.h>
++#include <Functions/Regexps.h>
++#include <base/scope_guard.h>
++
++namespace
++{
++
++size_t live_databases = 0;
++size_t total_databases = 0;
++
++void * allocateDatabase(size_t size)
++{
++    ++live_databases;
++    ++total_databases;
++    return malloc(size);
++}
++
++void freeDatabase(void * ptr)
++{
++    if (ptr)
++        --live_databases;
++    free(ptr);
++}
++
++void * failToAllocate(size_t)
++{
++    return nullptr;
++}
++
++}
++
++/// The compiled database must be freed when the allocation of the scratch space for it fails.
++TEST(VectorscanRegexps, DatabaseIsFreedWhenScratchAllocationFails)
++{
++    /// The allocators are global in Vectorscan. A null pointer restores the default one.
++    SCOPE_EXIT({
++        hs_set_database_allocator(nullptr, nullptr);
++        hs_set_scratch_allocator(nullptr, nullptr);
++    });
++
++    live_databases = 0;
++    total_databases = 0;
++    ASSERT_EQ(hs_set_database_allocator(allocateDatabase, freeDatabase), HS_SUCCESS);
++
++    const DB::VectorWithMemoryTracking<String> patterns{"^a", "^b"};
++    auto construct = [&] { return DB::MultiRegexps::constructRegexps<false, false>(patterns, std::nullopt); };
++
++    {
++        auto regexps = construct();
++        EXPECT_EQ(live_databases, 1);
++    }
++    EXPECT_EQ(live_databases, 0);
++
++    ASSERT_EQ(hs_set_scratch_allocator(failToAllocate, free), HS_SUCCESS);
++    EXPECT_THROW(construct(), DB::Exception);
++    EXPECT_EQ(total_databases, 2);
++    EXPECT_EQ(live_databases, 0);
++}
++
++#endif
 ```
 
-**File**: `tests/queries/0_stateless/05556_rmt_truncate_concurrent_lightweight_update.reference` (added, +5/-0)
+---
+
+### Incident Patch 2: `cf8710c0` (2026-12-29)
+**Commit Message**: Merge pull request #147727 from groeneai/groeneai/postgresql-dictionary-stored-null
+
+Fix a stored NULL read as the attribute default in a dictionary with a PostgreSQL source
+
+**File**: `src/Processors/Sources/PostgreSQLSource.cpp` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+U0: OK
-+TRUNCATE: OK
-+U1: OK
-+after truncate	0
-+after insert	10	0	0
+@@ -320,6 +320,11 @@ Chunk PostgreSQLSource<T>::generate()
+                     throw;
+                 }
+             }
++            else if (description.types[idx].second)
++            {
++                /// The sample holds the default of a dictionary attribute, which is only for a missing key.
++                columns[idx]->insertDefault();
++            }
+             else
+             {
+                 insertDefaultPostgreSQLValue(*columns[idx], *sample.column);
 ```
 
-**File**: `tests/queries/0_stateless/05556_rmt_truncate_concurrent_lightweight_update.sh` (added, +77/-0)
+**File**: `tests/queries/0_stateless/06505_postgresql_dictionary_stored_null.reference` (added, +8/-0)
 ```diff
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,8 @@
++--- HASHED
++1	(NULL,NULL,NULL,'p')
++2	('a','b',5,'c')
++3	('','x',7,'p')
++--- DIRECT
++1	(NULL,NULL,NULL,'p')
++2	('a','b',5,'c')
++3	('','x',7,'p')
+```
+
+**File**: `tests/queries/0_stateless/06505_postgresql_dictionary_stored_null.sh` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
 +#!/usr/bin/env bash
-+# Tags: zookeeper, no-replicated-database, no-shared-merge-tree
-+# no-replicated-database: two replicas of one table in one database, and the Keeper path is read directly
-+# no-shared-merge-tree: the test inspects ReplicatedMergeTree block number locks in Keeper
++# Tags: no-fasttest
++# Tag no-fasttest: needs the PostgreSQL dictionary source, which is built only with libpqxx
 +
-+# TRUNCATE must not deadlock with lightweight updates that hold block numbers in several partitions:
-+# U0 holds its block numbers while it waits for the replication queue, TRUNCATE waits for U0 and U1 waits for TRUNCATE.
++# A self-connect attempt that times out on a slow build is retried, and the failed attempt is reported at Warning.
++# The runner fails a test whose stderr is not empty, so keep only Error and above for all of this test's clients.
++CLICKHOUSE_CLIENT_SERVER_LOGS_LEVEL=error
 +
-+CURDIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 +# shellcheck source=../shell_config.sh
-+. "$CURDIR"/../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
 +
-+ZK_PATH="/clickhouse/tables/$CLICKHOUSE_TEST_ZOOKEEPER_PREFIX/t_trunc_lwu"
-+UPDATE_SETTINGS="enable_lightweight_update = 1, update_sequential_consistency = 1, update_parallel_mode = 'async'"
-+OUT_PREFIX="${CLICKHOUSE_TMP}/${CLICKHOUSE_TEST_UNIQUE_NAME}"
++# A PostgreSQL dictionary pointed at this very server: a stored NULL of a Nullable attribute is NULL, and the default
++# of the attribute is only for a missing key. An attribute that is not Nullable gets its default for both.
++# https://github.com/ClickHouse/ClickHouse/issues/147436
 +
-+function cleanup()
-+{
-+    $CLICKHOUSE_CLIENT -q "SYSTEM START REPLICATION QUEUES t_trunc_lwu_r1" 2>/dev/null
-+    wait
-+    $CLICKHOUSE_CLIENT -q "DROP TABLE IF EXISTS t_trunc_lwu_r1 SYNC; DROP TABLE IF EXISTS t_trunc_lwu_r2 SYNC" 2>/dev/null
-+    rm -f "${OUT_PREFIX}".*.out
-+}
-+trap cleanup EXIT
++USER_NAME="pg_dict_null_${CLICKHOUSE_DATABASE}"
++PG_SOURCE="host '127.0.0.1' port ${CLICKHOUSE_PORT_POSTGRESQL} user '${USER_NAME}' password 'pgpass' db '${CLICKHOUSE_DATABASE}' table 'src'"
++ATTRIBUTES="s_empty Nullable(String) DEFAULT '', s_x Nullable(String) DEFAULT 'x', n Nullable(Int32) DEFAULT 7, not_nullable String DEFAULT 'p'"
 +
-+function run_in_background()
-+{
-+    local name=$1 query=$2
-+    { $CLICKHOUSE_CLIENT -q "$query" 2>&1 && echo "OK"; } > "${OUT_PREFIX}.$name.out" &
-+}
++echo "
++DROP USER IF EXISTS ${USER_NAME};
++CREATE USER ${USER_NAME} IDENTIFIED WITH plaintext_password BY 'pgpass';
++GRANT SELECT ON ${CLICKHOUSE_DATABASE}.* TO ${USER_NAME};
 +
-+function wait_for_locks()
-+{
-+    local value_pattern=$1 expected=$2
-+    for _ in {1..600}; do
-+        [[ $($CLICKHOUSE_CLIENT -q "
-+            SELECT count() FROM system.zookeeper
-+            WHERE path IN ('$ZK_PATH/block_numbers/0', '$ZK_PATH/block_numbers/1') AND value LIKE '$value_pattern'") -ge $expected ]] && return
-+        sleep 0.1
-+    done
-+    echo "Timeout waiting for $expected block numbers with value '$value_pattern'"
-+}
++CREATE TABLE src (id UInt64, s_empty Nullable(String), s_x Nullable(String), n Nullable(Int32), not_nullable Nullable(String))
++ENGINE = MergeTree ORDER BY id;
++INSERT INTO src VALUES (1, NULL, NULL, NULL, NULL), (2, 'a', 'b', 5, 'c');
 +
-+for r in r1 r2; do
-+    $CLICKHOUSE_CLIENT -q "
-+        CREATE TABLE t_trunc_lwu_$r (p UInt8, id UInt64, v UInt64, w UInt64)
-+        ENGINE = ReplicatedMergeTree('/clickhouse/tables/$CLICKHOUSE_TEST_ZOOKEEPER_PREFIX/t_trunc_lwu', '$r') PARTITION BY p ORDER BY id
-+        SETTINGS enable_block_number_column = 1, enable_block_offset_column = 1"
-+done
++CREATE DICTIONARY d_hashed (id UInt64, ${ATTRIBUTES})
++PRIMARY KEY id SOURCE(POSTGRESQL(${PG_SOURCE})) LAYOUT(HASHED()) LIFETIME(0);
 +
-+$CLICKHOUSE_CLIENT --insert_keeper_fault_injection_probability 0 -q "INSERT INTO t_trunc_lwu_r1 SELECT number % 2, number, 0, 0 FROM numbers(100)"
-+$CLICKHOUSE_CLIENT -q "SYSTEM SYNC REPLICA t_trunc_lwu_r2"
++CREATE DICTIONARY d_direct (id UInt64, ${ATTRIBUTES})
++PRIMARY KEY id SOURCE(POSTGRESQL(${PG_SOURCE})) LAYOUT(DIRECT());
 +
-+# A part that r1 cannot fetch while its queue is stopped, so U0 waits in the replication queue holding its block numbers.
-+$CLICKHOUSE_CLIENT -q "SYSTEM STOP REPLICATION QUEUES t_trunc_lwu_r1"
-+$CLICKHOUSE_CLIENT --insert_keeper_fault_injection_probability 0 -q "INSERT INTO t_trunc_lwu_r2 VALUES (0, 1000, 0, 0)"
++SELECT '--- HASHED';
++SELECT id, dictGet('d_hashed', ('s_empty', 's_x', 'n', 'not_nullable'), id)
++FROM (SELECT arrayJoin([1, 2, 3])::UInt64 AS id) ORDER BY id;
 +
-+run_in_background U0 "UPDATE t_trunc_lwu_r1 SET v = 1 WHERE id >= 0 SETTINGS $UPDATE_SETTINGS"
-+wait_for_locks 'operation: 2%' 2
++SELECT '--- DIRECT';
++SELECT id, dictGet('d_direct', ('s_empty', 's_x', 'n', 'not_nullable'), id)
++FROM (SELECT arrayJoin([1, 2, 3])::UInt64 AS id) ORDER BY id;
 +
-+run_in_background TRUNCATE "TRUNCATE TABLE t_trunc_lwu_r1"
-+wait_for_locks '%abandonable_lock-other' 1
-+
-+run_in_background U1 "UPDATE t_trunc_lwu_r1 SET w = 1 WHERE id >= 0 SETTINGS $UPDATE_SETTINGS"
-+wait_for_locks 'operation: 2%' 4
-+
-+$CLICKHOUSE_CLIENT -q "SYSTEM START REPLICATION QUEUES t_trunc_lwu_r1"
-+wait
-+
-+for name in U0 TRUNCATE U1; do
-+    sed "s/^/$name: /" "${OUT_PREFIX}.$name.out"
-+done
-+
-+$CLICKHOUSE_CLIENT -q "SYSTEM SYNC REPLICA t_trunc_lwu_r1"
-+$CLICKHOUSE_CLIENT -q "SELECT 'after truncate', count() FROM t_trunc_lwu_r1"
-+$CLICKHOUSE_CLIENT --insert_keeper_fault_injection_probability 0 -q "INSERT INTO t_trunc_lwu_r1 SELECT number % 2, number, 0, 0 FROM numbers(10)"
-+$CLICKHOUSE_CLIENT -q "SELECT 'after insert', count(), sum(v), sum(w) FROM t_trunc_lwu_r1 SETTINGS apply_patch_parts = 1"
++DROP DICTIONARY d_hashed;
++DROP DICTIONARY d_direct;
++DROP TABLE src;
++DROP USER ${USER_NAME};
++" | $CLICKHOUSE_CLIENT
 ```
 
 ---
 
-### Incident Patch 2: `43741384` (2026-12-22)
-**Commit Message**: Merge pull request #145571 from ClickHouse/fix-idle-https-header-timeout
+### Incident Patch 3: `4dad62d6` (2026-12-29)
+**Commit Message**: Merge pull request #147800 from nauu/fix_reload_logger
 
-Close idle HTTPS connections silently on header timeout
+Fix the leak of loggers on every config reload
 
-**File**: `src/Server/HTTP/HTTPServerRequest.cpp` (modified, +5/-0)
+**File**: `src/Loggers/Loggers.cpp` (modified, +4/-6)
 ```diff
-@@ -76,6 +76,11 @@ HTTPServerRequest::HTTPServerRequest(HTTPContextPtr context, HTTPServerResponse
-             /// Writing the error response would start the timed-out TLS handshake over, on the body timeouts.
-             if (e.code() != ErrorCodes::SOCKET_TIMEOUT || secureHandshakePending(socket))
-                 throw;
-+
-+            /// A browser may open a spare TLS connection and mistake an unsolicited 400 for the response to its next request.
-+            if (socket_in->count() == 0)
-+                throw Poco::Net::NoMessageException();
-+
-             /// `HTTPServerConnection` answers 400 to this; a `DB` exception escapes its handlers.
-             throw Poco::Net::MessageException("Timeout exceeded while reading HTTP headers");
-         }
-```
-
-**File**: `tests/integration/test_http_header_limits/test.py` (modified, +11/-0)
-```diff
-@@ -1,4 +1,5 @@
- import socket
-+import ssl
- import time
- import re
- import pytest
-@@ -221,6 +222,16 @@ def test_slowloris_exceeds_timeout(started_cluster):
-     sock.close()
+@@ -432,12 +432,10 @@ void Loggers::updateLevels(Poco::Util::AbstractConfiguration & config, Poco::Log
+     // Global logging level (it can be overridden for specific loggers).
+     logger.setLevel(max_log_level);
  
- 
-+def test_idle_https_connection_closes_silently(started_cluster):
-+    """A browser can complete the TLS handshake before it has a request to send."""
-+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-+    context.check_hostname = False
-+    context.verify_mode = ssl.CERT_NONE
-+    with socket.create_connection((node.ip_address, HTTPS_PORT), timeout=30) as sock:
-+        with context.wrap_socket(sock) as tls:
-+            assert tls.recv(1) == b""
-+
-+
- def test_idle_after_partial_headers_gets_bad_request(started_cluster):
-     """The client stops writing, so it can read the response without racing the close."""
-     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-```
-
----
-
-### Incident Patch 3: `0f8cc6c5` (2026-12-22)
-**Commit Message**: Fix flaky test `test_merge_join_read_mode_does_not_depend_on_replica_statistics`
-
-The test asserts that node1, a follower that keeps the `full_sorting_merge`
-join, reads a share of the coordinated table `l`. Nothing guarantees that it
-gets one: the replicas that swapped to a hash join read `l` first, as their
-build side, while node1 first reads its in-order streams of `r`. With the
-segment size clamped to 128 marks and 40 marks per request, all 1000 marks of
-`l` are 25 requests. On a slow runner the other replicas took all of them
-before node1 asked, the coordinator cancelled node1 as unused, and node1 had
-no `QueryFinish` row, so the sum was 0 (arm_release on #128173: node1
-announced at 15.1236, all ranges were assigned at 15.2230, node1 was cancelled
-at 15.2234 without a read request). Locally node1's first read request comes
-only 2-25 ms before the last range is handed out.
-
-Run the parallel query up to 10 times, with a fresh query_id each time, and
-stop at the first attempt where node1 read marks. Each attempt still checks
-the join choices (node0 and node1 keep the merge join, node2 does not) and the
-result. Both defects the test guards still fail: without the fix of #137037
-th
-
-**File**: `tests/integration/test_parallel_replicas_snapshot_from_initiator/test.py` (modified, +51/-42)
-```diff
-@@ -114,54 +114,63 @@ def test_merge_join_read_mode_does_not_depend_on_replica_statistics(start_cluste
-                 settings={"query_plan_join_swap_table": "false", "join_algorithm": "hash"},
-             )
- 
--        for node, keeps_merge_join in [(nodes[0], True), (nodes[1], True), (nodes[2], False)]:
--            plan = node.query(
--                f"EXPLAIN actions = 1 {query}",
--                settings={
--                    "join_algorithm": "full_sorting_merge,parallel_hash",
--                    "query_plan_join_swap_table": "auto",
--                    "join_runtime_filter_min_probe_rows": 0,
--                },
--            )
--            assert (
--                "FullSortingMergeJoin" in plan
--            ) == keeps_merge_join, "the replicas must choose different joins, otherwise this test checks nothing"
+-    // Set level to all already created loggers
+-    DB::Strings names;
 -
-         nodes[0].query("SYSTEM ENABLE FAILPOINT slowdown_parallel_replicas_local_plan_read")
+-    logger.root().names(names);
+-    for (const auto & name : names)
+-        logger.root().get(name).setLevel(max_log_level);
++    // Set level to all already created loggers, in one pass under the mutex of the logger registry.
++    // Not `Poco::Logger::get` for each of them: it makes a logger owned by shared pointers permanent,
++    // so the loggers of dropped tables and finished sessions would never leave the registry.
++    Poco::Logger::setLevel(Poco::Logger::ROOT, max_log_level);
  
--        query_id = f"mj_{suffix}"
--        assert (
--            nodes[0].query(
--                query,
--                query_id=query_id,
--                settings={
--                    "enable_parallel_replicas": 1,
--                    "max_parallel_replicas": 6,
--                    "cluster_for_parallel_replicas": "parallel_replicas",
--                    "parallel_replicas_for_non_replicated_merge_tree": 1,
--                    "parallel_replicas_plan_based": 0,
--                    "automatic_parallel_replicas_mode": 0,
--                    "parallel_replicas_mark_segment_size": 1,
--                    "merge_tree_min_rows_for_concurrent_read": 1,
--                    "merge_tree_min_bytes_for_concurrent_read": 1,
--                    "join_algorithm": "full_sorting_merge,parallel_hash",
--                    "join_runtime_filter_min_probe_rows": 0,
--                    "query_plan_join_swap_table": "auto",
--                },
-+        # The hash join replicas read `l` first, as their build side, so they can take all of it before node1 asks for
-+        # a share, and node1 is then cancelled as unused.
-+        node1_read_marks = []
-+        for attempt in range(10):
-+            for node, keeps_merge_join in [(nodes[0], True), (nodes[1], True), (nodes[2], False)]:
-+                plan = node.query(
-+                    f"EXPLAIN actions = 1 {query}",
-+                    settings={
-+                        "join_algorithm": "full_sorting_merge,parallel_hash",
-+                        "query_plan_join_swap_table": "auto",
-+                        "join_runtime_filter_min_probe_rows": 0,
-+                    },
-+                )
-+                assert (
-+                    "FullSortingMergeJoin" in plan
-+                ) == keeps_merge_join, "the replicas must choose different joins, otherwise this test checks nothing"
-+
-+            query_id = f"mj_{suffix}_{attempt}"
-+            assert (
-+                nodes[0].query(
-+                    query,
-+                    query_id=query_id,
-+                    settings={
-+                        "enable_parallel_replicas": 1,
-+                        "max_parallel_replicas": 6,
-+                        "cluster_for_parallel_replicas": "parallel_replicas",
-+                        "parallel_replicas_for_non_replicated_merge_tree": 1,
-+                        "parallel_replicas_plan_based": 0,
-+                        "automatic_parallel_replicas_mode": 0,
-+                        "parallel_replicas_mark_segment_size": 1,
-+                        "merge_tree_min_rows_for_concurrent_read": 1,
-+                        "merge_tree_min_bytes_for_concurrent_read": 1,
-+                        "join_algorithm": "full_sorting_merge,parallel_hash",
-+                        "join_runtime_filter_min_probe_rows": 0,
-+                        "query_plan_join_swap_table": "auto",
-+                    },
-+                )
-+                == "1000\n"
-             )
--            == "1000\n"
--        )
+     logger.root().setLevel(max_log_level);
  
--        nodes[1].query("SYSTEM FLUSH LOGS")
--        assert (
--            int(
--                nodes[1].query(
--                    "SELECT sum(ProfileEvents['ParallelReplicasReadMarks']) FROM system.query_log "
--                    f"WHERE initial_query_id = '{query_id}' AND type = 'QueryFinish' AND NOT is_initial_query"
-+            nodes[1].query("SYSTEM FLUSH LOGS")
-+            node1_read_marks.append(
-+                int(
-+                    nodes[1].query(
-+                        "SELECT sum(ProfileEvents['ParallelReplicasReadMarks']) FROM system.query_log "
-+                        f"WHERE initial_query_id = '{query_id}' AND type = 'QueryFinish' AND NOT is_initial_query"
-+                    )
-                 )
-             )
--            > 0
--        ), "node1 keeps the merge join and must still read its share of the coordinated table"
-+            if node1_read_marks[-1] > 0:
-+                break
+```
+
+**File**: `src/Loggers/tests/gtest_loggers_update_levels.cpp` (added, +132/-0)
+```diff
+@@ -0,0 +1,132 @@
++#include <gtest/gtest.h>
 +
-+        assert (
-+            node1_read_marks[-1] > 0
-+        ), f"node1 keeps the merge join and must still read its share of th
++#include <Common/Config/ConfigHelper.h>
++#include <Common/Logger.h>
++#include <Loggers/Loggers.h>
++
++#include <Poco/AutoPtr.h>
++#include <Poco/Channel.h>
++#include <Poco/Logger.h>
++#include <Poco/Message.h>
++#include <Poco/Util/XMLConfiguration.h>
++
++#include <string>
++#include <vector>
++
++/// `Loggers::updateLevels` runs on every config reload, whatever triggered it: a change of a config file, a change
++/// of the memory available to the process (`CgroupsMemoryUsageObserver`), `SYSTEM RELOAD CONFIG`. It must not make
++/// the loggers owned by shared pointers permanent (or the loggers of dropped tables stay in the registry and every
++/// reload walks a bigger one under its mutex), and it must apply the levels of the configuration.
++
++namespace
++{
++
++using ConfigPtr = Poco::AutoPtr<Poco::Util::XMLConfiguration>;
++
++/// No log files, no console, synchronous: the loggers of the tests write nowhere.
++ConfigPtr makeConfig(const std::string & level, const std::string & levels = "")
++{
++    return DB::ConfigHelper::createFromXMLString(
++        "<clickhouse><logger><level>" + level + "</level><console>0</console><async>0</async><levels>" + levels
++        + "</levels></logger></clickhouse>");
++}
++
++std::string explicitLevel(const std::string & name, const std::string & level)
++{
++    return "<logger><name>" + name + "</name><level>" + level + "</level></logger>";
++}
++
++class LoggersUpdateLevels : public ::testing::Test
++{
++protected:
++    void SetUp() override
++    {
++        /// The tests set the levels of all loggers of the process, and the channel of the root logger: restore them
++        /// for the tests that run after. The levels are restored with `Poco::Logger::setLevel(ROOT, ...)`, under the
++        /// mutex of the registry: a pointer from `Poco::Logger::has` to a logger that the test does not own could be
++        /// left dangling by another thread that destroys the logger as soon as the mutex is released.
++        saved_root_level = Poco::Logger::root().getLevel();
++        saved_root_channel = Poco::AutoPtr<Poco::Channel>(Poco::Logger::root().getChannel(), /* shared = */ true);
++
++        application = &Poco::Logger::get("LoggersUpdateLevelsTestApplication");
++        /// The loggers that existed before the test keep their channels.
++        std::vector<std::string> existing_loggers;
++        Poco::Logger::names(existing_loggers);
++        loggers.buildLoggers(*makeConfig("information"), *application, "", existing_loggers);
++    }
++
++    void TearDown() override
++    {
++        Poco::Logger::setLevel(Poco::Logger::ROOT, saved_root_level);
++        Poco::Logger::root().setChannel(saved_root_channel.get());
++    }
++
++    Loggers loggers;
++    Poco::Logger * application = nullptr;
++
++private:
++    int saved_root_level = 0;
++    Poco::AutoPtr<Poco::Channel> saved_root_channel;
++};
++
++}
++
++/// A config reload must not make the loggers owned by shared pointers permanent.
++/// `updateLevels` used to call `Poco::Logger::get` for every logger, and `get` takes a logger over from its shared
++/// pointers: the loggers of dropped tables and finished sessions stayed in the registry forever, and every reload
++/// walked a bigger registry under its mutex. Checked both for a reload that does not change the logging configuration
++/// and for one that does.
++TEST_F(LoggersUpdateLevels, DoesNotKeepLoggersOwnedBySharedPointers)
++{
++    /// Like the logger of a table: owned by the shared pointers of the table, destroyed with it.
++    const std::string name = "LoggersUpdateLevelsTest.table (8a9e6c1e-7a4b-4f1e-9c2d-3b5f0e6a7d81)";
++    {
++        LoggerPtr table_logger = getLogger(name);
++        /// Reloads while the table exists: one without changes of the logging configuration, one with.
++        loggers.updateLevels(*makeConfig("information"), *application);
++        loggers.updateLevels(*makeConfig("debug"), *application);
++        EXPECT_EQ(table_logger->getLevel(), Poco::Message::PRIO_DEBUG);
++    }
++    /// The table is dropped: its logger must leave the registry together with the last pointer to it.
++    EXPECT_EQ(Poco::Logger::has(name), nullptr);
++}
++
++/// The levels of a changed logging configuration are applied: `logger.level` to every logger, the root and the
++/// application logger included, and `logger.levels` to the loggers it names: an existing one, one that does not exist
++/// yet (it is created), and one in the legacy syntax `<levels><name>level</name></levels>`. A logger whose entry is
++/// removed from `logger.levels` gets the global level again.
++TEST_F(LoggersUpdateLevels, AppliesChangedLevels)
++{
++    const std::string plain = "LoggersUpdateLevelsTest.plain";
++    const std::string with_level = "LoggersUpdateLevelsTest.with_level";
++    const std::string not_created = "LoggersUpdateLevelsTest.not_created_before";
++    /// The legacy syntax takes the name of the logger from the element, so it cannot contain dots.
++    const std::string legacy = "LoggersU
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #145708** (2026-12-23): Fix five notes that display raw markup in the ClickHouse docs (@alexey-milovidov)
-- **PR #145691** (2026-12-23): Backport #145571 to 26.12: Close idle HTTPS connections silently on header timeout (@robot-ch-test-poll4)
-- **PR #145690** (2026-12-23): Backport #145571 to 26.11: Close idle HTTPS connections silently on header timeout (@robot-ch-test-poll4)
-- **PR #145689** (2026-12-23): Backport #145571 to 26.10: Close idle HTTPS connections silently on header timeout (@robot-ch-test-poll4)
-- **PR #145686** (2026-12-23): Backport #138969 to 26.12: Check row id order while decoding text index posting lists (@robot-clickhouse)
-- **PR #145685** (2026-12-23): Backport #138969 to 26.11: Check row id order while decoding text index posting lists (@robot-clickhouse)
+- **PR #147942** (2026-12-29): Docs: send logs and metrics from Modal to ClickHouse Observability (@alex-fedotyev)
+- **PR #147940** (2026-12-29): Docs: send logs from Supabase to ClickHouse Observability (@alex-fedotyev)
+- **PR #147939** (2026-12-29): Docs: send traces from CircleCI to ClickHouse Observability (@alex-fedotyev)
+- **PR #147938** (2026-12-29): Docs: send traces from Vercel to ClickHouse Observability (@alex-fedotyev)
+- **PR #147933** (2026-12-29): Docs: send job traces, logs, and metrics from Buildkite to ClickHouse Observability (@alex-fedotyev)
+- **PR #147932** (2026-12-29): Docs: set a service name in the ClickStack language guides and add the Java agent steps (@alex-fedotyev)
 
 ---
 
@@ -1936,72 +1886,34 @@ th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in StorageReplicatedMergeTree.cpp
+## X. Empirical Invariant Guard in CMakeLists.txt
 
 **RULE**:
-When implementing operations in `src/Storages/StorageReplicatedMergeTree.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8dacc950`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `029f424b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/StorageReplicatedMergeTree.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-{
-    delimiting_block_lock = allocateBlockNumber(
-        partition_id,
-        getZooKeeper(),
-        {});
-    return getFakePartCoveringAllPartsInPartition(partition_id, part_info, delimiting_block_lock->getNumber(), for_replace_range);
-}
+    if (TARGET ch_contrib::vectorscan)
+        target_link_libraries(unit_tests_dbms PRIVATE ch_contrib::vectorscan)
+    endif()
 
-bool StorageReplicatedMergeTree::getFakePartCoveringAllPartsInPartition(
-    const String & partition_id, MergeTreePartInfo & part_info, Int64 delimiting_block_number, bool for_replace_range)
-    Int64 right = delimiting_block_number;
-    /// Make sure we cover all parts in drop range.
-    /// There might be parts with mutation version greater than current block number
-    /// if some part mutation has been assigned after block number allocation, but before creation of DROP_RANGE entry.
-    Int64 mutation_version = MergeTreePartInfo::MAX_BLOCK_NUMBER;
-            if (auto op = deserializeCommittingBlockOpFromString(result.data); op != CommittingBlock::Op::Unknown)
-                LOG_INFO(log, "Block {} is locked by a concurrent {} operation, will wait for it to finish", paths_to_get[i], op);
-            else if (result.data.starts_with(zookeeper_path + EphemeralLockInZooKeeper::LEGACY_LOCK_PREFIX))
-    Int64 delimiting_block_number,
-    if (
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    Int64 right = 0;
-    Int64 mutation_version = 0;
-
-    {
-        delimiting_block_lock = allocateBlockNumber(
-            partition_id,
-            getZooKeeper(),
-            {});
-        right = delimiting_block_lock->getNumber();
-        /// Make sure we cover all parts in drop range.
-        /// There might be parts with mutation version greater than current block number
-        /// if some part mutation has been assigned after block number allocation, but before creation of DROP_RANGE entry.
-        mutation_version = MergeTreePartInfo::MAX_BLOCK_NUMBER;
-    }
-            if (result.data.starts_with(zookeeper_path + EphemeralLockInZooKeeper::LEGACY_LOCK_PREFIX))
-    std::vector<EphemeralLockInZooKeeper> & delimiting_block_locks,
-    /// It would prevent other replicas from assigning merges which intersect locked block number.
-    std::optional<EphemeralLockInZooKeeper> delimiting_block_lock;
-
-    if (!getFakePartCoveringAllPartsInPartition(partition_id, drop_range_info, delimiting_block_lock))
-    delimiting_block_lock->getUnlockOp(ops);
-    delimiting_block_locks.push_back(std::move(*delimiting_block_lock));
-        std::vecto
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8dacc950` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `029f424b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T07:04:28.594Z",
+  "last_updated": "2026-12-29T07:16:50.367Z",
   "total_records": 4966,
   "domains": {
     "A": {
@@ -12779,8 +12779,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "40fdf4e57ffade6fddfa009e5917421eef000de898f1c4bdb5f7c63a1d1924ff",
-      "created_at": "2026-12-27T05:35:13.306Z"
+      "content_hash": "b57e0012ec4524d52b28cc9527c21fa9aef2451f83f766ad804688002ae6970d",
+      "created_at": "2026-12-29T07:16:26.241Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -12824,8 +12824,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "1beb492914ab247230d0c44dec3f96c6aad12b2b3ba21efbae22c7a45c99d40a",
-      "created_at": "2026-12-27T05:35:21.642Z"
+      "content_hash": "71461f3cee0b527778f4327ccec2f399168340819d548085b30b32c55b454a97",
+      "created_at": "2026-12-29T07:16:44.646Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -14555,8 +14555,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "f7967a255abd1e8278d6e5ca13989ff088c833be76653e4828316894d230f17f",
-      "created_at": "2026-12-23T18:17:49.829Z"
+      "content_hash": "679d3c04394f14ce9e3e95cbb926b37aca1e654c8bd2b074e8f919874cf9bea3",
+      "created_at": "2026-12-29T07:16:34.928Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14650,8 +14650,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "b4bd7ffb3da666bac181012f70d08f98d6028a3664a601456c221f7b5115cead",
-      "created_at": "2026-12-23T18:18:42.324Z"
+      "content_hash": "35238421dd122d794e9910119f2a872bf9ff1998c4a1259320332920fea044b7",
+      "created_at": "2026-12-29T07:16:50.367Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -27110,8 +27110,8 @@
       "title": "Search & Distribution Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-archivebox-archivebox-search-distribution-intelligence-archivebox-archivebox-cor.md",
       "repository": "ArchiveBox/ArchiveBox",
-      "content_hash": "92f97dfbfcc3529e2a67b129ebac50867fe0c31b4aa7def2ef9f31d8a12ba616",
-      "created_at": "2026-12-15T10:59:19.896Z"
+      "content_hash": "f10da0017da741f4afc3df90b6be1a68f4b3909c4e54a5f0ea6ac1b422bc13db",
+      "created_at": "2026-12-29T07:16:28.414Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-learnings-core-invariants",
@@ -27119,8 +27119,8 @@
       "title": "Search & Distribution Intelligence: archivebox-archivebox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-archivebox-archivebox-learnings-search-distribution-intelligence-archivebox-arch.md",
       "repository": "archivebox-archivebox-learnings",
-      "content_hash": "aab854fc952dcb198e5d8944b23d5d5baa9550ed654f0e0d35baa06bb66d1b6d",
-      "created_at": "2026-12-15T10:59:27.678Z"
+      "content_hash": "31bbe051ea6b7b7c2f0e7a9e43615e3e6a8a2eac1ca8196a0e0023e6ab717bc5",
+      "created_at": "2026-12-29T07:16:46.609Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-learnings-core-invariant",
@@ -43641,8 +43641,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "27196c7a964861f8fa3f65a9153cc35c1b3223667a0389efbb90dbca20da5690",
-      "created_at": "2026-12-23T04:21:07.120Z"
+      "content_hash": "74251a65bb4fd584b842bffc7dc8cdc8bc7ca1084fa05cd9bcfca9a2caf535b8",
+      "created_at": "2026-12-29T07:16:40.050Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",

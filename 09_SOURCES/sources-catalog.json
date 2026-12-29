@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "81c866f6",
+    "sourceVersion": "f25d3408",
     "license": "Apache-2.0",
-    "contentHash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
-    "lastHarvestedAt": "2026-12-27T05:35:12.308Z",
+    "contentHash": "95ecf59813af7de09dcb162903a6cdae6cdff3e02fabdf9a2e85325d170026f8",
+    "lastHarvestedAt": "2026-12-29T07:16:25.287Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "d6938504",
+    "sourceVersion": "d2f39214",
     "license": "Apache-2.0",
-    "contentHash": "7e0296660e54810b05b7722689c29201bbc5ab2213eb049c6545707c9117c449",
-    "lastHarvestedAt": "2026-12-27T19:45:34.569Z",
+    "contentHash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
+    "lastHarvestedAt": "2026-12-29T07:16:39.216Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "1332d9f7",
+    "sourceVersion": "6f0f4ca5",
     "license": "Apache-2.0",
-    "contentHash": "b9952a9a886dc32bad44bb956fc5ac8b1d4d3034f7e5c86392df334575910112",
-    "lastHarvestedAt": "2026-12-24T23:43:01.706Z",
+    "contentHash": "adbec48c0f1a74c084e0bdd30fe489011e4450045c5882a015fa8dd0b2b525bf",
+    "lastHarvestedAt": "2026-12-29T07:16:34.079Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -9283,10 +9283,10 @@
     "repository": "ArchiveBox/ArchiveBox",
     "platform": "github",
     "sourceUrl": "https://github.com/ArchiveBox/ArchiveBox",
-    "sourceVersion": "c4f8b43f",
+    "sourceVersion": "8abd4855",
     "license": "MIT",
-    "contentHash": "aeb73b20b5a2ecd898710cb844ee308edc1e2fedffc234e97654896356468af9",
-    "lastHarvestedAt": "2026-12-26T06:59:33.624Z",
+    "contentHash": "df7b55e6de1fa49598f2de54985ed8aa64888343981da12105698812fd9088ed",
+    "lastHarvestedAt": "2026-12-29T07:16:27.572Z",
     "learningId": "learn-github-archivebox-archivebox"
   },
   "buriy-python-readability": {
