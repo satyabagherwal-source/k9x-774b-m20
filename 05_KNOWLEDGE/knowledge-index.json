@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T00:21:35.157Z",
+  "last_updated": "2026-12-29T00:39:52.742Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42150,
+  "total_items": 42157,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222926,8 +222926,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "9c552050",
-      "content_hash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
+      "source_version": "2575c15c",
+      "content_hash": "f7737703eab650e17d0e9cc83b544d1f040fbdbc99450fd76f97c805ca98ead3",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223135,6 +223135,11 @@
           "number": 16335,
           "title": "pin patched versions of vulnerable transitive packages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16344,
+          "title": "bump the lint-format group across 1 directory with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223142,7 +223147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T23:31:19.484Z",
+      "verified_at": "2026-12-29T00:38:55.717Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223193,13 +223198,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
-      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "source_version": "HEAD",
-      "content_hash": "363ca450539744fd37238e2cfe3b77176d4ca74182b17efc2ce5d1c2c3758613",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "2575c15c",
+      "content_hash": "952a6c8c997118b8fe070e0630ad36c543e7ac92b49a989b147b0177225cdc94",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T23:31:39.992Z"
+      "persisted_at": "2026-12-29T00:38:58.032Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -242293,8 +242298,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "250d2c13",
-      "content_hash": "ac0b6d9cf3bba6bc59b0d9b235f5f9f55a26440e0ddb03cb62c4bf6b6364ee17",
+      "source_version": "42800df2",
+      "content_hash": "a1b59cf5c04cf538087a8e823f394cb39ccf6eb312457830fc54167524a7f066",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -242612,6 +242617,11 @@
           "number": 16291,
           "title": "bump the modules group with 8 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16343,
+          "title": "preserve falsy return values in pooled execution",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242619,7 +242629,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T16:34:34.290Z",
+      "verified_at": "2026-12-29T00:38:50.187Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242661,10 +242671,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "250d2c13",
-      "content_hash": "43910033b1cbb9e50ab60991ecdaa9a58b7a0addfe64ef68c2531e1b01309fdc",
+      "source_version": "42800df2",
+      "content_hash": "a8db4d8a0b1284e80fa42dd43f2fd8776dc7d9269821044f3be6bf09d4c4bd2a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T16:34:35.882Z"
+      "persisted_at": "2026-12-29T00:38:52.062Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -244840,8 +244850,8 @@
       "slug": "apple-foundationdb",
       "platform": "github",
       "source_url": "https://github.com/apple/foundationdb",
-      "source_version": "98ec30ab",
-      "content_hash": "af9679ca825b77dfdce4b2bb28a6f10c0ba434d5dcb86c4bfca8ee7ac1db4596",
+      "source_version": "f47553d7",
+      "content_hash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
       "dossier_path": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "promoted_rules": [
@@ -244986,7 +244996,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T23:53:07.930Z",
+      "verified_at": "2026-12-29T00:38:51.535Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245028,10 +245038,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "repository": "apple/foundationdb",
-      "source_version": "98ec30ab",
-      "content_hash": "6d30e6641e6ba3a5b9a26cd3efbcae7ec26c10a9ff0cc5df1c0ef1e0ab8b3781",
+      "source_version": "f47553d7",
+      "content_hash": "1fe0df5b6d7b356fced8f257b44f552ac00a6ed8fbc969fd89c13232b769cfdf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:53:09.142Z"
+      "persisted_at": "2026-12-29T00:38:52.854Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb",
@@ -245101,9 +245111,9 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "repository": "apple-foundationdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "17094cdfdddb006efd452de4906892bab1c700565052bf267b63e44a1211aefb",
+      "content_hash": "c8fe62d277bcc5721d4c8eb6b9b5d9cfb00058ebda1baf20bc92039e3ec983c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T23:53:19.752Z"
+      "persisted_at": "2026-12-29T00:39:52.742Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb-learnings",
@@ -256872,10 +256882,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "9c552050",
-      "content_hash": "367ff7646ce450e7993ef960b29dbd0e7e10987cde33755973c0a5b6898a2b4e",
+      "source_version": "2575c15c",
+      "content_hash": "1d5b603385efb9c288c5daec98fe8fbf6ca8c21578dd87cec9567e7540e1bcb3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T23:31:21.268Z"
+      "persisted_at": "2026-12-29T00:38:57.517Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -263745,9 +263755,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "cae93fa5f3dd2ea6c0fc632d0437d71d16e22efe8167cf0466bb210f6cc5669b",
+      "content_hash": "fc7890586231d888b9f577b198831d9b865e9ad02a963a87db943b7e46104c96",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T16:35:10.015Z"
+      "persisted_at": "2026-12-29T00:39:06.780Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -263757,9 +263767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "03339a6de74cfd8be11d1d2dd2a486211e86b652254b9ea31539f59ba84625d5",
+      "content_hash": "d5856def005edb52fa98a8ce54e94eff4c7be1ee53f88df9f1cb64811d839e47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T16:35:10.478Z"
+      "persisted_at": "2026-12-29T00:39:07.268Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -265657,8 +265667,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "5fde4452",
-      "content_hash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
+      "source_version": "5ead4faa",
+      "content_hash": "8a509988eafa0f94730926bb55c128fa3a8fdce719c947b407fcad0c8835907a",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -265841,6 +265851,11 @@
           "number": 16093,
           "title": "Let `gix-reqwest tests pass` be a required check instead",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16342,
+          "title": "flush a configuration file to disk before it replaces the original",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265848,7 +265863,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T23:19:50.505Z",
+      "verified_at": "2026-12-29T00:38:41.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265890,10 +265905,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "47eca4ec",
-      "content_hash": "296511e8860028b43a40716fc2d4bf59514537ae5ce93dee1ee565e45cc62f79",
+      "source_version": "5ead4faa",
+      "content_hash": "d059f2125684cda9893cc1c4d304eed70b58e9ed36a46c85de73f00fed3da84f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T01:28:32.774Z"
+      "persisted_at": "2026-12-29T00:38:43.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -265902,10 +265917,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "5fde4452",
-      "content_hash": "8a499cb679d91eabf6315179928d55c898261b258e809e1da79ba56935838718",
+      "source_version": "5ead4faa",
+      "content_hash": "1dcae5531c83e88db39d469380da01a46fa44109ef162ff9fcd400b04bd6f2e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T23:19:52.516Z"
+      "persisted_at": "2026-12-29T00:38:43.596Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -266087,9 +266102,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2c6336a6bb32b299ea29a895d065237571b967ff21f5c85596ff17c597b5503",
+      "content_hash": "0e5ff36d1ac31b7eb5bbe85e7d2690264f16fede12a2b35085eff27e76c991b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T01:28:53.516Z"
+      "persisted_at": "2026-12-29T00:39:03.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -266099,9 +266114,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "e654b254430892c50378dc85d84e07781075dcde5e6c5d6b99b8e534ba20145f",
+      "content_hash": "543311749082aaab8df07d9cf4aa3038124f02c2753e2a913183f637e92fc3b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T23:20:47.516Z"
+      "persisted_at": "2026-12-29T00:39:03.652Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -594291,6 +594306,96 @@
       "content_hash": "4daad52967844894b258671b17162544b5f5764b66222da12b060d27de1fbd46",
       "domain_letter": "A",
       "persisted_at": "2026-12-29T00:21:27.381Z"
+    },
+    "rule-16342": {
+      "learning_id": "rule-16342",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16342,
+      "title": "flush a configuration file to disk before it replaces the original",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "5ead4faa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:38:41.200Z"
+    },
+    "candidate_directive-flush-a-configuration-file-to-disk-before-it-replaces-the-original": {
+      "item_id": "candidate_directive-flush-a-configuration-file-to-disk-before-it-replaces-the-original",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9XDF-flush-a-configuration-file-to-disk-before-it-replaces-the-original.md",
+      "title": "flush a configuration file to disk before it replaces the original",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "5ead4faa",
+      "content_hash": "4fc8277425d326dcf12f7533fed74e32fe6357b3fdd2b40a65a3abb281f36604",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T00:38:42.485Z"
+    },
+    "rule-16343": {
+      "learning_id": "rule-16343",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16343,
+      "title": "preserve falsy return values in pooled execution",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "42800df2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:38:50.187Z"
+    },
+    "rule-16344": {
+      "learning_id": "rule-16344",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16344,
+      "title": "bump the lint-format group across 1 directory with 3 updates",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "2575c15c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:38:55.717Z"
+    },
+    "candidate_directive-bump-the-lint-format-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-lint-format-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A8JW-bump-the-lint-format-group-across-1-directory-with-3-updates.md",
+      "title": "bump the lint-format group across 1 directory with 3 updates",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "2575c15c",
+      "content_hash": "588e3cf0ce2ce287f82b81c4e3005297ea4a8e4713724d714e1883d6cda91730",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T00:38:56.973Z"
+    },
+    "candidate_directive-gix-flush-a-configuration-file-to-disk-before-it-replaces-the-original": {
+      "item_id": "candidate_directive-gix-flush-a-configuration-file-to-disk-before-it-replaces-the-original",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ACUR-gix-flush-a-configuration-file-to-disk-before-it-replaces-the-original.md",
+      "title": "gix): flush a configuration file to disk before it replaces the original",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9ba68d7cd70594ccc9565406f93b944e6955720f7a3176e64f66e4995ce33f3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T00:39:02.548Z"
+    },
+    "candidate_directive-js-preserve-falsy-return-values-in-pooled-execution": {
+      "item_id": "candidate_directive-js-preserve-falsy-return-values-in-pooled-execution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AFP1-js-preserve-falsy-return-values-in-pooled-execution.md",
+      "title": "js): preserve falsy return values in pooled execution",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c0899e79ee96bfae9d36535c7b049595407d2dba2a2a04ecc87dd4261d584f0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T00:39:06.230Z"
     }
   },
   "ai-builder-brain": {

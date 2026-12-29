@@ -59,14 +59,14 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T23:31:17.578Z",
-    "lastVerified": "2026-12-28T23:31:17.578Z",
+    "lastChecked": "2026-12-29T00:38:53.769Z",
+    "lastVerified": "2026-12-29T00:38:53.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
+    "contentHash": "f7737703eab650e17d0e9cc83b544d1f040fbdbc99450fd76f97c805ca98ead3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T00:21:26.045Z",
-    "lastVerified": "2026-12-29T00:21:26.045Z",
+    "lastChecked": "2026-12-29T00:39:01.019Z",
+    "lastVerified": "2026-12-29T00:39:01.019Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1742,14 +1742,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T16:34:32.696Z",
-    "lastVerified": "2026-12-28T16:34:32.696Z",
+    "lastChecked": "2026-12-29T00:38:48.248Z",
+    "lastVerified": "2026-12-29T00:38:48.248Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "ac0b6d9cf3bba6bc59b0d9b235f5f9f55a26440e0ddb03cb62c4bf6b6364ee17",
+    "contentHash": "a1b59cf5c04cf538087a8e823f394cb39ccf6eb312457830fc54167524a7f066",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 11,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3052,14 +3052,14 @@
     "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-26T23:19:48.969Z",
-    "lastVerified": "2026-12-26T23:19:48.969Z",
+    "lastChecked": "2026-12-29T00:38:39.183Z",
+    "lastVerified": "2026-12-29T00:38:39.183Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
+    "contentHash": "8a509988eafa0f94730926bb55c128fa3a8fdce719c947b407fcad0c8835907a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5084,11 +5084,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "apple-foundationdb": {
-    "name": "foundationdb",
+    "name": "apple/foundationdb",
     "officialUrl": "https://github.com/apple/foundationdb",
-    "lastChecked": "2026-12-27T08:20:23.266Z",
-    "revisionIdentifier": "98ec30ab",
-    "lastVerified": "2026-12-27T08:20:23.266Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-29T00:38:50.827Z",
+    "lastVerified": "2026-12-29T00:38:50.827Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mlua-rs-mlua": {
     "name": "mlua",
@@ -5780,9 +5790,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-27T14:12:34.482Z",
+    "lastChecked": "2026-12-29T00:38:42.180Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-27T14:12:34.482Z"
+    "lastVerified": "2026-12-29T00:38:42.180Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -9446,5 +9456,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tmolavi-siteprobe": {
+    "name": "siteprobe",
+    "officialUrl": "https://github.com/tmolavi/siteprobe",
+    "lastChecked": "2026-12-29T00:38:36.920Z",
+    "revisionIdentifier": "2359009a",
+    "lastVerified": "2026-12-29T00:38:36.920Z"
+  },
+  "yshrsmz-buildkonfig": {
+    "name": "BuildKonfig",
+    "officialUrl": "https://github.com/yshrsmz/BuildKonfig",
+    "lastChecked": "2026-12-29T00:38:39.423Z",
+    "revisionIdentifier": "cf62f8a4",
+    "lastVerified": "2026-12-29T00:38:39.423Z"
   }
 }

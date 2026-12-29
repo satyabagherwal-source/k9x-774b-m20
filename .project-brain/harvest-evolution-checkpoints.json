@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T00:21:35.554Z",
+  "last_updated": "2026-12-29T00:39:53.281Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T23:47:57.807Z",
@@ -88,7 +88,7 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-28T16:35:07.673Z",
+      "processed_at": "2026-12-29T00:39:04.185Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-26T23:20:45.199Z",
+      "processed_at": "2026-12-29T00:39:01.434Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1708,9 +1708,9 @@
       "staged_for_review": 0
     },
     "apple-foundationdb-learnings.md": {
-      "processed_at": "2026-12-25T23:53:18.322Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-29T00:39:51.024Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-edge0-audio8-asr-infinite-learnings.md": {
       "processed_at": "2026-12-26T07:52:58.281Z",
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14472,
-  "total_canonical_promoted": 1260,
-  "total_staged_for_review": 10702
+  "total_dossiers_evaluated": 14475,
+  "total_canonical_promoted": 1261,
+  "total_staged_for_review": 10704
 }

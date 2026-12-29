@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T01:28:53.006Z",
+  "timestamp": "2026-12-29T00:39:02.294Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T01:28:53.006Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T00:39:02.294Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gitoxidelabs-gitoxide-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `47eca4ec`  
+> **Source Version**: `5ead4faa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:28:30.133Z  
+> **Timestamp**: 2026-12-29T00:38:39.351Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:28:29.971Z  
+> **Harvest Timestamp**: 2026-12-29T00:38:39.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12285 stars
+- **Stars / Engagement**: 12298 stars
 
 ---
 
@@ -1665,11 +1665,16 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3422** (2026-12-25): **Give each module's documentation a single summary**
-  *Symptoms*: > [!NOTE] > This was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. That includes the changes, the commit messages, and this description.  The opening lines of `gix::notify` and `gix::status::monitor` run into the text after them. We noticed this while reviewing #3410, which didn't cause it: the pages already read this way, and moving the summaries only made it easier to see in the source. Looking for the same problem elsewhere turned up 14 more public modules, in nine other crates. `gix_config::format`, for example, opened with the same sentence twice.  This happens when a module is documented both where it is declared and in its own file. `rustdoc` joins the two without a paragraph break, and no existing lint we found reports it.  The first ten commits fix the documentation, one crate at a time so that each changelog gets its own entry. (This approach is similar to #2847 and #2989, which also began with a series of per-crate commits.) Where two summaries overlapped, they are combined in the module's own file.  The last two commits add a check to the `housekeeping` QA stage. On a branch with the check but not the fixes, [it fails and lists 15 modules](https://github.com/EliahKagan/gitoxide/actions/runs/51847481823/job/160292746409): the 14 above and the private `gix::status::collect`. The first two aren't listed because #3410 already put their documentation in one place, so they only needed small edits. With the fixes, [it passes](https://git
+- **Issue #3441** (2026-12-28): **Honor core.fsync across repository writes**
+  *Symptoms*: ## Tasks  This section is for Byron only. Models continuing this PR must not add, remove, check, uncheck, rename, or reorder checkboxes here.  - [x] refackiew  ----  Everything below this line was generated by `Codex GPT-6`.  Created by Codex on behalf of Byron. Byron will review before this is ready to merge.  ## Reported issue  Make `gix-fs::sync` as part of the unstable API surface as it's not used by any stable crate yet. Then wire up `core.fsync` with all consumers that Gitoxide currently supports. Create commits as needed.  ## Changes  - Gate `gix-fs::sync` and `FsyncMethod` behind `unstable` while the API is still unreleased. - Apply the configured method to loose objects, loose and packed refs, worktree indexes, packfiles, pack indexes, multi-pack indexes, and configuration files. Git also maps the multi-pack index to `pack-metadata`. - Resolve the policy when opening a repository and update it after in-memory configuration changes. Strict mode validates the method when the selection is nonempty. - Apply the index policy when Tix materializes conflicts. `batch` uses the existing full-sync fallback for individual writes. - Accept repeated `core.fsyncMethod` values of `best-effort` and `-best-effort` independently of the selected method. Best-effort traces sync errors and lets writes proceed on platforms or filesystems that reject synchronization. - Add `FileTransaction::prepare()` so GitButler can write, sync, and close the config lockfile before checkout, then publish
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"565187d5302fd666ddeae59df49c5e36342f5736","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-28T08:30:20.277821Z">2026-12-28T08:30:20.277821Z</relative-time> | `565187d` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
 
-- **Issue #3421** (2026-12-25): **Test the `wasm_github_fetch` example in a browser on CI**
-  *Symptoms*: > [!NOTE] > This was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. That includes the changes, the commit message, the checks described below, and this description.  CI doesn't build the `wasm_github_fetch` example in `gix-reqwest`, so nothing there shows when a change breaks it. That matters because the example's npm dependencies keep needing security updates. #3303 broke `npm ci`, and #3307 had to repair it. That fix and #3414 were both checked by hand. A possible next step is to replace `html-webpack-plugin` with a static `index.html`, as suggested in #3414, and a test should come before that.  This adds a `wasm-example` job to the `gix-reqwest` workflow. It opens the example's page in headless Chrome, once from the output of `npm run build` and once from `npm run serve`. Each time, the page's WebAssembly must use `gix-reqwest` to fetch a commit and hand it back to be logged to the console.  A local stub stands in for the GitHub API, whose rate limits would make the test unreliable. So the test can't detect changes to the real API.  If a web server exits before it starts listening, the test takes about 60 seconds to fail. A simple check for that would report it sooner, but would make a missing page slower to report, with a less specific message.  ## Running npm code  The test runs code from the example's npm packages, as running the example already does. It adds no packages. Because running it automatically is different from choosing to run the exam
+- **Issue #3437** (2026-12-27): **Test the compressed byte count returned by `decompress_entry()`**
+  *Symptoms*: > [!NOTE] > GPT-6.3 Astra in Codex identified this testing gap, implemented and tested the change, and drafted this description.  A search for overlooked gaps in Gitoxide's test coverage turned up an assertion in `gix-pack`'s `pack_lookup` test that **always passes**.  The test allocates a buffer of the expected decompressed size, passes it to `decompress_entry()` as a mutable slice, then checks that its length still equals the size used to allocate it. The decoder cannot change that length.  Meanwhile, the test discards the return value of `decompress_entry()`, leaving its documented behavior of reporting the number of compressed bytes consumed untested.  This change replaces the ineffective assertion with a comparison of the returned byte count against the streaming iterator's `compressed_size`.  To demonstrate the coverage gap, `decompress_entry()` was temporarily changed to report decompressed bytes written instead of compressed bytes read. All 181 default `gix-pack` tests passed. With the revised assertion, `pack_lookup` failed as intended (225 bytes reported, 151 expected). After undoing the temporary decoder change, all 181 tests passed again. 
+  **Post-Mortem & Fix Analysis**:
+  > @codex review
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"aab8a6ef59cf4ce68c86ca7a1175749ddaa9fd12","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-27T21:36:18.972524Z">2026-12-27T21:36:18.972524Z</relative-time> | `aab8a6e` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1686,293 +1691,244 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `694bec79` (2026-12-25)
-**Commit Message**: Override `renderkid`'s dependencies in the `wasm_github_fetch` example
+### Incident Patch 1: `71be1f61` (2026-12-27)
+**Commit Message**: fix(gix): flush a configuration file to disk before it replaces the original
 
-`domutils` 2.8.0 has two advisories (GHSA-42h4-gpjh-8xhf and
-GHSA-pvqx-4ghw-x6gp), fixed only in 4.1.0. It comes from
-`html-webpack-plugin` → `pretty-error` → `renderkid`, all at their
-latest versions. `renderkid` 3 requires `css-select` 4 and
-`htmlparser2` 6, which both require `domutils` 2, so Dependabot reported
-no update possible.
+`config::FileTransaction::commit()` wrote the lock file and renamed it over the
+configuration file without flushing it first. The rename is atomic, but that
+says nothing about when the content reaches the disk. A filesystem that journals
+only metadata, like NTFS or `ext4` with `data=writeback`, can persist the rename
+and the file size before the content. After a system crash or power loss, the
+file then has its full size and consists of NUL bytes, and Git refuses the
+repository with `fatal: bad config line 1 in file .git/config`. Remotes and
+branch tracking are lost.
 
-Overriding only `domutils` satisfies `npm audit` but breaks
-`pretty-error`: `css-select` 4 calls `isTag` from `domutils`, which
-version 4 no longer exports. `html-webpack-plugin` catches the resulting
-exception and shows the unformatted error, so this is easy to miss.
+A GitButler user hit this on Windows, when the machine hung right after a
+repository was opened: <https://github.com/gitbutlerapp/gitbutler/issues/17768>.
 
-Instead, this overrides `css-select` to 7 and `htmlparser2` to 12, whose
-own requirements allow the fixed `domutils`. `css-select` 7 also
-requires `css-what` 8, so the `css-what` override is no longer needed.
-The overrides apply only under `renderkid` 3, so they stop having any
-effect once that is no longer in the tree.
+The lock file is now synced before the rename, which also covers the edits `gix`
+makes itself, like removing the configuration of a deleted branch. A failed sync
+is ignored, as some network filesystems don't support it and the edit was fine
+without it so far.
 
-The new versions are ESM-only and need Node 20.19 or later, but
-`webpack-dev-server` already needs 22.15.
-
-Verified on macOS with Node.js 26.15.1, npm 11.21.3, `wasm-pack` 0.15.2
-and Rust 1.101.0: 
-
-**File**: `gix-reqwest/examples/wasm_github_fetch/package-lock.json` (modified, +93/-47)
+**File**: `gix/src/config/file_mut.rs` (modified, +4/-0)
 ```diff
-@@ -942,11 +942,18 @@
-             }
-         },
-         "node_modules/boolbase": {
--            "version": "1.0.0",
--            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
--            "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
-+            "version": "2.0.0",
-+            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
-+            "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
-             "dev": true,
--            "license": "ISC"
-+            "license": "ISC",
-+            "engines": {
-+                "node": ">=20.19.0"
-+            },
-+            "funding": {
-+                "type": "github",
-+                "url": "https://github.com/sponsors/fb55"
-+            }
-         },
-         "node_modules/browserslist": {
-             "version": "4.29.6",
-@@ -1306,19 +1313,23 @@
-             }
-         },
-         "node_modules/css-select": {
--            "version": "4.3.0",
--            "resolved": "https://registry.npmjs.org/css-select/-/css-select-4.3.0.tgz",
--            "integrity": "sha512-wPpOYtnsVontu2mODhA19JrqWxNsfdatRKd64kmpRbQgh1KtItko5sTnEpPdpSaJszTOhEMlF/RPz28qj4HqhQ==",
-+            "version": "7.0.0",
-+            "resolved": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
-+            "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
-             "dev": true,
-             "license": "BSD-2-Clause",
-             "dependencies": {
--                "boolbase": "^1.0.0",
--                "css-what": "^6.0.1",
--                "domhandler": "^4.3.1",
--                "domutils": "^2.8.0",
--                "nth-check": "^2.0.1"
-+                "boolbase": "^2.0.0",
-+                "css-what": "^8.0.0",
-+                "domhandler": "^6.0.1",
-+                "domutils": "^4.0.2",
-+                "nth-check": "^3.0.1"
-+            },
-+            "engines": {
-+                "node": ">=20.19.0"
-             },
-             "funding": {
-+                "type": "github",
-                 "url": "https://github.com/sponsors/fb55"
-             }
-         },
-@@ -1433,61 +1444,73 @@
-             }
-         },
-         "node_modules/dom-serializer": {
--            "version": "1.4.1",
--            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-1.4.1.tgz",
--            "integrity": "sha512-VHwB3KfrcOOkelEG2ZOfxqLZdfkil8PtJi4P8N2MMXucZq2yLp75ClViUlOVwyoHEDjYU433Aq+5zWP61+RGag==",
-+            "version": "3.2.0",
-+            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
-+            "integrity": "sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "domelementtype": "^2.0.1",
--                "domhandler": "^4.2.0",
--                "entities": "^2.0.0"
-+                "domelementtype": "^3.0.0",
-+                "domhandler": "^6.0.0",
-+                "entities": "^9.0.0"
-+            },
-+            "engines": {
-+                "node": ">=20.19.0"
-             },
-             "funding": {
-+                "type": "github",
-                 "url": "https://github.com/cheeriojs/dom-serializer?sponsor=1"
-             }
-         },
-         "node_modules/domelementtype": {
--            "version": "2.3.0",
--            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
--            "integrity": "sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==",
-+            "version": "3.0.0",
-+            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
-+            "integrity": "sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==",
-             "dev": true,
-             "funding": [
-                 {
-                     "type": "github",
-                     "url": "https://github.com/sponsors/fb55"
-                 }
-             ],
--            "license": "BSD-2-Clause"
-+            "license": "BSD-2-Clause",
-+            "engines": {
-+                "node": ">=20.19.0"
-+            }
-         },
-         "node_modules/domhandler": {
--            "version": "4.3.1",
--            "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-4.3.1.tgz",
--            "integrity": "sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==",
-+            "version": "6.0.1",
-+            "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
-+            "integrity": "sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==",
-             "dev": true,
-             "license": "BSD-2-Clause
-```
-
-**File**: `gix-reqwest/examples/wasm_github_fetch/package.json` (modified, +3/-2)
-```diff
-@@ -12,8 +12,9 @@
-         "webpack-dev-server": "^6.2.1"
-     },
-     "overrides": {
--        "css-select@4": {
--            "css-what": "^8.1.0"
-+        "renderkid@3": {
-+            "css-select": "^7.0.0",
-+            "htmlparser2": "^12.0.0"
-         }
-     }
- }
+@@ -61,6 +61,10 @@ impl FileTransaction {
+         self.config
+             .write_to(&mut self.lock)
+             .or_raise(|| message!("Could not write the configuration file at {path:?}"))?;
++        // Filesystems that journal only metadata, like NTFS, can persist the rename before the content. After a crash,
++        // the file then has its full size but is all NUL bytes. Some network filesystems can't sync, which isn't a
++        // reason to refuse the edit.
++        self.lock.with_mut(|file| file.sync_all()).ok();
+         self.lock
+             .commit()
+             .or_raise(|| message("Could not commit the configuration file lock"))?;
 ```
 
 ---
 
-### Incident Patch 2: `f5ea0747` (2026-12-25)
-**Commit Message**: fix(gix): identify untyped worktree writes using existing file metadata
+### Incident Patch 2: `5baf8989` (2026-12-28)
+**Commit Message**: fix(gix-tix): check close before replacing the PR cache
+
+Publish the cache through `gix_lock::File::commit_closed()` so a deferred
+write error leaves the last successful snapshot in place. Exercise cache
+publication and lockfile cleanup in the existing refresh test.
+
+**File**: `gix-tix/spec.md` (modified, +5/-4)
+```diff
+@@ -1000,10 +1000,11 @@ without trading responsiveness for metadata that is not visible.
+   Errors retain the last successful overlay with a stale indicator.
+ - PR metadata is a versioned JSON snapshot at
+   `<common-git-dir>/tix/github/<owner>/<repo>/pulls.json`, shared across worktrees
+-  and replaced through a file lock. It records PR number, title, URL, draft
+-  state, head and base repository/branch/commit IDs, modification permission,
+-  and fetch time. Repository plus PR number supplies identity; titles never
+-  determine ref or branch names. Detached display data is retained while idle.
++  and atomically replaced after successfully closing its lockfile. It records PR
++  number, title, URL, draft state, head and base repository/branch/commit IDs,
++  modification permission, and fetch time. Repository plus PR number supplies
++  identity. Titles never determine ref or branch names. Detached display data is
++  retained while idle.
+   Cached heads live under `refs/tix/github/<owner>/<repo>/pull/<number>/head`
+   and remain outside ordinary history, command-line ref-tree output, branch
+   deletion, and push actions. The interactive overlay anchors these heads with
+```
+
+**File**: `gix-tix/src/github.rs` (modified, +8/-2)
+```diff
+@@ -244,7 +244,8 @@ impl Snapshot {
+         .or_raise(|| message("could not lock PR cache"))?;
+         serde_json::to_writer_pretty(&mut lock, self).or_raise(|| message("could not write PR cache"))?;
+         lock.write_all(b"\n").or_error()?;
+-        lock.commit().or_raise(|| message("could not publish PR cache"))?;
++        lock.commit_closed()
++            .or_raise(|| message("could not publish PR cache"))?;
+         Ok(())
+     }
+ 
+@@ -873,10 +874,15 @@ mod tests {
+             remote: "origin".into(),
+             ssh: false,
+         };
++        let cache_path = Snapshot::path(&local, &selected.full_name)?;
+         assert_eq!(
+             Snapshot::load(&local, &selected)?.expect("the successful fetch persists metadata"),
+             snapshot
+         );
++        assert!(
++            !gix::lock::acquire::lock_path(&cache_path).exists(),
++            "publishing the cache consumes its lockfile"
++        );
+         assert_eq!(
+             local.head_id()?,
+             main_commit_id,
+@@ -933,7 +939,7 @@ mod tests {
+         );
+         let linked = crate::test_repository::open(linked)?;
+         assert_eq!(
+-            Snapshot::path(&local, &selected.full_name)?.canonicalize()?,
++            cache_path.canonicalize()?,
+             Snapshot::path(&linked, &selected.full_name)?.canonicalize()?,
+             "PR metadata belongs to the common repository"
+         );
+```
+
+---
+
+### Incident Patch 3: `5ad979a9` (2026-12-28)
+**Commit Message**: fix(gix): retain object-store defaults in `into_sync()`
 
 <!-- agent -->
-Windows reports saves without an object type. Status rescans the affected paths,
-but clients such as GitButler count file activity directly from notifications,
-even when status does not change.
+The resolved configuration survives conversion, but direct users of
+`ThreadSafeRepository::objects` were creating handles with the original
+store defaults. Carry the active handle defaults into the thread-safe
+store so in-memory overrides also apply to these handles.
 
-Reuse the directory check for exact create, modify and rename paths before
-merging hints. This needs no extra lookups and leaves missing paths, removals
-and widened scopes conservative.
+Separate the defaults from the shared ODB state so converting one
+repository keeps the loaded pack catalog and leaves other handles'
+settings independent. Use the opening refresh mode as the initial
+default so an unchanged repository keeps its original store.
 
 Assisted-by: GPT 6.3 Astra
 Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
 
-**File**: `gix/src/notify/mod.rs` (modified, +13/-4)
+**File**: `gix/src/open/repository.rs` (modified, +2/-1)
 ```diff
-@@ -479,8 +479,10 @@ pub struct PathChange {
-     /// `Any` also represents mixed observations or an invalidation widened to an ancestor directory;
-     /// it does not itself indicate native coverage loss.
-     pub kind: plumbing::EventKind,
--    /// The watcher's object-type hint, which must not be used to infer whether the path still exists.
-+    /// An object-type hint, which must not be used to infer whether the path still exists.
-     ///
-+    /// For creates, modifications and renames without a native type, the monitor can report
-+    /// a file when it observes a non-directory at the exact path during classification.
-     /// Widened ancestor-directory scopes use `Directory` rather than the triggering child's hint.
-     pub path_kind: plumbing::PathKind,
- }
-@@ -2374,10 +2376,17 @@ impl RepositoryMonitor {
-                         _ => path,
-                     }
-                 };
--                let (kind, path_kind) = if same_path(scope, path, self.ignore_case) {
--                    (event.kind, event.path_kind)
--                } else {
-+                let (kind, path_kind) = if !same_path(scope, path, self.ignore_case) {
-                     (EventKind::Any, PathKind::Directory)
-+                } else if event.path_kind == PathKind::Any
-+                    && directory == Some(false)
-+                    && matches!(event.kind, EventKind::Create | EventKind::Modify | EventKind::Rename)
-+                {
-+                    // Windows reports ordinary saves without a type. Reuse the directory check
-+                    // above before coalescing, so conflicting hints still become unknown.
-+                    (event.kind, PathKind::File)
-+                } else {
-+                    (event.kind, event.path_kind)
-                 };
-                 match strip_prefix(scope, root, self.ignore_case) {
-                     Some(relative)
+@@ -624,7 +624,8 @@ impl ThreadSafeRepository {
+                         ..Default::default()
+                     },
+                 )
+-                .or_error()?,
++                .or_error()?
++                .with_refresh(config.object_refresh_mode),
+             ),
+             common_dir,
+             refs,
 ```
 
-**File**: `gix/src/notify/tests.rs` (modified, +31/-0)
+**File**: `gix/src/repository/impls.rs` (modified, +1/-1)
 ```diff
-@@ -905,6 +905,37 @@ fn literal_scopes_preserve_native_hints_and_both_rename_endpoints() {
+@@ -115,7 +115,7 @@ impl From<crate::Repository> for crate::ThreadSafeRepository {
+     fn from(r: crate::Repository) -> Self {
+         crate::ThreadSafeRepository {
+             refs: r.refs,
+-            objects: r.objects.into_inner().store(),
++            objects: r.objects.store_with_handle_defaults(),
+             work_tree: r.work_tree,
+             index_path: r.index_path,
+             common_dir: r.common_dir,
+```
+
+**File**: `gix/src/repository/init.rs` (modified, +4/-1)
+```diff
+@@ -35,7 +35,10 @@ impl crate::Repository {
+         }
      }
+ 
+-    /// Convert this instance into a [`ThreadSafeRepository`][crate::ThreadSafeRepository] by dropping all thread-local data.
++    /// Convert this instance into a [`ThreadSafeRepository`][crate::ThreadSafeRepository].
++    ///
++    /// The conversion preserves in-memory configuration and the current object-handle defaults
++    /// while dropping thread-local caches, buffers, and object memory.
+     pub fn into_sync(self) -> crate::ThreadSafeRepository {
+         self.into()
+     }
+```
+
+**File**: `gix/tests/gix/repository/config/config_snapshot/mod.rs` (modified, +55/-0)
+```diff
+@@ -677,6 +677,61 @@ fn reload_keeps_opening_overrides_and_discards_runtime_edits() -> TestResult {
+     Ok(())
  }
  
 +#[test]
-+fn untyped_worktree_writes_identify_files_without_narrowing_missing_paths() -> TestResult {
-+    let fixture = gix_testtools::scripted_fixture_read_only("make_notify_repo.sh")?;
-+    let mut project = monitor();
-+    project.layout = Layout::from_repository(&open(&fixture.join("unignored"))?)?;
-+    let root = project.layout.worktree.clone().expect("fixture has a worktree");
-+    let now = Instant::now();
-+    for kind in [EventKind::Create, EventKind::Modify, EventKind::Rename] {
-+        for path in ["tracked/file", "missing"] {
-+            project.observe(&event(root.join(path), kind, PathKind::Any), true, now);
-+        }
-+        assert_eq!(
-+            project.take_changes(now).worktree,
-+            Some(Scope::Paths(vec![
-+                path_change("missing", kind, PathKind::Any),
-+                path_change("tracked/file", kind, PathKind::File),
-+            ])),
-+            "an untyped {kind:?} only gets a file hint for an observed file"
-+        );
-+    }
-+    for kind in [EventKind::Remove, EventKind::Any] {
-+        project.observe(&event(root.join("tracked/file"), kind, PathKind::Any), true, now);
-+        assert_eq!(
-+            project.take_changes(now).worktree,
-+            Some(Scope::Paths(vec![path_change("tracked/file", kind, PathKind::Any)])),
-+            "a present file cannot identify a removed or unknown object"
-+        );
-+    }
++fn thread_safe_object_store_retains_configuration_overrides() -> TestResult {
++    use std::time::Duration;
++
++    use gix::{fs::SharedPermissions, odb::store::RefreshMode, zlib::Compression};
++
++    let mut repo = named_repo("make_packed_and_loose.sh")?;
++    let packed_commit_id = repo
++        .head_commit()?
++        .parent_ids()
++        .next()
++        .expect("the head has a packed parent");
++    repo.find_commit(packed_commit_id)?;
++    let original = repo.objects.store();
++    assert!(
++        original.metrics().open_reachable_packs > 0,
++        "the store has a loaded pack"
++    );
++
++    let mut config = repo.config_snapshot_mut();
++    config.set_raw_value(Core::LOOSE_COMPRESSION, "4")?;
++    config.set_raw_value(Core::SHARED_REPOSITORY, "group")?;
++    config.set_raw_value(gitoxide::Objects::REFRESH_AFTER, "42")?;
++    config.commit()?;
++
++    let thread_safe = repo.into_sync();
++    let handle = thread_safe.objects.to_handle();
++    assert_eq!(
++        handle.loose_compression,
++        Compression::new(4).expect("valid compression level"),
++        "new handles use the overridden loose compression"
++    );
++    assert_eq!(
++        handle.shared_repository_permissions,
++        SharedPermissions::Group,
++        "new handles use the overridden sharing policy"
++    );
++    assert_eq!(
++        handle.refresh,
++        RefreshMode::AfterDuration(Duration::from_millis(42)),
++        "new handles use the overridden refresh interval"
++    );
++    assert_eq!(
++        thread_safe.objects.metrics(),
++        original.metrics(),
++        "both stores share the loaded packs and count the same live handles"
++    );
++    assert_eq!(
++        original.to_handle().shared_repository_permissions,
++        SharedPermissions::Umask,
++        "the original store keeps its own defaults"
++    );
 +    Ok(())
 +}
 +
  #[test]
- fn filesystem_directory_inference_preserves_native_hints() -> TestResult {
-     let fixture = gix_testtools::scripted_fixture_read_only("make_notify_repo.sh")?;
-```
-
----
-
-### Incident Patch 3: `1c4ccea3` (2026-12-25)
-**Commit Message**: perf(gix): build the resource cache once in `Tree::changes().stats()`
-
-`stats()` created a resource cache, and `for_each_to_obtain_tree()` created a second one.
-In a bare repository, each cache builds an index from `HEAD^{tree}`.
-Clone the first cache for the tree diff instead.
-
-**File**: `gix/src/object/tree/diff/mod.rs` (modified, +2/-1)
-```diff
-@@ -184,9 +184,10 @@ impl Platform<'_, '_> {
-     pub fn stats(&mut self, other: &Tree<'_>) -> Result<Stats> {
-         // let (mut number_of_files, mut lines_added, mut lines_removed) = (0, 0, 0);
-         let mut resource_cache = self.lhs.repo.diff_resource_cache_for_tree_diff()?;
-+        let mut tree_diff_cache = resource_cache.clone();
- 
-         let (mut files_changed, mut lines_added, mut lines_removed) = (0, 0, 0);
--        self.for_each_to_obtain_tree(other, |change| {
-+        self.for_each_to_obtain_tree_with_cache(other, &mut tree_diff_cache, |change| {
-             if let Some(counts) = change
-                 .diff(&mut resource_cache)
-                 .ok()
+ #[cfg(unix)]
+ fn shared_object_permissions_follow_configuration_and_repository_handles() -> crate::Result {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3422** (2026-12-25): Give each module's documentation a single summary (@EliahKagan)
-- **PR #3421** (2026-12-25): Test the `wasm_github_fetch` example in a browser on CI (@EliahKagan)
-- **PR #3420** (2026-12-25): various notification improvements (@Byron)
-- **PR #3419** (2026-12-25): perf: reuse the diff resource cache in stats() and hours (@g4lb)
-- **PR #3416** (2026-12-25): Benchmark common index state operations (@Byron)
-- **PR #3415** (closed): Fix Clippy warnings from Rust 1.101 (@EliahKagan)
+- **PR #3441** (2026-12-28): Honor core.fsync across repository writes (@Byron)
+- **PR #3437** (2026-12-27): Test the compressed byte count returned by `decompress_entry()` (@EliahKagan)
+- **PR #3436** (2026-12-28): fix(gix): flush a configuration file to disk before it replaces the original (@krlvi)
+- **PR #3435** (2026-12-27): Test split-index entry replacements in `gix-index` (@EliahKagan)
+- **PR #3433** (2026-12-27): feat(gix-zlib): update `sirocco` to 0.4.3 for faster decompression (@srijs)
+- **PR #3431** (2026-12-26): Retry busy exFAT detaches by device instead of mount point (@EliahKagan)
 
 ---
 
@@ -1992,75 +1948,34 @@ Clone the first cache for the tree diff instead.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Override `renderkid`'s dependencies in the `wasm_github_fetch` example
+## X. gix): flush a configuration file to disk before it replaces the original
 
 **RULE**:
-When implementing operations in `gix-reqwest/examples/wasm_github_fetch/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix/src/config/file_mut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `694bec79`: Override `renderkid`'s dependencies in the `wasm_github_fetch` example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71be1f61`: gix): flush a configuration file to disk before it replaces the original. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-reqwest/examples/wasm_github_fetch/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix/src/config/file_mut.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            "version": "2.0.0",
-            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
-            "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
-            "license": "ISC",
-            "engines": {
-                "node": ">=20.19.0"
-            },
-            "funding": {
-                "type": "github",
-                "url": "https://github.com/sponsors/fb55"
-            }
-            "version": "7.0.0",
-            "resolved": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
-            "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
-                "boolbase": "^2.0.0",
-                "css-what": "^8.0.0",
-                "domhandler": "^6.0.1",
-                "domutils": "^4.0.2",
-                "nth-check": "^3.0.1"
-            },
-            "engines": {
-                "node": ">=20.19.0"
-                "type": "github",
-            "version": "3.2.0",
-            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
-            "integrity": "sha512-qSwy2wBIDAEcElAr
+        // Filesystems that journal only metadata, like NTFS, can persist the rename before the content. After a crash,
+        // the file then has its full size but is all NUL bytes. Some network filesystems can't sync, which isn't a
+        // reason to refuse the edit.
+        self.lock.with_mut(|file| file.sync_all()).ok();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            "version": "1.0.0",
-            "resolved": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
-            "integrity": "sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==",
-            "license": "ISC"
-            "version": "4.3.0",
-            "resolved": "https://registry.npmjs.org/css-select/-/css-select-4.3.0.tgz",
-            "integrity": "sha512-wPpOYtnsVontu2mODhA19JrqWxNsfdatRKd64kmpRbQgh1KtItko5sTnEpPdpSaJszTOhEMlF/RPz28qj4HqhQ==",
-                "boolbase": "^1.0.0",
-                "css-what": "^6.0.1",
-                "domhandler": "^4.3.1",
-                "domutils": "^2.8.0",
-                "nth-check": "^2.0.1"
-            "version": "1.4.1",
-            "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-1.4.1.tgz",
-            "integrity": "sha512-VHwB3KfrcOOkelEG2ZOfxqLZdfkil8PtJi4P8N2MMXucZq2yLp75ClViUlOVwyoHEDjYU433Aq+5zWP61+RGag==",
-                "domelementtype": "^2.0.1",
-                "domhandler": "^4.2.0",
-                "entities": "^2.0.0"
-            "version": "2.3.0",
-            "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `694bec79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71be1f61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

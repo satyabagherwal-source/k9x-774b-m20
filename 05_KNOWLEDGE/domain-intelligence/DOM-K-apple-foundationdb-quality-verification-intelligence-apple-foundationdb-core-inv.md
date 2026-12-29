@@ -4,24 +4,24 @@
 {
   "source_repository": "apple/foundationdb",
   "source_url": "https://github.com/apple/foundationdb",
-  "source_version": "98ec30ab",
+  "source_version": "f47553d7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-25T23:53:08.787Z",
+  "timestamp": "2026-12-29T00:38:52.851Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apple-foundationdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `98ec30ab`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-25T23:53:08.787Z`  
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `f47553d7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T00:38:52.851Z`  
 > **Learning ID**: `learn-github-apple-foundationdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apple/foundationdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T23:53:06.476Z  
+> **Harvest Timestamp**: 2026-12-29T00:38:50.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16978 stars
+- **Stars / Engagement**: 16999 stars
 
 ---
 
@@ -1964,30 +1964,129 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98ec30ab` (2026-12-24)
-**Commit Message**: Build RocksDB trace tools only when ROCKSDB_TOOLS is ON (#14948)
+### Incident Patch 1: `f47553d7` (2026-12-28)
+**Commit Message**: Merge pull request #14998 from tclinkenbeard-oai/dev/tclinkenbeard/dd-unused-mutator
 
-ROCKSDB_TOOLS defaults to OFF and is passed to RocksDB as WITH_TOOLS and WITH_CORE_TOOLS, but was not for WITH_TRACE_TOOLS. RocksDB enables that option separately and by default, so every build still linked trace_analyzer and block_cache_trace_analyzer.
+Remove unused failed-server mutation from DD shard tracking
 
-**File**: `cmake/CompileRocksDB.cmake` (modified, +1/-0)
+**File**: `fdbserver/datadistributor/ShardsAffectedByTeamFailure.cpp` (modified, +0/-27)
 ```diff
-@@ -108,6 +108,7 @@ set(RocksDB_CMAKE_ARGS
-     -DWITH_TESTS=OFF
-     -DWITH_TOOLS=${ROCKSDB_TOOLS}
-     -DWITH_CORE_TOOLS=${ROCKSDB_TOOLS}
-+    -DWITH_TRACE_TOOLS=${ROCKSDB_TOOLS}
-     -DWITH_BENCHMARK_TOOLS=OFF
-     -DWITH_BZ2=OFF
-     -DWITH_LZ4=ON
+@@ -284,33 +284,6 @@ void ShardsAffectedByTeamFailure::assignRangeToTeams(KeyRangeRef keys, const std
+ 	finishMove(keys);
+ }
+ 
+-bool ShardsAffectedByTeamFailure::removeFailedServerForSingleRange(ShardsAffectedByTeamFailure::Team& team,
+-                                                                   const UID& id,
+-                                                                   KeyRangeRef keys) {
+-	if (team.hasServer(id)) {
+-		erase(team, keys);
+-		team.removeServer(id);
+-		insert(team, keys);
+-		return true;
+-	}
+-	return false;
+-}
+-
+-void ShardsAffectedByTeamFailure::removeFailedServerForRange(KeyRangeRef keys, const UID& serverID) {
+-	auto rs = shard_teams.intersectingRanges(keys);
+-	for (auto it = rs.begin(); it != rs.end(); ++it) {
+-		// first team vector
+-		for (auto t = it->value().first.begin(); t != it->value().first.end(); ++t) {
+-			removeFailedServerForSingleRange(*t, serverID, it->range());
+-		}
+-		// second team vector
+-		for (auto t = it->value().second.begin(); t != it->value().second.end(); ++t) {
+-			removeFailedServerForSingleRange(*t, serverID, it->range());
+-		}
+-	}
+-	check();
+-}
+-
+ auto ShardsAffectedByTeamFailure::intersectingRanges(KeyRangeRef keyRange) const -> decltype(shard_teams)::ConstRanges {
+ 	return shard_teams.intersectingRanges(keyRange);
+ }
+```
+
+**File**: `fdbserver/datadistributor/ShardsAffectedByTeamFailure.h` (modified, +0/-11)
+```diff
+@@ -51,14 +51,6 @@ class ShardsAffectedByTeamFailure : public ReferenceCounted<ShardsAffectedByTeam
+ 		bool operator==(const Team& r) const { return servers == r.servers && primary == r.primary; }
+ 		bool operator!=(const Team& r) const { return !(*this == r); }
+ 
+-		bool hasServer(const UID& id) const { return std::find(servers.begin(), servers.end(), id) != servers.end(); }
+-
+-		bool removeServer(const UID& id) {
+-			auto oldSize = servers.size();
+-			servers.erase(std::remove(servers.begin(), servers.end(), id), servers.end());
+-			return oldSize != servers.size();
+-		}
+-
+ 		std::string toString() const { return describe(servers); };
+ 	};
+ 
+@@ -134,15 +126,12 @@ class ShardsAffectedByTeamFailure : public ReferenceCounted<ShardsAffectedByTeam
+ 	// only insert into team_shards
+ 	void insert(Team team, KeyRange const& range);
+ 
+-	bool removeFailedServerForSingleRange(ShardsAffectedByTeamFailure::Team& team, const UID& id, KeyRangeRef keys);
+-
+ public:
+ 	// return the iterator that traversing all ranges
+ 	auto getAllRanges() const -> decltype(shard_teams)::ConstRanges;
+ 	auto intersectingRanges(KeyRangeRef keyRange) const -> decltype(shard_teams)::ConstRanges;
+ 	// get total shards count
+ 	size_t getNumberOfShards() const;
+-	void removeFailedServerForRange(KeyRangeRef keys, const UID& serverID);
+ };
+ 
+ #endif // FOUNDATIONDB_SHARDSAFFECTEDBYTEAMFAILURE_H
+```
+
+---
+
+### Incident Patch 2: `9534eb76` (2026-12-28)
+**Commit Message**: Merge pull request #15008 from tclinkenbeard-oai/dev/tclinkenbeard/rk-empty-hook
+
+Remove the unused Ratekeeper throttling hook
+
+**File**: `fdbserver/ratekeeper/Ratekeeper.cpp` (modified, +0/-2)
+```diff
+@@ -762,8 +762,6 @@ void Ratekeeper::updateRate(RatekeeperLimits* limits) {
+ 		zoneReasons[ss.locality.zoneId()].insert(ssLimitReason);
+ 	}
+ 
+-	tagThrottler->updateThrottling(storageQueueInfo);
+-
+ 	std::set<Optional<Standalone<StringRef>>> ignoredMachines;
+ 	for (auto ss = storageTpsLimitReverseIndex.begin();
+ 	     ss != storageTpsLimitReverseIndex.end() && ss->first < limits->tpsLimit;
+```
+
+**File**: `fdbserver/ratekeeper/TagThrottler.h` (modified, +0/-2)
+```diff
+@@ -36,7 +36,6 @@ class ITagThrottler {
+ 	virtual int64_t manualThrottleCount() const = 0;
+ 	virtual bool isAutoThrottlingEnabled() const = 0;
+ 	virtual Future<Void> tryUpdateAutoThrottling(StorageQueueInfo const&) = 0;
+-	virtual void updateThrottling(Map<UID, StorageQueueInfo> const&) = 0;
+ };
+ 
+ class TagThrottler : public ITagThrottler {
+@@ -56,5 +55,4 @@ class TagThrottler : public ITagThrottler {
+ 	int64_t manualThrottleCount() const override;
+ 	bool isAutoThrottlingEnabled() const override;
+ 	Future<Void> tryUpdateAutoThrottling(StorageQueueInfo const&) override;
+-	void updateThrottling(Map<UID, StorageQueueInfo> const&) override {}
+ };
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15021** (closed): Make RandomMoveKeys restore the data distribution mode only if unchanged (@arnav-ag)
+- **PR #15020** (closed): Add owner-tagged data distribution holds (@arnav-ag)
+- **PR #15008** (2026-12-28): Remove the unused Ratekeeper throttling hook (@tclinkenbeard-oai)
+- **PR #14999** (2026-12-28): Advance MockS3 listings with V2 tokens and reject stalled pages (@tclinkenbeard-oai)
+- **PR #14998** (2026-12-28): Remove unused failed-server mutation from DD shard tracking (@tclinkenbeard-oai)
 - **PR #14949** (2026-12-24): [release-8.0] Retry HTTP 408 and 504 responses in blob store requests (#14790) (@arnav-ag)
-- **PR #14948** (2026-12-24): Build RocksDB trace tools only when `ROCKSDB_TOOLS` is on (@arnav-ag)
-- **PR #14928** (closed): [release-7.4] Restore range files with one clear per transaction, and skip it when the span is empty (@nos-a)
-- **PR #14927** (closed): [release-7.4] Stop audit tasks that outlive their audit or their data distributor (@nos-a)
-- **PR #14926** (closed): [release-7.4] Add CompareBackups workload for dual-backup validation (@nos-a)
-- **PR #14925** (closed): [release-7.4] Make the validate_restore audit retry transient reads and compare through a common boundary (@nos-a)
 
 ---
 
@@ -2001,37 +2100,6 @@ ROCKSDB_TOOLS defaults to OFF and is passed to RocksDB as WITH_TOOLS and WITH_CO
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Build RocksDB trace tools only when ROCKSDB_TOOLS is ON
-
-**RULE**:
-When implementing operations in `cmake/CompileRocksDB.cmake`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `98ec30ab`: Build RocksDB trace tools only when ROCKSDB_TOOLS is ON. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmake/CompileRocksDB.cmake`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-    -DWITH_TRACE_TOOLS=${ROCKSDB_TOOLS}
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98ec30ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

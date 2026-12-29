@@ -22500,3 +22500,8 @@ Every entry in this ledger must capture:
 | `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `4faa5970` | Multi-dimensional audit evidence | 2026-12-29T00:21:11.579Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a502f930` | Multi-dimensional audit evidence | 2026-12-29T00:21:17.930Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ef868611` | Multi-dimensional audit evidence | 2026-12-29T00:21:21.242Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `5ead4faa` | Multi-dimensional audit evidence | 2026-12-29T00:38:41.937Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `42800df2` | Multi-dimensional audit evidence | 2026-12-29T00:38:50.852Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `f47553d7` | Multi-dimensional audit evidence | 2026-12-29T00:38:52.289Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `2575c15c` | Multi-dimensional audit evidence | 2026-12-29T00:38:56.439Z |
+| `learn-dom-d-416b23fb` | `project://apple-foundationdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apple-foundationdb-learnings.md` | 2026-12-29T00:39:51.024Z |

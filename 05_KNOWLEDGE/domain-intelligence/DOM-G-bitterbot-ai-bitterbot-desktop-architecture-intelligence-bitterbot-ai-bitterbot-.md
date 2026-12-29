@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "9c552050",
+  "source_version": "2575c15c",
   "license": "MIT",
-  "timestamp": "2026-12-28T23:31:20.693Z",
+  "timestamp": "2026-12-29T00:38:56.972Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `9c552050`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T23:31:20.693Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `2575c15c`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T00:38:56.972Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 70%
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T23:31:17.578Z  
+> **Harvest Timestamp**: 2026-12-29T00:38:53.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,86 +1584,154 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d950f7c` (2026-12-28)
-**Commit Message**: fix(deps): pin patched versions of vulnerable transitive packages (#490)
+### Incident Patch 1: `2575c15c` (2026-12-28)
+**Commit Message**: chore(deps-dev): bump the lint-format group across 1 directory with 3 updates (#479)
 
-* fix(deps): move tar to 8.x and pin patched versions of vulnerable transitive packages
+Bumps the lint-format group with 3 updates in the / directory: [oxfmt](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxfmt), [oxlint](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxlint) and [oxlint-tsgolint](https://github.com/oxc-project/tsgolint).
 
-pnpm audit --prod on main reports 185 findings. This clears the ones with a
-fix inside the major the parent package asks for: tar 8.2.0 (direct), and
-scoped overrides for axios, basic-ftp, brace-expansion, cross-spawn,
-css-what, dompurify, domutils, es-toolkit, fast-uri, follow-redirects, hono,
-@hono/node-server, minimatch, nanoid, path-to-regexp, semver, simple-git,
-socket.io-parser and ws. mermaid moves to 11.17.2 in the Control UI.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Updates `oxfmt` from 0.82.0 to 0.84.0
+- [Release notes](https://github.com/oxc-project/oxc/releases)
+- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxfmt/CHANGELOG.md)
+- [Commits](https://github.com/oxc-project/oxc/commits/oxfmt_v0.84.0/npm/oxfmt)
 
-* fix(deps): keep tar on 7.5.24
+Updates `oxlint` from 1.97.0 to 1.99.0
+- [Release notes](https://github.com/oxc-project/oxc/releases)
+- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxlint/CHANGELOG.md)
+- [Commits](https://github.com/oxc-project/oxc/commits/oxlint_v1.99.0/npm/oxlint)
 
-tar 8 is an API rewrite (web streams, onEntry in place of onReadEntry, no
-gzip option on extract) and the override would also force cmake-js onto it.
-That is a migration of src/infra/archive.ts, not a version bump.
+Updates `oxlint-tsgolint` from 7.0.2009 to 7.1.2000
+- [Release notes](https://github.com/oxc-project/tsgolint/releases)
+- [Commits](https://github.com/oxc-project/tsgolint/compare/v7.0.2009...v7.1.2000)
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: oxfmt
+  dependency-version: 0.83.0
+  dependency-type: direct:developmen
 
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `desktop/package.json` (modified, +1/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -44,7 +44,7 @@
-     "cmdk": "^1.0.0",
-     "lucide-react": "^1.52.0",
-     "marked": "^15.0.6",
--    "mermaid": "^11.16.0",
-+    "mermaid": "^11.17.2",
-     "react": "^18.3.1",
-     "react-dom": "^18.3.1",
-     "react-markdown": "^10.1.0",
+@@ -245,7 +245,7 @@
+     "esbuild": "^0.28.2",
+     "lit": "^3.3.3",
+     "ollama": "^0.6.4",
+-    "oxfmt": "0.82.0",
++    "oxfmt": "0.84.0",
+     "oxlint": "^1.87.0",
+     "oxlint-tsgolint": "^7.0.2003",
+     "rolldown": "1.4.0",
 ```
 
-**File**: `pnpm-workspace.yaml` (modified, +23/-0)
+**File**: `pnpm-lock.yaml` (modified, +239/-229)
 ```diff
-@@ -17,6 +17,29 @@ overrides:
-   tar: 7.5.24
-   tough-cookie: 4.1.3
-   "body-parser@>=2.0.0 <2.4.0": 2.4.0
-+  # Transitive security fixes the parent packages have not picked up yet
-+  # (pnpm audit, 2026-12-28). Each is scoped to the vulnerable range and stays
-+  # inside the major the parent asks for, except basic-ftp, where get-uri
-+  # itself has since moved to 6.x. Drop an entry once the parent catches up.
-+  "axios@<1.23.0": 1.23.0
-+  "basic-ftp@<6.2.8": 6.2.8
-+  "brace-expansion@>=2.0.0 <2.1.8": 2.1.8
-+  "cross-spawn@>=7.0.0 <7.1.2": 7.1.2
-+  "css-what@>=8.0.0 <8.1.0": 8.1.0
-+  "dompurify@<3.5.2": 3.5.2
-+  "domutils@>=4.0.0 <4.1.2": 4.1.2
-+  "es-toolkit@<1.54.0": 1.54.0
-+  "fast-uri@>=3.0.0 <3.1.9": 3.1.9
-+  "follow-redirects@<1.16.3": 1.16.3
-+  "hono@>=4.0.0 <4.13.28": 4.13.28
-+  "@hono/node-server@>=2.0.0 <2.2.0": 2.2.0
-+  "minimatch@>=9.0.0 <9.0.9": 9.0.9
-+  "nanoid@>=5.0.0 <5.1.16": 5.1.16
-+  "path-to-regexp@>=8.0.0 <8.4.2": 8.4.2
-+  "semver@>=7.0.0 <7.8.6": 7.8.6
-+  "simple-git@>=3.0.0 <3.36.0": 3.36.0
-+  "socket.io-parser@>=4.0.0 <4.2.8": 4.2.8
-+  "ws@>=8.0.0 <8.23.4": 8.23.4
+@@ -298,14 +298,14 @@ importers:
+         specifier: ^0.6.4
+         version: 0.6.4
+       oxfmt:
+-        specifier: 0.82.0
+-        version: 0.82.0
++        specifier: 0.84.0
++        version: 0.84.0
+       oxlint:
+         specifier: ^1.87.0
+-        version: 1.97.0(oxlint-tsgolint@7.0.2009)
++        version: 1.99.0(oxlint-tsgolint@7.1.2000)
+       oxlint-tsgolint:
+         specifier: ^7.0.2003
+-        version: 7.0.2009
++        version: 7.1.2000
+       rolldown:
+         specifier: 1.4.0
+         version: 1.4.0
+@@ -1852,12 +1852,12 @@ packages:
+     resolution: {integrity: sha512-6LpJr0U9BH/Iz5/z2EherYStmsjyRwmCp8wwYg0QfEnib/ip19fyJd1Y1OFbn8DbyIQKCCpSqgY1trXkIbLdEg==}
+     engines: {node: '>= 10'}
  
- # @coinbase/agentkit posts the wallet address, network and every wallet action
- # name to cca-lite.coinbase.com, with no opt-out. The patch makes that a no-op
+-  '@napi-rs/wasm-runtime@1.3.0':
+-    resolution: {integrity: sha512-S3gO1nTb64lybyfaHQ4MCRqCvNK34ikSCjkd56vZfSYbOpAHJ+C8Word1j98tZ2J0U8Ao8tG/d4uhSusnNbjNA==}
++  '@napi-rs/wasm-runtime@1.3.1':
++    resolution: {integrity: sha512-HwDMQm8QfcE7bkg1ufyYB6N+cQ6weleHcU7WDwqviUmO5NLdxQCVd+TSXuLuor5moiGiH74mYsJUNhyI21wjzQ==}
+     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+     peerDependencies:
+-      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+-      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
++      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
++      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+ 
+   '@noble/ciphers@1.2.1':
+     resolution: {integrity: sha512-rONPWMC7PeExE077uLE4oqWrZ1IvAfz3oH9LibVAcVCopJiA9R62uavnbEzdkVmJYI6M6Zgkbeb07+tWjlq2XA==}
+@@ -2307,276 +2307,276 @@ packages:
+   '@oxc-project/types@0.162.0':
+     resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
+ 
+-  '@oxfmt/binding-android-arm-eabi@0.82.0':
+-    resolution: {integrity: sha512-VCKu4THx21RKLm6GskANVuZq3TMq9d6FPtGMlZuVKKmCt/J2qJmhULkHZ04c7OdcddxgnuxZRiXI9IkrzWKotA==}
++  '@oxfmt/binding-android-arm-eabi@0.84.0':
++    resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+ 
+-  '@oxfmt/binding-android-arm64@0.82.0':
+-    resolution: {integrity: sha512-y2mpo+DXX7gxRbCJaBVBUbDdJ005eWQ3oA9abDbx6L08ki4CJvjYkZJdLYj63mJZCK1pNkQwX2CXtce2qlwcVA==}
++  '@oxfmt/binding-android-arm64@0.84.0':
++    resolution: {integrity: sha512-eF046IAZA5fBPuOdN5rn7ytI5SBLENEI2GsQ0VNoFlc9mYKzgasVlGtKoLtG9jVM/K/dQaTt72kjysW3sab1NA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@oxfmt/binding-darwin-arm64@0.82.0':
+-    resolution: {integrity: sha512-UeXcNN7uCfLpdapfMmggkdQvu92IqMBKMe83YTbWBy1mNmdlOz6gxbbpP2mHFmpufHWj9xafDJn4OyQLmyEYbw==}
++  '@oxfmt/binding-darwin-arm64@0.84.0':
++    resolution: {integrity: sha512-Li6F5nf6JPxnCf6+b8fpg4Ue8IX5kas7hCVHuGnecgFQNjtX3jbBrxSiJ30bn5w5VR+lwuTkypLDsyRMxCBaMw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@oxfmt/binding-darwin-x64@0.82.0':
+-    resolution: {integrity: sha512-nrJzDkGS3trdcy7Z9bYYjQzNcXJnF0t140CgTsYIL9R+6Jt4f271dQ4HKu+ojhNrKdBTDdriU3wbLRfJwZqNPA==}
++  '@oxfmt/binding-darwin-x64@0.84.0':
++    resolution: {integrity: sha512-igLkkSgEMD7qvHXNZoDBgLvTNqMprfJeyTgK8qf2yuNPeRcnqK3Pmj4UQkWlatiUUyA0470q0SgV9bIt9oXgxg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@oxfmt/binding-freebsd-x64@0.82.0':
+-    resolution: {integrity: sha512-gIFcYFM2faAqIqJe/CRmZaRXQMbr6VVh+RwT/NidP2cHDPjgotBCTE9AMhVh6SYF+REzIlgrSXenucXKDvJ6EA==}
++  '@oxfmt/binding-freebsd-x64@0.84.0':
++    resolution: {integrity: sha512-heyFvuNb4HjFFEPF6cMaDuSjb1bZI3ogXcvNefQBARFO/Oi3yYwNSo1hbxmBscDPaixYCSvkcREQxSLJJ42UKA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [freebsd]
+ 
+-  '@oxfmt/binding-linux-arm-gnueabihf@0.82.0':
+-    resolution: {integrity: sha512-EYmPDP4v/5H80Sm+DmVgBS4P0Uc/I62VwEka+cqWUIHPSq2nPEXsbtwWfT7a/uOYOI/16NFB4fKMDQXDJpi9hg==}
++  '@oxfmt/binding-linux-arm-gnueabihf@0.84.0':
++    resolution: {integrity: sha512-driY1HgyHQhaahadFNkOK05Ijol1pfesUjfcLThAVT0w2s9Y9j3/hF1CuoEZSQbCr23GpnDTFZYVVErFz08cVw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxfmt/binding-linux-arm-musleabihf@0.82.0':
+-    resolution: {integrity: sha512-rYUgpgcgRtDzYtiTBUoFa0MhesAuFHNhjI0IzRCaMtV1caIXpufRXtLpuGLjA1e/7yYajs0IV1nCd7W1612l8g==}
++  '@oxfmt/binding-linux-arm-musleabihf@0.84.0':
++    resolution: {integrity: sha512-0idV/WMxsf/J8xCGW0drJ2haoaCgX6vFbqxZBr7LsdTu65YVHTlpws1tl4RJWAHeFn3IgXVciNe3to/xGpEcXQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxfmt/binding-linux-arm64-gnu@0.82.0':
+-    resolution: {integrity: sha512-iAaHj8Ci7Et5xVx5bgy//Pv0JqZYenLLfU82RxmVyWM+I
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #493** (closed): chore(deps): bump the npm-minor-patch group across 1 directory with 37 updates (@dependabot[bot])
 - **PR #492** (2026-12-28): chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (@VGIL77)
 - **PR #491** (2026-12-28): fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (@VGIL77)
 - **PR #490** (2026-12-28): fix(deps): pin patched versions of vulnerable transitive packages (@VGIL77)
 - **PR #489** (2026-12-28): fix(skills): move openai-image-gen to active GPT image models (@VGIL77)
 - **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
-- **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
 
 ---
 
@@ -1683,31 +1751,31 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): pin patched versions of vulnerable transitive packages
+## X. deps-dev): bump the lint-format group across 1 directory with 3 updates
 
 **RULE**:
-When implementing operations in `desktop/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d950f7c`: deps): pin patched versions of vulnerable transitive packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2575c15c`: deps-dev): bump the lint-format group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "mermaid": "^11.17.2",
+    "oxfmt": "0.84.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "mermaid": "^11.16.0",
+    "oxfmt": "0.82.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d950f7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2575c15c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

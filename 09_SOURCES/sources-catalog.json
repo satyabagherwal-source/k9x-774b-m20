@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "9c552050",
+    "sourceVersion": "2575c15c",
     "license": "MIT",
-    "contentHash": "c8081249eb01e2c5a8263afa52b0667cc0ebdadf1fb06d30df4b2a07647f10c2",
-    "lastHarvestedAt": "2026-12-28T23:31:20.165Z",
+    "contentHash": "f7737703eab650e17d0e9cc83b544d1f040fbdbc99450fd76f97c805ca98ead3",
+    "lastHarvestedAt": "2026-12-29T00:38:56.439Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "250d2c13",
+    "sourceVersion": "42800df2",
     "license": "MIT",
-    "contentHash": "ac0b6d9cf3bba6bc59b0d9b235f5f9f55a26440e0ddb03cb62c4bf6b6364ee17",
-    "lastHarvestedAt": "2026-12-28T16:34:34.906Z",
+    "contentHash": "a1b59cf5c04cf538087a8e823f394cb39ccf6eb312457830fc54167524a7f066",
+    "lastHarvestedAt": "2026-12-29T00:38:50.852Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "5fde4452",
+    "sourceVersion": "5ead4faa",
     "license": "Apache-2.0",
-    "contentHash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
-    "lastHarvestedAt": "2026-12-26T23:19:51.116Z",
+    "contentHash": "8a509988eafa0f94730926bb55c128fa3a8fdce719c947b407fcad0c8835907a",
+    "lastHarvestedAt": "2026-12-29T00:38:41.937Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "98ec30ab",
+    "sourceVersion": "f47553d7",
     "license": "Apache-2.0",
-    "contentHash": "af9679ca825b77dfdce4b2bb28a6f10c0ba434d5dcb86c4bfca8ee7ac1db4596",
-    "lastHarvestedAt": "2026-12-25T23:53:08.386Z",
+    "contentHash": "287ffada66f332474768288aca863ab0732ff1258f971f5507518474deece88b",
+    "lastHarvestedAt": "2026-12-29T00:38:52.289Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {

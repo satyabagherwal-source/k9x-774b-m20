@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T16:35:09.321Z",
+  "timestamp": "2026-12-29T00:39:05.962Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T16:35:09.321Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T00:39:05.962Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `250d2c13`  
+> **Source Version**: `42800df2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T16:34:32.703Z  
+> **Timestamp**: 2026-12-29T00:38:48.255Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T16:34:32.696Z  
+> **Harvest Timestamp**: 2026-12-29T00:38:48.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34079 stars
+- **Stars / Engagement**: 34093 stars
 
 ---
 
@@ -61,6 +61,37 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: go.mod, README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `internal/pdcp/utils.go`
+```
+package pdcp
+
+import (
+	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
+	urlutil "github.com/projectdiscovery/utils/url"
+)
+
+func getScanDashBoardURL(id string, teamID string) string {
+	ux, _ := urlutil.Parse(pdcpauth.DashBoardURL)
+	ux.Path = "/scans/" + id
+	if ux.Params == nil {
+		ux.Params = urlutil.NewOrderedParams()
+	}
+	if teamID != "" {
+		ux.Params.Add("team_id", teamID)
+	} else {
+		ux.Params.Add("team_id", NoneTeamID)
+	}
+	ux.Update()
+	return ux.String()
+}
+
+type uploadResponse struct {
+	ID      string `json:"id"`
+	Message string `json:"message"`
+}
+
+```
 
 ### Core Architecture Module: `internal/server/requests_worker.go`
 ```
@@ -2019,175 +2050,472 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `250d2c13` (2026-12-28)
-**Commit Message**: chore(deps): bump the modules group with 8 updates (#9297)
+### Incident Patch 1: `42800df2` (2026-12-28)
+**Commit Message**: fix(js): preserve falsy return values in pooled execution (#9289)
 
-Bumps the modules group with 8 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [github.com/projectdiscovery/clistats](https://github.com/projectdiscovery/clistats) | `0.1.13` | `0.1.14` |
-| [github.com/projectdiscovery/gologger](https://github.com/projectdiscovery/gologger) | `1.1.80` | `1.1.81` |
-| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.109` | `0.0.110` |
-| [github.com/projectdiscovery/networkpolicy](https://github.com/projectdiscovery/networkpolicy) | `0.1.63` | `0.1.64` |
-| [github.com/projectdiscovery/ratelimit](https://github.com/projectdiscovery/ratelimit) | `0.1.4` | `0.1.5` |
-| [github.com/projectdiscovery/retryablehttp-go](https://github.com/projectdiscovery/retryablehttp-go) | `1.3.40` | `1.3.41` |
-| [github.com/projectdiscovery/tlsx](https://github.com/projectdiscovery/tlsx) | `1.5.3` | `1.5.4` |
-| [github.com/projectdiscovery/wappalyzergo](https://github.com/projectdiscovery/wappalyzergo) | `0.3.14` | `0.3.15` |
-
-
-Updates `github.com/projectdiscovery/clistats` from 0.1.13 to 0.1.14
-- [Release notes](https://github.com/projectdiscovery/clistats/releases)
-- [Co
-
-**File**: `go.mod` (modified, +12/-12)
+**File**: `pkg/js/compiler/pool.go` (modified, +20/-1)
 ```diff
-@@ -75,36 +75,37 @@ require (
- 	github.com/ory/dockertest/v3 v3.12.0
- 	github.com/pkg/errors v0.9.1
- 	github.com/praetorian-inc/fingerprintx v1.1.15
--	github.com/projectdiscovery/clistats v0.1.13
-+	github.com/projectdiscovery/clistats v0.1.14
- 	github.com/projectdiscovery/dsl v0.10.0
- 	github.com/projectdiscovery/fastdialer v0.6.8
-+	github.com/projectdiscovery/freeport v0.0.8
- 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
- 	github.com/projectdiscovery/go-rsync v0.0.0-20261209213721-efaf0bfaaaef
- 	github.com/projectdiscovery/goflags v0.2.5
- 	github.com/projectdiscovery/goimpacket v0.1.1-0.20261104085503-b980638a906e
- 	github.com/projectdiscovery/goja v0.0.0-20261209214201-1bd432ee394c
- 	github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e
- 	github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da
--	github.com/projectdiscovery/gologger v1.1.80
-+	github.com/projectdiscovery/gologger v1.1.81
- 	github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956
- 	github.com/projectdiscovery/gozero v0.1.1
--	github.com/projectdiscovery/hmap v0.0.109
-+	github.com/projectdiscovery/hmap v0.0.110
- 	github.com/projectdiscovery/httpx v1.13.1
- 	github.com/projectdiscovery/interactsh v1.4.2-0.20261211162655-52d9b9af7b41
- 	github.com/projectdiscovery/jarm-go v0.0.0-20261024230946-287503242a0b
- 	github.com/projectdiscovery/mapcidr v1.1.97
--	github.com/projectdiscovery/networkpolicy v0.1.63
--	github.com/projectdiscovery/ratelimit v0.1.4
-+	github.com/projectdiscovery/networkpolicy v0.1.64
-+	github.com/projectdiscovery/ratelimit v0.1.5
- 	github.com/projectdiscovery/rawhttp v0.3.6
- 	github.com/projectdiscovery/retryabledns v1.1.1
--	github.com/projectdiscovery/retryablehttp-go v1.3.40
-+	github.com/projectdiscovery/retryablehttp-go v1.3.41
- 	github.com/projectdiscovery/rod v0.117.0
- 	github.com/projectdiscovery/sarif v0.1.0
--	github.com/projectdiscovery/tlsx v1.5.3
-+	github.com/projectdiscovery/tlsx v1.5.4
- 	github.com/projectdiscovery/uncover v1.2.1
- 	github.com/projectdiscovery/useragent v0.0.110
- 	github.com/projectdiscovery/utils v0.12.2
--	github.com/projectdiscovery/wappalyzergo v0.3.14
-+	github.com/projectdiscovery/wappalyzergo v0.3.15
- 	github.com/projectdiscovery/yamldoc-go v1.0.11
- 	github.com/redis/go-redis/v9 v9.19.0
- 	github.com/remeh/sizedwaitgroup v1.0.0
-@@ -119,7 +120,7 @@ require (
- 	github.com/syndtr/goleveldb v1.0.0
- 	github.com/trivago/tgo v1.0.7
- 	github.com/yassinebenaid/godump v0.11.1
--	github.com/zmap/zcrypto v0.0.0-20261015050653-aa1de3126e87
-+	github.com/zmap/zcrypto v0.0.0-20261025225231-4cf7949d2321
- 	github.com/zmap/zgrab2 v0.1.8
- 	gitlab.com/gitlab-org/api/client-go v1.9.1
- 	go.dw1.io/x/net/http/cache v0.2.0
-@@ -219,7 +220,7 @@ require (
- 	github.com/cheggaaa/pb/v3 v3.1.7 // indirect
- 	github.com/chzyer/readline v1.5.1 // indirect
- 	github.com/cloudflare/cfssl v1.7.1 // indirect
--	github.com/cloudflare/circl v1.6.3 // indirect
-+	github.com/cloudflare/circl v1.6.4 // indirect
- 	github.com/cloudwego/base64x v0.1.6 // indirect
- 	github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 // indirect
- 	github.com/cnf/structhash v0.0.0-20250313080605-df4c6cc74a9a // indirect
-@@ -249,7 +250,7 @@ require (
- 	github.com/felixge/fgprof v0.9.5 // indirect
- 	github.com/felixge/httpsnoop v1.0.4 // indirect
- 	github.com/gabriel-vasile/mimetype v1.4.8 // indirect
--	github.com/gaissmai/bart v0.30.0 // indirect
-+	github.com/gaissmai/bart v0.31.2 // indirect
- 	github.com/geoffgarside/ber v1.2.0 // indirect
- 	github.com/getsops/gopgagent v0.0.0-20240527072608-0c14999532fe // indirect
- 	github.com/go-asn1-ber/asn1-ber v1.5.8 // indirect
-@@ -366,7 +367,6 @@ require (
- 	github.com/projectdiscovery/asnmap v1.2.0 // indirect
- 	github.com/projectdiscovery/blackrock v0.0.4 // indirect
- 	github.com/projectdiscovery/cdncheck v1.4.0 // indirect
--	github.com/projectdiscovery/freeport v0.0.8 // indirect
- 	github.com/projectdiscovery/gostruct v0.0.2 // indirect
- 	github.com/projectdiscovery/ldapserver v1.0.2-0.20261209214238-5250934e2f1d // indirect
- 	github.com/projectdiscovery/machineid v0.0.0-20250715113114-c77eb3567582 // indirect
+@@ -157,6 +157,7 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
+ 	runtime := gojapool.Get().(*goja.Runtime)
+ 
+ 	var buff bytes.Buffer
++	var falsyReturn bool
+ 	opts.exports = make(map[string]interface{})
+ 
+ 	session := newSession(sessionConfig{
+@@ -174,6 +175,20 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
+ 			_ = runtime.GlobalObject().Delete(exportToken)
+ 		},
+ 		finalizeResult: func(runtime *goja.Runtime, val goja.Value) (goja.Value, error) {
++			if val == nil || goja.IsUndefined(val) || goja.IsNull(val) {
++				return runtime.ToValue(buff.String()), nil
++			}
++			// Keep explicit falsy return values (false, 0, -0, NaN, 0n, "")
++			// unstringified so result.ToBoolean() stays false instead of
++			// flipping to true on strings like "false", "0", or "NaN".
++			if !val.ToBoolean() {
++				if buff.Len() == 0 {
++					return val, nil
++				}
++				// a script that exported output keeps it in response, but its
++				// falsy last value still makes the run unsuccessful
++				falsyReturn = true
++			}
+ 			exported := val.Export()
+ 			if exported != nil {
+ 				// append last value to output
+@@ -195,7 +210,11 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
+ 			gologger.Warning().Msgf("js runtime did not terminate after interrupt; abandoning it to avoid concurrent use: %s", err)
+ 		},
+ 	})
+-	return session.run()
++	val, err := session.run()
++	if err == nil && falsyReturn {
++		opts.resultSuccess = false
++	}
++	return val, err
+ }
+ 
+ func registerExportHelpers(runtime *goja.Runtime, opts *ExecuteOptions, buff *bytes.Buffer) {
 ```
 
-**File**: `go.sum` (modified, +22/-22)
+**File**: `pkg/js/compiler/pool_falsy_result_test.go` (added, +315/-0)
 ```diff
-@@ -314,8 +314,8 @@ github.com/clbanning/mxj/v2 v2.7.0/go.mod h1:hNiWqW14h+kc+MdF9C6/YoRfjEJoR3ou6tn
- github.com/client9/misspell v0.3.4/go.mod h1:qj6jICC3Q7zFZvVWo7KLAzC3yx5G7kyvSDkc90ppPyw=
- github.com/cloudflare/cfssl v1.7.1 h1:nMC84ouypIM/AXrrY24ql70cEtkelfxq4NZ67Ur8pG8=
- github.com/cloudflare/cfssl v1.7.1/go.mod h1:WLpD4XaYgn44qgQ4W+tvGJEr59/snfQn6LwUrXloxx0=
--github.com/cloudflare/circl v1.6.3 h1:9GPOhQGF9MCYUeXyMYlqTR6a5gTrgR/fBLXvUgtVcg8=
--github.com/cloudflare/circl v1.6.3/go.mod h1:2eXP6Qfat4O/Yhh8BznvKnJ+uzEoTQ6jVKJRn81BiS4=
-+github.com/cloudflare/circl v1.6.4 h1:pOXuDTCEYyzydgUpQ0CQz3LsinKjiSk6nNP5Lt5K64U=
-+github.com/cloudflare/circl v1.6.4/go.mod h1:YxarevkLlbaHuWsxG6vmYNWBEsSp4pnp7j+4VljMavY=
- github.com/cloudwego/base64x v0.1.6 h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=
- github.com/cloudwego/base64x v0.1.6/go.mod h1:OFcloc187FXDaYHvrNIjxSe8ncn0OOM8gEHfghB2IPU=
- github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
-@@ -414,8 +414,8 @@ github.com/fullstorydev/grpcurl v1.9.3 h1:PC1Xi3w+JAvEE2Tg2Gf2RfVgPbf9+tbuQr1Zky
- github.com/fullstorydev/grpcurl v1.9.3/go.mod h1:/b4Wxe8bG6ndAjlfSUjwseQReUDUvBJiFEB7UllOlUE=
- github.com/gabriel-vasile/mimetype v1.4.8 h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=
- github.com/gabriel-vasile/mimetype v1.4.8/go.mod h1:ByKUIKGjh1ODkGM1asKUbQZOLGrPjydw3hYPU2YU9t8=
--github.com/gaissmai/bart v0.30.0 h1:K1oTSQ6Nf76bhrgxeTqzZa4hE0M9x4xDfL6n6UG67Sc=
--github.com/gaissmai/bart v0.30.0/go.mod h1:GREWQfTLRWz/c5FTOsIw+KkscuFkIV5t8Rp7Nd1Td5c=
-+github.com/gaissmai/bart v0.31.2 h1:ZnPi6Rv1CzM8Xbyhl/CMlnLNWWxsVTFRvRHGQyktykE=
-+github.com/gaissmai/bart v0.31.2/go.mod h1:GREWQfTLRWz/c5FTOsIw+KkscuFkIV5t8Rp7Nd1Td5c=
- github.com/geoffgarside/ber v1.2.0 h1:/loowoRcs/MWLYmGX9QtIAbA+V/FrnVLsMMPhwiRm64=
- github.com/geoffgarside/ber v1.2.0/go.mod h1:jVPKeCbj6MvQZhwLYsGwaGI52oUorHoHKNecGT85ZCc=
- github.com/getkin/kin-openapi v0.149.0 h1:ZbhmVJ4yq5RZDUsyP8lcBcGMsjsaTqXEFt6isdtMDfA=
-@@ -914,8 +914,8 @@ github.com/projectdiscovery/blackrock v0.0.4 h1:xFqk3gqbLDfJuqfpTer+rtwz3q7JLnz/
- github.com/projectdiscovery/blackrock v0.0.4/go.mod h1:ANUtjDfaVrqB453bzToU+YB4cUbvBRpLvEwoWIwlTss=
- github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCsC7LpB9QsWw=
- github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
--github.com/projectdiscovery/clistats v0.1.13 h1:93hJCQ2dgINyUI2Mlpm7jhlwyTuT9cPhJxG7rGqgVVQ=
--github.com/projectdiscovery/clistats v0.1.13/go.mod h1:c5kNfdpYkv93g/V6ZP7fnZphPy8AO5Q7WilCla7uhj0=
-+github.com/projectdiscovery/clistats v0.1.14 h1:UP2CcWeo7AU4UAB6bDcd1izh2z9h6a1WX4m3J9SYy/k=
-+github.com/projectdiscovery/clistats v0.1.14/go.mod h1:PIUHppy4gArAZqs5nzSsUXgh9KuxG0jOhSw/ioeiEG4=
- github.com/projectdiscovery/dsl v0.10.0 h1:vr5KToCKlt/lBSc2EUFYCWAOBLuA2cZXqi+w0LVTSFM=
- github.com/projectdiscovery/dsl v0.10.0/go.mod h1:6sBBWHjqqC5w3/Ozv9OmJAOqjzs4F3SlKcNcZALVhVs=
- github.com/projectdiscovery/fastdialer v0.6.8 h1:fXC0Y9USVXmMJZxdNCG/kuzmkKqKvD1xTP4q9W4lk1A=
-@@ -936,16 +936,16 @@ github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e h1:OV
- github.com/projectdiscovery/goja_nodejs v0.0.0-20261209214636-40b9af86834e/go.mod h1:kZm5OJ3pC4F2FQTWQOljh0Ma5jP+s6lEqkTSHC/xixE=
- github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da h1:HMt5rT2A/FTiS6ODT/ZlkqQ1ru2tAKsTJFq5qLn0zlI=
- github.com/projectdiscovery/goleak v0.0.0-20261209214748-9c67456d68da/go.mod h1:MGXTCXmAphSoG0jZ983z0cpfvgw2BVwUrT+TRMy84oY=
--github.com/projectdiscovery/gologger v1.1.80 h1:6p+cg3Kw9Y3BS22HW63jlOUQ3GiYgaMDKZ02PmvEmbs=
--github.com/projectdiscovery/gologger v1.1.80/go.mod h1:NbKMqx/EtveQxkQyDPCWteNwFFPdISgrQ0EOl/ax+0U=
-+github.com/projectdiscovery/gologger v1.1.81 h1:Ii0HkShidtIPVdFD1DUwmgfMKX2qWV+PBx5aztpHoos=
-+github.com/projectdiscovery/gologger v1.1.81/go.mod h1:cH7zHC9rEW+Fwmh+roHePvKvJsOJBl1xOA3J7a5kask=
- github.com/projectdiscovery/gostruct v0.0.2 h1:s8gP8ApugGM4go1pA+sVlPDXaWqNP5BBDDSv7VEdG1M=
- github.com/projectdiscovery/gostruct v0.0.2/go.mod h1:H86peL4HKwMXcQQtEa6lmC8FuD9XFt6gkNR0B/Mu5PE=
- github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956 h1:ZaTpWc61ycrL1P23HWtjoeyksuxDW4q6Ooa0PbPheLI=
- github.com/projectdiscovery/govaluate v0.0.0-20261208164851-3660bd5ec956/go.mod h1:Z3VjpUJV1pnXDwvAddA8aZ4e839SoeftB7CSdZntAVI=
- github.com/projectdiscovery/gozero v0.1.1 h1:wLiJH11YTMzgrV9AWB24S08wYfGF4/ggm4xdlduQmLk=
- github.com/projectdiscovery/gozero v0.1.1/go.mod h1:RFHYWR70/YBV74h/0P2l0Crht6lHq8zhJfAluVg97OI=
--github.com/projectdiscovery/hmap v0.0.109 h1:UHybh3luwT3OG8wodYE8SxGxjUWu8hunh6VKPQ3tVr8=
--github.com/projectdiscovery/hmap v0.0.109/go.mod h1:VUuqq4maYdJ3OgNDK2KF3wCUGNfyzSzV6Nl2DIcbmxY=
-+github.com/projectdiscovery/hmap v0.0.110 h1:gifZU2YYVKRsSRqPjUk8sGr1/TfS9niAgg5kOFTa+mA=
-+github.com/projectdiscovery/hmap v0.0.110/go.mod h1:ecd/stlSJvlY76AG7Hhy/Tn6amvSMQhZxhkApOpSyP0=
- github.com/projectdiscovery/httpx v1.13.1 h1:iBvYlfTevl
+@@ -0,0 +1,315 @@
++package compiler
++
++import (
++	"math"
++	"math/big"
++	"testing"
++	"time"
++
++	"github.com/projectdiscovery/goja"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++func TestPooledFalsyReturnPreservesSuccessAndValue(t *testing.T) {
++	run := func(t *testing.T, script string) ExecuteResult {
++		t.Helper()
++		compiled, err := SourceAutoMode(script, false)
++		require.NoError(t, err)
++		res, err := New().ExecuteWithOptions(t.Context(), compiled, NewExecuteArgs(), &ExecuteOptions{
++			Source:          &script,
++			TimeoutVariants: &types.Timeouts{JsCompilerExecutionTimeout: 5 * time.Second},
++		})
++		require.NoError(t, err)
++		return res
++	}
++
++	assertBigIntZero := func(t *testing.T, got any) {
++		t.Helper()
++		bi, ok := got.(*big.Int)
++		require.True(t, ok, "expected *big.Int, got %T (%v)", got, got)
++		require.Zero(t, bi.Sign())
++	}
++
++	assertNaN := func(t *testing.T, got any) {
++		t.Helper()
++		f, ok := got.(float64)
++		require.True(t, ok, "expected float64, got %T (%v)", got, got)
++		require.True(t, math.IsNaN(f), "expected NaN, got %v", f)
++	}
++
++	assertNegZero := func(t *testing.T, got any) {
++		t.Helper()
++		f, ok := got.(float64)
++		require.True(t, ok, "expected float64, got %T (%v)", got, got)
++		require.Equal(t, 0.0, f)
++		require.True(t, math.Signbit(f), "expected negative zero, got %v", f)
++	}
++
++	cases := []struct {
++		name      string
++		pooled    string
++		nonPooled string
++		wantTag   string
++		checkResp func(t *testing.T, got any)
++		// pooledResp, when set, is the response the pooled script must give:
++		// output written with Export stays in it
++		pooledResp any
++	}{
++		{
++			name:      "false with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return false;`,
++			nonPooled: `false;`,
++			wantTag:   "v",
++			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
++		},
++		{
++			name:      "zero with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return 0;`,
++			nonPooled: `0;`,
++			wantTag:   "v",
++			checkResp: func(t *testing.T, got any) { require.Equal(t, int64(0), got) },
++		},
++		{
++			name:      "negative zero with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return -0;`,
++			nonPooled: `-0;`,
++			wantTag:   "v",
++			checkResp: assertNegZero,
++		},
++		{
++			name:      "NaN with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return NaN;`,
++			nonPooled: `NaN;`,
++			wantTag:   "v",
++			checkResp: assertNaN,
++		},
++		{
++			name:      "0n with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return 0n;`,
++			nonPooled: `0n;`,
++			wantTag:   "v",
++			checkResp: assertBigIntZero,
++		},
++		{
++			name:      "empty string with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return "";`,
++			nonPooled: `"";`,
++			wantTag:   "v",
++			checkResp: func(t *testing.T, got any) { require.Equal(t, "", got) },
++		},
++		{
++			name:      "false with Export only in comment",
++			pooled:    "// Export check\nreturn false;",
++			nonPooled: `false;`,
++			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
++		},
++		{
++			name:      "false with Export in untaken branch",
++			pooled:    `if (false) { Export("never"); } return false;`,
++			nonPooled: `false;`,
++			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
++		},
++		{
++			name:      "fulfilled falsy promise with ExportAs",
++			pooled:    `ExportAs("tag", "v"); return Promise.resolve(false);`,
++			nonPooled: `Promise.resolve(false);`,
++			wantTag:   "v",
++			checkResp: func(t *testing.T, got any) { require.Equal(t, false, got) },
++		},
++		{
++			name:       "false after Export",
++			pooled:     `Export("diag"); return false;`,
++			nonPooled:  `false;`,
++			checkResp:  func(t *testing.T, got any) { require.Equal(t, false, got) },
++			pooledResp: "diagfalse",
++		},
++		{
++			name:       "zero after Export",
++			pooled:     `Export("diag"); return 0;`,
++			nonPooled:  `0;`,
++			checkResp:  func(t *testing.T, got any) { require.Equal(t, int64(0), got) },
++			pooledResp: "diag0",
++		},
++		{
++			name:       "NaN after Export",
++			pooled:     `Export("diag"); return NaN;`,
++			nonPooled:  `NaN;`,
++			checkResp:  assertNaN,
++			pooledResp: "diagNaN",
++		},
++		{
++			name:       "0n after Export",
++			pooled:     `Export("diag"); return 0n;`,
++			nonPooled:  `0n;`,
++			checkResp:  assertBigIntZero,
++			pooledResp: `diag"0"`,
++		},
++		{
++			name:       "empty string after Export",
++			pooled:     `Export("diag"); return "";`,
++			nonPooled:  `"";`,
++			checkResp:  func(t *testing.T, got any) { require.Equal(t, "", got) },
++			pooledResp: "diag",
++		},
++	}
++
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			nonPooledRes := run(t, tc.nonPooled)
++			require.False(t, nonPooledRes.GetSuccess(), "non-pooled baseline should be falsy")
++			tc.checkResp(t, nonPooledRes["response"])
++
++			pooledRes := run(t, tc.pooled)
++			require.False(t, pooledRes.GetSuccess(), "pooled falsy return must not flip success to true")
++			if tc.pool
+```
+
+**File**: `pkg/protocols/javascript/js_test.go` (modified, +81/-0)
+```diff
+@@ -347,6 +347,87 @@ func TestPreConditionWaitsForStreamLimit(t *testing.T) {
+ 	require.Equal(t, int64(request.Requests()), progress.requests.Load())
+ }
+ 
++// A pre-condition that enters the pooled runtime (for example via ExportAs or
++// Export) must still gate the main script when it returns a falsy JS value.
++//
++//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
++func TestPreConditionPooledFalsyReturnSkipsMainScript(t *testing.T) {
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
++
++	tests := []struct {
++		name         string
++		preCondition string
++		wantMainRun  bool
++	}{
++		{
++			name:         "false with ExportAs",
++			preCondition: `ExportAs("probe", "checked"); return false;`,
++		},
++		{
++			name:         "zero with ExportAs",
++			preCondition: `ExportAs("probe", "checked"); return 0;`,
++		},
++		{
++			name:         "NaN with ExportAs",
++			preCondition: `ExportAs("probe", "checked"); return NaN;`,
++		},
++		{
++			name:         "0n with ExportAs",
++			preCondition: `ExportAs("probe", "checked"); return 0n;`,
++		},
++		{
++			name:         "false with Export comment",
++			preCondition: "// Export check\nreturn false;",
++		},
++		{
++			name:         "false after Export",
++			preCondition: `Export("banner"); return false;`,
++		},
++		{
++			name:         "true with ExportAs runs main script",
++			preCondition: `ExportAs("probe", "checked"); return true;`,
++			wantMainRun:  true,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			executorOptions := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "pre-condition-pooled-falsy"})
++			executorOptions.JsCompiler = templates.GetJsCompiler()
++			executorOptions.Verified = true
++			progress := &countingProgress{}
++			executorOptions.Progress = progress
++
++			request := &javascript.Request{
++				Args:         map[string]interface{}{},
++				PreCondition: tt.preCondition,
++				Code:         `"main-script-executed"`,
++			}
++			require.NoError(t, request.Compile(executorOptions))
++
++			var events []*output.InternalWrappedEvent
++			target := contextargs.NewWithInput(context.Background(), "127.0.0.1:1")
++			err := request.ExecuteWithResults(target, nil, nil, func(event *output.InternalWrappedEvent) {
++				events = append(events, event)
++			})
++			require.NoError(t, err)
++			require.Len(t, events, 1)
++			require.Equal(t, int64(request.Requests()), progress.requests.Load())
++
++			if tt.wantMainRun {
++				require.Equal(t, "main-script-executed", events[0].InternalEvent["response"])
++				require.NotContains(t, events[0].InternalEvent, "error")
++			} else {
++				require.NotEqual(t, "main-script-executed", events[0].InternalEvent["response"])
++				require.Contains(t, fmt.Sprint(events[0].InternalEvent["error"]), "pre-condition not satisfied")
++			}
++		})
++	}
++}
++
+ //nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
+ func TestMatchedCountsEachPayloadResultOnce(t *testing.T) {
+ 	options := testutils.DefaultOptions.Copy()
+```
+
+---
+
+### Incident Patch 2: `1226d53d` (2026-12-28)
+**Commit Message**: fix(network): pass a context to the read that the exported helper makes (#9341)
+
+**File**: `pkg/protocols/network/request.go` (modified, +3/-1)
+```diff
+@@ -1037,7 +1037,9 @@ func ConnReadNWithTimeout(conn net.Conn, n int64, timeout time.Duration) ([]byte
+ 	// matched against the first half. readExactly already collects a step's
+ 	// prompt that way, with a short idle window after the first segment so a peer
+ 	// that has finished talking does not hold the step for its whole timeout.
+-	return readExactly(conn, n, timeout)
++	// This helper is exported and carries no context of its own, so there is
++	// nothing to cancel it with: the timeout is what bounds the read.
++	return readExactly(context.Background(), conn, n, timeout)
+ }
+ 
+ // markHostError checks if the error is a unreponsive host error and marks it
+```
+
+---
+
+### Incident Patch 3: `f9279edc` (2026-12-28)
+**Commit Message**: fix(openapi): report a server URL that is relative and names no host (#9333)
+
+**File**: `pkg/input/formats/openapi/generator.go` (modified, +17/-0)
+```diff
+@@ -54,6 +54,7 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
+ 		missingVarMap[param.Name] = struct{}{}
+ 	}
+ 
++	usableServers := 0
+ 	for _, serverURL := range schema.Servers {
+ 		// A null entry in the `servers:` list decodes to a nil *Server, so skip
+ 		// it rather than dereferencing it.
+@@ -66,6 +67,16 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
+ 		if err != nil {
+ 			return errors.Wrap(err, "could not parse server url")
+ 		}
++		// OAS allows a relative server URL such as "/v1", which only resolves
++		// against the location the document is served from. A document read from
++		// a file has no such location, so every request built from it would carry
++		// no host: skip that server and say so, instead of generating nothing and
++		// reporting success.
++		if u.Scheme == "" || u.Host == "" {
++			gologger.Warning().Msgf("openapi: skipping server %q: it is relative and names no host to send requests to\n", pathURL)
++			continue
++		}
++		usableServers++
+ 		baseURL := fmt.Sprintf("%s://%s", u.Scheme, u.Host)
+ 		// A trailing slash, as in "https://host/", would double the slash in front of every path.
+ 		serverPath := strings.TrimSuffix(u.Path, "/")
+@@ -103,6 +114,12 @@ func GenerateRequestsFromSchema(schema *openapi3.T, opts formats.InputFormatOpti
+ 		}
+ 	}
+ 
++	if usableServers == 0 {
++		// A document whose only servers are relative names no host at all, which
++		// is the same dead end as a document without servers.
++		return errors.New("no servers with a host found in openapi schema")
++	}
++
+ 	if len(missingVarMap) > 0 && !opts.SkipFormatValidation {
+ 		gologger.Error().Msgf("openapi: Found %d missing parameters, use -skip-format-validation flag to skip requests or update missing parameters generated in %s file,you can also specify these vars using -var flag in (key=value) format\n", len(missingVarMap), formats.DefaultVarDumpFileName)
+ 		gologger.Verbose().Msgf("openapi: missing params: %+v", mapsutil.GetSortedKeys(missingVarMap))
+```
+
+**File**: `pkg/input/formats/openapi/server_url_test.go` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++package openapi
++
++import (
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/formats"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/types"
++)
++
++// parseSpec runs the parser over spec and returns the request URLs it
++// generated and the error it returned.
++func parseSpec(t *testing.T, spec string) ([]string, error) {
++	t.Helper()
++	parser := New()
++	parser.SetOptions(formats.InputFormatOptions{})
++	var urls []string
++	err := parser.Parse(strings.NewReader(spec), func(rr *types.RequestResponse) bool {
++		urls = append(urls, rr.URL.String())
++		return false
++	}, "spec.yaml")
++	return urls, err
++}
++
++// OAS allows a relative server URL such as "/v1", which only resolves against
++// the location the document is served from. A document read from a file has no
++// such location, so every request built from it would carry no host. That used
++// to generate nothing and report success.
++func TestRelativeServerURLIsReported(t *testing.T) {
++	urls, err := parseSpec(t, `openapi: 3.0.0
++info: {title: t, version: "1"}
++servers: [{url: "/v1"}]
++paths:
++  /items:
++    get:
++      responses:
++        "200": {description: ok}
++`)
++	require.Empty(t, urls)
++	require.Error(t, err, "a document whose only server is relative names no host")
++	require.Contains(t, err.Error(), "no servers with a host")
++}
++
++// A relative server does not stop the absolute servers of the same document.
++func TestRelativeServerURLIsSkippedNextToAnAbsoluteOne(t *testing.T) {
++	urls, err := parseSpec(t, `openapi: 3.0.0
++info: {title: t, version: "1"}
++servers:
++  - {url: "/v1"}
++  - {url: "https://api.example.com/v2"}
++paths:
++  /items:
++    get:
++      responses:
++        "200": {description: ok}
++`)
++	require.NoError(t, err)
++	require.Equal(t, []string{"https://api.example.com/v2/items"}, urls)
++}
++
++// An absolute server URL is unchanged.
++func TestAbsoluteServerURLIsUsed(t *testing.T) {
++	urls, err := parseSpec(t, `openapi: 3.0.0
++info: {title: t, version: "1"}
++servers: [{url: "https://api.example.com/v1/"}]
++paths:
++  /items:
++    get:
++      responses:
++        "200": {description: ok}
++`)
++	require.NoError(t, err)
++	require.Equal(t, []string{"https://api.example.com/v1/items"}, urls)
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9320** (closed): fix(generators): drop the empty element an inline payload block leaves (@hakarrr)
-- **PR #9316** (closed): fix(openapi): scan an operation whose body type carries a suffix or a charset (@hakarrr)
-- **PR #9314** (closed): fix(file): identify an archive only when the scan asked for archives (@hakarrr)
-- **PR #9297** (2026-12-28): chore(deps): bump the modules group with 8 updates (@dependabot[bot])
-- **PR #9280** (2026-12-27): fix(code): decide a run's outcome where the worker returns it (@hakarrr)
-- **PR #9279** (closed): perf(input): index -exclude-targets and filter in a single pass (@naslouby-salahe)
+- **PR #9341** (2026-12-28): fix(network): pass a context to the read that the exported helper makes (@hakarrr)
+- **PR #9339** (closed): fix(loader): take a cached parse under this run's syntax rules (@hakarrr)
+- **PR #9334** (closed): fix(index): keep a template the parse-time filter would keep (@hakarrr)
+- **PR #9333** (2026-12-28): fix(openapi): report a server URL that is relative and names no host (@hakarrr)
+- **PR #9329** (closed): fix(output): stop terminating a JSONL record twice through a fileWriter sink (@hakarrr)
+- **PR #9328** (2026-12-28): fix(automaticscan): read a tag against the id's words, not its case (@hakarrr)
 
 ---
 
@@ -2207,53 +2535,50 @@ Updates `github.com/projectdiscovery/clistats` from 0.1.13 to 0.1.14
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the modules group with 8 updates
+## X. js): preserve falsy return values in pooled execution
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/compiler/pool.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `250d2c13`: deps): bump the modules group with 8 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42800df2`: js): preserve falsy return values in pooled execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/pool.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/projectdiscovery/clistats v0.1.14
-	github.com/projectdiscovery/freeport v0.0.8
-	github.com/projectdiscovery/gologger v1.1.81
-	github.com/projectdiscovery/hmap v0.0.110
-	github.com/projectdiscovery/networkpolicy v0.1.64
-	github.com/projectdiscovery/ratelimit v0.1.5
-	github.com/projectdiscovery/retryablehttp-go v1.3.41
-	github.com/projectdiscovery/tlsx v1.5.4
-	github.com/projectdiscovery/wappalyzergo v0.3.15
-	github.com/zmap/zcrypto v0.0.0-20261025225231-4cf7949d2321
-	github.com/cloudflare/circl v1.6.4 // indirect
-	github.com/gaissmai/bart v0.31.2 // indirect
+	var falsyReturn bool
+			if val == nil || goja.IsUndefined(val) || goja.IsNull(val) {
+				return runtime.ToValue(buff.String()), nil
+			}
+			// Keep explicit falsy return values (false, 0, -0, NaN, 0n, "")
+			// unstringified so result.ToBoolean() stays false instead of
+			// flipping to true on strings like "false", "0", or "NaN".
+			if !val.ToBoolean() {
+				if buff.Len() == 0 {
+					return val, nil
+				}
+				// a script that exported output keeps it in response, but its
+				// falsy last value still makes the run unsuccessful
+				falsyReturn = true
+			}
+	val, err := session.run()
+	if err == nil && falsyReturn {
+		opts.resultSuccess = false
+	}
+	return val, err
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/projectdiscovery/clistats v0.1.13
-	github.com/projectdiscovery/gologger v1.1.80
-	github.com/projectdiscovery/hmap v0.0.109
-	github.com/projectdiscovery/networkpolicy v0.1.63
-	github.com/projectdiscovery/ratelimit v0.1.4
-	github.com/projectdiscovery/retryablehttp-go v1.3.40
-	github.com/projectdiscovery/tlsx v1.5.3
-	github.com/projectdiscovery/wappalyzergo v0.3.14
-	github.com/zmap/zcrypto v0.0.0-20261015050653-aa1de3126e87
-	github.com/cloudflare/circl v1.6.3 // indirect
-	github.com/gaissmai/bart v0.30.0 // indirect
-	github.com/projectdiscovery/freeport v0.0.8 // indirect
+	return session.run()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `250d2c13` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42800df2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

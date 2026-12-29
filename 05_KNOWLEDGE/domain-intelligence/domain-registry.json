@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T00:21:34.670Z",
-  "total_records": 4957,
+  "last_updated": "2026-12-29T00:39:52.742Z",
+  "total_records": 4958,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1581,
+      "total": 1582,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1735,7 +1735,8 @@
         "domain_intelligence-research-knowledge-intelligence-flox-flox-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-sand-ai-magi-2-core-invariants",
         "DOM-D-E859EF01",
-        "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-learnings-core-invariants",
+        "DOM-D-416B23FB"
       ]
     },
     "E": {
@@ -18306,8 +18307,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "43910033b1cbb9e50ab60991ecdaa9a58b7a0addfe64ef68c2531e1b01309fdc",
-      "created_at": "2026-12-28T16:34:35.882Z"
+      "content_hash": "a8db4d8a0b1284e80fa42dd43f2fd8776dc7d9269821044f3be6bf09d4c4bd2a",
+      "created_at": "2026-12-29T00:38:52.062Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18981,8 +18982,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "6d30e6641e6ba3a5b9a26cd3efbcae7ec26c10a9ff0cc5df1c0ef1e0ab8b3781",
-      "created_at": "2026-12-25T23:53:09.142Z"
+      "content_hash": "1fe0df5b6d7b356fced8f257b44f552ac00a6ed8fbc969fd89c13232b769cfdf",
+      "created_at": "2026-12-29T00:38:52.854Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -19083,8 +19084,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "17094cdfdddb006efd452de4906892bab1c700565052bf267b63e44a1211aefb",
-      "created_at": "2026-12-25T23:53:19.752Z"
+      "content_hash": "c8fe62d277bcc5721d4c8eb6b9b5d9cfb00058ebda1baf20bc92039e3ec983c2",
+      "created_at": "2026-12-29T00:39:52.742Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -21235,8 +21236,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "367ff7646ce450e7993ef960b29dbd0e7e10987cde33755973c0a5b6898a2b4e",
-      "created_at": "2026-12-28T23:31:21.268Z"
+      "content_hash": "1d5b603385efb9c288c5daec98fe8fbf6ca8c21578dd87cec9567e7540e1bcb3",
+      "created_at": "2026-12-29T00:38:57.517Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -22855,8 +22856,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "cae93fa5f3dd2ea6c0fc632d0437d71d16e22efe8167cf0466bb210f6cc5669b",
-      "created_at": "2026-12-28T16:35:10.015Z"
+      "content_hash": "fc7890586231d888b9f577b198831d9b865e9ad02a963a87db943b7e46104c96",
+      "created_at": "2026-12-29T00:39:06.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -23347,8 +23348,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "296511e8860028b43a40716fc2d4bf59514537ae5ce93dee1ee565e45cc62f79",
-      "created_at": "2026-12-26T01:28:32.774Z"
+      "content_hash": "d059f2125684cda9893cc1c4d304eed70b58e9ed36a46c85de73f00fed3da84f",
+      "created_at": "2026-12-29T00:38:43.080Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -23365,8 +23366,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "b2c6336a6bb32b299ea29a895d065237571b967ff21f5c85596ff17c597b5503",
-      "created_at": "2026-12-26T01:28:53.516Z"
+      "content_hash": "0e5ff36d1ac31b7eb5bbe85e7d2690264f16fede12a2b35085eff27e76c991b7",
+      "created_at": "2026-12-29T00:39:03.128Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -90243,6 +90244,48 @@
       "repository": "sqlpage-sqlpage-learnings",
       "content_hash": "a502e7f2dc1c9fa2f0d98d30dc95710de79fe6d1b39e9146f071f78d84877a66",
       "created_at": "2026-12-28T23:13:07.969Z"
+    },
+    "DOM-D-416B23FB": {
+      "record_id": "DOM-D-416B23FB",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): apple/foundationdb",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  \n> **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  \n> **Source Version**: `f47553d7`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structura",
+      "content_hash": "267ce607e63695c5247c56a9952dfb4db1ffb513dccdc57ca03024098d38d97d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  \n> **Source**: github ([https://github.com/apple/f -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  \n> **Source**: github ([https://github.com/apple/f",
+      "provenance": {
+        "source_uri": "project://apple-foundationdb/apple-foundationdb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T00:39:07.698Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apple-foundationdb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apple-foundationdb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T00:39:50.908Z"
     }
   }
 }
