@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T11:02:53.817Z",
-  "total_cycles_completed": 21154,
-  "total_learnings_persisted": 21154,
-  "total_rules_promoted": 17758,
+  "last_updated": "2026-12-29T11:29:22.227Z",
+  "total_cycles_completed": 21157,
+  "total_learnings_persisted": 21157,
+  "total_rules_promoted": 17761,
   "history": [
-    {
-      "timestamp": "2026-12-28T05:54:21.830Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T05:54:33.466Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T06:06:29.787Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-Base",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T06:20:53.601Z",
       "repository": "erkamyaman/rust-anything",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T11:02:53.817Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T11:29:16.229Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T11:29:21.185Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T11:29:22.227Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

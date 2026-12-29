@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-HYS3",
-    "timestamp": "2026-12-26T16:45:43.635Z",
-    "repository": "fastino/GLiNER2.5-Decide",
-    "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-    "contentHash": "cf518c87849ba875f65d9198faf6a61baace3f3cd8229e215278de782aacfbc5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-HZXS",
-    "timestamp": "2026-12-26T16:45:45.136Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "4f2934cfe5997fe05fdac0952305750987f732a6184833547f08578e638ca52a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-I5YS",
-    "timestamp": "2026-12-26T16:45:52.948Z",
-    "repository": "fission/fission",
-    "learningId": "learn-github-fission-fission",
-    "contentHash": "c8b321964dee6e09ad8fe57918cc3b26f951ef7e4a18748ec205f92764f4d1c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-IBWR",
     "timestamp": "2026-12-26T16:46:00.651Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-IJZO",
+    "timestamp": "2026-12-29T11:29:16.212Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "32e8df4bfe30ae3eb9dfd75740f48727971b4d681b99cda935e3e1168cf4ede2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-INTC",
+    "timestamp": "2026-12-29T11:29:21.168Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "47e7cc72796a80101b63fc54e41c8eea2286868411c70a7ba46ce1d90d5b899f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-IOJX",
+    "timestamp": "2026-12-29T11:29:22.125Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "d8af7ba12e69ea3083b7886ba82087e4ebd0450d6bd429c73c40a0461ad6f1d8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "af2170e9",
+    "sourceVersion": "38411def",
     "license": "MPL-2.0",
-    "contentHash": "ee3c51f437172fd1959db293de36d3b296a0eaf667be7ce161d08b4d73a02e64",
-    "lastHarvestedAt": "2026-12-26T15:36:38.677Z",
+    "contentHash": "32e8df4bfe30ae3eb9dfd75740f48727971b4d681b99cda935e3e1168cf4ede2",
+    "lastHarvestedAt": "2026-12-29T11:29:16.220Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "99ed9a2b",
+    "sourceVersion": "aaa8494f",
     "license": "Apache-2.0",
-    "contentHash": "41f01381908e8147ed3c9c20a20b0e723165e9fdbb5aaa1cb7a3f25eca173170",
-    "lastHarvestedAt": "2026-12-24T23:30:00.650Z",
+    "contentHash": "47e7cc72796a80101b63fc54e41c8eea2286868411c70a7ba46ce1d90d5b899f",
+    "lastHarvestedAt": "2026-12-29T11:29:21.176Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "3654f4d3",
+    "sourceVersion": "a5d5536d",
     "license": "Apache-2.0",
-    "contentHash": "c700db6ac5da925039f133cc304dfb99cde283ccc73563bbc69b77dfe25c6f4c",
-    "lastHarvestedAt": "2026-12-29T02:43:42.712Z",
+    "contentHash": "d8af7ba12e69ea3083b7886ba82087e4ebd0450d6bd429c73c40a0461ad6f1d8",
+    "lastHarvestedAt": "2026-12-29T11:29:22.217Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

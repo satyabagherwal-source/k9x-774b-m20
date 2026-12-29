@@ -22593,3 +22593,6 @@ Every entry in this ledger must capture:
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `47aef70e` | Multi-dimensional audit evidence | 2026-12-29T10:40:58.422Z |
 | `learn-github-remarkjs-remark` | `https://github.com/remarkjs/remark` | `8f591528` | Multi-dimensional audit evidence | 2026-12-29T11:02:41.106Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ff49554d` | Multi-dimensional audit evidence | 2026-12-29T11:02:53.810Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `38411def` | Multi-dimensional audit evidence | 2026-12-29T11:29:16.220Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `aaa8494f` | Multi-dimensional audit evidence | 2026-12-29T11:29:21.176Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `a5d5536d` | Multi-dimensional audit evidence | 2026-12-29T11:29:22.217Z |

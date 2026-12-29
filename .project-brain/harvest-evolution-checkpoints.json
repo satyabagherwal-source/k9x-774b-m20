@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T11:03:13.299Z",
+  "last_updated": "2026-12-29T11:29:43.946Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T10:02:32.898Z",
@@ -483,7 +483,7 @@
       "staged_for_review": 1
     },
     "siderolabs-talos-learnings.md": {
-      "processed_at": "2026-12-26T15:36:50.111Z",
+      "processed_at": "2026-12-29T11:29:27.343Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4628,7 +4628,7 @@
       "staged_for_review": 1
     },
     "rerun-io-rerun-learnings.md": {
-      "processed_at": "2026-12-24T23:30:07.984Z",
+      "processed_at": "2026-12-29T11:29:40.344Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5353,7 +5353,7 @@
       "staged_for_review": 1
     },
     "authelia-authelia-learnings.md": {
-      "processed_at": "2026-12-29T02:43:54.561Z",
+      "processed_at": "2026-12-29T11:29:29.732Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5468,7 +5468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14580,
+  "total_dossiers_evaluated": 14583,
   "total_canonical_promoted": 1270,
-  "total_staged_for_review": 10801
+  "total_staged_for_review": 10804
 }

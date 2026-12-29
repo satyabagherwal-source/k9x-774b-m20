@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T18:55:51.739Z",
+  "timestamp": "2026-12-29T11:29:38.536Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authelia-authelia-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authelia-authelia-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T18:55:51.739Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T11:29:38.536Z`  
 > **Learning ID**: `LEARN-EVO-authelia-authelia-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authelia-authelia-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source**: github ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
-> **Source Version**: `2e6726c6`  
+> **Source Version**: `a5d5536d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T18:55:36.099Z  
+> **Timestamp**: 2026-12-29T11:29:19.630Z  
 > **Learning ID**: `learn-github-authelia-authelia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T18:55:36.092Z  
+> **Harvest Timestamp**: 2026-12-29T11:29:19.621Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30019 stars
+- **Stars / Engagement**: 30049 stars
 
 ---
 
@@ -1221,7 +1221,8 @@ func isOpenIDConnectMFA(config *schema.Configuration) (mfa bool) {
 package commands
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -1559,7 +1560,7 @@ func loadXNormalizedValuesPaths(paths []string) ([]string, error) {
 	return values, nil
 }
 
-func loadXNormalizedPaths(paths []string, result XEnvCL
+func loadXNormalize
 ```
 
 ### Core Architecture Module: `internal/configuration/decode_hooks.go`
@@ -2311,6 +2312,7 @@ import (
 	"crypto/elliptic"
 	"crypto/rsa"
 	"fmt"
+	"math"
 	"net"
 	"strings"
 
@@ -2644,8 +2646,7 @@ func jwkSigningAlgSupportsKey(alg string, key schema.CryptographicKey) (err erro
 	}
 }
 
-func jwkEncryptionAlgSupportsKey(alg string, key schema.CryptographicKey) (err error) {
-	swi
+func jwkEncryptionAlgSupportsKey(alg string, key schema.CryptographicKey) (err error
 ```
 
 ### Core Architecture Module: `internal/expression/util.go`
@@ -2933,14 +2934,17 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14251** (2026-12-26): **build(deps): update dependency katex to v0.19.2**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [katex](https://katex.org) ([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.1` → `0.19.2`](https://renovatebot.com/diffs/npm/katex/0.19.1/0.19.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.1/0.19.2?slim=true) |  ---  ### Release Notes  <details> <summary>KaTeX/KaTeX (katex)</summary>  ### [`v0.19.2`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0192-2026-12-25)  [Compare Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.1...v0.19.2)  ##### Performance Improvements  - optimize macro argument expansion ([#&#8203;4382](https://redirect.github.com/KaTeX/KaTeX/issues/4382)) ([bb82f41](https://redirect.github.com/KaTeX/KaTeX/commit/bb82f41772c925eb1906a2f7362bf21c08981e64))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 *
+- **Issue #14282** (2026-12-29): **fix(authentication): ldap starttls fails intermittently**
+  *Symptoms*: The discovery search was performed on each new LDAP connection before StartTLS. OpenLDAP may still consider the search outstanding for a short time after responding to it, in which case it rejects StartTLS with "cannot start TLS when operations are outstanding" and the authentication attempt fails.  StartTLS is now the first operation on the connection and discovery is performed once it is secured. This also fixes discovery always failing for servers which require TLS. This should resolve flakes on the HA suite.  
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-katex-0.19.x` * `docker pull ghcr.io/authelia/authelia:renovate-katex-0.19.x`
+  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:fix-ldap-starttls-order` * `docker pull ghcr.io/authelia/authelia:fix-ldap-starttls-order`
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/authelia/authelia/pull/14282?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <strong><picture><img
 
-- **Issue #14249** (2026-12-26): **build(deps): update dependency i18next to v27.2.17**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [i18next](https://www.i18next.com) ([source](https://redirect.github.com/i18next/i18next)) | [`27.2.16` → `27.2.17`](https://renovatebot.com/diffs/npm/i18next/27.2.16/27.2.17) | ![age](https://developer.mend.io/api/mc/badges/age/npm/i18next/27.2.17?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/i18next/27.2.16/27.2.17?slim=true) |  ---  ### Release Notes  <details> <summary>i18next/i18next (i18next)</summary>  ### [`v27.2.17`](https://redirect.github.com/i18next/i18next/blob/HEAD/CHANGELOG.md#27217)  [Compare Source](https://redirect.github.com/i18next/i18next/compare/v27.2.16...v27.2.17)  - security: a long value with many unclosed placeholders (`{{{{{{…`) no longer blocks `t()` where a text inserts it unescaped (`{{- name}}`) or as the key of a nesting (`$t({{name}})`). The search for placeholders took time quadratic in the length of the value: about 0.8 and 2 seconds for 64,000 characters. A value in `{{name}}` was affected only with `skipOnVariables: false`.
+- **Issue #14278** (2026-12-29): **build(deps): update module authelia.com/provider/oauth2 to v0.4.10**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [authelia.com/provider/oauth2](https://redirect.github.com/authelia/oauth2-provider) | `v0.4.8` → `v0.4.10` | ![age](https://developer.mend.io/api/mc/badges/age/go/authelia.com%2fprovider%2foauth2/v0.4.10?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/authelia.com%2fprovider%2foauth2/v0.4.8/v0.4.10?slim=true) |  ---  ### Release Notes  <details> <summary>authelia/oauth2-provider (authelia.com/provider/oauth2)</summary>  ### [`v0.4.10`](https://redirect.github.com/authelia/oauth2-provider/compare/v0.4.9...v0.4.10)  [Compare Source](https://redirect.github.com/authelia/oauth2-provider/compare/v0.4.9...v0.4.10)  ### [`v0.4.9`](https://redirect.github.com/authelia/oauth2-provider/compare/v0.4.8...v0.4.9)  [Compare Source](https://redirect.github.com/authelia/oauth2-provider/compare/v0.4.8...v0.4.9)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 
+  **Post-Mortem & Fix Analysis**:
+  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 1 additional dependency was updated   Details:   | **Package**                  | **Change**           | | :--------------------------- | :------------------- | | `authelia.com/provider/jose` | `v0.2.1` -> `v0.4.0` |
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2957,8 +2961,8 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99d382da` (2026-12-26)
-**Commit Message**: build(deps): update dependency i18next to v27.2.17 (#14249)
+### Incident Patch 1: `a5d5536d` (2026-12-29)
+**Commit Message**: build(deps): update dependency react-i18next to v18.0.5 (#14250)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -2975,12 +2979,14 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [i18next](https://www.i18next.com)
-([source](https://redirect.github.com/i18next/i18next)) | [`27.2.16` →
-`27.2.17`](https://renovatebot.com/diffs/npm/i18next/27.2.16/27.2.17) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/i18next/27.2.17?slim=true)
+| [react-i18next](https://www.i18next.com/react)
+([source](https://redirect.github.com/i18next/react-i18next)) |
+[`18.0.4` →
+`18.0.5`](https://renovatebot.com/diffs/npm/react-i18next/18.0.4/18.0.5)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/i18next/27.2.16/27.2.17?slim=true)
+![age](https://developer.mend.io/api/mc/badges/age/npm/react-i18next/18.0.5?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/react-i18next/18.0.4/18.0.5?slim=true)
 |
 
 ---
@@ -2988,90 +2994,66 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>i18next/i18next (i18next)</summary>
+<summary>i18next/react-i18next (react-i18next)</summary>
 
 ###
-[`v27.2.17`](https://redirect.github.com/i18next/i18next/blob/HEAD/CHANGELOG.md#27217)
+[`v18.0.5`](https://redirect.github.com/i18next/react-i18next/blob/HEAD/CHANGELOG.md#1805)
 
 [Compare
-Source](https://redirect.github.com/i18next/i18next/compare/v27.2.16...v27.2.17)
-
-- security: a long
+Source](https://redirect.github.com/i18next/react-
 
 **File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@
-     "broadcast-channel": "7.4.0",
-     "class-variance-authority": "0.7.1",
-     "cn": "0.5.2",
--    "i18next": "27.2.16",
-+    "i18next": "27.2.17",
-     "i18next-browser-languagedetector": "8.3.2",
-     "i18next-http-backend": "4.1.3",
-     "lucide-react": "1.96.0",
+@@ -25,7 +25,7 @@
+     "qrcode.react": "4.2.0",
+     "react": "19.3.1",
+     "react-dom": "19.3.1",
+-    "react-i18next": "18.0.4",
++    "react-i18next": "18.0.5",
+     "zxcvbn": "4.4.2"
+   },
+   "scripts": {
 ```
 
-**File**: `web/pnpm-lock.yaml` (modified, +8/-8)
+**File**: `web/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -55,8 +55,8 @@ importers:
-         specifier: 0.5.2
-         version: 0.5.2
-       i18next:
--        specifier: 27.2.16
--        version: 27.2.16(@typescript/typescript6@6.0.2)
-+        specifier: 27.2.17
-+        version: 27.2.17(@typescript/typescript6@6.0.2)
-       i18next-browser-languagedetector:
-         specifier: 8.3.2
-         version: 8.3.2
-@@ -77,7 +77,7 @@ importers:
+@@ -76,8 +76,8 @@ importers:
+         specifier: 19.3.1
          version: 19.3.1(react@19.3.1)
        react-i18next:
-         specifier: 18.0.4
--        version: 18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.16(@typescript/typescript6@6.0.2))(react@19.3.1)
-+        version: 18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1)
+-        specifier: 18.0.4
+-        version: 18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1)
++        specifier: 18.0.5
++        version: 18.0.5(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1)
        zxcvbn:
          specifier: 4.4.2
          version: 4.4.2
-@@ -2590,8 +2590,8 @@ packages:
-     resolution: {integrity: sha512-f1/4dPkiIm8jko+iq88OfBNbkHw3reiVSJG+N46s2+slDDheg23WVHU+HYSCrZ7Om+WfQ6F0XAKxEUwXHOuh6A==}
-     engines: {node: '>=18'}
+@@ -3322,8 +3322,8 @@ packages:
+     peerDependencies:
+       react: ^19.3.1
  
--  i18next@27.2.16:
--    resolution: {integrity: sha512-eSnnyDZknNWxoqasLCZxf6VsDFwIjLKgLExelNWn74t6rR/EgSE1IJB+KulmXCp2x9AGjGhCBEGUXVfg2HkJYw==}
-+  i18next@27.2.17:
-+    resolution: {integrity: sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==}
+-  react-i18next@18.0.4:
+-    resolution: {integrity: sha512-RxdUjIJJXFtPy1V431Nq3C8kyZ00X19QUDMrKio8BvsvzNS+D6AyIe2RdY3QVABf9r56yacqz5rTZq9uxW+dXw==}
++  react-i18next@18.0.5:
++    resolution: {integrity: sha512-XS4NF9IjE5BbQuRrK5kmcr+p3INDvUhOJZTYnrDx6R36onK61f142x9e3b/OmnAaD8c99n61fKe7guovi8Tjmg==}
      engines: {node: '>=22'}
      peerDependencies:
-       typescript: ^5 || ^6 || ^7
-@@ -6560,7 +6560,7 @@ snapshots:
- 
-   i18next-http-backend@4.1.3: {}
- 
--  i18next@27.2.16(@typescript/typescript6@6.0.2):
-+  i18next@27.2.17(@typescript/typescript6@6.0.2):
-     optionalDependencies:
-       typescript: '@typescript/typescript6@6.0.2'
- 
-@@ -7230,10 +7230,10 @@ snapshots:
+       '@types/react': '*'
+@@ -7222,7 +7222,7 @@ snapshots:
        react: 19.3.1
        scheduler: 0.28.0
  
--  react-i18next@18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.16(@typescript/typescript6@6.0.2))(react@19.3.1):
-+  react-i18next@18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1):
+-  react-i18next@18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1):
++  react-i18next@18.0.5(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1):
      dependencies:
        html-parse-stringify: 4.0.1
--      i18next: 27.2.16(@typescript/typescript6@6.0.2)
-+      i18next: 27.2.17(@typescript/typescript6@6.0.2)
-       react: 19.3.1
-     optionalDependencies:
-       '@types/react': 19.3.4
+       i18next: 27.2.17(@typescript/typescript6@6.0.2)
 ```
 
 ---
 
-### Incident Patch 2: `53a62a3e` (2026-12-26)
-**Commit Message**: build(deps): update pnpm to v12.31.0 (#14248)
+### Incident Patch 2: `be286d94` (2026-12-29)
+**Commit Message**: build(deps): update dependency tar to v8.2.3 (#14276)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3088,13 +3070,11 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [pnpm](https://pnpm.io)
-([source](https://redirect.github.com/pnpm/pnpm/tree/HEAD/pnpm/npm/pnpm))
-| [`12.30.1` →
-`12.31.0`](https://renovatebot.com/diffs/npm/pnpm/12.30.1/12.31.0) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/pnpm/12.31.0?slim=true)
+| [tar](https://redirect.github.com/isaacs/node-tar) | [`8.2.2` →
+`8.2.3`](https://renovatebot.com/diffs/npm/tar/8.2.2/8.2.3) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/tar/8.2.3?slim=true)
 |
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/pnpm/12.30.1/12.31.0?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/tar/8.2.2/8.2.3?slim=true)
 |
 
 ---
@@ -3102,247 +3082,306 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>pnpm/pnpm (pnpm)</summary>
+<summary>isaacs/node-tar (tar)</summary>
 
 ###
-[`v12.31.0`](https://redirect.github.com/pnpm/pnpm/releases/tag/v12.31.0):
-pnpm 12.31
+[`v8.2.3`](https://redirect.github.com/isaacs/node-tar/releases/tag/v8.2.3)
 
 [Compare
-Source](https://redirect.github.com/pnpm/pnpm/compare/v12.30.1...v12.31.0)
+Source](https://redirect.github.com/isaacs/node-tar/compare/v8.2.2...v8.2.3)
 
-This release lets `pnpm fetch --filter` work from 
-
-**File**: `docs/package.json` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@
-     "node": ">=24.13.0",
-     "pnpm": "12"
-   },
--  "packageManager": "pnpm@12.30.1",
-+  "packageManager": "pnpm@12.31.0",
-   "publishConfig": {
-     "access": "public",
-     "registry": "https://registry.npmjs.org/"
-```
-
-**File**: `docs/pnpm-lock.yaml` (modified, +69/-69)
-```diff
-@@ -7,172 +7,172 @@ importers:
-     configDependencies: {}
-     packageManagerDependencies:
-       pnpm:
--        specifier: 12.30.1
--        version: 12.30.1
-+        specifier: 12.31.0
-+        version: 12.31.0
- 
- packages:
- 
--  '@pnpm/exe.android-arm64@12.30.1':
--    resolution: {integrity: sha512-vP//qLNR13NEMyt2k7IugSKuo0J8txrborD8n81V5TToAIprkJl59xlsgTVwWHAop5sF9PjnqPa2+Gzkrzl8/A==}
-+  '@pnpm/exe.android-arm64@12.31.0':
-+    resolution: {integrity: sha512-myc3sYU2sGtWKwjdAGNvrC0WnKivnc7DQATat9uV09EhvHV42u5hzbD6E261g51cTYsLBLlWPi0c6Tk9iRmjfw==}
-     cpu: [arm64]
-     os: [android]
- 
--  '@pnpm/exe.android-x64@12.30.1':
--    resolution: {integrity: sha512-h25bPUH/RcVOcL4btwGCSmoVqlh39zMemquDYoV6qvlg7G8JPywgr4BDwZO4mbOrrbUtjQ3huRaxXFgbJhYeFg==}
-+  '@pnpm/exe.android-x64@12.31.0':
-+    resolution: {integrity: sha512-wa9e51sHh04Ug2HlLRJLVIPHeVoq0NyLQuti7/9PZGTrVlxZSfMh/z1+x1QXUWuxV44bgPnyvmYL3PL7T+QYpw==}
-     cpu: [x64]
-     os: [android]
- 
--  '@pnpm/exe.darwin-arm64@12.30.1':
--    resolution: {integrity: sha512-rnNTOxN6qZ+RfaJ6Dzz9DYBJ+RAL5vsnpOQMhUMZEreDoi1HRQrGKTQkPSFh9heSIOpsDEULIe0pejVuWx1kBA==}
-+  '@pnpm/exe.darwin-arm64@12.31.0':
-+    resolution: {integrity: sha512-3lh5EZ3/x7mqcmhMcPeQNesUEP7cshw/xi2hiC7Agsv0MtFXaDuEYXSBafADmVjh04zKNQSbDoM3sLvnujHSiw==}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@pnpm/exe.darwin-x64@12.30.1':
--    resolution: {integrity: sha512-Fo0assAvE6GwhIs1T5G85y66SEpJnZlSxKMvE1FhF7HZK8SI+jP17iZZ1iBSJerhrG3sRbmXAdxPADRWVfXDzg==}
-+  '@pnpm/exe.darwin-x64@12.31.0':
-+    resolution: {integrity: sha512-n42JtIdYRR2a+hjSscRH18q0igZPhr5mX8DOyRpRBX48pRwgRftlarqQwZZQ4etadE17+NHJX3rlS77940fWCQ==}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@pnpm/exe.freebsd-x64@12.30.1':
--    resolution: {integrity: sha512-xX1uIi8cOgrqXD+FG7se+7L/cXh2rQxRxnfOEZWe1T6FF0bS46q5lfzK846UoQVsKIHtBn02hpWX8X263hulLQ==}
-+  '@pnpm/exe.freebsd-x64@12.31.0':
-+    resolution: {integrity: sha512-7j5KJQBz5rlB4lmHP4IKdd598kUDSzyETEW7pUHMcqHTO5Ofwt461b4S8D0H4p2BNqL9k8PyYGJffl7elb+hZQ==}
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@pnpm/exe.linux-arm64-musl@12.30.1':
--    resolution: {integrity: sha512-ekXoLYK9QA8SNjtjGbO88qP5o8foZOVIM/EvgaZZ2UwEKA83Ww9HWlJ4CP7fQgJnh77KoXD6T+z7xESlzmvbaQ==}
-+  '@pnpm/exe.linux-arm64-musl@12.31.0':
-+    resolution: {integrity: sha512-LNjpKM5x3Nu2LqIHfn1QBD6CssAPcpUeOlnwPW8+hTEl9SXm+X0GIm749YiI4e8ZEKCvUgnkJCtNjA3CRCMAlg==}
-     cpu: [arm64]
-     os: [linux]
-     libc: [musl]
- 
--  '@pnpm/exe.linux-arm64@12.30.1':
--    resolution: {integrity: sha512-3SiAKy6D4+Fs7jy3xNIdL1bt1Ag9DD8K5FGBhEV5ouMZXJ8XBcBEdqZrdypwoU3r58m/nd9qy9pRkaMwnapeRg==}
-+  '@pnpm/exe.linux-arm64@12.31.0':
-+    resolution: {integrity: sha512-zsHXvsTqMDcydOY6DGD4JeNqWJD74IGPk+UodofXCAqBQza1BKnatmJJgoryqP6Mspnc4+cIdGXSlykB4mwbHg==}
-     cpu: [arm64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@pnpm/exe.linux-loong64@12.30.1':
--    resolution: {integrity: sha512-l3gd+nA85+MrVu/2xKQ86vUhDNQiBUhWv8oSpUAoBopdub1+W3DxQnCkmqmHLcoH8RH9qWdCxKeNFI5VOGlELw==}
-+  '@pnpm/exe.linux-loong64@12.31.0':
-+    resolution: {integrity: sha512-3t6Kf8E0i2BGAfuZrlDhW+ss66MhtCMvS0wN8F50FD/Mj6v/TjoVVnC0NW2XOYvjDDPIGnAcE18nYeHQQqo80w==}
-     cpu: [loong64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@pnpm/exe.linux-ppc64@12.30.1':
--    resolution: {integrity: sha512-xU0tWYGWKV6StXo4dnbXpfkz16Pa0XFnt2FoN25TNUSEXJE81GtOIfypy0B9rM0uYHCG+h0M0pHZhSm/5AFeTw==}
-+  '@pnpm/exe.linux-ppc64@12.31.0':
-+    resolution: {integrity: sha512-vThFJ1mSUaT0XpBKDk4/TPLU2pKI0KBH1psQx755ulvv5kQKBrzHbibSEV9+2FBIsAse/ZUELb5/Hf7sfvdNLQ==}
-     cpu: [ppc64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@pnpm/exe.linux-riscv64@12.30.1':
--    resolution: {integrity: sha512-V7OxFl3FBtXDrpNtPTltfBDRDqmhZyWOavQ5N8egcJPKeFSp4KFan1cXHDIG9yTJVviL1YttlX2joJPL1ZEfIw==}
-+  '@pnpm/exe.linux-riscv64@12.31.0':
-+    resolution: {integrity: sha512-hbwxUdpoAvwvS4hGAXgKeaTZobHvE5UpuaMkuEN58x7hwAN/WgG0vm5kATtvfm0YCP+0lS0xn0u9QHrsyCFYzQ==}
-     cpu: [riscv64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@pnpm/exe.linux-s390x@12.30.1':
--    resolution: {integrity: sha512-CXyJcKULCOWckdJGFV2zukres45JigcZo6eCY2pNNRfDqO9nvUGKCFxdigLinkINAXtfZJyvO+Zb9AEZaE4Vmw==}
-+  '@pnpm/exe.linux-s390x@12.31.0':
-+    resolution: {integrity: sha512-El49fqB5a4pHQXIf4eX+OzWb7+3ehVbiWBAkLp2eZVr3NDPbacR+2L8sC01nk+iljtypSTzOQcIxapMZuzV2Aw==}
-     cpu: [s390x]
-     os: [linux]
-     libc: [glibc]
- 
--  '@pnpm/exe.linux-x64-musl@12.30.1':
--    resolution: {integrity: sha512-LscuMHK2bXLBdDZFRmuNz6oNxFXtbdCxRZ4A5r0gEkhAhRa289H0addQWcWS55QrRA/scZ4sa/iFFfxqLmjwjw==}
-+  '@pnpm/exe.linux-x64-musl@12.31.0':
-+    resolution: {integrity: sha512-50WiKd0HLE2qx21OzK+l1WBGOxJJlyE7d/Cg++UH6WLxIxptK7RNbHbF7pgz0qXtOtZP5pUKLf/W1CpK3iRlMg==}
-     cpu: [x64]
-     os: [linux]
-     libc: [musl]
- 
--  '@pnpm/exe.linux-x64@12.30.1':
--    resolution: {integrity: sha512-WMPwIwsKex7d1yHcJt+cbaDV3cgqG26kVf3+0D4lk0UbjdPwi2OpTh2lj7XaeC9yLvcY4ymwwDaK6P+TLrP5aQ==}
-+  '@pnpm/exe.linux-x64@12.31.0':
-+    resolution: {integrity: sha512-FbXjzFxWxRxmNgeD6M6/YIHQuA+z3/hyvlPqCvrfe8aN0ve
-```
-
----
-
-### Incident Patch 3: `2e6726c6` (2026-12-26)
-**Commit Message**: build(deps): update dependency katex to v0.19.2 (#14251)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [katex](https://katex.org)
-([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.1` →
-`0.19.2`](https://renovatebot.com/diffs/npm/katex/0.19.1/0.19.2) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.2?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.1/0.19.2?slim=true)
-|
-
----
-
-### Release Notes
-
-<details>
-<summary>KaTeX/KaTeX (katex)</summary>
-
-###
-[`v0.19.2`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0192-2026-12-25)
-
-[Compare
-Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.1...v0.19.2)
-
-##### Performance Improvements
-
-- optimize macro argu
+- parser: refuse a long uname or gname in a global PAX header
+([`79b19e9`](https://redirect.github.com/isaacs
 
 **File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
 ```diff
-@@ -185,7 +185,7 @@ overrides:
-   adm-zip: 0.6.1
-   brace-expansion: 5.1.6
-   glob: 15.0.12
--  katex: 0.19.1
-+  katex: 0.19.2
-   minimatch: 11.0.23
-   picomatch: 4.0.7
+@@ -191,7 +191,7 @@ overrides:
    postcss-selector-parser: 7.2.1
-@@ -1672,8 +1672,8 @@ packages:
-   jsonc-parser@3.3.1:
-     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+   semver: 7.8.6
+   shell-quote: 1.12.0
+-  tar: 8.2.2
++  tar: 8.2.3
  
--  katex@0.19.1:
--    resolution: {integrity: sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA==}
-+  katex@0.19.2:
-+    resolution: {integrity: sha512-4r4PIvWU9ocypqm5oshBhZlpaXLcZe0Xij7w8bdryFC0XPpa2iBt6RrojtnrcpeWMQeMKTjscLRzsMnj6LMl3g==}
-     hasBin: true
+ importers:
  
-   keyv@5.6.0:
-@@ -3876,7 +3876,7 @@ snapshots:
+@@ -2306,8 +2306,8 @@ packages:
+     resolution: {integrity: sha512-U+/AXT6LWsxnj2vz9HeUuPWBNgdWxjyIEjEPdbJARC9txmgPzo2VEdqnFo4hHaNyMPtycyVJrSaQYeQv/PoyyA==}
+     engines: {node: ^14.18.0 || >=16.0.0}
  
-   jsonc-parser@3.3.1: {}
+-  tar@8.2.2:
+-    resolution: {integrity: sha512-SD0n5qq4mQyn/g6I2TpxzUPzMiCquZOH2E6dRmJ/E9PfV6XFz9Al2lKnGjFIBEVG69k8xnkBCmw+RmD1y7M90w==}
++  tar@8.2.3:
++    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
+     engines: {node: '>=22'}
  
--  katex@0.19.1:
-+  katex@0.19.2:
+   thenby@1.4.1:
+@@ -3838,7 +3838,7 @@ snapshots:
+   hugo-extended@0.172.2:
      dependencies:
-       commander: 15.1.0
+       adm-zip: 0.6.1
+-      tar: 8.2.2
++      tar: 8.2.3
+     optional: true
  
-@@ -4177,7 +4177,7 @@ snapshots:
-     dependencies:
-       '@types/katex': 0.16.8
-       devlop: 1.1.0
--      katex: 0.19.1
-+      katex: 0.19.2
-       micromark-factory-space: 2.1.0
-       micromark-util-character: 2.1.1
-       micromark-util-symbol: 2.0.1
+   human-id@4.2.2: {}
+@@ -4649,7 +4649,7 @@ snapshots:
+       '@dual-bundle/import-meta-resolve': 4.2.1
+       '@pkgr/core': 0.3.6
+ 
+-  tar@8.2.2:
++  tar@8.2.3:
+     optional: true
+ 
+   thenby@1.4.1: {}
 ```
 
 **File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@ overrides:
+@@ -13,7 +13,7 @@ overrides:
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
+   shell-quote: 1.12.0
+-  tar: 8.2.2
++  tar: 8.2.3
+ minimumReleaseAgeExclude:
+   - '@thulite/doks-core@1.9.4'
+   - tar@8.0.5
+```
+
+---
+
+### Incident Patch 3: `d397e2d9` (2026-12-29)
+**Commit Message**: build(deps): update dependency glob to v15.0.17 (#14255)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [glob](https://redirect.github.com/isaacs/node-glob) | [`15.0.12` →
+`15.0.17`](https://renovatebot.com/diffs/npm/glob/15.0.12/15.0.17) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/glob/15.0.17?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/glob/15.0.12/15.0.17?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>isaacs/node-glob (glob)</summary>
+
+###
+[`v15.0.17`](https://redirect.github.com/isaacs/node-glob/releases/tag/v15.0.17)
+
+[Compare
+Source](https://redirect.github.com/isaacs/node-glob/compare/v15.0.16...v15.0.17)
+
+- ci: update actions to their latest major versions
+([`8ec6ef8`](https://re
+
+**File**: `docs/pnpm-lock.yaml` (modified, +9/-9)
+```diff
+@@ -184,7 +184,7 @@ settings:
+ overrides:
    adm-zip: 0.6.1
    brace-expansion: 5.1.6
-   glob: 15.0.12
--  katex: 0.19.1
-+  katex: 0.19.2
-   minimatch: 11.0.23
+-  glob: 15.0.12
++  glob: 15.0.17
+   katex: 0.19.4
+   minimatch: 11.0.28
    picomatch: 4.0.7
-   postcss-selector-parser: 7.2.1
+@@ -1588,8 +1588,8 @@ packages:
+     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
+     engines: {node: '>=10.13.0'}
+ 
+-  glob@15.0.12:
+-    resolution: {integrity: sha512-Ahx4V6mD0SUirAdkdd/PyxUIsoO0GOJH2gdqqkd6/X/6dGVay2G64j9V3hcFMRFEhCPLdXE3UXjV6dmDaWfi6w==}
++  glob@15.0.17:
++    resolution: {integrity: sha512-ZClFXPgIQl/n2mIs2fLmWdbzqW73zXTxz3woo0+UkRHC+eN3HqP/y52rWgDtjjXdTJr/lG8gbExvZBAQKWvLHw==}
+     engines: {node: 20 || >=22}
+ 
+   good-listener@1.2.2:
+@@ -1975,8 +1975,8 @@ packages:
+     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
+     engines: {node: '>=8'}
+ 
+-  path-scurry@4.1.5:
+-    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
++  path-scurry@4.1.6:
++    resolution: {integrity: sha512-s/ShmLvkGuw2IJ86bTLN+/CdttmMGWtmRjpgeaWCgisossA+iAxvIGuwaQvmTjNap7GXDgoN6Dan+X9G7z8I1g==}
+     engines: {node: 20 || >=22}
+ 
+   picocolors@1.1.1:
+@@ -2482,7 +2482,7 @@ snapshots:
+       chokidar: 5.0.0
+       commander: 14.0.3
+       convert-source-map: 2.0.0
+-      glob: 15.0.12
++      glob: 15.0.17
+       slash: 5.1.0
+ 
+   '@babel/code-frame@8.0.6':
+@@ -3815,10 +3815,10 @@ snapshots:
+     dependencies:
+       is-glob: 4.0.3
+ 
+-  glob@15.0.12:
++  glob@15.0.17:
+     dependencies:
+       minimatch: 11.0.28
+-      path-scurry: 4.1.5
++      path-scurry: 4.1.6
+ 
+   good-listener@1.2.2:
+     dependencies:
+@@ -4351,7 +4351,7 @@ snapshots:
+ 
+   path-key@3.1.1: {}
+ 
+-  path-scurry@4.1.5: {}
++  path-scurry@4.1.6: {}
+ 
+   picocolors@1.1.1: {}
+ 
+```
+
+**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ nodeLinker: hoisted
+ overrides:
+   adm-zip: 0.6.1
+   brace-expansion: 5.1.6
+-  glob: 15.0.12
++  glob: 15.0.17
+   katex: 0.19.4
+   minimatch: 11.0.28
+   picomatch: 4.0.7
+```
+
+**File**: `internal/templates/src/pnpm-lock.yaml` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ overrides:
+   brace-expansion: 5.1.6
+   domutils: 4.1.2
+   fast-uri: 4.2.4
+-  glob: 15.0.12
++  glob: 15.0.17
+   minimatch: 11.0.28
+   next: 16.5.3
+   postcss: 8.5.35
+```
+
+**File**: `internal/templates/src/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@ overrides:
+   brace-expansion: 5.1.6
+   domutils: 4.1.2
+   fast-uri: 4.2.4
+-  glob: 15.0.12
++  glob: 15.0.17
+   minimatch: 11.0.28
+   next: 16.5.3
+   postcss: 8.5.35
+```
+
+**File**: `web/pnpm-lock.yaml` (modified, +9/-9)
+```diff
+@@ -8,7 +8,7 @@ overrides:
+   body-parser: 2.4.0
+   brace-expansion: 5.1.6
+   fast-uri: 4.2.4
+-  glob: 15.0.12
++  glob: 15.0.17
+   js-yaml: 5.6.1
+   minimatch: 11.0.28
+   parse5: 8.1.1
+@@ -2495,8 +2495,8 @@ packages:
+     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
+     engines: {node: '>=10.13.0'}
+ 
+-  glob@15.0.12:
+-    resolution: {integrity: sha512-Ahx4V6mD0SUirAdkdd/PyxUIsoO0GOJH2gdqqkd6/X/6dGVay2G64j9V3hcFMRFEhCPLdXE3UXjV6dmDaWfi6w==}
++  glob@15.0.17:
++    resolution: {integrity: sha512-ZClFXPgIQl/n2mIs2fLmWdbzqW73zXTxz3woo0+UkRHC+eN3HqP/y52rWgDtjjXdTJr/lG8gbExvZBAQKWvLHw==}
+     engines: {node: 20 || >=22}
+ 
+   global-directory@5.0.0:
+@@ -3242,8 +3242,8 @@ packages:
+   path-parse@1.0.7:
+     resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
+ 
+-  path-scurry@4.1.5:
+-    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
++  path-scurry@4.1.6:
++    resolution: {integrity: sha512-s/ShmLvkGuw2IJ86bTLN+/CdttmMGWtmRjpgeaWCgisossA+iAxvIGuwaQvmTjNap7GXDgoN6Dan+X9G7z8I1g==}
+     engines: {node: 20 || >=22}
+ 
+   path-to-regexp@8.4.2:
+@@ -6446,10 +6446,10 @@ snapshots:
+     dependencies:
+       is-glob: 4.0.3
+ 
+-  glob@15.0.12:
++  glob@15.0.17:
+     dependencies:
+       minimatch: 11.0.28
+-      path-scurry: 4.1.5
++      path-scurry: 4.1.6
+ 
+   global-directory@5.0.0:
+     dependencies:
+@@ -7154,7 +7154,7 @@ snapshots:
+ 
+   path-parse@1.0.7: {}
+ 
+-  path-scurry@4.1.5: {}
++  path-scurry@4.1.6: {}
+ 
+   path-to-regexp@8.4.2: {}
+ 
+@@ -7544,7 +7544,7 @@ snapshots:
+   test-exclude@8.0.0:
+     dependencies:
+       '@istanbuljs/schema': 0.1.6
+-      glob: 15.0.12
++      glob: 15.0.17
+       minimatch: 11.0.28
+ 
+   tinybench@6.2.5: {}
+```
+
+**File**: `web/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ overrides:
+   body-parser: 2.4.0
+   brace-expansion: 5.1.6
+   fast-uri: 4.2.4
+-  glob: 15.0.12
++  glob: 15.0.17
+   js-yaml: 5.6.1
+   minimatch: 11.0.28
+   parse5: 8.1.1
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14251** (2026-12-26): build(deps): update dependency katex to v0.19.2 (@renovate[bot])
-- **PR #14249** (2026-12-26): build(deps): update dependency i18next to v27.2.17 (@renovate[bot])
-- **PR #14248** (2026-12-26): build(deps): update pnpm to v12.31.0 (@renovate[bot])
-- **PR #14247** (2026-12-26): build(deps): update dependency @tanstack/react-table to v9.3.8 (@renovate[bot])
-- **PR #14246** (2026-12-26): build(deps): update dependency @tabler/icons to v3.62.0 (@renovate[bot])
-- **PR #14245** (2026-12-26): build(deps): update dependency tar to v8.2.1 (@renovate[bot])
+- **PR #14282** (2026-12-29): fix(authentication): ldap starttls fails intermittently (@james-d-elliott)
+- **PR #14278** (2026-12-29): build(deps): update module authelia.com/provider/oauth2 to v0.4.10 (@renovate[bot])
+- **PR #14277** (2026-12-29): build(deps): update haproxy docker tag to v3.5.2 (@renovate[bot])
+- **PR #14276** (2026-12-29): build(deps): update dependency tar to v8.2.3 (@renovate[bot])
+- **PR #14270** (closed): feat(identity): adopt authelia.com/client/oauth2 for external providers (@james-d-elliott)
+- **PR #14268** (2026-12-28): build(deps): update authelia/base:latest docker digest to c5c1d43 (@renovate[bot])
 
 ---
 
@@ -3362,13 +3401,13 @@ Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.1...v0.19.2)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update dependency i18next to v27.2.17
+## X. build(deps): update dependency react-i18next to v18.0.5
 
 **RULE**:
 When implementing operations in `web/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99d382da`: build(deps): update dependency i18next to v27.2.17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5d5536d`: build(deps): update dependency react-i18next to v18.0.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/package.json`.
@@ -3376,17 +3415,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    "i18next": "27.2.17",
+    "react-i18next": "18.0.5",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    "i18next": "27.2.16",
+    "react-i18next": "18.0.4",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99d382da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5d5536d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

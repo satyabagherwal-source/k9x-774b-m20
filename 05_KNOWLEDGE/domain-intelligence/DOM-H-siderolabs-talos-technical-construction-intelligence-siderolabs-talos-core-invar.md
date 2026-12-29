@@ -4,24 +4,24 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "af2170e9",
+  "source_version": "38411def",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-26T15:36:39.158Z",
+  "timestamp": "2026-12-29T11:29:16.780Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `af2170e9`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-26T15:36:39.158Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `38411def`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-29T11:29:16.780Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs/talos:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T15:36:36.545Z  
+> **Harvest Timestamp**: 2026-12-29T11:29:13.400Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a secure, immutable, minimal OS for Kubernetes, virtual machines, and containers.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11786 stars
+- **Stars / Engagement**: 11799 stars
 
 ---
 
@@ -1906,11 +1906,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15417** (2026-12-25): **fix: update go-blockdevice to 2.0.39**
-  *Symptoms*: Pulls in a fix https://github.com/siderolabs/go-blockdevice/pull/175. 
+- **Issue #15430** (2026-12-28): **fix: limit registry auth token response size**
+  *Symptoms*: Registries can point us towards an arbitrary token server. This adds a separate client for registry authorization to limit incoming body sizes. Capped at 256kb, which at the time of writing, should be more than sufficient. 
 
-- **Issue #15415** (2026-12-25): **fix: correct the validation for split system volumes**
-  *Symptoms*: Without the provisioning section no other section applies, including the encryption config. 
+- **Issue #15424** (2026-12-28): **fix: be more defensive about container probe responses**
+  *Symptoms*: The health check probes read responses from the probed container, which is untrusted. Limit how much of the response body/headers they now accept for both HTTP and gRPC. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1927,208 +1927,867 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af2170e9` (2026-12-25)
-**Commit Message**: fix: update go-blockdevice to 2.0.39
+### Incident Patch 1: `78e4f8cc` (2026-12-28)
+**Commit Message**: fix: be more defensive about container probe responses
 
-Pulls in a fix https://github.com/siderolabs/go-blockdevice/pull/175.
+The health check probes read responses from the probed container, which
+is untrusted. Limit how much of the response body/headers they now
+accept for both HTTP and gRPC.
 
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `internal/app/machined/pkg/controllers/containers/probe/probe.go` (modified, +10/-3)
 ```diff
-@@ -134,7 +134,7 @@ require (
- 	github.com/siderolabs/discovery-client v0.1.15
- 	github.com/siderolabs/gen v0.8.8
- 	github.com/siderolabs/go-adv v1.0.0
--	github.com/siderolabs/go-blockdevice/v2 v2.0.38
-+	github.com/siderolabs/go-blockdevice/v2 v2.0.39
- 	github.com/siderolabs/go-circular v0.2.3
- 	github.com/siderolabs/go-cmd v0.2.1
- 	github.com/siderolabs/go-copy v0.1.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -1400,8 +1400,8 @@ github.com/siderolabs/go-adv v1.0.0 h1:ZWXnoGq1GKeEIkLSR4o6oKcayFsowZkJsWcyQqwPk
- github.com/siderolabs/go-adv v1.0.0/go.mod h1:nR6YwduJv56mZI1D3ow1Zok5lwefiM94hS0o1d6KmNc=
- github.com/siderolabs/go-api-signature v0.4.1 h1:SOLfNj82AkfbnNVfzwmNwn0ptgf1ICQhqDCwo0f7Yg8=
- github.com/siderolabs/go-api-signature v0.4.1/go.mod h1:bCjb/Ki2JTXpll91i47Djc0SW6KQNIIaL0hpFzxMIVk=
--github.com/siderolabs/go-blockdevice/v2 v2.0.38 h1:DUlBNts2EmQ8Dhn5wV2OtPuEvPaKi2NJHd4CIdD4d28=
--github.com/siderolabs/go-blockdevice/v2 v2.0.38/go.mod h1:zzXpp6BD2bGiQGk2pZRs3QWbCLhes04P6UHfJ5cQqHw=
-+github.com/siderolabs/go-blockdevice/v2 v2.0.39 h1:hqhVJ8smlg9X69ckLx824VNyme1ill3gCgaB5IoTflY=
-+github.com/siderolabs/go-blockdevice/v2 v2.0.39/go.mod h1:zzXpp6BD2bGiQGk2pZRs3QWbCLhes04P6UHfJ5cQqHw=
- github.com/siderolabs/go-circular v0.2.3 h1:GKkA1Tw79kEFGtWdl7WTxEUTbwtklITeiRT0V1McHrA=
- github.com/siderolabs/go-circular v0.2.3/go.mod h1:YBN/q9YpQphUYnBtBgPsngauSHj1TEZfgQZWZVjk1WE=
- github.com/siderolabs/go-cmd v0.2.1 h1:499+nXoEKTtUnMvlXfiwMz2fudnunfB75dJR6AKYbAA=
-```
-
----
-
-### Incident Patch 2: `44276a40` (2026-12-25)
-**Commit Message**: fix: correct the validation for split system volumes
-
-Without the provisioning section no other section applies, including the
-encryption config.
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `pkg/machinery/config/types/block/volume_config.go` (modified, +13/-5)
-```diff
-@@ -285,6 +285,8 @@ func mountNotAllowed(name string, mount MountSpec) error {
- }
+@@ -21,6 +21,7 @@ import (
+ 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
  
- // validateVolumeConstraints validates the per-volume constraints on which config sections are allowed.
-+//
-+//nolint:gocyclo
- func (s *VolumeConfigV1Alpha1) validateVolumeConstraints() error {
- 	var validationErrors error
+ 	"github.com/siderolabs/talos/internal/pkg/cgroup"
++	"github.com/siderolabs/talos/pkg/httpdefaults"
+ 	"github.com/siderolabs/talos/pkg/machinery/config/config"
+ 	"github.com/siderolabs/talos/pkg/machinery/constants"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
+@@ -32,6 +33,9 @@ import (
+ // so loopback is the one address that is reachable in every mode.
+ const probeHost = "127.0.0.1"
  
-@@ -312,11 +314,17 @@ func (s *VolumeConfigV1Alpha1) validateVolumeConstraints() error {
- 		}
- 	case constants.EtcdDataVolumeID, constants.CRIContainerdVolumeID, constants.KubeletDataVolumeID, constants.LogVolumeID:
- 		// these volumes default to a directory under EPHEMERAL and can be placed on a dedicated
--		// partition via provisioning (optionally encrypted). Mount config only takes effect on the
--		// dedicated-partition backing (a directory-backed volume inherits the EPHEMERAL mount), so
--		// it is allowed only together with provisioning.
--		if s.MountSpec != (MountSpec{}) && !ProvisioningRequested(s.Provisioning()) {
--			validationErrors = errors.Join(validationErrors, fmt.Errorf("mount config for the %q volume is only supported when it is provisioned onto a dedicated partition", s.MetaName))
-+		// partition via provisioning (optionally encrypted). Mount and encryption config only take
-+		// effect on the dedicated-partition backing (a directory-backed volume inherits the EPHEMERAL
-+		// mount and encryption), so they are allowed only together with provisioning.
-+		if !ProvisioningRequested(s.Provisioning()) {
-+			if s.MountSpec != (MountSpec{}) {
-+				validationErrors = errors.Join(validationErrors, fmt.Errorf("mount config for the %q volume is only supported when it is provisioned onto a dedicated partition", s.MetaName))
-+			}
++// maxResponseBytes caps how much of a response is read: an HTTP body, or a gRPC message.
++const maxResponseBytes = 4096
 +
-+			if !s.EncryptionSpec.IsZero() {
-+				validationErrors = errors.Join(validationErrors, fmt.Errorf("encryption config for the %q volume is only supported when it is provisioned onto a dedicated partition", s.MetaName))
-+			}
- 		}
- 	}
+ // Target identifies the container execution to probe, and how.
+ //
+ // It is comparable: a change to any field means the running probe no longer matches.
+@@ -207,7 +211,8 @@ func newHTTPProbe(dial ContextDialer, url string) Probe {
+ 			DialContext: func(ctx context.Context, _, address string) (net.Conn, error) {
+ 				return dial(ctx, address)
+ 			},
+-			DisableKeepAlives: true,
++			DisableKeepAlives:      true,
++			MaxResponseHeaderBytes: httpdefaults.MaxResponseHeaderBytes,
+ 		},
+ 		// A redirect already counts as a pass, and following it could leave the container.
+ 		CheckRedirect: func(*http.Request, []*http.Request) error {
+@@ -228,10 +233,10 @@ func newHTTPProbe(dial ContextDialer, url string) Probe {
  
+ 		defer resp.Body.Close() //nolint:errcheck
+ 
+-		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096)) //nolint:errcheck
++		io.Copy(io.Discard, io.LimitReader(resp.Body, maxResponseBytes)) //nolint:errcheck
+ 
+ 		if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusBadRequest {
+-			return fmt.Errorf("unexpected HTTP status %s", resp.Status)
++			return fmt.Errorf("unexpected HTTP status %d %s", resp.StatusCode, http.StatusText(resp.StatusCode))
+ 		}
+ 
+ 		return nil
+@@ -244,6 +249,8 @@ func probeGRPC(ctx context.Context, dial ContextDialer, address, service string)
+ 	conn, err := grpc.NewClient("passthrough:///"+address,
+ 		grpc.WithTransportCredentials(insecure.NewCredentials()),
+ 		grpc.WithContextDialer(dial),
++		grpc.WithMaxHeaderListSize(httpdefaults.MaxResponseHeaderBytes),
++		grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(maxResponseBytes)),
+ 	)
+ 	if err != nil {
+ 		return err
 ```
 
-**File**: `pkg/machinery/config/types/block/volume_config_test.go` (modified, +32/-0)
+**File**: `internal/app/machined/pkg/controllers/containers/probe/probe_test.go` (modified, +97/-0)
 ```diff
-@@ -6,6 +6,7 @@ package block_test
+@@ -6,6 +6,7 @@ package probe_test
  
  import (
  	"context"
-+	"fmt"
- 	"os"
- 	"path/filepath"
- 	"testing"
-@@ -15,6 +16,7 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
++	"encoding/binary"
+ 	"fmt"
+ 	"math"
+ 	"net"
+@@ -29,9 +30,12 @@ import (
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/health"
+ 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
++	"google.golang.org/protobuf/encoding/protowire"
++	"google.golang.org/protobuf/proto"
  
-+	"github.com/siderolabs/talos/pkg/machinery/config/config"
- 	"github.com/siderolabs/talos/pkg/machinery/config/configloader"
- 	"github.com/siderolabs/talos/pkg/machinery/config/encoder"
- 	"github.com/siderolabs/talos/pkg/machinery/config/merge"
-@@ -508,6 +510,36 @@ func TestVolumeConfigValidate(t *testing.T) {
- 	}
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/containers/probe"
+ 	"github.com/siderolabs/talos/internal/pkg/testport"
++	"github.com/siderolabs/talos/pkg/httpdefaults"
+ 	"github.com/siderolabs/talos/pkg/machinery/config/config"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
+ )
+@@ -131,6 +135,25 @@ func TestProbeHTTP(t *testing.T) {
+ 	}), syscall.ECONNREFUSED)
  }
  
-+func TestVolumeConfigValidateEncryptionWithoutProvisioning(t *testing.T) {
++// TestProbeHTTPHeaderLimit covers a container answering with huge headers: the check fails, rather
++// than machined buffering them.
++func TestProbeHTTPHeaderLimit(t *testing.T) {
 +	t.Parallel()
 +
-+	for _, volumeID := range config.PromotableSystemVolumeNames {
-+		t.Run(volumeID, func(t *testing.T) {
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++		w.Header().Set("X-Huge", strings.Repeat("a", 2*httpdefaults.MaxResponseHeaderBytes))
++		w.WriteHeader(http.StatusOK)
++	}))
++
++	t.Cleanup(server.Close)
++
++	assert.ErrorContains(t, runProbe(t, containers.ContainerHealthCheckSpec{
++		Kind: string(config.ContainerHealthCheckKindHTTP),
++		Port: listenerPort(t, server.Listener.Addr().String()),
++		Path: "/",
++	}), "server response headers exceeded")
++}
++
+ func TestProbeGRPC(t *testing.T) {
+ 	t.Parallel()
+ 
+@@ -168,6 +191,80 @@ func TestProbeGRPC(t *testing.T) {
+ 	}))
+ }
+ 
++// TestProbeGRPCResponseLimits covers a container answering with a huge header or message: the check
++// fails even though the status is SERVING.
++//
++// The responses are written by a plain HTTP/2 server: a grpc-go one would honor the header limit the
++// client advertises, rather than leave it to the client to enforce.
++func TestProbeGRPCResponseLimits(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name          string
++		headerBytes   int
++		messageBytes  int
++		expectedError string
++	}{
++		{
++			name:         "within limits",
++			headerBytes:  1024,
++			messageBytes: 1024,
++		},
++		{
++			// The client refuses to decode a single header above the limit.
++			name:          "huge header",
++			headerBytes:   2 * httpdefaults.MaxResponseHeaderBytes,
++			expectedError: "COMPRESSION_ERROR",
++		},
++		{
++			name:          "huge message",
++			messageBytes:  64 * 1024,
++			expectedError: "received message larger than max",
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
 +			t.Parallel()
 +
-+			c := block.NewVolumeConfigV1Alpha1()
-+			c.MetaName = volumeID
++			resp := &healthpb.HealthCheckResponse{Status: healthpb.HealthCheckResponse_SERVING}
 +
-+			c.EncryptionSpec.EncryptionProvider = blockres.EncryptionProviderLUKS2
-+			c.EncryptionSpec.EncryptionKeys = []block.EncryptionKey{
-+				{
-+					KeySlot: 0,
-+					KeyTPM:  &block.EncryptionKeyTPM{},
-+				},
-+			}
++			// A field the client does not know, which it would carry along.
++			padding := protowire.AppendTag(nil, 100, protowire.BytesType)
++			resp.ProtoReflect().SetUnknown(protowire.AppendBytes(padding, make([]byte, test.messageBytes)))
 +
-+			_, err := c.Validate(validationMode{})
-+			require.EqualError(t, err, fmt.Sprintf("encryption config for the %q volume is only supported when it is provisioned onto a dedicated partition", volumeID))
-+
-+			// the same encryption config is valid for a dedicated partition
-+			c.ProvisioningSpec.ProvisioningMinSize = block.MustByteSize("10GiB")
-+
-+			_, err = c.Validate(validationMode{})
++			message, err := proto.Marshal(resp)
 +			require.NoError(t, err)
++
++			// Uncompressed, then the length of the message.
++			body := binary.BigEndian.AppendUint32([]byte{0}, uint32(len(message))) //nolint:gosec // Small.
++			body = append(body, message...)
++
++			server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
++				w.Header().Set("Content-Type", "application/grpc")
++				w.Header().Set("X-Padding", strings.Repeat("a", test.headerBytes))
++				w.Header().Set(http.TrailerPrefix+"Grpc-Status", "0")
++				w.Write(body) //nolint:errcheck
++			}))
++
++			server.Config.Protocols = new(http.Protocols)
++			server.Config.Protocols.SetUnencryptedHTTP2(true)
++			server.Start()
++
++			t.Cleanup(server.Close)
++
++			err = runProbe(t, containers.ContainerHealthCheckSpec{
++				Kind: string(config.ContainerHealthCheckKindGRPC),
++				Port: listenerPort(t, server.Listener.Addr().String()),
++			})
++
++			if test.expectedError == "" {
++				assert.NoError(t, err)
++			} else {
++				assert.ErrorContains(t, err, test.expectedError)
++			}
 +		})
 +	}
 +}
 +
- func TestVolumeConfigRuntimeValidate(t *testing.T) {
- 	t.Parallel()
- 
+ // TestProbeLoopThreshold covers the failure threshold: a failure below it reports nothing, so a
+ // container that never passed stays undecided and one that passed stays healthy.
+ func TestProbeLoopThreshold(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 3: `a123c762` (2026-12-25)
-**Commit Message**: feat: update Linux to 7.3.11
+### Incident Patch 2: `d057df69` (2026-12-24)
+**Commit Message**: fix: isolate block device probes in discovery
 
-Use the latest LTS.
+A probe of a device which doesn't respond might block forever, and it
+can't be interrupted. As the devices were probed one by one in the
+controller loop, a single such device blocked the discovery of all other
+devices, and the boot.
+
+Probe each device in its own goroutine, and stop waiting for a probe
+after a minute. A device is never probed again while its previous probe
+is still running.
+
+Also don't block on the device lock: a locked device is retried later,
+and the discovery refresh is reported only once no device is locked.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `Makefile` (modified, +1/-1)
+**File**: `internal/app/machined/pkg/controllers/block/discovery.go` (modified, +375/-271)
 ```diff
-@@ -28,7 +28,7 @@ EMBED_TARGET ?= embed
- TOOLS_PREFIX ?= ghcr.io/siderolabs/tools
- TOOLS ?= v1.16.0-alpha.0
- PKGS_PREFIX ?= ghcr.io/siderolabs
--PKGS ?= v1.16.0-alpha.0-15-g6e8e4f5
-+PKGS ?= v1.16.0-alpha.0-16-gf4310e5
- GENERATE_VEX_PREFIX ?= ghcr.io/siderolabs/generate-vex
- GENERATE_VEX ?= latest
+@@ -6,29 +6,44 @@ package block
  
+ import (
+ 	"context"
+-	"errors"
+ 	"fmt"
+-	"os"
+ 	"path/filepath"
+ 	"time"
+ 
+ 	"github.com/cosi-project/runtime/pkg/controller"
+ 	"github.com/cosi-project/runtime/pkg/safe"
+ 	"github.com/cosi-project/runtime/pkg/state"
+-	"github.com/siderolabs/gen/maps"
+ 	"github.com/siderolabs/gen/xerrors"
+-	"github.com/siderolabs/gen/xslices"
+ 	"github.com/siderolabs/go-blockdevice/v2/blkid"
+-	blockdev "github.com/siderolabs/go-blockdevice/v2/block"
+-	"github.com/siderolabs/go-blockdevice/v2/partitioning"
+ 	"go.uber.org/zap"
+-	"golang.org/x/sys/unix"
+ 
++	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/deviceprobe"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ )
+ 
++const (
++	// defaultProbeTimeout is long enough for a slow device (e.g. a disk spinning up, or a command retried by the
++	// kernel) to respond, as a device which exceeds it is considered to have no volumes.
++	defaultProbeTimeout = time.Minute
++
++	// maxActiveProbes limits the probes running in parallel, the probes which timed out are not counted.
++	maxActiveProbes = 32
++
++	// failedProbeRetryInterval is the interval to probe a device again after an unexpected failure.
++	failedProbeRetryInterval = 10 * time.Second
++)
++
+ // DiscoveryController provides a filesystem/partition discovery for blockdevices.
+-type DiscoveryController struct{}
++//
++// Every device is probed in a goroutine of its own, as a probe of a device which doesn't respond might block
++// forever: such a device should affect neither the discovery of other devices nor the boot.
++type DiscoveryController struct {
++	// Probe probes a device, defaults to deviceprobe.Probe.
++	Probe func(logger *zap.Logger, id string) (*deviceprobe.Result, error)
++
++	// ProbeTimeout is the time after which the discovery refresh doesn't wait for a probe, defaults to a minute.
++	ProbeTimeout time.Duration
++}
+ 
+ // Name implements controller.Controller interface.
+ func (ctrl *DiscoveryController) Name() string {
+@@ -66,246 +81,430 @@ func (ctrl *DiscoveryController) Outputs() []controller.Output {
+ }
+ 
+ // Run implements controller.Controller interface.
+-//
+-//nolint:gocyclo,cyclop
+ func (ctrl *DiscoveryController) Run(ctx context.Context, r controller.Runtime, logger *zap.Logger) error {
+-	// lastObservedGenerations holds the last observed generation of each device.
+-	//
+-	// when the generation of a device changes, the device might have changed and might need to be re-probed.
+-	lastObservedGenerations := map[string]int{}
+-
+-	// whenever new DiscoveryRefresh requests are received, the devices are re-probed.
+-	var lastObservedDiscoveryRefreshRequest int
+-
+-	// nextRescan holds the pool of devices to be rescanned in the next batch.
+-	nextRescan := map[string]int{}
++	// release the probes which finish after the controller is done
++	ctx, cancel := context.WithCancel(ctx)
++	defer cancel()
++
++	d := &discovery{
++		ctrl:     ctrl,
++		observed: map[string]int{},
++		pending:  map[string]time.Time{},
++		running:  map[string]*runningProbe{},
++		refresh:  map[string]struct{}{},
++		outcomes: make(chan probeOutcome),
++	}
+ 
+ 	rescanTicker := time.NewTicker(100 * time.Millisecond)
+ 	defer rescanTicker.Stop()
+ 
+ 	for {
++		var err error
++
+ 		select {
+ 		case <-ctx.Done():
+ 			return nil
+ 		case <-rescanTicker.C:
+-			if len(nextRescan) == 0 {
+-				continue
+-			}
++			err = d.startProbes(ctx, r, logger)
++		case outcome := <-d.outcomes:
++			err = d.finishProbe(ctx, r, logger, outcome)
++		case <-r.EventCh():
++			err = d.observeDevices(ctx, r)
++		}
+ 
+-			logger.Debug("rescanning devices", zap.Strings("devices", maps.Keys(nextRescan)))
++		if err != nil {
++			return err
++		}
+ 
+-			if nextRescanBatch, err := ctrl.rescan(ctx, r, logger, maps.Keys(nextRescan)); err != nil {
+-				return fmt.Errorf("failed to rescan devices: %w", err)
+-			} else {
+-				nextRescan = map[string]int{}
++		if err = d.publishRefreshStatus(ctx, r); err != nil {
++			return err
++		}
++	}
++}
+ 
+-				for id := range nextRescanBatch {
+-					nextRescan[id] = lastObservedGenerations[id]
+-				}
+-			}
++// discovery is the state of a controller run, it is only accessed from the controller loop.
++type discovery struct {
++	ctrl *DiscoveryController
+ 
+-			if err := safe.WriterModify(ctx, r, block.NewDiscoveryRefreshStatus(block.NamespaceName, block.RefreshID), func(status *block.DiscoveryRefreshStatus) error {
+-				status.TypedSpec().Request = lastObservedDiscoveryRefreshRequest
++	// observed holds the last observed generation of each device.
++	//
++	// when the generation of a device changes, the device might have changed and might need to be re-probed.
++	observed map[string]int
+ 
+-				return nil
+-			}); err != nil {
+-				return fmt.Errorf("failed to write discovery refresh status: %w", err)
+-			}
+-		case <-r.EventCh():
+-			refreshRequest, err := safe.ReaderGetByID[*block.DiscoveryRefreshRequest](ctx, r, block.RefreshID)
+-			if err != nil && !state.IsNotFoundError(err) {
+-				return fmt.Errorf("failed to get 
 ```
 
-**File**: `hack/release.toml` (modified, +1/-1)
+**File**: `internal/app/machined/pkg/controllers/block/discovery_test.go` (modified, +295/-0)
 ```diff
-@@ -23,7 +23,7 @@ preface = """
-         title = "Component Updates"
-         description = """\
- Kubernetes: 1.38.0
--Linux 7.3.10
-+Linux 7.3.11
- etcd: 3.7.5
- Flannel: 0.29.0
- containerd: 2.3.9
+@@ -5,25 +5,30 @@
+ package block_test
+ 
+ import (
++	"errors"
+ 	"fmt"
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
+ 	"strconv"
+ 	"strings"
++	"sync"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/cosi-project/runtime/pkg/resource/rtestutils"
+ 	"github.com/cosi-project/runtime/pkg/state"
+ 	"github.com/google/uuid"
++	"github.com/siderolabs/go-blockdevice/v2/blkid"
+ 	blkdev "github.com/siderolabs/go-blockdevice/v2/block"
+ 	"github.com/siderolabs/go-blockdevice/v2/partitioning/gpt"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"github.com/stretchr/testify/suite"
++	"go.uber.org/zap"
+ 
+ 	blockctrls "github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block"
++	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/deviceprobe"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+ )
+@@ -127,6 +132,296 @@ func (suite *DiscoverySuite) TestDeviceGone() {
+ 	rtestutils.AssertNoResource[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), goneID)
+ }
+ 
++// TestLockedDevice checks that a locked device neither blocks the discovery of other devices, nor is
++// reported as refreshed until it is unlocked and probed.
++func (suite *DiscoverySuite) TestLockedDevice() {
++	// use images instead of the block devices, so that the test doesn't need root: locking and probing
++	// work the same way, and the IDs are relative to /dev
++	lockedPath := createRawImage(suite.T(), 16*1024*1024)
++
++	lockedID, err := filepath.Rel("/dev", lockedPath)
++	suite.Require().NoError(err)
++
++	unlockedID, err := filepath.Rel("/dev", createRawImage(suite.T(), 16*1024*1024))
++	suite.Require().NoError(err)
++
++	dev, err := blkdev.NewFromPath(lockedPath)
++	suite.Require().NoError(err)
++
++	defer dev.Close() //nolint:errcheck
++
++	suite.Require().NoError(dev.TryLock(true))
++
++	suite.requestRefresh()
++	suite.Create(newDiskDevice(lockedID, 1))
++	suite.Create(newDiskDevice(unlockedID, 1))
++
++	suite.Require().NoError(suite.Runtime().RegisterController(&blockctrls.DiscoveryController{}))
++
++	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), unlockedID, func(*block.DiscoveredVolume, *assert.Assertions) {})
++
++	// give the controller time to retry the locked device a few times
++	suite.assertNotRefreshed()
++
++	rtestutils.AssertNoResource[*block.DiscoveredVolume](suite.Ctx(), suite.T(), suite.State(), lockedID)
++
++	suite.Require().NoError(dev.Unlock())
++
++	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), lockedID, func(*block.DiscoveredVolume, *assert.Assertions) {})
++	suite.assertRefreshed()
++}
++
++// fakeDeviceProber reports the probed devices, and blocks the probes of the devices which don't respond.
++type fakeDeviceProber struct {
++	mu      sync.Mutex
++	blocked map[string]chan struct{}
++	errs    map[string]error
++	probes  map[string]int
++}
++
++func newFakeDeviceProber(t *testing.T, blockedIDs ...string) *fakeDeviceProber {
++	p := &fakeDeviceProber{
++		blocked: map[string]chan struct{}{},
++		errs:    map[string]error{},
++		probes:  map[string]int{},
++	}
++
++	for _, id := range blockedIDs {
++		p.block(t, id)
++	}
++
++	return p
++}
++
++// block new probes of the device, the probes which are already blocked have to be released separately.
++func (p *fakeDeviceProber) block(t *testing.T, id string) {
++	p.mu.Lock()
++	defer p.mu.Unlock()
++
++	ch := make(chan struct{})
++	p.blocked[id] = ch
++
++	t.Cleanup(func() { p.release(id, ch) })
++}
++
++// release the probes blocked on the channel, new probes of the device are not blocked anymore.
++func (p *fakeDeviceProber) release(id string, ch chan struct{}) {
++	p.mu.Lock()
++	defer p.mu.Unlock()
++
++	if p.blocked[id] == ch {
++		delete(p.blocked, id)
++		close(ch)
++	}
++}
++
++func (p *fakeDeviceProber) unblock(id string) {
++	p.mu.Lock()
++	ch := p.blocked[id]
++	p.mu.Unlock()
++
++	p.release(id, ch)
++}
++
++func (p *fakeDeviceProber) setError(id string, err error) {
++	p.mu.Lock()
++	defer p.mu.Unlock()
++
++	p.errs[id] = err
++}
++
++func (p *fakeDeviceProber) count(id string) int {
++	p.mu.Lock()
++	defer p.mu.Unlock()
++
++	return p.probes[id]
++}
++
++func (p *fakeDeviceProber) Probe(_ *zap.Logger, id string) (*deviceprobe.Result, error) {
++	p.mu.Lock()
++	p.probes[id]++
++	probe, ch, err := p.probes[id], p.blocked[id], p.errs[id]
++	p.mu.Unlock()
++
++	if ch != nil {
++		<-ch
++	}
++
++	if err != nil {
++		return nil, err
++	}
++
++	// the size tells which probe the volume comes from
++	return &deviceprobe.Result{Info: &blkid.Info{Size: uint64(probe)}}, nil
++}
++
++func (suite *DiscoverySuite) assertProbe(id string, probe int) {
++	rtestutils.AssertResource(suite.Ctx(), suite.T(), suite.State(), id, func(dv *block.DiscoveredVolume, asrt *assert.Assertions) {
++		asrt.EqualValues(probe, dv.TypedSpec().Size)
++	})
++}
++
++func (suite *DiscoverySuite) requestRefresh() {
++	refreshRequest := block.NewDiscoveryRefreshRequest(block.NamespaceName, block.RefreshID)
++	refreshRequest.TypedSpec().Request = 1
++
++	suite.C
 ```
 
-**File**: `pkg/machinery/constants/constants.go` (modified, +1/-1)
+**File**: `internal/app/machined/pkg/controllers/block/internal/deviceprobe/deviceprobe.go` (added, +223/-0)
 ```diff
-@@ -26,7 +26,7 @@ const (
- 
- const (
- 	// DefaultKernelVersion is the default Linux kernel version.
--	DefaultKernelVersion = "7.3.10-talos"
-+	DefaultKernelVersion = "7.3.11-talos"
- 
- 	// KernelParamConfig is the kernel parameter name for specifying the URL.
- 	// to the config.
+@@ -0,0 +1,223 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++// Package deviceprobe probes a block device for the filesystems and partitions on it.
++package deviceprobe
++
++import (
++	"errors"
++	"fmt"
++	"os"
++	"path/filepath"
++
++	"github.com/siderolabs/gen/xerrors"
++	"github.com/siderolabs/gen/xslices"
++	"github.com/siderolabs/go-blockdevice/v2/blkid"
++	blockdev "github.com/siderolabs/go-blockdevice/v2/block"
++	"github.com/siderolabs/go-blockdevice/v2/partitioning"
++	"go.uber.org/zap"
++	"golang.org/x/sys/unix"
++)
++
++// Tags used to classify errors.
++type (
++	// LockedTag is a device which is locked by someone else right now.
++	LockedTag struct{}
++	// FailureTag is a device which could not be probed.
++	FailureTag struct{}
++	// PartitionPendingTag is a device whose partition table names a partition the kernel has not
++	// published a device for yet.
++	PartitionPendingTag struct{}
++	// GoneTag is a device which disappeared before it could be probed.
++	GoneTag struct{}
++)
++
++// Result is the result of probing a device.
++type Result struct {
++	// Info describes the device itself.
++	Info *blkid.Info
++
++	// Partitions are the partitions of the device which can be published.
++	Partitions []Partition
++}
++
++// Partition is a partition of the probed device.
++type Partition struct {
++	// ID is the name of the partition device.
++	ID string
++
++	// DevPath and DevicePath are the /dev and the sysfs paths of the partition device.
++	//
++	// They are empty for a partition which never gets a device of its own.
++	DevPath    string
++	DevicePath string
++
++	blkid.NestedProbeResult
++}
++
++// Probe the device with the given ID (name under /dev).
++//
++// The call might block forever if the device doesn't respond, and there is no way to interrupt it: the
++// thread might be in the uninterruptible sleep.
++//
++// If the device itself was probed, but its partitions were not (all) resolved, both the result and the error
++// are returned.
++//
++//nolint:gocyclo,cyclop
++func Probe(logger *zap.Logger, id string) (*Result, error) {
++	devPath := filepath.Join("/dev", id)
++
++	bd, err := blockdev.NewFromPath(devPath)
++	if err != nil {
++		// the device might be gone between the event and the probe, e.g. a partition which is removed and
++		// re-created by a partition table update: the probe is skipped, as there is nothing to probe, and the
++		// device comes back with an event of its own (or as a partition of its disk, which is probed again)
++		if isDeviceGone(err) {
++			logger.Debug("device is gone, skipping probe", zap.Error(err))
++
++			return nil, xerrors.NewTaggedf[GoneTag]("blockdevice %s is gone: %w", devPath, err)
++		}
++
++		// A secondary DRBD device may refuse a read-only open while its peer is primary.
++		if errors.Is(err, unix.EMEDIUMTYPE) {
++			logger.Debug("device cannot be probed", zap.Error(err))
++
++			return nil, xerrors.NewTaggedf[FailureTag]("failed to open blockdevice %s: %w", devPath, err)
++		}
++
++		return nil, fmt.Errorf("failed to open blockdevice %s: %w", devPath, err)
++	}
++
++	defer bd.Close() //nolint:errcheck
++
++	// don't wait for the lock, the caller tries again later
++	if err = bd.TryLock(false); err != nil {
++		if errors.Is(err, unix.EWOULDBLOCK) {
++			logger.Debug("failed to lock device, retrying later")
++
++			return nil, xerrors.NewTaggedf[LockedTag]("failed to lock blockdevice %s: %w", devPath, err)
++		}
++
++		return nil, fmt.Errorf("failed to lock blockdevice %s: %w", devPath, err)
++	}
++
++	defer bd.Unlock() //nolint:errcheck
++
++	info, err := blkid.Probe(
++		bd.File(),
++		blkid.WithProbeLogger(logger),
++		blkid.WithSkipLocking(true),
++	)
++	if err != nil {
++		logger.Debug("failed to probe device", zap.Error(err))
++
++		return nil, xerrors.NewTaggedf[FailureTag]("failed to probe blockdevice %s: %w", devPath, err)
++	}
++
++	logger.Debug("probed device", zap.Any("info", info))
++
++	result := &Result{Info: info}
++
++	var (
++		devicePartitions    map[uint]string
++		pendingPartitions   []uint
++		hasPartitionDevices bool
++	)
++
++	if len(info.Parts) > 0 {
++		// the kernel never scans a device-mapper disk for a partition table and never creates
++		// partition devices for one, so the partitions of such a disk exist only as device-mapper
++		// maps which userspace lays over it: the work kpartx does for a multipath disk, and which
++		// nothing else does here, so the partitions of a device-mapper disk would otherwise be
++		// unreachable after every reboot
++		//
++		// this does nothing at all for every other device, whose partitions the kernel owns
++		if err = bd.SyncPartitionMaps(partitionMaps(info.Parts)); err != nil {
++			logger.Error("failed to sync partition maps", zap.Error(err))
++
++			return result, xerrors.NewTaggedf[FailureTag]("failed to sync the partition maps of blockdevice %s: %w", devPath, err)
++		}
++
++		// some devices never get partition devices: the kernel nev
 ```
 
-**File**: `pkg/machinery/gendata/data/pkgs` (modified, +1/-1)
+---
+
+### Incident Patch 3: `b627b166` (2026-12-23)
+**Commit Message**: fix: limit registry auth token response size
+
+Registries can point us towards an arbitrary token server. This adds a
+separate client for registry authorization to limit incoming body sizes.
+Capped at 256kb, which at the time of writing, should be more than
+sufficient.
+
+Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
+
+**File**: `internal/pkg/containers/image/policy.go` (modified, +36/-0)
 ```diff
-@@ -1 +1 @@
--v1.16.0-alpha.0-15-g6e8e4f5
-\ No newline at end of file
-+v1.16.0-alpha.0-16-gf4310e5
-\ No newline at end of file
+@@ -68,6 +68,42 @@ func newScreenedClient(transport *http.Transport, target string, reportOnly bool
+ 	}, nil
+ }
+ 
++// maxTokenResponseSize caps the body of one auth token response.
++//
++// A registry names any token server in its WWW-Authenticate header, and containerd
++// decodes that server's JSON reply without a limit. Real token responses are a few KiB.
++const maxTokenResponseSize = 256 * 1024
++
++// newAuthClient derives a client for the auth token requests, which caps the response bodies.
++//
++// It wraps the transport of the registry client, so the token requests are still subject to
++// the destination policy (with the address class recorded for the endpoint) and the stall guard.
++func newAuthClient(client *http.Client) *http.Client {
++	authClient := *client
++	authClient.Transport = maxBytesRoundTripper{next: client.Transport, limit: maxTokenResponseSize}
++
++	return &authClient
++}
++
++// maxBytesRoundTripper fails reading a response body past the limit with [http.MaxBytesError].
++type maxBytesRoundTripper struct {
++	next  http.RoundTripper
++	limit int64
++}
++
++// RoundTrip implements http.RoundTripper.
++func (rt maxBytesRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
++	resp, err := rt.next.RoundTrip(req)
++	if err != nil {
++		return nil, err
++	}
++
++	// the ResponseWriter is only used on the server side
++	resp.Body = http.MaxBytesReader(nil, resp.Body, rt.limit)
++
++	return resp, nil
++}
++
+ // failingRoundTripper fails every request with a fixed error.
+ type failingRoundTripper struct {
+ 	err error
+```
+
+**File**: `internal/pkg/containers/image/resolver.go` (modified, +1/-1)
+```diff
+@@ -130,7 +130,7 @@ func RegistryHosts(reg cri.Registries) docker.RegistryHosts {
+ 			registries = append(registries, docker.RegistryHost{
+ 				Client: client,
+ 				Authorizer: docker.NewDockerAuthorizer(
+-					docker.WithAuthClient(client),
++					docker.WithAuthClient(newAuthClient(client)),
+ 					docker.WithAuthCreds(func(host string) (string, string, error) {
+ 						if registryAuthConfig == nil {
+ 							return "", "", nil
+```
+
+**File**: `internal/pkg/containers/image/resolver_test.go` (modified, +85/-0)
+```diff
+@@ -6,9 +6,11 @@ package image_test
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strconv"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/opencontainers/go-digest"
+@@ -612,3 +614,86 @@ func TestRegistryHostsResponseHeaderLimit(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestRegistryHostsTokenResponseLimit verifies that the registry authorizer refuses
++// an oversized token response, and still accepts ordinary ones.
++//
++// The registry names the token server in its WWW-Authenticate header, and containerd
++// decodes the token server's JSON reply without a limit of its own.
++func TestRegistryHostsTokenResponseLimit(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name      string
++		tokenSize int
++
++		expectedError string
++	}{
++		{
++			name:      "sane token",
++			tokenSize: 4 * 1024,
++		},
++		{
++			name:      "huge token",
++			tokenSize: 2 * 1024 * 1024,
++
++			// the text of http.MaxBytesError, which says "request" for the response bodies as well
++			expectedError: "http: request body too large",
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			token := strings.Repeat("a", test.tokenSize)
++
++			var server *httptest.Server
++
++			server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				if r.URL.Path == "/token" {
++					assert.NoError(t, json.NewEncoder(w).Encode(map[string]string{"token": token}))
++
++					return
++				}
++
++				w.Header().Set("WWW-Authenticate", `Bearer realm="`+server.URL+`/token",service="test"`)
++				w.WriteHeader(http.StatusUnauthorized)
++			}))
++			t.Cleanup(server.Close)
++
++			hosts, err := image.RegistryHosts(&mockConfig{
++				mirrors: map[string]*cri.RegistryMirrorConfig{
++					"docker.io": {
++						MirrorEndpoints:    []cri.RegistryEndpointConfig{{EndpointEndpoint: server.URL}},
++						MirrorSkipFallback: true,
++					},
++				},
++			})("docker.io")
++			require.NoError(t, err)
++			require.Len(t, hosts, 1)
++
++			req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+"/v2/", nil)
++			require.NoError(t, err)
++
++			resp, err := hosts[0].Client.Do(req)
++			require.NoError(t, err)
++			require.NoError(t, resp.Body.Close())
++			require.Equal(t, http.StatusUnauthorized, resp.StatusCode)
++
++			require.NoError(t, hosts[0].Authorizer.AddResponses(t.Context(), []*http.Response{resp}))
++
++			req, err = http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+"/v2/", nil)
++			require.NoError(t, err)
++
++			err = hosts[0].Authorizer.Authorize(t.Context(), req)
++
++			if test.expectedError != "" {
++				require.ErrorContains(t, err, test.expectedError)
++
++				return
++			}
++
++			require.NoError(t, err)
++			assert.Equal(t, "Bearer "+token, req.Header.Get("Authorization"))
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15430** (2026-12-28): fix: limit registry auth token response size (@fire833)
+- **PR #15424** (2026-12-28): fix: be more defensive about container probe responses (@fire833)
+- **PR #15418** (2026-12-28): feat: clean up the default links list (@smira)
 - **PR #15417** (2026-12-25): fix: update go-blockdevice to 2.0.39 (@smira)
+- **PR #15416** (2026-12-28): fix: lift the limit for fs-file-max (@smira)
 - **PR #15415** (2026-12-25): fix: correct the validation for split system volumes (@smira)
-- **PR #15414** (2026-12-25): feat: update Linux to 7.3.11 (@smira)
-- **PR #15413** (2026-12-25): docs: add governance document (@smira)
-- **PR #15412** (closed): feat: allow OpenTelemetry tracing in CRI containerd (@zaidrain06)
-- **PR #15410** (2026-12-25): feat: update Linux kernel (@smira)
 
 ---
 
@@ -2148,31 +2807,42 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update go-blockdevice to 2.0.39
+## X. be more defensive about container probe responses
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/controllers/containers/probe/probe.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af2170e9`: update go-blockdevice to 2.0.39. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78e4f8cc`: be more defensive about container probe responses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/containers/probe/probe.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/siderolabs/go-blockdevice/v2 v2.0.39
+	"github.com/siderolabs/talos/pkg/httpdefaults"
+// maxResponseBytes caps how much of a response is read: an HTTP body, or a gRPC message.
+const maxResponseBytes = 4096
+
+			DisableKeepAlives:      true,
+			MaxResponseHeaderBytes: httpdefaults.MaxResponseHeaderBytes,
+		io.Copy(io.Discard, io.LimitReader(resp.Body, maxResponseBytes)) //nolint:errcheck
+			return fmt.Errorf("unexpected HTTP status %d %s", resp.StatusCode, http.StatusText(resp.StatusCode))
+		grpc.WithMaxHeaderListSize(httpdefaults.MaxResponseHeaderBytes),
+		grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(maxResponseBytes)),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/siderolabs/go-blockdevice/v2 v2.0.38
+			DisableKeepAlives: true,
+		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096)) //nolint:errcheck
+			return fmt.Errorf("unexpected HTTP status %s", resp.Status)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af2170e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78e4f8cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

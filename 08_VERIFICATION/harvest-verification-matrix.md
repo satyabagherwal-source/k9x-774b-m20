@@ -22560,3 +22560,6 @@
 | `CYCLE-20261229-SG1B` | `2026-12-29T10:40:58.415Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16417` | Yes (`228d4877...`) |
 | `CYCLE-20261229-KD6Z` | `2026-12-29T11:02:41.099Z` | `remarkjs/remark` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c176a5c6...`) |
 | `CYCLE-20261229-KMZV` | `2026-12-29T11:02:53.803Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16418` | Yes (`7456b963...`) |
+| `CYCLE-20261229-IJZO` | `2026-12-29T11:29:16.212Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16419` | Yes (`32e8df4b...`) |
+| `CYCLE-20261229-INTC` | `2026-12-29T11:29:21.168Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16420` | Yes (`47e7cc72...`) |
+| `CYCLE-20261229-IOJX` | `2026-12-29T11:29:22.125Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16421` | Yes (`d8af7ba1...`) |

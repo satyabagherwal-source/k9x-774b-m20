@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T11:03:12.271Z",
+  "last_updated": "2026-12-29T11:29:42.457Z",
   "directives": [
     {
       "id": "CD-001",
@@ -202353,6 +202353,66 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E9C765-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-IT6S",
+      "directive_title": "be more defensive about container probe responses",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IT6S-be-more-defensive-about-container-probe-responses.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-J48O",
+      "directive_title": "Bump zbus to 5.19.1 for RUSTSEC-2026-0724",
+      "source_repo": "rerun-io-rerun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J48O-bump-zbus-to-5-19-1-for-rustsec-2026-0724.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-J1EX",
+      "directive_title": "build(deps): update dependency react-i18next to v18.0.5",
+      "source_repo": "authelia-authelia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-J1EX-build-deps-update-dependency-react-i18next-to-v18-0-5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-42B0B0",
+      "directive_title": "be more defensive about container probe responses",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "siderolabs-talos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-42B0B0-be-more-defensive-about-container-probe-.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-4CC2DD",
+      "directive_title": "build(deps): update dependency react-i18next to v18.0.5",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "authelia-authelia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4CC2DD-build-deps-update-dependency-react-i18ne.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-F11322",
+      "directive_title": "Bump zbus to 5.19.1 for RUSTSEC-2026-0724",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rerun-io-rerun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F11322-bump-zbus-to-5-19-1-for-rustsec-2026-072.md",
       "staged_date": "2026-12-29"
     }
   ]

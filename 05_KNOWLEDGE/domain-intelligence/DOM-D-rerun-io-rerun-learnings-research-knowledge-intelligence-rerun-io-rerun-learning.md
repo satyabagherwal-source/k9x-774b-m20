@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T23:30:09.268Z",
+  "timestamp": "2026-12-29T11:29:42.215Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rerun-io-rerun-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rerun-io-rerun-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T23:30:09.268Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T11:29:42.215Z`  
 > **Learning ID**: `LEARN-EVO-rerun-io-rerun-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rerun-io-rerun-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source**: github ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
-> **Source Version**: `99ed9a2b`  
+> **Source Version**: `aaa8494f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T23:29:58.976Z  
+> **Timestamp**: 2026-12-29T11:29:18.708Z  
 > **Learning ID**: `learn-github-rerun-io-rerun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:29:58.971Z  
+> **Harvest Timestamp**: 2026-12-29T11:29:18.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 12053 stars
+- **Stars / Engagement**: 12063 stars
 
 ---
 
@@ -1747,172 +1747,80 @@ pub(crate) use self::index::{GetIndexFixedSizeList, GetIndexList};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99ed9a2b` (2026-12-24)
-**Commit Message**: Fix flaky settle budget in viewer tests after startup
+### Incident Patch 1: `aaa8494f` (2026-12-28)
+**Commit Message**: Bump zbus to 5.19.1 for RUSTSEC-2026-0724
+
+_Requested via [Slack
+thread](https://rerunio.slack.com/archives/C0C7WUYSVCY/p1798434055865519)_
+
+**Before:** On Linux, one D-Bus message with an unknown header field can
+cut the Viewer's accessibility connection off from the bus
+(RUSTSEC-2026-0724, `zbus` 5.19.0).
+
+**After:** `zbus` 5.19.1 ignores such fields.
 
 ### Related
-* https://github.com/rerun-io/reality/pull/5961 (covers snapshot
-helpers; this flake fails in `run()`, with no snapshot involved)
 
-### Why
-`datasets::command_palette_segment_url_expands_ancestor_folders` failed
-twice in 14 days with `Harness needed 5 steps to settle, more than the
-budget of 4` ([main,
-Linux](https://buildkite.com/rerun/foundry-reality/builds/22608), [merge
-queue,
-macOS](https://buildkite.com/rerun/foundry-reality/builds/23238)).
-On its first frame the viewer starts fetching the entry list of the
-hidden internal catalog on the async runtime, and requests a repaint
-when it arrives. In egui one request gives two frames. A test that
-started before that got them in whichever `run()` was in flight: opening
-the command palette takes 3 frames, so it became 5.
-
-### What
-`viewer_harness()` now steps until the internal catalog has its entry
-list, so in-process viewer tests start after that repaint. The wait is
-skipped on a current-thread runtime, where the fetch only runs when the
-test itself awaits.
-* Not covered: the CLI and browser inspection targets, which do not use
-`viewer_harness()`.
-* A window of two a
-
-**File**: `crates/panels/re_redap_browser/src/servers/mod.rs` (modified, +12/-0)
-```diff
-@@ -1013,6 +1013,15 @@ impl RedapServers {
-         self.internal_catalog_revealed = true;
-     }
- 
-+    /// Whether the internal catalog still waits for its first entry list.
-+    ///
-+    /// Also true while the catalog is hidden.
-+    pub fn is_internal_catalog_loading(&self) -> bool {
-+        self.servers
-+            .values()
-+            .any(|server| server.is_internal() && server.entries().state().is_pending())
-+    }
-+
-     pub fn iter_servers(&self) -> impl Iterator<Item = &Server> {
-         let revealed = self.internal_catalog_revealed;
-         self.servers
-@@ -1978,12 +1987,15 @@ mod tests {
-         let egui_ctx = egui::Context::default();
- 
-         let mut servers = RedapServers::default();
-+        assert!(!servers.is_internal_catalog_loading());
-         servers.add_internal_server(origin.clone(), &connection_registry, &runtime, &egui_ctx);
-+        assert!(servers.is_internal_catalog_loading());
-         servers
-             .servers
-             .get_mut(&origin)
-             .expect("the server was just added")
-             .entries = crate::entries::Entries::settled_empty();
-+        assert!(!servers.is_internal_catalog_loading());
- 
-         let entry_id = EntryId::new();
-         assert!(!servers.is_entry_kind_pending(&origin, entry_id));
-```
-
-**File**: `crates/top/re_viewer/src/viewer_test_utils/mod.rs` (modified, +17/-1)
-```diff
-@@ -77,7 +77,7 @@ pub fn viewer_harness_and_catalog_subscribers(
-     let catalog = crate::internal_catalog::build(addr, build_info.clone());
-     let catalog_subscribers = catalog.watch_events_subscribers();
- 
--    let harness = harness_builder.build_eframe(|cc| {
-+    let mut harness = harness_builder.build_eframe(|cc| {
-         customize_eframe_and_setup_renderer(cc).expect("Failed to customize eframe");
-         let connection_registry =
-             re_redap_client::ConnectionRegistry::new_without_stored_credentials()
-@@ -112,6 +112,22 @@ pub fn viewer_harness_and_catalog_subscribers(
-         app
-     });
- 
-+    // A test must not start while the catalog fetch can still request a repaint from another
-+    // thread. A current-thread runtime only runs the fetch when the test itself awaits.
-+    let runtime_flavor = tokio::runtime::Handle::current().runtime_flavor();
-+    if runtime_flavor != tokio::runtime::RuntimeFlavor::CurrentThread {
-+        step_until(
-+            "the internal catalog loads its entries",
-+            &mut harness,
-+            |harness| {
-+                !harness
-+                    .state()
-+                    .redap_servers()
-+                    .is_internal_catalog_loading()
-+            },
-+        );
-+    }
-+
-     (harness, catalog_subscribers)
- }
- 
-```
-
----
-
-### Incident Patch 2: `d652335f` (2026-12-23)
-**Commit Message**: Improve `stack-ctl` setup with per-stack prefixes
+* https://github.com/rustsec/advisory-db/pull/3841
 
 ### Why
 
-Keep storage-location end-to-end tests aligned with the cloud test
-environment.
+The daily `cargo deny` check fails on this advisory in `rerun/`.
 
 ### What
 
-Update the storage-location discovery checks and their [test
-documentation](https://github.com/rerun-io/reality/blob/grtlr/cloud-provider-test-matrix/rerun/rerun_py/tests/e2e_redap_tests/README.md).
-See the PR comment for deployment details and the prerequisite.
+Lockfile only. `zbus` 6 isn't an option until `accesskit_unix` supports
+it, so this takes the 5.x backport.
+
+⚠️ The advisory doesn't list 5.19.1 as patched yet, so `cargo deny`
+keeps reporting it until the PR above merges. PR checks start failing on
+it on Dec 30.
 
 ### Testing
 
-After review, I will provision the changes and run end-to-end tests.
-Reviewers should focus on the storage-location discovery checks.
+`cargo deny` passes with that advisory change applied locally. `re_ui`
+and `accesskit_unix` compile on Linux; I didn't test a screen reader.
 
 ### Compatibility
 
-No public API changes.
+No change.
 
 ### Agent
 
 🛂 Created with the `create-pr` skill
 
-Source-Ref: 129fcad938926ce76ec1ab7832315596030263f9
+---
+_Generated by [Claude
+Code](https://claude.ai/code/session_015UzAfUuBWohVfeNKN47pqm)_
 
-**File**: `rerun_py/tests/e2e_redap_tests/README.md` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ Note: When using `--resource-prefix` with remote storage (s3://, gs://, etc.), l
- 
- Storage-location tests expect one alias ending in each of `upload`, `scratch`, and `archive`.
- The first two must be writable and `archive` must be read-only; the server default is independent of these roles.
--Cloud CI passes `--storage-stack-id` to also check the stack-prefixed aliases and shared regional fixture stores.
-+Cloud CI passes `--storage-stack-id` to check regional AWS aliases (`aws-euw1-<role>` or `aws-usw2-<role>`), per-stack prefixes (`<role>/<stack-id>`), and shared regional fixture stores.
- 
- ## CI
- 
-```
+Source-Ref: 3b4352c94a744948fcde1449237168ddc01c3349
 
-**File**: `rerun_py/tests/e2e_redap_tests/test_storage_locations.py` (modified, +4/-3)
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -33,14 +33,15 @@ def test_storage_location_discovery(
-     if stack_id is None:
-         return
-     by_alias = {location.alias: location for location in locations.locations}
--    assert locations.file_default_alias == f"{stack_id}-upload"
--    assert locations.table_default_alias == f"{stack_id}-upload"
-+    region_code = {"eu-west-1": "euw1", "us-west-2": "usw2"}[storage_roles.upload.region]
-+    assert locations.file_default_alias == storage_roles.upload.alias
-+    assert locations.table_default_alias == storage_roles.upload.alias
-     for role, store in (
-         ("upload", storage_roles.upload),
-         ("scratch", storage_roles.scratch),
-         ("archive", storage_roles.archive),
-     ):
--        assert store.alias == f"{stack_id}-{role}"
-+        assert store.alias == f"aws-{region_code}-{role}"
-         by_alias.pop(store.alias)
-         assert store.bucket_name == storage_roles.upload.bucket_name
-         assert store.region == storage_roles.upload.region
+@@ -17705,9 +17705,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus"
+-version = "5.19.0"
++version = "5.19.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
++checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
+ dependencies = [
+  "async-broadcast",
+  "async-executor",
+@@ -17764,9 +17764,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "zbus_macros"
+-version = "5.19.0"
++version = "5.19.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
++checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
+ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
 ```
 
 #### Recent Merged Pull Requests:
@@ -1941,42 +1849,37 @@ Source-Ref: 129fcad938926ce76ec1ab7832315596030263f9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky settle budget in viewer tests after startup
+## X. Bump zbus to 5.19.1 for RUSTSEC-2026-0724
 
 **RULE**:
-When implementing operations in `crates/panels/re_redap_browser/src/servers/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99ed9a2b`: flaky settle budget in viewer tests after startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aaa8494f`: Bump zbus to 5.19.1 for RUSTSEC-2026-0724. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/panels/re_redap_browser/src/servers/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Whether the internal catalog still waits for its first entry list.
-    ///
-    /// Also true while the catalog is hidden.
-    pub fn is_internal_catalog_loading(&self) -> bool {
-        self.servers
-            .values()
-            .any(|server| server.is_internal() && server.entries().state().is_pending())
-    }
-
-        assert!(!servers.is_internal_catalog_loading());
-        assert!(servers.is_internal_catalog_loading());
-        assert!(!servers.is_internal_catalog_loading());
+version = "5.19.1"
+checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
+version = "5.19.1"
+checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "5.19.0"
+checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
+version = "5.19.0"
+checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99ed9a2b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aaa8494f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
