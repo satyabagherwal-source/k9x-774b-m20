@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T19:05:48.620Z",
-  "total_cycles_completed": 21219,
-  "total_learnings_persisted": 21219,
-  "total_rules_promoted": 17813,
+  "last_updated": "2026-12-29T19:24:06.140Z",
+  "total_cycles_completed": 21222,
+  "total_learnings_persisted": 21222,
+  "total_rules_promoted": 17815,
   "history": [
-    {
-      "timestamp": "2026-12-28T18:32:00.735Z",
-      "repository": "FujiwaraChoki/supoclip",
-      "learningId": "learn-github-fujiwarachoki-supoclip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T18:45:50.207Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T18:45:54.859Z",
-      "repository": "jellyfin/Swiftfin",
-      "learningId": "learn-github-jellyfin-swiftfin",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T18:46:01.863Z",
       "repository": "authelia/authelia",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T19:05:48.620Z",
       "repository": "webpack/webpack",
       "learningId": "learn-github-webpack-webpack",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T19:23:59.598Z",
+      "repository": "rollup/rollup",
+      "learningId": "learn-github-rollup-rollup",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T19:24:01.841Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T19:24:06.140Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

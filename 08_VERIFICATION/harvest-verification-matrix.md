@@ -22633,3 +22633,7 @@
 | `CYCLE-20261229-TLOB` | `2026-12-29T19:05:45.467Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16471` | Yes (`fbd26ea1...`) |
 | `CYCLE-20261229-TO3K` | `2026-12-29T19:05:48.608Z` | `webpack/webpack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16472` | Yes (`f186567c...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T19:06:27.154Z` | `webpack-webpack` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6A65142F` [Domain H] | Yes (`37322141...`) |
+| `CYCLE-20261229-H1WF` | `2026-12-29T19:23:59.583Z` | `rollup/rollup` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rollup-rollup-learnings.md` | Yes (`d4ec2383...`) |
+| `CYCLE-20261229-H3MQ` | `2026-12-29T19:24:01.826Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16473` | Yes (`c5ab8fa9...`) |
+| `CYCLE-20261229-H6Y2` | `2026-12-29T19:24:06.122Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16474` | Yes (`ecabb0fe...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T19:24:51.587Z` | `rollup-rollup` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F0734C3B` [Domain D] | Yes (`b3ff5b5e...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T19:05:48.624Z",
+  "last_updated": "2026-12-29T19:24:08.424Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2991,14 +2991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rollup-rollup",
-      "content_hash": "9b574881e4e6676f0e4fad55c0b72b05a88fbab3de298d96ceb0e47a99625d58",
-      "verified_at": "2026-12-21T17:18:16.606Z",
+      "content_hash": "d4ec23837a20fd4a7edb417fff3d9e3e4b8a9f309a2c44ead69efd0242891e81",
+      "verified_at": "2026-12-29T19:23:59.603Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:18:16.606Z"
+      "last_updated": "2026-12-29T19:23:59.603Z"
     },
     "rmax/scrapy-redis": {
       "repository": "rmax/scrapy-redis",
@@ -3678,17 +3678,17 @@
     "dathere/qsv": {
       "repository": "dathere/qsv",
       "pipeline_mode": "CLOUD_HARVEST",
-      "stage": "VERIFIED",
-      "status": "VERIFIED_LEARNING",
+      "stage": "PROMOTED",
+      "status": "FAILED_PERSISTENCE",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "a062f49761354a8604a3b14113e4e4470843205bcf9e586f5bbaaadef8891981",
-      "verified_at": "2026-12-29T17:01:10.183Z",
+      "content_hash": "2da2e3f91bd2cbe081df25151475a7ee9ac6a6d1e2ec308d9f794c60de53b4fb",
+      "verified_at": null,
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
-      "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T17:01:10.183Z"
+      "knowledge_index_updated": false,
+      "last_updated": "2026-12-29T19:24:08.423Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
-      "verified_at": "2026-12-25T09:35:59.936Z",
+      "content_hash": "c5ab8fa9a8e2aa28e0add02a5637cdf69e29ae0e1986cff5e1af7b1dde3dcbef",
+      "verified_at": "2026-12-29T19:24:01.845Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T09:35:59.936Z"
+      "last_updated": "2026-12-29T19:24:01.845Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
-      "verified_at": "2026-12-28T05:54:33.470Z",
+      "content_hash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
+      "verified_at": "2026-12-29T19:24:06.144Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T05:54:33.470Z"
+      "last_updated": "2026-12-29T19:24:06.144Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",

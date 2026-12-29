@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T17:18:32.803Z",
+  "timestamp": "2026-12-29T19:24:52.785Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rollup-rollup-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rollup-rollup-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T17:18:32.803Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T19:24:52.785Z`  
 > **Learning ID**: `LEARN-EVO-rollup-rollup-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rollup-rollup-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rollup-rollup-learnings.md`  
 > **Source**: github ([https://github.com/rollup/rollup](https://github.com/rollup/rollup))  
-> **Source Version**: `1fa4d252`  
+> **Source Version**: `f7aa8826`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T17:18:15.659Z  
+> **Timestamp**: 2026-12-29T19:23:58.352Z  
 > **Learning ID**: `learn-github-rollup-rollup`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rollup-rollup-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rollup/rollup](https://github.com/rollup/rollup))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:18:15.455Z  
+> **Harvest Timestamp**: 2026-12-29T19:23:57.401Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Next-generation ES module bundler
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 26311 stars
+- **Stars / Engagement**: 26338 stars
 
 ---
 
@@ -357,14 +357,11 @@ impl AstConverter<'_> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6797** (2026-12-21): **docs: explain the virtual module plugin example**
-  *Symptoms*: This PR contains:  - [x] documentation  Are tests included?  - [x] no  Breaking Changes?  - [x] no  List any relevant issue numbers:  - #4129  #### About Yourself  This is an open-source documentation contribution focused on making the first plugin example easier to follow. AI assistance was used; maintainer edits are enabled.  ### Description  Defines a virtual module at the point where it first appears and walks through the entry name, `resolveId`, and `load` in the existing example. The sample code is unchanged.  Validation: `npm run build:docs`, Prettier on the edited page, and `git diff --check` passed. I extracted both files from the example, ran Rollup’s CLI, and imported the output to verify its default export. No source changes; the full code suite was not run.
-  **Post-Mortem & Fix Analysis**:
-  > @lukastaegert is attempting to deploy a commit to the **rollup-js** Team on [Vercel](https://vercel.com).  A member of the Team first needs to [authorize it](https://vercel.com/git/authorize?team=rollup-js&slug=rollup-js&teamId=team_cdFV5jImY32UB9C9rzQ0JCXL&type=github&job=%7B%22headInfo%22%3A%7B%22sha%22%3A%227c1fb1f64cf8d52b8961d1d329e50da85719caaf%22%7D%2C%22id%22%3A%22QmT3cDy5RFqWah3Ezx6yzeD922sbVMzfvJoGpbc3nied7R%22%2C%22org%22%3A%22rollup%22%2C%22prId%22%3A6797%2C%22repo%22%3A%22rollup%22%7D).  
-  > ### Thank you for your contribution! ❤️  You can try out this pull request locally by installing Rollup via  ```bash npm install alphan3231/rollup#docs/explain-virtual-modules-4129 ```  Notice: To build the native dependencies, you need [Rustup](https://www.rust-lang.org/tools/install) installed; the required nightly toolchain is then picked up automatically from `rust-toolchain.toml`.
+- **Issue #6840** (2026-12-28): **Restore Markdown lint on master after the PR template update**
+  *Symptoms*: <!--   This template is MANDATORY, do not remove it!    Note that we are drowning in AI generated pull requests. Are you sure the   change you are proposing is useful to actual users of Rollup?   If you stumbled upon the issue yourself, then the answer is likely yes.      Otherwise, as a guideline: If Rollup removes a code snippet that is   completely unused but might throw an Error in edge case scenarios, then   this is most likely not useful to fix: People who care about this error   might just retain it with a try...catch. Such PRs will most likely not be   merged to keep the Rollup code base manageable and not completely stall   development.    Pull Request Requirements:   * Please include tests to illustrate the problem this PR resolves.   * Please lint your changes by running `npm run lint` before creating a PR.   * Please update the documentation in `/docs` where necessary    Please place an x (no spaces - [x]) in all [ ] that apply.   Remove the ones that do not apply as long as there remains one checkbox   in each section. -->  This PR contains:  - [x] other  Are tests included?  - [x] no  Breaking Changes?  - [x] no  List any relevant issue numbers:  - resolves #6839  <!-- If this PR resolves any issues, list them as  -  resolves #1234  where 1234 is the issue number. This will help us with house-keeping as Github will automatically add a note to those issues stating that a potential fix exists. Once the PR is merged, Github will automatically close those issues.  S
 
-- **Issue #6796** (2026-12-21): **Prevent line breaks in block comments from changing tree-shaken expressions**
-  *Symptoms*: This PR contains:  - [x] bugfix  Are tests included?  - [x] yes (_bugfixes and features will not be merged without tests_)  Breaking Changes?  - [x] no  List any relevant issue numbers:  #### About Yourself  I'm interested in JavaScript bundlers.  ### Description  When Rollup simplifies the expression below, it leaves a multiline comment directly after `return`. The line break inside the comment ends the statement, so the bundle logs `undefined` instead of `42`.  ```js function f() {   return true && /* first line     second line */ 42; } console.log(f()); ```  The same issue can make `yield` lose its value or produce invalid syntax after `throw`. This change replaces line breaks inside those comments with spaces and keeps the newline checks active when simplifying nested expressions. 
+- **Issue #6836** (2026-12-28): **Update introduction.md with npm install commandnpm install --save-dev…**
+  *Symptoms*: … webpack webpack-cli  Add webpack and webpack-cli as development dependencies.  <!--   This template is MANDATORY, do not remove it!    Note that we are drowning in AI generated pull requests. Are you sure the   change you are proposing is useful to actual users of Rollup?   If you stumbled upon the issue yourself, then the answer is likely yes.      Otherwise, as a guideline: If Rollup removes a code snippet that is   completely unused but might throw an Error in edge case scenarios, then   this is most likely not useful to fix: People who care about this error   might just retain it with a try...catch. Such PRs will most likely not be   merged to keep the Rollup code base manageable and not completely stall   development.    Pull Request Requirements:   * Please include tests to illustrate the problem this PR resolves.   * Please lint your changes by running `npm run lint` before creating a PR.   * Please update the documentation in `/docs` where necessary    Please place an x (no spaces - [x]) in all [ ] that apply.   Remove the ones that do not apply as long as there remains one checkbox   in each section. -->  This PR contains:  - [x] bugfix - [ ] feature - [ ] refactor - [ ] documentation - [ ] other  Are tests included?  - [ ] yes (_bugfixes and features will not be merged without tests_) - [ ] no  Breaking Changes?  - [ ] yes (_breaking changes will not be merged unless absolutely necessary_) - [ ] no  List any relevant issue numbers:  <!-- If this PR resolves any is
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -381,37 +378,98 @@ impl AstConverter<'_> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da4ba2d9` (2026-12-21)
-**Commit Message**: Explain browser entry resolution in the missing shims guide (#6793)
+### Incident Patch 1: `7b0c3275` (2026-12-28)
+**Commit Message**: Fix linting
 
-Explain browser package resolution in the missing shims guide
-
-**File**: `docs/troubleshooting/index.md` (modified, +8/-0)
+**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +1/-1)
 ```diff
-@@ -99,6 +99,14 @@ If you _do_ want to include the module in your bundle, you need to tell Rollup h
+@@ -4,7 +4,7 @@
+   Note that we are drowning in AI generated pull requests. Are you sure the
+   change you are proposing is useful to actual users of Rollup?
+   If you stumbled upon the issue yourself, then the answer is likely yes.
+-  
++
+   Otherwise, as a guideline: If Rollup removes a code snippet that is
+   completely unused but might throw an Error in edge case scenarios, then
+   this is most likely not useful to fix: People who care about this error
+```
+
+**File**: `audit-resolve.json` (modified, +0/-10)
+```diff
+@@ -10,11 +10,6 @@
+       "madeAt": 1796217069484,
+       "expiresAt": 1798809050444
+     },
+-    "1244623|nodemon>chokidar>anymatch>picomatch>readdirp>minimatch": {
+-      "decision": "ignore",
+-      "madeAt": 1794979289821,
+-      "expiresAt": 1798000000000
+-    },
+     "1244623|nodemon>minimatch": {
+       "decision": "ignore",
+       "madeAt": 1796217069484,
+@@ -165,11 +160,6 @@
+       "madeAt": 1796374070808,
+       "expiresAt": 1798966059223
+     },
+-    "1251594|c8>test-exclude>glob": {
+-      "decision": "ignore",
+-      "madeAt": 1796707562477,
+-      "expiresAt": 1799299554242
+-    },
+     "1251785|tar": {
+       "decision": "ignore",
+       "madeAt": 1796707565170,
+```
+
+---
+
+### Incident Patch 2: `4ed0522f` (2026-12-22)
+**Commit Message**: Show how to investigate and report a slow build (#6804)
+
+**File**: `.github/ISSUE_TEMPLATE/bug.yaml` (modified, +1/-0)
+```diff
+@@ -56,5 +56,6 @@ body:
+     id: actual_behaviour
+     attributes:
+       label: Actual Behaviour
++      description: For a [slow build](https://rollupjs.org/configuration-options/#investigating-a-slow-build), include the versions you compared and the `--perf` output for each.
+     validations:
+       required: true
+```
+
+**File**: `docs/configuration-options/index.md` (modified, +14/-0)
+```diff
+@@ -3131,6 +3131,20 @@ Note that plugin hook timings only include the synchronous time spent in a hook
  
- Some modules, like `events` or `util`, are built in to Node.js. If you want to include those (for example, so that your bundle runs in the browser), you may need to include [rollup-plugin-polyfill-node](https://github.com/FredKSchott/rollup-plugin-polyfill-node).
+ For each key, the first number represents the elapsed time while the second represents the change in memory consumption, and the third represents the total memory consumption after this step. The order of these steps is the order used by `Object.keys`. Top level keys start with `#` and contain the timings of nested steps, i.e. in the example above, the 698ms of the `# BUILD` step include the 538ms of the `## parse modules` step.
  
-+## Warning: "Missing shims for Node.js built-ins"
++### Investigating a slow build
 +
-+For AMD, IIFE, and UMD output, Rollup warns when a Node.js built-in remains external. If you are targeting browsers, check whether the dependency provides a browser entry. For example, a package could import `node:path` in its Node.js entry but not in its browser entry.
++Run `rollup -c --perf` on both the fast and slow versions of your project. Compare the same build step across runs. If a plugin hook stands out, try disabling that plugin or narrowing the files it processes. A short hook time does not rule out a plugin that waits for I/O.
 +
-+If the package declares a browser entry in `package.json`, try `nodeResolve({ browser: true })` with `@rollup/plugin-node-resolve` before adding a polyfill. This selects the browser entry but does not supply Node.js APIs by itself.
++To see where Node.js spends CPU time, run the locally installed Rollup CLI with the [Node.js CPU profiler](https://nodejs.org/api/cli.html#--cpu-prof):
 +
-+If the selected code still imports a Node.js built-in, use a browser-compatible dependency or a polyfill for that API, if one is available.
++```shell
++node --cpu-prof ./node_modules/rollup/dist/bin/rollup -c --perf
++```
 +
- ## Error: JavaScript heap out of memory
++Load the resulting `.cpuprofile` file from the current directory in the Performance panel of Chrome DevTools. Use the **Bottom-up** view to find functions with high self time and expand them to see their callers. If most of the time is idle, try timing asynchronous work in the suspected plugin.
++
++Reduce the build to the smallest example that still shows the slowdown. Report it to the affected plugin or to Rollup with the reproduction, the versions you compared and the corresponding `--perf` output.
++
+ ## watch
  
- As Rollup needs to keep all module information in memory simultaneously to be able to analyze relevant side effects for tree-shaking, it is possible that bundling large projects reaches Node's memory limit. If this happens, it can help to increase this limit by running Rollup via
+ |          |                           |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6797** (2026-12-21): docs: explain the virtual module plugin example (@alphan3231)
-- **PR #6796** (2026-12-21): Prevent line breaks in block comments from changing tree-shaken expressions (@rf-liu)
-- **PR #6793** (2026-12-21): Explain browser entry resolution in the missing shims guide (@Alind1007)
-- **PR #6792** (2026-12-21): Document sharing assets across output formats (@Alind1007)
-- **PR #6791** (2026-12-21): Mark the default sanitizeFileName implementation (@Zhanfg)
-- **PR #6790** (2026-12-21): Allow non-ASCII letters in the name of iife bundles (@josunghoon53)
+- **PR #6840** (closed): Restore Markdown lint on master after the PR template update (@Alind1007)
+- **PR #6836** (closed): Update introduction.md with npm install commandnpm install --save-dev… (@nzbzsbxbxbzbz-code)
+- **PR #6832** (2026-12-28): Update minor/patch updates (@renovate[bot])
+- **PR #6831** (2026-12-28): Update msys2/setup-msys2 digest to 44f5200 (@renovate[bot])
+- **PR #6827** (closed): Export all names of a default export expression in SystemJS output (@DaniilPak)
+- **PR #6826** (closed): Track mutations of objects returned from constructors (@DaniilPak)
 
 ---
 
@@ -425,44 +483,6 @@ Explain browser package resolution in the missing shims guide
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Explain browser entry resolution in the missing shims guide
-
-**RULE**:
-When implementing operations in `docs/troubleshooting/index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rollup/rollup. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `da4ba2d9`: Explain browser entry resolution in the missing shims guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/troubleshooting/index.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```javascript
-// Verified production-grade fix pattern:
-## Warning: "Missing shims for Node.js built-ins"
-
-For AMD, IIFE, and UMD output, Rollup warns when a Node.js built-in remains external. If you are targeting browsers, check whether the dependency provides a browser entry. For example, a package could import `node:path` in its Node.js entry but not in its browser entry.
-
-If the package declares a browser entry in `package.json`, try `nodeResolve({ browser: true })` with `@rollup/plugin-node-resolve` before adding a polyfill. This selects the browser entry but does not supply Node.js APIs by itself.
-
-If the selected code still imports a Node.js built-in, use a browser-compatible dependency or a polyfill for that API, if one is available.
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```javascript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da4ba2d9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

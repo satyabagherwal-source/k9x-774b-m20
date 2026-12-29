@@ -53,9 +53,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-29T10:01:52.947Z",
+    "lastChecked": "2026-12-29T19:23:52.569Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-29T10:01:52.947Z"
+    "lastVerified": "2026-12-29T19:23:52.569Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T19:05:53.850Z",
-    "lastVerified": "2026-12-29T19:05:53.850Z",
+    "lastChecked": "2026-12-29T19:24:10.745Z",
+    "lastVerified": "2026-12-29T19:24:10.745Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T18:09:16.274Z",
-    "lastVerified": "2026-12-29T18:09:16.274Z",
+    "lastChecked": "2026-12-29T19:23:57.552Z",
+    "lastVerified": "2026-12-29T19:23:57.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1840,14 +1840,14 @@
     "officialUrl": "https://github.com/lancedb/lancedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T05:54:30.940Z",
-    "lastVerified": "2026-12-28T05:54:30.940Z",
+    "lastChecked": "2026-12-29T19:24:03.679Z",
+    "lastVerified": "2026-12-29T19:24:03.679Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
+    "contentHash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3282,11 +3282,21 @@
     "lastVerified": "2026-12-26T23:49:03.573Z"
   },
   "peerdb-io-peerdb": {
-    "name": "peerdb",
+    "name": "PeerDB-io/peerdb",
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
-    "lastChecked": "2026-12-28T09:36:03.351Z",
-    "revisionIdentifier": "30619301",
-    "lastVerified": "2026-12-28T09:36:03.351Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T19:23:59.304Z",
+    "lastVerified": "2026-12-29T19:23:59.304Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "c5ab8fa9a8e2aa28e0add02a5637cdf69e29ae0e1986cff5e1af7b1dde3dcbef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "featureform-featureform": {
     "name": "featureform",
@@ -6761,9 +6771,9 @@
   "medialab-xan": {
     "name": "xan",
     "officialUrl": "https://github.com/medialab/xan",
-    "lastChecked": "2026-12-27T20:02:29.295Z",
+    "lastChecked": "2026-12-29T19:23:42.458Z",
     "revisionIdentifier": "ad810073",
-    "lastVerified": "2026-12-27T20:02:29.295Z"
+    "lastVerified": "2026-12-29T19:23:42.458Z"
   },
   "hf-autotrust-jev-27b-vl": {
     "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -11039,5 +11049,29 @@
     "lastChecked": "2026-12-29T19:05:43.878Z",
     "revisionIdentifier": "e7884cce",
     "lastVerified": "2026-12-29T19:05:43.878Z"
+  },
+  "rollup-rollup": {
+    "name": "rollup/rollup",
+    "officialUrl": "https://github.com/rollup/rollup",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T19:23:57.401Z",
+    "lastVerified": "2026-12-29T19:23:57.401Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rollup-rollup",
+    "contentHash": "d4ec23837a20fd4a7edb417fff3d9e3e4b8a9f309a2c44ead69efd0242891e81",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pointfreeco-sqlite-data": {
+    "name": "sqlite-data",
+    "officialUrl": "https://github.com/pointfreeco/sqlite-data",
+    "lastChecked": "2026-12-29T19:23:47.432Z",
+    "revisionIdentifier": "e72164ce",
+    "lastVerified": "2026-12-29T19:23:47.432Z"
   }
 }

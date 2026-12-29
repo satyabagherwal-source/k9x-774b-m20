@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T19:06:31.559Z",
+  "last_updated": "2026-12-29T19:25:02.735Z",
   "directives": [
     {
       "id": "CD-001",
@@ -203699,6 +203699,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9380CB-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-I8IQ",
+      "directive_title": "flaky TestCancelTableLevelResync on Postgres 19",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I8IQ-flaky-testcanceltablelevelresync-on-postgres-19.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-H7GR",
+      "directive_title": "recover unflushed MemWAL shards on cold-start embedded reads",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "6f56438d",
+      "staged_file": "11_INBOX/candidate-directives/CD-H7GR-recover-unflushed-memwal-shards-on-cold-start-embedded-reads.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-88508E",
+      "directive_title": "flaky TestCancelTableLevelResync on Postgres 19",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "peerdb-io-peerdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-88508E-flaky-testcanceltablelevelresync-on-post.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-IEMM",
+      "directive_title": "rte): recover unflushed MemWAL shards on cold-start embedded reads",
+      "source_repo": "lancedb-lancedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IEMM-rte-recover-unflushed-memwal-shards-on-cold-start-embedded-reads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
     }
   ]
 }

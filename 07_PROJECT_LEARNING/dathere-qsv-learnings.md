@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6f7fa1c9`  
+> **Source Version**: `2b74db6f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T17:01:08.422Z  
+> **Timestamp**: 2026-12-29T19:24:05.875Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T17:01:08.417Z  
+> **Harvest Timestamp**: 2026-12-29T19:24:05.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2224,10 +2224,202 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f7fa1c9` (2026-12-29)
-**Commit Message**: fix(foreach): keep a substituted value in one argument (#5275)
+### Incident Patch 1: `2b74db6f` (2026-12-29)
+**Commit Message**: fix(sample): don't crash when the --timeseries interval is too large (#5279)
 
-* fix(foreach): keep a substituted value in one argument
+* fix(sample): don't crash when the --timeseries interval is too large
+
+An interval larger than a TimeDelta can hold, such as a sample size of 1e30,
+panicked. Very large month and year intervals could also overflow when
+converted to days, which release builds turned into a short interval. Use
+checked conversions and return a usage error instead.
+
+* docs: add the PR number to the CHANGELOG entry
+
+* test(sample): check the exit status and stderr of one run
+
+* fix(sample): don't crash on a --ts-interval with a multibyte unit
+
+`--ts-interval 5é` panicked because the unit was assumed to be one byte
+long. It is now the usual "Invalid time interval unit" usage error.
+
+Also correct a comment in the too-large interval test: the last two
+intervals are the ones that overflow an i64.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: dayfarer <[REDACTED_EMAIL]>
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -115,6 +115,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
+ - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
+ - `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
++- `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
+ - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+ - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
+ - `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
+```
+
+**File**: `src/cmd/sample.rs` (modified, +14/-7)
+```diff
+@@ -619,7 +619,9 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
+         );
+     }
+ 
+-    let (num_str, unit) = s.split_at(s.len() - 1);
++    // the unit is the last character, which may be more than one byte long
++    let unit_len = s.chars().next_back().map_or(0, char::len_utf8);
++    let (num_str, unit) = s.split_at(s.len() - unit_len);
+     let num: i64 = num_str.parse().map_err(|_| {
+         format!(
+             "Invalid time interval number: {num_str}. Expected format: <number><unit> (e.g., 1h, \
+@@ -632,11 +634,13 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
+     }
+ 
+     let duration = match unit {
+-        "h" => Duration::hours(num),
+-        "d" => Duration::days(num),
+-        "w" => Duration::weeks(num),
+-        "m" => Duration::days(num * 30), // Approximate month as 30 days
+-        "y" => Duration::days(num * 365), // Approximate year as 365 days
++        "h" => Duration::try_hours(num),
++        "d" => Duration::try_days(num),
++        "w" => Duration::try_weeks(num),
++        // Approximate month as 30 days
++        "m" => num.checked_mul(30).and_then(Duration::try_days),
++        // Approximate year as 365 days
++        "y" => num.checked_mul(365).and_then(Duration::try_days),
+         _ => {
+             return fail_incorrectusage_clierror!(
+                 "Invalid time interval unit: {unit}. Supported units: h (hour), d (day), w \
+@@ -645,7 +649,10 @@ fn parse_time_interval(interval_str: &str) -> CliResult<Duration> {
+         },
+     };
+ 
+-    Ok(duration)
++    duration.map_or_else(
++        || fail_incorrectusage_clierror!("Time interval is too large"),
++        Ok,
++    )
+ }
+ 
+ fn parse_timestamp(
+```
+
+**File**: `tests/test_sample.rs` (modified, +91/-0)
+```diff
+@@ -1748,6 +1748,97 @@ fn sample_timeseries_invalid_interval() {
+     wrk.assert_err(&mut cmd);
+ }
+ 
++#[test]
++fn sample_timeseries_interval_multibyte_unit() {
++    let wrk = Workdir::new("sample_timeseries_interval_multibyte_unit");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["timestamp", "value"],
++            svec!["2024-01-01T00:00:00Z", "10"],
++        ],
++    );
++
++    for (interval, expected) in [
++        ("5é", "Invalid time interval unit: é"),
++        ("5日", "Invalid time interval unit: 日"),
++        ("é", "Invalid time interval number"),
++    ] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--timeseries", "timestamp"])
++            .args(["--ts-interval", interval])
++            .arg("1")
++            .arg("in.csv");
++        let got_err = wrk.stderr_on_error(&mut cmd);
++        assert!(got_err.contains(expected), "{interval}: {got_err}");
++    }
++}
++
++#[test]
++fn sample_timeseries_interval_too_large() {
++    let wrk = Workdir::new("sample_timeseries_interval_too_large");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["timestamp", "value"],
++            svec!["2024-01-01T00:00:00Z", "10"],
++            svec!["2025-01-01T00:00:00Z", "20"],
++        ],
++    );
++
++    // <sample-size> is treated as hours
++    let mut cmd = wrk.command("sample");
++    cmd.args(["--timeseries", "timestamp"])
++        .arg("1e30")
++        .arg("in.csv");
++    let got_err = wrk.stderr_on_error(&mut cmd);
++    assert!(got_err.contains("Time interval is too large"), "{got_err}");
++
++    // the last two overflow an i64 when converted to days,
++    // the others are just over the largest interval
++    for interval in [
++        "2562047788016h",
++        "106751991168d",
++        "15250284453w",
++        "3558399706m",
++        "292471209y",
++        "614891469123651721m",
++        "50539024859478224y",
++    ] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--timeseries", "timestamp"])
++            .args(["--ts-interval", interval])
++            .arg("1")
++            .arg("in.csv");
++        let got_err = wrk.stderr_on_error(&mut cmd);
++        assert!(
++            got_err.contains("Time interval is too large"),
++            "{interval}: {got_err}"
++        );
++    }
++
++    // the largest intervals work, and all the records are in the first one
++    for interval in [
++        "2562047788015h",
++        "106751991167d",
++        "15250284452w",
++        "3558399705m",
++        "292471208y",
++    ] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--timeseries", "timestamp"])
++            .args(["--ts-interval", interval])
++            .arg("1")
++            .arg("in.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        let expected = vec![
++            svec!["timestamp", "value"],
++            svec!["2024-01-01T00:00:00Z", "10"],
++        ];
++        assert_eq!(got, expected, "{interval}");
++    }
++}
++
+ #[test]
+ fn sample_timeseries_adaptive_business_hours() {
+     let wrk = Workdir::new("sample_timeseries_adaptive_business_hours");
+```
+
+---
+
+### Incident Patch 2: `c4ca185d` (2026-12-29)
+**Commit Message**: fix(joinp): match keys typed differently in the two files with -i, -z and -N (#5276)
+
+* fix(joinp): match keys typed differently in the two files with -i, -z and -N
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2235,11 +2427,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(foreach): pass an empty value as an empty argument
+* fix(joinp): keep the key types for filters and output
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): list the foreach change under Breaking Changes
+* fix(joinp): don't panic if a key column is listed twice
+
+Also note in the changelog which keys no longer match.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2247,267 +2441,583 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Breaking Changes
- 
- - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
-+- `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
- - `sqlp`: `CREATE TABLE x` on a table that already exists — one created earlier in a script, or an input table (`CREATE TABLE t AS SELECT … FROM t`) — now fails ("table 'x' already exists") instead of silently replacing it. Use `CREATE OR REPLACE TABLE x` (new in this Polars), or `DROP TABLE x` first ([pola-rs/polars#31312](https://github.com/pola-rs/polars/pull/31312), [#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
-@@ -99,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
+@@ -101,6 +101,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
-+- `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
+ - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
++- `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
  - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
  - `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
    - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
 ```
 
-**File**: `src/cmd/foreach.rs` (modified, +67/-45)
+**File**: `src/cmd/joinp.rs` (modified, +159/-51)
 ```diff
-@@ -46,6 +46,10 @@ foreach arguments:
-     command     The command to execute. Use "{}" to substitute the value
-                 of the current input file line. The command must be
-                 non-empty after whitespace trimming.
-+                The command is split into arguments before the value is
-+                substituted, so a value stays in one argument, even if it has
-+                spaces, quotes or other special characters. If the command is
-+                just "{}", the value itself is the command line, and is split.
-                 If you need to execute multiple commands, use a shell
-                 script. See foreach_multiple_commands_with_shell_script()
-                 in tests/test_foreach.rs for an example.
-@@ -77,11 +81,10 @@ Common options:
-     -p, --progressbar      Show progress bars. Not valid for stdin.
- "#;
+@@ -670,20 +670,24 @@ impl JoinStruct {
+             .collect();
  
--#[cfg(target_family = "windows")]
--use std::ffi::OsString;
- #[cfg(target_family = "unix")]
--use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
-+use std::os::unix::ffi::OsStringExt;
- use std::{
-+    ffi::OsString,
-     io::{self, BufReader, BufWriter, Write},
-     process::{Command, Stdio},
- };
-@@ -180,12 +183,26 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     #[allow(clippy::trivial_regex)]
-     let template_pattern = Regex::new(r"\{\}")?;
- 
--    // splitter_pattern tokenises the substituted command. It matches either:
--    //   - a sequence of word-like characters (a-z, A-Z, 0-9, _, ., +, /, -), or
-+    // splitter_pattern tokenises the command. It matches either:
-+    //   - a sequence of word-like characters (a-z, A-Z, 0-9, _, ., +, /, -) and `{}` markers, or
-     //   - a double-quoted, single-quoted, or backtick-quoted string.
-     // It does not handle escaped quotes — for anything fancier, users should
-     // wrap the command in a shell script.
--    let splitter_pattern = Regex::new(r#"(?:[a-zA-Z0-9_.+/-]+|"[^"]*"|'[^']*'|`[^`]*`)"#)?;
-+    let splitter_pattern = Regex::new(r#"(?:(?:\{\}|[a-zA-Z0-9_.+/-])+|"[^"]*"|'[^']*'|`[^`]*`)"#)?;
-+
-+    // Split the command BEFORE substituting the value. Splitting afterwards broke values up at
-+    // spaces and dropped characters the splitter doesn't know: `rm {}` on "my file.txt" ran
-+    // `rm my file.txt`, deleting two other files.
-+    // The one exception is a command that is only `{}`: there, the value is the command line.
-+    let value_is_command = args.arg_command.trim() == "{}";
-+    let command_tokens: Vec<Vec<u8>> = if value_is_command {
-+        Vec::new()
-+    } else {
-+        splitter_pattern
-+            .find_iter(args.arg_command.as_bytes())
-+            .map(|token| strip_outer_quotes(token.as_bytes()).to_vec())
-+            .collect()
-+    };
- 
-     // Open the dry-run sink only AFTER all flag validation has run, so a
-     // user-supplied dry-run file is never truncated for a command that was
-@@ -228,57 +245,62 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         let equi_join = special_join == SpecialJoin::None && jointype != JoinType::Cross;
++        // The columns to compare: the keys, or for keys typed differently in the two files, the
++        // copies with their text in the file (see add_key_text)
++        let left_schema = self.left_lf.collect_schema()?;
++        let left_keys = key_sources(&left_col_names, &left_schema);
++        let right_schema = self.right_lf.collect_schema()?;
++        let right_keys = key_sources(&right_col_names, &right_schema);
+         let mut left_text_keys: Vec<&str> = Vec::new();
+         let mut right_text_keys: Vec<&str> = Vec::new();
+         if equi_join {
+-            let schema = self.left_lf.collect_schema()?;
+-            left_text_keys = left_col_names
++            left_text_keys = left_keys
+                 .iter()
+-                .copied()
+-                .filter(|n| schema.get(n) == Some(&DataType::String))
++                .map(String::as_str)
++                .filter(|n| left_schema.get(n) == Some(&DataType::String))
+                 .collect();
+-            let schema = self.right_lf.collect_schema()?;
+-            right_text_keys = right_col_names
++            right_text_keys = right_keys
+                 .iter()
+-                .copied()
+-                .filter(|n| schema.get(n) == Some(&DataType::String))
++                .map(String::as_str)
++                .filter(|n| right_schema.get(n) == Some(&DataType::String))
+                 .collect();
          }
-         let current_value = &record[column_index];
  
--        // replace_all returns a Cow<[u8]> that lives only for this iteration —
--        // no per-row allocation when there are no `{}` markers, and otherwise a
--        // single owned buffer that's dropped at end of iteration.
--        // NoExpand makes the replacement byte-for-byte literal — without it,
--        // a CSV value containing `$1`, `$$`, etc. would be interpreted as a
--        // capture-group reference and mangled.
--        let templated_command =
--            template_pattern.replace_all(args.arg_command.as_bytes(), NoExpand(current_value));
--
--        let mut command_pieces = splitter_pattern.find_iter(&templated_command);
-+        let mut command_pieces: Vec<Vec<u8>> = if value_is_command {
-+            splitter_pattern
-+                .find_iter(current_value)
-+                .map(|token| strip_outer_quotes(token.as_bytes()).to_vec())
-+                .collect()
-+        } else {
-+            command_tokens
-+                .iter()
-+                .map(|token| {
-+                    // NoExpand makes the replacement byte-for-byte literal — without it,
-+                    // a CSV value containing `$1`, `$$`, etc. would be interpreted as a
-+                    // capture-group reference and mangled.
-+                    // An empty value gives an empty argument, so the next one doesn't take
-+                    // its place.
-+                    template_pattern
-+                        .replace_all(token, NoExpand(current_value))
-+                        .into_owned()
-+                })
-+                .collect()
-+        };
+@@ -711,52 +715,54 @@ impl JoinStruct {
+         }
  
--        let Some(prog_match) = command_pieces.next() else {
-+        if command_pieces.first().is_none_or(Vec::is_empty) {
-             // Empty post-substitution command — treat the same as a non-zero
-             // child exit so we honour the "finish all rows, then exit non-zero"
-             // contract instead of bailing mid-stream.
-             eprintln!("foreach: row {row_idx} command is empty after substitution;
+         // Handle ignore_case, ignore_leading_zeros, and unicode normalization transformations
+-        let keys_transformed =
+-            if self.ignore_case || self.ignore_leading_zeros || normalization_form.is_some() {
+-                let transform_col = |col: Expr| {
+-                    let mut transformed = col.cast(DataType::String);
+-                    if self.ignore_leading_zeros {
+-                        // keep the last zero, so "000" becomes "0", not an empty key
+-                        transformed =
+-                            transformed
+-                                .str()
+-                                .replace_all(lit(r"(?s)^0+(.)"), lit("${1}"), false);
+-                    }
+-                    if self.ignore_case {
+-                        transformed = transformed.str().to_lowercase();
+-                    }
+-                    if let Some(form) = normalization_form {
+-                        transformed = transformed.str().normalize(form.clone());
+-                    }
+-                    transformed
+-                };
++        let keys_transformed = if self.ignore_case
++            || self.ignore_leading_zeros
++            || normalization_form.is_some()
++        {
++            let transform_col = |col: Expr| {
++                let mut transformed = col.cast(DataType::String);
++                if self.ignore_leading_zeros {
++                    // keep the last zero, so "000" becomes "0", not an empty key
++                    transformed =
++                        transformed
++                            .str()
++                            .replace_all(lit(r"(?s)^0+(.)"), lit("${1}"), false);
++                }
++                if self.ignore_case {
++                    transformed = transformed.str().to_lowercase();
++                }
++                if let Some(form) = normalization_form {
++                    transformed = transformed.str().normalize(form.clone());
++                }
++                transformed
++            };
+ 
+-                // Apply transformations to one side: add `_qsv-<name>-transformed` columns
+-                // to the lazyframe in a single `with_columns` call (so we only clone the
+-                // LazyFrame once per side rather than once per join key) and return the
+-                // list of expressions pointing at those temp columns so the join runs
+-                // against them.
+-                let apply_side = |lf: &mut LazyFrame, names: &[&str]| -> Vec<Expr> {
+-                    let mut temp_columns = Vec::with_capacity(names.len());
+-                    let mut temp_exprs = Vec::with_capacity(names.len());
+-                    for name in names {
+-                        let temp_col_name = format!("_qsv-{name}-transformed");
+-                        temp_columns.push(
+-                            transform_col(polars::lazy::dsl::col(*name)).alias(&temp_col_name),
+-                        );
+-                        temp_exprs.push(polars::lazy::dsl::col(temp_col_name));
+-                    }
+-                    *lf = lf.clone().with_columns(temp_columns);
+-                    temp_exprs
+-                };
++            // Apply transformations to one side: add `_qsv-<name>-transformed` columns
++            // to the lazyframe in a single `with_columns` call (so we only clone the
++            // LazyFrame once per side rather than once 
 ```
 
-**File**: `tests/test_foreach.rs` (modified, +104/-8)
+**File**: `tests/test_joinp.rs` (modified, +170/-0)
 ```diff
-@@ -432,13 +432,7 @@ fn foreach_dollar_value_not_expanded() {
-     // references. Wrapping the value in NoExpand keeps the substitution
-     // byte-for-byte literal.
-     //
--    // For a value of "price-$1" the observable difference is:
--    //   - WITHOUT NoExpand: `$1` expands to "" (no capture group 1), so replace_all produces "echo
--    //     price-" → echo prints "price-".
--    //   - WITH NoExpand: replace_all produces "echo price-$1", which the splitter then tokenises as
--    //     [echo, price-, 1] (because `$` is not in the splitter's character class), so echo prints
--    //     "price- 1".
--    // Asserting on the second result detects the regression.
-+    // Without NoExpand, `$1` expands to "" (no capture group 1) and echo prints "price-".
-     let wrk = Workdir::new("foreach_dollar_value_not_expanded");
-     wrk.create("data.csv", vec![svec!["v"], svec!["price-$1"]]);
-     let mut cmd = wrk.command("foreach");
-@@ -448,7 +442,7 @@ fn foreach_dollar_value_not_expanded() {
-         .args(["--dry-run", "false"]);
- 
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
--    let expected = vec![svec!["price- 1"]];
-+    let expected = vec![svec!["price-$1"]];
-     assert_eq!(got, expected);
- }
- 
-@@ -467,3 +461,105 @@ fn foreach_dry_run_quoted_program_token() {
-     let got: String = wrk.stdout(&mut cmd);
-     assert_eq!(got, "echo alice");
+@@ -4410,3 +4410,173 @@ fn joinp_asof_prefer_dmy_other_files_key_name() {
+     assert_eq!(got[1][..2], ["2024-03-05", "2024-03-02"]);
+     assert_eq!(got[1].last().unwrap(), "10");
  }
 +
-+// `rm {}` is the first example in the help. The value used to be split after substitution, so
-+// "my file.txt" became `rm my file.txt`: two other files were deleted and the listed one wasn't.
++// -i, -z and -N compare keys as text. A key read as a number in one file and as text in the other
++// (here because of K1A 0B1) lost its leading zeros in one file only, so 00501 didn't match 00501.
++// The rows were silently missing, while the same join without these options fails.
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_value_with_spaces_is_one_argument() {
-+    let wrk = Workdir::new("foreach_value_with_spaces_is_one_argument");
-+    wrk.create("data.csv", vec![svec!["filename"], svec!["my file.txt"]]);
-+    for file in ["my file.txt", "my", "file.txt"] {
-+        wrk.create_from_string(file, "x");
++fn joinp_key_transform_with_different_key_types() {
++    let wrk = Workdir::new("joinp_key_transform_with_different_key_types");
++    wrk.create(
++        "left.csv",
++        vec![
++            svec!["zip", "name"],
++            svec!["00501", "Holtsville"],
++            svec!["02134", "Allston"],
++            svec!["10001", "NYC"],
++        ],
++    );
++    wrk.create(
++        "right.csv",
++        vec![
++            svec!["zip", "country"],
++            svec!["00501", "US"],
++            svec!["02134", "US"],
++            svec!["10001", "US"],
++            svec!["K1A 0B1", "CA"],
++        ],
++    );
++
++    // left.csv's zip is a number, output without its zeros, until a cached schema makes it text
++    for (cache_schema, zip1, zip2) in [("0", "501", "2134"), ("1", "00501", "02134")] {
++        let expected = vec![
++            svec!["zip", "name", "zip_right", "country"],
++            svec![zip1, "Holtsville", "00501", "US"],
++            svec![zip2, "Allston", "02134", "US"],
++            svec!["10001", "NYC", "10001", "US"],
++        ];
++        for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
++            let mut cmd = wrk.command("joinp");
++            cmd.args(["--maintain-order", "left_right"])
++                .args(["--cache-schema", cache_schema])
++                .args(&option)
++                .args(["zip", "left.csv", "zip", "right.csv"]);
++            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++            assert_eq!(got, expected, "{option:?}, --cache-schema {cache_schema}");
++        }
 +    }
 +
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("filename")
-+        .arg("rm {}")
-+        .arg("data.csv")
-+        .args(["--dry-run", "false"]);
-+    wrk.assert_success(&mut cmd);
-+
-+    assert!(!wrk.path("my file.txt").exists());
-+    assert!(wrk.path("my").exists());
-+    assert!(wrk.path("file.txt").exists());
++    // these rows all have a match
++    let mut cmd = wrk.command("joinp");
++    cmd.args(["-i", "--left-anti", "zip", "left.csv", "zip", "right.csv"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, vec![svec!["zip", "name"]]);
 +}
 +
++// Keys matched by their text keep their type for the filters: `id > 2` on a number still works
++// when the other file's ids are text.
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_value_passed_unchanged() {
-+    let values = [
-+        "12:30",
-+        "a=b",
-+        "caf\u{e9}",
-+        "x@y.com",
-+        "it's",
-+        "say \"hi\" now",
-+        "' -rf '",
-+        "a;b|c&d",
-+        "{}",
++fn joinp_key_transform_filters_see_key_types() {
++    let wrk = Workdir::new("joinp_key_transform_filters_see_key_types");
++    wrk.create(
++        "numbers.csv",
++        vec![
++            svec!["id", "x"],
++            svec!["01", "a"],
++            svec!["02", "b"],
++            svec!["03", "c"],
++        ],
++    );
++    wrk.create(
++        "text.csv",
++        vec![
++            svec!["id", "y"],
++            svec!["01", "r"],
++            svec!["02", "s"],
++            svec!["03", "t"],
++            svec!["K1", "u"],
++        ],
++    );
++    let numbers_left = ["id", "numbers.csv", "id", "text.csv"];
++    let numbers_right = ["id", "text.csv", "id", "numbers.csv"];
++    let sql = "SELECT * FROM join_result WHERE id + 1 > 3";
++
++    for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
++        for streaming in [&[][..], &["--streaming"]] {
++            for (filter, files, expected) in [
++                (
++                    ["--filter-left", "id + 1 > 3"],
++                    numbers_left,
++                    ["3", "c", "03", "t"],
++                ),
++                (
++                    ["--filter-right", "id + 1 > 3"],
++                    numbers_right,
++                    ["03", "t", "3", "c"],
++                ),
++                (["--sql-filter", sql], numbers_left, ["3", "c", "03", "t"]),
++            ] {
++                let mut cmd = wrk.command("joinp");
++                cmd.args(&option).args(streaming).args(filter).args(files);
++                let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++                assert_eq!(got[1..], [expected], "{option:?} {streaming:?} {filter:?}");
++            }
++        }
++    }
++}
++
++// An integer key against one with a decimal in any row: 3 became "3" in one file and "3.0" in
++// the other, so nothing matched.
++#[test]
++fn joinp_key_transform_integer_and_float_keys() {
++    let wrk = Workdir::new("joinp_key_transform_integer_and_float_keys");
++    wrk.create("left.csv", vec![svec!["id", "x"], svec!["3", "l"]]);
++    wrk.create(
++        "right.csv",
++        vec![svec!["id", "y"], svec!["3", "r"], svec!["2.5", "t"]],
++    );
++    for option in [vec!["-i"], vec!["-z"], vec!["-N", "nfc"]] {
++        let mut cmd = wrk.command("joinp");
++        cmd.args(&option)
++            .args(["id", "left.csv", "id", "right.csv"]);
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        assert_eq!(got[1..], [["3", "l", "3.0", "r"]], "{option:?}");
++    }
++}
++
++// Listing a key
+```
+
+---
+
+### Incident Patch 3: `a48dcb7e` (2026-12-29)
+**Commit Message**: fix(fill): backfill each column with its own first valid value (#5277)
+
+* fix(fill): backfill each column with its own first valid value
+
+With several selected columns, --backfill buffered a row until every
+selected column had a value, then filled it with the latest value
+memorized for each column. So for a,b with rows (,), (a1,), (a2,b1),
+`qsv fill --backfill a,b` wrote a2 in the first row instead of a1. Rows
+still buffered at the end of the file had the same problem.
+
+Without --first, the backfill path now also keeps the first valid value
+of each column per group and fills the buffered rows' leading empty
+values from it. The fast path without --backfill is unchanged, and
+--first and --default behave as before.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5277 for the fill --backfill fix
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -175,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
+ - `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
++- `fill --backfill` with several selected columns fills the leading empty values of each column with that column's first valid value, as it does for a single column. It could use a later value: `a,b` rows `,`, `a1,`, `a2,b1` got `a2` in the first row instead of `a1` ([#5277](https://github.com/dathere/qsv/pull/5277)).
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
+```
+
+**File**: `src/cmd/fill.rs` (modified, +51/-6)
+```diff
+@@ -167,20 +167,25 @@ impl GroupKeyConstructor for GroupKeySelection {
+ #[derive(Debug)]
+ struct GroupValues {
+     map:     HashMap<usize, ByteString>,
++    // First valid value of each column, kept only by memorize_with_first
++    // (--backfill without --first) to fill the buffered leading empty values.
++    first:   HashMap<usize, ByteString>,
+     default: Option<ByteString>,
+ }
+ 
+ impl GroupValues {
+     fn new(default: Option<ByteString>) -> Self {
+         Self {
+             map: HashMap::new(),
++            first: HashMap::new(),
+             default,
+         }
+     }
+ }
+ 
+ trait GroupMemorizer {
+     fn fill(&self, selection: &Selection, record: ByteRecord) -> ByteRecord;
++    fn fill_leading(&self, selection: &Selection, record: ByteRecord) -> ByteRecord;
+     fn fill_into(
+         &self,
+         select_set: &HashSet<usize>,
+@@ -189,6 +194,7 @@ trait GroupMemorizer {
+     );
+     fn memorize(&mut self, selection: &Selection, record: &csv::ByteRecord);
+     fn memorize_first(&mut self, selection: &Selection, record: &csv::ByteRecord);
++    fn memorize_with_first(&mut self, selection: &Selection, record: &csv::ByteRecord);
+ }
+ 
+ impl GroupMemorizer for GroupValues {
+@@ -198,6 +204,16 @@ impl GroupMemorizer for GroupValues {
+         }
+     }
+ 
++    // Like memorize, but also keeps the first valid value of each column, which
++    // --backfill needs for the leading empty values of the buffered rows.
++    fn memorize_with_first(&mut self, selection: &Selection, record: &csv::ByteRecord) {
++        for &col in selection.iter().filter(|&col| !record[*col].is_empty()) {
++            if self.map.insert(col, record[col].to_vec()).is_none() {
++                self.first.insert(col, record[col].to_vec());
++            }
++        }
++    }
++
+     fn memorize_first(&mut self, selection: &Selection, record: &csv::ByteRecord) {
+         for &col in selection.iter().filter(|&col| !record[*col].is_empty()) {
+             self.map.entry(col).or_insert_with(|| record[col].to_vec());
+@@ -250,12 +266,39 @@ impl GroupMemorizer for GroupValues {
+             .map(|(_, field)| field)
+             .collect()
+     }
++
++    // Fill a buffered row. Its empty values in the selected columns are the
++    // leading ones (any later ones were filled when the row was buffered), so
++    // they get the first valid value of their column. With --first, `first` is
++    // empty and `map` already holds the first values.
++    fn fill_leading(&self, selection: &Selection, record: ByteRecord) -> ByteRecord {
++        record
++            .into_iter()
++            .enumerate()
++            .map_selected(selection, |(col, field)| {
++                (
++                    col,
++                    if field.is_empty() {
++                        self.first
++                            .get(&col)
++                            .or_else(|| self.map.get(&col))
++                            .cloned()
++                            .unwrap_or(field)
++                    } else {
++                        field
++                    },
++                )
++            })
++            .map(|(_, field)| field)
++            .collect()
++    }
+ }
+ 
+ enum MemorizeKind {
+     None,
+     First,
+     Latest,
++    LatestWithFirst,
+ }
+ 
+ struct Filler {
+@@ -302,10 +345,11 @@ impl Filler {
+ 
+         // Precompute O(1) selected-column membership lookup for the fast path.
+         let select_set: HashSet<usize> = self.select.iter().copied().collect();
+-        let memorize_kind = match (self.default_value.is_some(), self.first) {
+-            (true, _) => MemorizeKind::None,
+-            (false, true) => MemorizeKind::First,
+-            (false, false) => MemorizeKind::Latest,
++        let memorize_kind = match (self.default_value.is_some(), self.first, self.backfill) {
++            (true, ..) => MemorizeKind::None,
++            (false, true, _) => MemorizeKind::First,
++            (false, false, false) => MemorizeKind::Latest,
++            (false, false, true) => MemorizeKind::LatestWithFirst,
+         };
+ 
+         while rdr.read_byte_record(&mut record)? {
+@@ -326,6 +370,7 @@ impl Filler {
+                 MemorizeKind::None => {},
+                 MemorizeKind::First => group.memorize_first(&self.select, &record),
+                 MemorizeKind::Latest => group.memorize(&self.select, &record),
++                MemorizeKind::LatestWithFirst => group.memorize_with_first(&self.select, &record),
+             }
+ 
+             // Fast path: without --backfill we never buffer, so we can write the
+@@ -345,7 +390,7 @@ impl Filler {
+             } else {
+                 if let Some(rows) = self.buffer.remove(&key) {
+                     for buffered_row in rows {
+-                        wtr.write_record(group.fill(&self.select, buffered_row).iter())?;
++                        wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
+                     }
+                 }
+                 wtr.write_record(row.iter())?;
+@@ -358,7 +403,7 @@ impl Filler {
+ 
+```
+
+**File**: `tests/test_fill.rs` (modified, +141/-0)
+```diff
+@@ -214,6 +214,147 @@ fn fill_default_overrides_first() {
+     compare_column(&got, &expected, 0, true);
+ }
+ 
++#[test]
++fn fill_backfill_multiple_columns() {
++    // Regression: with several selected columns, each leading empty value must
++    // get the first valid value of its own column, not the latest one memorized
++    // by the time the buffered row is flushed.
++    let wrk = Workdir::new("fill_backfill_multiple_columns");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["", ""],
++            svec!["a1", ""],
++            svec!["", ""],
++            svec!["a2", "b1"],
++            svec!["", ""],
++            svec!["a3", "b2"],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.arg("--backfill").arg("--").arg("a,b").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["a", "b"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a2", "b1"],
++        svec!["a2", "b1"],
++        svec!["a3", "b2"],
 +    ];
-+    let wrk = Workdir::new("foreach_value_passed_unchanged");
-+    let mut rows = vec![svec!["v"]];
-+    rows.extend(values.iter().map(|v| svec![*v]));
-+    wrk.create("data.csv", rows);
-+    // one line per argument
-+    wrk.create_from_string("args.sh", "for arg in \"$@\"; do echo \"[$arg]\"; done\n");
-+
-+    for template in ["sh args.sh {} end", "sh args.sh '{}' end"] {
-+        let mut cmd = wrk.command("foreach");
-+        cmd.arg("v")
-+            .arg(template)
-+            .arg("data.csv")
-+            .args(["--dry-run", "false"]);
-+        let got: String = wrk.stdout_on_success(&mut cmd);
-+        let expected = values
-+            .iter()
-+            .map(|v| format!("[{v}]\n[end]"))
-+            .collect::<Vec<_>>()
-+            .join("\n");
-+        assert_eq!(got, expected, "template: {template}");
-+    }
++    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_empty_program_does_not_run_next_argument() {
-+    let wrk = Workdir::new("foreach_empty_program_does_not_run_next_argument");
-+    wrk.create("data.csv", vec![svec!["v", "n"], svec!["", "1"]]);
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("v")
-+        .arg("{} touch ran.txt")
-+        .arg("data.csv")
-+        .args(["--dry-run", "false"]);
-+    let stderr = wrk.stderr_on_error(&mut cmd);
-+    assert!(stderr.contains("empty after substitution"), "{stderr}");
-+    assert!(!wrk.path("ran.txt").exists());
++fn fill_backfill_multiple_columns_end_of_file() {
++    // Rows still buffered at the end of the file (column b never has a value)
++    // must also get the first valid value of column a.
++    let wrk = Workdir::new("fill_backfill_multiple_columns_end_of_file");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["", ""],
++            svec!["a1", ""],
++            svec!["", ""],
++            svec!["a2", ""],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.arg("--backfill").arg("--").arg("a,b").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["a", "b"],
++        svec!["a1", ""],
++        svec!["a1", ""],
++        svec!["a1", ""],
++        svec!["a2", ""],
++    ];
++    assert_eq!(got, expected);
 +}
 +
-+// When the whole command is `{}`, the column holds command lines, which are still split.
 +#[test]
-+fn foreach_value_is_the_command() {
-+    let wrk = Workdir::new("foreach_value_is_the_command");
-+    wrk.create("data.csv", vec![svec!["cmd"], svec!["echo 'a b' c"]]);
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("cmd").arg("{}").arg("data.csv");
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    assert_eq!(got, "echo a b c");
++fn fill_backfill_multiple_columns_groupby() {
++    // Within each group, leading empty values get the first valid value of
++    // their own column in that group. The groups are contiguous here so the
++    // output order is the input order.
++    let wrk = Workdir::new("fill_backfill_multiple_columns_groupby");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["g", "a", "b"],
++            svec!["x", "", ""],
++            svec!["x", "a1", ""],
++            svec!["x", "a2", "b1"],
++            svec!["x", "", ""],
++            svec!["y", "", ""],
++            svec!["y", "c1", ""],
++            svec!["y", "c2", ""],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g"])
++        .arg("--backfill")
++        .arg("--")
++        .arg("a,b")
++        .arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["g", "a", "b"],
++        svec!["x", "a1", "b1"],
++        svec!["x", "a1", "b1"],
++        svec!["x", "a2", "b1"],
++        svec!["x", "a2", "b1"],
++        svec!["y", "c1", ""],
++        svec!["y", "c1", ""],
++        svec!["y", "c2", ""],
++    ];
++    assert_eq!(got, expected);
 +}
 +
-+// The empty value used to be left out, so "last" became the first argument.
 +#[test]
-+#[cfg(target_family = "unix")]
-+fn foreach_empty_value_is_an_empty_argument() {
-+    let wrk = Workdir::new("foreach_empty_value_is_an_empty_argument");
-+    wrk.create("data.csv", vec![svec!["v", "n"], svec!["", "1"]]);
++fn fill_backfill_first_multiple_columns() {
++    // --first with --backfill was already right; keep it that way.
++    let wrk = Workdir::new("fill_backfill_first_multiple_columns");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["a", "b"],
++            svec!["", ""],
++            svec!["a1", ""],
++            svec!["", ""],
++            svec!["a2", "b1"],
++            svec!["", ""],
++        ],
++    );
 +
-+    let mut cmd = wrk.command("foreach");
-+    cmd.arg("v")
-+        .arg("printf '[%s]' {} last")
-+        .arg("data.csv")
-+        .args(["--dry-run", "false"]);
-+    let got: String = wrk.stdout(&mut cmd);
-+    assert_eq!(got, "[][last]");
++    let mut cmd = wrk.command("fill");
++    cmd.arg("--backfill")
++        .arg("--first")
++        .arg("--")
++        .arg("a,b")
++        .arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["a", "b"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a1", "b1"],
++        svec!["a2", "b1"],
++        svec!["a1", "b1"],
++    ];
++    assert_eq!(got, expected);
 +}
++
+ #[test]
+ fn fill_default() {
+     let wrk = Workdir::new("fill_default").flexible(true);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5279** (2026-12-29): fix(sample): don't crash when the --timeseries interval is too large (@dayfarer)
 - **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
+- **PR #5277** (2026-12-29): fix(fill): backfill each column with its own first valid value (@Shubham0523)
+- **PR #5276** (2026-12-29): fix(joinp): match keys typed differently in the two files with -i, -z and -N (@prygw)
 - **PR #5275** (2026-12-29): fix(foreach): keep a substituted value in one argument (@prygw)
 - **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
-- **PR #5273** (2026-12-29): fix(geocode): make the reverse population weight work (@jqnatividad)
-- **PR #5272** (2026-12-29): fix(joinp): make the asof subgroup options work (@jqnatividad)
-- **PR #5271** (2026-12-29): fix(sample): don't crash when the sample size is too large to allocate (@dayfarer)
 
 ---
 
@@ -2527,13 +3037,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. foreach): keep a substituted value in one argument
+## X. sample): don't crash when the --timeseries interval is too large
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f7fa1c9`: foreach): keep a substituted value in one argument. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b74db6f`: sample): don't crash when the --timeseries interval is too large. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2541,8 +3051,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `foreach`: a value is now always passed as one argument, so a column that holds several arguments (e.g. `-i foo`) no longer gets split into them. Quotes in a value are passed on instead of removed. To have values split as before, run the command through a shell: `sh -c 'cmd {}'`. Only do that with values you trust, since the shell interprets them: a value such as `x; rm -rf .` would run `rm`. A command that is just `{}` still runs the value as a whole command line. ([#5275](https://github.com/dathere/qsv/pull/5275))
-- `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#527
+- `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2552,4 +3061,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f7fa1c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b74db6f` are properly handled with clean fallback behavior.

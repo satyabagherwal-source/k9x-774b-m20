@@ -22666,3 +22666,7 @@ Every entry in this ledger must capture:
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `f18375a5` | Multi-dimensional audit evidence | 2026-12-29T19:05:45.473Z |
 | `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `7c8d2a30` | Multi-dimensional audit evidence | 2026-12-29T19:05:48.613Z |
 | `learn-dom-h-6a65142f` | `project://webpack-webpack` | `7c8d2a30` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webpack-webpack-learnings.md` | 2026-12-29T19:06:27.154Z |
+| `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `f7aa8826` | Multi-dimensional audit evidence | 2026-12-29T19:23:59.590Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `47667792` | Multi-dimensional audit evidence | 2026-12-29T19:24:01.832Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `6f56438d` | Multi-dimensional audit evidence | 2026-12-29T19:24:06.129Z |
+| `learn-dom-d-f0734c3b` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-29T19:24:51.587Z |

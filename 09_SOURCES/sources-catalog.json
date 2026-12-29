@@ -1903,10 +1903,10 @@
     "repository": "rollup/rollup",
     "platform": "github",
     "sourceUrl": "https://github.com/rollup/rollup",
-    "sourceVersion": "1fa4d252",
+    "sourceVersion": "f7aa8826",
     "license": "NOASSERTION",
-    "contentHash": "9b574881e4e6676f0e4fad55c0b72b05a88fbab3de298d96ceb0e47a99625d58",
-    "lastHarvestedAt": "2026-12-21T17:18:16.504Z",
+    "contentHash": "d4ec23837a20fd4a7edb417fff3d9e3e4b8a9f309a2c44ead69efd0242891e81",
+    "lastHarvestedAt": "2026-12-29T19:23:59.590Z",
     "learningId": "learn-github-rollup-rollup"
   },
   "rmax-scrapy-redis": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "30619301",
+    "sourceVersion": "47667792",
     "license": "AGPL-3.0",
-    "contentHash": "520868d7023da235b529b36806ef4ad8be5222d4b844dd91403af7975c2a1eba",
-    "lastHarvestedAt": "2026-12-25T09:35:59.923Z",
+    "contentHash": "c5ab8fa9a8e2aa28e0add02a5637cdf69e29ae0e1986cff5e1af7b1dde3dcbef",
+    "lastHarvestedAt": "2026-12-29T19:24:01.832Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "4eb6f5b3",
+    "sourceVersion": "6f56438d",
     "license": "Apache-2.0",
-    "contentHash": "1b43fd9455993178e730e14041ee341c3e271abf2ecf1f5198c26fae4e09472d",
-    "lastHarvestedAt": "2026-12-28T05:54:33.456Z",
+    "contentHash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
+    "lastHarvestedAt": "2026-12-29T19:24:06.129Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

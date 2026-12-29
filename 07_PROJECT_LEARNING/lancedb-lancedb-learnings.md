@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `4eb6f5b3`  
+> **Source Version**: `6f56438d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T05:54:30.948Z  
+> **Timestamp**: 2026-12-29T19:24:03.689Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T05:54:30.940Z  
+> **Harvest Timestamp**: 2026-12-29T19:24:03.679Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12161 stars
+- **Stars / Engagement**: 12170 stars
 
 ---
 
@@ -1679,11 +1679,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7659** (2026-12-27): **fix: pin identity permutations to the table version at creation**
-  *Symptoms*: ## Problem  An identity permutation could cache the row count before a delete and read the table after it. Deleting 50 rows from a 128-row table left the permutation length at 128, but an offset read returned only 78 rows. A DataLoader could silently omit training rows.  ## Changes  - Pin the selected table version before counting rows, and use that snapshot for reads in storage order. - Keep the same version when workers reopen the permutation, including when a connection factory reopens the table by name. - Document the version pin for range reads and DataLoader workers.  ## Behavior  - An existing identity permutation keeps the table version it was created with. Create a new permutation from the updated table to see later edits. - If cleanup removes the pinned version, reads fail with an error.  ## Validation  - Reproduced the short read before the fix. The regression covers deletes, updates, appends, and contiguous range reads. - Verified already checked-out tables, MultiSource, fork and spawn workers, pickle round trips, and versioned count and query requests. All tests involving remote tables used a mock server. - Passed 177 Rust permutation tests and 267 Python tests. The Python run skipped one server-request-count variant and deselected a null-vector test that fails on the base branch too.  ## Follow-up  Verify snapshot identity when a table is dropped and recreated with the same version number. 
+- **Issue #7700** (2026-12-29): **fix(sql): include Flight SQL endpoint and sql_host_override in connection errors**
+  *Symptoms*: ## Summary  Closes [ENT-3809](https://linear.app/lancedb/issue/ENT-3809/python-sdk-sql-on-a-remote-connection-without-sql-host-override-fails).  When a remote connection is opened with `host_override` only (without `sql_host_override`) and SQL execution cannot reach or complete the Flight SQL handshake on the derived `port + 1` endpoint, the SDK previously surfaced an opaque `SQL error (request_id=...): transport error` or `SQL query submission timed out` message that named neither Flight SQL, the attempted endpoint URI, nor `sql_host_override`.  ### Changes  - Track on `SqlTarget` whether the normalized Flight SQL endpoint was derived from `host_override` or set explicitly via `sql_host_override`, and retain it on `SqlConnection`. - Append a second-line `Attempted Flight SQL endpoint: <uri> ...` diagnostic on:   - Channel connect timeouts and transport errors (`connect_channel`).   - `check_connection` silent-reply timeouts and client-side transport `Unavailable` statuses.   - `StreamingQuery::open` initial `DoGet`/`DoExchange` submission timeouts and client-side transport/non-gRPC `tonic::Status` failures (identified via `std::error::Error::source(status).is_some()` and absence of server metadata, leaving server-sent gRPC errors untouched). - Clarify `resolve_sql_host_override` `InvalidInput` messages to state that SQL uses Flight SQL and requires `sql_host_override` while preserving existing message substrings and Function-registration endpoint hints. - Add Rust and Python
 
-- **Issue #7658** (2026-12-27): **fix(python): accept quoted blob paths in StreamingDataset**
-  *Symptoms*: ## Problem  `StreamingDataset(blob_columns=...)` rejected quoted nested paths such as `` `photo data`.image ``, even when `Table.fetch_blobs` accepted the path. Paths with a literal dot or backtick in a field name need quoting to identify the field.  ## Why it matters  Training loaders need to fetch bytes from nested blob columns without changing the table schema or fetching each row in the transform.  ## What changed  Validate blob paths against the schema using the Lance field-path parser. Both permutation and block reads pass the caller's spelling to the fetch APIs and preserve it in the output. Two spellings of the same path each return bytes under their own name. Unknown paths list the available blob columns.  ## How it was tested  The regression tests reproduced the failure on the original implementation. The reviewed revision passed all 234 streaming blob tests and 10 focused projection tests. The remote mock checks the exact request spelling for both quoted and unquoted paths, including whole blobs and byte ranges. Python formatting and lint passed.  ## Future work  Add integration coverage for quoted nested blob fetches on a live remote table. 
+- **Issue #7693** (2026-12-29): **fix(rust): verify cached RTE shard writer freshness on peer takeover**
+  *Symptoms*: ## Summary  Closes OSS-4436. Follow-up to #7691 (OSS-4156), addressing the cached-writer peer-takeover case noted in review.  Previously, an Embedded RTE `Table` handle with an open cached `ShardWriter` continued serving its local in-memory memtables and manifest even after a peer handle claimed a newer writer epoch for that shard. On both single-shard and multi-shard RTE tables, queries on the original handle missed rows acknowledged by the successor until the cached writer was explicitly closed or replaced.  ## What Changed  - **Single-`HEAD` freshness probe (`ShardWriterEntry::verify_not_peer_fenced`)**:   - Within `MAX_FRESHNESS_PROBE_AGE` (1h, matching Lance's `ShardManifestStore` `MAX_POSITION_AGE`, well inside the 24h `MIN_PRUNE_AGE`), probes `manifest(v + 1)` via a single `Storage::stat` (`HEAD`) call (0 manifest `GET`/`LIST`, 0 `wal/` reads on the uncontended hot path).   - On `Ok` (either peer takeover or concurrent own-writer flush), missing manifest, or expired freshness window, falls back to `writer.check_fenced()` to disambiguate.   - On transient probe errors, fails closed. - **Peer-fenced fallback validation (`validate_peer_fallback` & `select_live_shard_for_read`)**:   - Keeps the fenced entry in `ShardWriterCache` with a `SeqCst` `peer_fenced` latch so ordinary writes continue failing with fencing rather than silently reopening and stealing the epoch back.   - Under `durable_write = false`, uses Dekker-ordered `in_flight_non_durable_writes` admission trackin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1700,799 +1700,1613 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f85006af` (2026-12-27)
-**Commit Message**: fix(python): support unsigned training columns on older PyTorch (#7656)
+### Incident Patch 1: `a904d4a9` (2026-12-28)
+**Commit Message**: fix(rte): recover unflushed MemWAL shards on cold-start embedded reads (#7691)
 
-## Problem
+Closes #7051 · [OSS-4156](https://linear.app/lancedb/issue/OSS-4156)
 
-Permutations can return `_rowid` and user columns as unsigned Arrow
-integers. PyTorch 2.2 rejects `uint16`, `uint32`, and `uint64` arrays,
-so loading a batch fails even when every value fits in the corresponding
-signed type. A cast that overflowed could change the row IDs and labels
-passed to a training job.
+## Summary
 
-## Changes
+Fixes missing acknowledged rows on the first cold read of an Embedded
+RTE (`enable_rte`) table after an ungraceful writer termination
+(`SIGKILL` / fresh process) before flush.
 
-- When PyTorch lacks the requested unsigned dtype, check the values
-before exposing them as a same-width signed tensor. An out-of-range
-column raises an error naming the column and the minimum PyTorch
-version.
-- Keep native unsigned dtypes when PyTorch supports them. Stacked
-formats follow PyTorch's numeric promotion rules, and each format keeps
-its existing null behavior.
+Previously, `lancedb::table::query::lsm::build_read_context` only read
+committed SSTables from the shard manifest when no live in-process
+`ShardWriter` was cached in `table_writer_cache`, causing acknowledged
+unflushed WAL rows to be invisible until a subsequent write triggered
+writer takeover.
 
-## Testing
+### Key Changes
 
-- Reproduced the `_rowid` failure with PyTorch 2.2.2. All 39 focused
-`test_torch.py` cases passed on each of PyTorch 2.2.2 and 2.11.0 with a
-source-built SDK.
-- Regression tests cover all three unsigned widths at their signed
-boundaries, nulls, row IDs mixed with floating-point columns, and the
-four Permutation Torch formats.
-- A separate nullable-vector fixture fails during table creation on main
-an
+1. **Read-Only Cold-Start WAL Recovery
+(`rust/lancedb/src/table/query/lsm.rs`)**:
+- Uses the additive, strictly read-only, non-fencing recovery API merged
+in
+[`lance-format/lance#14118`](https://github.com/lance-format/lance/pull/14118)
+(`DatasetMemWalExt::recover_mem_wal_shards_read_only`, available via
+Lance `v17.0.0-beta.6`) inside `build_read_context` for shards without a
+live cached in-process writer.
+- Reconstructs query-scoped `InMemoryMemTables` without opening a
+`ShardWriter`, bumping `writer_epoch`, claiming leases, or performing
+a
 
-**File**: `python/python/lancedb/permutation.py` (modified, +4/-0)
+**File**: `rust/lancedb/src/table/merge/lsm.rs` (modified, +40/-2)
 ```diff
-@@ -2323,6 +2323,10 @@ def with_format(
-         columns. If a null integer would promote the row to float64 and lose
-         precision in a scalar integer column, use "arrow" for exact values.
- 
-+        PyTorch versions before 2.3 use the corresponding signed integer dtype
-+        for uint16, uint32, or uint64 tensors when every value fits. Larger
-+        values require PyTorch 2.3 or newer.
-+
-         ``lance.bfloat16`` values become ``torch.bfloat16`` tensors when the
-         leaf field is ``fixed_size_binary[2]`` and carries the
-         ``ARROW:extension:name`` metadata value ``lance.bfloat16``. Unmarked
-```
-
-**File**: `python/python/lancedb/util.py` (modified, +12/-0)
-```diff
-@@ -1579,6 +1579,18 @@ def _leaf_to_tensor(array: pa.Array, field: pa.Field, torch, column_name: str):
-                 f"Cannot convert column `{column_name}` of type {data_type} to a "
-                 f"torch tensor without copying: {err}"
-             ) from err
-+        if pa.types.is_unsigned_integer(data_type) and not hasattr(
-+            torch, numpy_values.dtype.name
-+        ):
-+            signed_dtype = np.dtype(f"int{data_type.bit_width}")
-+            # Within the signed range, both dtypes have the same bit pattern.
-+            if int(numpy_values.max(initial=0)) > np.iinfo(signed_dtype).max:
-+                raise ValueError(
-+                    f"Column `{column_name}` contains {data_type} values outside "
-+                    f"the {signed_dtype} range. PyTorch 2.3 or newer is required "
-+                    f"to convert these values to a {data_type} tensor."
-+                )
-+            numpy_values = numpy_values.view(signed_dtype)
-         try:
-             with warnings.catch_warnings():
-                 warnings.filterwarnings(
-```
-
-**File**: `python/python/tests/test_torch.py` (modified, +81/-1)
-```diff
-@@ -562,6 +562,86 @@ def test_remote_permutation_dataloader_fork_workers():
-             handle.join()
- 
- 
-+def test_permutation_torch_dict_unsigned_row_ids(mem_db):
-+    table = mem_db.create_table("row_ids", pa.table({"value": range(8)}))
-+    permutation = Permutation.identity(table).select_columns(["_rowid"])
-+    expected = permutation.with_format("arrow").take_offsets([2, 5])["_rowid"]
-+    result = permutation.with_format("torch_dict").take_offsets([2, 5])["_rowid"]
-+    assert result.dtype == getattr(torch, "uint64", torch.int64)
-+    assert result.tolist() == expected.to_pylist()
-+
-+
-+@pytest.mark.parametrize("bits", [16, 32, 64])
-+@pytest.mark.parametrize(
-+    "format_name", ["torch", "torch_dict", "torch_col", "torch_row"]
-+)
-+@pytest.mark.parametrize("legacy_torch", [False, True])
-+def test_permutation_torch_unsigned_columns(
-+    mem_db, monkeypatch, bits, format_name, legacy_torch
-+):
-+    unsigned_name = f"uint{bits}"
-+    if legacy_torch:
-+        monkeypatch.delattr(torch, unsigned_name, raising=False)
-+    unsigned_dtype = getattr(torch, unsigned_name, None)
-+    expected_dtype = unsigned_dtype or getattr(torch, f"int{bits}")
-+    signed_max = (1 << (bits - 1)) - 1
-+    values = pa.array(
-+        [0, signed_max, signed_max + 1, None], type=pa.type_for_alias(unsigned_name)
-+    )
-+    table = mem_db.create_table("unsigned_values", pa.table({"value": values}))
-+    permutation = Permutation.identity(table).with_format(format_name)
-+
-+    offsets = [0, 1]
-+    expected = [0, signed_max]
-+    if unsigned_dtype is not None:
-+        offsets.append(2)
-+        expected.append(signed_max + 1)
-+    else:
-+        with pytest.raises(ValueError, match=r"`value`.*PyTorch 2\.3 or newer"):
-+            permutation.take_offsets([0, 2])
-+
-+    batch = permutation.take_offsets(offsets)
-+    if format_name == "torch":
-+        tensor = torch.stack([row["value"] for row in batch])
-+    elif format_name == "torch_dict":
-+        tensor = batch["value"]
-+    elif format_name == "torch_col":
-+        tensor = batch[0]
-+    else:
-+        tensor = torch.cat(batch)
-+    assert tensor.dtype == expected_dtype
-+    assert tensor.tolist() == expected
-+
-+    if format_name == "torch_row":
-+        rows = permutation.take_offsets([0, 3])
-+        assert rows[0].tolist() == [0.0]
-+        assert torch.isnan(rows[1]).all()
-+    else:
-+        with pytest.raises(ValueError, match=r"`value`.*contains 1 null"):
-+            permutation.take_offsets([0, 3])
-+
-+
-+@pytest.mark.parametrize("format_name", ["torch_col", "torch_row"])
-+@pytest.mark.parametrize("legacy_torch", [False, True])
-+def test_permutation_torch_stacks_large_row_ids_with_floats(
-+    mem_db, monkeypatch, format_name, legacy_torch
-+):
-+    if legacy_torch:
-+        monkeypatch.delattr(torch, "uint64", raising=False)
-+    data = pa.table({"score": pa.array([0.5, 1.5], type=pa.float32())})
-+    table = mem_db.create_table("mixed_row_ids", data)
-+    table.add(data)
-+    permutation = Permutation.identity(table).select_columns(["_rowid", "score"])
-+    row_ids = permutation.with_format("arrow").take_offsets([3])["_rowid"]
-+    assert row_ids.to_pylist() == [2**32 + 1]
-+
-+    batch = permutation.with_format(format_name).take_offsets([3])
-+    tensor = batch[:, 0] if format_name == "torch_col" else batch[0]
-+    assert tensor.dtype == torch.float32
-+    # float32 has 24 bits of precision, so 2**32 + 1 rounds to 2**32.
-+    assert tensor.tolist() == [2.0**32, 1.5]
-+
-+
- def test_permutation_torch_dict_mixed_columns(mem_db):
-     vectors = [[float(i), float(i) + 0.5, float(i) + 1.0] for i in range(5)]
-     grids = [
-@@ -920,7 +1000,7 @@ def test_torch_row_preserves_nullable_numeric_scalar_nan(mem_db):
-     [
-         (pa.int64(), 2**53, 2**53 + 1),
-         (pa.int64(), -(2**53), -(2**53) - 1),
--        (pa.uint64(), 2**63, 2**63 + 1),
-+        (pa.uint64(), 2**53, 2**53 + 1),
-     ],
- )
- def test_torch_row_rejects_inexact_nullable_integer_batch(
-```
-
----
-
-### Incident Patch 2: `da3b52b1` (2026-12-27)
-**Commit Message**: fix(python): accept quoted blob paths in StreamingDataset (#7658)
-
-## Problem
-
-`StreamingDataset(blob_columns=...)` rejected quoted nested paths such
-as `` `photo data`.image ``, even when `Table.fetch_blobs` accepted the
-path. Paths with a literal dot or backtick in a field name need quoting
-to identify the field.
-
-## Why it matters
-
-Training loaders need to fetch bytes from nested blob columns without
-changing the table schema or fetching each row in the transform.
-
-## What changed
-
-Validate blob paths against the schema using the Lance field-path
-parser. Both permutation and block reads pass the caller's spelling to
-the fetch APIs and preserve it in the output. Two spellings of the same
-path each return bytes under their own name. Unknown paths list the
-available blob columns.
-
-## How it was tested
-
-The regression tests reproduced the failure on the original
-implementation. The reviewed revision passed all 234 streaming blob
-tests and 10 focused projection tests. The remote mock checks the exact
-request spelling for both quoted and unquoted paths, including whole
-blobs and byte ranges. Python formatting and lint passed.
-
-## Future work
-
-Add integration coverage for quoted nested
-
-**File**: `docs/web/training/data-loading.mdx` (modified, +2/-0)
-```diff
-@@ -265,6 +265,8 @@ against a fixed table version.
- 
- A [Blob column](/management/table#managed-blobs) normally reaches your transform as small descriptors. Name it in `blob_columns` to get its bytes instead. Each read batch fetches the column with one call, in the background along with the rest of the batch, so the transform doesn't have to fetch blobs one row at a time.
- 
-+Use backticks to quote individual field names in a nested path, as in `` `photo data`.image ``. The output keeps the spelling given in `blob_columns`. Use the same spelling in `columns` to replace that projection with bytes.
-+
- Pass a list to fetch whole blobs. Pass a dictionary to read a byte range of each blob, giving the names of the integer columns that hold each row's offset and length:
- 
- <CodeGroup>
-```
-
-**File**: `python/python/lancedb/schema.py` (modified, +21/-7)
-```diff
-@@ -14,6 +14,8 @@
- import pyarrow as pa
- import pyarrow.ipc
- 
-+from .util import _format_field_path
-+
- if TYPE_CHECKING:
-     from lance.blob import BlobType as BlobType
- 
-@@ -224,7 +226,9 @@ class _SchemaBlobPaths(NamedTuple):
- _BLOB_PATHS_EQUALITY_PROBES = 4
- 
- 
--def _walk_blob_paths(schema: Iterable[pa.Field]) -> _SchemaBlobPaths:
-+def _walk_blob_paths(
-+    schema: Iterable[pa.Field], *, quote_paths: bool = False
-+) -> _SchemaBlobPaths:
-     """Collect all three blob path lists in one pass over the schema.
- 
-     For each list, a matching field is recorded and not descended into, while
-@@ -236,7 +240,8 @@ def _walk_blob_paths(schema: Iterable[pa.Field]) -> _SchemaBlobPaths:
- 
-     def walk(fields, prefix, has_list_ancestor, want_like, want_v2, want_unrestored):
-         for field in fields:
--            path = f"{prefix}.{field.name}" if prefix else field.name
-+            name = _format_field_path([field.name]) if quote_paths else field.name
-+            path = f"{prefix}.{name}" if prefix else name
-             field_type = field.type
-             metadata = field.metadata
-             is_extension = isinstance(field_type, pa.ExtensionType)
-@@ -336,12 +341,21 @@ def blob_v2_column_paths(schema: pa.Schema) -> list[str]:
-     return [path for path, _ in _schema_blob_paths(schema).blob_v2]
- 
- 
--def row_addressable_blob_paths(schema: pa.Schema) -> list[str]:
--    """Blob v1 and v2 paths with one blob addressable by table row id."""
-+def row_addressable_blob_paths(
-+    schema: pa.Schema, *, quote_paths: bool = False
-+) -> list[str]:
-+    """Blob v1 and v2 paths with one blob addressable by table row id.
-+
-+    Set ``quote_paths`` to quote field names that contain anything other than
-+    letters, digits and underscores.
-+    """
-+    paths = (
-+        _walk_blob_paths(schema, quote_paths=True)
-+        if quote_paths
-+        else _schema_blob_paths(schema)
-+    )
-     return [
--        path
--        for path, has_list_ancestor in _schema_blob_paths(schema).blob_like
--        if not has_list_ancestor
-+        path for path, has_list_ancestor in paths.blob_like if not has_list_ancestor
-     ]
- 
- 
-```
-
-**File**: `python/python/lancedb/streaming.py` (modified, +23/-7)
-```diff
-@@ -50,6 +50,7 @@
- import torch
- from torch.utils.data import DataLoader, IterableDataset, get_worker_info
- 
-+from ._lancedb import _parse_field_path
- from .permutation import (
-     Permutation,
-     PermutationBuilder,
-@@ -69,6 +70,7 @@
- from .query import _U32_MAX
- from .schema import row_addressable_blob_paths, schema_has_blob_field
- from .table import LanceTable, Table
-+from .util import _format_field_path
- 
- logger = logging.getLogger(__name__)
- 
-@@ -303,6 +305,21 @@ def _normalize_blob_columns(
-     return normalized
- 
- 
-+def _check_blob_columns(schema: pa.Schema, blob_columns: _BlobColumns) -> None:
-+    """Raise unless each name, quoted or not, is a blob fetchable by row id."""
-+    fetchable = row_addressable_blob_paths(schema, quote_paths=True)
-+    for name in blob_columns:
-+        try:
-+            path = _format_field_path(_parse_field_path(name))
-+        except ValueError:
-+            path = None
-+        if path is None or path not in fetchable:
-+            raise ValueError(
-+                f"blob_columns: {name!r} is not a blob column that can be fetched "
-+                f"by row; this table has {fetchable}"
-+            )
-+
-+
- def _plan_blob_read(
-     schema: pa.Schema,
-     columns: Optional[list[str] | dict[str, str]],
-@@ -314,13 +331,6 @@ def _plan_blob_read(
-     fetched bytes take the place of a selected blob column, and are appended
-     when the blob column is not selected.
-     """
--    fetchable = row_addressable_blob_paths(schema)
--    for name in blob_columns:
--        if name not in fetchable:
--            raise ValueError(
--                f"blob_columns: {name!r} is not a blob column that can be fetched "
--                f"by row; this table has {fetchable}"
--            )
-     selected = schema.names if columns is None else list(columns)
-     if isinstance(columns, dict):
-         for name in blob_columns:
-@@ -2180,6 +2190,11 @@ class StreamingDataset(IterableDataset):
-         call per read batch in the I/O stage, so ``transform`` doesn't have to
-         fetch blobs row by row.
- 
-+        Backticks can quote parts of a nested path, as in `` `photo data`.image ``.
-+        The output keeps the spelling given in ``blob_columns``, as ``columns``
-+        does for selected paths. Use the same spelling in ``columns`` to replace
-+        that projection with bytes.
-+
-         A list fetches whole blobs. A dictionary maps each blob column to
-         ``None`` for the whole blob, or to the names of two integer columns
-         holding the byte offset and length to read for each row:
-@@ -3384,6 +3399,7 @@ def _plan_blob_columns(self, schema: pa.Schema) -> None:
-             if config["at_ends"] == "pad":
-                 masks = [f"pad.time.{name}" for name in config["offsets"]]
-                 columns = [*schema.names, *masks]
-+        _check_blob_columns(schema, self._blob_columns)
-         self._read_columns, self._batch_columns = _plan_blob_read(
-             schema, columns, self._blob_columns
-         )
-```
-
-**File**: `python/python/tests/test_streaming_blobs.py` (modified, +103/-14)
-```diff
-@@ -124,11 +124,15 @@ def test_whole_blobs_match_their_rows(tmp_path, storage, filter, block_size):
- 
- 
- @pytest.mark.parametrize("block_size", [None, 4])
--def test_byte_ranges_match_their_rows(table, block_size):
-+@pytest.mark.parametrize("column", ["video", "`video`"])
-+def test_byte_ranges_match_their_rows(table, block_size, column):
-     ds = StreamingDataset(
--        table, block_size=block_size, read_batch_size=5, blob_columns=RANGE
-+        table,
-+        block_size=block_size,
-+        read_batch_size=5,
-+        blob_columns={column: ("start", "size")},
-     )
--    got = {row["id"]: row["video"] for row in ds}
-+    got = {row["id"]: row[column] for row in ds}
-     assert got == {i: clip(i) for i in range(NUM_ROWS)}
- 
- 
-@@ -223,6 +227,54 @@ def test_nested_blob(tmp_path, windowed, struct):
-         assert got == {i: b"%d" % i for i in range(4)}
- 
- 
-+@pytest.mark.parametrize("block_size", [None, 2])
-+@pytest.mark.parametrize(
-+    "struct, field, quoted_path",
-+    [
-+        ("photo data", "image", "`photo data`.image"),
-+        ("camera-front", "raw", "`camera-front`.raw"),
-+        ("photo", "image.data", "photo.`image.data`"),
-+        ("photo", "image`data", "photo.`image``data`"),
-+    ],
-+)
-+def test_quoted_nested_blob(tmp_path, block_size, struct, field, quoted_path):
-+    table = lancedb.connect(tmp_path).create_table(
-+        "photos",
-+        schema=pa.schema(
-+            [
-+                pa.field("id", pa.int64()),
-+                pa.field(struct, pa.struct([lancedb.blob(field)])),
-+            ]
-+        ),
-+    )
-+    table.add([{"id": i, struct: {field: bytes([i])}} for i in range(4)])
-+    ds = StreamingDataset(
-+        table, block_size=block_size, columns=["id"], blob_columns=[quoted_path]
-+    )
-+    assert sorted(ds, key=lambda row: row["id"]) == [
-+        {"id": i, quoted_path: bytes([i])} for i in range(4)
-+    ]
-+
-+
-+@pytest.mark.parametrize("block_size", [None, 4])
-+@pytest.mark.parametrize("names", [["`image`", "image"], ["image", "`image`"]])
-+def test_each_blob_column_spelling_gets_bytes(table, block_size, names):
-+    ds = StreamingDataset(
-+        table, block_size=block_size, columns=["id", "image"], blob_columns=names
-+    )
-+    assert sorted(ds, key=lambda row: row["id"]) == [
-+        {"id": i, "image": image(i), "`image`": image(i)} for i in range(NUM_ROWS)
-+    ]
-+
-+
-+@pytest.mark.parametrize("block_size", [None, 4])
-+def test_unknown_quoted_blob_column_lists_available_paths(table, block_size):
-+    with pytest.raises(
-+        ValueError, match=r"'`missing`'.*table has \['image', 'video'\]"
-+    ):
-+        StreamingDataset(table, block_size=block_size, blob_columns=["`missing`"])
-+
-+
- def test_bytes_loaded_counts_blob_bytes(table):
-     ds = StreamingDataset(table, columns=["id"], blob_columns=["video"])
-     list(ds)
-@@ -1448,8 +1500,9 @@ def test_window_blob_checkpoint_with_persistent_workers(table):
- class BlobServer(TableServer):
-     """Serves the table's rows and blobs, and records the blob requests."""
- 
--    def __init__(self, table):
-+    def __init__(self, table, structs=()):
-         super().__init__(table)
-+        self.structs = structs
-         self.blob_requests = []
- 
-     def _describe(self, request):
-@@ -1471,14 +1524,18 @@ def _describe(self, request):
-                 "ARROW:extension:metadata": "",
-             },
+@@ -701,6 +701,32 @@ impl ShardWriterCache {
          }
--        fields = [
--            {
--                "name": field.name,
--                "nullable": True,
--                **({"type": {"type": "int64"}} if field.type == pa.int64() else blob),
--            }
--            for field in table.schema
--        ]
+     }
+ 
++    /// Return the shard id of the currently cached open writer for `dir_id`, or
++    /// `None` if no writer is cached, the cached writer belongs to another
++    /// `dir_id`, or the cached entry is already closed (preserving any
++    /// `check_replaced` error for [`Self::read_snapshot`]).
++    #[allow(clippy::redundant_pub_crate)]
++    pub(crate) async fn cached_shard_id(&self, dir_id: &str) -> Option<Uuid> {
++        let (shard_id, entry) = {
++            let guard = self.slot.read().await;
++            let (shard_id, entry) = guard.as_ref().filter(|(_, e)| e.dir_id == dir_id)?;
++            (*shard_id, entry.clone())
++        };
++        if entry.is_closed().await {
++            return None;
++        }
++        Some(shard_id)
++    }
 +
-+        def describe(field):
-+            if field.type == pa.int64():
-+                kind = {"type": {"type": "int64"}}
-+            elif field.name in self.structs:
-+                children = [describe(child) for child in field.type]
-+                kind = {"type": {"type": "struct", "fields": children}}
-+            else:
-+                kind = blob
-+            return {"name": field.name, "nullable": True, **kind}
++    #[cfg(test)]
++    #[allow(clippy::redundant_pub_crate)]
++    pub(crate) async fn evict_slot_without_closing(&self) -> Option<(Uuid, EvictedShardWriter)> {
++        let mut guard = self.slot.write().await;
++        guard
++            .take()
++            .map(|(shard_id, entry)| (shard_id, EvictedShardWriter(entry)))
++    }
 +
-+        fields = [describe(field) for field in table.schema]
-         body = json.dumps({"version": table.version, "schema": {"fields": fields}})
-         request.send_response(200)
-         request.send_header("Content-Type", "application/json")
-@@ -1521,8 +1578,8 @@ def __call__(self, request):
+     /// Snapshot the cached writer's shard for the RTE read path: its shard id,
+     /// authoritative in-memory manifest, and active + frozen memtable refs.
+     /// Returns `None` when no writer is currently cached (e.g. nothing has been
+@@ -748,6 +774,16 @@ impl ShardWriterCache {
+     }
+ }
  
++#[cfg(test)]
++pub(crate) struct EvictedShardWriter(Arc<ShardWriterEntry>);
++
++#[cfg(test)]
++impl EvictedShardWriter {
++    pub(crate) async fn close(self) -> Result<()> {
++        self.0.close().await
++    }
++}
++
+ /// The dataset to open a writer on for a write that was planned on `dataset`.
+ ///
+ /// Reading the input can take long, and `drop_index` finds no writer to refresh
+@@ -1312,7 +1348,7 @@ fn encode_scalar(array: &dyn Array, row: usize) -> Result<Vec<u8>> {
+ }
  
- @contextmanager
--def remote(table):
--    server = BlobServer(table)
-+def remote(table, structs=()):
-+    server = BlobServer(table, structs)
-     with mock_remote_table(server) as remote_table:
-         yield server, remote_table
+ /// Deterministic shard id for a bucket index.
+-fn bucket_shard_id(bucket: u32) -> Uuid {
++pub(crate) fn bucket_shard_id(bucket: u32) -> Uuid {
+     Uuid::new_v5(&SHARD_NAMESPACE, format!("bucket-{}", bucket).as_bytes())
+ }
  
-@@ -1550,6 +1607,38 @@ def test_remote_table_fetches_each_batch_from_the_pinned_version(table, block_si
-         assert not {"image", "video"} & set(body.get("columns") or [])
+@@ -1340,7 +1376,9 @@ fn default_mem_wal_hnsw_params() -> HnswBuildParams {
+ ///
+ /// Unknown or unparsable keys are ignored; absent keys keep the
+ /// [`ShardWriterConfig`] default. The shard id is set by `mem_wal_writer_builder`.
+-fn shard_writer_config_from_defaults(defaults: &HashMap<String, String>) -> ShardWriterConfig {
++pub(crate) fn shard_writer_config_from_defaults(
++    defaults: &HashMap<String, String>,
++) -> ShardWriterConfig {
+     let mut config = ShardWriterConfig::default().with_shard_spec_id(SHARDING_SPEC_ID);
+     let bool_of = |key: &str| defaults.get(key).and_then(|s| s.parse::<bool>().ok());
+     let usize_of = |key: &str| defaults.get(key).and_then(|s| s.parse::<usize>().ok());
+```
+
+**File**: `rust/lancedb/src/table/query/lsm.rs` (modified, +133/-49)
+```diff
+@@ -36,7 +36,8 @@ use futures::{StreamExt, TryStreamExt, stream};
+ use lance::Dataset;
+ use lance::dataset::mem_wal::scanner::{InMemoryMemTableRef, InMemoryMemTables};
+ use lance::dataset::mem_wal::{
+-    DatasetMemWalExt, LsmScanner, ShardManifestStore, ShardSnapshot, ShardWriterConfig,
++    DatasetMemWalExt, LsmScanner, ReadOnlyRecoveryOptions, ShardManifestStore, ShardSnapshot,
++    ShardWriterConfig,
+ };
+ use lance_index::mem_wal::{MemWalIndexDetails, ShardManifest};
+ use uuid::Uuid;
+@@ -46,6 +47,7 @@ use crate::DistanceType;
+ use crate::error::{Error, Result};
+ use crate::expr::resolve_filter_expr;
+ use crate::query::{DEFAULT_TOP_K, QueryFilter, QueryRequest, Select, VectorQueryRequest};
++use crate::table::merge::lsm::shard_writer_config_from_defaults;
+ use crate::utils::default_vector_column;
  
+ /// Over-fetch factor for the LSM vector/FTS arms. With the default of `1.0` a
+@@ -367,64 +369,146 @@ async fn build_read_context(
+         ));
+     }
  
-+@pytest.mark.parametrize("block_size", [None, 2])
-+@pytest.mark.parametrize("byte_range", [None, ("start", "size")])
-+@pytest.mark.parametrize("path", ["camera-front.raw", "`camera-front`.raw"])
-+def test_remote_table_nested_blo
+-    let mut snapshots: Vec<ShardSnapshot> = if shard_ids.is_empty() {
+-        Vec::new()
+-    } else {
+-        // Use the dataset's own object store (not `ObjectStore::from_uri`, which
+-        // builds a fresh registry and would miss `memory://` and custom-registered
+-        // stores). The base path matches `list_mem_wal_latest_shard_ids`.
+-        let store = dataset.storage(None).await?;
+-        let base_path = dataset.branch_location().path;
+-        let scan_batch_size = ShardWriterConfig::default().manifest_scan_batch_size;
+-        let io_parallelism = store.io_parallelism();
+-
+-        // `.buffered` keeps snapshot order and first-error order aligned with
+-        // the sorted shard ID list while bounding concurrent shard fetches.
+-        stream::iter(shard_ids)
+-            .map(|shard_id| {
+-                let store = store.clone();
+-                let base_path = &base_path;
+-                let dir_id = &details.dir_id;
+-                let exclude = &exclude;
+-                async move {
+-                    let manifest_store = ShardManifestStore::new(
+-                        store,
+-                        base_path,
+-                        dir_id,
+-                        shard_id,
+-                        scan_batch_size,
+-                    );
+-                    let manifest = manifest_store.latest().await?;
+-                    Ok::<_, Error>(manifest.map(|m| snapshot_from_manifest(shard_id, &m, exclude)))
+-                }
+-            })
+-            .buffered(io_parallelism)
+-            .try_collect::<Vec<_>>()
+-            .await?
+-            .into_iter()
+-            .flatten()
+-            .collect()
+-    };
++    if wal_only {
++        let snapshots: Vec<ShardSnapshot> = if shard_ids.is_empty() {
++            Vec::new()
++        } else {
++            // Use the dataset's own object store (not `ObjectStore::from_uri`, which
++            // builds a fresh registry and would miss `memory://` and custom-registered
++            // stores). The base path matches `list_mem_wal_latest_shard_ids`.
++            let store = dataset.storage(None).await?;
++            let base_path = dataset.branch_location().path;
++            let scan_batch_size = ShardWriterConfig::default().manifest_scan_batch_size;
++            let io_parallelism = store.io_parallelism();
++
++            // `.buffered` keeps snapshot order and first-error order aligned with
++            // the sorted shard ID list while bounding concurrent shard fetches.
++            stream::iter(shard_ids)
++                .map(|shard_id| {
++                    let store = store.clone();
++                    let base_path = &base_path;
++                    let dir_id = &details.dir_id;
++                    let exclude = &exclude;
++                    async move {
++                        let manifest_store = ShardManifestStore::new(
++                            store,
++                            base_path,
++                            dir_id,
++                            shard_id,
++                            scan_batch_size,
++                        );
++                        let manifest = manifest_store.latest().await?;
++                        Ok::<_, Error>(
++                            manifest.map(|m| snapshot_from_manifest(shard_id, &m, exclude)),
++                        )
++                    }
++                })
++                .buffered(io_parallelism)
++                .try_collect::<Vec<_>>()
++                .await?
++                .into_iter()
++                .flatten()
++                .collect()
++        };
++        return Ok((snapshots, in_memory));
++    }
+ 
+-    // Overlay the live writer only after the on-disk reads have finished.
+-    if !wal_only
+-        && let Some((id, manifest, memtables)) = writer.read_snapshot(&details.dir_id).await?
+-    {
++    let writer_config = shard_writer_config_from_defaults(&details.writer_config_defaults);
++    let table_budget = writer_config.max_unflushed_memtable_bytes;
++    let recovery_options = ReadOnlyRecove
+```
+
+**File**: `rust/lancedb/src/table/query/lsm/manifest_io_tests.rs` (modified, +592/-0)
+```diff
+@@ -248,3 +248,595 @@ async fn multi_shard_query_samples_writer_after_other_manifest_reads() {
+     );
+     assert!(snapshots.iter().all(|s| !s.sstables.is_empty()));
+ }
++
++#[tokio::test]
++async fn multi_shard_query_handles_cached_shard_switch_from_a_to_b() {
++    let (_dir, db, details, _) = seed_bucketed_rte_table(2).await;
++    let tracker =
++        ManifestIoTracker::new(mem_wal_dir_name(&details.dir_id), Duration::from_millis(20));
++    let table = open_table_with_tracker(&db, tracker.clone(), Some(2)).await;
++    let schema = id_value_schema();
++
++    // Open cached writer for Shard A (via id=3) and write a durable row + delete
++    // any base row routed to Shard A (e.g., find a base row id in {0, 1} routed to A
++    // or insert id=4 then delete id=4 in Shard A, plus insert id=3 -> 30).
++    let mut merge = table.merge_insert(&[]);
++    merge
++        .when_matched_update_all(None)
++        .when_not_matched_insert_all();
++    merge
++        .execute(Box::new(RecordBatchIterator::new(
++            vec![Ok(id_value_batch(schema.clone(), vec![3], vec![30]))],
++            schema.clone(),
++        )))
++        .await
++        .unwrap();
++
++    let native = table.as_native().unwrap();
++    let ds = native.dataset.get().await.unwrap();
++    let shard_a = native
++        .dataset
++        .shard_writer()
++        .cached_shard_id(&details.dir_id)
++        .await
++        .expect("shard A writer must be cached");
++
++    // Pick a key that routes to a DIFFERENT shard B, and also a second key
++    // routed to shard A that we insert into base or delete via shard A's writer
++    // so we verify tombstones in A are preserved across the A->B switch.
++    let route_to_shard = |candidate: i32| {
++        let probe_batch = id_value_batch(schema.clone(), vec![candidate], vec![candidate]);
++        let routed = lance::dataset::mem_wal::evaluate_sharding_spec(
++            &probe_batch,
++            &details.sharding_specs[0],
++            ds.schema(),
++        )
++        .unwrap();
++        let derived = arrow_array::cast::as_primitive_array::<arrow_array::types::Int32Type>(
++            routed.column(0).as_ref(),
++        )
++        .value(0);
++        crate::table::merge::lsm::bucket_shard_id(u32::try_from(derived).unwrap())
++    };
++    let mut deleted_base_key_a = None;
++    for candidate in 4..100i32 {
++        if route_to_shard(candidate) == shard_a {
++            deleted_base_key_a = Some(candidate);
++            break;
++        }
++    }
++    if let Some(del_key) = deleted_base_key_a {
++        // Seed `del_key` in shard A then tombstone it so we verify the tombstone
++        // survives the cached shard switch from A to B.
++        let mut seed_del = table.merge_insert(&[]);
++        seed_del
++            .when_matched_update_all(None)
++            .when_not_matched_insert_all();
++        seed_del
++            .execute(Box::new(RecordBatchIterator::new(
++                vec![Ok(id_value_batch(schema.clone(), vec![del_key], vec![777]))],
++                schema.clone(),
++            )))
++            .await
++            .unwrap();
++        table.delete(&format!("id = {del_key}")).await.unwrap();
++    }
++
++    let shard_ids = ds.list_mem_wal_latest_shard_ids().await.unwrap();
++    assert_eq!(shard_ids.len(), 3);
++    let (key_b, shard_b) = (100..200i32)
++        .map(|candidate| (candidate, route_to_shard(candidate)))
++        .find(|(_, target)| *target != shard_a)
++        .expect("must find key routing to shard B != shard A");
++
++    // Start `build_read_context` which skips cached `shard_a` and starts reading
++    // the other shards from storage.
++    tracker.reset();
++    let mut read = Box::pin(build_read_context(native, &ds, &details, &[]));
++    std::future::poll_fn(|cx| {
++        assert!(read.as_mut().poll(cx).is_pending());
++        if tracker.manifest_reads() > 0 {
++            std::task::Poll::Ready(())
++        } else {
++            std::task::Poll::Pending
++        }
++    })
++    .await;
++
++    // While storage recovery is in flight: close shard A (flushing it) and open
++    // shard B as the new cached writer!
++    table.close_rte_writers().await.unwrap();
++    let mut merge_b = table.merge_insert(&[]);
++    merge_b
++        .when_matched_update_all(None)
++        .when_not_matched_insert_all();
++    merge_b
++        .execute(Box::new(RecordBatchIterator::new(
++            vec![Ok(id_value_batch(schema.clone(), vec![key_b], vec![999]))],
++            schema,
++        )))
++        .await
++        .unwrap();
++    assert_eq!(
++        native
++            .dataset
++            .shard_writer()
++            .cached_shard_id(&details.dir_id)
++            .await,
++        Some(shard_b)
++    );
++
++    // Query MUST recover skipped shard A via ID-specific fallback AND overlay shard B!
++    let (snapshots, mem) = read.await.unwrap();
++    assert!(
++        snapshots.iter().any(|s| s.shard_id == shard_a),
++        "skipped shard A must be recovered after cached writer switched to shard B"
++    );
++    ass
+```
+
+**File**: `rust/lancedb/tests/rte_cold_read_recovery.rs` (added, +746/-0)
+```diff
+@@ -0,0 +1,746 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++//! End-to-end tests for Embedded LanceDB RTE cold-start read-only WAL recovery
++//! (lancedb/lancedb#7051 / OSS-4156).
++
++use std::collections::BTreeMap;
++use std::io::{BufRead, BufReader};
++use std::process::{Command, Stdio};
++use std::sync::Arc;
++
++use arrow_array::{
++    FixedSizeListArray, Float32Array, Int32Array, RecordBatch, RecordBatchIterator, StringArray,
++};
++use arrow_schema::{DataType, Field, Schema};
++use futures::TryStreamExt;
++use lance::dataset::mem_wal::DatasetMemWalExt;
++use lance_arrow::FixedSizeListArrayExt;
++use lance_index::scalar::FullTextSearchQuery;
++use lancedb::connect;
++use lancedb::index::Index;
++use lancedb::index::scalar::FtsIndexBuilder;
++use lancedb::index::vector::IvfFlatIndexBuilder;
++use lancedb::query::{ExecutableQuery, QueryBase};
++use lancedb::table::RTEWriteSpec;
++
++const CHILD_MODE_ENV: &str = "LANCEDB_TEST_RTE_SIGKILL_CHILD_MODE";
++const CHILD_DB_ENV: &str = "LANCEDB_TEST_RTE_SIGKILL_DB_DIR";
++
++fn id_text_schema() -> Arc<Schema> {
++    Arc::new(Schema::new(vec![
++        Field::new("id", DataType::Int32, false),
++        Field::new("text", DataType::Utf8, true),
++    ]))
++}
++
++fn id_text_batch(rows: &[(i32, &str)]) -> RecordBatch {
++    RecordBatch::try_new(
++        id_text_schema(),
++        vec![
++            Arc::new(Int32Array::from_iter_values(rows.iter().map(|r| r.0))),
++            Arc::new(StringArray::from_iter_values(rows.iter().map(|r| r.1))),
++        ],
++    )
++    .unwrap()
++}
++
++fn id_vec_text_schema(dim: i32) -> Arc<Schema> {
++    Arc::new(Schema::new(vec![
++        Field::new("id", DataType::Int32, false),
++        Field::new(
++            "vector",
++            DataType::FixedSizeList(Arc::new(Field::new("item", DataType::Float32, true)), dim),
++            true,
++        ),
++        Field::new("text", DataType::Utf8, true),
++    ]))
++}
++
++fn id_vec_text_batch(dim: i32, rows: &[(i32, Vec<f32>, &str)]) -> RecordBatch {
++    let flat: Vec<f32> = rows.iter().flat_map(|r| r.1.iter().copied()).collect();
++    let vec_arr = FixedSizeListArray::try_new_from_values(Float32Array::from(flat), dim).unwrap();
++    RecordBatch::try_new(
++        id_vec_text_schema(dim),
++        vec![
++            Arc::new(Int32Array::from_iter_values(rows.iter().map(|r| r.0))),
++            Arc::new(vec_arr),
++            Arc::new(StringArray::from_iter_values(rows.iter().map(|r| r.2))),
++        ],
++    )
++    .unwrap()
++}
++
++async fn collect_id_text(batches: Vec<RecordBatch>) -> BTreeMap<i32, String> {
++    let mut map = BTreeMap::new();
++    for batch in batches {
++        let ids = batch
++            .column_by_name("id")
++            .unwrap()
++            .as_any()
++            .downcast_ref::<Int32Array>()
++            .unwrap();
++        let texts = batch
++            .column_by_name("text")
++            .unwrap()
++            .as_any()
++            .downcast_ref::<StringArray>()
++            .unwrap();
++        for i in 0..batch.num_rows() {
++            let prev = map.insert(ids.value(i), texts.value(i).to_string());
++            assert!(prev.is_none(), "duplicate id {}", ids.value(i));
++        }
++    }
++    map
++}
++
++/// Child helper invoked via `Command::new(current_exe())` for true multi-process
++/// `SIGKILL` crash testing.
++#[tokio::test]
++async fn rte_sigkill_child_helper() {
++    let Ok(mode) = std::env::var(CHILD_MODE_ENV) else {
++        return;
++    };
++    let db_dir = std::env::var(CHILD_DB_ENV).expect("db dir env");
++    let db = connect(&db_dir).execute().await.unwrap();
++
++    match mode.as_str() {
++        "insert_before_kill" => {
++            // RTE table with durable unflushed merge_insert.
++            let table = db.open_table("rte_crash").execute().await.unwrap();
++            let mut merge = table.merge_insert(&[]);
++            merge
++                .when_matched_update_all(None)
++                .when_not_matched_insert_all();
++            merge
++                .execute(Box::new(RecordBatchIterator::new(
++                    vec![Ok(id_text_batch(&[(2, "unflushed_durable")]))],
++                    id_text_schema(),
++                )))
++                .await
++                .unwrap();
++
++            // Flushed RTE control table.
++            let flushed = db.open_table("rte_flushed").execute().await.unwrap();
++            let mut merge_f = flushed.merge_insert(&[]);
++            merge_f
++                .when_matched_update_all(None)
++                .when_not_matched_insert_all();
++            merge_f
++                .execute(Box::new(RecordBatchIterator::new(
++                    vec![Ok(id_text_batch(&[(2, "flushed_ok")]))],
++                    id_text_schema(),
++                )))
++                .await
++                .unwrap();
++            flushed.close_rte_writers().await.unwrap();
++
++            // Signal parent that durable writes succeeded, then park until SIGKILL.
++            println!("CHILD_READY"
 ```
 
 ---
 
-### Incident Patch 3: `97c8670b` (2026-12-27)
-**Commit Message**: fix(python): merge StreamingDataset checkpoints by split owner (#7637)
+### Incident Patch 2: `6f56438d` (2026-12-29)
+**Commit Message**: fix(sql): include Flight SQL endpoint and sql_host_override in connection errors (#7700)
 
-## Problem
+## Summary
 
-A StreamingDataset checkpoint can contain estimated progress for splits
-the saving rank never read. Merging by maximum could advance a lagging
-rank past unread rows. The merge could also accept disagreeing
-checkpoints from replicas that read the same split.
+Closes
+[ENT-3809](https://linear.app/lancedb/issue/ENT-3809/python-sdk-sql-on-a-remote-connection-without-sql-host-override-fails).
 
-## Changes
+When a remote connection is opened with `host_override` only (without
+`sql_host_override`) and SQL execution cannot reach or complete the
+Flight SQL handshake on the derived `port + 1` endpoint, the SDK
+previously surfaced an opaque `SQL error (request_id=...): transport
+error` or `SQL query submission timed out` message that named neither
+Flight SQL, the attempted endpoint URI, nor `sql_host_override`.
 
-- Record each checkpoint's rank and owned splits, including splits with
-zero progress. Take each split's progress from its owners when merging.
-Reject missing owners and conflicting replica cursors or packed buffers.
-- Preserve per-rank row progress estimates for lockstep loads. Keep the
-legacy merge rule with a warning for all-legacy input, and reject mixed
-legacy and ownership-aware input.
-- Document how skipping transform failures can cause replicas to train
-on different samples even when their saved cursors agree.
+### Changes
 
-## Testing
+- Track on `SqlTarget` whether the normalized Flight SQL endpoint was
+derived from `host_override` or set explicitly via `sql_host_override`,
+and retain it on `SqlConnection`.
+- Append a second-line `Attempted Flight SQL endpoint: <uri> ...`
+diagnostic on:
+  - Channel connect timeouts and transport errors (`connect_channel`).
+- `check_connection` silent-reply timeouts and client-side transport
+`Unavailable` statuses.
+- `StreamingQuery::open` initial `DoGet`/`DoExchange` submission
+timeouts and client-side transport/non-gRPC `tonic::Status
 
-- Passed all seven live checkpoint scenarios on x86. Main reproduced the
-skipped rows and accepted out-of-step replicas.
-- The full `test_elastic_dataloader.py` run had 522 passes and 2 skips.
-The known flaky timing test `test_fetch_time_excludes_transform` failed
-on both this change and main on the same x8
-
-**File**: `docs/web/training/resuming.mdx` (modified, +14/-1)
+**File**: `python/python/tests/test_sql.py` (modified, +106/-0)
 ```diff
-@@ -91,12 +91,25 @@ but group or order them differently, even when the
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
  
- ## Resuming Across Different Topologies {#resuming-across-different-topologies}
- 
--When training across ranks, each rank owns its own subset of splits and only its own splits have exact progress. To
-+When training across ranks, each rank owns its own subset of splits and only its own splits have exact progress. One
-+rank's state can be right for the others only if all ranks have taken the same number of steps, and it can lag behind
-+after an earlier resume or with `StreamingDataLoader`, so merge every rank's state. To
- resume on a different `world_size`, collect the `state_dict()` from every rank of the previous run and merge them with
- `StreamingDataset.merge_state_dicts` before calling `load_state_dict()` on the new run. The merge is topology-agnostic:
- pass the full list of per-rank states in, and hand the identical merged dict to every rank of the resumed job,
- regardless of whether the topology grew, shrank, or stayed the same.
- 
-+The merge takes each split's progress from its owners. It raises `ValueError` if a split has no owner or if readers
-+sharing a split disagree. In row mode, progress is the sample count and read position, and different splits can have
-+different progress. With `pack_sequences`, progress is the number of blocks emitted, the number of samples consumed, and
-+the tokens carried over to the next block. Every split must also have emitted the same number of blocks.
++import socket
+ import threading
+ from datetime import timedelta
+ from uuid import UUID
+@@ -783,3 +784,108 @@ async def test_namespace_sql_execution_controls_are_forwarded(method):
+         cancel_on_drop=True,
+     )
+     assert native.options == [(timedelta(seconds=30), timedelta(seconds=5), True)]
 +
-+Save these states alongside the model and optimizer at the same training checkpoint. The cursor comparison
-+cannot verify a trainer step.
 +
-+When ranks read the same data, use `on_transform_error="raise"` or `"fill"`. With `"skip"`, `"warn"`, or a callable
-+that skips errors, ranks can train on different samples even when their saved cursors agree.
++def test_execute_query_derived_endpoint_connect_error_names_override():
++    # Hold the derived port open without listening so another process cannot
++    # claim it. Connecting either fails immediately (refused) or times out.
++    with socket.socket() as sql_socket:
++        sql_socket.bind(("127.0.0.1", 0))
++        sql_port = sql_socket.getsockname()[1]
++        rest_port = sql_port - 1
++        db = lancedb.connect(
++            "db://smoke",
++            api_key="test-key",
++            host_override=f"http://127.0.0.1:{rest_port}",
++            client_config={"timeout_config": {"connect_timeout": 5}},
++        )
++        with pytest.raises(RuntimeError) as exc_info:
++            db.execute_query("CREATE DATABASE IF NOT EXISTS smoke")
 +
- <CodeGroup>
- ```py Python icon=Python
- # On each rank of the previous run:
-```
-
-**File**: `python/python/lancedb/streaming.py` (modified, +159/-59)
-```diff
-@@ -409,6 +409,41 @@ def _copy_pack_buffer(buffer: dict, *, labeled: bool) -> dict[str, list[int]]:
-     return copied
- 
- 
-+def _owned_split_progress(
-+    states: list[dict],
-+    num_splits: int,
-+    get_progress: Callable[[dict, int], dict[str, Any]],
-+) -> list[dict[str, Any]]:
-+    """Return each split's progress from its owners, which must all agree."""
-+    owners: dict[int, tuple[dict[str, Any], int]] = {}
-+    for state in states:
-+        rank = state["rank"]
-+        for split in state["owned_splits"]:
-+            if not 0 <= split < num_splits:
-+                raise ValueError(f"invalid owned split {split} for rank {rank}")
-+            progress = get_progress(state, split)
-+            previous, previous_rank = owners.setdefault(split, (progress, rank))
-+            if progress != previous:
-+                differences = ", ".join(
-+                    name
-+                    if name == "pack buffer"
-+                    else f"{name} {previous[name]} != {progress[name]}"
-+                    for name in progress
-+                    if progress[name] != previous[name]
-+                )
-+                raise ValueError(
-+                    f"checkpoint progress disagrees for split {split} "
-+                    f"between ranks {previous_rank} and {rank}: {differences}"
-+                )
-+    for split in range(num_splits):
-+        if split not in owners:
-+            ranks = [state["rank"] for state in states]
-+            raise ValueError(
-+                f"no owner for split {split} in checkpoints from ranks {ranks}"
++    message = str(exc_info.value)
++    assert f"http://127.0.0.1:{sql_port}" in message
++    assert "Flight SQL" in message
++    assert "sql_host_override" in message
++    assert "Public SQL" not in message
++
++
++def test_execute_query_derived_endpoint_silent_listener_names_override():
++    stop = threading.Event()
++    held = []
++    listener = socket.socket()
++    listener.bind(("127.0.0.1", 0))
++    listener.listen(4)
++    listener.settimeout(0.1)
++    sql_port = listener.getsockname()[1]
++    rest_port = sql_port - 1
++
++    def accept_silently():
++        while not stop.is_set():
++            try:
++                conn, _ = listener.accept()
++                held.append(conn)
++            except TimeoutError:
++                continue
++            except OSError:
++                break
++
++    worker = threading.Thread(target=accept_silently, daemon=True)
++    worker.start()
++    try:
++        db = lancedb.connect(
++            "db://smoke",
++            api_key="test-key",
++            host_override=f"http://127.0.0.1:{rest_port}",
++            client_config={"timeout_config": {"connect_timeout": 5}},
++        )
++        with pytest.raises(RuntimeError) as exc_info:
++            db.execute_query(
++                "CREATE DATABASE IF NOT EXISTS smoke",
++                read_timeout=timedelta(milliseconds=300),
 +            )
-+    return [owners[split][0] for split in range(num_splits)]
++    finally:
++        stop.set()
++        listener.close()
++        worker.join(timeout=2)
++        for conn in held:
++            conn.close()
++
++    message = str(exc_info.value)
++    assert "SQL query submission timed out" in message
++    assert f"http://127.0.0.1:{sql_port}" in message
++    assert "Flight SQL" in message
++    assert "sql_host_override" in message
++    assert "Public SQL" not in message
 +
 +
- class _PackedTokenBuffer:
-     """A queue of immutable token slices; only emitted blocks are materialized.
- 
-@@ -2408,6 +2443,9 @@ def skip_bad_clips(exc):
-         deterministically; in multi-rank training each rank must save its
-         own ``state_dict`` and the states must be combined with
-         ``merge_state_dicts`` before resuming on a different topology.
-+        When ranks read the same data, use ``"raise"`` or ``"fill"``.
-+        With ``"skip"``, ``"warn"``, or a callable that skips, those ranks
-+        can train on different samples even when their saved cursors agree.
-         Prefer the ``filter`` parameter when bad rows can be expressed as a
-         SQL predicate (e.g. ``"col IS NOT NULL"``) — filtering happens before
-         splits are built, so every guarantee is fully preserved.
-@@ -5144,14 +5182,21 @@ def state_dict(self) -> dict:
-         boundary, so calling this method after one has started raises
-         ``RuntimeError`` instead of returning stale producer state.
- 
--        In row mode, the returned dict is topology-independent at global step
--        boundaries. ``positions_consumed_per_split`` records how far each
--        split's permutation has advanced, which can differ from the sample
--        count when ``on_transform_error`` skips rows. ``StreamingDataLoader``
--        combines worker state in its parent process. Combine state dicts from
--        every rank with
--        [merge_state_dicts][lancedb.streaming.StreamingDataset.merge_state_dicts]
--        before resuming on a different topology.
-+        The dict records this reader's ``rank`` and ``owned_splits``
-+        (including splits with no progress). In row mode,
-+        ``positions_consumed_per_split`` records how far each split's
-+        permutation has advanced, which can differ from the sample count
-+        when ``on_transform_error`` skips rows.
++def test_execute_query_without_sql_host_override_succeeds_on_derived_port():
++    flight = pytest.importorskip("pyarrow.flight")
++    batch = pa.record_batch({"ok": [1]})
 +
-+        Entries for unowned splits are estimates, not recorded progress. One
-+        rank's state can be right for the other ranks only if all ranks have taken
-+        the same number of steps. The estimates can also lag behind after
-+        ``load_state_dict`` or when using
-+        [StreamingDataLoader][lancedb.streaming.StreamingDataLoader], which
-+        replays rows on the other ranks. The safe way to resume is to combine the
-+        state dicts from every rank with
-+        [merge_state_dicts][lancedb.streaming.StreamingDataset.merge_state_dicts],
-+        which takes each split only from its owners.
- 
-         Packed state includes partial token buffers and emitted block counts
-         for every logical split. When packing is sharded, merge every rank
-@@ -5169,6 +5214,8 @@ def state_dict(self) -> dict:
-                 f"{self._checkpoint_invalid_reason}. Load the last valid "
-                 "checkpoint into a fresh dataset before continuing."
-             )
-+        if not self._consumer_iterator_active:
-+            self._refresh_rank()
-         state = self._checkpoint_snapshot()
-         if self._pack_sequences is not None:
-             rank_blocks = [
-@@ -5191,7 +5238,11 @@ def state_dict(self) -> dict:
-                     "split assigned to this rank has the same consumed-sample "
-                     "count. Consume more batches before calling state_dict()."
-                 )
--        return state
-+        return dict(
-
++    class EchoServer(flight.FlightServerBase):
++        def do_get(self, context, ticket):
++            return flight.RecordBatchStream(pa.Table.from_batches([batch]))
++
++    with EchoServer("grpc://127.0.0.1:0") as server:
++        db = lancedb.connect(
++            "db://smoke",
++            api_key="test-key",
++            host_override=f"http://127.0.0.1:{server.port - 1}",
++        )
++        result = db.execute_query("CREATE DATABASE IF NOT EXISTS smoke").read_all()
++        assert result.to_pydict() == {"ok": [1]}
++
++
++def test_execute_query_https_host_override_names_flight_sql_override():
++    db = lancedb.connect(
++        "db://smoke",
++        api_key="test-key",
++        host_override="https://127.0.0.1:10024",
++    )
++    with pytest.raises(ValueError) as exc_info:
++        db.execute_query("CREATE DATABASE IF NOT EXISTS smoke")
++
++    message = str(exc_info.value)
++    assert "Flight SQL" in message
++    assert "sql_host_override" in message
++    assert "Public SQL" not in message
 ```
 
-**File**: `python/python/tests/test_elastic_dataloader.py` (modified, +246/-17)
+**File**: `rust/lancedb/src/remote/sql.rs` (modified, +65/-8)
 ```diff
-@@ -261,8 +261,8 @@ def _advance_and_checkpoint(
-     """Run `steps` global steps, then snapshot the dataset state.
- 
-     Returns (batches_consumed, checkpoint) where checkpoint is the state_dict
--    from rank 0's dataset.  Because state is per-split (not per-rank), any
--    rank's state_dict can be used to resume on any compatible topology.
-+    from rank 0's dataset.  Every rank takes the same number of steps here, so
-+    rank 0's estimates for the splits it does not own are also right.
-     """
-     assert num_splits % world_size == 0
-     assert global_batch_size % num_splits == 0
-@@ -564,12 +564,8 @@ def test_resumability_elastic_world_size_change(
- 
- 
- def test_resumability_state_dict_is_topology_independent(lance_table):
--    """state_dict() captures per-split consumption, so it must be identical
--    across all ranks at the same training step.
--
--    If ranks produce different state dicts, resumption with a different
--    world_size would give inconsistent results depending on which rank's
--    checkpoint was saved.
-+    """When every rank has taken the same number of steps, state_dict() must be
-+    identical across ranks, except for ``rank`` and ``owned_splits``.
-     """
-     checkpoint_at_step = 4
-     world_size = 4
-@@ -586,6 +582,8 @@ def test_resumability_state_dict_is_topology_independent(lance_table):
-                 next(it)
- 
-     state_dicts = [ds.state_dict() for ds in datasets]
-+    for state in state_dicts:
-+        del state["rank"], state["owned_splits"]
-     for rank in range(1, world_size):
-         assert state_dicts[rank] == state_dicts[0], (
-             f"state_dict from rank {rank} differs from rank 0.\n"
-@@ -594,6 +592,21 @@ def test_resumability_state_dict_is_topology_independent(lance_table):
-         )
- 
- 
-+def test_one_ranks_state_resumes_every_rank_in_lockstep(lance_table):
-+    """Rank 0's unmerged state is enough when both ranks took the same steps."""
-+    world_size, steps = 2, 4
-+    rows = steps * NUM_SPLITS // world_size
-+    states = [
-+        _checkpoint_after(_make_dataset(lance_table, rank, world_size), rows)
-+        for rank in range(world_size)
-+    ]
-+    for rank in range(world_size):
-+        expected = _samples(_make_dataset(lance_table, rank, world_size))[rows:]
-+        resumed = _make_dataset(lance_table, rank, world_size)
-+        resumed.load_state_dict(states[0])
-+        assert _samples(resumed) == expected
+@@ -103,6 +103,17 @@ struct SqlConnection {
+     // install a per-call interceptor that records whether a request was dispatched.
+     channel: Channel,
+     client: FlightServiceClient<Channel>,
++    target: SqlTarget,
++}
 +
++impl SqlConnection {
++    fn endpoint_context(&self, endpoint_hint: &str) -> String {
++        endpoint_connection_context(&self.target, endpoint_hint)
++    }
 +
- def test_resumability_round_trip_is_deterministic(lance_table):
-     """Loading the same checkpoint twice produces identical post-resume sequences."""
-     world_size = 2
-@@ -3330,21 +3343,143 @@ def test_merge_state_dicts_validates_consistency(lance_table):
-         StreamingDataset.merge_state_dicts([])
++    fn status_error(&self, request_id: &str, status: &tonic::Status, endpoint_hint: &str) -> Error {
++        sql_connection_status_error(request_id, status, &self.target, endpoint_hint)
++    }
+ }
  
+ struct ResultEndpointStream {
+@@ -238,13 +249,13 @@ impl SqlClient {
+                 &request_id,
+                 format!(
+                     "SQL server accepted the connection but sent no reply within {reply_timeout:?}{}",
+-                    self.inner.endpoint_hint
++                    connection.endpoint_context(self.inner.endpoint_hint)
+                 ),
+             )
+         })?;
+         match reply {
+             Err(status) if status.code() == tonic::Code::Unavailable => {
+-                Err(sql_status_error(&request_id, &status))
++                Err(connection.status_error(&request_id, &status, self.inner.endpoint_hint))
+             }
+             _ => Ok(()),
+         }
+@@ -775,7 +786,11 @@ impl SqlClientInner {
+                         .await?;
+                 let client = FlightServiceClient::new(channel.clone())
+                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
+-                Ok::<_, Error>(SqlConnection { channel, client })
++                Ok::<_, Error>(SqlConnection {
++                    channel,
++                    client,
++                    target,
++                })
+             })
+             .await
+     }
+@@ -1814,6 +1829,7 @@ fn query_expiration(poll_info: &PollInfo) -> Result<Option<chrono::DateTime<chro
+ struct SqlTarget {
+     uri: String,
+     tls: bool,
++    derived_from_host_override: bool,
+ }
  
--def test_merge_state_dicts_combines_nonuniform_consumer_progress(lance_table):
-+@pytest.mark.parametrize(
-+    ("use_loader", "rank1_rows", "split_ranks"),
-+    [(False, 4, None), (True, 0, None), (False, 4, [1, 0])],
-+)
-+def test_merge_state_dicts_preserves_each_ranks_resume(
-+    lance_table, use_loader, rank1_rows, split_ranks
-+):
-+    def reader(rank):
-+        return StreamingDataset(
-+            lance_table,
-+            num_splits=2,
-+            rank=rank,
-+            world_size=2,
-+            split_ranks=split_ranks,
-+            shuffle_seed=SHUFFLE_SEED,
+ fn resolve_sql_host_override(
+@@ -1826,7 +1842,7 @@ fn resolve_sql_host_override(
+     }
+     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
+         message: format!(
+-            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
++            "SQL uses Flight SQL; sql_host_override is required when the Flight SQL endpoint cannot be derived from host_override{endpoint_hint}"
+         ),
+     })?;
+     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
+@@ -1835,7 +1851,7 @@ fn resolve_sql_host_override(
+     if parsed.scheme() != "http" {
+         return Err(Error::InvalidInput {
+             message: format!(
+-                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
++                "SQL uses Flight SQL; sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
+             ),
+         });
+     }
+@@ -1844,7 +1860,7 @@ fn resolve_sql_host_override(
+         Some(u16::MAX) => {
+             return Err(Error::InvalidInput {
+                 message: format!(
+-                    "sql_host_override is required when host_override uses port 65535{endpoint_hint}"
++                    "SQL uses Flight SQL; sql_host_override is required when host_override uses port 65535{endpoint_hint}"
+                 ),
+             });
+         }
+@@ -1854,6 +1870,7 @@ fn resolve_sql_host_override(
+     Ok(SqlTarget {
+         uri: endpoint_uri("http", parsed.host_str().unwrap(), port),
+         tls: false,
++        derived_from_host_override: true,
+     })
+ }
+ 
+@@ -1890,6 +1907,7 @@ fn normalize_sql_host_override(uri: &str) -> Result<SqlTarget> {
+             port,
+         ),
+         tls,
++        derived_from_host_override: false,
+     })
+ }
+ 
+@@ -1935,6 +1953,42 @@ fn endpoint_uri(scheme: &str, host: &str, port: u16) -> String {
+     }
+ }
+ 
++fn endpoint_connection_context(target: &SqlTarget, endpoint_hint: &str) -> String {
++    if target.derived_from_host_override {
++        format!(
++            "\nAttempted Flight SQL endpoint: {} (derived from host_override because sql_host_override was not set). \
++             SQL uses Flight SQL; pass sql_host_override with your Flight SQL endpoint URI \
++             (for example, \"grpc://<host>:10025\" or \"grpc+tls://<host>:10026\").{endpoint_hint}",
++            target.uri
 +        )
-+
-+    datasets = [reader(0), reader(1)]
-+    if use_loader:
-+        batches = [iter(StreamingDataLoader(ds, batch_size=8)) for ds in datasets]
-+        try:
-+            next(batches[0])
-+            states = [ds.state_dict() for ds in datasets]
-+        finally:
-+            for it in batches:
-+                it._shutdown_workers()
-+    else:
-+        states = [
-+            _checkpoint_after(datasets[0], 8),
-+            _checkpoint_after(datasets[1], rank1_rows),
-+        ]
-+    merged = StreamingDataset.merge_state_dicts(states)
-+
-+    for rank, rows in enumerate((8, rank1_rows)):
-+        expected = _samples(reader(rank))[rows:]
-+        resumed = reader(rank)
-+        resumed.load_state_dict(merged)
-+        assert _samples(resumed) == expected
-+    for rank, state in enumerate(states):
-+        owned = (split_ranks or [0, 1]).index(rank)
-+        assert state["rank"] == rank
-+        assert state["owned_splits"] == [owned]
-+
-+
-+@pytest.mark.parametrize("num_workers", [None, 0, 1, 2])
-+def test_merge_state_dicts_rejects_out_of_step_shared_readers(lance_table, num_workers):
-+    def checkpoint(rounds):
-+        splits_per_rank = max(1, num_workers or 0)
-+        dataset = StreamingDataset(
-+            lance_table,
-+            rank=0,
-+            world_size=2,
-+            num_splits=2 * splits_per_rank,
-+            shuffle_seed=SHUFFLE_SEED,
++    } else {
++        format!(
++            "\nAttempted Flight SQL endpoint: {} (from sql_host_override).{endpoint_hint}",
++            target.uri
 +        )
-+        if num_workers is None:
-+            return _checkpoint_after(dataset, rounds * 4)
++    }
++}
 +
-+        loader = StreamingDataLoader(
-+            dataset,
-+            batch_size=4,
-+            num_workers=num_workers,
-+            multiprocessing_context="spawn" if num_workers else None,
-+ 
++fn sql_connection_status_error(
++    request_id: &str,
++    status: &tonic::Status,
++    target: &SqlTarget,
++    endpoint_hint: &str,
++) -> Error {
++    let mut error = sql_status_error(request_id, status);
++    if std::error::Error::source(status).is_some()
++        && let Error::Sql {
++            message, metadata, ..
++        } = &mut error
++        && metadata.server.is_none()
++        && metadata.error_cod
+```
+
+**File**: `rust/lancedb/src/remote/sql/stream.rs` (modified, +10/-2)
+```diff
+@@ -193,8 +193,16 @@ impl StreamingQuery {
+             client.set_execution_timeout(&mut request);
+             tokio::time::timeout(read_timeout, flight.do_get(request)).await
+         }
+-        .map_err(|_| sql_error(&request_id, "SQL query submission timed out"))?
+-        .map_err(|error| sql_status_error(&request_id, &error))?;
++        .map_err(|_| {
++            sql_error(
++                &request_id,
++                format!(
++                    "SQL query submission timed out{}",
++                    connection.endpoint_context(client.endpoint_hint)
++                ),
++            )
++        })?
++        .map_err(|error| connection.status_error(&request_id, &error, client.endpoint_hint))?;
+         let response_job_id = super::sql_job_id_from_metadata(response.metadata());
+         let negotiated = response
+             .metadata()
+```
+
+**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +246/-2)
+```diff
+@@ -2640,27 +2640,31 @@ fn normalizes_supported_uris() {
+         SqlTarget {
+             uri: "http://localhost:10025".to_string(),
+             tls: false,
++            derived_from_host_override: false,
+         }
+     );
+     assert_eq!(
+         normalize_sql_host_override("grpcs://example.com").unwrap(),
+         SqlTarget {
+             uri: "https://example.com:10026".to_string(),
+             tls: true,
++            derived_from_host_override: false,
+         }
+     );
+     assert_eq!(
+         normalize_sql_host_override("grpc://[::1]:10025").unwrap(),
+         SqlTarget {
+             uri: "http://[::1]:10025".to_string(),
+             tls: false,
++            derived_from_host_override: false,
+         }
+     );
+     assert_eq!(
+         normalize_sql_host_override("https://example.com:443").unwrap(),
+         SqlTarget {
+             uri: "https://example.com:443".to_string(),
+             tls: true,
++            derived_from_host_override: false,
+         }
+     );
+ }
+@@ -2672,13 +2676,15 @@ fn derives_plaintext_endpoint_from_host_override() {
+         SqlTarget {
+             uri: "http://localhost:10025".to_string(),
+             tls: false,
++            derived_from_host_override: true,
+         }
+     );
+     assert_eq!(
+         resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
+         SqlTarget {
+             uri: "http://localhost:81".to_string(),
+             tls: false,
++            derived_from_host_override: true,
+         }
+     );
+ }
+@@ -2688,7 +2694,21 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
+     assert!(normalize_sql_host_override("ftp://localhost").is_err());
+     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
+     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
+-    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
++    for host_override in [
++        None,
++        Some("https://localhost"),
++        Some("http://localhost:65535"),
++    ] {
++        let error = resolve_sql_host_override(host_override, None, "").unwrap_err();
++        assert!(matches!(error, Error::InvalidInput { .. }), "{error}");
++        let message = error.to_string();
++        assert!(message.contains("Flight SQL"), "{message}");
++        assert!(
++            message.contains("sql_host_override is required"),
++            "{message}"
++        );
++        assert!(!message.contains("Public SQL"), "{message}");
++    }
+ }
+ 
+ #[test]
+@@ -6030,7 +6050,17 @@ async fn check_sql_connection_requires_a_reply_from_the_server() {
+         "{:?}",
+         started.elapsed()
+     );
+-    assert!(error.to_string().contains("sent no reply"), "{error}");
++    let error_message = error.to_string();
++    assert!(error_message.contains("sent no reply"), "{error_message}");
++    assert!(
++        error_message.contains(&format!("http://{silent}")),
++        "{error_message}"
++    );
++    assert!(error_message.contains("Flight SQL"), "{error_message}");
++    assert!(
++        error_message.contains("from sql_host_override"),
++        "{error_message}"
++    );
+     accept.abort();
+ 
+     // A live server passes even though it does not implement ListActions.
+@@ -6057,3 +6087,217 @@ async fn check_sql_connection_requires_a_reply_from_the_server() {
+     shutdown_tx.send(()).unwrap();
+     server.await.unwrap().unwrap();
+ }
++
++#[tokio::test]
++async fn sql_endpoint_connect_failure_names_attempted_uri_and_override() {
++    // Bind without listening so another process cannot claim the port while
++    // connecting fails immediately (refused) or times out on platforms that drop.
++    let reserved = tokio::net::TcpSocket::new_v4().unwrap();
++    reserved.bind("127.0.0.1:0".parse().unwrap()).unwrap();
++    let sql_port = reserved.local_addr().unwrap().port();
++    let rest_port = sql_port - 1;
++    let expected_uri = format!("http://127.0.0.1:{sql_port}");
++
++    let config = ClientConfig {
++        timeout_config: crate::remote::client::TimeoutConfig {
++            connect_timeout: Some(Duration::from_secs(2)),
++            ..Default::default()
++        },
++        ..Default::default()
++    };
++
++    let derived_client = SqlClient::new(
++        "smoke".into(),
++        None,
++        "test-key".into(),
++        Some(format!("http://127.0.0.1:{rest_port}")),
++        None,
++        config.clone(),
++    );
++    let error = derived_client
++        .execute(ExecuteQueryRequest::new(
++            "CREATE DATABASE IF NOT EXISTS smoke",
++        ))
++        .await
++        .unwrap_err();
++    assert!(matches!(error, Error::Runtime { .. }), "{error}");
++    let message = error.to_string();
++    assert!(message.contains(&expected_uri), "{message}");
++    assert!(message.contains("Flight SQL"), "{message}");
++    assert!(message.contains("sql_host_override"), "{message}");
++    assert!(!message.contains("Public SQL"), "{message}");
++
++    let explicit_client = SqlClient::new(
++        "smoke".into(),
++        None,
++        "test-
+```
+
+---
+
+### Incident Patch 3: `a1e6ff13` (2026-12-29)
+**Commit Message**: fix(rust): verify cached RTE shard writer freshness on peer takeover (#7693)
+
+## Summary
+
+Closes OSS-4436. Follow-up to #7691 (OSS-4156), addressing the
+cached-writer peer-takeover case noted in review.
+
+Previously, an Embedded RTE `Table` handle with an open cached
+`ShardWriter` continued serving its local in-memory memtables and
+manifest even after a peer handle claimed a newer writer epoch for that
+shard. On both single-shard and multi-shard RTE tables, queries on the
+original handle missed rows acknowledged by the successor until the
+cached writer was explicitly closed or replaced.
+
+## What Changed
+
+- **Single-`HEAD` freshness probe
+(`ShardWriterEntry::verify_not_peer_fenced`)**:
+- Within `MAX_FRESHNESS_PROBE_AGE` (1h, matching Lance's
+`ShardManifestStore` `MAX_POSITION_AGE`, well inside the 24h
+`MIN_PRUNE_AGE`), probes `manifest(v + 1)` via a single `Storage::stat`
+(`HEAD`) call (0 manifest `GET`/`LIST`, 0 `wal/` reads on the
+uncontended hot path).
+- On `Ok` (either peer takeover or concurrent own-writer flush), missing
+manifest, or expired freshness window, falls back to
+`writer.check_fenced()` to disambiguate.
+  - On transient probe errors, fails closed.
+- **Peer-fenced fall
+
+**File**: `rust/lancedb/src/table/lsm_manifest_io_test_utils.rs` (modified, +327/-16)
+```diff
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: Apache-2.0
+ // SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
+-use std::collections::HashMap;
++use std::collections::{HashMap, VecDeque};
+ use std::fmt;
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::sync::{Arc, Mutex};
+@@ -21,19 +21,67 @@ use lance_io::storage::{
+     PaginatedListOptions, PaginatedListResult, PutMultipartOptions, PutOptions, PutPayload,
+     PutResult, RenameOptions, StorageBackend,
+ };
++use tokio::sync::Notify;
+ use uuid::Uuid;
+ 
+ use crate::table::RTEWriteSpec;
+ use crate::{Connection, Table, connect};
+ 
++#[derive(Debug, Clone)]
++pub(super) struct PauseHandle {
++    arrived: Arc<Notify>,
++    release: Arc<Notify>,
++    fail_on_release: Arc<AtomicBool>,
++}
++
++impl PauseHandle {
++    fn new() -> Self {
++        Self {
++            arrived: Arc::new(Notify::new()),
++            release: Arc::new(Notify::new()),
++            fail_on_release: Arc::new(AtomicBool::new(false)),
++        }
++    }
++
++    pub(super) async fn wait_arrived(&self) {
++        self.arrived.notified().await;
++    }
++
++    pub(super) fn release(&self) {
++        self.release.notify_one();
++    }
++
++    pub(super) fn release_with_error(&self) {
++        self.fail_on_release.store(true, Ordering::SeqCst);
++        self.release.notify_one();
++    }
++
++    async fn pause(&self) -> bool {
++        self.arrived.notify_one();
++        self.release.notified().await;
++        self.fail_on_release.load(Ordering::SeqCst)
++    }
++}
++
+ #[derive(Debug)]
+ pub(super) struct ManifestIoTracker {
+     mem_wal_dir: String,
+     delay: Duration,
+     manifest_reads: AtomicUsize,
++    manifest_heads: AtomicUsize,
++    manifest_body_reads: AtomicUsize,
++    wal_reads: AtomicUsize,
++    shard_manifest_heads: Mutex<HashMap<Uuid, usize>>,
++    shard_manifest_body_reads: Mutex<HashMap<Uuid, usize>>,
++    shard_wal_reads: Mutex<HashMap<Uuid, usize>>,
+     in_flight_shards: Mutex<HashMap<Uuid, usize>>,
+     peak_in_flight_shards: AtomicUsize,
+     fail_shards: Mutex<HashMap<Uuid, Duration>>,
++    fail_shard_body_reads: Mutex<HashMap<Uuid, Duration>>,
++    pause_heads: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
++    pause_body_reads: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
++    pause_wal_reads: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
++    pause_wal_puts: Mutex<HashMap<Uuid, VecDeque<PauseHandle>>>,
+     fail_writes: AtomicBool,
+ }
+ 
+@@ -43,15 +91,32 @@ impl ManifestIoTracker {
+             mem_wal_dir,
+             delay,
+             manifest_reads: AtomicUsize::new(0),
++            manifest_heads: AtomicUsize::new(0),
++            manifest_body_reads: AtomicUsize::new(0),
++            wal_reads: AtomicUsize::new(0),
++            shard_manifest_heads: Mutex::new(HashMap::new()),
++            shard_manifest_body_reads: Mutex::new(HashMap::new()),
++            shard_wal_reads: Mutex::new(HashMap::new()),
+             in_flight_shards: Mutex::new(HashMap::new()),
+             peak_in_flight_shards: AtomicUsize::new(0),
+             fail_shards: Mutex::new(HashMap::new()),
++            fail_shard_body_reads: Mutex::new(HashMap::new()),
++            pause_heads: Mutex::new(HashMap::new()),
++            pause_body_reads: Mutex::new(HashMap::new()),
++            pause_wal_reads: Mutex::new(HashMap::new()),
++            pause_wal_puts: Mutex::new(HashMap::new()),
+             fail_writes: AtomicBool::new(false),
+         })
+     }
+ 
+     pub(super) fn reset(&self) {
+         self.manifest_reads.store(0, Ordering::SeqCst);
++        self.manifest_heads.store(0, Ordering::SeqCst);
++        self.manifest_body_reads.store(0, Ordering::SeqCst);
++        self.wal_reads.store(0, Ordering::SeqCst);
++        self.shard_manifest_heads.lock().unwrap().clear();
++        self.shard_manifest_body_reads.lock().unwrap().clear();
++        self.shard_wal_reads.lock().unwrap().clear();
+         self.peak_in_flight_shards.store(0, Ordering::SeqCst);
+         self.in_flight_shards.lock().unwrap().clear();
+     }
+@@ -60,6 +125,45 @@ impl ManifestIoTracker {
+         self.manifest_reads.load(Ordering::SeqCst)
+     }
+ 
++    pub(super) fn manifest_heads(&self) -> usize {
++        self.manifest_heads.load(Ordering::SeqCst)
++    }
++
++    pub(super) fn manifest_body_reads(&self) -> usize {
++        self.manifest_body_reads.load(Ordering::SeqCst)
++    }
++
++    pub(super) fn wal_reads(&self) -> usize {
++        self.wal_reads.load(Ordering::SeqCst)
++    }
++
++    pub(super) fn manifest_heads_for(&self, shard_id: Uuid) -> usize {
++        self.shard_manifest_heads
++            .lock()
++            .unwrap()
++            .get(&shard_id)
++            .copied()
++            .unwrap_or(0)
++    }
++
++    pub(super) fn manifest_body_reads_for(&self, shard_id: Uuid) -> usize {
++        self.shard_manifest_body_reads
++            .lock()
++            .unwrap()
++            .get(&shard_id)
++            .copied()
++            .unwrap_or(0)
++    }
++
++    pub(super) fn wal_reads_for(&self, shard_id: Uuid) -> usiz
+```
+
+**File**: `rust/lancedb/src/table/merge/lsm.rs` (modified, +461/-26)
+```diff
+@@ -17,8 +17,9 @@
+ //! dataset, and [`close_rte_writers`] closes it.
+ 
+ use std::collections::HashMap;
+-use std::sync::Arc;
+-use std::time::Duration;
++use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
++use std::sync::{Arc, Mutex as StdMutex};
++use std::time::{Duration, Instant};
+ 
+ use arrow_array::cast::AsArray;
+ use arrow_array::types::{
+@@ -30,15 +31,18 @@ use datafusion_physical_plan::SendableRecordBatchStream;
+ use futures::{StreamExt, TryStreamExt, stream};
+ use lance::Dataset;
+ use lance::dataset::mem_wal::scanner::InMemoryMemTables;
++use lance::dataset::mem_wal::util::{manifest_filename, shard_manifest_path};
+ use lance::dataset::mem_wal::{
+     DatasetMemWalExt, ShardManifestStore, ShardWriter, ShardWriterConfig, WalTailer,
+     evaluate_sharding_spec, validate_maintained_indexes_with,
+ };
+ use lance::index::DatasetIndexExt;
+ use lance_arrow::json::{convert_json_columns, has_arrow_json_fields};
++use lance_core::FenceReason;
+ use lance_core::datatypes::{Schema as LanceSchema, SchemaCompareOptions};
+ use lance_index::mem_wal::{MemWalIndexDetails, ShardManifest, ShardingField, ShardingSpec};
+ use lance_index::vector::hnsw::builder::HnswBuildParams;
++use lance_io::storage::{Path as ObjectPath, Storage};
+ use tokio::sync::RwLock;
+ use uuid::Uuid;
+ 
+@@ -455,6 +459,69 @@ impl std::fmt::Debug for ShardWriterCache {
+     }
+ }
+ 
++/// How long a single-`HEAD` freshness probe on `manifest(v + 1)` may be trusted
++/// without falling back to a full `writer.check_fenced()` scan. Matches Lance's
++/// `ShardManifestStore` `MAX_POSITION_AGE` (1h), leaving a 23h safety margin
++/// before `MIN_PRUNE_AGE` (24h).
++const MAX_FRESHNESS_PROBE_AGE: Duration = Duration::from_secs(60 * 60);
++
++/// Outcome of sampling a cached [`ShardWriterEntry`] for an RTE read.
++enum EntrySnapshot {
++    Live(InMemoryMemTables, Option<Box<ShardManifest>>),
++    PeerFenced,
++    Closed,
++}
++
++/// RAII guard tracking in-flight non-durable memtable writes for Dekker
++/// coordination against `peer_fenced` read fallback validation.
++struct InFlightWriteGuard<'a>(&'a AtomicUsize);
++
++impl<'a> InFlightWriteGuard<'a> {
++    fn enter(counter: &'a AtomicUsize) -> Self {
++        counter.fetch_add(1, Ordering::SeqCst);
++        Self(counter)
++    }
++}
++
++impl Drop for InFlightWriteGuard<'_> {
++    fn drop(&mut self) {
++        self.0.fetch_sub(1, Ordering::SeqCst);
++    }
++}
++
++/// Observe any terminal poison latched on `writer` in O(1) without iterating
++/// frozen memtables or scanning pending WAL batches.
++///
++/// Call 1 acquires and releases `state.read()`, serializing after any active
++/// SSTable flush failure publishing under `state.write()`. Call 2's
++/// `wal_flusher.check_poisoned()?` is the poison-observation boundary
++/// `t_poison_obs`.
++async fn observe_terminal_poison(writer: &ShardWriter) -> lance::Result<()> {
++    if !writer.config().enable_memtable {
++        return Ok(());
++    }
++    writer.active_memtable_ref().await?;
++    writer.active_memtable_ref().await?;
++    Ok(())
++}
++
++/// Verify that `writer` has no disallowed terminal poison at `t_poison_obs`.
++async fn check_terminal_poison(
++    writer: &ShardWriter,
++    context: &str,
++    allow_peer_fenced: bool,
++) -> Result<()> {
++    match observe_terminal_poison(writer).await {
++        Ok(()) => Ok(()),
++        Err(e) if allow_peer_fenced && e.fence_reason() == Some(FenceReason::PeerClaimedEpoch) => {
++            Ok(())
++        }
++        Err(e) => Err(Error::Runtime {
++            message: format!("{context}: {e}"),
++        }),
++    }
++}
++
+ struct ShardWriterEntry {
+     /// The `dir_id` of the MemWAL the writer was opened for. Another process
+     /// can drop and re-initialize the MemWAL under this one, leaving the cached
+@@ -464,6 +531,22 @@ struct ShardWriterEntry {
+     /// writer was opened. A writer keeps writing these columns for its lifetime.
+     schema: LanceSchema,
+     version: u64,
++    /// Object store backing this shard's MemWAL manifest directory (matches
++    /// `ShardWriter::open_with_dataset`).
++    storage: Arc<Storage>,
++    /// Shard manifest directory path (`_mem_wal/{dir_id}/{shard_id}/manifest`).
++    manifest_dir: ObjectPath,
++    /// Latched to `true` (`SeqCst`) as soon as a peer epoch takeover is
++    /// observed. Blocks further write admission; recovery eligibility is
++    /// validated separately via [`Self::validate_peer_fallback`].
++    peer_fenced: AtomicBool,
++    /// Number of admitted non-durable memtable writes currently in flight.
++    in_flight_non_durable_writes: AtomicUsize,
++    /// Monotonic timestamp at which the writer's manifest version was last
++    /// confirmed to be the shard tip (conservative lower bound).
++    confirmed_at: StdMutex<Instant>,
++    #[cfg(test)]
++    force_probe_expired: AtomicBool,
+     inner: RwLock<Option<ShardWriter>>,
+     /// Coordinates RTE writes against deletes on this shard writer:
+     /// - `put` (`merge_insert`) takes a shared read guard so concurrent upserts
+@@ -475,16 +558,57
+```
+
+**File**: `rust/lancedb/src/table/query/lsm.rs` (modified, +21/-17)
+```diff
+@@ -420,14 +420,14 @@ async fn build_read_context(
+         .with_writer_options(writer_config.into())
+         .with_max_resident_bytes(table_budget);
+ 
+-    // Peek which shard (if any) is currently owned by a live cached writer so
+-    // we skip redundant storage WAL replay for it; verify after sampling the
+-    // writer below that the live writer actually supplied that exact shard's
+-    // manifest, falling back to storage recovery if the writer closed or
+-    // switched to another shard while the other shards were being recovered.
++    // Unified live-shard selection and pre-recovery validation: if the cached
++    // writer has not observed peer fencing, skip redundant storage WAL replay
++    // for its shard (sampling and validating it in `read_snapshot` below); if
++    // peer fencing was already observed, validate fallback eligibility strictly
++    // before including the shard in storage recovery.
+     let skipped_live_shard = writer
+-        .cached_shard_id(&details.dir_id)
+-        .await
++        .select_live_shard_for_read(&details.dir_id)
++        .await?
+         .filter(|id| shard_ids.binary_search(id).is_ok());
+ 
+     let shards_to_recover: Vec<Uuid> = shard_ids
+@@ -479,24 +479,28 @@ async fn build_read_context(
+     }
+ 
+     // If we skipped a shard expecting the live writer to supply it, and that
+-    // writer closed or switched to a different shard before `read_snapshot`,
+-    // recover the skipped shard read-only under the remaining table budget.
++    // writer closed, was peer-fenced, or switched to a different shard before
++    // `read_snapshot`, recover the skipped shard read-only under the remaining
++    // table budget, then run a final post-recovery poison check before returning.
+     if let Some(skipped_id) = skipped_live_shard
+         && !live_supplied_skipped_manifest
+-        && let Some(rec) = dataset
++    {
++        if let Some(rec) = dataset
+             .recover_mem_wal_shard_read_only(
+                 skipped_id,
+                 recovery_options.with_max_resident_bytes(table_budget.saturating_sub(used_bytes)),
+             )
+             .await?
+-    {
+-        upsert_snapshot(
+-            &mut snapshots,
+-            snapshot_from_manifest(skipped_id, &rec.manifest, &exclude),
+-        );
+-        if let Some(mem) = rec.in_memory {
+-            in_memory.entry(skipped_id).or_insert(mem);
++        {
++            upsert_snapshot(
++                &mut snapshots,
++                snapshot_from_manifest(skipped_id, &rec.manifest, &exclude),
++            );
++            if let Some(mem) = rec.in_memory {
++                in_memory.entry(skipped_id).or_insert(mem);
++            }
+         }
++        writer.check_post_recovery_poison(&details.dir_id).await?;
+     }
+ 
+     Ok((snapshots, in_memory))
+```
+
+**File**: `rust/lancedb/src/table/query/lsm/manifest_io_tests.rs` (modified, +1136/-7)
+```diff
+@@ -130,11 +130,14 @@ async fn single_writer_rte_query_skips_active_shard_manifest_disk_read() {
+         build_read_context(table.as_native().unwrap(), &dataset, &details, &[])
+             .await
+             .unwrap();
+-    assert_eq!(tracker.manifest_reads(), 0);
++    assert_eq!(tracker.manifest_heads(), 1);
++    assert_eq!(tracker.manifest_body_reads(), 0);
++    assert_eq!(tracker.wal_reads(), 0);
+     assert_eq!(live_snapshots.len(), 1);
+     assert_eq!(live_mem.len(), 1);
+ 
+-    // Public query path also avoids reading the active shard manifest from storage.
++    // Public query path also avoids reading the active shard manifest body or WAL from storage,
++    // issuing only a single HEAD freshness probe on manifest(v + 1).
+     tracker.reset();
+     let batches: Vec<RecordBatch> = table
+         .query()
+@@ -146,7 +149,9 @@ async fn single_writer_rte_query_skips_active_shard_manifest_disk_read() {
+         .unwrap();
+     let total_rows: usize = batches.iter().map(RecordBatch::num_rows).sum();
+     assert_eq!(total_rows, 2);
+-    assert_eq!(tracker.manifest_reads(), 0);
++    assert_eq!(tracker.manifest_heads(), 1);
++    assert_eq!(tracker.manifest_body_reads(), 0);
++    assert_eq!(tracker.wal_reads(), 0);
+ 
+     // Closing the cached writer forces the next read context to load from storage.
+     table.close_rte_writers().await.unwrap();
+@@ -155,7 +160,7 @@ async fn single_writer_rte_query_skips_active_shard_manifest_disk_read() {
+         build_read_context(table.as_native().unwrap(), &dataset, &details, &[])
+             .await
+             .unwrap();
+-    assert!(tracker.manifest_reads() >= 1);
++    assert!(tracker.manifest_body_reads() >= 1);
+     assert!(disk_mem.is_empty());
+     assert_eq!(disk_snapshots.len(), 1);
+     assert_eq!(disk_snapshots[0].shard_id, live_snapshots[0].shard_id);
+@@ -749,14 +754,19 @@ async fn multi_shard_live_writer_skips_storage_replay_for_own_shard() {
+         .await
+         .unwrap();
+ 
+-    // Inject a failure on `own_shard` manifest reads — if `build_read_context`
+-    // tried to read `own_shard` from storage instead of skipping it, this would fail!
+-    tracker.fail_shard_after(own_shard, Duration::ZERO);
++    // Inject a failure on `own_shard` manifest body/list reads while allowing the
++    // single HEAD freshness probe to succeed — if `build_read_context` tried to
++    // recover `own_shard` from storage instead of skipping it, this would fail!
++    tracker.reset();
++    tracker.fail_shard_body_reads_after(own_shard, Duration::ZERO);
+     let (snapshots, mem) = build_read_context(native, &ds, &details, &[])
+         .await
+         .unwrap();
+     assert_eq!(snapshots.len(), 3);
+     assert!(mem.contains_key(&own_shard));
++    assert_eq!(tracker.manifest_heads_for(own_shard), 1);
++    assert_eq!(tracker.manifest_body_reads_for(own_shard), 0);
++    assert_eq!(tracker.wal_reads_for(own_shard), 0);
+ }
+ 
+ #[tokio::test]
+@@ -840,3 +850,1122 @@ async fn build_read_context_applies_unversioned_writer_config_defaults_geometry(
+ 
+     table.close_rte_writers().await.unwrap();
+ }
++
++async fn upsert_id_value(
++    table: &crate::Table,
++    schema: std::sync::Arc<arrow_schema::Schema>,
++    ids: Vec<i32>,
++    values: Vec<i32>,
++) -> crate::Result<()> {
++    let mut merge = table.merge_insert(&[]);
++    merge
++        .when_matched_update_all(None)
++        .when_not_matched_insert_all();
++    merge
++        .execute(Box::new(RecordBatchIterator::new(
++            vec![Ok(id_value_batch(schema.clone(), ids, values))],
++            schema,
++        )))
++        .await?;
++    Ok(())
++}
++
++async fn query_id_values(
++    table: &crate::Table,
++) -> crate::Result<std::collections::BTreeMap<i32, i32>> {
++    let batches: Vec<RecordBatch> = table.query().execute().await?.try_collect().await?;
++    let mut rows = std::collections::BTreeMap::new();
++    for batch in batches {
++        let ids = batch
++            .column_by_name("id")
++            .unwrap()
++            .as_any()
++            .downcast_ref::<arrow_array::Int32Array>()
++            .unwrap();
++        let vals = batch
++            .column_by_name("value")
++            .unwrap()
++            .as_any()
++            .downcast_ref::<arrow_array::Int32Array>()
++            .unwrap();
++        for i in 0..batch.num_rows() {
++            rows.insert(ids.value(i), vals.value(i));
++        }
++    }
++    Ok(rows)
++}
++
++async fn setup_tracked_unsharded_table(
++    defaults: &[(&str, &str)],
++) -> (
++    tempfile::TempDir,
++    crate::Connection,
++    crate::Table,
++    std::sync::Arc<ManifestIoTracker>,
++    MemWalIndexDetails,
++) {
++    let dir = tempfile::tempdir().unwrap();
++    let db = connect(dir.path().to_str().unwrap())
++        .execute()
++        .await
++        .unwrap();
++    let schema = id_value_schema();
++    let setup = db
++        .create_table("items", id_value_batch(schema, vec![1], vec![10]))
++        .execute()
++        .await
++        .unwrap();
++    setup.set_unenforced_primary_key(["id"]).await.unw
+```
+
+**File**: `rust/lancedb/tests/rte_cold_read_recovery.rs` (modified, +174/-0)
+```diff
+@@ -744,3 +744,177 @@ async fn cold_read_legacy_unversioned_writer_config_defaults_recovers_cleanly()
+     );
+     writer_handle.close_rte_writers().await.unwrap();
+ }
++
++async fn upsert_id_text(table: &lancedb::Table, rows: &[(i32, &str)]) {
++    let mut merge = table.merge_insert(&[]);
++    merge
++        .when_matched_update_all(None)
++        .when_not_matched_insert_all();
++    merge
++        .execute(Box::new(RecordBatchIterator::new(
++            vec![Ok(id_text_batch(rows))],
++            id_text_schema(),
++        )))
++        .await
++        .unwrap();
++}
++
++/// Gatekeeper reproducer from lancedb#7691: on a multi-shard bucketed RTE table,
++/// after a peer handle takes over `first`'s cached shard and appends an unflushed
++/// row, queries on `first` must observe all acknowledged rows (4 == 4) while
++/// `first` remains write-fenced and `second` stays live.
++#[tokio::test]
++async fn cached_writer_multi_shard_after_peer_takeover() {
++    use lance::dataset::mem_wal::evaluate_sharding_spec;
++
++    let dir = tempfile::tempdir().unwrap();
++    let db = connect(dir.path().to_str().unwrap())
++        .execute()
++        .await
++        .unwrap();
++    let first = db
++        .create_table("items", id_text_batch(&[(0, "base")]))
++        .execute()
++        .await
++        .unwrap();
++    first.set_unenforced_primary_key(["id"]).await.unwrap();
++    first
++        .enable_rte(RTEWriteSpec::bucket("id", 4))
++        .await
++        .unwrap();
++
++    let ds = lance::Dataset::open(&format!("{}/items.lance", dir.path().display()))
++        .await
++        .unwrap();
++    let details = ds.mem_wal_index_details().await.unwrap().unwrap();
++    let bucket = |id: i32| {
++        let routed = evaluate_sharding_spec(
++            &id_text_batch(&[(id, "probe")]),
++            &details.sharding_specs[0],
++            ds.schema(),
++        )
++        .unwrap();
++        routed
++            .column(0)
++            .as_any()
++            .downcast_ref::<Int32Array>()
++            .unwrap()
++            .value(0)
++    };
++    let other_key = (2..100).find(|id| bucket(*id) != bucket(1)).unwrap();
++    let successor_key = (2..100).find(|id| bucket(*id) == bucket(1)).unwrap();
++    let fenced_write_key = (successor_key + 1..200)
++        .find(|id| bucket(*id) == bucket(1))
++        .unwrap();
++
++    upsert_id_text(&first, &[(1, "first_row")]).await;
++
++    let other = db.open_table("items").execute().await.unwrap();
++    upsert_id_text(&other, &[(other_key, "other_shard")]).await;
++    other.close_rte_writers().await.unwrap();
++
++    let second = db.open_table("items").execute().await.unwrap();
++    upsert_id_text(&second, &[(successor_key, "successor_row")]).await;
++
++    assert_eq!(second.count_rows(None).await.unwrap(), 4);
++    let fresh = db.open_table("items").execute().await.unwrap();
++    assert_eq!(fresh.count_rows(None).await.unwrap(), 4);
++
++    // Original handle with a fenced cached ShardWriter must see all 4 rows
++    // on both its first and subsequent queries.
++    assert_eq!(first.count_rows(None).await.unwrap(), 4);
++    let batches: Vec<RecordBatch> = first
++        .query()
++        .execute()
++        .await
++        .unwrap()
++        .try_collect()
++        .await
++        .unwrap();
++    assert_eq!(
++        collect_id_text(batches).await,
++        BTreeMap::from([
++            (0, "base".to_string()),
++            (1, "first_row".to_string()),
++            (other_key, "other_shard".to_string()),
++            (successor_key, "successor_row".to_string()),
++        ])
++    );
++
++    // `first` must remain write-fenced rather than silently stealing the epoch back.
++    let mut fenced_merge = first.merge_insert(&[]);
++    fenced_merge
++        .when_matched_update_all(None)
++        .when_not_matched_insert_all();
++    fenced_merge
++        .execute(Box::new(RecordBatchIterator::new(
++            vec![Ok(id_text_batch(&[(fenced_write_key, "must_fail")]))],
++            id_text_schema(),
++        )))
++        .await
++        .expect_err("fenced original handle must reject writes");
++
++    // `second` must still own the shard and accept another write cleanly.
++    upsert_id_text(&second, &[(fenced_write_key, "second_still_live")]).await;
++    assert_eq!(first.count_rows(None).await.unwrap(), 5);
++    second.close_rte_writers().await.unwrap();
++}
++
++/// Single-shard fast path analog of `cached_writer_multi_shard_after_peer_takeover`.
++#[tokio::test]
++async fn cached_writer_single_shard_after_peer_takeover() {
++    let dir = tempfile::tempdir().unwrap();
++    let db = connect(dir.path().to_str().unwrap())
++        .execute()
++        .await
++        .unwrap();
++    let first = db
++        .create_table("items", id_text_batch(&[(1, "base"), (2, "base2")]))
++        .execute()
++        .await
++        .unwrap();
++    first.set_unenforced_primary_key(["id"]).await.unwrap();
++    first.enable_rte(RTEWriteSpec::unsharded()).await.unwrap();
++
++    upsert_id_text(&first, &[(3, "from_first")]).await;
++
++    let sec
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7659** (2026-12-27): fix: pin identity permutations to the table version at creation (@sarwarbhuiyan)
-- **PR #7658** (2026-12-27): fix(python): accept quoted blob paths in StreamingDataset (@sarwarbhuiyan)
-- **PR #7657** (2026-12-27): fix(python): reduce StreamingDataset startup allocations (@sarwarbhuiyan)
-- **PR #7656** (2026-12-27): fix(python): support unsigned training columns on older PyTorch (@sarwarbhuiyan)
-- **PR #7653** (2026-12-27): fix(python): bound StreamingDataset read-ahead by default (@sarwarbhuiyan)
-- **PR #7652** (2026-12-27): docs: explain ordered range reads on tables with real-time writes (@sarwarbhuiyan)
+- **PR #7700** (2026-12-29): fix(sql): include Flight SQL endpoint and sql_host_override in connection errors (@BubbleCal)
+- **PR #7698** (2026-12-29): chore: update lance dependency to v17.0.0-beta.7 (@lancedb-robot)
+- **PR #7693** (2026-12-29): fix(rust): verify cached RTE shard writer freshness on peer takeover (@BubbleCal)
+- **PR #7692** (2026-12-28): test(python): allow deferred Table docs in the Function API reference check (@Xuanwo)
+- **PR #7691** (2026-12-28): fix(rte): recover unflushed MemWAL shards on cold-start embedded reads (@BubbleCal)
+- **PR #7689** (2026-12-28): docs: hold the table-returning Function sections until the feature set is complete (@LuQQiu)
 
 ---
 
@@ -2512,31 +3326,60 @@ on both this change and main on the same x8
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): support unsigned training columns on older PyTorch
+## X. rte): recover unflushed MemWAL shards on cold-start embedded reads
 
 **RULE**:
-When implementing operations in `python/python/lancedb/permutation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/lancedb/src/table/merge/lsm.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f85006af`: python): support unsigned training columns on older PyTorch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a904d4a9`: rte): recover unflushed MemWAL shards on cold-start embedded reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/permutation.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/merge/lsm.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        PyTorch versions before 2.3 use the corresponding signed integer dtype
-        for uint16, uint32, or uint64 tensors when every value fits. Larger
-        values require PyTorch 2.3 or newer.
+    /// Return the shard id of the currently cached open writer for `dir_id`, or
+    /// `None` if no writer is cached, the cached writer belongs to another
+    /// `dir_id`, or the cached entry is already closed (preserving any
+    /// `check_replaced` error for [`Self::read_snapshot`]).
+    #[allow(clippy::redundant_pub_crate)]
+    pub(crate) async fn cached_shard_id(&self, dir_id: &str) -> Option<Uuid> {
+        let (shard_id, entry) = {
+            let guard = self.slot.read().await;
+            let (shard_id, entry) = guard.as_ref().filter(|(_, e)| e.dir_id == dir_id)?;
+            (*shard_id, entry.clone())
+        };
+        if entry.is_closed().await {
+            return None;
+        }
+        Some(shard_id)
+    }
 
+    #[cfg(test)]
+    #[allow(clippy::redundant_pub_crate)]
+    pub(crate) async fn evict_slot_without_closing(&self) -> Option<(Uuid, EvictedShardWriter)> {
+        let mut guard = self.slot.write().await;
+        guard
+            .take()
+            .map(|(shard_id, entry)| (shard_id, EvictedShardWriter(entry)))
+    }
+
+#[cfg(test)]
+pub(crate) struct EvictedShardWriter(Arc<ShardWriterEntry>);
+
+#[cfg(test)]
+impl EvictedShardWriter {
+    pub(crate) async fn close
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+fn bucket_shard_id(bucket: u32) -> Uuid {
+fn shard_writer_config_from_defaults(defaults: &HashMap<String, String>) -> ShardWriterConfig {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f85006af` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a904d4a9` are properly handled with clean fallback behavior.
