@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T19:54:50.114Z",
-  "total_cycles_completed": 21231,
-  "total_learnings_persisted": 21231,
-  "total_rules_promoted": 17824,
+  "last_updated": "2026-12-29T20:07:35.820Z",
+  "total_cycles_completed": 21232,
+  "total_learnings_persisted": 21232,
+  "total_rules_promoted": 17825,
   "history": [
-    {
-      "timestamp": "2026-12-28T20:02:55.187Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T20:03:04.355Z",
       "repository": "meshery/meshery",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-29T19:54:50.114Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:07:35.820Z",
+      "repository": "TanStack/router",
+      "learningId": "learn-github-tanstack-router",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

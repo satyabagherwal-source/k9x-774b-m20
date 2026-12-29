@@ -22680,3 +22680,4 @@ Every entry in this ledger must capture:
 | `learn-github-oceanbase-oceanbase` | `https://github.com/oceanbase/oceanbase` | `de8916e0` | Multi-dimensional audit evidence | 2026-12-29T19:54:48.091Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b6df335f` | Multi-dimensional audit evidence | 2026-12-29T19:54:50.106Z |
 | `learn-dom-f-efdf6eaa` | `project://restatedev-restate` | `61e187a2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-29T19:55:23.807Z |
+| `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `dd07ea8f` | Multi-dimensional audit evidence | 2026-12-29T20:07:35.814Z |

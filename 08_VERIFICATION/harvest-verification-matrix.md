@@ -22647,3 +22647,4 @@
 | `CYCLE-20261229-KO7R` | `2026-12-29T19:54:48.087Z` | `oceanbase/oceanbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16482` | Yes (`a2bffdc1...`) |
 | `CYCLE-20261229-KPRP` | `2026-12-29T19:54:50.101Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16483` | Yes (`cadda63d...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T19:55:23.807Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-EFDF6EAA` [Domain F] | Yes (`137903bb...`) |
+| `CYCLE-20261229-14LD` | `2026-12-29T20:07:35.809Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16484` | Yes (`c6d55149...`) |

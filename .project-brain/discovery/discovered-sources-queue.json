@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T19:55:31.611Z",
+  "updated_at": "2026-12-29T20:07:42.322Z",
   "stats": {
-    "total_discovered": 24179,
+    "total_discovered": 24183,
     "approved_pending_harvest": 23001,
     "harvested_count": 0,
-    "rejected_count": 1178,
+    "rejected_count": 1182,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22975,
+      "COMMUNITY_AND_EXPERT": 22979,
       "OFFICIAL_DOCUMENTATION": 700,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -523727,6 +523727,66 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
         "fileName": "dosco-graphjin-learnings.md"
+      }
+    },
+    "SRC-622CDBE9728C": {
+      "id": "SRC-622CDBE9728C",
+      "url": "http://127.0.0.1:4173/",
+      "title": "http://127.0.0.1:4173/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T20:07:41.688Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md",
+        "fileName": "tanstack-router-learnings.md"
+      }
+    },
+    "SRC-31AA5E7DD5C1": {
+      "id": "SRC-31AA5E7DD5C1",
+      "url": "http://${name/",
+      "title": "http://${name/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T20:07:41.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md",
+        "fileName": "tanstack-router-learnings.md"
+      }
+    },
+    "SRC-F5E145BFC9E5": {
+      "id": "SRC-F5E145BFC9E5",
+      "url": "http://127.0.0.1:4173/next/?from=about",
+      "title": "http://127.0.0.1:4173/next/?from=about",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T20:07:42.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md",
+        "fileName": "tanstack-router-learnings.md"
+      }
+    },
+    "SRC-4E002FCB013F": {
+      "id": "SRC-4E002FCB013F",
+      "url": "http://127.0.0.1:4173/about",
+      "title": "http://127.0.0.1:4173/about",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T20:07:42.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md",
+        "fileName": "tanstack-router-learnings.md"
       }
     }
   }

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-IKND",
-    "timestamp": "2026-12-27T02:34:03.913Z",
-    "repository": "hexgrad/Kokoro-82M",
-    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-    "contentHash": "3bdce0294149100be5527f2c23ed85948554aee6937e751d6b33d21c43c7534a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-IQSD",
     "timestamp": "2026-12-27T02:34:11.869Z",
     "repository": "midudev/preguntas-entrevista-react",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-14LD",
+    "timestamp": "2026-12-29T20:07:35.809Z",
+    "repository": "TanStack/router",
+    "learningId": "learn-github-tanstack-router",
+    "contentHash": "c6d55149cb4358737973d42034d20fff63dba70f5b41a7604c707efe9c42455d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
