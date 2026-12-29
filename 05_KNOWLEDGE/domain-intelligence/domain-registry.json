@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T22:35:12.405Z",
-  "total_records": 5014,
+  "last_updated": "2026-12-29T22:52:04.168Z",
+  "total_records": 5016,
   "domains": {
     "A": {
       "total": 62,
@@ -4986,7 +4986,7 @@
       ]
     },
     "L": {
-      "total": 87,
+      "total": 89,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5074,7 +5074,9 @@
         "DOM-L-377231E1",
         "DOM-L-735ECAC1",
         "DOM-L-410BD70C",
-        "DOM-L-15FE052C"
+        "DOM-L-15FE052C",
+        "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian"
       ]
     },
     "M": {
@@ -77571,8 +77573,8 @@
       "title": "Technical Construction Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-technical-construction-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "d06f9db3029043cfdc170340958e9b818cb0c71b93272e0171f4d9980f203ac7",
-      "created_at": "2026-12-27T22:41:18.935Z"
+      "content_hash": "90e7c3f5dfa6e209905c993b322f75f4f613eac11b6084f9e6de50e63a75fba9",
+      "created_at": "2026-12-29T22:51:41.922Z"
     },
     "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i",
@@ -77580,8 +77582,8 @@
       "title": "Technical Construction Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-learnings-technical-construction-intelligence-zenbu-.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "7897a6eeaa054974bb80553744a98295203ad7192ce8a1030aa902c4ecfc4102",
-      "created_at": "2026-12-27T22:45:07.323Z"
+      "content_hash": "afa77a79c3ab21a70bc4a3531b006d7d5116513a46853a18838988114628622b",
+      "created_at": "2026-12-29T22:51:57.306Z"
     },
     "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian",
@@ -82915,8 +82917,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "fa7422454608f76e643385627a3822919b16505ab49d3533eb19d961c60cf014",
-      "created_at": "2026-12-28T02:00:38.430Z"
+      "content_hash": "b81df69ee7e87b5c39d67fd7a891f19e40dd16680897ab3dea0b0cdb6058fc53",
+      "created_at": "2026-12-29T22:51:51.555Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82924,8 +82926,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "111c2da816c56861459897c3449b00a6c1173d2c59bbef22a900ffb238f69736",
-      "created_at": "2026-12-27T17:42:56.834Z"
+      "content_hash": "48c6b8917c318e3bb01dd69e8372b4a463166c56f2e09029fe81e02c76b48a2f",
+      "created_at": "2026-12-29T22:52:04.168Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",
@@ -91472,6 +91474,24 @@
       "repository": "bergside-flowbite-learnings",
       "content_hash": "aa961b65bdc171359b12101bd9a69448075abfb860251ebb5250e5f180ed6fbf",
       "created_at": "2026-12-29T21:21:17.296Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: sweetpad-dev/sweetpad Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-sweetpad-dev-sweetpad-deployment-operations-intelligence-sweetpad-dev-sweetpad-c.md",
+      "repository": "sweetpad-dev/sweetpad",
+      "content_hash": "f98697eb35638834192c918d952303e487accf3f0a564dc2c013ae915ba6a3bf",
+      "created_at": "2026-12-29T22:51:47.720Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-sweetpad-dev-sweetpad-learnings-core-invarian",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: sweetpad-dev-sweetpad-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-sweetpad-dev-sweetpad-learnings-deployment-operations-intelligence-sweetpad-dev-.md",
+      "repository": "sweetpad-dev-sweetpad-learnings",
+      "content_hash": "8b80fa010b908784e5b9a13b0f62ded2d8fcef9520f83c70e8ccf82d5ecd974e",
+      "created_at": "2026-12-29T22:52:00.269Z"
     }
   }
 }

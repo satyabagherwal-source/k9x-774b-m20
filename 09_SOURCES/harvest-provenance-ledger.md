@@ -22706,3 +22706,6 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `85078df7` | Multi-dimensional audit evidence | 2026-12-29T22:05:33.890Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b9578a20` | Multi-dimensional audit evidence | 2026-12-29T22:05:35.374Z |
 | `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `0041db34` | Multi-dimensional audit evidence | 2026-12-29T22:18:14.924Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `fdd2efff` | Multi-dimensional audit evidence | 2026-12-29T22:51:40.875Z |
+| `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `e7576a51` | Multi-dimensional audit evidence | 2026-12-29T22:51:46.683Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `527edcc4` | Multi-dimensional audit evidence | 2026-12-29T22:51:50.559Z |

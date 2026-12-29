@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "59b5a48f",
+    "sourceVersion": "527edcc4",
     "license": "MIT",
-    "contentHash": "7898ea35309596dde90a8570e3061428536761cdf3db4e91a803cbecb14dc763",
-    "lastHarvestedAt": "2026-12-28T02:00:37.502Z",
+    "contentHash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
+    "lastHarvestedAt": "2026-12-29T22:51:50.559Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "ed1bf118",
+    "sourceVersion": "fdd2efff",
     "license": "MIT",
-    "contentHash": "315f092ff6f37e2fbef1e07c4f6cacd83d1f24467b4c45714b2eceef8a353c65",
-    "lastHarvestedAt": "2026-12-27T22:41:18.221Z",
+    "contentHash": "1c26b558d46c9c9e7b7546fb032b7592fbae0743ce91d3100239ee7f20b712d3",
+    "lastHarvestedAt": "2026-12-29T22:51:40.875Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -10183,10 +10183,10 @@
     "repository": "sweetpad-dev/sweetpad",
     "platform": "github",
     "sourceUrl": "https://github.com/sweetpad-dev/sweetpad",
-    "sourceVersion": "0e0ea1ff",
+    "sourceVersion": "e7576a51",
     "license": "MIT",
-    "contentHash": "1e78ab3b7e4d934b0fef06c18377355c72f102a9446994d7c618b2c7dbf99de7",
-    "lastHarvestedAt": "2026-12-06T01:07:42.198Z",
+    "contentHash": "0634cdada83da48ff3518fc66fa936e58a398c6381a0cfe11ece4009ab13d368",
+    "lastHarvestedAt": "2026-12-29T22:51:46.683Z",
     "learningId": "learn-github-sweetpad-dev-sweetpad"
   },
   "wcandillon-react-native-skia": {

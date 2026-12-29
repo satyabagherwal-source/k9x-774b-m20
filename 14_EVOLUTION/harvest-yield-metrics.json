@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T22:18:14.930Z",
-  "total_cycles_completed": 21256,
-  "total_learnings_persisted": 21256,
-  "total_rules_promoted": 17844,
+  "last_updated": "2026-12-29T22:51:50.567Z",
+  "total_cycles_completed": 21259,
+  "total_learnings_persisted": 21259,
+  "total_rules_promoted": 17847,
   "history": [
-    {
-      "timestamp": "2026-12-28T22:39:20.727Z",
-      "repository": "sand-ai/MAGI-2",
-      "learningId": "learn-huggingface-sand-ai-magi-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T22:39:26.495Z",
-      "repository": "raghav453/multilipi-hreflang-generator",
-      "learningId": "learn-github-raghav453-multilipi-hreflang-generator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T22:54:27.801Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T22:54:39.928Z",
       "repository": "sfu-db/connector-x",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T22:18:14.930Z",
       "repository": "giancarloerra/SocratiCode",
       "learningId": "learn-github-giancarloerra-socraticode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T22:51:40.883Z",
+      "repository": "zenbu-labs/terminal-browser",
+      "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T22:51:46.691Z",
+      "repository": "sweetpad-dev/sweetpad",
+      "learningId": "learn-github-sweetpad-dev-sweetpad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T22:51:50.567Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

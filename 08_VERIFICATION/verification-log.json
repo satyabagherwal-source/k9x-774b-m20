@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-W8LY",
-    "timestamp": "2026-12-27T05:04:39.574Z",
-    "repository": "zai-org/GLM-5.2",
-    "learningId": "learn-huggingface-zai-org-glm-5-2",
-    "contentHash": "51fc97c91885d94f61a85d05c4a76b046bc34b5bfba64ffdb0207d838063fc67",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-GT2R",
-    "timestamp": "2026-12-27T05:20:39.219Z",
-    "repository": "openai/gpt-oss-20b",
-    "learningId": "learn-huggingface-openai-gpt-oss-20b",
-    "contentHash": "41187f6ef09900fd7264a2cca12624bbc1cc4dc4080d4f565245023b698acce7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-GVNQ",
-    "timestamp": "2026-12-27T05:20:42.566Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "8909d7bb12d19b686a5845f628db352d641ea4b5d6d12780280b16ce5d4f6bc9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-H2M0",
     "timestamp": "2026-12-27T05:20:51.576Z",
     "repository": "bee-san/Ciphey",
@@ -7490,6 +7445,51 @@
     "repository": "giancarloerra/SocratiCode",
     "learningId": "learn-github-giancarloerra-socraticode",
     "contentHash": "74131fcfb18e4dbea310237cbe16837cceb4d98b13b1a65c8717540f360d62e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-W53A",
+    "timestamp": "2026-12-29T22:51:40.870Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "1c26b558d46c9c9e7b7546fb032b7592fbae0743ce91d3100239ee7f20b712d3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-W9KI",
+    "timestamp": "2026-12-29T22:51:46.675Z",
+    "repository": "sweetpad-dev/sweetpad",
+    "learningId": "learn-github-sweetpad-dev-sweetpad",
+    "contentHash": "0634cdada83da48ff3518fc66fa936e58a398c6381a0cfe11ece4009ab13d368",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-WCK9",
+    "timestamp": "2026-12-29T22:51:50.553Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

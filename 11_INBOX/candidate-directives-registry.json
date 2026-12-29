@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T22:35:11.906Z",
+  "last_updated": "2026-12-29T22:52:03.661Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204385,6 +204385,66 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-877262-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-WHDR",
+      "directive_title": "Use less memory for frames and scrolled content",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WHDR-use-less-memory-for-frames-and-scrolled-content.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WJNQ",
+      "directive_title": "Build a package product dynamically when an app and its hosted tests both link i",
+      "source_repo": "sweetpad-dev-sweetpad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WJNQ-build-a-package-product-dynamically-when-an-app-and-its-hosted-tests-both-link-i.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-WMOC",
+      "directive_title": "Claude directory: the icon where the portal looks for it, and a corrected guide",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WMOC-claude-directory-the-icon-where-the-portal-looks-for-it-and-a-corrected-guide.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-8BDD95",
+      "directive_title": "Use less memory for frames and scrolled content",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zenbu-labs-terminal-browser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8BDD95-use-less-memory-for-frames-and-scrolled-.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-02DF30",
+      "directive_title": "Build a package product dynamically when an app and its hosted tests both link i",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sweetpad-dev-sweetpad",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-02DF30-build-a-package-product-dynamically-when.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-26C783",
+      "directive_title": "Claude directory: the icon where the portal looks for it, and a corrected guide",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bee-san-ciphey",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-26C783-claude-directory-the-icon-where-the-port.md",
       "staged_date": "2026-12-29"
     }
   ]

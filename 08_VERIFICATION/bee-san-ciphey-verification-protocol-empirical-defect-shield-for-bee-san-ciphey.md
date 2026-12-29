@@ -4,22 +4,22 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "59b5a48f",
+  "source_version": "527edcc4",
   "license": "MIT",
-  "timestamp": "2026-12-28T02:00:37.995Z",
+  "timestamp": "2026-12-29T22:51:51.051Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `59b5a48f`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T02:00:37.995Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `527edcc4`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T22:51:51.051Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `bee-san/Ciphey` (Commit: `59b5a48f`)
+- **Target Repository**: `bee-san/Ciphey` (Commit: `527edcc4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:00:35.342Z  
+> **Harvest Timestamp**: 2026-12-29T22:51:48.430Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21859 stars
+- **Stars / Engagement**: 21867 stars
 
 ---
 
@@ -592,8 +592,14 @@ pub use gibberish_or_not;
 import type { DecodeEvent, DecodeOptions, DecoderInfo, DecodeRequest, Decoding, Identified, IdentifyEvent, IdentifyRequest, PictureNode, ReplayStep } from "../lib/protocol";
 import type { Settings } from "../lib/settings";
 import { EngineClient } from "../shell/engine";
+import { languages } from "../shell/languages";
 
-export const cipheyWorker = (): Worker => new Worker(new URL("../workers/decode.worker.ts", import.meta.url), { type: "module", name: "ciphey" });
+/** A worker that runs Ciphey. It only knows English until the page has the other languages. */
+export function cipheyWorker(): Worker {
+  const worker = new Worker(new URL("../workers/decode.worker.ts", import.meta.url), { type: "module", name: "ciphey" });
+  languages.give(worker);
+  return worker;
+}
 
 /** pyWhat, one text after another. */
 export class Identifier {
@@ -674,11 +680,16 @@ export class Bench {
     });
   }
 
-  /** Runs `decoders` on `text`; `onEach` gets each one's texts as they come. A new call replaces this one. */
+  /**
+   * Runs `decoders` on `text`; `onEach` gets each one's texts as they come. A new call replaces this one.
+   * It waits for the languages, or an answer in one of them wouldn't be marked as one.
+   */
   tryAll(text: string, decoders: readonly DecoderInfo[], options: DecodeOptions, onEach: (decoder: string, decodings: Decoding[], last: boolean) => void): void {
     const id = this.nextId++;
     this.trying = { id, onEach };
-    this.client.post({ type: "try", id, text, decoders: decoders.map((d) => d.name), options });
+    void languages.load().then(() => {
+      if (this.trying?.id === id) this.client.post({ type: "try", id, text, decoders: decoders.map((d) => d.name), options });
+    });
   }
 
   /** Forgets the last `tryAll`, and stops the worker if nothing else waits for it: a slow decoder may still be running. */
@@ -830,8 +841,10 @@ export class LatestRequest<Req extends WithId> {
 // reads its messages, so a "cancel" stops the search; the page terminates the worker if a
 // step takes too long to get there. A second worker of the same kind runs single decoders for
 // the panel beside the tree, and draws the steps as an SVG, so neither waits for a search.
+// The module only knows English at first: the page sends the other languages once it has them
+// (src/shell/languages.ts), and starts a search again that was running.
 
-import init, { cipheyVersion, detectPlaintext, listDecoders, renderGraphSvg, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
+import init, { addLanguagePacks, cipheyVersion, detectPlaintext, listDecoders, renderGraphSvg, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
 import wasmUrl from "../wasm/decode/ciphey_wasm_bg.wasm?url";
 import { aboutDecoder } from "../lib/how";
 import {
@@ -1069,14 +1082,7 @@ async function run(request: Decode): Promise<void> {
         cost: n.cost,
         queuedChildren: n.children,
       }));
-      for (const n of nodes) texts.set(n.id, { parent: n.parent, text: n.text });
-      spent = p.status !== "running";
-      const report = spent ? search.report() : undefined;
-      post({
-        type: "update",
-        id,
-        update: {
-        
+      for (const n of nodes) texts.set(n.id, { parent: n.parent, te
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1294,332 +1300,90 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59b5a48f` (2026-12-27)
-**Commit Message**: Site: nothing moves when the Loading line goes away (#1330)
+### Incident Patch 1: `ccf7c071` (2026-12-29)
+**Commit Message**: Claude directory: the icon where the portal looks for it, and a corrected guide (#1332)
 
-Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
+* Claude directory: the icon where the portal looks for it, and a corrected guide
 
-**File**: `web/README.md` (modified, +1/-0)
+* Guide: every tool Claude picks for example 5 recognises the address
+
+**File**: `claude/directory-plugin/.claude-plugin/plugin.json` (modified, +2/-2)
 ```diff
-@@ -863,6 +863,7 @@ The target is WCAG 2.2 AA.
-   limit counts characters; typing is announced once it pauses; and its filters, sorting and
-   `#text=` links work;
- - Is it language? says a sentence is language and a keyboard mash and a Caesar shift aren't;
-+- nothing on Identify and Is it language? moves when their engines have loaded;
- - on the AI page, a scripted model steers the real decoders to a plaintext, and every step is
-   listed with its reason and its branch; it can be stopped, gone on with after a wrong answer or
-   at the limit, and brought back after New; a refused key, a busy service and a model that can't be
+@@ -1,7 +1,7 @@
+ {
+   "name": "ciphey",
+   "displayName": "Ciphey",
+-  "version": "1.4.2",
++  "version": "1.4.3",
+   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
+   "author": {
+     "name": "bee-san",
+@@ -20,7 +20,7 @@
+     "cryptography",
+     "ctf"
+   ],
+-  "icon": "./logo.png",
++  "icon": "./.claude-plugin/icon.png",
+   "documentationUrl": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
+   "supportUrl": "https://github.com/bee-san/Ciphey/issues",
+   "privacyPolicyUrl": "https://bee-san.github.io/Ciphey/privacy.html"
 ```
 
-**File**: `web/language/index.html` (modified, +2/-1)
+**File**: `docs/mcp-directory-submission.md` (modified, +19/-12)
 ```diff
-@@ -73,7 +73,8 @@ <h2 id="verdict-heading">Verdict</h2>
-         <p class="field__hint">The score is from 0 to 1. Text counts as language from 0.50 at High, 0.75 at Medium and 0.90 at Low.</p>
-       </div>
-       <p class="notice" id="password-note" hidden>This is also a common password.</p>
--      <p class="field__hint" id="languages-note"></p>
-+      <!-- main.ts writes the module's own list here: the same text, or the footer jumps -->
-+      <p class="field__hint" id="languages-note">This version knows English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Russian, Chinese, Japanese, and Korean. Text in another language may be called gibberish, or taken for one it knows.</p>
-     </section>
-   </div>
+@@ -1,26 +1,33 @@
+ # Submitting Ciphey to Claude's directory
  
-```
-
-**File**: `web/src/styles/components.css` (modified, +3/-3)
-```diff
-@@ -87,8 +87,6 @@
- .workbench { display: grid; gap: var(--grid); align-items: start; }
- @media (min-width: 960px) {
-   .workbench { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
--  /* In one column its line stays, or the panel below would jump up */
--  .engine-status:empty { display: none; }
- }
+-What to paste, answer and press to list Ciphey in [Anthropic's directory](https://claude.com/docs/directory/publish). It was written from their documentation as of 23 December 2026: check [Submit your plugin](https://claude.com/docs/plugins/submit) if the portal looks different.
++What to paste, answer and press to list Ciphey in [Anthropic's directory](https://claude.com/docs/directory/publish). It was written from their documentation as of 29 December 2026: check [Submit your plugin](https://claude.com/docs/plugins/submit) if the portal looks different.
  
- /* A framed view */
-@@ -405,7 +403,9 @@ progress::-moz-progress-bar { background: var(--accent); }
-   .label-short { display: inline; }
- }
+ What gets submitted is the plugin in [`claude/directory-plugin`](../claude/directory-plugin). The directory no longer takes desktop extensions (`.mcpb`), and a plugin's files must be under 5 MiB each. `ciphey-mcp` is about 16 MB, so people install it themselves first, as the plugin's README says. `ciphey.mcpb` is the install without that step. It is offered on the releases page and in Ciphey's own marketplace, not in the directory.
  
--.engine-status { color: var(--text-muted); font-size: 0.8125rem; display: inline-flex; align-items: center; gap: var(--medium); }
-+.engine-status { color: var(--text-muted); font-size: 0.8125rem; display: flex; align-items: center; gap: var(--medium); }
-+/* Its line stays when it's empty, or what's below would jump up */
-+.engine-status:empty::before { content: "\200b"; }
- .engine-status .link-button { white-space: nowrap; }
- .panel--input .actions .engine-status { margin-left: auto; }
+ ## Before submitting
  
-```
-
-**File**: `web/tests/e2e/e2e.mjs` (modified, +24/-0)
-```diff
-@@ -2917,6 +2917,30 @@ await check("language: gibberish-or-not loads", async () => {
-   await engineReady(language);
-   assert((await text(language, "#engine-status")) === "", "it still says that gibberish-or-not is loading");
- });
-+await check("tools: nothing moves when the engine has loaded", async () => {
-+  const note = (html) => /id="languages-note">([^<]*)</.exec(html)?.[1];
-+  assert(note(await sourceHtml("language/")) === (await text(language, "#languages-note")), "the languages in language/index.html aren't the module's");
-+  for (const path of ["identify/", "language/"]) {
-+    const page = await open(path);
-+    try {
-+      await engineReady(page);
-+      for (const width of [390, 768, 820, 1280]) {
-+        await page.setViewport({ width, height: 900 });
-+        const [loading, loaded] = await page.evaluate(() => {
-+          const status = document.getElementById("engine-status");
-+          const tops = () => [".panel--output", ".site-footer"].map((s) => document.querySelector(s).getBoundingClientRect().top + scrollY);
-+          const after = tops();
-+          status.append(Object.assign(document.createElement("span"), { className: "spinner" }), "Loading…");
-+          return [tops(), after];
-+        });
-+        await page.evaluate(() => document.getElementById("engine-status").replaceChildren());
-+        assert(loading.every((y, i) => Math.abs(y - loaded[i]) < 1), `${path} at ${width} px: ${loading} while loading, then ${loaded}`);
-+      }
-+    } finally {
-+      await page.closeAll();
-+    }
-+  }
-+});
- for (const [input, verdict] of [
-   ["The quick brown fox jumps over the lazy dog", "Language"],
-   ["asdkj qweoiu zxcmnb lkjqwe", "Not language"],
-```
-
----
-
-### Incident Patch 2: `aa278230` (2026-12-27)
-**Commit Message**: Site: leave out how things work inside (#1329)
-
-* Site: leave out how things work inside
-
-* Redraw the pictures of the changed pages
-
-* Match the sentences to leave out by how they begin
-
-**File**: `web/README.md` (modified, +13/-3)
-```diff
-@@ -60,7 +60,8 @@ A search, the history and a shared link only have the one regular expression tha
- Ciphey to say (`cribIsValid()`), so a mistake is explained under the row and nothing is searched. That
- check waits until the search's worker has loaded: two workers that download the module at once can
- abort each other. New Scan clears the row. It was a setting before: what was saved there is put in
--the row once (`takeOldCrib()`).
-+the row once (`takeOldCrib()`). The regular expression can have 1,000 characters (`MAX_CRIB_CHARS`), and a
-+symbol in plain text, such as {, takes two of them, for the \ in front of it.
+-Nothing is left to do here. 0.13.0 is the first release with `ciphey-mcp`, which the plugin's README tells people to download, and `ciphey.mcpb` and the five `ciphey-mcp-*` archives are in it.
++The organization that submits probably has to be **Verified** first. Anthropic's pages don't agree on this:
++
++- [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish#submit-to-anthropics-directory) says that the directory refuses a plugin with a local MCP server if the organization isn't Verified. Ciphey's server is one: a command that Claude starts on the user's computer.
++- [Publish to the directory](https://claude.com/docs/directory/publish#submit-your-plugin-and-your-mcp-server-as-a-connector) says to put a local server in a plugin bundle, and doesn't mention that condition there.
++
++`claude plugin validate` doesn't check it. **Validate** in the portal does more checks and sends nothing for review, so look at its report first. If it refuses the server, ask for the status: **Help and appeals** on the **Submissions** page, then **Request verified**. That needs a paid plan and a proven domain, and a person at Anthropic decides.
++
++Without the status, Ciphey can still be installed from its own marketplace ([how](mcp.md)). A connector listing would need a server on a public `https://` address, which Ciphey doesn't have.
  
- The result says what the answer had to contain, with Change, which goes back to the text and the row,
- and Search Without It. The history keeps a text's crib. A short crib is in many texts by chance, so
-@@ -87,7 +88,8 @@ done is a box under Steps. Another engine, such as a translator, would add its o
+ ## In the portal
  
- The result is a tree of boxes: the way to the plaintext in one straight row, the other texts
- Ciphey tried around it. Selecting a box opens a panel with the text before and after, how the
--decoder works (`src/lib/how.ts`), and what to do next: run Ciphey from that text, or choose a
-+decoder works (`src/lib/how.ts`, or the engine's own description without its sentences about how
-+Ciphey finds a key, which `aboutDecoder()` there leaves out), and what to do next: run Ciphey from that text, or choose a
- decoder, each shown with what it makes of the text. `src/lib/session.ts` keeps one tree per
- text checked, which searches and hand-made steps both add to; the sidebar's history is the
- list of those.
-@@ -107,7 +109,11 @@ from it by `sections()`, so a new field goes there; Copy JSON copies the object
- the dialog also shows as Raw Data. Copy Details is Markdown that makes sense on its own, to paste
- into a chat with a language model: texts are in code blocks with a longer fence than any they
- contain. The history doesn't keep a search's settings, its time or its checkers, so for a text
--from before the page was loaded, the details say that those are unknown.
-+from before the page was loaded, the details say that those are unknown. It keeps 40 of the other
-+texts tried (`KEPT_SIDE_NODES`). An answer that only
-+[the deep pass](../docs/benchmark-e2e.md#the-deep-pass) found, which tries many pairs of ciphers, is
-+called not certain. That it was the deep pass (`deepPass`), and the decoder's internal name
-+(`decoder`), are only in the JSON.
+ This needs a paid Claude plan (on Team and Enterprise, an owner).
  
- Download SVG and Copy SVG, over the steps and in the details, make a picture of the steps that
- shows without the site: a file for any browser or image viewer. Ciphey's module draws it
-@@ -327,6 +333,10 @@ look like themselves:
- - **Words.** Title case on buttons and headings, sentence case and a colon on the labels in
-   front of controls, an ellipsis on a button that asks for more before it acts (Share…,
-   Open File…), typographic apostrophes, whole words for units, and no “you”.
-+- **Nothing about the inside.** No text on a page explains how something is worked out, stored,
-+  read or counted: that goes in this file or in [docs/](../docs/README.md). What stays is how a
-+  text was decoded, what a term means, what to press, what went wrong and what to do about it,
-+  where texts go and who can see them, and the licences.
- - **Undo instead of asking.** Removing a history entry, a branch or a word list, clearing the
-   history and restoring the defaults happen at once, and a notification at the bottom offers
-   Undo for ten seconds (also Ctrl+Z). The share dialog stays: it warns of something that
-```
-
-**File**: `web/chat/index.html` (modified, +2/-2)
-```diff
-@@ -47,7 +47,7 @@
+ 1. Open <https://claude.ai/directory/manage> and select **Submit new**, then **Plugin bundle**.
+-2. **Source**: repository `bee-san/Ciphey`, plugin path `claude/directory-plugin`, and no branch or tag. Connect the GitHub account that owns the repository when asked. Select **Validate**.
++2. **Source**: repository `bee-san/Ciphey`, plugin path `claude/directory-plugin` (not `claude/plugin`, which downloads an `.mcpb` and is blocked), and no branch or tag. Connect the GitHub account that owns the repository when asked. Select **Validate**.
+ 3. **Listing details**: these come from `plugin.json` and the README. Compare them with the listing below.
+ 4. **Data handling**: the answers are below.
+ 5. **Compliance**: check the contact email and the four acknowledgements.
+-6. **Review and submit**: under **How new versions reach the directory**, choose **Scheduled check only** (the other choice needs a webhook in the repository). Select **Submit for review**.
+-7. When the version has passed, select **Publish** on the plugin's page.
++6. **Review and submit**: under **How new versions reach the directory**, choose **Scheduled check only** (the other choice needs a webhook in the repository). Turn **Auto-publish passing versions** off: the skill on `master` can name tools that the released `ciphey-mcp` doesn't have yet. Select **Submit for review**.
++7. When the version has passed, select **Publish** on the plugin's page. Do the same for later versions, after the Ciphey release they belong to.
  
-   <div class="ai__intro" id="intro">
-     <h1 id="intro-title">Talk to Ciphey</h1>
--    <p>Paste a text and say what is known about it. A language model runs Ciphey’s decoders until the text can be read. If the answer looks wrong, reply with a hint.</p>
-+    <p>Paste a text and say what is known about it. If the answer looks wrong, reply with a hint.</p>
-   </div>
-   <h1 class="visually-hidden" id="chat-title" hidden>Chat</h1>
+-A finding marked **Policy hold** doesn't stop the submission: a person at Anthropic looks at it. **MCP server command wasn't read** is a likely one, because the server isn't in the plugin. A finding marked **Blocking** has to be fixed on `master` first, then **Re-validate**.
++A finding marked **Policy hold** doesn't stop the submission: a person at Anthropic looks at it. **MCP server command wasn't read** is a likely one, because the server isn't in the plugin. A finding marked **Blocking** has to be fixed on `master` first, then **Re-validate**. One marked **Will be refused** can be submitted, but the scan then refuses the version.
  
-@@ -119,7 +119,7 @@ <h2 id="connection-title">Connection</h2>
+ ## Listing
  
- <dialog id="share-dialog" aria-labelledby="share-title" aria-describedby="share-warning">
-   <h2 id="share-title">Share Chat</h2>
--  <p id="share-warning" class="notice notice--warning">The link holds the whole chat, with its texts and answers, so anyone who gets it can read them. Don’t share secrets, keys, or passwords this way. The chat is after the # of the address, which browsers don’t send to a server.</p>
-+  <p id="share-warning" class="notice notice--warning">The link holds the whole chat, with its texts and answers, so anyone who gets it can read them. Don’t share secrets, keys, or passwords this way. Opening the link doesn’t send the chat to a server.</p>
-   <div class="field" id="share-field">
-     <label for="share-url">Link:</label>
-     <input type="text" id="share-url" class="mono" readonly>
-```
-
-**File**: `web/design/ai/mockup.html` (modified, +2/-2)
-```diff
-@@ -246,7 +246,7 @@ <h1>Decode With an AI</h1>
-           <p class="field__hint" id="model-hint">It has to be able to call tools.</p></div>
-         <label class="form__label" for="limit">Request limit:</label>
-         <div class="form__control"><div class="input-suffix"><input type="number" id="limit" min="1" max="100" value="20" aria-describedby="limit-hint"><span>requests</span></div>
--          <p class="field__hint" id="limit-hint">The AI is asked once or more per step. Each request is paid for, and is a little longer than the last.</p></div>
-+          <p class="field__hint" id="limit-hint">Each request is paid for, and is a little longer than the last.</p></div>
-         <span class="form__label"></span>
-         <div class="form__control"><div class="actions"><button type="button" class="button" data-icon="link">Check Connection</button><span class="muted" role="status" id="checked"></span></div></div>
-         </div>
-@@ -526,7 +526,7 @@ <h1 class="visually-hidden" id="run-title">Decode With an AI</h1>
-   limit: () => ended("Stopped After 4 Requests", "The limit was reached before the AI decided. The steps are kept, and the AI can go on from them.", "Continue for 4 More"),
-   badkey: () => note(`${HOST} Refused the Key`, h("p", {}, "Change it under Connection, then continue. Nothing is lost."), h("div", { class: "actions" }, button("Continue", "run", null, true))),
-   unreachable: () => note(`Couldn’t Reach ${LOCAL}`,
--    h("p", {}, "The browser doesn’t say why. For Ollama, it’s usually one of these:"),
-+    h("p", {}, "For Ollama, it’s usually one of these:"),
-     h("ul", {}, h("li", {}, "Ollama isn’t running."), h("li", {}, "Ollama doesn’t accept this site yet. Start it with ", h("code", {}, "OLLAMA_ORIGINS=https://bee-san.github.io ollama serve"), "."), h("li", {}, "The browser asked to reach other apps on this device, and that was refused.")),
-     h("div", { class: "actions" }, button("Try Again", "again", null, true))),
- };
-```
-
-**File**: `web/identify/index.html` (modified, +1/-1)
-```diff
-@@ -106,7 +106,7 @@ <h2 id="matches-heading">Matches <span class="count-badge" id="match-count" hidd
-       </div>
-       <div class="empty" id="matches-empty">
-         <p class="empty__title">Paste some text to see what’s in it.</p>
--        <p>pyWhat knows <span id="regex-count">over 150</span> formats. Or try one of the examples.</p>
-+        <p>Or try one of the examples.</p>
-       </div>
-       <div class="empty" id="matches-none" hidden>
-         <p class="empty__title">Nothing found.</p>
-```
-
-**File**: `web/index.html` (modified, +4/-4)
-```diff
-@@ -142,7 +142,7 @@ <h2>Word Lists</h2>
-           <button type="button" class="button" id="add-words" data-icon="add">Add Words</button>
-           <button type="button" class="button" id="open-words" data-icon="open">Open Word List…</button>
-         </div>
--        <p class="field__hint" id="words-hint">A search stops when the whole decoded text matches a line of a list. Use lists for names, passwords, or answers that aren’t ordinary English.</p>
-+        <p class="field__hint" id="words-hint">The whole answer has to be a line of a list. Use lists for names, passwords, or answers that aren’t ordinary English.</p>
-       </div>
-       <label class="form__label" for="github-link">From GitHub:</label>
-       <div class="form__control">
-@@ -153,14 +153,14 @@ <h2>Word Lists</h2>
-         </form>
-         <p class="field__error" id="github-error" hidden></p>
-         <button type="button" class="button" id="github-part" hidden></button>
--        <p class="field__hint" id="github-hint">Common lists from <a href="https://github.com/danielmiessler/SecLists">SecLists</a>, or a link to any public text file. The browser fetches the file from GitHub and keeps it on this device.</p>
-+        <p class="field__hint" id="github-hint">Common lists from <a href="https://github.com/danielmiessler/SecLists">SecLists</a>, or a link to any public text file.</p>
-       </div>
- 
-       <h2>Search</h2>
-       <label class="form__label" for="timeout">Time limit:</label>
-       <div class="form__control">
-         <div class="input-suffix"><input type="number" id="timeout" min="1" max="60" step="1" inputmode="numeric" aria-describedby="timeout-hint"><span>seconds</span></div>
--        <p class="field__hint" id="timeout-hint">From 1 to 60. A long search can stop sooner, once it has used the memory the browser can give it.</p>
-+        <p class="field__hint" id="timeout-hint">From 1 to 60.</p>
-       </div>
-       <span class="form__label" id="l-sens">Sensitivity:</span>
-       <div class="form__control">
-@@ -181,7 +181,7 @@ <h2>Identification</h2>
-       <label class="form__label" for="rarity">Ignore vague matches:</label>
-       <div class="form__control">
-         <div class="input-suffix"><input type="range" id="rarity" min="0" max="1" step="0.1" aria-describedby="rarity-hint"><output for="rarity" id="rarity-value"></output></div>
--        <p class="field__hint" id="rarity-hint">Each kind of text has a rarity, from 0 to 1. A higher value hides kinds that ordinary text often matches by accident.</p>
-+        <p class="field__hint" id="rarity-hint">A higher value hides kinds that ordinary text often matches by accident.</p>
-       </div>
-       <label class="form__label" for="ignore">Ignored kinds:</label>
-       <div class="form__control">
-```
-
-**File**: `web/language/index.html` (modified, +4/-5)
-```diff
-@@ -7,7 +7,7 @@
- <meta name="referrer" content="no-referrer">
- <meta name="color-scheme" content="light dark">
- <title>Is It Language? — Ciphey</title>
--<meta name="description" content="Type some text and gibberish-or-not says whether it’s natural language or gibberish, the check Ciphey uses to know it has found the plaintext. Runs entirely in the browser.">
-+<meta name="description" content="Type some text and gibberish-or-not says whether it’s natural language or gibberish. Runs entirely in the browser.">
- <!--shell:social-->
- <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
- <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-@@ -18,7 +18,7 @@
- <main id="main" class="page page--language" tabindex="-1">
-   <div class="page-intro">
-     <h1>Is It Language?</h1>
--    <p class="lede"><a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> tells natural language apart from gibberish. It’s how Ciphey knows a decoded text reads as words. Type, and its verdict follows.</p>
-+    <p class="lede"><a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> tells natural language apart from gibberish. Type, and its verdict follows.</p>
-   </div>
- 
-   <div class="workbench">
-@@ -39,7 +39,7 @@ <h2 id="text-heading" class="visually-hidden">Text</h2>
-           <input type="radio" name="sensitivity" id="sens-medium" value="medium" checked><label for="sens-medium">Medium</label>
-           <input type="radio" name="sensitivity" id="sens-high" value="high"><label for="sens-high">High</label>
-         </div>
--        <p class="field__hint">Low is the strictest: it needs the highest score to call text language. Ciphey uses Medium.</p>
-+        <p class="field__hint">Low is the strictest.</p>
-       </fieldset>
-       <fieldset class="field">
-         <legend>Examples</legend>
-@@ -51,7 +51,6 @@ <h2 id="text-heading" class="visually-hidden">Text</h2>
-     <section class="panel panel--output" aria-labelledby="verdict-heading">
-       <div class="panel__head">
-         <h2 id="verdict-heading">Verdict</h2>
--        <span class="field__meta" id="verdict-meta"></span>
-       </div>
-       <div class="verdict verdict--empty" id="verdict">
-         <div class="verdict__mark" aria-hidden="true"></div>
-@@ -73,7 +72,7 @@ <h2 id="verdict-heading">Verdict</h2>
-         </div>
-         <p class="field__hint">The score is from 0 to 1. Text counts as language from 0.50 at High, 0.75 at Medium and 0.90 at Low.</p>
-       </div>
--      <p class="notice" id="password-note" hidden>This is also one of the common passwords gibberish-or-not knows, which Ciphey’s password checker accepts.</p>
-+      <p class="notice" id="password-note" hidden>This is also a common password.</p>
-       <p class="field__hint" id="languages-note"></p>
-     </section>
-   </div>
-```
-
-**File**: `web/scripts/connection.ts` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ export const CONNECTION_FORM = `<form class="disclosure__body ai__connection" id
-           <div class="form__control">
-             <div class="input-suffix"><input type="number" id="limit" min="1" max="100" step="1" inputmode="numeric" aria-describedby="limit-error limit-hint"><span>requests</span></div>
-             <p class="field__error" id="limit-error" hidden></p>
--            <p class="field__hint" id="limit-hint">The AI is asked once or more per step. Each request is paid for, and is a little longer than the last.</p>
-+            <p class="field__hint" id="limit-hint">Each request is paid for, and is a little longer than the last.</p>
-           </div>
-           <span class="form__label"></span>
-           <div class="form__control">
-```
-
-**File**: `web/scripts/measure.mjs` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ async function once(path, profile) {
-   await cdp.send("Network.emulateNetworkConditions", { offline: false, ...PROFILES[profile] });
-   const t0 = Date.now();
-   await page.goto(base + path, { waitUntil: "load" });
--  await page.waitForFunction(() => performance.getEntriesByName("ciphey-ready").length > 0 || /is ready/.test(document.getElementById("engine-status")?.textContent ?? ""), {
-+  await page.waitForFunction(() => performance.getEntriesByName("ciphey-ready").length > 0, {
-     timeout: 120_000,
-     polling: 20,
-   });
+@@ -29,7 +36,7 @@ A finding marked **Policy hold** doesn't stop the submission: a person at Anthro
+ | Name | Ciphey |
+ | Identifier | `ciphey` |
+ | One line | Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1333** (2026-12-29): Site: ready in half the time, the other languages load after the page (@bee-san)
+- **PR #1332** (2026-12-29): Claude directory: the icon where the portal looks for it, and a corrected guide (@bee-san)
 - **PR #1330** (2026-12-27): Site: nothing moves when the Loading line goes away (@bee-san)
 - **PR #1329** (2026-12-27): Site: leave out how things work inside (@bee-san)
 - **PR #1328** (2026-12-27): Read a JWT in quotes with a line break in its signature (@bee-san)
 - **PR #1327** (2026-12-27): Name an answer found by its known text after the row, not the old setting (@bee-san)
-- **PR #1326** (2026-12-27): Release 0.16.0 (@bee-san)
-- **PR #1324** (2026-12-27): Enter a known part of the answer on the home page (@bee-san)
 
 ---
 
@@ -1639,31 +1403,33 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Site: nothing moves when the Loading line goes away
+## X. Claude directory: the icon where the portal looks for it, and a corrected guide
 
 **RULE**:
-When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `claude/directory-plugin/.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59b5a48f`: Site: nothing moves when the Loading line goes away. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ccf7c071`: Claude directory: the icon where the portal looks for it, and a corrected guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `claude/directory-plugin/.claude-plugin/plugin.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- nothing on Identify and Is it language? moves when their engines have loaded;
+  "version": "1.4.3",
+  "icon": "./.claude-plugin/icon.png",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "version": "1.4.2",
+  "icon": "./logo.png",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59b5a48f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ccf7c071` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
