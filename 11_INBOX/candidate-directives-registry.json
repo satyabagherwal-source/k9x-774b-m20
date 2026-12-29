@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T19:42:11.431Z",
+  "last_updated": "2026-12-29T19:55:32.304Z",
   "directives": [
     {
       "id": "CD-001",
@@ -203791,6 +203791,90 @@
       "source_repo": "mitmproxy-mitmproxy",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E28480-console-crashes-on-empty-command-results.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-LION",
+      "directive_title": "[UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LION-ui-updating-restate-ui-to-v1-1-21-published-at-https-github-com-restatedev-r.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-LKBP",
+      "directive_title": "Fixes from prototyping frameworks",
+      "source_repo": "parcel-bundler-parcel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LKBP-fixes-from-prototyping-frameworks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KLY4",
+      "directive_title": "Empirical Invariant Guard in test_devnet.sh",
+      "source_repo": "aleo-labs-protocol/snarkOS",
+      "source_commit": "1fce41fc",
+      "staged_file": "11_INBOX/candidate-directives/CD-KLY4-empirical-invariant-guard-in-test_devnet-sh.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path)",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-LMBZ",
+      "directive_title": "Integrate specialist bot capabilities and scoped memory with lead investigation",
+      "source_repo": "dosco-graphjin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LMBZ-integrate-specialist-bot-capabilities-and-scoped-memory-with-lead-investigation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-KOJG",
+      "directive_title": "add OceanBase Community Edition introduction videos",
+      "source_repo": "oceanbase/oceanbase",
+      "source_commit": "de8916e0",
+      "staged_file": "11_INBOX/candidate-directives/CD-KOJG-add-oceanbase-community-edition-introduction-videos.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KQ3E",
+      "directive_title": "Add an MCP server for Nucleoid",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "b6df335f",
+      "staged_file": "11_INBOX/candidate-directives/CD-KQ3E-add-an-mcp-server-for-nucleoid.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1F01BC",
+      "directive_title": "Fixes from prototyping frameworks",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "parcel-bundler-parcel",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1F01BC-fixes-from-prototyping-frameworks.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-78B834",
+      "directive_title": "Integrate specialist bot capabilities and scoped memory with lead investigation",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-graphjin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-78B834-integrate-specialist-bot-capabilities-an.md",
       "staged_date": "2026-12-29"
     }
   ]

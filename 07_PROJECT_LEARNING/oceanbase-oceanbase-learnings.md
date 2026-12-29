@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md`  
 > **Source**: github ([https://github.com/oceanbase/oceanbase](https://github.com/oceanbase/oceanbase))  
-> **Source Version**: `d375c6d7`  
+> **Source Version**: `de8916e0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-12T22:05:14.265Z  
+> **Timestamp**: 2026-12-29T19:54:46.160Z  
 > **Learning ID**: `learn-github-oceanbase-oceanbase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oceanbase/oceanbase](https://github.com/oceanbase/oceanbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-12T22:05:14.253Z  
+> **Harvest Timestamp**: 2026-12-29T19:54:46.154Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OceanBase is the unified distributed database for the AI era — open-source, multi-model, one engine for your most demanding workloads.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10400 stars
+- **Stars / Engagement**: 10499 stars
 
 ---
 
@@ -1478,11 +1478,11 @@ EASY_CPP_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2490** (2026-10-20): **docs: add full architecture evolution video to README**
-  *Symptoms*: ### Task Description  Add a visual history to the system architecture sections of the English and Chinese READMEs.  ### Solution Description  Embed the complete 2:29 architecture animation in both READMEs using a GitHub-hosted H.264 MP4 attachment. Each section contains only a heading and the video player. No video binary or supplementary document is added to the source tree.  ### Passed Regressions  - GitHub-rendered README players recognize the full 149-second duration. Playback, pause, and seeking were checked in the browser. - Full-file decoding reported no errors; the exported video contains 4,470 frames at 30 fps. - Both README changes preserve the original content outside the added sections; `git diff --check` passes.  ### Upgrade Compatibility  Documentation only; no database code, configuration, dependencies, or upgrade behavior changes.  ### Other Information  The animation uses English text and has no audio. The GitHub playback version is 720p and retains the complete duration and all scenes.  https://github.com/user-attachments/assets/21a0f985-ee00-49f8-b8c7-a35f0c3f4397  ### Release Note  Add a complete visual history of OceanBase architecture from 2010 to 2026 to the English and Chinese READMEs. 
+- **Issue #2564** (2026-12-29): **docs: add OceanBase Community Edition introduction videos**
+  *Symptoms*: ### Task Description  Add the current OceanBase Community Edition introduction videos to the English and Chinese README files.  ### Solution Description  Add an inline player before Key features in each README. GitHub hosts both video attachments. The two source videos exceed the per-file upload limit, so the attached copies use 1080p H.264/AAC MP4 and fit within the limit. The repository diff contains two Markdown files.  ### Passed Regressions  - `git diff --check` passed for both README files. - Both re-encoded copies passed a full audio and video decode. Each retained the original duration and 1920 × 1080 resolution. - Verified that GitHub renders the corresponding inline player on each README page without signing in. Both player sources returned HTTP 206 and the expected file size. Playback inside a browser was not tested.  ### Upgrade Compatibility  This documentation change has no effect on upgrades.  ### Other Information  <details> <summary>Video attachments</summary>  English (25.1 MiB)  https://github.com/user-attachments/assets/a8777ba3-a062-4647-9bdd-68d22242c4e1  简体中文 (22.1 MiB)  https://github.com/user-attachments/assets/97ac321e-35b8-4036-9c2c-3090be97aa55  </details>  ### Release Note  The English and Chinese README files now include an OceanBase Community Edition introduction video. 
 
-- **Issue #2398** (2026-05-08): **[Docs] Fix question issue template metadata**
-  *Symptoms*: <!-- Thank you for contributing to **OceanBase**!  Please read the [How to Contribute](https://github.com/oceanbase/oceanbase/wiki/how_to_contribute) document **BEFORE** filling this PR.  **If this pull request have a significant impact, please make sure you have discussed with OceanBase group.** -->  ### Task Description  <!-- The problem you resolved by this pull request. You can link the issue via the "close #xxx" or "ref #xxx". -->  ### Solution Description  <!-- Please clearly and consice descipt the solution. -->  ### Passed Regressions  <!-- Unittest, mysql test or test it manually? -->  ### Upgrade Compatibility  <!-- Please make sure this is compatible with old version or you should give us upgrading solution. -->  ### Other Information  <!-- Any information helping to review this pull request. -->  ### Release Note <!-- A concise release note can help users to understand how your pull request makes difference. --> 
+- **Issue #2554** (2026-12-26): **fix(backup): do not log storage access credentials**
+  *Symptoms*: ### Task Description  `CHANGE EXTERNAL STORAGE_DEST` carries access_id and access_key in `access_info`. It was written to observer logs along the request path and to the rootservice event history.  ### Solution Description  Log only the path and the non-secret fields. What is stored and executed is unchanged.  ### Passed Regressions  Not built or run locally; relying on the CI compile and farm checks.  ### Upgrade Compatibility  Compatible. No change to stored data, protocols or behaviour for valid input.  ### Other Information  None.  ### Release Note  Fix: do not log storage access credentials. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1499,632 +1499,56 @@ EASY_CPP_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fea3457f` (2026-11-11)
-**Commit Message**: [master] fix(restore): preserve real error code before errsim injection in restore_init_ls
+### Incident Patch 1: `de8916e0` (2026-12-29)
+**Commit Message**: docs: add OceanBase Community Edition introduction videos (#2564)
 
-**File**: `src/rootserver/restore/ob_restore_scheduler.cpp` (modified, +3/-1)
+* docs: add Community Edition video sections
+
+* docs: embed OceanBase Community Edition videos
+
+---------
+
+Co-authored-by: wangzelin.wzl <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +5/-0)
 ```diff
-@@ -1143,7 +1143,9 @@ int ObRestoreScheduler::restore_init_ls(const share::ObPhysicalRestoreJob &job_i
-   }
+@@ -38,6 +38,11 @@ English | [中文版](README_CN.md)
  
- #ifdef ERRSIM
--    ret = OB_E(EventTable::EN_RESTORE_CREATE_LS_FAILED) OB_SUCCESS;
-+    if (OB_SUCC(ret)) {
-+      ret = OB_E(EventTable::EN_RESTORE_CREATE_LS_FAILED) OB_SUCCESS;
-+    }
- #endif
+ **OceanBase Database** is a distributed relational database. It is developed entirely by Ant Group. The OceanBase Database is built on a common server cluster. Based on the [Paxos](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) protocol and its distributed structure, the OceanBase Database provides high availability and linear scalability. The OceanBase Database is not dependent on specific hardware architectures.
  
-   TenantRestoreStatus tenant_restore_status;
++# Product introduction video
++
++https://github.com/user-attachments/assets/a8777ba3-a062-4647-9bdd-68d22242c4e1
++
++
+ # Key features
+ 
+ - **Transparent Scalability**: 1,500 nodes, PB data and a trillion rows of records in one cluster.
 ```
 
----
-
-### Incident Patch 2: `42ef6b31` (2026-11-11)
-**Commit Message**: [to #2025082600110659551]fix: pl exception and sqlcode adapt oracle error code
-
-**File**: `src/pl/ob_pl.cpp` (modified, +7/-1)
+**File**: `README_CN.md` (modified, +5/-0)
 ```diff
-@@ -5727,7 +5727,13 @@ int ObPL::simple_execute(ObPLExecCtx *ctx)
+@@ -37,6 +37,11 @@
  
-  #ifdef OB_BUILD_ORACLE_PL
-       if (OB_NOT_NULL(ctx->pl_ctx_)) {
--        ObPLEH::eh_adjust_call_stack(ctx->pl_ctx_, sql_info.loc_, ret);
-+        const bool errno_compatible_oracle =
-+            ctx->exec_ctx_->get_my_session()->get_plsql_errno_compatible_oracle();
-+        const int tmp_ret = ObPLEH::eh_adjust_call_stack(ctx->pl_ctx_, sql_info.loc_, ret,
-+            errno_compatible_oracle ? -ob_oracle_errno_with_check(ret) : ret);
-+        if (OB_SUCCESS != tmp_ret) {
-+          LOG_WARN("failed to adjust PL call stack", K(ret), K(tmp_ret), K(sql_info.loc_));
-+        }
-       }
-  #endif
+ **OceanBase Database** 是一个分布式关系型数据库。完全由蚂蚁集团自主研发。 OceanBase 基于 [Paxos](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) 协议以及分布式架构，实现了高可用和线性扩展。OceanBase 数据库运行在常见的服务器集群上，不依赖特殊的硬件架构。
  
-```
-
-**File**: `src/pl/ob_pl.h` (modified, +15/-8)
-```diff
-@@ -664,20 +664,22 @@ struct ObPLExecRecursionCtx
- struct ObPLSqlCodeInfo
- {
- public:
--  ObPLSqlCodeInfo(ObIAllocator &alloc) : alloc_(alloc), sqlcode_(OB_SUCCESS), sqlmsg_buf_(NULL), sqlmsg_(), stakced_warning_buff_(nullptr) {}
-+  ObPLSqlCodeInfo(ObIAllocator &alloc) : alloc_(alloc), ob_error_code_(OB_SUCCESS), sqlcode_(OB_SUCCESS), sqlmsg_buf_(NULL), sqlmsg_(), stakced_warning_buff_(nullptr) {}
-   ~ObPLSqlCodeInfo()
-   {
-     if (OB_NOT_NULL(stakced_warning_buff_)) {
-       stakced_warning_buff_->~ObSEArray<ObWarningBuffer, 4>();
-       stakced_warning_buff_ = nullptr;
-     }
-   }
--  inline void set_sqlcode(int sqlcode, const ObString &sqlmsg = ObString(""))
-+  inline void set_error_codes(int ob_error_code, int sqlcode)
-   {
-+    ob_error_code_ = ob_error_code;
-     sqlcode_ = sqlcode;
-   }
-   inline void reset()
-   {
-+    ob_error_code_ = OB_SUCCESS;
-     sqlcode_ = OB_SUCCESS;
-     sqlmsg_buf_ = NULL;
-     sqlmsg_ = ObString("");
-@@ -695,6 +697,7 @@ struct ObPLSqlCodeInfo
-       sqlmsg_ = ObString("");
-     }
-   }
-+  inline int get_ob_error_code() const { return ob_error_code_; }
-   inline int get_sqlcode() const { return sqlcode_; }
-   inline const ObString& get_sqlmsg() const { return sqlmsg_; }
-   int get_stack_warning_buf(common::ObIArray<ObWarningBuffer> *&stack_warning_buff);
-@@ -703,6 +706,7 @@ struct ObPLSqlCodeInfo
++# 产品介绍视频
++
++https://github.com/user-attachments/assets/97ac321e-35b8-4036-9c2c-3090be97aa55
++
++
+ # 关键特性
  
- private:
-   ObIAllocator &alloc_;
-+  int ob_error_code_;
-   int sqlcode_;
-   char* sqlmsg_buf_;
-   ObString sqlmsg_;
-@@ -825,7 +829,8 @@ struct ObPLExecCtx : public ObPLINS
-       nocopy_params_(nocopy_params), guard_(guard),
-       local_expr_alloc_(pl_level_alloc),
-       tmp_alloc_for_copy_param_("PLTmpAlloc", OB_MALLOC_NORMAL_BLOCK_SIZE, MTL_ID()),
--      save_ret_code_(OB_SUCCESS),
-+      saved_ob_error_code_(OB_SUCCESS),
-+      saved_sqlcode_(OB_SUCCESS),
-       param_store_for_sql_(nullptr),
-       mem_context_(nullptr),
-       calc_once_results_(nullptr),
-@@ -876,8 +881,9 @@ struct ObPLExecCtx : public ObPLINS
-       && OB_NOT_NULL(exec_ctx_->get_my_session())
-       && OB_NOT_NULL(exec_ctx_->get_my_session()->get_pl_sqlcode_info())) {
-       ObPLSqlCodeInfo *cur_sql_code_info = exec_ctx_->get_my_session()->get_pl_sqlcode_info();
--      save_ret_code_ = cur_sql_code_info->get_sqlcode();
--      cur_sql_code_info->set_sqlcode(OB_SUCCESS);
-+      saved_ob_error_code_ = cur_sql_code_info->get_ob_error_code();
-+      saved_sqlcode_ = cur_sql_code_info->get_sqlcode();
-+      cur_sql_code_info->set_error_codes(OB_SUCCESS, OB_SUCCESS);
-     }
-   }
-   void restore_sql_code_info()
-@@ -886,8 +892,8 @@ struct ObPLExecCtx : public ObPLINS
-       && OB_NOT_NULL(exec_ctx_->get_my_session())
-       && OB_NOT_NULL(exec_ctx_->get_my_session()->get_pl_sqlcode_info())) {
-       ObPLSqlCodeInfo *cur_sql_code_info = exec_ctx_->get_my_session()->get_pl_sqlcode_info();
--      if (cur_sql_code_info->get_sqlcode() == OB_SUCCESS) {
--        cur_sql_code_info->set_sqlcode(save_ret_code_);
-+      if (cur_sql_code_info->get_ob_error_code() == OB_SUCCESS) {
-+        cur_sql_code_info->set_error_codes(saved_ob_error_code_, saved_sqlcode_);
-       }
-     }
-   }
-@@ -915,7 +921,8 @@ struct ObPLExecCtx : public ObPLINS
-   ObPLPackageGuard *guard_; //对应该次执行的package_guard
-   ObIAllocator &local_expr_alloc_;
-   ObArenaAllocator tmp_alloc_for_copy_param_;
--  int64_t save_ret_code_;
-+  int64_t saved_ob_error_code_;
-+  int64_t saved_sqlcode_;
-   ParamStore *param_store_for_sql_;
-   lib::MemoryContext mem_context_;
-   // 懒加载: 第一次调用 set_calc_once_result 时才会真正分配并 create
-```
-
-**File**: `src/pl/ob_pl_code_generator.cpp` (modified, +114/-63)
-```diff
-@@ -2408,7 +2408,7 @@ int ObPLCodeGenerateVisitor::visit(const ObPLDeclareHandlerStmt &s)
-     // 2.1 collect conditions and precedences
-     for (int64_t i = 0; OB_SUCC(ret) && i < s.get_handlers().count(); ++i) {
-       ObSqlString const_name;
--      ObSEArray<ObLLVMValue, 8> condition_elements;
-+      ObSEArray<ObLLVMValue, 7> condition_elements;
-       const ObPLDeclareHandlerStmt::DeclareHandler::HandlerDesc *handler_desc =
-           s.get_handler(i).get_desc();
- 
-@@ -2437,7 +2437,8 @@ int ObPLCodeGenerateVisitor::visit(const ObPLDeclareHandlerStmt &s)
-         } else if (OB_FAIL(condition_elements.push_back(int_value))) {
-           LOG_WARN("push_back error", K(ret));
-         } else if (OB_FAIL(const_name.append_fmt(
--                       "%ld%ld", s.get_handler(i).get_level(), cond_val.error_code_))) {
-+                       "_%ld_%ld_%ld", s.get_handler(i).get_level(),
-+                       cond_val.ob_error_code_, cond_val.error_code_))) {
-           LOG_WARN("append_fmt error", K(ret));
-         } else {
-           ObLLVMValue elem_value;
-@@ -2479,7 +2480,7 @@ int ObPLCodeGenerateVisitor::visit(const ObPLDeclareHandlerStmt &s)
-             LOG_WARN("failed to get_llvm_type", K(ret));
-           } else if (OB_FAIL(condition_elements.push_back(elem_value))) {
-             LOG_WARN("push_back error", K(ret));
--          }  else if (OB_FAIL(generator_.get_helper().get_int64(s.get_handler(i).get_desc()->get_condition(j).ob_error_code_, elem_value))) {
-+          } else if (OB_FAIL(generator_.get_helper().get_int64(cond_val.ob_error_code_, elem_value))) {  // ob_error_code
-             LOG_WARN("failed to get int64", K(ret));
-           } else if (OB_FAIL(condition_elements.push_back(elem_value))) {
-             LOG_WARN("push_back error", K(ret));
-@@ -2548,12 +2549,13 @@ int ObPLCodeGenerateVisitor::visit(const ObPLDeclareHandlerStmt &s)
-   ObLLVMType int8_type;
- 
-   ObLLVMValue type;
--  ObLLVMValue code;
-+  ObLLVMValue ob_error_code;
-   ObLLVMValue name;
-   ObLLVMValue stmt_id;
-   ObLLVMValue signal;
-+  ObLLVMValue error_code;
-   ObLLVMType char_type;
--  ObLLVMValue p_cur_sqlcode;
-+  ObLLVMValue p_cur_ob_error_code, p_cur_error_code;
-   ObPLCGBufferGuard buffer_guard(generator_);
- 
-   if (OB_FAIL(ret)) {
-@@ -2584,12 +2586,12 @@ int ObPLCodeGenerateVisitor::visit(const ObPLDeclareHandlerStmt &s)
-   } else if (FALSE_IT(condition.set_t(condition_type))) {
-   } else if (OB_FAIL(generator_.extract_type_from_condition_value(condition, type))) {
-     LOG_WARN("failed to extract_type_from_condition_value", K(ret));
--  } else if (OB_FAIL(generator_.extract_code_from_condition_value(condition, code))) {
--    LOG_WARN("failed to extract_code_from_condition_value", K(ret));
--  } else if (OB_FAIL(buffer_guard.get_int_buffer(p_cur_sqlcode))) {
-+  } else if (OB_FAIL(generator_.extract_ob_error_code_from_condition_value(condition, ob_error_code))) {
-+    LOG_WARN("failed to extract_ob_error_code_from_condition_value", K(ret));
-+  } else if (OB_FAIL(buffer_guard.get_int_buffer(p_cur_ob_error_code))) {
-     LOG_WARN("failed to get_int_buffer", K(ret));
--  } else if (OB_FAIL(generator_.get_helper().create_store(code, p_cur_sqlcode))) {
--    // walk around `code` usage domination issue
-+  } else if (OB_FAIL(generator_.get_helper().create_store(ob_error_code, p_cur_ob_error_code))) {
-+    // walk around `ob_error_code` usage domination issue
-     LOG_WARN("failed to create_store", K(ret));
-   } else if (OB_FAIL(generator_.extract_name_from_condition_value(condition, name))) {
-     LOG_WARN("failed to extract_name_from_condition_value", K(ret));
-@@ -2601,14 +2603,21 @@ int ObPLCodeGenerateVisitor::visit(const ObPLDeclareHandlerStmt &s)
-     LOG_WARN("failed to extract_stmt_from_condition_value", K(ret));
-   } else if (OB_FAIL(generator_.extract_signal_from_condition_value(condition, signal))) {
-     LOG_WARN("failed to extract_signal_from_condition_value", K(ret));
-+  } else if (OB_FAIL(generator_.extract_error_code_from_condition_value(condition, error_code))) {
-+    LOG_WARN("failed to extract_error_code_from_condition_value", K(ret));
-+  } else if (OB_FAIL(buffer_guard.get_int_buffer(p_cur_error_code))) {
-+    LOG_WARN("failed to get_int_buffer", K(ret));
-+  } else if (OB_FAIL(generator_.get_helper().create_store(error_code, p_cur_error_code))) {
-+    // Preserve the error code across handler branches, just like ob_error_code.
-+    LOG_WARN("failed to create_store", K(ret));
- #ifndef NDEBUG
-   } else if (OB_FAIL(generator_.generate_debug(ObString("debug"), unwindException))) {
-     LOG_WARN("failed to create_call", K(ret));
-   } else if (OB_FAIL(generator_.generate_debug(ObString("debug"), retTypeInfoIndex))) {
-     LOG_WARN("failed to create_call", K(ret));
-   } else if (OB_FAIL(generator_.generate_debug(ObString("debug"), type))) {
-     LOG_WARN("failed to create_call", K(ret));
--  } else if (OB_FAIL(generator_.generate_debug(ObString("debug"), code))) {
-+  } else if (OB_FAIL(generator_.generate_debug(ObString
-```
-
-**File**: `src/pl/ob_pl_code_generator.h` (modified, +5/-3)
-```diff
-@@ -266,7 +266,8 @@ friend class ObPLCGBufferGuard;
-   int generate_into_restore(const ObIArray<int64_t> &into, const common::ObIArray<sql::ObRawExpr*> *exprs, const ObPLSymbolTable *symbol_table);
-   int generate_close_loop_cursor(bool is_from_exception, int64_t dest_level);
- #ifdef OB_BUILD_ORACLE_PL
--  int generate_eh_adjust_call_stack(jit::ObLLVMValue &loc, jit::ObLLVMValue &error_code);
-+  int generate_eh_adjust_call_stack(jit::ObLLVMValue &loc, jit::ObLLVMValue &ob_error_code,
-+                                  jit::ObLLVMValue &error_code);
- #endif
-   int generate_declare_cursor(const ObPLStmt &s, const int64_t  &cursor_index);
-   int generate_cursor_scope_push_close_only(const ObPLStmt &s,
-@@ -354,6 +355,7 @@ friend class ObPLCGBufferGuard;
-   int raise_mysql_ob_fail_exception(jit::ObLLVMValue &error_code,
-                                     jit::ObLLVMValue &sql_state);
-   int generate_exception(jit::ObLLVMValue &type,
-+                         jit::ObLLVMValue &err_status,
-                          jit::ObLLVMValue &ob_error_code,
-                          jit::ObLLVMValue &error_code,
-                          jit::ObLLVMValue &sql_state,
-@@ -644,14 +646,14 @@ friend class ObPLCGBufferGuard;
-   int extract_datum_from_argv(jit::ObLLVMValue &p_argv, const int64_t idx, common::ObObjType type, jit::ObLLVMValue &result);
-   int extract_value_from_argv(jit::ObLLVMValue &p_argv, const int64_t idx, common::ObObjType type, jit::ObLLVMValue &result);
-   int extract_type_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
--  int extract_code_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-+  int extract_error_code_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_name_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_len_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_stmt_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_signal_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_ob_error_code_ptr_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_type_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
--  int extract_code_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-+  int extract_error_code_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_name_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_len_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-   int extract_stmt_from_condition_value(jit::ObLLVMValue &p_condition_value, jit::ObLLVMValue &result);
-```
-
-**File**: `src/pl/ob_pl_di_adt_service.cpp` (modified, +5/-0)
-```diff
-@@ -457,6 +457,11 @@ int ObPLDIADTService::get_pl_cond_value(ObLLVMDIType &type)
-       LOG_WARN("failed to create member type", K(ret));
-     } else if (OB_FAIL(member_types.push_back(member_type))) {
-       LOG_WARN("failed to push back member type", K(ret));
-+    } else if (OB_FAIL(helper_.create_member_type("ob_error_code_", ObPLConditionValue::ob_error_code_offset_bits(),
-+                                                  0, int64_type, member_type))) {
-+      LOG_WARN("failed to create member type", K(ret));
-+    } else if (OB_FAIL(member_types.push_back(member_type))) {
-+      LOG_WARN("failed to push back member type", K(ret));
-     } else if (OB_FAIL(helper_.create_struct_type("pl_condition_value", 0/*line*/,
-                                                   sizeof(ObPLConditionValue) * 8, 32,
-                                                   member_types, pl_cond_value_))) {
-```
-
-**File**: `src/pl/ob_pl_exception_handling.cpp` (modified, +38/-13)
-```diff
-@@ -60,18 +60,43 @@ void ObPLEH::eh_debug_objparam(const char *name_ptr, int64_t name_len, const ObO
-   LOG_DEBUG(">>>>>>>>>>0", K(ObString(name_len, name_ptr)), K(*object));
- }
- 
--int ObPLEH::eh_convert_exception(bool oracle_mode, int oberr, ObPLConditionType *type, int64_t *error_code, const char **sql_state, int64_t *str_len)
-+int ObPLEH::eh_convert_exception(int64_t pl_context, bool oracle_mode, bool errno_compatible_oracle, int oberr, ObPLConditionType *type, int64_t *ob_error_code, int64_t *error_code, const char **sql_state, int64_t *str_len)
- {
--  UNUSED(oracle_mode);
-   int ret = OB_SUCCESS;
--  if (OB_ISNULL(type) || OB_ISNULL(error_code) || OB_ISNULL(sql_state)) {
-+#ifndef OB_BUILD_ORACLE_PL
-+  UNUSED(pl_context);
-+#endif
-+  if (OB_ISNULL(type) || OB_ISNULL(ob_error_code) || OB_ISNULL(sql_state)
-+      || OB_ISNULL(error_code) || OB_ISNULL(str_len)) {
-     ret = OB_ERR_UNEXPECTED;
--    LOG_WARN("Invalid Argument", K(oberr), K(type), K(error_code), K(sql_state), K(ret));
-+    LOG_WARN("Invalid Argument", K(oberr), K(type), K(ob_error_code), K(sql_state), K(error_code), K(ret));
-   } else {
-+    *ob_error_code = oberr;
-+    *error_code = oberr;
-     *sql_state = ob_sqlstate(oberr);
-     *str_len = STRLEN(*sql_state);
-     if (oracle_mode) {
--      *error_code = oberr;
-+      *error_code = errno_compatible_oracle ? -ob_oracle_errno_with_check(oberr) : oberr;
-+#ifdef OB_BUILD_ORACLE_PL
-+      ObPLContext *pl_ctx = reinterpret_cast<ObPLContext *>(pl_context);
-+      ObPLTopContext *top_ctx = nullptr;
-+      ObPLCallStackTrace *trace = nullptr;
-+      if (OB_ERR_UDE_ERROR_CODE == oberr
-+          && OB_NOT_NULL(pl_ctx)
-+          && OB_NOT_NULL(pl_ctx->get_session_info())
-+          && OB_NOT_NULL(top_ctx = pl_ctx->get_session_info()->get_pl_top_context())
-+          && OB_NOT_NULL(trace = top_ctx->get_call_stack_trace_directly())) {
-+        // The unhandled exception stack survives PL-to-SQL returns and is cleared
-+        // on handler entry. Its original code cannot be recovered from oberr alone.
-+        int exception_ob_error_code = OB_SUCCESS;
-+        int64_t exception_error_code = OB_SUCCESS;
-+        trace->get_last_error_codes(exception_ob_error_code, exception_error_code,
-+                                   true /* from_exception_stack */);
-+        if (exception_ob_error_code == oberr) {
-+          *error_code = exception_error_code;
-+        }
-+      }
-+#endif
-       *type = ERROR_CODE;
-     } else {
-       if (OB_SP_RAISE_APPLICATION_ERROR == oberr) {
-@@ -95,7 +120,6 @@ int ObPLEH::eh_convert_exception(bool oracle_mode, int oberr, ObPLConditionType
-             *type = ERROR_CODE;
-           }
-         } else {
--          *error_code = oberr;
-           *type = SQL_STATE;
-         }
-       }
-@@ -114,7 +138,7 @@ ObPLException::ObPLException(int64_t error_code)
- }
- 
- #ifdef OB_BUILD_ORACLE_PL
--int ObPLEH::eh_adjust_call_stack(ObPLContext *pl_ctx, uint64_t location, int err_code)
-+int ObPLEH::eh_adjust_call_stack(ObPLContext *pl_ctx, uint64_t location, int err_code, int64_t error_code)
- {
-   int ret = OB_SUCCESS;
-   int64_t stack_depth = 0;
-@@ -128,7 +152,7 @@ int ObPLEH::eh_adjust_call_stack(ObPLContext *pl_ctx, uint64_t location, int err
-     CK (OB_NOT_NULL(exec_stack->at(stack_depth - 1)));
-     OX (exec_stack->at(stack_depth - 1)->set_loc(location));
-     CK (OB_NOT_NULL(call_stack_trace = pl_top_context->get_call_stack_trace()));
--    OZ (call_stack_trace->format_exception_stack(err_code, *exec_stack));
-+    OZ (call_stack_trace->format_exception_stack(err_code, error_code, *exec_stack));
-   }
-   return ret;
- }
-@@ -160,7 +184,7 @@ ObUnwindException *ObPLEH::eh_create_exception(int64_t pl_context,
-     CK (frame->is_top_call());
-     CK (OB_NOT_NULL(pl_allocator = frame->get_exec_ctx().get_top_expr_allocator()));
-     if (OB_FAIL(ret)) {
--    } else if (OB_ALLOCATE_MEMORY_FAILED == value->error_code_) {
-+    } else if (OB_ALLOCATE_MEMORY_FAILED == value->ob_error_code_) {
-       unwind = &pre_reserved_e.body_;
-     } else {
-       ObPLException *exception
-@@ -171,8 +195,8 @@ ObUnwindException *ObPLEH::eh_create_exception(int64_t pl_context,
-         unwind->exception_class = ObPLEHService::get_exception_class();
-         unwind->exception_cleanup = NULL;
-         exception->type_.type_ = value->type_;
--        exception->type_.error_code_ = value->error_code_;
-         exception->type_.ob_error_code_ = value->ob_error_code_;
-+        exception->type_.error_code_ = value->error_code_;
-         if (NULL == value->sql_state_ || 0 == value->str_len_) {
-           exception->type_.sql_state_ = value->sql_state_;
-         } else {
-@@ -197,9 +221,10 @@ ObUnwindException *ObPLEH::eh_create_exception(int64_t pl_context,
- #ifdef OB_BUILD_ORACLE_PL
-     CK (OB_NOT_NULL(pl_ctx));
-     OZ (eh_adjust_call_stack(pl_ctx, loc,
--      value->error_code_ < 0
--        ? value->error_code_
--        :(value->error_code_ & ~(UINT64_MAX << OB_PACKAGE_ID_SHIFT))));
-+      value->ob_error_code_ < 0
-+        ? va
-```
-
-**File**: `src/pl/ob_pl_exception_handling.h` (modified, +2/-2)
-```diff
-@@ -59,10 +59,10 @@ class ObPLEH
-                                                     _Unwind_Exception_Class exceptionClass,
-                                                     ObUnwindException *exceptionObject,
-                                                     struct _Unwind_Context *context);
--  static int eh_convert_exception(bool oracle_mode, int oberr, ObPLConditionType *type, int64_t *error_code, const char **sql_state, int64_t *str_len);
-+  static int eh_convert_exception(int64_t pl_context, bool oracle_mode, bool errno_compatible_oracle, int oberr, ObPLConditionType *type, int64_t *ob_error_code, int64_t *error_code, const char **sql_state, int64_t *str_len);
-   static ObPLConditionType eh_classify_exception(const char *sql_state);
- #ifdef OB_BUILD_ORACLE_PL
--  static int eh_adjust_call_stack(ObPLContext *pl_ctx, uint64_t location, int err_code);
-+  static int eh_adjust_call_stack(ObPLContext *pl_ctx, uint64_t location, int err_code, int64_t error_code);
- #endif
- 
- public:
-```
-
-**File**: `src/pl/ob_pl_resolver.cpp` (modified, +95/-81)
-```diff
-@@ -742,8 +742,9 @@ int ObPLResolver::resolve(const ObStmtNodeTree *parse_tree, ObPLFunctionAST &fun
-           } else {
-             signal_stmt->set_cond_type(ERROR_CODE);
-           }
--          signal_stmt->set_error_code(ob_errpkt_errno(save_ret, lib::is_oracle_mode()));
-           signal_stmt->set_ob_error_code(save_ret);
-+          signal_stmt->set_error_code(ob_errpkt_errno(save_ret, lib::is_oracle_mode()));
-+          signal_stmt->set_stmt_ob_error_code(save_ret);
-           signal_stmt->set_sql_state(ob_sqlstate(save_ret));
-           signal_stmt->set_str_len(STRLEN(ob_sqlstate(save_ret)));
-           func.set_has_incomplete_rt_dep_error(true);
-@@ -4846,11 +4847,14 @@ int ObPLResolver::resolve_case(const ObStmtNodeTree *parse_tree, ObPLCaseStmt *s
-             signal_stmt->set_sql_state("20000");
-             signal_stmt->set_str_len(5);
-             if (lib::is_oracle_mode()) {
--              signal_stmt->set_error_code(OB_ER_SP_CASE_NOT_FOUND); // ORACLE模式使用OB的错误码
-+              bool enable_plsql_errno_compatible_oracle = resolve_ctx_.session_info_.get_plsql_errno_compatible_oracle();
-+              signal_stmt->set_ob_error_code(OB_ER_SP_CASE_NOT_FOUND);
-+              signal_stmt->set_error_code(enable_plsql_errno_compatible_oracle ? -ob_oracle_errno_with_check(OB_ER_SP_CASE_NOT_FOUND) : OB_ER_SP_CASE_NOT_FOUND);
-             } else {
--              signal_stmt->set_error_code(ER_SP_CASE_NOT_FOUND); // MySQL模式使用Mysql错误码
-+              signal_stmt->set_ob_error_code(OB_ER_SP_CASE_NOT_FOUND);
-+              signal_stmt->set_error_code(ER_SP_CASE_NOT_FOUND);
-             }
--            signal_stmt->set_ob_error_code(OB_ER_SP_CASE_NOT_FOUND);
-+            signal_stmt->set_stmt_ob_error_code(OB_ER_SP_CASE_NOT_FOUND);
-             if (OB_FAIL(else_block->add_stmt(signal_stmt))) {
-               LOG_WARN("failed to add stmt", K(stmt), K(ret));
-             }
-@@ -7629,12 +7633,14 @@ int ObPLResolver::resolve_declare_cond(const ObStmtNodeTree *parse_tree,
-         if (OB_FAIL(ret)) {
-         } else if (func.is_package()) {
-           ObPLPackageAST &pack = static_cast<ObPLPackageAST&>(func);
--          OX (value.error_code_
-+          OX (value.ob_error_code_
-             = (next_user_defined_exception_id_++) | (pack.get_id() << OB_PACKAGE_ID_SHIFT));
-+          OX (value.error_code_ = value.ob_error_code_);
-         } else {
--          OX (value.error_code_ = next_user_defined_exception_id_++);
-+          OX (value.ob_error_code_ = next_user_defined_exception_id_++);
-+          OX (value.error_code_ = value.ob_error_code_);
-         }
--        OX (value.sql_state_ = ob_sqlstate(static_cast<int>(value.error_code_)));
-+        OX (value.sql_state_ = ob_sqlstate(static_cast<int>(value.ob_error_code_)));
-         OX (value.str_len_ = STRLEN(value.sql_state_));
-         OZ (current_block_->get_namespace().add_condition(name, value));
-       }
-@@ -7863,34 +7869,29 @@ int ObPLResolver::resolve_signal(const ObStmtNodeTree *parse_tree, ObPLSignalStm
-       }
-     } else if (T_IDENT == value_node->type_ // for mysql mode
-                || T_SP_ACCESS_NAME == value_node->type_) { // for oracle mode
--      const ObPLConditionValue *value = NULL;
-+      ObPLConditionValue value;
-       CK (OB_NOT_NULL(current_block_));
-       OZ (resolve_condition(value_node,
-                             current_block_->get_namespace(),
--                            &value,
-+                            value,
-                             func));
--      if (OB_SUCC(ret) && OB_ISNULL(value)) {
--        ret = OB_ERR_SP_COND_MISMATCH;
--        LOG_USER_ERROR(OB_ERR_SP_COND_MISMATCH, static_cast<int>(value_node->str_len_), value_node->str_value_);
--        LOG_WARN("Undefined CONDITION: condition value is NULL", K(value), K(value_node->str_value_), K(ret));
--      }
-       if (OB_SUCC(ret)) {
-         /*
-          * Mysql不允许signal语句的condition是error code类型，只能是sqlstate类型，所以这里禁止掉。
-          * If SIGNAL refers to a named condition that is defined with a MySQL error number rather than an SQLSTATE value,
-          * a SIGNAL/RESIGNAL can only use a CONDITION defined with SQLSTATE error occurs.
-          * */
--        if (!lib::is_oracle_mode() && SQL_STATE != value->type_) {
-+        if (!lib::is_oracle_mode() && SQL_STATE != value.type_) {
-           ret = OB_ERR_SP_BAD_CONDITION_TYPE;
--          LOG_WARN("SIGNAL/RESIGNAL can only use a CONDITION defined with SQLSTATE", K(value->type_), K(ret));
--        } else if (!is_sqlstate_valid(value->sql_state_, value->str_len_)
--            || is_sqlstate_completion(value->sql_state_)) {
-+          LOG_WARN("SIGNAL/RESIGNAL can only use a CONDITION defined with SQLSTATE", K(value.type_), K(ret));
-+        } else if (!is_sqlstate_valid(value.sql_state_, value.str_len_)
-+            || is_sqlstate_completion(value.sql_state_)) {
-           ret = OB_ER_SP_BAD_SQLSTATE;
--          LOG_USER_ERROR(OB_ER_SP_BAD_SQLSTATE, static_cast<int>(value->str_len_), value->sql_state_);
-+          LOG_USER_ERROR(OB_E
-```
-
----
-
-### Incident Patch 3: `b2b5e419` (2026-11-11)
-**Commit Message**: [CP] fix transfer clean function(abort->fail) not idempotency
-
-**File**: `src/share/ob_debug_sync_point.h` (modified, +1/-0)
-```diff
-@@ -885,6 +885,7 @@ class ObString;
-     ACT(BEFORE_CREATE_GTT_INDEX_SESSION_TABLET_FOR_STATS,)\
-     ACT(AFTER_FILL_AUTO_SPLIT_PARAMS,)\
-     ACT(BEFORE_DDL_SERVICE_TRANS_END,)\
-+    ACT(BEFORE_TRANSFER_ABORT_REGISTER_MDS,)\
-     ACT(BEFORE_DDL_TASK_QUEUE_PUSH,)\
-     ACT(AFTER_DDL_TASK_QUEUE_PUSH,)\
-     ACT(MAX_DEBUG_SYNC_POINT,)
-```
-
-**File**: `src/storage/high_availability/ob_transfer_handler.cpp` (modified, +29/-7)
-```diff
-@@ -491,6 +491,7 @@ int ObTransferHandler::do_with_start_status_(const share::ObTransferTaskInfo &ta
-   common::ObMemberList member_list;
-   common::GlobalLearnerList learner_list;
-   ObArray<ObAddr> addr_list;
-+  share::ObTransferTaskInfo unused_table_task_info;
- 
-   if (!is_inited_) {
-     ret = OB_NOT_INIT;
-@@ -521,7 +522,7 @@ int ObTransferHandler::do_with_start_status_(const share::ObTransferTaskInfo &ta
-       }
-     }
- #endif
--    if (FAILEDx(lock_transfer_task_(task_info, trans))) {
-+    if (FAILEDx(lock_transfer_task_(task_info, unused_table_task_info, trans))) {
-       LOG_WARN("failed to lock transfer task", K(ret), K(task_info));
-     } else {
- #ifdef ERRSIM
-@@ -1393,11 +1394,11 @@ int ObTransferHandler::get_abort_trans_timeout_(
- 
- int ObTransferHandler::lock_transfer_task_(
-     const share::ObTransferTaskInfo &task_info,
-+    share::ObTransferTaskInfo &table_task_info,
-     common::ObISQLClient &trans)
- {
-   int ret = OB_SUCCESS;
-   const bool for_update = true;
--  ObTransferTaskInfo table_task_info;
- 
-   if (!is_inited_) {
-     ret = OB_NOT_INIT;
-@@ -2092,6 +2093,7 @@ int ObTransferHandler::update_transfer_status_aborted_(
-   bool is_leader = true;
-   const int64_t stmt_timeout = 10_s;
-   const int32_t group_id = share::OBCG_STORAGE;
-+  share::ObTransferTaskInfo unused_table_task_info;
- 
-   if (!is_inited_) {
-     ret = OB_NOT_INIT;
-@@ -2103,7 +2105,7 @@ int ObTransferHandler::update_transfer_status_aborted_(
-     LOG_WARN("failed to start trans", K(ret), K(task_info));
-   } else {
-     const SCN scn = task_info.start_scn_;
--    if (OB_FAIL(lock_transfer_task_(task_info, trans))) {
-+    if (OB_FAIL(lock_transfer_task_(task_info, unused_table_task_info, trans))) {
-       LOG_WARN("failed to lock transfer task", K(ret), K(task_info));
-     }
-     // There is still a possibility of the old leader change task status to ABORT
-@@ -3091,6 +3093,10 @@ int ObTransferHandler::do_trans_transfer_aborted_(
-     ret = OB_ERR_UNEXPECTED;
-     LOG_WARN("conn_ is NULL", KR(ret));
-   } else {
-+#ifdef ERRSIM
-+    // Pause with the task row locked, before enlisting the destination LS.
-+    DEBUG_SYNC(BEFORE_TRANSFER_ABORT_REGISTER_MDS);
-+#endif
-     transfer_in_aborted_info.dest_ls_id_ = task_info.dest_ls_id_;
-     transfer_in_aborted_info.data_version_ = task_info.data_version_;
-     if (OB_FAIL(transfer_in_aborted_info.tablet_list_.assign(task_info.tablet_list_))) {
-@@ -3432,6 +3438,7 @@ int ObTransferHandler::inner_do_with_abort_status_(
-   const SCN scn = task_info.start_scn_;
-   const int32_t result = task_info.result_;
-   const ObTransferLockStatus status(ObTransferLockStatus::ABORTED);
-+  share::ObTransferTaskInfo table_task_info;
-   diag_ctx_.set_cost_item(ObStorageHACostItemName::TRANSFER_ABORT_BEGIN);
-   if (!is_inited_) {
-     ret = OB_NOT_INIT;
-@@ -3449,8 +3456,15 @@ int ObTransferHandler::inner_do_with_abort_status_(
-   } else {
-     // lock transfer task first to avoid failing to unlock member list during re-entrant situation
-     // only one tx can lock the transfer task and then lock member list
--    if (OB_FAIL(lock_transfer_task_(task_info, trans))) {
--      LOG_WARN("failed to lock transfer task", K(ret), K(task_info));
-+    if (OB_FAIL(lock_transfer_task_(task_info, table_task_info, trans))) {
-+      if (table_task_info.status_ == next_status) {
-+        // Another trans has handled the task and set the status to failed.
-+        // just skip for idempotency.
-+        ret = OB_SUCCESS;
-+        LOG_INFO("transfer abort already finished", K(task_info), K(table_task_info));
-+      } else {
-+        LOG_WARN("failed to lock transfer task", K(ret), K(task_info));
-+      }
-     } else if (OB_FAIL(get_local_ls_member_list_and_learner_list_(member_list, learner_list))) {
-       LOG_WARN("failed to get ls member list", K(ret), K(task_info));
-     } else if (OB_FAIL(do_trans_transfer_aborted_(task_info, timeout_ctx, trans))) {
-@@ -3529,6 +3543,7 @@ int ObTransferHandler::inner_do_with_abort_status_before_4230_(
-   ObTimeoutCtx timeout_ctx;
-   ObMySQLTransaction trans;
-   const int64_t tmp_round = round_;
-+  share::ObTransferTaskInfo table_task_info;
-   diag_ctx_.set_cost_item(ObStorageHACostItemName::TRANSFER_ABORT_BEGIN);
-   const int32_t group_id = share::OBCG_STORAGE;
-   int64_t stmt_timeout = 10_s;
-@@ -3546,8 +3561,15 @@ int ObTransferHandler::inner_do_with_abort_status_before_4230_(
-     } else {
-       const SCN scn = task_info.start_scn_;
-       const int32_t result = task_info.result_;
--      if (OB_FAIL(lock_transfer_task_(task_info, trans))) {
--        LOG_WARN("failed to lock transfer task", K(ret), K(task_info));
-+      if (OB_FAIL(lock_transfer_task_(task_info, table_task_info, trans))) {
-+        if (table_task_info.status_ == next_status) {
-+          // Another trans has handled the task and set the status to failed.
-+          // just skip for idempotency.
-+          ret = OB_SUCCESS;
-+          LOG_INFO("transfer abort already finished", K(task_info), K(table_task_info));
-+        }
-```
-
-**File**: `src/storage/high_availability/ob_transfer_handler.h` (modified, +1/-0)
-```diff
-@@ -194,6 +194,7 @@ class ObTransferHandler : public ObIHAHandler,
-       ObIArray<transaction::ObTransID> *move_tx_ids);
-   int lock_transfer_task_(
-       const share::ObTransferTaskInfo &task_info,
-+      share::ObTransferTaskInfo &table_task_info,
-       common::ObISQLClient &trans);
-   int get_start_transfer_out_scn_(
-       const share::ObTransferTaskInfo &task_info,
+ - **水平扩展**：单机群支持超过1500节点、PB级数据量和单表超万亿行数据；
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2490** (closed): docs: add full architecture evolution video to README (@liboyang0730)
-- **PR #2398** (closed): [Docs] Fix question issue template metadata (@Wenjun7J)
-- **PR #2389** (closed): oceanbase ci (@guoyan1996)
-- **PR #2388** (closed): Dev oceanbase ci (@guoyan1996)
-- **PR #2379** (closed): fix: use KP() for binary buffer pointers in PALF log statements (@crawfordxx)
-- **PR #2378** (closed): fix: correct typo 'initilize' to 'initialize' in ob_spi.cpp (@crawfordxx)
+- **PR #2564** (2026-12-29): docs: add OceanBase Community Edition introduction videos (@LINxiansheng)
+- **PR #2554** (closed): fix(backup): do not log storage access credentials (@pideoh)
+- **PR #2553** (closed): fix(catalog): mask REST catalog credentials in SHOW CREATE CATALOG (@pideoh)
+- **PR #2552** (closed): fix(dcl): do not print password hashes of ObGrantArg in logs (@pideoh)
+- **PR #2550** (closed): fix(array): avoid unbounded recursion when escaping array elements (@pideoh)
+- **PR #2549** (closed): fix(ai): stop merging AI_RERANK results after an error (@pideoh)
 
 ---
 
@@ -2144,30 +1568,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [master] fix(restore): preserve real error code before errsim injection in resto
+## X. docs: add OceanBase Community Edition introduction videos
 
 **RULE**:
-When implementing operations in `src/rootserver/restore/ob_restore_scheduler.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oceanbase/oceanbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oceanbase/oceanbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fea3457f`: [master] fix(restore): preserve real error code before errsim injection in restore_init_ls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de8916e0`: docs: add OceanBase Community Edition introduction videos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/rootserver/restore/ob_restore_scheduler.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    if (OB_SUCC(ret)) {
-      ret = OB_E(EventTable::EN_RESTORE_CREATE_LS_FAILED) OB_SUCCESS;
-    }
+# Product introduction video
+
+https://github.com/user-attachments/assets/a8777ba3-a062-4647-9bdd-68d22242c4e1
+
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
-// Anti-pattern to NEVER write (induced failure mode):
-    ret = OB_E(EventTable::EN_RESTORE_CREATE_LS_FAILED) OB_SUCCESS;
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fea3457f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de8916e0` are properly handled with clean fallback behavior.

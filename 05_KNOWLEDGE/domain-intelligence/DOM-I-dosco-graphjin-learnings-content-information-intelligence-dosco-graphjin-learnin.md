@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T22:23:58.764Z",
+  "timestamp": "2026-12-29T19:55:32.112Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T22:23:58.764Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T19:55:32.112Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-graphjin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `95ca488c`  
+> **Source Version**: `256da46a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T22:23:51.689Z  
+> **Timestamp**: 2026-12-29T19:54:43.746Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:23:51.682Z  
+> **Harvest Timestamp**: 2026-12-29T19:54:43.739Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3263 stars
+- **Stars / Engagement**: 3268 stars
 
 ---
 
@@ -76,7 +76,7 @@ import (
 	"sort"
 	"time"
 
-	gjagent "github.com/dosco/graphjin/agent/v3"
+	gjagent "github.com/dosco/graphjin/agent/v4"
 )
 
 // RescoreRun deterministically recomputes a completed report from its stored
@@ -259,8 +259,8 @@ import (
 	"strings"
 	"time"
 
-	gjagent "github.com/dosco/graphjin/agent/v3"
-	"github.com/dosco/graphjin/agent/v3/internal/methodevidence"
+	gjagent "github.com/dosco/graphjin/agent/v4"
+	"github.com/dosco/graphjin/agent/v4/internal/methodevidence"
 )
 
 type TokenUsage struct {
@@ -492,7 +492,7 @@ import (
 	"strings"
 	"time"
 
-	gjagent "github.com/dosco/graphjin/agent/v3"
+	gjagent "github.com/dosco/graphjin/agent/v4"
 	"github.com/gofrs/flock"
 )
 
@@ -782,6 +782,7 @@ package agent
 
 import (
 	"context"
+	"errors"
 	"regexp"
 	"sort"
 	"strings"
@@ -858,12 +859,38 @@ func (r *leadRun) turnRecord() map[string]any {
 	return record
 }
 
+// An interactive proposal has already been decided by the worker. Supply
+// the same evidence as an unattended turn, including the actual receipt,
+// even when the code omitted it from its final answer.
+func (r *leadRun) proposalRecord() map[string]any {
+	r.mu.Lock()
+	started := r.proposalStarted
+	r.mu.Unlock()
+	if !started {
+		return nil
+	}
+	record := r.turnRecord()
+	if a := r.delegatedApproval(); a != nil && !a.Decided() {
+		record["proposal"] = map[string]any{"status": StatusNeedsApproval, "summary": a.Summary, "check_after_execution": a.Expect}
+	} else {
+		record["proposal"] = map[string]any{"status": "not_held"}
+	}
+	return record
+}
+
 // handDecision makes the hand-off of a step that ends the stage with final()
 // or respond(): the reply stage is given the task of deciding and the turn's
 // record, in place of the task and evidence the code ended on.
 func handDecision(result ax.Value, record map[string]any) {
+	if record == nil {
+		return
+	}
 	if step := stageEnd(result); step != nil {
-		step["args"] = []any{leadDecisionTask, record}
+		task := leadDecisionTask
+		if record["proposal"] != nil {
+			task = "Answer the user from the data agent answers. The proposal record is authoritative. A pending proposal is awaiting approval and its verification starts only after execution. If it was not held, say so."
+		}
+		step["args"] = []any{task, record}
 	}
 }
 
@@ -907,6 +934,21 @@ func discoveredSkills(code string) []ax.Value {
 	return names
 }
 
+// A model answer or catalog result alone cannot justify a corrective write.
+// The action trail also survives a journal replay.
+func (d leadDelegation) verifiedRead() bool {
+	if d.err != nil || d.resp.Status != StatusAnswered || len(d.resp.Errors) > 0 {
+		return false
+	}
+	for _, action := range anySlice(d.resp.Actions) {
+		m := mapValue(action)
+		if executionSucceeded(stringFromMap(m, "tool"), stringFromMap(m, "status"), mapValue(m["summary"])) {
+			return true
+		}
+	}
+	return false
+}
+
 // proposeStated sends the change an unattended reply states to the data
 // agent and returns that delegation. It returns nil when the reply states no
 // change, or when a change this turn asked for is already held: a reply
@@ -920,6 +962,19 @@ func (r *leadRun) proposeStated(ctx context.Context, out ax.Value) *leadDelegati
 	if request == "" || r.readOnly || r.delegatedApproval() != nil {
 		return nil
 	}
+	if r.outcomeMiss {
+		// Only a successful fresh investigation can justify a new proposal.
+		// Do not mistake a previous successful write for current evidence.
+		results := r.results()
+		if len(results) == 0 || len(results) >= leadMaxQuestions {
+			return &leadDelegation{question: request, err: errors.New("a correction requires fresh evidence and remaining question budget")}
+		}
+		for _, d := range results {
+			if !d.verifiedRead() {
+				return &leadDelegation{question: request, err: errors.New("the current facts could not be verified")}
+			}
+		}
+	}
 	key := leadQuestionKey(request)
 	r.mu.Lock()
 	if prior, ok := r.answered[key]; ok {
@@ -932,7 +987,7 @@ func (r *leadRun) proposeStated(ctx context.Context, out ax.Value) *leadDelegati
 	index := r.asked
 	r.mu.Unlock()
 
-	d := r.runOne(ctx, index, request, false)
+	d := r.runDelegate(ctx, DelegateRequest{Index: index, Question: request, Proposal: r.outcomeMiss, StatedChange: true})
 	r.mu.Lock()
 	r.delegations = append(r.delegations, d)
 	if d.err == nil {
@@ -981,12 +1036,11 @@ import (
 func renderWorldConfig(world worldSpec) string {
 	var out strings.Builder
 	fmt.Fprintf(&out, "app_name: %s\n", world.Name)
-	out.WriteString(`mode: dev
-host_port: 0.0.0.0:8084
+	out.WriteString(`mode: agentic
+host_port: 127.0.0.1:8084
 web_ui: true
 log_level: "info"
 log_format: "plain"
-production: false
 default_block: false
 default_limit: 50
 
@@ -995,8 +1049,7 @@ identity:
   admin_roles: ["admin"]
 
 auth:
-  type: none
-  development: true
+  type: jwt
 
 mcp:
   allow_schema_updates: false
@@ -1195,7 +1248,6 @@ func writeWorld(world worldSpec, directory string) error {
 		return fmt.Errorf("%s is not empty; generated worlds are written to a fresh directory", directory)
 	}
 	files := map[string]string{
-		"dev.yml":            renderWorldConfig(world),
 		"schema-ddl/app.ddl": renderWorldDDL(world),
 		"seed/app.js":        renderWorldSeed(world),
 		"README.md":          renderWorldReadme(world),
@@ -1254,7 +1306,8 @@ func pathologyDescription(name string) string {
 		return "one word meaning two things in one schema, with nothing marking which is which"
 	case PathologyLegacyColumns:
 		return "a column that looks authoritative and is stale, so answering from it is wrong and nothing flags it"
-	cas
+	case PathologyNullableGaps:
+		return "fields unset on some rows, so counting rows and 
 ```
 
 ### Core Architecture Module: `core/api.go`
@@ -1281,13 +1334,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/dosco/graphjin/core/v3/fstable"
-	"github.com/dosco/graphjin/core/v3/internal/allow"
-	"github.com/dosco/graphjin/core/v3/internal/graph"
-	"github.com/dosco/graphjin/core/v3/internal/psql"
-	"github.com/dosco/graphjin/core/v3/internal/qcode"
-	"github.com/dosco/graphjin/core/v3/internal/sdata"
-	"github.com/dosco/graphjin/core/v3/openapi"
+	"github.com/dosco/graphjin/core/v4/fstable"
+	"github.com/dosco/graphjin/core/v4/internal/graph"
+	"github.com/dosco/graphjin/core/v4/internal/psql"
+	"github.com/dosco/graphjin/core/v4/internal/qcode"
+	"github.com/dosco/graphjin/core/v4/internal/sdata"
+	"github.com/dosco/graphjin/core/v4/openapi"
 )
 
 type contextkey int
@@ -1315,10 +1367,6 @@ const (
 	IdentityRolesKey
 )
 
-const (
-	APQ_PX = "_apq"
-)
-
 // dbContext holds per-database state for multi-database support.
 // Each database gets its own connection pool, schema discovery, and SQL compiler.
 type dbContext struct {
@@ -1338,14 +1386,12 @@ type graphjinEngine struct {
 	conf                       *Config
 	catalogConf                *Config
 	log                        *_log.Logger
-	fs                         FS
+	schemaCache                SchemaCache
+	dataDir                    string
 	trace                      Tracer
-	allowList                  *allow.List
-	savedQuerySaveHook         SavedQuerySaveHook
 	encryptionKey              [32]byte
 	encryptionKeySet           bool
 	cache                      Cache
-	queries                    sync.Map
 	metadataSnapshots          sync.Map
 	sqliteConflictGetMu        sync.Mutex
 	roles                      map[string]*Role
@@ -1362,9 +1408,6 @@ type graphjinEngine struct {
 	openapiRuntime             *openapi.Runtime
 	abacEnabled                bool
 	subs                       sync.Map
-	prod                       bool
-	prodSec                    bool
-	learn                      bool
 	namespace                  string
 	printFormat                []byte
 	opts                       []Option
@@ -1446,28 +1489,6 @@ type Option func(*graphjinEngine) error
 // internal role, for a specific request context.
 type ReservedRoleAuthorizer func(context.Context, string) bool
 
-// SavedQueryFragment is a fragment captured while saving a named query.
-type SavedQueryFragment struct {
-	Name  string
-	Value []byte
-}
-
-// SavedQuerySaveRequest is passed to SavedQuerySaveHook before dev-mode named
-// query auto-save writes to the configured filesystem allow-list.
-type SavedQuerySaveRequest struct {
-	Namespace  string
-	Name       string
-	Operation  string
-	Query      []byte
-	Fragments  []SavedQueryFragment
-	ActionJSON map[string]json.RawMessage
-}
-
-// SavedQuerySaveHook lets an embedding service redirect dev-mode named-query
-// saves. Returning handled=false preserves the default filesystem allow-list
-// behavior.
-type SavedQuerySaveHook func(context.Context, SavedQuerySaveRequest) (handled bool, err error)
-
 // OnSchemaChange registers a callback that fires when the database schema changes.
 // The callback receives the database name and a hex-encoded hash of the schema.
 // Callbacks also fire once at startup after initial schema discovery.
@@ -1525,30 +1546,8 @@ func (g *GraphJin) fireAllSchemaCallbacks() {
 // NewGraphJin creates the GraphJin struct, this involves querying the database to learn its
 // schemas and relationships
 func NewGraphJin(conf *Config, db *sql.DB, options ...Option) (g *GraphJin, err error) {
-	fs, err := getFS(conf)
-	if err != nil {
-		return
-	}
-
 	g = &GraphJin{done: make(chan bool)}
-	if err = g.newGraphJin(conf, db, nil, fs, options...); err != nil {
-		g = nil
-		return
-	}
-
-	if err = g.initDBWatcher(); err != nil {
-		g = nil
-		return
-	}
-
-	g.fireAllSchemaCallbacks()
-	return
-}
-
-// NewGraphJinWithFS creates the GraphJin struct, this involves querying the database to learn its
-func NewGraphJinWithFS(conf *Config, db *sql.DB, fs FS, options ...Option) (g *GraphJin, err error) {
-	g = &GraphJin{done: make(chan bool)}
-	if err = g.newGraphJin(conf, db, nil, fs, options...); err != nil {
+	if err = g.newGraphJin(conf, db, nil, options...); err != nil {
 		g = nil
 		return
 	}
@@ -1576,7 +1575,57 @@ func (g *GraphJin) getEngine() (*graphjinEngine, error) {
 	return gj, nil
 }
 
-// FilesystemBackend returns the backend insta
+// FilesystemBackend returns the backend instance configured under the
+// given file source name, or false if no such filesystem exists.
+// Useful for callers that want to bypass the GraphQL surface — e.g.
+// the multipart upload parser streaming directly to object storage.
+func (g *GraphJin) FilesystemBackend(name string) (fstable.Backend, bool) {
+	gj, err := g.getEngine()
+	if err != nil {
+		return nil, false
+	}
+	b, ok := gj.fsBackends[name]
+	return b, ok
+}
+
+// InvalidateCacheRefs invalidates response-cache entries associated with the
+// supplied dependency refs. It is a no-op when response caching is disabled.
+func (g *GraphJin) InvalidateCacheRefs(ctx context.Context, refs []RowRef) error {
+	gj, err := g.getEngine()
+	if err != nil {
+		return err
+	}
+	if gj.responseCache == nil || len(refs) == 0 {
+		return nil
+	}
+	return gj.responseCache.InvalidateRows(ctx, refs)
+}
+
+// Close stops GraphJin background tasks. It is safe to call multiple times.
+func (g *GraphJin) Close() {
+	if g == nil || g.done == nil {
+		return
+	}
+
+	g.stopOnce.Do(func() {
+		close(g.done)
+	})
+}
+
+// newGraphJinWithDBInfo creates the GraphJin struct, this involves querying the database to learn its
+// it all starts here
+func (g *GraphJin) newGraphJin(conf *Config,
+	db *sql.DB,
+	dbinfo *sdata.DBInfo,
+	options ...Option,
+) (err error) {
+	if conf == nil {
+		conf = &Config{Debug: true}
+	}
+
+	// Deep-copy mutable slices/maps so that init never mutates the caller's
+	// Config. Without this, NormalizeDatabases, finalizeDatabaseSchema, and
+	// ensureDis
 ```
 
 ### Core Architecture Module: `core/args.go`
@@ -1592,7 +1641,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dosco/graphjin/core/v3/internal/psql"
+	"github.com/dosco/graphjin/core/v4/internal/psql"
 )
 
 // argList function is used to create a list of arguments to pass
@@ -1633,9 +1682,7 @@ func (gj *graphjinEngine) argList(c context.Context,
 		case "user_id", "userID", "userId":
 			if v := c.Value(UserIDKey); v != nil {
 				switch v1 := v.(type) {
-				case string:
-					vl[i] = v1
-				case int:
+				case string, int, int64:
 					vl[i] = v1
 				case float64:
 					vl[i] = int(v1)
@@ -1787,7 +1834,7 @@ func (gj *graphjinEngine) argList(c context.Context,
 
 func (gj *graphjinEngine) sourceModeTrustedIdentityParam(name string) bool {
 	name = strings.ToLower(strings.TrimSpace(name))
-	if name == "" || gj == nil || gj.conf == nil || !gj.conf.IsSourcesUsed() {
+	if name == "" || gj == nil || gj.conf == nil {
 		return false
 	}
 	id := gj.conf.EffectiveIdentityConfig()
@@ -2059,7 +2106,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dosco/graphjin/core/v3/internal/qcode"
+	"github.com/dosco/graphjin/core/v4/internal/qcode"
 )
 
 const (
@@ -2078,7 +2125,7 @@ func (s *gstate) fragmentCacheEnabled(qc *qcode.QCode) bool {
 	if s.r.operation != qcode.QTQuery || s.tx() != nil || s.skipCache {
 		return false
 	}
-	if !s.gj.cacheKeyBuilder.ShouldCache(s.r.name, s.getAPQKey()) {
+	if !s.gj.cacheKeyBuilder.ShouldCache(s.r.name) {
 		return false
 	}
 	return qc == nil || !s.hasOffsetPagination(qc)
@@ -2093,7 +2140,6 @@ func (s *gstate) buildFragmentCacheKey(ctx context.Context, kind string, parts m
 	}
 	parts["namespace"] = s.r.namespace
 	parts["query_name"] = s.r.name
-	parts["apq"] = s.getAPQKey()
 	return s.gj.cacheKeyBuilder.BuildFragment(ctx, kind, s.role, parts)
 }
 
@@ -2179,7 +2225,6 @@ func (s *gstate) scopeDBRefs(dbName string, refs []RowRef) []RowRef {
 	}
 	out := make([]RowRef, 0, len(refs))
 	for _, ref := range refs {
-		ref = ref.Normalize()
 		ref.Source = source
 		ref.Scope = dbName
 		out = append(out, ref)
@@ -2191,7 +2236,7 @@ func (s *gstate) isCodeSQLDatabase(dbName string) bool {
 	if s.gj == nil || s.gj.conf == nil {
 		return false
 	}
-	dbConf, ok := s.gj.conf.Databases[dbName]
+	dbConf, ok := s.gj.conf.Resolved.Databases[dbName]
 	return ok && dbConf.ManagedType == "codesql"
 }
 
@@ -2222,7 +2267,6 @@ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
 	seen := make(map[string]struct{}, len(refs)+len(more))
 	out := make([]RowRef, 0, len(refs)+len(more))
 	for _, ref := range refs {
-		ref = ref.Normalize()
 		key := ref.DependencyKey()
 		if _, ok := seen[key]; ok {
 			continue
@@ -2231,7 +2275,6 @@ func appendUniqueCacheRefs(refs []RowRef, more ...RowRef) []RowRef {
 		out = append(out, ref)
 	}
 	for _, ref := range more {
-		ref = ref.Normalize()
 		key := ref.DependencyKey()
 		if _, ok := seen[key]; ok {
 			continue
@@ -2304,8 +2347,8 @@ func (s *gstate) remoteFragmentCacheOptions(source, scope string) CacheEntryOpti
 	if source != "filesystem" || s.gj == nil || s.gj.conf == nil {
 		return CacheEntryOptions{}
 	}
-	for i := range s.gj.conf.Filesystems {
-		fc := s.gj.conf.Filesystems[i]
+	for i := range s.gj.conf.Resolved.Filesystems {
+		fc := s.gj.conf.Resolved.Filesystems[i]
 		if fc.Name != scope {
 			continue
 		}
@@ -2411,7 +2454,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"fmt"
+	"hash"
 	"sort"
 )
 
@@ -2425,11 +2468,10 @@ func NewCacheKeyBuilder() *CacheKeyBuilder {
 
 // Build creates a cache key from query parameters and context.
 // The key is a SHA256 hash of: query identifier + query text + variables +
-// database scope + user_id + role.
+// database scope + verified caller identity + role.
 func (b *CacheKeyBuilder) Build(
 	ctx context.Context,
 	opName string,
-	apqKey string,
 	query []byte,
 	vars json.RawMessage,
 	role string,
@@ -2437,16 +2479,11 @@ func (b *CacheKeyBuilder) Build(
 ) string {
 	h := sha256.New()
 
-	// Use APQ key if available, otherwise operation name
-	if apqKey != "" {
-		h.Write([]byte("apq:"))
-		h.Write([]byte(apqKey))
-	} else if opName != "" {
-		h.Write([]byte("op:"))
-		h.Write([]byte(opName))
-	} else {
-		return "" // Anonymous queries not cached
+	if opName == "" {
+		return ""
 	}
+	h.Write([]byte("op:"))
+	h.Write([]byte(opName))
 
 	// Include full query text
 	if len(query) > 0 {
@@ -2474,12 +2511,28 @@ func (b *CacheKeyBuilder) Build(
 		h.Write([]byte(database))
 	}
 
-	// Include user_id from context for user isolation
-	if userID := ctx.Value(UserIDKey); userID != nil {
-		fmt.Fprintf(h, ":uid:%v", userID) //nolint:errcheck
+	if !writeCacheIdentity(h, ctx) {
+		return ""
 	}
 
 	return hex.EncodeToString(h.Sum(nil))
+}
+
+// The same login may hold different grants in different accounts. Use
+// the trusted values used by source filters, including the membership
+// instance. An identity we cannot encode must never reuse a shared entry.
+func writeCacheIdentity(h hash.Hash, ctx context.Context) bool {
+	scope := [3]any{ctx.Value(UserIDKey), ctx.Value(IdentityVarsKey), ctx.Value(IdentityRolesKey)}
+	if scope[0] == nil && scope[1] == nil && scope[2] == nil {
+		return true
+	}
+	data, err := json.Marshal(scope)
+	if err != nil {
+		return false
+	}
+	h.Write([]byte(":identity:"))
+	h.Write(data)
+	return true
 }
 
 // BuildFragment creates a cache key for a source-owned execution fragment.
@@ -2501,8 +2554,8 @@ func (b *CacheKeyBuilder) BuildFragment(
 	h.Write([]byte(":role:"))
 	h.Write([]byte(role))
 
-	if userID := ctx.Value(UserIDKey); userID != nil {
-		fmt.Fprintf(h, ":uid:%v", userID) //nolint:errcheck
+	if !writeCacheIdentity(h, ctx) {
+		return ""
 	}
 
 	keys := make([]string, 0, len(parts))
@@ -2529,27 +2582,26 @@ func (b *CacheKeyBuilder) BuildFragment(
 }
 
 // ShouldCache determines if a query should be cached.
-// Only named queries and APQ queries are cached (skip anonymous).
-func (b *CacheKeyBuilder) ShouldCache(opName, apqKey string) bool {
-	return apqKey != "" || opName != ""
+// Only named queries are cached (skip anonymous).
+func (b *CacheKeyBuilder) ShouldCache(opName string) bool {
+	return opName != ""
 }
 
 // BuildCacheKey is a convenience function that builds a cache key
 func BuildCacheKey(
 	ctx context.Context,
 	opName string,
-	apqKey string,
 	query []byte,
 	vars json.RawMessage,
 	role string,
 	databases ...string,
 ) string {
-	return NewCacheKeyBuilder().Build(ctx, opName, apqKey, query, vars, role, databases...)
+	return NewCacheKeyBuilder().Build(ctx, opName, query, vars, role, databases...)
 }
 
 // ShouldCacheQuery is a convenience function that checks if query should be cached
-func ShouldCacheQuery(opName, apqKey string) bool {
-	return NewCacheKeyBuilder().ShouldCache(opName, apqKey)
+func ShouldCacheQuery(opName string) bool {
+	return NewCacheKeyBuilder().ShouldCache(opName)
 }
 
 ```
@@ -2581,854 +2633,1994 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60aa449d` (2026-12-11)
-**Commit Message**: fix(catalog): config recipes tell an agent to send one change
+### Incident Patch 1: `78306efd` (2026-12-29)
+**Commit Message**: Integrate specialist bot capabilities and scoped memory with lead investigation and outcome checks
 
-Every config recipe said a source-mode change needs mode: "preview"
-first, then mode: "apply" with the preview_id. That handshake is only for
-an admin calling gj_config directly: an agent's change is held for
-approval whatever its mode, and approving it previews and applies it. The
-lead read the two-step version relayed by the data agent, asked for a
-preview "without proposing", and the data agent could not run one, so an
-admin's request ended blocked with nothing held (admin-04 on luna).
-
-The recipes now say the agent path first (one mutation, held, stop) and
-keep the preview_id handshake for an admin's own direct call. help:config
-no longer sends an agent to gj_security before a change, and says
-gj_config is read in a query of its own.
-
-The production-hardening recipe said none of hardening was a gj_config
-change. Dev tools, raw queries and source access are: it now carries that
-change and names the parts that stay in the config file. An admin's agent
-had found the drift and given up on fixes it could propose.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/internal/catalog/build.go` (modified, +11/-6)
+**File**: `AGENTIC.md` (modified, +6/-1)
 ```diff
-@@ -245,7 +245,7 @@ var helpTopics = []helpTopic{
- 	{Key: "fragments", Title: "Fragment help", Summary: "Discover reusable GraphQL fragments and import guidance before repeating field selections.", Guide: "Use fragment catalog rows instead of list/search/get fragment tools. Inspect examples_json and details_json for import guidance.", Search: "fragments graphql reusable field selection import list_fragments search_fragments get_fragment", Kinds: []string{"help", "fragment", "table"}, Examples: []string{`query_catalog(where: { kind: { eq: "fragment" } })`, `query_catalog(id: "help:fragments")`}, Next: []string{"query_catalog"}, Replaces: []string{"list_fragments", "search_fragments", "get_fragment"}},
- 	{Key: "workflows", Title: "Workflow help", Summary: "Discover reusable workflows, variable schemas, execution policy, and workflow control-plane guidance.", Guide: "Use workflow catalog rows instead of get_workflow_guide/execute_workflow. Execute through gj_workflow_execution(insert) when policy allows it.", Search: "workflow reusable variables execution gj_workflow_execution get_workflow_guide execute_workflow", Kinds: []string{"help", "workflow", "system_capability", "capability"}, Examples: []string{`query_catalog(where: { kind: { eq: "workflow" } })`, `mutation { gj_workflow_execution(insert: { workflow_name: "...", variables: {} }) { status result_json error duration_ms } }`}, Next: []string{"query_catalog", "execute_saved_query"}, Replaces: []string{"get_workflow_guide", "execute_workflow"}},
- 	{Key: "workflow_runtime", Title: "Workflow runtime help", Summary: "Learn JavaScript workflow runtime concepts, callable tool guidance, and safety constraints.", Guide: "Use workflow runtime help rows instead of get_js_runtime_api. Runtime guidance is catalog-backed so it stays aligned with the active sources-mode tool surface.", Search: "javascript workflow runtime goja gj tools queryCatalog executeSavedQuery get_js_runtime_api", Kinds: []string{"help", "workflow", "capability", "system_capability"}, Examples: []string{`query_catalog(id: "help:workflow_runtime")`, `query_catalog(search: "workflow runtime goja tools")`}, Next: []string{"query_catalog"}, Replaces: []string{"get_js_runtime_api"}},
--	{Key: "config", Title: "Config help", Summary: "Discover redacted configuration documentation, roles, permissions, sources, and safe config update guidance.", Guide: "For a concrete operator request, start with query_catalog(search: \"<user instruction>\") so config_recipe rows can route the model to preflight, apply, and verify steps. Use config catalog rows instead of get_config_docs. Policy changes (roles, table access, blocked tables and columns, GraphJin roots) are config changes: config_recipe rows explain their preflight, stop conditions, and verification. Read gj_config only when permitted, check gj_security before config writes, and query gj_runtime before and after a config change.", Search: "config docs sources roles permissions redacted update gj_config recipe add role access artifacts policy block get_config_docs", Kinds: []string{"help", "config_recipe", "config", "system_capability", "capability"}, Examples: []string{`query_catalog(search: "add role from jwt")`, `query_catalog(search: "make audit_logs admin only")`, `query_catalog(search: "block internal_events")`, `query_catalog(id: "help:config")`}, Next: []string{"query_catalog"}, Replaces: []string{"get_config_docs"}},
-+	{Key: "config", Title: "Config help", Summary: "Discover redacted configuration documentation, roles, permissions, sources, and safe config update guidance.", Guide: "For a concrete operator request, start with query_catalog(search: \"<user instruction>\") so config_recipe rows can route the model to preflight, apply, and verify steps. Use config catalog rows instead of get_config_docs. Policy changes (roles, table access, blocked tables and columns, GraphJin roots) are config changes: config_recipe rows explain their preflight, stop conditions, and verification. Read gj_config only when permitted, in a query of its own: it cannot share a request with gj_security or gj_runtime. A gj_config change validates itself and lists the high or critical findings it adds, so it needs no gj_security read first; from an agent it is one mutation, held for an admin's approval. Verify an applied change with gj_security and gj_runtime.", Search: "config docs sources roles permissions redacted update gj_config recipe add role access artifacts policy block get_config_docs", Kinds: []string{"help", "config_recipe", "config", "system_capability", "capability"}, Examples: []string{`query_catalog(search: "add role from jwt")`, `query_catalog(search: "make audit_logs admin only")`, `query_catalog(search: "block internal_events")`, `query_catalog(id: "help:config")`}, Next: []string{"query_catalog"}, Replaces: []string{"get_config_docs"}},
- 	{Key: "security", Title: "Security help", Summary: "Discover gj_security guidance, policy rows, findings, severity filt
-```
-
-**File**: `core/internal/catalog/build_test.go` (modified, +40/-1)
-```diff
-@@ -785,7 +785,7 @@ func TestConfigRecipesApplyVsUnsupported(t *testing.T) {
+@@ -340,10 +340,15 @@ from the graph as the caller:
+ - The run records the memories and skills it used (`gj_thread_run.used_skills`,
+   `used_memories`, and the response's `skills` and `memories`).
  
- 	// secret-bearing / cross-cutting settings are unsupported via gj_config and
- 	// route to config-file/CLI guidance instead of an apply payload
--	for _, id := range []string{"recipe.config.enable_jwt_auth", "recipe.config.enable_redis_caching", "recipe.config.enable_uploads", "recipe.config.production_hardening"} {
-+	for _, id := range []string{"recipe.config.enable_jwt_auth", "recipe.config.enable_redis_caching", "recipe.config.enable_uploads"} {
- 		card, ok := findCatalogCard(snap, id)
- 		if !ok {
- 			t.Fatalf("missing recipe %s", id)
-@@ -1021,3 +1021,42 @@ func TestNonFileSourceCardKeepsCapabilityExamples(t *testing.T) {
- 		t.Fatalf("code source examples should stay capability lines: %s", card.ExamplesJSON)
- 	}
- }
++Every membership has a fixed primary bot. Select a specialist for a thread or
++mention one for a turn. A specialist starts with private notes per membership,
++bot and label. Its user can turn memory off or share selected or all personal
++memories for reading in chat. New notes stay with that specialist.
 +
-+// An agent's config change is one mutation, held for an admin's approval,
-+// which previews and applies it. A recipe that told it to preview first sent
-+// an admin's agent round a preview it could not run without proposing, so
-+// every recipe says the agent path first and keeps the preview_id handshake
-+// for an admin's own direct call.
-+func TestConfigRecipesTellAnAgentToSendOneChange(t *testing.T) {
-+	snap := BuildWithOptions(&MetadataSnapshot{}, nil, BuildOptions{EnabledTools: []string{"query_catalog"}})
-+	for _, card := range snap.Cards {
-+		if card.Kind != "config_recipe" {
-+			continue
-+		}
-+		var state map[string]any
-+		if err := json.Unmarshal([]byte(card.SafetyJSON), &state); err != nil {
-+			t.Fatal(err)
-+		}
-+		send, _ := state["send_change"].(string)
-+		if !strings.Contains(send, "ONE gj_config mutation") || !strings.Contains(send, "no separate preview") {
-+			t.Fatalf("recipe %s does not tell an agent to send one change: %q", card.ID, send)
-+		}
-+		if direct, _ := state["admin_direct_call"].(string); !strings.Contains(direct, "preview_id") {
-+			t.Fatalf("recipe %s lost the admin's own preview/apply handshake: %q", card.ID, direct)
-+		}
-+		if _, ok := state["preview_required"]; ok {
-+			t.Fatalf("recipe %s still says a preview is required first", card.ID)
-+		}
-+	}
-+	help, ok := findCatalogCard(snap, "help:config")
-+	if !ok {
-+		t.Fatal("expected help:config")
-+	}
-+	text := help.Summary + help.SafetyJSON + help.ExamplesJSON + help.EvidenceJSON
-+	for _, d := range detailsForCard(snap, "help:config") {
-+		text += d.Content + d.DataJSON
-+	}
-+	if strings.Contains(text, "check gj_security before config writes") || !strings.Contains(text, "query of its own") {
-+		t.Fatalf("help:config still sends an agent to gj_security before a change, or lets it mix roots: %s", text)
-+	}
-+}
+ The console manages library skills, memories and agent profiles through
+ `gj_artifacts`. Conversations use `gj_thread`, `gj_thread_message` and
+ `gj_thread_run`. [Bot capabilities](docs/LEAD-EXTENSIONS.md) let setup admins,
+-account admins and individual members choose which bots receive skills,
++account admins and individual members distribute specialists and choose which bots receive skills,
+ instructions, reference material, built-in tools and MCP connectors. Members can recommend a definition for account approval.
+ Account admins can limit access by label. Each user connects by default.
+ A definition can instead require an account or setup admin to supply a
 ```
 
-**File**: `serv/agent_config_guard_test.go` (modified, +41/-0)
+**File**: `docs/LEAD-EXTENSIONS.md` (modified, +38/-9)
 ```diff
-@@ -847,3 +847,44 @@ func TestAgentStatusShowsTheAdminProfileARunGets(t *testing.T) {
- 		t.Fatalf("an admin's status shows role %q, roots %v", status.RoleClass, status.AvailableSystemRoots)
- 	}
- }
+@@ -4,21 +4,43 @@ Use **Setup → Capabilities** to manage installation definitions. Use **Bots 
+ 
+ **Library** shows who manages each item, who can use it, which bots receive it and which connection it uses. Open an item to inspect its instructions or its provider and tool settings. **Catalog** lets you search templates by name, purpose or type. **Review template** opens an editable copy in **Add**. Saving a connector leaves it disconnected until its designated owner connects and chooses tools. Browsing never contacts a provider. Use **Add** to start from scratch. **Review** shows pending recommendations to account admins.
+ 
+-Open **Bots → Effective access** to see what you can use in a new web chat. Choose the default lead or a custom bot, or open **Effective access** from a bot’s details. Switching the preview leaves your default bot unchanged. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
++Open **Bots → Effective access** to see what you can use in a new web chat. Choose the primary bot or a custom bot, or open **Effective access** from a bot’s details. Switching the preview does not start or change a chat. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
+ 
+ For example, an account admin can add a support handbook skill for all custom bots, then add a ticket search connector for selected bots. In the bot editor, select the connector for the support bot. Each support agent connects their own ticket account and chooses the read tools to allow. The handbook is available to other custom bots. Ticket search stays with the selected bots.
+ 
+ ## What you can add
+ 
+-| Type | What a matching bot receives |
++| Type | What it provides |
+ | --- | --- |
++| Bot | A specialist you can select for a conversation. Bots cannot call other bots. |
+ | Skill | Instructions it can load for a particular task. Templates include shift handoff, metric investigation and customer briefing. |
+ | Instructions | Guidance on every matching turn, alongside the bot’s own instructions. |
+ | Knowledge | A saved copy of reference text. Paste text or import a text or Markdown file up to 8 KB. Changes to the original file do not sync. |
+ | Built-in tool | A rule limiting where **Save memories** or **Schedule follow-ups** is available. Existing server settings and permissions still apply. Removing a rule restores inherited access. |
+ | MCP connector | Selected tools from a remote server. The catalog includes OAuth templates for [Linear](https://linear.app/docs/mcp) and [Notion](https://developers.notion.com/docs/get-started-with-mcp). |
+ 
+-Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the default lead for that scope.
++Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the primary bot for that scope.
 +
-+// The production-hardening recipe's change is the one an admin's agent sends
-+// as written: it is held, and approving it turns off the dev tools and raw
-+// queries and tightens the source's access. The recipe once said none of
-+// hardening was a gj_config change, and an admin's agent gave up on fixes it
-+// could have proposed.
-+func TestProductionHardeningRecipeChangeIsHeldAndApplies(t *testing.T) {
-+	svc, rt := configApprovalService(t, func(c *Config) { c.Serv.MCP.AllowDevTools = true })
-+	snap, err := svc.catalogSnapshot()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	card, ok := snap.Card("recipe.config.production_hardening")
-+	if !ok || card.GraphQLMutation == "" {
-+		t.Fatalf("the hardening recipe has no change to send: %+v", card)
-+	}
-+	query := strings.NewReplacer("<catalog_revision>", snap.Revision, "<source>", "main").Replace(card.GraphQLMutation)
++## The primary bot and specialists
 +
-+	admin := configAdminCtx()
-+	out, approval, err := rt.ProposeWrite(withAgentCaller(admin), map[string]any{"query": query})
-+	if err != nil || approval == nil {
-+		t.Fatalf("the recipe's change was not held: approval=%+v out=%v err=%v", approval, out, err)
-+	}
-+	if !svc.conf().Serv.MCP.AllowDevTools {
-+		t.Fatal("the held change was applied before approval")
-+	}
-+	settled, err := svc.decideApproval(admin, approval.ID, "approve", approval.Hash)
-+	if err != nil {
-+		t.Fatalf("approve: %v", err)
-+	}
-+	if stringMapValue(settled, "status") != approvalStatusExecuted {
-+		t.Fatalf("the approved hardening change did not apply: %v", settled)
-+	}
-+	conf := svc.conf()
-+	if conf.Serv.MCP.AllowDevTools || conf.Serv.MCP.AllowRawQueries {
-+		t.Fatalf("dev tools or raw queries are still on: dev_tools=%v raw=%v", conf.Serv.MCP.AllowDevTools, conf.Serv.MCP.AllowRawQueries)
-+	}
-+	if got := conf.Core.Sources[0].Access; got.Read != "authenticated" || got.Write != "blocked" || got.Delete != "blocked" {
-+		t.Fatalf("the source's access was not tightened: %+v", got)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `773d94c9` (2026-12-10)
-**Commit Message**: fix(mcp): connect instructions do not name server roots a caller may not see
-
-The catalog, capability profile and tool descriptions already hid gj_config,
-gj_security and gj_runtime from a non-admin who may not read them. The
-instructions an MCP client receives on connect did not: they were one static
-guide, set once when the shared HTTP server was built (with an anonymous
-context), and named all three roots, their help cards and the config recipes
-to every caller.
-
-The compat server now builds the initialize (and discover) instructions from
-the connecting caller's context. For a caller with hidden server roots, the
-guide loses each root from sentences that say something else too, drops the
-lines that are only about it, and renumbers its steps. An admin still gets
-the full guide. The caller-aware block at the top now also describes the
-caller who connected rather than the anonymous startup context.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `AGENTIC.md` (modified, +4/-2)
-```diff
-@@ -212,8 +212,10 @@ admin approves it in the console and the configuration has not changed since
- (otherwise the approval fails and the agent proposes again). Any other marked
- `gj_config` write is refused, and a non-admin's proposal holds nothing. A
- caller who may not read `gj_config` (and is not an admin) is not told it
--exists: its catalog, search and capability profile have no config cards,
--recipes or root; `gj_config` answers as a missing table; and its agent gets no
-+exists: its catalog, search, capability profile and the instructions an MCP
-+client receives on connect have no config cards, recipes or root (the same
-+holds for `gj_security` and `gj_runtime`); `gj_config` answers as a missing
-+table; and its agent gets no
- admin guide or rule, only a generic line that changing how the server is set up
- is not available. Optional
- `agent.selection` uses a separate Ax decision model to select roots from the
-```
-
-**File**: `serv/internal/mcpcompat/server/server.go` (modified, +24/-7)
-```diff
-@@ -29,6 +29,7 @@ type ServerTool struct {
- 
- type serverOptions struct {
- 	instructions       string
-+	instructionsFunc   func(context.Context) string
- 	toolFilter         ToolFilter
- 	subscribeHandler   SubscribeHandler
- 	unsubscribeHandler SubscribeHandler
-@@ -47,6 +48,13 @@ func WithInstructions(value string) ServerOption {
- 	return func(o *serverOptions) { o.instructions = value }
- }
- 
-+// WithInstructionsFunc builds the instructions from the context of each
-+// initialize (or discover) request, so one shared server can describe itself
-+// to each caller as that caller may see it.
-+func WithInstructionsFunc(fn func(context.Context) string) ServerOption {
-+	return func(o *serverOptions) { o.instructionsFunc = fn }
-+}
++The primary bot is fixed for each membership. New chats start there unless you explicitly choose a specialist. The primary bot has no capability record, and the old `/profiles/default` preference endpoint has been removed. A chat with no profile still receives the capabilities targeted to the primary bot or all bots.
 +
- func WithToolFilter(filter ToolFilter) ServerOption {
- 	return func(o *serverOptions) { o.toolFilter = filter }
- }
-@@ -59,10 +67,11 @@ func WithSubscribeHandler(subscribe, unsubscribe SubscribeHandler) ServerOption
- }
- 
- type MCPServer struct {
--	sdk        *sdk.Server
--	toolFilter ToolFilter
--	mu         sync.RWMutex
--	tools      map[string]*ServerTool
-+	sdk              *sdk.Server
-+	toolFilter       ToolFilter
-+	instructionsFunc func(context.Context) string
-+	mu               sync.RWMutex
-+	tools            map[string]*ServerTool
- }
- 
- type sessionContextKey struct{}
-@@ -87,9 +96,10 @@ func NewMCPServer(name, version string, opts ...ServerOption) *MCPServer {
- 		}
- 	}
- 	s := &MCPServer{
--		sdk:        sdk.NewServer(&sdk.Implementation{Name: name, Version: version}, sdkOpts),
--		toolFilter: cfg.toolFilter,
--		tools:      map[string]*ServerTool{},
-+		sdk:              sdk.NewServer(&sdk.Implementation{Name: name, Version: version}, sdkOpts),
-+		toolFilter:       cfg.toolFilter,
-+		instructionsFunc: cfg.instructionsFunc,
-+		tools:            map[string]*ServerTool{},
- 	}
- 	s.sdk.AddReceivingMiddleware(s.receivingMiddleware)
- 	return s
-@@ -109,6 +119,10 @@ func (s *MCPServer) receivingMiddleware(next sdk.MethodHandler) sdk.MethodHandle
- 			return result, err
- 		}
- 		switch r := result.(type) {
-+		case *sdk.InitializeResult:
-+			if s.instructionsFunc != nil {
-+				r.Instructions = s.instructionsFunc(ctx)
-+			}
- 		case *sdk.ListToolsResult:
- 			if s.toolFilter != nil {
- 				tools := make([]compat.Tool, 0, len(r.Tools))
-@@ -131,6 +145,9 @@ func (s *MCPServer) receivingMiddleware(next sdk.MethodHandler) sdk.MethodHandle
- 		case *sdk.ReadResourceResult:
- 			privateCache(&r.Cacheable)
- 		case *sdk.DiscoverResult:
-+			if s.instructionsFunc != nil {
-+				r.Instructions = s.instructionsFunc(ctx)
-+			}
- 			privateCache(&r.Cacheable)
- 		}
- 		return result, nil
++Use **Add → Bot** for a specialist with instructions and up to eight selected capabilities. Use **New bot** for the full editor, including test questions, drafts, library skills and multi-account publishing. Both appear in **Capabilities → Library**. Open a submitted bot revision from **Review** to test it before publishing. Credentials and personal notes stay with their owners.
++
++A bot’s target controls whether it appears in each eligible member’s picker. **Required** keeps it in the list. **Added by default** allows the member to remove it. **Available to add** requires the member to choose **Add to my bots**. Removing a bot from your list keeps your private notes. Account admins can suspend a shared bot for their account. The audience, suspension and assignment are checked again when a bot is used.
++
++## Memory for one person and one bot
++
++Open **Bots → Details** to change memory access. The cho
 ```
 
-**File**: `serv/mcp.go` (modified, +8/-0)
+**File**: `serv/agent.openapi.json` (modified, +82/-83)
 ```diff
-@@ -151,6 +151,14 @@ func (s *graphjinService) newMCPServerWithContext(ctx context.Context) *mcpServe
+@@ -274,6 +274,18 @@
+         },
+         "type": "object"
+       },
++      "AgentBotConfig": {
++        "additionalProperties": false,
++        "properties": {
++          "extension_ids": {
++            "items": {
++              "type": "string"
++            },
++            "type": "array"
++          }
++        },
++        "type": "object"
++      },
+       "AgentBotPublication": {
+         "additionalProperties": false,
+         "properties": {
+@@ -486,6 +498,9 @@
+             },
+             "type": "array"
+           },
++          "distribution": {
++            "type": "string"
++          },
+           "limited": {
+             "type": "boolean"
+           },
+@@ -514,6 +529,9 @@
+           "auth": {
+             "type": "string"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "client_id": {
+             "type": "string"
+           },
+@@ -1603,6 +1621,8 @@
+           "action": {
+             "enum": [
+               "create",
++              "assign",
++              "unassign",
+               "retarget",
+               "recommend",
+               "withdraw",
+@@ -1634,6 +1654,9 @@
+           "auth": {
+             "type": "string"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "client_id": {
+             "type": "string"
+           },
+@@ -1774,6 +1797,9 @@
+       "AgentExtensionView": {
+         "additionalProperties": false,
+         "properties": {
++          "assigned": {
++            "type": "boolean"
++          },
+           "audience": {
+             "enum": [
+               "all",
+@@ -1802,6 +1828,9 @@
+             },
+             "type": "array"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "can_govern": {
+             "type": "boolean"
+           },
+@@ -1852,6 +1881,9 @@
+           "name": {
+             "type": "string"
+           },
++          "profile_backed": {
++            "type": "boolean"
++          },
+           "restricted": {
+             "type": "boolean"
+           },
+@@ -5944,87 +5976,6 @@
+       },
+       "x-graphjin-feature": "metrics"
+     },
+-    "/api/v1/agent/profiles/default": {
+-      "get": {
+-        "operationId": "getDefaultBot",
+-        "responses": {
+-          "200": {
+-            "content": {
+-              "application/json": {
+-                "schema": {
+-                  "properties": {
+-                    "profile": {
+-                      "description": "The bot ID or an empty string for no bot.",
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "profile"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "Default for new chats."
+-          }
+-        },
+-        "summary": "Read your default bot for this account",
+-        "tags": [
+-          "agent"
+-        ]
+-      },
+-      "put": {
+-        "operationId": "setDefaultBot",
+-        "requestBody": {
+-          "content": {
+-            "application/json": {
+-              "schema": {
+-                "properties": {
+-                  "profile": {
+-                    "description": "The bot ID or an empty string for no bot.",
+-                    "type": "string"
+-                  }
+-                },
+-                "required": [
+-                  "profile"
+-                ],
+-                "type": "object"
+-              }
+-            }
+-          },
+-          "required": true
+-        },
+-        "responses": {
+-          "204": {
+-            "description": "Preference saved."
+-          },
+-          "404": {
+-            "content": {
+-              "application/json": {
+-                "schema": {
+-                  "properties": {
+-                    "error": {
+-                      "description": "What went wrong.",
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "error"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "The bot is unavailable."
+-          }
+-        },
+-        "summary": "Set or clear the bot for new chats",
+-        "tags": [
+-          "agent"
+-        ]
+-      },
+-      "x-graphjin-feature": "profiles"
+-    },
+     "/api/v1/agent/profiles/extensions": {
+       "get": {
+         "operationId": "getLeadExtensions",
+@@ -6397,7 +6348,7 @@
+             "description": "Could not load access settings."
+           }
+         },
+-        "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.",
++        "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.",
+         "tags": [
+           "agent"
+         ]
+@@ -6416,6 +6367,14
+```
+
+**File**: `serv/agent_openapi_test.go` (modified, +6/-17)
+```diff
+@@ -48,6 +48,7 @@ type agentRequestDoc struct {
+ 
+ // Each schema name a reflected Go type gets in components.schemas.
+ var agentOpenAPITypeNames = map[reflect.Type]string{
++	reflect.TypeOf(botConfig{}):             "AgentBotConfig",
+ 	reflect.TypeOf(extensionDefinition{}):   "AgentCapabilityTemplate",
+ 	reflect.TypeOf(capabilityKind{}):        "AgentCapabilityKind",
+ 	reflect.TypeOf(capabilityRule{}):        "AgentCapabilityRule",
+@@ -257,7 +258,6 @@ func agentOpenAPIPaths() map[string]any {
+ 	}
+ 	text := func(description string) map[string]any { return prop("string", description) }
+ 	botID := []any{pathParam("profile_id", "The agent_profile artifact ID.")}
+-	preference := objectOf(map[string]any{"profile": text("The bot ID or an empty string for no bot.")}, "profile")
+ 	revision := prop("integer", "Exact revision being reviewed.")
+ 	shareThread := map[string]any{"name": "thread", "in": "query", "required": true, "schema": prop("string", "The thread ID.")}
+ 	shareMode := map[string]any{"enum": []string{"prefix", "summary", "full"}}
+@@ -423,18 +423,6 @@ func agentOpenAPIPaths() map[string]any {
+ 				},
  			},
- 		),
- 		server.WithInstructions(mcpServerInstructions(s.conf(), startupProfile)),
-+		// One HTTP server answers every caller, so its instructions are built
-+		// per connecting caller rather than once for the startup context.
-+		server.WithInstructionsFunc(func(callCtx context.Context) string {
-+			if ms == nil {
-+				return mcpServerInstructions(s.conf(), startupProfile)
-+			}
-+			return ms.instructionsFor(callCtx)
-+		}),
- 	)
- 
- 	// Copy the startup policy captured before any MCP mutation. A new MCP
+ 		},
+-		routeAgentProfiles + "/default": map[string]any{
+-			"x-graphjin-feature": "profiles",
+-			"get": map[string]any{
+-				"operationId": "getDefaultBot", "tags": agentTag, "summary": "Read your default bot for this account",
+-				"responses": map[string]any{"200": jsonResponse("Default for new chats.", preference)},
+-			},
+-			"put": map[string]any{
+-				"operationId": "setDefaultBot", "tags": agentTag, "summary": "Set or clear the bot for new chats",
+-				"requestBody": body(preference),
+-				"responses":   map[string]any{"204": map[string]any{"description": "Preference saved."}, "404": jsonResponse("The bot is unavailable.", errorBody())},
+-			},
+-		},
+ 		routeAgentProfiles + "/publication": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+@@ -457,7 +445,7 @@ func agentOpenAPIPaths() map[string]any {
+ 		routeAgentProfiles + "/{profile_id}/access": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+-				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.", "parameters": botID,
++				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.", "parameters": botID,
+ 				"responses": map[string]any{
+ 					"200": jsonResponse("Effective access for the current member.", ref("AgentEffectiveAccess")),
+ 					"403": jsonResponse("Access unavailable.", errorBody()),
+@@ -470,15 +458,16 @@ func agentOpenAPIPaths() map[string]any {
+ 		routeAgentProfiles + "/{profile_id}/memory": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+-				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": botID,
++				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": append(botID, map[string]any{"name": "choices", "in": "query", "schema": text("Set to 1 to include personal notes available for selection.")}),
+ 				"responses": map[string]any{"200": jsonResponse("Your notes.", objectOf(map[string]any{
+ 					"enabled": prop("boolean", "Whether memory is enabled."), "can_suggest": prop("boolean", "Whether a note can be proposed as bot knowledge."),
++					"mode": text("off, private, selected or personal."), "selected": map[string]any{"type": []string{"array", "null"}, "items": text("Revision-bound selection key.")}, "choices": map[string]any{"type": []string{"array", "null"}, "items": prop("object", "Personal note with selection key.")},
+ 					"memories": arrayOf(objectOf(map[string]any{"id": text("Note ID."), "content": text("Note."), "updated_at": text("RFC 3339.")})),
+ 				}, "enabled"))},
+ 			},
+ 			"post": map[string]any{
+-				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Remember or forget a private note", "parameters": botID,
+-				"requestBody": body(objectOf(map[string]any{"content": text("New note."), "forget": text("ID of a note to remove.")})),
++				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Save or forget a note, or set personal memory access for this bot", "parameters": botID,
++				"requestBody": body(objectOf(map[string]any{"mode": map[string]any{"type": "string", "enum": []string{"private", "off", "selected", "personal"}}, "selected": arrayOf(text("Personal note selection key.")), "content": text("New note."), "forget": text("ID of a note to remove.")})),
+ 				"responses":   map[string]any{"204": map[string]any{"description": "Memory updated."}},
+ 			},
+ 		},
 ```
 
-**File**: `serv/mcp_instructions.go` (modified, +80/-1)
+**File**: `serv/agent_profiles.go` (modified, +3/-7)
 ```diff
-@@ -1,6 +1,11 @@
- package serv
- 
--import "strings"
-+import (
-+	"context"
-+	"slices"
-+	"strconv"
-+	"strings"
-+)
- 
- func mcpServerInstructions(conf *Config, profiles ...*MCPCapabilityProfile) string {
- 	if conf != nil && conf.mcpDisabled() {
-@@ -13,6 +18,80 @@ func mcpServerInstructions(conf *Config, profiles ...*MCPCapabilityProfile) stri
- 	return mcpCallerAwareInstructionBlock(profile) + catalogServerInstructions
+@@ -155,7 +155,7 @@ func (h artifactControlPlane) upsertAgentProfile(ctx context.Context, root core.
+ 			tier = annotationTierObserved
+ 		}
+ 	} else if source := stringInput(root.Input, "target_ref", ""); source != "" {
+-		live, err := s.visibleProfileRow(ctx, source)
++		live, err := s.visibleProfileArtifact(ctx, source)
+ 		if err != nil || live == nil || s.workspaceDirectory == nil || !s.workspaceRowAllowed(ctx, live) ||
+ 			stringMapValue(live, "tier") != annotationTierApproved || profileRunsAs(live) != "" {
+ 			return nil, errProfileNotFound
+@@ -237,8 +237,8 @@ func (s *graphjinService) enforceProfileLimit(ctx context.Context, ownerID strin
+ 	return nil
  }
  
-+// instructionsFor is what the server tells the caller in ctx when it
-+// connects: its own surface, and the catalog guide without the server roots
-+// it may not know exist.
-+func (ms *mcpServer) instructionsFor(ctx context.Context) string {
-+	ctx = ms.effectiveContext(ctx)
-+	text := mcpServerInstructions(ms.config(), ms.callerCapabilityProfile(ctx, false))
-+	if hidden := ms.hiddenServerRoots(ctx); len(hidden) != 0 {
-+		text = withoutHiddenServerRoots(text, hidden)
-+	}
-+	return text
-+}
-+
-+// hiddenRootEdits take a hidden root out of the guide's sentences that also
-+// say something the caller still needs. Whatever still names the root after
-+// these edits is dropped line by line.
-+var hiddenRootEdits = map[string][][2]string{
-+	"gj_config": {
-+		{"relationship, workflow, language, config_recipe, config, policy, capability", "relationship, workflow, language, policy, capability"},
-+		{"query gj_runtime before workflow, config, or schema actions", "query gj_runtime before workflow or schema actions"},
-+		{"control-plane GraphQL mutations for workflow/config actions after discovery", "control-plane GraphQL mutations for workflow actions after discovery"},
-+		{"gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: \"current\", update: ...) for config changes.", "gj_watch(insert/update/delete) including flow_review_json and action_review_json, and gj_watch_event(update) for the watch inbox."},
-+		{"; use catalog/config rows for schema refresh guidance", "; use catalog rows for schema refresh guidance"},
-+		{` | "config"`, ""},
-+		{"detailed gj_security, gj_config, and gj_workflow.code require", "detailed gj_security and gj_workflow.code require"},
-+		{"before guarded workflow/config/schema actions", "before guarded workflow/schema actions"},
-+		{"Control-plane GraphQL mutation roots own workflow/config verbs: gj_workflow, gj_workflow_execution, and gj_config.", "Control-plane GraphQL mutation roots own workflow verbs: gj_workflow and gj_workflow_execution."},
-+	},
-+	"gj_security": {
-+		{` | "security"`, ""},
-+	},
-+	"gj_runtime": {
-+		{"return to catalog items or gj_runtime when", "return to catalog items when"},
-+		{` | "runtime"`, ""},
-+	},
-+}
-+
-+// hiddenRootMarkers are the words, beyond the root's own name, that tell a
-+// reader the root exists: its help card, and for config its recipe kind.
-+var hiddenRootMarkers = map[string][]string{
-+	"gj_config":   {"help:config", "config_recipe"},
-+	"gj_security": {"help:security"},
-+	"gj_runtime":  {"help:runtime"},
-+}
-+
-+// withoutHiddenServerRoots rewrites the guide for a caller who may not know
-+// the hidden server roots exist (serverSurfaceRoots): a sentence that also
-+// says something else loses the root, and a line about the root goes.
-+func withoutHiddenServerRoots(text string, hidden []string) string {
-+	var markers []string
-+	for _, root := range hidden {
-+		for _, edit := range hiddenRootEdits[root] {
-+			text = strings.ReplaceAll(text, edit[0], edit[1])
-+		}
-+		markers = append(markers, root)
-+		markers = append(markers, hiddenRootMarkers[root]...)
-+	}
-+	lines := strings.Split(text, "\n")
-+	lines = slices.DeleteFunc(lines, func(line string) bool {
-+		return slices.ContainsFunc(markers, func(marker string) bool { return strings.Contains(line, marker) })
-+	})
-+	// A dropped step leaves a gap in its numbered list.
-+	step := 0
-+	for i, line := range lines {
-+		num, rest, ok := strings.Cut(line, ". ")
-+		if !ok || num == "" || strings.Trim(num, "0123456789") != "" {
-+			step = 0
-+			continue
-+		}
-+		step++
-+		lines[i] = strconv.Itoa(step) + ". " + rest
-+	}
-+	return strings.Join(lines, "\n")
-+}
-+
- func mcpCallerAwareInstructionBlock(profile *MCPCapabilityProfile) string {
- 	if profile == nil {
- 		return ""
+-// visibleProfileRow returns one profile the caller may use, or nil.
+-func (s *graphjinService) visibleProfileRow(ctx context.Context, id string) (map[string]any, error) {
++// visibleProfileArtifact checks ownership and publication before capability policy.
++func (s *graphjinService) visibleProfileArtifact(ctx context.Context, id string) (map[string]any, error) {
+ 	id = strings.TrimSpace(id)
+ 	ownerID, ok := artifactUserID(ctx)
+ 	if id == "" || !ok || !s.nativeSystemRootAccess(ctx, artifactsRootTable, systemActionRead) || !core.SourceAccessStillCurrent(ctx) {
+@@ -399,10 +399,6 @@ func (s1 *HttpService) apiV1AgentProfiles() http.Handler {
+ 			s.serveExtensions(ctx, w, r, connectorHTTP)
+ 			return
+ 		}
+-		if strings.TrimSuffix(r.URL.Path, "/") == routeAgentProfiles+"/default" {
+-			s.serveProfileDefault(ctx, w, r)
+-			return
+-		}
+ 		id, action, _ := strings.Cut(strings.Trim(strings.TrimPrefix(r.URL.Path, routeAgentProfiles), "/"), "/")
+ 		if id != "" && action == "access" && r.Method == http.MethodGet {
+ 			s.serveEffectiveAccess(ctx, w, r, id)
 ```
 
-**File**: `serv/mcp_instructions_hidden_test.go` (added, +69/-0)
+**File**: `serv/artifacts.go` (modified, +25/-1)
 ```diff
-@@ -0,0 +1,69 @@
+@@ -7,6 +7,7 @@ import (
+ 	"encoding/hex"
+ 	"encoding/json"
+ 	"fmt"
++	"slices"
+ 	"strings"
+ 
+ 	"time"
+@@ -114,6 +115,17 @@ func (h artifactControlPlane) queryRows(ctx context.Context, root core.ManagedQu
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if kind := stringWhere(root.Where, "kind"); (kind == "" || kind == artifactKindAgentProfile) && h.service.profilesEnabled() {
++		rows, err = h.service.projectBotCapabilities(ctx, rows)
++		if err != nil {
++			return nil, err
++		}
++	}
++	// Agent tools must not bypass the bot-specific recall path by listing
++	// primary memories directly (including during a read-only bot test).
++	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
++		rows = slices.DeleteFunc(rows, func(row map[string]any) bool { return stringMapValue(row, "kind") == artifactKindMemory })
++	}
+ 	return applyManagedQuery(rows, root), nil
+ }
+ 
+@@ -155,6 +167,9 @@ func ownsArtifactRow(row map[string]any, userID, accountID string) bool {
+ }
+ 
+ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]any, error) {
++	return h.scopedArtifactRows(ctx, "")
++}
++func (h artifactControlPlane) scopedArtifactRows(ctx context.Context, kind string) ([]map[string]any, error) {
+ 	s := h.service
+ 	if _, _, _, ok := s.artifactDB(); !ok {
+ 		return nil, nil
+@@ -167,6 +182,9 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
+ 	admin := s.identityRoleIsAdmin(ctx)
+ 	ctx = s.restoreLabelResolver(ctx)
+ 	query := s.storeQuery("artifacts", artifactStoreFields).Where(artifactLabelRows(ctx))
++	if kind != "" {
++		query = query.Where(gql.Eq("kind", kind))
++	}
+ 	owner := gql.Eq("owner_id", userID)
+ 	shared := gql.Eq("visibility", "account")
+ 	if s.workspaceDirectory != nil {
+@@ -193,7 +211,7 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
+ 		}
+ 		accountID := stringMapValue(row, "account_id")
+ 		callerAccount := workAccountID(ctx)
+-		visible := admin || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
++		visible := (admin && stringMapValue(row, "kind") != artifactKindAgentProfile) || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
+ 		if s.workspaceDirectory != nil {
+ 			visible = accountID == callerAccount && (admin || visibility == "account" || matchesThreadOwner(row, userID, callerAccount))
+ 			if isPublishableArtifact(stringMapValue(row, "kind")) {
+@@ -266,6 +284,9 @@ func (h artifactControlPlane) upsertArtifact(ctx context.Context, root core.Mana
+ 		return h.upsertAnnotation(ctx, root, requestedExisting)
+ 	}
+ 	if requestedKind == artifactKindMemory || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindMemory {
++		if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
++			return nil, errMemoryNotFound
++		}
+ 		return h.upsertMemory(ctx, root, requestedExisting)
+ 	}
+ 	if requestedKind == artifactKindAgentProfile || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindAgentProfile {
+@@ -402,6 +423,9 @@ func (h artifactControlPlane) deleteArtifact(ctx context.Context, root core.Mana
+ 		return map[string]any{"id": id, "deleted": true}, nil
+ 	}
+ 	existingKind := stringMapValue(existing, "kind")
++	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped && existingKind == artifactKindMemory {
++		return nil, errMemoryNotFound
++	}
+ 	if existingKind == artifactKindAgentProfile || s.workspaceDirectory != nil && existingKind == artifactKindSkill {
+ 		if s.workspaceDirectory != nil && !matchesThreadOwner(existing, ownerID, accountID) {
+ 			return map[string]any{"id": id, "deleted": true}, nil
+```
+
+**File**: `serv/bot_actions.go` (modified, +26/-7)
+```diff
+@@ -34,9 +34,22 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 			workspaceError(w, http.StatusNotFound, "Bot memory unavailable.")
+ 			return
+ 		}
+-		canSuggest := s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
++		choice, err := s.botMemoryChoice(ctx, id)
++		if err != nil {
++			workspaceError(w, 503, "Cannot load memory settings.")
++			return
++		}
++		var options []map[string]any
++		if r.URL.Query().Get("choices") == "1" {
++			options, err = s.personalBotNotes(ctx)
++			if err != nil || !core.SourceAccessStillCurrent(ctx) {
++				workspaceError(w, 403, "Cannot load personal notes.")
++				return
++			}
++		}
++		canSuggest := !strings.HasPrefix(id, "ext_") && s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
+ 			stringMapValue(profile, "tier") == annotationTierApproved && profileRunsAs(profile) == ""
+-		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest})
++		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest, "mode": choice.Mode, "selected": choice.Selected, "choices": options})
+ 		return
+ 	}
+ 	if r.Method != http.MethodPost {
+@@ -49,10 +62,12 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 	}
+ 	extendDeadlineForAgent(w, s.conf())
+ 	var input struct {
+-		Content  string `json:"content"`
+-		Forget   string `json:"forget"`
+-		Revision int64  `json:"revision"`
+-		Question string `json:"question"`
++		Mode     string   `json:"mode"`
++		Selected []string `json:"selected"`
++		Content  string   `json:"content"`
++		Forget   string   `json:"forget"`
++		Revision int64    `json:"revision"`
++		Question string   `json:"question"`
+ 	}
+ 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
+ 	dec.DisallowUnknownFields()
+@@ -67,7 +82,11 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 		s.testBot(ctx, w, id, input.Revision, strings.TrimSpace(input.Question))
+ 	case "memory":
+ 		var err error
+-		if input.Forget != "" {
++		if input.Mode != "" && input.Content == "" && input.Forget == "" {
++			err = s.changeBotMemory(ctx, id, input.Mode, input.Selected)
++		} else if input.Mode != "" || input.Selected != nil || input.Forget != "" && input.Content != "" {
++			err = errMemoryNotFound
++		} else if input.Forget != "" {
+ 			err = s.forgetBotMemory(ctx, id, input.Forget)
+ 		} else {
+ 			_, err = s.saveBotMemory(ctx, id, input.Content)
+```
+
+**File**: `serv/bot_capability.go` (added, +384/-0)
+```diff
+@@ -0,0 +1,384 @@
 +package serv
 +
 +import (
-+	"strings"
-+	"testing"
-+)
-+
-+// Every sentence edit still matches the guide. An edit that stops matching
-+// does not leak a root (the line is dropped instead) but silently takes the
-+// rest of that sentence away from the caller.
-+func TestHiddenRootEditsMatchTheGuide(t *testing.T) {
-+	for root, edits := range hiddenRootEdits {
-+		for _, edit := range edits {
-+			if !strings.Contains(catalogServerInstructions, edit[0]) {
-+				t.Errorf("%s edit no longer matches the guide: %q", root, edit[0])
-+			}
-+		}
-+	}
-+}
-+
-+func TestGuideWithoutHiddenServerRoots(t *testing.T) {
-+	text := withoutHiddenServerRoots(catalogServerInstructions, serverSurfaceRoots)
-+	for _, word := range []string{"gj_config", "gj_security", "gj_runtime", "help:config", "help:security", "help:runtime", "config_recipe", `"config"`, `"security"`, `"runtime"`} {
-+		if strings.Contains(text, word) {
-+			t.Errorf("the guide still names %s to a caller who may not know it exists", word)
-+		}
-+	}
-+	for _, kept := range []string{
-+		"query_catalog(search: \"<user instruction>\") -> query_catalog(id)",
-+		"gj_watch_event(update) for the watch inbox. Use validate_where_clause",
-+		"Control-plane GraphQL mutation roots own workflow verbs: gj_workflow and gj_workflow_execution.",
-+		`| errors | graphql_help(for: "errors") |`,
-+		`"workflows" | "code" | "errors"`,
-+		"8. Prefer execute_saved_query",
-+		"9. Prefer GraphJin control-plane GraphQL mutations for workflow actions",
-+		"11. Observe results, then return to catalog items when",
-+	} {
-+		if !strings.Contains(text, kept) {
-+			t.Errorf("the guide lost %q", kept)
-+		}
-+	}
-+	if got := withoutHiddenServerRoots(catalogServerInstructions, nil); got != catalogServerInstructions {
-+		t.Fatal("with nothing hidden the guide must be unchanged")
-+	}
-+}
-+
-+// The HTTP server is shared by every caller, so what it says on connect is
-+// built for the caller who connects: a normal user is not told the server's
-+// configuration, security or runtime roots exist; an admin is.
-+func TestMCPConnectInstructionsHideServerRootsFromNonAdmins(t *testing.T) {
-+	svc, _ := configApprovalService(t)
-+
-+	user := mcpSessionAs(t, svc, approvalUserCtx("user_1")).InitializeResult().Instructions
-+	if !strings.Contains(user, "query_catalog") {
-+		t.Fatalf("a user got no guide: %q", user)
-+	}
-+	for _, root := range serverSurfaceRoots {
-+		if strings.Contains(user, root) {
-+			t.Errorf("a user's connect instructions name %s", root)
-+		}
-+	}
-+
-+	admin := mcpSessionAs(t, svc, configAdminCtx()).InitializeResult().Instructions
-+	for _, root := range serverSurfaceRoots {
-+		if !strings.Contains(admin, root) {
-+			t.Errorf("an admin's connect instructions lost %s", root)
-+		}
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `3d0d5441` (2026-12-11)
-**Commit Message**: fix(agent): a run that follows watch_read's complete shapes is not refused for skipping a lookup
-
-The watch_read guide tells the model to handle the watch inbox itself
-with execute_graphql and says "the shapes here are complete". The
-model_discovery_required finalize guard counted only a model-issued
-query_catalog, graphql_help or consumed prepared bundle as discovery,
-so a run that loaded the guide and ran exactly its read and mark-seen
-shapes got its correct answer blocked. In a temperature-0 replay of the
-delivery watch tasks, 79 of 84 episodes loaded watch_read and 48 were
-refused this way. 45 of those 48 had the right answer and method. The
-passing runs were the ones that also made a redundant query_catalog
-call, so training was teaching the model to work around the engine.
-
-Now a guide can name the gj_* roots it gives complete shapes for
-(skillDefinition.completeShapeRoots; only watch_read does: gj_watch and
-gj_watch_event). The run records the guides in its prompt, both those
-loaded up front and those loaded with discover({skills}), and the roots
-of its successful executions. When every root it executed is covered
-by such a guide, that counts as discovery. One root outside t
-
-**File**: `agent/agent.go` (modified, +9/-1)
-```diff
-@@ -740,6 +740,9 @@ func (a *Agent) Run(ctx context.Context, req Request) (resp Response, err error)
- 		// steps into its final() and handed the work on unfinished.
- 		skills = preloadedSkills(permittedSkills)
- 	}
-+	for _, skill := range skills {
-+		protocol.state.noteSkillsInPrompt(skill.id)
-+	}
- 	capabilityInstructions := capabilityCompletionInstructions(permittedSkills, req.Capabilities)
- 	runtime := newGraphJinCodeRuntime(
- 		func() any { return protocol.state.lastExecution },
-@@ -811,7 +814,11 @@ func (a *Agent) Run(ctx context.Context, req Request) (resp Response, err error)
- 		if onDemand := onDemandSkills(permittedSkills); len(onDemand) != 0 {
- 			options["skillsCatalog"] = skillCatalogValues(onDemand)
- 			options["onSkillsSearch"] = ax.AxSkillsSearchFn(func(ids []ax.Value) []ax.Value {
--				return authorizedSkillValues(permittedSkills, ids)
-+				values := authorizedSkillValues(permittedSkills, ids)
-+				for _, value := range values {
-+					protocol.state.noteSkillsInPrompt(stringFromMap(mapValue(value), "id"))
-+				}
-+				return values
- 			})
- 		}
- 	}
-@@ -836,6 +843,7 @@ func (a *Agent) Run(ctx context.Context, req Request) (resp Response, err error)
- 			values := authorizedSkillValues(permittedSkills, ids)
- 			for _, value := range values {
- 				id := stringFromMap(mapValue(value), "id")
-+				protocol.state.noteSkillsInPrompt(id)
- 				if !loadedGuides[id] {
- 					loadedGuides[id] = true
- 					prepared.stats.SkillReloads++
-```
-
-**File**: `agent/prompt_registry.go` (modified, +11/-7)
-```diff
-@@ -20,6 +20,9 @@ func PromptRegistryHash() string {
- 		AdminOnly        bool     `json:"admin_only"`
- 		RequiresAnyRoots []string `json:"requires_any_roots,omitempty"`
- 		RequiresAllRoots []string `json:"requires_all_roots,omitempty"`
-+		// CompleteShapeRoots changes what model_discovery_required accepts,
-+		// so runs before and after a change to it must not share a hash.
-+		CompleteShapeRoots []string `json:"complete_shape_roots,omitempty"`
- 	}
- 	type registrySnapshot struct {
- 		AgentSignature              string `json:"agent_signature"`
-@@ -51,13 +54,14 @@ func PromptRegistryHash() string {
- 	skills := make([]skillSnapshot, 0, len(builtinSkills))
- 	for _, skill := range builtinSkills {
- 		skills = append(skills, skillSnapshot{
--			ID:               skill.id,
--			Name:             skill.name,
--			Content:          skill.content,
--			Write:            skill.write,
--			AdminOnly:        skill.adminOnly,
--			RequiresAnyRoots: append([]string(nil), skill.requiresAnyRoots...),
--			RequiresAllRoots: append([]string(nil), skill.requiresAllRoots...),
-+			ID:                 skill.id,
-+			Name:               skill.name,
-+			Content:            skill.content,
-+			Write:              skill.write,
-+			AdminOnly:          skill.adminOnly,
-+			RequiresAnyRoots:   append([]string(nil), skill.requiresAnyRoots...),
-+			RequiresAllRoots:   append([]string(nil), skill.requiresAllRoots...),
-+			CompleteShapeRoots: append([]string(nil), skill.completeShapeRoots...),
- 		})
- 	}
- 	payload, err := json.Marshal(registrySnapshot{
-```
-
-**File**: `agent/protocol.go` (modified, +114/-4)
-```diff
-@@ -52,6 +52,14 @@ type discoveryState struct {
- 	handedRows           bool // the server handed the run its subject rows (Request.ObservedRows)
- 	catalogIDs           map[string]bool
- 	catalogKinds         map[string]bool
-+	// skillRoots maps each gj_* root a guide in this run's prompt gives
-+	// complete shapes for to that guide's id; executedRoots holds the roots
-+	// of this run's successful executions. Together they let a run that
-+	// followed such a guide count as having done discovery for those roots
-+	// (skillCoveredDiscovery). discoveryBySkill names the guides that did.
-+	skillRoots       map[string]string
-+	executedRoots    map[string]bool
-+	discoveryBySkill []string
- 	// A run's writes are accounted for at finalization: an "answered" final
- 	// after nothing but failed writes reports work that never happened. Ten of
- 	// fifteen action tasks in one benchmark run were lost to exactly that —
-@@ -1006,6 +1014,7 @@ func (r *protocolRuntime) ExecuteGraphQL(ctx context.Context, args map[string]an
- 		// blocked with no path out: the retry the guard demanded could only
- 		// ever arrive from the cache.
- 		if !executionFailed(out) {
-+			r.state.recordExecutedRoots(query)
- 			r.state.resolveSuccessfulExecutionViolations()
- 			if ContainsMutationOperation(query) {
- 				r.state.mutationAttempted = true
-@@ -1166,6 +1175,7 @@ func (r *protocolRuntime) ExecuteGraphQL(ctx context.Context, args map[string]an
- 		r.state.recordExecution("execute_graphql", args, out)
- 		r.state.cacheSuccessfulExecution(queryKey, out)
- 		if !executionFailed(out) {
-+			r.state.recordExecutedRoots(query)
- 			r.state.emptySearchStreak = 0
- 			r.state.emptyDetailStreak = 0
- 			r.state.resolveSuccessfulExecutionViolations()
-@@ -1852,7 +1862,7 @@ func (s *discoveryState) clarificationNudge() string {
- }
- 
- func (s *discoveryState) answerReadyForCompletion() bool {
--	return s != nil && s.seedOK && s.modelDiscoveryAction && !s.hasBlockingViolation() &&
-+	return s != nil && s.seedOK && s.discoverySatisfied() && !s.hasBlockingViolation() &&
- 		s.lastExecution != nil && s.pendingRequiredFinalization() == ""
- }
- 
-@@ -1953,6 +1963,92 @@ func (s *discoveryState) hasCatalogDetailEvidence() bool {
- 	return s != nil && len(s.catalogDetails) != 0
- }
- 
-+// discoverySatisfied reports whether this run has done the discovery an
-+// answer needs: a model-driven lookup, or work confined to roots a loaded
-+// guide gives complete shapes for.
-+func (s *discoveryState) discoverySatisfied() bool {
-+	return s != nil && (s.modelDiscoveryAction || len(s.skillCoveredDiscovery()) != 0)
-+}
-+
-+// noteSkillsInPrompt records guides that reached this run's prompt, up front
-+// or loaded on demand with discover({skills}).
-+func (s *discoveryState) noteSkillsInPrompt(ids ...string) {
-+	if s == nil {
-+		return
-+	}
-+	for _, id := range ids {
-+		for _, root := range skillCompleteShapeRoots(strings.TrimSpace(id)) {
-+			if s.skillRoots == nil {
-+				s.skillRoots = map[string]string{}
-+			}
-+			if _, ok := s.skillRoots[root]; !ok {
-+				s.skillRoots[root] = strings.TrimSpace(id)
-+			}
-+		}
-+	}
-+}
-+
-+// recordExecutedRoots records the root fields of a successful execution.
-+func (s *discoveryState) recordExecutedRoots(query string) {
-+	if s == nil {
-+		return
-+	}
-+	roots := QueryRootFields(query)
-+	for _, root := range MutationRootFields(query) {
-+		roots = appendUniqueString(roots, root)
-+	}
-+	if len(roots) == 0 {
-+		// Nothing parseable: an unknown root, which no guide covers.
-+		roots = []string{""}
-+	}
-+	if s.executedRoots == nil {
-+		s.executedRoots = map[string]bool{}
-+	}
-+	for _, root := range roots {
-+		s.executedRoots[strings.ToLower(strings.TrimSpace(root))] = true
-+	}
-+}
-+
-+// skillCoveredDiscovery returns the guides whose complete shapes stand in for
-+// a catalog lookup in this run: the run executed successfully, and every root
-+// it executed is one a guide in its prompt gives complete shapes for. Such a
-+// guide is the system root's contract, so a lookup would only repeat it. One
-+// root outside them — any application table — and the lookup is required as
-+// before.
-+func (s *discoveryState) skillCoveredDiscovery() []string {
-+	if s == nil || len(s.executedRoots) == 0 || len(s.skillRoots) == 0 {
-+		return nil
-+	}
-+	var skills []string
-+	for root := range s.executedRoots {
-+		skill, ok := s.skillRoots[root]
-+		if !ok {
-+			return nil
-+		}
-+		skills = appendUniqueString(skills, skill)
-+	}
-+	sort.Strings(skills)
-+	return skills
-+}
-+
-+// discoveryCoverageDetails names what a model_discovery_required refusal saw:
-+// the roots this run executed and the ones a loaded guide covers.
-+func (s *discoveryState) discoveryCoverageDetails() map[string]any {
-+	if s == nil || len(s.executedRoots) == 0 {
-+		return nil
-+	}
-+	details := map[string]any{"executed_roots": sortedBoolKeys(s.executedRoots)}
-+	if len(s.skillRoots) != 0 {
-+		covered := make([]string, 0, len(s.skillRoots))
-+		for root := range s.skillRoots {
-+			covered = append(covered, root)
-+		}
-+		sort.Strings(covere
-```
-
-**File**: `agent/skill_discovery_test.go` (added, +253/-0)
-```diff
-@@ -0,0 +1,253 @@
-+package agent
-+
-+import (
 +	"context"
-+	"fmt"
++	"database/sql"
++	"encoding/json"
++	"errors"
++	"slices"
++	"strconv"
 +	"strings"
-+	"testing"
 +
-+	ax "github.com/ax-llm/ax/packages/go"
++	"github.com/dosco/graphjin/core/v4"
++	"github.com/dosco/graphjin/core/v4/gql"
 +)
 +
-+// The watch_read guide's own shapes, as a model copies them.
-+const (
-+	watchReadInboxQuery = `query { gj_watch { id name } gj_watch_event(where: { seen: { eq: false } }, order_by: { created_at: desc }, limit: 20) { id watch_id data_json seen created_at } }`
-+	watchReadMarkSeen   = `mutation { gj_watch_event(where: { id: { eq: "we:1" } }, update: { seen: true }) { id seen } }`
-+)
-+
-+func skillDiscoveryState(skills ...string) *discoveryState {
-+	state := newDiscoveryState("review the unseen payments watch event and mark it seen")
-+	state.seedOK = true
-+	state.noteSkillsInPrompt(skills...)
-+	return state
++// A bot is assigned to a person, never attached to another bot. Target
++// controls initial assignment independently of the definition's audience.
++func validCapabilityTarget(kind, target string) bool {
++	if kind == "bot" {
++		return target == "required" || target == "default" || target == "available"
++	}
++	return slices.Contains(extensionTargets, target)
 +}
 +
-+func finalizeAnswered(state *discoveryState) Response {
-+	return state.finalize(Response{Status: StatusAnswered, Answer: "One unseen event was reviewed and marked seen."})
++type botConfig struct {
++	ExtensionIDs []string `json:"extension_ids,omitempty"`
 +}
 +
-+func hasViolation(state *discoveryState, code string) bool {
-+	for _, violation := range state.violations {
-+		if violation.Code == code {
-+			return true
++// Validate every pin for every recipient, including when a personal
++// recommendation is promoted or an administrator widens its audience.
++func (st extensionStore) checkBotPins(ctx context.Context, tx *sql.Tx, v extensionView) error {
++	if v.Bot == nil {
++		return nil
++	}
++	ids := v.Bot.ExtensionIDs
++	if v.Kind != "bot" || len(ids) > 8 {
++		return errSkillAudience
++	}
++	account, owner := workAccountID(ctx), ""
++	labels := []string{""}
++	switch v.Scope {
++	case "personal":
++		owner = st.owner
++		labels[0] = workspaceScope(ctx).label
++	case "account":
++		if v.Audience == "labels" {
++			labels = v.LabelIDs
 +		}
++	case "installation":
++		account = ""
 +	}
-+	return false
-+}
-+
-+// A run that loads watch_read and runs the shapes it gives has done the
-+// discovery that guide promises. Until 2026-12-11 the finalize guard refused it
-+// for skipping a lookup the guide said it did not need.
-+func TestWatchReadSkillShapesSatisfyModelDiscovery(t *testing.T) {
-+	for name, queries := range map[string][]string{
-+		"guide shapes": {watchReadInboxQuery, watchReadMarkSeen},
-+		// Commas between fields and arguments are optional, and models
-+		// write the multi-line form.
-+		"comma-free multi-line": {
-+			"query {\n  gj_watch { id name }\n  gj_watch_event(\n    where: { seen: { eq: false } }\n    order_by: { created_at: desc }\n    limit: 20\n  ) { id watch_id data_json seen created_at }\n}",
-+			"mutation {\n  gj_watch_event(\n    where: { id: { eq: \"we:1\" } }\n    update: { seen: true }\n  ) { id seen }\n}",
-+		},
-+		"aliased system roots": {`query { watches: gj_watch { id name } inbox: gj_watch_event(where: { seen: { eq: false } }) { id data_json } }`},
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			state := skillDiscoveryState(skillWatchRead)
-+			for _, query := range queries {
-+				state.recordExecutedRoots(query)
-+			}
-+			resp := finalizeAnswered(state)
-+			if resp.Status != StatusAnswered || hasViolation(state, "model_discovery_required") {
-+				t.Fatalf("status = %s, violations = %+v; a run that followed watch_read must not be refused for skipping a lookup", resp.Status, state.violations)
-+			}
-+			evidence := responseProtocolEvidence(resp)
-+			if got := evidenceStringSlice(evidence["discovery_by_skill"]); len(got) != 1 || got[0] != skillWatchRead {
-+				t.Fatalf("discovery_by_skill = %v, want [watch_read]", evidence["discovery_by_skill"])
-+			}
-+		})
++	defs, err := st.readDefinitions(ctx, tx, account, owner)
++	if err != nil {
++		return err
 +	}
-+}
-+
-+// The guard still holds wherever the guide's shapes do not cover the work.
-+func TestModelDiscoveryStillRequiredOutsideSkillShapes(t *testing.T) {
-+	cases := map[string]struct {
-+		skills  []string
-+		queries []string
-+	}{
-+		// Neither the guide nor a lookup: the run guessed the shapes.
-+		"no guide, no lookup": {queries: []string{watchReadInboxQuery, watchReadMarkSeen}},
-+		// An application table is never covered by a system guide.
-+		"guide plus an application table": {
-+			skills:  []string{skillWatchRead},
-+			queries: []string{watchReadInboxQuery, `query { payments(where: { id: { eq: 990004 } }) { id amount_cents } }`},
-+		},
-+		"application root behind a system-root alias": {
-+			skills:  []string{skillWatchRead},
-+			queries: []string{`query { gj_watch: payments { id } }`},
-+		},
-+		"comma-free application table beside the inbox": {
-+			skills:  []string{skillWatchRead},
-+			queries: []string{"query {\n  gj_watch_event(where: { seen: { eq: false } }) { id }\n  payments(limit: 1) { id }\n}"},
-+		},
-+		// watch_write sends the model to help:watches for its shapes; it
-+		// promises nothing complete, so the lookup stays required.
-+		"guide without complete shapes": {
-+			skills:  []string{skillWatchWrite},
-+			queries: []string{`mutation { gj_watch(insert: { name: "x" }) { id } }`},
-+		},
-+		// Loading the guide is not work: nothing executed.
-+		"guide but no execution": {skills: []string{skillWatchRead}},
-+		"unparseable operation": {
-+			skills:  []string{skillWatchRead},
-+			queries: []string{`{`},
-+		},
-+	}
-+	for name, tc := range cases {
-+		t.Run(name, func(t *testing.T) {
-+			state := skillDiscoveryState(tc.skills...)
-+			for _, query := range tc.queries {
-+				state.recordExecutedRoots(query)
-+			}
-+			resp := finalizeAnswered(state)
-+			if resp.Status != StatusBlocked || !hasViolation(state, "model_discovery_required") {
-+				t.Fatalf("status = %s, violations = %+v; want model_discovery_required", resp.Status, state.violations)
-+			}
-+			if _, ok := responseProtocolEvidence(resp)["discovery_by_skill"]; ok {
-+				t.Fatal("a refused run must not record discovery_by_skill")
-+			}
-+		})
-+	}
-+}
-+
-+// The discharge sits a
-```
-
-**File**: `agent/skills.go` (modified, +23/-0)
-```diff
-@@ -80,6 +80,13 @@ type skillDefinition struct {
- 	requiresAllRoots   []string
- 	requiresAnyActions []string
- 	requiresAllActions []string
-+	// completeShapeRoots are the gj_* roots this guide gives complete shapes
-+	// for, so a run with the guide in its prompt needs no catalog lookup to
-+	// author them. Only a guide whose content says its shapes are complete
-+	// may list roots here, and only system roots: model_discovery_required
-+	// accepts a run whose successful executions touched nothing else (see
-+	// discoveryState.skillCoveredDiscovery).
-+	completeShapeRoots []string
- }
- 
- // builtinSkills is deliberately ordered so constructor prompts, tests, hashes,
-@@ -124,6 +131,11 @@ var builtinSkills = []skillDefinition{
- 		summary:          "Read and acknowledge watch inbox events (gj_watch_event): unseen events, marking them seen.",
- 		content:          watchReadInstruction,
- 		requiresAnyRoots: []string{systemRootWatch, systemRootWatchEvent},
-+		// "the shapes here are complete": the read and the mark-seen shapes
-+		// it gives are the whole job. Until 2026-12-11 a run that followed
-+		// them exactly was then refused for skipping a lookup the guide said
-+		// it did not need (79 of 84 replayed delivery episodes).
-+		completeShapeRoots: []string{systemRootWatch, systemRootWatchEvent},
- 	},
- 	{
- 		id:                 skillWatchWrite,
-@@ -178,6 +190,17 @@ var preloadedSkillIDs = map[string]bool{
- 	skillDataWrite:       true,
- }
- 
-+// skillCompleteShapeRoots returns the roots the guide with this id gives
-+// complete shapes for; nil for an unknown id.
-+func skillCompleteShapeRoots(id string) []string {
-+	for _, skill := range builtinSkills {
-+		if skill.id == id {
-+			return skill.completeShapeRoots
++	for _, label := range labels {
++		if checkExtensionPins(defs, ids, label) != nil {
++			return errSkillAudience
 +		}
 +	}
 +	return nil
 +}
 +
- func preloadedSkills(permitted []skillDefinition) []skillDefinition {
- 	var out []skillDefinition
- 	for _, skill := range permitted {
++func validateBotCapability(in *extensionCommand, _ extensionStore) bool {
++	in.Description = strings.TrimSpace(in.Description)
++	in.Content = strings.TrimSpace(in.Content)
++	return in.URL+in.Auth+in.ClientID+in.Scopes == "" && in.Name != "" && len(in.Name) <= maxProfileNameBytes && in.Content != "" && len(in.Content) <= maxProfileInstructionsBytes && len(in.Description) <= 300
++}
++
++// Personal choices live in a separate capability_rules scope. Neither
++// publication nor the admin directory reads the member's memory selections.
++type botChoice struct {
++	Assigned *bool    `json:"assigned,omitempty"`
++	Mode     string   `json:"mode,omitempty"`
++	Selected []string `json:"selected,omitempty"`
++	version  string
++}
++
++func botChoiceScope(ctx context.Context) (string, error) {
++	label, err := activeLabel(ctx)
++	if err != nil {
++		return "", err
++	}
++	return "bot:" + storageKeyForLabel(label.key, capabilityMemberKey(ctx)), nil
++}
++
++var readBotChoice = mustStoreRows(rulesAtScope.Where(gql.Match(cr.CapabilityID, "eq", gql.Param("v2"))).Select(cr.Version, cr.Settings))
++
++func (st extensionStore) choice(ctx context.Context, db accessQueryer, id string) (botChoice, error) {
++	scope, err := botChoiceScope(ctx)
++	if err != nil {
++		return botChoice{}, err
++	}
++	var c botChoice
++	var raw string
++	err = st.stmt(readBotChoice).Row(ctx, db, scope, id).Scan(&c.version, &raw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return c, nil
++	}
++	if err != nil {
++		return c, err
++	}
++	err = json.Unmarshal([]byte(raw), &c)
++	return c, err
++}
++
++func (st extensionStore) updateChoice(ctx context.Context, id string, edit func(*botChoice)) error {
++	scope, err := botChoiceScope(ctx)
++	if err != nil {
++		return err
++	}
++	return st.change(ctx, func(tx *sql.Tx) error {
++		if err := st.lockBot(ctx, tx, id); err != nil {
++			return err
++		}
++		c, err := st.choice(ctx, tx, id)
++		if err != nil {
++			return err
++		}
++		edit(&c)
++		return st.putScopedRule(ctx, tx, scope, id, c.version, c)
++	})
++}
++
++var extensionBotRow = gql.Rows(cc).Where(gql.Match(cc.ID, "eq", gql.Param("v1"))).Select(cc.ID)
++var checkExtensionBot = mustStoreRows(extensionBotRow)
++var lockExtensionBot = mustStoreRows(extensionBotRow.LockForUpdate())
++
++func (st extensionStore) lockBot(ctx context.Context, tx *sql.Tx, id string) error {
++	check, lock := checkBotForMemory, lockBotForMemory
++	if strings.HasPrefix(id, "ext_") {
++		check, lock = checkExtensionBot, lockExtensionBot
++	}
++	if normalizeDBType(st.kind) == "sqlite" {
++		lock = check
++	}
++	var current string
++	return st.stmt(lock).Row(ctx, tx, id).Scan(&current)
++}
++
++// Preserve the rich editor, revision checks and publication grants of
++// existing profiles. Only project rows authorized by the artifact reader.
++// A proposed revision is never a second assignable bot.
++func (st extensionStore) botViews(ctx context.Context, defs []extensionView, rows []map[string]any) ([]extensionView, error) {
++	if st.setup {
++		return defs, nil
++	}
++	var profiles []extensionView
++	for _, row := range rows {
++		if stringMapValue(row, "kind") != artifactKindAgentProfile || stringMapValue(row, "target_ref") != "" {
++			continue
++		}
++		scope := "personal"
++		if stringMapValue(row, "tier") == annotationTierApproved {
++			scope = "account"
++		}
++		meta := readProfileMetadata(row)
++		v := extensionView{
++			ProfileBacked: true,
++			ID:            stringMapValue(row, "id"), Version: stringMapValue(row,
+```
+
+---
+
+### Incident Patch 2: `06612f39` (2026-12-29)
+**Commit Message**: Merge specialist bot capabilities and per-bot memory settings into local master
+
+**File**: `AGENTIC.md` (modified, +6/-1)
+```diff
+@@ -340,10 +340,15 @@ from the graph as the caller:
+ - The run records the memories and skills it used (`gj_thread_run.used_skills`,
+   `used_memories`, and the response's `skills` and `memories`).
+ 
++Every membership has a fixed primary bot. Select a specialist for a thread or
++mention one for a turn. A specialist starts with private notes per membership,
++bot and label. Its user can turn memory off or share selected or all personal
++memories for reading in chat. New notes stay with that specialist.
++
+ The console manages library skills, memories and agent profiles through
+ `gj_artifacts`. Conversations use `gj_thread`, `gj_thread_message` and
+ `gj_thread_run`. [Bot capabilities](docs/LEAD-EXTENSIONS.md) let setup admins,
+-account admins and individual members choose which bots receive skills,
++account admins and individual members distribute specialists and choose which bots receive skills,
+ instructions, reference material, built-in tools and MCP connectors. Members can recommend a definition for account approval.
+ Account admins can limit access by label. Each user connects by default.
+ A definition can instead require an account or setup admin to supply a
+```
+
+**File**: `docs/LEAD-EXTENSIONS.md` (modified, +38/-9)
+```diff
+@@ -4,21 +4,43 @@ Use **Setup → Capabilities** to manage installation definitions. Use **Bots 
+ 
+ **Library** shows who manages each item, who can use it, which bots receive it and which connection it uses. Open an item to inspect its instructions or its provider and tool settings. **Catalog** lets you search templates by name, purpose or type. **Review template** opens an editable copy in **Add**. Saving a connector leaves it disconnected until its designated owner connects and chooses tools. Browsing never contacts a provider. Use **Add** to start from scratch. **Review** shows pending recommendations to account admins.
+ 
+-Open **Bots → Effective access** to see what you can use in a new web chat. Choose the default lead or a custom bot, or open **Effective access** from a bot’s details. Switching the preview leaves your default bot unchanged. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
++Open **Bots → Effective access** to see what you can use in a new web chat. Choose the primary bot or a custom bot, or open **Effective access** from a bot’s details. Switching the preview does not start or change a chat. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
+ 
+ For example, an account admin can add a support handbook skill for all custom bots, then add a ticket search connector for selected bots. In the bot editor, select the connector for the support bot. Each support agent connects their own ticket account and chooses the read tools to allow. The handbook is available to other custom bots. Ticket search stays with the selected bots.
+ 
+ ## What you can add
+ 
+-| Type | What a matching bot receives |
++| Type | What it provides |
+ | --- | --- |
++| Bot | A specialist you can select for a conversation. Bots cannot call other bots. |
+ | Skill | Instructions it can load for a particular task. Templates include shift handoff, metric investigation and customer briefing. |
+ | Instructions | Guidance on every matching turn, alongside the bot’s own instructions. |
+ | Knowledge | A saved copy of reference text. Paste text or import a text or Markdown file up to 8 KB. Changes to the original file do not sync. |
+ | Built-in tool | A rule limiting where **Save memories** or **Schedule follow-ups** is available. Existing server settings and permissions still apply. Removing a rule restores inherited access. |
+ | MCP connector | Selected tools from a remote server. The catalog includes OAuth templates for [Linear](https://linear.app/docs/mcp) and [Notion](https://developers.notion.com/docs/get-started-with-mcp). |
+ 
+-Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the default lead for that scope.
++Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the primary bot for that scope.
++
++## The primary bot and specialists
++
++The primary bot is fixed for each membership. New chats start there unless you explicitly choose a specialist. The primary bot has no capability record, and the old `/profiles/default` preference endpoint has been removed. A chat with no profile still receives the capabilities targeted to the primary bot or all bots.
++
++Use **Add → Bot** for a specialist with instructions and up to eight selected capabilities. Use **New bot** for the full editor, including test questions, drafts, library skills and multi-account publishing. Both appear in **Capabilities → Library**. Open a submitted bot revision from **Review** to test it before publishing. Credentials and personal notes stay with their owners.
++
++A bot’s target controls whether it appears in each eligible member’s picker. **Required** keeps it in the list. **Added by default** allows the member to remove it. **Available to add** requires the member to choose **Add to my bots**. Removing a bot from your list keeps your private notes. Account admins can suspend a shared bot for their account. The audience, suspension and assignment are checked again when a bot is used.
++
++## Memory for one person and one bot
++
++Open **Bots → Details** to change memory access. The cho
+```
+
+**File**: `serv/agent.openapi.json` (modified, +82/-83)
+```diff
+@@ -274,6 +274,18 @@
+         },
+         "type": "object"
+       },
++      "AgentBotConfig": {
++        "additionalProperties": false,
++        "properties": {
++          "extension_ids": {
++            "items": {
++              "type": "string"
++            },
++            "type": "array"
++          }
++        },
++        "type": "object"
++      },
+       "AgentBotPublication": {
+         "additionalProperties": false,
+         "properties": {
+@@ -486,6 +498,9 @@
+             },
+             "type": "array"
+           },
++          "distribution": {
++            "type": "string"
++          },
+           "limited": {
+             "type": "boolean"
+           },
+@@ -514,6 +529,9 @@
+           "auth": {
+             "type": "string"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "client_id": {
+             "type": "string"
+           },
+@@ -1603,6 +1621,8 @@
+           "action": {
+             "enum": [
+               "create",
++              "assign",
++              "unassign",
+               "retarget",
+               "recommend",
+               "withdraw",
+@@ -1634,6 +1654,9 @@
+           "auth": {
+             "type": "string"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "client_id": {
+             "type": "string"
+           },
+@@ -1774,6 +1797,9 @@
+       "AgentExtensionView": {
+         "additionalProperties": false,
+         "properties": {
++          "assigned": {
++            "type": "boolean"
++          },
+           "audience": {
+             "enum": [
+               "all",
+@@ -1802,6 +1828,9 @@
+             },
+             "type": "array"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "can_govern": {
+             "type": "boolean"
+           },
+@@ -1852,6 +1881,9 @@
+           "name": {
+             "type": "string"
+           },
++          "profile_backed": {
++            "type": "boolean"
++          },
+           "restricted": {
+             "type": "boolean"
+           },
+@@ -5941,87 +5973,6 @@
+       },
+       "x-graphjin-feature": "metrics"
+     },
+-    "/api/v1/agent/profiles/default": {
+-      "get": {
+-        "operationId": "getDefaultBot",
+-        "responses": {
+-          "200": {
+-            "content": {
+-              "application/json": {
+-                "schema": {
+-                  "properties": {
+-                    "profile": {
+-                      "description": "The bot ID or an empty string for no bot.",
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "profile"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "Default for new chats."
+-          }
+-        },
+-        "summary": "Read your default bot for this account",
+-        "tags": [
+-          "agent"
+-        ]
+-      },
+-      "put": {
+-        "operationId": "setDefaultBot",
+-        "requestBody": {
+-          "content": {
+-            "application/json": {
+-              "schema": {
+-                "properties": {
+-                  "profile": {
+-                    "description": "The bot ID or an empty string for no bot.",
+-                    "type": "string"
+-                  }
+-                },
+-                "required": [
+-                  "profile"
+-                ],
+-                "type": "object"
+-              }
+-            }
+-          },
+-          "required": true
+-        },
+-        "responses": {
+-          "204": {
+-            "description": "Preference saved."
+-          },
+-          "404": {
+-            "content": {
+-              "application/json": {
+-                "schema": {
+-                  "properties": {
+-                    "error": {
+-                      "description": "What went wrong.",
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "error"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "The bot is unavailable."
+-          }
+-        },
+-        "summary": "Set or clear the bot for new chats",
+-        "tags": [
+-          "agent"
+-        ]
+-      },
+-      "x-graphjin-feature": "profiles"
+-    },
+     "/api/v1/agent/profiles/extensions": {
+       "get": {
+         "operationId": "getLeadExtensions",
+@@ -6394,7 +6345,7 @@
+             "description": "Could not load access settings."
+           }
+         },
+-        "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.",
++        "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.",
+         "tags": [
+           "agent"
+         ]
+@@ -6413,6 +6364,14
+```
+
+**File**: `serv/agent_openapi_test.go` (modified, +6/-17)
+```diff
+@@ -48,6 +48,7 @@ type agentRequestDoc struct {
+ 
+ // Each schema name a reflected Go type gets in components.schemas.
+ var agentOpenAPITypeNames = map[reflect.Type]string{
++	reflect.TypeOf(botConfig{}):             "AgentBotConfig",
+ 	reflect.TypeOf(extensionDefinition{}):   "AgentCapabilityTemplate",
+ 	reflect.TypeOf(capabilityKind{}):        "AgentCapabilityKind",
+ 	reflect.TypeOf(capabilityRule{}):        "AgentCapabilityRule",
+@@ -257,7 +258,6 @@ func agentOpenAPIPaths() map[string]any {
+ 	}
+ 	text := func(description string) map[string]any { return prop("string", description) }
+ 	botID := []any{pathParam("profile_id", "The agent_profile artifact ID.")}
+-	preference := objectOf(map[string]any{"profile": text("The bot ID or an empty string for no bot.")}, "profile")
+ 	revision := prop("integer", "Exact revision being reviewed.")
+ 	shareThread := map[string]any{"name": "thread", "in": "query", "required": true, "schema": prop("string", "The thread ID.")}
+ 	shareMode := map[string]any{"enum": []string{"prefix", "summary", "full"}}
+@@ -423,18 +423,6 @@ func agentOpenAPIPaths() map[string]any {
+ 				},
+ 			},
+ 		},
+-		routeAgentProfiles + "/default": map[string]any{
+-			"x-graphjin-feature": "profiles",
+-			"get": map[string]any{
+-				"operationId": "getDefaultBot", "tags": agentTag, "summary": "Read your default bot for this account",
+-				"responses": map[string]any{"200": jsonResponse("Default for new chats.", preference)},
+-			},
+-			"put": map[string]any{
+-				"operationId": "setDefaultBot", "tags": agentTag, "summary": "Set or clear the bot for new chats",
+-				"requestBody": body(preference),
+-				"responses":   map[string]any{"204": map[string]any{"description": "Preference saved."}, "404": jsonResponse("The bot is unavailable.", errorBody())},
+-			},
+-		},
+ 		routeAgentProfiles + "/publication": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+@@ -457,7 +445,7 @@ func agentOpenAPIPaths() map[string]any {
+ 		routeAgentProfiles + "/{profile_id}/access": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+-				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.", "parameters": botID,
++				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.", "parameters": botID,
+ 				"responses": map[string]any{
+ 					"200": jsonResponse("Effective access for the current member.", ref("AgentEffectiveAccess")),
+ 					"403": jsonResponse("Access unavailable.", errorBody()),
+@@ -470,15 +458,16 @@ func agentOpenAPIPaths() map[string]any {
+ 		routeAgentProfiles + "/{profile_id}/memory": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+-				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": botID,
++				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": append(botID, map[string]any{"name": "choices", "in": "query", "schema": text("Set to 1 to include personal notes available for selection.")}),
+ 				"responses": map[string]any{"200": jsonResponse("Your notes.", objectOf(map[string]any{
+ 					"enabled": prop("boolean", "Whether memory is enabled."), "can_suggest": prop("boolean", "Whether a note can be proposed as bot knowledge."),
++					"mode": text("off, private, selected or personal."), "selected": map[string]any{"type": []string{"array", "null"}, "items": text("Revision-bound selection key.")}, "choices": map[string]any{"type": []string{"array", "null"}, "items": prop("object", "Personal note with selection key.")},
+ 					"memories": arrayOf(objectOf(map[string]any{"id": text("Note ID."), "content": text("Note."), "updated_at": text("RFC 3339.")})),
+ 				}, "enabled"))},
+ 			},
+ 			"post": map[string]any{
+-				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Remember or forget a private note", "parameters": botID,
+-				"requestBody": body(objectOf(map[string]any{"content": text("New note."), "forget": text("ID of a note to remove.")})),
++				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Save or forget a note, or set personal memory access for this bot", "parameters": botID,
++				"requestBody": body(objectOf(map[string]any{"mode": map[string]any{"type": "string", "enum": []string{"private", "off", "selected", "personal"}}, "selected": arrayOf(text("Personal note selection key.")), "content": text("New note."), "forget": text("ID of a note to remove.")})),
+ 				"responses":   map[string]any{"204": map[string]any{"description": "Memory updated."}},
+ 			},
+ 		},
+```
+
+**File**: `serv/agent_profiles.go` (modified, +3/-7)
+```diff
+@@ -155,7 +155,7 @@ func (h artifactControlPlane) upsertAgentProfile(ctx context.Context, root core.
+ 			tier = annotationTierObserved
+ 		}
+ 	} else if source := stringInput(root.Input, "target_ref", ""); source != "" {
+-		live, err := s.visibleProfileRow(ctx, source)
++		live, err := s.visibleProfileArtifact(ctx, source)
+ 		if err != nil || live == nil || s.workspaceDirectory == nil || !s.workspaceRowAllowed(ctx, live) ||
+ 			stringMapValue(live, "tier") != annotationTierApproved || profileRunsAs(live) != "" {
+ 			return nil, errProfileNotFound
+@@ -237,8 +237,8 @@ func (s *graphjinService) enforceProfileLimit(ctx context.Context, ownerID strin
+ 	return nil
+ }
+ 
+-// visibleProfileRow returns one profile the caller may use, or nil.
+-func (s *graphjinService) visibleProfileRow(ctx context.Context, id string) (map[string]any, error) {
++// visibleProfileArtifact checks ownership and publication before capability policy.
++func (s *graphjinService) visibleProfileArtifact(ctx context.Context, id string) (map[string]any, error) {
+ 	id = strings.TrimSpace(id)
+ 	ownerID, ok := artifactUserID(ctx)
+ 	if id == "" || !ok || !s.nativeSystemRootAccess(ctx, artifactsRootTable, systemActionRead) || !core.SourceAccessStillCurrent(ctx) {
+@@ -399,10 +399,6 @@ func (s1 *HttpService) apiV1AgentProfiles() http.Handler {
+ 			s.serveExtensions(ctx, w, r, connectorHTTP)
+ 			return
+ 		}
+-		if strings.TrimSuffix(r.URL.Path, "/") == routeAgentProfiles+"/default" {
+-			s.serveProfileDefault(ctx, w, r)
+-			return
+-		}
+ 		id, action, _ := strings.Cut(strings.Trim(strings.TrimPrefix(r.URL.Path, routeAgentProfiles), "/"), "/")
+ 		if id != "" && action == "access" && r.Method == http.MethodGet {
+ 			s.serveEffectiveAccess(ctx, w, r, id)
+```
+
+**File**: `serv/artifacts.go` (modified, +25/-1)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"encoding/hex"
+ 	"encoding/json"
+ 	"fmt"
++	"slices"
+ 	"strings"
+ 
+ 	"time"
+@@ -114,6 +115,17 @@ func (h artifactControlPlane) queryRows(ctx context.Context, root core.ManagedQu
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if kind := stringWhere(root.Where, "kind"); (kind == "" || kind == artifactKindAgentProfile) && h.service.profilesEnabled() {
++		rows, err = h.service.projectBotCapabilities(ctx, rows)
++		if err != nil {
++			return nil, err
++		}
++	}
++	// Agent tools must not bypass the bot-specific recall path by listing
++	// primary memories directly (including during a read-only bot test).
++	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
++		rows = slices.DeleteFunc(rows, func(row map[string]any) bool { return stringMapValue(row, "kind") == artifactKindMemory })
++	}
+ 	return applyManagedQuery(rows, root), nil
+ }
+ 
+@@ -155,6 +167,9 @@ func ownsArtifactRow(row map[string]any, userID, accountID string) bool {
+ }
+ 
+ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]any, error) {
++	return h.scopedArtifactRows(ctx, "")
++}
++func (h artifactControlPlane) scopedArtifactRows(ctx context.Context, kind string) ([]map[string]any, error) {
+ 	s := h.service
+ 	if _, _, _, ok := s.artifactDB(); !ok {
+ 		return nil, nil
+@@ -167,6 +182,9 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
+ 	admin := s.identityRoleIsAdmin(ctx)
+ 	ctx = s.restoreLabelResolver(ctx)
+ 	query := s.storeQuery("artifacts", artifactStoreFields).Where(artifactLabelRows(ctx))
++	if kind != "" {
++		query = query.Where(gql.Eq("kind", kind))
++	}
+ 	owner := gql.Eq("owner_id", userID)
+ 	shared := gql.Eq("visibility", "account")
+ 	if s.workspaceDirectory != nil {
+@@ -193,7 +211,7 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
+ 		}
+ 		accountID := stringMapValue(row, "account_id")
+ 		callerAccount := workAccountID(ctx)
+-		visible := admin || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
++		visible := (admin && stringMapValue(row, "kind") != artifactKindAgentProfile) || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
+ 		if s.workspaceDirectory != nil {
+ 			visible = accountID == callerAccount && (admin || visibility == "account" || matchesThreadOwner(row, userID, callerAccount))
+ 			if isPublishableArtifact(stringMapValue(row, "kind")) {
+@@ -266,6 +284,9 @@ func (h artifactControlPlane) upsertArtifact(ctx context.Context, root core.Mana
+ 		return h.upsertAnnotation(ctx, root, requestedExisting)
+ 	}
+ 	if requestedKind == artifactKindMemory || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindMemory {
++		if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
++			return nil, errMemoryNotFound
++		}
+ 		return h.upsertMemory(ctx, root, requestedExisting)
+ 	}
+ 	if requestedKind == artifactKindAgentProfile || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindAgentProfile {
+@@ -402,6 +423,9 @@ func (h artifactControlPlane) deleteArtifact(ctx context.Context, root core.Mana
+ 		return map[string]any{"id": id, "deleted": true}, nil
+ 	}
+ 	existingKind := stringMapValue(existing, "kind")
++	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped && existingKind == artifactKindMemory {
++		return nil, errMemoryNotFound
++	}
+ 	if existingKind == artifactKindAgentProfile || s.workspaceDirectory != nil && existingKind == artifactKindSkill {
+ 		if s.workspaceDirectory != nil && !matchesThreadOwner(existing, ownerID, accountID) {
+ 			return map[string]any{"id": id, "deleted": true}, nil
+```
+
+**File**: `serv/bot_actions.go` (modified, +26/-7)
+```diff
+@@ -34,9 +34,22 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 			workspaceError(w, http.StatusNotFound, "Bot memory unavailable.")
+ 			return
+ 		}
+-		canSuggest := s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
++		choice, err := s.botMemoryChoice(ctx, id)
++		if err != nil {
++			workspaceError(w, 503, "Cannot load memory settings.")
++			return
++		}
++		var options []map[string]any
++		if r.URL.Query().Get("choices") == "1" {
++			options, err = s.personalBotNotes(ctx)
++			if err != nil || !core.SourceAccessStillCurrent(ctx) {
++				workspaceError(w, 403, "Cannot load personal notes.")
++				return
++			}
++		}
++		canSuggest := !strings.HasPrefix(id, "ext_") && s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
+ 			stringMapValue(profile, "tier") == annotationTierApproved && profileRunsAs(profile) == ""
+-		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest})
++		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest, "mode": choice.Mode, "selected": choice.Selected, "choices": options})
+ 		return
+ 	}
+ 	if r.Method != http.MethodPost {
+@@ -49,10 +62,12 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 	}
+ 	extendDeadlineForAgent(w, s.conf())
+ 	var input struct {
+-		Content  string `json:"content"`
+-		Forget   string `json:"forget"`
+-		Revision int64  `json:"revision"`
+-		Question string `json:"question"`
++		Mode     string   `json:"mode"`
++		Selected []string `json:"selected"`
++		Content  string   `json:"content"`
++		Forget   string   `json:"forget"`
++		Revision int64    `json:"revision"`
++		Question string   `json:"question"`
+ 	}
+ 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
+ 	dec.DisallowUnknownFields()
+@@ -67,7 +82,11 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 		s.testBot(ctx, w, id, input.Revision, strings.TrimSpace(input.Question))
+ 	case "memory":
+ 		var err error
+-		if input.Forget != "" {
++		if input.Mode != "" && input.Content == "" && input.Forget == "" {
++			err = s.changeBotMemory(ctx, id, input.Mode, input.Selected)
++		} else if input.Mode != "" || input.Selected != nil || input.Forget != "" && input.Content != "" {
++			err = errMemoryNotFound
++		} else if input.Forget != "" {
+ 			err = s.forgetBotMemory(ctx, id, input.Forget)
+ 		} else {
+ 			_, err = s.saveBotMemory(ctx, id, input.Content)
+```
+
+**File**: `serv/bot_capability.go` (added, +384/-0)
+```diff
+@@ -0,0 +1,384 @@
++package serv
++
++import (
++	"context"
++	"database/sql"
++	"encoding/json"
++	"errors"
++	"slices"
++	"strconv"
++	"strings"
++
++	"github.com/dosco/graphjin/core/v4"
++	"github.com/dosco/graphjin/core/v4/gql"
++)
++
++// A bot is assigned to a person, never attached to another bot. Target
++// controls initial assignment independently of the definition's audience.
++func validCapabilityTarget(kind, target string) bool {
++	if kind == "bot" {
++		return target == "required" || target == "default" || target == "available"
++	}
++	return slices.Contains(extensionTargets, target)
++}
++
++type botConfig struct {
++	ExtensionIDs []string `json:"extension_ids,omitempty"`
++}
++
++// Validate every pin for every recipient, including when a personal
++// recommendation is promoted or an administrator widens its audience.
++func (st extensionStore) checkBotPins(ctx context.Context, tx *sql.Tx, v extensionView) error {
++	if v.Bot == nil {
++		return nil
++	}
++	ids := v.Bot.ExtensionIDs
++	if v.Kind != "bot" || len(ids) > 8 {
++		return errSkillAudience
++	}
++	account, owner := workAccountID(ctx), ""
++	labels := []string{""}
++	switch v.Scope {
++	case "personal":
++		owner = st.owner
++		labels[0] = workspaceScope(ctx).label
++	case "account":
++		if v.Audience == "labels" {
++			labels = v.LabelIDs
++		}
++	case "installation":
++		account = ""
++	}
++	defs, err := st.readDefinitions(ctx, tx, account, owner)
++	if err != nil {
++		return err
++	}
++	for _, label := range labels {
++		if checkExtensionPins(defs, ids, label) != nil {
++			return errSkillAudience
++		}
++	}
++	return nil
++}
++
++func validateBotCapability(in *extensionCommand, _ extensionStore) bool {
++	in.Description = strings.TrimSpace(in.Description)
++	in.Content = strings.TrimSpace(in.Content)
++	return in.URL+in.Auth+in.ClientID+in.Scopes == "" && in.Name != "" && len(in.Name) <= maxProfileNameBytes && in.Content != "" && len(in.Content) <= maxProfileInstructionsBytes && len(in.Description) <= 300
++}
++
++// Personal choices live in a separate capability_rules scope. Neither
++// publication nor the admin directory reads the member's memory selections.
++type botChoice struct {
++	Assigned *bool    `json:"assigned,omitempty"`
++	Mode     string   `json:"mode,omitempty"`
++	Selected []string `json:"selected,omitempty"`
++	version  string
++}
++
++func botChoiceScope(ctx context.Context) (string, error) {
++	label, err := activeLabel(ctx)
++	if err != nil {
++		return "", err
++	}
++	return "bot:" + storageKeyForLabel(label.key, capabilityMemberKey(ctx)), nil
++}
++
++var readBotChoice = mustStoreRows(rulesAtScope.Where(gql.Match(cr.CapabilityID, "eq", gql.Param("v2"))).Select(cr.Version, cr.Settings))
++
++func (st extensionStore) choice(ctx context.Context, db accessQueryer, id string) (botChoice, error) {
++	scope, err := botChoiceScope(ctx)
++	if err != nil {
++		return botChoice{}, err
++	}
++	var c botChoice
++	var raw string
++	err = st.stmt(readBotChoice).Row(ctx, db, scope, id).Scan(&c.version, &raw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return c, nil
++	}
++	if err != nil {
++		return c, err
++	}
++	err = json.Unmarshal([]byte(raw), &c)
++	return c, err
++}
++
++func (st extensionStore) updateChoice(ctx context.Context, id string, edit func(*botChoice)) error {
++	scope, err := botChoiceScope(ctx)
++	if err != nil {
++		return err
++	}
++	return st.change(ctx, func(tx *sql.Tx) error {
++		if err := st.lockBot(ctx, tx, id); err != nil {
++			return err
++		}
++		c, err := st.choice(ctx, tx, id)
++		if err != nil {
++			return err
++		}
++		edit(&c)
++		return st.putScopedRule(ctx, tx, scope, id, c.version, c)
++	})
++}
++
++var extensionBotRow = gql.Rows(cc).Where(gql.Match(cc.ID, "eq", gql.Param("v1"))).Select(cc.ID)
++var checkExtensionBot = mustStoreRows(extensionBotRow)
++var lockExtensionBot = mustStoreRows(extensionBotRow.LockForUpdate())
++
++func (st extensionStore) lockBot(ctx context.Context, tx *sql.Tx, id string) error {
++	check, lock := checkBotForMemory, lockBotForMemory
++	if strings.HasPrefix(id, "ext_") {
++		check, lock = checkExtensionBot, lockExtensionBot
++	}
++	if normalizeDBType(st.kind) == "sqlite" {
++		lock = check
++	}
++	var current string
++	return st.stmt(lock).Row(ctx, tx, id).Scan(&current)
++}
++
++// Preserve the rich editor, revision checks and publication grants of
++// existing profiles. Only project rows authorized by the artifact reader.
++// A proposed revision is never a second assignable bot.
++func (st extensionStore) botViews(ctx context.Context, defs []extensionView, rows []map[string]any) ([]extensionView, error) {
++	if st.setup {
++		return defs, nil
++	}
++	var profiles []extensionView
++	for _, row := range rows {
++		if stringMapValue(row, "kind") != artifactKindAgentProfile || stringMapValue(row, "target_ref") != "" {
++			continue
++		}
++		scope := "personal"
++		if stringMapValue(row, "tier") == annotationTierApproved {
++			scope = "account"
++		}
++		meta := readProfileMetadata(row)
++		v := extensionView{
++			ProfileBacked: true,
++			ID:            stringMapValue(row, "id"), Version: stringMapValue(row,
+```
+
+---
+
+### Incident Patch 3: `419ff625` (2026-12-29)
+**Commit Message**: Keep the primary bot fixed, distribute specialists as capabilities and scope memory sharing per member
+
+**File**: `AGENTIC.md` (modified, +6/-1)
+```diff
+@@ -340,10 +340,15 @@ from the graph as the caller:
+ - The run records the memories and skills it used (`gj_thread_run.used_skills`,
+   `used_memories`, and the response's `skills` and `memories`).
+ 
++Every membership has a fixed primary bot. Select a specialist for a thread or
++mention one for a turn. A specialist starts with private notes per membership,
++bot and label. Its user can turn memory off or share selected or all personal
++memories for reading in chat. New notes stay with that specialist.
++
+ The console manages library skills, memories and agent profiles through
+ `gj_artifacts`. Conversations use `gj_thread`, `gj_thread_message` and
+ `gj_thread_run`. [Bot capabilities](docs/LEAD-EXTENSIONS.md) let setup admins,
+-account admins and individual members choose which bots receive skills,
++account admins and individual members distribute specialists and choose which bots receive skills,
+ instructions, reference material, built-in tools and MCP connectors. Members can recommend a definition for account approval.
+ Account admins can limit access by label. Each user connects by default.
+ A definition can instead require an account or setup admin to supply a
+```
+
+**File**: `docs/LEAD-EXTENSIONS.md` (modified, +38/-9)
+```diff
+@@ -4,21 +4,43 @@ Use **Setup → Capabilities** to manage installation definitions. Use **Bots 
+ 
+ **Library** shows who manages each item, who can use it, which bots receive it and which connection it uses. Open an item to inspect its instructions or its provider and tool settings. **Catalog** lets you search templates by name, purpose or type. **Review template** opens an editable copy in **Add**. Saving a connector leaves it disconnected until its designated owner connects and chooses tools. Browsing never contacts a provider. Use **Add** to start from scratch. **Review** shows pending recommendations to account admins.
+ 
+-Open **Bots → Effective access** to see what you can use in a new web chat. Choose the default lead or a custom bot, or open **Effective access** from a bot’s details. Switching the preview leaves your default bot unchanged. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
++Open **Bots → Effective access** to see what you can use in a new web chat. Choose the primary bot or a custom bot, or open **Effective access** from a bot’s details. Switching the preview does not start or change a chat. Each row shows who manages the item and which bots receive it. For connectors you can see who connects, how many tools are selected and how many require approval. The preview checks saved settings without contacting the provider, so it cannot confirm that a sign-in still works. If the bot references a removed or restricted item, its name stays hidden.
+ 
+ For example, an account admin can add a support handbook skill for all custom bots, then add a ticket search connector for selected bots. In the bot editor, select the connector for the support bot. Each support agent connects their own ticket account and chooses the read tools to allow. The handbook is available to other custom bots. Ticket search stays with the selected bots.
+ 
+ ## What you can add
+ 
+-| Type | What a matching bot receives |
++| Type | What it provides |
+ | --- | --- |
++| Bot | A specialist you can select for a conversation. Bots cannot call other bots. |
+ | Skill | Instructions it can load for a particular task. Templates include shift handoff, metric investigation and customer briefing. |
+ | Instructions | Guidance on every matching turn, alongside the bot’s own instructions. |
+ | Knowledge | A saved copy of reference text. Paste text or import a text or Markdown file up to 8 KB. Changes to the original file do not sync. |
+ | Built-in tool | A rule limiting where **Save memories** or **Schedule follow-ups** is available. Existing server settings and permissions still apply. Removing a rule restores inherited access. |
+ | MCP connector | Selected tools from a remote server. The catalog includes OAuth templates for [Linear](https://linear.app/docs/mcp) and [Notion](https://developers.notion.com/docs/get-started-with-mcp). |
+ 
+-Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the default lead for that scope.
++Only include text that everyone in the chosen audience may see. Instructions and knowledge go to the model and may appear in answers. Treat a built-in tool rule as a restriction. For example, limiting **Save memories** to custom bots removes it from the primary bot for that scope.
++
++## The primary bot and specialists
++
++The primary bot is fixed for each membership. New chats start there unless you explicitly choose a specialist. The primary bot has no capability record, and the old `/profiles/default` preference endpoint has been removed. A chat with no profile still receives the capabilities targeted to the primary bot or all bots.
++
++Use **Add → Bot** for a specialist with instructions and up to eight selected capabilities. Use **New bot** for the full editor, including test questions, drafts, library skills and multi-account publishing. Both appear in **Capabilities → Library**. Open a submitted bot revision from **Review** to test it before publishing. Credentials and personal notes stay with their owners.
++
++A bot’s target controls whether it appears in each eligible member’s picker. **Required** keeps it in the list. **Added by default** allows the member to remove it. **Available to add** requires the member to choose **Add to my bots**. Removing a bot from your list keeps your private notes. Account admins can suspend a shared bot for their account. The audience, suspension and assignment are checked again when a bot is used.
++
++## Memory for one person and one bot
++
++Open **Bots → Details** to change memory access. The cho
+```
+
+**File**: `serv/agent.openapi.json` (modified, +82/-83)
+```diff
+@@ -274,6 +274,18 @@
+         },
+         "type": "object"
+       },
++      "AgentBotConfig": {
++        "additionalProperties": false,
++        "properties": {
++          "extension_ids": {
++            "items": {
++              "type": "string"
++            },
++            "type": "array"
++          }
++        },
++        "type": "object"
++      },
+       "AgentBotPublication": {
+         "additionalProperties": false,
+         "properties": {
+@@ -486,6 +498,9 @@
+             },
+             "type": "array"
+           },
++          "distribution": {
++            "type": "string"
++          },
+           "limited": {
+             "type": "boolean"
+           },
+@@ -514,6 +529,9 @@
+           "auth": {
+             "type": "string"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "client_id": {
+             "type": "string"
+           },
+@@ -1603,6 +1621,8 @@
+           "action": {
+             "enum": [
+               "create",
++              "assign",
++              "unassign",
+               "retarget",
+               "recommend",
+               "withdraw",
+@@ -1634,6 +1654,9 @@
+           "auth": {
+             "type": "string"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "client_id": {
+             "type": "string"
+           },
+@@ -1774,6 +1797,9 @@
+       "AgentExtensionView": {
+         "additionalProperties": false,
+         "properties": {
++          "assigned": {
++            "type": "boolean"
++          },
+           "audience": {
+             "enum": [
+               "all",
+@@ -1802,6 +1828,9 @@
+             },
+             "type": "array"
+           },
++          "bot": {
++            "$ref": "#/components/schemas/AgentBotConfig"
++          },
+           "can_govern": {
+             "type": "boolean"
+           },
+@@ -1852,6 +1881,9 @@
+           "name": {
+             "type": "string"
+           },
++          "profile_backed": {
++            "type": "boolean"
++          },
+           "restricted": {
+             "type": "boolean"
+           },
+@@ -5941,87 +5973,6 @@
+       },
+       "x-graphjin-feature": "metrics"
+     },
+-    "/api/v1/agent/profiles/default": {
+-      "get": {
+-        "operationId": "getDefaultBot",
+-        "responses": {
+-          "200": {
+-            "content": {
+-              "application/json": {
+-                "schema": {
+-                  "properties": {
+-                    "profile": {
+-                      "description": "The bot ID or an empty string for no bot.",
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "profile"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "Default for new chats."
+-          }
+-        },
+-        "summary": "Read your default bot for this account",
+-        "tags": [
+-          "agent"
+-        ]
+-      },
+-      "put": {
+-        "operationId": "setDefaultBot",
+-        "requestBody": {
+-          "content": {
+-            "application/json": {
+-              "schema": {
+-                "properties": {
+-                  "profile": {
+-                    "description": "The bot ID or an empty string for no bot.",
+-                    "type": "string"
+-                  }
+-                },
+-                "required": [
+-                  "profile"
+-                ],
+-                "type": "object"
+-              }
+-            }
+-          },
+-          "required": true
+-        },
+-        "responses": {
+-          "204": {
+-            "description": "Preference saved."
+-          },
+-          "404": {
+-            "content": {
+-              "application/json": {
+-                "schema": {
+-                  "properties": {
+-                    "error": {
+-                      "description": "What went wrong.",
+-                      "type": "string"
+-                    }
+-                  },
+-                  "required": [
+-                    "error"
+-                  ],
+-                  "type": "object"
+-                }
+-              }
+-            },
+-            "description": "The bot is unavailable."
+-          }
+-        },
+-        "summary": "Set or clear the bot for new chats",
+-        "tags": [
+-          "agent"
+-        ]
+-      },
+-      "x-graphjin-feature": "profiles"
+-    },
+     "/api/v1/agent/profiles/extensions": {
+       "get": {
+         "operationId": "getLeadExtensions",
+@@ -6394,7 +6345,7 @@
+             "description": "Could not load access settings."
+           }
+         },
+-        "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.",
++        "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.",
+         "tags": [
+           "agent"
+         ]
+@@ -6413,6 +6364,14
+```
+
+**File**: `serv/agent_openapi_test.go` (modified, +6/-17)
+```diff
+@@ -48,6 +48,7 @@ type agentRequestDoc struct {
+ 
+ // Each schema name a reflected Go type gets in components.schemas.
+ var agentOpenAPITypeNames = map[reflect.Type]string{
++	reflect.TypeOf(botConfig{}):             "AgentBotConfig",
+ 	reflect.TypeOf(extensionDefinition{}):   "AgentCapabilityTemplate",
+ 	reflect.TypeOf(capabilityKind{}):        "AgentCapabilityKind",
+ 	reflect.TypeOf(capabilityRule{}):        "AgentCapabilityRule",
+@@ -257,7 +258,6 @@ func agentOpenAPIPaths() map[string]any {
+ 	}
+ 	text := func(description string) map[string]any { return prop("string", description) }
+ 	botID := []any{pathParam("profile_id", "The agent_profile artifact ID.")}
+-	preference := objectOf(map[string]any{"profile": text("The bot ID or an empty string for no bot.")}, "profile")
+ 	revision := prop("integer", "Exact revision being reviewed.")
+ 	shareThread := map[string]any{"name": "thread", "in": "query", "required": true, "schema": prop("string", "The thread ID.")}
+ 	shareMode := map[string]any{"enum": []string{"prefix", "summary", "full"}}
+@@ -423,18 +423,6 @@ func agentOpenAPIPaths() map[string]any {
+ 				},
+ 			},
+ 		},
+-		routeAgentProfiles + "/default": map[string]any{
+-			"x-graphjin-feature": "profiles",
+-			"get": map[string]any{
+-				"operationId": "getDefaultBot", "tags": agentTag, "summary": "Read your default bot for this account",
+-				"responses": map[string]any{"200": jsonResponse("Default for new chats.", preference)},
+-			},
+-			"put": map[string]any{
+-				"operationId": "setDefaultBot", "tags": agentTag, "summary": "Set or clear the bot for new chats",
+-				"requestBody": body(preference),
+-				"responses":   map[string]any{"204": map[string]any{"description": "Preference saved."}, "404": jsonResponse("The bot is unavailable.", errorBody())},
+-			},
+-		},
+ 		routeAgentProfiles + "/publication": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+@@ -457,7 +445,7 @@ func agentOpenAPIPaths() map[string]any {
+ 		routeAgentProfiles + "/{profile_id}/access": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+-				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the lead without a bot.", "parameters": botID,
++				"operationId": "getBotAccess", "tags": agentTag, "summary": "Preview your skills and connections in a web chat. Use default for the primary bot.", "parameters": botID,
+ 				"responses": map[string]any{
+ 					"200": jsonResponse("Effective access for the current member.", ref("AgentEffectiveAccess")),
+ 					"403": jsonResponse("Access unavailable.", errorBody()),
+@@ -470,15 +458,16 @@ func agentOpenAPIPaths() map[string]any {
+ 		routeAgentProfiles + "/{profile_id}/memory": map[string]any{
+ 			"x-graphjin-feature": "profiles",
+ 			"get": map[string]any{
+-				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": botID,
++				"operationId": "listBotMemories", "tags": agentTag, "summary": "List your private notes for a bot", "parameters": append(botID, map[string]any{"name": "choices", "in": "query", "schema": text("Set to 1 to include personal notes available for selection.")}),
+ 				"responses": map[string]any{"200": jsonResponse("Your notes.", objectOf(map[string]any{
+ 					"enabled": prop("boolean", "Whether memory is enabled."), "can_suggest": prop("boolean", "Whether a note can be proposed as bot knowledge."),
++					"mode": text("off, private, selected or personal."), "selected": map[string]any{"type": []string{"array", "null"}, "items": text("Revision-bound selection key.")}, "choices": map[string]any{"type": []string{"array", "null"}, "items": prop("object", "Personal note with selection key.")},
+ 					"memories": arrayOf(objectOf(map[string]any{"id": text("Note ID."), "content": text("Note."), "updated_at": text("RFC 3339.")})),
+ 				}, "enabled"))},
+ 			},
+ 			"post": map[string]any{
+-				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Remember or forget a private note", "parameters": botID,
+-				"requestBody": body(objectOf(map[string]any{"content": text("New note."), "forget": text("ID of a note to remove.")})),
++				"operationId": "updateBotMemory", "tags": agentTag, "summary": "Save or forget a note, or set personal memory access for this bot", "parameters": botID,
++				"requestBody": body(objectOf(map[string]any{"mode": map[string]any{"type": "string", "enum": []string{"private", "off", "selected", "personal"}}, "selected": arrayOf(text("Personal note selection key.")), "content": text("New note."), "forget": text("ID of a note to remove.")})),
+ 				"responses":   map[string]any{"204": map[string]any{"description": "Memory updated."}},
+ 			},
+ 		},
+```
+
+**File**: `serv/agent_profiles.go` (modified, +3/-7)
+```diff
+@@ -155,7 +155,7 @@ func (h artifactControlPlane) upsertAgentProfile(ctx context.Context, root core.
+ 			tier = annotationTierObserved
+ 		}
+ 	} else if source := stringInput(root.Input, "target_ref", ""); source != "" {
+-		live, err := s.visibleProfileRow(ctx, source)
++		live, err := s.visibleProfileArtifact(ctx, source)
+ 		if err != nil || live == nil || s.workspaceDirectory == nil || !s.workspaceRowAllowed(ctx, live) ||
+ 			stringMapValue(live, "tier") != annotationTierApproved || profileRunsAs(live) != "" {
+ 			return nil, errProfileNotFound
+@@ -237,8 +237,8 @@ func (s *graphjinService) enforceProfileLimit(ctx context.Context, ownerID strin
+ 	return nil
+ }
+ 
+-// visibleProfileRow returns one profile the caller may use, or nil.
+-func (s *graphjinService) visibleProfileRow(ctx context.Context, id string) (map[string]any, error) {
++// visibleProfileArtifact checks ownership and publication before capability policy.
++func (s *graphjinService) visibleProfileArtifact(ctx context.Context, id string) (map[string]any, error) {
+ 	id = strings.TrimSpace(id)
+ 	ownerID, ok := artifactUserID(ctx)
+ 	if id == "" || !ok || !s.nativeSystemRootAccess(ctx, artifactsRootTable, systemActionRead) || !core.SourceAccessStillCurrent(ctx) {
+@@ -399,10 +399,6 @@ func (s1 *HttpService) apiV1AgentProfiles() http.Handler {
+ 			s.serveExtensions(ctx, w, r, connectorHTTP)
+ 			return
+ 		}
+-		if strings.TrimSuffix(r.URL.Path, "/") == routeAgentProfiles+"/default" {
+-			s.serveProfileDefault(ctx, w, r)
+-			return
+-		}
+ 		id, action, _ := strings.Cut(strings.Trim(strings.TrimPrefix(r.URL.Path, routeAgentProfiles), "/"), "/")
+ 		if id != "" && action == "access" && r.Method == http.MethodGet {
+ 			s.serveEffectiveAccess(ctx, w, r, id)
+```
+
+**File**: `serv/artifacts.go` (modified, +25/-1)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"encoding/hex"
+ 	"encoding/json"
+ 	"fmt"
++	"slices"
+ 	"strings"
+ 
+ 	"time"
+@@ -114,6 +115,17 @@ func (h artifactControlPlane) queryRows(ctx context.Context, root core.ManagedQu
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if kind := stringWhere(root.Where, "kind"); (kind == "" || kind == artifactKindAgentProfile) && h.service.profilesEnabled() {
++		rows, err = h.service.projectBotCapabilities(ctx, rows)
++		if err != nil {
++			return nil, err
++		}
++	}
++	// Agent tools must not bypass the bot-specific recall path by listing
++	// primary memories directly (including during a read-only bot test).
++	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
++		rows = slices.DeleteFunc(rows, func(row map[string]any) bool { return stringMapValue(row, "kind") == artifactKindMemory })
++	}
+ 	return applyManagedQuery(rows, root), nil
+ }
+ 
+@@ -155,6 +167,9 @@ func ownsArtifactRow(row map[string]any, userID, accountID string) bool {
+ }
+ 
+ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]any, error) {
++	return h.scopedArtifactRows(ctx, "")
++}
++func (h artifactControlPlane) scopedArtifactRows(ctx context.Context, kind string) ([]map[string]any, error) {
+ 	s := h.service
+ 	if _, _, _, ok := s.artifactDB(); !ok {
+ 		return nil, nil
+@@ -167,6 +182,9 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
+ 	admin := s.identityRoleIsAdmin(ctx)
+ 	ctx = s.restoreLabelResolver(ctx)
+ 	query := s.storeQuery("artifacts", artifactStoreFields).Where(artifactLabelRows(ctx))
++	if kind != "" {
++		query = query.Where(gql.Eq("kind", kind))
++	}
+ 	owner := gql.Eq("owner_id", userID)
+ 	shared := gql.Eq("visibility", "account")
+ 	if s.workspaceDirectory != nil {
+@@ -193,7 +211,7 @@ func (h artifactControlPlane) dbArtifactRows(ctx context.Context) ([]map[string]
+ 		}
+ 		accountID := stringMapValue(row, "account_id")
+ 		callerAccount := workAccountID(ctx)
+-		visible := admin || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
++		visible := (admin && stringMapValue(row, "kind") != artifactKindAgentProfile) || ownsArtifactRow(row, userID, callerAccount) || (visibility == "account" && (accountID == "" || accountID == callerAccount))
+ 		if s.workspaceDirectory != nil {
+ 			visible = accountID == callerAccount && (admin || visibility == "account" || matchesThreadOwner(row, userID, callerAccount))
+ 			if isPublishableArtifact(stringMapValue(row, "kind")) {
+@@ -266,6 +284,9 @@ func (h artifactControlPlane) upsertArtifact(ctx context.Context, root core.Mana
+ 		return h.upsertAnnotation(ctx, root, requestedExisting)
+ 	}
+ 	if requestedKind == artifactKindMemory || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindMemory {
++		if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped {
++			return nil, errMemoryNotFound
++		}
+ 		return h.upsertMemory(ctx, root, requestedExisting)
+ 	}
+ 	if requestedKind == artifactKindAgentProfile || normalizeArtifactKind(stringMapValue(requestedExisting, "kind")) == artifactKindAgentProfile {
+@@ -402,6 +423,9 @@ func (h artifactControlPlane) deleteArtifact(ctx context.Context, root core.Mana
+ 		return map[string]any{"id": id, "deleted": true}, nil
+ 	}
+ 	existingKind := stringMapValue(existing, "kind")
++	if _, scoped := ctx.Value(botMemoryKey{}).(string); scoped && existingKind == artifactKindMemory {
++		return nil, errMemoryNotFound
++	}
+ 	if existingKind == artifactKindAgentProfile || s.workspaceDirectory != nil && existingKind == artifactKindSkill {
+ 		if s.workspaceDirectory != nil && !matchesThreadOwner(existing, ownerID, accountID) {
+ 			return map[string]any{"id": id, "deleted": true}, nil
+```
+
+**File**: `serv/bot_actions.go` (modified, +26/-7)
+```diff
+@@ -34,9 +34,22 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 			workspaceError(w, http.StatusNotFound, "Bot memory unavailable.")
+ 			return
+ 		}
+-		canSuggest := s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
++		choice, err := s.botMemoryChoice(ctx, id)
++		if err != nil {
++			workspaceError(w, 503, "Cannot load memory settings.")
++			return
++		}
++		var options []map[string]any
++		if r.URL.Query().Get("choices") == "1" {
++			options, err = s.personalBotNotes(ctx)
++			if err != nil || !core.SourceAccessStillCurrent(ctx) {
++				workspaceError(w, 403, "Cannot load personal notes.")
++				return
++			}
++		}
++		canSuggest := !strings.HasPrefix(id, "ext_") && s.workspaceDirectory != nil && s.workspaceRowAllowed(ctx, profile) &&
+ 			stringMapValue(profile, "tier") == annotationTierApproved && profileRunsAs(profile) == ""
+-		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest})
++		writeJSONStatus(w, http.StatusOK, map[string]any{"enabled": true, "memories": rows, "can_suggest": canSuggest, "mode": choice.Mode, "selected": choice.Selected, "choices": options})
+ 		return
+ 	}
+ 	if r.Method != http.MethodPost {
+@@ -49,10 +62,12 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 	}
+ 	extendDeadlineForAgent(w, s.conf())
+ 	var input struct {
+-		Content  string `json:"content"`
+-		Forget   string `json:"forget"`
+-		Revision int64  `json:"revision"`
+-		Question string `json:"question"`
++		Mode     string   `json:"mode"`
++		Selected []string `json:"selected"`
++		Content  string   `json:"content"`
++		Forget   string   `json:"forget"`
++		Revision int64    `json:"revision"`
++		Question string   `json:"question"`
+ 	}
+ 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<10))
+ 	dec.DisallowUnknownFields()
+@@ -67,7 +82,11 @@ func (s *graphjinService) serveBotAction(ctx context.Context, w http.ResponseWri
+ 		s.testBot(ctx, w, id, input.Revision, strings.TrimSpace(input.Question))
+ 	case "memory":
+ 		var err error
+-		if input.Forget != "" {
++		if input.Mode != "" && input.Content == "" && input.Forget == "" {
++			err = s.changeBotMemory(ctx, id, input.Mode, input.Selected)
++		} else if input.Mode != "" || input.Selected != nil || input.Forget != "" && input.Content != "" {
++			err = errMemoryNotFound
++		} else if input.Forget != "" {
+ 			err = s.forgetBotMemory(ctx, id, input.Forget)
+ 		} else {
+ 			_, err = s.saveBotMemory(ctx, id, input.Content)
+```
+
+**File**: `serv/bot_capability.go` (added, +384/-0)
+```diff
+@@ -0,0 +1,384 @@
++package serv
++
++import (
++	"context"
++	"database/sql"
++	"encoding/json"
++	"errors"
++	"slices"
++	"strconv"
++	"strings"
++
++	"github.com/dosco/graphjin/core/v4"
++	"github.com/dosco/graphjin/core/v4/gql"
++)
++
++// A bot is assigned to a person, never attached to another bot. Target
++// controls initial assignment independently of the definition's audience.
++func validCapabilityTarget(kind, target string) bool {
++	if kind == "bot" {
++		return target == "required" || target == "default" || target == "available"
++	}
++	return slices.Contains(extensionTargets, target)
++}
++
++type botConfig struct {
++	ExtensionIDs []string `json:"extension_ids,omitempty"`
++}
++
++// Validate every pin for every recipient, including when a personal
++// recommendation is promoted or an administrator widens its audience.
++func (st extensionStore) checkBotPins(ctx context.Context, tx *sql.Tx, v extensionView) error {
++	if v.Bot == nil {
++		return nil
++	}
++	ids := v.Bot.ExtensionIDs
++	if v.Kind != "bot" || len(ids) > 8 {
++		return errSkillAudience
++	}
++	account, owner := workAccountID(ctx), ""
++	labels := []string{""}
++	switch v.Scope {
++	case "personal":
++		owner = st.owner
++		labels[0] = workspaceScope(ctx).label
++	case "account":
++		if v.Audience == "labels" {
++			labels = v.LabelIDs
++		}
++	case "installation":
++		account = ""
++	}
++	defs, err := st.readDefinitions(ctx, tx, account, owner)
++	if err != nil {
++		return err
++	}
++	for _, label := range labels {
++		if checkExtensionPins(defs, ids, label) != nil {
++			return errSkillAudience
++		}
++	}
++	return nil
++}
++
++func validateBotCapability(in *extensionCommand, _ extensionStore) bool {
++	in.Description = strings.TrimSpace(in.Description)
++	in.Content = strings.TrimSpace(in.Content)
++	return in.URL+in.Auth+in.ClientID+in.Scopes == "" && in.Name != "" && len(in.Name) <= maxProfileNameBytes && in.Content != "" && len(in.Content) <= maxProfileInstructionsBytes && len(in.Description) <= 300
++}
++
++// Personal choices live in a separate capability_rules scope. Neither
++// publication nor the admin directory reads the member's memory selections.
++type botChoice struct {
++	Assigned *bool    `json:"assigned,omitempty"`
++	Mode     string   `json:"mode,omitempty"`
++	Selected []string `json:"selected,omitempty"`
++	version  string
++}
++
++func botChoiceScope(ctx context.Context) (string, error) {
++	label, err := activeLabel(ctx)
++	if err != nil {
++		return "", err
++	}
++	return "bot:" + storageKeyForLabel(label.key, capabilityMemberKey(ctx)), nil
++}
++
++var readBotChoice = mustStoreRows(rulesAtScope.Where(gql.Match(cr.CapabilityID, "eq", gql.Param("v2"))).Select(cr.Version, cr.Settings))
++
++func (st extensionStore) choice(ctx context.Context, db accessQueryer, id string) (botChoice, error) {
++	scope, err := botChoiceScope(ctx)
++	if err != nil {
++		return botChoice{}, err
++	}
++	var c botChoice
++	var raw string
++	err = st.stmt(readBotChoice).Row(ctx, db, scope, id).Scan(&c.version, &raw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return c, nil
++	}
++	if err != nil {
++		return c, err
++	}
++	err = json.Unmarshal([]byte(raw), &c)
++	return c, err
++}
++
++func (st extensionStore) updateChoice(ctx context.Context, id string, edit func(*botChoice)) error {
++	scope, err := botChoiceScope(ctx)
++	if err != nil {
++		return err
++	}
++	return st.change(ctx, func(tx *sql.Tx) error {
++		if err := st.lockBot(ctx, tx, id); err != nil {
++			return err
++		}
++		c, err := st.choice(ctx, tx, id)
++		if err != nil {
++			return err
++		}
++		edit(&c)
++		return st.putScopedRule(ctx, tx, scope, id, c.version, c)
++	})
++}
++
++var extensionBotRow = gql.Rows(cc).Where(gql.Match(cc.ID, "eq", gql.Param("v1"))).Select(cc.ID)
++var checkExtensionBot = mustStoreRows(extensionBotRow)
++var lockExtensionBot = mustStoreRows(extensionBotRow.LockForUpdate())
++
++func (st extensionStore) lockBot(ctx context.Context, tx *sql.Tx, id string) error {
++	check, lock := checkBotForMemory, lockBotForMemory
++	if strings.HasPrefix(id, "ext_") {
++		check, lock = checkExtensionBot, lockExtensionBot
++	}
++	if normalizeDBType(st.kind) == "sqlite" {
++		lock = check
++	}
++	var current string
++	return st.stmt(lock).Row(ctx, tx, id).Scan(&current)
++}
++
++// Preserve the rich editor, revision checks and publication grants of
++// existing profiles. Only project rows authorized by the artifact reader.
++// A proposed revision is never a second assignable bot.
++func (st extensionStore) botViews(ctx context.Context, defs []extensionView, rows []map[string]any) ([]extensionView, error) {
++	if st.setup {
++		return defs, nil
++	}
++	var profiles []extensionView
++	for _, row := range rows {
++		if stringMapValue(row, "kind") != artifactKindAgentProfile || stringMapValue(row, "target_ref") != "" {
++			continue
++		}
++		scope := "personal"
++		if stringMapValue(row, "tier") == annotationTierApproved {
++			scope = "account"
++		}
++		meta := readProfileMetadata(row)
++		v := extensionView{
++			ProfileBacked: true,
++			ID:            stringMapValue(row, "id"), Version: stringMapValue(row,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
-- **PR #701** (2026-12-08): fix(serv): persist gj_config apply to store and respect managed artifact store (@imadeddinedz)
-- **PR #700** (2026-12-08): fix: avoid CREATE SCHEMA when the store schema already exists (@NginxL)
-- **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
-- **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
-- **PR #694** (2026-11-22): feat(core): update a list of rows in one mutation, matched by primary key (@officialasishkumar)
+- **PR #714** (2026-12-27): Add an interactive Bots demo to the homepage and a guide to building bots (@dosco)
+- **PR #713** (2026-12-27): Add shared bots with approved revisions, pinned skills and private memory (@dosco)
+- **PR #712** (2026-12-27): Add account-scoped publishing for lead skills (@dosco)
+- **PR #711** (2026-12-25): Reuse the catalog projection when the artifact store is empty (@dosco)
+- **PR #709** (2026-12-19): Preserve incident edges in indexed catalog lookups (@dosco)
+- **PR #708** (2026-12-16): Keep first-admin setup reachable when JWT authentication is required (@dosco)
 
 ---
 
@@ -3448,31 +4640,36 @@ by such a guide, that counts as discovery. One root outside t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. catalog): config recipes tell an agent to send one change
+## X. Integrate specialist bot capabilities and scoped memory with lead investigation 
 
 **RULE**:
-When implementing operations in `core/internal/catalog/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTIC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60aa449d`: catalog): config recipes tell an agent to send one change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78306efd`: Integrate specialist bot capabilities and scoped memory with lead investigation and outcome checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/catalog/build.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTIC.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	{Key: "config", Title: "Config help", Summary: "Discover redacted configuration documentation, roles, permissions, sources, and safe config update guidance.", Guide: "For a concrete operator request, start with query_catalog(search: \"<user instruction>\") so config_recipe rows can route the model to preflight, apply, and verify steps. Use config catalog rows instead of get_config_docs. Policy changes (roles, table access, blocked tables and columns, GraphJin roots) are config changes: config_recipe rows explain their preflight, stop conditions, and verification. Read gj_config only when permitted, in a query of its own: it cannot share a request with gj_security or gj_runtime. A gj_config change validates itself and lists the high or critical findings it adds, so it needs no gj_security read first; from an agent it is one mutation, held for an admin's approval. Verify an applied change with gj_security and gj_runtime.", Search: "config docs sources roles permissions redacted update gj_config recipe add role access artifacts policy block get_config_docs", Kinds: []string{"help", "config_recipe", "config", "system_capability", "capability"}, Examples: []string{`query_catalog(search
+Every membership has a fixed primary bot. Select a specialist for a thread or
+mention one for a turn. A specialist starts with private notes per membership,
+bot and label. Its user can turn memory off or share selected or all personal
+memories for reading in chat. New notes stay with that specialist.
+
+account admins and individual members distribute specialists and choose which bots receive skills,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	{Key: "config", Title: "Config help", Summary: "Discover redacted configuration documentation, roles, permissions, sources, and safe config update guidance.", Guide: "For a concrete operator request, start with query_catalog(search: \"<user instruction>\") so config_recipe rows can route the model to preflight, apply, and verify steps. Use config catalog rows instead of get_config_docs. Policy changes (roles, table access, blocked tables and columns, GraphJin roots) are config changes: config_recipe rows explain their preflight, stop conditions, and verification. Read gj_config only when permitted, check gj_security before config writes, and query gj_runtime before and after a config change.", Search: "config docs sources roles permissions redacted update gj_config recipe add role access artifacts policy block get_config_docs", Kinds: []string{"help", "config_recipe", "config", "system_capability", "capability"}, Examples: []string{`query_catalog(search: "add role from jwt")`, `query_catalog(search: "make audit_logs admin only")`, `query_catalog(search: "block internal_events")`, `query_catalog(id: "help:config")`}, Next: []string{"query_catalog"}, Replaces: []string{"get_config_d
+account admins and individual members choose which bots receive skills,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60aa449d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78306efd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

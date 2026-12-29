@@ -22673,3 +22673,10 @@ Every entry in this ledger must capture:
 | `learn-github-thom-heinrich-piratecontextprotocol` | `https://github.com/thom-heinrich/piratecontextprotocol` | `73668669` | Multi-dimensional audit evidence | 2026-12-29T19:41:39.976Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `18842098` | Multi-dimensional audit evidence | 2026-12-29T19:41:52.266Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `aea06609` | Multi-dimensional audit evidence | 2026-12-29T19:41:58.599Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `61e187a2` | Multi-dimensional audit evidence | 2026-12-29T19:54:33.848Z |
+| `learn-github-parcel-bundler-parcel` | `https://github.com/parcel-bundler/parcel` | `3045d06e` | Multi-dimensional audit evidence | 2026-12-29T19:54:37.052Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1fce41fc` | Multi-dimensional audit evidence | 2026-12-29T19:54:44.714Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `256da46a` | Multi-dimensional audit evidence | 2026-12-29T19:54:45.813Z |
+| `learn-github-oceanbase-oceanbase` | `https://github.com/oceanbase/oceanbase` | `de8916e0` | Multi-dimensional audit evidence | 2026-12-29T19:54:48.091Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b6df335f` | Multi-dimensional audit evidence | 2026-12-29T19:54:50.106Z |
+| `learn-dom-f-efdf6eaa` | `project://restatedev-restate` | `61e187a2` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-29T19:55:23.807Z |

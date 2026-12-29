@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T19:42:11.958Z",
-  "total_records": 5006,
+  "last_updated": "2026-12-29T19:55:32.740Z",
+  "total_records": 5008,
   "domains": {
     "A": {
       "total": 62,
@@ -1762,7 +1762,7 @@
       ]
     },
     "F": {
-      "total": 247,
+      "total": 248,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2010,7 +2010,8 @@
         "DOM-F-6297908E",
         "domain_intelligence-design-intelligence-hf-nomic-ai-nomic-embed-text-v1-5-learnings-core-invariants",
         "DOM-F-ED970C3F",
-        "DOM-F-E6F2F954"
+        "DOM-F-E6F2F954",
+        "DOM-F-EFDF6EAA"
       ]
     },
     "G": {
@@ -2749,7 +2750,7 @@
       ]
     },
     "H": {
-      "total": 1369,
+      "total": 1370,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4119,7 +4120,8 @@
         "DOM-H-D5088733",
         "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants",
         "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv",
-        "DOM-H-6A65142F"
+        "DOM-H-6A65142F",
+        "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants"
       ]
     },
     "I": {
@@ -11112,8 +11114,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "32110d3b553b11981a307eca9a5c9ba1d2503f99a2509efc0a18de39d9939818",
-      "created_at": "2026-12-29T10:40:55.462Z"
+      "content_hash": "9e86940a48aceaeef5f8b7f7da13891a9d14e92712cf79b2a136cdf853a2ce83",
+      "created_at": "2026-12-29T19:54:45.670Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -16464,8 +16466,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "ad978a316cae7df2900970c6fd6c9fdf39b310ec526b92c98e77f829bf3d95de",
-      "created_at": "2026-12-27T20:17:49.145Z"
+      "content_hash": "6bf5d67b688b6c69c0b91fa1a38ab69b7d0cc6b0bdd9414bd21537b1a0a41344",
+      "created_at": "2026-12-29T19:54:34.639Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -16541,8 +16543,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "cbb17ffee5303b07370d0d706f887df1b35939cdd4cbe016abffb728ef500337",
-      "created_at": "2026-12-27T20:17:59.356Z"
+      "content_hash": "035034663c27c77debc522fb9825f8d5ca7fd2f329e6571d8c49427c26d420dd",
+      "created_at": "2026-12-29T19:55:28.074Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -18769,8 +18771,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "4d7828b24ade532afbcf7f3f93d993626444370efdd7033088b9e0d120421ff6",
-      "created_at": "2026-12-29T18:48:37.908Z"
+      "content_hash": "e734a0c00685b26bd8a63156ddefdf97df3c796c155ac30712e3fcee3e612a3d",
+      "created_at": "2026-12-29T19:54:50.902Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -39744,8 +39746,8 @@
       "title": "Technical Construction Intelligence: parcel-bundler/parcel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parcel-bundler-parcel-technical-construction-intelligence-parcel-bundler-parcel-.md",
       "repository": "parcel-bundler/parcel",
-      "content_hash": "1ff3ff5f5d4751dc1521c61d43eb8d840654eb93f8f2e97979a6fb58a35ed956",
-      "created_at": "2026-12-03T09:05:58.282Z"
+      "content_hash": "0fee05f618dcf808ec1755370d3c89ff1cd5f59b4bcb7bb649a6e6b358239958",
+      "created_at": "2026-12-29T19:54:37.899Z"
     },
     "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-core-invariants",
@@ -39839,8 +39841,8 @@
       "title": "Technical Construction Intelligence: parcel-bundler-parcel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parcel-bundler-parcel-learnings-technical-construction-intelligence-parcel-bundl.md",
       "repository": "parcel-bundler-parcel-learnings",
-      "content_hash": "8210c6e2cb0192b07f4d7b42689fb8d6736ffeb33b406209c28812ce660c7200",
-      "created_at": "2026-12-03T09:06:06.238Z"
+      "content_hash": "d85942e73d3529d296a5c749834a241dea7917a8a8ca9cf7a350e07e77d18249",
+      "created_at": "2026-12-29T19:55:30.146Z"
     },
     "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
@@ -61124,10 +61126,10 @@
       "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "I",
       "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-content-information-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "5e58a5d655e058948800331ad36294c6e011e8dbb9e29f114caa26c3e36a4478",
-      "created_at": "2026-12-29T04:51:36.774Z"
+      "content_hash": "d89ad50aa73dc89e177ec3466056c794e2c833cfe840fe97ba4d6491e9d1fe32",
+      "created_at": "2026-12-29T19:54:46.779Z"
     },
     "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
@@ -69094,8 +69096,8 @@
       "title": "Content & Information Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-learnings-content-information-intelligence-dosco-graphjin-learnin.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "98d684b9a7b29c2c978d57b316906c4e4d9ac042938022ee8f1dd254e749871b",
-      "created_at": "2026-12-11T22:23:59.287Z"
+      "content_hash": "4cc157433b1ad7fc5ee94a9467d6f782f26ff42a00c0d54a6dcab15fb9246ee8",
+      "created_at": "2026-12-29T19:55:32.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-universal-brain-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-universal-brain-base-core-invariants",
@@ -91326,6 +91328,57 @@
       "repository": "thom-heinrich-piratecontextprotocol-learnings",
       "content_hash": "abd994d22b99b1c399994196695d5b0dfaabd70884bf633dfd54c5be53e0970f",
       "created_at": "2026-12-29T19:42:06.105Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: oceanbase/oceanbase Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oceanbase-oceanbase-technical-construction-intelligence-oceanbase-oceanbase-core.md",
+      "repository": "oceanbase/oceanbase",
+      "content_hash": "297ae8f8bdf76219fb5ba093c10fcff9a0cc85325bd4094a667262937943414c",
+      "created_at": "2026-12-29T19:54:48.941Z"
+    },
+    "DOM-F-EFDF6EAA": {
+      "record_id": "DOM-F-EFDF6EAA",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "[UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r",
+      "content": "When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "137903bb7de2544377e61f3b8cfde40c625d3651caeb256d9891eb9178e019ba",
+      "summary": "Prevents defects observed in production commit `8eb0bd2d`: [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/re -> When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concur",
+      "provenance": {
+        "source_uri": "project://restatedev-restate/restatedev-restate-learnings.md",
+        "source_version": "61e187a2",
+        "observed_at": "2026-12-29T19:54:32.005Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (restatedev-restate)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of restatedev-restate"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T19:55:23.726Z"
     }
   }
 }

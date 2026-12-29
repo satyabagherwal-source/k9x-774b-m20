@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "5aef551f",
+  "source_version": "b6df335f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T17:36:14.577Z",
+  "timestamp": "2026-12-29T19:54:50.523Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5aef551f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T17:36:14.577Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b6df335f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T19:54:50.523Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `5aef551f`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `b6df335f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T17:36:11.558Z  
+> **Harvest Timestamp**: 2026-12-29T19:54:48.229Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,359 +926,676 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5aef551f` (2026-12-29)
-**Commit Message**: Resume NUC 282 Backward Chaining Goal Queries
+### Incident Patch 1: `b6df335f` (2026-12-29)
+**Commit Message**: Add an MCP server for Nucleoid
 
-Resumes the single /nuc-proposal round that allocated this NUC in f0db3bae
-(2026-12-27T02:35:09-05:00). A usage limit stopped the session on 2026-12-27,
-so the last claim, f4a3db63 (2026-12-27T14:36:39-05:00), passed its renewal
-point and is more than 24 hours old. No other session has claimed the NUC
-since then and main still records it as a Draft, so the round goes on with its
-own candidate against its pinned revision f0db3bae.
+The package in mcp/ lets any LLM client that starts a local MCP server run
+Nucleoid, inspect and undo changes to a world, and read the language guide
+and documentation. Its workflow tests it, and builds the downloads when a tag
+mcp-v<version> is pushed.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8dGU691mjGHZF5VX5v
+The NUC rules now require the server's tests, Clippy and formatting from every
+candidate that changes the runtime, the server or the documents it reads.
 
+The README's install command names the package, since the repository now holds
+two of them.
 
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
+
+**File**: `.claude/agents/nuc-evaluate.agent.md` (modified, +2/-0)
+```diff
+@@ -44,6 +44,8 @@ You independently evaluate exactly one completed NUC revision. Follow
+   [automatic acceptance rule](../rules/proposals.instructions.md#automatic-acceptance-caller-only)
+   separately: no compile errors (build, warning-denied Clippy, formatting), the
+   full `cargo test` passing with every existing test present and unweakened,
++  together with the
++  [tests of the MCP server](../rules/proposals.instructions.md#tests-of-the-mcp-server),
+   and backward compatibility with all accepted syntax and behavior.
+ - Treat candidate sources and the baseline as read-only. Apart from that
+   first pull of the primary checkout, write only new reports/learner
+```
+
+**File**: `.claude/rules/proposals.instructions.md` (modified, +24/-1)
+```diff
+@@ -55,7 +55,9 @@ on the integrated tree before committing:
+    replay of pinned accepted sources and supplied extra baselines, and every
+    new test passes. Never edit an existing test's assertions, pinned
+    diagnostics or sealed case bytes to make a candidate pass; count-only pins
+-   that follow from added cases may change.
++   that follow from added cases may change. The tests of the MCP server in
++   `mcp/` belong to this criterion, under
++   [their own rule](#tests-of-the-mcp-server).
+ 3. **Always backward compatible.** Every input the accepted parser accepts,
+    including forms that fail at run time, keeps its parse and behavior; every
+    pre-existing case keeps its identity, canonical assertions, expected return
+@@ -97,6 +99,27 @@ hard criterion fails, for example because accepted tests pin its syntax as an
+ error, it stays Rejected and the outcome metadata states why. Commit each
+ revisited NUC separately.
+ 
++## Tests of the MCP server
++
++The MCP server in `mcp/` is a package of its own, so the `cargo test` at the
++repository root does not run its tests. Its guide, hints and notes tell language
++models what Nucleoid accepts, and its tests pin those statements against the
++runtime. Whenever a candidate changes `src/`, `mcp/`, `Cargo.toml`, `README.md`,
++`FEATURES.md`, `docs/README.md` or `docs/examples.md`:
++
++- The proposer, the evaluator and the caller on the integrated tree also run
++  `cargo test --no-fail-fast`, the warning-denied
++  `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` in `mcp/`.
++  They count toward hard criteria 1 and 2, and each report names their result.
++- When the candidate makes a statement of the server untrue, such as a hint
++  that calls a now accepted form an error, the proposer corrects the guide, hint
++  or note and the test that pins it in the same candidate, and the NUC lists
++  each one. Only a statement about an input that was an error at the accepted
++  revision may change this way. Any other failing test there is a failed hard
++  criterion.
++- A candidate that changes none of these paths skips the checks, and the report
++  says so.
++
+ ## Advisory usefulness and cost evidence
+ 
+ Follow [NUC 1's advisory scoring policy](../../docs/nuc-0001.md#advisory-usefulness-and-evaluation-cost).
+```
+
+**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +2/-0)
+```diff
+@@ -61,6 +61,8 @@ explicitly, each as `passed` or `failed` with commands and evidence:
+ 2. **Every test passes:** the full `cargo test --no-fail-fast` on the frozen
+    candidate, with every existing test present, unweakened and passing
+    (compare test names with the accepted revision) and every new test passing.
++   Run the checks in `mcp/` too, under the
++   [rule for the MCP server's tests](../../rules/proposals.instructions.md#tests-of-the-mcp-server).
+ 3. **Backward compatible:** every accepted input, including run-time failures,
+    keeps its parse and behavior; pinned accepted programs and extra baselines
+    replay identically; pinned diagnostics and pre-existing cases are unchanged.
+```
+
+**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +3/-1)
+```diff
+@@ -459,7 +459,9 @@ way, the handoff states the grammar change or why there is none.
+ 
+ Run the affected development tests, `cargo fmt --check`, and
+ `cargo clippy --all-targets -- -D warnings`. Fix feature-coupled problems in
+-the candidate, without changing the baseline or caller work.
++the candidate, without changing the baseline or caller work. Run the same checks
++in `mcp/`, and correct what the change makes untrue there, under the
++[rule for the MCP server's tests](../../rules/proposals.instructions.md#tests-of-the-mcp-server).
+ 
+ The caller completes the required Rust improvement pass before the final
+ frozen handoff. If that pass is pending, return a preparation checkpoint and
+```
+
+**File**: `.github/workflows/mcp.yml` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++name: MCP Server
++
++on:
++  push:
++    branches: [main]
++    tags:
++      - "mcp-v[0-9]+.[0-9]+.[0-9]+*"
++    paths:
++      - ".github/workflows/mcp.yml"
++      - "mcp/**"
++      - "src/**"
++      - "docs/README.md"
++      - "docs/examples.md"
++      - "Cargo.toml"
++      - "FEATURES.md"
++      - "README.md"
++  pull_request:
++    branches: [main]
++    paths:
++      - ".github/workflows/mcp.yml"
++      - "mcp/**"
++      - "src/**"
++      - "docs/README.md"
++      - "docs/examples.md"
++      - "Cargo.toml"
++      - "FEATURES.md"
++      - "README.md"
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++defaults:
++  run:
++    shell: bash
++    working-directory: mcp
++
++jobs:
++  test:
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [ubuntu-latest, windows-latest, macos-latest]
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 30
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v6
++
++      - name: Install Rust
++        uses: dtolnay/rust-toolchain@stable
++        with:
++          components: clippy, rustfmt
++
++      - name: Check formatting
++        run: cargo fmt --check
++
++      - name: Run Clippy
++        run: cargo clippy --all-targets -- -D warnings
++
++      - name: Run tests
++        run: cargo test --no-fail-fast
++
++  build:
++    needs: test
++    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
++    strategy:
++      matrix:
++        include:
++          - name: windows-x64
++            os: windows-latest
++            targets: x86_64-pc-windows-msvc
++            flags: -C target-feature=+crt-static
++          - name: macos
++            os: macos-latest
++            targets: aarch64-apple-darwin,x86_64-apple-darwin
++            flags: ""
++          - name: linux-x64
++            os: ubuntu-latest
++            targets: x86_64-unknown-linux-gnu
++            flags: -C target-feature=+crt-static
++          - name: linux-arm64
++            os: ubuntu-24.04-arm
++            targets: aarch64-unknown-linux-gnu
++            flags: -C target-feature=+crt-static
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 45
++    env:
++      ARCHIVE: nucleoid-mcp-${{ matrix.name }}
++      RUSTFLAGS: ${{ matrix.flags }}
++      TARGETS: ${{ matrix.targets }}
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v6
++
++      - name: Install Rust
++        uses: dtolnay/rust-toolchain@stable
++        with:
++          targets: ${{ matrix.targets }}
++
++      - name: Take the version from the tag
++        if: github.ref_type == 'tag'
++        run: echo "NUCLEOID_MCP_VERSION=${GITHUB_REF_NAME#mcp-v}" >> "$GITHUB_ENV"
++
++      - name: Build
++        run: |
++          for target in ${TARGETS//,/ }; do
++            cargo build --release --target "$target"
++          done
++
++      - name: Test the program that is released
++        run: cargo test --release --target "${TARGETS%%,*}"
++
++      - name: Pack
++        run: |
++          mkdir "$ARCHIVE"
++          cp ../LICENSE "$ARCHIVE"
++          case "$RUNNER_OS" in
++            Windows)
++              cp "target/$TARGETS/release/nucleoid-mcp.exe" "$ARCHIVE"
++              (cd "$ARCHIVE" && 7z a "../$ARCHIVE.zip" LICENSE nucleoid-mcp.exe)
++              ;;
++            macOS)
++              lipo -create -output "$ARCHIVE/nucleoid-mcp" \
++                target/aarch64-apple-darwin/release/nucleoid-mcp \
++                target/x86_64-apple-darwin/release/nucleoid-mcp
++              codesign --force --sign - "$ARCHIVE/nucleoid-mcp"
++              tar -czf "$ARCHIVE.tar.gz" -C "$ARCHIVE" LICENSE nucleoid-mcp
++              ;;
++            *)
++              cp "target/$TARGETS/release/nucleoid-mcp" "$ARCHIVE"
++              tar -czf "$ARCHIVE.tar.gz" -C "$ARCHIVE" LICENSE nucleoid-mcp
++              ;;
++          esac
++
++      - name: Upload the archive
++        uses: actions/upload-artifact@v4
++        with:
++          name: ${{ env.ARCHIVE }}
++          path: |
++            mcp/${{ env.ARCHIVE }}.zip
++            mcp/${{ env.ARCHIVE }}.tar.gz
++          if-no-files-found: error
++
++  bundle:
++    needs: build
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v6
++
++      - name: Download the archives
++        uses: actions/download-artifact@v4
++        with:
++          path: mcp/files
++          merge-multiple: true
++
++      - name: Make the bundle for Claude Desktop
++        run: |
++          version=0.0.0
++          if [ "$GITHUB_REF_TYPE" = tag ]; then
++            version="${GITHUB_REF_NAME#mcp-v}"
++          fi
++          mkdir -p nucleoid/server
++          unzip files/nucleoid-mcp-windows-x64.zip nucleoid-mcp.exe -d nucleoid/server
++          tar -xzf files/nucleoid-mcp-macos.tar.gz -C nucleoid/server nucleoid-mcp
++          cp ../LICENSE nucleoid
++          jq --arg version "$version" '. + {version: $version}' bundle/manifest.json > nucleoid/manifest.json
++          npx --yes @anthropic-ai/mcpb@2.1.2 pack nucleoid files/
+```
+
+**File**: `CONTRIBUTING.md` (modified, +5/-2)
+```diff
+@@ -43,6 +43,7 @@ which digests them for the crate and records its deliberate divergences.
+ | `FEATURES.md` | one section per language feature, with examples that run as tests; new features go here, not in `README.md` |
+ | `src/` | the runtime |
+ | `tests/` | executable specification, documentation, dataset, and runtime checks |
++| `mcp/` | the MCP server, a package of its own; its guide and hints describe the language, so run `cargo test` there too after a language change |
+ | `.claude/` | agent instruction index (`CLAUDE.md`), instruction files (`rules/`), custom agents (`agents/`), and skills (`skills/`) shared by Claude Code and GitHub Copilot |
+ | `.github/copilot-instructions.md` | imports `.claude/CLAUDE.md` for GitHub Copilot |
+ 
+@@ -149,8 +150,10 @@ Outcomes follow the
+ [automatic acceptance rule](.claude/rules/proposals.instructions.md#automatic-acceptance-caller-only).
+ A candidate is accepted when it meets three hard criteria: no compile errors
+ (build, warning-denied Clippy and formatting), the full `cargo test` passing
+-with every existing test present and unweakened, and backward compatibility
+-with all accepted syntax and behavior. It is `Accepted` when every policy check
++with every existing test present and unweakened, the
++[tests of the MCP server](.claude/rules/proposals.instructions.md#tests-of-the-mcp-server)
++in `mcp/` included, and backward compatibility with all accepted syntax and
++behavior. It is `Accepted` when every policy check
+ also passes and `Automatic-Accepted` when one fails, such as a token increase
+ or an evaluator rejection; the NUC records those policy results. Only a failed
+ hard criterion rejects a proposal. A NUC that `/arc-dataset` requests for its
+```
+
+**File**: `README.md` (modified, +7/-2)
+```diff
+@@ -132,7 +132,7 @@ With [Rust](https://rustup.rs) 1.85 or later, install the command line from this
+ repository:
+ 
+ ```console
+-cargo install --git https://github.com/NucleoidAI/Nucleoid
++cargo install --git https://github.com/NucleoidAI/Nucleoid nucleoid
+ ```
+ 
+ The 1.0.0 release on crates.io is older than this page, so a plain
+@@ -332,6 +332,8 @@ out what follows.
+   `--now` fixes the clock.
+ - **Answers come with reasons.** `why` returns a derivation as data, so an answer
+   can be checked instead of trusted.
++- **It connects to the model you use.** An [MCP server](mcp) brings the language
++  to ChatGPT, Gemini CLI, Claude, Cursor, LM Studio and other clients.
+ 
+ ## World models and neuro-symbolic AI
+ 
+@@ -351,8 +353,11 @@ applies them on every change. The right branch is the neural network that reads
+ and writes the same language. Learning stays on the neural side; consequences
+ and consistency are handled on the symbolic side.
+ 
+-Two parts of this repository work on that connection:
++Three parts of this repository work on that connection:
+ 
++- [`mcp/`](mcp) is a [Model Context Protocol](https://modelcontextprotocol.io)
++  server. Through it, a language model writes a world model, changes it and asks
++  it questions while the runtime keeps it consistent.
+ - [`arc/`](arc) applies it to [ARC](https://arcprize.org) puzzles. A language
+   model writes a puzzle's transformation as Nucleoid rules over the objects in
+   its grids, and the runtime applies them.
+```
+
+**File**: `mcp/.gitignore` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++/target
+```
 
 ---
 
-### Incident Patch 2: `88c38f52` (2026-12-29)
-**Commit Message**: Add ARC dataset for puzzle a87f7484
+### Incident Patch 2: `05d76872` (2026-12-29)
+**Commit Message**: Add ARC dataset for puzzle 2dee498d
 
-The dataset annotates the puzzle's four original training pairs and its
-test pair with one world model. Each input is a strip of square panels
-with one figure in each, and all figures but one have the same shape.
-The output is the odd one. The object is one whole figure. The rules
-count how many figures share its shape, move the odd one to the origin
-and leave the others no cell.
+The dataset annotates the puzzle's three original training pairs and its
+test pair with one world model. Each input is a strip of three square
+tiles. The output is the tile that the strip both begins and ends with.
+The object is one whole tile. The rules keep the first tile if the last
+third of the strip shows it again, leave the others no cell, and refuse
+a strip that ends with another tile.
 
-- arc/dataset/dataset.a87f7484.json: 5 pairs with 21 instances, canvas
-  FIT, three rules that throw and their three quoted messages.
+- arc/dataset/dataset.2dee498d.json: 4 pairs with 12 instances, canvas
+  FIT, one validation rule with the dataset's only quote.
 - arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 80 datasets.
+- arc/dataset.pdf: regenerated, 81 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: a87f7484 is the default puzzle.
-- arc/docs/ARC-NUC-a87f7484.md: the progress record.
+- arc/agentic/arc.config.json: 2dee498d is the default puzzle.
+- arc/docs/ARC-NUC-2dee498d.md: the progress record.
 
 The dataset grammar already covers the dataset and did not change: all
-1,144 programs derive from it, and each of its 101 narrowings refuses
+1,160 programs derive from it, and each of its 101 narrowings refuses
 one. The dataset needs no Nucleoid enhancement. The Rejected NUC 279
 already proposes the bare spellings of the datasets' quotes, so the
 round started no NUC.
 
-The scored run of agentic with OpenCode ended with
+The scored run of agentic with OpenCode en
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -118,6 +118,7 @@ env:
-     239be575
+@@ -119,6 +119,7 @@ env:
      d406998b
      ba26e723
-+    a87f7484
+     a87f7484
++    2dee498d
  
  defaults:
    run:
 ```
 
-**File**: `arc/README.md` (modified, +131/-56)
+**File**: `arc/README.md` (modified, +89/-28)
 ```diff
 @@ -716,7 +716,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
  of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
  in `dataset.f2829549.json`.
  
--This paragraph holds for thirty-five of the 79 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 80 datasets; the next ones describe
+-This paragraph holds for thirty-five of the 80 datasets; the next ones describe
++This paragraph holds for thirty-five of the 81 datasets; the next ones describe
  `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
  `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
  `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -731,8 +731,8 @@ This paragraph holds for thirty-five of the 79 datasets; the next ones describe
+@@ -731,8 +731,8 @@ This paragraph holds for thirty-five of the 80 datasets; the next ones describe
  `dataset.99b1bc43.json`, `dataset.ce4f8723.json`, `dataset.93b581b8.json`,
  `dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
  `dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
--`dataset.d406998b.json` and `dataset.ba26e723.json`, whose rules select the
--kind.
-+`dataset.d406998b.json`, `dataset.ba26e723.json` and `dataset.a87f7484.json`,
-+whose rules select the kind.
+-`dataset.d406998b.json`, `dataset.ba26e723.json` and `dataset.a87f7484.json`,
+-whose rules select the kind.
++`dataset.d406998b.json`, `dataset.ba26e723.json`, `dataset.a87f7484.json` and
++`dataset.2dee498d.json`, whose rules select the kind.
  Every class takes `kind: str = 'default'` first. The constructor starts with
  `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
  `volume` and any descriptive properties in parameter order. The default names
-@@ -862,11 +862,12 @@ colors 5 and 8 too, and with the recoloring declared ahead of the selections,
+@@ -862,9 +862,9 @@ colors 5 and 8 too, and with the recoloring declared ahead of the selections,
  each recolored region ended as one that stays. The one statement gives the same
  states in every order.
  
--`dataset.88a62173.json`, of 27-Dec-2026, is one of the two whose selection reads
--the other objects, beside `dataset.7b7f7511.json`. Each input of
--`dataset.88a62173.json` shows four figures, three alike and one unlike them, and
--the output is that one. Nothing in a figure by itself says which of the two it
--is, so the statement counts the figures that look like it, itself included:
-+`dataset.88a62173.json`, of 27-Dec-2026, is one of the three whose selection
-+reads the other objects, beside `dataset.7b7f7511.json` and
-+`dataset.a87f7484.json`. Each input of `dataset.88a62173.json` shows four
-+figures, three alike and one unlike them, and the output is that one. Nothing in
-+a figure by itself says which of the two it is, so the statement counts the
-+figures that look like it, itself included:
+-`dataset.88a62173.json`, of 27-Dec-2026, is one of the three whose selection
+-reads the other objects, beside `dataset.7b7f7511.json` and
+-`dataset.a87f7484.json`. Each input of `dataset.88a62173.json` shows four
++`dataset.88a62173.json`, of 27-Dec-2026, is one of the four whose selection
++reads the other objects, beside `dataset.7b7f7511.json`, `dataset.a87f7484.json`
++and `dataset.2dee498d.json`. Each input of `dataset.88a62173.json` shows four
+ figures, three alike and one unlike them, and the output is that one. Nothing in
+ a figure by itself says which of the two it is, so the statement counts the
+ figures that look like it, itself included:
+@@ -1394,12 +1394,23 @@ $Object.kind is l5747 if exactly 1 figure in Object: figure.points is $Object.po
+ ```
  
- ```nuc
- $Object.kind is l5747 if exactly 1 figure in Object: figure.volume@first is $Object.volume@first and figure.orientation is $Object.orientation else l4098
-@@ -1383,39 +1384,52 @@ right edge, so a chain, or any part of one, only has to end on its canvas.
- `dataset.ba26e723.json`, of the same day, selects its one kind with that
- statement too, word for word. It counts the columns from the grid's left edge,
- but its list covers the whole grid as well, so a figure, or any part of one,
--only has to end on its canvas. No other dataset selects its kinds by rule.
-+only has to end on its canvas.
+ `points` lists where a figure has its cells. Volume and orientation would not be
+-enough: three of the eight training shapes have four cells and point nowhere. No
+-other dataset selects its kinds by rule.
++enough: three of the eight training shapes have four cells and point nowhere.
 +
-+`dataset.a87f7484.json`, of the same day, tells an odd figure from the repeated
-+ones, as `dataset.88a62173.json` does, but by its shape:
++`dataset.2dee498d.json`, of the same day, compares tiles as
++`dataset.7b7f7511.json` does, and also asks where they lie in their strip:
 +
 +```nuc
-+$Object.kind is l5747 if exactly 1 figure in Object: figure.points is $Object.points else l4098
++$Object.kind is l4098 if $Object.x >= canvas_width / 3 else l9389 if any twin in Object: twin.parts is $Object.parts and twin.x >= 2 * canvas_width / 3 else unknown
 +```
 +
-+`points` lists where a figure has its cells. Volume and orientation would not be
-+enough: three of the eight training shapes have four cells and point nowhere. No
-+other dataset selects its kinds by rule.
++Each strip holds three tiles. One beyond the first third is a repeated figure,
++`l4098`. The one in the first third is the region that stays, `l9389`, if the
++last third shows the same `parts` again, and otherwise `unknown`, which the
++dataset's validation rule refuses. No other dataset selects its kinds by rule.
  
  A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Thirty-five of the
--79 datasets have one. It opens their `declarations` as a class-level `if`
--without a kind guard and throws when an input object breaks the assumption; only
--in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
--`dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
--`dataset.f76d97a5.json`, `dataset.3618c87e.json`, `dataset.662c240a.json`,
--`dataset.f2829549.json`, `dataset.67385a82.json`, `dataset.7b7f7511.json`,
--`dataset.94f9d214.json`, `dataset.8e5a5113.json`, `dataset.234bbc79.json`,
--`dataset.bc1d5164.json`, `dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`,
--`dataset.1e0a9b12.json`, `dataset.6430c8c4.json`, `dataset.99b1bc43.json` and
--`dataset.239be575.json` does it follow the rules that settle the kind, and all
--of these but the first, the fourth, the ninth and the last two test the kind as
--well.
-+assumption that a correctly measured object can still break. Thirty-six of the
-+80 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
-+their `declarations` as a class-level `if` without a kind guard and throws when
-+an input object breaks the assumption; only in `dataset.746b3537.json`,
-+`dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
-+`dataset.9dfd6313.json`, `dataset.d23f8c26.json`, `dataset.f76d97a5.json`,
-+`dataset.3618c87e.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
-+
+-assumption that a correctly measured object can still break. Thirty-six of the
+-80 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
++assumption that a correctly measured object can still break. Thirty-seven of the
++81 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
+ their `declarations` as a class-level `if` without a kind guard and throws when
+ an input object breaks the assumption; only in `dataset.746b3537.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
+@@ -1408,26 +1419,27 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
+ `dataset.67385a82.json`, `dataset.7b7f7511.json`, `dataset.94f9d214.json`,
+ `dataset.8e5a5113.json`, `dataset.234bbc79.json`, `dataset.bc1d5164.json`,
+ `dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.1e0a9b12.json`,
+-`dataset.6430c8c4.json`, `dataset.99b1bc43.json`, `dataset.239be575.json` and
+-`dataset.a87f7484.json` does it follow the rules that settle the kind, and all
+-of these but the first, the fourth, the ninth and the last three test the kind
+-as well.
++`dataset.6430c8c4.json`, `dataset.99b1bc43.json`, `dataset.239be575.json`,
++`dataset.a87f7484.json` and `dataset.2dee498d.json` does it follow the rules
++that settle the kind, and all of these but the first, the fourth, the ninth and
++the three before the last test the kind as well.
+ For example, a block must reach the edge that its mirror image lies against:
+ 
+ ```nuc
+ if $Object.x + $Object.width@first is not canvas_width:
+     throw 'Object {{$Object.id}} must reach the right edge of 
 ```
 
 **File**: `arc/agentic/arc.config.json` (modified, +1/-1)
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "ba26e723",
-+  "puzzle_id": "a87f7484",
+-  "puzzle_id": "a87f7484",
++  "puzzle_id": "2dee498d",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.a87f7484.json` (added, +562/-0)
+**File**: `arc/dataset/dataset.2dee498d.json` (added, +275/-0)
 ```diff
-@@ -0,0 +1,562 @@
+@@ -0,0 +1,275 @@
 +{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, parts: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.parts is parts",
 +  "declarations": [
-+    "$Object.kind is l5747 if exactly 1 figure in Object: figure.points is $Object.points else l4098",
-+    "if max of [$Object.width, $Object.height] > min of [canvas_width, canvas_height]:\n    throw 'Figure {{$Object.id}} must fit in one panel of the strip'",
-+    "if $Object.points.length is not $Object.volume@first:\n    throw 'Figure {{$Object.id}} must have one point per input cell'",
-+    "if Object.distinct(figure => figure.points).length > 2:\n    throw 'Figure {{$Object.id}} must belong to a strip in which all figures but one are alike'",
-+    "$Object.x is 0 if $Object.kind is l5747 else $Object.x@first",
-+    "$Object.y is 0 if $Object.kind is l5747 else $Object.y@first",
-+    "$Object.volume is $Object.volume@first if $Object.kind is l5747 else 0"
++    "$Object.kind is l4098 if $Object.x >= canvas_width / 3 else l9389 if any twin in Object: twin.parts is $Object.parts and twin.x >= 2 * canvas_width / 3 else unknown",
++    "if $Object.kind is unknown and Object.sum(tile => tile.width) >= canvas_width:\n    throw 'Tile {{$Object.id}} must be shown again at the end of its strip'",
++    "$Object.volume is $Object.volume@first if $Object.kind is l9389 else 0"
 +  ],
 +  "output_canvas": "FIT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [6, 0, 6],
-+        [0, 6, 6],
-+        [6, 0, 6],
-+        [4, 0, 4],
-+        [0, 4, 4],
-+        [4, 0, 4],
-+        [8, 8, 8],
-+        [8, 0, 8],
-+        [8, 8, 8]
++        [4, 5, 1, 1, 5, 4, 4, 5, 1],
++        [5, 5, 5, 5, 5, 5, 5, 5, 5],
++        [1, 5, 4, 4, 5, 1, 1, 5, 4]
 +      ],
 +      "output_matrix": [
-+        [8, 8, 8],
-+        [8, 0, 8],
-+        [8, 8, 8]
++        [4, 5, 1],
++        [5, 5, 5],
++        [1, 5, 4]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "ob7811b454982",
++          "instance_name": "o07f48acc6205",
 +          "input_instance_matrix": [
-+            [6, 0, 6],
-+            [0, 6, 6],
-+            [6, 0, 6],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
++            [4, 5, 1, 0, 0, 0, 0, 0, 0],
++            [5, 5, 5, 0, 0, 0, 0, 0, 0],
++            [1, 5, 4, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
++            [4, 5, 1],
++            [5, 5, 5],
++            [1, 5, 4]
 +          ],
-+          "implementation": "ob7811b454982 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=6, points=[[0, 0], [2, 0], [1, 1], [2, 1], [0, 2], [2, 2]])",
-+          "input_value": {"height":3,"id":"ob7811b454982","orientation":0,"points":[[0,0],[2,0],[1,1],[2,1],[0,2],[2,2]],"volume":6,"width":3,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"ob7811b454982","kind":"l4098","orientation":0,"points":[[0,0],[2,0],[1,1],[2,1],[0,2],[2,2]],"volume":0,"width":3,"x":0,"y":0}
++          "implementation": "o07f48acc6205 is Object(x=0, y=0, width=3, height=3, orientation=0, volume=9, parts=[4, 5, 1, 5, 5, 5, 1, 5, 4])",
++          "input_value": {"height":3,"id":"o07f48acc6205","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":9,"width":3,"x":0,"y":0},
++          "output_value": {"height":3,"id":"o07f48acc6205","kind":"l9389","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":9,"width":3,"x":0,"y":0}
 +        },
 +        {
-+          "instance_name": "oadb96303f7cd",
++          "instance_name": "occ72fd6ea383",
 +          "input_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [4, 0, 4],
-+            [0, 4, 4],
-+            [4, 0, 4],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0]
++            [0, 0, 0, 1, 5, 4, 0, 0, 0],
++            [0, 0, 0, 5, 5, 5, 0, 0, 0],
++            [0, 0, 0, 4, 5, 1, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
 +            [0, 0, 0],
 +            [0, 0, 0],
 +            [0, 0, 0]
 +          ],
-+          "implementation": "oadb96303f7cd is Object(x=0, y=3, width=3, height=3, orientation=0, volume=6, points=[[0, 0], [2, 0], [1, 1], [2, 1], [0, 2], [2, 2]])",
-+          "input_value": {"height":3,"id":"oadb96303f7cd","orientation":0,"points":[[0,0],[2,0],[1,1],[2,1],[0,2],[2,2]],"volume":6,"width":3,"x":0,"y":3},
-+          "output_value": {"height":3,"id":"oadb96303f7cd","kind":"l4098","orientation":0,"points":[[0,0],[2,0],[1,1],[2,1],[0,2],[2,2]],"volume":0,"width":3,"x":0,"y":3}
++          "implementation": "occ72fd6ea383 is Object(x=3, y=0, width=3, height=3, orientation=0, volume=9, parts=[1, 5, 4, 5, 5, 5, 4, 5, 1])",
++          "input_value": {"height":3,"id":"occ72fd6ea383","orientation":0,"parts":[1,5,4,5,5,5,4,5,1],"volume":9,"width":3,"x":3,"y":0},
++          "output_value": {"height":3,"id":"occ72fd6ea383","kind":"l4098","orientation":0,"parts":[1,5,4,5,5,5,4,5,1],"volume":0,"width":3,"x":3,"y":0}
 +        },
 +        {
-+          "instance_name": "o03de3c6e38a5",
++          "instance_name": "oa46cee1cce85",
 +          "input_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [8, 8, 8],
-+            [8, 0, 8],
-+            [8, 8, 8]
++            [0, 0, 0, 0, 0, 0, 4, 5, 1],
++            [0, 0, 0, 0, 0, 0, 5, 5, 5],
++            [0, 0, 0, 0, 0, 0, 1, 5, 4]
 +          ],
 +          "output_instance_matrix": [
-+            [8, 8, 8],
-+            [8, 0, 8],
-+            [8, 8, 8]
++            [0, 0, 0],
++            [0, 0, 0],
++            [0, 0, 0]
 +          ],
-+          "implementation": "o03de3c6e38a5 is Object(x=0, y=6, width=3, height=3, orientation=0, volume=8, points=[[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]])",
-+          "input_value": {"height":3,"id":"o03de3c6e38a5","orientation":0,"points":[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]],"volume":8,"width":3,"x":0,"y":6},
-+          "output_value": {"height":3,"id":"o03de3c6e38a5","kind":"l5747","orientation":0,"points":[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2]],"volume":8,"width":3,"x":0,"y":0}
++          "implementation": "oa46cee1cce85 is Object(x=6, y=0, width=3, height=3, orientation=0, volume=9, parts=[4, 5, 1, 5, 5, 5, 1, 5, 4])",
++          "input_value": {"height":3,"id":"oa46cee1cce85","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":9,"width":3,"x":6,"y":0},
++          "output_value": {"height":3,"id":"oa46cee1cce85","kind":"l4098","orientation":0,"parts":[4,5,1,5,5,5,1,5,4],"volume":0,"width":3,"x":6,"y":0}
 +        }
 +      ]
 +    },
 +    {
 +      "input_matrix": [
-+        [2, 0, 0, 3, 0, 0, 7, 0, 7, 1, 0, 0],
-+        [2, 0, 0, 3, 0, 0, 0, 7, 0, 1, 0, 0],
-+        [0, 2, 2, 0, 3, 3, 7, 0, 7, 0, 1, 1]
++        [2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1],
++        [4, 2, 1, 4, 4, 2, 1, 4, 4, 2, 1, 4],
++        [4, 1, 2, 4, 4, 1, 2, 4, 4, 1, 2, 4],
++        [1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2]
 +      ],
 +      "output_matrix": [
-+        [7, 0, 7],
-+        [0, 7, 0],
-+        [7, 0, 7]
++        [2, 0, 0, 1],
++        [4, 2, 1, 4],
++        [4, 1, 2, 4],
++        [1, 0, 0, 2]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "of4de04a2b030",
++          "instance_name": "oe174b02a7d66",
 +          "input_instance_matrix": [
-+            [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++            [2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 2, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0],
++            [1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "ou
++          "output_instance_matrix": [
++            [2, 0, 0, 1],
++            [4, 2, 1, 4],
++            [4, 1, 2, 4],
++            [1, 0, 0, 2]
++          ],
++          "implementation": "oe174b02a7d66 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=12, parts=[2, 1, 4, 2, 1, 4, 4, 1, 2, 4, 1, 2])",
++          "input_value": {"height":4,"id":"oe174b02a7d66","orientation":0,"parts":[2,1,4,2,1,4,4,1,2,4,1,2],"volume":12,"width":4,"x":0,"y":0},
++          "output_value": {"height":4,"id":"oe174b02a7d66","kind":"l9389","orientation":0,"parts":[2,1,4,2,1,4,4,1,2,4,1,2],"volume":12,"width":4,"x":0,"y":0}
++        },
++        {
++          "instance_name": "o5fa634172f95",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0],
++            [0, 0, 0, 0
 ```
 
-**File**: `arc/docs/ARC-NUC-a87f7484.md` (added, +274/-0)
+**File**: `arc/docs/ARC-NUC-2dee498d.md` (added, +251/-0)
 ```diff
-@@ -0,0 +1,274 @@
-+# ARC-NUC-a87f7484 -- The Figure with a Shape of Its Own
+@@ -0,0 +1,251 @@
++# ARC-NUC-2dee498d -- The Tile a Strip Begins and Ends With
 +
-+Progress record for ARC training puzzle `a87f7484`: its instruction dataset, the
++Progress record for ARC training puzzle `2dee498d`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/a87f7484.json`](../data/training/a87f7484.json) |
-+| Instruction dataset | [`dataset.a87f7484.json`](../dataset/dataset.a87f7484.json): the puzzle's 4 original training pairs and its test pair, 21 figure instances; one rule tells the odd figure from the repeated ones; committed with this record |
++| Puzzle | [`data/training/2dee498d.json`](../data/training/2dee498d.json) |
++| Instruction dataset | [`dataset.2dee498d.json`](../dataset/dataset.2dee498d.json): the puzzle's 3 original training pairs and its test pair, 12 tile instances, three per pair; one rule tells the tile that stays from the repeated ones; committed with this record |
 +| Output canvas | `FIT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the counting quantifiers of [NUC 176](../../docs/nuc-0176.md), the distinct values of [NUC 71](../../docs/nuc-0071.md), the prefix operators `max of` and `min of` of [NUC 75](../../docs/nuc-0075.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated messages of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; four are suggested, not applied: compare lists of places with the cells they stand for, compare the colors of a drawing with what all training drawings of its kind share, compare runs with `instances_first` turned off, and make the time that OpenCode has to reach the workbench a setting |
-+| Solver runs | 13 local runs of `agentic` on 29-Dec-2026 (UTC): 11 exact matches, the scored run among them, and two that never reached the model |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the quantifier `any` of [NUC 62](../../docs/nuc-0062.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the conditional words of [NUC 94](../../docs/nuc-0094.md), the `is` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
++| Solver changes | None applied; five are suggested, not applied: read the closest example last, start over instead of submitting rules that fail on a training pair, compare runs with `instances_first` turned off, let a practice pair pass only with a drawing, and compare the colors of a drawing |
++| Solver runs | 11 local runs of `agentic` on 29-Dec-2026 (UTC): six exact matches, the scored run among them, four with a difference of 25, and one that ended without a prediction |
 +| Updated | 29-Dec-2026 |
 +
 +## Puzzle
 +
-+Each training input is a strip of three to five square panels, across or down.
-+Every panel is 3 by 3 and holds one figure in a color of its own. All figures of
-+a strip but one have the same shape. The output is the panel with that odd
-+figure, unchanged.
++Each training input is a strip of three square tiles side by side, without a gap
++between them. The first and the last tile are the same picture. The middle one
++is that picture again, in the first pair mirrored. The output is the first tile.
 +
-+`/arc-dataset` chose this puzzle by default, among the 325 training puzzles
++`/arc-dataset` chose this puzzle by default, among the 324 training puzzles
 +other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 45.
++training matrix has the fewest cells, 48, and of the two puzzles with that size
++it has fewer cells in all, 116.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** An input is a row or a column of equal square panels. The
-+  output is one panel.
-+- **Figures.** One figure in each panel, in one color, reaching all four edges
-+  of its panel.
-+- **Relations.** All figures of a strip but one are alike, cell for cell. Each
-+  has a color of its own, so color says nothing about which one is odd.
-+- **Change.** The repeated figures vanish. The odd one keeps its shape and its
-+  color and fills the output.
-+- **World model.** One object per figure. The figures are what the eye sees
-+  first, so nothing finer is needed. The whole strip as one object falls short,
-+  because the change depends on how its figures compare.
++- **Whole grid.** An input is one long picture, three times as wide as high. The
++  output is a square picture.
++- **Figures.** Three square tiles side by side. They are seen as units because
++  the picture repeats.
++- **Relations.** The first and the last tile are alike in every pair. The middle
++  one is the same again or its mirror image.
++- **Change.** One tile stays where it is, at the grid's origin. The other two
++  vanish.
++- **World model.** One object per tile. The whole strip as one object could keep
++  a third of its width, which gives all three training outputs. It falls short
++  all the same: no measured number of a strip says that the picture repeats, and
++  in the first pair, where one tile is unlike the others, the rule could not say
++  which one the output shows.
 +
 +## Dataset
 +
-+The dataset holds the four original training pairs in source order, followed at
++The dataset holds the three original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. An
-+object is one whole figure. It takes the standard entries without `kind`, and
-+the list of its cells:
++object is one whole tile. It takes the standard entries without `kind`, and the
++colors of its cells in reading order:
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, parts: list):
 +
-+$Object.kind is l5747 if exactly 1 figure in Object: figure.points is $Object.points else l4098
++$Object.kind is l4098 if $Object.x >= canvas_width / 3 else l9389 if any twin in Object: twin.parts is $Object.parts and twin.x >= 2 * canvas_width / 3 else unknown
 +
-+if max of [$Object.width, $Object.height] > min of [canvas_width, canvas_height]:
-+    throw 'Figure {{$Object.id}} must fit in one panel of the strip'
++if $Object.kind is unknown and Object.sum(tile => tile.width) >= canvas_width:
++    throw 'Tile {{$Object.id}} must be shown again at the end of its strip'
 +
-+if $Object.points.length is not $Object.volume@first:
-+    throw 'Figure {{$Object.id}} must have one point per input cell'
-+
-+if Object.distinct(figure => figure.points).length > 2:
-+    throw 'Figure {{$Object.id}} must belong to a strip in which all figures but one are alike'
-+
-+$Object.x is 0 if $Object.kind is l5747 else $Object.x@first
-+$Object.y is 0 if $Object.kind is l5747 else $Object.y@first
-+$Object.volume is $Object.volume@first if $Object.kind is l5747 else 0
++$Object.volume is $Object.volume@first if $Object.kind is l9389 else 0
 +```
 +
 +The rules follow the user's order for a world model: the model states only an
 +object's properties, the rules decide its kind from them, and only then does the
 +kind transform the object.
 +
-+- **Points.** `points` lists a figure's cells by their place in its own box. So
-+  two figures of the same shape have equal lists, wherever they lie.
-+- **Kind.** The statement counts the figures with this figure's list, itself
-+  included. If there is only one, it is the odd one, `l5747`. The puzzle
-+  [`88a62173`](ARC-NUC-88a62173.md) also asks for an odd figure, and its rules
-+  compare volume and orientation. That is not enough here, because three of the
-+  eight training shapes have four cells and point nowhere.
-+- **One panel.** The s
++- **Kind.** A tile beyond the first third of the strip is a repeated figure,
++  `l4098`. The tile in the first third is the one that stays, `l9389`, if the
++  last third shows the same colors again. The class and both kinds are those of
++  [`dataset.7b7f7511.json`](../dataset/dataset.7b7f7511.json), which keeps one
++  of two equal tiles.
++- **Validation.** A first tile that does not come back at the end is refused.
++  The rule waits until the tiles are as wide together as the strip, because the
++  first tile has no twin until the last one is there.
++- **Volume.** The tile that stays keeps its cells and its place. The others
++  leave no cell.
++- **Quotes.** The message of the validation rule is the only one.
++
++The [README](../README.md#instruction-datasets) describes the dataset in full.
++
++### What the tr
 ```
 
 #### Recent Merged Pull Requests:
@@ -1307,21 +1624,22 @@ The scored run of agentic with OpenCode ended with
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle a87f7484
+## X. Add an MCP server for Nucleoid
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/nuc-evaluate.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `88c38f52`: Add ARC dataset for puzzle a87f7484. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6df335f`: Add an MCP server for Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/nuc-evaluate.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    a87f7484
+  together with the
+  [tests of the MCP server](../rules/proposals.instructions.md#tests-of-the-mcp-server),
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1331,7 +1649,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `88c38f52` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6df335f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

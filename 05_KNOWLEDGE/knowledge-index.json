@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T19:42:12.419Z",
-  "total_verified_learnings": 9446,
+  "last_updated": "2026-12-29T19:55:33.178Z",
+  "total_verified_learnings": 9447,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42520,
+  "total_items": 42533,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "44463bf7",
-      "content_hash": "32110d3b553b11981a307eca9a5c9ba1d2503f99a2509efc0a18de39d9939818",
+      "source_version": "1fce41fc",
+      "content_hash": "9e86940a48aceaeef5f8b7f7da13891a9d14e92712cf79b2a136cdf853a2ce83",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T10:40:55.462Z"
+      "persisted_at": "2026-12-29T19:54:45.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -218618,8 +218618,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "44463bf7",
-      "content_hash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
+      "source_version": "1fce41fc",
+      "content_hash": "942fd32aeb50e2e390d6ef7cdc2ec785f9947c8c1f3760ad6bf619246debdebb",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -218872,6 +218872,11 @@
           "number": 16299,
           "title": "build(deps): bump the github-actions group with 3 updates",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 16480,
+          "title": "Empirical Invariant Guard in test_devnet.sh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218879,7 +218884,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T10:40:53.887Z",
+      "verified_at": "2026-12-29T19:54:44.127Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233919,8 +233924,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "5e92593b",
-      "content_hash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
+      "source_version": "61e187a2",
+      "content_hash": "55c1ee81aaf83f9b2fdc92a8cdf33ee6328425745e145afeebd2ac4d448cdb20",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -234078,6 +234083,11 @@
           "number": 16187,
           "title": "Mark SST files dense in blob releases for compaction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16478,
+          "title": "[UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234085,7 +234095,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T20:17:47.783Z",
+      "verified_at": "2026-12-29T19:54:33.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234179,10 +234189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "5e92593b",
-      "content_hash": "ad978a316cae7df2900970c6fd6c9fdf39b310ec526b92c98e77f829bf3d95de",
+      "source_version": "61e187a2",
+      "content_hash": "6bf5d67b688b6c69c0b91fa1a38ab69b7d0cc6b0bdd9414bd21537b1a0a41344",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T20:17:49.145Z"
+      "persisted_at": "2026-12-29T19:54:34.639Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -234203,10 +234213,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "5e92593b",
-      "content_hash": "4821e5b1be0ed90f20daec7a6ea199642fcf6b1013ad5348751dcb3516de1f01",
+      "source_version": "61e187a2",
+      "content_hash": "37009f6a750748b8e89f569154294322adc59606c5f230239e92ef995bce1d51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:17:49.543Z"
+      "persisted_at": "2026-12-29T19:54:35.164Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -234216,9 +234226,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbb17ffee5303b07370d0d706f887df1b35939cdd4cbe016abffb728ef500337",
+      "content_hash": "035034663c27c77debc522fb9825f8d5ca7fd2f329e6571d8c49427c26d420dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T20:17:59.356Z"
+      "persisted_at": "2026-12-29T19:55:28.074Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -234240,9 +234250,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "90839cb025d8487844f5f7a38f658fcb713e1f12bd32cb195f7e73865b402f4c",
+      "content_hash": "9e73192ab3c40f20b5f8a9b361d8de2b53c9837dda8c22f2afbc1ba20771b6cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:17:59.753Z"
+      "persisted_at": "2026-12-29T19:55:28.440Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -240118,8 +240128,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "856cf9f7",
-      "content_hash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
+      "source_version": "b6df335f",
+      "content_hash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241297,6 +241307,11 @@
           "number": 16459,
           "title": "Add ARC dataset for puzzle a87f7484",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16483,
+          "title": "Add an MCP server for Nucleoid",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241304,7 +241319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T18:48:36.670Z",
+      "verified_at": "2026-12-29T19:54:49.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241358,10 +241373,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5aef551f",
-      "content_hash": "cd4c27931d519ab0f0f1a316d819fd400e4009aea1eed736cf15250ea0668444",
+      "source_version": "b6df335f",
+      "content_hash": "efbf0e395560db2b6f0babe6764223e12da07ae74fea24342863a37c9063ef97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T17:36:16.246Z"
+      "persisted_at": "2026-12-29T19:54:51.696Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243272,9 +243287,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "d230a038e35b60c33027f6822e754c4070cdfc4a2237488876c516b3ad77ab37",
+      "content_hash": "3bae1f2ab8c0147edeaade1705f3e81cb88542d8d93f19dafe4babf95a47dad7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T10:45:02.108Z"
+      "persisted_at": "2026-12-29T19:55:33.178Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -243684,10 +243699,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "856cf9f7",
-      "content_hash": "4d7828b24ade532afbcf7f3f93d993626444370efdd7033088b9e0d120421ff6",
+      "source_version": "b6df335f",
+      "content_hash": "e734a0c00685b26bd8a63156ddefdf97df3c796c155ac30712e3fcee3e612a3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T18:48:37.908Z"
+      "persisted_at": "2026-12-29T19:54:50.902Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -338745,8 +338760,8 @@
       "slug": "parcel-bundler-parcel",
       "platform": "github",
       "source_url": "https://github.com/parcel-bundler/parcel",
-      "source_version": "8965c1fd",
-      "content_hash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
+      "source_version": "3045d06e",
+      "content_hash": "4493a6c8d4fcbccce2c6aaf68dcf7d539d075d5b9b7c27dc76d3abb610b2452e",
       "dossier_path": "07_PROJECT_LEARNING/parcel-bundler-parcel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/parcel-bundler-parcel-learnings.md",
       "promoted_rules": [
@@ -338779,6 +338794,11 @@
           "number": 11954,
           "title": "panic on re-exported string literal export names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16479,
+          "title": "Fixes from prototyping frameworks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -338786,7 +338806,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:05:57.442Z",
+      "verified_at": "2026-12-29T19:54:36.605Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -338880,10 +338900,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-parcel-bundler-parcel-technical-construction-intelligence-parcel-bundler-parcel-.md",
       "title": "Technical Construction Intelligence: parcel-bundler/parcel Core Invariants",
       "repository": "parcel-bundler/parcel",
-      "source_version": "8965c1fd",
-      "content_hash": "1ff3ff5f5d4751dc1521c61d43eb8d840654eb93f8f2e97979a6fb58a35ed956",
+      "source_version": "3045d06e",
+      "content_hash": "0fee05f618dcf808ec1755370d3c89ff1cd5f59b4bcb7bb649a6e6b358239958",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T09:05:58.282Z"
+      "persisted_at": "2026-12-29T19:54:37.899Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel",
@@ -338892,10 +338912,10 @@
       "relative_path": "08_VERIFICATION/parcel-bundler-parcel-verification-protocol-empirical-defect-shield-for-parcel-b.md",
       "title": "Verification Protocol: Empirical Defect Shield for parcel-bundler/parcel",
       "repository": "parcel-bundler/parcel",
-      "source_version": "8965c1fd",
-      "content_hash": "ee21e2f0a34753c58bc0166698577aafb37f8566fe65832f7dc9e9d460dfc86d",
+      "source_version": "3045d06e",
+      "content_hash": "2d846171e990ddab3f71d215c51f604a0f5a2672f3f7d9f5133076de44d7d9a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:05:58.516Z"
+      "persisted_at": "2026-12-29T19:54:38.417Z"
     },
     "rule-9672": {
       "learning_id": "rule-9672",
@@ -339007,9 +339027,9 @@
       "title": "Technical Construction Intelligence: parcel-bundler-parcel-learnings Core Invariants",
       "repository": "parcel-bundler-parcel-learnings",
       "source_version": "HEAD",
-      "content_hash": "8210c6e2cb0192b07f4d7b42689fb8d6736ffeb33b406209c28812ce660c7200",
+      "content_hash": "d85942e73d3529d296a5c749834a241dea7917a8a8ca9cf7a350e07e77d18249",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T09:06:06.238Z"
+      "persisted_at": "2026-12-29T19:55:30.146Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-parcel-bundler-parcel-learning",
@@ -339019,9 +339039,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for parcel-bundler-parcel-learnings",
       "repository": "parcel-bundler-parcel-learnings",
       "source_version": "HEAD",
-      "content_hash": "563c36044f0b7935809ce2bc6b3582b6b69ac92d457b640217854db6483725b2",
+      "content_hash": "66442e27e86f9254d5feba45310d68d518141d29161f5f0d759e584951019fe8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:06:06.469Z"
+      "persisted_at": "2026-12-29T19:55:30.591Z"
     },
     "rule-9675": {
       "learning_id": "rule-9675",
@@ -339450,13 +339470,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "8faae1b3",
-      "content_hash": "bb2588f9cd2847fa704eef9cb5e3887d5be6c2c0b17b48e66e9d159304be45f2",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "256da46a",
+      "content_hash": "56de9790c32a4f1b6dc665c8e1f32e24c2e3c018e0134b81d7880cd35e6d380b",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -339652,6 +339672,11 @@
           "number": 16373,
           "title": "Recover durable work after Redis loss and exercise replica crashes under load ac",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16481,
+          "title": "Integrate specialist bot capabilities and scoped memory with lead investigation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -339659,7 +339684,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T04:51:35.167Z",
+      "verified_at": "2026-12-29T19:54:45.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377756,10 +377781,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "856cf9f7",
-      "content_hash": "ea5fd327accda2cd52c030d91dd3794c84bdc825fe6001faed18ef666465a415",
+      "source_version": "b6df335f",
+      "content_hash": "330202d30abbc3723d299c57bc6d447023cc55347c1fc2c806230026726720ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T18:48:38.417Z"
+      "persisted_at": "2026-12-29T19:54:51.327Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -449013,13 +449038,13 @@
       "item_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-deeporg-content-information-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dosco-graphjin-content-information-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Content & Information Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "8faae1b3",
-      "content_hash": "5e58a5d655e058948800331ad36294c6e011e8dbb9e29f114caa26c3e36a4478",
+      "source_version": "256da46a",
+      "content_hash": "d89ad50aa73dc89e177ec3466056c794e2c833cfe840fe97ba4d6491e9d1fe32",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T04:51:36.774Z"
+      "persisted_at": "2026-12-29T19:54:46.779Z"
     },
     "rule-12458": {
       "learning_id": "rule-12458",
@@ -490837,9 +490862,9 @@
       "title": "Content & Information Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "98d684b9a7b29c2c978d57b316906c4e4d9ac042938022ee8f1dd254e749871b",
+      "content_hash": "4cc157433b1ad7fc5ee94a9467d6f782f26ff42a00c0d54a6dcab15fb9246ee8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T22:23:59.287Z"
+      "persisted_at": "2026-12-29T19:55:32.740Z"
     },
     "learn-huggingface-facebook-universal-brain-base": {
       "learning_id": "learn-huggingface-facebook-universal-brain-base",
@@ -599799,6 +599824,195 @@
       "content_hash": "b76be5d76a50db99eb196394fa88ac0bf386ceec39a9ad8f4cf4d9f017cb6b59",
       "domain_letter": "A",
       "persisted_at": "2026-12-29T19:42:08.296Z"
+    },
+    "rule-16478": {
+      "learning_id": "rule-16478",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16478,
+      "title": "[UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "61e187a2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:54:33.361Z"
+    },
+    "candidate_directive-ui-updating-restate-ui-to-v1-1-21-published-at-https-github-com-restatedev-r": {
+      "item_id": "candidate_directive-ui-updating-restate-ui-to-v1-1-21-published-at-https-github-com-restatedev-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LION-ui-updating-restate-ui-to-v1-1-21-published-at-https-github-com-restatedev-r.md",
+      "title": "[UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7faf9d4afd0ee33575b1a69cf68a7c3f6f5c9ee5ed7374f97009c47bd4368ef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T19:55:27.576Z"
+    },
+    "rule-16479": {
+      "learning_id": "rule-16479",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16479,
+      "title": "Fixes from prototyping frameworks",
+      "source_url": "https://github.com/parcel-bundler/parcel",
+      "source_version": "3045d06e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:54:36.605Z"
+    },
+    "candidate_directive-fixes-from-prototyping-frameworks": {
+      "item_id": "candidate_directive-fixes-from-prototyping-frameworks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LKBP-fixes-from-prototyping-frameworks.md",
+      "title": "Fixes from prototyping frameworks",
+      "repository": "parcel-bundler-parcel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffc98261e4609f43d00d6f1ac65af88cda0ec2cc9b81f1cdad87fcf1ee0c0e20",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T19:55:29.702Z"
+    },
+    "rule-16480": {
+      "learning_id": "rule-16480",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16480,
+      "title": "Empirical Invariant Guard in test_devnet.sh",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "1fce41fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:54:44.127Z"
+    },
+    "rule-16481": {
+      "learning_id": "rule-16481",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16481,
+      "title": "Integrate specialist bot capabilities and scoped memory with lead investigation",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "256da46a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:54:45.249Z"
+    },
+    "candidate_directive-integrate-specialist-bot-capabilities-and-scoped-memory-with-lead-investigation": {
+      "item_id": "candidate_directive-integrate-specialist-bot-capabilities-and-scoped-memory-with-lead-investigation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMBZ-integrate-specialist-bot-capabilities-and-scoped-memory-with-lead-investigation.md",
+      "title": "Integrate specialist bot capabilities and scoped memory with lead investigation",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "701681fcaef4341bd2e433e340b86acf2d46de06069590778fec24d80df843fb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T19:55:32.304Z"
+    },
+    "learn-github-oceanbase-oceanbase": {
+      "learning_id": "learn-github-oceanbase-oceanbase",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "oceanbase/oceanbase",
+      "repository": "oceanbase/oceanbase",
+      "slug": "oceanbase-oceanbase",
+      "platform": "github",
+      "source_url": "https://github.com/oceanbase/oceanbase",
+      "source_version": "de8916e0",
+      "content_hash": "a2bffdc1380a6e5ba9e06a3313a0f0044f497197f1e800306a16012ecc59a14e",
+      "dossier_path": "07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/oceanbase-oceanbase-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16482,
+          "title": "add OceanBase Community Edition introduction videos",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T19:54:47.566Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16482": {
+      "learning_id": "rule-16482",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16482,
+      "title": "add OceanBase Community Edition introduction videos",
+      "source_url": "https://github.com/oceanbase/oceanbase",
+      "source_version": "de8916e0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:54:47.566Z"
+    },
+    "candidate_directive-add-oceanbase-community-edition-introduction-videos": {
+      "item_id": "candidate_directive-add-oceanbase-community-edition-introduction-videos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KOJG-add-oceanbase-community-edition-introduction-videos.md",
+      "title": "add OceanBase Community Edition introduction videos",
+      "repository": "oceanbase/oceanbase",
+      "source_version": "de8916e0",
+      "content_hash": "639c20c1c8af9eb53fec87af4e5a0dfae54d09c8ee7ca88d9aeb6e577a8b53da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T19:54:48.509Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oceanbase-oceanbase-technical-construction-intelligence-oceanbase-oceanbase-core.md",
+      "title": "Technical Construction Intelligence: oceanbase/oceanbase Core Invariants",
+      "repository": "oceanbase/oceanbase",
+      "source_version": "de8916e0",
+      "content_hash": "297ae8f8bdf76219fb5ba093c10fcff9a0cc85325bd4094a667262937943414c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T19:54:48.941Z"
+    },
+    "rule-16483": {
+      "learning_id": "rule-16483",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16483,
+      "title": "Add an MCP server for Nucleoid",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b6df335f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:54:49.580Z"
+    },
+    "candidate_directive-add-an-mcp-server-for-nucleoid": {
+      "item_id": "candidate_directive-add-an-mcp-server-for-nucleoid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KQ3E-add-an-mcp-server-for-nucleoid.md",
+      "title": "Add an MCP server for Nucleoid",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "b6df335f",
+      "content_hash": "5e756e9b0787d5b5ad40be8d6cef8a1d7f3fc4c8918741454902c7fedc8b81d6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T19:54:50.523Z"
     }
   },
   "ai-builder-brain": {

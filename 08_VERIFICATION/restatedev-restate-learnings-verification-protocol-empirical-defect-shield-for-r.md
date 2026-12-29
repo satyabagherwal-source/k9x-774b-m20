@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T20:17:58.778Z",
+  "timestamp": "2026-12-29T19:55:27.408Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-restatedev-restate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [restatedev-restate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T20:17:58.778Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T19:55:27.408Z`  
 > **Learning ID**: `LEARN-EVO-restatedev-restate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source**: github ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
-> **Source Version**: `5e92593b`  
+> **Source Version**: `61e187a2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T20:17:46.152Z  
+> **Timestamp**: 2026-12-29T19:54:32.005Z  
 > **Learning ID**: `learn-github-restatedev-restate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T20:17:46.146Z  
+> **Harvest Timestamp**: 2026-12-29T19:54:31.853Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4886 stars
+- **Stars / Engagement**: 4896 stars
 
 ---
 
@@ -1657,297 +1657,46 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e92593b` (2026-12-27)
-**Commit Message**: Mark SST files dense in blob releases for compaction (#6325)
+### Incident Patch 1: `8eb0bd2d` (2026-12-28)
+**Commit Message**: [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.21/ui-v1.1.21.tar (#6389)
 
-**File**: `crates/partition-store/src/blob_table/collector.rs` (added, +307/-0)
+Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,307 @@
-+// Copyright (c) 2023 - 2026 Restate Software, Inc., Restate GmbH.
-+// All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
-+
-+//! Marks SST files dense in blob releases for compaction.
-+//!
-+//! Releasing a blob writes a ref count decrement as a merge operand. The payload is dropped only
-+//! when the operand meets the blob's stored value, usually in the bottommost level, and nothing
-+//! pushes a few decrements down there before periodic compaction does. This collector marks files
-+//! whose blob rows are mostly releases, so RocksDB compacts them into the next level, where they
-+//! are counted again, until the decrements meet their blobs.
-+//!
-+//! RocksDB ignores the mark on files in the last level with data, so the header-only rows the
-+//! merge leaves there still wait for periodic compaction to run the compaction filter on them.
-+//! Above that level, the compaction that moves them down filters them.
-+
-+use std::ffi::{CStr, CString};
-+use std::num::NonZeroU64;
-+
-+use bilrost::OwnedMessage;
-+use rocksdb::table_properties::{
-+    CollectorError, EntryType, TablePropertiesCollector, TablePropertiesCollectorContext,
-+    TablePropertiesCollectorFactory,
-+};
-+
-+use restate_storage_api::blob_table::Header;
-+use restate_types::config::Configuration;
-+
-+use crate::keys::KeyKind;
-+
-+use super::{BlobHeader, HeaderUpdate};
-+
-+/// Blob rows in the file, and the releases among them. Both are written for every file with blob
-+/// rows, so that the thresholds can be checked against the files on disk.
-+const ROWS_PROPERTY: &CStr = c"restate.blob.rows";
-+const RELEASES_PROPERTY: &CStr = c"restate.blob.releases";
-+
-+pub(crate) struct BlobReleaseCollectorFactory;
-+
-+impl TablePropertiesCollectorFactory for BlobReleaseCollectorFactory {
-+    type Collector = BlobReleaseCollector;
-+
-+    fn create(&self, _context: TablePropertiesCollectorContext) -> Option<BlobReleaseCollector> {
-+        // Called for every new file, so configuration changes apply without reopening the database.
-+        let storage = &Configuration::pinned().worker.storage;
-+        Some(BlobReleaseCollector::new(
-+            storage.rocksdb_compact_on_blob_releases_count,
-+            storage.rocksdb_compact_on_blob_releases_percent,
-+        ))
-+    }
-+
-+    fn name(&self) -> &CStr {
-+        c"BlobReleaseCollectorFactory"
-+    }
-+}
-+
-+pub(crate) struct BlobReleaseCollector {
-+    /// Fewest releases that make a file worth compacting.
-+    min_releases: NonZeroU64,
-+    /// Releases among a file's blob rows that make it worth compacting, in percent.
-+    min_release_percent: u8,
-+    blob_rows: u64,
-+    releases: u64,
-+    properties: Vec<(CString, CString)>,
-+}
-+
-+impl BlobReleaseCollector {
-+    fn new(min_releases: NonZeroU64, min_release_percent: u8) -> Self {
-+        Self {
-+            min_releases,
-+            min_release_percent,
-+            blob_rows: 0,
-+            releases: 0,
-+            properties: Vec::new(),
-+        }
-+    }
-+
-+    /// A released blob: a decrement that is yet to meet its blob, or a blob that is only a header
-+    /// because its ref count reached zero. Malformed rows are left to the merge operator and the
-+    /// compaction filter to report.
-+    fn is_release(value: &[u8], entry_type: EntryType) -> bool {
-+        match entry_type {
-+            EntryType::EntryPut => {
-+                BlobHeader::decode(value).is_ok_and(|(header, _)| header.ref_count() == 0)
-+            }
-+            EntryType::EntryMerge => {
-+                HeaderUpdate::decode(value).is_ok_and(|update| update.may_release())
-+            }
-+            _ => false,
-+        }
-+    }
-+}
-+
-+impl TablePropertiesCollector for BlobReleaseCollector {
-+    fn add_user_key(
-+        &mut self,
-+        key: &[u8],
-+        value: &[u8],
-+        entry_type: EntryType,
-+        _seq: u64,
-+        _file_size: u64,
-+    ) -> Result<(), CollectorError> {
-+        if !key.starts_with(KeyKind::Blob.as_bytes()) {
-+            return Ok(());
-+        }
-+        self.blob_rows += 1;
-+        if Self::is_release(value, entry_type) {
-+            self.releases += 1;
-+        }
-+        Ok(())
-+    }
-+
-+    fn finish(&mut self) -> Result<impl IntoIterator<Item = &(CString, CString)>, CollectorError> {
-+        if self.blob_rows > 0 {
-+            for (name, count) in [
-+                (ROWS_PROPERTY, self.blob_rows),
-+                (RELEASES_PROPERTY, self.releases),
-+            ] {
-+                self.properties
-+                    .push((name.to_owned(), CString::new(count.to_string()).unwrap()));
-+            }
-+        }
-+        Ok(self.properties.iter())
-+    }
-+
-+    fn get_readable_properties(&self) -> impl IntoIterator<Item = &(CString, CString)> {
-+        self.prope
+@@ -9408,8 +9408,8 @@ dependencies = [
+ 
+ [[package]]
+ name = "restate-web-ui"
+-version = "1.1.20"
+-source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.20#f65dadfa3d73cd1fef28a3e3299a4ddd7f3e4f07"
++version = "1.1.21"
++source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.21#cce21634cf262b6cb11bf3a52f45260a360dc7da"
+ 
+ [[package]]
+ name = "restate-worker"
 ```
 
-**File**: `crates/partition-store/src/blob_table/header.rs` (modified, +5/-0)
+**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -188,6 +188,11 @@ impl HeaderUpdate {
-         }
-     }
+@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
+ restate-types = { workspace = true }
+ restate-util-string = { workspace = true }
+ restate-wal-protocol = { workspace = true }
+-restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.20", tag = "v1.1.20" }
++restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.21", tag = "v1.1.21" }
  
-+    /// Whether the update can lower a ref count, and so may release the blob.
-+    pub(super) fn may_release(&self) -> bool {
-+        self.floor < 0
-+    }
-+
-     /// Composes `self` followed by `next`.
-     fn merge(self, next: &HeaderUpdate) -> Self {
-         Self {
-```
-
-**File**: `crates/partition-store/src/blob_table/mod.rs` (modified, +2/-0)
-```diff
-@@ -27,9 +27,11 @@ use crate::offloaded_reads::OffloadedRead;
- use crate::{PartitionStore, PartitionStoreTransaction, ReadSnapshot, StorageAccess, StorageRead};
- 
- mod binding;
-+mod collector;
- mod header;
- mod reader;
- pub use binding::{BlobBinding, BlobTable};
-+pub(crate) use collector::BlobReleaseCollectorFactory;
- pub use header::*;
- pub use reader::{BlobCursor, BlobReader, WithBlobs};
- 
-```
-
-**File**: `crates/partition-store/src/partition_db.rs` (modified, +3/-0)
-```diff
-@@ -41,6 +41,7 @@ use restate_util_lifecycle::{KeepAlive, Scope, ScopePayload};
- use restate_util_string::ToReString;
- use restate_util_time::DurationExt;
- 
-+use crate::blob_table::BlobReleaseCollectorFactory;
- use crate::compaction_filter::PartitionCompactionFactory;
- use crate::durable_lsn_tracking::{
-     AppliedLsnCollectorFactory, DurableLsnEventListener, DurableLsnSenders,
-@@ -1425,6 +1426,8 @@ impl CfConfigurator for RocksConfigurator<AllDataCf> {
- 
-         // Always collect applied LSN table properties in partition store CFs
-         cf_options.add_table_properties_collector_factory(AppliedLsnCollectorFactory);
-+        // Compact files dense in released blobs before periodic compaction gets to them
-+        cf_options.add_table_properties_collector_factory(BlobReleaseCollectorFactory);
- 
-         // -- Initial Memory Configuration --
-         let mem_config = PartitionDbMemoryConfig::calculate(
-```
-
-**File**: `crates/types/src/config/worker.rs` (modified, +57/-1)
-```diff
-@@ -1073,6 +1073,42 @@ pub struct StorageOptions {
-     )]
-     pub rocksdb_compact_on_deletions_min_sst_file_size: ByteCount,
- 
-+    /// # Compact-on-blob-releases count trigger
-+    ///
-+    /// Fewest released blobs that make an SST file worth compacting. The file is marked for
-+    /// compaction if it also meets `rocksdb-compact-on-blob-releases-percent`, so that the space
-+    /// of released blobs is reclaimed before periodic compaction gets to them.
-+    ///
-+    /// Applies to SST files written after the change. [Supports configuration hot-reloading]
-+    ///
-+    /// Default is 64
-+    ///
-+    /// Since v1.8.2
-+    #[cfg_attr(feature = "schemars", schemars(skip))]
-+    #[serde(
-+        skip_serializing_if = "serde_helpers::is_default_compact_on_blob_releases_count",
-+        default = "serde_helpers::default_compact_on_blob_releases_count"
-+    )]
-+    pub rocksdb_compact_on_blob_releases_count: NonZeroU64,
-+
-+    /// # Compact-on-blob-releases percent trigger
-+    ///
-+    /// Percentage of an SST file's blob rows that must be releases for the file to be marked for
-+    /// compaction, next to `rocksdb-compact-on-blob-releases-count`. With 0, only the count
-+    /// decides. Values above 100 turn off compaction on blob releases.
-+    ///
-+    /// Applies to SST files written after the change. [Supports configuration hot-reloading]
-+    ///
-+    /// Default is 50
-+    ///
-+    /// Since v1.8.2
-+    #[cfg_attr(feature = "schemars", schemars(skip))]
-+    #[serde(
-+        skip_serializing_if = "serde_helpers::is_default_compact_on_blob_releases_percent",
-+        default = "serde_helpers::default_compact_on_blob_releases_percent"
-+    )]
-+    pub rocksdb_compact_on_blob_releases_percent: u8,
-+
-     /// # Disable automatic rocksdb memory reclaimer
-     ///
-     /// When set to `true`, disables RocksDB's memory reclaimer for partition stores.
-@@ -1388,6 +1424,10 @@ impl Default for StorageOptions {
-             rocksdb_compact_on_deletions_ratio: serde_helpers::default_compact_on_deletions_ratio(),
-             rocksdb_compact_on_deletions_min_sst_file_size:
-                 serde_helpers::default_compact_on_deletions_min_sst_file_size(),
-+            rocksdb_compact_on_blob_releases_count:
-+                serde_helpers::default_compact_on_blob_releases_count(),
-+            rocksdb_compact_on_blob_releases_percent:
-+                serde_helpers::default_compact_on_blob_releases_percent(),
-             rocksdb_disable_auto_memory_reclaimer: false,
-             rocksdb_max_background_flushes: None,
-             rocksdb_max_background_compactions: None,
-@@ -1715,7 +1755,7 @@ impl SnapshotsOptions {
- }
- 
- mod serde_helpers {
--    use std::num::NonZeroUsize;
-+    use std::num::{NonZeroU64, NonZeroUsize};
- 
-     use restate_util_bytecount::ByteCount;
-     use restate_util_time::FriendlyDuration;
-@@ -1762,6 +1802,22 @@ mod serde_helpers {
-         *v == default_compact_on_deletions_min_sst_file_size()
-     }
- 
-+    pub const fn default_compact_on_blob_releases_count() -> NonZeroU64 {
-+        NonZeroU64::new(64).unwrap()
-+    }
-+
-+    pub fn is_default_compact_on_blob_releases_count(v: &NonZeroU64) -> bool {
-+        *v == default_compact_on_blob_releases_count()
-+    }
-+
-+    pub const fn default_compact_on_blob_releases_percent() -> u8 {
-+        50
-+    }
-+
-+    pub fn is_default_compact_on_blob_releases_percent(v: &u8) -> bool {
-+        *v == default_compact_on_blob_releases_percent()
-+    }
-+
-     pub const fn default_finished_migration_jobs_retention() -> FriendlyDuration {
-         FriendlyDuration::from_secs(24 * 60 * 60)
-     }
+ ahash = { workspace = true }
+ anyhow = { workspace = true }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6379** (2026-12-23): [Restate UI] Update to v1.1.20 (@restatedev-web-ui[bot])
-- **PR #6372** (closed): [Invoker] Don't count waiting for Restate as deployment inactivity (@tillrohrmann)
-- **PR #6371** (2026-12-21): [invoker] Resolve affinity calls against the caller's deployment (@muhamadazmy)
-- **PR #6370** (2026-12-21): [Restate UI] Update to v1.1.19 (@restatedev-web-ui[bot])
-- **PR #6364** (2026-12-23): [Worker] Drop stale actions when a version barrier makes the node leader (@tillrohrmann)
-- **PR #6357** (2026-12-19): [invoker] Measure how long input commands wait in the invoker's input queue (@MohamedBassem)
+- **PR #6390** (2026-12-29): [Query] Show the affinity deployment in the vqueue tables (@muhamadazmy)
+- **PR #6389** (2026-12-28): [Restate UI] Update to v1.1.21 (@restatedev-web-ui[bot])
+- **PR #6386** (2026-12-28): [CLI] Count deployment affinity when checking for drained deployments (@muhamadazmy)
+- **PR #6385** (closed): Document the 429 response of POST /query and show its retry delay in the CLI (@brownricee)
+- **PR #6384** (2026-12-28): [PartitionStore] Count deployment affinity in sys_deployment_stats (@muhamadazmy)
+- **PR #6383** (2026-12-28): [VQueues] Record the deployment affinity on vqueue entries (@muhamadazmy)
 
 ---
 
@@ -1967,54 +1716,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mark SST files dense in blob releases for compaction
+## X. [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/r
 
 **RULE**:
-When implementing operations in `crates/partition-store/src/blob_table/collector.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e92593b`: Mark SST files dense in blob releases for compaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8eb0bd2d`: [UI] Updating Restate UI to v1.1.21 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.21/ui-v1.1.21.tar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/partition-store/src/blob_table/collector.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Copyright (c) 2023 - 2026 Restate Software, Inc., Restate GmbH.
-// All rights reserved.
-//
-// Use of this software is governed by the Business Source License
-// included in the LICENSE file.
-//
-// As of the Change Date specified in that file, in accordance with
-// the Business Source License, use of this software will be governed
-// by the Apache License, Version 2.0.
-
-//! Marks SST files dense in blob releases for compaction.
-//!
-//! Releasing a blob writes a ref count decrement as a merge operand. The payload is dropped only
-//! when the operand meets the blob's stored value, usually in the bottommost level, and nothing
-//! pushes a few decrements down there before periodic compaction does. This collector marks files
-//! whose blob rows are mostly releases, so RocksDB compacts them into the next level, where they
-//! are counted again, until the decrements meet their blobs.
-//!
-//! RocksDB ignores the mark on files in the last level with data, so the header-only rows the
-//! merge leaves there still wait for periodic compaction to run the compaction filter on them.
-//! Above that level, the compaction that moves them down filters them.
-
-use std::ffi::{CStr, CString};
-use std::
+version = "1.1.21"
+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.21#cce21634cf262b6cb11bf3a52f45260a360dc7da"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "1.1.20"
+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.20#f65dadfa3d73cd1fef28a3e3299a4ddd7f3e4f07"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e92593b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8eb0bd2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

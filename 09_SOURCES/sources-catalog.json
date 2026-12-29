@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "44463bf7",
+    "sourceVersion": "1fce41fc",
     "license": "Apache-2.0",
-    "contentHash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
-    "lastHarvestedAt": "2026-12-29T10:40:54.407Z",
+    "contentHash": "942fd32aeb50e2e390d6ef7cdc2ec785f9947c8c1f3760ad6bf619246debdebb",
+    "lastHarvestedAt": "2026-12-29T19:54:44.714Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "856cf9f7",
+    "sourceVersion": "b6df335f",
     "license": "Apache-2.0",
-    "contentHash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
-    "lastHarvestedAt": "2026-12-29T18:48:37.364Z",
+    "contentHash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
+    "lastHarvestedAt": "2026-12-29T19:54:50.106Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "f628a5ae",
+    "sourceVersion": "256da46a",
     "license": "Apache-2.0",
-    "contentHash": "a1e5128d1ed28a0c014a2365d5f891da4cccbf826f4e1e3d2f90bafc732f03d5",
-    "lastHarvestedAt": "2026-12-28T10:40:42.670Z",
+    "contentHash": "56de9790c32a4f1b6dc665c8e1f32e24c2e3c018e0134b81d7880cd35e6d380b",
+    "lastHarvestedAt": "2026-12-29T19:54:45.813Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "5e92593b",
+    "sourceVersion": "61e187a2",
     "license": "NOASSERTION",
-    "contentHash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
-    "lastHarvestedAt": "2026-12-27T20:17:48.299Z",
+    "contentHash": "55c1ee81aaf83f9b2fdc92a8cdf33ee6328425745e145afeebd2ac4d448cdb20",
+    "lastHarvestedAt": "2026-12-29T19:54:33.848Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -7523,10 +7523,10 @@
     "repository": "oceanbase/oceanbase",
     "platform": "github",
     "sourceUrl": "https://github.com/oceanbase/oceanbase",
-    "sourceVersion": "d375c6d7",
+    "sourceVersion": "de8916e0",
     "license": "Apache-2.0",
-    "contentHash": "4fecfa7ceb81f8afe74db21d16d1d4b36a32bcf35b95c94a980f8263e2758e05",
-    "lastHarvestedAt": "2026-11-12T22:05:33.038Z",
+    "contentHash": "a2bffdc1380a6e5ba9e06a3313a0f0044f497197f1e800306a16012ecc59a14e",
+    "lastHarvestedAt": "2026-12-29T19:54:48.091Z",
     "learningId": "learn-github-oceanbase-oceanbase"
   },
   "microsoft-react-native-windows": {
@@ -10043,10 +10043,10 @@
     "repository": "parcel-bundler/parcel",
     "platform": "github",
     "sourceUrl": "https://github.com/parcel-bundler/parcel",
-    "sourceVersion": "8965c1fd",
+    "sourceVersion": "3045d06e",
     "license": "MIT",
-    "contentHash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
-    "lastHarvestedAt": "2026-12-03T09:05:57.739Z",
+    "contentHash": "4493a6c8d4fcbccce2c6aaf68dcf7d539d075d5b9b7c27dc76d3abb610b2452e",
+    "lastHarvestedAt": "2026-12-29T19:54:37.052Z",
     "learningId": "learn-github-parcel-bundler-parcel"
   },
   "tanstack-query": {

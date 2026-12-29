@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T19:41:58.614Z",
+  "last_updated": "2026-12-29T19:54:50.119Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
-      "verified_at": "2026-12-29T10:40:54.420Z",
+      "content_hash": "942fd32aeb50e2e390d6ef7cdc2ec785f9947c8c1f3760ad6bf619246debdebb",
+      "verified_at": "2026-12-29T19:54:44.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T10:40:54.420Z"
+      "last_updated": "2026-12-29T19:54:44.723Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
-      "verified_at": "2026-12-29T18:48:37.377Z",
+      "content_hash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
+      "verified_at": "2026-12-29T19:54:50.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T18:48:37.377Z"
+      "last_updated": "2026-12-29T19:54:50.118Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "4e3eebf1cb040bdc36494d84bd7f361a9afcff0b7b6221e7792e14b03ef240e7",
-      "verified_at": "2026-12-27T20:17:48.308Z",
+      "content_hash": "55c1ee81aaf83f9b2fdc92a8cdf33ee6328425745e145afeebd2ac4d448cdb20",
+      "verified_at": "2026-12-29T19:54:33.856Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T20:17:48.308Z"
+      "last_updated": "2026-12-29T19:54:33.856Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -11331,14 +11331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oceanbase-oceanbase",
-      "content_hash": "4fecfa7ceb81f8afe74db21d16d1d4b36a32bcf35b95c94a980f8263e2758e05",
-      "verified_at": "2026-11-12T22:05:33.066Z",
+      "content_hash": "a2bffdc1380a6e5ba9e06a3313a0f0044f497197f1e800306a16012ecc59a14e",
+      "verified_at": "2026-12-29T19:54:48.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-12T22:05:33.066Z"
+      "last_updated": "2026-12-29T19:54:48.100Z"
     },
     "microsoft/react-native-windows": {
       "repository": "microsoft/react-native-windows",
@@ -15111,14 +15111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-parcel-bundler-parcel",
-      "content_hash": "a47d718db65396099a70ea3052800990a9de0857cf38baed24054cd97e32a463",
-      "verified_at": "2026-12-03T09:05:57.748Z",
+      "content_hash": "4493a6c8d4fcbccce2c6aaf68dcf7d539d075d5b9b7c27dc76d3abb610b2452e",
+      "verified_at": "2026-12-29T19:54:37.061Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:05:57.748Z"
+      "last_updated": "2026-12-29T19:54:37.061Z"
     },
     "TanStack/query": {
       "repository": "TanStack/query",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "bb2588f9cd2847fa704eef9cb5e3887d5be6c2c0b17b48e66e9d159304be45f2",
-      "verified_at": "2026-12-29T04:51:35.719Z",
+      "content_hash": "56de9790c32a4f1b6dc665c8e1f32e24c2e3c018e0134b81d7880cd35e6d380b",
+      "verified_at": "2026-12-29T19:54:45.822Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T04:51:35.719Z"
+      "last_updated": "2026-12-29T19:54:45.822Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

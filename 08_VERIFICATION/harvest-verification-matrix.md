@@ -22640,3 +22640,10 @@
 | `CYCLE-20261229-3S3L` | `2026-12-29T19:41:39.969Z` | `thom-heinrich/piratecontextprotocol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`88f3b850...`) |
 | `CYCLE-20261229-41KZ` | `2026-12-29T19:41:52.259Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16476` | Yes (`4d4ab654...`) |
 | `CYCLE-20261229-46GW` | `2026-12-29T19:41:58.592Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16477` | Yes (`6367f782...`) |
+| `CYCLE-20261229-KD83` | `2026-12-29T19:54:33.843Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16478` | Yes (`55c1ee81...`) |
+| `CYCLE-20261229-KFP3` | `2026-12-29T19:54:37.047Z` | `parcel-bundler/parcel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16479` | Yes (`4493a6c8...`) |
+| `CYCLE-20261229-KLLX` | `2026-12-29T19:54:44.709Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16480` | Yes (`942fd32a...`) |
+| `CYCLE-20261229-KMGG` | `2026-12-29T19:54:45.808Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16481` | Yes (`56de9790...`) |
+| `CYCLE-20261229-KO7R` | `2026-12-29T19:54:48.087Z` | `oceanbase/oceanbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16482` | Yes (`a2bffdc1...`) |
+| `CYCLE-20261229-KPRP` | `2026-12-29T19:54:50.101Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16483` | Yes (`cadda63d...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T19:55:23.807Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-EFDF6EAA` [Domain F] | Yes (`137903bb...`) |
