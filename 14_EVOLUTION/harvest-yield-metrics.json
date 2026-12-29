@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T04:20:04.689Z",
-  "total_cycles_completed": 21103,
-  "total_learnings_persisted": 21103,
-  "total_rules_promoted": 17703,
+  "last_updated": "2026-12-29T04:34:21.980Z",
+  "total_cycles_completed": 21104,
+  "total_learnings_persisted": 21104,
+  "total_rules_promoted": 17704,
   "history": [
-    {
-      "timestamp": "2026-12-28T00:42:13.472Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T00:42:19.045Z",
       "repository": "milvus-io/milvus",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-29T04:20:04.689Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T04:34:21.980Z",
+      "repository": "apache/incubator-pegasus",
+      "learningId": "learn-github-apache-incubator-pegasus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T04:20:17.212Z",
+  "last_updated": "2026-12-29T04:34:31.920Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158980,14 +158980,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-XV01",
+      "id": "CD-P5EA",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-XV01-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-P5EA-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-28",
+      "date_staged": "2026-12-29",
       "domain_letter": "H"
     },
     {
@@ -194922,11 +194922,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-6VNF",
+      "id": "CD-P75C",
       "directive_title": "panels): show and drag the layer panel's scrollbars",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6VNF-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-P75C-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -201224,6 +201224,44 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-05FEC8-panels-show-and-drag-the-layer-panel-s-s.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-P3O1",
+      "directive_title": "build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin",
+      "source_repo": "apache-incubator-pegasus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P3O1-build-thirdparty-provide-hadoop_home-before-building-the-rocksdb-hdfs-plugin.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-C64D1D",
+      "directive_title": "build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-incubator-pegasus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C64D1D-build-thirdparty-provide-hadoop-home-bef.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-1879F1",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1879F1-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-171EF1",
+      "directive_title": "panels): show and drag the layer panel's scrollbars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-171EF1-panels-show-and-drag-the-layer-panel-s-s.md",
       "staged_date": "2026-12-29"
     }
   ]

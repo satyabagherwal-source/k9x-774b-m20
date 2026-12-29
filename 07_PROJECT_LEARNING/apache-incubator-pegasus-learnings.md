@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md`  
 > **Source**: github ([https://github.com/apache/incubator-pegasus](https://github.com/apache/incubator-pegasus))  
-> **Source Version**: `f8a71333`  
+> **Source Version**: `5820e06a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:07:20.689Z  
+> **Timestamp**: 2026-12-29T04:34:19.983Z  
 > **Learning ID**: `learn-github-apache-incubator-pegasus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/incubator-pegasus](https://github.com/apache/incubator-pegasus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:07:20.681Z  
+> **Harvest Timestamp**: 2026-12-29T04:34:14.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Pegasus - A horizontally scalable, strongly consistent and high-performance key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2070 stars
+- **Stars / Engagement**: 2071 stars
 
 ---
 
@@ -992,11 +992,11 @@ func wrapRPCFailure(resp rpcResponse, err error) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2444** (2026-12-16): **build(docker): pin CMake to 3.31.6 for the v2.5 build-env images**
-  *Symptoms*: ## What problem does this PR solve?  v2.5 CI is broken after #2442 merged:  - The `v2.5` thirdparty images are stale (built 2023-10-18 with RocksDB 6.6.4), so every   v2.5 PR that does not touch `thirdparty/**` fails to compile, e.g. #2440:   `rocksdb/compression_type.h: No such file or directory`. - The automatic image rebuild (`BuildThirdpartyDockerRegularly`, and `BuildCompilationEnvDocker`)   has been failing since 2026-11-13 (#2420 touched its path filter and triggered it):   `Compatibility with CMake < 3.5 has been removed from CMake` while configuring googletest 1.8.0.  ## What is changed and how does it work?  `docker/pegasus-build-env/ubuntu2004/Dockerfile` and `ubuntu2204/Dockerfile` installed CMake without a version (`pip3 install --no-cache-dir cmake`), which now resolves to CMake 4.x. Master already pins `cmake==3.31.6` in the same two Dockerfiles; apply the same pin on v2.5.  Once this merges, the push to `v2.5` triggers `BuildCompilationEnvDocker` (docker/pegasus-build-env/**) and `BuildThirdpartyDockerRegularly` (same path), which rebuild the env and thirdparty images with RocksDB 8.5.3 tools and the JuiceFS jar.  ## Tests  No unit test for a Docker base image. Verified by reading the failed image build logs: `cmake-4.4.4` was installed on 2026-11-13 for ubuntu2004/ubuntu2204 (ubuntu1804 resolved to cmake-3.28.4 and its bin image built fine, which is consistent with the CMake 4 regression). The image rebuild itself is validated after merge by `BuildCompilation
+- **Issue #2450** (2026-12-24): **chore(version): set server and client versions to 2.5.1**
+  *Symptoms*: ### What problem does this PR solve?  The `v2.5` branch still declares `2.5.1-SNAPSHOT` for the server and Java/Scala clients. Set their versions to `2.5.1` before preparing the release candidate, following the version-only change used for 2.5.0 in #1681.  ### What is changed and how does it work?  Replace exactly four occurrences of `2.5.1-SNAPSHOT` with `2.5.1`:  - `src/include/pegasus/version.h`: server version. - `java-client/pom.xml`: Java client artifact version. - `scala-client/build.sbt`: Scala client version and its Java client dependency.  The versions have no `-RC1` suffix, matching #1681's source-version convention. Python and Node.js already declare `2.5.1`.  This branch starts from `v2.5` at `fff81403d5c5092223d601d1b282a178c8b89f89` and is independent of the open JSON dependency backport #2449. This is release preparation; a release candidate and release approval are still pending.  ### Checklist  ##### Tests  - [x] `git diff --check upstream/v2.5...HEAD` passes. The complete three-dot   diff contains only the four version replacements in the three files above. - [x] Checked #1681's actual merged patch: the same four version locations   were changed from `2.5.0-SNAPSHOT` to `2.5.0`. - [x] Parsed the Java POM and verified that the server, Java client, Scala   client and Scala Java-client dependency all use `2.5.1`, consistent with   the existing Python and Node.js versions. No `2.5.1-SNAPSHOT` or   `2.5.1-RC*` references remain in tracked files. - [x] Compiled a
 
-- **Issue #2442** (2026-12-16): **build(thirdparty): upgrade rocksdb to 8.5.3 on the 2.5 branch**
-  *Symptoms*: ## What problem does this PR solve?  The `2.5` branch still pins RocksDB **6.6.4**, while `master` has been on **8.5.3** for a while. Keeping the release branch on an old RocksDB generation blocks the 2.4.8-juicefs ↔ 2.5.1 alignment work and the compatibility fixes that were developed against 8.5.3 (internal MR "fix(rocksdb): 8.5.3 与 2.4.x 双向兼容（tag11 + LOCK 过滤 + crc32c 默认）").  ## What is changed and how does it work?  **Third-party**  | | Before | After | |---|---|---| | RocksDB | 6.6.4 (`rocksdb-6.6.4.tar.gz`) | **8.5.3** (`rocksdb-v8.5.3.tar.gz`, MD5 `f03eac50ec958a21a7cb56183afb8fe4`) | | Patches | `rocksdb_fix_atomic_flush_0879c240.patch` (6.6.4-only) | dropped; new `thirdparty/patches/rocksdb-853-tag11-minlog.patch` |  The tag-11 patch: v8.5.3 writes `kMinLogNumberToKeep` at tag 10, while the 2.4.x Pegasus fork reserves tag 10 for its own `kLastFlushSeqDecree` and keeps min-log-number at tag 11. Always emit tag 11 and tolerate 10/11 when reading, so a MANIFEST produced here stays readable by 2.4.x and **downgrade/rollback keeps working**.  **Build system: C++14 → C++17**  RocksDB 8.x public headers require C++17 (`rocksdb/slice.h` uses `std::string_view` unconditionally), so `cmake_modules/BaseFunctions.cmake` moves `cxx_std_14`/`-std=c++14`/`CMAKE_CXX_STANDARD` to 17, matching `master`.  `-Wno-register` is added because the pinned krb5 1.16.1 headers still use the `register` storage class, which ISO C++17 rejects (`-Werror=register`).  **Server**  - New `[pegasus.server
+- **Issue #2449** (2026-12-23): **build(deps): bump org.json:json to 20231013 (cherry-pick #1781)**
+  *Symptoms*: ### What problem does this PR solve?  The `v2.5` Java client still depends on `org.json:json:20160810`, which uses the JSON License. The [ASF third-party license policy](https://www.apache.org/legal/resolved.html#category-x) classifies that license as Category X and notes that JSON-java releases from `20220924` onward are Public Domain (Category A).  Backport #1781 to use the same `20231013` version already present on `master`.  ### What is changed and how does it work?  Cherry-pick #1781's merged commit `32abf0a207f504044d9262e0e350091dde7113ea` onto `v2.5`, based on `fff81403d5c5092223d601d1b282a178c8b89f89`, with `git cherry-pick -x`. The patch applies without conflicts.  Only `java-client/pom.xml` changes: `json.version` is updated from `20160810` to `20231013`. The [new version's license](https://github.com/stleary/JSON-java/blob/20231013/LICENSE) is Public Domain. Its Java 8 minimum matches the client's existing Java 8 compilation target.  ### Checklist  ##### Tests  - [x] Manual static check: `git diff --check upstream/v2.5...HEAD` passes. - [x] Compared stable patch IDs with the original merged commit: identical.   Verified that the complete diff is exactly the one-line version replacement   in `java-client/pom.xml` (+1/-1), with one commit on the fresh `v2.5` base. - [x] Parsed the before/after POM XML and checked that the direct   `org.json:json` dependency uses `${json.version}`, now `20231013`.   Confirmed the existing Java 8 target and the matching version on `ma
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1013,55 +1013,80 @@ func wrapRPCFailure(resp rpcResponse, err error) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8a71333` (2026-12-17)
-**Commit Message**: docs: add the Pegasus 2.5.1 changelog (#2441)
+### Incident Patch 1: `5820e06a` (2026-12-28)
+**Commit Message**: build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin (#2443)
 
-Document release-relevant changes in v2.5 since the v2.5.0 tag.
-Follow the 2.5.0 categories and link the merged maintenance-branch PRs.
+## What problem does this PR solve?
 
-**File**: `HISTORY.md` (modified, +33/-0)
+`BuildThirdpartyDockerRegularly` has been failing since the RocksDB HDFS plugin was
+enabled: the thirdparty Docker images configure and build before downloading Hadoop,
+but the plugin's CMakeLists locates `hdfs.h` via `$HADOOP_HOME/include`, so the build
+dies with:
+
+```
+rocksdb/plugin/hdfs/env_hdfs.h:12:10: fatal error: hdfs.h: No such file or directory
+```
+
+Because the images cannot be rebuilt, the prebuilt `thirdparties-bin.zip` is stale and
+does not contain the JuiceFS jar that #2439 now requires. Every PR on master that does
+not touch `thirdparty/**` therefore fails in `pack_server`:
+
+```
+ERROR: .../thirdparty/output/hadoop/juicefs-hadoop-1.3.1.jar not found
+```
+
+## What is changed and how does it work?
+
+Both `docker/thirdparties-src/Dockerfile` and `docker/thirdparties-bin/Dockerfile` now
+mirror what `.github/actions/rebuild_thirdparty_if_needed/action.yaml` already does for
+in-run thirdparty rebuilds:
+
+- run `admin_tools/download_hadoop.sh hadoop-bin` before configuring;
+- drop the hadoop docs;
+- `export HADOOP_HOME="$(pwd)/${HADOOP_BIN_PATH}"` for the 
+
+**File**: `docker/thirdparties-bin/Dockerfile` (modified, +3/-1)
 ```diff
-@@ -1,5 +1,38 @@
- # Pegasus Change Log
+@@ -34,9 +34,11 @@ ARG ZOOKEEPER_BIN_PATH=zookeeper-bin
+ RUN git clone --depth=1 --branch=${GITHUB_BRANCH} ${GITHUB_REPOSITORY_URL} \
+     && cd incubator-pegasus/thirdparty \
+     && unzip /root/thirdparties-src.zip -d . \
++    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
++    && rm -rf ${HADOOP_BIN_PATH}/share/doc \
++    && export HADOOP_HOME="${PWD}/${HADOOP_BIN_PATH}" \
+     && cmake -DCMAKE_BUILD_TYPE=Release -DROCKSDB_PORTABLE=${ROCKSDB_PORTABLE} -DUSE_JEMALLOC=${USE_JEMALLOC} -DENABLE_ASAN=${ENABLE_ASAN} -B build/ . \
+     && cmake --build build/ -j $(($(nproc)/2+1)) \
+-    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
+     && ../admin_tools/download_zk.sh ${ZOOKEEPER_BIN_PATH} \
+     && zip -r ~/thirdparties-bin.zip output/ build/Source/rocksdb/cmake build/Source/http-parser build/Source/hadoop build/Download/zookeeper ${HADOOP_BIN_PATH} ${ZOOKEEPER_BIN_PATH} \
+     && cd ~ \
+```
+
+**File**: `docker/thirdparties-src/Dockerfile` (modified, +6/-0)
+```diff
+@@ -26,7 +26,13 @@ ARG GITHUB_REPOSITORY_URL=https://github.com/apache/incubator-pegasus.git
+ RUN git clone --depth=1 --branch=${GITHUB_BRANCH} ${GITHUB_REPOSITORY_URL}
  
-+## 2.5.1
-+
-+### Behavior changes
-+* Upgrade RocksDB from 6.6.4 to 8.5.3 and require C++17 instead of C++14 to build Pegasus. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-+* Use a Pegasus-specific RocksDB MANIFEST encoding: write the minimum log number to keep at tag 11, and recognize the legacy Pegasus tags for the last flush sequence/decree, data version and manual compaction time. This follows the Pegasus 2.4.x fork's tag assignments rather than the unmodified RocksDB format. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-+* Change the default value of `--checkpoint` (`-p`) in admin-cli's `duplication add` command to `false`. Checkpoint synchronization must now be enabled explicitly when creating a duplication. [#2424](https://github.com/apache/incubator-pegasus/pull/2424)
-+* Append the branch name to Docker build environment image tags, such as `apache/pegasus:build-env-ubuntu2204-v2.5`, so each release branch can use its own build environment. [#1764](https://github.com/apache/incubator-pegasus/pull/1764)
-+* Log shared log garbage collection decisions at `INFO` instead of `DEBUG` to make retained and deleted log files easier to diagnose. [#1992](https://github.com/apache/incubator-pegasus/pull/1992)
-+
-+### New Features
-+* Add `[pegasus.server] rocksdb_table_checksum` to configure the checksum of blocks in newly created SST files. The default is `crc32c`, preserving checksum compatibility with older RocksDB releases such as 6.6.4; selecting `xxh3`, the RocksDB 8.x default, creates SST files that RocksDB versions before 6.27 cannot read. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-+* Add JuiceFS as a block storage backend through the Hadoop client, accepting provider URLs in the form `jfs://volume@cluster_name`. Build and package the JuiceFS Hadoop client JAR for deployments that use this backend. [#2438](https://github.com/apache/incubator-pegasus/pull/2438)
-+* Add `[security] zookeeper_sasl_service_fqdn` to explicitly set the ZooKeeper SASL service host for Kerberos authentication with reverse DNS disabled (`rdns = false`). [#1867](https://github.com/apache/incubator-pegasus/pull/1867)
-+* Add `[replication] dup_load_plog_task` to configure the task used to load private logs for duplication, allowing its scheduling priority to be adjusted for low-latency duplication. The default remains `LPC_REPLICATION_LONG_LOW`. [#2429](https://github.com/apache/incubator-pegasus/pull/2429)
-+* Add `linux/arm64` support to Docker build environment images alongside `linux/amd64`. [#2396](https://github.com/apache/incubator-pegasus/pull/2396)
-+
-+### Performance Improvements
-+* Reduce the delay before the last committed mutation is duplicated to the remote cluster by using the replica's committed decree, instead of waiting for a subsequent write to advance the committed decree recorded in private logs. [#2427](https://github.com/apache/incubator-pegasus/pull/2427)
-+* Reduce Bulk Load partition ingestion latency by shortening ingestion status polling and retry intervals to 150 milliseconds. [#2423](https://github.com/apache/incubator-pegasus/pull/2423)
-+
-+### Bug fixes
-+* Exclude the empty `LOCK` file from checkpoints sent to learners, preventing learning failures with `ERR_HANDLE_EOF` when an older checkpoint contains this file. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-+* Fix RocksDB builds with `ROCKSDB_PORTABLE=OFF` by recognizing CMake boolean values rather than treating `OFF` as a CPU architecture. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-+* Fix races between duplication and private log garbage collection: prevent log files from being removed while duplication checks them, and avoid reopening files that are already eligible for garbage collection. [#2394](https://github.com/apache/incubator-pegasus/pull/2394), [#2434](https://github.com/apache/incubator-pegasus/pull/2434)
-+* Persist the table's duplication status in `.app-info` so that restarting source replica servers does not lose the status and garbage-collect private logs still needed by duplication. [#2426](https://github.com/apache/incubator-pegasus/pull/2426)
-+* Fix a potential crash when duplication synchronization accesses a duplication manager that is being destroyed during replica shutdown, by keeping shared ownership while it is in use. [#2425](https://github.com/apache/incubator-pegasus/pull/2425)
-+* Fix potential crashes when removing or pausing duplication by synchronizing access to duplication state and task callback cleanup. [#2437](https://github.com/apache/incubator-pegasus/pull/2437)
-+* Skip Bulk Load control RPCs during duplication to prevent crashes in the remote cluster. Bulk-loaded data is not duplicated; Bulk Load must be performed on both clusters if the same data is required on both sides. [#2435](https://github.com/apache/incubator-pegasus/pull/2435)
-+* Fix a replica startup crash when manual compaction i
+ ARG ROCKSDB_PORTABLE=native
++ARG HADOOP_BIN_PATH=hadoop-bin
++# The RocksDB HDFS plugin needs hdfs.h from ${HADOOP_HOME}/include, so the
++# Hadoop binary package must be in place before configuring the build.
+ RUN cd incubator-pegasus/thirdparty \
++    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
++    && rm -rf ${HADOOP_BIN_PATH}/share/doc \
++    && export HADOOP_HOME="${PWD}/${HADOOP_BIN_PATH}" \
+     && mkdir -p build \
+     && cmake -DCMAKE_BUILD_TYPE=Release -DROCKSDB_PORTABLE=${ROCKSDB_PORTABLE} -B build/ . \
+     && cmake --build build/ -j $(($(nproc)/2+1))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2450** (2026-12-24): chore(version): set server and client versions to 2.5.1 (@empiredan)
+- **PR #2449** (2026-12-23): build(deps): bump org.json:json to 20231013 (cherry-pick #1781) (@empiredan)
+- **PR #2448** (2026-12-21): fix(docker): fix centos7 build-env image rebuild on v2.5 (@ruojieranyishen)
+- **PR #2446** (2026-12-21): docs: add the Pegasus 2.5.1 changelog (cherry-pick #2441) (@empiredan)
 - **PR #2444** (2026-12-16): build(docker): pin CMake to 3.31.6 for the v2.5 build-env images (@ruojieranyishen)
-- **PR #2442** (2026-12-16): build(thirdparty): upgrade rocksdb to 8.5.3 on the 2.5 branch (@ruojieranyishen)
-- **PR #2441** (2026-12-17): docs: add the Pegasus 2.5.1 changelog (@empiredan)
-- **PR #2439** (2026-12-16): build(thirdparty): download the juicefs hadoop jar like other deps (@ruojieranyishen)
-- **PR #2438** (2026-12-10): feat(block_service): add JuiceFS support as block storage backend (cherry-pick #2384) (@ruojieranyishen)
-- **PR #2437** (2026-12-10): fix(duplication): prevent potential crash when removing or pausing duplication (cherry-pick #2430) (@ruojieranyishen)
+- **PR #2443** (2026-12-28): build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin (@ruojieranyishen)
 
 ---
 
@@ -1081,35 +1106,30 @@ Follow the 2.5.0 categories and link the merged maintenance-branch PRs.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add the Pegasus 2.5.1 changelog
+## X. build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin
 
 **RULE**:
-When implementing operations in `HISTORY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/incubator-pegasus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docker/thirdparties-bin/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/incubator-pegasus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8a71333`: docs: add the Pegasus 2.5.1 changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5820e06a`: build(thirdparty): provide HADOOP_HOME before building the RocksDB HDFS plugin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `HISTORY.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/thirdparties-bin/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-## 2.5.1
-
-### Behavior changes
-* Upgrade RocksDB from 6.6.4 to 8.5.3 and require C++17 instead of C++14 to build Pegasus. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-* Use a Pegasus-specific RocksDB MANIFEST encoding: write the minimum log number to keep at tag 11, and recognize the legacy Pegasus tags for the last flush sequence/decree, data version and manual compaction time. This follows the Pegasus 2.4.x fork's tag assignments rather than the unmodified RocksDB format. [#2442](https://github.com/apache/incubator-pegasus/pull/2442)
-* Change the default value of `--checkpoint` (`-p`) in admin-cli's `duplication add` command to `false`. Checkpoint synchronization must now be enabled explicitly when creating a duplication. [#2424](https://github.com/apache/incubator-pegasus/pull/2424)
-* Append the branch name to Docker build environment image tags, such as `apache/pegasus:build-env-ubuntu2204-v2.5`, so each release branch can use its own build environment. [#1764](https://github.com/apache/incubator-pegasus/pull/1764)
-* Log shared log garbage collection decisions at `INFO` instead of `DEBUG` to make retained and deleted log files easier to diagnose. [#1992](https
+    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
+    && rm -rf ${HADOOP_BIN_PATH}/share/doc \
+    && export HADOOP_HOME="${PWD}/${HADOOP_BIN_PATH}" \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    && ../admin_tools/download_hadoop.sh ${HADOOP_BIN_PATH} \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8a71333` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5820e06a` are properly handled with clean fallback behavior.

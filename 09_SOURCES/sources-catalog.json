@@ -5723,10 +5723,10 @@
     "repository": "apache/incubator-pegasus",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/incubator-pegasus",
-    "sourceVersion": "f8a71333",
+    "sourceVersion": "5820e06a",
     "license": "Apache-2.0",
-    "contentHash": "f4bfe40e5a0e3ff78b8668552e1cfb7db3d8e69af7b488b3de81f1461f369f61",
-    "lastHarvestedAt": "2026-12-17T21:07:21.818Z",
+    "contentHash": "cca1bbd10131f795a9b604a751edb54cd159b18b3ec029ef69a7f14f2990224c",
+    "lastHarvestedAt": "2026-12-29T04:34:21.973Z",
     "learningId": "learn-github-apache-incubator-pegasus"
   },
   "benoitvallon-react-native-nw-react-calculator": {

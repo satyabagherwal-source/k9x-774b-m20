@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T04:20:17.729Z",
+  "last_updated": "2026-12-29T04:34:32.296Z",
   "total_records": 4961,
   "domains": {
     "A": {
@@ -67086,8 +67086,8 @@
       "title": "Content & Information Intelligence: apache/incubator-pegasus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-incubator-pegasus-content-information-intelligence-apache-incubator-pegas.md",
       "repository": "apache/incubator-pegasus",
-      "content_hash": "5d2003609b15ed680474985edb0db678dee99ff6ae1be5db29428ad50f50d1c7",
-      "created_at": "2026-12-17T21:07:22.900Z"
+      "content_hash": "075fd0848109a018bfc733ae78610e3ece79a25d4ebcf48e7b5a8b67181156dc",
+      "created_at": "2026-12-29T04:34:22.738Z"
     },
     "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria",
@@ -67095,8 +67095,8 @@
       "title": "Content & Information Intelligence: apache-incubator-pegasus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-incubator-pegasus-learnings-content-information-intelligence-apache-incub.md",
       "repository": "apache-incubator-pegasus-learnings",
-      "content_hash": "cf723368595701101c3ccacf4c97e939303c0db03551521fc726d7852a26e41e",
-      "created_at": "2026-12-17T21:07:33.956Z"
+      "content_hash": "3c70f7db8b0ce70020f15d109d2277bb0d80320c54cf2d9e90edb411ad5e4799",
+      "created_at": "2026-12-29T04:34:27.770Z"
     },
     "DOM-H-0F6B27E3": {
       "record_id": "DOM-H-0F6B27E3",
@@ -81368,8 +81368,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "ad987995941d848a75934186e8f2ba15e5ff74979cca5cb2347fffb4fd32dea5",
-      "created_at": "2026-12-28T20:45:22.981Z"
+      "content_hash": "12477a71176dbed56a1254405841564a92346f7ef7fa41d2459bd828c9d3e0b9",
+      "created_at": "2026-12-29T04:34:30.023Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -86057,8 +86057,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8f0148a5e97a3873ab849b24f565e71c365cfef1a9b8857dc429ea485edc82f5",
-      "created_at": "2026-12-29T04:20:17.729Z"
+      "content_hash": "47a0af005ab3220fe34de3d3510469d5b226874f65a804c89f144779028bc06f",
+      "created_at": "2026-12-29T04:34:32.296Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

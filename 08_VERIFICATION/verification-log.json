@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-KD7L",
-    "timestamp": "2026-12-26T08:51:42.177Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "fbf9840e644fac95439f51495b9412b0f4854f96f13cea99d3d9079c3632dc0b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-P4ED",
     "timestamp": "2026-12-26T09:23:23.653Z",
     "repository": "laurent22/joplin",
@@ -7490,6 +7475,21 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-OZGU",
+    "timestamp": "2026-12-29T04:34:21.966Z",
+    "repository": "apache/incubator-pegasus",
+    "learningId": "learn-github-apache-incubator-pegasus",
+    "contentHash": "cca1bbd10131f795a9b604a751edb54cd159b18b3ec029ef69a7f14f2990224c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
