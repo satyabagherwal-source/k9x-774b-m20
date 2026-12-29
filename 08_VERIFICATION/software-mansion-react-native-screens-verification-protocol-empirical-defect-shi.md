@@ -4,22 +4,22 @@
 {
   "source_repository": "software-mansion/react-native-screens",
   "source_url": "https://github.com/software-mansion/react-native-screens",
-  "source_version": "44c6c209",
+  "source_version": "668e37b0",
   "license": "MIT",
-  "timestamp": "2026-12-22T23:25:03.134Z",
+  "timestamp": "2026-12-29T23:32:02.533Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-screens",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `44c6c209`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T23:25:03.134Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `668e37b0`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T23:32:02.533Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-screens`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `software-mansion/react-native-screens` (Commit: `44c6c209`)
+- **Target Repository**: `software-mansion/react-native-screens` (Commit: `668e37b0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:25:00.898Z  
+> **Harvest Timestamp**: 2026-12-29T23:32:00.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Native navigation primitives for your React Native app.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3764 stars
+- **Stars / Engagement**: 3780 stars
 
 ---
 
@@ -442,13 +442,16 @@ internal fun View.findAncestorSafeAreaProvider(): SafeAreaProvider? {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5596** (2026-12-22): **fix(SearchBar): render a View on unsupported platforms instead of returning the component**
-  *Symptoms*: ## Description  On platforms where the native search bar is not available (`isSearchBarAvailableForCurrentPlatform` is `false`, i.e. any platform except iOS and Android) and that have no platform-specific `SearchBar` file (web has `SearchBar.web.tsx`), rendering `SearchBar` crashes the app:  ``` Objects are not valid as a React child (found: object with keys {$$typeof, render, displayName}). ```  The function component returns the `View` component itself (`return View as unknown as React.ReactNode;`) instead of a `View` element. React treats the returned `forwardRef` object as a child and throws. The line came in with the rewrite of `SearchBar` as a function component (#2132).  ## Changes  - `src/legacy/components/SearchBar.tsx`: return `<View />` instead of `View` on unsupported platforms. The existing `console.warn` stays.  ## Test plan  - New unit test `src/legacy/components/__tests__/SearchBar.test.tsx`: it mocks `isSearchBarAvailableForCurrentPlatform` to `false`, renders `<SearchBar />` and expects a `View`. On `main` it fails: React logs "Functions are not valid as a React child. This may happen if you return View instead of <View /> from render" and renders nothing. With this change it passes (`yarn jest src`). - `yarn lint-js` (no new warnings) and `yarn check-types` pass.  ## Checklist  - [x] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, up
+- **Issue #5622** (2026-12-23): **fix(Android, web): pass ViewProps to a View in the SheetSourceView and ScrollToTopGuard fallbacks**
+  *Symptoms*: ## Description  On Android and web, `SheetSourceView` and `ScrollToTopGuard` ignore every `View` prop passed to them: `style`, `testID`, `onLayout`, accessibility props. A styled `SheetSourceView` loses its size, position and background there, although its type accepts all `ViewProps`.  Both components have an effect only on iOS, where they render a native view. On other platforms they fell back to `React.Fragment`, which renders the children and drops the rest.  This PR changes the fallback to a `View` that receives the props, so the same JSX has the same layout on every platform. Nothing changes on iOS.  ### Details  - **Layout change on Android and web.** The children now have an extra parent `View`. A child that relied on being laid out directly by the wrapper's parent, for example with `flex: 1`, may need a `style` on the wrapper, as it already does on iOS. - **`id` of `SheetSourceView` is not forwarded.** It only names the anchor for a sheet's `ios.sourceViewId`. A `View` would use it as its native ID, or as the DOM `id` on web, which the iOS component doesn't do. - **Other components.** I checked the remaining fallbacks and none of them renders its children while dropping props its type accepts. `Split` and the iOS-only modals render nothing on unsupported platforms and log a warning; this stays unchanged.  ## Changes  - `SheetSourceView`, `ScrollToTopGuard`: the fallback for platforms other than iOS renders a `View` with the passed props instead of a fragment, so that
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5596?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <s
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5622?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <s
 
-- **Issue #5570** (2026-12-21): **test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test**
-  *Symptoms*: ## Description  `test-tabs-system-item-ios.e2e.ts` fails from time to time on CI and locally. This PR removes the cause and adds a check of the search item title on iOS 26 and newer.  **Why the test was unstable.** On iOS 26+ the test tapped tab bar items with `tapWithinFrame`, which calls `device.tap(point)`. Detox starts an XCUITest runner (`xcodebuild -xctestrun`) for each such call. Locally one tap took 7 to 20 s, and 1 min 42 s on a simulator that had just booted, which is how a test reaches the 120 s timeout. Sometimes the tap did not switch the tab. Of the last 60 failed iOS e2e runs on CI, 2 failed in this file (2 and 9 December, both on `main`), both with `XCUITest runner failed … Failed to get list of active applications`. With probe logs, the matcher and the frame of the item were the same in the runs that passed and in the runs that failed, so the tap itself was the cause.  **The fix.** The tap now goes through `element(by.type(UITabBar)).tap(point)`, at the center of the item as a point of the tab bar. This tap runs in the app process and starts no XCUITest runner.  Local runs of the whole file (Release build, one simulator per version):  | iOS | Before | After | | --- | --- | --- | | 26.5 (iPhone 17 Pro) | 2 of 5 passed | 10 of 10 | | 27.0 (iPhone 18 Pro) | 1 of 1 | 4 of 4 | | 27.3 (iPhone 18 Pro) | 0 of 1 | 5 of 5 | | 18.6 (iPhone 16 Pro) | not run | 1 of 1 |  Some of the "After" runs had temporary logging in the spec. With the fix a run takes 75 to 203 s. The 
+- **Issue #5613** (2026-12-22): **(withdrawn)**
+  *Symptoms*: Withdrawn: filed by mistake. Please disregard; it can be deleted.
+  **Post-Mortem & Fix Analysis**:
+  > Hey! 👋   The issue doesn't seem to contain a [minimal reproduction](https://stackoverflow.com/help/minimal-reproducible-example).  Could you provide a [snack](https://snack.expo.dev/) or a link to a GitHub repository under your username that reproduces the problem?
+  > Hey! 👋   It looks like you've omitted a few important sections from the issue template.  Please complete **Description**, **Steps to reproduce**, **Snack or a link to a repository**, **Screens version**, **React Native version** and **Platforms** sections.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -465,368 +468,684 @@ internal fun View.findAncestorSafeAreaProvider(): SafeAreaProvider? {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca5ed15f` (2026-12-21)
-**Commit Message**: test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test (#5570)
+### Incident Patch 1: `668e37b0` (2026-12-28)
+**Commit Message**: chore(iOS, CI): restore the check that React symbols do not leak to Swift (#5590)
+
+<!-- claude-projects-attribution: {"github_login":"Loloekk"} -->
 
 ## Description
 
-`test-tabs-system-item-ios.e2e.ts` fails from time to time on CI and
-locally. This PR removes the cause and adds a check of the search item
-title on iOS 26 and newer.
+Follow-up to #5539.
 
-**Why the test was unstable.** On iOS 26+ the test tapped tab bar items
-with `tapWithinFrame`, which calls `device.tap(point)`. Detox starts an
-XCUITest runner (`xcodebuild -xctestrun`) for each such call. Locally
-one tap took 7 to 20 s, and 1 min 42 s on a simulator that had just
-booted, which is how a test reaches the 120 s timeout. Sometimes the tap
-did not switch the tab. Of the last 60 failed iOS e2e runs on CI, 2
-failed in this file (2 and 9 December, both on `main`), both with
-`XCUITest runner failed … Failed to get list of active applications`.
-With probe logs, the matcher and the frame of the item were the same in
-the runs that passed and in the runs that failed, so the tap itself was
-the cause.
+#5539 imports `RNScreens` from Swift in FabricExample, which catches C++
+leaking into our public headers. It does not catch an unguarded import
+of a plain Objective-C React header (e.g. `<React/RCTConvert.h>`):
+FabricExample resolves React headers, so the build still passes.
 
-**The fix.** The tap now goes through
-`element(by.type(UITabBar)).tap(point)`, at the center of the item as a
-point of the tab bar. This tap runs in the app process and starts no
-XCUITest runner.
+Such an import breaks a prebuilt Swift library that imports `RNScreens`
+(e.g. one shipped with a `.swiftinterface`). When the app imports that
+library, Swift builds its binary module in a separate, nested
+compilation. That compilation gets the `-F` framework paths but not the
+`-Xcc` flags, so the `-Xcc -I` header paths for `React-Core` are
+missing. Clang then builds the `RNScreens` module from its umbrella
+header, reaches `#import <React/...>` and fails because the React header
+cannot be found.
 
-Local runs of the whole 
+`scripts/ios/check-react-symbols-not-leaked-to-swift.js` (added in
+#4224, removed in #4426) catches this: it inspects the `RNScreens` Clang
+module and fails if any input header comes from outside RNScreens or the
+SDK. Now that #5539 mak
 
-**File**: `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts` (modified, +39/-7)
+**File**: `.github/workflows/ios-build-test-fabric.yml` (modified, +7/-0)
 ```diff
-@@ -2,14 +2,18 @@ import { expect as jestExpect } from '@jest/globals';
- import { device, expect, element, by } from 'detox';
- import type { NativeMatcher } from 'detox/detox';
- import { selectSingleFeatureTestsScreen } from '@e2e/app/test-screen-navigation';
--import { tapWithinFrame } from '@e2e/framework/gestures';
- import { getMatches } from '@e2e/framework/matchers';
- import {
-+  CLASS_NAME_UI_LABEL,
-   CLASS_NAME_UI_TAB_BAR,
-   CLASS_NAME_UI_TAB_BAR_BUTTON_LABEL,
- } from '@e2e/framework/native-classes-ios';
- import { describeIfIOS, isIOSVersionAtLeast } from '@e2e/framework/platform';
--import { tabBarButtonIOS } from '@e2e/framework/tab-bar';
-+import {
-+  CLASS_NAME_UI_TAB_BAR_BUTTON,
-+  getTabBarAttributes,
-+  tabBarButtonIOS,
-+} from '@e2e/framework/tab-bar';
- async function tapOptionButton(optionText: string) {
-   await element(by.text(optionText)).tap();
- }
-@@ -21,14 +25,19 @@ async function getTabBarItemFrameX(tabLabel: string): Promise<number> {
- }
- 
- /**
-- * Taps the first tab bar item matched by `matcher`. On iOS 26+ the tap goes by
-- * coordinates: Detox's visibility check intermittently rejects the Liquid
-- * Glass `_UITabButton` ("View is not hittable at its visible point").
-+ * On iOS 26+, tap a point of the `UITabBar`: Detox finds the `_UITabButton`
-+ * not hittable at times, and `device.tap(point)` runs `xcodebuild` per call.
-  */
- async function tapTabBarItem(matcher: NativeMatcher) {
-   if (isIOSVersionAtLeast('26.0')) {
-     const [item] = await getMatches(matcher);
--    await tapWithinFrame(item.frame);
-+    const tabBar = await getTabBarAttributes();
-+    await element(by.type(CLASS_NAME_UI_TAB_BAR))
-+      .atIndex(0)
-+      .tap({
-+        x: item.frame.x - tabBar.frame.x + item.frame.width / 2,
-+        y: item.frame.y - tabBar.frame.y + item.frame.height / 2,
-+      });
-   } else {
-     await element(matcher).atIndex(0).tap();
-   }
-@@ -50,6 +59,20 @@ async function tapSystemIconOption() {
- const shouldMoveTabBarItemOnRuntimeSearchSwitch =
-   isIOSVersionAtLeast('26.0') && !isIOSVersionAtLeast('27.0');
- 
-+/**
-+ * Detox reports a drawn title label as not visible, so the size decides. A
-+ * detached item has only a 0 x 0 label; an item in place also has sized ones.
-+ */
-+async function isSearchItemTitleShown(title: string): Promise<boolean> {
-+  const labels = await getMatches(
-+    by
-+      .type(CLASS_NAME_UI_LABEL)
-+      .and(by.label(title))
-+      .withAncestor(by.type(CLASS_NAME_UI_TAB_BAR_BUTTON)),
-+  );
-+  return labels.some(({ frame }) => frame.width > 0 && frame.height > 0);
+@@ -18,6 +18,7 @@ on:
+       - 'FabricExample/package.json'
+       - 'FabricExample/yarn.lock'
+       - 'FabricExample/Gemfile*'
++      - 'scripts/ios/check-react-symbols-not-leaked-to-swift.js'
+   push:
+     branches:
+       - main
+@@ -71,3 +72,9 @@ jobs:
+         working-directory: ${{ env.WORKING_DIRECTORY }}
+         # Build without booting a simulator to save runner resources.
+         run: npx react-native build-ios --mode Debug --extra-params "ARCHS=arm64"
++
++      # Verify that the build above did not leak any React (React-Core / Fabric)
++      # symbols into the RNScreens Clang module consumed by Swift. See the script
++      # header for the rationale and detection details.
++      - name: Check React symbols are not leaked to Swift
++        run: node ./scripts/ios/check-react-symbols-not-leaked-to-swift.js
+```
+
+**File**: `scripts/ios/check-react-symbols-not-leaked-to-swift.js` (added, +216/-0)
+```diff
+@@ -0,0 +1,216 @@
++#!/usr/bin/env node
++//
++// check-react-symbols-not-leaked-to-swift.js
++//
++// Guards the invariant established by the "hide react symbols from swift" fix:
++// the public Objective-C headers of the `RNScreens` module must NOT expose any
++// React (React-Core / Fabric / ReactCommon ...) symbols to Swift.
++//
++// Why this matters
++// ----------------
++// Swift consumes `RNScreens` through its Clang module. The Clang importer parses
++// the public Objective-C headers in *Objective-C* mode (without `__cplusplus`).
++// If a public header `#import`s a React header (or derives from a React type)
++// outside of an `#if defined(__cplusplus)` guard, that React header is baked
++// into the precompiled `RNScreens` Clang module (`.pcm`) and leaks into every
++// Swift translation unit that does `import RNScreens`.
++//
++// How the check works
++// -------------------
++// After the app is built, Xcode emits a precompiled module for `RNScreens` under
++// `.../SwiftExplicitPrecompiledModules/RNScreens-*.pcm`. We dump its inputs with
++// `swiftc -dump-pcm` and assert that every input header is either:
++//   * a system / SDK header (UIKit, Foundation, the SDK itself), or
++//   * one of the module's own public headers (incl. RNS-owned `RCT*` categories
++//     such as `RCTConvert+RNSTabs.h`).
++// Any input that lives outside the module's own header directory (e.g. a
++// React-Core header like `RCTViewManager.h` or `RCTBridge.h`) is a leak and
++// fails the check.
++//
++// Usage
++// -----
++//   node scripts/ios/check-react-symbols-not-leaked-to-swift.js [SEARCH_ROOT]
++//
++// SEARCH_ROOT defaults to ~/Library/Developer/Xcode/DerivedData. Pass a custom
++// DerivedData path when the build uses one (e.g. `-derivedDataPath`).
++
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++const { execFileSync } = require('child_process');
++
++const MODULE_NAME = 'RNScreens';
++const SEARCH_ROOT =
++  process.argv[2] ||
++  path.join(os.homedir(), 'Library', 'Developer', 'Xcode', 'DerivedData');
++
++function fail(...lines) {
++  console.error(lines.join('\n'));
++  process.exit(1);
 +}
 +
- describeIfIOS('Tab Bar System Item', () => {
-   beforeAll(async () => {
-     await device.reloadReactNative();
-@@ -160,7 +183,11 @@ describeIfIOS('Tab Bar System Item', () => {
-         element(by.id('clock.fill').and(by.label('clock'))).atIndex(0),
-       ).not.toExist();
- 
--      if (!isIOSVersionAtLeast(`26.0`)) {
-+      if (isIOSVersionAtLeast(`26.0`)) {
-+        jestExpect(await isSearchItemTitleShown('Search')).toBe(
-+          !shouldMoveTabBarItemOnRuntimeSearchSwitch,
-+        );
-+      } else {
-         await expect(element(tabBarButtonIOS('Search'))).toBeVisible();
-       }
- 
-@@ -358,6 +385,11 @@ describeIfIOS('Tab Bar System Item', () => {
- 
-       await expect(element(by.label('Search'))).not.toExist();
-       await expect(element(tabBarButtonIOS('Custom'))).toExist();
-+      if (isIOSVersionAtLeast('26.0')) {
-+        jestExpect(await isSearchItemTitleShown('Custom')).toBe(
-+          !shouldMoveTabBarItemOnRuntimeSearchSwitch,
-+        );
-+      }
-       await expect(
-         element(by.id('heart').and(by.label('love'))).atIndex(0),
-       ).toExist();
-```
-
-**File**: `apps/src/tests/single-feature-tests/tabs/test-tabs-system-item-ios/scenario-description.ts` (modified, +1/-1)
-```diff
-@@ -17,6 +17,6 @@ export const scenarioDescription: ScenarioDescription = {
-   },
-   e2eCoverage: 'incomplete',
-   e2eCoverageDetails:
--    'Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on both iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. _UITabButton on iOS 26), and the search item is asserted differently because it renders differently (visible label on iOS 18 vs. detached/no-label on iOS 26). The search item\'s position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).',
-+    'Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on all iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. _UITabButton on iOS 26 and newer), and the search item is asserted differently because it renders differently (visible label on iOS 18 and iOS 27 vs. detached/no-label on iOS 26). The search item\'s position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).',
-   smokeTest: false,
- };
-```
-
-**File**: `apps/src/tests/single-feature-tests/tabs/test-tabs-system-item-ios/scenario.md` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@
- | ------ | ------------------ | --------------------------------------------------------- |
- | iPhone | iOS 18.6, iOS 26.5 | Portrait orientation is the primary verification surface. |
- 
--**E2E coverage details:** Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on both iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. \_UITabButton on iOS 26), and the search item is asserted differently because it renders differently (visible label on iOS 18 vs. detached/no-label on iOS 26). The search item's position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).
-+**E2E coverage details:** Automation covers all steps except Orientation smoke test, but not in full scope. A single suite runs on all iOS versions, with version-specific conditions where behavior diverges: the tab bar button class name resolves dynamically (UITabBarButton on iOS 18 and lower vs. \_UITabButton on iOS 26 and newer), and the search item is asserted differently because it renders differently (visible label on iOS 18 and iOS 27 vs. detached/no-label on iOS 26). The search item's position is asserted as detached on iOS 26 only; on iOS 18 and iOS 27 it keeps its position. Not automated: validating the differences between icon and selectedIcon; checking visual icon and label changes; the "hidden title" option is validated, but indirectly, so it should be verified manually; all steps of Orientation smoke test (orientation changes).
- 
- <!-- scenario-metadata:end -->
- 
++if (!isDirectory(SEARCH_ROOT)) {
++  fail(
++    `error: search root not found: ${SEARCH_ROOT}`,
++    `       Build the app first so that the ${MODULE_NAME} Clang module is generated.`
++  );
++}
++
++// Collect every precompiled module for RNScreens (there may be several, e.g. one
++// per architecture / configuration). All of them must be clean.
++const pcms = findPcms(SEARCH_ROOT).sort();
++
++if (pcms.length === 0) {
++  fail(
++    `error: no ${MODULE_NAME}-*.pcm found under ${SEARCH_ROOT}.`,
++    `       The Swift Clang module for ${MODULE_NAME} was not generated -`,
++    `       make sure the iOS app was built (with Swift) before running this check.`
++  );
++}
++
++let leakFound = false;
++
++for (const pcm of pcms) {
++  console.log(`==> Inspecting ${path.basename(pcm)}`);
++
++  const inputs = readModuleInputs(pcm);
++
++  if (inputs.length === 0) {
++    fail(`error: could not read input files from ${pcm}`);
++  }
++
++  // The module's own public headers live alongside its module map.
++  const moduleDir = resolveModuleDir(inputs);
++
++  const leaks = inputs.filter((file) => !isAllowed(file, moduleDir));
++
++  if (leaks.length > 0) {
++    leakFound = true;
++    console.error(
++      `  ✗ React/foreign headers leaked into the ${MODULE_NAME} Swift module:`
++    );
++    for (const file of leaks) {
++      console.error(`      - ${file}`);
++    }
++  } else {
++    console.log('  ✓ no foreign headers leaked');
++  }
++}
++
++if (leakFound) {
++  fail(
++    '',
++    `React symbols are leaking into the ${MODULE_NAME} Swift module.`,
++    '',
++    'A public Objective-C header imports a React header (or derives from a React',
++    "type) outside of an '#if defined(__cplusplus)' guard. Wrap the React import and",
++    'the React-dependent declaration in such a guard so the symbol stays invisible to',
++    "Swift's (Objective-C) Clang importer. See the headers under ios/ for the pattern."
++  );
++}
++
++console.log(`All ${MODULE_NAME} Swift modules are free of leaked React symbols.`);
++
++// ---------------------------------------------------------------------------
++
++function isDirectory(p) {
++  try {
++    return fs.statSync(p).isDirectory();
++  } catch {
++    return false;
++  }
++}
++
++// Recursively find every `RNScreens-*.pcm`. The precompiled module can land in
++// different directories depending on the toolchain / build mode:
++//   * `SwiftExplicitPrecompiledModules/` - Swift's explicit-module build
++//   * `ExplicitPrecompiledModules/`       - Clang's explicit-module build
++//                                           (what Xcode 26 emits from the CLI)
++//   * `ModuleCache.noindex/`              - implicit module cache
++// We accept all of them and let the caller decide which are relevant.
++function findPcms(root) {
++  const pcmName = new RegExp(`^${MODULE_NAME}-.*\\.pcm$`);
++  const dirMatchers = [
++    'SwiftExplicitPrecompiledModules',
++    'Explic
 ```
 
 ---
 
-### Incident Patch 2: `44c6c209` (2026-12-22)
-**Commit Message**: fix(SearchBar): render a View on unsupported platforms instead of returning the component (#5596)
+### Incident Patch 2: `338a2c24` (2026-12-23)
+**Commit Message**: fix(Android, web): pass ViewProps to a View in the SheetSourceView and ScrollToTopGuard fallbacks (#5622)
 
 ## Description
 
-On platforms where the native search bar is not available
-(`isSearchBarAvailableForCurrentPlatform` is `false`, i.e. any platform
-except iOS and Android) and that have no platform-specific `SearchBar`
-file (web has `SearchBar.web.tsx`), rendering `SearchBar` crashes the
-app:
+On Android and web, `SheetSourceView` and `ScrollToTopGuard` ignore
+every `View` prop passed to them: `style`, `testID`, `onLayout`,
+accessibility props. A styled `SheetSourceView` loses its size, position
+and background there, although its type accepts all `ViewProps`.
 
-```
-Objects are not valid as a React child (found: object with keys {$$typeof, render, displayName}).
+Both components have an effect only on iOS, where they render a native
+view. On other platforms they fell back to `React.Fragment`, which
+renders the children and drops the rest.
+
+This PR changes the fallback to a `View` that receives the props, so the
+same JSX has the same layout on every platform. Nothing changes on iOS.
+
+### Details
+
+- **Layout change on Android and web.** The children now have an extra
+parent `View`. A child that relied on being laid out directly by the
+wrapper's parent, for example with `flex: 1`, may need a `style` on the
+wrapper, as it already does on iOS.
+- **`id` of `SheetSourceView` is not forwarded.** It only names the
+anchor for a sheet's `ios.sourceViewId`. A `View` would use it as its
+native ID, or as the DOM `id` on web, which the iOS component doesn't
+do.
+- **Ot
+
+**File**: `src/components/modals/sheet-source-view/SheetSourceView.tsx` (modified, +4/-3)
+```diff
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import { View } from 'react-native';
+ import type { SheetSourceViewProps } from './SheetSourceView.types';
+ 
+ /**
+@@ -9,10 +10,10 @@ import type { SheetSourceViewProps } from './SheetSourceView.types';
+  * `ios.sourceViewId` equals this view's `id` moves over it, such as on iPad. The sheet follows the view
+  * when it mounts or unmounts, also while the sheet is open.
+  *
+- * Falls back to `React.Fragment` on platforms other than iOS.
++ * Falls back to a plain `View` on platforms other than iOS.
+  *
+  * @platform ios
+  */
+-export function SheetSourceView({ children }: SheetSourceViewProps) {
+-  return <>{children}</>;
++export function SheetSourceView({ id: _, ...rest }: SheetSourceViewProps) {
++  return <View {...rest} />;
+ }
 ```
 
-The function component returns the `View` component itself (`return View
-as unknown as React.ReactNode;`) instead of a `View` element. React
-treats the returned `forwardRef` object as a child and throws. The line
-came in with the rewrite of `SearchBar` as a function component (#2132).
+**File**: `src/components/scroll-to-top-guard/ScrollToTopGuard.tsx` (modified, +4/-3)
+```diff
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import { View } from 'react-native';
+ import type { ScrollToTopGuardProps } from './ScrollToTopGuard.types';
+ 
+ /**
+@@ -13,14 +14,14 @@ import type { ScrollToTopGuardProps } from './ScrollToTopGuard.types';
+  *
+  * On iPhone, the component has an effect from iOS 27.
+  *
+- * Falls back to `React.Fragment` on platforms other than iOS.
++ * Falls back to a plain `View` on platforms other than iOS.
+  *
+  * @see {@link https://github.com/react/react-native/issues/56061 | The issue report}
+  * @platform ios >= 26
+  * @experimental
+  */
+-function ScrollToTopGuard({ children }: ScrollToTopGuardProps) {
+-  return <>{children}</>;
++function ScrollToTopGuard(props: ScrollToTopGuardProps) {
++  return <View {...props} />;
+ }
+ 
+ export { ScrollToTopGuard };
+```
+
+---
+
+### Incident Patch 3: `8bcb1332` (2026-12-23)
+**Commit Message**: fix(iOS, Stack v5): the hit slop of a header item works when the stack is integrated with a Split.Column (#5381)
+
+## Description
+
+`Stack.Host` implemented in its own `hitTest:` override for the points
+inside the navigation bar. The override needs the view of the host to be
+materialised, while a `Stack.Host` integrated with a `Split.Column` is
+in a headless mode (not attached to the view hierarchy), so in such a
+column a tap in the hit slop of a header item, inside the bar, was not
+registered.
+
+With this change the navigation bar hit-tests that content. The bar is
+in the view hierarchy wherever the stack is shown.
 
 ## Changes
 
-- `src/legacy/components/SearchBar.tsx`: return `<View />` instead of
-`View` on unsupported platforms. The existing `console.warn` stays.
+- `RNSStackNavigationBar` goes through its subviews and hit-tests the
+content of every header item wrapper it finds, before the default hit
+test.
+- `RNSStackHostComponentView` no longer overrides `hitTest:`.
+- `RNSStackHeaderConfigComponentView` is not changed. UIKit asks it
+while it hit-tests the screen view, and that is how the content of a
+header item is reached where it lies outside the navigation bar: a hit
+slop below the bar, and a custom large subtitle item, which UIKit keeps
+in the scroll view of the screen on iOS 26 and later.
 
 ## Test plan
 
-- New unit test `src/legacy/components/__tests__/SearchBar.test.tsx`: it
-mocks `isSearchBarAvailableForCurrentPlatform` to `false`, renders
-`<SearchBar />` and expects a `View`. On `main` it fails: React logs
-"Functions are not valid as a React chil
+Added new
 
-**File**: `src/legacy/components/SearchBar.tsx` (modified, +1/-1)
+**File**: `apps/src/tests/component-integration-tests/split/index.ts` (modified, +3/-0)
 ```diff
-@@ -75,7 +75,7 @@ function SearchBar(props: SearchBarProps) {
-     console.warn(
-       'Importing SearchBar is only valid on iOS and Android devices.',
-     );
--    return View as unknown as React.ReactNode;
-+    return <View />;
-   }
+@@ -9,6 +9,7 @@ import TestSplitStackContentSwap from './test-split-stack-content-swap-ios';
+ import TestSplitStackIntegrationDisabled from './test-split-stack-integration-disabled-ios';
+ import TestSplitStackPressables from './test-split-stack-pressables-ios';
+ import TestSplitStackOnlyChildRule from './test-split-stack-only-child-rule-ios';
++import TestSplitStackHeaderItemHitSlop from './test-split-stack-header-item-hit-slop-ios';
  
-   const {
+ export { default as TestSplitStackV5InTabs } from './test-split-stack-v5-nesting-stack-v5-in-tabs-ios';
+ export { default as TestSplitStackV5InFormSheet } from './test-split-stack-v5-nesting-stack-v5-in-form-sheet-ios';
+@@ -20,6 +21,7 @@ export { default as TestSplitStackContentSwap } from './test-split-stack-content
+ export { default as TestSplitStackIntegrationDisabled } from './test-split-stack-integration-disabled-ios';
+ export { default as TestSplitStackPressables } from './test-split-stack-pressables-ios';
+ export { default as TestSplitStackOnlyChildRule } from './test-split-stack-only-child-rule-ios';
++export { default as TestSplitStackHeaderItemHitSlop } from './test-split-stack-header-item-hit-slop-ios';
+ 
+ const scenarios = {
+   TestSplitStackV5InTabs,
+@@ -32,6 +34,7 @@ const scenarios = {
+   TestSplitStackIntegrationDisabled,
+   TestSplitStackPressables,
+   TestSplitStackOnlyChildRule,
++  TestSplitStackHeaderItemHitSlop,
+ };
+ 
+ const SplitScenarioGroup: ScenarioGroup<keyof typeof scenarios> = {
 ```
 
----
-
-### Incident Patch 3: `f9492b30` (2026-12-21)
-**Commit Message**: fix(Android, Stack v4): don't apply the bottom inset to the header by default (#5306)
-
-## Description
-
-Closes #4950.
-Closes
-https://github.com/software-mansion/react-native-screens-labs/issues/1585.
-
-On Android the native stack header applied the bottom display-cutout
-inset as bottom padding, so when the cutout is at the bottom of the
-window (for example the Pixel 9 Pro Fold inner display in rotations 180
-and 270), the header grew by the cutout's height. As discussed in the
-issue, the header is a top bar and shouldn't apply the bottom inset, so
-`disableBottomInsetApplication` now defaults to `true` in JS. Anyone who
-relied on the old behaviour can set it back to `false`.
-
-## Changes
-
-- `disableBottomInsetApplication` defaults to `true` in
-`ScreenStackHeaderConfig` and `ScreenStackItem` (`?? false` → `??
-true`).
-- Updated the prop's doc comment and `@default`. Since the opt-out
-propagates down the subtree, the comment says the old behaviour needs
-`false` on the header and its ancestor headers.
-
-The native default of `consumeBottomInset` is unchanged, as JS always
-passes the value.
-
-## Before & after - visual documentation
-
-Android 15 emulator (720×1280), "Tall cutout" overlay, rotat
-
-**File**: `apps/src/tests/issue-tests/Test4950.tsx` (added, +53/-0)
+**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-header-item-hit-slop-ios/index.tsx` (added, +87/-0)
 ```diff
-@@ -0,0 +1,53 @@
-+import React, { useState } from 'react';
-+import { StyleSheet, Switch, Text, View } from 'react-native';
-+import { ScreenStack, ScreenStackItem } from 'react-native-screens';
+@@ -0,0 +1,87 @@
++import React from 'react';
++import { StyleSheet, Text, View } from 'react-native';
++import { Split } from 'react-native-screens';
++import { scenarioDescription } from './scenario-description';
++import { createScenario } from '@apps/tests/shared/helpers';
++import { StackContainer } from '@apps/shared/containers/stack';
++import PressableWithFeedback from '@apps/shared/PressableWithFeedback';
++import { Colors } from '@apps/shared/styling';
 +
-+// Android: needs a display cutout at the bottom of the window. On an emulator,
-+// enable Developer options > Simulate a display with a cutout > Tall cutout,
-+// and rotate the device 180°:
-+//   adb shell cmd window user-rotation lock 2
-+// By default the header shouldn't grow by the cutout height. With the switch
-+// on, the header passes `disableBottomInsetApplication: false` and applies the
-+// bottom inset again.
++// The header item is hit also to the left of it and below it. Below it the
++// hit slop reaches out of the navigation bar.
++const HIT_SLOP = { left: 80, bottom: 60 };
 +
-+export default function Test4950() {
-+  const [applyBottomInset, setApplyBottomInset] = useState(false);
++function TestSplitStackHeaderItemHitSlop() {
++  return (
++    <Split.Host preferredDisplayMode="oneBesideSecondary">
++      <Split.Column disableStackIntegration>
++        <ColumnStack name="Nested" color={Colors.RedLight40} />
++      </Split.Column>
++      <Split.Column>
++        <ColumnStack name="Integrated" color={Colors.GreenLight100} />
++      </Split.Column>
++    </Split.Host>
++  );
++}
++
++function ColumnStack({ name, color }: { name: string; color: string }) {
++  return (
++    <StackContainer
++      routeConfigs={[
++        {
++          name,
++          element: <View style={[styles.screen, { backgroundColor: color }]} />,
++          options: {
++            headerConfig: {
++              title: name,
++              ios: {
++                trailingItems: [
++                  {
++                    type: 'custom',
++                    id: 'item',
++                    render: () => <HeaderItem />,
++                  },
++                ],
++              },
++            },
++          },
++        },
++      ]}
++    />
++  );
++}
++
++function HeaderItem() {
++  const [presses, setPresses] = React.useState(0);
 +
 +  return (
-+    <ScreenStack style={styles.container}>
-+      <ScreenStackItem
-+        screenId="home"
-+        headerConfig={{
-+          title: 'Test4950',
-+          backgroundColor: '#f4511e',
-+          color: '#fff',
-+          ...(applyBottomInset && { disableBottomInsetApplication: false }),
-+        }}>
-+        <View style={styles.screen}>
-+          <View style={styles.row}>
-+            <Text>disableBottomInsetApplication: false</Text>
-+            <Switch
-+              value={applyBottomInset}
-+              onValueChange={setApplyBottomInset}
-+            />
-+          </View>
-+        </View>
-+      </ScreenStackItem>
-+    </ScreenStack>
++    <PressableWithFeedback
++      hitSlop={HIT_SLOP}
++      style={styles.item}
++      onPress={() => setPresses(value => value + 1)}>
++      <Text style={styles.presses}>{presses}</Text>
++    </PressableWithFeedback>
 +  );
 +}
 +
 +const styles = StyleSheet.create({
-+  container: {
-+    flex: 1,
++  item: {
++    width: 44,
++    height: 30,
++    alignItems: 'center',
++    justifyContent: 'center',
++  },
++  presses: {
++    fontSize: 16,
++    fontWeight: 'bold',
++    fontVariant: ['tabular-nums'],
 +  },
 +  screen: {
 +    flex: 1,
-+    padding: 16,
-+  },
-+  row: {
-+    flexDirection: 'row',
-+    alignItems: 'center',
-+    justifyContent: 'space-between',
 +  },
 +});
++
++export default createScenario(
++  TestSplitStackHeaderItemHitSlop,
++  scenarioDescription,
++);
 ```
 
-**File**: `apps/src/tests/issue-tests/index.ts` (modified, +1/-0)
+**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-header-item-hit-slop-ios/scenario-description.ts` (added, +21/-0)
 ```diff
-@@ -231,6 +231,7 @@ export { default as Test4857 } from './Test4857';
- export { default as Test4863 } from './Test4863';
- export { default as Test4872 } from './Test4872';
- export { default as Test4941 } from './Test4941';
-+export { default as Test4950 } from './Test4950'; // [E2E skipped]: needs a display cutout at the bottom of the window
- export { default as Test4989 } from './Test4989'; // [E2E skipped]: needs an iPhone Duo cold-launched unfolded
- export { default as Test5015 } from './Test5015'; // [E2E skipped]: truncated tab bar titles can't be checked
- export { default as Test5092 } from './Test5092';
+@@ -0,0 +1,21 @@
++import type { ScenarioDescription } from '@apps/tests/shared/helpers';
++
++export const scenarioDescription: ScenarioDescription = {
++  name: 'Split stack header item hit slop',
++  key: 'test-split-stack-header-item-hit-slop-ios',
++  details:
++    'A header item with a hit slop, in a stack integrated with a Split.Column and in a nested one.',
++  platforms: ['ios'],
++  devices: ['ipad', 'iphone-duo'],
++  osVersions: {
++    ipad: { createdOn: ['iOS 27.2'], testOn: ['iOS 18.6', 'iOS 27.2'] },
++    'iphone-duo': { createdOn: ['iOS 27.2'], testOn: ['iOS 27.2'] },
++  },
++  deviceSetup: {
++    ipad: 'Landscape, full screen, so that both columns are visible.',
++    'iphone-duo':
++      'Open in landscape at launch. Postures: open landscape, closed portrait; close and open with the screen shown.',
++  },
++  e2eCoverage: 'tbd',
++  smokeTest: false,
++};
 ```
 
-**File**: `src/legacy/components/ScreenStackHeaderConfig.tsx` (modified, +1/-1)
+**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-header-item-hit-slop-ios/scenario.md` (added, +103/-0)
 ```diff
-@@ -51,7 +51,7 @@ export const ScreenStackHeaderConfig = React.forwardRef<
-     props.disableTopInsetApplication ?? false,
-     props.disableLeftInsetApplication ?? false,
-     props.disableRightInsetApplication ?? false,
--    props.disableBottomInsetApplication ?? false,
-+    props.disableBottomInsetApplication ?? true,
-   );
- 
-   const {
+@@ -0,0 +1,103 @@
++# Test Scenario: Split stack header item hit slop
++
++<!-- scenario-metadata:start: generated by `yarn sync-scenario-metadata` -->
++
++| Field        | Value                                       |
++| ------------ | ------------------------------------------- |
++| Key          | `test-split-stack-header-item-hit-slop-ios` |
++| Platforms    | iOS                                         |
++| E2E coverage | TBD                                         |
++| Smoke test   | No                                          |
++
++| Device     | Test on            | Setup                                                                                                         |
++| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
++| iPad       | iOS 18.6, iOS 27.2 | Landscape, full screen, so that both columns are visible.                                                     |
++| iPhone Duo | iOS 27.2           | Open in landscape at launch. Postures: open landscape, closed portrait; close and open with the screen shown. |
++
++<!-- scenario-metadata:end -->
++
++## Description
++
++A header item can be hit outside of its bounds: it has a hit slop. In this scenario the header item of each stack has a hit slop to the left of it, inside the navigation bar, and below it, where the hit slop reaches out of the navigation bar. The stack of the primary column is nested in the column (`disableStackIntegration`), and the stack of the secondary column is integrated with it.
++
++It validates that a tap in the hit slop of the header item is registered in both stacks. It guards against a hit slop that works only for the item of a nested stack, and against one that works only inside the navigation bar.
++
++## Note
++
++- The scenario has to be rendered as the root of the app: import `TestSplitStackHeaderItemHitSlop` as `Example` in `apps/App.tsx`. The Split is a top-level navigator, and the tests menu would push the scenario onto a stack.
++- The header item is the box with a number in the navigation bar of a stack. The number is the count of its registered presses.
++- On an iPad with iOS 27.2, tap without moving the finger. The navigation bar cancels a press on the header item that moves by more than about 10 points, because the system uses that movement to drag the window.
++
++## Steps
++
++### Integrated stack
++
++1. Start the app with **TestSplitStackHeaderItemHitSlop** as its root.
++
++   - [ ] Two columns are shown side by side, "Nested" and "Integrated". The header item of each of them shows "0".
++
++2. In the secondary column, tap the header item.
++
++   - [ ] It shows "1".
++
++3. Tap the navigation bar to the left of the header item, about the width of the item away from it.
++
++   - [ ] The header item shows "2".
++
++4. Tap the screen right below the navigation bar, under the header item.
++
++   - [ ] The header item shows "3".
++
++---
++
++### Nested stack
++
++1. In the primary column, tap the header item.
++
++   - [ ] It shows "1".
++
++2. Tap the navigation bar of the stack to the left of the header item, about the width of the item away from it.
++
++   - [ ] The header item shows "2".
++
++3. Tap the screen right below the navigation bar of the stack, under the header item.
++
++   - [ ] The header item shows "3".
++
++---
++
++### iOS 18 only: Press with a movement
++
++1. In the secondary column, press the header item, move the finger to the left by about the width of the item, and release.
++
++   - [ ] The header item shows "4".
++
++2. In the primary column, press the header item, move the finger to the left by about the width of the item, and release.
++
++   - [ ] The header item shows "4".
++
++## Steps - iPhone Duo
++
++Run the Integrated stack and Nested stack steps from `## Steps` first.
++
++### Closing and opening
++
++1. Close the device.
++
++   - [ ] "Integrated" is shown alone. Its header item shows "3".
++
++2. Tap the navigation bar to the left of the header item, about the width of the item away from it, then tap the screen right below the navigation bar, under the header item.
++
++   - [ ] The header item shows "5".
++
++3. Press the header item, move the finger to the left by about the width of the item, and release.
++
++   - [ ] The header item shows "6".
++
++4. Open the device.
++
++   - [ ] Both columns are shown again. The header items show "3" and "6".
++
++5. In the secondary column, tap the screen right below the navigation bar, under the header item.
++
++   - [ ] The header item shows "7".
 ```
 
-**File**: `src/legacy/components/ScreenStackItem.tsx` (modified, +1/-1)
+**File**: `ios/core/containers/stack/container/RNSStackNavigationBar.h` (modified, +2/-1)
 ```diff
-@@ -89,7 +89,7 @@ function ScreenStackItem(
-     headerConfig?.disableTopInsetApplication ?? false,
-     headerConfig?.disableLeftInsetApplication ?? false,
-     headerConfig?.disableRightInsetApplication ?? false,
--    headerConfig?.disableBottomInsetApplication ?? false,
-+    headerConfig?.disableBottomInsetApplication ?? true,
-   );
- 
-   const currentScreenRef = React.useRef<ScreenInstance | null>(null);
-```
-
-**File**: `src/legacy/components/contexts/EdgeInsetApplicationContext.ts` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ import { featureFlags } from '../../../flags';
-  *   them for a part of the subtree). The flags therefore only propagate the opt-out down the
-  *   subtree: `true` means an ancestor header opted out, so the whole subtree should skip it.
-  *   This context does NOT coordinate which header applies these insets — every header applies
-- *   them on its own edges unless opted out.
-+ *   them on its own edges unless opted out. The bottom edge is opted out by default.
+@@ -8,7 +8,8 @@ NS_ASSUME_NONNULL_BEGIN
+  * Navigation bar subclass used by RNSStackNavigationController.
+  *
+  * Its responsibility is to suppress the back button's navigation history
+- * menu (long press and pointer secondary click).
++ * menu (long press and pointer secondary click) and to hit-test the content
++ * of header items where it reaches outside the custom view that holds it.
   */
- export interface EdgeInsetApplicationState {
-   topAlreadyApplied: boolean;
+ @interface RNSStackNavigationBar : UINavigationBar
+ 
 ```
 
-**File**: `src/legacy/types.ts` (modified, +4/-1)
+**File**: `ios/core/containers/stack/container/RNSStackNavigationBar.mm` (modified, +36/-0)
 ```diff
-@@ -995,7 +995,10 @@ export interface ScreenStackHeaderConfigProps extends ViewProps {
-    * The opt-out propagates down the subtree: once an ancestor header sets this to `true`,
-    * setting it back to `false` on a descendant header does not re-enable the inset.
-    *
--   * @default false
-+   * The header is a top bar, so it doesn't apply the bottom inset by default. To apply it, set
-+   * this to `false` on the header and on all its ancestor headers, including hidden ones.
-+   *
-+   * @default true
-    *
-    * @platform android
-    */
+@@ -1,4 +1,5 @@
+ #import "RNSStackNavigationBar.h"
++#import "RNSStackHeaderItemWrapperView.h"
+ #import "UINavigationBar+RNSUtility.h"
+ 
+ static void *const RNSBackButtonMenuEnabledKVOContext = (void *)&RNSBackButtonMenuEnabledKVOContext;
+@@ -75,6 +76,41 @@ - (void)dealloc
+                                      context:RNSBackButtonMenuEnabledKVOContext];
+ }
+ 
++#pragma mark - Hit testing
++
++/**
++ * The content of a header item can reach outside the view that wraps it, and it would not
++ * receive touches there. So the bar hit-tests that content itself first.
++ */
++- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
++{
++  if (CGRectContainsPoint(self.bounds, point)) {
++    UIView *contentHitView = [self hitTestHeaderItemContentInView:self atPoint:point withEvent:event];
++    if (contentHitView != nil) {
++      return contentHitView;
++    }
++  }
++  return [super hitTest:point withEvent:event];
++}
++
++- (nullable UIView *)hitTestHeaderItemContentInView:(UIView *)view atPoint:(CGPoint)point withEvent:(UIEvent *)event
++{
++  if ([view isKindOfClass:RNSStackHeaderItemWrapperView.class]) {
++    return [RNSStackHeaderItemWrapperView hitTestContentView:view.subviews.firstObject
++                                                     atPoint:point
++                                                      inView:self
++                                                   withEvent:event];
++  }
++
++  for (UIView *subview in [view.subviews reverseObjectEnumerator]) {
++    UIView *hitView = [self hitTestHeaderItemContentInView:subview atPoint:point withEvent:event];
++    if (hitView != nil) {
++      return hitView;
++    }
++  }
++  return nil;
++}
++
+ #endif // !TARGET_OS_TV
+ 
+ @end
+```
+
+**File**: `ios/core/containers/stack/header/RNSStackHeaderItemWrapperView.h` (modified, +9/-0)
+```diff
+@@ -11,6 +11,15 @@ NS_ASSUME_NONNULL_BEGIN
+ 
+ - (instancetype)initWithDelegate:(nullable id<RNSViewFrameChangeDelegate>)delegate;
+ 
++/**
++ * Hit-tests the subviews of `contentView`, the view that a wrapper view holds, also outside of its bounds.
++ * `point` is in the coordinate system of `view`.
++ */
+++ (nullable UIView *)hitTestContentView:(UIView *)contentView
++                                atPoint:(CGPoint)point
++                                 inView:(UIView *)view
++                              withEvent:(nullable UIEvent *)event;
++
+ @end
+ 
+ NS_ASSUME_NONNULL_END
+```
+
+**File**: `ios/core/containers/stack/header/RNSStackHeaderItemWrapperView.mm` (modified, +14/-0)
+```diff
+@@ -11,6 +11,20 @@ - (instancetype)initWithDelegate:(nullable id<RNSViewFrameChangeDelegate>)delega
+   return self;
+ }
+ 
+++ (nullable UIView *)hitTestContentView:(UIView *)contentView
++                                atPoint:(CGPoint)point
++                                 inView:(UIView *)view
++                              withEvent:(nullable UIEvent *)event
++{
++  for (UIView *hitableView in [contentView.subviews reverseObjectEnumerator]) {
++    UIView *hitView = [hitableView hitTest:[view convertPoint:point toView:hitableView] withEvent:event];
++    if (hitView != nil) {
++      return hitView;
++    }
++  }
++  return nil;
++}
++
+ /**
+  Notify the delegate when the view changes bounds.
+  This is required specifically for iOS 26 navigation bar layout.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5622** (2026-12-23): fix(Android, web): pass ViewProps to a View in the SheetSourceView and ScrollToTopGuard fallbacks (@kligarski)
+- **PR #5608** (2026-12-23): feat(iOS, Sheet v5): add ios.preferredPlacement to Modal (@kmichalikk)
 - **PR #5596** (2026-12-22): fix(SearchBar): render a View on unsupported platforms instead of returning the component (@michalmaka)
+- **PR #5595** (2026-12-23): chore(iOS, CI): build the iOS app without a simulator in the build jobs (@LKuchno)
+- **PR #5590** (2026-12-28): chore(iOS, CI): restore the check that React symbols do not leak to Swift (@Loloekk)
 - **PR #5570** (2026-12-21): test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test (@LKuchno)
-- **PR #5569** (2026-12-19): chore(test): open test-tabs-item-title by deep link and check the Android focused tab title in its Argent test (@LKuchno)
-- **PR #5543** (2026-12-16): feat(Android, Stack v5): add toolbarClipsSubviews header prop (@kligarski)
-- **PR #5539** (2026-12-21): chore(iOS, CI): import RNScreens from Swift in FabricExample (@Loloekk)
-- **PR #5538** (2026-12-16): feat(iOS, Sheet v5): add ios.preferredPlacement to FormSheet and PageSheet (@kmichalikk)
 
 ---
 
@@ -846,68 +1165,37 @@ Android 15 emulator (720×1280), "Tall cutout" overlay, rotat
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test
+## X. iOS, CI): restore the check that React symbols do not leak to Swift
 
 **RULE**:
-When implementing operations in `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ios-build-test-fabric.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca5ed15f`: test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `668e37b0`: iOS, CI): restore the check that React symbols do not leak to Swift. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `FabricExample/e2e/single-feature-tests/tabs/test-tabs-system-item-ios.e2e.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ios-build-test-fabric.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  CLASS_NAME_UI_LABEL,
-import {
-  CLASS_NAME_UI_TAB_BAR_BUTTON,
-  getTabBarAttributes,
-  tabBarButtonIOS,
-} from '@e2e/framework/tab-bar';
- * On iOS 26+, tap a point of the `UITabBar`: Detox finds the `_UITabButton`
- * not hittable at times, and `device.tap(point)` runs `xcodebuild` per call.
-    const tabBar = await getTabBarAttributes();
-    await element(by.type(CLASS_NAME_UI_TAB_BAR))
-      .atIndex(0)
-      .tap({
-        x: item.frame.x - tabBar.frame.x + item.frame.width / 2,
-        y: item.frame.y - tabBar.frame.y + item.frame.height / 2,
-      });
-/**
- * Detox reports a drawn title label as not visible, so the size decides. A
- * detached item has only a 0 x 0 label; an item in place also has sized ones.
- */
-async function isSearchItemTitleShown(title: string): Promise<boolean> {
-  const labels = await getMatches(
-    by
-      .type(CLASS_NAME_UI_LABEL)
-      .and(by.label(title))
-      .withAncestor(by.type(CLASS_NAME_UI_TAB_BAR_BUTTON)),
-  );
-  return labels.some(({ frame }) => frame.width > 0 && frame.height > 0);
-}
+      - 'scripts/ios/check-react-symbols-not-leaked-to-swift.js'
 
-      if (isIOSVersionAtLeast(`26.0`)) {
-        jestExpect(await isSearchItemTitleShown('Search')).toBe(
-          !shouldMoveTabBarItemOnRuntimeSearchSwi
+      # Verify that the build above did not leak any React (React-Core / Fabric)
+      # symbols into the RNScreens Clang module consumed by Swift. See the script
+      # header for the rationale and detection details.
+      - name: Check React symbols are not leaked to Swift
+        run: node ./scripts/ios/check-react-symbols-not-leaked-to-swift.js
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { tapWithinFrame } from '@e2e/framework/gestures';
-import { tabBarButtonIOS } from '@e2e/framework/tab-bar';
- * Taps the first tab bar item matched by `matcher`. On iOS 26+ the tap goes by
- * coordinates: Detox's visibility check intermittently rejects the Liquid
- * Glass `_UITabButton` ("View is not hittable at its visible point").
-    await tapWithinFrame(item.frame);
-      if (!isIOSVersionAtLeast(`26.0`)) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca5ed15f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `668e37b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

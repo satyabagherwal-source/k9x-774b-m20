@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "4206aa77",
+    "sourceVersion": "31a80454",
     "license": "Apache-2.0",
-    "contentHash": "6310871d8509e8ac627896840b5458c403c3326e3fc2521ba28ff22a59c0cc9c",
-    "lastHarvestedAt": "2026-12-14T19:52:36.403Z",
+    "contentHash": "655b147be429fd0723642168b6437f5672844524285ec709d0d98581c95af535",
+    "lastHarvestedAt": "2026-12-29T23:32:07.249Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "44463bf7",
+    "sourceVersion": "7aaa5d9d",
     "license": "Apache-2.0",
-    "contentHash": "0d6fbb7304d50a0519261a7e9a6b43442c777fee40808ef68fa544093eca7ff7",
-    "lastHarvestedAt": "2026-12-29T05:57:29.433Z",
+    "contentHash": "e29592d2f57edb6b82ce732fc423d65bfaa5690e5a39028d83445c9ca541fa45",
+    "lastHarvestedAt": "2026-12-29T23:32:06.974Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "624cecee",
+    "sourceVersion": "61d9a62e",
     "license": "Apache-2.0",
-    "contentHash": "15127caa7f4e6a7cfa58ba498075739f56d855582c2ee13557746cac60678f78",
-    "lastHarvestedAt": "2026-12-28T16:34:32.453Z",
+    "contentHash": "7b8d1d155b72cc8b27bdda376c8167ae5d2028a36c7b94f29ab9e9fbc49afbd2",
+    "lastHarvestedAt": "2026-12-29T23:32:02.890Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -8463,10 +8463,10 @@
     "repository": "software-mansion/react-native-screens",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-screens",
-    "sourceVersion": "44c6c209",
+    "sourceVersion": "668e37b0",
     "license": "MIT",
-    "contentHash": "20429c2a787aa181ab289672cd496c0bb30125d89eeb57ba5d589054e34ed0e8",
-    "lastHarvestedAt": "2026-12-22T23:25:02.743Z",
+    "contentHash": "6f429c495c092197e0447428cb2ff512a71164a2ec33a65def27800f6a7aa4be",
+    "lastHarvestedAt": "2026-12-29T23:32:02.142Z",
     "learningId": "learn-github-software-mansion-react-native-screens"
   },
   "speedyapply-jobspy": {

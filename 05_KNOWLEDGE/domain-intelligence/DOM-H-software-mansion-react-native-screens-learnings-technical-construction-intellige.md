@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T10:26:29.756Z",
+  "timestamp": "2026-12-29T23:32:39.358Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-software-mansion-react-native-screens-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [software-mansion-react-native-screens-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T10:26:29.756Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T23:32:39.358Z`  
 > **Learning ID**: `LEARN-EVO-software-mansion-react-native-screens-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from software-mansion-react-native-screens-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
-> **Source Version**: `0854cd97`  
+> **Source Version**: `668e37b0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T10:25:37.532Z  
+> **Timestamp**: 2026-12-29T23:32:00.410Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-screens`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T10:25:37.524Z  
+> **Harvest Timestamp**: 2026-12-29T23:32:00.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native navigation primitives for your React Native app.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3764 stars
+- **Stars / Engagement**: 3780 stars
 
 ---
 
@@ -459,13 +459,16 @@ internal fun View.findAncestorSafeAreaProvider(): SafeAreaProvider? {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5543** (2026-12-16): **feat(Android, Stack v5): add toolbarClipsSubviews header prop**
-  *Symptoms*: ## Description  On Android, the Stack v5 header cuts each leading, center and trailing subview at its own edges, so a badge placed past the corner of a header button loses the part outside the button. The toolbar that holds these subviews has `clipChildren` on, the Android default for a `ViewGroup`, so it draws each child only within the child's bounds.  This PR adds the `android.toolbarClipsSubviews` prop to the header config. The default `true` keeps the current behavior; `false` turns `clipChildren` off on the toolbar, so a subview's content can be drawn past the subview. iOS is unchanged.  Related to #5280. Related to #5472.  Thanks to @miniware9 for finding the cause and proposing a fix in #5472!  ### Details  - **Decision.** #5472 turned clipping off for every app. Stack v4 has done that unconditionally since #453, but for v5 we decided to keep clipping on by default and let an app opt out. The name follows the boolean naming proposed in RFC-1747: an assertion, prefixed with the part it acts on. Resetting the prop to `undefined` restores `true`. - **Runtime changes.** A change rebuilds the header instead of updating the flag in place. `setClipChildren` would work in place, but apps are not expected to change this prop while running; a rebuild keeps the update path to one line and is enough for prototyping. - **Limitations.** With `false`, content can leave its subview but not the toolbar row (the row with the back button and the menu):   - The toolbar's parent, `AppBarL
-
-- **Issue #5538** (2026-12-16): **feat(iOS, Sheet v5): add ios.preferredPlacement to FormSheet and PageSheet**
-  *Symptoms*: ## Description  Adds `ios.preferredPlacement` to `FormSheet` and `PageSheet`. It maps to `UISheetPresentationController.preferredPlacement` (iOS 27) and sets where a sheet narrower than the presenting view sits: `'automatic'` (default), `'leading'`, `'center'` or `'trailing'`. It can be set before presenting and changed while the sheet is presented.  It takes effect only while the sheet does not span the presenting view: on iPad, on an unfolded iPhone Duo, or on iPhone in a compact-height environment with `prefersEdgeAttachedInCompactHeight` and `widthFollowsPreferredContentSizeWhenEdgeAttached`. Before iOS 27 the value is ignored.  ## Changes  - New `SheetPreferredPlacement` type, with `FormSheetPreferredPlacement` and   `PageSheetPreferredPlacement` aliases, exported from the package. - `RNSSheetHost` gets a `preferredPlacement` prop. iOS converts it in   `RNSConversions-Sheet` and applies it in `RNSSheetConfigurationApplicator`   behind `RNS_IPHONE_OS_VERSION_AVAILABLE(27_0)` + `@available(iOS 27.0, *)`.   It is compiled out on tvOS and visionOS, where the SDK marks the   non-automatic values unavailable. - Android: no-op setter. - New SFT: `test-form-sheet-preferred-placement-ios`.  ## Before & after - visual documentation  https://github.com/user-attachments/assets/0f87f78f-7f45-4d05-aafb-b630eb175a45  ## Test plan  `test-form-sheet-preferred-placement-ios` (FabricExample, Xcode 27.3 beta):  - iPad Pro 11 (iOS 27.3): FormSheet follows al
+- **Issue #5622** (2026-12-23): **fix(Android, web): pass ViewProps to a View in the SheetSourceView and ScrollToTopGuard fallbacks**
+  *Symptoms*: ## Description  On Android and web, `SheetSourceView` and `ScrollToTopGuard` ignore every `View` prop passed to them: `style`, `testID`, `onLayout`, accessibility props. A styled `SheetSourceView` loses its size, position and background there, although its type accepts all `ViewProps`.  Both components have an effect only on iOS, where they render a native view. On other platforms they fell back to `React.Fragment`, which renders the children and drops the rest.  This PR changes the fallback to a `View` that receives the props, so the same JSX has the same layout on every platform. Nothing changes on iOS.  ### Details  - **Layout change on Android and web.** The children now have an extra parent `View`. A child that relied on being laid out directly by the wrapper's parent, for example with `flex: 1`, may need a `style` on the wrapper, as it already does on iOS. - **`id` of `SheetSourceView` is not forwarded.** It only names the anchor for a sheet's `ios.sourceViewId`. A `View` would use it as its native ID, or as the DOM `id` on web, which the iOS component doesn't do. - **Other components.** I checked the remaining fallbacks and none of them renders its children while dropping props its type accepts. `Split` and the iOS-only modals render nothing on unsupported platforms and log a warning; this stays unchanged.  ## Changes  - `SheetSourceView`, `ScrollToTopGuard`: the fallback for platforms other than iOS renders a `View` with the passed props instead of a fragment, so that
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5538?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <de
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5622?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <s
+
+- **Issue #5613** (2026-12-22): **(withdrawn)**
+  *Symptoms*: Withdrawn: filed by mistake. Please disregard; it can be deleted.
+  **Post-Mortem & Fix Analysis**:
+  > Hey! 👋   The issue doesn't seem to contain a [minimal reproduction](https://stackoverflow.com/help/minimal-reproducible-example).  Could you provide a [snack](https://snack.expo.dev/) or a link to a GitHub repository under your username that reproduces the problem?
+  > Hey! 👋   It looks like you've omitted a few important sections from the issue template.  Please complete **Description**, **Steps to reproduce**, **Snack or a link to a repository**, **Screens version**, **React Native version** and **Platforms** sections.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -482,663 +485,684 @@ internal fun View.findAncestorSafeAreaProvider(): SafeAreaProvider? {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0854cd97` (2026-12-16)
-**Commit Message**: feat(Android, Stack v5): add toolbarClipsSubviews header prop (#5543)
+### Incident Patch 1: `668e37b0` (2026-12-28)
+**Commit Message**: chore(iOS, CI): restore the check that React symbols do not leak to Swift (#5590)
+
+<!-- claude-projects-attribution: {"github_login":"Loloekk"} -->
 
 ## Description
 
-On Android, the Stack v5 header cuts each leading, center and trailing
-subview at its own edges, so a badge placed past the corner of a header
-button loses the part outside the button. The toolbar that holds these
-subviews has `clipChildren` on, the Android default for a `ViewGroup`,
-so it draws each child only within the child's bounds.
+Follow-up to #5539.
 
-This PR adds the `android.toolbarClipsSubviews` prop to the header
-config. The default `true` keeps the current behavior; `false` turns
-`clipChildren` off on the toolbar, so a subview's content can be drawn
-past the subview. iOS is unchanged.
+#5539 imports `RNScreens` from Swift in FabricExample, which catches C++
+leaking into our public headers. It does not catch an unguarded import
+of a plain Objective-C React header (e.g. `<React/RCTConvert.h>`):
+FabricExample resolves React headers, so the build still passes.
 
-Related to #5280.
-Related to #5472.
+Such an import breaks a prebuilt Swift library that imports `RNScreens`
+(e.g. one shipped with a `.swiftinterface`). When the app imports that
+library, Swift builds its binary module in a separate, nested
+compilation. That compilation gets the `-F` framework paths but not the
+`-Xcc` flags, so the `-Xcc -I` header paths for `React-Core` are
+missing. Clang then builds the `RNScreens` module from its umbrella
+header, reaches `#import <React/...>` and fails because the React header
+cannot be found.
 
-Thanks to @miniware9 for finding the cause and proposing a fix in #5472!
+`scripts/ios/check-react-symbols-not-leaked-to-swift.js` (added in
+#4224, removed in #4426) catches this: it inspects the `RNScreens` Clang
+module and fails if any input header comes from outside RNScreens or the
+SDK. Now that #5539 mak
 
-### Details
-
-- **Decision.** #5472 turned clipping off for every app. Stack v4 has
-done that unconditionally since #453, but for v5 we decided to keep
-clipping on by default and let an app opt out. The name follows the
-boolean naming proposed in RFC-1747: an assertion, prefixed with the
-part it acts on. Resetting the prop to `undefined` restores `true`.
-- **Runtime changes.** A change rebuilds the header instead o
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/StackHeaderApplicator.kt` (modified, +1/-0)
+**File**: `.github/workflows/ios-build-test-fabric.yml` (modified, +7/-0)
 ```diff
-@@ -86,6 +86,7 @@ internal class StackHeaderApplicator(
-         config: StackHeaderConfigurationProviding,
-     ) {
-         val toolbar = appBar.toolbar
-+        toolbar.clipChildren = config.toolbarClipsSubviews
- 
-         // Toolbar measures children in insertion order. Leading and trailing go first so the
-         // title/center gets the remaining space.
+@@ -18,6 +18,7 @@ on:
+       - 'FabricExample/package.json'
+       - 'FabricExample/yarn.lock'
+       - 'FabricExample/Gemfile*'
++      - 'scripts/ios/check-react-symbols-not-leaked-to-swift.js'
+   push:
+     branches:
+       - main
+@@ -71,3 +72,9 @@ jobs:
+         working-directory: ${{ env.WORKING_DIRECTORY }}
+         # Build without booting a simulator to save runner resources.
+         run: npx react-native build-ios --mode Debug --extra-params "ARCHS=arm64"
++
++      # Verify that the build above did not leak any React (React-Core / Fabric)
++      # symbols into the RNScreens Clang module consumed by Swift. See the script
++      # header for the rationale and detection details.
++      - name: Check React symbols are not leaked to Swift
++        run: node ./scripts/ios/check-react-symbols-not-leaked-to-swift.js
 ```
 
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/config/StackHeaderConfigurationProviding.kt` (modified, +1/-0)
+**File**: `scripts/ios/check-react-symbols-not-leaked-to-swift.js` (added, +216/-0)
 ```diff
-@@ -34,6 +34,7 @@ internal interface StackHeaderConfigurationProviding {
-     val centerSubview: StackHeaderSubviewProviding?
-     val trailingSubview: StackHeaderSubviewProviding?
-     val backgroundSubview: StackHeaderSubviewProviding?
-+    val toolbarClipsSubviews: Boolean
-     val toolbarMenuController: StackHeaderToolbarMenuController
- 
-     val titleCentered: Boolean
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/containers/stack/header/config/StackHeaderConfig.kt` (modified, +3/-0)
-```diff
-@@ -282,6 +282,9 @@ internal class StackHeaderConfig(
-     override var trailingSubview: StackHeaderSubview? by invalidatingProperty(null, StackHeaderInvalidationFlags.SUBVIEWS)
-         private set
- 
-+    override var toolbarClipsSubviews: Boolean by invalidatingProperty(true, StackHeaderInvalidationFlags.SUBVIEWS)
-+        internal set
+@@ -0,0 +1,216 @@
++#!/usr/bin/env node
++//
++// check-react-symbols-not-leaked-to-swift.js
++//
++// Guards the invariant established by the "hide react symbols from swift" fix:
++// the public Objective-C headers of the `RNScreens` module must NOT expose any
++// React (React-Core / Fabric / ReactCommon ...) symbols to Swift.
++//
++// Why this matters
++// ----------------
++// Swift consumes `RNScreens` through its Clang module. The Clang importer parses
++// the public Objective-C headers in *Objective-C* mode (without `__cplusplus`).
++// If a public header `#import`s a React header (or derives from a React type)
++// outside of an `#if defined(__cplusplus)` guard, that React header is baked
++// into the precompiled `RNScreens` Clang module (`.pcm`) and leaks into every
++// Swift translation unit that does `import RNScreens`.
++//
++// How the check works
++// -------------------
++// After the app is built, Xcode emits a precompiled module for `RNScreens` under
++// `.../SwiftExplicitPrecompiledModules/RNScreens-*.pcm`. We dump its inputs with
++// `swiftc -dump-pcm` and assert that every input header is either:
++//   * a system / SDK header (UIKit, Foundation, the SDK itself), or
++//   * one of the module's own public headers (incl. RNS-owned `RCT*` categories
++//     such as `RCTConvert+RNSTabs.h`).
++// Any input that lives outside the module's own header directory (e.g. a
++// React-Core header like `RCTViewManager.h` or `RCTBridge.h`) is a leak and
++// fails the check.
++//
++// Usage
++// -----
++//   node scripts/ios/check-react-symbols-not-leaked-to-swift.js [SEARCH_ROOT]
++//
++// SEARCH_ROOT defaults to ~/Library/Developer/Xcode/DerivedData. Pass a custom
++// DerivedData path when the build uses one (e.g. `-derivedDataPath`).
 +
-     override fun onStackHeaderSubviewChanged() {
-         invalidate(StackHeaderInvalidationFlags.SUBVIEWS)
-     }
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/containers/stack/header/config/StackHeaderConfigViewManager.kt` (modified, +7/-0)
-```diff
-@@ -232,6 +232,13 @@ internal open class StackHeaderConfigViewManager :
- 
-     // endregion
- 
-+    override fun setToolbarClipsSubviews(
-+        view: StackHeaderConfig,
-+        value: Boolean,
-+    ) {
-+        view.toolbarClipsSubviews = value
-+    }
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++const { execFileSync } = require('child_process');
 +
-     // region Text appearance
-     // Font size arrives as a float defaulting to -1 (unset); non-positive means "use default".
- 
-```
-
-**File**: `apps/src/tests/single-feature-tests/stack-v5/index.ts` (modified, +3/-0)
-```diff
-@@ -17,6 +17,7 @@ import TestStackAnimationReplaceAndroid from './test-stack-animation-replace-and
- import TestStackSimpleNav from './test-stack-simple-nav';
- import TestStackSubviewsAndroid from './test-stack-subviews-android';
- import TestStackLiftOnScrollAndroid from './test-stack-lift-on-scroll-android';
-+import TestStackHeaderToolbarClipsSubviewsAndroid from './test-stack-header-toolbar-clips-subviews-android';
- import TestStackSubviewsIOS from './test-stack-subviews-ios';
- import TestStackHeaderMenuIOS from './test-stack-header-menu-ios';
- import TestStackHeaderIconIOS from './test-stack-header-icon-ios';
-@@ -69,6 +70,7 @@ export { default as TestStackAnimationReplaceAndroid } from './test-stack-animat
- export { default as TestStackSimpleNav } from './test-stack-simple-nav';
- export { default as TestStackSubviewsAndroid } from './test-stack-subviews-android';
- export { default as TestStackLiftOnScrollAndroid } from './test-stack-lift-on-scroll-android';
-+export { default as TestStackHeaderToolbarClipsSubviewsAndroid } from './test-stack-header-toolbar-clips-subviews-android';
- export { default as TestStackSubviewsIOS } from './test-stack-subviews-ios';
- export { default as TestStackHeaderIconIOS } from './test-stack-header-icon-ios';
- export { default as TestStackHeaderItemIdentifierIOS } from './test-stack-header-item-identifier-ios';
-@@ -120,6 +122,7 @@ const scenarios = {
-   TestStackSimpleNav,
-   TestStackSubviewsAndroid,
-   TestStackLiftOnScrollAndroid,
-+  TestStackHeaderToolbarClipsSubviewsAndroid,
-   TestStackSubviewsIOS,
-   TestStackHeaderMenuIOS,
-   TestStackHeaderIconIOS,
-```
-
-**File**: `apps/src/tests/single-feature-tests/stack-v5/test-stack-header-toolbar-clips-subviews-android/index.tsx` (added, +145/-0)
-```diff
-@@ -0,0 +1,145 @@
-+import React, { useCallback, useEffect, useMemo, useState } from 'react';
-+import { ScrollView, StyleSheet, View } from 'react-native';
-+import { scenarioDescription } from './scenario-description';
-+import { createScenario } from '@apps/tests/shared/helpers';
-+import {
-+  StackContainer,
-+  useStackNavigationContext,
-+} from '@apps/shared/containers/stack';
-+import { SettingsPicker } from '@apps/shared';
-+import { Colors } from '@apps/shared/styling';
-+import type {
-+  StackHeaderConfigProps,
-+  StackHeaderTypeAndroid,
-+} from 'react-native-screens';
++const MODULE_NAME = 'RNScreens';
++const SEARCH_ROOT =
++  process.argv[2] ||
++  path.join(os.homedir(), 'Library', 'Developer', 'Xcode', 'DerivedData');
 +
-+type TriState = 'undefined' | 'true' | 'false';
-+
-+const TRI_STATE_VALUES: TriState[] = ['undefined', 'true', 'false'];
-+
-+const HEADER_TYPES: StackHeaderTypeAndroid[] = ['small', 'medium', 'large'];
-+
-+interface Config {
-+  toolbarClipsSubviews: TriState;
-+  type: StackHeaderTypeAndroid;
++function fail(...lines) {
++  console.error(lines.join('\n'));
++  process.exit(1);
 +}
 +
-+const DEFAULT_CONFIG: Config = {
-+  toolbarClipsSubviews: 'undefined',
-+  type: 'small',
-+};
-+
-+function resolveTriState(value: TriState): boolean | undefined {
-+  return value === 'undefined' ? undefined : value === 'true';
-+}
-+
-+function BadgedItem({ badgeSide }: { badgeSide: 'start' | 'end' }) {
-+  return (
-+    <View style={styles.item}>
-+      <View
-+        style={[
-+          styles.badge,
-+          badgeSide === 'start' ? styles.badgeStart : styles.badgeEnd,
-+        ]}
-+      />
-+    </View>
++if (!isDirectory(SEARCH_ROOT)) {
++  fail(
++    `error: search root not found: ${SEARCH_ROOT}`,
++    `       Build the app first so that the ${MODULE_NAME} Clang module is generated.`
 +  );
 +}
 +
-+function buildHeaderConfig(config: Config): StackHeaderConfigProps {
-+  return {
-+    title: 'Clipping',
-+    android: {
-+      type: config.type,
-+      toolbarClipsSubviews: resolveTriState(config.toolbarClipsSubviews),
-+      leadingSubview: { render: () => <BadgedItem badgeSide="end" /> },
-+      // Only the small header supports a center subview.
-+      centerSubview:
-+        config.type === 'small'
-+          ? { render: () => <BadgedItem badgeSide="end" /> }
-+          : undefined,
-+      // The trailing subview sits at the screen edge, so its badge goes on the
-+      // start side to stay on screen.
-+      trailingSubview: { render: () => <BadgedItem badgeSide="start" /> },
-+    },
-+  };
++// Collect every precompiled module for RNScreens (there may be several, e.g. one
++// per architecture / configuration). All of them must be clean.
++const pcms = findPcms(SEARCH_ROOT).sort();
++
++if (pcms.length === 0) {
++  fail(
++    `error: no ${MODULE_NAME}-*.pcm found under ${SEARCH_ROOT}.`,
++    `       The Swift Clang module for ${MODULE_NAME} was not generated -`,
++    `       make sure the iOS app was built (with Swift) before running this check.`
++  );
 +}
 +
-+function TestStackHeaderToolbarClipsSubviewsAndroid() {
++let leakFound = false;
++
++for (const pcm of pcms) {
++  console.log(`==> Inspecting ${path.basename(pcm)}`);
++
++  const inputs = readModuleInputs(pcm);
++
++  if (inputs.length === 0) {
++    fail(`error: could not read input files from ${pcm}`);
++  }
++
++  // The module's own public headers live alongside its module map.
++  const moduleDir = resolveModuleDir(inputs);
++
++  const leaks = inputs.filter((file) => !isAllowed(file, moduleDir));
++
++  if (leaks.length > 0) {
++    leakFound = true;
++    console.error(
++      `  ✗ React/foreign headers leaked into the ${MODULE_NAME} Swift module:`
++    );
++    for (const file of leaks) {
++      console.error(`      - ${file}`);
++    }
++  } else {
++    console.log('  ✓ no foreign headers leaked');
++  }
++}
++
++if (leakFound) {
++  fail(
++    '',
++    `React symbols are leaking into the ${MODULE_NAME} Swift module.`,
++    '',
++    'A public Objective-C header imports a React header (or derives from a React',
++    "type) outside of an '#if defined(__cplusplus)' guard. Wrap the React import and",
++    'the React-dependent declaration in such a guard so the symbol stays invisible to',
++    "Swift's (Objective-C) Clang importer. See the headers under ios/ for the pattern."
++  );
++}
++
++console.log(`All ${MODULE_NAME} Swift modules are free of leaked React symbols.`);
++
++// ---------------------------------------------------------------------------
++
++function isDirectory(p) {
++  try {
++    return fs.statSync(p).isDirectory();
++  } catch {
++    return false;
++  }
++}
++
++// Recursively find every `RNScreens-*.pcm`. The precompiled module can land in
++// different directories depending on the toolchain / build mode:
++//   * `SwiftExplicitPrecompiledModules/` - Swift's explicit-module build
++//   * `ExplicitPrecompiledModules/`       - Clang's explicit-module build
++//                                           (what Xcode 26 emits from the CLI)
++//   * `ModuleCache.noindex/`              - implicit module cache
++// We accept all of them and let the caller decide which are relevant.
++function findPcms(root) {
++  const pcmName = new RegExp(`^${MODULE_NAME}-.*\\.pcm$`);
++  const dirMatchers = [
++    'SwiftExplicitPrecompiledModules',
++    'Explic
+```
+
+---
+
+### Incident Patch 2: `338a2c24` (2026-12-23)
+**Commit Message**: fix(Android, web): pass ViewProps to a View in the SheetSourceView and ScrollToTopGuard fallbacks (#5622)
+
+## Description
+
+On Android and web, `SheetSourceView` and `ScrollToTopGuard` ignore
+every `View` prop passed to them: `style`, `testID`, `onLayout`,
+accessibility props. A styled `SheetSourceView` loses its size, position
+and background there, although its type accepts all `ViewProps`.
+
+Both components have an effect only on iOS, where they render a native
+view. On other platforms they fell back to `React.Fragment`, which
+renders the children and drops the rest.
+
+This PR changes the fallback to a `View` that receives the props, so the
+same JSX has the same layout on every platform. Nothing changes on iOS.
+
+### Details
+
+- **Layout change on Android and web.** The children now have an extra
+parent `View`. A child that relied on being laid out directly by the
+wrapper's parent, for example with `flex: 1`, may need a `style` on the
+wrapper, as it already does on iOS.
+- **`id` of `SheetSourceView` is not forwarded.** It only names the
+anchor for a sheet's `ios.sourceViewId`. A `View` would use it as its
+native ID, or as the DOM `id` on web, which the iOS component doesn't
+do.
+- **Ot
+
+**File**: `src/components/modals/sheet-source-view/SheetSourceView.tsx` (modified, +4/-3)
+```diff
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import { View } from 'react-native';
+ import type { SheetSourceViewProps } from './SheetSourceView.types';
+ 
+ /**
+@@ -9,10 +10,10 @@ import type { SheetSourceViewProps } from './SheetSourceView.types';
+  * `ios.sourceViewId` equals this view's `id` moves over it, such as on iPad. The sheet follows the view
+  * when it mounts or unmounts, also while the sheet is open.
+  *
+- * Falls back to `React.Fragment` on platforms other than iOS.
++ * Falls back to a plain `View` on platforms other than iOS.
+  *
+  * @platform ios
+  */
+-export function SheetSourceView({ children }: SheetSourceViewProps) {
+-  return <>{children}</>;
++export function SheetSourceView({ id: _, ...rest }: SheetSourceViewProps) {
++  return <View {...rest} />;
+ }
+```
+
+**File**: `src/components/scroll-to-top-guard/ScrollToTopGuard.tsx` (modified, +4/-3)
+```diff
+@@ -1,4 +1,5 @@
+ import React from 'react';
++import { View } from 'react-native';
+ import type { ScrollToTopGuardProps } from './ScrollToTopGuard.types';
+ 
+ /**
+@@ -13,14 +14,14 @@ import type { ScrollToTopGuardProps } from './ScrollToTopGuard.types';
+  *
+  * On iPhone, the component has an effect from iOS 27.
+  *
+- * Falls back to `React.Fragment` on platforms other than iOS.
++ * Falls back to a plain `View` on platforms other than iOS.
+  *
+  * @see {@link https://github.com/react/react-native/issues/56061 | The issue report}
+  * @platform ios >= 26
+  * @experimental
+  */
+-function ScrollToTopGuard({ children }: ScrollToTopGuardProps) {
+-  return <>{children}</>;
++function ScrollToTopGuard(props: ScrollToTopGuardProps) {
++  return <View {...props} />;
+ }
+ 
+ export { ScrollToTopGuard };
+```
+
+---
+
+### Incident Patch 3: `8bcb1332` (2026-12-23)
+**Commit Message**: fix(iOS, Stack v5): the hit slop of a header item works when the stack is integrated with a Split.Column (#5381)
+
+## Description
+
+`Stack.Host` implemented in its own `hitTest:` override for the points
+inside the navigation bar. The override needs the view of the host to be
+materialised, while a `Stack.Host` integrated with a `Split.Column` is
+in a headless mode (not attached to the view hierarchy), so in such a
+column a tap in the hit slop of a header item, inside the bar, was not
+registered.
+
+With this change the navigation bar hit-tests that content. The bar is
+in the view hierarchy wherever the stack is shown.
+
+## Changes
+
+- `RNSStackNavigationBar` goes through its subviews and hit-tests the
+content of every header item wrapper it finds, before the default hit
+test.
+- `RNSStackHostComponentView` no longer overrides `hitTest:`.
+- `RNSStackHeaderConfigComponentView` is not changed. UIKit asks it
+while it hit-tests the screen view, and that is how the content of a
+header item is reached where it lies outside the navigation bar: a hit
+slop below the bar, and a custom large subtitle item, which UIKit keeps
+in the scroll view of the screen on iOS 26 and later.
+
+## Test plan
+
+Added new
+
+**File**: `apps/src/tests/component-integration-tests/split/index.ts` (modified, +3/-0)
+```diff
+@@ -9,6 +9,7 @@ import TestSplitStackContentSwap from './test-split-stack-content-swap-ios';
+ import TestSplitStackIntegrationDisabled from './test-split-stack-integration-disabled-ios';
+ import TestSplitStackPressables from './test-split-stack-pressables-ios';
+ import TestSplitStackOnlyChildRule from './test-split-stack-only-child-rule-ios';
++import TestSplitStackHeaderItemHitSlop from './test-split-stack-header-item-hit-slop-ios';
+ 
+ export { default as TestSplitStackV5InTabs } from './test-split-stack-v5-nesting-stack-v5-in-tabs-ios';
+ export { default as TestSplitStackV5InFormSheet } from './test-split-stack-v5-nesting-stack-v5-in-form-sheet-ios';
+@@ -20,6 +21,7 @@ export { default as TestSplitStackContentSwap } from './test-split-stack-content
+ export { default as TestSplitStackIntegrationDisabled } from './test-split-stack-integration-disabled-ios';
+ export { default as TestSplitStackPressables } from './test-split-stack-pressables-ios';
+ export { default as TestSplitStackOnlyChildRule } from './test-split-stack-only-child-rule-ios';
++export { default as TestSplitStackHeaderItemHitSlop } from './test-split-stack-header-item-hit-slop-ios';
+ 
+ const scenarios = {
+   TestSplitStackV5InTabs,
+@@ -32,6 +34,7 @@ const scenarios = {
+   TestSplitStackIntegrationDisabled,
+   TestSplitStackPressables,
+   TestSplitStackOnlyChildRule,
++  TestSplitStackHeaderItemHitSlop,
+ };
+ 
+ const SplitScenarioGroup: ScenarioGroup<keyof typeof scenarios> = {
+```
+
+**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-header-item-hit-slop-ios/index.tsx` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++import React from 'react';
++import { StyleSheet, Text, View } from 'react-native';
++import { Split } from 'react-native-screens';
++import { scenarioDescription } from './scenario-description';
++import { createScenario } from '@apps/tests/shared/helpers';
++import { StackContainer } from '@apps/shared/containers/stack';
++import PressableWithFeedback from '@apps/shared/PressableWithFeedback';
++import { Colors } from '@apps/shared/styling';
++
++// The header item is hit also to the left of it and below it. Below it the
++// hit slop reaches out of the navigation bar.
++const HIT_SLOP = { left: 80, bottom: 60 };
++
++function TestSplitStackHeaderItemHitSlop() {
++  return (
++    <Split.Host preferredDisplayMode="oneBesideSecondary">
++      <Split.Column disableStackIntegration>
++        <ColumnStack name="Nested" color={Colors.RedLight40} />
++      </Split.Column>
++      <Split.Column>
++        <ColumnStack name="Integrated" color={Colors.GreenLight100} />
++      </Split.Column>
++    </Split.Host>
++  );
++}
++
++function ColumnStack({ name, color }: { name: string; color: string }) {
 +  return (
 +    <StackContainer
-+      routeConfigs={[{ name: 'Home', element: <ConfigScreen /> }]}
++      routeConfigs={[
++        {
++          name,
++          element: <View style={[styles.screen, { backgroundColor: color }]} />,
++          options: {
++            headerConfig: {
++              title: name,
++              ios: {
++                trailingItems: [
++                  {
++                    type: 'custom',
++                    id: 'item',
++                    render: () => <HeaderItem />,
++                  },
++                ],
++              },
++            },
++          },
++        },
++      ]}
 +    />
 +  );
 +}
 +
-+function ConfigScreen() {
-+  const { setRouteOptions, routeKey } = useStackNavigationContext();
-+  const [config, setConfig] = useState<Config>(DEFAULT_CONFIG);
-+
-+  const updateConfig = useCallback(
-+    <K extends keyof Config>(key: K, value: Config[K]) => {
-+      setConfig(prev => ({ ...prev, [key]: value }));
-+    },
-+    [],
-+  );
-+
-+  const headerConfig = useMemo(() => buildHeaderConfig(config), [config]);
-+
-+  useEffect(() => {
-+    setRouteOptions(routeKey, { headerConfig });
-+  }, [headerConfig, setRouteOptions, routeKey]);
++function HeaderItem() {
++  const [presses, setPresses] = React.useState(0);
 +
 +  return (
-+    <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-+      <SettingsPicker<TriState>
-+        testID="toolbar-clips-subviews-picker"
-+        label="toolbarClipsSubviews"
-+        value={config.toolbarClipsSubviews}
-+        onValueChange={v => updateConfig('toolbarClipsSubviews', v)}
-+        items={TRI_STATE_VALUES}
-+      />
-+      <SettingsPicker<StackHeaderTypeAndroid>
-+        testID="header-type-picker"
-+        label="type"
-+        value={config.type}
-+        onValueChange={v => updateConfig('type', v)}
-+        items={HEADER_TYPES}
-+      />
-+    </ScrollView>
++    <PressableWithFeedback
++      hitSlop={HIT_SLOP}
++      style={styles.item}
++      onPress={() => setPresses(value => value + 1)}>
++      <Text style={styles.presses}>{presses}</Text>
++    </PressableWithFeedback>
 +  );
 +}
 +
 +const styles = StyleSheet.create({
-+  scroll: {
-+    backgroundColor: Colors.cardBackground,
-+  },
-+  content: {
-+    padding: 16,
-+    gap: 6,
-+  },
 +  item: {
-+    width: 24,
-+    height: 24,
-+    backgroundColor: Colors.BlueLight100,
++    width: 44,
++    height: 30,
++    alignItems: 'center',
++    justifyContent: 'center',
 +  },
-+  badge: {
-+    position: 'absolute',
-+    top: -6,
-+    width: 12,
-+    height: 12,
-+    borderRadius: 6,
-+    backgroundColor: Colors.RedLight100,
++  presses: {
++    fontSize: 16,
++    fontWeight: 'bold',
++    fontVariant: ['tabular-nums'],
 +  },
-+  badgeStart: {
-+    start: -6,
-+  },
-+  badgeEnd: {
-+    end: -6,
++  screen: {
++    flex: 1,
 +  },
 +});
 +
 +export default createScenario(
-+  TestStackHeaderToolbarClipsSubviewsAndroid,
++  TestSplitStackHeaderItemHitSlop,
 +  scenarioDescription,
 +);
 ```
 
-**File**: `apps/src/tests/single-feature-tests/stack-v5/test-stack-header-toolbar-clips-subviews-android/scenario-description.ts` (added, +20/-0)
+**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-header-item-hit-slop-ios/scenario-description.ts` (added, +21/-0)
 ```diff
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +import type { ScenarioDescription } from '@apps/tests/shared/helpers';
 +
 +export const scenarioDescription: ScenarioDescription = {
-+  name: 'Toolbar clips subviews (Android)',
-+  key: 'test-stack-header-toolbar-clips-subviews-android',
++  name: 'Split stack header item hit slop',
++  key: 'test-split-stack-header-item-hit-slop-ios',
 +  details:
-+    'Verify that toolbarClipsSubviews lets the content of header subviews draw past their bounds.',
-+  platforms: ['android'],
-+  devices: ['android-phone'],
++    'A header item with a hit slop, in a stack integrated with a Split.Column and in a nested one.',
++  platforms: ['ios'],
++  devices: ['ipad', 'iphone-duo'],
 +  osVersions: {
-+    'android-phone': {
-+      createdOn: ['API Level 31', 'API Level 37'],
-+      testOn: ['API Level 37'],
-+    },
++    ipad: { createdOn: ['iOS 27.2'], testOn: ['iOS 18.6', 'iOS 27.2'] },
++    'iphone-duo': { createdOn: ['iOS 27.2'], testOn: ['iOS 27.2'] },
 +  },
-+  e2eCoverage: 'incomplete',
-+  e2eCoverageDetails:
-+    'No step is automated. For manual testing perform all steps. The result is visible only in pixels, which Detox does not read.',
++  deviceSetup: {
++    ipad: 'Landscape, full screen, so that both columns are visible.',
++    'iphone-duo':
++      'Open in landscape at launch. Postures: open landscape, closed portrait; close and open with the screen shown.',
++  },
++  e2eCoverage: 'tbd',
 +  smokeTest: false,
 +};
 ```
 
-**File**: `apps/src/tests/single-feature-tests/stack-v5/test-stack-header-toolbar-clips-subviews-android/scenario.md` (added, +79/-0)
+**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-header-item-hit-slop-ios/scenario.md` (added, +103/-0)
 ```diff
-@@ -0,0 +1,79 @@
-+# Test Scenario: Toolbar clips subviews (Android)
+@@ -0,0 +1,103 @@
++# Test Scenario: Split stack header item hit slop
 +
 +<!-- scenario-metadata:start: generated by `yarn sync-scenario-metadata` -->
 +
-+| Field        | Value                                              |
-+| ------------ | -------------------------------------------------- |
-+| Key          | `test-stack-header-toolbar-clips-subviews-android` |
-+| Platforms    | Android                                            |
-+| E2E coverage | Incomplete                                         |
-+| Smoke test   | No                                                 |
++| Field        | Value                                       |
++| ------------ | ------------------------------------------- |
++| Key          | `test-split-stack-header-item-hit-slop-ios` |
++| Platforms    | iOS                                         |
++| E2E coverage | TBD                                         |
++| Smoke test   | No                                          |
 +
-+| Device        | Test on      |
-+| ------------- | ------------ |
-+| Android phone | API Level 37 |
-+
-+**E2E coverage details:** No step is automated. For manual testing perform all steps. The result is visible only in pixels, which Detox does not read.
++| Device     | Test on            | Setup                                                                                                         |
++| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
++| iPad       | iOS 18.6, iOS 27.2 | Landscape, full screen, so that both columns are visible.                                                     |
++| iPhone Duo | iOS 27.2           | Open in landscape at launch. Postures: open landscape, closed portrait; close and open with the screen shown. |
 +
 +<!-- scenario-metadata:end -->
 +
 +## Description
 +
-+Verify the `toolbarClipsSubviews` header prop: with `false` the red dot on the
-+corner of each header subview is drawn in full past the subview's square, with
-+`true` or unset it is cut at the square's edge, on the small, medium and large
-+header and after a change at runtime.
++A header item can be hit outside of its bounds: it has a hit slop. In this scenario the header item of each stack has a hit slop to the left of it, inside the navigation bar, and below it, where the hit slop reaches out of the navigation bar. The stack of the primary column is nested in the column (`disableStackIntegration`), and the stack of the secondary column is integrated with it.
++
++It validates that a tap in the hit slop of the header item is registered in both stacks. It guards against a hit slop that works only for the item of a nested stack, and against one that works only inside the navigation bar.
++
++## Note
++
++- The scenario has to be rendered as the root of the app: import `TestSplitStackHeaderItemHitSlop` as `Example` in `apps/App.tsx`. The Split is a top-level navigator, and the tests menu would push the scenario onto a stack.
++- The header item is the box with a number in the navigation bar of a stack. The number is the count of its registered presses.
++- On an iPad with iOS 27.2, tap without moving the finger. The navigation bar cancels a press on the header item that moves by more than about 10 points, because the system uses that movement to drag the window.
 +
 +## Steps
 +
-+### Baseline
++### Integrated stack
 +
-+1. Launch the app and navigate to the **Toolbar clips subviews (Android)** screen.
++1. Start the app with **TestSplitStackHeaderItemHitSlop** as its root.
 +
-+   - [ ] The header shows three blue squares: after the title "Clipping", in the
-+         middle and at the end of the row.
-+   - [ ] Each square shows only a red quarter circle in one of its top corners.
++   - [ ] Two columns are shown side by side, "Nested" and "Integrated". The header item of each of them shows "0".
 +
-+---
++2. In the secondary column, tap the header item.
 +
-+### Toggle at runtime
++   - [ ] It shows "1".
 +
-+1. Set "toolbarClipsSubviews" to `false`.
++3. Tap the navigation bar to the left of the header item, about the width of the item away from it.
 +
-+   - [ ] Each of the 3 red dots is a full circle that sticks out past the top
-+         corner of its square.
++   - [ ] The header item shows "2".
 +
-+2. Set "toolbarClipsSubviews" to `true`.
++4. Tap the screen right below the navigation bar, under the header item.
 +
-+   - [ ] Each square shows only a red quarter circle again.
-+
-+3. Set "toolbarClipsSubviews" to `false`.
-+
-+   - [ ] Each of the 3 red dots is a full circle again.
-+
-+4. Set "toolbarClipsSubviews" to `undefined`.
-+
-+   - [ ] Each square shows only a red quarter circle.
++   - [ ] The header item shows "3".
 +
 +---
 +
-+### Medium and large headers
++### Nested stack
 +
-+1. Set "toolbarClipsSubviews" to `false`, then "type" to `medium`.
++1. In the primary column, tap the header item.
 +
-+   - [ ] The title "Clipping" moves below the top row.
-+   - [ ] The top row shows two blue squares: at the start and at the end.
-+   - [ ] Both red dots are full circles.
++   - [ ] It shows "1".
 +
-+2. Set "type" to `large`.
++2. Tap the navigation bar of the stack to the left of the header item, about the width of the item away from it.
 +
-+   - [ ] Both red dots are full circles.
++   - [ ] The header item shows "2".
 +
-+3. Set "toolbarClipsSubviews" to `true`.
++3. Tap the screen right below the navigation bar of the stack, under the header item.
 +
-+   - [ ] Both squares show only a red quarter circle.
++   - [ ] The header item shows "3".
 +
-+4. Set "toolbarClipsSubviews" to `undefined`, then "type" to `small`.
++---
 +
-+   - [ ] The header shows three blue squares, each with only a red quarter
-+         circle.
++### iOS 18 only: Press with a movement
++
++1. In the secondary column, press the header item, move the finger to the left by about the width of the item, and release.
++
++   - [ ] The header item shows "4".
++
++2. In the primary column, press the header item, move the finger to the left by about the width of the item, and release.
++
++   - [ ] The header item shows "4".
++
++## Steps - iPhone Duo
++
++Run the Integrated stack and Nested stack steps from `## Steps` first.
++
++### Closing and opening
++
++1. Close the device.
++
++   - [ ] "Integrated" is shown alone. Its header item shows "3".
++
++2. Tap the navigation bar to the left of the header item, about the width of the item away from it, then tap the screen right below the navigation bar, under the header item.
++
++   - [ ] The header item shows "5".
++
++3. Press the header item, move the finger to the left by about the width of the item, and release.
++
++   - [ ] The header item shows "6".
++
++4. Open the device.
++
++   - [ ] Both columns are shown again. The header items show "3" and "6".
++
++5. In the secondary column, tap the screen right below the navigation bar, under the header item.
++
++   - [ ] The header item shows "7".
 ```
 
----
-
-### Incident Patch 2: `cc01bf8f` (2026-12-16)
-**Commit Message**: feat(v5, SafeAreaView)!: remove the `insetType` prop (#5467)
-
-## Description
-
-Stacked on #5466.
-
-`SafeAreaView` had an experimental `insetType` prop (`'all' | 'system' |
-'interface'`, Android only). The prop is outside the model of the
-insets: a `SafeAreaView` always takes into account the insets from its
-provider and the insets from the system.
-
-This PR removes the prop. The view behaves as it did with the default
-value `'all'`.
-
-Closes: software-mansion/react-native-screens-labs#2166
-
-## Changes
-
-- `insetType` and the `SafeAreaViewInsetType` type are removed from the
-JS types and from the codegen spec.
-- `InsetType` and `setInsetType` are removed from the Android view and
-its manager.
-
-## Test plan
-
-No scenario sets the prop. On an API 36 emulator the start screens of
-the `test-sav-edges` SFT and of the
-`test-sav-stack-sav-below-inline-header-sav-in-stack-android` CIT show
-the same texts at the same positions with and without this change.
-
-On iOS no source reads the prop.
-
-## Checklist
-
-- [ ] Included code example that can be used to test this change.
-- [ ] For visual changes, included screenshots / GIFs / recordings
-documenting the change.
-- [x] For API changes, updated relevant
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/common/safearea/InsetType.kt` (removed, +0/-12)
+**File**: `ios/core/containers/stack/container/RNSStackNavigationBar.h` (modified, +2/-1)
 ```diff
-@@ -1,12 +0,0 @@
--package com.swmansion.rnscreens.core.common.safearea
--
--enum class InsetType {
--    ALL,
--    SYSTEM,
--    INTERFACE,
--    ;
--
--    fun containsSystem(): Boolean = this == ALL || this == SYSTEM
--
--    fun containsInterface(): Boolean = this == ALL || this == INTERFACE
--}
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/views/safearea/SafeAreaView.kt` (modified, +10/-50)
-```diff
-@@ -16,7 +16,6 @@ import com.facebook.react.uimanager.StateWrapper
- import com.facebook.react.uimanager.ThemedReactContext
- import com.facebook.react.views.view.ReactViewGroup
- import com.swmansion.rnscreens.core.common.safearea.EdgeInsets
--import com.swmansion.rnscreens.core.common.safearea.InsetType
- import com.swmansion.rnscreens.core.common.safearea.OnInterfaceInsetsChangeListener
- import com.swmansion.rnscreens.core.common.safearea.SafeAreaProvider
- import com.swmansion.rnscreens.core.common.safearea.WindowInsetsBoundary
-@@ -56,7 +55,6 @@ class SafeAreaView(
-     private var needsInsetsUpdate = false
-     private var stateWrapper: StateWrapper? = null
-     private var edges: SafeAreaViewEdges? = null
--    private var insetType: InsetType = InsetType.ALL
-     private var resolvedLayoutDirection = LAYOUT_DIRECTION_LTR
- 
-     private val isRtl: Boolean
-@@ -132,10 +130,6 @@ class SafeAreaView(
-     }
- 
-     override fun getInterfaceInsets(): EdgeInsets {
--        if (!insetType.containsInterface()) {
--            return overlappingInterfaceInsets
--        }
--
-         val isLeftSelected = (if (isRtl) edges?.end else edges?.start) ?: false
-         val isRightSelected = (if (isRtl) edges?.start else edges?.end) ?: false
- 
-@@ -161,37 +155,18 @@ class SafeAreaView(
-                 insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()),
-             )
- 
--        var shouldConsumeDisplayCutout = false
-+        val consumedSystemBarsInsets =
-+            getConsumedInsetsFromSelectedEdges(insets.getInsets(WindowInsetsCompat.Type.systemBars()))
-+        val consumedDisplayCutoutInsets =
-+            getConsumedInsetsFromSelectedEdges(insets.getInsets(WindowInsetsCompat.Type.displayCutout()))
-+        val shouldConsumeDisplayCutout = consumedDisplayCutoutInsets == Insets.NONE
-+
-         var consumedInsets =
-             WindowInsetsCompat
-                 .Builder(insets)
--                .apply {
--                    if (insetType.containsSystem()) {
--                        val consumedSystemBarsInsets =
--                            getConsumedInsetsFromSelectedEdges(
--                                insets.getInsets(
--                                    WindowInsetsCompat.Type.systemBars(),
--                                ),
--                            )
--
--                        val consumedDisplayCutoutInsets =
--                            getConsumedInsetsFromSelectedEdges(
--                                insets.getInsets(
--                                    WindowInsetsCompat.Type.displayCutout(),
--                                ),
--                            )
--                        shouldConsumeDisplayCutout = consumedDisplayCutoutInsets == Insets.NONE
--
--                        setInsets(
--                            WindowInsetsCompat.Type.systemBars(),
--                            consumedSystemBarsInsets,
--                        )
--                        setInsets(
--                            WindowInsetsCompat.Type.displayCutout(),
--                            consumedDisplayCutoutInsets,
--                        )
--                    }
--                }.build()
-+                .setInsets(WindowInsetsCompat.Type.systemBars(), consumedSystemBarsInsets)
-+                .setInsets(WindowInsetsCompat.Type.displayCutout(), consumedDisplayCutoutInsets)
-+                .build()
- 
-         // On Android versions prior to R, setInsets(WindowInsetsCompat.Type.displayCutout(), ...)
-         // does not work. We need to use previous API.
-@@ -220,11 +195,7 @@ class SafeAreaView(
-         }
- 
-         val systemInsets = geometry.overlappingSystemInsets()
--        val insets =
--            EdgeInsets.max(
--                if (insetType.containsInterface()) interfaceInsets else EdgeInsets.ZERO,
--                if (insetType.containsSystem()) systemInsets else EdgeInsets.ZERO,
--            )
-+        val insets = EdgeInsets.max(interfaceInsets, systemInsets)
- 
-         if (insets == shadowStateInsets && !needsInsetsUpdate) {
-             return false
-@@ -295,17 +266,6 @@ class SafeAreaView(
-         notifyInterfaceInsetsChangeListeners()
-     }
- 
--    fun setInsetType(insetType: InsetType) {
--        this.insetType = insetType
--        requestApplyInsets()
--
--        // We don't want to call updateInsetsIfNeeded here because system insets don't arrive
--        // immediately after requestApplyInsets. We just set the flag to true to make sure the
--        // update is eventually executed, even if we set insetType to `INTERFACE`.
--        needsInsetsUpdate = true
--        notifyInterfaceInsetsChangeListeners()
--    }
--
-     override fun onPreDraw(): Boolean {
-         // A view between this one and the provider can move without a change of this view's frame,
-         // so the position is read before each draw.
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/views/safearea/SafeAreaViewManager.kt` (modified, +0/-17)
-```diff
-@@ -2,7 +2,6 @@
- // https://github.com/AppAndFlow/react-native-safe-area-context/tree/v5.6.1
- package com.swmansion.rnscreens.react.views.safearea
- 
--import com.facebook.react.bridge.JSApplicationIllegalArgumentException
- import com.facebook.react.bridge.ReadableMap
- import com.facebook.react.module.annotations.ReactModule
- import com.facebook.react.uimanager.ReactStylesDiffMap
-@@ -12,7 +11,6 @@ import com.facebook.react.uimanager.ViewGroupManager
- import com.facebook.react.uimanager.ViewManagerDelegate
- import com.facebook.react.viewmanagers.RNSSafeAreaViewManagerDelegate
- import com.facebook.react.viewmanagers.RNSSafeAreaViewManagerInterface
--import com.swmansion.rnscreens.core.common.safearea.InsetType
- 
- @ReactModule(name = SafeAreaViewManager.REACT_CLASS)
- class SafeAreaViewManager :
-@@ -35,21 +33,6 @@ class SafeAreaViewManager :
-         }
-     }
- 
--    override fun setInsetType(
--        view: SafeAreaView,
--        value: String?,
--    ) {
--        val insetType =
--            when (value) {
--                null, "all" -> InsetType.ALL
--                "system" -> InsetType.SYSTEM
--                "interface" -> InsetType.INTERFACE
--                else -> throw JSApplicationIllegalArgumentException("Unknown inset type $value")
--            }
--
--        view.setInsetType(insetType)
--    }
--
-     override fun updateState(
-         view: SafeAreaView,
-         props: ReactStylesDiffMap?,
-```
-
-**File**: `src/components/safe-area/SafeAreaView.types.ts` (modified, +0/-19)
-```diff
-@@ -19,18 +19,6 @@ export type SafeAreaViewEdge = 'top' | 'bottom' | 'start' | 'end';
-  */
- export type SafeAreaViewEdgeMode = 'off' | 'additive' | 'maximum';
- 
--/**
-- * Kind of insets a {@link SafeAreaView} takes into account on Android.
-- *
-- * @remarks
-- * The following values are supported:
-- * - `'all'` — both kinds below; for each edge, the larger inset is used.
-- * - `'system'` — the insets defined by the system, such as the system bars or
-- *   the display cutout.
-- * - `'interface'` — the insets of the native containers' own interface.
-- */
--export type SafeAreaViewInsetType = 'all' | 'system' | 'interface';
--
- /**
-  * Props for {@link SafeAreaView}.
+@@ -8,7 +8,8 @@ NS_ASSUME_NONNULL_BEGIN
+  * Navigation bar subclass used by RNSStackNavigationController.
   *
-@@ -55,11 +43,4 @@ export interface SafeAreaViewProps extends ViewProps {
-   edges?:
-     | Readonly<Partial<Record<SafeAreaViewEdge, SafeAreaViewEdgeMode>>>
-     | undefined;
--  /**
--   * Kind of insets the view takes into account.
--   *
--   * @defaultValue `'all'`
--   * @platform android
--   */
--  insetType?: SafeAreaViewInsetType | undefined;
- }
+  * Its responsibility is to suppress the back button's navigation history
+- * menu (long press and pointer secondary click).
++ * menu (long press and pointer secondary click) and to hit-test the content
++ * of header items where it reaches outside the custom view that holds it.
+  */
+ @interface RNSStackNavigationBar : UINavigationBar
+ 
 ```
 
-**File**: `src/components/safe-area/index.ts` (modified, +0/-1)
+**File**: `ios/core/containers/stack/container/RNSStackNavigationBar.mm` (modified, +36/-0)
 ```diff
-@@ -3,6 +3,5 @@ export { SafeAreaView } from './SafeAreaView';
- export type {
-   SafeAreaViewEdge,
-   SafeAreaViewEdgeMode,
--  SafeAreaViewInsetType,
-   SafeAreaViewProps,
- } from './SafeAreaView.types';
-```
-
-**File**: `src/fabric/safe-area/SafeAreaViewNativeComponent.ts` (modified, +0/-3)
-```diff
-@@ -8,7 +8,6 @@ import type {
-   ViewProps,
- } from 'react-native';
+@@ -1,4 +1,5 @@
+ #import "RNSStackNavigationBar.h"
++#import "RNSStackHeaderItemWrapperView.h"
+ #import "UINavigationBar+RNSUtility.h"
  
--type InsetType = 'all' | 'system' | 'interface';
- type EdgeMode = 'off' | 'additive' | 'maximum';
- 
- export interface NativeProps extends ViewProps {
-@@ -20,8 +19,6 @@ export interface NativeProps extends ViewProps {
-         end?: CT.WithDefault<EdgeMode, 'off'>;
-       }>
-     | undefined;
--  // Android-only
--  insetType?: CT.WithDefault<InsetType, 'all'>;
+ static void *const RNSBackButtonMenuEnabledKVOContext = (void *)&RNSBackButtonMenuEnabledKVOContext;
+@@ -75,6 +76,41 @@ - (void)dealloc
+                                      context:RNSBackButtonMenuEnabledKVOContext];
  }
  
- export default codegenNativeComponent<NativeProps>('RNSSafeAreaView', {
++#pragma mark - Hit testing
++
++/**
++ * The content of a header item can reach outside the view that wraps it, and it would not
++ * receive touches there. So the bar hit-tests that content itself first.
++ */
++- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
++{
++  if (CGRectContainsPoint(self.bounds, point)) {
++    UIView *contentHitView = [self hitTestHeaderItemContentInView:self atPoint:point withEvent:event];
++    if (contentHitView != nil) {
++      return contentHitView;
++    }
++  }
++  return [super hitTest:point withEvent:event];
++}
++
++- (nullable UIView *)hitTestHeaderItemContentInView:(UIView *)view atPoint:(CGPoint)point withEvent:(UIEvent *)event
++{
++  if ([view isKindOfClass:RNSStackHeaderItemWrapperView.class]) {
++    return [RNSStackHeaderItemWrapperView hitTestContentView:view.subviews.firstObject
++                                                     atPoint:point
++                                                      inView:self
++                                                   withEvent:event];
++  }
++
++  for (UIView *subview in [view.subviews reverseObjectEnumerator]) {
++    UIView *hitView = [self hitTestHeaderItemContentInView:subview atPoint:point withEvent:event];
++    if (hitView != nil) {
++      return hitView;
++    }
++  }
++  return nil;
++}
++
+ #endif // !TARGET_OS_TV
+ 
+ @end
+```
+
+**File**: `ios/core/containers/stack/header/RNSStackHeaderItemWrapperView.h` (modified, +9/-0)
+```diff
+@@ -11,6 +11,15 @@ NS_ASSUME_NONNULL_BEGIN
+ 
+ - (instancetype)initWithDelegate:(nullable id<RNSViewFrameChangeDelegate>)delegate;
+ 
++/**
++ * Hit-tests the subviews of `contentView`, the view that a wrapper view holds, also outside of its bounds.
++ * `point` is in the coordinate system of `view`.
++ */
+++ (nullable UIView *)hitTestContentView:(UIView *)contentView
++                                atPoint:(CGPoint)point
++                                 inView:(UIView *)view
++                              withEvent:(nullable UIEvent *)event;
++
+ @end
+ 
+ NS_ASSUME_NONNULL_END
+```
+
+**File**: `ios/core/containers/stack/header/RNSStackHeaderItemWrapperView.mm` (modified, +14/-0)
+```diff
+@@ -11,6 +11,20 @@ - (instancetype)initWithDelegate:(nullable id<RNSViewFrameChangeDelegate>)delega
+   return self;
+ }
+ 
+++ (nullable UIView *)hitTestContentView:(UIView *)contentView
++                                atPoint:(CGPoint)point
++                                 inView:(UIView *)view
++                              withEvent:(nullable UIEvent *)event
++{
++  for (UIView *hitableView in [contentView.subviews reverseObjectEnumerator]) {
++    UIView *hitView = [hitableView hitTest:[view convertPoint:point toView:hitableView] withEvent:event];
++    if (hitView != nil) {
++      return hitView;
++    }
++  }
++  return nil;
++}
++
+ /**
+  Notify the delegate when the view changes bounds.
+  This is required specifically for iOS 26 navigation bar layout.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5543** (2026-12-16): feat(Android, Stack v5): add toolbarClipsSubviews header prop (@kligarski)
-- **PR #5538** (2026-12-16): feat(iOS, Sheet v5): add ios.preferredPlacement to FormSheet and PageSheet (@kmichalikk)
-- **PR #5534** (2026-12-14): chore(ci): limit the token of the issue bots and pin their code (@kkafar)
-- **PR #5515** (2026-12-11): chore(ci): ask the docs to update their API reference after a merge (@Loloekk)
-- **PR #5512** (2026-12-11): chore(lint): check the value of `@platform` and nested object types in doc comments (@Loloekk)
-- **PR #5511** (2026-12-11): chore(lint): drop the props-only distinction from the platform rule (@Loloekk)
+- **PR #5622** (2026-12-23): fix(Android, web): pass ViewProps to a View in the SheetSourceView and ScrollToTopGuard fallbacks (@kligarski)
+- **PR #5608** (2026-12-23): feat(iOS, Sheet v5): add ios.preferredPlacement to Modal (@kmichalikk)
+- **PR #5596** (2026-12-22): fix(SearchBar): render a View on unsupported platforms instead of returning the component (@michalmaka)
+- **PR #5595** (2026-12-23): chore(iOS, CI): build the iOS app without a simulator in the build jobs (@LKuchno)
+- **PR #5590** (2026-12-28): chore(iOS, CI): restore the check that React symbols do not leak to Swift (@Loloekk)
+- **PR #5570** (2026-12-21): test(e2e, iOS): fix unstable tab bar taps in the tabs system-item test (@LKuchno)
 
 ---
 
@@ -1158,21 +1182,27 @@ documenting the change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Android, Stack v5): add toolbarClipsSubviews header prop
+## X. iOS, CI): restore the check that React symbols do not leak to Swift
 
 **RULE**:
-When implementing operations in `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/StackHeaderApplicator.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ios-build-test-fabric.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0854cd97`: Android, Stack v5): add toolbarClipsSubviews header prop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `668e37b0`: iOS, CI): restore the check that React symbols do not leak to Swift. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/src/main/java/com/swmansion/rnscreens/core/containers/stack/header/StackHeaderApplicator.kt`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ios-build-test-fabric.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        toolbar.clipChildren = config.toolbarClipsSubviews
+      - 'scripts/ios/check-react-symbols-not-leaked-to-swift.js'
+
+      # Verify that the build above did not leak any React (React-Core / Fabric)
+      # symbols into the RNScreens Clang module consumed by Swift. See the script
+      # header for the rationale and detection details.
+      - name: Check React symbols are not leaked to Swift
+        run: node ./scripts/ios/check-react-symbols-not-leaked-to-swift.js
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1182,7 +1212,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0854cd97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `668e37b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

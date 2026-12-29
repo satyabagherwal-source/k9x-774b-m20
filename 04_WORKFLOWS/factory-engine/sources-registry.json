@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T23:20:14.520Z",
-    "lastVerified": "2026-12-29T23:20:14.520Z",
+    "lastChecked": "2026-12-29T23:32:11.971Z",
+    "lastVerified": "2026-12-29T23:32:11.971Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T22:35:04.570Z",
-    "lastVerified": "2026-12-29T22:35:04.570Z",
+    "lastChecked": "2026-12-29T23:32:04.732Z",
+    "lastVerified": "2026-12-29T23:32:04.732Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1021,22 +1021,21 @@
     "lastVerified": "2026-12-29T08:29:44.174Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T15:29:58.667Z",
-    "lastVerified": "2026-12-29T15:29:58.667Z",
+    "lastChecked": "2026-12-29T23:32:05.270Z",
+    "lastVerified": "2026-12-29T23:32:05.270Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "0d6fbb7304d50a0519261a7e9a6b43442c777fee40808ef68fa544093eca7ff7",
+    "contentHash": "e29592d2f57edb6b82ce732fc423d65bfaa5690e5a39028d83445c9ca541fa45",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "44463bf7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -2859,11 +2858,21 @@
     "lastVerified": "2026-12-29T17:00:55.815Z"
   },
   "xerj-org-xerj": {
-    "name": "xerj",
+    "name": "xerj-org/xerj",
     "officialUrl": "https://github.com/xerj-org/xerj",
-    "lastChecked": "2026-12-28T11:44:40.885Z",
-    "revisionIdentifier": "4206aa77",
-    "lastVerified": "2026-12-28T11:44:40.885Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T23:32:06.304Z",
+    "lastVerified": "2026-12-29T23:32:06.304Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "655b147be429fd0723642168b6437f5672844524285ec709d0d98581c95af535",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "asciinema-asciinema": {
     "name": "asciinema",
@@ -4231,14 +4240,14 @@
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T16:34:30.207Z",
-    "lastVerified": "2026-12-28T16:34:30.207Z",
+    "lastChecked": "2026-12-29T23:32:01.009Z",
+    "lastVerified": "2026-12-29T23:32:01.009Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "15127caa7f4e6a7cfa58ba498075739f56d855582c2ee13557746cac60678f78",
+    "contentHash": "7b8d1d155b72cc8b27bdda376c8167ae5d2028a36c7b94f29ab9e9fbc49afbd2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7480,9 +7489,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-27T23:17:29.340Z",
+    "lastChecked": "2026-12-29T23:31:49.343Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-27T23:17:29.340Z"
+    "lastVerified": "2026-12-29T23:31:49.343Z"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -11532,5 +11541,29 @@
     "lastChecked": "2026-12-29T23:20:04.509Z",
     "revisionIdentifier": "8ce7a0bf",
     "lastVerified": "2026-12-29T23:20:04.509Z"
+  },
+  "mochajs-mocha": {
+    "name": "mocha",
+    "officialUrl": "https://github.com/mochajs/mocha",
+    "lastChecked": "2026-12-29T23:31:51.881Z",
+    "revisionIdentifier": "2276e75a",
+    "lastVerified": "2026-12-29T23:31:51.881Z"
+  },
+  "software-mansion-react-native-screens": {
+    "name": "software-mansion/react-native-screens",
+    "officialUrl": "https://github.com/software-mansion/react-native-screens",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T23:32:00.289Z",
+    "lastVerified": "2026-12-29T23:32:00.289Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-software-mansion-react-native-screens",
+    "contentHash": "6f429c495c092197e0447428cb2ff512a71164a2ec33a65def27800f6a7aa4be",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

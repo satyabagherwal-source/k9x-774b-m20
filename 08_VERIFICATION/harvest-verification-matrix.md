@@ -22681,3 +22681,8 @@
 | `CYCLE-20261229-EIWD` | `2026-12-29T23:05:58.573Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15718` | Yes (`66ddeaf2...`) |
 | `CYCLE-20261229-EQRX` | `2026-12-29T23:06:08.781Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16506` | Yes (`dde94250...`) |
 | `CYCLE-20261229-WRF0` | `2026-12-29T23:20:09.420Z` | `avajs/ava` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16507` | Yes (`75786b79...`) |
+| `CYCLE-20261229-C1CO` | `2026-12-29T23:32:02.136Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16508` | Yes (`6f429c49...`) |
+| `CYCLE-20261229-C1WM` | `2026-12-29T23:32:02.854Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16509` | Yes (`7b8d1d15...`) |
+| `CYCLE-20261229-C52Y` | `2026-12-29T23:32:06.970Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16510` | Yes (`e29592d2...`) |
+| `CYCLE-20261229-C5AK` | `2026-12-29T23:32:07.244Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/xerj-org-xerj-learnings.md` | Yes (`655b147b...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T23:32:37.934Z` | `software-mansion-react-native-screens` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-44356B54` [Domain H] | Yes (`f40567e7...`) |

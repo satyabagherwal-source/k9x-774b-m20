@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T21:01:34.450Z",
+  "updated_at": "2026-12-29T23:32:37.929Z",
   "statistics": {
-    "total_nodes": 1297,
+    "total_nodes": 1298,
     "total_edges": 449,
     "domain_distribution": {
       "D": 608,
       "M": 1,
-      "H": 351,
+      "H": 352,
       "J": 44,
       "K": 118,
       "L": 38,
@@ -28911,6 +28911,28 @@
       ],
       "created_at": "2026-12-29T21:01:34.449Z",
       "updated_at": "2026-12-29T21:01:34.449Z"
+    },
+    "DOM-H-44356B54": {
+      "id": "DOM-H-44356B54",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "iOS, CI): restore the check that React symbols do not leak to Swift",
+      "summary": "Prevents defects observed in production commit `668e37b0`: iOS, CI): restore the check that React symbols do not leak to Swift. Unvalidated  -> When implementing operations in `.github/workflows/ios-build-test-fabric.yml`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://software-mansion-react-native-screens/software-mansion-react-native-screens-learnings.md",
+        "source_version": "668e37b0",
+        "observed_at": "2026-12-29T23:32:00.410Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-screens)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-29T23:32:37.929Z",
+      "updated_at": "2026-12-29T23:32:37.929Z"
     }
   },
   "edges": [

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T23:20:21.532Z",
-  "total_records": 5018,
+  "last_updated": "2026-12-29T23:32:46.129Z",
+  "total_records": 5019,
   "domains": {
     "A": {
       "total": 62,
@@ -2756,7 +2756,7 @@
       ]
     },
     "H": {
-      "total": 1372,
+      "total": 1373,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4129,7 +4129,8 @@
         "DOM-H-6A65142F",
         "domain_intelligence-technical-construction-intelligence-oceanbase-oceanbase-core-invariants",
         "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-openbot-hub-openbot-learnings-core-invariant",
+        "DOM-H-44356B54"
       ]
     },
     "I": {
@@ -11122,10 +11123,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "9e86940a48aceaeef5f8b7f7da13891a9d14e92712cf79b2a136cdf853a2ce83",
-      "created_at": "2026-12-29T19:54:45.670Z"
+      "content_hash": "886a345ac07f9d063c6a41b40415594a237d5bd605fab93d06bc7f1b0e5f5eb5",
+      "created_at": "2026-12-29T23:32:07.741Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12357,8 +12358,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "1b0aaacc6eb8926b10a56649f5f949aee25a0e84290d775dfae6bd99fd773267",
-      "created_at": "2026-12-29T05:57:44.571Z"
+      "content_hash": "be1cdcaea05e52d7da42c331229b89755bf06fe7f186a6c85d2bb2c44ed5c6ec",
+      "created_at": "2026-12-29T23:32:46.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -25940,8 +25941,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "ba15b782896eee109b62c429fd197ba27fac315e3d6869360d634984974257e4",
-      "created_at": "2026-12-28T16:34:33.470Z"
+      "content_hash": "bb1b98f032afb7106f2da9ab1b7a931a09a1f7b6a8e343a18fbe1dc941c96e5a",
+      "created_at": "2026-12-29T23:32:03.688Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -25949,8 +25950,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "e3d2d9606acc0ce93e4874d5148aeec3c7474393d547bb7cb2e52446f5606e73",
-      "created_at": "2026-12-28T16:35:06.734Z"
+      "content_hash": "70fa1075cf4711aa28a45c43b40efbf303b692a85acb92dc53de849244b13d6d",
+      "created_at": "2026-12-29T23:32:43.091Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -28643,8 +28644,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-screens Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-technical-construction-intelligence-softwa.md",
       "repository": "software-mansion/react-native-screens",
-      "content_hash": "2cd3768f126eaebf9949303c7116d6f6bacefc290db7869816daa124d23f4e43",
-      "created_at": "2026-12-19T10:25:40.741Z"
+      "content_hash": "48359d68488fed0f105cc884aa2eb9db1fe1717c6fb255e84b691d71070b2145",
+      "created_at": "2026-12-29T23:32:02.976Z"
     },
     "domain_intelligence-technical-construction-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-koderover-zadig-core-invariants",
@@ -28670,8 +28671,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-screens-learnings-technical-construction-intellige.md",
       "repository": "software-mansion-react-native-screens-learnings",
-      "content_hash": "728e6214890b223c3244fa364d5b24768cc1d3a39ae1aa155e82ba1d3b392aaa",
-      "created_at": "2026-12-19T10:26:30.488Z"
+      "content_hash": "c37504de1e8e65e3186e30724af82335fa2704de5dcedb27c5ce53a8e31449d6",
+      "created_at": "2026-12-29T23:32:39.959Z"
     },
     "domain_intelligence-technical-construction-intelligence-koderover-zadig-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-koderover-zadig-learnings-core-invariants",
@@ -34402,8 +34403,8 @@
       "title": "Technical Construction Intelligence: xerj-org/xerj Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-technical-construction-intelligence-xerj-org-xerj-core-invariants.md",
       "repository": "xerj-org/xerj",
-      "content_hash": "4896cefcd8ed9d1bb3fe1558581a4e99d8199304e2073201a268b3b668fbf305",
-      "created_at": "2026-12-14T19:52:37.272Z"
+      "content_hash": "82cf1dba179b44a1edcf9281cd4580ad194bd1d03ae8d4576dd4170d8649e6e7",
+      "created_at": "2026-12-29T23:32:08.324Z"
     },
     "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants",
@@ -91512,6 +91513,48 @@
       "repository": "openbot-hub-openbot-learnings",
       "content_hash": "416d8acd235b1c61bcbb7b97b9a5bc0fb6ff4e5b9d2acd0e9ec389ada6586038",
       "created_at": "2026-12-29T23:06:15.270Z"
+    },
+    "DOM-H-44356B54": {
+      "record_id": "DOM-H-44356B54",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "iOS, CI): restore the check that React symbols do not leak to Swift",
+      "content": "When implementing operations in `.github/workflows/ios-build-test-fabric.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f40567e7184ce50d055523d6152489e5b39b93297db78d750f798e81c31b8da0",
+      "summary": "Prevents defects observed in production commit `668e37b0`: iOS, CI): restore the check that React symbols do not leak to Swift. Unvalidated  -> When implementing operations in `.github/workflows/ios-build-test-fabric.yml`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://software-mansion-react-native-screens/software-mansion-react-native-screens-learnings.md",
+        "source_version": "668e37b0",
+        "observed_at": "2026-12-29T23:32:00.410Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-screens)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of software-mansion-react-native-screens"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T23:32:37.861Z"
     }
   }
 }

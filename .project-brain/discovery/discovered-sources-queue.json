@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T23:06:19.220Z",
+  "updated_at": "2026-12-29T23:32:45.158Z",
   "stats": {
-    "total_discovered": 24285,
-    "approved_pending_harvest": 23098,
+    "total_discovered": 24291,
+    "approved_pending_harvest": 23103,
     "harvested_count": 0,
-    "rejected_count": 1187,
+    "rejected_count": 1188,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 23080,
+      "COMMUNITY_AND_EXPERT": 23086,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -525996,6 +525996,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wcandillon-react-native-skia-learnings.md",
         "fileName": "wcandillon-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-85F954E845B0": {
+      "id": "SRC-85F954E845B0",
+      "url": "https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5622?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5622?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:32:38.250Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
+        "fileName": "software-mansion-react-native-screens-learnings.md"
+      }
+    },
+    "SRC-0C31634CBE14": {
+      "id": "SRC-0C31634CBE14",
+      "url": "https://github.com/react/react-native/issues/56061",
+      "title": "https://github.com/react/react-native/issues/56061",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:32:38.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
+        "fileName": "software-mansion-react-native-screens-learnings.md"
+      }
+    },
+    "SRC-4DD6B93CBF68": {
+      "id": "SRC-4DD6B93CBF68",
+      "url": "http://$localhost:3030/v2/$network_name/transaction/confirmed/$static_query_tx",
+      "title": "http://$localhost:3030/v2/$network_name/transaction/confirmed/$static_query_tx",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T23:32:44.351Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-B0259DE183E4": {
+      "id": "SRC-B0259DE183E4",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=20bd0af14c23fe62d8202023498621e31968f66f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:32:44.657Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-4D11033E66B0": {
+      "id": "SRC-4D11033E66B0",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=bbeff975dd9ffa1e53977429e7cd8e332b50de49",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:32:44.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-FB372BDBD28C": {
+      "id": "SRC-FB372BDBD28C",
+      "url": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293",
+      "title": "https://github.com/aleo-labs-protocol/snarkVM.git?rev=1cc0ea236d6d808806d072b7e4d435626d3bf293",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T23:32:45.158Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

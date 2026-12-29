@@ -22714,3 +22714,8 @@ Every entry in this ledger must capture:
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `28bc9bca` | Multi-dimensional audit evidence | 2026-12-29T23:05:58.580Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c34931d0` | Multi-dimensional audit evidence | 2026-12-29T23:06:08.787Z |
 | `learn-github-avajs-ava` | `https://github.com/avajs/ava` | `4f84ed6e` | Multi-dimensional audit evidence | 2026-12-29T23:20:09.428Z |
+| `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `668e37b0` | Multi-dimensional audit evidence | 2026-12-29T23:32:02.142Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `61d9a62e` | Multi-dimensional audit evidence | 2026-12-29T23:32:02.890Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7aaa5d9d` | Multi-dimensional audit evidence | 2026-12-29T23:32:06.974Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `31a80454` | Multi-dimensional audit evidence | 2026-12-29T23:32:07.249Z |
+| `learn-dom-h-44356b54` | `project://software-mansion-react-native-screens` | `668e37b0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md` | 2026-12-29T23:32:37.934Z |
