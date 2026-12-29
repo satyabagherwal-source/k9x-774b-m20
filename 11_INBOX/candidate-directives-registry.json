@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T21:21:25.552Z",
+  "last_updated": "2026-12-29T21:37:47.273Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204137,6 +204137,79 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-8MNY",
+      "directive_title": "clear rebuild stale names and skip unchanged resolution sweeps",
+      "source_repo": "zvec-ai/zvec-grep",
+      "source_commit": "88dc3af0",
+      "staged_file": "11_INBOX/candidate-directives/CD-8MNY-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-926B",
+      "directive_title": "accept the beforeunload dialogs that hang runs after real input events",
+      "source_repo": "cypress-io-cypress-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-926B-accept-the-beforeunload-dialogs-that-hang-runs-after-real-input-events.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-943S",
+      "directive_title": "(bug) Stop cloud folder sync from losing deletions and edits",
+      "source_repo": "typewhisper-typewhisper-mac-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-943S-bug-stop-cloud-folder-sync-from-losing-deletions-and-edits.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8UXK",
+      "directive_title": "zero-install npx packs for 30+ hosts, boxed README catalog, and s",
+      "source_repo": "CaviraOSS/LongMemory",
+      "source_commit": "8376f219",
+      "staged_file": "11_INBOX/candidate-directives/CD-8UXK-zero-install-npx-packs-for-30-hosts-boxed-readme-catalog-and-s.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-8ZJV",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8ZJV-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-32632B",
+      "directive_title": "accept the beforeunload dialogs that hang runs after real input events",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "cypress-io-cypress",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-32632B-accept-the-beforeunload-dialogs-that-han.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-2CFAD1",
+      "directive_title": "(bug) Stop cloud folder sync from losing deletions and edits",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "typewhisper-typewhisper-mac",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CFAD1--bug-stop-cloud-folder-sync-from-losing-.md",
+      "staged_date": "2026-12-29"
     }
   ]
 }

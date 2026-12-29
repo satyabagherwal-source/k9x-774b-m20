@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T20:07:45.448Z",
+  "timestamp": "2026-12-29T21:37:41.169Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T20:07:45.448Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T21:37:41.169Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `7b5514b2`  
+> **Source Version**: `88dc3af0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T21:22:26.146Z  
+> **Timestamp**: 2026-12-29T21:37:22.006Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T21:22:26.136Z  
+> **Harvest Timestamp**: 2026-12-29T21:37:21.869Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4449 stars
+- **Stars / Engagement**: 4463 stars
 
 ---
 
@@ -1151,1132 +1151,1904 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d113246` (2026-12-25)
-**Commit Message**: refactor(daemon): build watcher index requests from file changes (#471)
+### Incident Patch 1: `db8f039e` (2026-12-29)
+**Commit Message**: fix(graph): clear rebuild stale names and skip unchanged resolution sweeps (#572)
 
-* refactor(daemon): build watcher index requests from file changes
+* fix(graph): clear rebuild stale names and skip unchanged resolution sweeps
 
-* test(daemon): extract manual watcher reconfiguration fixture
+* fix(graph): converge phased resolution sweeps and track external config watermarks
 
-**File**: `rust/crates/zg-daemon/src/workspace_runtime.rs` (modified, +181/-269)
+* fix(graph): isolate entity import scopes, guard rust reexport depth cache, and trigger sweep invalidation
+
+* fix(engine): cover varargs imports, deep rust reexports, and file-store sweep watermark
+
+* fix(engine): restore java import arity bounds, fix rust local/cyclic type identity, and defer sweep watermark
+
+* fix(engine): enforce java static/type import precedence and walk single-successor rust globs iteratively
+
+* fix(engine): simplify java static import guards and use order-independent rust reachability
+
+* fix(graph): refine Java inheritance/visibility/varargs scoping and memoize Rust type walk
+
+* fix(graph): preserve Java base file identity, scope varargs to proven receivers, and guard explicit external extends
+
+* fix(graph): requeue Java calls on hierarchy edits, enforce JLS access/overload rules, and cache Java ancestors
+
+* refactor(graph): simplify single-sweep convergence to fixed-point loop over baseline rules
+
+* fix(graph): tr
+
+**File**: `rust/crates/zg-engine/src/domain/resolution.rs` (modified, +6/-0)
 ```diff
-@@ -24,7 +24,7 @@ use zg_engine::{
-         definitions::{DefinitionOptions, DefinitionResult},
-         index::{
-             IndexOptions, IndexResult,
--            options::{ScanRules, ScanRulesUpdate, WorkspaceChange as IndexChange},
-+            options::{ScanRules, WorkspaceChange as IndexChange},
-         },
-         info::{DropResult, InfoOptions, InfoResult, result::IndexStatusSnapshot},
-         relationships::{Direction, RelationshipOptions, RelationshipResult},
-@@ -67,8 +67,8 @@ struct RuntimeManagerInner {
- struct WorkspaceRuntime {
-     lifecycle: Mutex<RuntimeLifecycle>,
-     canonical_root: PathBuf,
--    index_template: Mutex<IndexOptions>,
--    pending_watcher_configuration: Mutex<Option<(uuid::Uuid, IndexOptions)>>,
-+    index_dir: PathBuf,
-+    pending_watcher_configuration: Mutex<Option<uuid::Uuid>>,
-     index_status: Mutex<CachedIndexStatus>,
-     status_inspection: tokio::sync::Mutex<()>,
-     watcher: tokio::sync::Mutex<Option<WatcherHandle>>,
-@@ -138,6 +138,19 @@ impl CachedIndexStatus {
- }
- 
- impl WorkspaceRuntime {
-+    // Saved workspace settings are authoritative for watch jobs. Starting from
-+    // defaults keeps one-operation consent and configuration patches out of them.
-+    fn watch_options(&self) -> IndexOptions {
-+        IndexOptions {
-+            root: Some(self.canonical_root.clone()),
-+            expected_index_dir: Some(self.index_dir.clone()),
-+            // Watchers run unattended and can be activated by an MCP request after
-+            // a status check has already created the workspace runtime.
-+            configured_endpoints_only: true,
-+            ..IndexOptions::default()
-+        }
-+    }
-+
-     fn invalidate_status(&self) {
-         lock(&self.index_status).invalidate();
+@@ -57,6 +57,12 @@ impl ResolutionSnapshot {
+         }
      }
-@@ -383,17 +396,16 @@ impl WorkspaceRuntimeManager {
-         options = zg_engine::workspace_location::prepare_index_request(options).await?;
-         let canonical_root = canonical_root(options.root.as_deref())?;
-         options.root = Some(canonical_root.clone());
--        let runtime = self.runtime(canonical_root, &options)?;
-+        let runtime =
-+            self.runtime_with_storage(canonical_root, options.expected_index_dir.as_deref(), None)?;
-         let reconfigure = has_selection_update(&options);
--        let template = index_template(&options);
-         runtime.require_reconciliation();
-         let target_revision = runtime.dirty_revision.load(Ordering::Acquire);
-         let submitted =
-             runtime.submit_tracked(&self.inner.scheduler, options, JobReason::Manual)?;
-         {
-             let manager = self.clone();
-             let job_id = submitted.job.id;
--            let template = template.clone();
-             let activity = runtime.continuation();
-             tokio::spawn(async move {
-                 let Ok(completed) = manager.inner.scheduler.wait(job_id).await else {
-@@ -407,7 +419,6 @@ impl WorkspaceRuntimeManager {
-                             Arc::clone(&activity),
-                             completed.job.id,
-                             target_revision,
--                            template,
-                             reconfigure,
-                         )
-                         .await;
-@@ -434,7 +445,6 @@ impl WorkspaceRuntimeManager {
-                     Arc::clone(&runtime),
-                     completed.job.id,
-                     target_revision,
--                    template,
-                     reconfigure,
-                 )
-                 .await
-@@ -474,8 +484,9 @@ impl WorkspaceRuntimeManager {
-     ) -> Result<bool, EngineError> {
-         let root = canonical_root(options.root.as_deref())
-             .map_err(WorkspaceRuntimeError::into_engine_error)?;
--        let runtime = self.runtime(root, &options)?;
--        options.expected_index_dir = lock(&runtime.index_template).expected_index_dir.clone();
-+        let runtime =
-+            self.runtime_with_storage(root, options.expected_index_dir.as_deref(), None)?;
-+        options.expected_index_dir = Some(runtime.index_dir.clone());
-         zg_engine::workspace_location::prepare_index(&mut options)?;
-         if let Some(scan) = scan {
-             runtime.observe_scan_for_refresh(scan);
-@@ -586,7 +597,7 @@ impl WorkspaceRuntimeManager {
-                 .map_err(|error| WorkspaceRuntimeError::from(error).into_engine_error())?;
-             if matches!(mode, RefreshMode::BackgroundRepair) {
-                 // Later recovery epochs belong to the watcher, even across worker retries.
--                *options = index_template(options);
-+                *options = runtime.watch_options();
-             }
-             scheduled = true;
-             {
-@@ -670,14 +681,8 @@ impl WorkspaceRuntimeManager {
-                 include_counts: false,
-             })
-             .await?;
--        let runtime = self.runtime_with_storage(
--            metadata.root.clone(),
--            &IndexOptions {
--                root: Some(metadata.root.clone()),
--                ..Inde
-```
-
-**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/freshness.rs` (modified, +26/-62)
-```diff
-@@ -7,7 +7,7 @@ use zg_engine::{
-             ContextOptions,
-             options::{ContextRoute, ContextRouteMode, RefreshPolicy},
-         },
--        index::options::{Device, EmbeddingModelSpec},
-+        index::options::{Device, EmbeddingModelSpec, ScanRulesUpdate},
-         info::result::IndexStats,
-     },
- };
-@@ -35,25 +35,6 @@ fn fixture(
-     )
- }
  
--async fn deliver(
--    manager: &WorkspaceRuntimeManager,
--    sender: &mpsc::Sender<WorkspaceChangeBatch>,
--    root: &std::path::Path,
--    change: WorkspaceChange,
--) {
--    sender
--        .send(WorkspaceChangeBatch {
--            changes: vec![change],
--        })
--        .await
--        .expect("event");
--    let runtime = manager
--        .runtime(root.to_path_buf(), &IndexOptions::default())
--        .expect("runtime");
--    manager.flush_watcher(&runtime).await.expect("flush");
--    runtime.settle_jobs(&manager.inner.scheduler, None).await;
--}
--
- async fn empty_search_engine(root: &Path) -> Arc<ZvecGrep> {
-     let engine = Arc::new(ZvecGrep::new());
-     engine
-@@ -304,7 +285,7 @@ async fn only_unindexed_file_notifications_make_unmatched_searches_stale() {
-         .await
-         .expect("initial reconciliation");
-     jobs.recv().await.expect("initial job");
--    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
-+    let runtime = manager.runtime(root.clone()).expect("runtime");
-     for (change, expected_freshness, expected_state) in [
-         (WorkspaceChange::Rescan, "fresh", None),
-         (
-@@ -481,7 +462,7 @@ async fn a_new_recovery_epoch_cannot_be_cleared_by_an_older_full_refresh() {
-     });
-     jobs.recv().await.expect("first refresh");
-     manager
--        .runtime(root, &IndexOptions::default())
-+        .runtime(root)
-         .expect("runtime")
-         .require_reconciliation();
-     executor.release.add_permits(1);
-@@ -553,7 +534,7 @@ async fn a_successful_narrow_job_does_not_cover_an_earlier_failed_batch() {
-     );
-     assert!(
-         !manager
--            .runtime(root.clone(), &options)
-+            .runtime(root.clone())
-             .expect("runtime")
-             .is_reconciled()
-     );
-@@ -599,7 +580,7 @@ async fn a_read_retains_changes_discovered_and_indexed_during_reconciliation() {
-         root: Some(root.clone()),
-         ..Default::default()
-     };
--    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
-+    let runtime = manager.runtime(root.clone()).expect("runtime");
-     let before = runtime.search_freshness();
-     let mut read = engine
-         .context(lexical_search(&root, RefreshPolicy::Off))
-@@ -639,7 +620,7 @@ async fn inspected_drift_is_evidence_but_pending_or_failed_counts_alone_are_not(
-         .refresh_index(options.clone(), true)
-         .await
-         .expect("initial reconciliation");
--    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
-+    let runtime = manager.runtime(root.clone()).expect("runtime");
-     let mut info = engine
-         .info(InfoOptions {
-             root: Some(root.clone()),
-@@ -706,7 +687,7 @@ async fn inspected_drift_is_evidence_but_pending_or_failed_counts_alone_are_not(
- 
- fn simulate_previous_scan_rules(runtime: &super::super::WorkspaceRuntime) {
-     // Model a watcher still registered under the previous manifest's rules.
--    let previous_scan = super::super::ScanRulesUpdate {
-+    let previous_scan = ScanRulesUpdate {
-         include_hidden: Some(true),
-         ..Default::default()
-     }
-@@ -809,7 +790,7 @@ async fn background_scan_repair_limits_remote_consent_to_one_job() {
-         .await
-         .expect("warm watcher");
-     jobs.recv().await.expect("initial scan");
--    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
-+    let runtime = manager.runtime(root.clone()).expect("runtime");
-     simulate_previous_scan_rules(&runtime);
-     options.allow_remote = true;
-     options
-@@ -840,6 +821,8 @@ async fn background_scan_repair_limits_remote_consent_to_one_job() {
-     executor.release.add_permits(1);
-     assert!(!next.allow_remote);
-     assert!(next.authorized_remote.is_empty());
-+    assert!(next.configured_endpoints_only);
-+    assert_eq!(next.expected_index_dir, first.expected_index_dir);
-     manager.shutdown_all().await.expect("shutdown");
- }
- 
-@@ -914,7 +897,7 @@ async fn restarting_a_watcher_requires_a_new_reconciliation() {
-         .refresh_index(options.clone(), true)
-         .await
-         .expect("initial refresh");
--    let runtime = manager.runtime(root.clone(), &options).expect("runtime");
-+    let runtime = manager.runtime(root.clone()).expect("runtime");
-     let before = runtime.search_freshness();
-     assert!(before.watcher_reconciled_since(before, &root));
-     manager.stop_watching(&root).await.expect("watcher stopped");
-@@ -1026,7 +1009,7 @@ async fn failed_health_repairs_keep_cli_warnings_until_full_repair() {
-         .refresh_index(options.clone(), true)
-         .await
-         .expect("initial reconciliation");
--    let
-```
-
-**File**: `rust/crates/zg-daemon/src/workspace_runtime/tests/lifecycle.rs` (modified, +9/-30)
-```diff
-@@ -39,11 +39,7 @@ async fn disabled_idle_timeout_keeps_inactive_runtimes() {
-         SchedulerConfig::default(),
-         None,
-     );
--    let options = IndexOptions {
--        root: Some(root.clone()),
--        ..IndexOptions::default()
--    };
--    drop(manager.runtime(root, &options).expect("runtime"));
-+    drop(manager.runtime(root).expect("runtime"));
- 
-     manager
-         .retire_idle(tokio::time::Instant::now() + Duration::from_hours(365 * 24))
-@@ -70,12 +66,9 @@ async fn idle_retirement_closes_watcher_forgets_history_and_rejects_stale_callba
-         root: Some(root.clone()),
-         ..IndexOptions::default()
-     };
--    let submitted = manager
--        .submit_index(options.clone(), true)
--        .await
--        .expect("index");
-+    let submitted = manager.submit_index(options, true).await.expect("index");
-     drain_runtime_callbacks().await;
--    let activity = manager.runtime(root.clone(), &options).expect("runtime");
-+    let activity = manager.runtime(root.clone()).expect("runtime");
-     let old = Arc::clone(&activity);
-     drop(activity);
-     tokio::time::advance(WorkspaceRuntimeManager::DEFAULT_IDLE_TTL).await;
-@@ -91,15 +84,13 @@ async fn idle_retirement_closes_watcher_forgets_history_and_rejects_stale_callba
-             .await
-             .is_err()
-     );
--    let replacement = manager
--        .runtime(root.clone(), &options)
--        .expect("reactivated");
-+    let replacement = manager.runtime(root).expect("reactivated");
-     manager
-         .ensure_watching(Arc::clone(&replacement))
-         .await
-         .expect("watch");
-     manager
--        .on_index_succeeded(old, submitted.job.id, 99, options, true)
-+        .on_index_succeeded(old, submitted.job.id, 99, true)
-         .await
-         .expect("stale completion");
-     assert_eq!(replacement.indexed_revision.load(Ordering::Acquire), 0);
-@@ -115,11 +106,7 @@ async fn foreground_activity_protects_subdirectory_queries_and_renews_idle_deadl
-     let child = root.join("src");
-     std::fs::create_dir(&child).expect("subdirectory");
-     let (manager, _, _sender) = idle_fixture();
--    drop(
--        manager
--            .runtime(root.clone(), &IndexOptions::default())
--            .expect("runtime"),
--    );
-+    drop(manager.runtime(root.clone()).expect("runtime"));
-     let activity = manager
-         .existing_activity(Some(&child))
-         .expect("query admission")
-@@ -142,9 +129,7 @@ async fn background_activity_blocks_retirement_without_renewing_idle_deadline()
-     let workspace = tempdir().expect("workspace");
-     let root = workspace.path().canonicalize().expect("root");
-     let (manager, _, _sender) = idle_fixture();
--    let foreground = manager
--        .runtime(root, &IndexOptions::default())
--        .expect("runtime");
-+    let foreground = manager.runtime(root).expect("runtime");
-     let background = foreground.continuation();
-     drop(foreground);
-     tokio::time::advance(WorkspaceRuntimeManager::DEFAULT_IDLE_TTL).await;
-@@ -161,9 +146,7 @@ async fn cancelled_activity_releases_retirement_protection() {
-     let workspace = tempdir().expect("workspace");
-     let root = workspace.path().canonicalize().expect("root");
-     let (manager, _, _sender) = idle_fixture();
--    let activity = manager
--        .runtime(root, &IndexOptions::default())
--        .expect("runtime");
-+    let activity = manager.runtime(root).expect("runtime");
-     let pending = tokio::spawn(async move {
-         let _activity = activity;
-         std::future::pending::<()>().await;
-@@ -241,11 +224,7 @@ async fn idle_maintenance_does_not_retain_a_dropped_manager() {
-     let workspace = tempdir().expect("workspace");
-     let root = workspace.path().canonicalize().expect("root");
-     let (manager, _, _sender) = idle_fixture();
--    drop(
--        manager
--            .runtime(root, &IndexOptions::default())
--            .expect("runtime"),
--    );
-+    drop(manager.runtime(root).expect("runtime"));
-     let weak = Arc::downgrade(&manager.inner);
-     drop(manager);
-     drain_runtime_callbacks().await;
-```
-
----
-
-### Incident Patch 2: `992a8791` (2026-12-25)
-**Commit Message**: refactor(graph): build resolution snapshots from in-memory projections (#560)
-
-**File**: `rust/crates/zg-engine/src/domain/mod.rs` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ mod graph;
- mod index;
- mod metadata;
- pub(crate) mod model;
-+pub(crate) mod resolution;
- mod source;
- mod workspace;
- 
-```
-
-**File**: `rust/crates/zg-engine/src/domain/resolution.rs` (renamed, +175/-376)
-```diff
-@@ -1,34 +1,12 @@
--//! Per-operation resolver access; no store lock escapes these methods.
--//!
--//! The indexing service must recover unfinished files and retain its workspace
--//! write lock from the first reference/candidate read through the last writeback.
--//! Individual calls do not protect a resolution from intervening file updates.
--//!
--//! Entity names, ownership and paths are read from zvec, the canonical store;
--//! graph.sqlite holds edges alone. One sweep reads them into
--//! [`ResolutionSnapshot`] instead of maintaining duplicate SQLite tables, and
--//! answers every writeback visibility check from that same snapshot: the
--//! caller's workspace write lock freezes visibility for the whole sweep, so
--//! re-reading endpoints from zvec per page would only repeat the snapshot.
-+//! In-memory workspace facts used for one cross-file resolution sweep.
- 
- use std::collections::{HashMap, HashSet};
- 
--use tokio_util::sync::CancellationToken;
--
--use super::{IndexStore, StoreState, graph_disabled, graph_error};
--use crate::{
--    EngineError, EngineResult,
--    domain::{FileFormat, FileId, SymbolType, formats_for_path},
--    storage::{
--        graph::{
--            DeclaredBinding, EntityRecord, ImportReference, NameIndexEntry, PendingRefPage,
--            Resolution, ResolutionStats, parse_file_endpoint,
--        },
--        types::ResolutionCandidate,
--    },
-+use super::{
-+    CodeMetadata, FileFormat, FileId, FileRecord, MemberAlias, SymbolType, formats_for_path,
- };
- 
--/// Resolver-facing state of one workspace instant, read from zvec.
-+/// Resolver-facing state of one workspace instant.
- ///
- /// A sweep builds this once and answers every name, ownership, path and
- /// import-scope question from memory, so all of its rules reason over one
-@@ -52,6 +30,33 @@ pub(crate) struct ResolutionSnapshot {
- }
- 
- impl ResolutionSnapshot {
-+    pub(crate) fn new(
-+        paths: PathIndex,
-+        symbols: SymbolIndex,
-+        resolved_imports: Vec<(u32, String)>,
-+    ) -> Self {
-+        let hidden_names = symbols
-+            .names
-+            .iter()
-+            .filter(|(_, candidates)| {
-+                candidates
-+                    .iter()
-+                    .any(|candidate| !paths.indexed.contains(&candidate.file_id))
-+            })
-+            .map(|(name, _)| name.clone())
-+            .collect();
-+        let imports = import_scopes(resolved_imports, &symbols.owners, &paths.indexed);
-+        Self {
-+            names: symbols.names,
-+            hidden_names,
-+            records: symbols.records,
-+            owners: symbols.owners,
-+            conditional_entities: symbols.conditional_entities,
-+            paths,
-+            imports,
-+        }
++    /// Replaces resolved import scopes from updated `resolved` import edges
++    /// without rebuilding the symbol or path projections.
++    pub(crate) fn refresh_imports(&mut self, resolved_imports: Vec<(u32, String)>) {
++        self.imports = import_scopes(resolved_imports, &self.owners, &self.paths.indexed);
 +    }
 +
      pub(crate) fn is_conditional(&self, entity_id: &str) -> bool {
          self.conditional_entities.contains(entity_id)
      }
-@@ -188,7 +193,7 @@ impl ResolutionSnapshot {
- 
- /// Path spellings of every file snapshot, partitioned by publication state.
- #[derive(Default)]
--struct PathIndex {
-+pub(crate) struct PathIndex {
-     /// IDs of files that finished indexing.
-     indexed: HashSet<u32>,
-     /// Path of every Indexed file, by ID.
-@@ -207,9 +212,9 @@ struct IndexedPath {
- }
- 
- impl PathIndex {
--    fn read(state: &StoreState) -> EngineResult<Self> {
-+    pub(crate) fn from_files(files: Vec<FileRecord>) -> Self {
-         let mut index = Self::default();
--        for file in state.files.list()? {
-+        for file in files {
-             let path = file
-                 .relative_path()
-                 .as_path()
-@@ -229,24 +234,100 @@ impl PathIndex {
-             }
-             index.known.insert(path);
-         }
--        Ok(index)
-+        index
-     }
- }
- 
-+/// One workspace name-index hit for a symbol name.
-+// Each flag is one extracted fact a resolver rule reads on its own.
-+#[expect(
-+    clippy::struct_excessive_bools,
-+    reason = "each flag is a separate extracted fact read by a different rule"
-+)]
-+#[derive(Clone, Debug, Eq, PartialEq)]
-+pub(crate) struct NameIndexEntry {
-+    pub entity_id: String,
-+    pub file_id: u32,
-+    pub qualified_name: String,
-+    /// What the entity declares. Read through a qualified name's owner: a
-+    /// class scope holds members, while any other scope holds lexical
-+    /// bindings that shadow an import of the same name.
-+    pub symbol_type: Option<SymbolType>,
-+    pub is_exported: bool,
-+    pub arity: Option<u32>,
-+    /// Pure declaration without a body (C/C++ prototypes).
-+    pub is_declaration: bool,
-+    /// Java constructor signature, distinct from a method named after its class.
-+    /// Derived for the in-memory snapshot; no extra persisted field.
-+    pub is_constructor: bool,
-+    /// C# `partial` type declaration, distinct from unrelated same-named types
-+    /// in other files. Derived for the in-memory snapshot; no extra persisted
-+    /// field.
-+    pub is_partial: bool,
-+    pub is_csharp_struct: bool,
-+    /// C# generic type-parameter count (`class C`
 ```
 
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +3/-4)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +533/-12)
 ```diff
-@@ -34,14 +34,13 @@ use tokio_util::sync::CancellationToken;
+@@ -24,12 +24,12 @@ mod module_config;
+ mod rust_types;
+ 
+ use std::borrow::Borrow;
+-use std::collections::HashMap;
+-use std::collections::HashSet;
+ use std::collections::hash_map::Entry;
++use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+ use std::path::Path;
+ use std::sync::Arc;
+ 
++use sha2::{Digest, Sha256};
+ use tokio_util::sync::CancellationToken;
  
  use super::pipeline::throw_if_cancelled;
- use super::preprocessor::MacroTimeline;
-+use crate::domain::resolution::{NameIndexEntry, ResolutionSnapshot};
- use crate::domain::{
-     EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, reference_compatible_with,
- };
- use crate::extraction::{PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE};
--use crate::storage::graph::{
--    DeclaredBinding, ImportReference, NameIndexEntry, Resolution, StoredPendingRef,
--};
--use crate::storage::{IndexStore, ResolutionSnapshot};
-+use crate::storage::IndexStore;
-+use crate::storage::graph::{DeclaredBinding, ImportReference, Resolution, StoredPendingRef};
+@@ -68,6 +68,362 @@ pub(crate) struct ResolutionSweep {
+     pub candidates_recorded: usize,
+ }
  
- /// Outcome of one resolution sweep.
- #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
++const CONFIG_DEPENDENCIES_KEY: &str = "config_dependencies";
++const MAX_CONVERGENCE_PASSES: usize = 64;
++
++#[derive(
++    Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd, serde::Deserialize, serde::Serialize,
++)]
++#[serde(rename_all = "snake_case")]
++pub(super) enum ConfigScope {
++    Go,
++    JsTs,
++    Rust,
++}
++
++impl ConfigScope {
++    const ALL: [Self; 3] = [Self::Go, Self::JsTs, Self::Rust];
++
++    const fn edge_languages(self) -> &'static [&'static str] {
++        match self {
++            Self::Go => &["go"],
++            Self::JsTs => &["typescript", "javascript"],
++            Self::Rust => &["rust"],
++        }
++    }
++
++    fn matches_formats(self, formats: &[FileFormat]) -> bool {
++        match self {
++            Self::Go => formats.contains(&FileFormat::Go),
++            Self::JsTs => {
++                !formats.contains(&FileFormat::Json)
++                    && (formats.contains(&FileFormat::TypeScript)
++                        || formats.contains(&FileFormat::JavaScript))
++            }
++            Self::Rust => formats.contains(&FileFormat::Rust),
++        }
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, serde::Deserialize, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++enum ConfigFingerprint {
++    Missing,
++    Exists,
++    Content(String),
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, serde::Deserialize, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++enum ScopeConfigState {
++    /// A config change, mid-sweep drift or read error requires requeuing
++    /// this scope before its next sweep.
++    Dirty,
++    /// External config paths consulted by committed work, including a sweep
++    /// that reached its pass limit before converging.
++    Tracked(BTreeMap<String, ConfigFingerprint>),
++}
++
++type PersistedConfigDependencies = BTreeMap<ConfigScope, ScopeConfigState>;
++
++#[derive(Default)]
++struct ConfigSyncPlan {
++    preserved: PersistedConfigDependencies,
++    changed_scopes: BTreeSet<ConfigScope>,
++}
++
++/// Disk-read external configuration files consulted during a resolution sweep
++/// (`tsconfig.json`, inherited bases, `jsconfig.json`, `package.json`,
++/// `go.mod`, `Cargo.toml`), grouped by affected language scope.
++#[derive(Default)]
++pub(super) struct ConfigDependencies {
++    entries: BTreeMap<ConfigScope, BTreeMap<String, ConfigFingerprint>>,
++    io_errors: BTreeSet<ConfigScope>,
++}
++
++impl ConfigDependencies {
++    pub(super) fn record_missing(&mut self, scope: ConfigScope, path: &str) {
++        self.entries
++            .entry(scope)
++            .or_default()
++            .entry(path.to_owned())
++            .or_insert(ConfigFingerprint::Missing);
++    }
++
++    pub(super) fn record_exists(&mut self, scope: ConfigScope, path: &str) {
++        self.entries
++            .entry(scope)
++            .or_default()
++            .insert(path.to_owned(), ConfigFingerprint::Exists);
++    }
++
++    pub(super) fn record_content(&mut self, scope: ConfigScope, path: &str, contents: &str) {
++        let digest = hex::encode(Sha256::digest(contents.as_bytes()));
++        self.entries
++            .entry(scope)
++            .or_default()
++            .insert(path.to_owned(), ConfigFingerprint::Content(digest));
++    }
++
++    pub(super) fn record_io_error(&mut self, scope: ConfigScope) {
++        self.io_errors.insert(scope);
++    }
++}
++
++fn config_fingerprint_changed(root: &Path, relative: &str, expected: &ConfigFingerprint) -> bool {
++    let full_path = root.join(relative);
++    match expected {
++        ConfigFingerprint::Missing => match std::fs::metadata(&full_path) {
++            Ok(metadata) => metadata.is_file(),
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
++            Err(_) => true,
++        },
++        ConfigFingerprint::Exists => match std::fs::metadata(&full_path) {
++            Ok(metadata) => !metadata.is_file(),
++            Err(_) => true,
++        },
++        ConfigFingerprint::Content(expected_digest) => match std::fs::read_to_string(&full_path) {
++            Ok(source) => hex::encode(Sha256::digest(source.as_bytes())) != *expected_digest,
++            Err(_) => true,
++        },
++    }
++}
++
++fn read_config_dependencies(
++    store: &IndexStore,
++) -> crate::EngineResult<Option<PersistedConfigDependencies>> {
++    Ok(store
++        .resolver_state(CONFIG_DEPENDENCIES_KEY)?
++        .and_then(|raw| serde_json::from_str(&raw).ok()))
++}
++
++fn serialize_config_dependencies(
++    dependencies: &PersistedConfigDepend
 ```
 
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/csharp.rs` (modified, +3/-2)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/bindings.rs` (modified, +35/-9)
 ```diff
-@@ -16,9 +16,10 @@ use tokio_util::sync::CancellationToken;
+@@ -14,7 +14,7 @@
+ #[cfg(test)]
+ mod tests;
+ use super::{
+-    AliasBinding, Entry, HashSet, IndexStore, NameIndexEntry, Outcome, Resolution,
++    AliasBinding, ConfigScope, Entry, HashSet, IndexStore, NameIndexEntry, Outcome, Resolution,
+     ResolutionSnapshot, Rule, RuleCaches, StoredPendingRef, SymbolType, alias_target_file,
+     bind_hierarchy_member, collect_base_scopes, declares_in, importing_dir, is_type_scope,
+     member_resolution, shadows_import, visible_scopes,
+@@ -1675,8 +1675,7 @@ fn exported_value_name(
+ }
  
- use super::{Outcome, Rule, RuleCaches, compatible_candidates, importing_dir, member_resolution};
- use super::{containing_entity, entry_by_id};
-+use crate::domain::resolution::{NameIndexEntry, ResolutionSnapshot};
- use crate::domain::{FileFormat, GraphEdgeKind, SymbolType, formats_for_path};
--use crate::storage::graph::{NameIndexEntry, Resolution, StoredPendingRef};
--use crate::storage::{IndexStore, ResolutionSnapshot};
-+use crate::storage::IndexStore;
-+use crate::storage::graph::{Resolution, StoredPendingRef};
- 
- const PROJECT_LAYOUT_KEY: &str = "csharp_projects";
- 
+ /// The workspace module prefix anchors Go imports; external packages stay external.
+-fn go_module(root: &std::path::Path) -> Option<String> {
+-    let source = std::fs::read_to_string(root.join("go.mod")).ok()?;
++fn parse_go_module(source: &str) -> Option<String> {
+     source.lines().find_map(|line| {
+         let mut words = line.split_whitespace();
+         (words.next()? == "module")
+@@ -1737,15 +1736,42 @@ fn enclosing_go_module(
+     caches: &mut RuleCaches,
+     file: u32,
+ ) -> Option<(String, String)> {
+-    let root = caches.source_root.as_ref()?;
++    let root = caches.source_root.clone()?;
+     let mut directory = importing_dir(snapshot.file_path(file)?);
+     loop {
+-        let module = caches
+-            .go_modules
+-            .entry(directory.to_owned())
+-            .or_insert_with(|| go_module(&root.join(directory)));
++        let module = if let Some(cached) = caches.go_modules.get(directory) {
++            cached.clone()
++        } else {
++            let relative = if directory.is_empty() {
++                "go.mod".to_owned()
++            } else {
++                format!("{directory}/go.mod")
++            };
++            let loaded = match std::fs::read_to_string(root.join(&relative)) {
++                Ok(source) => {
++                    caches
++                        .config_deps
++                        .record_content(ConfigScope::Go, &relative, &source);
++                    parse_go_module(&source)
++                }
++                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
++                    caches
++                        .config_deps
++                        .record_missing(ConfigScope::Go, &relative);
++                    None
++                }
++                Err(_) => {
++                    caches.config_deps.record_io_error(ConfigScope::Go);
++                    None
++                }
++            };
++            caches
++                .go_modules
++                .insert(directory.to_owned(), loaded.clone());
++            loaded
++        };
+         if let Some(module) = module {
+-            return Some((directory.to_owned(), module.clone()));
++            return Some((directory.to_owned(), module));
+         }
+         if directory.is_empty() {
+             return None;
 ```
 
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/preprocessor.rs` (modified, +2/-1)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/csharp.rs` (modified, +77/-15)
 ```diff
-@@ -16,8 +16,9 @@
+@@ -64,6 +64,16 @@ pub(super) struct CSharpCaches {
+     namespace_prefixes: Option<HashMap<String, HashSet<u32>>>,
+ }
  
- use std::collections::{HashMap, HashSet};
- 
-+use crate::domain::resolution::ResolutionSnapshot;
- use crate::domain::{PreprocessorDirective, PreprocessorKind};
--use crate::storage::{IndexStore, ResolutionSnapshot};
-+use crate::storage::IndexStore;
- 
- use super::graph_resolver::import_target_file;
- 
-```
-
-**File**: `rust/crates/zg-engine/src/storage/graph/mod.rs` (modified, +0/-1)
-```diff
-@@ -14,7 +14,6 @@ mod schema;
- mod types;
- mod writer;
- 
--pub(crate) use reader::parse_file_endpoint;
- use rusqlite::{Connection, OpenFlags};
- use std::{path::Path, time::Duration};
- pub(crate) use types::*;
-```
-
-**File**: `rust/crates/zg-engine/src/storage/graph/reader.rs` (modified, +0/-10)
-```diff
-@@ -226,16 +226,6 @@ impl SqliteGraphStorage {
++impl CSharpCaches {
++    /// Clears graph-derived per-pass caches while retaining the disk-read
++    /// `.csproj` discovery and reference maps synced at the start of the sweep.
++    pub(super) fn reset_for_next_pass(&mut self) {
++        self.using_aliases.clear();
++        self.type_identities.clear();
++        self.namespace_prefixes = None;
++    }
++}
++
+ /// Canonical C# namespace/type path: collapses dotted namespace segments
+ /// (`Acme.Models::Worker`) into the same `::` form as nested namespaces
+ /// (`Acme::Models::Worker`) and qualified type references
+@@ -101,32 +111,84 @@ pub(super) fn sync_project_layout(
+         }
+         return Ok(());
      }
++    let layout = collect_project_layout(
++        dirs.iter().map(String::as_str),
++        root.as_path(),
++        caches,
++        signal,
++    )?;
++    super::throw_if_cancelled(signal)?;
++    let previous = store.resolver_state(PROJECT_LAYOUT_KEY)?;
++    let fingerprint = Value::Object(layout.clone()).to_string();
++    if previous.as_deref() != Some(fingerprint.as_str()) {
++        let requeue_language = previous
++            .as_deref()
++            .is_some_and(|old| project_ownership_changed(old, &layout));
++        // Atomically invalidate `sweep_complete` alongside the layout update so
++        // cancelling before resolution finishes still recovers on the next pass,
++        // even when all C# references were already pending (`requeued == 0`).
++        store.update_language_layout_state(
++            "csharp",
++            PROJECT_LAYOUT_KEY,
++            &fingerprint,
++            requeue_language,
++        )?;
++    }
++    Ok(())
++}
++
++/// Checks whether the `.csproj` project layout for already-indexed C#
++/// directories changed on disk, without projecting a full `ResolutionSnapshot`.
++pub(super) fn project_layout_changed_for_unchanged_index(
++    store: &IndexStore,
++    source_root: Option<&Path>,
++    signal: Option<&CancellationToken>,
++) -> crate::EngineResult<bool> {
++    let Some(root) = source_root else {
++        return Ok(false);
++    };
++    let Some(previous) = store.resolver_state(PROJECT_LAYOUT_KEY)? else {
++        return Ok(false);
++    };
++    let Ok(previous_map) = serde_json::from_str::<serde_json::Map<String, Value>>(&previous) else {
++        return Ok(true);
++    };
++    if previous_map.is_empty() {
++        return Ok(false);
++    }
++    let mut caches = RuleCaches {
++        source_root: Some(root.to_path_buf()),
++        ..RuleCaches::default()
++    };
++    let layout = collect_project_layout(
++        previous_map.keys().map(String::as_str),
++        root,
++        &mut caches,
++        signal,
++    )?;
++    Ok(layout != previous_map)
++}
++
++fn collect_project_layout<'a>(
++    dirs: impl IntoIterator<Item = &'a str>,
++    root: &Path,
++    caches: &mut RuleCaches,
++    signal: Option<&CancellationToken>,
++) -> crate::EngineResult<serde_json::Map<String, Value>> {
+     let mut layout = serde_json::Map::new();
+     for dir in dirs {
+         super::throw_if_cancelled(signal)?;
+-        let project = nearest_project(&dir, Some(root.as_path()), &mut caches.csharp.projects);
++        let project = nearest_project(dir, Some(root), &mut caches.csharp.projects);
+         let references = match &project {
+             CSharpProject::Single(path) => project_references(path, caches).clone(),
+             _ => BTreeSet::new(),
+         };
+         layout.insert(
+-            dir,
++            dir.to_owned(),
+             serde_json::json!({"project": project.fingerprint(), "references": references}),
+         );
+     }
+-    super::throw_if_cancelled(signal)?;
+-    let previous = store.resolver_state(PROJECT_LAYOUT_KEY)?;
+-    let fingerprint = Value::Object(layout.clone()).to_string();
+-    if previous.as_deref() != Some(fingerprint.as_str()) {
+-        if previous
+-            .as_deref()
+-            .is_some_and(|old| project_ownership_changed(old, &layout))
+-        {
+-            store.requeue_language_resolutions("csharp")?;
+-        }
+-        store.set_resolver_state(PROJECT_LAYOUT_KEY, &fingerprint)?;
+-    }
+-    Ok(())
++    Ok(layout)
  }
  
--/// A file endpoint `f{file_id}`. Entity IDs are long hex digests whose
--/// digits-only tails of bounded length never collide with this shape.
--pub(crate) fn parse_file_endpoint(target: &str) -> Option<u32> {
--    let digits = target.strip_prefix('f')?;
--    if digits.is_empty() || digits.len() > 10 || !digits.bytes().all(|byte| byte.is_ascii_digit()) {
--        return None;
--    }
--    digits.parse().ok()
--}
--
- fn edge_from_row(row: &Row<'_>) -> rusqlite::Result<FileEdge> {
-     Ok(FileEdge {
-         kind: decode_enum(row.get(0)?)?,
+ fn project_ownership_changed(previous: &str, layout: &serde_json::Map<String, Value>) -> bool {
 ```
 
-**File**: `rust/crates/zg-engine/src/storage/graph/types.rs` (modified, +1/-77)
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/module_config.rs` (modified, +55/-26)
 ```diff
-@@ -1,7 +1,7 @@
- use serde_json::Value;
- use std::collections::BTreeMap;
+@@ -3,11 +3,12 @@
+ #[cfg(test)]
+ mod tests;
  
--use crate::domain::{EdgeProvenance, MemberAlias, PendingRef, SymbolType};
-+use crate::domain::{EdgeProvenance, PendingRef};
++use std::collections::{HashMap, HashSet};
+ use std::sync::Arc;
  
- /// Extensible evidence attached to edges and unresolved references.
- pub(crate) type Metadata = BTreeMap<String, Value>;
-@@ -25,82 +25,6 @@ pub(crate) struct StoredPendingRef {
-     pub name_tail: String,
+ use serde_json::{Map, Value};
+ 
+-use super::{RuleCaches, importing_dir, join_specifier};
++use super::{ConfigScope, RuleCaches, importing_dir, join_specifier};
+ 
+ #[derive(Clone, Default)]
+ pub(super) struct TsConfig {
+@@ -17,22 +18,28 @@ pub(super) struct TsConfig {
+     pub paths_directory: String,
  }
  
--/// One workspace name-index hit for a symbol name.
--// Each flag is one extracted fact a resolver rule reads on its own.
--#[expect(
--    clippy::struct_excessive_bools,
--    reason = "each flag is a separate extracted fact read by a different rule"
--)]
--#[derive(Clone, Debug, Eq, PartialEq)]
--pub(crate) struct NameIndexEntry {
--    pub entity_id: String,
--    pub file_id: u32,
--    pub qualified_name: String,
--    /// What the entity declares. Read through a qualified name's owner: a
--    /// class scope holds members, while any other scope holds lexical
--    /// bindings that shadow an import of the same name.
--    pub symbol_type: Option<SymbolType>,
--    pub is_exported: bool,
--    pub arity: Option<u32>,
--    /// Pure declaration without a body (C/C++ prototypes).
--    pub is_declaration: bool,
--    /// Java constructor signature, distinct from a method named after its class.
--    /// Derived for the in-memory snapshot; no extra persisted field.
--    pub is_constructor: bool,
--    /// C# `partial` type declaration, distinct from unrelated same-named types
--    /// in other files. Derived for the in-memory snapshot; no extra persisted
--    /// field.
--    pub is_partial: bool,
--    pub is_csharp_struct: bool,
--    /// C# generic type-parameter count (`class C` → `Some(0)`, `class C<T>` →
--    /// `Some(1)`, `void Parse<T>()` → `Some(1)`). Derived for the in-memory
--    /// snapshot; `None` for other languages.
--    pub csharp_generic_arity: Option<u32>,
--    /// Required parameter count and whether a trailing C# `params` accepts
--    /// additional arguments. Absent for fixed-arity declarations.
--    pub csharp_variable_arity: Option<(u32, bool)>,
--    /// The parameter list the declared signature states, whitespace and
--    /// pointer/reference spacing normalized; `None` when the signature carries
--    /// no parameter list. An equal count can describe a different C++ overload,
--    /// so this is the evidence that pairs a declaration with its definition.
--    pub parameters: Option<String>,
--    /// The Java `package` the declaring file states, empty for the default
--    /// package; `None` for other languages and for indexes written before the
--    /// field existed. A Java name carries no package, so import binding reads
--    /// the package from here rather than from the name.
--    pub package: Option<String>,
--    /// Whether the declaring C/C++ entity has internal linkage (unnamed
--    /// namespace or file-scope `static`), so only its own translation unit can
--    /// address it by name.
--    pub has_internal_linkage: bool,
--    /// Whether this entity introduces a type's name rather than carrying it
--    /// over from the type it belongs to (`impl Target`, a Rust `impl` block).
--    pub declares_type: bool,
--    /// Name this entity is another spelling of, when its initializer is a bare
--    /// name (`export const dispatch = send`). A call bound to this entity
--    /// reaches the aliased one, so import binding follows the link instead of
--    /// settling on the alias.
--    pub alias_of: Option<String>,
--    /// Properties this entity's object literal initializer binds
--    /// (`{ run: right }`), a later property replacing an earlier one of its
--    /// key. A member call on the entity reaches the value its key last named.
--    pub object_members: Vec<MemberAlias>,
--    /// Value a later property of the same key replaces this declaration with.
--    pub overwritten_by: Option<String>,
--}
--
--/// Name-index record for one entity. Entities without a symbol name are
--/// omitted; `name` shares the namespace with the pending-ref `name_tail`.
--#[derive(Clone, Debug, Eq, PartialEq)]
--pub(crate) struct EntityRecord {
--    pub entity_id: String,
--    pub name: String,
--    pub qualified_name: String,
--    pub is_exported: bool,
--    pub arity: Option<u32>,
--    pub is_declaration: bool,
--}
--
- /// One import statement of a file as the resolver sees it: the extracted
- /// module specifier plus the statement text, which carries the `as` alias
- /// bindings the specifier alone loses.
++type TsConfigResult = Result<Option<Arc<TsConfig>>, ()>;
++
++#[derive(Default)]
++pub(super) struct TsConfigCache {
++    // A deep lookup can exhaust its budget where a direct lookup succeeds.
++    // Reusing a direct hit in the opposite direction would bypass the limit.
++    by_budget: HashMap<usize, HashMap<String, TsConfigResult>>,
++    visiting: HashSet<String>,
++}
++
+ pub(super) fn read(caches: &mut RuleCaches, path: &str) -> Result<Option<Arc<Value>>, ()> {
+-    let Some(root) = &caches.source_root else {
++    let Some(root) = caches.source_root.clone() else {
+         return Ok(None);
+     };
+-    caches
+-        .module_configs
+-        .entry(path.to_owned())
+-        .or_insert_with(|| {
+-            let source = match std::fs::read_to_string(root.join(path)) {
+-                Ok(source) => source,
+-                Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+-                Err(error) => {
+-                    tracing::warn!(path, %error, "cannot read module configuration");
+-                    return Err(());
+-                }
+-            };
++    if let Some(cached) = caches.module_configs.get(path) {
++        return cached.clone();
++    }
++    let loaded = match std::fs::read_to_string(root.join(path)) {
++        Ok(source) => {
++            caches
++                .config_deps
++                .record_content(ConfigScope::JsTs, path, &source);
+             let options = jsonc_parser::ParseOptions {
+                 allow_comments: true,
+                 allow_trailing_commas: true,
+@@ -56,29 +63,51 @@ pub(super) fn read(caches: &mut RuleCaches, path: &str) -> Result<Option<Arc<Val
+                     Err(())
+                 }
+             }
+-        })
+-        .clone()
++        }
++        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
++            caches.config_deps.record_missing(ConfigScope::JsTs, path);
++            Ok(None)
++        }
++        Err(error) => {
++            caches.config_deps.record_io_error(ConfigScope::JsTs);
++            tracing::warn!(path, %error, "cannot read module configuration");
++            Err(())
++        }
++    };
++    caches
++        .module_configs
++        .insert(path.to_owned(), loaded.clone());
++    loaded
+ }
+ 
+-pub(super) fn typescript(caches: &mut RuleCaches, path: &str) -> Result<Option<Arc<TsConfig>>, ()> {
++pub(super) fn typescript(caches: &mut RuleCaches, path: &str) -> TsConfigResult {
+     typescript_inner(caches, path, 32)
+ }
+ 
+-fn typescript_inner(
+-    caches: &mut RuleCaches,
+-    path: &str,
+-    remaining: usize,
+-) -> Result<Option<Arc<TsConfig>>, ()> {
++fn typescript_inner(caches: &mut RuleCaches, path: &str, remaining: usize) -> TsConfigResult {
+     if remaining == 0 {
+         return Err(());
+     }
+-    if let Some(config) = caches.tsconfigs.get(path) {
++    if let Some(config) = caches
++        .tsconfigs
++        .by_budget
++        .get(&remaining)
++        .and_then(|entries| entries.get(path))
++    {
+         return config.clone();
+     }
+-    // A cycle re-enters this sentinel and fails instead of recursing forever.
+-    caches.tsconfigs.insert(path.to_owned(), Err(()));
++    // Detect a cycle by path even though each recursive call has a new budget.
++    if !caches.tsconfigs.visiting.insert(path.to_owned()) {
++        return Err(());
++    }
+     let result = load_typescript(caches, path, remaining - 1).map(|config| config.map(Arc::new));
+-    caches.tsconfigs.insert(path.to_owned(), result.clone());
++    caches.tsconfigs.visiting.remove(path);
++    caches
++        .tsconfigs
++        .by_budget
++        .entry(remaining)
++        .or_default()
++        .insert(path.to_owned(), result.clone());
+     result
+ }
+ 
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver/rust_types.rs` (modified, +29/-4)
+```diff
+@@ -9,7 +9,9 @@ use tree_sitter::{Node, Parser};
+ 
+ use crate::domain::EntityId;
+ 
+-use super::{IndexStore, ResolutionSnapshot, RuleCaches, is_type_scope};
++use super::{
++    ConfigDependencies, ConfigScope, IndexStore, ResolutionSnapshot, RuleCaches, is_type_scope,
++};
+ 
+ #[derive(Default)]
+ pub(super) struct TypeCache {
+@@ -19,6 +21,17 @@ pub(super) struct TypeCache {
+     crate_directories: HashMap<String, Option<String>>,
+ }
+ 
++impl TypeCache {
++    /// Clears graph-derived type/import caches between convergence passes while
++    /// retaining `crate_directories` so `Cargo.toml` discovery stays consistent
++    /// with `config_deps`.
++    pub(super) fn reset_for_next_pass(&mut self) {
++        self.identities.clear();
++        self.imports.clear();
++        self.modules.clear();
++    }
++}
++
+ #[derive(Default)]
+ struct Imports {
+     named: HashMap<String, Option<String>>,
+@@ -84,6 +97,7 @@ fn identity_inner(
+                 source,
+                 caches.source_root.as_deref(),
+                 &mut caches.rust_types.crate_directories,
++                &mut caches.config_deps,
+             )
+         })
+         .clone();
+@@ -329,9 +343,10 @@ impl Module {
+         file: &str,
+         root: Option<&Path>,
+         directories: &mut HashMap<String, Option<String>>,
++        config_deps: &mut ConfigDependencies,
+     ) -> Self {
+         let parent = super::importing_dir(file);
+-        let crate_directory = nearest_crate(parent, root, directories);
++        let crate_directory = nearest_crate(parent, root, directories, config_deps);
+         let inferred = file
+             .rsplit_once("/src/")
+             .map(|(prefix, _)| format!("{prefix}/src"));
+@@ -420,6 +435,7 @@ fn nearest_crate(
+     directory: &str,
+     root: Option<&Path>,
+     cache: &mut HashMap<String, Option<String>>,
++    config_deps: &mut ConfigDependencies,
+ ) -> Option<String> {
+     let root = root?;
+     let mut current = directory;
+@@ -429,8 +445,17 @@ fn nearest_crate(
+             break found.clone();
+         }
+         visited.push(current.to_owned());
+-        if root.join(current).join("Cargo.toml").is_file() {
+-            break Some(current.to_owned());
++        let relative = slash_join(current, "Cargo.toml");
++        match std::fs::metadata(root.join(&relative)) {
++            Ok(metadata) if metadata.is_file() => {
++                config_deps.record_exists(ConfigScope::Rust, &relative);
++                break Some(current.to_owned());
++            }
++            Ok(_) => config_deps.record_missing(ConfigScope::Rust, &relative),
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
++                config_deps.record_missing(ConfigScope::Rust, &relative);
++            }
++            Err(_) => config_deps.record_io_error(ConfigScope::Rust),
+         }
+         if current.is_empty() {
+             break None;
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/pipeline.rs` (modified, +40/-1)
+```diff
+@@ -156,11 +156,22 @@ pub(super) struct TimedScan {
+     pub elapsed: Duration,
+ }
+ 
++#[cfg(test)]
+ pub(super) async fn index_workspace_with_snapshot(
+     context: &IndexingContext<'_>,
+     snapshot: Option<TimedScan>,
+     deferred: BTreeMap<CollectionKind, EngineError>,
+ ) -> Result<IndexResult, EngineError> {
++    index_workspace_with_snapshot_and_files_digest(context, snapshot, deferred)
++        .await
++        .map(|(result, _)| result)
++}
++
++pub(super) async fn index_workspace_with_snapshot_and_files_digest(
++    context: &IndexingContext<'_>,
++    snapshot: Option<TimedScan>,
++    deferred: BTreeMap<CollectionKind, EngineError>,
++) -> Result<(IndexResult, Option<String>), EngineError> {
+     validate_context(context, &deferred)?;
+     let mut operation = IndexOperationState {
+         extraction: context.extractor.start_operation(),
+@@ -256,7 +267,10 @@ pub(super) async fn index_workspace_with_snapshot(
+             embedding: None,
+         },
+     );
+-    Ok(result)
++    let unchanged_files_digest = (passes.len() == 1)
++        .then(|| passes[0].unchanged_files_digest.clone())
++        .flatten();
++    Ok((result, unchanged_files_digest))
+ }
+ 
+ pub(crate) async fn get_workspace_index_status(
+@@ -361,6 +375,7 @@ struct IndexPassResult {
+     stats: IndexWriteStats,
+     skipped: Vec<SkippedFile>,
+     skipped_counts: std::collections::BTreeMap<String, usize>,
++    unchanged_files_digest: Option<String>,
+ }
+ 
+ #[derive(Default)]
+@@ -520,6 +535,8 @@ async fn run_index_pass(
+         diff.deleted.len(),
+     );
+ 
++    let unchanged_files_digest = unchanged_files_watermark(context, &diff, &all_stored)?;
++
+     // Preparation-time skips join the samples the scan already collected.
+     skipped.append(&mut stats.skipped);
+     skipped.truncate(MAX_SKIPPED_FILE_SAMPLES);
+@@ -532,9 +549,28 @@ async fn run_index_pass(
+         stats,
+         skipped,
+         skipped_counts,
++        unchanged_files_digest,
+     })
+ }
+ 
++/// Computes the canonical file-store watermark only when graph resolution is
++/// enabled and no content or deletion mutations remain (mtime-only snapshot
++/// refreshes preserve id, path, status, entity count, and content hash).
++fn unchanged_files_watermark(
++    context: &IndexingContext<'_>,
++    diff: &DiffPlan,
++    all_stored: &[FileRecord],
++) -> Result<Option<String>, EngineError> {
++    if context.storage.graph_enabled() && diff.pending_count() == 0 && diff.deleted.is_empty() {
++        Ok(Some(crate::storage::files_watermark_digest(
++            all_stored,
++            context.signal.as_ref(),
++        )?))
++    } else {
++        Ok(None)
++    }
++}
++
+ fn delete_stale_files(
+     context: &IndexingContext<'_>,
+     deleted: &[FileRecord],
+@@ -3347,6 +3383,7 @@ mod tests {
+             },
+             skipped: Vec::new(),
+             skipped_counts: std::collections::BTreeMap::default(),
++            unchanged_files_digest: None,
+         };
+         let retry = IndexPassResult {
+             files_scanned: 1,
+@@ -3357,6 +3394,7 @@ mod tests {
+                 SkippedFileReason::Binary,
+             )],
+             skipped_counts: [("binary".to_owned(), 1)].into_iter().collect(),
++            unchanged_files_digest: None,
+         };
+ 
+         let result =
+@@ -3390,6 +3428,7 @@ mod tests {
+                 skipped_counts: [(skip_reason_key(reason).to_owned(), count)]
+                     .into_iter()
+                     .collect(),
++                unchanged_files_digest: None,
+             };
+         let passes = vec![
+             pass(
+```
+
+**File**: `rust/crates/zg-engine/src/pipelines/indexing/resolution_tests.rs` (modified, +1179/-0)
+```diff
+@@ -2237,3 +2237,1182 @@ fn csharp_global_qualifiers_wait_for_hidden_parent_types() {
+     resolve_pending(&store, Some(home.path()), None).expect("recovered sweep");
+     assert_eq!(call_target_files(&store, &owner), vec![library, library]);
+ }
++
++#[test]
++fn needs_resolution_sweep_skips_completed_sweeps_and_recovers_after_cancel_or_csproj_change() {
++    use super::graph_resolver::needs_resolution_sweep;
++
++    let home = tempfile::tempdir().expect("workspace");
++    for project in ["App", "Lib"] {
++        std::fs::create_dir(home.path().join(project)).expect("project directory");
++    }
++    let app_csproj = home.path().join("App/App.csproj");
++    std::fs::write(&app_csproj, "<Project/>").expect("app project");
++    std::fs::write(home.path().join("Lib/Lib.csproj"), "<Project/>").expect("lib project");
++    let store = open(&home.path().join("index"));
++    index_source(
++        &store,
++        "Lib/Worker.cs",
++        "class Worker { public static void Run() {} }",
++    );
++    let caller = index_source(
++        &store,
++        "App/Caller.cs",
++        "class Caller { void Go() { Worker.Run(); } }",
++    );
++    let owner = pending_call_owner(&store, caller, "Run");
++    store.clear_stale_resolutions().expect("clear build stale");
++
++    assert!(
++        needs_resolution_sweep(&store, Some(home.path()), None).expect("initial check"),
++        "fresh index requires an initial resolution sweep"
++    );
++
++    // A cancelled sweep must not mark completion so the next 0-change pass finishes it.
++    let cancelled = CancellationToken::new();
++    cancelled.cancel();
++    let error =
++        resolve_pending(&store, Some(home.path()), Some(&cancelled)).expect_err("cancelled sweep");
++    assert_eq!(error.code(), crate::EngineError::CANCELLED);
++    assert!(
++        needs_resolution_sweep(&store, Some(home.path()), None).expect("post-cancel check"),
++        "cancelled sweep must leave sweep pending"
++    );
++
++    // A completed sweep clears the requirement when nothing changes on disk.
++    resolve_pending(&store, Some(home.path()), None).expect("complete sweep");
++    assert!(
++        !needs_resolution_sweep(&store, Some(home.path()), None).expect("post-sweep check"),
++        "unchanged workspace skips redundant sweeps"
++    );
++    assert!(
++        call_target_files(&store, &owner).is_empty(),
++        "without ProjectReference, cross-project call stays unresolved"
++    );
++
++    // Updating .csproj out of band (with 0 source edits) must trigger a new sweep.
++    std::fs::write(
++        &app_csproj,
++        r#"<Project><ItemGroup><ProjectReference Include="../Lib/Lib.csproj"/></ItemGroup></Project>"#,
++    )
++    .expect("add project reference");
++    assert!(
++        needs_resolution_sweep(&store, Some(home.path()), None).expect("csproj change check"),
++        "out-of-band .csproj edit must request a sweep"
++    );
++    resolve_pending(&store, Some(home.path()), None).expect("csproj recovery sweep");
++    assert!(
++        !needs_resolution_sweep(&store, Some(home.path()), None).expect("settled after csproj"),
++        "settled again after updating project fingerprint"
++    );
++    assert_eq!(call_target_files(&store, &owner).len(), 1);
++}
++
++#[test]
++fn single_sweep_converges_java_static_import_and_same_page_ts_inheritance() {
++    use super::graph_resolver::needs_resolution_sweep;
++
++    // 1. Java static import must disambiguate the bare call in a single sweep.
++    let java_home = tempfile::tempdir().expect("java workspace");
++    let java_store = open(java_home.path());
++    let util = index_source(
++        &java_store,
++        "com/acme/Util.java",
++        "package com.acme;\n\npublic class Util {\n  public static void work() {}\n}\n",
++    );
++    index_source(
++        &java_store,
++        "com/acme/Helper.java",
++        "package com.acme;\n\npublic class Helper {\n  public static void work() {}\n}\n",
++    );
++    let app = index_source(
++        &java_store,
++        "com/acme/App.java",
++        "package com.acme;\n\nimport static com.acme.Util.work;\n\nclass App {\n  void run() {\n    work();\n  }\n}\n",
++    );
++    let java_owner = pending_call_owner(&java_store, app, "work");
++    resolve_pending(&java_store, None, None).expect("single java sweep");
++    assert_eq!(
++        call_target_files(&java_store, &java_owner),
++        vec![util],
++        "Java static import call must converge in one sweep before sweep_complete is set"
++    );
++    assert!(!needs_resolution_sweep(&java_store, None, None).expect("java settled"));
++
++    // 2. TypeScript import + extends + super call on the SAME page (0 padding) must converge in one sweep.
++    let ts_home = tempfile::tempdir().expect("ts workspace");
++    let ts_store = open(ts_home.path());
++    let base = index_source(&ts_store, "base.ts", "export class Part { layout() {} }\n");
++    index_source(&ts_store, "other.ts", "export class Part {}\n");
++    let child = index_source(
++        &ts_store,
++        "child.ts",
++       
 ```
 
 ---
 
-### Incident Patch 3: `9cd83a49` (2026-12-25)
-**Commit Message**: fix(rg): align hidden Git traversal and embedded CLI output with ripgrep (#567)
+### Incident Patch 2: `88dc3af0` (2026-12-29)
+**Commit Message**: fix(benchmarks): correct retrieval labels and require exact pilot file paths (#519)
 
-**File**: `rust/Cargo.lock` (modified, +10/-10)
-```diff
-@@ -2264,7 +2264,7 @@ checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
- [[package]]
- name = "globset"
- version = "0.4.22"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "aho-corasick",
-  "bstr",
-@@ -2276,7 +2276,7 @@ dependencies = [
- [[package]]
- name = "grep"
- version = "0.4.2"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "grep-cli",
-  "grep-matcher",
-@@ -2289,7 +2289,7 @@ dependencies = [
- [[package]]
- name = "grep-cli"
- version = "0.1.13"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "bstr",
-  "globset",
-@@ -2302,15 +2302,15 @@ dependencies = [
- [[package]]
- name = "grep-matcher"
- version = "0.1.10"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "memchr",
- ]
- 
- [[package]]
- name = "grep-pcre2"
- version = "0.1.11"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "grep-matcher",
-  "log",
-@@ -2320,7 +2320,7 @@ dependencies = [
- [[package]]
- name = "grep-printer"
- version = "0.3.2"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "bstr",
-  "grep-matcher",
-@@ -2334,7 +2334,7 @@ dependencies = [
- [[package]]
- name = "grep-regex"
- version = "0.1.15"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "bstr",
-  "grep-matcher",
-@@ -2346,7 +2346,7 @@ dependencies = [
- [[package]]
- name = "grep-searcher"
- version = "0.1.18"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "bstr",
-  "encoding_rs",
-@@ -2670,7 +2670,7 @@ dependencies = [
- [[package]]
- name = "ignore"
- version = "0.4.35"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "crossbeam-deque",
-  "globset",
-@@ -4438,7 +4438,7 @@ dependencies = [
- [[package]]
- name = "ripgrep"
- version = "16.0.0"
--source = "git+https://github.com/zvec-ai/ripgrep.git?rev=d4036f6bc1a8eb72c86f138aca0d0e781b03b8be#d4036f6bc1a8eb72c86f138aca0d0e781b03b8be"
-+source = "git+https://github.com/zvec-ai/ripgrep.git?rev=933f73f0d4426b9422784cab550f11e561452680#933f73f0d4426b9422784cab550f11e561452680"
- dependencies = [
-  "anyhow",
-  "bstr",
-```
+* fix(benchmarks): correct retrieval labels and compare evidence at fixed byte budgets
 
-**File**: `rust/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ publish = false
- 
- [workspace.dependencies]
- # Use the same ripgrep core for the process CLI and structured searches.
--ripgrep = { git = "https://github.com/zvec-ai/ripgrep.git", rev = "d4036f6bc1a8eb72c86f138aca0d0e781b03b8be", features = ["pcre2"] }
-+ripgrep = { git = "https://github.com/zvec-ai/ripgrep.git", rev = "933f73f0d4426b9422784cab550f11e561452680", features = ["pcre2"] }
- # Use the exact unmodified upstream revision validated by the PDF PoC.
- liteparse = { git = "https://github.com/run-llama/liteparse.git", rev = "89735b9fe99dfa493008a21706b48e3309792da8", default-features = false }
- liteparse-pdfium = { git = "https://github.com/run-llama/liteparse.git", rev = "89735b9fe99dfa493008a21706b48e3309792da8" }
-```
+* docs(benchmarks): explain reviewed scoring, exclusions and replay limits
 
-**File**: `rust/crates/zg-cli/lite/tests/cli.rs` (modified, +104/-15)
+* fix(benchmarks): remove fixed reading budgets from retrieval scoring
+
+Use the full preview for scoring and keep output bytes as measurements. Validate optional evidence roles independently so older SWE reports remain comparable.
+
+* docs(benchmarks): clarify that output size is a measurement
+
+* fix(benchmarks): correct Quarry callback and API labels and bind traces to Gold
+
+Pin Quarry v3 to v2. Include the stored dialer type and score only the two public API comments for the documentation query. Keep the published projection and validate historical reports against their own revision.
+
+Bind new stage summaries to the Gold checksum. Check per-call eligibility and target identities before showing coverage, and keep quality scores available when trace evidence is stale.
+
+* docs(benchmarks): describe Quarry v3 and stage replay checks
+
+* fix(benchmarks): bind stage traces to responses and report per-metric counts accurately
+
+Check the raw res
+
+**File**: `.github/scripts/retrieval-pr-comment.mjs` (modified, +60/-29)
 ```diff
-@@ -23,6 +23,21 @@ impl Fixture {
-         })
-     }
- 
-+    fn register_storage(&self, name: &str) -> Result<(), Box<dyn Error>> {
-+        let root = self.root.path().canonicalize()?;
-+        let storage = root.join(name).canonicalize()?;
-+        let config = self.home.path().join(".zvec-grep");
-+        fs::create_dir(&config)?;
-+        fs::write(
-+            config.join("config.json"),
-+            serde_json::to_vec(&serde_json::json!({
-+                "version": 1,
-+                "workspaceStorage": {root.to_str().expect("UTF-8 root"): storage}
-+            }))?,
-+        )?;
-+        Ok(())
-+    }
-+
-     fn run(&self, program: &str, args: &[&str], status: i32) -> Output {
-         self.run_in(self.root.path(), program, args, status)
-     }
-@@ -85,7 +100,29 @@ fn only_a_route_flag_selects_rg() -> Result<(), Box<dyn Error>> {
+@@ -14,13 +14,18 @@ import {
+   PDF_MODEL,
+   PDF_CORPUS_ID,
+   validatePdfIdentity,
++  validatePdfReview,
+ } from "../../benchmarks/zg-retrieval/reports/pdf.mjs";
+ import { QA_SCORING } from "../../benchmarks/zg-retrieval/core/suite.mjs";
+ import { sha256 } from "../../benchmarks/zg-retrieval/core/io.mjs";
+ import { validateIndexCounts } from "../../benchmarks/zg-retrieval/core/index-counts.mjs";
+ import { validateIndexSettings } from "../../benchmarks/zg-retrieval/core/index-settings.mjs";
+-import { pilotCorpusIds } from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
+ import {
++  pilotCorpusIds,
++  pilotDisputes,
++} from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
++import {
++  LEGACY_PILOT_QA_SCORING,
+   PILOT_FILE_RECALL_METRICS,
+   PILOT_NAMES,
+   PILOT_QA_SCORING,
+@@ -256,9 +261,10 @@ function comparisonSuites({ includesAacr, includesPdf }) {
+   ];
  }
  
- #[test]
--fn directory_search_without_a_home_still_excludes_internal_files() -> Result<(), Box<dyn Error>> {
-+fn embedded_help_and_version_use_the_release_number() -> Result<(), Box<dyn Error>> {
-+    let fixture = Fixture::new()?;
-+    let short = String::from_utf8(fixture.run(ZG, &["--rg", "-V"], 0).stdout)?;
-+    let version = short
-+        .trim_end()
-+        .strip_prefix("ripgrep ")
-+        .expect("rg version");
-+    assert_eq!(version.split('.').count(), 3);
-+    assert!(version.split('.').all(|part| part.parse::<u32>().is_ok()));
-+    for flag in ["--version", "-h", "--help"] {
-+        let output = fixture.run(ZG, &["--rg", flag], 0);
-+        assert!(output.stdout.starts_with(short.as_bytes()), "{flag}");
-+        assert!(output.stderr.is_empty());
-+    }
-+    let man = String::from_utf8(fixture.run(ZG, &["--rg", "--generate", "man"], 0).stdout)?;
-+    assert!(man.contains(&format!("\"{version}\"")));
-+    assert!(!man.contains(" (rev "));
-+    Ok(())
-+}
-+
-+#[test]
-+fn unrestricted_search_includes_git_but_excludes_storage_without_a_home()
-+-> Result<(), Box<dyn Error>> {
-     let fixture = Fixture::new()?;
-     let root = fixture.root.path();
-     for name in [".git", ".zvec-grep"] {
-@@ -97,10 +134,21 @@ fn directory_search_without_a_home_still_excludes_internal_files() -> Result<(),
-         .current_dir(root)
-         .env_remove("HOME")
-         .env_remove("USERPROFILE")
--        .args(["--rg", "--no-config", "-uu", "-l", "needle"])
-+        .args([
-+            "--rg",
-+            "--no-config",
-+            "-uu",
-+            "--sort",
-+            "path",
-+            "-l",
-+            "needle",
-+        ])
-         .output()?;
-     assert!(output.status.success(), "{output:?}");
--    assert_eq!(output.stdout, b"visible\n");
-+    assert_eq!(
-+        String::from_utf8(output.stdout)?.replace('\\', "/"),
-+        ".git/private\nvisible\n"
+-// Schema 4 spans two scoring protocols. Identify the historical harness by
+-// its pinned suite blob without importing code from the workflow run.
++// Identify the scoring rules from pinned files without loading harness code.
++// #546 switched code to line coverage before the reviewed pilot labels landed.
+ const V2_SUITE_BLOB = "5d78048992cf88c13b3ac89fda2c16f37a45d5fb";
++const UNREVIEWED_PILOT_CONFIG = "3863365b426299353de38d0426730e8c57159a9d";
+ const V2_QA_SCORING = { version: 2, entity_match: "contains" };
+ const V2_PILOT_QA_SCORING = {
+   ...V2_QA_SCORING,
+@@ -274,6 +280,7 @@ export function validateComparison(
+     includesPdf = false,
+     includesAacr = false,
+     aacrGoldBlob,
++    pilotConfigBlob,
+     scoringVersion = report.qa_scoring?.version ??
+       report.pilot_qa_scoring?.version,
+   } = {},
+@@ -367,7 +374,11 @@ export function validateComparison(
+   );
+   const qaScoring = scoringVersion === 2 ? V2_QA_SCORING : QA_SCORING;
+   const pilotScoring =
+-    scoringVersion === 2 ? V2_PILOT_QA_SCORING : PILOT_QA_SCORING;
++    scoringVersion === 2
++      ? V2_PILOT_QA_SCORING
++      : pilotConfigBlob === UNREVIEWED_PILOT_CONFIG
++        ? LEGACY_PILOT_QA_SCORING
++        : PILOT_QA_SCORING;
+   const hasQa =
+     Object.hasOwn(report, "qa_scoring") ||
+     report.rows.some(
+@@ -406,10 +417,12 @@ export function validateComparison(
+   for (const [name, gold] of Object.entries(goldIdentities)) {
+     if (!(includesAacr && name === "aacr")) {
+       assert.ok(PILOT_NAMES.includes(name), "Unknown pilot Gold identity");
+-      assert.equal(
+-        gold?.id,
+-        `${PILOT_SUITES[name].suite}-entity-v${PILOT_SUITES[name].goldVersion}`,
+-      );
++      const { suite, goldVersion, baseGoldVersion } = PILOT_SUITES[name];
++      const version =
++        pilotScoring === PILOT_QA_SCORING
++          ? goldVersion
++          : (baseGoldVersion ?? goldVersion);
++      assert.equal(gold?.id, `${suite}-entity-v${version}`);
+     }
+     assert.match(
+       gold?.sha256 ?? "",
+@@ -485,6 +498,7 @@ export function validateComparison(
+     }
+   }
+   for (const suite of suites) {
++    const disputes = pilotDisputes(suite, pilotQaGold[suite]?.id);
+     for (const mode of ["hybrid", "fts", "vector"]) {
+       const matches = report.rows.filter(
+         (row) => row?.suite === suite && row.mode === mode,
+@@ -520,6 +534,17 @@ export function validateComparison(
+         };
+       }
+       const validated = { suite, mode, model, metrics };
++      if (suite === "pdf" && row.review_diagnostic !== undefined)
++        validated.review_diagnostic = Object.fromEntries(
++          ["baseline", "candidate"].map((side) => [
++            side,
++            validatePdfReview(
++              row.review_diagnostic?.[side],
++              pdfIdentity.profile,
++              metrics.page_recall_at_10[side],
++            ),
++          ]),
++        );
+       if (hasControls && suite === "aacr")
+         validated.controls = validateLegacyControls(row, legacy.controls);
+       else
+@@ -544,6 +569,13 @@ export function validateComparison(
+             ? legacy.scope.semantic_queries
+             : PILOT_SUITES[suite].taskCount;
+         assert.ok(diagnostic, "Missing pilot Entity diagnostic");
++        if (disputes?.excluded.length)
++          for (const side of ["baseline", "candidate"])
++            assert.equal(
++              diagnostic[side]?.eligible_tasks,
++              disputes.eligible,
++              `Reviewed ${PILOT_SUITES[suite].report.comparison} scores require ${disputes.eligible} undisputed questions`,
++            );
+         if (suite === "aacr")
+           assert.ok(
+             diagnostic.baseline && diagnostic.candidate,
+@@ -567,6 +599,11 @@ export function validateComparison(
+       rows.push(validated);
+     }
+   }
++  if (includesPdf)
++    assert.ok(
++      [0, 3].includes(rows.filter((row) => row.review_diagnostic).length),
++      "Incomplete PDF review diagnostics",
 +    );
-     assert!(output.stderr.is_empty());
- 
-     let config = fixture.home.path().join(".zvec-grep");
-@@ -139,28 +187,69 @@ fn raw_pdf_search_uses_pcre2_without_opening_an_index() -> Result<(), Box<dyn Er
- #[test]
- fn hidden_files_do_not_expose_workspace_storage() -> Result<(), Box<dyn Error>> {
-     let fixture = Fixture::new()?;
--    let root = fixture.root.path().canonicalize()?;
-+    let root = fixture.root.path();
-     fs::write(root.join(".visible"), "needle")?;
-     for name in [".git", ".zvec-grep", "store"] {
-         fs::create_dir(root.join(name))?;
-         fs::write(root.join(name).join("private"), "needle")?;
-     }
--    let config = fixture.home.path().join(".zvec-grep");
--    fs::create_dir(&config)?;
--    fs::write(
--        config.join("config.json"),
--        serde_json::to_vec(&serde_json::json!({
--            "version": 1,
--            "workspaceStorage": {root.to_str().expect("UTF-8 root"): root.join("store")}
--        }))?,
--    )?;
--    let output = fixture.run(ZG, &["--rg", "--hidden", "--files"], 0);
--    assert_eq!(output.stdout, b".visible\n");
-+    fixture.register_storage("store")?;
-+    for mode in ["direct", "server"] {
-+        let output = fixture.run(
-+            ZG,
-+            &[
-+                "--mode", mode, "--rg", "--hidden", "--files", "--sort", "path",
-+            ],
-+            0,
-+        );
-+        assert_eq!(
-+            String::from_utf8(output.stdout)?.replace('\\', "/"),
-+            ".git/private\n.visible\n"
-+        );
-+        let ordinary = fixture.run(ZG, &["--mode", mode, "--rg", "--files"], 1);
-+        assert!(ordinary.stdout.is_empty());
-+    }
-     let named = fixture.run(ZG, &["--rg", "needle", "store/private"], 0);
-     assert_eq!(named.stdout, b"needle\n");
-     Ok(())
- }
- 
-+#[test]
-+fn git_aliases_still_exclude_registered_storage() -> Result<(), Box<dyn Error>> {
-+    let fixture = Fixture::new()?;
-+    let root = fixture.root.path();
-+    fs::create_dir_all(root.join(".git/store"))?;
-+    fs::create_dir_all(root.join("src/store"))?;
-+    fs::write(root.join(".git/HEAD"), "needle")?;
-+    fs::write(root.join(".git/store/private"), "needle")?;
-+    fs::write(root.join("src/store/public"), "needle")?;
-+    fixture.register_storage(".git/
+   // Whitelist data passed to the trusted renderer; artifact Markdown and URLs
+   // are never published, interpreted as code, or used to choose the target PR.
 ```
 
-**File**: `rust/crates/zg-cli/src/help.rs` (modified, +3/-1)
+**File**: `.github/scripts/retrieval-pr-comment.test.mjs` (modified, +94/-3)
 ```diff
-@@ -241,7 +241,9 @@ Use zg --rg --help for ripgrep's full flag list, including -P (PCRE2),
- With no path, ripgrep searches piped input or the current directory.
- Use -e for a pattern beginning with a dash and -- before literal paths.
- For file listings, use -0/--null for NUL separators or --sort path for
--sorted output. Recursive discovery skips .git and workspace storage.
-+sorted output. Recursive discovery skips workspace storage.
-+Ripgrep treats .git as hidden. Use --hidden to include hidden paths
-+or -uu to also disable ignore rules.
- Exit codes are 0 for matches, 1 for no matches and 2 for errors.
- 
- In a Git worktree, use --rev <rev> to search files tracked at a local commit.
-```
-
-**File**: `rust/crates/zg-cli/tests/cli_help.rs` (modified, +2/-0)
-```diff
-@@ -116,6 +116,8 @@ fn search_help_describes_preview_modes_and_stable_defaults() {
-     assert!(help.contains("-0/--null"));
-     assert!(help.contains("zg --rg --help"));
-     assert!(help.contains("--sort path"));
-+    assert!(help.contains("Recursive discovery skips workspace storage"));
-+    assert!(help.contains("Ripgrep treats .git as hidden"));
-     assert!(help.contains("default: short"));
-     assert!(help.contains("Image hits show one ranked path per line by default"));
-     assert!(help.contains("--preview detail for image format and byte count"));
-```
-
-**File**: `rust/crates/zg-cli/tests/rg_files.rs` (modified, +21/-21)
-```diff
-@@ -99,8 +99,8 @@ fn size_limited_scans_exclude_storage_unless_files_are_named() -> Result<(), Box
-     ];
-     let directories = ["keep.txt", ".git", ".zvec-grep", "registered-storage"];
-     let cases: &[(&[&str], &[&str])] = &[
--        (&[], &["keep.txt"]),
--        (&directories, &["keep.txt"]),
-+        (&[], &[".git/private.txt", "keep.txt"]),
-+        (&directories, &[".git/private.txt", "keep.txt"]),
-         (&explicit, &explicit),
-     ];
-     for &(inputs, expected) in cases {
-@@ -145,27 +145,27 @@ fn recursive_search_prunes_aliases_of_internal_directories() -> Result<(), Box<d
- 
-     let root = TempDir::new()?;
-     fs::write(root.path().join("public.txt"), "needle")?;
--    for (name, alias) in [(".git", "vcs"), (".zvec-grep", "index")] {
--        let dir = root.path().join(name);
--        fs::create_dir_all(dir.join("nested"))?;
--        fs::write(dir.join("private.txt"), "needle")?;
--        fs::write(dir.join("nested/doc"), "needle")?;
--        symlink(name, root.path().join(alias))?;
--        for threads in ["-j1", "-j4"] {
--            for (base, input) in [(root.path(), alias), (dir.as_path(), ".")] {
--                let output = list_files(base, &["-uu", threads, input]);
--                assert_eq!(output.status.code(), Some(1), "{input:?}: {output:?}");
--                assert!(output.stdout.is_empty() && output.stderr.is_empty());
--            }
--            let upper = name.to_ascii_uppercase();
--            if root.path().join(&upper).is_dir() {
--                let output = list_files(root.path(), &["-uu", threads, &upper]);
--                assert_eq!(output.status.code(), Some(1), "{upper}: {output:?}");
--            }
-+    let name = ".zvec-grep";
-+    let alias = "index";
-+    let dir = root.path().join(name);
-+    fs::create_dir_all(dir.join("nested"))?;
-+    fs::write(dir.join("private.txt"), "needle")?;
-+    fs::write(dir.join("nested/doc"), "needle")?;
-+    symlink(name, root.path().join(alias))?;
-+    for threads in ["-j1", "-j4"] {
-+        for (base, input) in [(root.path(), alias), (dir.as_path(), ".")] {
-+            let output = list_files(base, &["-uu", threads, input]);
-+            assert_eq!(output.status.code(), Some(1), "{input:?}: {output:?}");
-+            assert!(output.stdout.is_empty() && output.stderr.is_empty());
-+        }
-+        let upper = name.to_ascii_uppercase();
-+        if root.path().join(&upper).is_dir() {
-+            let output = list_files(root.path(), &["-uu", threads, &upper]);
-+            assert_eq!(output.status.code(), Some(1), "{upper}: {output:?}");
-         }
--        let explicit = format!("{alias}/private.txt");
--        assert_files(&list_files(root.path(), &[&explicit]), &[&explicit]);
-     }
-+    let explicit = format!("{alias}/private.txt");
-+    assert_files(&list_files(root.path(), &[&explicit]), &[&explicit]);
-     assert_files(&list_files(root.path(), &["-uuL"]), &["public.txt"]);
-     Ok(())
- }
-```
-
-**File**: `rust/crates/zg-engine/pattern/src/cli.rs` (modified, +3/-2)
-```diff
-@@ -4,7 +4,7 @@ use std::{ffi::OsString, path::Path, process::ExitCode};
- 
- use crate::{
-     modified::{in_modified_range, parse_modified_time},
--    selection::{StorageExclusions, workspace_filter},
-+    selection::{StorageExclusions, filter_entries},
+@@ -17,6 +17,7 @@ import { summarizeIndexCounts } from "../../benchmarks/zg-retrieval/core/index-c
+ import { summarizeIndexSettings } from "../../benchmarks/zg-retrieval/core/index-settings.mjs";
+ import { pilotCorpusIds } from "../../benchmarks/zg-retrieval/expansion/datasets.mjs";
+ import {
++  LEGACY_PILOT_QA_SCORING,
+   PILOT_FILE_RECALL_METRICS,
+   PILOT_QA_SCORING,
+   PILOT_SUITES,
+@@ -104,7 +105,7 @@ function addPilotQa(payload, name) {
+     sha256: "a".repeat(64),
+   };
+   const diagnostic = {
+-    eligible_tasks: 1,
++    eligible_tasks: name === "quarry" ? 18 : 1,
+     entity: {
+       ...Object.fromEntries(QA_ENTITY_METRICS.map(([, key]) => [key, 0.25])),
+       metric_task_counts: Object.fromEntries(
+@@ -154,6 +155,21 @@ const report = {
  };
+ for (const name of Object.keys(PILOT_SUITES)) addPilotQa(report, name);
  
- /// Run native rg once, before installing a process logger. Only a worktree
-@@ -35,7 +35,8 @@ pub fn run_pattern_cli(
-         );
-         let paths = plan.selection().paths;
-         if after.is_some() || before.is_some() || paths.len() != 1 || paths[0].is_dir() {
--            let include = workspace_filter(&root, paths, storage(&root)?);
-+            // Let rg handle .git like any other hidden directory.
-+            let include = filter_entries(&root, paths, storage(&root)?, &[".zvec-grep"]);
-             plan.filter_entry(move |entry| {
-                 include(entry)
-                     && (entry.is_stdin()
-```
-
-**File**: `rust/crates/zg-engine/pattern/src/selection.rs` (modified, +31/-18)
-```diff
-@@ -2,6 +2,7 @@
- 
- use std::{
-     collections::HashSet,
-+    ffi::OsStr,
-     fs, io,
-     path::{Component, Path, PathBuf},
- };
-@@ -206,14 +207,37 @@ pub fn resolve_match_path(root: &Path, path: &Path) -> PathBuf {
-     resolved
- }
- 
--/// The walker bypasses its filter for explicit roots. Resolve aliases once
--/// per directory argument and prune their children. Explicit files still win.
-+/// Structured searches always skip Git metadata and workspace storage.
- pub fn workspace_filter(
-     root: &Path,
-     inputs: &[PathBuf],
-     storage: StorageExclusions,
- ) -> impl Fn(&ignore::DirEntry) -> bool + Send + Sync + 'static {
--    let internal = move |path: &Path| is_hard_ignored_path(path) || storage.contains(path, false);
-+    filter_entries(root, inputs, storage, &HARD_IGNORED_DIRECTORIES)
-+}
++test("publisher requires 18 undisputed Quarry questions on both sides", () => {
++  const value = structuredClone(report);
++  const pair = value.rows.find((r) => r.suite === "quarry").entity_diagnostic;
++  const checked = validateComparison(value, request);
++  assert.deepEqual(
++    checked.rows.find((r) => r.suite === "quarry").entity_diagnostic,
++    pair,
++  );
++  for (const side of ["baseline", "candidate"]) {
++    pair[side].eligible_tasks = 20;
++    assert.throws(() => validateComparison(value, request), /18 undisputed/);
++    pair[side].eligible_tasks = 18;
++  }
++});
 +
-+/// The walker bypasses its filter for explicit roots. Prune children of
-+/// excluded directory arguments while keeping explicitly named files.
-+pub(crate) fn filter_entries(
-+    root: &Path,
-+    inputs: &[PathBuf],
-+    storage: StorageExclusions,
-+    excluded: &'static [&str],
-+) -> impl Fn(&ignore::DirEntry) -> bool + Send + Sync + 'static {
-+    // A parent path or symlink can change the spelling of a storage path,
-+    // but directory traversal still yields its actual final component.
-+    let storage_names = storage
-+        .0
-+        .iter()
-+        .filter_map(|path| path.file_name())
-+        .map(OsStr::to_os_string)
-+        .collect::<HashSet<_>>();
-+    let ignored = move |name: &OsStr| excluded.iter().any(|dir| name == *dir);
-+    let internal = move |path: &Path| {
-+        path.components()
-+            .any(|c| matches!(c, Component::Normal(name) if ignored(name)))
-+            || storage.contains(path, false)
-+    };
-     let mut blocked = HashSet::new();
-     let root = root.to_path_buf();
-     let roots = inputs
-@@ -243,27 +267,16 @@ pub fn workspace_filter(
-         // The parent already passed the filter. No allocation or metadata
-         // lookup is needed for an ordinary file.
-         if !entry.path_is_symlink() && entry.file_type().is_some_and(|kind| kind.is_file()) {
--            return !HARD_IGNORED_DIRECTORIES
--                .iter()
--                .any(|name| entry.file_name() == *name);
-+            return !ignored(entry.file_name());
-         }
-         let full = root.join(path);
-+        let may_alias_storage =
-+            entry.path_is_symlink() || storage_names.contains(entry.file_name());
-         !(internal(&full)
--            || (entry.path_is_symlink() && full.canonicalize().is_ok_and(|real| internal(&real))))
-+            || (may_alias_storage && full.canonicalize().is_ok_and(|real| internal(&real))))
-     }
- }
+ function fiveSuiteReport(profile = "small") {
+   const value = structuredClone(report);
+   value.schema_version = 4;
+@@ -175,6 +191,7 @@ function fiveSuiteReport(profile = "small") {
  
--fn is_hard_ignored_path(path: &Path) -> bool {
--    path.components().any(|component| {
--        let Component::Normal(name) = component else {
--            return false;
--        };
--        HARD_IGNORED_DIRECTORIES
--            .iter()
--            .any(|directory| name == *directory)
--    })
--}
+ // Scoring metadata and Quarry Hybrid row from #540, run 50242374815.
+ const v2Blob = "5d78048992cf88c13b3ac89fda2c16f37a45d5fb";
++const unreviewedConfig = "3863365b426299353de38d0426730e8c57159a9d";
+ const { quarry, ...v2Metadata } = JSON.parse(
+   await readFile(
+     new URL(
+@@ -192,27 +209,48 @@ test("schema 4 publishing follows the pinned scoring protocol", async (t) => {
+   );
+   const current = fiveSuiteReport();
+   current.qa_scoring = { ...QA_SCORING };
++  const unreviewed = {
++    ...historical,
++    qa_scoring: current.qa_scoring,
++    pilot_qa_scoring: LEGACY_PILOT_QA_SCORING,
++  };
+   const checked = validateComparison(historical, request, {
+     includesPdf: true,
+   });
+   assert.equal(checked.rows.length, 15);
+   assert.deepEqual(checked.qa_scoring, v2Metadata.qa_scoring);
+   assert.deepEqual(checked.pilot_qa_scoring, v2Metadata.pilot_qa_scoring);
+-  for (const [value, blob, expected] of [
++  for (const [value, blob, expected, config] of [
+     [historical, v2Blob, /Entity scoring v2 requires full byte coverage/],
++    [
++      unreviewed,
++      undefined,
++      /Entity scoring v3 requires full line coverage/,
++      unreviewedConfig,
++    ],
+     [current, undefined, /Entity scoring v3 requires full line coverage/],
+     [historical, undefined, /Failed \/ incomplete/],
+     [current, v2Blob, /Failed \/ incomplete/],
++    [current, undefined, /Failed \/ incomplete/, unreviewedConfig],
++    [unreviewed, undefined, /Failed \/ incomplete/],
++    [
++      { ...current, pilot_qa_gold: unreviewed.pilot_qa_gold },
++      undefined,
++      /Failed \/ incomplete/,
++    ],
+   ]) {
+     const x = await fixture(t);
+     x.workflow = currentWorkflow;
+     x.suiteBlob = blob;
++    x.configBlob = config;
+     await x.write("comparison/summary.json", value);
+     await publish(x);
+     const body = x.messages()[0][1].body;
+     assert.match(body, expected);
+     if (value === historical && blob === v2Blob)
+       assert.doesNotMatch(body, /full line coverage/);
++    if (value === unreviewed && config === unreviewedConfig)
++      assert.doesNotMatch(body, /disputed queries|exact relative paths/);
+   }
+   for (const [swe, pilot] of [
+     [historical, current],
+@@ -238,6 +276,7 @@ function legacyReport({ pdf = true, queries = 10 } = {}) {
+   const value = pdf ? fiveSuiteReport() : structuredClone(report);
+   value.schema_version = pdf ? 3 : 2;
+   value.pilot_qa_scoring = structuredClone(v2Metadata.pilot_qa_scoring);
++  value.pilot_qa_gold = structuredClone(v2Metadata.pilot_qa_gold);
+   value.aacr_scope = {
+     run_queries: queries,
+     semantic_queries: queries === 7 ? 6 : 8,
+@@ -259,10 +298,11 @@ function legacyReport({ pdf = true, queries = 10 } = {}) {
+     baseline: { file_recall_at_10: 1, entity_recall_at_10: 1 },
+     candidate: { file_recall_at_10: 0.5, entity_recall_at_10: null },
+   });
+-  for (const row of report.rows.filter((row) => row.suite === "quarry"))
++  for (const row of report.rows.filter((row) => row.suite === "beir"))
+     value.rows.push({
+       ...structuredClone(row),
+       suite: "aacr",
++      model: models.sweqa,
+       lookup_control: control("Q09"),
+       ...(queries === 10
+         ? { additional_lookup_controls: [control("Q213")] }
+@@ -495,6 +535,21 @@ test("current pinned workflow requires all fifteen rows and validates PDF identi
+   const x = await fixture(t);
+   x.workflow = currentWorkflow;
+
+```
+
+**File**: `benchmarks/zg-retrieval/AGENTS.md` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++# Retrieval-only benchmark
++
++Apply the [benchmark rules](../AGENTS.md) and [QA authoring and matching guide](../docs/benchmark-gold-authoring-and-matching.md) to this suite.
++
++## Reviewing questions and Gold
++
++- Read the original query and check its premise against the pinned source. If the source contradicts it, record the dispute and evidence. Keep the query in the run and explain any exclusion from reviewed scores.
++- Check File and Entity targets separately. Cite the source location that answers the question. For example, a query about a documented API guarantee needs the relevant documentation. A caller or an implementation that shares the keywords may only provide context.
++- Check for missing answers in the declared annotation sources. Distinguish direct evidence from supporting material. State which alternatives are interchangeable and which pieces must be retrieved together. Record unresolved spans without guessing.
++- Never derive Gold from a search engine's rankings. If saved results suggest an omission, review the source independently of mode and rank, record the review scope and retain the published labels.
++
++## Changing scoring or reports
++
++- Match the full repository-relative path and preserve native ranks. Keep legacy matching confined to explicitly labeled historical comparisons. Do not tune labels, exclusions or scoring to favor a mode.
++- Keep each metric's denominator and reasons for unscored cases in JSON. Show scores in comparison tables. Assign zero only to a confirmed miss in valid results.
++- Check that stage evidence belongs to the same Gold and raw responses as the report. When it cannot be verified, show unavailable coverage and preserve the retrieval scores.
++- Cover a correction with both a true match and a plausible false match, or a valid and an invalid artifact for report changes. Run the relevant suite tests.
++- Version changes to questions, Gold or scoring semantics. In the PR, cite the evidence, explain which results change and compare old and new rules on identical saved responses when available. Describe any limits of the replay. Do not attribute rescoring gains to the search engine.
+```
+
+**File**: `benchmarks/zg-retrieval/README.md` (modified, +8/-1)
+```diff
+@@ -84,14 +84,20 @@ The frozen small selection uses annotation metadata, not retrieval scores. Both
+ | Code/text File/Entity Hit@1/5/10, Recall@1/5/10, MRR@10, nDCG@10 | Average five calls within each question, then give scored questions equal weight. PR SWE-QA20 rows use QA diagnostic labels; legacy File scores stay separate. |
+ | PDF File MRR@10; Page Recall@10, MRR@10, nDCG@10, Recall@100, MRR@100 | Give every selected query's single call equal weight within each mode (50 small / 318 full). File ranks retain native entity positions; page ranks are independent, distinct-page positions. Original positive grades define relevance; nDCG uses the original linear grades. Page MRR@100 averages reciprocal ranks across queries using the first 100 exported pages; Page MRR@10 uses the first ten. |
+ | Stable Top 10 | Code/text: the five ordered public result locations match exactly. PDF: N/A; one call does not measure repeat stability. |
+-| Mean output (KiB) | Public MCP text or PDF CLI stdout UTF-8 bytes / 1024. Use successful fifth calls for code/text and the sole successful call per query/mode for PDF. |
++| Mean output (KiB) | Public MCP text or PDF CLI stdout UTF-8 bytes / 1024. Use successful fifth calls for code/text and the sole successful call per query/mode for PDF. Output size is reported separately and does not affect scores. |
+ | Avg / P50 RT (ms) | All successful search calls, excluding indexing. Fixed mode order and shared caches prevent interpreting this as a controlled speed comparison. |
+ | Indexed Entities / Fragments | Sum each independently built index once, without multiplying by modes or repetitions. Missing counts remain N/A. |
+ 
+ Repeated chunks keep their native ranks. A single result in the same file must cover the entire Gold span. SWE-QA20 and Quarry use inclusive line ranges, including single-line targets. BEIR and DuRetrieval use verified UTF-8 byte ranges. Partial overlap is a miss. Full HR scores original page judgments, not the older pilot's Entity text-containment rule. Unknown matches, missing annotations and parsing failures do not become zero scores. Gold and reports stay outside indexed sources. These development datasets diagnose retrieval regressions; their recorded positives do not establish exhaustive answer coverage. Suite scores remain separate rather than pooled across datasets.
+ 
+ Frozen SWE-QA20 inputs are [the source lock](data/source.lock.json), [queries](data/queries.jsonl), [protocol](configs/protocol.json) and [Gold](gold/). Protocol `sweqa20-zg-rust-three-modes-mcp-full-v8` uses report schema 7. Code Entity scoring v3 counts single-line targets on either result boundary and ignores columns. Distinct definitions on the same line can receive credit together. Compare matching protocols and Gold versions; legacy SWE-QA20 File nDCG retains its repository macro average.
+ 
++### Reading the reviewed scores
++
++- [Pilot schema 4](expansion/README.md#gold-and-scoring) requires exact relative paths for reviewed scores. Quarry and DuRetrieval also show published scores. Of 20 Quarry queries, 18 are eligible. Each metric averages only the queries it can score.
++- **Evidence roles v1** reports direct and supporting Recall@10 separately for [five queries](metrics/evidence-roles.mjs). Matching any alternative satisfies its group once per call. These AI judgments await owner review and leave Entity scores unchanged.
++- **PDF review v1** adds Page Recall@10 excluding #201 and #206 (48 small or 316 full). The [review notes](reports/pdf.mjs) explain why the cited quantities differ from those requested. Official scores are unchanged. The review covers only a subset of questions.
++
+ See [SWE-QA20 design](zg-retrieval-only-sweqa20-design.md), [pilot data and scoring](expansion/README.md), [QA labels](gold/qa-pairs.md) and [matching / nDCG reference](../docs/retrieval-only-qa-reference.md) for full definitions.
+ 
+ ## Gold coverage by retrieval stage
+@@ -119,6 +125,7 @@ Stage counts average each question's five observations, then sum across question
+ - The runner starts its isolated daemon with `ZG_TRACE_STAGES=1` and `ZG_TRACE_PATHS` (repository-relative watched paths, without Gold labels or target coordinates). Setting only the client environment does not reconfigure an existing daemon.
+ - The engine looks up paths directly and returns captures in MCP `_meta.zg_stage_trace`; CLI capture uses `[ZG_STAGE]` records on stderr. ZG writes no diagnostic files. The benchmark retains `gold-stages.json` outside the searchable corpus.
+ - Stage summary schema 2 counts Gold once per question. Schema 1 accumulated target-call counts; rebuild from saved calls instead of dividing by an assumed repeat count. The old `static_top10` field kept static rules enabled and cannot be relabeled as the current RRF comparison.
++- After rescoring, rebuild traces from captures covering the revised paths. The viewer checks Gold identity, targets, eligibility and `responses_sha256`, a digest of raw response hashes by qu
+```
+
+**File**: `benchmarks/zg-retrieval/engines/zg/report.mjs` (modified, +24/-7)
+```diff
+@@ -30,7 +30,10 @@ import {
+ import { markdownReport } from "../../reports/zg.mjs";
+ import { readStageTrace } from "../../core/gold-stage-capture.mjs";
+ import { scoreGoldStages } from "../../metrics/gold-stages.mjs";
+-import { writeGoldStages } from "../../reports/gold-stages.mjs";
++import {
++  stageResponseHash,
++  writeGoldStages,
++} from "../../reports/gold-stages.mjs";
+ import { summarizeIndexCounts } from "../../core/index-counts.mjs";
+ import { summarizeIndexSettings } from "../../core/index-settings.mjs";
+ import {
+@@ -40,6 +43,7 @@ import {
+   summarizeRepeatedQaRetrieval,
+   summarizeQaRetrieval,
+ } from "../../metrics/entities.mjs";
++import { reviewedEvidence } from "../../metrics/evidence-roles.mjs";
+ 
+ async function findRuns(directory) {
+   const runs = [];
+@@ -410,6 +414,7 @@ export async function aggregate(directory, { expectedTasks } = {}) {
+           `${call.task_id}/${call.mode}/${call.repetition}`,
+           scoreGoldStages({
+             capture,
++            rawSha256: call.raw_sha256,
+             pair,
+             items: score.items ?? [],
+             taskId: call.task_id,
+@@ -537,8 +542,12 @@ export async function aggregate(directory, { expectedTasks } = {}) {
+               repeats,
+               suite.file_gold[row.task_id].targets,
+             );
++      const roles =
++        !invalidRepeat &&
++        reviewedEvidence(repeats, row.task_id, suite.qa_pairs[row.task_id]);
+       return {
+         ...qualityRow,
++        ...(roles ? { evidence_roles: roles } : {}),
+         quality_mean: qualityMean,
+         qa_quality_mean:
+           invalidRepeat || repeats.length !== suite.protocol.repetitions
+@@ -631,6 +640,7 @@ export async function aggregate(directory, { expectedTasks } = {}) {
+   );
+   const report = {
+     schema_version: 7,
++    evidence_roles_version: 1,
+     file_retrieval_contract: FILE_RETRIEVAL_CONTRACT,
+     preview: suite.protocol.preview,
+     quality_repetition: suite.protocol.quality_repetition,
+@@ -656,6 +666,13 @@ export async function aggregate(directory, { expectedTasks } = {}) {
+   };
+   if (manifests.some(({ gold_stages }) => gold_stages)) {
+     const calls = [];
++    // Shards without capture still have real responses.
++    const hashes = new Map(
++      observations.map(({ task_id, mode, repetition, raw_sha256 }) => [
++        `${task_id}/${mode}/${repetition}`,
++        raw_sha256,
++      ]),
++    );
+     for (const taskId of expected) {
+       const pair = suite.qa_pairs[taskId];
+       const qualification = goldStageQualification(pair);
+@@ -665,10 +682,12 @@ export async function aggregate(directory, { expectedTasks } = {}) {
+           repetition <= suite.protocol.repetitions;
+           repetition++
+         ) {
++          const key = `${taskId}/${mode}/${repetition}`;
+           calls.push(
+-            goldStageCalls.get(`${taskId}/${mode}/${repetition}`) ??
++            goldStageCalls.get(key) ??
+               scoreGoldStages({
+                 capture: null,
++                rawSha256: hashes.get(key),
+                 pair,
+                 items: [],
+                 taskId,
+@@ -680,11 +699,9 @@ export async function aggregate(directory, { expectedTasks } = {}) {
+         }
+       }
+     }
+-    report.gold_stages = await writeGoldStages(
+-      directory,
+-      calls,
+-      report.qa_scoring,
+-    );
++    // Only the fifth raw response hash survives in each report row.
++    report.responses_sha256 = stageResponseHash(observations);
++    report.gold_stages = await writeGoldStages(directory, calls, report);
+   }
+   await writeFile(
+     join(directory, "scores.jsonl"),
+```
+
+**File**: `benchmarks/zg-retrieval/expansion/README.md` (modified, +35/-36)
+```diff
+@@ -27,8 +27,8 @@ runner and combined report free of repeated suite-specific constants.
+   webpack, Vue, Apache POI, StyleCopAnalyzers, s2n-tls and OPA. The twenty
+   tasks span Go, Python, Rust, JavaScript, TypeScript, Java, C# and C. Each
+   exact preimage revision is indexed separately. Original `positive_units`
+-  remain in `data/quarry20.json`; file metrics project their unique paths.
+-  A result must cover all lines of the target function in the same file.
++  remain in `data/quarry20.json`. The reviewed projection below also covers
++  declarations, comments and the call site that constructs an error.
+ - **DuRetrieval / Chinese web search dev:** ten original Chinese queries sampled
+   at equal positions in the sorted dev-query IDs. All 100,001 passages in the
+   pinned [C-MTEB DuRetrieval](https://huggingface.co/datasets/C-MTEB/DuRetrieval)
+@@ -106,41 +106,43 @@ capture or scoring rules.
+ | Suite | File Gold | Entity Gold |
+ | --- | --- | --- |
+ | BEIR | Original positive document qrels | Original SciFact evidence sentences where available, LLM-annotated evidence spans for NFCorpus and FiQA, and the paired ArguAna argument body |
+-| DuRetrieval | Original positive passage qrels | LLM-annotated answer spans within the published passages |
+-| Quarry | Unique paths of original positive units | Original function ranges on the pinned preimage, with indentation and separators outside the function excluded |
 -
- #[cfg(test)]
- mod tests {
-     use super::*;
+-ZG's [Gold manifests](gold/) are assembled, annotated, and checked with LLM
+-assistance against the pinned data above. Entity scores are diagnostic, not
+-independently human-validated results.
+-
+-The manifests record original labels, source file and span checksums, and
+-`unresolved` reasons for targets that cannot be established. Source locks bind
+-the query, original labels and corpus version. This section defines annotation
+-rules; manifest hashes and Git commits identify each generated Gold version.
+-Unresolved targets do not enter Entity scoring. A case without any established
+-Entity target remains unscored.
+-
+-Each pilot reads its Gold manifest from `gold/<suite>.json`. Reports record the
+-whole-file hash as the Gold identity.
++| DuRetrieval | Original positive passage qrels and one reviewed addition | Verified answer spans in the pinned passages |
++| Quarry | Unique paths of reviewed units | Verified source ranges on the pinned preimage |
++
++Quarry and DuRetrieval score the same calls twice. **Published** uses the
++original labels and allows suffix matches for File scores only. **Reviewed**
++uses corrected labels and exact relative paths. Entity matches always require
++an exact path. Each metric averages the eligible queries it can score.
++Completion, latency and stability include all queries.
++
++- **Quarry** runs all 20 queries. [Gold v2](gold/corrections-quarry-v2.json)
++  excludes #5 and #19 from reviewed quality and stage means because the pinned
++  source contradicts their premises. [Gold v3](gold/corrections-quarry-v3.json)
++  revises API evidence and retains the same 18 eligible queries.
++- **[DuRetrieval v2](gold/corrections-duretrieval-v2.json)** adds one passage and
++  marks one address unresolved for Entity scoring. For the two revised queries,
++  AI review checked 43 distinct top-ten passages across all modes and repetitions
++  at `e676a45c`, with mode, rank and IDs hidden. The addition needs owner review.
++
++The [Gold manifests](gold/) record file and span checksums and reasons for
++unresolved targets. Each correction pins the preceding version by SHA-256.
++The runner verifies original and revised source ranges before indexing and
++reports both Gold identities. Entity scores are diagnostic. The AI-assisted
++labels lack independent human validation and may omit relevant evidence.
+ 
+ BEIR writes a title and a blank line before the body. DuRetrieval writes the
+ unchanged passage. The runner checks these materialized bytes before indexing.
+ Gold and reports stay outside the searchable corpus.
+ 
+-File Recall uses all original positive paths with the same ranking and
+-aggregation rules as the existing File scores. Entity metrics are diagnostic.
+-The scored targets cover the established evidence within the published positives.
+-Recall uses these recorded targets as its denominator; no exhaustive review of
+-the full corpus is required. Known gaps remain in `unresolved`. Some
+-Quarry questions ask for declarations or parts of a code path beyond the
+-published functions. The Entity scores measure coverage of those published
+-functions.
++File Recall counts unique labeled paths. Entity Recall counts verified targets.
++Queries with no verified Entity target remain unscored at that level.
+ 
+ BEIR has 22 verified Entity targets. The cited abstracts for SciFact claims
+ `1`, `268`, `552`, `702`, `830` and `975` do not establish the stated
+ claim-specific evidence. These cases still count for File and are unscored at
+ Entity level. DuRetrieval has 48 verified answer ranges. All ten questions have
+-En
+```
+
+**File**: `benchmarks/zg-retrieval/expansion/combined.mjs` (modified, +68/-12)
+```diff
+@@ -16,17 +16,31 @@ import { scoreFileRetrieval } from "../metrics/files.mjs";
+ import { scoreNdcg } from "../metrics/ndcg.mjs";
+ import { validateSearchRoute } from "../engines/zg/parse.mjs";
+ import { summarizeRepeatedQuality } from "../metrics/repetitions.mjs";
+-import { PILOT_NAMES, PILOT_SUITES, PILOT_PROTOCOL } from "./config.mjs";
++import {
++  LEGACY_PILOT_QA_SCORING,
++  PILOT_NAMES,
++  PILOT_SUITES,
++  PILOT_PROTOCOL,
++} from "./config.mjs";
+ import { summarizePilotEntity } from "./gold.mjs";
+-import { loadPilot, pilotCorpusIds, targetsForTask } from "./datasets.mjs";
++import {
++  loadPilot,
++  originalTargetsForTask,
++  pilotCorpusIds,
++  targetsForTask,
++} from "./datasets.mjs";
+ import {
+   markdownPilotReport,
++  additionalPilotScores,
+   summarizePilotBreakdown,
+   summarizePilotRows,
+ } from "./run.mjs";
+ 
+ async function checkPilot(name, report, candidateCommit) {
+-  const pilot = await loadPilot(name);
++  const pilot = await loadPilot(name, {
++    reviewedGoldId:
++      report?.schema_version === 4 ? report.qa_gold?.id : undefined,
++  });
+   if (!report)
+     return {
+       status: "unavailable",
+@@ -64,19 +78,27 @@ async function checkPilot(name, report, candidateCommit) {
+       );
+     }
+     assert.ok(
+-      [2, 3].includes(report.schema_version),
++      [2, 3, 4].includes(report.schema_version),
+       "Unknown pilot report schema",
+     );
+-    const hasQa = report.schema_version === 3;
++    const hasQa = report.schema_version >= 3;
++    const current = report.schema_version === 4;
++    assert.deepEqual(
++      report.original_qa_gold,
++      current ? pilot.gold.originalIdentity : undefined,
++      "Original pilot Gold changed",
++    );
++    const originalTasks = pilot.gold.originalTasks ?? pilot.gold.tasks;
++    const originalIdentity = pilot.gold.originalIdentity ?? pilot.gold.identity;
+     if (hasQa) {
+       assert.deepEqual(
+         report.qa_gold,
+-        pilot.gold.identity,
++        current ? pilot.gold.identity : originalIdentity,
+         "Pilot Gold changed",
+       );
+       assert.deepEqual(
+         report.qa_scoring,
+-        pilot.config.qaScoring,
++        current ? pilot.config.qaScoring : LEGACY_PILOT_QA_SCORING[name],
+         "Pilot scoring rules changed",
+       );
+     } else {
+@@ -120,10 +142,13 @@ async function checkPilot(name, report, candidateCommit) {
+       assert.equal(row.query, task.query, `rewritten query ${row.task_id}`);
+       assert.deepEqual(
+         row.targets,
+-        targetsForTask(pilot, task),
++        current
++          ? targetsForTask(pilot, task)
++          : originalTargetsForTask(pilot, task),
+         `changed gold ${row.task_id}`,
+       );
+-      const entry = pilot.gold.tasks[row.task_id];
++      const entry = (current ? pilot.gold.tasks : originalTasks)[row.task_id];
++      assert.equal(row.dispute, entry.dispute, "Changed dispute");
+       if (!hasQa || row.status !== "success")
+         assert.equal(
+           row.qa_quality_mean,
+@@ -137,6 +162,12 @@ async function checkPilot(name, report, candidateCommit) {
+       );
+       for (const call of row.calls) {
+         assert.ok(["success", "failed"].includes(call.status));
++        if (current && call.status === "success")
++          assert.ok(
++            Number.isSafeInteger(call.visible_output_bytes) &&
++              call.visible_output_bytes >= 0,
++            "Missing MCP byte count",
++          );
+         assert.ok(Number.isFinite(call.latency_ms) && call.latency_ms >= 0);
+       }
+       if (row.status === "success") {
+@@ -155,7 +186,11 @@ async function checkPilot(name, report, candidateCommit) {
+               assert.ok(
+                 Number.isSafeInteger(end_byte) && end_byte > start_byte,
+               );
+-              const file = entry.files.find(({ path }) => item.path === path);
++              const file =
++                entry.files.find(({ path }) => item.path === path) ??
++                originalTasks[row.task_id].files.find(
++                  ({ path }) => item.path === path,
++                );
+               // The file may instead be labeled by another question in the same group.
+               if (file)
+                 assert.ok(
+@@ -169,24 +204,45 @@ async function checkPilot(name, report, candidateCommit) {
+           Number.isSafeInteger(row.output_bytes) && row.output_bytes >= 0,
+         );
+         assert.deepEqual(row.items, row.calls[4].items);
+-        assert.deepEqual(row.file, scoreFileRetrieval(row.items, row.targets));
+-        assert.deepEqual(row.ndcg, scoreNdcg(row.items, row.targets));
++        if (current)
++          assert.equal(row.output_bytes, row.calls[4].visible_output_bytes);
++        const fileRules = { exactPaths: current };
++        assert.deepEqual(
++          row.file,
++          scoreFileRetrieval(row.items, row.targets, fileRules),
++        );
++        assert.deepEqual(
++          row.ndcg,
++          scoreNdcg(row.items, row.targets, fileRules),
++        );
+         assert.deepEqual(
+           row.qualit
+```
+
+**File**: `benchmarks/zg-retrieval/expansion/compare.mjs` (modified, +37/-2)
+```diff
+@@ -12,6 +12,7 @@ import { getPdfProfile } from "../pdf/hr/profiles.mjs";
+ import { indexSettingsComparisonMarkdown } from "../reports/index-settings.mjs";
+ import { QA_SCORING } from "../core/suite.mjs";
+ import { buildCombined } from "./combined.mjs";
++import { pilotDisputes } from "./datasets.mjs";
+ import {
+   PILOT_FILE_RECALL_METRICS,
+   PILOT_NAMES,
+@@ -23,7 +24,9 @@ import { QUALITY_METRICS } from "../reports/ci.mjs";
+ import {
+   PDF_METRICS,
+   PDF_METRIC_LABELS,
++  markdownPdfReview,
+   pdfComparisonIdentity,
++  pdfReviewDiagnostic,
+   validatePdfReport,
+ } from "../reports/pdf.mjs";
+ import {
+@@ -229,6 +232,10 @@ export function compareCombinedResults(baseline, candidate, metadata) {
+         suite: "pdf",
+         mode,
+         model: checked.baseline.model,
++        review_diagnostic: {
++          baseline: pdfReviewDiagnostic(checked.baseline, mode),
++          candidate: pdfReviewDiagnostic(checked.candidate, mode),
++        },
+         metrics: Object.fromEntries(
+           PDF_METRICS.map((metric) => [
+             metric,
+@@ -421,14 +428,27 @@ export function markdownVersionComparison(
+           `| Mode | ${PDF_METRIC_LABELS.map(([label]) => label).join(" | ")} |`,
+           `| --- | ${PDF_METRICS.map(() => "---:").join(" | ")} |`,
+         );
++        const reviews = [];
+         for (const mode of ["fts", "vector", "hybrid"]) {
+           const row = result.rows.find(
+             (item) => item.suite === suite && item.mode === mode,
+           );
+           lines.push(
+             `| ${mode} | ${PDF_METRICS.map((metric) => comparisonCell(row?.metrics?.[metric])).join(" | ")} |`,
+           );
++          const review = row?.review_diagnostic;
++          if (review)
++            reviews.push({
++              mode,
++              official: comparisonCell(row.metrics.page_recall_at_10),
++              reviewed: comparisonCell({
++                baseline: review.baseline.page_recall_at_10,
++                candidate: review.candidate.page_recall_at_10,
++              }),
++            });
+         }
++        if (reviews.length === MODES.length)
++          lines.push(...markdownPdfReview(corpus.queries, reviews));
+         continue;
+       }
+       const qa = suite === "sweqa" && hasQa;
+@@ -439,10 +459,21 @@ export function markdownVersionComparison(
+       const pilotQa = result.rows.some(
+         (row) => row.suite === suite && row.entity_diagnostic,
+       );
++      const fileRule =
++        scoring?.file_match === "exact_relative_path"
++          ? "require exact relative paths"
++          : "use the original positive paths";
++      const disputes = pilotDisputes(suite, result.pilot_qa_gold?.[suite]?.id);
+       lines.push(
+         "",
+         `### ${title}`,
+         "",
++        ...(disputes?.excluded.length
++          ? [
++              `${PILOT_SUITES[suite].taskCount} queries run. ${disputes.eligible} are eligible for File and Entity means after excluding disputed queries ${disputes.excluded.map((n) => `#${n}`).join(", ")}.`,
++              "",
++            ]
++          : []),
+         indexCountComparison(result.index_counts?.[suite]),
+         "",
+         indexSettingsComparisonMarkdown(
+@@ -453,7 +484,7 @@ export function markdownVersionComparison(
+         qa
+           ? `**Diagnostic QA results.** Scoring v${scoring.version} requires full Gold line coverage in one result from the same file.${scoring.version === 2 ? " Single-line targets at a result boundary are uncertain." : ""} Cells show percentages. N/A means unscored or missing QA data.`
+           : pilotQa
+-            ? `**Diagnostic Entity results.** File metrics use the original positive paths. Entity scoring v${scoring.version} requires full ${scoring.range === "source_lines" ? "line" : "byte"} coverage. Entity metrics may cover fewer questions. N/A means unscored.`
++            ? `**Diagnostic Entity results.** File metrics ${fileRule}. Entity scoring v${scoring.version} requires full ${scoring.range === "source_lines" ? "line" : "byte"} coverage. Entity metrics may cover fewer questions. N/A means unscored.`
+             : "Original File metrics. File Recall and Entity evaluation data are not provided for this run and are shown as N/A.",
+         "",
+         `| Mode | Level | ${QA_ENTITY_METRICS.map(([label]) => label).join(" | ")} |`,
+@@ -483,8 +514,12 @@ export function markdownVersionComparison(
+     }
+     lines.push(
+       "",
+-      "Original File metrics remain unchanged in the JSON and full reports. QA metrics average questions equally; original SWE-QA20 File nDCG averages repositories, while the other suites average queries. Quality scores are report-only.",
++      "QA metrics weight each scored question equally. Legacy SWE-QA20 File nDCG averages repositories. Quality scores are report-only.",
+     );
++    if (result.pilot_qa_scoring?.quarry?.file_match)
++      lines.push(
++        "The Quarry and DuRetrieval suite reports retain the published-label scores for comparison.",
++      );
+   }
+   if 
+```
+
+---
+
+### Incident Patch 3: `0b993271` (2026-12-28)
+**Commit Message**: feat(release): package zg Lite for Linux x64 and arm64 on npm (#580)
+
+**File**: `.github/workflows/rust-ci.yml` (modified, +3/-1)
+```diff
+@@ -6,6 +6,7 @@ on:
+     paths:
+       - "rust/**"
+       - ".github/workflows/rust-ci.yml"
++      - ".github/workflows/rust-lite-publish.yml"
+       - ".github/workflows/rust-package-build.yml"
+       - ".github/actions/**"
+       - ".gitignore"
+@@ -15,6 +16,7 @@ on:
+     paths:
+       - "rust/**"
+       - ".github/workflows/rust-ci.yml"
++      - ".github/workflows/rust-lite-publish.yml"
+       - ".github/workflows/rust-package-build.yml"
+       - ".github/actions/**"
+       - ".gitignore"
+@@ -144,7 +146,7 @@ jobs:
+       - name: Test LiteParse PDFium staging
+         run: python3 scripts/test-prepare-pdfium.py
+       - name: Test npm packaging
+-        run: node --test scripts/npm-*.test.mjs scripts/standalone-*.test.mjs npm/meta/install.test.cjs
++        run: node --test scripts/npm-*.test.mjs scripts/standalone-*.test.mjs scripts/lite-*.test.mjs npm/meta/install.test.cjs npm/lite/install.test.cjs
+ 
+   lite:
+     name: rust lite (${{ matrix.os }})
+```
+
+**File**: `.github/workflows/rust-lite-publish.yml` (added, +216/-0)
+```diff
+@@ -0,0 +1,216 @@
++name: Publish Lite to npm
++
++on:
++  workflow_dispatch:
++    inputs:
++      publish:
++        description: Publish both verified Linux packages and the Lite entry point to npm.
++        type: boolean
++        default: false
++      dist_tag:
++        description: Latest requires the matching lite-vX.Y.Z tag and both registry checks.
++        type: choice
++        options: [rust-canary, latest]
++        default: rust-canary
++
++permissions:
++  contents: read
++
++concurrency:
++  group: rust-lite-${{ inputs.publish && 'publish' || github.ref }}
++  cancel-in-progress: false
++
++defaults:
++  run:
++    working-directory: rust
++    shell: bash
++
++jobs:
++  source:
++    runs-on: ubuntu-22.04
++    outputs:
++      version: ${{ steps.version.outputs.version }}
++    steps:
++      - &checkout
++        uses: actions/checkout@v6
++        with:
++          persist-credentials: false
++      - &node
++        uses: actions/setup-node@v6
++        with:
++          node-version: 24
++          package-manager-cache: false
++      - &npm
++        run: npm install --global npm@11.21.0
++      - id: version
++        name: Check Lite release identity
++        env:
++          PUBLISH: ${{ inputs.publish }}
++          DIST_TAG: ${{ inputs.dist_tag }}
++        run: |
++          version="$(node scripts/lite-release.mjs version)"
++          if [[ "$PUBLISH" == true ]]; then
++            [[ "$GITHUB_REPOSITORY" == zvec-ai/zvec-grep ]] || { echo "::error::Publish from the official repository"; exit 1; }
++            if [[ "$GITHUB_REF" != "refs/tags/lite-v$version" ]]; then
++              [[ "$DIST_TAG" == rust-canary && "$GITHUB_REF" == refs/heads/main ]] || {
++                echo "::error::Select lite-v$version for publication, or main for a canary"
++                exit 1
++              }
++            fi
++          fi
++          echo "version=$version" >> "$GITHUB_OUTPUT"
++      - name: Test packaging and build the shared Lite entry point
++        run: |
++          node --test scripts/lite-*.test.mjs npm/lite/install.test.cjs
++          node scripts/lite-release.mjs meta
++      - uses: actions/upload-artifact@v7
++        with:
++          name: lite-candidate-meta
++          path: rust/dist/npm/lite/tarballs/*.tgz
++          if-no-files-found: error
++
++  build:
++    needs: source
++    strategy: &linux
++      fail-fast: false
++      matrix:
++        include:
++          - target: linux-x64-gnu
++            runner: ubuntu-24.04
++          - target: linux-arm64-gnu
++            runner: ubuntu-24.04-arm
++    runs-on: ${{ matrix.runner }}
++    timeout-minutes: 60
++    env:
++      TARGET: ${{ matrix.target }}
++      VERSION: ${{ needs.source.outputs.version }}
++      SMOKE_MODE: artifacts
++    steps:
++      - *checkout
++      - *node
++      - *npm
++      - name: Build and audit the standalone binary on glibc 2.28
++        working-directory: ${{ github.workspace }}
++        run: |
++          source rust/scripts/linux-release-images.sh "$TARGET"
++          rust_version="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust/rust-toolchain.toml)"
++          build_linux_release_image "$rust_version"
++          mkdir -p "$RUNNER_TEMP/lite-build"
++          docker run --rm --platform "$CONTAINER_PLATFORM" \
++            --volume "$GITHUB_WORKSPACE:/work:ro" \
++            --volume "$RUNNER_TEMP/lite-build:/work-target" \
++            --env CARGO_TARGET_DIR=/work-target --env VERSION \
++            zvec-grep-release-builder bash -euo pipefail -c '
++              test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.28"
++              cargo test --locked -p zg-pattern -p zg-lite --features zg-lite/cli
++              cargo build --locked -p zg-lite --features cli --profile lite --bin zg
++              binary=/work-target/lite/zg
++              python3 scripts/check-glibc.py "$binary" --max 2.28
++              libraries="$(ldd "$binary")"
++              echo "$libraries"
++              [[ "$libraries" != *libpcre2* && "$libraries" != *"not found"* ]]
++              test "$("$binary" --version)" = "$VERSION"
++            '
++      - name: Pack the audited Linux binary
++        run: node scripts/lite-release.mjs platform "$TARGET" "$RUNNER_TEMP/lite-build/lite/zg"
++      - uses: actions/download-artifact@v8
++        with:
++          name: lite-candidate-meta
++          path: rust/dist/npm/lite/tarballs
++      - &smoke
++        name: Verify the installed npm command on clean AlmaLinux 8.10
++        working-directory: ${{ github.workspace }}
++        run: |
++          source rust/scripts/linux-release-images.sh "$TARGET"
++          node_root="$(node -p 'require("node:path").dirname(require("node:path").dirname(process.execPath))')"
++          docker run --rm --platform "$CONTAINER_PLATFORM" \
++            --volume "$GITHUB_WORKSPACE:/work:ro" --workdir /work/rust \
++            --volume "$node_root:/opt/node:ro" \
++            --env PATH=/opt/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
++            --env SMOKE_MODE --env TARGET --env VERSION
+```
+
+**File**: `.github/workflows/rust-package-build.yml` (modified, +13/-13)
+```diff
+@@ -106,7 +106,7 @@ jobs:
+             ${{ runner.os == 'macOS' && '~/Library/Caches' || runner.os == 'Windows' && '~/AppData/Local' || '~/.cache' }}/pdfium-rs/
+           # Per-commit keys would exhaust the 10 GB repository cache quota and evict Rust CI caches.
+           # Keep objects linked against newer glibc out of the release cache.
+-          key: rust-release-${{ runner.os == 'Linux' && 'v6-manylinux2.28' || 'v3' }}-${{ inputs.target }}-${{ inputs.runner }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/release-builder.Dockerfile', 'rust/scripts/prepare-pdfium.py') }}
++          key: rust-release-${{ runner.os == 'Linux' && 'v6-manylinux2.28' || 'v3' }}-${{ inputs.target }}-${{ inputs.runner }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/scripts/release-builder.Dockerfile', 'rust/scripts/linux-release-images.sh', 'rust/scripts/prepare-pdfium.py') }}
+       - name: Cache the pinned llama native SDK
+         uses: actions/cache@v5
+         with:
+@@ -132,19 +132,19 @@ jobs:
+         if: runner.os == 'Linux'
+         working-directory: ${{ github.workspace }}
+         env:
+-          BUILD_IMAGE: ${{ inputs.target == 'linux-arm64-gnu' && 'quay.io/pypa/manylinux_2_28_aarch64:2026.03.01-1@sha256:34368babc008d6405b4b74c77868d6a5d15b6010cb953574d1f2bb9184392a9b' || 'quay.io/pypa/manylinux_2_28_x86_64:2026.03.01-1@sha256:d5f19b5957cf25df7ac15465924cafe2358754a187e510af386bf9596598a372' }}
+-        run: >-
+-          docker build --platform ${{ inputs.target == 'linux-arm64-gnu' && 'linux/arm64' || 'linux/amd64' }}
+-          --file rust/scripts/release-builder.Dockerfile
+-          --build-arg BUILD_IMAGE="$BUILD_IMAGE"
+-          --build-arg RUST_VERSION=${{ steps.rust-version.outputs.channel }}
+-          --tag zvec-grep-release-builder .
++          RELEASE_TARGET: ${{ inputs.target }}
++          RUST_VERSION: ${{ steps.rust-version.outputs.channel }}
++        run: |
++          source rust/scripts/linux-release-images.sh "$RELEASE_TARGET"
++          build_linux_release_image "$RUST_VERSION"
++          echo "CONTAINER_PLATFORM=$CONTAINER_PLATFORM" >> "$GITHUB_ENV"
++          echo "RUNTIME_IMAGE=$RUNTIME_IMAGE" >> "$GITHUB_ENV"
+       - name: Build the Linux release on glibc 2.28
+         if: runner.os == 'Linux'
+         working-directory: ${{ github.workspace }}
+         run: |
+           mkdir -p "$HOME/.cargo/registry" "$HOME/.cargo/git" "$HOME/.cache/pdfium-rs"
+-          docker run --rm --platform ${{ inputs.target == 'linux-arm64-gnu' && 'linux/arm64' || 'linux/amd64' }} \
++          docker run --rm --platform "$CONTAINER_PLATFORM" \
+             --volume "${GITHUB_WORKSPACE}:/work:ro" \
+             --volume "${GITHUB_WORKSPACE}/rust/target:/work-target" \
+             --volume "$HOME/.cargo/registry:/root/.cargo/registry" \
+@@ -170,7 +170,7 @@ jobs:
+         if: runner.os == 'Linux'
+         working-directory: ${{ github.workspace }}
+         run: |
+-          docker run --rm --network none --platform ${{ inputs.target == 'linux-arm64-gnu' && 'linux/arm64' || 'linux/amd64' }} \
++          docker run --rm --network none --platform "$CONTAINER_PLATFORM" \
+             --volume "${GITHUB_WORKSPACE}:/work:ro" \
+             --volume "${GITHUB_WORKSPACE}/rust/target:/work-target" \
+             --env ORT_TARGET=${{ inputs.target == 'linux-arm64-gnu' && 'aarch64-unknown-linux-gnu' || 'x86_64-unknown-linux-gnu' }} \
+@@ -184,7 +184,7 @@ jobs:
+         if: inputs.target == 'linux-x64-gnu'
+         working-directory: ${{ github.workspace }}
+         run: |
+-          docker run --rm --platform linux/amd64 \
++          docker run --rm --platform "$CONTAINER_PLATFORM" \
+             --volume "${GITHUB_WORKSPACE}:/work:ro" \
+             --volume "${GITHUB_WORKSPACE}/rust/target:/work-target" \
+             zvec-grep-release-builder bash -euo pipefail -c '
+@@ -204,10 +204,10 @@ jobs:
+         if: inputs.target == 'linux-x64-gnu'
+         working-directory: ${{ github.workspace }}
+         run: |
+-          docker run --rm --platform linux/amd64 \
++          docker run --rm --platform "$CONTAINER_PLATFORM" \
+             --volume "${GITHUB_WORKSPACE}:/workspace:ro" \
+             --volume "${GITHUB_WORKSPACE}/rust/target/release/zg-cuda-staging:/opt/zg:ro" \
+-            almalinux:8.10@sha256:2d0f2eb2a83cc09dbc2eb92fade4dbe8f709628149e81aa00aec70630406603b bash -euo pipefail -c '
++            "$RUNTIME_IMAGE" bash -euo pipefail -c '
+               dnf install --assumeyes --setopt=install_weak_deps=False libstdc++ >/dev/null
+               test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.28"
+               ldd /opt/zg/lib/libggml-cuda.so | grep -Eq "lib(cuda|cudart|cublas).*not found"
+```
+
+**File**: `.github/workflows/rust-publish.yml` (modified, +10/-3)
+```diff
+@@ -114,6 +114,10 @@ jobs:
+           version="$(node --input-type=module -e 'import { cargoPackageVersion } from "./scripts/npm-package-core.mjs"; console.log(cargoPackageVersion())')"
+           echo "version=$version" >> "$GITHUB_OUTPUT"
+           if [[ "$PUBLISH" == "true" ]]; then
++            if [[ "$RELEASE_REF" == refs/tags/lite-v* ]]; then
++              echo "::error::Use the Lite publishing workflow for Lite tags"
++              exit 1
++            fi
+             if [[ "$RELEASE_REF" != "refs/heads/main" && "$RELEASE_REF" != refs/tags/* ]]; then
+               echo "::error::npm publishing must run from main or a tag"
+               exit 1
+@@ -356,18 +360,21 @@ jobs:
+         if: runner.os == 'Linux'
+         shell: bash
+         working-directory: ${{ github.workspace }}
++        env:
++          RELEASE_TARGET: ${{ matrix.target }}
+         run: |
++          source rust/scripts/linux-release-images.sh "$RELEASE_TARGET"
+           mkdir -p cpu-logs "${RUNNER_TEMP}/zvec-grep-model-cache"
+           node_root="$(node -p 'require("node:path").dirname(require("node:path").dirname(process.execPath))')"
+           # Only Node and the downloaded artifacts are mounted; no CUDA image or GPU access.
+-          docker run --rm --platform ${{ matrix.target == 'linux-arm64-gnu' && 'linux/arm64' || 'linux/amd64' }} \
++          docker run --rm --platform "$CONTAINER_PLATFORM" \
+             --volume "${GITHUB_WORKSPACE}:/work" \
+             --volume "${node_root}:/opt/node:ro" \
+             --volume "${RUNNER_TEMP}/zvec-grep-model-cache:/model-cache" \
+             --workdir /work/rust \
+-            --env RELEASE_TARGET=${{ matrix.target }} \
++            --env RELEASE_TARGET \
+             --env PATH=/opt/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+-            almalinux:8.10@sha256:2d0f2eb2a83cc09dbc2eb92fade4dbe8f709628149e81aa00aec70630406603b bash -euo pipefail -c '
++            "$RUNTIME_IMAGE" bash -euo pipefail -c '
+               dnf install --assumeyes --setopt=install_weak_deps=False python3.12 ca-certificates libstdc++ >/dev/null
+               ln -s /usr/bin/python3.12 /usr/local/bin/python3
+               test "$(getconf GNU_LIBC_VERSION)" = "glibc 2.28"
+```
+
+**File**: `rust/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -6974,7 +6974,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "zg-lite"
+-version = "0.3.1"
++version = "0.0.1"
+ dependencies = [
+  "serde_json",
+  "tempfile",
+```
+
+**File**: `rust/crates/zg-cli/lite/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "zg-lite"
+-version.workspace = true
++version = "0.0.1"
+ edition.workspace = true
+ rust-version.workspace = true
+ license.workspace = true
+```
+
+**File**: `rust/npm/lite/README.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++# @zvec/zvec-grep-lite
++
++A lightweight edition of zvec-grep.
+```
+
+**File**: `rust/npm/lite/bin/zg` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++echo "zvec-grep Lite: npm did not install the native zg executable." >&2
++echo "Reinstall with --include=optional --allow-scripts=@zvec/zvec-grep-lite and without --ignore-scripts." >&2
++exit 1
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #580** (2026-12-28): feat(release): package zg Lite for Linux x64 and arm64 on npm (@zhourrr)
+- **PR #573** (2026-12-28): fix(daemon): cancel foreground index finalization on request signal (@egolearner)
+- **PR #572** (2026-12-29): fix(graph): clear rebuild stale names and skip unchanged resolution sweeps (@egolearner)
 - **PR #567** (2026-12-25): fix(rg): align hidden Git traversal and embedded CLI output with ripgrep (@zhourrr)
+- **PR #566** (2026-12-29): feat(ranking): expand language-scoped test path recognition and intent overrides (@egolearner)
 - **PR #565** (2026-12-24): fix(index): skip protected PDFs without blocking readiness (@feihongxu0824)
-- **PR #560** (2026-12-25): refactor(graph): build resolution snapshots from in-memory projections (@zhanglei1949)
-- **PR #559** (2026-12-23): chore: add Gitleaks to pre-commit (@feihongxu0824)
-- **PR #558** (2026-12-23): feat(cli): add a standalone Lite build for zg --rg (@zhourrr)
-- **PR #557** (2026-12-22): ci: scan pull request commits for secrets (@feihongxu0824)
 
 ---
 
@@ -2296,67 +3068,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. daemon): build watcher index requests from file changes
+## X. graph): clear rebuild stale names and skip unchanged resolution sweeps
 
 **RULE**:
-When implementing operations in `rust/crates/zg-daemon/src/workspace_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-engine/src/domain/resolution.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d113246`: daemon): build watcher index requests from file changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `db8f039e`: graph): clear rebuild stale names and skip unchanged resolution sweeps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-daemon/src/workspace_runtime.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/domain/resolution.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            options::{ScanRules, WorkspaceChange as IndexChange},
-    index_dir: PathBuf,
-    pending_watcher_configuration: Mutex<Option<uuid::Uuid>>,
-    // Saved workspace settings are authoritative for watch jobs. Starting from
-    // defaults keeps one-operation consent and configuration patches out of them.
-    fn watch_options(&self) -> IndexOptions {
-        IndexOptions {
-            root: Some(self.canonical_root.clone()),
-            expected_index_dir: Some(self.index_dir.clone()),
-            // Watchers run unattended and can be activated by an MCP request after
-            // a status check has already created the workspace runtime.
-            configured_endpoints_only: true,
-            ..IndexOptions::default()
-        }
+    /// Replaces resolved import scopes from updated `resolved` import edges
+    /// without rebuilding the symbol or path projections.
+    pub(crate) fn refresh_imports(&mut self, resolved_imports: Vec<(u32, String)>) {
+        self.imports = import_scopes(resolved_imports, &self.owners, &self.paths.indexed);
     }
 
-        let runtime =
-            self.runtime_with_storage(canonical_root, options.expected_index_dir.as_deref(), None)?;
-        let runtime =
-            self.runtime_with_storage(root, options.expected_index_dir.as_deref(), None)?;
-        options.expected_index_dir = Some(runtime.index_dir.clone());
-                *options = runtime.watch_options();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            options::{ScanRules, ScanRulesUpdate, WorkspaceChange as IndexChange},
-    index_template: Mutex<IndexOptions>,
-    pending_watcher_configuration: Mutex<Option<(uuid::Uuid, IndexOptions)>>,
-        let runtime = self.runtime(canonical_root, &options)?;
-        let template = index_template(&options);
-            let template = template.clone();
-                            template,
-                    template,
-        let runtime = self.runtime(root, &options)?;
-        options.expected_index_dir = lock(&runtime.index_template).expected_index_dir.clone();
-                *options = index_template(options);
-        let runtime = self.runtime_with_storage(
-            metadata.root.clone(),
-            &IndexOptions {
-                root: Some(metadata.root.clone()),
-                ..Inde
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d113246` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `db8f039e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

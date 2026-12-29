@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T19:15:34.483Z",
+  "timestamp": "2026-12-29T21:37:44.567Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cypress-io-cypress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cypress-io-cypress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T19:15:34.483Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T21:37:44.567Z`  
 > **Learning ID**: `LEARN-EVO-cypress-io-cypress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source**: github ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
-> **Source Version**: `ff0bba51`  
+> **Source Version**: `eb5479e2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T19:15:15.056Z  
+> **Timestamp**: 2026-12-29T21:37:24.593Z  
 > **Learning ID**: `learn-github-cypress-io-cypress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T19:15:14.908Z  
+> **Harvest Timestamp**: 2026-12-29T21:37:24.588Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51084 stars
+- **Stars / Engagement**: 51121 stars
 
 ---
 
@@ -1007,11 +1007,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35885** (2026-12-21): **internal: document refusing confirms and removing cy.origin under the experimental driver**
-  *Symptoms*: - Closes https://github.com/cypress-io/cypress-internal/issues/881  ### Additional details  Docs only, in `guides/experimental-driver.md`. Two intentional breaking changes in the experimental driver get migration guidance:  - **Dialogs:** a `window:confirm` handler that returns `false` can't refuse the confirm, since the server has already accepted it. Adds a before-and-after that stubs `window.confirm` to return `false` and asserts on the stub's calls. The stub works with both drivers when it's created after `cy.visit`. - **New `cy.origin` section:** `cy.origin()` throws under the experimental driver, and the fix is to remove the wrapper and run its commands in place. It covers what changes when the commands run in the spec: test variables instead of `args`, normal subjects instead of a serialized one, `cy.on` / `Cypress.on` handlers no longer scoped to the origin, relative URLs resolving against `baseUrl`, and imports instead of `Cypress.require`. The commands table's "Not available" row links to it.  The issue left one point unverified: how the legacy spec bridge resolves a relative `cy.visit`. In the spec bridge, `cy.visit` and `cy.request` qualify a relative URL with `originCommandBaseUrl`, which `cy.origin` sets to the URL it was given (`packages/driver/src/cy/commands/origin/index.ts`). Outside it they use `baseUrl`, so a visit to the other origin needs its full URL once the wrapper is removed.  ### Steps to test  Read the new "Dialogs" example and the `cy.origin` sect
+- **Issue #35936** (2026-12-29): **fix: reject string subjects in .spread() and stop marking the subject**
+  *Symptoms*: - Closes N/A. I couldn't find an existing issue for this, so the details are below.  ### Additional details  `.spread()` checks its subject with `_.isArrayLike()`, then marks it with `subject._spreadArray = true` so the shared `thenFn` knows to spread the arguments. That causes three problems:  - **Strings get past the check.** `_.isArrayLike()` is true for strings, and assigning a property to a string throws in strict mode. So `cy.wrap('ab').spread(() => {})` fails with `Cannot create property '_spreadArray' on string 'ab'` instead of the documented `cy.spread()` error. - **Frozen and sealed arrays crash.** `cy.wrap(Object.freeze([1, 2])).spread(() => {})` throws `Cannot add property _spreadArray, object is not extensible`. - **The user's data is mutated.** After a successful `.spread()`, `arr._spreadArray` is still `true`. Because the flag stays put, a later `cy.wrap(arr).then(...)` on that array also spreads its items, and so does `.each()` over an item that had been spread.  What changed:  - `.spread()` rejects strings with the existing `spread.invalid_type` error. The [docs](https://on.cypress.io/spread) describe the accepted subjects as arrays and array-like objects, and spreading a string's characters would quietly turn a likely mistake into odd callback arguments. - `.spread()` now passes its intent to `thenFn` through a new `spreadSubject` parameter (default `false`) instead of a property on the subject. `.then()` and `.each()`, the other callers of `thenFn`, call it
 
-- **Issue #35881** (2026-12-21): **chore: fix type errors in cdp and bidi_automation specs**
-  *Symptoms*: - Closes N/A. This is a mechanical, test-only cleanup that works through the `TODO` exclude list in `packages/server/test/tsconfig.json`, so there’s no linked issue.  ### Additional details  `@packages/server`’s `check-ts` runs `tsc -p test/tsconfig.json`, but specs that still had type errors were excluded from it. This PR fixes two of them and removes each one from the exclude list, so they’re type-checked from now on:  - **`unit/automation/cookie/converters/cdp.spec.ts`** (1 error): Chrome removed `sameParty` from `Protocol.Network.Cookie`, so the fixture drops it. The converter never read it. - **`unit/browsers/bidi_automation.spec.ts`** (112 errors):   - **`onRequest` (104 errors):** `automationMiddleware` is typed as the shared `AutomationMiddleware` interface, where every hook is optional and nullable. A small `onRequest(instance)` helper narrows the hook with a guard that throws if it’s missing, in place of an `as` assertion. It’s used at all 63 call sites.   - **`timings` fixtures:** the three `timings: null` fixtures now use timing info captured from a real Firefox 149 session over WebDriver BiDi (`beforeRequestSent`, `responseCompleted` and a refused `fetchError`). The response and fetchError fixtures also get the `destination` and `initiatorType` that Firefox sent for the same requests. Neither handler reads those fields, so behavior is unchanged. Firefox also sends `tlsEnd`, which webdriver’s `NetworkFetchTimingInfo` leaves out, so the captures live in a constant 
+- **Issue #35935** (2026-12-29): **Extend getByRole to support svgs**
+  *Symptoms*: Using this report, extend `getByRole` o get svgs with the img role  `cy.getByRole('img')` should match <svg role="img"> by default. A plain <svg> should stay unmatched, with an error that explains how to fix the markup. Neither change is built yet. 1.  Count <svg role="img"> as native for img. Today it needs native: false, because only <img> counts as native. That default exists to catch faked controls such as <div role="button">. An SVG with role="img" is the standard way to expose an inline graphic, so it shouldn’t be treated as a fake. 2.  Don’t give a plain <svg> a role. Browsers disagree on what that role is, so any choice would be wrong in at least one of them. 3.  Add a hint when a plain <svg> is the likely target. If getByRole('img', { name: 'Close' }) finds nothing but a visible plain <svg> has that name, the error should suggest adding role="img". <svg role="img"><title>Close</title>...</svg> cy.getByRole('img', { name: 'Close', native: false }) // needed today cy.getByRole('img', { name: 'Close' })                // proposed Icons inside controls need no change. cy.getByRole('button', { name: 'Close' }) already finds a button named by its SVG’s <title>.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1028,662 +1028,979 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2ef3858` (2026-12-20)
-**Commit Message**: fix: dispose the proxy runtime when a project’s server fails to open (#35857)
+### Incident Patch 1: `fb0331f4` (2026-12-29)
+**Commit Message**: fix: accept the beforeunload dialogs that hang runs after real input events (#35835)
 
-* fix: dispose the proxy runtime when the server closes after a failed open
+* fix: accept the beforeunload dialogs that hang runs after real input events
 
-ServerBase.open builds the MITM proxy runtime before it listens, so when
-_listen rejects (for example a port already in use) or createServer fails
-later, isListening stays false and _close() returned early without
-disposing it. The PreRequests sweep interval and the Http graph behind it
-then leaked for every failed project open.
+A page that a real user gesture has activated, such as one cy.press() or a
+plugin using CDP or WebDriver BiDi input touched, can open a "Leave site?"
+dialog from its beforeunload handler. Nothing answered it during a run, so
+reloading or navigating away hung in Chrome until pageLoadTimeout or for
+good, as did moving to the next test or ending the run.
 
-_close() now disposes the runtime on that early-return path too. The
-listening path keeps its existing order, since the CDP Fetch swap still
-publishes the MITM runtime before it is disposed.
+Cypress now accepts the dialog when it opens in the application under test,
+through CDP in Chrome and Edge and through WebDriver BiDi in Firefox, and
+logs it in the Command Log. Electron already accepted it through
+will-prevent-unload, so there it is only logged. A dialog from the runner
+itself, such as Studio's unsaved-changes warning, is left for the user. The
+experimental driver answers every dialog itself, so these handlers stand
+aside when it runs.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r1pHnjEu1R3SDWD9i6
+Claude-Session: https://claude.ai/code/session_01WUv8r4XjxuwmXn9n5i5TR2
 
-* fix: close the server when ProjectBase.open fails to open it
+* fix: tell the runner's beforeunload dialogs apart from an AUT page under /__/
 
-ProjectBase.close() skips the server until _isServerOpen is set, which
-only happens after ServerBase.open() resolves. After a failed open, such
-as a port already in use, ServerBase.close() was never called, so the
-_close() disposal from the previous commit never ran in the app and the
-proxy runtime, file server and https proxy tha
+When looking up 
 
-**File**: `packages/server/lib/project-base.ts` (modified, +11/-1)
+**File**: `packages/app/src/runner/event-manager.ts` (modified, +3/-0)
 ```diff
-@@ -199,14 +199,24 @@ export class ProjectBase extends EE {
-       })
-     }
- 
--    const [port, warning] = await this._server.open(cfg, {
-+    const server = this._server
-+    const [port, warning] = await server.open(cfg, {
-       getCurrentBrowser: () => this.browser,
-       getSpec: () => this.spec,
-       onError: this.options.onError,
-       onWarning: this.options.onWarning,
-       shouldCorrelatePreRequests: this.shouldCorrelatePreRequests,
-       testingType: this.testingType,
-       SocketCtor: this.testingType === 'e2e' ? SocketE2E : SocketCt,
-+    }).catch(async (err) => {
-+      // close() skips the server until it has opened, so a failed open (for
-+      // example a port already in use) would leak what open() had already
-+      // started, such as the proxy runtime and its PreRequests sweep timer.
-+      await server.close().catch((closeErr) => {
-+        debug('closing server after failed open failed: %s', closeErr?.stack || closeErr)
-+      })
-+
-+      throw err
-     })
- 
-     this.ctx.actions.servers.setAppServerPort(port)
+@@ -183,6 +183,9 @@ export class EventManager {
+         case 'canceled:download':
+           Cypress.downloads.end(data, true)
+           break
++        case 'beforeunload:dialog:accepted':
++          Cypress.action('app:beforeunload:dialog:accepted', data)
++          break
+         case 'remote:uncaught:exception':
+           Cypress.action('app:remote:uncaught:exception', data)
+           break
 ```
 
-**File**: `packages/server/lib/server-base.ts` (modified, +4/-2)
+**File**: `packages/driver/cypress/e2e/e2e/beforeunload_dialog.cy.ts` (added, +57/-0)
 ```diff
-@@ -1184,9 +1184,11 @@ export class ServerBase<TSocket extends SocketE2E | SocketCt> {
-   }
- 
-   _close () {
--    // bail early we dont have a server or we're not
--    // currently listening
-+    // open() builds the proxy runtime before it listens, so a failed open (for
-+    // example a port already in use) still leaves one to dispose.
-     if (!this._server || !this.isListening) {
-+      this.disposeProxyRuntime()
+@@ -0,0 +1,57 @@
++import type { Log } from '../../../src/cypress/log'
 +
-       return Promise.resolve(true)
-     }
- 
-```
-
-**File**: `packages/server/test/unit/project-base.spec.ts` (modified, +46/-0)
-```diff
-@@ -8,6 +8,7 @@ import chokidar from 'chokidar'
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
- import pkg from '@packages/root'
- import Fixtures from '@tooling/system-tests'
-+import { NetworkProxy } from '@packages/proxy'
- import { ServerBase } from '../../lib/server-base'
- import { ProjectBase } from '../../lib/project-base'
- import { Automation } from '../../lib/automation'
-@@ -31,6 +32,16 @@ vi.mock('@packages/data-context/graphql', () => {
-   return { remoteSchemaWrapped: {} }
- })
- 
-+// A real ServerBase.open calls graphqlWS, and its `ws` server import does not
-+// load as a constructor in this worker. Nothing here asserts on the graphql-ws
-+// handle, and `close()` skips it when nothing was returned.
-+vi.mock('@packages/data-context/graphql/makeGraphQLServer', () => {
-+  return {
-+    graphqlWS: vi.fn(),
-+    tapGraphQLHTTP: vi.fn(),
++// https://github.com/cypress-io/cypress/issues/28553
++//
++// `cy.press` dispatches a trusted key event, which gives the page sticky
++// activation, so its `beforeunload` handler can open a "Leave site?" dialog.
++describe('beforeunload dialogs', { browser: '!webkit' }, () => {
++  const beforeUnloadLogs: Log[] = []
++
++  const visitActivatedPage = () => {
++    cy.visit('/fixtures/blocking_beforeunload_event.html')
++    cy.press(Cypress.Keyboard.Keys.TAB)
++    cy.window().its('navigator.userActivation.hasBeenActive').should('be.true')
 +  }
-+})
 +
- type CallRecorder = { mock: { calls: unknown[][] } }
- 
- const callsMatching = (mock: CallRecorder, expected: unknown[]) => {
-@@ -477,6 +488,41 @@ describe('lib/project-base', () => {
-       })
-     })
- 
-+    it('closes the server when it fails to open', async () => {
-+      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
++  beforeEach(() => {
++    beforeUnloadLogs.length = 0
 +
-+      vi.mocked(ServerBase.prototype.open).mockRejectedValue(portInUse)
-+      const close = vi.spyOn(ServerBase.prototype, 'close').mockResolvedValue([])
-+
-+      await expect(project.open()).rejects.toBe(portInUse)
-+
-+      expect(close).toHaveBeenCalledOnce()
-+      expect(project._isServerOpen).toBe(false)
-+    })
-+
-+    it('rethrows the open error when closing the server also fails', async () => {
-+      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
-+
-+      vi.mocked(ServerBase.prototype.open).mockRejectedValue(portInUse)
-+      vi.spyOn(ServerBase.prototype, 'close').mockRejectedValue(new Error('The server is not running'))
-+
-+      await expect(project.open()).rejects.toBe(portInUse)
-+    })
-+
-+    it('disposes the proxy runtime of a real ServerBase when the port is already in use', async () => {
-+      vi.mocked(ServerBase.prototype.open).mockRestore()
-+
-+      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
-+
-+      vi.spyOn(ServerBase.prototype, '_listen').mockRejectedValue(portInUse)
-+      const disposeNetworkProxy = vi.spyOn(NetworkProxy.prototype, 'dispose')
-+
-+      await expect(project.open()).rejects.toBe(portInUse)
-+
-+      expect(disposeNetworkProxy).toHaveBeenCalledOnce()
-+      expect(project._isServerOpen).toBe(false)
-+    })
-+
-     it('executes before:run if in interactive mode', () => {
-       const sysInfo = {
-         osName: 'darwin',
-```
-
-**File**: `packages/server/test/unit/server-base.spec.ts` (modified, +19/-0)
-```diff
-@@ -1576,6 +1576,25 @@ describe('lib/server-base', () => {
-       expect(server._networkProxy).toBeUndefined()
-       expect(server._proxyRuntime).toBeUndefined()
-     })
-+
-+    it('disposes the standing MITM NetworkProxy when open failed to listen', async () => {
-+      const portInUse = Object.assign(new Error('listen EADDRINUSE: address already in use :::2121'), { code: 'EADDRINUSE' })
-+
-+      vi.spyOn(server, '_listen').mockRejectedValue(portInUse)
-+
-+      await expect(server.open(config, getOpenOptions())).rejects.toBe(portInUse)
-+
-+      expect(server.isListening).toBe(false)
-+
-+      const runtime = server._proxyRuntime
-+      const dispose = vi.spyOn(runtime.networkProxy, 'dispose')
-+
-+      await server.close()
-+
-+      expect(dispose).toHaveBeenCalledTimes(1)
-+      expect(server._networkProxy).toBeUndefined()
-+      expect(server._proxyRuntime).toBeUndefined()
-+    })
-   })
- 
-   describe('#proxyWebsockets', () => {
-```
-
----
-
-### Incident Patch 2: `3476c879` (2026-12-20)
-**Commit Message**: fix: show the "Can't find a project" error when --project isn't a directory (#35870)
-
-* chore: drop the sync stat in ProjectLifecycleManager's project root check
-
-_setCurrentProject calls process.chdir(projectRoot) before
-verifyProjectRoot, and chdir already throws ENOENT for a missing path
-and ENOTDIR for a file. The statSync could never fail, and a bad root
-surfaced as the raw chdir error instead of
-NO_PROJECT_FOUND_AT_PROJECT_ROOT, whose message also read the previous
-project root. Translate the chdir failure into that error, with the new
-root, and remove verifyProjectRoot along with its
-no-restricted-syntax disable.
-
-refreshMetaState's readJsonSync stays sync: the ProjectLifecycleManager
-constructor reaches it through _setCurrentProject and cannot await. Its
-TODO becomes a disable with that reason. Converting it needs project
-setup moved out of the constructor, which is a separate change.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8qzyGWfHBGp3PV2b6ec
-
-* chore: cover project root and package.json handling in ProjectLifecycleManager specs
-
-Test the paths around the project root check: a bad root leaves the
-working direc
-
-**File**: `packages/data-context/src/data/ProjectLifecycleManager.ts` (modified, +6/-17)
-```diff
-@@ -587,7 +587,11 @@ export class ProjectLifecycleManager {
-   }
- 
-   private _setCurrentProject (projectRoot: string) {
--    process.chdir(projectRoot)
-+    try {
-+      process.chdir(projectRoot)
-+    } catch {
-+      throw getError('NO_PROJECT_FOUND_AT_PROJECT_ROOT', projectRoot)
-+    }
- 
-     this._projectRoot = projectRoot
-     this._initializedProject = undefined
-@@ -629,8 +633,6 @@ export class ProjectLifecycleManager {
- 
-     this.ctx.clearLoadError()
- 
--    this.verifyProjectRoot(projectRoot)
--
-     if (this.readyToInitialize(this._projectRoot)) {
-       this._configManager.initializeConfig().catch(this.onLoadError)
-     }
-@@ -800,8 +802,7 @@ export class ProjectLifecycleManager {
-     }
- 
-     try {
--      // TODO: convert to async FS method
--      // eslint-disable-next-line no-restricted-syntax
-+      // eslint-disable-next-line no-restricted-syntax -- the constructor reaches this through _setCurrentProject and can't await
-       const pkgJson = this.ctx.fs.readJsonSync(this._pathToFile('package.json'))
- 
-       if (pkgJson.type === 'module') {
-@@ -868,18 +869,6 @@ export class ProjectLifecycleManager {
-     return path.isAbsolute(file) ? file : path.join(this.projectRoot, file)
-   }
- 
--  private verifyProjectRoot (root: string) {
--    try {
--      // TODO: convert to async fs call
--      // eslint-disable-next-line no-restricted-syntax
--      if (!fs.statSync(root).isDirectory()) {
--        throw new Error('NOT DIRECTORY')
--      }
--    } catch (err) {
--      throw getError('NO_PROJECT_FOUND_AT_PROJECT_ROOT', this.projectRoot)
--    }
--  }
--
-   async destroy () {
-     await this.resetInternalState()
-   }
-```
-
-**File**: `packages/data-context/test/unit/data/ProjectLifecycleManager.spec.ts` (modified, +95/-0)
-```diff
-@@ -996,6 +996,70 @@ describe('ProjectLifecycleManager', () => {
-     })
-   })
- 
-+  describe('#setCurrentProject', () => {
-+    let tmpDir: string
-+
-+    beforeEach(async () => {
-+      tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cy-plm-root-'))
-+    })
-+
-+    afterEach(async () => {
-+      await fs.remove(tmpDir).catch(() => {})
-+    })
-+
-+    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT for a path that does not exist', async () => {
-+      const projectRoot = path.join(tmpDir, 'missing-project')
-+
-+      await expect(ctx.lifecycleManager.setCurrentProject(projectRoot)).rejects.toMatchObject({
-+        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
-+        messageMarkdown: expect.stringContaining(projectRoot),
-+      })
-+    })
-+
-+    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT for a path that is a file', async () => {
-+      const projectRoot = path.join(tmpDir, 'package.json')
-+
-+      await fs.writeFile(projectRoot, '{}\n')
-+
-+      await expect(ctx.lifecycleManager.setCurrentProject(projectRoot)).rejects.toMatchObject({
-+        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
-+        messageMarkdown: expect.stringContaining(projectRoot),
-+      })
-+    })
-+
-+    it('leaves the working directory and current project unchanged for a bad root', async () => {
-+      const cwdBefore = process.cwd()
-+      const currentProjectBefore = ctx.coreData.currentProject
-+
-+      await expect(ctx.lifecycleManager.setCurrentProject(path.join(tmpDir, 'missing-project'))).rejects.toMatchObject({
-+        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
-+      })
-+
-+      expect(process.cwd()).toBe(cwdBefore)
-+      expect(ctx.coreData.currentProject).toBe(currentProjectBefore)
-+      expect(ctx.lifecycleManager.projectRoot).toBe('foo')
-+    })
-+
-+    it('changes into a project root that is a directory', async () => {
-+      ctx = createDataContext(undefined, 'run')
-+
-+      await ctx.lifecycleManager.setCurrentProject(tmpDir)
-+
-+      expect(await fs.realpath(process.cwd())).toBe(await fs.realpath(tmpDir))
-+      expect(ctx.lifecycleManager.projectRoot).toBe(tmpDir)
-+      expect(ctx.coreData.currentProject).toBe(tmpDir)
-+    })
-+
-+    it('throws NO_PROJECT_FOUND_AT_PROJECT_ROOT from the constructor for a --project that does not exist', () => {
-+      const projectRoot = path.join(tmpDir, 'missing-project')
-+
-+      expect(() => createTestDataContext('run', { projectRoot })).toThrow(expect.objectContaining({
-+        type: 'NO_PROJECT_FOUND_AT_PROJECT_ROOT',
-+        messageMarkdown: expect.stringContaining(projectRoot),
-+      }))
++    cy.on('log:added', (attrs, log) => {
++      if (attrs.name === 'beforeunload') {
++        beforeUnloadLogs.push(log)
++      }
 +    })
 +  })
 +
-   describe('#refreshMetaState', () => {
-     let tmpDir: string
- 
-@@ -1015,6 +1079,37 @@ describe('ProjectLifecycleManager', () => {
-       await fs.remove(tmpDir).catch(() => {})
-     })
- 
-+    it('detects ES modules from "type": "module" in package.json', async () => {
-+      await fs.writeJson(path.join(tmpDir, 'package.json'), { name: 'storefront-web', version: '1.4.0', type: 'module' })
++  it('accepts and logs a beforeunload dialog on cy.reload()', () => {
++    visitActivatedPage()
++    cy.reload()
++    cy.wrap(beforeUnloadLogs).should('have.length', 1).then(([log]) => {
++      expect(log.get('message')).to.equal('accepted the "Leave site?" dialog')
++      expect(log.get('event')).to.be.true
++      expect(log.get('state')).to.equal('passed')
++      expect(log.invoke('consoleProps').props.URL).to.include('/fixtures/blocking_beforeunload_event.html')
++    })
++  })
 +
-+      const metaState = ctx.lifecycleManager.refreshMetaState()
-+
-+      expect(metaState.isProjectUsingESModules).toBe(true)
++  it('accepts a beforeunload dialog when the AUT navigates', () => {
++    visitActivatedPage()
++    cy.window().then((win) => {
++      win.location.href = '/fixtures/generic.html'
 +    })
 +
-+    it('does not detect ES modules from a package.json without "type": "module"', async () => {
-+      await fs.writeJson(path.join(tmpDir, 'package.json'), { name: 'storefront-web', version: '1.4.0', type: 'commonjs' })
++    cy.location('pathname').should('equal', '/fixtures/generic.html')
++    cy.wrap(beforeUnloadLogs).should('have.length', 1)
++  })
 +
-+      const metaState = ctx.lifecycleManager.refreshMetaState()
++  // the next test's navigation to about:blank opens this page's dialog, so if
++  // Cypress didn't answer it, the next test would time out
++  it('leaves a page with a beforeunload handler for the next test', () => {
++    visitActivatedPage()
++  })
 +
-+      expect(metaState.isProjectUsingESModules).toBe(false)
-+    })
++  it('starts after the previous page asked to confirm leaving', () => {
++    cy.visit('/fixtures/generic.html')
++    cy.wrap(beforeUnloadLogs).should('be.empty')
++  })
++})
+```
+
+**File**: `packages/driver/src/cy/beforeunload_dialog.ts` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++import type { BeforeUnloadDialogAcceptedParams } from '@packages/types'
++import type { ICypress } from '../cypress'
++import type { $Cy } from '../cypress/cy'
 +
-+    it.each([
-+      ['missing', null],
-+      ['malformed', '{ "name": "storefront-web",\n'],
-+    ])('falls back to the defaults when package.json is %s', async (_description, contents) => {
-+      if (contents !== null) {
-+        await fs.writeFile(path.join(tmpDir, 'package.json'), contents)
++export const logBeforeUnloadDialogAccepted = (Cypress: ICypress, cy: $Cy | null, data: BeforeUnloadDialogAcceptedParams) => {
++  // The AUT is navigated to about:blank between tests, when there is no test to log
++  // to, and a spec that is still loading has no `cy` yet.
++  if (!cy || !cy.state('runnable') || !cy.state('duringUserTestExecution')) {
++    return
++  }
++
++  Cypress.log({
++    name: 'beforeunload',
++    message: 'accepted the "Leave site?" dialog',
++    event: true,
++    end: true,
++    snapshot: false,
++    consoleProps () {
++      return {
++        Note: 'The application has a `beforeunload` handler that asks the user to confirm leaving the page. Cypress accepted the dialog so the navigation could continue.',
++        ...(data.url ? { URL: data.url } : {}),
++        ...(data.message ? { Message: data.message } : {}),
 +      }
++    },
++  })
++}
+```
+
+**File**: `packages/driver/src/cypress.ts` (modified, +4/-0)
+```diff
+@@ -41,6 +41,7 @@ import type { StateFunc } from './cypress/state'
+ 
+ import * as $Events from './cypress/events'
+ import $Keyboard from './cy/keyboard'
++import { logBeforeUnloadDialogAccepted } from './cy/beforeunload_dialog'
+ import { PrimaryOriginCommunicator, SpecBridgeCommunicator } from './cross-origin/communicator'
+ import { setupAutEventHandlers } from './cypress/aut_event_handlers'
+ 
+@@ -891,6 +892,9 @@ class $Cypress {
+       case 'app:window:before:unload':
+         return this.emit('window:before:unload', args[0])
+ 
++      case 'app:beforeunload:dialog:accepted':
++        return logBeforeUnloadDialogAccepted(this, this.cy, args[0])
 +
-+      const metaState = ctx.lifecycleManager.refreshMetaState()
-+
-+      expect(metaState.isProjectUsingESModules).toBe(false)
-+      expect(metaState.isUsingTypeScript).toBe(false)
-+      expect(ctx.lifecycleManager.configFilePath).toEqual(path.join(tmpDir, 'cypress.config.js'))
-+    })
-+
-     it.each(['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'])('detects cypress.config.%s without --config-file', async (extension) => {
-       const fileName = `cypress.config.${extension}`
+       case 'app:window:unload':
+         return this.emit('window:unload', args[0])
  
 ```
 
-**File**: `packages/server/test/unit/config.spec.ts` (modified, +0/-1)
+**File**: `packages/server/lib/automation/automation.ts` (modified, +1/-0)
 ```diff
-@@ -68,7 +68,6 @@ describe('lib/config', () => {
-       projectRoot = '/_test-output/path/to/project'
+@@ -245,6 +245,7 @@ export class Automation {
+         case 'create:download':
+         case 'canceled:download':
+         case 'complete:download':
++        case 'beforeunload:dialog:accepted':
+         case 'remote:uncaught:exception':
+         case 'remote:window:before:load':
+         case 'remote:page:hook:errors':
+```
+
+**File**: `packages/server/lib/browsers/bidi_automation.ts` (modified, +56/-1)
+```diff
+@@ -131,6 +131,7 @@ export class BidiAutomation {
+     'network.fetchError',
+     'browsingContext.contextCreated',
+     'browsingContext.contextDestroyed',
++    'browsingContext.userPromptOpened',
+   ]
  
-       vi.spyOn(process, 'chdir').mockImplementation(() => {})
--      vi.spyOn(ctx.lifecycleManager, 'verifyProjectRoot').mockReturnValue(undefined)
+   static REMOTE_BIDI_EVENTS = [
+@@ -160,6 +161,10 @@ export class BidiAutomation {
+   private remoteErrors: RemoteErrorReports
+   private evaluateInAut: (expression: string) => Promise<unknown>
+   private autContextId: string | undefined = undefined
++  // each context's last document, by context id, so a prompt names the page that asked,
++  // even one requested before Cypress identified its context as the AUT's
++  private documentUrls = new Map<string, string>()
++  private answersAutDialogs = false
+   private autNavigationId: string | null | undefined = undefined
+   // set in firefox-utils when creating the webdriver session initially and in the 'reset:browser:tabs:for:next:spec' automation hook for subsequent tests when the top level context is recreated
+   private topLevelContextId: string | undefined = undefined
+@@ -257,6 +262,7 @@ export class BidiAutomation {
+     this.webDriverClient.on('browsingContext.contextCreated', this.onBrowsingContextCreated)
+     this.webDriverClient.on('browsingContext.contextDestroyed', this.onBrowsingContextDestroyed)
+     this.webDriverClient.on('browsingContext.userPromptOpened', this.onUserPromptOpened)
++    this.webDriverClient.on('browsingContext.userPromptOpened', this.onBeforeUnloadPromptOpened)
+     this.webDriverClient.on('script.message', this.onScriptMessage)
+     this.webDriverClient.on('browsingContext.navigationStarted', this.onNavigationStarted)
+     this.webDriverClient.on('browsingContext.load', this.onNavigationEnded)
+@@ -323,9 +329,11 @@ export class BidiAutomation {
+     }
+   }
  
-       await ctx.lifecycleManager.setCurrentProject(projectRoot)
-       ctx.lifecycleManager.setCurrentTestingType('e2e')
++  // prompt events are subscribed to for every run, for beforeunload prompts, so this
++  // waits for the experimental driver's script
+   private onUserPromptOpened = async ({ context, type, message, handler }: BrowsingContextUserPromptOpenedParameters) => {
+     // any other handler means Firefox answers the prompt itself
+-    if (handler !== 'ignore') {
++    if (handler !== 'ignore' || !this.answersAutDialogs) {
+       return
+     }
+ 
+@@ -388,6 +396,42 @@ export class BidiAutomation {
+     }))
+   }
+ 
++  // A page with sticky user activation can open a "Leave site?" dialog from a `beforeunload`
++  // handler. Nobody answers it during a run, so navigation would wait on it forever. Accept
++  // the dialog so the navigation goes ahead, as it would if the page had no handler.
++  // `handler` is what the session's prompt handler already does with it: Firefox accepts
++  // `beforeunload` prompts on its own unless that handler is `ignore`. The experimental
++  // driver answers every prompt itself.
++  private onBeforeUnloadPromptOpened = async (params: BrowsingContextUserPromptOpenedParameters) => {
++    // Firefox reports a prompt on the context of the frame that asked. One from the
++    // runner's own page or from another tab the app opened isn't the AUT's, and Firefox
++    // answers it, so it isn't logged, as in Chrome and Electron.
++    if (params.type !== 'beforeunload' || this.answersAutDialogs || params.context !== this.autContextId) {
++      return
++    }
++
++    debug('received beforeunload prompt %o', params)
++
++    // read now, since accepting lets the navigation go ahead and request the next page
++    const url = this.documentUrls.get(params.context) ?? ''
++
++    if (params.handler === 'ignore') {
++      try {
++        await this.webDriverClient.browsingContextHandleUserPrompt({ context: params.context, accept: true })
++      } catch (err) {
++        debug('failed to accept beforeunload prompt: %s', err?.message)
++
++        return
++      }
++    } else if (params.handler !== 'accept') {
++      return
++    }
++
++    await this.automation.push('beforeunload:dialog:accepted', { message: params.message, url }).catch((err) => {
++      debug('failed to report accepted beforeunload prompt: %s', err?.message)
++    })
++  }
++
+   setTopLevelContextId = (contextId?: string) => {
+     debug(`setting top level context ID to: ${contextId}`)
+     this.topLevelContextId = contextId
+@@ -620,6 +664,7 @@ export class BidiAutomation {
+       debug(`top level browsing context ${params.context} destroyed`)
+       // if the top level context is destroyed, we can imply that the AUT context is destroyed along with it
+       this.autContextId = undefined
++      this.documentUrls.clear()
+       // Fail any requests still waiting on an AUT context: the tab they belong
+       // to is gone, and the AUT of a subsequently created tab must not satisfy
+       // them.
+@@ -647,6 +692,8 @@ export class BidiAutomation {
+ 
+       this.autContextId = undefined
+     }
++
++    this.documentUrls.delete(params.context)
+   }
+ 
+   private onBeforeRequestSent = async (params: NetworkBeforeRequestSentParametersModified) => {
+@@ -662,6 +709,12 @@ export class BidiAutomation {
+ 
+     const resourceType = normalizeResou
+```
+
+**File**: `packages/server/lib/browsers/cdp-protocol/cdp_automation.ts` (modified, +66/-0)
+```diff
+@@ -98,6 +98,11 @@ export class CdpAutomation implements CDPClient, AutomationMiddleware {
+   private frameTree: Protocol.Page.FrameTree | undefined
+   private gettingFrameTree: Promise<void> | undefined | null
+   private autFrameId: string | undefined
++  private topFrameId: string | undefined
++  // Electron accepts `beforeunload` dialogs itself, through `will-prevent-unload`,
++  // before they could be accepted here, so they are only reported
++  browserAcceptsBeforeUnloadDialogs = false
++  private answersAutDialogs = false
+   private autFrameNavigatedListener: ((url: string) => void) | undefined
+   private cachedDataUrlRequestIds: Set<string> = new Set()
+   private executionContexts: Map<Protocol.Runtime.ExecutionContextId, Protocol.Runtime.ExecutionContextDescription> = new Map()
+@@ -121,6 +126,8 @@ export class CdpAutomation implements CDPClient, AutomationMiddleware {
+     onFn('Runtime.executionContextCreated', this.onExecutionContextCreated)
+     onFn('Runtime.executionContextDestroyed', this.onExecutionContextDestroyed)
+ 
++    onFn('Page.javascriptDialogOpening', this.onBeforeUnloadDialogOpening)
++
+     this.on = onFn
+     this.off = offFn
+     this.send = sendDebuggerCommandFn
+@@ -193,6 +200,7 @@ export class CdpAutomation implements CDPClient, AutomationMiddleware {
+ 
+   // only the experimental driver adds the script, so these stay off for the legacy driver
+   async addRemoteAutScript (config: RemoteAutScriptConfig) {
++    this.answersAutDialogs = true
+     this.onFn('Network.requestWillBeSent', this.onAutDocumentRequest)
+     this.onFn('Runtime.exceptionThrown', this.onExceptionThrown)
+     this.onFn('Page.javascriptDialogOpening', this.onJavascriptDialogOpening)
+@@ -244,6 +252,13 @@ export class CdpAutomation implements CDPClient, AutomationMiddleware {
+ 
+     await sendDebuggerCommandFn('Network.enable', protocolManager?.networkEnableOptions ?? DEFAULT_NETWORK_ENABLE_OPTIONS)
+ 
++    // known before any dialog can open, since an open dialog blocks Page.getFrameTree
++    try {
++      cdpAutomation.topFrameId = (await sendDebuggerCommandFn('Page.getFrameTree')).frameTree.frame.id
++    } catch (err) {
++      debug('failed to get the top frame id: %s', err?.message)
++    }
++
+     return cdpAutomation
+   }
+ 
+@@ -503,6 +518,50 @@ export class CdpAutomation implements CDPClient, AutomationMiddleware {
+     }
+   }
+ 
++  // A page with sticky user activation can open a "Leave site?" dialog from a `beforeunload`
++  // handler. Nobody answers it during a run, so navigation would wait on it forever. Accept
++  // the dialog so the navigation goes ahead, as it would if the page had no handler.
++  // Other dialog types come from the AUT's alert/confirm/prompt, which the driver stubs.
++  // A dialog from the top frame is the runner's own, such as Studio's unsaved changes
++  // warning, and is left for the user to answer. The experimental driver answers every
++  // dialog itself.
++  private onBeforeUnloadDialogOpening = async (params: Protocol.Page.JavascriptDialogOpeningEvent) => {
++    if (params.type !== 'beforeunload' || this.answersAutDialogs) {
++      return
++    }
++
++    if (this.isFromTopFrame(params)) {
++      debug('leaving beforeunload dialog from the top frame %o', { url: params.url })
++
++      return
++    }
++
++    debug('accepting beforeunload dialog %o', { url: params.url, frameId: params.frameId })
++
++    if (!this.browserAcceptsBeforeUnloadDialogs) {
++      try {
++        await this.sendDebuggerCommandFn('Page.handleJavaScriptDialog', { accept: true })
++      } catch (err) {
++        debug('failed to accept beforeunload dialog: %s', err?.message)
++
++        return
++      }
++    }
++
++    await this.automation.push('beforeunload:dialog:accepted', { message: params.message, url: params.url }).catch((err) => {
++      debug('failed to report accepted beforeunload dialog: %s', err?.message)
++    })
++  }
++
++  // A tab's top frame keeps its id across navigations, unlike its url, which starts
++  // as about:blank before the runner loads. A dialog Cypress can't tie to the top
++  // frame is accepted as the app's, since leaving the app's dialog open hangs the run.
++  private isFromTopFrame (params: Protocol.Page.JavascriptDialogOpeningEvent) {
++    const topFrameId = this.topFrameId ?? this.frameTree?.frame.id
++
++    return params.frameId !== undefined && params.frameId === topFrameId
++  }
++
+   private getAllCookies = async (filter: CyCookieFilter) => {
+     const result: Protocol.Network.GetAllCookiesResponse = await this.sendDebuggerCommandFn('Network.getAllCookies')
+ 
+@@ -653,6 +712,11 @@ export class CdpAutomation implements CDPClient, AutomationMiddleware {
+   }
+ 
+   private _onFrameNavigated = async (params: Protocol.Page.FrameNavigatedEvent) => {
++    // a frame without a parent is the runner's page, so a failed frame tree lookup doesn't leave it unknown
++    if (!params.frame.parentId) {
++      this.topFrameId = params.frame.id
++    }
++
+     if (!this.autFrameNavigatedListener) {
+       return
+     }
+```
+
+**File**: `packages/server/lib/browsers/electron.ts` (modified, +2/-0)
+```diff
+@@ -87,6 +87,8 @@ const _getAutomation = async function (win, options: BrowserLaunchOpts, parent)
+ 
+   const automation = await CdpAutomation.create(pageCriClient.send, pageCriClient.on, pageCriClient.off, sendClose, parent, undefined, false, false, storageOrigins)
+ 
++  automation.browserAcceptsBeforeUnloadDialogs = true
++
+   if (options.remoteAutScript) {
+     await automation.addRemoteAutScript(options.remoteAutScript)
+   }
 ```
 
 ---
 
-### Incident Patch 3: `442e374b` (2026-12-20)
-**Commit Message**: chore: fix type errors in the run, server and websockets integration specs (#35863)
+### Incident Patch 2: `7f7b00f2` (2026-12-29)
+**Commit Message**: fix: report artifacts when a Test Replay upload fails with an unexpected error (#35914)
 
-* chore: fix type errors in run.spec.ts
+* chore: ban type assertions in packages/server/lib/cloud
 
-Remove integration/run.spec.ts from the server spec type-check exclude
-list and fix its errors:
+Turn on `noTypeAssertionsConfig` for `lib/cloud/**` and remove the 36
+assertions it reported: 24 through a firm type and 12 through a runtime
+check. None are kept under a disable.
 
-- Return undefined from the ServerBase#reset mock to match its
-  RemoteState | undefined return type.
-- Set experimentalSingleTabRunMode via Object.assign, since the field
-  is not on Cfg (run.ts reads it the same way, with a ts-expect-error).
-- Widen BROWSER_CRASHED's `code` to string | number | null. The browser
-  exit handler only reports a SIGTRAP/SIGABRT crash when `code === null`,
-  so null is what production passes; the old type rejected it.
+Types fixed where they are declared:
+- `fetch`, `putFetch` and `postFetch` are overloaded on `parse`, so only a
+  JSON response takes its type from the caller. Text is a string.
+- `stripPath` accepts undefined, which it already handled.
+- `_makeRoutes` derives its return type from the endpoints.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r1kqB12zryY6qdGLE6
+Behavior changes, where an assertion hid a real gap:
+- An environment with no Cloud URL, such as `test`, resolves to the
+  development one. `getCloudUrl` returned undefined for it before.
+- A bundle response without a readable body fails with a BundleError that
+  says so, instead of a TypeError from destroying a missing body.
+- Studio and cy.prompt error reports leave out a `code` or `errno` that is
+  not a string or number.
+- A Test Replay upload error whose `errors` is not an array is printed by
+  its own kind, instead of as an aggregate error.
 
-* chore: fix type errors in server.spec.ts
+Co-Authored-By: Cla
 
-Remove integration/server.spec.ts from the server spec type-check
-exclude list and fix its errors:
-
-- Drop the `createRoutes` import and option. lib/routes has no such
-  export, so it was undefined, and ServerBase#open never reads it.
-- Return undefined from the ServerBase#reset mock to match its
-  RemoteState | undefined return type.
-- Default `req.url
-
-**File**: `packages/errors/src/errors.ts` (modified, +1/-1)
+**File**: `packages/data-context/src/util/cloudUrls.ts` (modified, +4/-0)
 ```diff
-@@ -814,7 +814,7 @@ export const AllCypressErrors = {
+@@ -8,6 +8,10 @@ export const CLOUD_URLS = {
  
-         https://on.cypress.io/renderer-process-crashed`
+ export type CloudEnv = keyof typeof CLOUD_URLS
+ 
++export function isCloudEnv (env: string): env is CloudEnv {
++  return Object.keys(CLOUD_URLS).includes(env)
++}
++
+ /** Resolves the Cloud URL for the selected environment, applying the development workspace offset. */
+ export function resolveCloudUrl (environment: CloudEnv, env: NodeJS.ProcessEnv = process.env): string {
+   return resolveDevelopmentCloudWorkspaceUrl(CLOUD_URLS[environment], environment, env)
+```
+
+**File**: `packages/data-context/test/unit/util/cloudUrls.spec.ts` (modified, +11/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import { afterEach, describe, expect, it } from 'vitest'
+-import { resolveCloudEnv, resolveCloudUrl } from '../../../src/util/cloudUrls'
++import { isCloudEnv, resolveCloudEnv, resolveCloudUrl } from '../../../src/util/cloudUrls'
+ 
+ describe('resolveCloudUrl', () => {
+   it.each([0, 1, 2, 3, 4, 5])('targets development workspace %s', (workspace) => {
+@@ -35,6 +35,16 @@ describe('resolveCloudUrl', () => {
+   })
+ })
+ 
++describe('isCloudEnv', () => {
++  it.each(['development', 'staging', 'production'])('accepts %s', (env) => {
++    expect(isCloudEnv(env)).toBe(true)
++  })
++
++  it.each(['test', '', 'toString'])('rejects "%s"', (env) => {
++    expect(isCloudEnv(env)).toBe(false)
++  })
++})
++
+ describe('resolveCloudEnv', () => {
+   it('returns CYPRESS_INTERNAL_CLOUD_ENV when it is set', () => {
+     expect(resolveCloudEnv({ CYPRESS_INTERNAL_CLOUD_ENV: 'production' })).toEqual('production')
+```
+
+**File**: `packages/server/eslint.config.ts` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ export default [
+     },
    },
--  BROWSER_CRASHED: (browserName: string, code: string | number, signal: string) => {
-+  BROWSER_CRASHED: (browserName: string, code: string | number | null, signal: string) => {
-     return errTemplate`\
-         We detected that the ${fmt.highlight(browserName)} process just crashed with code '${fmt.highlight(code)}' and signal '${fmt.highlight(signal)}'.
- 
+   noFloatingPromisesConfig(['lib/**/*.ts']),
+-  noTypeAssertionsConfig(['lib/browsers/**', 'lib/util/**']),
++  noTypeAssertionsConfig(['lib/browsers/**', 'lib/cloud/**', 'lib/util/**']),
+   {
+     ignores: [
+       'test/support/fixtures/server/**/*',
 ```
 
-**File**: `packages/server/test/integration/run.spec.ts` (modified, +3/-3)
+**File**: `packages/server/lib/cloud/api/cy-prompt/post_cy_prompt_session.ts` (modified, +1/-2)
 ```diff
-@@ -388,9 +388,7 @@ describe('lib/modes/run', () => {
-       vi.spyOn(ProjectBase.prototype, 'getConfig').mockImplementation(function (this: ProjectBase) {
-         const config = realGetConfig.call(this)
- 
--        config.experimentalSingleTabRunMode = true
+@@ -2,8 +2,7 @@ import { asyncRetry, linearDelay } from '../../../util/async_retry'
+ import { isRetryableError } from '../../network/is_retryable_error'
+ import { ParseKinds, postFetch } from '../../network/fetch'
+ import { getStandardHeaders } from '../get_standard_headers'
 -
--        return config
-+        return Object.assign(config, { experimentalSingleTabRunMode: true })
-       })
+-const routes = require('../../routes') as typeof import('../../routes')
++import * as routes from '../../routes'
  
-       // component testing starts a dev server to derive config.baseUrl; stub it so the
-@@ -427,6 +425,8 @@ describe('lib/modes/run', () => {
- 
-       vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => {
-         teardownOrder.push('reset')
-+
-+        return undefined
-       })
- 
-       options = { ...options, testingType: 'component' }
+ interface PostCyPromptSessionOptions {
+   projectId?: string
 ```
 
-**File**: `packages/server/test/integration/server.spec.ts` (modified, +7/-5)
+**File**: `packages/server/lib/cloud/api/cy-prompt/report_cy_prompt_error.ts` (modified, +2/-3)
 ```diff
-@@ -9,8 +9,8 @@ import * as httpsServer from '@packages/https-proxy/test/helpers/https_server'
- import Fixtures from '@tooling/system-tests'
- import * as config from '../../lib/config'
- import { ServerBase } from '../../lib/server-base'
-+import type { Cfg } from '../../lib/project-base'
- import { SocketE2E } from '../../lib/socket-e2e'
--import { createRoutes } from '../../lib/routes'
- import { clearCtx, getCtx, makeDataContext, setCtx } from '../../lib/makeDataContext'
- import { GracefulExit } from '../../lib/util/graceful-exit'
- import { configureLongStackTraces } from '../../lib/environment'
-@@ -70,7 +70,7 @@ describe('Server', () => {
+@@ -1,7 +1,7 @@
+ import type { CyPromptCloudApi } from '@packages/types/src/cy-prompt/cy-prompt-server-types'
+ import Debug from 'debug'
+ import { stripPath } from '../../strip_path'
+-import { stackWithCause } from '../../error_with_cause'
++import { codeAndErrno, stackWithCause } from '../../error_with_cause'
+ import { isReportingDisabled } from '../../reporting_disabled'
+ const debug = Debug('cypress:server:cloud:api:cy-prompt:report_cy_prompt_error')
+ 
+@@ -88,8 +88,7 @@ export function reportCyPromptError ({
+         name: stripPath(errorObject.name ?? `Unknown name`),
+         stack: stripPath(stackWithCause(errorObject)),
+         message: stripPath(errorObject.message ?? `Unknown message`),
+-        code: 'code' in errorObject ? errorObject.code as string : undefined,
+-        errno: 'errno' in errorObject ? errorObject.errno as number : undefined,
++        ...codeAndErrno(errorObject),
+         cyPromptMethod,
+         cyPromptMethodArgs: cyPromptMethodArgsString ? stripPath(cyPromptMethodArgsString) : undefined,
+       }],
+```
+
+**File**: `packages/server/lib/cloud/api/index.ts` (modified, +2/-2)
+```diff
+@@ -182,7 +182,7 @@ const rp = request.defaults((params, callback) => {
+     }
+ 
+     // @ts-expect-error - we're hoping that the method is valid here
+-    return request[method](params, callback).promise() as RequestPromise<any>
++    return request[method](params, callback).promise()
+   })
+   .then((resp) => {
+     if (params.cacheable) {
+@@ -501,7 +501,7 @@ export default {
+       })
+       .catch(RequestErrors.StatusCodeError, transformError)
+       .catch(tagError)
+-    }) as Bluebird<CreateInstanceResponse>
++    })
+   },
+ 
+   postInstanceTests (options: { instanceId: string, runId: string, timeout?: number, config?: any, [key: string]: any }): Bluebird<PostInstanceTestsResponseType> {
+```
+
+**File**: `packages/server/lib/cloud/api/studio/post_studio_session.ts` (modified, +1/-2)
+```diff
+@@ -2,8 +2,7 @@ import { asyncRetry, linearDelay } from '../../../util/async_retry'
+ import { isRetryableError } from '../../network/is_retryable_error'
+ import { ParseKinds, postFetch } from '../../network/fetch'
+ import { getStandardHeaders } from '../get_standard_headers'
+-
+-const routes = require('../../routes') as typeof import('../../routes')
++import * as routes from '../../routes'
+ 
+ interface PostStudioSessionOptions {
+   projectId?: string
+```
+
+**File**: `packages/server/lib/cloud/api/studio/report_studio_error.ts` (modified, +2/-3)
+```diff
+@@ -1,7 +1,7 @@
+ import type { StudioCloudApi } from '@packages/types/src/studio/studio-server-types'
+ import Debug from 'debug'
+ import { stripPath } from '../../strip_path'
+-import { stackWithCause } from '../../error_with_cause'
++import { codeAndErrno, stackWithCause } from '../../error_with_cause'
+ import { isReportingDisabled } from '../../reporting_disabled'
+ const debug = Debug('cypress:server:cloud:api:studio:report_studio_errors')
+ import { logError } from '@packages/stderr-filtering'
+@@ -90,8 +90,7 @@ export function reportStudioError ({
+         name: stripPath(errorObject.name ?? `Unknown name`),
+         stack: stripPath(stackWithCause(errorObject)),
+         message: stripPath(errorObject.message ?? `Unknown message`),
+-        code: 'code' in errorObject ? errorObject.code as string | number : undefined,
+-        errno: 'errno' in errorObject ? errorObject.errno as string | number : undefined,
++        ...codeAndErrno(errorObject),
+         studioMethod,
+         studioMethodArgs: studioMethodArgsString ? stripPath(studioMethodArgsString) : undefined,
+       }],
+```
+
+---
+
+### Incident Patch 3: `141ff6de` (2026-12-29)
+**Commit Message**: fix: keep other command line options when `--config` is not an object, and explain an invalid `e2e` or `component` value (#35908)
+
+* fix: keep other command line options when `--config` is not an object, and explain an invalid `e2e` or `component` value
+
+Also ban type assertions in packages/server/lib/util, which is what hid both.
+
+Turn on `noTypeAssertionsConfig` for `lib/util/**` and remove the 54
+assertions it reported: 43 through a firm type, 10 through a runtime check
+and 1 kept under a disable, for `Bluebird.promisifyAll(fsExtra)`, whose types
+don't describe the `Async` functions it adds.
+
+Behavior changes, where an assertion hid a real gap:
+- `--config` with a value that holds no options, such as `5` or `true`, is
+  still ignored, but no longer drops other config flags such as `--port`.
+- `--config e2e=foo,specPattern=bar` reports that `e2e must be an object`
+  instead of failing with a raw TypeError.
+- `cwd` is always a string, and the positional arguments are always an
+  array. A value that looked like a number or JSON was converted before.
+- A rejected `--spec` or `--auto-cancel-after-failures` array or object is
+  printed as single-line JSON.
+- A socket without a local p
+
+**File**: `packages/server/eslint.config.ts` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ export default [
+     },
+   },
+   noFloatingPromisesConfig(['lib/**/*.ts']),
+-  noTypeAssertionsConfig(['lib/browsers/**']),
++  noTypeAssertionsConfig(['lib/browsers/**', 'lib/util/**']),
+   {
+     ignores: [
+       'test/support/fixtures/server/**/*',
+```
+
+**File**: `packages/server/lib/util/args.ts` (modified, +79/-63)
+```diff
+@@ -75,6 +75,8 @@ export type ParsedCypressArgv = Record<string, unknown> & {
+   config: Record<string, unknown>
+ }
+ 
++const isRecord = (value: unknown): value is Record<string, unknown> => _.isObject(value)
++
+ // returns true if the given string has double quote character "
+ // only at the last position.
+ const hasStrayEndQuote = (s: string): boolean => {
+@@ -105,14 +107,18 @@ export const normalizeBackslashes = <T extends Record<string, unknown>>(options:
+   // these properties are paths and likely to have backslash on Windows
+   const pathProperties = ['runProject', 'project', 'appPath', 'execPath', 'configFile'] as const
+ 
++  const values: Record<string, unknown> = options
++
+   pathProperties.forEach((property) => {
++    const value = values[property]
++
+     // sometimes a string parameter might get parsed into a boolean
+     // for example "--project ''" will be transformed in "project: true"
+     // which we should treat as undefined
+-    if (typeof options[property] === 'string') {
+-      (options as Record<string, unknown>)[property] = normalizeBackslash(options[property] as string)
++    if (typeof value === 'string') {
++      values[property] = normalizeBackslash(value)
+     } else {
+-      delete (options as Record<string, unknown>)[property]
++      delete values[property]
+     }
    })
  
-   beforeEach(() => {
--    vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => {})
-+    vi.spyOn(ServerBase.prototype, 'reset').mockImplementation(() => undefined)
-   })
+@@ -134,7 +140,7 @@ const strToArray = (str: string): unknown => {
+     return parsed
+   }
  
-   describe('resolving url', () => {
-@@ -144,11 +144,12 @@ describe('Server', () => {
-             httpsServer.start(8443),
+-  return ([] as unknown[]).concat(str.split(','))
++  return str.split(',')
+ }
  
-             // and open our cypress server
--            (server = new ServerBase(cfg)),
-+            // Safe because ProjectBase#initializeConfig builds its Cfg the same way:
-+            // the full resolved config plus testingType, cast to Cfg.
-+            (server = new ServerBase({ ...cfg, testingType: 'e2e' } as Cfg)),
+ // swap out comma's for bars
+@@ -148,16 +154,16 @@ const pipesToCommas = (str: string): string => {
+   return str.split('|').join(',')
+ }
  
-             server.open(cfg, {
-               SocketCtor: SocketE2E,
--              createRoutes,
-               testingType: 'e2e',
-               getCurrentBrowser: () => null,
-             })
-@@ -412,7 +413,7 @@ describe('Server', () => {
+-const tryJSONParse = (str: unknown): unknown | null => {
++const tryJSONParse = (str: string): unknown => {
+   try {
+     // https://github.com/cypress-io/cypress/issues/6891
+-    return JSON.parse(str as string) === Infinity ? null : JSON.parse(str as string)
++    return JSON.parse(str) === Infinity ? null : JSON.parse(str)
+   } catch {
+     return null
+   }
+ }
  
-         beforeEach(async () => {
-           httpServer = http.createServer((req, res) => {
--            const [path, ms] = req.url.split('/').slice(1)
-+            const [path, ms] = (req.url ?? '').split('/').slice(1)
+-const JSONOrCoerce = (str: unknown): unknown => {
++const JSONOrCoerce = (str: string): unknown => {
+   // valid JSON? horray
+   const parsed = tryJSONParse(str)
  
-             switch (path) {
-               case 'pause-before-body':
-@@ -433,6 +434,7 @@ describe('Server', () => {
-                 },
-                  Number(ms))
-               default:
-+                return undefined
-             }
-           })
+@@ -166,7 +172,7 @@ const JSONOrCoerce = (str: unknown): unknown => {
+   }
  
-```
-
-**File**: `packages/server/test/integration/websockets.spec.ts` (modified, +19/-11)
-```diff
-@@ -1,3 +1,4 @@
-+import type { Agent } from 'http'
- import ws from 'ws'
- import HttpsProxyAgent from 'https-proxy-agent'
- import evilDns from 'evil-dns'
-@@ -12,7 +13,6 @@ import * as config from '../../lib/config'
- import { ServerBase } from '../../lib/server-base'
- import { SocketE2E } from '../../lib/socket-e2e'
- import { Automation } from '../../lib/automation'
--import { createRoutes } from '../../lib/routes'
- import { clearCtx, getCtx, makeDataContext, setCtx } from '../../lib/makeDataContext'
- import { GracefulExit } from '../../lib/util/graceful-exit'
+   // convert bars back to commas
+-  const withCommas = pipesToCommas(str as string)
++  const withCommas = pipesToCommas(str)
  
-@@ -30,6 +30,12 @@ const wssPort = 8443
+   // try to parse again?
+   const parsed2 = tryJSONParse(withCommas)
+@@ -179,20 +185,22 @@ const JSONOrCoerce = (str: unknown): unknown => {
+   return coerce(withCommas)
+ }
  
- const originalEnv = { ...process.env }
+-const sanitizeAndConvertNestedArgs = (str: unknown, argName: string): Record<string, unknown> => {
++const sanitizeAndConvertNestedArgs = (arg: unknown, argName: string): unknown => {
+   assert(_.isString(argName) && Boolean(argName), 'missing config argName to be parsed')
  
-+// Safe because ws and engine.io-client only hand the agent to http(s).request,
-+// which agent-base agents like this one are built for. https-proxy-agent's own
-+// typings declare an https.Agent, which @types/node rejects where ws expects an
-+// http.Agent.
-+const createProxyAgent = (opts: ConstructorParameters<typeof HttpsProxyAgent>[0]) => new HttpsProxyAgent(opts) as Agent
+   try {
+-    if (typeof str === 'object') {
+-      return str as Record<string, unknown>
++    if (typeof arg === 'object') {
++      return arg
+     }
+ 
++    const str = String(arg)
 +
- let ctx
+     // if this is valid JSON then just
+     // parse it and call it a day
+     const parsed = tryJSONParse(str)
  
- describe('Web Sockets', () => {
-@@ -79,7 +85,6 @@ describe('Web Sockets', () => {
+     if (parsed) {
+-      return parsed as Record<string, unknown>
++      return parsed
+     }
  
-     await server.open(cfg, {
-       SocketCtor: SocketE2E,
--      createRoutes,
-       testingType: 'e2e',
-       getCurrentBrowser: () => null,
+     // invalid JSON, so assume mixed usage
+@@ -207,17 +215,22 @@ const sanitizeAndConvertNestedArgs = (str: unknown, argName: string): Record<str
+     .replace(nestedArraysInSquareBracketsRe, commasToPipes)
+     // split only on commas that start a new key=value pair
+     .split(/,(?=[^,]*=)/)
+-    .map((pair: string) => {
+-      return pair.split(everythingAfterFirstEqualRe)
++    .map((pair): [string, unknown] => {
++      const [key, value] = pair.split(everythingAfterFirstEqualRe)
++
++      if (value === undefined) {
++        throw new Error(`expected a key=value pair, got: ${pair}`)
++      }
++
++      return [key, JSONOrCoerce(value)]
      })
-@@ -116,7 +121,7 @@ describe('Web Sockets', () => {
+     .fromPairs()
+-    .mapValues((v) => JSONOrCoerce(v))
+-    .value() as Record<string, unknown>
++    .value()
+   } catch (err) {
+-    debug('could not pass config %s value %s', argName, str)
++    debug('could not pass config %s value %s', argName, arg)
+     debug('error %o', err)
  
-   describe('proxying external websocket requests', () => {
-     it('sends back ECONNRESET when error upgrading', async () => {
--      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
-+      const agent = createProxyAgent(`http://localhost:${cyPort}`)
+-    return errors.throwErr('COULD_NOT_PARSE_ARGUMENTS', argName, str as string, 'Cannot parse as valid JSON')
++    return errors.throwErr('COULD_NOT_PARSE_ARGUMENTS', argName, stringify(arg), 'Cannot parse as valid JSON')
+   }
+ }
  
-       server.remoteStates.set(`http://localhost:${otherPort}`)
+@@ -311,8 +324,8 @@ const parseSpecArgv = (pattern: string): string[] => {
  
-@@ -133,8 +138,7 @@ describe('Web Sockets', () => {
-     })
+     return res
+   })
+-  .filter(Boolean)
+-  .map((s) => sanitizeFinalPath(s as string))
++  .filter((s): s is string => Boolean(s))
++  .map(sanitizeFinalPath)
  
-     it('proxies https messages', async () => {
--      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`, {
--      })
-+      const agent = createProxyAgent(`http://localhost:${cyPort}`)
- 
-       wss.on('connection', (c) => {
-         return c.on('message', (msg) => {
-@@ -160,7 +164,7 @@ describe('Web Sockets', () => {
- 
-     it('proxies http messages through http proxy', async () => {
-       // force node into legit proxy mode like a browser
--      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
-+      const agent = createProxyAgent(`http://localhost:${cyPort}`)
- 
-       server.remoteStates.set(`http://localhost:${wsPort}`)
- 
-@@ -187,7 +191,7 @@ describe('Web Sockets', () => {
- 
-     it('proxies https messages through http', async () => {
-       // force node into legit proxy mode like a browser
--      const agent = new HttpsProxyAgent({
-+      const agent = createProxyAgent({
-         host: 'localhost',
-         port: cyPort,
-         rejectUnauthorized: false,
-@@ -227,7 +231,7 @@ describe('Web Sockets', () => {
-       evilDns.add('ws.foobar.com', '127.0.0.1')
- 
-       // force node into legit proxy mode like a browser
--      const agent = new HttpsProxyAgent({
-+      const agent = createProxyAgent({
-         host: 'localhost',
-         port: cyPort,
-         rejectUnauthorized: false,
-@@ -266,6 +270,7 @@ describe('Web Sockets', () => {
-         cyNamespace: cfg.namespace,
-         cookieNamespace: cfg.socketIoCookie,
-         screenshotsFolder: cfg.screenshotsFolder,
-+        onServiceWorkerClientEvent: vi.fn(),
-       })
- 
-       return server.startWebsockets(automation, cfg, {})
-@@ -275,14 +280,16 @@ describe('Web Sockets', () => {
-       describe('behind Cy proxy', () => {
-         beforeEach(async () => {
-           // force node into legit proxy mode like a browser
--          const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
-+          const agent = createProxyAgent(`http://localhost:${cyPort}`)
- 
-           if (beforeFn != null) {
-             beforeFn()
-           }
- 
-           wsClient = socketIo.client(wsUrl || cfg.proxyUrl, {
--            agent,
-+            // Safe because engine.io-client hands `agent` to ws in Node. It types the
-+            // option as string | boolean only so browser-only builds keep compiling.
-+            agent: agent as unknown as boolean,
-             path: cfg.socketIoRoute,
-             transports: ['websocket'],
-             rejectUnauthorized: false,
-@@ -381,13 +388,14 @@ describe('Web Sockets', () => {
-         cyNamespace: cfg.namespace,
-         cookieNamespace: cfg.socketIoCookie,
-         screenshotsFolder: cfg.screenshotsFolder,
-+        onServiceWorkerClientEvent: vi.fn(),
-       })
- 
-       return server.startWebsockets(automation, cfg, {})
-     })
- 
-     const openGraphqlWs = (origin?: string): Promise<{ opened: boolean, statusCode?: number }> => {
--      const agent = new HttpsProxyAgent(`http://localhost:${cyPort}`)
-+      const agent = createProxyAgent(`http://localhost:${cyPort}`)
-       const headers: Record<string, string> = {}
- 
-       if (origin !== undefined) {
+   // In the end, carry will be left with the last path that hasn't been cut.
+   return [...partial, sanitizeFinalPath(carry)]
+@@ -332,11 +345,14 @@ const nestInvalidRootOptions = (config: Record<string, unknown>): void => {
+   getBreakingRootKeys().forEach(({ name, testingTypes }) => {
+     if (config[name] && testingTypes) {
+       testingTypes.forEach((testingType) =
 ```
 
-**File**: `packages/server/test/tsconfig.json` (modified, +0/-3)
+**File**: `packages/server/lib/util/async_retry.ts` (modified, +2/-2)
 ```diff
-@@ -6,9 +6,6 @@
-     "**/__snapshots__/**",
-     // TODO: fix the type errors in these files, removing each one from this
-     // list once it passes. Every file not listed here is type-checked.
--    "integration/run.spec.ts",
--    "integration/server.spec.ts",
--    "integration/websockets.spec.ts",
-     "unit/adapters/serve-internal-routes.spec.ts",
-     "unit/automation/commands/remote_aut_script.spec.ts",
-     "unit/automation/commands/remote_snapshot.spec.ts",
+@@ -11,7 +11,7 @@ export function asyncRetry<
+ > (fn: (...args: TArgs) => Promise<TResult>, options: RetryOptions) {
+   return async (...args: TArgs): Promise<TResult> => {
+     let attempt = 0
+-    const errors: Error[] = []
++    const errors: unknown[] = []
+ 
+     const shouldRetry = options.shouldRetry ?? (() => true)
+ 
+@@ -20,7 +20,7 @@ export function asyncRetry<
+         return await fn(...args)
+       } catch (e) {
+         attempt++
+-        errors.push(e as Error)
++        errors.push(e)
+ 
+         if (!shouldRetry(e)) {
+           if (errors.length === 1) {
+```
+
+**File**: `packages/server/lib/util/ci_provider.ts` (modified, +2/-2)
+```diff
+@@ -821,9 +821,9 @@ export const commitDefaults = (existingInfo: Record<string, string | null | unde
+   // merge in the commitParams if null or undefined
+   // defaulting back to null if all fails
+   // NOTE: only properties defined in "existingInfo" will be returned
+-  const combined = _.transform(existingInfo, (memo: Record<string, string | null | undefined>, value, key) => {
++  const combined = _.transform<string | null | undefined, Record<string, string | null | undefined>>(existingInfo, (memo, value, key) => {
+     memo[key] = _.defaultTo(value || resolvedCommitParamsObj[key], null)
+-  }, {} as Record<string, string | null | undefined>)
++  }, {})
+ 
+   debug('combined git and environment variables from provider')
+   debug(combined)
+```
+
+**File**: `packages/server/lib/util/class-helpers.ts` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ class AnyClass {}
+ 
+ export function ensureProp<T> (this: AnyClass, prop: T | undefined, methodSetter): T {
+   if (!prop) {
+-    const obj = {} as Error
++    const obj: { stack?: string } = {}
+ 
+     Error.captureStackTrace(obj, ensureProp)
+     const propertyGetterStackLine = obj.stack!.split('\n')[1]
+```
+
+**File**: `packages/server/lib/util/commit-info.ts` (modified, +26/-32)
+```diff
+@@ -12,12 +12,16 @@ interface CommitInfo {
+   remote: string | null
+ }
+ 
+-interface GitCommand {
++interface GitCommand<T extends string | number> {
+   envVar: string
+   gitCmd: string[]
+-  transform?: (result: string) => string | number | null
++  transform: (result: string) => T | null
+ }
+ 
++type GitCommands = { [K in keyof CommitInfo]: GitCommand<NonNullable<CommitInfo[K]>> }
++
++const keepResult = (result: string): string => result
++
+ // Strips credentials from remote origin URLs to prevent them from leaking into
+ // proxy logs or other storage. For HTTP/HTTPS, any username or password is
+ // removed. For other schemes (e.g. ssh://), only passwords are removed —
+@@ -56,7 +60,7 @@ function sanitizeRemoteOrigin (remoteOrigin: string): string {
+  * Returns the git command configuration for all commit info properties.
+  * Exported for use in tests.
+  */
+-function getGitCommands (): Record<keyof CommitInfo, GitCommand> {
++function getGitCommands (): GitCommands {
+   return {
+     branch: {
+       envVar: 'COMMIT_INFO_BRANCH',
+@@ -66,18 +70,22 @@ function getGitCommands (): Record<keyof CommitInfo, GitCommand> {
+     message: {
+       envVar: 'COMMIT_INFO_MESSAGE',
+       gitCmd: ['show', '-s', '--pretty=%B'],
++      transform: keepResult,
+     },
+     email: {
+       envVar: 'COMMIT_INFO_EMAIL',
+       gitCmd: ['log', '-1', '--pretty=format:%ae'],
++      transform: keepResult,
+     },
+     author: {
+       envVar: 'COMMIT_INFO_AUTHOR',
+       gitCmd: ['log', '-1', '--pretty=format:%an'],
++      transform: keepResult,
+     },
+     sha: {
+       envVar: 'COMMIT_INFO_SHA',
+       gitCmd: ['rev-parse', 'HEAD'],
++      transform: keepResult,
+     },
+     timestamp: {
+       envVar: 'COMMIT_INFO_TIMESTAMP',
+@@ -100,32 +108,18 @@ function getGitCommands (): Record<keyof CommitInfo, GitCommand> {
+  * Executes a git command or returns value from environment variable.
+  * Falls back to null if git command fails.
+  */
+-function getGitValue (
++function getGitValue<T extends string | number> (
+   cwd: string,
+-  envVar: string,
+-  gitCmd: string[],
+-  transform?: (result: string) => string | number | null,
+-): Promise<string | number | null> {
+-  // Check environment variable first
+-  if (process.env[envVar]) {
+-    const envValue = process.env[envVar]!
+-
+-    if (transform) {
+-      const transformed = transform(envValue)
+-
+-      return Promise.resolve(transformed)
+-    }
++  { envVar, gitCmd, transform }: GitCommand<T>,
++): Promise<T | null> {
++  const envValue = process.env[envVar]
+ 
+-    return Promise.resolve(envValue)
++  if (envValue) {
++    return Promise.resolve(transform(envValue))
+   }
+ 
+-  // Execute git command
+   return Promise.resolve(execa('git', gitCmd, { cwd }))
+-    .then((result) => {
+-      const value = result.stdout.trim()
+-
+-      return transform ? transform(value) : value
+-    })
++    .then((result) => transform(result.stdout.trim()))
+     .catch(() => null)
+ }
+ 
+@@ -145,14 +139,14 @@ function commitInfo (folder?: string): Promise<CommitInfo> {
+ 
+   // Execute all git commands in parallel
+   return Promise.props({
+-    branch: getGitValue(cwd, commands.branch.envVar, commands.branch.gitCmd, commands.branch.transform) as Promise<string | null>,
+-    message: getGitValue(cwd, commands.message.envVar, commands.message.gitCmd, commands.message.transform) as Promise<string | null>,
+-    email: getGitValue(cwd, commands.email.envVar, commands.email.gitCmd, commands.email.transform) as Promise<string | null>,
+-    author: getGitValue(cwd, commands.author.envVar, commands.author.gitCmd, commands.author.transform) as Promise<string | null>,
+-    sha: getGitValue(cwd, commands.sha.envVar, commands.sha.gitCmd, commands.sha.transform) as Promise<string | null>,
+-    timestamp: getGitValue(cwd, commands.timestamp.envVar, commands.timestamp.gitCmd, commands.timestamp.transform) as Promise<number | null>,
+-    remote: getGitValue(cwd, commands.remote.envVar, commands.remote.gitCmd, commands.remote.transform) as Promise<string | null>,
+-  }) as Promise<CommitInfo>
++    branch: getGitValue(cwd, commands.branch),
++    message: getGitValue(cwd, commands.message),
++    email: getGitValue(cwd, commands.email),
++    author: getGitValue(cwd, commands.author),
++    sha: getGitValue(cwd, commands.sha),
++    timestamp: getGitValue(cwd, commands.timestamp),
++    remote: getGitValue(cwd, commands.remote),
++  })
+ }
+ 
+ export = {
+```
+
+**File**: `packages/server/lib/util/file.ts` (modified, +4/-4)
+```diff
+@@ -109,16 +109,16 @@ export class File {
+     })
+   }
+ 
+-  get (...args) {
++  get (key?: string, defaultValue?: unknown) {
+     debugVerbose('get values from %s', this.path)
+ 
+-    return this._get(false, ...(args as [string, any]))
++    return this._get(false, key, defaultValue)
+   }
+ 
+-  set (...args) {
++  set (key: string | object, value?: unknown) {
+     debugVerbose('set values in %s', this.path)
+ 
+-    return this._set(false, ...(args as [string, any]))
++    return this._set(false, key, value)
+   }
+ 
+   remove () {
+```
+
+**File**: `packages/server/lib/util/fs.ts` (modified, +1/-0)
+```diff
+@@ -63,6 +63,7 @@ export interface Data {
+   userClip?: Clip
+ }
+ 
++// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Safe because promisifyAll adds an `Async` version of every fs-extra function, which bluebird's types can't describe
+ export const fs = Bluebird.promisifyAll(fsExtra) as PromisifiedFsExtra & typeof fsExtra
+ 
+ const ensureSafePath = async function (withoutExt: string, extension: string | null, overwrite: boolean | undefined, num: number = 0): Promise<string> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35885** (2026-12-21): internal: document refusing confirms and removing cy.origin under the experimental driver (@chrisbreiding)
-- **PR #35881** (2026-12-21): chore: fix type errors in cdp and bidi_automation specs (@jennifer-shehane)
-- **PR #35880** (2026-12-21): chore: upgrade ESLint to 10.17.0 (@jennifer-shehane)
-- **PR #35879** (2026-12-21): docs: point agent instructions to the code instead of copying its lists (@jennifer-shehane)
-- **PR #35878** (2026-12-21): chore: give each remaining no-restricted-syntax disable a reason (@jennifer-shehane)
-- **PR #35877** (2026-12-21): chore: add noTypeAssertionsConfig and ban type assertions in @packages/types (@jennifer-shehane)
+- **PR #35936** (2026-12-29): fix: reject string subjects in .spread() and stop marking the subject (@jennifer-shehane)
+- **PR #35934** (2026-12-29): feat: match <svg role="img"> by default in cy.getByRole() (@mabela416)
+- **PR #35933** (2026-12-28): chore: give the rules-of-hooks disable in graphqlReact.cy.tsx a reason (@jennifer-shehane)
+- **PR #35932** (2026-12-28): misc: align the Cypress.Spec type with the runtime spec object (@jennifer-shehane)
+- **PR #35929** (2026-12-28): fix: treat an attached shadow root as attached in existence and length assertions (@jennifer-shehane)
+- **PR #35928** (2026-12-27): misc: correct the default delay in TypeOptions (@jennifer-shehane)
 
 ---
 
@@ -1703,41 +2020,33 @@ exclude list and fix its errors:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dispose the proxy runtime when a project’s server fails to open
+## X. accept the beforeunload dialogs that hang runs after real input events
 
 **RULE**:
-When implementing operations in `packages/server/lib/project-base.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/app/src/runner/event-manager.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2ef3858`: dispose the proxy runtime when a project’s server fails to open. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb0331f4`: accept the beforeunload dialogs that hang runs after real input events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/server/lib/project-base.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/app/src/runner/event-manager.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    const server = this._server
-    const [port, warning] = await server.open(cfg, {
-    }).catch(async (err) => {
-      // close() skips the server until it has opened, so a failed open (for
-      // example a port already in use) would leak what open() had already
-      // started, such as the proxy runtime and its PreRequests sweep timer.
-      await server.close().catch((closeErr) => {
-        debug('closing server after failed open failed: %s', closeErr?.stack || closeErr)
-      })
-
-      throw err
+        case 'beforeunload:dialog:accepted':
+          Cypress.action('app:beforeunload:dialog:accepted', data)
+          break
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    const [port, warning] = await this._server.open(cfg, {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2ef3858` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb0331f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

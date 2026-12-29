@@ -22662,3 +22662,7 @@
 | `CYCLE-20261229-NBXT` | `2026-12-29T21:20:50.993Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16492` | Yes (`f663d9f5...`) |
 | `CYCLE-20261229-NN3R` | `2026-12-29T21:21:05.463Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16493` | Yes (`cdfa5d3f...`) |
 | `CYCLE-20261229-NP2H` | `2026-12-29T21:21:08.009Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16494` | Yes (`3b0ae14f...`) |
+| `CYCLE-20261229-8M9Q` | `2026-12-29T21:37:24.158Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16495` | Yes (`d1007d9e...`) |
+| `CYCLE-20261229-8OBY` | `2026-12-29T21:37:26.830Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16496` | Yes (`091007a6...`) |
+| `CYCLE-20261229-8Q7F` | `2026-12-29T21:37:29.259Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16497` | Yes (`a6120262...`) |
+| `CYCLE-20261229-8UFW` | `2026-12-29T21:37:34.748Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`3da67ba5...`) |

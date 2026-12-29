@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T21:21:08.028Z",
+  "last_updated": "2026-12-29T21:37:34.897Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3021,14 +3021,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cypress-io-cypress",
-      "content_hash": "1f36cb2cca4fbe2734306cd9749d928b19245c4b05dfd58f77bae3d729d7b01f",
-      "verified_at": "2026-12-21T19:15:17.251Z",
+      "content_hash": "091007a6862817604b81042b962905e0177fc1bb771ad78d631c106deb86541e",
+      "verified_at": "2026-12-29T21:37:26.845Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T19:15:17.251Z"
+      "last_updated": "2026-12-29T21:37:26.845Z"
     },
     "syntax-tree/unist": {
       "repository": "syntax-tree/unist",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
-      "verified_at": "2026-12-27T21:22:28.688Z",
+      "content_hash": "d1007d9e940c2ebd80389f66d1319d88ea52f764178ded391a6369770732ce13",
+      "verified_at": "2026-12-29T21:37:24.175Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T21:22:28.688Z"
+      "last_updated": "2026-12-29T21:37:24.175Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -15201,14 +15201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typewhisper-typewhisper-mac",
-      "content_hash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
-      "verified_at": "2026-12-22T21:25:09.773Z",
+      "content_hash": "a612026213c080aa0635171c4292aeb64b06c8e65b37a0d113300e269b1e0c8d",
+      "verified_at": "2026-12-29T21:37:29.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:25:09.773Z"
+      "last_updated": "2026-12-29T21:37:29.275Z"
     },
     "vitest-dev/vitest": {
       "repository": "vitest-dev/vitest",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
-      "verified_at": "2026-12-28T07:52:11.756Z",
+      "content_hash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
+      "verified_at": "2026-12-29T21:37:34.897Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T07:52:11.756Z"
+      "last_updated": "2026-12-29T21:37:34.897Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",

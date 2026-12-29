@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T21:21:26.479Z",
+  "last_updated": "2026-12-29T21:37:48.628Z",
   "total_verified_learnings": 9449,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42571,
+  "total_items": 42578,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a177f755cd2af4ac7a28f66cc8f2770919b76c93bd8ad747f300d9e9d8c00b3",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-29T20:07:46.415Z"
+      "content_hash": "7fb73bf568fa1c175f021fb9fb840762bb72b3a853091a0f1e7f6684e4b2727c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T21:37:42.305Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6fb0e74bdfa7b4bbb2f5e264ba68e91e36ea8f8a48c1781d0a5dee001fddbbd",
+      "content_hash": "7bace25e459612adf6b93c5dd36851c37a245152526388e4a91f3c969bf80b21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T20:07:46.790Z"
+      "persisted_at": "2026-12-29T21:37:42.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -235349,8 +235349,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "7b5514b2",
-      "content_hash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
+      "source_version": "88dc3af0",
+      "content_hash": "d1007d9e940c2ebd80389f66d1319d88ea52f764178ded391a6369770732ce13",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -235478,6 +235478,11 @@
           "number": 16194,
           "title": "build watcher index requests from file changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16495,
+          "title": "clear rebuild stale names and skip unchanged resolution sweeps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235485,7 +235490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T21:22:28.010Z",
+      "verified_at": "2026-12-29T21:37:23.607Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235539,10 +235544,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "7b5514b2",
-      "content_hash": "64457b0232f89337087d38cb7e879074d5e797e16f921fc68b6ce6c4c6138c41",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-27T21:22:30.225Z"
+      "source_version": "88dc3af0",
+      "content_hash": "9f0d421d51ce9d3bbf2763894dbe002f7add94b45b446c98e48a2e81710a6b38",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T21:37:25.900Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -235551,10 +235556,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "7b5514b2",
-      "content_hash": "c9e2e60180588643b2462bf2f2b7f77320db1325f2b2b187fdf71f6c5b7b8838",
+      "source_version": "88dc3af0",
+      "content_hash": "5b313cab7b979fefd282e158eae2be9784f2ca2b227b292bf9e03d076ee14217",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:22:30.689Z"
+      "persisted_at": "2026-12-29T21:37:26.321Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -277012,10 +277017,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invaria.md",
       "title": "Research & Knowledge Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "00fc6507",
-      "content_hash": "f9c2f7d315f0bc88bdd4ef5c552be73a0eb43b9cbbb7a4fd4cccaa4d68bc2d01",
+      "source_version": "88dc3af0",
+      "content_hash": "39f94fa5e0293ce641df41aa415c9a87c78de434ee72e3eeb063ebc741afed3c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T23:42:54.197Z"
+      "persisted_at": "2026-12-29T21:37:25.340Z"
     },
     "candidate_directive-engine-detect-uv-run-script-shebangs": {
       "item_id": "candidate_directive-engine-detect-uv-run-script-shebangs",
@@ -277037,9 +277042,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "21367402b18509868e5578e3a3ff3ab2627b118e1c39500185519ebbaf9b0d48",
+      "content_hash": "ee7ac65eabd9f31bfee18cae08183a08e3721890e5fc603a4e45808cf8546a01",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T21:05:10.479Z"
+      "persisted_at": "2026-12-29T21:37:41.849Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -290586,8 +290591,8 @@
       "slug": "typewhisper-typewhisper-mac",
       "platform": "github",
       "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-      "source_version": "521a433c",
-      "content_hash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
+      "source_version": "add5dfa6",
+      "content_hash": "a612026213c080aa0635171c4292aeb64b06c8e65b37a0d113300e269b1e0c8d",
       "dossier_path": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "promoted_rules": [
@@ -290645,6 +290650,11 @@
           "number": 15508,
           "title": "(bug) Transcribe the whole recording when Gemini Live ends on provisional text",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16497,
+          "title": "(bug) Stop cloud folder sync from losing deletions and edits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290652,7 +290662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T21:25:09.358Z",
+      "verified_at": "2026-12-29T21:37:28.673Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290694,10 +290704,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "521a433c",
-      "content_hash": "b3b14f933385d0a31562496646ec4766ee9873e1e77fe8c92fa420f9911cd524",
+      "source_version": "add5dfa6",
+      "content_hash": "7ad799a4358bda9460a4180700fcf52d16d4f13ca6bebc5bfcfcbeb071318b4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T21:25:10.598Z"
+      "persisted_at": "2026-12-29T21:37:30.255Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac",
@@ -290706,10 +290716,10 @@
       "relative_path": "12_DECISIONS/ADR-typewhisper-typewhisper-mac-adr-subsystem-boundary-modular-decoupling-in-typewhi.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "521a433c",
-      "content_hash": "e266384b89576a8d8666ece87b734843329b7f987721ea342986a04ccd0211f3",
+      "source_version": "add5dfa6",
+      "content_hash": "1cca15fdb6b86ebc17d1addd6bd086a5d7b9d53787f043e4c9b985a55facc305",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T21:25:11.052Z"
+      "persisted_at": "2026-12-29T21:37:30.736Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac",
@@ -290718,10 +290728,10 @@
       "relative_path": "08_VERIFICATION/typewhisper-typewhisper-mac-verification-protocol-empirical-defect-shield-for-ty.md",
       "title": "Verification Protocol: Empirical Defect Shield for TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "57030785",
-      "content_hash": "fb4e643efed0a78af543a643f9988c7ec3b4bd41d60767cbd88ed1bc40bcd48f",
+      "source_version": "add5dfa6",
+      "content_hash": "a58988f6d49d00986e29eb0bb286db1135725b44e6824ca864af3cee051849ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:40:13.407Z"
+      "persisted_at": "2026-12-29T21:37:31.147Z"
     },
     "candidate_directive-infra-fail-stalled-node-blob-cache-downloads-within-seconds": {
       "item_id": "candidate_directive-infra-fail-stalled-node-blob-cache-downloads-within-seconds",
@@ -290755,9 +290765,9 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "427b39a55164e431a53f6aa39f99214ef831fb0ce0f193d396c2b4c008ef1589",
+      "content_hash": "139aff0b7186179746808fdb1d32a3ce6c8d58423ce4556b0830b7a8298b37fa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T21:25:19.729Z"
+      "persisted_at": "2026-12-29T21:37:47.762Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin",
@@ -290767,9 +290777,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "871374736fae77cff7a3c0a15729ccae4ceb203fdca38e2019b82b06738f4eb8",
+      "content_hash": "13ebad70a2e9cd6da376405fd869e94766e240cf6a6defa40cd7c2d60e50f882",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T21:25:20.040Z"
+      "persisted_at": "2026-12-29T21:37:48.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le",
@@ -290779,9 +290789,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "f532c5e4ad081c2e456abe961585c67b6ecef33c6160e47750179dca56b5620b",
+      "content_hash": "0a26d81bfcad0daf79b41ae84c6ef7efcbf0574a188696e7ae9534e84b987b72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T21:25:20.312Z"
+      "persisted_at": "2026-12-29T21:37:48.628Z"
     },
     "rule-8839": {
       "learning_id": "rule-8839",
@@ -295039,10 +295049,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-cypress-io-cypress-design-intelligence-cypress-io-cypress-core-invariants.md",
       "title": "Design Intelligence: cypress-io/cypress Core Invariants",
       "repository": "cypress-io/cypress",
-      "source_version": "25e537f0",
-      "content_hash": "0f092aab8fe499cb3a9af18113720c84a7403546164be905a25ff89019c1bb20",
+      "source_version": "eb5479e2",
+      "content_hash": "5f455be8919dc642f265b86b4a567a66aac9420d14d665fa92c00a449d63ab6c",
       "domain_letter": "F",
-      "persisted_at": "2026-12-15T23:35:39.823Z"
+      "persisted_at": "2026-12-29T21:37:27.924Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cypress-io-cypress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cypress-io-cypress",
@@ -295204,9 +295214,9 @@
       "title": "Design Intelligence: cypress-io-cypress-learnings Core Invariants",
       "repository": "cypress-io-cypress-learnings",
       "source_version": "HEAD",
-      "content_hash": "21c08b053a04f36acdc36443ae72669ecef1ff5a2b6455af5fddafbe256c51c9",
+      "content_hash": "28b954ba6fd3231b5a04b1e9968f1ede5571b0b32c59659cf7e66e67f9e306d9",
       "domain_letter": "F",
-      "persisted_at": "2026-12-15T23:35:46.852Z"
+      "persisted_at": "2026-12-29T21:37:45.285Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cypress-io-cypress-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cypress-io-cypress-learnings",
@@ -295216,9 +295226,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cypress-io-cypress-learnings",
       "repository": "cypress-io-cypress-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c295c424797d7c61fd3eb1f0f71a0c902f17600a3d9e17dacc68075233487d1",
+      "content_hash": "a3aa16c86c5538d76f913639513b0f47ef0999ae7420ce9b0d13bf3342951412",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:15:35.554Z"
+      "persisted_at": "2026-12-29T21:37:45.743Z"
     },
     "domain_intelligence-architecture-intelligence-gluesql-gluesql-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gluesql-gluesql-learnings-core-invariants",
@@ -384823,8 +384833,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "181a0ad0",
-      "content_hash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
+      "source_version": "8376f219",
+      "content_hash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -384869,7 +384879,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T07:52:10.980Z",
+      "verified_at": "2026-12-29T21:37:34.179Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -384911,10 +384921,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "181a0ad0",
-      "content_hash": "16da22c199172b4ce477bb5d8322f10f9a133cb5c091d7d6283b97b7091e5c45",
+      "source_version": "8376f219",
+      "content_hash": "cdbedfd65008b1e427a069bf26c28e5bbbad191b266c3da106a949f2386221e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T07:52:12.761Z"
+      "persisted_at": "2026-12-29T21:37:35.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -384923,10 +384933,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "181a0ad0",
-      "content_hash": "28b30cb7a4ce1f43ba8baddcb4688f728c48f8793056fca0f96aa3440aca65f9",
+      "source_version": "8376f219",
+      "content_hash": "5ab18f7e46edfe38decac1a175c29f6c6b39976742825b37e26159f4dd3a1a1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:52:13.179Z"
+      "persisted_at": "2026-12-29T21:37:36.364Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -600577,6 +600587,94 @@
       "content_hash": "dd5164d09691032717b5882243f6c0f401587326ffa4b62f00fff216ddca495c",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T21:21:25.552Z"
+    },
+    "rule-16495": {
+      "learning_id": "rule-16495",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16495,
+      "title": "clear rebuild stale names and skip unchanged resolution sweeps",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "88dc3af0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:37:23.607Z"
+    },
+    "candidate_directive-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps": {
+      "item_id": "candidate_directive-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8MNY-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "title": "clear rebuild stale names and skip unchanged resolution sweeps",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "88dc3af0",
+      "content_hash": "8f6387345eec6b7bef741e718ec61ecb7567643e7128ad22eceb37ee9934a84a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T21:37:24.672Z"
+    },
+    "candidate_directive-accept-the-beforeunload-dialogs-that-hang-runs-after-real-input-events": {
+      "item_id": "candidate_directive-accept-the-beforeunload-dialogs-that-hang-runs-after-real-input-events",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-926B-accept-the-beforeunload-dialogs-that-hang-runs-after-real-input-events.md",
+      "title": "accept the beforeunload dialogs that hang runs after real input events",
+      "repository": "cypress-io-cypress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61f89e3c69f84ba11f3ea9ee0d76d49551bac018c446b75f8180c643e00f973a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-29T21:37:44.772Z"
+    },
+    "rule-16497": {
+      "learning_id": "rule-16497",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16497,
+      "title": "(bug) Stop cloud folder sync from losing deletions and edits",
+      "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "source_version": "add5dfa6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:37:28.673Z"
+    },
+    "candidate_directive-bug-stop-cloud-folder-sync-from-losing-deletions-and-edits": {
+      "item_id": "candidate_directive-bug-stop-cloud-folder-sync-from-losing-deletions-and-edits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-943S-bug-stop-cloud-folder-sync-from-losing-deletions-and-edits.md",
+      "title": "(bug) Stop cloud folder sync from losing deletions and edits",
+      "repository": "typewhisper-typewhisper-mac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b24e6fbe0be54e77c76365904896d4542b98fe8068451c3b6f02b4bd364c249",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T21:37:47.273Z"
+    },
+    "candidate_directive-zero-install-npx-packs-for-30-hosts-boxed-readme-catalog-and-s": {
+      "item_id": "candidate_directive-zero-install-npx-packs-for-30-hosts-boxed-readme-catalog-and-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8UXK-zero-install-npx-packs-for-30-hosts-boxed-readme-catalog-and-s.md",
+      "title": "zero-install npx packs for 30+ hosts, boxed README catalog, and s",
+      "repository": "CaviraOSS/LongMemory",
+      "source_version": "8376f219",
+      "content_hash": "d62266113b38c1f61aa11c4d4033055aab48397fc5020356e2fe1d6e3562aae8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T21:37:35.385Z"
+    },
+    "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps": {
+      "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZJV-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6ce53286a092daa8928d10831dcbc513befa7a0b74e20cb14e858afe1d7138a8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T21:37:41.373Z"
     }
   },
   "ai-builder-brain": {

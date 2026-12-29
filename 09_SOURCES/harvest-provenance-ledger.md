@@ -22695,3 +22695,7 @@ Every entry in this ledger must capture:
 | `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `872d4b58` | Multi-dimensional audit evidence | 2026-12-29T21:20:51.000Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `52a12df8` | Multi-dimensional audit evidence | 2026-12-29T21:21:05.470Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `8f27eca0` | Multi-dimensional audit evidence | 2026-12-29T21:21:08.015Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `88dc3af0` | Multi-dimensional audit evidence | 2026-12-29T21:37:24.164Z |
+| `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `eb5479e2` | Multi-dimensional audit evidence | 2026-12-29T21:37:26.835Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `add5dfa6` | Multi-dimensional audit evidence | 2026-12-29T21:37:29.264Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `8376f219` | Multi-dimensional audit evidence | 2026-12-29T21:37:34.753Z |

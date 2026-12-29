@@ -1923,10 +1923,10 @@
     "repository": "cypress-io/cypress",
     "platform": "github",
     "sourceUrl": "https://github.com/cypress-io/cypress",
-    "sourceVersion": "ff0bba51",
+    "sourceVersion": "eb5479e2",
     "license": "MIT",
-    "contentHash": "1f36cb2cca4fbe2734306cd9749d928b19245c4b05dfd58f77bae3d729d7b01f",
-    "lastHarvestedAt": "2026-12-21T19:15:17.239Z",
+    "contentHash": "091007a6862817604b81042b962905e0177fc1bb771ad78d631c106deb86541e",
+    "lastHarvestedAt": "2026-12-29T21:37:26.835Z",
     "learningId": "learn-github-cypress-io-cypress"
   },
   "syntax-tree-unist": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "7b5514b2",
+    "sourceVersion": "88dc3af0",
     "license": "Apache-2.0",
-    "contentHash": "eae116c482cacb1e3955dd8d45964146dd0478e724452b74569480f0e95cf2a4",
-    "lastHarvestedAt": "2026-12-27T21:22:28.676Z",
+    "contentHash": "d1007d9e940c2ebd80389f66d1319d88ea52f764178ded391a6369770732ce13",
+    "lastHarvestedAt": "2026-12-29T21:37:24.164Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "521a433c",
+    "sourceVersion": "add5dfa6",
     "license": "GPL-3.0",
-    "contentHash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
-    "lastHarvestedAt": "2026-12-22T21:25:09.763Z",
+    "contentHash": "a612026213c080aa0635171c4292aeb64b06c8e65b37a0d113300e269b1e0c8d",
+    "lastHarvestedAt": "2026-12-29T21:37:29.264Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "181a0ad0",
+    "sourceVersion": "8376f219",
     "license": "Apache-2.0",
-    "contentHash": "2a372cb1272d9ae8746279407259018995daf6afb98a55fc5a0e08e78cfbc051",
-    "lastHarvestedAt": "2026-12-28T07:52:11.523Z",
+    "contentHash": "3da67ba53490ff790506fa208f6db6a88acd9f49f169147ac908483a5c170396",
+    "lastHarvestedAt": "2026-12-29T21:37:34.753Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {

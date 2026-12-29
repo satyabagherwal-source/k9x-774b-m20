@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T21:25:19.149Z",
+  "timestamp": "2026-12-29T21:37:47.065Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-typewhisper-typewhisper-mac-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [typewhisper-typewhisper-mac-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T21:25:19.149Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T21:37:47.065Z`  
 > **Learning ID**: `LEARN-EVO-typewhisper-typewhisper-mac-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from typewhisper-typewhisper-mac-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source**: github ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
-> **Source Version**: `521a433c`  
+> **Source Version**: `add5dfa6`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T21:25:07.874Z  
+> **Timestamp**: 2026-12-29T21:37:26.939Z  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:25:07.868Z  
+> **Harvest Timestamp**: 2026-12-29T21:37:26.933Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2000 stars
+- **Stars / Engagement**: 2011 stars
 
 ---
 
@@ -1117,7 +1117,7 @@ enum ModuleEngineOffers {
             ja: "このMacで動作する音声認識です。",
             zh: "在这台 Mac 上运行的语音转文字。",
             es: "Voz a texto que funciona en este Mac.",
-            ru: "Распознавание речи, работающее на этом Mac."
+            ru: "Локальное распознавание речи на этом Mac."
         )
     }
 
@@ -1515,6 +1515,10 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
     var appliedOperationIDs: Set<String>
     var lastSyncAt: Date?
     var historyGeneration: String
+    /// Passes since the last complete one that started to write operations, each as the
+    /// timestamp its file names begin with. The values above only describe complete passes;
+    /// what these passes published is read from their files.
+    var unfinishedPasses: [String]
 
     init(
         deviceId: String = UUID().uuidString,
@@ -1522,7 +1526,8 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
         exportedItemVersions: [String: String] = [:],
         appliedOperationIDs: Set<String> = [],
         lastSyncAt: Date? = nil,
-        historyGeneration: String = "history-v1"
+        historyGeneration: String = "history-v1",
+        unfinishedPasses: [String] = []
     ) {
         self.deviceId = deviceId
         self.knownLocalItemIDs = knownLocalItemIDs
@@ -1530,6 +1535,7 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
         self.appliedOperationIDs = appliedOperationIDs
         self.lastSyncAt = lastSyncAt
         self.historyGeneration = historyGeneration
+        self.unfinishedPasses = unfinishedPasses
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -1538,7 +1544,11 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
         case exportedItemVersions
         case appliedOperationIDs
         case lastSyncAt
+        /// The same with its fraction of a second. Earlier versions expect whole seconds in
+        /// `lastSyncAt` and would start over with a state they cannot read.
+        case lastSyncTime
         case historyGeneration
+        case unfinishedPasses
     }
 
     init(from decoder: Decoder) throws {
@@ -1557,11 +1567,29 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
             Set<String>.self,
             forKey: .appliedOperationIDs
         ) ?? []
-        lastSyncAt = try container.decodeIfPresent(Date.self, forKey: .lastSyncAt)
+        let lastSyncTime = try container.decodeIfPresent(TimeInterval.self, forKey: .lastSyncTime)
+        lastSyncAt = try lastSyncTime.map(Date.init(timeIntervalSinceReferenceDate:))
+            ?? container.decodeIfPresent(Date.self, forKey: .lastSyncAt)
         historyGeneration = try container.decodeIfPresent(
             String.self,
             forKey: .historyGeneration
         ) ?? "history-v1"
+        unfinishedPasses = try container.decodeIfPresent(
+            [String].self,
+            forKey: .unfinishedPasses
+        ) ?? []
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(deviceId, forKey: .deviceId)
+        try container.encode(knownLocalItemIDs, forKey: .knownLocalItemIDs)
+        try container.encode(exportedItemVersions, forKey: .exportedItemVersions)
+        try container.encode(appliedOperationIDs, forKey: .appliedOperationIDs)
+        try container.encodeIfPresent(lastSyncAt, forKey: .lastSyncAt)
+        try container.encodeIfPresent(lastSyncAt?.timeIntervalSinceReferenceDate, forKey: .lastSyncTime)
+        try container.encode(historyGeneration, forKey: .historyGeneration)
+        try container.encode(unfinishedPasses, forKey: .unfinishedPasses)
     }
 }
 
@@ -1726,52 +1754,7 @@ struct CloudFolderSyncOperation: Codable, Equatable, Sendable {
         deviceId: String,
         content: UserDataSyncHistoryContentV1? = nil,
         inbox: UserDataSyncHistoryInboxV1? = nil,
-        audio: UserDataSyncHistoryAudioV1? = nil,
-        transcript: UserDataSyncHistoryTranscriptV1? = nil,
-        speakers: UserDataSyncHistorySpeakersV1? = nil,
-        operationId: String = UUID().uuidString
-    ) -> CloudFolderSyncOperation {
-        let updatedAt = content?.updatedAt ?? inbox?.updatedAt ?? audio?.updatedAt
-            ?? transcript?.updatedAt ?? speakers?.updatedAt ?? .distantPast
-        return CloudFolderSyncOperation(
-            schemaVersion: 1,
-            operationId: operationId,
-            deviceId: deviceId,
-            collection: .history,
-            itemId: itemID,
-            kind: .upsert,
-            updatedAt: updatedAt,
-            deletedAt: nil,
-            dictionary: nil,
-            snippet: nil,
-            historyPayloadVersion: 1,
-            historyGeneration: generation,
-            historyComponent: component,
-            historyContent: content,
-            historyInbox: inbox,
-            historyAudio: audio,
-            historyTranscript: transcript,
-            historySpeakers: speakers
-        )
-    }
-
-    static func delete(
-        collection: UserDataSyncCollection,
-        itemID: String,
-        deviceId: String,
-        deletedAt: Date,
-        operationId: String = UUID().uuidString
-    ) -> CloudFolderSyncOperation {
-        CloudFolderSyncOperation(
-            schemaVersion: itemID.hasPrefix(UserDataSyncIdentity.regexCorrectionPrefix) ? 2 : 1,
-            operationId: operationId,
-            deviceId: deviceId,
-            collection: collection,
-            itemId: itemID,
-            kind: .delete,
-            updatedAt: deletedAt,
-            deletedAt: deletedAt,
-            dictionary
+        audio: UserDataSyncHistoryAu
 ```
 
 ### Core Architecture Module: `TypeWhisper/ViewModels/SetupWizardEngineRecommendation.swift`
@@ -2039,11 +2022,11 @@ enum SetupWizardEngineLimitation: Equatable, Sendable {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2293** (2026-12-23): **Action-feedback banners ("No speech recognized" 12s / "No text field detected" 30s) cannot be dismissed with Escape or disabled**
+  *Symptoms*: ### Platform  macOS  ### Description  When a dictation ends without inserting text, TypeWhisper shows long-lived action-feedback banners with an `×` button:  - **No speech recognized** (`12s`): *"The recording was saved to Dictation Recovery."* `[Open Recovery]` `[×]` - **No text field detected** (`30s`): `[Insert]` `[×]`  In a keyboard-driven workflow, both banners are painful to hit repeatedly: - **Escape does not dismiss them.** I have to move my hand to the mouse and click `×` (or wait 12s / 30s). - **My paste-override shortcut cannot dismiss/refocus around them** while they are up. - **There is no setting or `defaults` switch** to suppress these banners or shorten their duration.  I checked `main` (`ab0d5136`) and this matches the current code: - [`DictationViewModel.swift#L3587-L3603`](https://github.com/TypeWhisper/typewhisper-mac/blob/ab0d5136/TypeWhisper/ViewModels/DictationViewModel.swift#L3587-L3603) calls `showRecoveryAwareFeedback(...)` with `duration: 2.0`, and when `newlyPreservedURL != nil`, [`showRecoveryAwareFeedback`](https://github.com/TypeWhisper/typewhisper-mac/blob/ab0d5136/TypeWhisper/ViewModels/DictationViewModel.swift#L6244-L6266) overrides `duration` to `12.0`s with `.openDictationRecovery`. - [`DictationViewModel.swift#L5101-L5108`](https://github.com/TypeWhisper/typewhisper-mac/blob/ab0d5136/TypeWhisper/ViewModels/DictationViewModel.swift#L5101-L5108) shows `"No text field detected"` via the same `showNotchFeedback(...)` path with `undeliveredTran
+
 - **Issue #2181** (2026-12-14): **verifyPaste runs synchronous AX IPC on @MainActor, stalling HotkeyService (101-309ms) in Chrome/Discord**
   *Symptoms*: ### Platform  macOS  ### Description  Note: Apologies if this is very AI sloppy 😅. I am still seeing post-dictation latency, and this was the best I could do in having my agent take measurements and diagnose with minimal repro steps. If there is a prompt/test I can run to provide better signal to noise, please let me know :)  `TextInsertionService` is `@MainActor`. During [`waitForPasteVerification`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L1948-L1993), [`canRestoreClipboard`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L1702-L1719) -> [`captureFocusedTextState`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L2522-L2557) calls `AXUIElementCopyAttributeValue` synchronously on the main thread with `messagingTimeout: nil` ([`applyMessagingTimeout`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L2832-L2839) skips `nil`).  1. In Chrome and Discord, those cross-process AX calls block `@MainActor` and trip `HotkeyService`'s 100 ms event-tap watchdog right before `insertText delaying clipboard restore after unverified paste` (38 stalls over 48h):    - `com.google.Chrome`: 20x (104-308 ms, p50 224 ms)    - `com.hnc.Discord`: 17x (101-309 ms, p50 174 ms)    - `com.colliderli.iina`: 1x (427 ms) 2. [`DictationViewModel.swift#L3764`
-
-- **Issue #2145** (2026-12-08): **OpenAI plugin: GPT-6 models fail with HTTP 400 and get no reasoning effort**
-  *Symptoms*: ## Problem  The OpenAI plugin (1.5.0, `main` at 43ca4e75) does not know any GPT-6 model. With an API key, the catalog offers `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra` and `gpt-6.2-sol` (plus `-healthcare` variants), and text processing fails on every one of them:  - `usesResponsesAPI(for:)` matches only `gpt-5`, so GPT-6 goes through Chat Completions. - `outputTokenParameter(for:)` returns `max_tokens` for them. Every GPT-6 model rejects it: `400 Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.` - `supportedReasoningEfforts(for:)` returns `[]`, so the Reasoning Effort setting is hidden and no effort is sent. - `chatCompletionTemperature(for:reasoningEffort:)` returns 0.3 for every model that is not GPT-5. With a custom temperature, GPT-6 rejects it unless the reasoning effort is `none`: `400 Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.`  The Windows plugin had the same gap for GPT-6 Luna and fixes it in TypeWhisper/typewhisper-win#854 (OpenAI / ChatGPT 1.2.1).  ## Checked against the API (8 December 2026)  Chat Completions requests as the plugin builds them today:  | Request | Result | |---|---| | `gpt-6-astra`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6.2-sol`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6-luna`, `max_completion_tokens`, `temperature: 0.3`, n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2060,1079 +2043,1011 @@ enum SetupWizardEngineLimitation: Equatable, Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `212a155c` (2026-12-21)
-**Commit Message**: (bug) Transcribe the whole recording when Gemini Live ends on provisional text (#2236)
+### Incident Patch 1: `4ba37339` (2026-12-26)
+**Commit Message**: (bug) Stop cloud folder sync from losing deletions and edits (#2312)
 
-* (chore) Add the 1.9.0 release notes and start the 1.9.1 development line
+* Continue after an interrupted sync without losing deletions
 
-Adds the stable 1.9.0 notes, compared with 1.8.3. Stable 1.9.0 is tagged
-on the Release Candidate 1 commit 682bef9d, whose Mac App Store build is
-in App Review, so the notes match RC1 apart from the Polar line in Fixes
-and the compatibility section.
+The Mac saved its sync state only after a complete pass. After an interrupted
+one it wrote the same changes again, and it had forgotten that it had sent an
+entry. Deleting that dictionary entry or snippet then deleted nothing, and the
+entry came back from the Mac's own file.
 
-Moves main and the App Store edition to 1.9.1, keeps only the changes
-merged after RC1 in the unreleased notes, points the README and the
-release readiness guide at 1.9.0, and notes in the support matrix that
-the HTTP API always requires its token.
+A pass now saves its start time before it writes. The next pass reads from the
+files of that time what was already sent. The state also counts dictionary and
+snippet changes that were applied before the store failed.
 
-* (bug) Keep the whole dictation with Gemini Transcribe 1 instead of its first seconds
+The device ID is saved before the first file is written. Until now every
+interrupted first sync left another device in the folder.
 
-Gemini 1.1.9 found no live model for gemini-transcribe-1, whose live model
-is named gemini-transcribe-live-1, and did not tell the host that this
-model has no live session. The host inserted its batch preview as the
-transcript, which ends with the last answered preview.
+A change this pass has just written no longer counts as new. Files round dates
+to milliseconds, so it could look newer than the entry itself and restore an
+entry that was deleted while the pass was running.
 
-Gemini 1.1.10 pairs live models under both naming schemes, makes
-Transcribe 1 the default without a stored model, lets a model without a
-live model get the whole recording tra
+* Keep winning deletions in the sync folder for good
 
-**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/GeminiPlugin.swift` (modified, +39/-65)
+A deletion was removed after 90 days once no other file about its entry was
+left. A device that had been away for longer could then bring the entry back.
+Only deletions that a ne
+
+**File**: `TypeWhisper/Models/SpeakerTranscript.swift` (modified, +20/-5)
 ```diff
-@@ -1335,7 +1335,6 @@ protocol GeminiLiveWebSocket: Sendable {
-     func resume()
-     func send(_ message: URLSessionWebSocketTask.Message) async throws
-     func receive() async throws -> URLSessionWebSocketTask.Message
--    func ping() async throws
-     func close(code: URLSessionWebSocketTask.CloseCode)
- }
+@@ -515,6 +515,18 @@ struct SpeakerNameTable: Codable, Equatable, Sendable {
+         return table
+     }
  
-@@ -1354,38 +1353,12 @@ private final class GeminiURLSessionWebSocket: GeminiLiveWebSocket, @unchecked S
-     func resume() { socket.resume() }
-     func send(_ message: URLSessionWebSocketTask.Message) async throws { try await socket.send(message) }
-     func receive() async throws -> URLSessionWebSocketTask.Message { try await socket.receive() }
--    func ping() async throws {
--        try await GeminiWebSocketPing.send { socket.sendPing(pongReceiveHandler: $0) }
--    }
-     func close(code: URLSessionWebSocketTask.CloseCode) {
-         socket.cancel(with: code, reason: nil)
-         session.invalidateAndCancel()
++    /// Replaces the dates of names and removals that are too far ahead to count. Without another
++    /// date, a name takes the one of the whole table and a removal is dropped.
++    mutating func replaceInvalidDates(with date: Date?) {
++        for index in entries.indices where UserDataSyncDate.valid(entries[index].updatedAt) == nil {
++            entries[index].updatedAt = date
++        }
++        cleared = cleared.compactMap { removal in
++            guard UserDataSyncDate.isTooFarAhead(removal.updatedAt) else { return removal }
++            return date.map { ClearedName(speakerID: removal.speakerID, updatedAt: $0) }
++        }
++    }
++
+     /// Takes this device's suggestions from `local` for speakers this table
+     /// has no name for, and the suggestions rejected there.
+     mutating func keepSuggestions(of local: SpeakerNameTable?) {
+@@ -563,9 +575,10 @@ struct SpeakerNameTable: Codable, Equatable, Sendable {
+     }
+ 
+     /// Merges names from another device for the same transcript revision, one
+-    /// speaker at a time: the newer name or removal wins. `localDate` stands
+-    /// in for local names stored without a date. Returns true when this table
+-    /// now holds something the other device lacks, so it has to publish it.
++    /// speaker at a time: the newer name or removal wins, and with the same date
++    /// in the sync files the one from the other device. `localDate` stands in
++    /// for local names stored without a date. Returns true when this table now
++    /// holds something the other device lacks, so it has to publish it.
+     mutating func merge(
+         names remoteNames: [Entry],
+         cleared remoteCleared: [ClearedName],
+@@ -579,7 +592,8 @@ struct SpeakerNameTable: Codable, Equatable, Sendable {
+         }
+         for name in remoteNames {
+             let date = name.updatedAt ?? remoteDate
+-            if let local = localStamp(of: name.speakerID), local > date { continue }
++            if let local = localStamp(of: name.speakerID),
++               UserDataSyncDate.order(local, date) == .orderedDescending { continue }
+             // Profile links stay on their device: the same name keeps this
+             // device's link, another name has none here.
+             let current = confirmedEntries.first { $0.speakerID == name.speakerID }
+@@ -590,7 +604,8 @@ struct SpeakerNameTable: Codable, Equatable, Sendable {
+             }
+         }
+         for removal in remoteCleared {
+-            if let local = localStamp(of: removal.speakerID), local > removal.updatedAt { continue }
++            if let local = localStamp(of: removal.speakerID),
++               UserDataSyncDate.order(local, removal.updatedAt) == .orderedDescending { continue }
+             entries.removeAll { $0.speakerID == removal.speakerID && $0.isSuggestion != true }
+             cleared.removeAll { $0.speakerID == removal.speakerID }
+             cleared.append(removal)
+```
+
+**File**: `TypeWhisper/Models/TranscriptionRecord.swift` (modified, +13/-0)
+```diff
+@@ -239,6 +239,19 @@ final class TranscriptionRecord {
+         set { llmUsageData = newValue?.encodedData() }
+     }
+ 
++    /// The engine of a synchronized record until its text is there.
++    static let awaitedTextEngine = "remote"
++
++    var textState: UserDataSyncHistoryTextState {
++        UserDataSyncHistoryTextState(
++            rawText: rawText, finalText: finalText, renderedDocument: renderedDocument,
++            processingState: processingStateRaw, engine: engineUsed
++        )
++    }
++
++    /// Left by earlier versions, which took over every part another device sent.
++    var awaitsSynchronizedText: Bool { textState == .awaited }
++
+     var wasPostProcessed: Bool {
+         rawText.trimmingCharacters(in: .whitespacesAndNewlines) != finalText.trimmingCharacters(in: .whitespacesAndNewlines)
+     }
+```
+
+**File**: `TypeWhisper/Services/DictionaryService.swift` (modified, +8/-7)
+```diff
+@@ -333,7 +333,7 @@ final class DictionaryService: ObservableObject {
+         entry.caseSensitive = caseSensitive
+         entry.isRegex = entry.type == .correction && (isRegex ?? entry.isRegex)
+         entry.ctcMinSimilarity = Self.normalizedCtcMinSimilarity(entry.type == .term ? ctcMinSimilarity : nil)
+-        entry.updatedAt = Date()
++        entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt)
+         // A name from Contacts that the user changed is theirs: removing imported
+         // names or a later contacts update leaves it alone.
+         if entry.source == .contacts,
+@@ -383,7 +383,7 @@ final class DictionaryService: ObservableObject {
+         guard let context = modelContext else { return }
+ 
+         entry.isEnabled.toggle()
+-        entry.updatedAt = Date()
++        entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt)
+ 
+         do {
+             try context.save()
+@@ -400,7 +400,7 @@ final class DictionaryService: ObservableObject {
+         let previousEnabled = entry.isEnabled
+         let previousUpdatedAt = entry.updatedAt
+         entry.isEnabled = enabled
+-        entry.updatedAt = Date()
++        entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt)
+ 
+         do {
+             try context.save()
+@@ -620,7 +620,7 @@ final class DictionaryService: ObservableObject {
+                 entry.source = .manual
+             }
+             entry.ctcMinSimilarity = normalized
+-            entry.updatedAt = now
++            entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt, now: now)
+         }
+ 
+         do {
+@@ -683,7 +683,7 @@ final class DictionaryService: ObservableObject {
+             if let desiredTerm = normalizedByKey[key] {
+                 entry.original = desiredTerm
+                 entry.isEnabled = true
+-                entry.updatedAt = Date()
++                entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt)
+             } else if replaceExisting {
+                 context.delete(entry)
+             }
+@@ -733,7 +733,7 @@ final class DictionaryService: ObservableObject {
+                 entry.original = desiredTerm.text
+                 entry.isEnabled = true
+                 entry.ctcMinSimilarity = desiredTerm.ctcMinSimilarity
+-                entry.updatedAt = Date()
++                entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt)
+             } else if replaceExisting {
+                 context.delete(entry)
+             }
+@@ -1945,7 +1945,7 @@ final class DictionaryService: ObservableObject {
+             entry.isRegex = isRegex
+             entry.isEnabled = true
+             entry.source = .manual
+-            entry.updatedAt = Date()
++            entry.updatedAt = UserDataSyncDate.ofEntryChange(after: entry.effectiveUpdatedAt)
+         } else {
+             let now = Date()
+             let entry = DictionaryEntry(
+@@ -2072,6 +2072,7 @@ final class DictionaryService: ObservableObject {
+                  .upsertHistoryAudio,
+                  .upsertHistoryTranscript,
+                  .upsertHistorySpeakers,
++                 .raiseHistoryDates,
+                  .deleteHistory:
+                 continue
+             }
+```
+
+**File**: `TypeWhisper/Services/HistoryService.swift` (modified, +163/-63)
+```diff
+@@ -591,12 +591,15 @@ final class HistoryService: ObservableObject {
+     ) -> Bool {
+         guard transcript.isValid, let record = record(withID: id) else { return false }
+         let now = Date()
++        let namesDate = nameChangeDate(for: record, now: now)
+         // A new run replaces the names too, even when it carries none over.
+-        if record.speakerNamesData != nil || names != nil { record.speakerNamesUpdatedAt = now }
++        if record.speakerNamesData != nil || names != nil { record.speakerNamesUpdatedAt = namesDate }
+         record.speakerTranscript = transcript
+-        record.speakerNames = names.flatMap { $0.applies(to: transcript) ? $0.stamped(against: nil, at: now) : nil }
++        record.speakerNames = names.flatMap {
++            $0.applies(to: transcript) ? $0.stamped(against: nil, at: namesDate) : nil
++        }
+         record.speakerTranscriptState = .ready
+-        record.speakerTranscriptUpdatedAt = now
++        record.speakerTranscriptUpdatedAt = changeDate(after: record.speakerTranscriptUpdatedAt, in: record, now: now)
+         save()
+         refreshRecentRecords()
+         changes.send(.upserted([id]))
+@@ -624,14 +627,17 @@ final class HistoryService: ObservableObject {
+         guard !updatesText || !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+         let movedNames = names?.renamingSpeakers(newSpeakerIDs)
+         let now = Date()
+-        if record.speakerTranscript != renumbered { record.speakerTranscriptUpdatedAt = now }
++        let namesDate = nameChangeDate(for: record, now: now)
++        if record.speakerTranscript != renumbered {
++            record.speakerTranscriptUpdatedAt = changeDate(after: record.speakerTranscriptUpdatedAt, in: record, now: now)
++        }
+         // Names moved to renumbered speakers are new names there; the old
+         // speakers' names are recorded as removed so other devices drop them.
+         let newNames = movedNames
+-            .map { $0.stamped(against: record.speakerNames, at: now) }
++            .map { $0.stamped(against: record.speakerNames, at: namesDate) }
+             .flatMap { $0.isEmpty ? nil : $0 }
+         if !(newNames?.hasSameNames(as: record.speakerNames) ?? (record.speakerNames == nil)) {
+-            record.speakerNamesUpdatedAt = now
++            record.speakerNamesUpdatedAt = namesDate
+         }
+         record.speakerTranscript = renumbered
+         record.speakerNames = newNames
+@@ -640,7 +646,7 @@ final class HistoryService: ObservableObject {
+             record.renderedDocument = nil
+             record.synchronizedStructuredDocument = nil
+             record.wordsCount = WordCount.count(in: text)
+-            record.contentUpdatedAt = Date()
++            record.contentUpdatedAt = changeDate(after: record.contentUpdatedAt, in: record, now: now)
+         }
+         save()
+         refreshRecentRecords()
+@@ -708,7 +714,7 @@ final class HistoryService: ObservableObject {
+         existing.language = transcript.language ?? existing.language
+         if !transcript.engineUsed.isEmpty { existing.engineUsed = transcript.engineUsed }
+         existing.modelUsed = transcript.modelUsed ?? existing.modelUsed
+-        existing.contentUpdatedAt = Date()
++        existing.contentUpdatedAt = changeDate(after: existing.contentUpdatedAt, in: existing)
+         save()
+         refreshRecentRecords()
+         changes.send(.upserted([existing.id]))
+@@ -816,13 +822,14 @@ final class HistoryService: ObservableObject {
+         for record in recordsWithSpeakerNames() {
+             guard let original = record.speakerNames else { continue }
+             var names = original
++            let date = nameChangeDate(for: record, now: now)
+             for entry in names.entries where entry.profileID == profileID && entry.displayName != name {
+                 names.setName(name, for: entry.speakerID, profileID: profileID, isSuggestion: entry.isSuggestion == true)
+                 changedIDs.insert(record.id)
+                 // A renamed suggestion is still only a suggestion and is not synced.
+-                if entry.isSuggestion != true { record.speakerNamesUpdatedAt = now }
++                if entry.isSuggestion != true { record.speakerNamesUpdatedAt = date }
+             }
+-            record.speakerNames = names.stamped(against: original, at: now)
++            record.speakerNames = names.stamped(against: original, at: date)
+         }
+         guard !changedIDs.isEmpty else { return }
+         save()
+@@ -858,13 +865,13 @@ final class HistoryService: ObservableObject {
+         var names = record.speakerNames ?? SpeakerNameTable(transcriptRevision: transcript.revision)
+         let confirmedBefore = names.confirmedEntries
+         names.setName(name, for: speakerID, profileID: profileID, isSuggestion: isSuggestion)
+-        let now = Date()
+-        let stamped = names.stamped(against: record.speakerNames, at: now)
++        let date = nameChangeDate(for: record)
++        let stamped 
+```
+
+**File**: `TypeWhisper/Services/SnippetService.swift` (modified, +3/-2)
+```diff
+@@ -126,7 +126,7 @@ final class SnippetService: ObservableObject {
+         snippet.trigger = trigger
+         snippet.replacement = replacement
+         snippet.caseSensitive = caseSensitive
+-        snippet.updatedAt = Date()
++        snippet.updatedAt = UserDataSyncDate.ofEntryChange(after: snippet.effectiveUpdatedAt)
+ 
+         do {
+             try context.save()
+@@ -153,7 +153,7 @@ final class SnippetService: ObservableObject {
+         guard let context = modelContext else { return }
+ 
+         snippet.isEnabled.toggle()
+-        snippet.updatedAt = Date()
++        snippet.updatedAt = UserDataSyncDate.ofEntryChange(after: snippet.effectiveUpdatedAt)
+ 
+         do {
+             try context.save()
+@@ -300,6 +300,7 @@ final class SnippetService: ObservableObject {
+                  .upsertHistoryAudio,
+                  .upsertHistoryTranscript,
+                  .upsertHistorySpeakers,
++                 .raiseHistoryDates,
+                  .deleteHistory:
+                 continue
+             }
+```
+
+**File**: `TypeWhisper/Services/Sync/CloudFolderSyncEngine.swift` (modified, +917/-181)
+```diff
+@@ -41,21 +41,27 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
+     var appliedOperationIDs: Set<String>
+     var lastSyncAt: Date?
+     var historyGeneration: String
++    /// Passes since the last complete one that started to write operations, each as the
++    /// timestamp its file names begin with. The values above only describe complete passes;
++    /// what these passes published is read from their files.
++    var unfinishedPasses: [String]
+ 
+     init(
+         deviceId: String = UUID().uuidString,
+         knownLocalItemIDs: Set<String> = [],
+         exportedItemVersions: [String: String] = [:],
+         appliedOperationIDs: Set<String> = [],
+         lastSyncAt: Date? = nil,
+-        historyGeneration: String = "history-v1"
++        historyGeneration: String = "history-v1",
++        unfinishedPasses: [String] = []
+     ) {
+         self.deviceId = deviceId
+         self.knownLocalItemIDs = knownLocalItemIDs
+         self.exportedItemVersions = exportedItemVersions
+         self.appliedOperationIDs = appliedOperationIDs
+         self.lastSyncAt = lastSyncAt
+         self.historyGeneration = historyGeneration
++        self.unfinishedPasses = unfinishedPasses
+     }
+ 
+     private enum CodingKeys: String, CodingKey {
+@@ -64,7 +70,11 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
+         case exportedItemVersions
+         case appliedOperationIDs
+         case lastSyncAt
++        /// The same with its fraction of a second. Earlier versions expect whole seconds in
++        /// `lastSyncAt` and would start over with a state they cannot read.
++        case lastSyncTime
+         case historyGeneration
++        case unfinishedPasses
+     }
+ 
+     init(from decoder: Decoder) throws {
+@@ -83,11 +93,29 @@ struct CloudFolderSyncState: Codable, Equatable, Sendable {
+             Set<String>.self,
+             forKey: .appliedOperationIDs
+         ) ?? []
+-        lastSyncAt = try container.decodeIfPresent(Date.self, forKey: .lastSyncAt)
++        let lastSyncTime = try container.decodeIfPresent(TimeInterval.self, forKey: .lastSyncTime)
++        lastSyncAt = try lastSyncTime.map(Date.init(timeIntervalSinceReferenceDate:))
++            ?? container.decodeIfPresent(Date.self, forKey: .lastSyncAt)
+         historyGeneration = try container.decodeIfPresent(
+             String.self,
+             forKey: .historyGeneration
+         ) ?? "history-v1"
++        unfinishedPasses = try container.decodeIfPresent(
++            [String].self,
++            forKey: .unfinishedPasses
++        ) ?? []
++    }
++
++    func encode(to encoder: Encoder) throws {
++        var container = encoder.container(keyedBy: CodingKeys.self)
++        try container.encode(deviceId, forKey: .deviceId)
++        try container.encode(knownLocalItemIDs, forKey: .knownLocalItemIDs)
++        try container.encode(exportedItemVersions, forKey: .exportedItemVersions)
++        try container.encode(appliedOperationIDs, forKey: .appliedOperationIDs)
++        try container.encodeIfPresent(lastSyncAt, forKey: .lastSyncAt)
++        try container.encodeIfPresent(lastSyncAt?.timeIntervalSinceReferenceDate, forKey: .lastSyncTime)
++        try container.encode(historyGeneration, forKey: .historyGeneration)
++        try container.encode(unfinishedPasses, forKey: .unfinishedPasses)
      }
  }
  
--enum GeminiWebSocketPing {
--    /// URLSession can call the pong handler more than once, for example with an
--    /// error once the socket is cancelled. Resuming a checked continuation twice
--    /// traps the whole app, so only the first call counts.
--    static func send(_ sendPing: (@escaping @Sendable (Error?) -> Void) -> Void) async throws {
--        let completed = OSAllocatedUnfairLock(initialState: false)
--        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
--            sendPing { error in
--                let isFirstCall = completed.withLock { completed in
--                    defer { completed = true }
--                    return !completed
--                }
--                guard isFirstCall else { return }
--                if let error {
--                    continuation.resume(throwing: error)
--                } else {
--                    continuation.resume()
+@@ -374,6 +402,10 @@ enum CloudFolderSyncEngine {
+         folderURL.appendingPathComponent(packageDirectoryName, isDirectory: true)
+     }
+ 
++    /// - Parameter saveState: Stores a state the next pass must start from if this one does not
++    ///   complete: before anything is written under a new device ID, before the first operation
++    ///   is written, before the store deletes entries that another device deleted, and when it
++    ///   fails to apply changes. A pass that returns leaves its state in `state`.
+     static func sync(
+         folderURL: URL,
+         store: (any UserDataSyncStore)?,
+@@ -382,6 +414,7 @@ enum CloudFolderSyncEngine {
+         historyOriginDeviceID: String? = nil,
+         now: Date = Date(),
+         cache: CloudFolderSyncCache? = nil,
++        saveState: (@MainActor @Sendable (CloudFolderSyncState) -> Void)? = nil,
+         afterFileIO: (@Sendable () async -> Void)? = nil
+     ) async throws -> CloudFolderSyncResult {
+         guard entitlements.canUseCloudFolderSync else {
+@@ -395,6 +428,9 @@ enum CloudFolderSyncEngine {
+         _ = try await Task.detached(priority: .utility) {
+             try manifestNeedsWriting(packageURL: packageURL(for: folderURL))
+         }.value
++        // A new device ID must survive this pass, or an interrupted one leaves a device behind
++        // that nobody uses again.
++        if state.lastSyncAt == nil { await saveState?(state) }
+ 
+         let previousState = state
+         // Repair modes dropped by a pre-regex Mac before it can republish them as
+@@ -408,7 +444,7 @@ enum CloudFolderSyncEngine {
+                 let operationsURL = packageURL(for: folderURL).appendingPathCompon
+```
+
+**File**: `TypeWhisper/Services/Sync/CloudFolderSyncSettingsView.swift` (modified, +4/-1)
+```diff
+@@ -1219,6 +1219,8 @@ final class CloudFolderSyncController: ObservableObject {
+         guard let historySyncPreferences,
+               historySyncPreferences.isEnabled != enabled else { return }
+         historySyncPreferences.isEnabled = enabled
++        // The records that waited in the folder need a full pass, even if it has not changed.
++        if enabled { hasPendingLocalChanges = true }
+         objectWillChange.send()
+         if enabled, isConfigured, canUseSync {
+             await syncNow()
+@@ -1359,7 +1361,8 @@ final class CloudFolderSyncController: ObservableObject {
+                 state: &syncState,
+                 entitlements: PaidEntitlements(canUseCloudFolderSync: canUseSync),
+                 historyOriginDeviceID: historySyncPreferences?.deviceID,
+-                cache: syncCache
++                cache: syncCache,
++                saveState: { [weak self] in self?.setState($0, for: syncMode) }
+             )
+             setState(syncState, for: syncMode)
+             if syncMode == .automaticICloud {
+```
+
+**File**: `TypeWhisper/Services/Sync/HistorySyncAssetStore.swift` (modified, +92/-30)
+```diff
+@@ -28,43 +28,47 @@ enum HistorySyncAssetStore {
+         durationSeconds: Double?,
+         digestCache: CloudFolderSyncCache? = nil
+     ) throws -> UserDataSyncHistoryAudioV1 {
+-        let digest = try sha256AndSize(of: sourceURL, cache: digestCache)
+-        let relativePath = [
+-            "assets",
+-            "history",
+-            generation,
+-            recordID.uuidString.lowercased(),
+-            "\(digest.sha256).wav",
+-        ].joined(separator: "/")
+-        let destination = packageURL.appendingPathComponent(relativePath)
+-        try FileManager.default.createDirectory(
+-            at: destination.deletingLastPathComponent(),
+-            withIntermediateDirectories: true
++        let audio = try descriptor(
++            of: sourceURL, generation: generation, recordID: recordID, updatedAt: updatedAt,
++            durationSeconds: durationSeconds, digestCache: digestCache
+         )
++        try publish(audio, from: sourceURL, packageURL: packageURL, digestCache: digestCache)
++        return audio
++    }
+ 
+-        if !FileManager.default.fileExists(atPath: destination.path) {
+-            let temporary = destination
+-                .deletingLastPathComponent()
+-                .appendingPathComponent(".\(UUID().uuidString).partial")
+-            try FileManager.default.copyItem(at: sourceURL, to: temporary)
+-            do {
+-                try FileManager.default.moveItem(at: temporary, to: destination)
+-            } catch {
+-                try? FileManager.default.removeItem(at: temporary)
+-                if !FileManager.default.fileExists(atPath: destination.path) {
+-                    throw error
 -                }
 -            }
 -        }
--    }
--}
 -
- struct GeminiLiveConfiguration: Equatable, Sendable {
-     let apiKey: String
-     let modelId: String
-@@ -1396,6 +1369,12 @@ struct GeminiLiveConfiguration: Equatable, Sendable {
- 
- /// Keeps one unused connection ready. A consumed session is never reused: its
- /// server-side transcript must not become context for the next dictation.
-+///
-+/// Gemini closes a session with code 1008, without a `goAway`, when the client
-+/// sends nothing after setup. Its documentation names 120 seconds, but both
-+/// transcription Live models closed idle sessions after 60 seconds, and
-+/// WebSocket pings did not delay that. So the ready connection is closed after
-+/// `standbyLifetime` instead of kept alive, and the next dictation connects anew.
- actor GeminiLiveSessionPool {
-     typealias Factory = @Sendable (GeminiLiveConfiguration) async throws -> GeminiLiveTranscriptionSession
-     private struct Standby {
-@@ -1404,14 +1383,12 @@ actor GeminiLiveSessionPool {
-     }
- 
-     private let factory: Factory
--    private let idleTimeout: Duration
--    private let pingInterval: Duration
-+    private let standbyLifetime: Duration
-     private var standby: Standby?
-     private var stopped = false
- 
-     init(
--        idleTimeout: Duration = .seconds(300),
--        pingInterval: Duration = .seconds(15),
-+        standbyLifetime: Duration = .seconds(45),
-         factory: @escaping Factory = { configuration in
-             try await GeminiLiveTranscriptionSession.connect(
-                 apiKey: configuration.apiKey, modelId: configuration.modelId,
-@@ -1421,8 +1398,7 @@ actor GeminiLiveSessionPool {
+-        let published = try sha256AndSize(of: destination, cache: digestCache)
+-        guard published == digest else {
++    static func publish(
++        _ audio: UserDataSyncHistoryAudioV1,
++        from sourceURL: URL,
++        packageURL: URL,
++        digestCache: CloudFolderSyncCache?
++    ) throws {
++        let destination = packageURL.appendingPathComponent(audio.relativeAssetPath)
++        try copyIfMissing(from: sourceURL, to: destination, in: packageURL)
++        guard try sha256AndSize(of: destination, cache: digestCache) == (audio.sha256, audio.byteCount) else {
+             throw HistorySyncAssetStoreError.integrityMismatch
          }
-     ) {
-         self.factory = factory
--        self.idleTimeout = idleTimeout
--        self.pingInterval = pingInterval
-+        self.standbyLifetime = standbyLifetime
++    }
++
++    /// How a recording made on this Mac is described, whether its file is in the folder or not.
++    static func descriptor(
++        of sourceURL: URL,
++        generation: String,
++        recordID: UUID,
++        updatedAt: Date,
++        durationSeconds: Double?,
++        digestCache: CloudFolderSyncCache?
++    ) throws -> UserDataSyncHistoryAudioV1 {
++        let digest = try sha256AndSize(of: sourceURL, cache: digestCache)
+         return UserDataSyncHistoryAudioV1(
+             recordID: recordID,
+             updatedAt: updatedAt,
+-            relativeAssetPath: relativePath,
++            relativeAssetPath: [
++                "assets",
++                "history",
++                generation,
++                recordID.uuidString.lowercased(),
++                "\(digest.sha256).wav",
++            ].joined(separator: "/"),
+             mediaType: "audio/wav",
+             byteCount: digest.byteCount,
+             sha256: digest.sha256,
+@@ -73,6 +77,64 @@ enum HistorySyncAssetStore {
+         )
      }
  
-     func checkout(
-@@ -1486,15 +1462,14 @@ actor GeminiLiveSessionPool {
-         if standby?.configuration == configuration { return }
-         if let standby { Self.discard(standby) }
-         let factory = factory
--        let idleTimeout = idleTimeout
--        let pingInterval = pingInterval
-+        let standbyLifetime = standbyLifetime
-         standby = Standby(configuration: configuration, task: Task {
-             let session = try await factory(configuration)
-             guard !Task.isCancelled else {
-                 await session.cancel()
-                 throw CancellationError()
-             }
--            await session.prepareStandby(idleTimeout: idleTimeout, pingInterval: pingInterval)
-+            await session.prepareStandby(lifetime: standbyLifetime)
-             return session
-         })
++    /// Whether the folder has the recording. The file is not opened, so one that iCloud has not
++    /// downloaded yet counts too.
++    static func hasAsset(for audio: UserDataSyncHistoryAudioV1, packageURL: URL) -> Bool {
++        FileManager.default.fileExists(atPath: packageURL.appendingPathComponent(audio.relativeAssetPath).path)
++    }
++
++    /// Puts a recording back into the folder, from the copy on this Mac.
++    /// - Returns: Whether the folder has it now.
++    static func restoreIfMissing(
++        _ audio: UserDataSyncHistoryAudioV1,
++        from sourceURL: URL,
++        packageURL: URL,
++        digestCache: CloudFolderSyncCache
++    ) throws -> Bool {
++        guard audio.isValid else { return false }
++        guard !hasAsset(for: audio, packageURL: packageURL) else { return true }
++        guard try sha256AndSize(of: sourceURL, cache: digestCache) == (audio.sha256, audio.byteCount) else {
++            return false
++        }
++        try copyIfMissing(
++            from: sourceURL, to: packageURL.appendingPathComponent(audio.relativeAssetPath), in: packageURL
++        )
++        return true
++    }
++
++    private static func copyIfMissing(from sourceURL: URL, to destination: URL, in packageURL: URL) throws {
++        guard staysInside(packageURL, destination) else { throw HistorySyncAssetStoreError.invalidDescriptor }
++        try FileManager.default.createDirectory(
++            at: destination.deletingLastPathComponent(),
++            withIntermediateDirectories: true
++        )
++        guard !FileManager.default.fileExists(atPath: destination.path) else
+```
+
+---
+
+### Incident Patch 2: `51f71ff3` (2026-12-24)
+**Commit Message**: (bug) Handle a shortcut press only once in the Mac App Store edition (#2301)
+
+* (bug) Handle a shortcut press only once in the Mac App Store edition
+
+With Input Monitoring, the listen-only event tap and Carbon both report a shortcut such as Option-Space. Carbon's copy only arrives once the main thread is free. When starting a dictation kept it busy for more than 120 ms, the copy counted as a second press and stopped the dictation, or started a new one after a stop.
+
+Each press and release the event tap handled now cancels the Carbon copy that follows, however late it arrives. The direct download is unchanged: its event tap consumes the keys, so Carbon never sees them.
+
+* Expect one Carbon release per press
+
+Releasing the modifier before the key makes the event tap report two releases, but Carbon reports one. The leftover entry could cancel the release of a later press that only Carbon sees, for example a push-to-talk dictation during Secure Input.
+
+* Drop leftover releases when Carbon reports a new press
+
+The event tap can report more releases for a press than Carbon. Instead of counting releases per press, a press reported by Carbon now discards every expected release from before 
+
+**File**: `AppStore/Tests/AppStoreHotkeyDuplicateTests.swift` (added, +119/-0)
+```diff
+@@ -0,0 +1,119 @@
++import AppKit
++import XCTest
++@testable import TypeWhisper
++
++/// With Input Monitoring, the listen-only event tap and Carbon both report a shortcut such as
++/// Option-Space. Carbon's copy waits for the main thread, which starting a dictation can block.
++@MainActor
++final class AppStoreHotkeyDuplicateTests: XCTestCase {
++    private let hotkey = UnifiedHotkey(
++        keyCode: 0x31,
++        modifierFlags: NSEvent.ModifierFlags.option.rawValue,
++        isFn: false
++    )
++
++    func testLateCarbonCopyNeitherStopsNorStartsADictation() async throws {
++        let service = HotkeyService()
++        service.suspendMonitoring()
++        service.setHotkeyForTesting(hotkey, for: .hybrid)
++        var actions: [String] = []
++        service.onDictationStart = { _ in actions.append("start") }
++        service.onDictationStop = { actions.append("stop") }
++
++        try await pressAndRelease(service)
++        try await waitPastDedupWindow()
++        reportThroughCarbon(service)
++        XCTAssertEqual(actions, ["start"])
++
++        try await waitPastDedupWindow()
++        try await pressAndRelease(service)
++        try await waitPastDedupWindow()
++        reportThroughCarbon(service)
++        XCTAssertEqual(actions, ["start", "stop"])
++    }
++
++    /// Secure Input hides the keys from the event tap, but not from Carbon.
++    func testCarbonStillWorksWhenTheEventTapReportsNothing() async throws {
++        let service = HotkeyService()
++        service.suspendMonitoring()
++        service.setHotkeyForTesting(hotkey, for: .hybrid)
++        var actions: [String] = []
++        service.onDictationStart = { _ in actions.append("start") }
++        service.onDictationStop = { actions.append("stop") }
++
++        try await pressAndRelease(service)
++        reportThroughCarbon(service)
++        try await waitPastDedupWindow()
++        reportThroughCarbon(service)
++
++        XCTAssertEqual(actions, ["start", "stop"])
++    }
++
++    /// Letting go of Option before Space makes the event tap report two releases, but Carbon only
++    /// one. The extra one must not cancel a later release that the event tap misses.
++    func testExtraEventTapReleaseDoesNotCancelALaterCarbonRelease() async throws {
++        let service = HotkeyService()
++        service.suspendMonitoring()
++        service.setHotkeyForTesting(hotkey, for: .pushToTalk)
++        var actions: [String] = []
++        service.onDictationStart = { _ in actions.append("start") }
++        service.onDictationStop = { actions.append("stop") }
++
++        try await releaseModifierFirst(service)
++        reportThroughCarbon(service, slotType: .pushToTalk)
++        XCTAssertEqual(actions, ["start", "stop"])
++
++        // Secure Input is on: only Carbon reports the next press.
++        try await waitPastDedupWindow()
++        reportThroughCarbon(service, slotType: .pushToTalk)
++        XCTAssertEqual(actions, ["start", "stop", "start", "stop"])
++
++        // Secure Input starts during a press: only Carbon reports its release.
++        try await waitPastDedupWindow()
++        try await releaseModifierFirst(service)
++        reportThroughCarbon(service, slotType: .pushToTalk)
++        try await waitPastDedupWindow()
++        try await report(service, keyCode: 0x31, isDown: true, flags: .maskAlternate)
++        try await waitPastDedupWindow()
++        reportThroughCarbon(service, slotType: .pushToTalk)
++        XCTAssertEqual(actions.suffix(4), ["start", "stop", "start", "stop"])
++    }
++
++    private func releaseModifierFirst(_ service: HotkeyService) async throws {
++        try await report(service, keyCode: 0x31, isDown: true, flags: .maskAlternate)
++        try await report(service, keyCode: 0x3A, isDown: false, type: .flagsChanged)
++        try await waitPastDedupWindow()
++        try await report(service, keyCode: 0x31, isDown: false)
++    }
++
++    private func pressAndRelease(_ service: HotkeyService) async throws {
++        try await report(service, keyCode: 0x31, isDown: true, flags: .maskAlternate)
++        try await report(service, keyCode: 0x31, isDown: false, flags: .maskAlternate)
++    }
++
++    private func report(
++        _ service: HotkeyService,
++        keyCode: CGKeyCode,
++        isDown: Bool,
++        flags: CGEventFlags = [],
++        type: CGEventType? = nil
++    ) async throws {
++        let event = try XCTUnwrap(CGEvent(keyboardEventSource: nil, virtualKey: keyCode, keyDown: isDown))
++        if let type { event.type = type }
++        event.flags = flags
++        service.processEventForTesting(try XCTUnwrap(NSEvent(cgEvent: event)), source: .eventTap)
++        // The event tap runs its actions in later main queue blocks.
++        await withCheckedContinuation { continuation in
++            DispatchQueue.main.async { continuation.resume() }
++        }
++    }
++
++    private func reportThroughCarbon(_ service: HotkeyService, slotType: HotkeySlotType = .hybrid) {
++        service.processCarbonHotkeyForTesting(slotType: slotType, hotkey: hotkey, i
+```
+
+**File**: `TypeWhisper/Services/HotkeyService.swift` (modified, +43/-0)
+```diff
+@@ -867,6 +867,13 @@ final class HotkeyService: ObservableObject, @unchecked Sendable {
+     private var failedCarbonHotkeyIDs: Set<UInt32> = []
+     private var carbonHotkeyEventHandlerRef: EventHandlerRef?
+     private var recentEventTapDispatches: [HotkeyDispatchKey: Date] = [:]
++#if APPSTORE
++    /// Presses and releases the event tap reported that Carbon still has to report. The tap is
++    /// listen-only, so Carbon sees them too, but its copy waits until the main thread is free.
++    /// Starting a dictation can take longer than `monitorDedupWindow`.
++    private var expectedCarbonCopies: [HotkeyDispatchKey: [Date]] = [:]
++    private static let carbonCopyLifetime: TimeInterval = 10
++#endif
+     private var capsLockOriginSuppressionUntil: Date?
+ 
+ #if APPSTORE
+@@ -1416,6 +1423,9 @@ final class HotkeyService: ObservableObject, @unchecked Sendable {
+         }
+         tearDownEventTap()
+         recentEventTapDispatches.removeAll()
++#if APPSTORE
++        expectedCarbonCopies.removeAll()
++#endif
+         capsLockOriginSuppressionUntil = nil
      }
-@@ -1542,8 +1517,9 @@ actor GeminiLiveTranscriptionSession: LiveTranscriptionSession {
-     private var receiveTask: Task<Void, Never>?
-     private var finishTask: Task<PluginTranscriptionResult, Error>?
-     private var expiryTask: Task<Void, Never>?
--    private var keepAliveTask: Task<Void, Never>?
--    private var idleDeadline: ContinuousClock.Instant?
-+    private var standbyDeadline: ContinuousClock.Instant?
+ 
+@@ -2824,15 +2834,48 @@ final class HotkeyService: ObservableObject, @unchecked Sendable {
+         }
+ 
+         let dispatchKey = HotkeyDispatchKey(target: target, phase: phase, hotkey: hotkey)
++#if APPSTORE
++        if source == .carbon, isExpectedCarbonCopy(dispatchKey, now: now) {
++            return false
++        }
++#endif
+         if let recentDispatch = recentEventTapDispatches[dispatchKey],
+            now.timeIntervalSince(recentDispatch) < Self.monitorDedupWindow {
+             return false
+         }
+ 
+         recentEventTapDispatches[dispatchKey] = now
++#if APPSTORE
++        if source == .eventTap {
++            expectedCarbonCopies[dispatchKey] = pendingCarbonCopies(of: dispatchKey, now: now) + [now]
++        }
++#endif
+         return true
+     }
+ 
++#if APPSTORE
++    private func pendingCarbonCopies(of dispatchKey: HotkeyDispatchKey, now: Date) -> [Date] {
++        (expectedCarbonCopies[dispatchKey] ?? []).filter {
++            now.timeIntervalSince($0) < Self.carbonCopyLifetime
++        }
++    }
++
++    /// Whether Carbon reports a press or release that the event tap already handled.
++    private func isExpectedCarbonCopy(_ dispatchKey: HotkeyDispatchKey, now: Date) -> Bool {
++        let copies = pendingCarbonCopies(of: dispatchKey, now: now)
++        expectedCarbonCopies[dispatchKey] = Array(copies.dropFirst())
++        if dispatchKey.phase == .down {
++            // Carbon reports in order, so a release from before this press can no longer follow.
++            // Some are left over: the event tap reports two releases when the modifier is
++            // released before the key, Carbon only one.
++            let pressedAt = copies.first ?? now
++            let release = HotkeyDispatchKey(target: dispatchKey.target, phase: .up, hotkey: dispatchKey.hotkey)
++            expectedCarbonCopies[release]?.removeAll { $0 < pressedAt }
++        }
++        return !copies.isEmpty
++    }
++#endif
++
+     private func logFallbackMatchIfNeeded(hotkey: UnifiedHotkey, source: HotkeyEventSource) {
+         guard source == .monitor, eventTap != nil, hotkey.mouseButton == nil else { return }
+         logger.info("Matched hotkey via NSEvent compatibility fallback: \(Self.displayName(for: hotkey), privacy: .public)")
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -48,3 +48,4 @@
+ - Dictation: Spoken punctuation now works in French. "Bonjour virgule tu viens point d'interrogation" becomes "Bonjour, tu viens ?". It covers "virgule", "point", "point final", "point d'interrogation", "point d'exclamation", "deux points", "point-virgule", and commands such as "ouvrez la parenthèse" and "fermez les guillemets" for parentheses, square brackets and « guillemets ». Dictated `?`, `!`, `:` and `;` get the no-break space French uses before them. "Point", "deux points" and "virgule" stay words where the sentence uses them as words, as in "un point important" or "il a marqué deux points", and decimal numbers such as "deux virgule cinq" still become 2,5. A decimal the engine writes as "3 virgule 14" becomes 3,14.
+ - Mac App Store edition: Cohere Transcribe (Local) is now under Discover plugins. It runs Transcribe 2 and Transcribe 2 Nano on Macs with Apple silicon, without an API key. The App Sandbox does not let the plugin start the server the direct download uses, so in this edition the model runs inside the app. Text and word times are the same. The older 03-2026 models are only in the direct download.
+ - Mac App Store edition: Dictations are copied to the clipboard, and you paste them with ⌘V. The edition no longer asks for Accessibility, because Apple does not accept that permission for pasting dictated text. To run a workflow on selected text, copy the text first. **Preserve clipboard content**, **Terminal Apps** and the Enter options of a workflow are gone from its settings. The direct download keeps pasting for you.
++- Mac App Store edition: With Input Monitoring turned on, a shortcut such as Option-Space no longer counts twice when the Mac is briefly busy. The first dictation after opening TypeWhisper could stop as soon as it began, or a new recording could start right after a dictation ended.
+```
+
+---
+
+### Incident Patch 3: `dbc8869e` (2026-12-28)
+**Commit Message**: (bug) Keep deleted entries deleted after the clock was corrected (#2320)
+
+* Send an edit of an entry that is older than its deletion
+
+Versions up to 1.9.0 ignored a deletion dated ahead when an entry was
+added again on that Mac, so the entry stayed there only. An edit got the
+current time and still lost. It now gets a date after the deletion if
+this Mac has already applied it.
+
+* Count a deletion this Mac has carried out before its date comes
+
+A deletion dated more than five minutes ahead was held back even on the
+Mac that had already removed the item. An older edit from another device
+brought it back there, and only there. Such a deletion now counts at
+once while the item is missing here, up to 24 hours ahead. An item added
+again gets a date after it, also if only the folder knows that date.
+
+* Test how recordings from other devices arrive and come back
+
+* Test the last places that compare History dates in whole milliseconds
+
+Three comparisons from #2312 could go back to exact dates without a failing
+test: the same recording received again, a deletion that meets a transcript
+still waiting on this Mac, and an inbox state that lost against one the folder
+no longer has. Each new test
+
+**File**: `TypeWhisper/Services/Sync/CloudFolderSyncEngine.swift` (modified, +56/-4)
+```diff
+@@ -595,8 +595,16 @@ enum CloudFolderSyncEngine {
+             }
+             let deviceReadResult = try readDevices(from: devicesURL)
+             let acceptedUntil = now.addingTimeInterval(futureDateTolerance)
+-            let operations = readResult.operations.filter { latestDate(of: $0) <= acceptedUntil }
+-            let heldBackOperations = readResult.operations.filter { latestDate(of: $0) > acceptedUntil }
++            let countingEarlyIDs = deletionIDsCountingEarly(
++                among: readResult.operations.filter { latestDate(of: $0) > acceptedUntil },
++                otherOperations: readResult.operations.filter { latestDate(of: $0) <= acceptedUntil },
++                records: initialRecords, state: resumedState, now: now
++            )
++            func takesPart(_ operation: CloudFolderSyncOperation) -> Bool {
++                latestDate(of: operation) <= acceptedUntil || countingEarlyIDs.contains(operation.operationId)
++            }
++            let operations = readResult.operations.filter(takesPart)
++            let heldBackOperations = readResult.operations.filter { !takesPart($0) }
+             let winners = winningOperations(from: operations, localRecords: initialRecords)
+             // Files round dates to milliseconds, so what this pass has just written can look newer
+             // than the item here. Applied, it would bring back an item deleted in the meantime.
+@@ -1174,12 +1182,14 @@ enum CloudFolderSyncEngine {
+     /// The items that IDs from schema 1 deletes stand for.
+     private struct LegacyItemIDs {
+         private var canonicalIDs = Set<String>()
++        private var localCanonicalIDs = Set<String>()
+         private var canonicalIDsByAlias: [String: Set<String>] = [:]
+ 
+         init(operations: [CloudFolderSyncOperation], localRecords: [String: CloudFolderSyncRecord] = [:]) {
+             for record in localRecords.values {
+                 remember(dictionary: record.dictionary, snippet: record.snippet)
+             }
++            localCanonicalIDs = canonicalIDs
+             for operation in operations
+             where operation.schemaVersion == 1 && operation.kind == .upsert && operationIsValid(operation) {
+                 remember(
+@@ -1217,6 +1227,12 @@ enum CloudFolderSyncEngine {
+             canonicalIDsByAlias[itemID] != nil
+         }
+ 
++        /// Whether a schema 1 deletion of this ID can mean one of the local items.
++        func canMeanALocalItem(_ itemID: String) -> Bool {
++            let candidates = canonicalIDsByAlias[itemID, default: []].union([itemID, resolve(itemID)])
++            return !candidates.isDisjoint(with: localCanonicalIDs)
++        }
++
+         /// The older IDs that `resolve` learns from this upsert.
+         static func aliases(of operation: CloudFolderSyncOperation) -> Set<String> {
+             guard operation.schemaVersion == 1, operation.kind == .upsert else { return [] }
+@@ -1602,7 +1618,43 @@ enum CloudFolderSyncEngine {
+         return operations
+     }
+ 
+-    /// The deletions this Mac has already applied to dictionary entries and snippets that were
++    /// Whether this Mac has carried out a deletion, as far as its saved state tells. That the item
++    /// is missing does not tell it. Its own deletions always are.
++    private static func isCarriedOut(_ operation: CloudFolderSyncOperation, state: CloudFolderSyncState) -> Bool {
++        operation.kind == .delete
++            && (operation.deviceId == state.deviceId || state.appliedOperationIDs.contains(operation.operationId))
++    }
++
++    /// Deletions that count here although their date still holds them back, because this Mac has
++    /// carried them out: its clock was ahead, or version 1.9.0 did not hold them back. Otherwise an
++    /// older edit from another device would bring the item back, and only here. An item that was
++    /// added again has a later date than its deletion and does not need this.
++    private static func deletionIDsCountingEarly(
++        among heldBackOperations: [CloudFolderSyncOperation],
++        otherOperations: [CloudFolderSyncOperation],
++        records: [String: CloudFolderSyncRecord],
++        state: CloudFolderSyncState,
++        now: Date
++    ) -> Set<String> {
++        let deletions = heldBackOperations.filter {
++            isCarriedOut($0, state: state) && !UserDataSyncDate.isTooFarAhead($0.updatedAt, of: now)
++        }
++        guard !deletions.isEmpty else { return [] }
++        // An old ID can stand for an item here under a spelling only another device has sent. The
++        // comparison of all changes resolves it the same way.
++        let legacyItemIDs = LegacyItemIDs(
++            operations: otherOperations.filter(operationRegexIsSupported), localRecords: records
++        )
++        return Set(deletions.filter { deletion in
++            if deletion.collection == .history {
++                return records[UserDataSyncIdentity.historyStateKey(itemID: deletion.itemId, component: .content)] == nil
++            }
 +   
 ```
 
-**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiLiveProviderTests.swift` (modified, +108/-4)
+**File**: `TypeWhisperTests/CloudFolderSyncTests.swift` (modified, +507/-11)
 ```diff
-@@ -83,6 +83,90 @@ final class GeminiLiveProviderTests: XCTestCase {
-         }
+@@ -1,3 +1,4 @@
++import AVFoundation
+ import CryptoKit
+ import XCTest
+ @testable import TypeWhisper
+@@ -4155,12 +4156,14 @@ final class CloudFolderSyncTests: XCTestCase {
+ 
+     /// Two devices that share entries last changed at 10 seconds.
+     @MainActor
+-    private static func devicesSharingEntries(in folder: URL) async throws -> (EntriesDevice, EntriesDevice) {
+-        let devices = (EntriesDevice("mac-a"), EntriesDevice("mac-b"))
++    private static func devicesSharingEntries(
++        in folder: URL, hasRegex: Bool = false
++    ) async throws -> (EntriesDevice, EntriesDevice) {
++        let devices = (EntriesDevice("mac-a", hasRegex: hasRegex), EntriesDevice("mac-b", hasRegex: hasRegex))
+         devices.0.set(10)
+         try await devices.0.sync(folder, at: 20)
+         try await devices.1.sync(folder, at: 30)
+-        XCTAssertEqual(devices.1.times, [10, 10, 10])
++        XCTAssertEqual(devices.1.times, Array(repeating: 10, count: hasRegex ? 4 : 3))
+         return devices
      }
  
-+    /// Gemini closes a session 60 s after setup without client input, and pings
-+    /// do not count. A dictation within the 45-second standby uses the ready
-+    /// connection. After a longer pause it must not land on a connection Gemini
-+    /// closed: the ready connection closes itself first, and the next dictation
-+    /// connects anew. Both finish live.
-+    func testDictationAfterAPauseStaysLive() async throws {
-+        let environment = ProcessInfo.processInfo.environment
-+        guard environment["TYPEWHISPER_GEMINI_LIVE_TEST"] == "1",
-+              let apiKey = environment["TYPEWHISPER_GEMINI_LIVE_API_KEY"], !apiKey.isEmpty,
-+              let firstPath = environment["TYPEWHISPER_GEMINI_LIVE_FIRST_WAV"],
-+              let secondPath = environment["TYPEWHISPER_GEMINI_LIVE_SECOND_WAV"],
-+              let pauseSeconds = environment["TYPEWHISPER_GEMINI_LIVE_PAUSE_SECONDS"].flatMap(Double.init) else {
-+            throw XCTSkip("Opt-in Gemini pause test requires an API key, two WAV fixtures and a pause in seconds.")
-+        }
-+        // The pool tests cover the limit itself with a controlled clock.
-+        guard !(43.0..<47.0).contains(pauseSeconds) else {
-+            throw XCTSkip("Choose a pause at least 2 seconds away from the 45-second standby limit.")
-+        }
-+        let fixtures = try [firstPath, secondPath].map(Self.samples)
-+        let liveModelId = environment["TYPEWHISPER_GEMINI_LIVE_MODEL"] ?? "gemini-transcribe-live-1"
-+        let sockets = OSAllocatedUnfairLock(initialState: [GeminiRecordingWebSocket]())
-+        let pool = GeminiLiveSessionPool { configuration in
-+            let socket = try GeminiRecordingWebSocket(apiKey: configuration.apiKey)
-+            sockets.withLock { $0.append(socket) }
-+            return try await GeminiLiveTranscriptionSession.connect(
-+                apiKey: configuration.apiKey, modelId: configuration.modelId, mode: configuration.mode,
-+                languageCodes: configuration.languageCodes, customVocabulary: configuration.customVocabulary,
-+                socket: socket
-+            )
-+        }
-+        let configuration = GeminiLiveConfiguration(
-+            apiKey: apiKey, modelId: liveModelId, mode: .verbatim,
-+            languageCodes: ["en-US"], customVocabulary: ["TypeWhisper"]
-+        )
-+        let standbyExpires = pauseSeconds >= 45
-+        do {
-+            for index in fixtures.indices {
-+                if index == 1 {
-+                    let deadline = ContinuousClock.now.advanced(by: .seconds(10))
-+                    while !sockets.withLock({ $0.count > 1 && $0[1].setupComplete }), ContinuousClock.now < deadline {
-+                        try await Task.sleep(for: .milliseconds(25))
-+                    }
-+                    guard sockets.withLock({ $0.count == 2 && $0[1].setupComplete }) else {
-+                        XCTFail("The next connection was not ready within 10 seconds")
-+                        break
-+                    }
-+                    // The pause counts from the ready connection, whose lifetime starts now.
-+                    try await Task.sleep(for: .seconds(pauseSeconds))
-+                    let standby = sockets.withLock { $0[1] }
-+                    XCTAssertNil(standby.closedByServer, "Gemini must not close the standby first")
-+                    if standbyExpires {
-+                        XCTAssertNotNil(standby.closedByClientAfter, "The standby closes itself")
-+                    } else {
-+                        XCTAssertNil(standby.closedByClientAfter, "The standby is still ready")
-+                    }
-+                }
-+                let connectStart = ContinuousClock.now
-+                let session = try await pool.checkout(configuration: configuration, onProgress: { _ in true })
-+                let connectDuration = connectStart.duration(to: .now)
-+                // Counted before finish(), which already opens the connection after this one.
-+                let socketsAfterCheckout = sockets.withLock { $0.count }
-+                let samples = fixtures[index] + [Float](repeating: 0, count: 16_000)
-+                for offset in stride(from: 0, to: samples.count, by: 1_600) {
-+                    try await session.appendAudio(samples: Array(samples[offset..<min(offset + 1_600, samples.count)]))
-+                    try await Task.sleep(for: .milliseconds(100))
-+                }
-+                let finishStart = ContinuousClock.now
-+                let result = try await session.finish()
-+                let finishDuration = finishStart.duration(to: .now)
-+                let standbyState = sockets.withLock { $0.count > 1 ? $0[1].closeDescription : "none" }
-+                print("[Gemini live pause] model=\(liveModelId) pause=\(pauseSeconds)s dictation=\(index + 1) connect=\(connectDuration) finish=\(finishDuration) sockets=\(sockets.withLock { $0.count }) standby=\(stand
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiLiveSessionPoolTests.swift` (modified, +50/-11)
-```diff
-@@ -58,14 +58,12 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
-         }
-     }
- 
--    func testStandbyPingsButStillExpiresAndReconnects() async throws {
-+    func testStandbyExpiresAndTheNextDictationReconnects() async throws {
-         let factory = GeminiTestSessionFactory()
--        let pool = GeminiLiveSessionPool(
--            idleTimeout: .milliseconds(100), pingInterval: .milliseconds(10), factory: factory.connect
--        )
-+        let pool = GeminiLiveSessionPool(standbyLifetime: .milliseconds(100), factory: factory.connect)
-         await pool.prewarm(configuration: configuration())
-         try await waitUntil { factory.sockets.first?.isClosed == true }
--        XCTAssertGreaterThan(factory.sockets[0].pingCount, 0)
-+        XCTAssertEqual(factory.sockets[0].sentMessages.count, 1, "The standby sends only its setup")
-         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
-         XCTAssertEqual(factory.sockets.count, 2)
-         XCTAssertTrue(session === factory.sessions[1])
-@@ -78,7 +76,7 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
-         let factory = GeminiTestSessionFactory(now: clock.now)
-         let pool = GeminiLiveSessionPool(factory: factory.connect)
-         await pool.prewarm(configuration: configuration())
--        try await waitUntil { factory.sessions.count == 1 }
-+        try await waitForStandby(in: factory)
-         clock.advance(by: .seconds(61))
- 
-         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
-@@ -89,12 +87,40 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
-         await pool.shutdown()
-     }
- 
-+    /// Gemini closes an idle session 60 s after setup. The standby ends after
-+    /// its 45-second lifetime, and with a longer lifetime the connection-age
-+    /// rule still ends it 55 s after connecting.
-+    func testStandbyIsClaimedOnlyBeforeItsWindowEnds() async throws {
-+        let cases: [(lifetime: Duration?, age: Duration, usesStandby: Bool)] = [
-+            (nil, .seconds(44), true), (nil, .seconds(46), false),
-+            (.seconds(90), .seconds(54), true), (.seconds(90), .seconds(56), false),
-+        ]
-+        for (lifetime, age, usesStandby) in cases {
-+            let clock = GeminiTestClock()
-+            let factory = GeminiTestSessionFactory(now: clock.now)
-+            let pool = lifetime.map { GeminiLiveSessionPool(standbyLifetime: $0, factory: factory.connect) }
-+                ?? GeminiLiveSessionPool(factory: factory.connect)
-+            await pool.prewarm(configuration: configuration())
-+            try await waitForStandby(in: factory)
-+            clock.advance(by: age)
-+
-+            let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
-+
-+            let label = "lifetime \(lifetime.map { "\($0)" } ?? "default"), age \(age)"
-+            XCTAssertEqual(session === factory.sessions[0], usesStandby, label)
-+            XCTAssertEqual(factory.sockets.count, usesStandby ? 1 : 2, label)
-+            XCTAssertEqual(factory.sockets[0].isClosed, !usesStandby, label)
-+            await session.cancel()
-+            await pool.shutdown()
-+        }
-+    }
-+
-     func testRecentStandbyStillUsesWarmConnection() async throws {
-         let clock = GeminiTestClock()
-         let factory = GeminiTestSessionFactory(now: clock.now)
-         let pool = GeminiLiveSessionPool(factory: factory.connect)
-         await pool.prewarm(configuration: configuration())
--        try await waitUntil { factory.sessions.count == 1 }
-+        try await waitForStandby(in: factory)
-         clock.advance(by: .seconds(30))
- 
-         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
-@@ -125,11 +151,9 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
-         await session.cancel()
-     }
- 
--    func testClaimedConnectionSurvivesFormerIdleDeadline() async throws {
-+    func testClaimedConnectionSurvivesTheStandbyDeadline() async throws {
-         let factory = GeminiTestSessionFactory()
--        let pool = GeminiLiveSessionPool(
--            idleTimeout: .milliseconds(100), pingInterval: .milliseconds(10), factory: factory.connect
--        )
-+        let pool = GeminiLiveSessionPool(standbyLifetime: .milliseconds(100), factory: factory.connect)
-         await pool.prewarm(configuration: configuration())
-         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
-         try await Task.sleep(for: .milliseconds(150))
-@@ -238,6 +262,21 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
-     }
- }
- 
-+/// The factory returns the session before the pool sets its closing time. A test
-+/// clock may only advance after that, or the closing time moves with it.
-+private func waitForStandby(in factory: GeminiTestSessionFactory) async throws {
-+    try await waitUntil { factory.sessions.count == 1 }
-+    let sess
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiLiveTranscriptionTests.swift` (modified, +57/-16)
-```diff
-@@ -49,16 +49,66 @@ final class GeminiLiveTranscriptionTests: XCTestCase {
-         }
-     }
- 
--    func testTimeoutReturnsCommittedAndInterimText() async throws {
-+    func testTimeoutReturnsFinalText() async throws {
-         let session = try await makeSession(socket: GeminiTestWebSocket())
-         try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Hello"}}}"#))
--        try await session.handle(.string(#"{"serverContent":{"interimInputTranscription":{"text":"world"}}}"#))
-+        try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"world"}}}"#))
- 
-         let result = try await session.finish()
- 
-         XCTAssertEqual(result.text, "Hello world")
-     }
- 
-+    func testOnlyInterimTextForTheEndFailsSoTheWholeRecordingIsTranscribed() async throws {
-+        for connectionDrops in [false, true] {
-+            let socket = GeminiTestWebSocket()
-+            let session = try await makeSession(socket: socket, clock: connectionDrops ? GeminiTestClock() : nil)
-+            try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Hello"}}}"#))
-+            try await session.handle(.string(#"{"serverContent":{"interimInputTranscription":{"text":"world"}}}"#))
-+            if connectionDrops {
-+                socket.close(code: .abnormalClosure)
-+            }
-+
-+            do {
-+                _ = try await finishWithWatchdog(session)
-+                XCTFail("Interim text for the end must not become the transcript (connection drops: \(connectionDrops))")
-+            } catch is PluginTranscriptionError {
-+                XCTAssertTrue(socket.isClosed)
-+            }
-+        }
-+    }
-+
-+    func testGoAwayDuringDictationTranscribesTheWholeRecordingUnlessTheEndSettled() async throws {
-+        for connectionCloses in [false, true] {
-+            let socket = GeminiTestWebSocket()
-+            let session = try await makeSession(socket: socket, clock: connectionCloses ? GeminiTestClock() : nil)
-+            let claimed = await session.claim(onProgress: { _ in true }, onFinished: {})
-+            XCTAssertTrue(claimed)
-+            try await session.handle(.string(#"{"goAway":{"timeLeft":"5s"}}"#))
-+            XCTAssertFalse(socket.isClosed, "A dictation keeps its connection after goAway")
-+            try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Hello"}}}"#))
-+            if connectionCloses {
-+                socket.close(code: .abnormalClosure)
-+            }
-+
-+            do {
-+                _ = try await finishWithWatchdog(session)
-+                XCTFail("Text that may stop short must not become the transcript (connection closes: \(connectionCloses))")
-+            } catch is PluginTranscriptionError {
-+                XCTAssertTrue(socket.isClosed)
-+            }
-+        }
-+
-+        let socket = GeminiTestWebSocket()
-+        let session = try await makeImmediateCompletionSession(socket: socket)
-+        let claimed = await session.claim(onProgress: { _ in true }, onFinished: {})
-+        XCTAssertTrue(claimed)
-+        try await session.handle(.string(#"{"goAway":{"timeLeft":"5s"}}"#))
-+        try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Complete"},"turnComplete":true}}"#))
-+        let result = try await finishWithWatchdog(session)
-+        XCTAssertEqual(result.text, "Complete")
-+    }
-+
-     func testTurnCompleteReceivedBeforeReleaseEndsWait() async throws {
-         let socket = GeminiTestWebSocket()
-         let session = try await makeImmediateCompletionSession(socket: socket)
-@@ -583,13 +633,13 @@ final class GeminiLiveTranscriptionTests: XCTestCase {
-     func testTranscriptExtensionStopsAtMaximumFinishTime() async throws {
-         let socket = GeminiTestWebSocket()
-         let session = try await makeSession(socket: socket, maximumFinishTime: .milliseconds(900))
--        try await session.handle(.string(#"{"serverContent":{"interimInputTranscription":{"text":"word"}}}"#))
-+        try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"word"}}}"#))
-         let feeder = Task {
-             var text = "word"
-             while !Task.isCancelled {
-                 try await Task.sleep(for: .milliseconds(100))
-                 text += " word"
--                socket.enqueue("{\"serverContent\":{\"interimInputTranscription\":{\"text\":\"\(text)\"}}}")
-+                socket.enqueue("{\"serverContent\":{\"inputTranscription\":{\"text\":\"\(text)\"}}}")
-             }
-         }
-         defer { feeder.cancel() }
-@@ -603,11 +653,11 @@ final class GeminiLiveTranscriptionTests: XCTestCase {
-         XCTAssertLessThan(elapsed, .milliseconds(1_200))
-     }
- 
--    func testReceiveFailureReturnsAvailableText() async throws {
-+    func testReceiveFailureReturnsAvailableFinalText() async throws {
-         let socket = GeminiTestWebSocket()
-         let session = try await makeSession(socket: socket, clock:
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiWebSocketPingTests.swift` (removed, +0/-39)
-```diff
-@@ -1,39 +0,0 @@
--import Foundation
--import XCTest
--@testable import GeminiPlugin
--
--final class GeminiWebSocketPingTests: XCTestCase {
--    func testPongHandlerCalledAgainAfterSuccessIsIgnored() async throws {
--        try await GeminiWebSocketPing.send { pongReceiveHandler in
--            pongReceiveHandler(nil)
--            pongReceiveHandler(URLError(.cancelled))
--        }
--    }
--
--    func testPongHandlerCalledAgainAfterFailureKeepsFirstError() async {
--        do {
--            try await GeminiWebSocketPing.send { pongReceiveHandler in
--                pongReceiveHandler(URLError(.networkConnectionLost))
--                pongReceiveHandler(URLError(.cancelled))
--            }
--            XCTFail("Expected the first ping error")
--        } catch {
--            XCTAssertEqual((error as? URLError)?.code, .networkConnectionLost)
--        }
--    }
--
--    func testConcurrentPongHandlerCallsResumeOnce() async {
--        for _ in 0..<100 {
--            do {
--                try await GeminiWebSocketPing.send { pongReceiveHandler in
--                    DispatchQueue.concurrentPerform(iterations: 4) { _ in
--                        pongReceiveHandler(URLError(.cancelled))
--                    }
--                }
--                XCTFail("Expected the ping to fail")
--            } catch {
--                XCTAssertEqual((error as? URLError)?.code, .cancelled)
--            }
--        }
--    }
--}
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/manifest.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-     "id": "com.typewhisper.gemini",
-     "name": "Gemini",
--    "version": "1.1.10",
-+    "version": "1.1.11",
-     "minHostVersion": "1.8.0",
-     "sdkCompatibilityVersion": "v1",
-     "minOSVersion": "14.0",
-```
-
-**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
-```diff
-@@ -8,6 +8,7 @@
- - Plugins: When a plugin update needs a restart, the plugin's page now shows **Restart Now** next to "Restart TypeWhisper to finish updating.", so you no longer quit and reopen TypeWhisper yourself. One restart finishes every plugin update that is waiting, and Settings opens again on Discover plugins. If TypeWhisper is still recording, transcribing or downloading a plugin, Restart Now asks first. **Update All and Restart** asks the same way when such work started while its downloads ran. When some of its updates fail, its message now offers **Restart Now** to finish the others.
- - Recorder: In the meeting picker of a recording, choosing an event or **Remove Meeting** now closes the picker. It used to stay open with the checkmark on the old meeting, so it looked as if nothing had happened, although the change was saved. **Remove Meeting** is now red and highlighted on hover like the events above it, instead of grey as if it were turned off.
- - Recorder: A transcript you edit in History now also changes the transcript beside the recording (`.txt`), the Markdown of a calendar recording (`.transcript.md`) and, with Live Sync, its Obsidian note. Before, only History had the edit. Text you edit before the speakers are detected now also appears in the transcript by speaker, which showed the transcribed text before. Plugins get the edited text with `recorderTranscriptUpdated`. (#2211)
-+- Gemini 1.1.11: When Gemini's live model has sent only provisional text for the end of a dictation, because its final text did not arrive or the connection dropped, TypeWhisper now transcribes the whole recording again instead of inserting the provisional text, whose words can still change. The same happens when Gemini announces during a dictation that it will end the connection, unless it has finished transcribing the end of the recording. After the up to 5 seconds TypeWhisper waits for the final text, this takes about 2 to 3 seconds more for a 25-second dictation. TypeWhisper for iOS already does this.
- - Recorder: A Recorder recording transcribed again in History now gets that transcript in its own files and in plugins such as Obsidian. Before, only History had the new text: the transcript files beside the recording kept the earlier one, and speakers detected afterwards for the new text never reached those files or the Obsidian note, also not after changing the recording's meeting. The new text now replaces the transcript beside the recording, keeps its meeting, and goes to plugins as a new transcript, the same way as transcribing the recording again in the Recorder; speakers detected for it follow.
- - Gemini 1.1.10: Dictations with Gemini Transcribe 1 no longer keep only their first words. The plugin knew no live model for Transcribe 1, so TypeWhisper previewed it by sending the last seconds of the recording to Gemini every few seconds and then inserted that preview as the transcript. The preview covers the audio only up to its last answer, so in our tests a 12-second dictation came back with its first three seconds. Transcribe 1 now shows the text while you speak through Gemini Transcribe Live 1, as Gemini 3.5 Transcribe does through its live model. A Gemini model without a live model gets the whole recording transcribed after you stop. Transcribe 1 is the default for new setups, and a model you picked before stays selected. Recordings whose compressed audio is under 14 MB, about half an hour, now go to Gemini with the request instead of being uploaded first, so in our tests a 25-second recording came back after 2 to 3 seconds instead of 5 to 6. Longer recordings are still uploaded, and the plugin deletes the file afterwards without making you wait. Stopping a dictation while a preview was still on its way could also make TypeWhisper quit unexpectedly; the plugin no longer starts a request for a preview that was already cancelled. The model list loads again when it is more than a day old, while TypeWhisper runs and when the plugin settings open, so new Gemini models appear without pressing Refresh.
- - WhisperKit 1.3.2: Dictionary terms no longer add several seconds to every dictation. On an M1 Pro, test dictations with 30 terms took 8.9 seconds instead of 17.3. A dictation of up to 30 seconds is now transcribed without the terms first and a second time only when its words come close to a term, so a dictation that contains one still takes longer. (#2230)
-```
-
----
-
-### Incident Patch 2: `cac5d05a` (2026-12-22)
-**Commit Message**: (bug) Stop a plugin request in a cancelled task from ending TypeWhisper (#2235)
-
-* (chore) Add the 1.9.0 release notes and start the 1.9.1 development line
-
-Adds the stable 1.9.0 notes, compared with 1.8.3. Stable 1.9.0 is tagged
-on the Release Candidate 1 commit 682bef9d, whose Mac App Store build is
-in App Review, so the notes match RC1 apart from the Polar line in Fixes
-and the compatibility section.
-
-Moves main and the App Store edition to 1.9.1, keeps only the changes
-merged after RC1 in the unreleased notes, points the README and the
-release readiness guide at 1.9.0, and notes in the support matrix that
-the HTTP API always requires its token.
-
-* (bug) Stop a plugin request in a cancelled task from ending TypeWhisper
-
-PluginHTTPClient reset the request's session in its cancellation handler.
-In a task that is already cancelled, that handler runs before the request
-exists, so the request was created on an invalidated URLSession, which
-raises an exception and aborts the app.
-
-A shared session taken out of use is now invalidated only after its last
-request ends, and dedicated sessions are left to dataWithRetries.
-
-* Run the cancelled long-upload test on its own session
-
-* Say that
-
-**File**: `TypeWhisperPluginSDK/Sources/TypeWhisperPluginSDK/HostServices.swift` (modified, +75/-26)
-```diff
-@@ -260,6 +260,14 @@ public enum PluginHTTPClient {
-         lock.withLock { _jitterFraction }
-     }
-     nonisolated(unsafe) private static var sharedSession: (any PluginHTTPClientSession)?
-+    /// Requests that took a shared session and have not ended, by session. A shared
-+    /// session taken out of use stays valid until its last request ends: a request
-+    /// created on an invalidated `URLSession` raises an Objective-C exception, which
-+    /// ends the app.
-+    nonisolated(unsafe) private static var sharedSessionRequestCounts: [ObjectIdentifier: Int] = [:]
-+    /// Shared sessions taken out of use that still have requests, invalidated when
-+    /// the last one ends.
-+    nonisolated(unsafe) private static var retiredSharedSessions: [ObjectIdentifier: any PluginHTTPClientSession] = [:]
-     nonisolated(unsafe) private static var sessionFactory: (URLSessionConfiguration) -> any PluginHTTPClientSession = {
-         URLSession(configuration: $0)
-     }
-@@ -395,13 +403,13 @@ public enum PluginHTTPClient {
-     }
- 
-     public static func resetSharedSession(reason: String? = nil) {
--        let session = lock.withLock {
--            let existing = sharedSession
-+        let idleSession = lock.withLock { () -> (any PluginHTTPClientSession)? in
-+            guard let existing = sharedSession else { return nil }
-             sharedSession = nil
--            return existing
-+            return retireLocked(existing)
+@@ -4391,6 +4394,22 @@ final class CloudFolderSyncTests: XCTestCase {
+             XCTAssertEqual(diagnostics, [])
          }
  
--        session?.finishTasksAndInvalidate()
-+        idleSession?.finishTasksAndInvalidate()
-         if let reason {
-             logger.info("Reset shared plugin HTTP session: \(reason)")
-         } else {
-@@ -478,10 +486,12 @@ public enum PluginHTTPClient {
-         var unsentRestarts = 0
- 
-         while true {
--            let session = dedicatedConfiguration.map { sessionFactory($0) } ?? sharedOrCreateSession()
-+            let session = dedicatedConfiguration.map { sessionFactory($0) } ?? takeSharedSession()
-             defer {
-                 if dedicatedConfiguration != nil {
-                     session.finishTasksAndInvalidate()
-+                } else {
-+                    endRequest(onSharedSession: session)
-                 }
-             }
-             let sessionDescription = dedicatedConfiguration.map {
-@@ -491,7 +501,11 @@ public enum PluginHTTPClient {
-             let start = ContinuousClock.now
- 
-             do {
--                let (data, response) = try await dataStartingFreshAfterCancellation(for: request, on: session)
-+                let (data, response) = try await dataStartingFreshAfterCancellation(
-+                    for: request,
-+                    on: session,
-+                    isShared: dedicatedConfiguration == nil
-+                )
-                 let elapsed = ContinuousClock.now - start
-                 let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-                 logger.info("\(method) \(url) -> \(status) (\(elapsed))")
-@@ -551,13 +565,13 @@ public enum PluginHTTPClient {
-                 try await sleeper(delay)
-             } catch {
-                 let elapsed = ContinuousClock.now - start
--                // Another request's cancellation can invalidate the shared session
--                // after this request borrowed it but before its task started. That
--                // surfaces as `.cancelled` although this task was not cancelled.
--                // `finishTasksAndInvalidate()` lets running tasks finish, so on a
--                // session that is no longer the shared one, `.cancelled` means the
--                // task was created after the invalidation and sent nothing; only
--                // then is it safe to start over, even for a POST.
-+                // A shared session is invalidated only after its last request ended,
-+                // so another request's cancellation no longer invalidates it under
-+                // this one. Kept as a guard: `finishTasksAndInvalidate()` lets running
-+                // tasks finish, so `.cancelled` in a task that was not cancelled, from
-+                // a session that is no longer the shared one, means the task was
-+                // created after an invalidation and sent nothing. Only then is it safe
-+                // to start over, even for a POST.
-                 if dedicatedConfiguration == nil,
-                    (error as? URLError)?.code == .cancelled,
-                    !Task.isCancelled,
-@@ -632,16 +646,22 @@ public enum PluginHTTPClient {
-     /// of a dictation, the final transcription started on that connection 28 ms later
-     /// and hung until its request timeout (#1532). The reset runs in the cancellation
-     /// handler, synchronously with `Task.cancel()`, so it lands before any request the
--    /// caller starts next.
-+    /// caller starts next. In a task that is already cancelled, the handler runs before
-+    /// the request exists, so the session it takes out of use is invalidated only after
-+    /// this request ends (#
-```
-
-**File**: `TypeWhisperPluginSDK/Tests/TypeWhisperPluginSDKTests/PluginHTTPClientTests.swift` (modified, +86/-1)
-```diff
-@@ -84,11 +84,81 @@ final class PluginHTTPClientTests: XCTestCase {
-         XCTAssertEqual(String(data: data, encoding: .utf8), "ok")
-         XCTAssertEqual(store.sessions.count, 2)
-         guard store.sessionCount == 2 else { return }
--        XCTAssertTrue(store.sessions[0].didInvalidate)
-         XCTAssertEqual(store.sessions[0].requestedPaths, ["/preview"])
-         XCTAssertEqual(store.sessions[1].requestedPaths, ["/final"])
-+        // The preview's session is invalidated once the preview has ended.
-         let previewResult = await preview.result
-         XCTAssertThrowsError(try previewResult.get())
-+        XCTAssertTrue(store.sessions[0].didInvalidate)
-+    }
-+
-+    func testRequestInACancelledTaskStartsBeforeItsSessionIsInvalidated() async throws {
-+        let store = MockHTTPSessionStore()
-+        PluginHTTPClient.configureForTesting { _ in
-+            // What a URLSession answers for a task that is already cancelled.
-+            store.makeSession(outcomes: [.failure(URLError(.cancelled))])
-+        }
-+
-+        // A request started after the dictation's stop cancelled its preview task.
-+        let request = Self.request(path: "/after-stop")
-+        let cancelled = Task {
-+            withUnsafeCurrentTask { $0?.cancel() }
-+            _ = try await PluginHTTPClient.data(for: request)
-+        }
-+        let result = await cancelled.result
-+
-+        XCTAssertThrowsError(try result.get())
-+        XCTAssertEqual(store.sessionCount, 1)
-+        XCTAssertEqual(store.sessions[0].requestedPaths, ["/after-stop"])
-+        XCTAssertFalse(store.sessions[0].startedAfterInvalidation)
-+        XCTAssertTrue(store.sessions[0].didInvalidate)
-+    }
-+
-+    func testDedicatedRequestInACancelledTaskStartsBeforeItsSessionIsInvalidated() async throws {
-+        let store = MockHTTPSessionStore()
-+        PluginHTTPClient.configureForTesting { configuration in
-+            store.makeSession(outcomes: [.failure(URLError(.cancelled))], configuration: configuration)
-+        }
-+
-+        let request = Self.request(path: "/long-after-stop")
-+        let cancelled = Task {
-+            withUnsafeCurrentTask { $0?.cancel() }
-+            // Above the shared session's 600 s, so the request gets its own session.
-+            _ = try await PluginHTTPClient.data(for: request, resourceTimeout: 1_650)
-+        }
-+        let result = await cancelled.result
-+
-+        XCTAssertThrowsError(try result.get())
-+        XCTAssertEqual(store.sessionCount, 1)
-+        XCTAssertEqual(store.configurations.map(\.timeoutIntervalForResource), [1_650])
-+        XCTAssertFalse(store.sessions[0].startedAfterInvalidation)
-+        XCTAssertTrue(store.sessions[0].didInvalidate)
-+    }
-+
-+    func testResetWhileARequestRunsInvalidatesTheSessionWhenTheRequestEnds() async throws {
-+        let store = MockHTTPSessionStore()
-+        let invalidatedDuringRequest = LockedFlag()
-+        PluginHTTPClient.configureForTesting { _ in
-+            guard store.sessionCount == 0 else {
-+                return store.makeSession(outcomes: [.success(Self.okResponse())])
-+            }
-+            return store.makeSession(
-+                outcomes: [.success(Self.okResponse())],
-+                beforeResponding: {
-+                    PluginHTTPClient.resetSharedSession(reason: "macOS wake")
-+                    invalidatedDuringRequest.value = store.sessions[0].didInvalidate
-+                }
++        /// The app's own sync with a cloud folder. It also copies the audio another device sent.
++        func controller(for folder: URL) throws -> CloudFolderSyncController {
++            defaults.set(try folder.bookmarkData(
++                options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil
++            ), forKey: "cloudFolderSync.folderBookmark")
++            return try CloudFolderSyncTests.makeAutomaticSyncController(
++                suiteName: suiteName, defaults: defaults, folder: folder, store: store, mode: .cloudFolder,
++                historyService: historyService, historySyncPreferences: preferences
 +            )
 +        }
 +
-+        _ = try await PluginHTTPClient.data(for: Self.request(path: "/during-wake"))
-+        _ = try await PluginHTTPClient.data(for: Self.request(path: "/after-wake"))
-+
-+        XCTAssertFalse(invalidatedDuringRequest.value)
-+        XCTAssertEqual(store.sessionCount, 2)
-+        XCTAssertTrue(store.sessions[0].didInvalidate)
-+        XCTAssertEqual(store.sessions[1].requestedPaths, ["/after-wake"])
-+        XCTAssertFalse(store.sessions[1].didInvalidate)
-     }
- 
-     func testCompletedRequestsKeepTheSharedSession() async throws {
-@@ -977,6 +1047,8 @@ private final class MockHTTPSession: PluginHTTPClientSession, @unchecked Sendabl
-     private(set) var requestedPaths: [String] = []
-     private(set) var requestedRequests: [URLRequest] = []
-     private(set) var didInvalidate = false
-+    /// A `URLSession` raises an Objective-C exception here, which ends the app.
-+    private(set) var startedAfterInvalidation = false
-     private let hangsUntilCancelled: Bool
-     private let beforeResponding: (@Sendable () -> Void)?
- 
-@@ -992,6 +1064,9 @@ private final class MockHTTPSession: PluginHTTPClientSession, @unchecked Sendabl
- 
-     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
-         let outcome = lock.withLock {
-+            if didInvalidate {
-+                startedAfterInvalidation = true
-+            }
-             requestedRequests.append(request)
-             requestedPaths.append(request.url?.path ?? "")
-             if outcomes.count > 1 {
-@@ -1018,6 +1093,16 @@ private final class MockHTTPS
-```
-
-**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@
- - Reson8 1.3.0 (requires TypeWhisper 1.8.3): A new Numbers setting writes numbers as digits, such as "25", as before, or as words, such as "twenty-five", with Rumble-2. To keep words, turn off "Normalize spoken numbers to digits", which the settings point out. Recordings and files go to Reson8 in parts of up to four hours instead of five minutes, so with Detect Speakers a speaker keeps one number for up to four hours. The default model is now Rumble-2, which Reson8 recommends, and custom models run on it too; Rumble-2 and Resonant-1 also appear as separate model choices. Pattern sets keep using Resonant-1. With "End dictation when you finish speaking" enabled, dictation may end a little sooner with Rumble-2.
- - Cloud folder sync: Deleted dictionary entries, snippets and History entries no longer come back when a device joins the sync folder more than 90 days later. A Mac removed its deletes after 90 days, even while the folder still held an older copy of the entry from another device. It now keeps a delete until no copy is left, and removes its own outdated files after 90 days. A deleted History entry is now written to the folder once; the Mac used to write the same delete again on every second sync. An edit from a device whose clock runs ahead no longer beats every edit until that date; the Mac holds it back until then. When the folder has two versions of a snippet, one from an older client, the Mac keeps the newer text. Deletes from older versions now reach their snippets, and deletes from Windows also reach entries with words such as "Straße". If a newer version of TypeWhisper has changed the format of the sync folder, the Mac stops syncing and asks for an update instead of overwriting it. (#2247)
- - Plugins: When a plugin update needs a restart, the plugin's page now shows **Restart Now** next to "Restart TypeWhisper to finish updating.", so you no longer quit and reopen TypeWhisper yourself. One restart finishes every plugin update that is waiting, and Settings opens again on Discover plugins. If TypeWhisper is still recording, transcribing or downloading a plugin, Restart Now asks first. **Update All and Restart** asks the same way when such work started while its downloads ran. When some of its updates fail, its message now offers **Restart Now** to finish the others.
-+- Plugins: TypeWhisper no longer quits unexpectedly when a cloud plugin starts a request right after its work was cancelled, for example when a dictation stops while its live preview is still being transcribed. TypeWhisper closed the plugin's network session on the cancellation before the request had started on it, and macOS ends an app that starts a request on a closed session. In our tests this happened with Gemini 1.1.9, which deleted its uploaded audio after the stop had cancelled the preview. A session that TypeWhisper replaces after a cancelled request or after the Mac wakes now closes when its last request has ended.
- - Recorder: In the meeting picker of a recording, choosing an event or **Remove Meeting** now closes the picker. It used to stay open with the checkmark on the old meeting, so it looked as if nothing had happened, although the change was saved. **Remove Meeting** is now red and highlighted on hover like the events above it, instead of grey as if it were turned off.
- - Recorder: A transcript you edit in History now also changes the transcript beside the recording (`.txt`), the Markdown of a calendar recording (`.transcript.md`) and, with Live Sync, its Obsidian note. Before, only History had the edit. Text you edit before the speakers are detected now also appears in the transcript by speaker, which showed the transcribed text before. Plugins get the edited text with `recorderTranscriptUpdated`. (#2211)
- - Gemini 1.1.11: When Gemini's live model has sent only provisional text for the end of a dictation, because its final text did not arrive or the connection dropped, TypeWhisper now transcribes the whole recording again instead of inserting the provisional text, whose words can still change. The same happens when Gemini announces during a dictation that it will end the connection, unless it has finished transcribing the end of the recording. After the up to 5 seconds TypeWhisper waits for the final text, this takes about 2 to 3 seconds more for a 25-second dictation. TypeWhisper for iOS already does this.
-```
-
----
-
-### Incident Patch 3: `521a433c` (2026-12-22)
-**Commit Message**: (bug) Keep the ChatGPT login when the plugin is turned off during a renewal (#2283)
-
-* (bug) Keep the ChatGPT login when the plugin or its account changes during a request
-
-- Save a renewed refresh token even if the plugin was turned off meanwhile
-- Keep it when OpenAI refuses the plan during the renewal
-- Ignore a usage limit reported for the account used before
-- Number several workspaces of one account in the settings
-
-* Reject a ChatGPT reply with a damaged event
-
-* Share the ChatGPT login between instances of the plugin
-
-- A plugin turned off and on again knows about a renewal that still runs
-- A late renewal does not overwrite a newer login or bring back a deleted one
-
-* Keep a ChatGPT login that a failed save removed from the Keychain
-
-* Do not bring back a ChatGPT login that is gone from the Keychain
-
-Takes back c15823eb: after a failed save that also removed the item, the plugin
-cannot tell that case from an uninstall, which has to delete the login.
-
-* Keep a ChatGPT renewal from saving during an uninstall
-
-* Use the full text of a completed ChatGPT reply after a damaged event
-
-The last event repeats the whole text, so one unreadable event no longer rejects a reply that ar
-
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIChatGPTLogin.swift` (modified, +109/-42)
-```diff
-@@ -118,6 +118,15 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
-         var email: String?
-         /// Tells OpenAI which account signs in again. Removed on sign-out.
-         var idToken: String?
-+        /// OpenAI does not name the workspace, so registrations of the same account are numbered.
-+        /// Missing for the first one.
-+        var number: Int?
-+
-+        /// What the settings call it.
-+        var name: String? {
-+            guard let email, let number else { return email }
-+            return "\(email) #\(number)"
++        /// The names of all files in the folder where History keeps its audio.
++        func audioFileNames() throws -> [String] {
++            try FileManager.default.contentsOfDirectory(atPath: directory.appendingPathComponent("audio").path)
 +        }
-     }
- 
-     struct Credentials: Codable, Equatable, Sendable {
-@@ -174,8 +183,8 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
-         var stored = Stored()
-         var notice: Notice?
-         var refresh: Task<AccessToken, Error>?
--        /// The Keychain did not take the last change. The host deletes an item before it writes the
--        /// new one, so the Keychain may hold nothing now.
-+        /// The Keychain does not have the last change yet, or did not take it. The host deletes an
-+        /// item before it writes the new one, so the Keychain may hold nothing now.
-         var isUnsaved = false
-         var loginServer: OpenAILoopbackOAuthServer?
-         var isUsageLimitReached = false
-@@ -186,6 +195,10 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
++
+         func parts(of recordID: UUID) -> HistoryParts? {
+             guard let record = historyService.record(withID: recordID) else { return nil }
+             return HistoryParts(
+@@ -5580,6 +5599,101 @@ final class CloudFolderSyncTests: XCTestCase {
          }
      }
  
-+    /// One for every instance of the plugin: turning it off and on creates a new instance, while a
-+    /// renewal the old one started may still run.
-+    static let shared = OpenAIChatGPTAccount()
++    /// Only the recording of the deleted record goes. Records are changed in the order of their IDs,
++    /// so the new one arrives once after and once before the deletion.
++    @MainActor
++    func testRecordingArrivingWithTheDeletionOfAnotherOneStays() async throws {
++        let recordIDs = [UUID(), UUID()].sorted { $0.uuidString < $1.uuidString }
++        for (deletedID, newID) in [(recordIDs[0], recordIDs[1]), (recordIDs[1], recordIDs[0])] {
++            let context = "deletion first \(deletedID == recordIDs[0])"
++            let folder = try TestSupport.makeTemporaryDirectory(prefix: "CloudFolderSyncArrivingAudio")
++            defer { TestSupport.remove(folder) }
++            let macs = try ["origin", "unused"].map { try HistoryMac(deviceId: $0) }
++            defer { macs.forEach { $0.remove() } }
++            let (origin, receiver) = (macs[0], macs[1])
++            let controller = try receiver.controller(for: folder)
++            defer { controller.deactivate() }
++            await controller.initialSyncTask?.value
++            try Self.addRecordWithAllParts(deletedID, to: origin)
++            try await origin.sync(folder)
++            await controller.syncNow()
++            XCTAssertNotNil(receiver.parts(of: deletedID)?.audio, context)
 +
-     private let state = OSAllocatedUnfairLock(uncheckedState: State())
-     private let storageLock = NSLock()
-     private let now: @Sendable () -> Date
-@@ -195,29 +208,43 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
-     }
- 
-     func activate(host: HostServices) {
--        var stored = Stored()
--        if let secret = host.loadSecret(key: Self.storageKey),
--           let decoded = try? JSONDecoder().decode(Stored.self, from: Data(secret.utf8)) {
--            stored = decoded
-+        // A renewal goes on while the plugin is turned off. Until its result is saved, the Keychain
-+        // holds a refresh token that is used up.
-+        let isNewerThanSaved = state.withLockUnchecked { $0.refresh != nil || $0.isUnsaved }
-+        // Waits for a save in progress, which deletes the item first.
-+        let saved = storageLock.withLock { Self.savedLogin(in: host) }
-+        let stored = state.withLockUnchecked { state in
-+            state.host = host
-+            // Without a saved login the plugin was uninstalled, or a failed save removed the login.
-+            // Both look the same here, and a login the user deleted must not come back.
-+            if saved == nil || !isNewerThanSaved {
-+                state.stored = saved ?? Stored()
-+                state.isUnsaved = false
-+            }
-+            state.isUsageLimitReached = false
-+            return state.stored
-         }
-         // Set by every earlier login, so other launches do not wait for the Keychain.
-         if host.userDefault(forKey: Self.legacyExpiryKey) != nil {
-             removeLegacyLogin(from: host, isSignedIn: stored.credentials != nil)
-         }
-         let notice = (host.userDefault(forKey: Self.noticeKey) as? String).flatMap(Notice.init(rawValue:))
--        state.withLockUnchecked {
--            $0.host = host
--            $0.stored = stored
--            $0.notice = notice
--        }
-+        state.withLockUnchecked { $0.notice = notice }
-+    }
++            try origin.delete(deletedID)
++            try Self.addRecordWithAllParts(newID, to: origin)
++            let audio = try XCTUnwrap(origin.parts(of: newID)?.audio)
++            try await origin.sync(folder)
++            XCTAssertNotNil(receiver.parts(of: deletedID), context)
++            XCTAssertNil(receiver.parts(of: newID), context)
++            await controller.syncNow()
 +
-+    private static func savedLogin(in host: HostServices) -> Stored? {
-+        host.loadSecret(key: storageKey).flatMap { try? JSONDecoder().decode(Stored.self, from: Data($0.utf8)) }
-     }
- 
-     func deactivate() {
-         saveAgainIfNeeded()
--        let server = state.withLockUnchecked { state in
--            state.host = nil
--            defer { state.loginServer = nil }
--            return state.loginServer
-+        // Waits for a save in progress. Uninstalling the plugin deletes the login right after this.
-+        let server = storageLock.withLock {
-+            state.withLockUnchecked { state in
-+                state.host = nil
-+                defer { state.loginServer = nil }
-+                return state.loginServer
-+            }
-         }
-         if let server {
-             Task { await server.stop() }
-@@ -284,18 +311,29 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
- 
-     /// Whether the last request ended at the plan's limit or at the one set for TypeWhisper.
-     var isUsageLimitReached: Bool {
--        get { state.withLockUnchecked { $0.isUsageLimitReached } }
--        set { state.withLockUnchecked { $0.isUsageLimitReached = newValue } }
-+        state.withLockUnchecked { $0.isUsageLimitReached }
-+    }
-+
-+    /// An answer that arrives after the user changed the account says nothing about the new one.
-+    func setUsageLimitReached(_ isReached: Bool, for token: AccessTo
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIPlugin.swift` (modified, +9/-8)
-```diff
-@@ -1758,7 +1758,8 @@ final class OpenAIPlugin: NSObject,
-     fileprivate var _liveTranscriptionDelay: OpenAILiveTranscriptionDelay = .low
-     fileprivate var _authMode: OpenAIAuthMode = .apiKey
-     #if !APPSTORE
--    let chatGPT = OpenAIChatGPTAccount()
-+    /// Tests replace it, so that they do not share an account.
-+    var chatGPT = OpenAIChatGPTAccount.shared
-     #endif
-     fileprivate var _reasoningEffort: OpenAIReasoningEffort = .medium
-     fileprivate var _llmTemperatureModeRaw: String = PluginLLMTemperatureMode.providerDefault.rawValue
-@@ -2950,10 +2951,10 @@ final class OpenAIPlugin: NSObject,
-                 throw OpenAIChatGPTReply.error(from: data, statusCode: response.statusCode)
-             }
-             let text = try OpenAIChatGPTReply.text(fromEventStream: data)
--            chatGPT.isUsageLimitReached = false
-+            chatGPT.setUsageLimitReached(false, for: token)
-             return text
-         } catch OpenAIChatGPTError.usageLimitReached {
--            chatGPT.isUsageLimitReached = true
-+            chatGPT.setUsageLimitReached(true, for: token)
-             throw OpenAIChatGPTError.usageLimitReached
-         } catch OpenAIChatGPTError.planUsageNotAllowed {
-             chatGPT.planUsageWasRefused(for: token)
-@@ -3573,8 +3574,8 @@ private struct OpenAISettingsView: View {
-                 signOutOfChatGPT()
-             }
-             .buttonStyle(.bordered)
--            if let email = registration?.email {
--                Text(email)
-+            if let name = registration?.name {
-+                Text(name)
-                     .font(.caption)
-                     .foregroundStyle(.secondary)
-                     .textSelection(.enabled)
-@@ -3595,7 +3596,7 @@ private struct OpenAISettingsView: View {
-             if !registrations.isEmpty {
-                 Menu(String(localized: "Other Account", bundle: bundle)) {
-                     ForEach(registrations.dropFirst(), id: \.clientID) { registration in
--                        Button(registration.email ?? registration.clientID) {
-+                        Button(registration.name ?? registration.clientID) {
-                             signInWithChatGPT(registration)
-                         }
-                     }
-@@ -3608,8 +3609,8 @@ private struct OpenAISettingsView: View {
-         }
-         .disabled(chatGPTActivity != nil)
- 
--        if let email = registrations.first?.email {
--            Text("Last used: \(email)", bundle: bundle)
-+        if let name = registrations.first?.name {
-+            Text("Last used: \(name)", bundle: bundle)
-                 .font(.caption)
-                 .foregroundStyle(.secondary)
-         }
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIChatGPTLoginTests.swift` (modified, +218/-0)
-```diff
-@@ -87,6 +87,8 @@ final class OpenAIChatGPTLoginTests: XCTestCase {
-         XCTAssertEqual(account.registrations.map(\.clientID), ["oaiapp_2", "oaiapp_1"])
-         XCTAssertEqual(account.activeRegistration?.clientID, "oaiapp_2")
- 
-+        XCTAssertEqual(account.registrations.map(\.name), ["two@example.com", "user+1@example.com"])
-+
-         // The user picks the second account although the first one was chosen in TypeWhisper.
-         openAI.configure { $0.callbackClientID = .omitted }
-         do {
-@@ -303,6 +305,28 @@ final class OpenAIChatGPTLoginTests: XCTestCase {
-         XCTAssertNil(host.userDefault(forKey: "oauthExpiresAt"))
-     }
- 
-+    func testWorkspacesOfOneAccountAreNumbered() async throws {
-+        let openAI = FakeOpenAI()
-+        let host = try Self.signedInHost(expiresIn: 3_600)
-+        let account = OpenAIChatGPTAccount()
-+        account.activate(host: host)
-+
-+        openAI.configure { $0.email = "user@example.com"; $0.clientID = "oaiapp_2" }
-+        try await account.signIn(with: nil, openURL: openAI.browser)
-+        openAI.configure { $0.clientID = "oaiapp_3" }
-+        try await account.signIn(with: nil, openURL: openAI.browser)
-+        XCTAssertEqual(account.registrations.map(\.name), ["user@example.com #3", "user@example.com #2", "user@example.com"])
-+
-+        // Signing in again changes the order, not the names.
-+        for clientID in ["oaiapp_1", "oaiapp_2"] {
-+            try await account.signIn(with: account.registrations.first { $0.clientID == clientID }, openURL: openAI.browser)
-+        }
-+        let restarted = OpenAIChatGPTAccount()
-+        restarted.activate(host: host)
-+        XCTAssertEqual(restarted.registrations.map(\.clientID), ["oaiapp_2", "oaiapp_1", "oaiapp_3"])
-+        XCTAssertEqual(restarted.registrations.map(\.name), ["user@example.com #2", "user@example.com", "user@example.com #3"])
-+    }
-+
-     // MARK: Tokens
- 
-     func testRequestsAtTheSameTimeShareOneRenewal() async throws {
-@@ -378,6 +402,187 @@ final class OpenAIChatGPTLoginTests: XCTestCase {
-         XCTAssertEqual(account.status, .signedOut)
-     }
- 
-+    func testARenewalIsSavedAfterThePluginWasTurnedOff() async throws {
-+        let openAI = FakeOpenAI()
-+        openAI.configure { $0.tokenDelay = .milliseconds(200) }
-+        let host = try Self.signedInHost(expiresIn: -10)
-+        let account = OpenAIChatGPTAccount()
-+        account.activate(host: host)
-+        let request = Task { try await account.accessToken() }
-+        while openAI.tokenRequests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
-+
-+        account.deactivate()
-+        _ = try await request.value
-+        XCTAssertEqual(try Self.stored(in: host).credentials?.refreshToken, "refresh-1")
-+
-+        // A renewal that starts now could not be saved.
-+        do {
-+            _ = try await account.accessToken(replacing: .init(value: "access-1", clientID: "oaiapp_1"))
-+            XCTFail("Expected no renewal while the plugin is turned off")
-+        } catch OpenAIChatGPTError.notSignedIn {}
-+        XCTAssertEqual(openAI.tokenRequests.count, 1)
-+    }
-+
-+    func testTurningThePluginOffAndOnDuringARenewalKeepsTheNewestLogin() async throws {
-+        XCTAssertTrue(OpenAIPlugin().chatGPT === OpenAIPlugin().chatGPT, "Every instance has to know about the renewal")
-+
-+        for signsOut in [false, true] {
-+            let openAI = FakeOpenAI()
-+            openAI.configure { $0.tokenDelay = .milliseconds(200) }
-+            let host = try Self.signedInHost(expiresIn: -10)
-+            let account = OpenAIChatGPTAccount()
-+            account.activate(host: host)
-+            let request = Task { try await account.accessToken() }
-+            while openAI.tokenRequests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
-+
-+            account.deactivate()
-+            account.activate(host: host)
-+            if signsOut {
-+                _ = try await account.signOut()
-+            } else {
-+                let token = try await account.accessToken()
-+                XCTAssertEqual(token.value, "access-1")
-+            }
-+            _ = try await request.value
-+            XCTAssertEqual(openAI.tokenRequests.count, 1)
-+            XCTAssertEqual(try Self.stored(in: host).credentials?.refreshToken, signsOut ? nil : "refresh-1")
++            XCTAssertNil(controller.errorMessage, context)
++            XCTAssertNil(receiver.parts(of: deletedID), context)
++            XCTAssertEqual(receiver.parts(of: newID)?.text, "Original", context)
++            XCTAssertEqual(receiver.parts(of: newID)?.audio, audio, context)
++            XCTAssertEqual(try receiver.audioFileNames(), ["\(newID.uuidString.lowercased()).wav"], context)
++            let record = try XCTUnwrap(receiver.historyService.record(withID: newID))
++            let file = try AVAudioFile(forReading: XCTUnwrap(receiver.historyService.audioFileURL(for: record)))
++            XCTAssertEqual(file.length, 3, context)
 +        }
 +    }
 +
-+    func testARenewalThatWasNotSavedIsKnownWhenThePluginIsTurnedOnAgain() async throws {
-+        let openAI = FakeOpenAI()
-+        openAI.configure { $0.tokenDelay = .milliseconds(200) }
-+        let host = try Self.signedInHost(expiresIn: -10)
-+        let account = OpenAIChatGPTAccount()
-+        account.activate(host: host)
-+        let request = Task { try await account.accessToken() }
-+        while openAI.tokenRequests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
-+
-+        account.deactivate()
-+        host.storeSecretError = CocoaError(.fileWriteUnknown)
-+        _ = try await request.value
-+        XCTAssertEqual(try Self.stored(in: h
++    /// The folder still has the recording. A check for changes skips a folder that has not changed,
++    /// so the copy comes back with the next complete pass, which any change here starts too.
++    @MainActor
++    func testLostCopyOfAReceivedRecordingComesBack() async throws {
++        let folder = try TestS
 ```
 
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIPluginTests.swift` (modified, +1/-0)
+**File**: `TypeWhisperTests/SettingsBackupExporterTests.swift` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,7 @@ enum OpenAITestDates {
- func makeOpenAIPlugin(at date: Date = OpenAITestDates.beforeLegacyShutdown) -> OpenAIPlugin {
-     let plugin = OpenAIPlugin()
-     plugin.currentDate = { date }
-+    plugin.chatGPT = OpenAIChatGPTAccount()
-     return plugin
- }
- 
-```
-
-**File**: `TypeWhisperPluginSDK/Sources/TypeWhisperPluginSDKTesting/PluginTestSupport.swift` (modified, +3/-0)
-```diff
-@@ -67,6 +67,8 @@ public final class PluginTestHostServices: HostServices, HostModelLifecyclePolic
-     public var modelDownloadRefusal: String?
-     /// Set to simulate a Keychain that takes no changes.
-     public var storeSecretError: Error?
-+    /// Runs before a change reaches the Keychain, to simulate one that takes its time.
-+    public var willStoreSecret: (@Sendable () -> Void)?
- 
-     public init(
-         defaults: [String: Any] = [:],
-@@ -115,6 +117,7 @@ public final class PluginTestHostServices: HostServices, HostModelLifecyclePolic
-     }
- 
-     public func storeSecret(key: String, value: String) throws {
-+        willStoreSecret?()
-         if let storeSecretError { throw storeSecretError }
-         lock.withLock {
-             state.secrets[key] = value
+@@ -209,7 +209,7 @@ final class SettingsBackupExporterTests: XCTestCase {
+         }
+         for source in Source.allCases {
+             // With the clock ahead, the deletion gets a date ahead. It is right again for the import.
+-            for (clockAhead, passesAfterDeletion) in [(0, 1), (0, 2), (600, 1)] as [(TimeInterval, Int)] {
++            for (clockAhead, passesAfterDeletion) in [(0, 1), (0, 2), (600, 1), (600, 2)] as [(TimeInterval, Int)] {
+                 let context = "\(source), clock ahead \(clockAhead), \(passesAfterDeletion) passes"
+                 let folder = try TestSupport.makeTemporaryDirectory(prefix: "ImportAfterDeletion")
+                 defer { TestSupport.remove(folder) }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2283** (2026-12-22): (bug) Keep the ChatGPT login when the plugin is turned off during a renewal (@SeoFood)
-- **PR #2281** (2026-12-22): (feature) Add a Get API Key button to the settings of cloud plugins (@SeoFood)
-- **PR #2280** (2026-12-22): (bug) Stop Gemini's Smart mode from repeating text after a spoken correction (@SeoFood)
-- **PR #2279** (2026-12-22): (feature) Connect ChatGPT with OpenAI's sign-in for open-source apps (@SeoFood)
-- **PR #2278** (2026-12-22): (bug) Keep the ChatGPT login waiting for OpenAI's redirect only (@SeoFood)
-- **PR #2277** (2026-12-22): (bug) Check plugin identifiers and quote the app path when installing the command line tool (@SeoFood)
+- **PR #2333** (2026-12-29): (bug) Keep recordings on the engine and in the sync folder they were meant for (@SeoFood)
+- **PR #2332** (2026-12-29): (bug) Keep Accessibility functions out of App Store uploads (@SeoFood)
+- **PR #2331** (2026-12-29): (bug) Offer only English for WhisperKit's Distil models and detect the right language with Large v3 Turbo (@SeoFood)
+- **PR #2329** (2026-12-28): (chore) Add the 1.9.1 RC2 release notes (@SeoFood)
+- **PR #2328** (2026-12-29): (perf) Publish the History deletion journal once per batch (@SeoFood)
+- **PR #2327** (2026-12-29): (perf) Read only the words next to spoken French marks (@SeoFood)
 
 ---
 
@@ -3152,71 +3067,54 @@ The last event repeats the whole text, so one unreadable event no longer rejects
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Transcribe the whole recording when Gemini Live ends on provisional text
+## X. (bug) Stop cloud folder sync from losing deletions and edits
 
 **RULE**:
-When implementing operations in `TypeWhisperPluginSDK/Plugins/GeminiPlugin/GeminiPlugin.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisper/Models/SpeakerTranscript.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `212a155c`: (bug) Transcribe the whole recording when Gemini Live ends on provisional text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ba37339`: (bug) Stop cloud folder sync from losing deletions and edits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisperPluginSDK/Plugins/GeminiPlugin/GeminiPlugin.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Models/SpeakerTranscript.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-///
-/// Gemini closes a session with code 1008, without a `goAway`, when the client
-/// sends nothing after setup. Its documentation names 120 seconds, but both
-/// transcription Live models closed idle sessions after 60 seconds, and
-/// WebSocket pings did not delay that. So the ready connection is closed after
-/// `standbyLifetime` instead of kept alive, and the next dictation connects anew.
-    private let standbyLifetime: Duration
-        standbyLifetime: Duration = .seconds(45),
-        self.standbyLifetime = standbyLifetime
-        let standbyLifetime = standbyLifetime
-            await session.prepareStandby(lifetime: standbyLifetime)
-    private var standbyDeadline: ContinuousClock.Instant?
-   
+    /// Replaces the dates of names and removals that are too far ahead to count. Without another
+    /// date, a name takes the one of the whole table and a removal is dropped.
+    mutating func replaceInvalidDates(with date: Date?) {
+        for index in entries.indices where UserDataSyncDate.valid(entries[index].updatedAt) == nil {
+            entries[index].updatedAt = date
+        }
+        cleared = cleared.compactMap { removal in
+            guard UserDataSyncDate.isTooFarAhead(removal.updatedAt) else { return removal }
+            return date.map { ClearedName(speakerID: removal.speakerID, updatedAt: $0) }
+        }
+    }
+
+    /// speaker at a time: the newer name or removal wins, and with the same date
+    /// in the sync files the one from the other device. `localDate` stands in
+    /// for local names stored without a date. Returns true when this table now
+    /// holds something the other device lacks, so it has to publish it.
+            if let local = localStamp(of: name.speakerID),
+               UserDataSyncDate.order(local, date) == .orderedDescending { continue }
+            if let local = localStamp(of: removal.speakerID),
+               UserDataSyncDate.order(lo
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    func ping() async throws
-    func ping() async throws {
-        try await GeminiWebSocketPing.send { socket.sendPing(pongReceiveHandler: $0) }
-    }
-enum GeminiWebSocketPing {
-    /// URLSession can call the pong handler more than once, for example with an
-    /// error once the socket is cancelled. Resuming a checked continuation twice
-    /// traps the whole app, so only the first call counts.
-    static func send(_ sendPing: (@escaping @Sendable (Error?) -> Void) -> Void) async throws {
-        let completed = OSAllocatedUnfairLock(initialState: false)
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            sendPing { error in
-                let isFirstCall = completed.withLock { completed in
-                    defer { completed = true }
-                    return !completed
-                }
-                guard isFirstCall else { return }
-                if let error {
-                    continuation.resume(throwing: error)
-                } else {
-                    continuation.resume()
-                }
-            }
-        }
-    }
-}
-
-    private let idleTimeout: Duration
-    private let pingInterval: Dur
+    /// speaker at a time: the newer name or removal wins. `localDate` stands
+    /// in for local names stored without a date. Returns true when this table
+    /// now holds something the other device lacks, so it has to publish it.
+            if let local = localStamp(of: name.speakerID), local > date { continue }
+            if let local = localStamp(of: removal.speakerID), local > removal.updatedAt { continue }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `212a155c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ba37339` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
