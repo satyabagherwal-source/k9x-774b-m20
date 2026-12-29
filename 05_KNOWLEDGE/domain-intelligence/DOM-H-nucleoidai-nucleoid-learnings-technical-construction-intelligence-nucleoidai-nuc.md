@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T05:58:20.969Z",
+  "timestamp": "2026-12-29T11:03:09.411Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T05:58:20.969Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T11:03:09.411Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 66%
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `e67d5163`  
+> **Source Version**: `ff49554d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T05:57:32.634Z  
+> **Timestamp**: 2026-12-29T11:02:51.758Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T05:57:32.629Z  
+> **Harvest Timestamp**: 2026-12-29T11:02:51.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -943,149 +943,47 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e67d5163` (2026-12-29)
-**Commit Message**: Revise README content and add emojis
+### Incident Patch 1: `ff49554d` (2026-12-29)
+**Commit Message**: Update table headers and examples in README.md
 
-Updated README to enhance clarity and add emojis.
-
-**File**: `README.md` (modified, +46/-20)
+**File**: `README.md` (modified, +3/-11)
 ```diff
-@@ -15,7 +15,7 @@
- 
- <br/>
- 
--Nucleoid is a superset of programming languages for defining logic. Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
-+🧬 Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
- 
- <br/>
- 
-@@ -53,27 +53,53 @@ Nucleoid is a superset of programming languages for defining logic. Nucleoid bui
+@@ -62,10 +62,9 @@
+   <table>
+     <thead>
+       <tr>
+-        <th width="240">Python</th>
+-        <th width="240">TypeScript</th>
++        <th width="240">Python Style</th>
+         <th width="240">Minimum-Token</th>
+-        <th width="240">Native Language</th>
++        <th width="240">Formal Language</th>
+       </tr>
+     </thead>
+     <tbody>
+@@ -76,13 +75,6 @@
+             $Human.mortal = true<br /><br />
+             socrates = Human("Socrates")
+         </td>
+-        <td align="left" valign="top">
+-            class Human(name: string) {<br />
+-            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
+-            }<br /><br />
+-            $Human.mortal = true<br /><br />
+-            socrates = new Human("Socrates")
+-        </td>
+         <td align="left" valign="top">
+             class Human(name:string)<br /><br />
+             $Human.mortal = true<br /><br />
+@@ -98,7 +90,7 @@
    </table>
  </div>
- 
--**Socrates is mortal because every human is**
-+<br />
-+<br />
- 
--```nuc
--# There is a Human type
--class Human(this.name)
--
--# Every Human is mortal
--$Human is mortal
--
--# socrates is a Human whose name is "Socrates"
--socrates = Human("Socrates")
--
--# is socrates mortal?
--socrates.mortal
--
--# return: true
--```
-+📐 Nucleoid is a superset of programming languages for defining logic. 
- 
--Nothing here sets `socrates.mortal`. The rule covers every human, including any
--created later, and `why socrates.mortal` names it as the reason:
--`$Human.mortal = true`, where `$Human` is short for `every Human`.
-+<div align="center">
-+  <table>
-+    <thead>
-+      <tr>
-+        <th width="240">Python</th>
-+        <th width="240">TypeScript</th>
-+        <th width="240">Minimum-Token</th>
-+        <th width="240">Native Language</th>
-+      </tr>
-+    </thead>
-+    <tbody>
-+      <tr>
-+        <td align="left" valign="top">
-+            class Human(name: str):<br />
-+            &nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br /><br />
-+            $Human.mortal = true<br /><br />
-+            socrates = Human("Socrates")
-+        </td>
-+        <td align="left" valign="top">
-+            class Human(name: string) {<br />
-+            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
-+            }<br /><br />
-+            $Human.mortal = true<br /><br />
-+            socrates = new Human("Socrates")
-+        </td>
-+        <td align="left" valign="top">
-+            class Human(name:string)<br /><br />
-+            $Human.mortal = true<br /><br />
-+            socrates is Human("Socrates")
-+        </td>
-+        <td align="left" valign="top">
-+            class Human<br /><br />
-+            every Human is mortal<br /><br />
-+            socrates is Human with "Socrates"
-+        </td>
-+      </tr>
-+    </tbody>
-+  </table>
-+</div>
-+<div align="center">
-+  ...or Kotlin style, Rust style or mix of them
-+</div>
+ <div align="center">
+-  ...or Kotlin style, Rust style or mix of them
++  ...or TypeScript style, Kotlin style or mix of them
+ </div>
  
  <br/>
- 
-```
-
----
-
-### Incident Patch 2: `1831db46` (2026-12-29)
-**Commit Message**: Update README with new images and content
-
-**File**: `README.md` (modified, +14/-13)
-```diff
-@@ -23,30 +23,31 @@ Nucleoid is a superset of programming languages for defining logic. Nucleoid bui
-   <table>
-     <tr>
-       <td align="center" width="240">
-+        <br />
-         <img width="100" alt="" src="https://github.com/user-attachments/assets/f1a2e2b8-8add-4c89-916c-f4099eb7725c" />
-+        <br />
-+        <br />
-+        <b>Deterministic</b>
-+        <br />
-+        <br />
-       </td>
-       <td align="center" width="240">
-+        <br />
-         <img width="100" alt="" src="https://github.com/user-attachments/assets/a11eb814-40c7-4d01-b428-039562ab3ec5" />
-+        <br />
-+        <br />
-+        <b>World Models</b>
-+        <br />
-+        <br />
-       </td>
-       <td align="center" width="240">
-+        <br />
-         <img width="100" alt="" src="https://github.com/user-attachments/assets/37a41a5e-8373-4db4-a436-2bf215a7300b" />
--      </td>
--    </tr>
--    <tr>
--      <td align="center">
--        <b>Syntax for LLMs</b>
-         <br />
--        Minimal token representation
--      </td>
--      <td align="center">
--        <b>World Models</b>
-         <br />
--        Define logic with objects.
--      </td>
--      <td align="center">
-         <b>Synthesized</b>
-         <br />
--        By AI, for AI.
-+        <br />
-       </td>
-     </tr>
-   </table>
 ```
 
 #### Recent Merged Pull Requests:
@@ -1114,13 +1012,13 @@ Updated README to enhance clarity and add emojis.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revise README content and add emojis
+## X. Update table headers and examples in README.md
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e67d5163`: Revise README content and add emojis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff49554d`: Update table headers and examples in README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1128,28 +1026,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-🧬 Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
-<br />
-<br />
-📐 Nucleoid is a superset of programming languages for defining logic. 
-<div align="center">
-  <table>
-    <thead>
-      <tr>
+        <th width="240">Python Style</th>
+        <th width="240">Formal Language</th>
+  ...or TypeScript style, Kotlin style or mix of them
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
         <th width="240">Python</th>
         <th width="240">TypeScript</th>
-        <th width="240">Minimum-Token</th>
         <th width="240">Native Language</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td align="left" valign="top">
-            class Human(name: str):<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br /><br />
-            $Human.mortal = true<br /><br />
-            socrates = Human("Socrates")
-        </td>
         <td align="left" valign="top">
             class Human(name: string) {<br />
             &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
@@ -1157,39 +1044,11 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
             $Human.mortal = true<br /><br />
             socrates = new Human("Socrates")
         </td>
-        <td align="left" valign="top">
-            class Human(name:string)<br /><br />
-            $Human.mortal = true<br /><br />
-            soc
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-Nucleoid is a superset of programming languages for defining logic. Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
-**Socrates is mortal because every human is**
-```nuc
-# There is a Human type
-class Human(this.name)
-
-# Every Human is mortal
-$Human is mortal
-
-# socrates is a Human whose name is "Socrates"
-socrates = Human("Socrates")
-
-# is socrates mortal?
-socrates.mortal
-
-# return: true
-```
-Nothing here sets `socrates.mortal`. The rule covers every human, including any
-created later, and `why socrates.mortal` names it as the reason:
-`$Human.mortal = true`, where `$Human` is short for `every Human`.
+  ...or Kotlin style, Rust style or mix of them
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e67d5163` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff49554d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

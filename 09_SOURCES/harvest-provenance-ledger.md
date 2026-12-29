@@ -22591,3 +22591,5 @@ Every entry in this ledger must capture:
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `bf327fe5` | Multi-dimensional audit evidence | 2026-12-29T10:40:45.508Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `44463bf7` | Multi-dimensional audit evidence | 2026-12-29T10:40:54.407Z |
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `47aef70e` | Multi-dimensional audit evidence | 2026-12-29T10:40:58.422Z |
+| `learn-github-remarkjs-remark` | `https://github.com/remarkjs/remark` | `8f591528` | Multi-dimensional audit evidence | 2026-12-29T11:02:41.106Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ff49554d` | Multi-dimensional audit evidence | 2026-12-29T11:02:53.810Z |

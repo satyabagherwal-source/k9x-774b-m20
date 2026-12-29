@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-RMLS",
-    "timestamp": "2026-12-26T16:25:14.800Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "f283e80ea0963b0203b7676e883723502aeb6a134af3955800612cee86bd411a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-RYMO",
-    "timestamp": "2026-12-26T16:25:30.384Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "6c3747afb9777832ab85bc478858eb905573028f3772ad8a742ebdeb978c24d5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-HYS3",
     "timestamp": "2026-12-26T16:45:43.635Z",
     "repository": "fastino/GLiNER2.5-Decide",
@@ -7490,6 +7460,36 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
     "contentHash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-KD6Z",
+    "timestamp": "2026-12-29T11:02:41.099Z",
+    "repository": "remarkjs/remark",
+    "learningId": "learn-github-remarkjs-remark",
+    "contentHash": "c176a5c61135f23a25678ac58285b9f0ce4424f605b6ac7aabef116d0cc600ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-KMZV",
+    "timestamp": "2026-12-29T11:02:53.803Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

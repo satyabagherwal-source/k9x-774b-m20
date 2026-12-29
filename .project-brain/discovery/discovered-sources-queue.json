@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T10:41:11.375Z",
+  "updated_at": "2026-12-29T11:03:02.297Z",
   "stats": {
-    "total_discovered": 23985,
-    "approved_pending_harvest": 22821,
+    "total_discovered": 24003,
+    "approved_pending_harvest": 22839,
     "harvested_count": 0,
     "rejected_count": 1164,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22789,
+      "COMMUNITY_AND_EXPERT": 22807,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 272,
       "ENGINEERING_BLOGS": 16,
@@ -519554,6 +519554,402 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
         "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-E8D6CFAFF4BD": {
+      "id": "SRC-E8D6CFAFF4BD",
+      "url": "https://github.com/remarkjs/remark",
+      "title": "https://github.com/remarkjs/remark",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:58.515Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-8F5BE4E23FA5": {
+      "id": "SRC-8F5BE4E23FA5",
+      "url": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-types",
+      "title": "https://github.com/micromark/micromark/tree/main/packages/micromark-util-types",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:58.733Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-33533EBF98A3": {
+      "id": "SRC-33533EBF98A3",
+      "url": "https://github.com/syntax-tree/mdast-util-from-markdown",
+      "title": "https://github.com/syntax-tree/mdast-util-from-markdown",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:58.955Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-AF81E1E0A812": {
+      "id": "SRC-AF81E1E0A812",
+      "url": "https://github.com/syntax-tree/mdast-util-to-markdown",
+      "title": "https://github.com/syntax-tree/mdast-util-to-markdown",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:59.195Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-1C1FEF0BBB84": {
+      "id": "SRC-1C1FEF0BBB84",
+      "url": "https://github.com/remarkjs/.github/blob/main/support.md",
+      "title": "https://github.com/remarkjs/.github/blob/main/support.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:59.408Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-641B19FDDD8A": {
+      "id": "SRC-641B19FDDD8A",
+      "url": "https://github.com/remarkjs/.github/blob/main/contributing.md",
+      "title": "https://github.com/remarkjs/.github/blob/main/contributing.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:59.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-CD2166384FDE": {
+      "id": "SRC-CD2166384FDE",
+      "url": "https://github.com/remarkjs/.github/blob/main/code-of-conduct.md",
+      "title": "https://github.com/remarkjs/.github/blob/main/code-of-conduct.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:02:59.868Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-C246AFE182FA": {
+      "id": "SRC-C246AFE182FA",
+      "url": "https://github.com/search?q=user%3Aremarkjs&type=issues",
+      "title": "https://github.com/search?q=user%3Aremarkjs&type=issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:00.089Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-777233AB2E1A": {
+      "id": "SRC-777233AB2E1A",
+      "url": "https://github.com/orgs/remarkjs/discussions",
+      "title": "https://github.com/orgs/remarkjs/discussions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:00.304Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-EDC09399647E": {
+      "id": "SRC-EDC09399647E",
+      "url": "https://github.com/tsquare-js/markdown/tree/main/packages/remark-tsquare",
+      "title": "https://github.com/tsquare-js/markdown/tree/main/packages/remark-tsquare",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:00.549Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-443AAAE24EF7": {
+      "id": "SRC-443AAAE24EF7",
+      "url": "https://app.codecov.io/gh/remarkjs/remark/pull/1507?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/remarkjs/remark/pull/1507?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:00.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-E6E9AF60652B": {
+      "id": "SRC-E6E9AF60652B",
+      "url": "https://app.codecov.io/gh/remarkjs/remark/commit/1146b3a274fc1f4607111e5d6607a3a769a0e89a?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/remarkjs/remark/commit/1146b3a274fc1f4607111e5d6607a3a769a0e89a?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:00.970Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-B399D2B789A8": {
+      "id": "SRC-B399D2B789A8",
+      "url": "https://app.codecov.io/gh/remarkjs/remark/commit/bcee21c3f50000fb635db4c9754a4dbbfe8a2cf8?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/remarkjs/remark/commit/bcee21c3f50000fb635db4c9754a4dbbfe8a2cf8?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:01.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-7A1309C6ECAF": {
+      "id": "SRC-7A1309C6ECAF",
+      "url": "https://github.com/remcohaszing/rehype-mermaid",
+      "title": "https://github.com/remcohaszing/rehype-mermaid",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:01.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-44343D3E5FB0": {
+      "id": "SRC-44343D3E5FB0",
+      "url": "https://www.npmjs.com/package/remark-pele",
+      "title": "https://www.npmjs.com/package/remark-pele",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:01.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-B7016D2DB526": {
+      "id": "SRC-B7016D2DB526",
+      "url": "https://pele.run/",
+      "title": "https://pele.run/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:01.876Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-E954FB4D669A": {
+      "id": "SRC-E954FB4D669A",
+      "url": "https://app.codecov.io/gh/remarkjs/remark/pull/1506?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/remarkjs/remark/pull/1506?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:02.085Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
+      }
+    },
+    "SRC-25078EFCF729": {
+      "id": "SRC-25078EFCF729",
+      "url": "https://app.codecov.io/gh/remarkjs/remark/commit/2bce7964015a70fcb6ff261bf67bd0d7c093a9ec?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/remarkjs/remark/commit/2bce7964015a70fcb6ff261bf67bd0d7c093a9ec?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:03:02.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+        "fileName": "remarkjs-remark-learnings.md"
       }
     }
   }

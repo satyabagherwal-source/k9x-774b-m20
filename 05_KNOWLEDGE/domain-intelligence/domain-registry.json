@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T10:41:12.666Z",
-  "total_records": 4979,
+  "last_updated": "2026-12-29T11:03:12.657Z",
+  "total_records": 4981,
   "domains": {
     "A": {
       "total": 62,
@@ -4101,7 +4101,7 @@
       ]
     },
     "I": {
-      "total": 302,
+      "total": 304,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4404,7 +4404,9 @@
         "domain_intelligence-content-information-intelligence-stakater-reloader-learnings-core-invariants",
         "DOM-I-A225B03F",
         "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants",
-        "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants",
+        "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants"
       ]
     },
     "J": {
@@ -18742,8 +18744,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "de053d7b34547dd624196ba37ad31c57904bd4642091a3bbabe2da0ab7d44cb6",
-      "created_at": "2026-12-29T05:57:35.377Z"
+      "content_hash": "77e5bc9ec23b225094f159454aea2e5b4d60a7bababff9528e1f31502a73f219",
+      "created_at": "2026-12-29T11:02:54.623Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18802,8 +18804,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "c585d27541a310df6094f4cf875cbce6587b246882bb9784146f395a0bf1d544",
-      "created_at": "2026-12-29T05:58:21.614Z"
+      "content_hash": "5c53eb106eb61782de7cb459580cc365eedb9e1d2edb866288abaf70004579c0",
+      "created_at": "2026-12-29T11:03:10.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -81386,8 +81388,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "2667258869f1d9d6e22b92b7f940d23dd77698e0d372e76944da2784087a7394",
-      "created_at": "2026-12-29T10:17:31.564Z"
+      "content_hash": "94d3f596335920358b7a47999f7edf4b985fe062430edc2c2bdc2997784b62ca",
+      "created_at": "2026-12-29T11:03:12.657Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -90769,6 +90771,24 @@
       "repository": "rehypejs-rehype-learnings",
       "content_hash": "770fa0c2534ed6de5a710c0603e1707ea205164d9e767c04bf1bab8708eb7015",
       "created_at": "2026-12-29T10:02:31.981Z"
+    },
+    "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: remarkjs/remark Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-remarkjs-remark-content-information-intelligence-remarkjs-remark-core-invariants.md",
+      "repository": "remarkjs/remark",
+      "content_hash": "b137295443820ade83a71de180d1908b0f43df901c6c04eca41b7d190a0363a0",
+      "created_at": "2026-12-29T11:02:41.938Z"
+    },
+    "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: remarkjs-remark-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-remarkjs-remark-learnings-content-information-intelligence-remarkjs-remark-learn.md",
+      "repository": "remarkjs-remark-learnings",
+      "content_hash": "e0d284345344f47d4a129f76e3f4ef96a1695bb4b41202d6f7ff4d726d3280de",
+      "created_at": "2026-12-29T11:03:07.055Z"
     }
   }
 }

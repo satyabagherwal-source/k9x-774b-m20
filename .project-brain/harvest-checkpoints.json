@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T10:40:58.436Z",
+  "last_updated": "2026-12-29T11:02:53.821Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6f5a7a9b3d84682555d22a6d71e30e50281eb448a743fd6dc8dd1ebbf450e6e2",
-      "verified_at": "2026-12-29T05:57:34.598Z",
+      "content_hash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
+      "verified_at": "2026-12-29T11:02:53.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T05:57:34.598Z"
+      "last_updated": "2026-12-29T11:02:53.820Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -14316,14 +14316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-remarkjs-remark",
-      "content_hash": "b11d95ba1a1918ac2d8c5d206585072bd036ec5884c0a653827c7935be97711a",
-      "verified_at": "2026-10-19T23:40:53.411Z",
+      "content_hash": "c176a5c61135f23a25678ac58285b9f0ce4424f605b6ac7aabef116d0cc600ac",
+      "verified_at": "2026-12-29T11:02:41.116Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T23:40:53.411Z"
+      "last_updated": "2026-12-29T11:02:41.116Z"
     },
     "ming1016/SwiftPamphletApp": {
       "repository": "ming1016/SwiftPamphletApp",

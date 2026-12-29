@@ -22558,3 +22558,5 @@
 | `CYCLE-20261229-S62M` | `2026-12-29T10:40:45.502Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16416` | Yes (`cc1c2c94...`) |
 | `CYCLE-20261229-SCXS` | `2026-12-29T10:40:54.400Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`f4755bd1...`) |
 | `CYCLE-20261229-SG1B` | `2026-12-29T10:40:58.415Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16417` | Yes (`228d4877...`) |
+| `CYCLE-20261229-KD6Z` | `2026-12-29T11:02:41.099Z` | `remarkjs/remark` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c176a5c6...`) |
+| `CYCLE-20261229-KMZV` | `2026-12-29T11:02:53.803Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16418` | Yes (`7456b963...`) |

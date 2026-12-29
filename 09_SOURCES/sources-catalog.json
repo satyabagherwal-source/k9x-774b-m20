@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "e67d5163",
+    "sourceVersion": "ff49554d",
     "license": "Apache-2.0",
-    "contentHash": "6f5a7a9b3d84682555d22a6d71e30e50281eb448a743fd6dc8dd1ebbf450e6e2",
-    "lastHarvestedAt": "2026-12-29T05:57:34.588Z",
+    "contentHash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
+    "lastHarvestedAt": "2026-12-29T11:02:53.810Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -9513,10 +9513,10 @@
     "repository": "remarkjs/remark",
     "platform": "github",
     "sourceUrl": "https://github.com/remarkjs/remark",
-    "sourceVersion": "1146b3a2",
+    "sourceVersion": "8f591528",
     "license": "MIT",
-    "contentHash": "b11d95ba1a1918ac2d8c5d206585072bd036ec5884c0a653827c7935be97711a",
-    "lastHarvestedAt": "2026-10-19T23:40:53.405Z",
+    "contentHash": "c176a5c61135f23a25678ac58285b9f0ce4424f605b6ac7aabef116d0cc600ac",
+    "lastHarvestedAt": "2026-12-29T11:02:41.106Z",
     "learningId": "learn-github-remarkjs-remark"
   },
   "ming1016-swiftpamphletapp": {

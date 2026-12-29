@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T10:40:58.431Z",
-  "total_cycles_completed": 21152,
-  "total_learnings_persisted": 21152,
-  "total_rules_promoted": 17756,
+  "last_updated": "2026-12-29T11:02:53.817Z",
+  "total_cycles_completed": 21154,
+  "total_learnings_persisted": 21154,
+  "total_rules_promoted": 17758,
   "history": [
-    {
-      "timestamp": "2026-12-28T05:36:54.511Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T05:54:15.688Z",
-      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T05:54:21.830Z",
       "repository": "tuist/tuist",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T10:40:58.431Z",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
       "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T11:02:41.113Z",
+      "repository": "remarkjs/remark",
+      "learningId": "learn-github-remarkjs-remark",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T11:02:53.817Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

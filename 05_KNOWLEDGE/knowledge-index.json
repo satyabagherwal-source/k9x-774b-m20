@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T10:41:13.100Z",
-  "total_verified_learnings": 9439,
+  "last_updated": "2026-12-29T11:03:13.003Z",
+  "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42338,
+  "total_items": 42345,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240013,8 +240013,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "e67d5163",
-      "content_hash": "6f5a7a9b3d84682555d22a6d71e30e50281eb448a743fd6dc8dd1ebbf450e6e2",
+      "source_version": "ff49554d",
+      "content_hash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241172,6 +241172,11 @@
           "number": 16378,
           "title": "Revise README content and add emojis",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16418,
+          "title": "Update table headers and examples in README.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241179,7 +241184,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T05:57:34.162Z",
+      "verified_at": "2026-12-29T11:02:53.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241233,10 +241238,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e67d5163",
-      "content_hash": "7031fa32a6307aa5d3802d22af35b7a3f6160fc6e3eef39d8867c7c5d47f5c86",
+      "source_version": "ff49554d",
+      "content_hash": "8ba268a31af5c2c6435d1b43f8bebd7c56ac7f69a7e1051dfea815dda149d8d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:57:36.065Z"
+      "persisted_at": "2026-12-29T11:02:55.268Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242957,9 +242962,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1c34b2b242a24f7f44ffed16d6bf09b6199d48c38cb988382f2bafe8f7fda5f",
+      "content_hash": "c109450981e1ba733560306f095a688307ae261aaddc5ab810431f8962627359",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:58:23.571Z"
+      "persisted_at": "2026-12-29T11:03:10.650Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243549,10 +243554,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e67d5163",
-      "content_hash": "de053d7b34547dd624196ba37ad31c57904bd4642091a3bbabe2da0ab7d44cb6",
+      "source_version": "ff49554d",
+      "content_hash": "77e5bc9ec23b225094f159454aea2e5b4d60a7bababff9528e1f31502a73f219",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:57:35.377Z"
+      "persisted_at": "2026-12-29T11:02:54.623Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243574,9 +243579,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c585d27541a310df6094f4cf875cbce6587b246882bb9784146f395a0bf1d544",
+      "content_hash": "5c53eb106eb61782de7cb459580cc365eedb9e1d2edb866288abaf70004579c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:58:21.614Z"
+      "persisted_at": "2026-12-29T11:03:10.012Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -377511,10 +377516,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e67d5163",
-      "content_hash": "0b5cc6bf33cc9e08e31a37dc9092ac356dc6d257a37e366a12f69c8675f1302c",
+      "source_version": "ff49554d",
+      "content_hash": "9f9616eb3a84ca30661481a45f77c6b7253363fe233ba8ba35e4209ff994c70b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:57:35.775Z"
+      "persisted_at": "2026-12-29T11:02:54.972Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548055,9 +548060,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd1d1a8075ffa724e120b6d4b281c85898e07ed1a14ec77dd5603ffa1039b02a",
+      "content_hash": "248046c875ca8883889b9808db7c7f75587f293599d7db7ec8c3462e0ca87a5a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:58:22.008Z"
+      "persisted_at": "2026-12-29T11:03:10.354Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -548182,13 +548187,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YA48-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L18U-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e985f05ecc9e674d3f0e648199f8e1cad1f6a7e922b2adc7ec7dbe3e311807a",
+      "content_hash": "f53e157a4b331bd6eec408728305544ddc0ddb570e86911f3af06c2f273d2eb2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:17:31.065Z"
+      "persisted_at": "2026-12-29T11:03:12.271Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -548198,9 +548203,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "2667258869f1d9d6e22b92b7f940d23dd77698e0d372e76944da2784087a7394",
+      "content_hash": "94d3f596335920358b7a47999f7edf4b985fe062430edc2c2bdc2997784b62ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:17:31.564Z"
+      "persisted_at": "2026-12-29T11:03:12.657Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -548210,9 +548215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "cbaeb2df5b9592293946f97e1b0dc2f5dbd357ec63858e9bfda1cad77b2797e9",
+      "content_hash": "c41ca965b975fa845532b40d34cf856dac2edd35fedb2a120bb83a4a64fa2c80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:17:32.077Z"
+      "persisted_at": "2026-12-29T11:03:13.003Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -596969,13 +596974,13 @@
       "item_id": "candidate_directive-update-sponsors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F00A-update-sponsors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KWX7-update-sponsors.md",
       "title": "Update sponsors",
-      "repository": "rehypejs-rehype-learnings",
+      "repository": "remarkjs-remark-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfa3fdb6d99d75eb7a64bc247401ff9b1f0d5a628c18837991896986bddcb642",
+      "content_hash": "442ae70d539570f0e3a1bb16d430ba7326dd05608db1ac06b884c4015ee0567d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T10:02:31.499Z"
+      "persisted_at": "2026-12-29T11:03:06.668Z"
     },
     "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants",
@@ -597090,6 +597095,113 @@
       "content_hash": "1aeaf31cd0923b3b9d8410c0f66b471e03d5ccdde5c28ea3a5ae6a7e538119ab",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T10:41:12.191Z"
+    },
+    "learn-github-remarkjs-remark": {
+      "learning_id": "learn-github-remarkjs-remark",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "remarkjs/remark",
+      "repository": "remarkjs/remark",
+      "slug": "remarkjs-remark",
+      "platform": "github",
+      "source_url": "https://github.com/remarkjs/remark",
+      "source_version": "8f591528",
+      "content_hash": "c176a5c61135f23a25678ac58285b9f0ce4424f605b6ac7aabef116d0cc600ac",
+      "dossier_path": "07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/remarkjs-remark-learnings.md",
+      "promoted_rules": [
+        {
+          "number": "EXISTING",
+          "title": "Update sponsors",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T11:02:40.667Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-remarkjs-remark-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-remarkjs-remark-content-information-intelligence-remarkjs-remark-core-invariants.md",
+      "title": "Content & Information Intelligence: remarkjs/remark Core Invariants",
+      "repository": "remarkjs/remark",
+      "source_version": "8f591528",
+      "content_hash": "b137295443820ade83a71de180d1908b0f43df901c6c04eca41b7d190a0363a0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T11:02:41.938Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-remarkjs-remark": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-remarkjs-remark",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/remarkjs-remark-verification-protocol-empirical-defect-shield-for-remarkjs-remar.md",
+      "title": "Verification Protocol: Empirical Defect Shield for remarkjs/remark",
+      "repository": "remarkjs/remark",
+      "source_version": "8f591528",
+      "content_hash": "62dc13b5f0b9e8d7bb8f123124d6e20bde0d08975197192c2f12699c594b8ca2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T11:02:42.300Z"
+    },
+    "rule-16418": {
+      "learning_id": "rule-16418",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16418,
+      "title": "Update table headers and examples in README.md",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "ff49554d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T11:02:53.286Z"
+    },
+    "candidate_directive-update-table-headers-and-examples-in-readme-md": {
+      "item_id": "candidate_directive-update-table-headers-and-examples-in-readme-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KZ7C-update-table-headers-and-examples-in-readme-md.md",
+      "title": "Update table headers and examples in README.md",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2a9276bad7849ef52ea7217f3d301a002d8e3cc2f1c481171ee3b23dc6343e2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T11:03:09.624Z"
+    },
+    "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-remarkjs-remark-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-remarkjs-remark-learnings-content-information-intelligence-remarkjs-remark-learn.md",
+      "title": "Content & Information Intelligence: remarkjs-remark-learnings Core Invariants",
+      "repository": "remarkjs-remark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0d284345344f47d4a129f76e3f4ef96a1695bb4b41202d6f7ff4d726d3280de",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T11:03:07.055Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-remarkjs-remark-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-remarkjs-remark-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/remarkjs-remark-learnings-verification-protocol-empirical-defect-shield-for-rema.md",
+      "title": "Verification Protocol: Empirical Defect Shield for remarkjs-remark-learnings",
+      "repository": "remarkjs-remark-learnings",
+      "source_version": "HEAD",
+      "content_hash": "377554d4381e75051c99da886badef6e477463b0c00760819465a3e8853c3153",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T11:03:07.406Z"
     }
   },
   "ai-builder-brain": {

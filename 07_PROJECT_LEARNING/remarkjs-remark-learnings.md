@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/remarkjs-remark-learnings.md`  
 > **Source**: github ([https://github.com/remarkjs/remark](https://github.com/remarkjs/remark))  
-> **Source Version**: `1146b3a2`  
+> **Source Version**: `8f591528`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T23:40:53.151Z  
+> **Timestamp**: 2026-12-29T11:02:39.649Z  
 > **Learning ID**: `learn-github-remarkjs-remark`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/remarkjs-remark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/remarkjs/remark](https://github.com/remarkjs/remark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T23:40:52.842Z  
+> **Harvest Timestamp**: 2026-12-29T11:02:39.490Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: markdown processor powered by plugins part of the @unifiedjs collective
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 9020 stars
+- **Stars / Engagement**: 9060 stars
 
 ---
 
@@ -341,14 +341,17 @@ export const remark = unified().use(remarkParse).use(remarkStringify).freeze()
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1501** (2026-09-26): **Add remark-mind-elixir plugin**
-  *Symptoms*: <!--   Please check the needed checkboxes ([ ] -> [x]).   Leave the comments as they are: they do not show on GitHub.    Please try to limit the scope,   provide a general description of the changes,   and remember it’s up to you to convince us to land it.    We are excited about pull requests.   Thank you! -->  ### Initial checklist  * [x] I read the support docs <!-- https://github.com/remarkjs/.github/blob/main/support.md --> * [x] I read the contributing guide <!-- https://github.com/remarkjs/.github/blob/main/contributing.md --> * [x] I agree to follow the code of conduct <!-- https://github.com/remarkjs/.github/blob/main/code-of-conduct.md --> * [x] I searched issues and discussions and couldn’t find anything or linked relevant results below <!-- https://github.com/search?q=user%3Aremarkjs&type=issues and https://github.com/orgs/remarkjs/discussions --> * [x] I made sure the docs are up to date * [x] I included tests (or that’s not needed)  ### Description of changes  A [remark](https://github.com/remarkjs/remark) plugin for embedding interactive [Mind Elixir](https://docs.mind-elixir.com/) mind maps in Markdown.  It lets you define mind maps using YAML inside `elixir-mind` fenced code blocks and transforms them into interactive Mind Elixir maps.  <!--do not edit: pr--> 
+- **Issue #1507** (2026-11-04): **Add `remark-tsquare` to list of plugins**
+  *Symptoms*: <!--   Please check the needed checkboxes ([ ] -> [x]).   Leave the comments as they are: they do not show on GitHub.    Please try to limit the scope,   provide a general description of the changes,   and remember it’s up to you to convince us to land it.    We are excited about pull requests.   Thank you! -->  ### Initial checklist  * [x] I read the support docs <!-- https://github.com/remarkjs/.github/blob/main/support.md --> * [x] I read the contributing guide <!-- https://github.com/remarkjs/.github/blob/main/contributing.md --> * [x] I agree to follow the code of conduct <!-- https://github.com/remarkjs/.github/blob/main/code-of-conduct.md --> * [x] I searched issues and discussions and couldn’t find anything or linked relevant results below <!-- https://github.com/search?q=user%3Aremarkjs&type=issues and https://github.com/orgs/remarkjs/discussions --> * [x] I made sure the docs are up to date * [x] I included tests (or that’s not needed)  ### Description of changes  Add [`remark-tsquare`](https://github.com/tsquare-js/markdown/tree/main/packages/remark-tsquare) to list of plugins.  It turns ```` ```tsquare ```` code blocks into wireframe images when the site is built. Tests run on GitHub Actions (badge in the readme). MIT license.  <!--do not edit: pr--> 
   **Post-Mortem & Fix Analysis**:
-  > Hi! It seems some of the things asked in the template are missing? Please edit your post to fill out everything.  *   [ ] Initial checklist (todo) *   [x] Description of changes  You won’t get any more notifications from me, but I’ll keep on updating this comment, and remove it when done!  <details><summary>If you need it, here’s the <a href="https://github.com/remarkjs/.github/blob/main/.github/pull-request-template.md">original template</a></summary>  ```markdown <!--   Please check the needed checkboxes ([ ] -> [x]).   Leave the comments as they are: they do not show on GitHub.    Please try to limit the scope,   provide a general description of the changes,   and remember it’s up to you to convince us to land it.    We are excited about pull requests.   Thank you! -->  ### Initial checklist  * [ ] I read the support docs <!-- https://github.com/remarkjs/.github/blob/main/support.md --> * [ ] I read the contributing guide <!-- https://github.com/remarkjs/.github/blob/main/contributi
-  > @wooorm, @remcohaszing  Thanks for your help! I’ve now renamed the package to `rehype-mind-elixir` and submitted it to the rehype ecosystem. If you find it useful, I’d really appreciate a star! I also plan to add two more plugins following the same approach, and all your advice and contributions are very welcome.  https://github.com/rehypejs/rehype/pull/208 
+  > ## [Codecov](https://app.codecov.io/gh/remarkjs/remark/pull/1507?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=remarkjs) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 100.00%. Comparing base ([`1146b3a`](https://app.codecov.io/gh/remarkjs/remark/commit/1146b3a274fc1f4607111e5d6607a3a769a0e89a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=remarkjs)) to head ([`bcee21c`](https://app.codecov.io/gh/remarkjs/remark/commit/bcee21c3f50000fb635db4c9754a4dbbfe8a2cf8?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=remarkjs)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##              main     #1507   +/-   ## =======================
+  > It looks like the goal of this plugin is to generate inline HTML from a code block. A remark plugin is not the appropriate way to do this. If the output is HTML, it’s best to use a rehype plugin.  For an example similar rehype plugin, see [`rehype-mermaid`](https://github.com/remcohaszing/rehype-mermaid).
 
-- **Issue #1500** (2026-10-13): **Add `remark-lini-lang` to list of plugins**
-  *Symptoms*: <!--   Please check the needed checkboxes ([ ] -> [x]).   Leave the comments as they are: they do not show on GitHub.    Please try to limit the scope,   provide a general description of the changes,   and remember it’s up to you to convince us to land it.    We are excited about pull requests.   Thank you! -->  ### Initial checklist  * [x] I read the support docs <!-- https://github.com/remarkjs/.github/blob/main/support.md --> * [x] I read the contributing guide <!-- https://github.com/remarkjs/.github/blob/main/contributing.md --> * [x] I agree to follow the code of conduct <!-- https://github.com/remarkjs/.github/blob/main/code-of-conduct.md --> * [x] I searched issues and discussions and couldn’t find anything or linked relevant results below <!-- https://github.com/search?q=user%3Aremarkjs&type=issues and https://github.com/orgs/remarkjs/discussions --> * [x] I made sure the docs are up to date * [x] I included tests (or that’s not needed)  ### Description of changes  Adds `remark-lini-lang` to the plugin list, after `remark-license`.  It compiles ```` ```lini ```` code blocks to inline SVG at build time, so it sits in the same spot as `remark-mermaidjs` but for the Lini diagram language (https://lini.rs). Works with `remark().use()` and unified 11. It's published as `remark-lini-lang` because npm wouldn't take `remark-lini` (too close to `remark-lint`), which is why the repo name is different. The repo has the `remark-plugin` topic and keyword.  <!--do not edit: pr-->
+- **Issue #1506** (2026-10-28): **Add `remark-pele` to list of plugins**
+  *Symptoms*: <!--   Please check the needed checkboxes ([ ] -> [x]).   Leave the comments as they are: they do not show on GitHub.    Please try to limit the scope,   provide a general description of the changes,   and remember it’s up to you to convince us to land it.    We are excited about pull requests.   Thank you! -->  ### Initial checklist  * [x] I read the support docs <!-- https://github.com/remarkjs/.github/blob/main/support.md --> * [x] I read the contributing guide <!-- https://github.com/remarkjs/.github/blob/main/contributing.md --> * [x] I agree to follow the code of conduct <!-- https://github.com/remarkjs/.github/blob/main/code-of-conduct.md --> * [x] I searched issues and discussions and couldn’t find anything or linked relevant results below <!-- https://github.com/search?q=user%3Aremarkjs&type=issues and https://github.com/orgs/remarkjs/discussions --> * [x] I made sure the docs are up to date * ~~I included tests (or that’s not needed)~~ (N/A)  ### Description of changes  Adds [`remark-pele`](https://www.npmjs.com/package/remark-pele) to `doc/plugins.md`.  It renders `mermaid` code blocks to inline SVG at build time with [pele](https://pele.run), a small synchronous Mermaid renderer with no runtime dependencies. Unlike approaches that drive a headless browser, it needs no Playwright/Puppeteer setup, and the output needs no client-side JS.  * Works with `unified().use(remarkPele)` (default export, unified 11) * Has the `remark-plugin` keyword in `package.json` and the 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/remarkjs/remark/pull/1506?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=remarkjs) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 100.00%. Comparing base ([`1146b3a`](https://app.codecov.io/gh/remarkjs/remark/commit/1146b3a274fc1f4607111e5d6607a3a769a0e89a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=remarkjs)) to head ([`2bce796`](https://app.codecov.io/gh/remarkjs/remark/commit/2bce7964015a70fcb6ff261bf67bd0d7c093a9ec?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=remarkjs)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##              main     #1506   +/-   ## =======================
+  > This is the same category as #1500 and #1501. This plugin generates HTML. It should be a rehype plugin, not a remark plugin.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -365,304 +368,496 @@ export const remark = unified().use(remarkParse).use(remarkStringify).freeze()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdab8fa4` (2025-02-12)
-**Commit Message**: Add paragraph on security
+### Incident Patch 1: `8f591528` (2026-12-27)
+**Commit Message**: Update sponsors
 
-Closes GH-1010.
-
-**File**: `packages/remark-cli/readme.md` (modified, +3/-21)
+**File**: `packages/remark-cli/readme.md` (modified, +44/-17)
 ```diff
-@@ -302,19 +302,7 @@ compatible with Node.js 16.
- 
- ## Security
- 
--As markdown can be turned into HTML and improper use of HTML can open you up to
--[cross-site scripting (XSS)][wikipedia-xss] attacks,
--use of remark can be unsafe.
--When going to HTML,
--you will likely combine remark with **[rehype][github-rehype]**,
--in which case you should use
--[`rehype-sanitize`][github-rehype-sanitize].
--
--Use of remark plugins could also open you up to other attacks.
--Carefully assess each plugin and the risks involved in using them.
--
--For info on how to submit a report,
--see our [security policy][health-security].
-+See [*§ Security* in `remarkjs/remark`][github-remark-security].
- 
- ## Contribute
- 
-@@ -426,14 +414,12 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [github-markdown-style-guide]: https://github.com/remarkjs/remark-lint/tree/main/packages/remark-preset-lint-markdown-style-guide
- 
--[github-rehype]: https://github.com/rehypejs/rehype
--
--[github-rehype-sanitize]: https://github.com/rehypejs/rehype-sanitize
--
- [github-remark]: https://github.com/remarkjs/remark
- 
- [github-remark-core]: https://github.com/remarkjs/remark/tree/main/packages/remark
- 
-+[github-remark-security]: https://github.com/remarkjs/remark#security
-+
- [github-remark-toc]: https://github.com/remarkjs/remark-toc
- 
- [github-unified-args]: https://github.com/unifiedjs/unified-args
-@@ -448,12 +434,8 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [health-contributing]: https://github.com/remarkjs/.github/blob/main/contributing.md
- 
--[health-security]: https://github.com/remarkjs/.github/blob/main/security.md
--
- [health-support]: https://github.com/remarkjs/.github/blob/main/support.md
- 
- [npm-install]: https://docs.npmjs.com/cli/install
- 
- [opencollective]: https://opencollective.com/unified
--
--[wikipedia-xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
+@@ -325,6 +325,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -337,48 +341,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `packages/remark-parse/readme.md` (modified, +3/-20)
+**File**: `packages/remark-parse/readme.md` (modified, +44/-17)
 ```diff
-@@ -252,18 +252,7 @@ compatible with Node.js 16.
- 
- ## Security
- 
--As markdown can be turned into HTML and improper use of HTML can open you up to
--[cross-site scripting (XSS)][wikipedia-xss] attacks,
--use of remark can be unsafe.
--When going to HTML,
--you will combine remark with **[rehype][github-rehype]**,
--in which case you should use [`rehype-sanitize`][github-rehype-sanitize].
--
--Use of remark plugins could also open you up to other attacks.
--Carefully assess each plugin and the risks involved in using them.
--
--For info on how to submit a report,
--see our [security policy][health-security].
-+See [*§ Security* in `remarkjs/remark`][github-remark-security].
- 
- ## Contribute
- 
-@@ -387,10 +376,6 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [github-micromark-extensions]: https://github.com/micromark/micromark#extensions
- 
--[github-rehype]: https://github.com/rehypejs/rehype
--
--[github-rehype-sanitize]: https://github.com/rehypejs/rehype-sanitize
--
- [github-remark]: https://github.com/remarkjs/remark
- 
- [github-remark-core]: https://github.com/remarkjs/remark/tree/main/packages/remark
-@@ -409,6 +394,8 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [github-remark-plugins]: https://github.com/remarkjs/remark#plugins
- 
-+[github-remark-security]: https://github.com/remarkjs/remark#security
-+
- [github-remark-stringify]: https://github.com/remarkjs/remark/tree/main/packages/remark-stringify
- 
- [github-unified]: https://github.com/unifiedjs/unified
-@@ -419,14 +406,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [health-contributing]: https://github.com/remarkjs/.github/blob/main/contributing.md
- 
--[health-security]: https://github.com/remarkjs/.github/blob/main/security.md
--
- [health-support]: https://github.com/remarkjs/.github/blob/main/support.md
- 
- [npm-install]: https://docs.npmjs.com/cli/install
- 
- [opencollective]: https://opencollective.com/unified
- 
- [typescript]: https://www.typescriptlang.org
--
--[wikipedia-xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
+@@ -275,6 +275,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -287,48 +291,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `packages/remark-stringify/readme.md` (modified, +3/-9)
+**File**: `packages/remark-stringify/readme.md` (modified, +44/-17)
 ```diff
-@@ -248,13 +248,7 @@ compatible with Node.js 16.
- 
- ## Security
- 
--Use of `remark-stringify` is safe.
--
--Use of remark plugins can open you up to attacks.
--Carefully assess each plugin and the risks involved in using them.
--
--For info on how to submit a report,
--see our [security policy][health-security].
-+See [*§ Security* in `remarkjs/remark`][github-remark-security].
- 
- ## Contribute
- 
-@@ -394,6 +388,8 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [github-remark-plugins]: https://github.com/remarkjs/remark#plugins
- 
-+[github-remark-security]: https://github.com/remarkjs/remark#security
-+
- [github-unified]: https://github.com/unifiedjs/unified
- 
- [health]: https://github.com/remarkjs/.github
-@@ -402,8 +398,6 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [health-contributing]: https://github.com/remarkjs/.github/blob/main/contributing.md
- 
--[health-security]: https://github.com/remarkjs/.github/blob/main/security.md
--
- [health-support]: https://github.com/remarkjs/.github/blob/main/support.md
- 
- [npm-install]: https://docs.npmjs.com/cli/install
+@@ -271,6 +271,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -283,48 +287,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `packages/remark/readme.md` (modified, +3/-20)
+**File**: `packages/remark/readme.md` (modified, +44/-17)
 ```diff
-@@ -282,18 +282,7 @@ compatible with Node.js 16.
- 
- ## Security
- 
--As markdown can be turned into HTML and improper use of HTML can open you up to
--[cross-site scripting (XSS)][wikipedia-xss] attacks,
--use of remark can be unsafe.
--When going to HTML,
--you will combine remark with **[rehype][github-rehype]**,
--in which case you should use [`rehype-sanitize`][github-rehype-sanitize].
--
--Use of remark plugins could also open you up to other attacks.
--Carefully assess each plugin and the risks involved in using them.
--
--For info on how to submit a report,
--see our [security policy][health-security].
-+See [*§ Security* in `remarkjs/remark`][github-remark-security].
- 
- ## Contribute
- 
-@@ -411,16 +400,14 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [github-mdast]: https://github.com/syntax-tree/mdast
- 
--[github-rehype]: https://github.com/rehypejs/rehype
--
--[github-rehype-sanitize]: https://github.com/rehypejs/rehype-sanitize
--
- [github-remark]: https://github.com/remarkjs/remark
- 
- [github-remark-cli]: https://github.com/remarkjs/remark/tree/main/packages/remark-cli
- 
- [github-remark-parse]: https://github.com/remarkjs/remark/tree/main/packages/remark-parse
- 
-+[github-remark-security]: https://github.com/remarkjs/remark#security
-+
- [github-remark-stringify]: https://github.com/remarkjs/remark/tree/main/packages/remark-stringify
- 
- [github-unified]: https://github.com/unifiedjs/unified
-@@ -431,14 +418,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
- 
- [health-contributing]: https://github.com/remarkjs/.github/blob/main/contributing.md
- 
--[health-security]: https://github.com/remarkjs/.github/blob/main/security.md
--
- [health-support]: https://github.com/remarkjs/.github/blob/main/support.md
- 
- [npm-install]: https://docs.npmjs.com/cli/install
- 
- [opencollective]: https://opencollective.com/unified
- 
- [typescript]: https://www.typescriptlang.org
--
--[wikipedia-xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
+@@ -305,6 +305,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -317,48 +321,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `readme.md` (modified, +9/-0)
+**File**: `readme.md` (modified, +44/-17)
 ```diff
-@@ -496,6 +496,15 @@ When going to HTML,
- you will combine remark with **[rehype][github-rehype]**,
- in which case you should use [`rehype-sanitize`][github-rehype-sanitize].
- 
-+Another security aspect is DDoS attacks.
-+An attacker could cause a crash or slow down with big files.
-+Crashes can also originate from smaller payloads,
-+often when thousands of things (such as lists or links) are opened.
-+It is wise to cap the accepted size of input
-+(500kb can hold a big book)
-+and to process content in a different thread or worker so that it can be
-+stopped when needed.
-+
- Use of remark plugins could also open you up to other attacks.
- Carefully assess each plugin and the risks involved in using them.
- 
-```
-
----
-
-### Incident Patch 2: `334415d7` (2026-07-01)
-**Commit Message**: Fix typo in JSDoc comment (#1492)
-
-This change fixes a typo in the `remarkParse` JSDoc comment. It changes "Aadd" to "Add".
-
-**File**: `packages/remark-parse/lib/index.js` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@
- import {fromMarkdown} from 'mdast-util-from-markdown'
- 
- /**
-- * Aadd support for parsing from markdown.
-+ * Add support for parsing from markdown.
-  *
-  * @this {Processor<Root>}
-  *   Processor instance.
-```
-
----
-
-### Incident Patch 3: `167d11cd` (2025-02-12)
-**Commit Message**: Fix typo
-
-**File**: `.editorconfig` (modified, +1/-1)
-```diff
-@@ -2,8 +2,8 @@ root = true
- 
- [*]
- charset = utf-8
-+end_of_line = lf
- indent_size = 2
- indent_style = space
- insert_final_newline = true
--end_of_line = lf
- trim_trailing_whitespace = true
-```
-
-**File**: `.gitignore` (modified, +3/-3)
-```diff
-@@ -1,6 +1,3 @@
--!/packages/remark-parse/index.d.ts
--!/packages/remark-stringify/index.d.ts
--!/packages/remark/index.d.ts
- *.d.ts
- *.log
- *.map
-@@ -9,3 +6,6 @@
- coverage/
- node_modules/
- yarn.lock
-+!/packages/remark-parse/index.d.ts
-+!/packages/remark-stringify/index.d.ts
-+!/packages/remark/index.d.ts
+@@ -532,6 +532,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -544,48 +548,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1507** (closed): Add `remark-tsquare` to list of plugins (@individual11)
+- **PR #1506** (closed): Add `remark-pele` to list of plugins (@yue1123)
 - **PR #1501** (closed): Add remark-mind-elixir plugin (@zakarialaoui10)
 - **PR #1500** (closed): Add `remark-lini-lang` to list of plugins (@monfa-red)
 - **PR #1499** (2026-09-24): Add `types` to `tsconfig.json` (@zirkelc)
 - **PR #1497** (closed): fix(remark-stringify): omit trailing breaks that cannot round-trip (@BetterAndBetterII)
-- **PR #1494** (2026-09-27): Add `remark-arrow` to list of plugins (@cocoliliace)
-- **PR #1492** (2026-07-01): fix(remark-parse): fix typo "Aadd" → "Add" in JSDoc comment (@luojiyin1987)
 
 ---
 
@@ -682,13 +877,13 @@ This change fixes a typo in the `remarkParse` JSDoc comment. It changes "Aadd" t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add paragraph on security
+## X. Update sponsors
 
 **RULE**:
 When implementing operations in `packages/remark-cli/readme.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in remarkjs/remark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdab8fa4`: Add paragraph on security. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f591528`: Update sponsors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/remark-cli/readme.md`.
@@ -696,36 +891,48 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-See [*§ Security* in `remarkjs/remark`][github-remark-security].
-[github-remark-security]: https://github.com/remarkjs/remark#security
-
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
+  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+</td>
+<tr valign="middle"></tr>
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://americanexpress.io">American Express</a><br><br>
+  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
+</td>
+  <a href="https://mochajs.org">Mocha</a><br><br>
+  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+  <a href="https://www.val.town">Val Town</a><br><br>
+  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://expo.dev">Expo</a><br><br>
+  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+<td width="10%" align="center">
+  <a href="https://mintlify.com">Mintlify</a><br><br>
+  <a href="https://mintlify.com"><img src="htt
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
-// Anti-pattern to NEVER write (induced failure mode):
-As markdown can be turned into HTML and improper use of HTML can open you up to
-[cross-site scripting (XSS)][wikipedia-xss] attacks,
-use of remark can be unsafe.
-When going to HTML,
-you will likely combine remark with **[rehype][github-rehype]**,
-in which case you should use
-[`rehype-sanitize`][github-rehype-sanitize].
-
-Use of remark plugins could also open you up to other attacks.
-Carefully assess each plugin and the risks involved in using them.
-
-For info on how to submit a report,
-see our [security policy][health-security].
-[github-rehype]: https://github.com/rehypejs/rehype
-
-[github-rehype-sanitize]: https://github.com/rehypejs/rehype-sanitize
-
-[health-security]: https://github.com/remarkjs/.github/blob/main/security.md
-
-
-[wikipedia-xss]: https://en.wikipedia.org/wiki/Cross-site_scripting
+// Induced defect failure mode:
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+</td>
+</tr>
+<tr valign="middle">
+<td width="10%" align="center">
+  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+</td>
+  <a href="https://expo.io">Expo</a><br><br>
+  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+  <a href="https://boostnote.io">Boost Note</a><br><br>
+  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
+<td width="10%"></td>
+<td width="10%"></td>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdab8fa4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f591528` are properly handled with clean fallback behavior.

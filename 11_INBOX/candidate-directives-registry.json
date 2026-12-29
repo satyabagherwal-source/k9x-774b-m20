@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T10:41:12.191Z",
+  "last_updated": "2026-12-29T11:03:12.271Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158980,11 +158980,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-YA48",
+      "id": "CD-L18U",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YA48-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L18U-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202191,11 +202191,11 @@
       "staged_date": "2026-12-29"
     },
     {
-      "id": "CD-F00A",
+      "id": "CD-KWX7",
       "directive_title": "Update sponsors",
-      "source_repo": "rehypejs-rehype-learnings",
+      "source_repo": "remarkjs-remark-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F00A-update-sponsors.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KWX7-update-sponsors.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202316,6 +202316,44 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-KZ7C",
+      "directive_title": "Update table headers and examples in README.md",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KZ7C-update-table-headers-and-examples-in-readme-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-2A3D2A",
+      "directive_title": "Update sponsors",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "remarkjs-remark",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A3D2A-update-sponsors.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-9B0178",
+      "directive_title": "Update table headers and examples in README.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B0178-update-table-headers-and-examples-in-rea.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-E9C765",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E9C765-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-29"
     }
   ]
 }
