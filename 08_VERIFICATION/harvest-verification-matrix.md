@@ -22536,3 +22536,8 @@
 | `CYCLE-20261229-G3JP` | `2026-12-29T07:43:24.661Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16398` | Yes (`0eb184d3...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T07:44:10.439Z` | `revenuecat-purchases-ios` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E1E13A5C` [Domain K] | Yes (`f2f8d5d2...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T07:44:58.490Z` | `tursodatabase-limbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0C6F359E` [Domain H] | Yes (`434c3c9d...`) |
+| `CYCLE-20261229-4X4B` | `2026-12-29T08:02:42.731Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16399` | Yes (`b2a1d699...`) |
+| `CYCLE-20261229-5COV` | `2026-12-29T08:03:02.911Z` | `timm/tf_efficientnetv2_s.in21k_ft_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md` | Yes (`152f6331...`) |
+| `CYCLE-20261229-5QFK` | `2026-12-29T08:03:20.720Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16400` | Yes (`60d0613f...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T08:04:05.434Z` | `fb55-htmlparser2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B901776A` [Domain H] | Yes (`4e3e4c2f...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T08:05:11.168Z` | `hf-timm-tf_efficientnetv2_s.in21k_ft_in1k` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AB6853D4` [Domain D] | Yes (`eba74d5b...`) |

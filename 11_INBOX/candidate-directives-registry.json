@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T07:45:01.484Z",
+  "last_updated": "2026-12-29T08:04:18.588Z",
   "directives": [
     {
       "id": "CD-001",
@@ -201883,6 +201883,48 @@
       "source_repo": "webrtc-rs-webrtc",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-879FF4-update-rtc-pointer.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-6Z30",
+      "directive_title": "Close three gaps that the last fixes left",
+      "source_repo": "open-source-legal-opencontracts-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6Z30-close-three-gaps-that-the-last-fixes-left.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-5QV9",
+      "directive_title": "start the next node after an ignored </>",
+      "source_repo": "fb55/htmlparser2",
+      "source_commit": "6a83b603",
+      "staged_file": "11_INBOX/candidate-directives/CD-5QV9-start-the-next-node-after-an-ignored.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6U8D",
+      "directive_title": "parser): start the next node after an ignored </>",
+      "source_repo": "fb55-htmlparser2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6U8D-parser-start-the-next-node-after-an-ignored.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8B9051",
+      "directive_title": "Close three gaps that the last fixes left",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-source-legal-opencontracts",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8B9051-close-three-gaps-that-the-last-fixes-lef.md",
       "staged_date": "2026-12-29"
     }
   ]

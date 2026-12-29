@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T07:44:58.484Z",
+  "updated_at": "2026-12-29T08:05:11.160Z",
   "statistics": {
-    "total_nodes": 1283,
+    "total_nodes": 1285,
     "total_edges": 446,
     "domain_distribution": {
-      "D": 601,
+      "D": 602,
       "M": 1,
-      "H": 346,
+      "H": 347,
       "J": 44,
       "K": 118,
       "L": 37,
@@ -28600,6 +28600,50 @@
       ],
       "created_at": "2026-12-29T07:44:58.484Z",
       "updated_at": "2026-12-29T07:44:58.484Z"
+    },
+    "DOM-H-B901776A": {
+      "id": "DOM-H-B901776A",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "parser): start the next node after an ignored </>",
+      "summary": "Prevents defects observed in production commit `6a83b603`: parser): start the next node after an ignored </>. Unvalidated execution paths ca -> When implementing operations in `src/Parser.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memor",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fb55-htmlparser2/fb55-htmlparser2-learnings.md",
+        "source_version": "6a83b603",
+        "observed_at": "2026-12-29T08:03:18.328Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fb55-htmlparser2)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-29T08:04:05.426Z",
+      "updated_at": "2026-12-29T08:04:05.426Z"
+    },
+    "DOM-D-AB6853D4": {
+      "id": "DOM-D-AB6853D4",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): timm/tf_efficientnetv2_s.in21k_ft_in1k",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md`  \n> **Source**: huggingface  -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md`  \n> **Source**: huggingface ",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-timm-tf_efficientnetv2_s.in21k_ft_in1k/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T08:04:19.983Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-timm-tf_efficientnetv2_s.in21k_ft_in1k)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-29T08:05:11.160Z",
+      "updated_at": "2026-12-29T08:05:11.160Z"
     }
   },
   "edges": [

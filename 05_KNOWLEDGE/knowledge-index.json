@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T07:45:02.560Z",
-  "total_verified_learnings": 9437,
+  "last_updated": "2026-12-29T08:05:12.145Z",
+  "total_verified_learnings": 9438,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42284,
+  "total_items": 42292,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "87af32594c91bb9ab378fbef3891a7c82fa23d5a6523e11af19992ae91a8d848",
+      "content_hash": "c7d294fcc374512e1097418968e254e9f74dab488aa5ddee4baa087af7566790",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:35:47.703Z"
+      "persisted_at": "2026-12-29T08:04:19.579Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -284397,8 +284397,8 @@
       "slug": "fb55-htmlparser2",
       "platform": "github",
       "source_url": "https://github.com/fb55/htmlparser2",
-      "source_version": "48811477",
-      "content_hash": "2b488b2104ac46b9fd7cff60396fa4418d061fc4d6d1c953e4913501715c9ce5",
+      "source_version": "6a83b603",
+      "content_hash": "60d0613f114d506622f940188574181e55f0a1ad934c1451452396ee513ff883",
       "dossier_path": "07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
       "promoted_rules": [
@@ -284431,6 +284431,11 @@
           "number": 15234,
           "title": "point the security policy to GitHub private reporting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16400,
+          "title": "start the next node after an ignored </>",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284438,7 +284443,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T06:07:11.317Z",
+      "verified_at": "2026-12-29T08:03:20.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284492,10 +284497,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-technical-construction-intelligence-fb55-htmlparser2-core-invar.md",
       "title": "Technical Construction Intelligence: fb55/htmlparser2 Core Invariants",
       "repository": "fb55/htmlparser2",
-      "source_version": "48811477",
-      "content_hash": "9da6ea363886b32dc569f04e3916e6deda0c26a6e6fcba1652dc3bea15d6e5bd",
+      "source_version": "6a83b603",
+      "content_hash": "65e8e9137719fd5c13b6c2665095619e3954057820ece7871acf773fba90fc9e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T06:07:12.480Z"
+      "persisted_at": "2026-12-29T08:03:21.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-htmlparser2": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-htmlparser2",
@@ -284504,10 +284509,10 @@
       "relative_path": "08_VERIFICATION/fb55-htmlparser2-verification-protocol-empirical-defect-shield-for-fb55-htmlpars.md",
       "title": "Verification Protocol: Empirical Defect Shield for fb55/htmlparser2",
       "repository": "fb55/htmlparser2",
-      "source_version": "48811477",
-      "content_hash": "e4bcef07e31fa5cde99ac3b0e788d0eb401da7af4e30176a49583c008199b25a",
+      "source_version": "6a83b603",
+      "content_hash": "3191c16e3fffcc99ca3f60ec1685a1db49397fd620921f7f167aabb8cdf4bedb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:07:12.811Z"
+      "persisted_at": "2026-12-29T08:03:22.208Z"
     },
     "learn-github-openziti-zrok": {
       "learning_id": "learn-github-openziti-zrok",
@@ -284663,9 +284668,9 @@
       "title": "Technical Construction Intelligence: fb55-htmlparser2-learnings Core Invariants",
       "repository": "fb55-htmlparser2-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5ac4911887ea91092e65157e5ea9654fc621821a57e98675b50e66893875b73",
+      "content_hash": "4b2389a6612e2c0b829fde1f55727266b70f5f0bdd5de5a94e5f366a5706633e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T06:07:26.351Z"
+      "persisted_at": "2026-12-29T08:04:12.824Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-htmlparser2-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-htmlparser2-learnings",
@@ -284675,9 +284680,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fb55-htmlparser2-learnings",
       "repository": "fb55-htmlparser2-learnings",
       "source_version": "HEAD",
-      "content_hash": "d63c38234b5afdfe1aa87ee7f19d88fc2607f7b981d11cb4514d497d5648c30f",
+      "content_hash": "c6ea1c5dc1465fef6e90b7f9943ea75ad92c59ad9be27a033d3140c9cb616a2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:07:26.638Z"
+      "persisted_at": "2026-12-29T08:04:13.300Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants",
@@ -333968,8 +333973,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "ac8e7494",
-      "content_hash": "cdbb4d6e14153b8ebde34d5532f014f51037523d17b4d273677940fd1137ae1e",
+      "source_version": "eddf8b5f",
+      "content_hash": "b2a1d699d34dbfc2e86fc1bdf0729059f8aa4386d651a77f46b008fabe976023",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -334042,6 +334047,11 @@
           "number": 16189,
           "title": "OCR of PNG authority sources in production",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16399,
+          "title": "Close three gaps that the last fixes left",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -334049,7 +334059,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T20:35:37.304Z",
+      "verified_at": "2026-12-29T08:02:42.232Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -344750,10 +344760,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-open-source-legal-opencontracts-content-information-intelligence-open-source-leg.md",
       "title": "Content & Information Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "e9cedfc2",
-      "content_hash": "a2f654d49c2dd7e5f02eb50b2ce0bf27d124c244a82298430c9e64d2fda2fa12",
+      "source_version": "eddf8b5f",
+      "content_hash": "c0b54780ba48eb0eedc6d98fa56642c48ba7ebb01a51a8b5ab90a1f4ddf7df76",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T14:03:50.089Z"
+      "persisted_at": "2026-12-29T08:02:43.758Z"
     },
     "rule-9823": {
       "learning_id": "rule-9823",
@@ -344875,9 +344885,9 @@
       "title": "Content & Information Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "07cceedb1b2e52af4c9e4b146597267c144717ce2336e7200f05f1a4300ffb9e",
+      "content_hash": "b8c6c8b5ee5457aa2080f967876367660dcd9024725a995a1e847708267d3154",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T14:04:12.739Z"
+      "persisted_at": "2026-12-29T08:04:19.108Z"
     },
     "rule-9825": {
       "learning_id": "rule-9825",
@@ -596289,6 +596299,121 @@
       "content_hash": "2352ef1a6680ab0eee1de87b1c5eec71b9c86d5f70c8b76f5aa737ddc06888ee",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T07:45:01.484Z"
+    },
+    "rule-16399": {
+      "learning_id": "rule-16399",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16399,
+      "title": "Close three gaps that the last fixes left",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "eddf8b5f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T08:02:42.232Z"
+    },
+    "candidate_directive-close-three-gaps-that-the-last-fixes-left": {
+      "item_id": "candidate_directive-close-three-gaps-that-the-last-fixes-left",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6Z30-close-three-gaps-that-the-last-fixes-left.md",
+      "title": "Close three gaps that the last fixes left",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "847a7242703727b4e1c8f742553e24688aeb1a87e41f86e3d7e504ccc0d0cf54",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T08:04:18.588Z"
+    },
+    "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k": {
+      "learning_id": "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+      "repository": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+      "slug": "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k",
+      "source_version": "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k",
+      "content_hash": "152f633155f8b829842f5db5a45694b8a573b0b3382a6bd2326063b6b256edab",
+      "dossier_path": "07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T08:03:02.362Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-timm-tf_efficientnetv2_s-in21k_ft_in1k-core-inva": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-timm-tf_efficientnetv2_s-in21k_ft_in1k-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-research-knowledge-intelligence-timm-t.md",
+      "title": "Research & Knowledge Intelligence: timm/tf_efficientnetv2_s.in21k_ft_in1k Core Invariants",
+      "repository": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+      "source_version": "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k",
+      "content_hash": "0a7e9e0dffcd8b2627eda048bb049a9c6151b8c8ca841fa961d71ef24305b769",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T08:03:03.467Z"
+    },
+    "rule-16400": {
+      "learning_id": "rule-16400",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16400,
+      "title": "start the next node after an ignored </>",
+      "source_url": "https://github.com/fb55/htmlparser2",
+      "source_version": "6a83b603",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T08:03:20.132Z"
+    },
+    "candidate_directive-start-the-next-node-after-an-ignored": {
+      "item_id": "candidate_directive-start-the-next-node-after-an-ignored",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5QV9-start-the-next-node-after-an-ignored.md",
+      "title": "start the next node after an ignored </>",
+      "repository": "fb55/htmlparser2",
+      "source_version": "6a83b603",
+      "content_hash": "5cebf9a9ad78f32e17f744a3ecf11eaa6ade7d48bfdf1ad77163d4996280bc20",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T08:03:21.286Z"
+    },
+    "candidate_directive-parser-start-the-next-node-after-an-ignored": {
+      "item_id": "candidate_directive-parser-start-the-next-node-after-an-ignored",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6U8D-parser-start-the-next-node-after-an-ignored.md",
+      "title": "parser): start the next node after an ignored </>",
+      "repository": "fb55-htmlparser2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "173e4b82744b66548a4cf54099dab3e299aeb18aec8edd54f7b58174c70fa569",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T08:04:12.303Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learni": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learni",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learnings-research-knowledge-intellige.md",
+      "title": "Research & Knowledge Intelligence: hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings Core Invariants",
+      "repository": "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ff01ba24e984ed279fa7f2658ff425082a528210b2fe6b295052cf540e04ee4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T08:05:12.145Z"
     }
   },
   "ai-builder-brain": {

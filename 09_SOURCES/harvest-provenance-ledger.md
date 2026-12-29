@@ -22569,3 +22569,8 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `95317834` | Multi-dimensional audit evidence | 2026-12-29T07:43:24.667Z |
 | `learn-dom-k-e1e13a5c` | `project://revenuecat-purchases-ios` | `f50f152d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md` | 2026-12-29T07:44:10.439Z |
 | `learn-dom-h-0c6f359e` | `project://tursodatabase-limbo` | `95317834` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | 2026-12-29T07:44:58.490Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `eddf8b5f` | Multi-dimensional audit evidence | 2026-12-29T08:02:42.737Z |
+| `learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k` | `https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k` | `hf-timm-tf` | Multi-dimensional audit evidence | 2026-12-29T08:03:02.918Z |
+| `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `6a83b603` | Multi-dimensional audit evidence | 2026-12-29T08:03:20.727Z |
+| `learn-dom-h-b901776a` | `project://fb55-htmlparser2` | `6a83b603` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md` | 2026-12-29T08:04:05.434Z |
+| `learn-dom-d-ab6853d4` | `project://hf-timm-tf_efficientnetv2_s.in21k_ft_in1k` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md` | 2026-12-29T08:05:11.168Z |

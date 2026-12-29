@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T20:35:46.464Z",
+  "timestamp": "2026-12-29T08:04:18.351Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T20:35:46.464Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T08:04:18.351Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `ac8e7494`  
+> **Source Version**: `eddf8b5f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T20:35:36.095Z  
+> **Timestamp**: 2026-12-29T08:02:40.375Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T20:35:36.091Z  
+> **Harvest Timestamp**: 2026-12-29T08:02:38.293Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1593 stars
+- **Stars / Engagement**: 1594 stars
 
 ---
 
@@ -1417,6 +1417,7 @@ import itertools
 from functools import lru_cache
 
 from django import forms
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -1427,7 +1428,16 @@ from django_filters.filterset import (
     FilterSet,
 )
 
-from opencontractserver.utils.ids import from_global_id
+from opencontractserver.shared.services.base import BaseService
+from opencontractserver.utils.ids import from_global_id, primary_key
+
+
+def visible_rows(filterset: FilterSet, model: type[models.Model]) -> models.QuerySet:
+    """What the caller may see of ``model``.
+
+    A filter that names another object must not tell whether a hidden one matches.
+    """
+    return BaseService.filter_visible(model, getattr(filterset.request, "user", None))
 
 
 def to_camel_case(snake_str: str) -> str:
@@ -1496,6 +1506,23 @@ class GlobalIDFilter(Filter):
         return super().filter(qs, _id)
 
 
+class VisibleReferenceFilter(Filter):
+    """Filter by the ID of a related row, which the caller must be able to see.
+
+    A bare number works too, because these arguments used to take nothing else.
+    """
+
+    field_class = forms.CharField
+
+    def filter(self, qs, value):
+        if not value:
+            return qs
+        relation = self.field_name.removesuffix("__id")
+        related = qs.model._meta.get_field(relation).related_model
+        named = visible_rows(self.parent, related).filter(pk=primary_key(value))
+        return qs.filter(**{f"{relation}__in": named})
+
+
 class GlobalIDMultipleChoiceFilter(MultipleChoiceFilter):
     field_class = GlobalIDMultipleChoiceField
 
@@ -1536,12 +1563,24 @@ def setup_filterset(filterset_class: type) -> type:
 
 def filterset_factory(model: type, fields: dict) -> type:
     """Create a FilterSet for ``model`` from a graphene-django
-    ``filter_fields`` mapping (port of ``custom_filterset_factory``)."""
+    ``filter_fields`` mapping (port of ``custom_filterset_factory``).
+
+    A row can be shown to somebody who may not see all that it refers to. So an ID
+    behind a relation, such as ``document__id``, matches only what the caller can see.
+    Who made a row is always shown.
+    """
+    named = {
+        name: VisibleReferenceFilter(field_name=name)
+        for name in fields
+        if name.endswith("__id")
+        and model._meta.get_field(name.removesuffix("__id")).related_model  # type: ignore[attr-defined]
+        is not get_user_model()
+    }
     meta_class = type("Meta", (object,), {"model": model, "fields": fields})
     return type(
         f"{model._meta.object_name}FilterSet",  # type: ignore[attr-defined]
         (FilterSet, GrapheneFilterSetMixin),
-        {"Meta": meta_class},
+        {"Meta": meta_class, **named},
     )
 
 ```
@@ -1573,536 +1612,336 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26a445f0` (2026-12-27)
-**Commit Message**: Fix OCR of PNG authority sources in production
+### Incident Patch 1: `a7e636e9` (2026-12-29)
+**Commit Message**: Close three gaps that the last fixes left
 
-pytesseract was only listed for local development and the production image
-had no tesseract program. Move the package to base.txt, install tesseract
-with English data in the production image and check both at build time.
+A corpus that is saved again after its first save was undone, or that is made with a
+given ID, leaves an entry when it is public. The flags of an account are read under a
+lock, so a stale copy cannot bring a role back unrecorded. Sources of extracts in
+different corpuses are pages of their own, so each opens in the corpus of its extract.
 
-**File**: `changelog.d/pytesseract-production.fixed.md` (added, +1/-0)
+**File**: `config/graphql/extract_types.py` (modified, +11/-10)
 ```diff
-@@ -0,0 +1 @@
-+- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
-```
-
-**File**: `compose/production/django/Dockerfile` (modified, +7/-0)
-```diff
-@@ -105,6 +105,7 @@ RUN groupadd --system django \
- #                        not need a Dockerfile change. Drop if image size
- #                        ever needs the ~5 MB.
- #   poppler-utils      : pdf2image (pdftoppm/pdftocairo)
-+#   tesseract-ocr{,-eng}: pytesseract (OCR of PNG authority sources)
- #   libgl1, libsm6,    : opencv-python-headless transitive runtime deps
- #   libxext6,            (libGL, libSM, libXext, gthread-2.0, libgomp).
- #   libglib2.0-0,        On slim-bookworm none of these are present in the
-@@ -113,6 +114,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
-       libpq5 \
-       gettext \
-       poppler-utils \
-+      tesseract-ocr \
-+      tesseract-ocr-eng \
-       libgl1 \
-       libglib2.0-0 \
-       libgomp1 \
-@@ -134,6 +137,10 @@ RUN pip install --upgrade pip \
- # build time but immediate at first request).
- RUN python -c "import cv2; print(f'cv2 {cv2.__version__} import OK')"
- 
-+# Smoke test: OCR needs both the pytesseract package and the tesseract program
-+# with its English data. Without them PNG authority sources fail at request time.
-+RUN python -c "import pytesseract; assert 'eng' in pytesseract.get_languages(); print('tesseract OCR OK')"
-+
- # Smoke test: spaCy models load. The wheels were installed alongside other
- # dependencies via the build-stage wheel cache (see the pinned-URL `wget`
- # block above). `spacy.load(...)` exercises the same code path used by
-```
-
-**File**: `opencontractserver/tests/test_authority_sources.py` (modified, +18/-0)
-```diff
-@@ -3,10 +3,12 @@
- from __future__ import annotations
- 
- import io
-+import shutil
- import sys
- import zipfile
- from datetime import datetime
- from typing import Any
-+from unittest import skipUnless
- from unittest.mock import MagicMock, patch
- 
- from django.test import SimpleTestCase
-@@ -842,6 +844,22 @@ def _tiny_png() -> bytes:
-         Image.new("RGB", (10, 10), color="white").save(buffer, format="PNG")
-         return buffer.getvalue()
- 
-+    @skipUnless(shutil.which("tesseract"), "tesseract system binary required")
-+    def test_png_ocr_reads_rendered_text(self):
-+        from PIL import Image, ImageDraw, ImageFont
-+
-+        image = Image.new("RGB", (900, 160), color="white")
-+        ImageDraw.Draw(image).text(
-+            (30, 40),
-+            "Section 101 Definitions",
-+            fill="black",
-+            font=ImageFont.load_default(size=56),
-+        )
-+        buffer = io.BytesIO()
-+        image.save(buffer, format="PNG")
-+        text = extract_authority_text(buffer.getvalue(), "image/png")
-+        self.assertIn("Section 101 Definitions", text)
-+
-     def test_png_ocr_extracts_text_via_pytesseract(self):
-         png_bytes = self._tiny_png()
-         with patch("pytesseract.image_to_string", return_value="Scanned text here"):
-```
-
-**File**: `opencontractserver/tests/test_pdf_redaction.py` (modified, +2/-3)
-```diff
-@@ -28,9 +28,8 @@
- 
- logger = logging.getLogger(__name__)
- 
--# OCR-backed tests require both the ``pytesseract`` Python binding (now a
--# test-only dependency in ``requirements/local.txt`` since the dependency
--# audit) and the ``tesseract`` system binary (installed in
-+# OCR-backed tests require both the ``pytesseract`` Python binding
-+# (``requirements/base.txt``) and the ``tesseract`` system binary (installed in
- # ``compose/local/django/Dockerfile`` and used by ``test.yml``). Outside the
- # Docker test environment one or both may be absent, in which case the OCR
- # tests skip cleanly instead of raising ``ImportError``.
-```
-
-**File**: `requirements/base.txt` (modified, +3/-0)
-```diff
-@@ -50,6 +50,9 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
- pypdf>=7.4.2,<8  # https://github.com/py-pdf/pypdf
- plasmapdf==0.2.2  # https://github.com/Jsv4/plasmapdf
- pdf2image>=1.17.1
-+# OCR for PNG authority sources (enrichment/authority_sources.py). Needs the
-+# ``tesseract`` program: the local and production Dockerfiles install it.
-+pytesseract==0.3.13  # https://github.com/madmaze/pytesseract
- openai>=3.74.1,<4  # https://github.com/openai/openai-python
- # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
- # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
-```
-
-**File**: `requirements/local.txt` (modified, +0/-6)
-```diff
-@@ -48,12 +48,6 @@ python-docx
- openpyxl
- python-pptx
- 
--# Test-only — OCR pipeline used by tests/test_pdf_redaction.py to verify the
--# docling-parser microservice's OCR behavior. Production OCR runs in the
--# docling-parser container, so this is not needed in base.txt.
--# ------------------------------------------------------------------------------
--pytesseract
--
- # Not directly required, pinned by Snyk to avoid a vulnerability
- # ------------------------------------------------------------------------------
- django==5.2.20  # https://www.djangoproject.com/
-```
-
----
-
-### Incident Patch 2: `14d16e14` (2026-12-27)
-**Commit Message**: Close the gaps that a review of the permission fixes found
-
-- One rule for the labels that agents, imports and exports may use
-  (unavailable_labels, offered_labels). A label behind an ethical wall can no
-  longer be used by name, and exports leave out unused labels of a set that the
-  exporter cannot read.
-- Tracebacks of documents and corpus actions are only for whoever they belong to
-  and site administrators, as for analyses and cells.
-- Filters on corpus actions, label sets and analyzed documents, document counts
-  of agent tools, get_message_content, analyzer manifests and the notice of a
-  finished extract no longer confirm or name what the reader cannot open.
-- A metadata field that an extract uses cannot be deleted.
-- Authorities publish the corpus and its documents only, also while another job
-  works on the corpus.
-- A migration copies metadata that was saved into the cell of an extract into a
-  cell of its own.
-- Publishing a corpus with many contributors is as fast as before.
-
-**File**: `changelog.d/permission-side-doors.fixed.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+- **Metadata that was saved into the cell of an extract is kept.** If an extract had run on
-+  the metadata schema of a corpus, `setMetadataValue` could overwrite its cell. Metadata is
-+  now read from cells without an extract only, so migration
-+  `extracts/0032_metadata_out_of_extract_cells` copies such values into cells of their own.
-+  Run it with the upgrade, or they will seem to be missing until you do. The cells of the
-+  extracts stay as they are.
-+- `annotations(createdWithAnalyzerId:)` works again. It raised an error for every real
-+  analyzer id, because those are text (`config/graphql/filters.py`).
-```
-
-**File**: `changelog.d/permission-side-doors.security.md` (modified, +27/-15)
-```diff
-@@ -1,21 +1,33 @@
--- **Ten ways around the permission rules are closed.** The rules did not change; these
--  places did not ask them (`tests/permissioning/test_side_doors.py`).
-+- **Ways around the permission rules are closed.** The rules did not change; these places
-+  did not ask them (`tests/permissioning/test_side_doors.py`).
-   - Metadata queries and mutations no longer read, overwrite or delete the cells of an
-     extract that uses the metadata schema
--    (`extracts/services/metadata.py::MetadataService.values`).
--  - `DatacellType.llmCallLog` and `stacktrace` are null except for whoever ran the
--    extract and site administrators, as for analyses.
-+    (`extracts/services/metadata.py::MetadataService.values`). `deleteMetadataColumn`
-+    refuses while an extract has results for the field, because they would go with it.
-+  - Tracebacks and logs are only for whoever the row belongs to and for site
-+    administrators (`config/graphql/core/permissions.py::resolve_diagnostics`):
-+    `DatacellType.llmCallLog` and `stacktrace` are null for others, and
-+    `processingErrorTraceback` of a document and `errorTraceback` of a corpus action are
-+    empty.
-   - `bootstrap_authority_corpus`, the authority crawler and authority packs publish
--    through `CorpusVisibilityService`. A creator who may not publish the corpus, or not
--    show its label set, now gets an error before any document is written.
--  - Private analyzers and schemas: `analyses(searchText:, analyzer_TaskName_In:)`,
--    `createdWithAnalyzerId` and `appliedAnalyzerIds` only match analyzers that the caller
--    can read. The agent tools `list_recent_extracts` and `list_recent_analyses` leave out
--    names that the caller cannot open.
--  - The agent tool `get_thread_context` names the corpus and document of a thread only if
--    the user of the agent can read them.
-+    through `CorpusVisibilityService.publish_documents`. A creator who may not publish the
-+    corpus, or not show its label set, gets an error before any document is written. If
-+    they lose that right meanwhile, the corpus stays private. Only the corpus and its
-+    documents become public.
-+  - Private analyzers, schemas, label sets and documents: the filters of `analyses`,
-+    `corpuses` and corpus actions, `createdWithAnalyzerId` and `appliedAnalyzerIds` only
-+    match what the caller can read. The agent tools `list_recent_extracts` and
-+    `list_recent_analyses` leave out such names and count only readable documents. The
-+    notice that an extract is complete names its schema only if its recipient can read it.
-+  - The agent tools `get_thread_context` and `get_message_content` name a thread, its
-+    corpus and its document only if the user of the agent can read them.
-   - Publishing a corpus no longer notifies the creator of a document who is behind an
-     ethical wall.
--  - Label lists in GraphQL and MCP, `smartLabelSearchOrCreate` and exports leave out
--    labels behind an ethical wall (`authorization/labels.py::unscreened_labels`).
-+  - A label behind an ethical wall is left out of label lists in GraphQL and MCP, analyzer
-+    manifests and `smartLabelSearchOrCreate`. Agents and imports cannot use it by name
-+    (`authorization/corpuses.py::unavailable_labels`).
-+  - Exports and forks leave out unused labels that the exporter cannot see: those behind
-+    an ethical wall, and those of a label set that they cannot read
-+    (`authorization/labels.py::offered_labels`). Labels on exported rows stay.
-   - `communityStats` checks cached badges again before it shows them.
-+  - Assignments could be filtered by the email address of a colleague.
-```
-
-**File**: `config/graphql/agent_types.py` (modified, +1/-1)
-```diff
-@@ -701,7 +701,7 @@ def error_message(self, info: strawberry.Info) -> str:
-         description="Full traceback for debugging (truncated to 10KB)",
-     )
-     def error_traceback(self, info: strawberry.Info) -> str:
--        return coerce_str(getattr(self, "error_traceback", None))
-+        return core_permissions.resolve_diagnostics(self, info, "error_traceback") or ""
- 
-     @strawberry.field(name="executionMetadata")
-     def execution_metadata(self, info: strawberry.Info) -> JSONString | None:
-```
-
-**File**: `config/graphql/core/permissions.py` (modified, +17/-0)
-```diff
-@@ -9,6 +9,7 @@
- import strawberry
- from django.contrib.auth import get_user_model
- 
-+from config.graphql._util import coerce_str
- from config.graphql.core.pages import answer_for_page
- from opencontractserver.shared.grant_cache import model_permission_grants
- from opencontractserver.shared.request_memo import request_memo
-@@ -22,6 +23,10 @@
-     row_rights,
- )
- from opencontractserver.shared.services.authorization.policies import takes_grants
-+from opencontractserver.shared.services.authorization.roles import (
-+    is_creator,
-+    site_admin,
-+)
- from opencontractserver.shared.services.base import BaseService
- from opencontractserver.types.enums import PermissionTypes
- 
-@@ -45,6 +50,18 @@ def get_anonymous_user_id(info: Any) -> int | None:
-     return memo["id"]
- 
- 
-+def resolve_diagnostics(row: Any, info: Any, field: str) -> str | None:
-+    """A log or traceback of ``row``, for whoever it belongs to and site administrators.
-+
-+    Logs name files and hosts, so not everyone who reads the row gets them. The log of
-+    a cell also holds its prompt and the text it was looked up in.
-+    """
-+    user = info.context.user
-+    if not (is_creator(user, row) or site_admin(user)):
-+        return None
-+    return coerce_str(getattr(row, field))
-+
-+
- def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
-     """What the viewer may do with ``instance``, as names like ``update_corpus``.
- 
-```
-
-**File**: `config/graphql/corpus_types.py` (modified, +2/-16)
-```diff
-@@ -50,12 +50,11 @@
- )
- from config.graphql.core.scalars import GenericScalar, JSONString
- from config.graphql.custom_resolvers import requests_doc_type_labels
--from config.graphql.filters import AnnotationFilter
-+from config.graphql.filters import AnnotationFilter, CorpusActionFilter
- from opencontractserver.agents.models import AgentConfiguration
- from opencontractserver.analyzer.models import Analyzer
- from opencontractserver.corpuses.models import (
-     Corpus,
--    CorpusAction,
-     CorpusActionExecution,
-     CorpusCategory,
-     CorpusEngagementMetrics,
-@@ -812,20 +811,7 @@ def actions(
-             info=info,
-             args=kwargs,
-             node_type_name="CorpusActionType",
--            filterset_class=filterset_factory(
--                CorpusAction,
--                fields={
--                    "id": ["exact"],
--                    "name": ["exact", "icontains", "istartswith"],
--                    "corpus__id": ["exact"],
--                    "fieldset__id": ["exact"],
--                    "analyzer__id": ["exact"],
--                    "agent_config__id": ["exact"],
--                    "trigger": ["exact"],
--                    "creator__id": ["exact"],
--                    "source_template__id": ["exact"],
--                },
--            ),
-+            filterset_class=setup_filterset(CorpusActionFilter),
-             filter_args={
-                 "id": "id",
-                 "name": "name",
-```
-
-**File**: `config/graphql/document_types.py` (modified, +6/-1)
-```diff
-@@ -1078,7 +1078,12 @@ def processing_error(self, info: strawberry.Info) -> str | None:
-         description="Full traceback if processing failed",
-     )
-     def processing_error_traceback(self, info: strawberry.Info) -> str:
--        return coerce_str(getattr(self, "processing_error_traceback", None))
-+        return (
-+            core_permissions.resolve_diagnostics(
-+                self, info, "processing_error_traceback"
-+            )
-+            or ""
-+        )
- 
-     @strawberry.field(name="assignmentSet")
-     def assignment_set(
-```
-
-**File**: `config/graphql/extract_mutations.py` (modified, +8/-0)
-```diff
-@@ -1924,6 +1924,8 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
- 
-     Port of DeleteMetadataColumn.mutate
-     """
-+    from opencontractserver.extracts.services import MetadataService
-+
-     # @login_required (graphql_jwt) — inlined; see _mutate_CreateFieldset.
-     require_authenticated(info)
- 
-@@ -1957,6 +1959,12 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
-             return payload_cls(
-                 ok=False, message="Only manual entry columns can be deleted"
+@@ -1683,28 +1683,29 @@ def load(cells):
+             for cell in cells
+         }
+         # A cited passage opens in the document and corpus of its cell. Several documents
+-        # can share parser output, so each cell has the set of it to itself.
+-        parsed = defaultdict(list)
++        # can share parser output, so each cell has the set of it to itself. A page has
++        # one corpus, because it tells the documents apart by ID alone.
++        viewed = defaultdict(list)
+         for cell in cells:
+             corpus_id = cell.extract.corpus_id if cell.extract else None
+             for row in sources[cell.pk]:
+-                if row.structural_set is not None:
+-                    row.structural_set = copy(row.structural_set)
+-                    parsed[corpus_id].append((row, cell.document_id))
+-        for corpus_id, found in parsed.items():
++                row.structural_set = copy(row.structural_set)
++                viewed[corpus_id].append((row, cell.document_id))
++        for corpus_id, found in viewed.items():
++            parsed = [pair for pair in found if pair[0].structural_set is not None]
+             prefetch_related_objects(
+-                [row for row, _ in found],
++                [row for row, _ in parsed],
+                 AnnotationService.structural_document_prefetch(
+                     user=info.context.user,
+                     corpus_id=corpus_id,
+-                    document_id={document_id for _, document_id in found},
++                    document_id={document_id for _, document_id in parsed},
+                 ),
              )
-+        # Whoever may edit the corpus has no say over the results of an extract.
-+        if MetadataService.is_used_by_extract(column):
-+            return payload_cls(
-+                ok=False,
-+                message="An extract uses this field, so it cannot be deleted.",
-+            )
+-            for row, document_id in found:
++            for row, document_id in parsed:
+                 loaded = row.structural_set.documents.all()
+                 # What Django keeps for ``prefetch_related``, without the other copies.
+                 loaded._result_cache = [doc for doc in loaded if doc.pk == document_id]
+-        as_page(row for found in sources.values() for row in found)
++            as_page(row for row, _ in found)
+         return sources
  
-         column.delete()
-         return payload_cls(ok=True, message="Metadata field deleted successfully")
+     return answer_for_page(root, info, "sources", load) or []
 ```
 
-**File**: `config/graphql/extract_types.py` (modified, +15/-50)
+**File**: `opencontractserver/corpuses/models.py` (modified, +2/-1)
 ```diff
-@@ -48,16 +48,15 @@
-     visible_model_queryset,
- )
- from config.graphql.core.scalars import GenericScalar
--from config.graphql.filters import AnnotationFilter
-+from config.graphql.filters import AnnotationFilter, CorpusActionFilter
- from opencontractserver.analyzer.models import Analysis, Analyzer, GremlinEngine
- from opencontractserver.constants.extracts import MAX_FULL_DATACELL_LIST_LIMIT
--from opencontractserver.corpuses.models import CorpusAction, CorpusActionExecution
-+from opencontractserver.corpuses.models import CorpusActionExecution
- from opencontractserver.extracts.models import Column, Datacell, Extract, Fieldset
- from opencontractserver.notifications.models import Notification
--from opencontractserver.shared.services.authorization.labels import unscreened_labels
--from opencontractserver.shared.services.authorization.roles import (
--    is_creator,
--    site_admin,
-+from opencontractserver.shared.services.authorization.labels import (
-+    unscreened_labels,
-+    without_walled_labels,
- )
- from opencontractserver.shared.services.authorization.sources import (
-     analysis_details,
-@@ -68,17 +67,6 @@
- from opencontractserver.utils.ids import from_global_id
+@@ -604,7 +604,8 @@ def save(self, *args: Any, **kwargs: Any) -> None:
+                 .values_list("is_public", flat=True)
+                 .first()
+             )
+-            changed = previous is not None and previous != self.is_public
++            # There is no row yet if the ID was given, or if the first save was undone.
++            changed = self.is_public != bool(previous)
+             doc_ids: list[int] = []
+             if changed and self.is_public:
+                 doc_ids = check_publication(self, lock=True)
+```
+
+**File**: `opencontractserver/tests/permissioning/test_access_events.py` (modified, +34/-0)
+```diff
+@@ -112,6 +112,15 @@ def test_no_corpus_is_open_without_an_entry(self):
+             Corpus.objects.create(title="Open", creator=self.owner, is_public=True)
+         self.assertFalse(Corpus.objects.filter(title="Open").exists())
  
- 
--def _diagnostics(row, info, field: str) -> str | None:
--    """Logs name files and hosts, so not everyone who reads the results gets them.
--
--    The log of a cell also holds its prompt and the text it was looked up in.
--    """
--    user = info.context.user
--    if not (is_creator(user, row) or site_admin(user)):
--        return None
--    return coerce_str(getattr(row, field))
--
--
- def _get_datacell_qs(extract, user) -> Any:
-     """Return the permission-filtered, deterministically ordered queryset.
- 
-@@ -135,7 +123,10 @@ class AnalyzerType(Node):
-     )
-     created: datetime.datetime = strawberry.field(name="created", default=None)
-     modified: datetime.datetime = strawberry.field(name="modified", default=None)
--    manifest: GenericScalar | None = strawberry.field(name="manifest", default=None)
++    def test_saving_a_new_corpus_again_leaves_its_entry(self):
++        """The row went with the transaction, but the object has kept its ID."""
++        corpus = Corpus(title="Open", creator=self.owner, is_public=True)
++        with patch(RECORD, side_effect=RuntimeError), self.assertRaises(RuntimeError):
++            corpus.save()
++        corpus.save()
++        self.assertTrue(Corpus.objects.get(title="Open").is_public)
++        self.assertEqual(self.events("action"), [(MADE_PUBLIC,)])
 +
-+    @strawberry.field(name="manifest")
-+    def manifest(self, info: strawberry.Info) -> GenericScalar | None:
-+        return without_walled_labels(info.context.user, self)
+     def test_an_analysis(self):
+         analysis = Analysis.objects.create(
+             analyzer=Analyzer.objects.create(
+@@ -130,6 +139,31 @@ def test_an_analysis(self):
  
-     @strawberry.field(name="description")
-     def description(self, info: strawberry.Info) -> str:
-@@ -247,20 +238,7 @@ def corpusaction_set(
-             info=info,
-             args=kwargs,
-             node_type_name="CorpusActionType",
--            filterset_class=filterset_factory(
--                CorpusAction,
--                fields={
--                    "id": ["exact"],
--                    "name": ["exact", "icontains", "istartswith"],
--                    "corpus__id": ["exact"],
--                    "fieldset__id": ["exact"],
--                    "analyzer__id": ["exact"],
--                    "agent_config__id": ["exact"],
--                    "trigger": ["exact"],
--                    "creator__id": ["exact"],
--                    "source_template__id": ["exact"],
--                },
--            ),
-+            filterset_class=setup_filterset(CorpusActionFilter),
-             filter_args={
-                 "id": "id",
-                 "name": "name",
-@@ -1396,20 +1374,7 @@ def corpusaction_set(
-             info=info,
-             args=kwargs,
-             node_type_name="CorpusActionType",
--            filterset_class=filterset_factory(
--                CorpusAction,
--                fields={
--                    "id": ["exact"],
--                    "name": ["exact", "icontains", "istartswith"],
--                    "corpus__id": ["exact"],
--                    "fieldset__id": ["exact"],
--                    "analyzer__id": ["exact"],
--                    "agent_config__id": ["exact"],
--                    "trigger": ["exact"],
--                    "creator__id": ["exact"],
--                    "source_template__id": ["exact"],
--                },
--            ),
-+            filterset_class=setup_filterset(CorpusActionFilter),
-             filter_args={
-                 "id": "id",
-                 "name": "name",
-@@ -1859,7 +1824,7 @@ def data_definition(self, info: strawberry.Info) -> str:
+ @skipUnless(connection.vendor == "postgresql", "SQLite has no row locks")
+ class RaceTests(TransactionTestCase):
++    def test_a_role_that_an_older_copy_brings_back_leaves_an_entry(self):
++        User.objects.create_superuser("race-admin", password="x")
++        current, older = (User.objects.get(username="race-admin") for _ in range(2))
++        AuditEvent.objects.all().delete()
++
++        def save():
++            try:
++                older.save()
++            finally:
++                connection.close()
++
++        with ThreadPoolExecutor(1) as pool:
++            with transaction.atomic():
++                current.is_superuser = False
++                current.save()
++                second = pool.submit(save)
++                wait_for_a_blocked_query()
++            second.result(timeout=10)
++        self.assertTrue(User.objects.get(pk=current.pk).is_superuser)
++        changes = AuditEvent.objects.filter(action=ACCOUNT_CHANGED).order_by("pk")
++        self.assertEqual(
++            list(changes.values_list("detail", flat=True)),
++            [{"is_superuser": False}, {"is_superuser": True}],
++        )
++
+     def test_two_tasks_that_publish_one_analysis_leave_one_entry(self):
+         owner = User.objects.create_user("race-owner")
+         analysis = Analysis.objects.create(
+```
+
+**File**: `opencontractserver/tests/permissioning/test_page_costs.py` (modified, +27/-0)
+```diff
+@@ -293,6 +293,33 @@ def add(count):
+                 [{"rawText": document["title"], "document": document}],
+             )
  
-     @strawberry.field(name="stacktrace")
-     def stacktrace(self, info: strawberry.Info) -> str | None:
--        return _diagnostics(self, info, "stacktrace")
-+        return core_permissions.resolve_diagnostics(self, info, "stacktrace")
++    def test_a_source_opens_in_the_corpus_of_its_extract(self):
++        """Also if one list has extracts of two corpuses about the same document."""
++        other = Corpus.objects.create(title="Other", creator=self.owner)
++        second = Extract.objects.create(
++            name="Second", corpus=other, fieldset=self.schema, creator=self.owner
++        )
++        column = Column.objects.create(
++            name="Term", fieldset=self.schema, output_type="str", creator=self.owner
++        )
++        for extract in (self.extract, second):
++            Datacell.objects.create(
++                extract=extract,
++                column=column,
++                document=self.documents[0],
++                data={},
++                data_definition="str",
++                creator=self.owner,
++            ).sources.add(self.heading)
++        data, _ = self.ask("""{ datacells { edges { node {
++                extract { corpus { id } } fullSourceList { corpus { id } }
++            } } } }""")
++        edges = data["datacells"]["edges"]
++        self.assertEqual(len(edges), 2)
++        for edge in edges:
++            corpus = edge["node"]["extract"]["corpus"]
++            self.assertEqual(edge["node"]["fullSourceList"], [{"corpus": corpus}])
++
+     def test_schemas_in_use(self):
+         def add(count):
+             for number in range(count):
+```
+
+**File**: `opencontractserver/users/signals.py` (modified, +7/-3)
+```diff
+@@ -64,12 +64,16 @@ def record_group_membership(instance, action, reverse, pk_set, **kwargs):
  
-     approved_by: None | (
-         Annotated[UserType, strawberry.lazy("config.graphql.user_types")]
-@@ -1876,7 +1841,7 @@ def stacktrace(self, info: strawberry.Info) -> str | None:
-         description="Captured LLM message history for debugging extraction issues",
-     )
-     def llm_call_log(self, info: strawberry.Info) -> str | None:
--        return _diagnostics(self, info, "llm_call_log")
-+        return core_permissions.resolve_diagnostics(self, info, "llm_call_log")
- 
-     @strawberry.field(name="rows")
-     def rows(
-@@ -2012,7 +1977,7 @@ def corpus_action(
- 
-     @strawberry.field(name="importLog")
-     def im
+ @receiver(pre_save, sender=User)
+ def remember_account_flags(instance, raw, using, update_fields=None, **kwargs):
+-    """What the database holds, for ``record_account_flags``."""
++    """What the database holds, for ``record_account_flags``.
++
++    Locked until ``User.save`` is done. Otherwise a role that somebody else is taking away
++    would look unchanged here, and this save would bring it back without an entry.
++    """
+     saved = [f for f in ACCOUNT_FLAGS if update_fields is None or f in update_fields]
+     before = None
+     if saved and instance.pk is not None and not raw:
+-        rows = User._base_manager.using(using).filter(pk=instance.pk)
+-        before = rows.values(*saved).first()
++        rows = User._base_manager.using(using).select_for_update(no_key=True)
++        before = rows.filter(pk=instance.pk).values(*saved).first()
+     if before is None and not raw:  # A new account. It is active, and no more.
+         new = User()
+         before = {flag: getattr(new, flag) for flag in saved}
 ```
 
 ---
 
-### Incident Patch 3: `660da2bc` (2026-12-27)
-**Commit Message**: Sync mypy hook pins with the updated requirements
+### Incident Patch 2: `50da532e` (2026-12-28)
+**Commit Message**: fix(deps): bump @auth0/auth0-react from 2.31.0 to 2.32.0 in /frontend
 
-Dependabot bumped anthropic, preshed and django-tree-queries in
-requirements/ but does not update pre-commit additional_dependencies.
+Bumps [@auth0/auth0-react](https://github.com/auth0/auth0-react) from 2.31.0 to 2.32.0.
+- [Release notes](https://github.com/auth0/auth0-react/releases)
+- [Changelog](https://github.com/auth0/auth0-react/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/auth0/auth0-react/compare/v2.31.0...v2.32.0)
 
-Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01EwtJos341eLej4qZNPSaXA
+---
+updated-dependencies:
+- dependency-name: "@auth0/auth0-react"
+  dependency-version: 2.32.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `.pre-commit-config.yaml` (modified, +3/-3)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -117,7 +117,7 @@ repos:
-           - django-redis==7.0.0
-           - django-filter==26.2
-           - django-storages[boto3,google]==1.14.6
--          - django-tree-queries[admin]==0.29.0
-+          - django-tree-queries[admin]==0.32.0
-           - django-cte==5.0.1
-           - django-walls==0.2.0
-           - django-celery-beat==2.9.0
-@@ -160,10 +160,10 @@ repos:
-           # The shared data model types. Match requirements/base.txt.
-           - contract-data-model==0.1.1
-           # Match requirements/analyzers/claude_highlighter.txt (#2273).
--          - anthropic>=1.17.0,<2
-+          - anthropic>=2.24.0,<3
-           - spacy
-           # Match the tokenizer compatibility pin in requirements/base.txt.
--          - preshed==3.0.15
-+          - preshed==3.0.16
-           - tokenizers>=0.21,<0.23
-           - posthog==7.91.2
-           # Range matches requirements/base.txt's runtime pin exactly.
+@@ -8,7 +8,7 @@
+   },
+   "dependencies": {
+     "@apollo/client": "^3.13.8",
+-    "@auth0/auth0-react": "^2.31.0",
++    "@auth0/auth0-react": "^2.32.0",
+     "@dnd-kit/core": "^6.3.1",
+     "@dnd-kit/sortable": "^10.0.0",
+     "@dnd-kit/utilities": "^3.2.2",
 ```
 
-**File**: `changelog.d/mypy-hook-pins-dependabot.fixed.md` (added, +1/-0)
+**File**: `frontend/yarn.lock` (modified, +23/-18)
 ```diff
-@@ -0,0 +1 @@
-+- **mypy pre-commit hook pins match the runtime again** (`.pre-commit-config.yaml`): `anthropic` (`>=2.24.0,<3`), `preshed` (`3.0.16`) and `django-tree-queries` (`0.32.0`) now agree with `requirements/`. Dependabot does not update `additional_dependencies`, so the hook had been type-checking against different versions than the ones installed.
+@@ -52,27 +52,27 @@
+     bind-event-listener "^3.0.0"
+     raf-schd "^4.0.3"
+ 
+-"@auth0/auth0-auth-js@^1.17.0":
+-  version "1.18.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-auth-js/-/auth0-auth-js-1.18.0.tgz#c728323720b0f3bd051ecb7e254d59ce3d5c0d33"
+-  integrity sha512-3O3fo2IdToP8x1ZlpQy9/hl37E7Xz1/+bFZR/nLwbmb+zXQT1UYFST1/YY0fqHnqHG2zxzJfBhZ/I0ACjKjY5g==
++"@auth0/auth0-auth-js@^1.19.0":
++  version "1.19.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-auth-js/-/auth0-auth-js-1.19.0.tgz#afe7fe75bfb7d934f12797c8665680d0816750ee"
++  integrity sha512-hMxxZ6i4vpPtKZ0NwvcSXx+y2m9SIGRQu+aAvVIRi3pzAze9w+kB+0zm+6q5/PPwY3qwrLcGZnyC+gv0aSfOJw==
+   dependencies:
+-    jose "^6.0.8"
+-    openid-client "^6.8.0"
++    jose "^6.1.0"
++    openid-client "^6.9.1"
+ 
+-"@auth0/auth0-react@^2.31.0":
+-  version "2.31.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.31.0.tgz#e5395eba37bf0dae6908e693d7c70493b84f0ba3"
+-  integrity sha512-5zjM9434fgZ/loFK3g/qBPqnuloqhAJ8QoxXybyAAfarTj1JpW2mr1AiPsmwiIJ4IXIgVZIbT0llRtI3r6s/xA==
++"@auth0/auth0-react@^2.32.0":
++  version "2.32.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.32.0.tgz#b7fdd4447a76486425b0c9909d5fd7320226df23"
++  integrity sha512-GzZY9IyMWjM4P7BMReSMU1aQb9Sm0Xv0eeauIDCSJQN8+40bYGbN9uy6adgelkFVSMhSeKTdBOapjuKVrLvK0g==
+   dependencies:
+-    "@auth0/auth0-spa-js" "^2.31.0"
++    "@auth0/auth0-spa-js" "^2.32.0"
+ 
+-"@auth0/auth0-spa-js@^2.31.0":
+-  version "2.31.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.31.0.tgz#357cfd79241a903e46b5eb1bb507c183eb7d2b47"
+-  integrity sha512-/9HaDEuJtOm15IB1EyXMyvYr1b2IMzg6TvnVKgB0B592h9or2SH9/6w4vJnR2NkKoKYLk7aL9fQrTVIfHhHSNQ==
++"@auth0/auth0-spa-js@^2.32.0":
++  version "2.32.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.32.0.tgz#4423728c53c44f19549e66774bafce1f3c78af04"
++  integrity sha512-H7LxRXhIeIO3Psq8QfP3J1CzY1ulwFZjtTCJguZjvFdEFVkygbqvFKoBgdmW+pOCN5eYkTHRPF707ajj4hZg5w==
+   dependencies:
+-    "@auth0/auth0-auth-js" "^1.17.0"
++    "@auth0/auth0-auth-js" "^1.19.0"
+     browser-tabs-lock "^1.3.0"
+     dpop "^2.1.1"
+     es-cookie "~1.3.2"
+@@ -3877,7 +3877,12 @@ jest-util@30.5.1:
+     graceful-fs "^4.2.11"
+     picomatch "^4.0.3"
+ 
+-jose@^6.0.8, jose@^6.2.18:
++jose@^6.1.0:
++  version "6.3.1"
++  resolved "https://registry.yarnpkg.com/jose/-/jose-6.3.1.tgz#3c46d409ff86f98dd90a33e0c33976f1199df2ef"
++  integrity sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==
++
++jose@^6.2.18:
+   version "6.3.0"
+   resolved "https://registry.yarnpkg.com/jose/-/jose-6.3.0.tgz#2dfa63a74d88131f4a0ff1db641422e7fd733d74"
+   integrity sha512-LlJZRLi7aBKfJWPFaikQ28HrxWWDU6a0j6zW0L/N+4rpZ5zdTWuf6QlBwGlsJufZuh/rajqt1Hx4JIZ6LaSqFg==
+@@ -4794,7 +4799,7 @@ obug@^3.0.0:
+   resolved "https://registry.yarnpkg.com/obug/-/obug-3.0.0.tgz#2ddfc17d1c1dd8c825eebd127099da307c919299"
+   integrity sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==
+ 
+-openid-client@^6.8.0:
++openid-client@^6.9.1:
+   version "6.9.1"
+   resolved "https://registry.yarnpkg.com/openid-client/-/openid-client-6.9.1.tgz#7dc06596d0d2f51fc492769fa0201b8849131206"
+   integrity sha512-wysSRjtNRRpu1S/HCVaQ7LRPSNc42lhS1szB1SihVTcA2kAarpzKyvAd+sjFX41ky7iDblGerORC8ASwpt3zqA==
+```
+
+---
+
+### Incident Patch 3: `e02eba2e` (2026-12-29)
+**Commit Message**: Merge pull request #2890 from Open-Source-Legal/dependabot/npm_and_yarn/frontend/use-debounce-10.1.3
+
+fix(deps): bump use-debounce from 10.1.2 to 10.1.3 in /frontend
+
+**File**: `frontend/package.json` (modified, +1/-1)
+```diff
+@@ -75,7 +75,7 @@
+     "styled-components": "^6.7.0",
+     "tiptap-markdown": "^0.9.0",
+     "typescript": "^7.1.2",
+-    "use-debounce": "^10.1.2",
++    "use-debounce": "^10.1.3",
+     "uuid": "^14.0.3",
+     "vite": "^8.4.5"
+   },
+```
+
+**File**: `frontend/yarn.lock` (modified, +4/-4)
+```diff
+@@ -6122,10 +6122,10 @@ use-composed-ref@^1.3.0:
+   resolved "https://registry.yarnpkg.com/use-composed-ref/-/use-composed-ref-1.4.0.tgz#09e023bf798d005286ad85cd20674bdf5770653b"
+   integrity sha512-djviaxuOOh7wkj0paeO1Q/4wMZ8Zrnag5H6yBvzN7AKKe8beOaED9SF5/ByLqsku8NP4zQqsvM2u3ew/tJK8/w==
+ 
+-use-debounce@^10.1.2:
+-  version "10.1.2"
+-  resolved "https://registry.yarnpkg.com/use-debounce/-/use-debounce-10.1.2.tgz#151a1f2fe2432ab3b9b59241883b9a2c1356bcfa"
+-  integrity sha512-q+nNvuiazCf7pr1OAj/pnQQC7fR/pusukkaH0X7cWyAWyqt6E4/Pz4YGeI+6RtGTWkrucat2AHT9Pa5BDOfyXA==
++use-debounce@^10.1.3:
++  version "10.1.3"
++  resolved "https://registry.yarnpkg.com/use-debounce/-/use-debounce-10.1.3.tgz#205015940fd72f2d94cc0f403e7d62287e6b6ffd"
++  integrity sha512-lhvCO7O8m4vNztfFBL7I3Ox7XEXRgJ14md7Li6lHE3kWVEjLU2afCBD/uDCABJxxLDiAGcKWWHsKT+nV0IrBWg==
+ 
+ use-isomorphic-layout-effect@^1.1.1, use-isomorphic-layout-effect@^1.2.0:
+   version "1.2.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2869** (2026-12-27): Read PNG authority sources through the pipeline; enable Gotenberg by default (@JSv4)
-- **PR #2868** (2026-12-27): Remove the automatic Claude PR review workflow (@JSv4)
-- **PR #2867** (2026-12-27): Improve Service Layer (@JSv4)
-- **PR #2866** (2026-12-27): Remove unused frontend and backend dependencies (@JSv4)
-- **PR #2865** (2026-12-27): Sync mypy hook pins with the updated requirements (@JSv4)
-- **PR #2864** (2026-12-27): Hash client addresses with a random salt per installation (@JSv4)
+- **PR #2898** (2026-12-29): Continue Consolidation and Centralization of Permissioning (@JSv4)
+- **PR #2897** (2026-12-29): Tell the article of a corpus apart by its path, and save it there (@JSv4)
+- **PR #2896** (2026-12-29): Let the tests that need an empty table start on a database that was only migrated (@JSv4)
+- **PR #2895** (2026-12-29): Leave out only the article of an archive, not every document with its title (@JSv4)
+- **PR #2894** (2026-12-29): fix(deps): bump @auth0/auth0-react from 2.31.0 to 2.32.0 in /frontend (@dependabot[bot])
+- **PR #2893** (2026-12-29): fix(deps): bump posthog-js from 1.467.2 to 1.467.13 in /frontend (@dependabot[bot])
 
 ---
 
@@ -2122,31 +1961,50 @@ Claude-Session: https://claude.ai/code/session_01EwtJos341eLej4qZNPSaXA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OCR of PNG authority sources in production
+## X. Close three gaps that the last fixes left
 
 **RULE**:
-When implementing operations in `changelog.d/pytesseract-production.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config/graphql/extract_types.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26a445f0`: OCR of PNG authority sources in production. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7e636e9`: Close three gaps that the last fixes left. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/pytesseract-production.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/graphql/extract_types.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
+        # can share parser output, so each cell has the set of it to itself. A page has
+        # one corpus, because it tells the documents apart by ID alone.
+        viewed = defaultdict(list)
+                row.structural_set = copy(row.structural_set)
+                viewed[corpus_id].append((row, cell.document_id))
+        for corpus_id, found in viewed.items():
+            parsed = [pair for pair in found if pair[0].structural_set is not None]
+                [row for row, _ in parsed],
+                    document_id={document_id for _, document_id in parsed},
+            for row, document_id in parsed:
+            as_page(row for row, _ in found)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        # can share parser output, so each cell has the set of it to itself.
+        parsed = defaultdict(list)
+                if row.structural_set is not None:
+                    row.structural_set = copy(row.structural_set)
+                    parsed[corpus_id].append((row, cell.document_id))
+        for corpus_id, found in parsed.items():
+                [row for row, _ in found],
+                    document_id={document_id for _, document_id in found},
+            for row, document_id in found:
+        as_page(row for found in sources.values() for row in found)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26a445f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7e636e9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

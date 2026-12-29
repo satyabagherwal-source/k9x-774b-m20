@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "ac8e7494",
+    "sourceVersion": "eddf8b5f",
     "license": "MIT",
-    "contentHash": "cdbb4d6e14153b8ebde34d5532f014f51037523d17b4d273677940fd1137ae1e",
-    "lastHarvestedAt": "2026-12-27T20:35:37.813Z",
+    "contentHash": "b2a1d699d34dbfc2e86fc1bdf0729059f8aa4386d651a77f46b008fabe976023",
+    "lastHarvestedAt": "2026-12-29T08:02:42.737Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -9363,10 +9363,10 @@
     "repository": "fb55/htmlparser2",
     "platform": "github",
     "sourceUrl": "https://github.com/fb55/htmlparser2",
-    "sourceVersion": "48811477",
+    "sourceVersion": "6a83b603",
     "license": "MIT",
-    "contentHash": "2b488b2104ac46b9fd7cff60396fa4418d061fc4d6d1c953e4913501715c9ce5",
-    "lastHarvestedAt": "2026-12-21T06:07:11.761Z",
+    "contentHash": "60d0613f114d506622f940188574181e55f0a1ad934c1451452396ee513ff883",
+    "lastHarvestedAt": "2026-12-29T08:03:20.727Z",
     "learningId": "learn-github-fb55-htmlparser2"
   },
   "inikulin-parse5": {
@@ -15708,5 +15708,15 @@
     "contentHash": "9f0020cf53edec8545b4def9d40f3ddbad7b5375a9d3088ec594fbb61fdb2d97",
     "lastHarvestedAt": "2026-12-28T22:39:20.720Z",
     "learningId": "learn-huggingface-sand-ai-magi-2"
+  },
+  "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k": {
+    "repository": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "sourceVersion": "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k",
+    "license": "Open-Source",
+    "contentHash": "152f633155f8b829842f5db5a45694b8a573b0b3382a6bd2326063b6b256edab",
+    "lastHarvestedAt": "2026-12-29T08:03:02.918Z",
+    "learningId": "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k"
   }
 }

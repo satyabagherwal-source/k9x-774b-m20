@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T07:43:29.111Z",
-    "lastVerified": "2026-12-29T07:43:29.111Z",
+    "lastChecked": "2026-12-29T08:03:25.160Z",
+    "lastVerified": "2026-12-29T08:03:25.160Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -310,8 +310,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T07:04:09.703Z",
-    "lastVerified": "2026-12-29T07:04:09.703Z",
+    "lastChecked": "2026-12-29T08:02:33.912Z",
+    "lastVerified": "2026-12-29T08:02:33.912Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -946,9 +946,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-27T23:51:56.901Z",
+    "lastChecked": "2026-12-29T08:02:26.470Z",
     "revisionIdentifier": "35544ff7",
-    "lastVerified": "2026-12-27T23:51:56.901Z"
+    "lastVerified": "2026-12-29T08:02:26.470Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -1636,12 +1636,12 @@
     "revisionIdentifier": "af2170e9"
   },
   "sigstore-cosign": {
-    "name": "sigstore/cosign",
+    "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T00:03:30.411Z",
-    "lastVerified": "2026-12-29T00:03:30.411Z",
+    "lastChecked": "2026-12-29T08:02:29.032Z",
+    "lastVerified": "2026-12-29T08:02:29.032Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1650,7 +1650,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7fb3d119"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -6842,14 +6843,14 @@
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-27T20:35:36.091Z",
-    "lastVerified": "2026-12-27T20:35:36.091Z",
+    "lastChecked": "2026-12-29T08:02:38.293Z",
+    "lastVerified": "2026-12-29T08:02:38.293Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "cdbb4d6e14153b8ebde34d5532f014f51037523d17b4d273677940fd1137ae1e",
+    "contentHash": "b2a1d699d34dbfc2e86fc1bdf0729059f8aa4386d651a77f46b008fabe976023",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10110,6 +10111,47 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 16,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fb55-htmlparser2": {
+    "name": "fb55/htmlparser2",
+    "officialUrl": "https://github.com/fb55/htmlparser2",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T08:02:26.341Z",
+    "lastVerified": "2026-12-29T08:02:26.341Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fb55-htmlparser2",
+    "contentHash": "60d0613f114d506622f940188574181e55f0a1ad934c1451452396ee513ff883",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kruszoneq-macusb": {
+    "name": "macUSB",
+    "officialUrl": "https://github.com/Kruszoneq/macUSB",
+    "lastChecked": "2026-12-29T08:02:23.879Z",
+    "revisionIdentifier": "777ed534",
+    "lastVerified": "2026-12-29T08:02:23.879Z"
+  },
+  "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k": {
+    "name": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "officialUrl": "https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-29T08:02:19.081Z",
+    "lastVerified": "2026-12-29T08:02:19.081Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-timm-tf_efficientnetv2_s-in21k_ft_in1k",
+    "contentHash": "152f633155f8b829842f5db5a45694b8a573b0b3382a6bd2326063b6b256edab",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

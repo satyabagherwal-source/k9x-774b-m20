@@ -25288,5 +25288,17 @@
     "downloads": 0,
     "qualityScore": 1690,
     "discoveredAt": "2026-12-28T22:37:05.887Z"
+  },
+  {
+    "name": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "fullName": "timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "url": "https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: timm/tf_efficientnetv2_s.in21k_ft_in1k (21 likes, 10470159 downloads)",
+    "likes": 21,
+    "downloads": 10470159,
+    "qualityScore": 2210,
+    "discoveredAt": "2026-12-29T08:00:04.983Z"
   }
 ]

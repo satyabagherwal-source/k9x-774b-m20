@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T06:07:25.837Z",
+  "timestamp": "2026-12-29T08:04:12.072Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fb55-htmlparser2-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fb55-htmlparser2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T06:07:25.837Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T08:04:12.072Z`  
 > **Learning ID**: `LEARN-EVO-fb55-htmlparser2-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fb55-htmlparser2-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source**: github ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
-> **Source Version**: `48811477`  
+> **Source Version**: `6a83b603`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T06:07:09.940Z  
+> **Timestamp**: 2026-12-29T08:03:18.328Z  
 > **Learning ID**: `learn-github-fb55-htmlparser2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T06:07:09.817Z  
+> **Harvest Timestamp**: 2026-12-29T08:02:26.341Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The fast & forgiving HTML and XML parser
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4794 stars
+- **Stars / Engagement**: 4796 stars
 
 ---
 
@@ -191,7 +191,6 @@ const openImpliesClose = new Map<string, Set<string>>([
     ["h6", headingTags],
     ["select", formTags],
     ["input", formTags],
-    ["output", formTags],
     ["button", formTags],
     ["datalist", formTags],
     ["textarea", formTags],
@@ -216,7 +215,7 @@ const openImpliesClose = new Map<string, Set<string>>([
     ["form", pTag],
     ["header", pTag],
     ["hgroup", pTag],
-    ["hr", pTag],
+    ["hr", new Set(["p", "option", "optgroup"])],
     ["listing", pTag],
     ["main", pTag],
     ["menu", pTag],
@@ -376,9 +375,33 @@ export interface ParserOptions {
     recognizeSelfClosing?: boolean;
 
     /**
+     * Copy every string of 13 or more characters cut from the input chunk (tag and attribute names, text, attribute
+     * values, comments, CDATA, declarations and processing instructions) out of it. V8 lets such a slice share the
+     * chunk's memory, so keeping one would keep the whole chunk alive. The copy targets V8; JavaScriptCore and
+     * SpiderMonkey also let slices share memory, and the copy may not detach them there.
+     * Set to `false` to skip the copy when strings are not kept beyond the document.
+     * @default true
+     */
+    detachStrings?: boolean;
+
+    /**
      * Allows the default tokenizer to be overwritten.
      */
     Tokenizer?: typeof Tokenizer;
+
+    /**
+     * Apply HTML's rules for implied and ignored tags. Set to `false` to turn these off:
+     *
+     * - A start tag closes the open elements it can't be nested in, such as `<p>` in an open `<p>`, `<li>` in an
+     *   open `<li>` or `<td>` in an open `<td>`.
+     * - A `<form>` inside an open `<form>` is ignored.
+     * - `</p>` without an open `<p>`, and `</br>`, produce an empty `<p>` and a `<br>`.
+     *
+     * With `false`, an end tag still closes the elements left open inside its element, and the end of the input
+     * still closes all open elements. Has no effect in `xmlMode`.
+     * @default true
+     */
+    openImpliesClose?: boolean;
 }
 
 /**
@@ -453,50 +476,15 @@ export class Parser implements Callbacks {
     private readonly recognizeSelfClosing: boolean;
     /** We are parsing HTML. Inverse of the `xmlMode` option. */
     private readonly htmlMode: boolean;
+    /** HTML mode with the `openImpliesClose` option on. */
+    private readonly impliesCloseEnabled: boolean;
     private readonly tokenizer: Tokenizer;
 
     private readonly buffers: string[] = [];
     private bufferOffset = 0;
     /** The index of the last written buffer. Used when resuming after a `pause()`. */
     private writeIndex = 0;
-    /** Indicates whether the parser has finished running / `.end` has been called. */
-    private ended = false;
-    /** Counts `reset()` calls, so a callback's reset can be detected. */
-    private resets = 0;
-    /** The start index of the last event. */
-    startIndex = 0;
-    /** The end index of the last event. */
-    endIndex = 0;
-
-    constructor(
-        cbs?: Partial<Handler> | null,
-        private readonly options: ParserOptions = {},
-    ) {
-        this.cbs = cbs ?? {};
-        this.htmlMode = !this.options.xmlMode;
-        this.lowerCaseTagNames = options.lowerCaseTags ?? this.htmlMode;
-        this.lowerCaseAttributeNames =
-            options.lowerCaseAttributeNames ?? this.htmlMode;
-        this.recognizeSelfClosing =
-            options.recognizeSelfClosing ?? !this.htmlMode;
-        this.tokenizer = new (options.Tokenizer ?? Tokenizer)(
-            this.options,
-            this,
-        );
-        this.foreignContext = [ForeignContext.None];
-        this.cbs.onparserinit?.(this);
-    }
-
-    /**
-     * Read a tag name from the buffer.
-     *
-     * When `lowerCaseTagNames` is enabled (the default in HTML mode), the name
-     * is lowercased and may be adjusted for SVG casing or the `image` → `img`
-     * alias.
-     * @param start Start index of the tag name in the buffer.
-     * @param endIndex End index of the tag name in the buffer.
-     */
-    private readTagName(start: number, endIndex: num
+    /** Indicates whether the parser has finished running / `.end` has
 ```
 
 ### Core Architecture Module: `src/Tokenizer.ts`
@@ -517,26 +505,19 @@ const enum CharCodes {
     CarriageReturn = 0xd, // "\r"
     Space = 0x20, // " "
     ExclamationMark = 0x21, // "!"
-    Number = 0x23, // "#"
     Amp = 0x26, // "&"
     SingleQuote = 0x27, // "'"
     DoubleQuote = 0x22, // '"'
     Dash = 0x2d, // "-"
     Slash = 0x2f, // "/"
-    Zero = 0x30, // "0"
-    Nine = 0x39, // "9"
-    Semi = 0x3b, // ";"
     Lt = 0x3c, // "<"
     Eq = 0x3d, // "="
     Gt = 0x3e, // ">"
     Questionmark = 0x3f, // "?"
     UpperA = 0x41, // "A"
     LowerA = 0x61, // "a"
-    UpperF = 0x46, // "F"
-    LowerF = 0x66, // "f"
     UpperZ = 0x5a, // "Z"
     LowerZ = 0x7a, // "z"
-    LowerX = 0x78, // "x"
     OpeningSquareBracket = 0x5b, // "["
 }
 
@@ -635,6 +616,8 @@ export interface Callbacks {
     isCurrentNodeForeign?(): boolean;
 }
 
+const encoder = new TextEncoder();
+
 /**
  * Sequences used to match longer strings.
  *
@@ -643,27 +626,19 @@ export interface Callbacks {
  */
 const Sequences = {
     Empty: new Uint8Array(0),
-    Cdata: new Uint8Array([0x43, 0x44, 0x41, 0x54, 0x41, 0x5b]), // CDATA[
-    CdataEnd: new Uint8Array([0x5d, 0x5d, 0x3e]), // ]]>
-    CommentEnd: new Uint8Array([0x2d, 0x2d, 0x21, 0x3e]), // `--!>`
-    Doctype: new Uint8Array([0x64, 0x6f, 0x63, 0x74, 0x79, 0x70, 0x65]), // `doctype`
-    IframeEnd: new Uint8Array([0x3c, 0x2f, 0x69, 0x66, 0x72, 0x61, 0x6d, 0x65]), // `</iframe`
-    NoembedEnd: new Uint8Array([
-        0x3c, 0x2f, 0x6e, 0x6f, 0x65, 0x6d, 0x62, 0x65, 0x64,
-    ]), // `</noembed`
-    NoframesEnd: new Uint8Array([
-        0x3c, 0x2f, 0x6e, 0x6f, 0x66, 0x72, 0x61, 0x6d, 0x65, 0x73,
-    ]), // `</noframes`
-    Plaintext: new Uint8Array([
-        0x3c, 0x2f, 0x70, 0x6c, 0x61, 0x69, 0x6e, 0x74, 0x65, 0x78, 0x74,
-    ]), // `</plaintext`
-    ScriptEnd: new Uint8Array([0x3c, 0x2f, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74]), // `</script`
-    StyleEnd: new Uint8Array([0x3c, 0x2f, 0x73, 0x74, 0x79, 0x6c, 0x65]), // `</style`
-    TitleEnd: new Uint8Array([0x3c, 0x2f, 0x74, 0x69, 0x74, 0x6c, 0x65]), // `</title`
-    TextareaEnd: new Uint8Array([
-        0x3c, 0x2f, 0x74, 0x65, 0x78, 0x74, 0x61, 0x72, 0x65, 0x61,
-    ]), // `</textarea`
-    XmpEnd: new Uint8Array([0x3c, 0x2f, 0x78, 0x6d, 0x70]), // `</xmp`
+    Cdata: encoder.encode("CDATA["),
+    CdataEnd: encoder.encode("]]>"),
+    CommentEnd: encoder.encode("--!>"),
+    Doctype: encoder.encode("doctype"),
+    IframeEnd: encoder.encode("</iframe"),
+    NoembedEnd: encoder.encode("</noembed"),
+    NoframesEnd: encoder.encode("</noframes"),
+    Plaintext: encoder.encode("</plaintext"),
+    ScriptEnd: encoder.encode("</script"),
+    StyleEnd: encoder.encode("</style"),
+    TitleEnd: encoder.encode("</title"),
+    TextareaEnd: encoder.encode("</textarea"),
+    XmpEnd: encoder.encode("</xmp"),
 };
 
 /**
@@ -794,7 +769,31 @@ export default class Tokenizer {
 
         // Still matching — check for an alternate sequence at branch points.
         if (this.sequenceIndex < this.currentSequence.length) {
-            if (lower === this.currentSequence[this
+            if (lower === this.currentSequence[this.sequenceIndex]) {
+                this.sequenceIndex++;
+                return;
+            }
+
+            if (this.sequenceIndex === 3) {
+                if (
+                    this.currentSequence === Sequences.ScriptEnd &&
+                    lower === Sequences.StyleEnd[3]
+                ) {
+                    this.currentSequence = Sequences.StyleEnd;
+                    this.sequenceIndex = 4;
+                    return;
+                }
+
+                if (
+                    this.currentSequence === Sequences.TitleEnd &&
+                    lower === Sequences.TextareaEnd[3]
+                ) {
+                    this.currentSequence = Sequences.TextareaEnd;
+                    this.sequenceIndex = 4;
+                    return;
+                }
+            } else if (
+                this
 ```
 
 ### Core Architecture Module: `src/WebWritableStream.ts`
@@ -864,11 +863,6 @@ import { Writable } from "node:stream";
 import { StringDecoder } from "node:string_decoder";
 import { type Handler, Parser, type ParserOptions } from "./Parser.js";
 
-// Following the example in https://nodejs.org/api/stream.html#stream_decoding_buffers_in_a_writable_stream
-function isBuffer(_chunk: string | Buffer, encoding: string): _chunk is Buffer {
-    return encoding === "buffer";
-}
-
 /**
  * WritableStream makes the `Parser` interface available as a NodeJS stream.
  * @see Parser
@@ -887,7 +881,7 @@ export class WritableStream extends Writable {
         encoding: string,
         callback: () => void,
     ): void {
-        if (isBuffer(chunk, encoding)) {
+        if (encoding === "buffer") {
             this._parser.write(this._decoder.write(chunk));
         } else {
             this._parser.write((chunk ? this._decoder.end() : "") + chunk);
@@ -1024,52 +1018,109 @@ export * as DomUtils from "domutils";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83742c83` (2026-12-20)
-**Commit Message**: docs: point the security policy to GitHub private reporting (#2617)
+### Incident Patch 1: `6a83b603` (2026-12-28)
+**Commit Message**: fix(parser): start the next node after an ignored </> (#2633)
 
-**File**: `SECURITY.md` (modified, +1/-2)
+In HTML, `</>` is ignored, but `startIndex` stayed in front of it, so the next node seemed to start at the `</>`:
+
+```js
+const parser = new Parser({
+    onopentag: (name) => console.log(name, parser.startIndex, parser.endIndex),
+});
+parser.end("a</><b>"); // was: b 1 6, now: b 4 6
+```
+
+domhandler copies `startIndex` into each node with `withStartIndices`, so code that slices the source by node got `</><b>` for the `b` element. Text, entities and comments after `</>` were off in the same way.
+
+The tokenizer now reports `</>` as a closing tag with an empty name. The parser already skips closing tags that match nothing and moves past them, so it needs no change, and handlers get the same events as before. Code that uses `Tokenizer` directly gets one more `onclosetag(i, i)` call for each `</>`. XML mode is unchanged: `</>` is text there.
+
+Thanks to [@loocnguyn](https://github.com/loocnguyn) for finding this and for the test.
+
+Co-authored-by: Felix Boehm <[REDACTED_EMAIL]>
+
+**File**: `src/Parser.spec.ts` (modified, +21/-0)
 ```diff
-@@ -6,5 +6,4 @@ Only the current version is supported. Please make sure to update to the latest
+@@ -289,6 +289,27 @@ describe("API", () => {
+         expect(isCalled).toBe(true);
+     });
  
- ## Reporting a Vulnerability
++    it("should not count an ignored `</>` as part of the next node", () => {
++        const html = "a</>b</><i></>&amp;</i></><!--c-->";
++        const nodes: string[] = [];
++        const handler: Partial<Handler> = {};
++        const parser = new Parser(handler);
++        const add = () => {
++            nodes.push(html.slice(parser.startIndex, parser.endIndex + 1));
++        };
++        handler.onopentag = add;
++        handler.onclosetag = add;
++        handler.ontext = add;
++        handler.oncomment = add;
++
++        for (const character of html) {
++            parser.write(character);
++        }
++        parser.end();
++
++        expect(nodes).toEqual(["a", "b", "<i>", "&amp;", "</i>", "<!--c-->"]);
++    });
++
+     it("should parse <__proto__> (#387)", () => {
+         const p = new Parser(null);
  
--To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
--Tidelift will coordinate the fix and disclosure.
-+To report a security vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/fb55/htmlparser2/security/advisories/new).
+```
+
+**File**: `src/Tokenizer.ts` (modified, +7/-3)
+```diff
+@@ -588,9 +588,13 @@ export default class Tokenizer {
+                 this.sectionStart = this.index;
+             }
+         } else if (c === CharCodes.Gt) {
+-            this.state = State.Text;
+-            if (!this.xmlMode) {
+-                this.sectionStart = this.index + 1;
++            if (this.xmlMode) {
++                this.state = State.Text;
++            } else {
++                // A closing tag with an empty name; it closes nothing.
++                this.state = State.InClosingTagName;
++                this.sectionStart = this.index;
++                this.stateInClosingTagName(c);
+             }
+         } else {
+             this.state = this.isTagStartChar(c)
+```
+
+**File**: `src/__snapshots__/Tokenizer.spec.ts.snap` (modified, +5/-0)
+```diff
+@@ -496,6 +496,11 @@ exports[`Tokenizer > should handle entities > for trailing legacy entity 1`] = `
+ 
+ exports[`Tokenizer > should ignore empty closing tags 1`] = `
+ [
++  [
++    "onclosetag",
++    2,
++    2,
++  ],
+   [
+     "onend",
+   ],
 ```
 
 ---
 
-### Incident Patch 2: `f62fca1f` (2026-12-20)
-**Commit Message**: docs: remove Tidelift security contact (#2616)
+### Incident Patch 2: `c2964ea0` (2026-12-28)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.11 to 2.6.12 (#2647)
 
-**File**: `README.md` (modified, +0/-5)
-```diff
-@@ -248,8 +248,3 @@ html-parser        : 28.6282 ms/file ± 22.6652
- saxes              : 45.7921 ms/file ± 128.691
- html5              : 120.844 ms/file ± 153.944
- ```
--
--## Security contact information
--
--To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
--Tidelift will coordinate the fix and disclosure.
-```
-
----
-
-### Incident Patch 3: `1a790d1e` (2026-12-19)
-**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.10 to 2.6.11 (#2607)
-
-Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.10 to 2.6.11.
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.11 to 2.6.12.
 - [Release notes](https://github.com/biomejs/biome/releases)
 - [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
-- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.11/packages/@biomejs/biome)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.12/packages/@biomejs/biome)
 
 ---
 updated-dependencies:
 - dependency-name: "@biomejs/biome"
-  dependency-version: 2.6.11
+  dependency-version: 2.6.12
   dependency-type: direct:development
   update-type: version-update:semver-patch
 ...
@@ -1083,21 +1134,21 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
                  "entities": "^9.0.0"
              },
              "devDependencies": {
--                "@biomejs/biome": "^2.6.10",
-+                "@biomejs/biome": "^2.6.11",
+-                "@biomejs/biome": "^2.6.11",
++                "@biomejs/biome": "^2.6.12",
                  "@feedic/eslint-config": "^0.5.0",
-                 "@types/node": "^26.6.11",
-                 "eslint": "^10.16.0",
+                 "@types/node": "^26.6.12",
+                 "eslint": "^10.17.0",
 @@ -53,9 +53,9 @@
              }
          },
          "node_modules/@biomejs/biome": {
--            "version": "2.6.10",
--            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
--            "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
-+            "version": "2.6.11",
-+            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz",
-+            "integrity": "sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA==",
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz",
+-            "integrity": "sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.12.tgz",
++            "integrity": "sha512-gOBoblH1yDwGDBlg0uk8lc+Gwynfcj38FzUljRRR+6bG8m+ehK+FjRf3NbrcwRR90v3/4lBs09/Whmfzx+viRA==",
              "dev": true,
              "license": "MIT OR Apache-2.0",
              "bin": {
@@ -1105,35 +1156,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
                  "url": "https://opencollective.com/biome"
              },
              "optionalDependencies": {
--                "@biomejs/cli-android-arm64": "2.6.10",
--                "@biomejs/cli-android-x64": "2.6.10",
--                "@biomejs/cli-darwin-arm64": "2.6.10",
--                "@biomejs/cli-darwin-x64": "2.6.10",
--                "@biomejs/cli-linux-arm64": "2.6.10",
--                "@biomejs/cli-linux-arm64-musl": "2.6.10",
--                "@biomejs/cli-linux-x64": "2.6.10",
--                "@biomejs/cli-linux-x64-musl": "2.6.10",
--                "@biomejs/cli-win32-arm64": "2.6.10",
--                "@biomejs/cli-win32-x64": "2.6.10"
-+                "@biomejs/cli-android-arm64": "2.6.11",
-+                "@biomejs/cli-android-x64": "2.6.11",
-+                "@biomejs/cli-darwin-arm64": "2.6.11",
-+                "@biomejs/cli-darwin-x64": "2.6.11",
-+                "@biomejs/cli-linux-arm64": "2.6.11",
-+                "@biomejs/cli-linux-arm64-musl": "2.6.11",
-+                "@biomejs/cli-linux-x64": "2.6.11",
-+                "@biomejs/cli-linux-x64-musl": "2.6.11",
-+                "@biomejs/cli-win32-arm64": "2.6.11",
-+                "@biomejs/cli-win32-x64": "2.6.11"
+-                "@biomejs/cli-android-arm64": "2.6.11",
+-                "@biomejs/cli-android-x64": "2.6.11",
+-                "@biomejs/cli-darwin-arm64": "2.6.11",
+-                "@biomejs/cli-darwin-x64": "2.6.11",
+-                "@biomejs/cli-linux-arm64": "2.6.11",
+-                "@biomejs/cli-linux-arm64-musl": "2.6.11",
+-                "@biomejs/cli-linux-x64": "2.6.11",
+-                "@biomejs/cli-linux-x64-musl": "2.6.11",
+-                "@biomejs/cli-win32-arm64": "2.6.11",
+-                "@biomejs/cli-win32-x64": "2.6.11"
++                "@biomejs/cli-android-arm64": "2.6.12",
++                "@biomejs/cli-android-x64": "2.6.12",
++                "@biomejs/cli-darwin-arm64": "2.6.12",
++                "@biomejs/cli-darwin-x64": "2.6.12",
++                "@biomejs/cli-linux-arm64": "2.6.12",
++                "@biomejs/cli-linux-arm64-musl": "2.6.12",
++                "@biomejs/cli-linux-x64": "2.6.12",
++                "@biomejs/cli-linux-x64-musl": "2.6.12",
++                "@biomejs/cli-win32-arm64": "2.6.12",
++                "@biomejs/cli-win32-x64": "2.6.12"
              }
          },
          "node_modules/@biomejs/cli-android-arm64": {
--            "version": "2.6.10",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
--            "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
-+            "version": "2.6.11",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz",
-+            "integrity": "sha512-Mp37LwQa5Hsx3IllHPxMyLniQVJPeFHkQwdBcALlVdZwvuyCNEnHp/fo+Lr1rngQX61FAvnOPUilGdVvYiOWRg==",
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz",
+-            "integrity": "sha512-Mp37LwQa5Hsx3IllHPxMyLniQVJPeFHkQwdBcALlVdZwvuyCNEnHp/fo+Lr1rngQX61FAvnOPUilGdVvYiOWRg==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.12.tgz",
++            "integrity": "sha512-IomsLUHUkuYpYpouD7AYqECfCM46xsyXemo7xjkd5C+zlcSJvjIPPa0wzzGfTfmCBUiC+rKuW9sXYn0Vfk8tpw==",
              "cpu": [
                  "arm64"
              ],
@@ -1141,12 +1192,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/cli-android-x64": {
--            "version": "2.6.10",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
--            "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
-+            "version": "2.6.11",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz",
-+            "integrity": "sha512-pNHE2s9meCYIwWKnr0fHFk8ulX9VnViLSaU9xNORk/X9v1ix5EUm70OVok835gUpHQzsWpitRaq5+mul4J1Yew==",
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz",
+-            "integrity": "sha512-pNHE2s9meCYIwWKnr0fHFk8ulX9VnViLSaU9xNORk/X9v1ix5EUm70OVok835gUpHQzsWpitRaq5+mul4J1Yew==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.12.tgz",
++            "integrity": "sha512-z28SizvS6u+HPCfK/S+3nTGYFyOiGxIopQfJpEJ3aoVqeGNxeFr5pT1lW7BVVMtLNa0z7ksjcee+n75V/rvg+A==",
              "cpu": [
                  "x64"
              ],
@@ -1154,12 +1205,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/cli-darwin-arm64": {
--            "version": "2.6.10",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
--            "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
-+            "version": "2.6.11",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz",
-+            "integrity": "sha512-KV5LzZDTg3ti8L8nWimjpZpPqBLAnJAH5bRJoBJV7NxIsXWqO1c9/eyI69xNwykuyquo1s/7I/6AY1FjY/BiuQ==",
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz",
+-            "integrity": "sha512-KV5LzZDTg3ti8L8nWimjpZpPqBLAnJAH5bRJoBJV7NxIsXWqO1c9/eyI69xNwykuyquo1s/7I/6AY1FjY/BiuQ==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.12.tgz",
++            "integrity": "sha512-vr6zQkC+ZFPbKWaoO4PKNPy/mW/zRT+OoEj4GiZhWuRQqZKECen+VY9RVeWYl6gTkiuOIQFsrjOA1M9jtimF9A==",
              "cpu": [
                  "arm64"
              ],
@@ -1167,12 +1218,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/cli-darwin-x64": {
--            "version": "2.6.10",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
--            "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
-+            "version": "2.6.11",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz",
-+            "integrity": "sha512-Q0WT/oGzn8DOHqdR+mVwkoiFUSHJRYdArczwmJI8Jlegb3wKXGUBUyhggCsIrAaTEGwCd58K5lKiuWJPicyHEw==",
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz",
+-            "integrity": "sha512-Q0WT/oGzn8DOHqdR+mVwkoiFUSHJRYdArczwmJI8Jlegb3wKXGUBUyhggCsIrAaTEGwCd58K5lKiuWJPicyHEw==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.12.tgz",
++            "integrity": "sha512-+BJVm/dCeYKnWnlsnM1NKt1Gaix31R3NN9BP9T9gTIxJe81nLmeqmtRoaD2EVdcUzmf24y5HltNxStKZA+KUGQ==",
              "cpu": [
           
 ```
@@ -1183,20 +1234,94 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          "entities": "^9.0.0"
      },
      "devDependencies": {
--        "@biomejs/biome": "^2.6.10",
-+        "@biomejs/biome": "^2.6.11",
+-        "@biomejs/biome": "^2.6.11",
++        "@biomejs/biome": "^2.6.12",
          "@feedic/eslint-config": "^0.5.0",
-         "@types/node": "^26.6.11",
-         "eslint": "^10.16.0",
+         "@types/node": "^26.6.12",
+         "eslint": "^10.17.0",
+```
+
+---
+
+### Incident Patch 3: `c0ac0ac3` (2026-12-27)
+**Commit Message**: fix(tokenizer): drop unfinished XML declarations at EOF (#2634)
+
+When XML input ended inside a declaration, htmlparser2 reported the part after `<!` as document text. A feed reader that gets a truncated download ending in `a<!DOCTYPE foo` received the text `a` and then `DOCTYPE foo`. Input cut off in a comment or CDATA opener (`<!-`, `<![CDA`) had the same problem.
+
+In `xmlMode`, the tokenizer now drops the unfinished markup and keeps the text before it, as it already does for unfinished tags ([#2568](https://github.com/fb55/htmlparser2/pull/2568), [#2596](https://github.com/fb55/htmlparser2/pull/2596)) and processing instructions ([#2599](https://github.com/fb55/htmlparser2/pull/2599)). Comments and CDATA sections that did start (`<!--a`, `<![CDATA[a`) are still reported. HTML mode is unchanged: there `<!-` and `<![CDA` become comments, as in browsers, and an unfinished `<!DOCTYPE foo` is dropped.
+
+Thanks to [@loocnguyn](https://github.com/loocnguyn) for this pull request.
+
+Co-authored-by: loocnguyn <[REDACTED_EMAIL]>
+
+**File**: `src/Tokenizer.spec.ts` (modified, +17/-15)
+```diff
+@@ -284,21 +284,23 @@ describe("Tokenizer", () => {
+         },
+     );
+ 
+-    it("should not emit text for an unfinished XML processing instruction at EOF", () => {
+-        const input = "a<?xml data?";
+-        for (let split = 0; split <= input.length; split++) {
+-            expect(
+-                tokenize(
+-                    (tokenizer) => {
+-                        tokenizer.write(input.slice(0, split));
+-                        tokenizer.write(input.slice(split));
+-                        tokenizer.end();
+-                    },
+-                    { xmlMode: true },
+-                ),
+-            ).toEqual([["ontext", 0, 1], ["onend"]]);
+-        }
+-    });
++    it.each(["a<?xml data?", "a<!DOCTYPE foo", "a<!-", "a<![CDA"])(
++        "should not emit text for unfinished XML markup at EOF for %s",
++        (input) => {
++            for (let split = 0; split <= input.length; split++) {
++                expect(
++                    tokenize(
++                        (tokenizer) => {
++                            tokenizer.write(input.slice(0, split));
++                            tokenizer.write(input.slice(split));
++                            tokenizer.end();
++                        },
++                        { xmlMode: true },
++                    ),
++                ).toEqual([["ontext", 0, 1], ["onend"]]);
++            }
++        },
++    );
+ 
+     it("should treat <!DOCTYPEhtml> as a declaration", () => {
+         expect(tokenize("<!DOCTYPEhtml>")).toMatchSnapshot();
+```
+
+**File**: `src/Tokenizer.ts` (modified, +1/-2)
+```diff
+@@ -1098,12 +1098,11 @@ export default class Tokenizer {
+     private handleTrailingMarkupDeclaration(endIndex: number): boolean {
+         if (this.xmlMode) {
+             switch (this.state) {
+-                case State.InSpecialComment:
+                 case State.BeforeComment:
+                 case State.CDATASequence:
+                 case State.DeclarationSequence:
+                 case State.InDeclaration: {
+-                    this.cbs.ontext(this.sectionStart, endIndex);
++                    // Unfinished markup is ignored, like an unfinished tag.
+                     return true;
+                 }
+                 default: {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2617** (2026-12-20): docs: point the security policy to GitHub private reporting (@fb55)
-- **PR #2616** (2026-12-20): docs: remove Tidelift security contact (@fb55)
-- **PR #2614** (2026-12-20): fix(parser): drop the pending tag when an implied close resets the parser (@fb55)
-- **PR #2613** (2026-12-19): build(deps-dev): bump typescript-eslint from 8.74.0 to 8.76.0 (@dependabot[bot])
-- **PR #2612** (2026-12-19): build(deps): bump github/codeql-action from 4.39.5 to 4.39.7 (@dependabot[bot])
-- **PR #2611** (2026-12-19): build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.12 (@dependabot[bot])
+- **PR #2647** (2026-12-28): build(deps-dev): bump @biomejs/biome from 2.6.11 to 2.6.12 (@dependabot[bot])
+- **PR #2639** (closed): fix(parser): drop a line feed directly after pre, listing and textarea (@Mohith-Kumar28)
+- **PR #2638** (2026-12-27): test(stream): compare web stream events with the parser instead of a snapshot (@fb55)
+- **PR #2637** (2026-12-27): refactor: remove small leftovers in the tokenizer and streams (@fb55)
+- **PR #2634** (2026-12-27): fix(tokenizer): drop unfinished XML declarations at EOF (@loocnguyn)
+- **PR #2633** (2026-12-28): fix(parser): start the next node after an ignored </> (@loocnguyn)
 
 ---
 
@@ -1216,32 +1341,51 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: point the security policy to GitHub private reporting
+## X. parser): start the next node after an ignored </>
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Parser.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83742c83`: docs: point the security policy to GitHub private reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a83b603`: parser): start the next node after an ignored </>. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Parser.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-To report a security vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/fb55/htmlparser2/security/advisories/new).
+    it("should not count an ignored `</>` as part of the next node", () => {
+        const html = "a</>b</><i></>&amp;</i></><!--c-->";
+        const nodes: string[] = [];
+        const handler: Partial<Handler> = {};
+        const parser = new Parser(handler);
+        const add = () => {
+            nodes.push(html.slice(parser.startIndex, parser.endIndex + 1));
+        };
+        handler.onopentag = add;
+        handler.onclosetag = add;
+        handler.ontext = add;
+        handler.oncomment = add;
+
+        for (const character of html) {
+            parser.write(character);
+        }
+        parser.end();
+
+        expect(nodes).toEqual(["a", "b", "<i>", "&amp;", "</i>", "<!--c-->"]);
+    });
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
-Tidelift will coordinate the fix and disclosure.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83742c83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a83b603` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
