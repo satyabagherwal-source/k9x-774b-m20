@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T07:28:51.196Z",
-    "lastVerified": "2026-12-29T07:28:51.196Z",
+    "lastChecked": "2026-12-29T07:43:29.111Z",
+    "lastVerified": "2026-12-29T07:43:29.111Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T06:46:22.846Z",
+    "lastChecked": "2026-12-29T07:43:18.498Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T06:46:22.846Z"
+    "lastVerified": "2026-12-29T07:43:18.498Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -863,9 +863,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-27T23:32:34.180Z",
+    "lastChecked": "2026-12-29T07:43:11.119Z",
     "revisionIdentifier": "d543d21a",
-    "lastVerified": "2026-12-27T23:32:34.180Z"
+    "lastVerified": "2026-12-29T07:43:11.119Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1545,8 +1545,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T23:47:46.764Z",
-    "lastVerified": "2026-12-28T23:47:46.764Z",
+    "lastChecked": "2026-12-29T07:43:13.655Z",
+    "lastVerified": "2026-12-29T07:43:13.655Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -4657,14 +4657,14 @@
     "officialUrl": "https://github.com/webrtc-rs/webrtc",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T06:05:58.435Z",
-    "lastVerified": "2026-12-27T06:05:58.435Z",
+    "lastChecked": "2026-12-29T07:43:07.116Z",
+    "lastVerified": "2026-12-29T07:43:07.116Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-webrtc-rs-webrtc",
-    "contentHash": "79599b4e773bd396bcd81a51bfffbea52a5e74bf9860e111c4aa89cde25a837c",
+    "contentHash": "5aa92a66aefbc0f964f72e44a2c621476c92f09f3acaaf7be42e59535aab133e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6773,11 +6773,21 @@
     "lastVerified": "2026-12-29T04:34:05.531Z"
   },
   "tursodatabase-limbo": {
-    "name": "limbo",
+    "name": "tursodatabase/turso",
     "officialUrl": "https://github.com/tursodatabase/limbo",
-    "lastChecked": "2026-12-27T20:17:54.571Z",
-    "revisionIdentifier": "c1021adc",
-    "lastVerified": "2026-12-27T20:17:54.571Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T07:43:22.557Z",
+    "lastVerified": "2026-12-29T07:43:22.557Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "0eb184d38b9506687a0eb6f4bd332929d5ec7a9f650dd8833aa1b19e03f278c6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "jhspetersson-fselect": {
     "name": "fselect",
@@ -10078,5 +10088,29 @@
     "lastChecked": "2026-12-29T07:28:41.292Z",
     "revisionIdentifier": "cf7c6eed",
     "lastVerified": "2026-12-29T07:28:41.292Z"
+  },
+  "html5lib-html5lib-python": {
+    "name": "html5lib-python",
+    "officialUrl": "https://github.com/html5lib/html5lib-python",
+    "lastChecked": "2026-12-29T07:43:05.841Z",
+    "revisionIdentifier": "fd4f032b",
+    "lastVerified": "2026-12-29T07:43:05.841Z"
+  },
+  "revenuecat-purchases-ios": {
+    "name": "RevenueCat/purchases-ios",
+    "officialUrl": "https://github.com/RevenueCat/purchases-ios",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T07:43:12.630Z",
+    "lastVerified": "2026-12-29T07:43:12.630Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T06:29:23.472Z",
+  "updated_at": "2026-12-29T07:44:58.484Z",
   "statistics": {
-    "total_nodes": 1281,
+    "total_nodes": 1283,
     "total_edges": 446,
     "domain_distribution": {
       "D": 601,
       "M": 1,
-      "H": 345,
+      "H": 346,
       "J": 44,
-      "K": 117,
+      "K": 118,
       "L": 37,
       "G": 1,
       "F": 81,
@@ -28556,6 +28556,50 @@
       ],
       "created_at": "2026-12-29T06:29:23.472Z",
       "updated_at": "2026-12-29T06:29:23.472Z"
+    },
+    "DOM-K-E1E13A5C": {
+      "id": "DOM-K-E1E13A5C",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64",
+      "summary": "Prevents defects observed in production commit `d4b885ed`: test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#647 -> When implementing operations in `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift`, engineers MUST enforce rigorous bound",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://revenuecat-purchases-ios/revenuecat-purchases-ios-learnings.md",
+        "source_version": "f50f152d",
+        "observed_at": "2026-12-29T07:43:12.635Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (revenuecat-purchases-ios)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-29T07:44:10.433Z",
+      "updated_at": "2026-12-29T07:44:10.433Z"
+    },
+    "DOM-H-0C6F359E": {
+      "id": "DOM-H-0C6F359E",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from",
+      "summary": "Prevents defects observed in production commit `304db745`: Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from a -> When implementing operations in `bindings/javascript/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tursodatabase-limbo/tursodatabase-limbo-learnings.md",
+        "source_version": "95317834",
+        "observed_at": "2026-12-29T07:43:22.562Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-limbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-29T07:44:58.484Z",
+      "updated_at": "2026-12-29T07:44:58.484Z"
     }
   },
   "edges": [

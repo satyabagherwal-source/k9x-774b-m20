@@ -22531,3 +22531,8 @@
 | `CYCLE-20261229-HORV` | `2026-12-29T07:16:39.211Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16394` | Yes (`65151bed...`) |
 | `CYCLE-20261229-X694` | `2026-12-29T07:28:41.704Z` | `telemt/telemt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16395` | Yes (`10eadf8d...`) |
 | `CYCLE-20261229-X84L` | `2026-12-29T07:28:44.133Z` | `lxml/lxml` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16396` | Yes (`1c3f6945...`) |
+| `CYCLE-20261229-FRD1` | `2026-12-29T07:43:08.869Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12664` | Yes (`5aa92a66...`) |
+| `CYCLE-20261229-FVWA` | `2026-12-29T07:43:14.746Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16397` | Yes (`373c199f...`) |
+| `CYCLE-20261229-G3JP` | `2026-12-29T07:43:24.661Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16398` | Yes (`0eb184d3...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T07:44:10.439Z` | `revenuecat-purchases-ios` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E1E13A5C` [Domain K] | Yes (`f2f8d5d2...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T07:44:58.490Z` | `tursodatabase-limbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0C6F359E` [Domain H] | Yes (`434c3c9d...`) |

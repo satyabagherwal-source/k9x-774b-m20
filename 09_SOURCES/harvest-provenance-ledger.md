@@ -22564,3 +22564,8 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `d2f39214` | Multi-dimensional audit evidence | 2026-12-29T07:16:39.216Z |
 | `learn-github-telemt-telemt` | `https://github.com/telemt/telemt` | `70e3eccf` | Multi-dimensional audit evidence | 2026-12-29T07:28:41.709Z |
 | `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `677b7243` | Multi-dimensional audit evidence | 2026-12-29T07:28:44.138Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `dcc51790` | Multi-dimensional audit evidence | 2026-12-29T07:43:08.875Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `f50f152d` | Multi-dimensional audit evidence | 2026-12-29T07:43:14.752Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `95317834` | Multi-dimensional audit evidence | 2026-12-29T07:43:24.667Z |
+| `learn-dom-k-e1e13a5c` | `project://revenuecat-purchases-ios` | `f50f152d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md` | 2026-12-29T07:44:10.439Z |
+| `learn-dom-h-0c6f359e` | `project://tursodatabase-limbo` | `95317834` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | 2026-12-29T07:44:58.490Z |

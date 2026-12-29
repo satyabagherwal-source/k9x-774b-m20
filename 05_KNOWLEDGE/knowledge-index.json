@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T07:28:58.385Z",
+  "last_updated": "2026-12-29T07:45:02.560Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42279,
+  "total_items": 42284,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "c1021adc",
-      "content_hash": "57748bd86f122be0995c46b4b5b8b5f6ac0c8d64152868221125793556858353",
+      "source_version": "95317834",
+      "content_hash": "23018a96f0e9819a2a19fd75ffdf43aca34b810cdcda6fb49cc4f84eacdabe74",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T12:54:14.171Z"
+      "persisted_at": "2026-12-29T07:43:25.659Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "c1021adc",
-      "content_hash": "3c80bebe2e77f8ba88860e6924e4fe275d8876c67c3c7a8e1ffb516fb1c815c7",
+      "source_version": "95317834",
+      "content_hash": "6a786b4cb52f03902874749f77f06032a92828071724bff4f60cdca0ac3a27ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T12:54:14.515Z"
+      "persisted_at": "2026-12-29T07:43:26.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214630,8 +214630,8 @@
       "slug": "tursodatabase-limbo",
       "platform": "github",
       "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "c1021adc",
-      "content_hash": "6c1725f0a11a7738bc9b2273fb7621669e03e6ea9d3381f5ef734682862c594a",
+      "source_version": "95317834",
+      "content_hash": "0eb184d38b9506687a0eb6f4bd332929d5ec7a9f650dd8833aa1b19e03f278c6",
       "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
@@ -214909,6 +214909,11 @@
           "number": 16009,
           "title": "Merge 'postgres: support row_to_json of a subquery' from Jussi Saurio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16398,
+          "title": "Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214916,7 +214921,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T06:59:44.369Z",
+      "verified_at": "2026-12-29T07:43:24.097Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279635,9 +279640,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac41c8db8f18f9fbdba017d1369e10cda4894906306ff32c7f6bbd0fccd2d539",
+      "content_hash": "9595b4d8c7032838b0d11bdf2e671957119aa313541b655c1702ba64b6fb8f13",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T20:56:40.826Z"
+      "persisted_at": "2026-12-29T07:45:02.037Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -279647,9 +279652,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4870a7f3b438107305f9e9a14d531bf0a04be107addeb56f5bbffe1bf76e837",
+      "content_hash": "8a687e4e1ac0637790aa985ec53bcc94e35f48415724fc388615354a99995c6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:56:41.239Z"
+      "persisted_at": "2026-12-29T07:45:02.560Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -281042,8 +281047,8 @@
       "slug": "revenuecat-purchases-ios",
       "platform": "github",
       "source_url": "https://github.com/RevenueCat/purchases-ios",
-      "source_version": "c6d9b59a",
-      "content_hash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
+      "source_version": "f50f152d",
+      "content_hash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
       "dossier_path": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "promoted_rules": [
@@ -281101,6 +281106,11 @@
           "number": 15409,
           "title": "move the CustomerInfo cache check off the main thread when the app resigns",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16397,
+          "title": "test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281108,7 +281118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:35:21.646Z",
+      "verified_at": "2026-12-29T07:43:14.233Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281150,10 +281160,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "c6d9b59a",
-      "content_hash": "a065d29d11e5c9fb6d0d906ef038ed1d9f2cddb71cea58c1a883c905658fefba",
+      "source_version": "f50f152d",
+      "content_hash": "3375314305753c33f7781b90e8996fa4c07dfdaaa9bd1ab4cd52e4d222b18c60",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T07:35:23.008Z"
+      "persisted_at": "2026-12-29T07:43:15.701Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios",
@@ -281162,10 +281172,10 @@
       "relative_path": "08_VERIFICATION/revenuecat-purchases-ios-verification-protocol-empirical-defect-shield-for-reven.md",
       "title": "Verification Protocol: Empirical Defect Shield for RevenueCat/purchases-ios",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "c6d9b59a",
-      "content_hash": "41fd472d843bcb70dc0af70795fd757adda74660e1e36ac8d87f64629910a1e5",
+      "source_version": "f50f152d",
+      "content_hash": "d2887b10e3c3b83d95721554e08764ae2786683008ff1aee7abb6b8e56a87c22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:35:23.970Z"
+      "persisted_at": "2026-12-29T07:43:16.253Z"
     },
     "learn-github-qdrant-qdrant": {
       "learning_id": "learn-github-qdrant-qdrant",
@@ -281278,9 +281288,9 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "f50e9bfc92ac504bb7e90b522a9bc9800ec7ee33c9e03c4d81164fdf62ecde06",
+      "content_hash": "abe549b12f7d219e0812580a09cd68f22299b16b84dcdce2d86ec7e681d90cef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T07:36:06.783Z"
+      "persisted_at": "2026-12-29T07:44:11.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn",
@@ -281290,9 +281300,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for revenuecat-purchases-ios-learnings",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "47037d434e20e5b12c7b3d903942e5a0061d9e989597a6d591fd4353783f786f",
+      "content_hash": "784c663d0209588cf36592806d8d47f150e1c116413bfe8995a58fd31c504ef6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:36:07.719Z"
+      "persisted_at": "2026-12-29T07:44:12.479Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -407240,8 +407250,8 @@
       "slug": "webrtc-rs-webrtc",
       "platform": "github",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "5c59549b",
-      "content_hash": "79599b4e773bd396bcd81a51bfffbea52a5e74bf9860e111c4aa89cde25a837c",
+      "source_version": "dcc51790",
+      "content_hash": "5aa92a66aefbc0f964f72e44a2c621476c92f09f3acaaf7be42e59535aab133e",
       "dossier_path": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "promoted_rules": [
@@ -407257,8 +407267,8 @@
         },
         {
           "number": 12664,
-          "title": "update rtc pointer and fix fmt/clippy",
-          "status": "PROMOTED_AND_VERIFIED"
+          "title": "update rtc pointer",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 12927,
@@ -407306,7 +407316,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T06:06:00.476Z",
+      "verified_at": "2026-12-29T07:43:08.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -407348,10 +407358,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "5c59549b",
-      "content_hash": "1e0a44e713acca8874699afbe9fa4e03ed877e6430c2cca149a95bfadea9a5a8",
+      "source_version": "dcc51790",
+      "content_hash": "0610046c9d15333fdb6b3f26a988052af3b90f545e3de6be414813e4107ab6e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T06:06:02.207Z"
+      "persisted_at": "2026-12-29T07:43:09.873Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc",
@@ -407360,10 +407370,10 @@
       "relative_path": "08_VERIFICATION/webrtc-rs-webrtc-verification-protocol-empirical-defect-shield-for-webrtc-rs-web.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs/webrtc",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "5c59549b",
-      "content_hash": "04e899d29e7078db8200a560737ff7fd85968e1d7c06d5fb620f4ccb722c5f11",
+      "source_version": "dcc51790",
+      "content_hash": "76ed21ad68e58ee16dfbfda4554fd079f90fe693205e84ae3e757475c31a5aa9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:06:02.809Z"
+      "persisted_at": "2026-12-29T07:43:10.374Z"
     },
     "rule-11369": {
       "learning_id": "rule-11369",
@@ -407437,9 +407447,9 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d6dd329e99dc3dee6fe242e99de1351743caa485624c7011e9dabb4600d592d",
+      "content_hash": "f93c6a4f93742c5a76b5c1321e7f3947a6cd44372fb2509ed2713380b7d3d5e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T06:06:12.550Z"
+      "persisted_at": "2026-12-29T07:43:30.934Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings",
@@ -407449,9 +407459,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs-webrtc-learnings",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed00bd1519f1fcf354cbd9ce2865b277833cd965d8408a15fd658ed5dd81ab09",
+      "content_hash": "7d52b7a27a54b1e5fcc7d1a573d678af65c13318ff503282e4835877630de8fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T06:06:13.035Z"
+      "persisted_at": "2026-12-29T07:43:31.403Z"
     },
     "rule-11371": {
       "learning_id": "rule-11371",
@@ -456672,15 +456682,15 @@
       "learning_id": "rule-12664",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12664,
-      "title": "update rtc pointer and fix fmt/clippy",
+      "title": "update rtc pointer",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "f2550d46",
+      "source_version": "dcc51790",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-06T22:17:18.663Z"
+      "verified_at": "2026-12-29T07:43:08.288Z"
     },
     "candidate_directive-update-rtc-pointer-and-fix-fmt-clippy": {
       "item_id": "candidate_directive-update-rtc-pointer-and-fix-fmt-clippy",
@@ -596215,6 +596225,70 @@
       "content_hash": "b43a3b673dcbcf62b1d58f73c17b21151aa0274378888cec5b9b701e1582b3c4",
       "domain_letter": "D",
       "persisted_at": "2026-12-29T07:28:55.579Z"
+    },
+    "candidate_directive-update-rtc-pointer": {
+      "item_id": "candidate_directive-update-rtc-pointer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G80W-update-rtc-pointer.md",
+      "title": "update rtc pointer",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6026a7b0454fbbcabb3c6a208f5d57316eb74cc0ad8218c6e656a28d9622b5a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T07:43:30.465Z"
+    },
+    "rule-16397": {
+      "learning_id": "rule-16397",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16397,
+      "title": "test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64",
+      "source_url": "https://github.com/RevenueCat/purchases-ios",
+      "source_version": "f50f152d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:43:14.233Z"
+    },
+    "candidate_directive-test-ios-fix-restore-dismissal-test-failing-on-ios-15-revenuecat-purchases-64": {
+      "item_id": "candidate_directive-test-ios-fix-restore-dismissal-test-failing-on-ios-15-revenuecat-purchases-64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H3IS-test-ios-fix-restore-dismissal-test-failing-on-ios-15-revenuecat-purchases-64.md",
+      "title": "test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db3f25210f79c0264895b07fe222e0f5709bb2b4e5e31cc71f33c13d7d1c4dd0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T07:44:11.285Z"
+    },
+    "rule-16398": {
+      "learning_id": "rule-16398",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16398,
+      "title": "Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "95317834",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:43:24.097Z"
+    },
+    "candidate_directive-merge-build-deps-bump-vite-from-8-3-5-to-8-4-6-in-bindings-javascript-from": {
+      "item_id": "candidate_directive-merge-build-deps-bump-vite-from-8-3-5-to-8-4-6-in-bindings-javascript-from",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I698-merge-build-deps-bump-vite-from-8-3-5-to-8-4-6-in-bindings-javascript-from.md",
+      "title": "Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2352ef1a6680ab0eee1de87b1c5eec71b9c86d5f70c8b76f5aa737ddc06888ee",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T07:45:01.484Z"
     }
   },
   "ai-builder-brain": {

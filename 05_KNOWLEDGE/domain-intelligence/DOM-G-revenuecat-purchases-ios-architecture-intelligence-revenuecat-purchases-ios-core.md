@@ -4,24 +4,24 @@
 {
   "source_repository": "RevenueCat/purchases-ios",
   "source_url": "https://github.com/RevenueCat/purchases-ios",
-  "source_version": "c6d9b59a",
+  "source_version": "f50f152d",
   "license": "MIT",
-  "timestamp": "2026-12-22T07:35:22.575Z",
+  "timestamp": "2026-12-29T07:43:15.228Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-revenuecat-purchases-ios",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `c6d9b59a`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T07:35:22.575Z`  
+> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `f50f152d`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T07:43:15.228Z`  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RevenueCat/purchases-ios:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T07:35:20.140Z  
+> **Harvest Timestamp**: 2026-12-29T07:43:12.630Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3108 stars
+- **Stars / Engagement**: 3114 stars
 
 ---
 
@@ -541,604 +541,49 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `10260fcb` (2026-12-21)
-**Commit Message**: fix(ios): move the CustomerInfo cache check off the main thread when the app resigns active (RevenueCat/purchases#310)
+### Incident Patch 1: `ebb47a8d` (2026-12-28)
+**Commit Message**: ci(ios): retry Tuist dependency installation on CircleCI timeouts (RevenueCat/purchases#736)
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-GitOrigin-RevId: af31b72a57ddaf0d631da493e830d88ce3770671
+GitOrigin-RevId: bc64423c5a9e318410565389884c8f1d66f09c9e
 
-**File**: `Sources/Purchasing/Purchases/Purchases.swift` (modified, +6/-3)
+
+
+---
+
+### Incident Patch 2: `d4b885ed` (2026-12-23)
+**Commit Message**: test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#647)
+
+Co-authored-by: Grok Build <[REDACTED_EMAIL]>
+GitOrigin-RevId: 411f2fdc3637106acf6826e116a950f401ae7221
+
+**File**: `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift` (modified, +2/-1)
 ```diff
-@@ -3609,9 +3609,12 @@ private extension Purchases {
- 
-     private func dispatchSyncSubscriberAttributesIfCustomerInfoAvailable() {
-         #if !ENABLE_CUSTOM_ENTITLEMENT_COMPUTATION
--        // Ensure the customer is created server-side before syncing attributes.
--        guard self.hasCachedCustomerInfo(for: self.appUserID) else { return }
--        self.dispatchSyncSubscriberAttributes()
-+        self.operationDispatcher.dispatchOnWorkerThread {
-+            // Ensure the customer is created server-side before syncing attributes.
-+            // That check decodes CustomerInfo, so keep it off the main thread.
-+            guard self.hasCachedCustomerInfo(for: self.appUserID) else { return }
-+            self.syncSubscriberAttributes()
-+        }
-         #endif
-     }
- 
-```
-
-**File**: `Tests/UnitTests/SubscriberAttributes/PurchasesSubscriberAttributesTests.swift` (modified, +9/-1)
-```diff
-@@ -394,16 +394,24 @@ class PurchasesSubscriberAttributesTests: TestCase {
-         expect(self.mockSubscriberAttributesManager.invokedSyncAttributesForAllUsersCount).toEventually(equal(1))
-     }
- 
--    func testResigningActiveSyncsSubscriberAttributesImmediatelyWithCachedCustomerInfo() {
-+    func testResigningActiveChecksCachedCustomerInfoAndSyncsAttributesOnWorkerThread() {
-         self.mockBackend.stubbedGetCustomerInfoResult = .success(.emptyInfo)
-         self.setupPurchases()
- 
-         expect(self.mockBackend.invokedGetSubscriberDataCount).toEventually(equal(1))
-         expect(self.mockDeviceCache.cacheCustomerInfoCount).toEventually(equal(1))
-         self.mockSubscriberAttributesManager.invokedSyncAttributesForAllUsersCount = 0
-+        let cacheReads = self.mockDeviceCache.cachedCustomerInfoCount
-+        self.mockOperationDispatcher.shouldHoldDispatchOnWorkerThreadBlocks = true
- 
-         self.mockNotificationCenter.fireApplicationWillResignActiveNotification()
- 
-+        expect(self.mockDeviceCache.cachedCustomerInfoCount) == cacheReads
-+        expect(self.mockSubscriberAttributesManager.invokedSyncAttributesForAllUsersCount) == 0
-+
-+        self.mockOperationDispatcher.performHeldWorkerThreadBlocks()
-+
-+        expect(self.mockDeviceCache.cachedCustomerInfoCount) == cacheReads + 1
-         expect(self.mockSubscriberAttributesManager.invokedSyncAttributesForAllUsersCount).toEventually(equal(1))
-         expect(self.mockBackend.invokedGetSubscriberDataCount) == 1
+@@ -149,7 +149,8 @@ final class PaywallDismissalCheckpointTests: TestCase {
+                 await sheet.dismiss(animated: false)
+             }
+             await self.fulfillment(of: [dismissed], timeout: 3)
+-            XCTAssertNil(paywall.presentedViewController)
++            // On iOS 15, `onDismiss` can be called before UIKit clears the presented controller.
++            await expect(paywall.presentedViewController).toEventually(beNil())
+             await self.assertCloseCount(expectedCloseHits, recorder: recorder)
+         }
      }
 ```
 
 ---
 
-### Incident Patch 2: `c6d9b59a` (2026-12-22)
-**Commit Message**: fix(ios): resolve paired standard checkpoints concurrently (RevenueCat/purchases#482)
+### Incident Patch 3: `f50f152d` (2026-12-29)
+**Commit Message**: fix(ios): [EXTERNAL] remove dangling LegacySwiftExample symlink (RevenueCat/purchases-ios#8332) via @joeboyscout04 (RevenueCat/purchases#748)
 
-GitOrigin-RevId: 61f8109b245e71e711d7868be47d9cd118ce4b0c
+Co-authored-by: Joseph Elliott <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+GitOrigin-RevId: 91b88f0ecb910bc3ef53d0e364ce082fca369b25
 
-**File**: `RevenueCatUI/Checkpoints/CheckpointsManager.swift` (modified, +43/-9)
+**File**: `Examples/LegacySwiftExample` (removed, +0/-1)
 ```diff
-@@ -832,21 +832,25 @@ extension CheckpointsManager {
-     ) async throws {
-         guard let appUserID = self.appUserIDProvider() else { return }
-         let generation = self.presentationGeneration
-+        let selection = AutomaticCheckpointSelection()
-         try await withThrowingTaskGroup(of: Void.self) { group in
--            var selectedPresentation = false
--            for identifier in identifiers {
-+            for (priority, identifier) in identifiers.enumerated() {
-                 try Task.checkCancellation()
-                 guard self.appUserIDProvider() == appUserID else { break }
--                // Resolving also records the hit, even when an earlier match owns presentation.
-                 let invocation = CheckpointInvocation(identifier: identifier.rawValue, params: makeParams(appUserID))
--                guard let resolution = try? await self.resolveInvocation(invocation) else { continue }
--                if case .noAction = resolution { continue }
--                guard allowsPresentation, !selectedPresentation else { continue }
--                selectedPresentation = true
-                 group.addTask { @MainActor in
-+                    // Resolution records each hit, even when another match already owns presentation.
-+                    let resolution = try? await self.resolveInvocation(invocation)
-+                    guard allowsPresentation,
-+                          let match = selection.record(
-+                              priority: priority,
-+                              invocation: invocation,
-+                              resolution: resolution
-+                          ) else { return }
-+                    try Task.checkCancellation()
-                     try await self.presentAutomaticCheckpoint(
--                        invocation: invocation,
--                        resolution: resolution,
-+                        invocation: match.invocation,
-+                        resolution: match.resolution,
-                         appUserID: appUserID,
-                         generation: generation,
-                         canPresent: canPresent
-@@ -896,5 +900,35 @@ extension CheckpointsManager {
-         )
-     }
- 
-+}
-+
-+/// Buffer faster secondary results until all higher priorities have declined.
-+@available(iOS 15.0, *)
-+@MainActor
-+private final class AutomaticCheckpointSelection {
-+
-+    typealias Match = (invocation: CheckpointInvocation, resolution: CheckpointResolution)
-+
-+    private var results: [Int: (invocation: CheckpointInvocation, resolution: CheckpointResolution?)] = [:]
-+    private var nextPriority = 0
-+    private var selected = false
-+
-+    func record(
-+        priority: Int,
-+        invocation: CheckpointInvocation,
-+        resolution: CheckpointResolution?
-+    ) -> Match? {
-+        guard !self.selected else { return nil }
-+        self.results[priority] = (invocation, resolution)
-+        while let result = self.results.removeValue(forKey: self.nextPriority) {
-+            self.nextPriority += 1
-+            guard let resolution = result.resolution else { continue }
-+            if case .noAction = resolution { continue }
-+            self.selected = true
-+            return (result.invocation, resolution)
-+        }
-+        return nil
-+    }
-+
- }
- #endif
-```
-
-**File**: `Tests/RevenueCatUIHostedTests/WorkflowPresenterPaywallEventTests.swift` (modified, +2/-1)
-```diff
-@@ -279,7 +279,8 @@ final class WorkflowPresenterPaywallEventTests: TestCase, WorkflowPresenterTestF
-         await self.fulfillment(of: [ended], timeout: 3)
-         await expect(presentedPaywall.displayedOffering).toEventually(beNil())
-         await self.fulfillment(of: [closeHits], timeout: 3)
--        XCTAssertEqual(dismissalIdentifiers, usesFlow ? ["$flow_closed", "$paywall_closed"] : ["$paywall_closed"])
-+        let expectedIdentifiers = usesFlow ? ["$flow_closed", "$paywall_closed"] : ["$paywall_closed"]
-+        XCTAssertEqual(dismissalIdentifiers.sorted(), expectedIdentifiers)
-         XCTAssertEqual(Set(dismissalTraces).count, dismissalIdentifiers.count)
- 
-         let sourceTypes = listener.flowEvents.compactMap { $0.property(for: FlowEvent.Keys.eventType) }
-```
-
-**File**: `Tests/RevenueCatUITests/Checkpoints/CheckpointsManagerTests.swift` (modified, +82/-3)
-```diff
-@@ -715,7 +715,7 @@ final class CheckpointsManagerTests: TestCase {
-             canPresent: { true }
-         )
- 
--        XCTAssertEqual(resolvedIdentifiers, ["$app_foregrounded", "$app_session_started"])
-+        XCTAssertEqual(resolvedIdentifiers.sorted(), ["$app_foregrounded", "$app_session_started"])
-         XCTAssertEqual(Set(traceIDs).count, 2)
-         XCTAssertEqual(presenter.presentations.map(\.checkpointIdentifier), ["$app_foregrounded"])
-     }
-@@ -1014,7 +1014,7 @@ final class CheckpointsManagerTests: TestCase {
-         resume.resume()
-         _ = try await original.value
-         await self.fulfillment(of: [followUpFinished], timeout: 1)
--        XCTAssertEqual(resolvedIdentifiers, ["original", "$flow_closed", "$paywall_closed"])
-+        XCTAssertEqual(resolvedIdentifiers.dropFirst().sorted(), ["$flow_closed", "$paywall_closed"])
-         XCTAssertEqual(Set(dismissalTraces).count, 2)
-         XCTAssertEqual(presenter.presentations.map(\.checkpointIdentifier), ["original", "$flow_closed"])
-     }
-@@ -1065,7 +1065,7 @@ final class CheckpointsManagerTests: TestCase {
-         ), isPurchasesCurrent: { true })
- 
-         let hits = listener.hits.filter { ["$flow_closed", "$paywall_closed"].contains($0.identifier) }
--        XCTAssertEqual(hits.map(\.identifier), ["$flow_closed", "$paywall_closed"])
-+        XCTAssertEqual(hits.map(\.identifier).sorted(), ["$flow_closed", "$paywall_closed"])
-         XCTAssertEqual(hits.map(\.checkpointType), ["standard", "standard"])
-         XCTAssertTrue(presenter.presentations.isEmpty)
-     }
-@@ -1103,6 +1103,85 @@ final class CheckpointsManagerTests: TestCase {
-         XCTAssertTrue(presenter.presentations.isEmpty)
-     }
- 
-+    func testFasterSessionMatchWaitsForForegroundMatch() async throws {
-+        try await self.assertSecondaryResolvesFirst(
-+            primary: .appForegrounded,
-+            secondary: .appSessionStarted,
-+            resolvePrimary: { .matchedWorkflow(Self.workflow()) },
-+            expectedPresentation: .appForegrounded
-+        )
-+    }
-+
-+    func testFasterPaywallMatchWaitsForFlowMatch() async throws {
-+        try await self.assertSecondaryResolvesFirst(
-+            primary: .flowClosed,
-+            secondary: .paywallClosed,
-+            resolvePrimary: { .matchedWorkflow(Self.workflow()) },
-+            expectedPresentation: .flowClosed
-+        )
-+    }
-+
-+    func testFasterPaywallMatchPresentsWhenFlowDoesNotMatch() async throws {
-+        try await self.assertSecondaryResolvesFirst(
-+            primary: .flowClosed,
-+            secondary: .paywallClosed,
-+            resolvePrimary: { .noAction(.noMatch) },
-+            expectedPresentation: .paywallClosed
-+        )
-+    }
-+
-+    func testFasterSessionMatchPresentsWhenForegroundResolutionFails() async throws {
-+        try await self.assertSecondaryResolvesFirst(
-+            primary: .appForegrounded,
-+            secondary: .appSessionStarted,
-+            resolvePrimary: { throw NSError(domain: "foreground", code: 1) },
-+            expectedPresentation: .appSessionStarted
-+        )
-+    }
-+
-+    private func assertSecondaryResolvesFirst(
-+        primary: StandardCheckpointIdentifier,
-+        secondary: StandardCheckpointIdentifier,
-+        resolvePrimary: @escaping () throws -> CheckpointResolution,
-+        expectedPresentation: StandardCheckpointIdentifier
-+    ) async throws {
-+        let primaryStarted = self.expectation(description: "Primary resolution suspended")
-+        let secondaryResolved = self.expectation(description: "Secondary resolved independently")
-+        var resumePrimary: CheckedContinuation<Void, Never>?
-+        var traces: [String: String] = [:]
-+        let presenter = MockWorkflowPresenter()
-+        let manager = CheckpointsManager(
-+            resolveCheckpoint: { identifier, params in
-+                traces[identifier] = params.traceID
-+                if identifier == primary.rawValue {
-+                    await withCheckedContinuation { continuation in
-+                        resumePrimary = continuation
-+                        primaryStarted.fulfill()
-+                    }
-+                    return try resolvePrimary()
-+                }
-+                XCTAssertEqual(identifier, secondary.rawValue)
-+                secondaryResolved.fulfill()
-+                return .matchedWorkflow(Self.workflow())
-+            },
-+            workflowPresenter: presenter
-+        )
-+
-+        let batch = Task {
-+            try await manager.executeAutomaticCheckpoints(
-+                [primary, secondary],
-+                makeParams: { _ in .init(checkpointType: .standard) },
-+                canPresent: { true }
-+            )
-+        }
-+        await self.fulfillment(of: [primaryStarted, secondaryResolved], timeout: 2)
-+        XCTAssertTrue(presenter.presentations.isEmpty)
-+        XCTAssertEqual(Set(traces.values).count, 2)
-+        resumePrimary?.resume()
-+        try await batch.value
-+        XCTAssertEqual(presente
-```
-
----
-
-### Incident Patch 3: `b6cf1a42` (2026-12-22)
-**Commit Message**: fix(ios): preserve original checkpoint hits when an exit offer converts (RevenueCat/purchases#481)
-
-GitOrigin-RevId: d7e63c78b9eaaf097d65be83f287800863b53d7f
-
-**File**: `RevenueCatUI/Checkpoints/CheckpointsManager.swift` (modified, +1/-1)
-```diff
-@@ -740,7 +740,7 @@ extension CheckpointsManager {
-                         appUserID: dismissal.appUserID,
-                         presentationContext: dismissal.presentationContext
-                     ),
--                    allowsPresentation: true,
-+                    allowsPresentation: dismissal.allowsPresentation,
-                     isPurchasesCurrent: isPurchasesCurrent,
-                     canPresentInScene: canPresentInScene
-                 )
-```
-
-**File**: `RevenueCatUI/Checkpoints/StandardCheckpointCoordinator.swift` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@ final class StandardCheckpointCoordinator: NSObject {
-         let appUserID: String
-         let presentationContext: PresentationContext?
-         let source: FlowDismissalSource
-+        let allowsPresentation: Bool
- 
-         var checkpointIdentifiers: [StandardCheckpointIdentifier] {
-             switch self.source {
-```
-
-**File**: `RevenueCatUI/Data/PaywallViewConfiguration.swift` (modified, +21/-9)
-```diff
-@@ -99,15 +99,23 @@ final class PaywallPresentationBridge: ObservableObject {
-     @MainActor @Published private(set) var workflowPresentationID = UUID()
- 
-     #if os(iOS) && !targetEnvironment(macCatalyst)
-+    private enum DismissalPresentationDecision {
-+
-+        case pending
-+        case allowed
-+        case suppressed
-+
-+    }
-+
-     @MainActor weak var workflowSourceScene: UIWindowScene?
-     @MainActor var isHostedByPaywallViewController = false
-     @MainActor var isExitOffer = false
-     @MainActor var defersWorkflowDismissalConfirmation = false
-     @MainActor var afterWorkflowPresentationSlotRelease: (@MainActor (@escaping @MainActor () -> Void) -> Void)?
-     @MainActor
-     private var workflowDismissalSource: (@MainActor () -> StandardCheckpointCoordinator.FlowDismissalSource?)?
--    @MainActor private var pendingWorkflowDismissal: (@MainActor () -> Void)?
--    @MainActor private var didConfirmWorkflowDismissal = false
-+    @MainActor private var pendingWorkflowDismissal: (@MainActor (Bool) -> Void)?
-+    @MainActor private var dismissalPresentationDecision: DismissalPresentationDecision = .pending
-     @MainActor private var didCompleteWorkflowDismissal = false
- 
-     @MainActor
-@@ -122,7 +130,7 @@ final class PaywallPresentationBridge: ObservableObject {
-     func resetUnconfirmedWorkflowDismissal(for presentationID: UUID) {
-         guard presentationID == self.workflowPresentationID else { return }
-         self.pendingWorkflowDismissal = nil
--        self.didConfirmWorkflowDismissal = false
-+        self.dismissalPresentationDecision = .pending
-     }
- 
-     @MainActor
-@@ -148,13 +156,13 @@ final class PaywallPresentationBridge: ObservableObject {
-     }
- 
-     @MainActor
--    func stageSwiftUIWorkflowDismissal(for presentationID: UUID, _ work: @escaping @MainActor () -> Void) {
-+    func stageSwiftUIWorkflowDismissal(for presentationID: UUID, _ work: @escaping @MainActor (Bool) -> Void) {
-         guard !self.isHostedByPaywallViewController else { return }
-         self.stageWorkflowDismissal(for: presentationID, work)
-     }
- 
-     @MainActor
--    func stageWorkflowDismissal(for presentationID: UUID, _ work: @escaping @MainActor () -> Void) {
-+    func stageWorkflowDismissal(for presentationID: UUID, _ work: @escaping @MainActor (Bool) -> Void) {
-         guard presentationID == self.workflowPresentationID,
-               !self.isExitOffer,
-               !self.didCompleteWorkflowDismissal,
-@@ -164,9 +172,10 @@ final class PaywallPresentationBridge: ObservableObject {
-     }
- 
-     @MainActor
--    func workflowDismissalDidComplete(for presentationID: UUID) {
--        guard presentationID == self.workflowPresentationID else { return }
--        self.didConfirmWorkflowDismissal = true
-+    func workflowDismissalDidComplete(for presentationID: UUID, allowsPresentation: Bool = true) {
-+        guard presentationID == self.workflowPresentationID,
-+              self.dismissalPresentationDecision == .pending else { return }
-+        self.dismissalPresentationDecision = allowsPresentation ? .allowed : .suppressed
-         self.commitWorkflowDismissalIfReady()
-     }
- 
-@@ -185,7 +194,10 @@ final class PaywallPresentationBridge: ObservableObject {
-     @MainActor
-     private func commitWorkflowDismissalIfReady() {
-         // The host can confirm dismissal before SwiftUI calls onDisappear.
--        guard self.didConfirmWorkflowDismissal, let work = self.pendingWorkflowDismissal else { return }
-+        guard self.dismissalPresentationDecision != .pending,
-+              let dismissal = self.pendingWorkflowDismissal else { return }
-+        let allowsPresentation = self.dismissalPresentationDecision == .allowed
-+        let work = { @MainActor in dismissal(allowsPresentation) }
-         self.pendingWorkflowDismissal = nil
-         self.didCompleteWorkflowDismissal = true
-         if let afterRelease = self.afterWorkflowPresentationSlotRelease {
-```
-
-**File**: `RevenueCatUI/Purchasing/PurchaseHandler.swift` (modified, +11/-8)
-```diff
-@@ -1449,15 +1449,18 @@ extension PurchaseHandler {
-     func makeFlowDismissalHandler(
-         presentationContext: PresentationContext?,
-         source: StandardCheckpointCoordinator.FlowDismissalSource
--    ) -> (@MainActor () -> Void)? {
-+    ) -> (@MainActor (Bool) -> Void)? {
-         guard let purchases = self.purchases as? Purchases else { return nil }
--        let dismissal = StandardCheckpointCoordinator.FlowDismissal(
--            date: Date(),
--            appUserID: self.appUserID,
--            presentationContext: presentationContext,
--            source: source
--        )
--        return { [weak purchases] in
-+        let date = Date()
-+        let appUserID = self.appUserID
-+        return { [weak purchases] allowsPresentation in
-+            let dismissal = StandardCheckpointCoordinator.FlowDismissal(
-+                date: date,
-+                appUserID: appUserID,
-+                presentationContext: presentationContext,
-+                source: source,
-+                allowsPresentation: allowsPresentation
-+            )
-             _ = Task<Void, Never> { @MainActor in
-                 await purchases?.flowDismissed(dismissal)
-             }
-```
-
-**File**: `RevenueCatUI/UIKit/PaywallViewController.swift` (modified, +25/-18)
-```diff
-@@ -115,7 +115,8 @@ public class PaywallViewController: UIViewController {
-     private var exitOfferOffering: Offering?
- 
-     #if os(iOS) && !targetEnvironment(macCatalyst)
--    private final var confirmDismissalBeforeExitOffer: (@MainActor () -> Void)?
-+    private final var confirmDismissalBeforeExitOffer: (@MainActor (Bool) -> Void)?
-+    private final var exitOfferConverted = false
-     #endif
- 
-     /// Whether this controller resolves and presents exit offers.
-@@ -633,7 +634,7 @@ public class PaywallViewController: UIViewController {
-         if self.isBeingDismissed && !self.isDismissingForExitOffer {
-             self.configuration.presentationBridge.trackWorkflowDismissal()
-             #if os(iOS) && !targetEnvironment(macCatalyst)
--            self.takeWorkflowDismissalConfirmation()()
-+            self.confirmWorkflowDismissal()
-             #endif
-             _ = self.purchaseHandler.trackPaywallClose()
-             self.purchaseHandler.resetForNewSession()
-@@ -647,7 +648,7 @@ public class PaywallViewController: UIViewController {
-             #if os(iOS) && !targetEnvironment(macCatalyst)
-             self.configuration.presentationBridge.trackWorkflowDismissal()
-             if !self.isDismissingForExitOffer {
--                self.takeWorkflowDismissalConfirmation()()
-+                self.confirmWorkflowDismissal()
-             }
-             #endif
-         }
-@@ -791,7 +792,7 @@ public class PaywallViewController: UIViewController {
-     /// Handles dismissal requests, checking for exit offers before calling the original handler.
-     private func handleDismissalRequest() {
-         #if os(iOS) && !targetEnvironment(macCatalyst)
--        self.discardExitOfferHandoffIfCompleted()
-+        self.recordPaywallCompletionIfNeeded()
-         #endif
-         // If purchased, dismiss immediately without showing exit offer
-         guard !self.purchaseHandler.hasPurchasedInSession else {
-@@ -866,7 +867,7 @@ public class PaywallViewController: UIViewController {
-         self.dismiss(animated: true) { [weak self, weak presenter] in
-             guard let self else {
-                 #if os(iOS) && !targetEnvironment(macCatalyst)
--                confirmWorkflowDismissal()
-+                confirmWorkflowDismissal(true)
-                 #endif
-                 return
-             }
-@@ -916,7 +917,7 @@ public class PaywallViewController: UIViewController {
-             self.purchaseHandler.resetForNewSession()
-             delegate?.paywallViewControllerWasDismissed?(self)
-             #if os(iOS) && !targetEnvironment(macCatalyst)
--            controller.takeWorkflowDismissalConfirmation()()
-+            controller.confirmWorkflowDismissal()
-             #endif
-             return
-         }
-@@ -928,7 +929,7 @@ public class PaywallViewController: UIViewController {
-         presenter.present(controller, animated: true)
-         #if os(iOS) && !targetEnvironment(macCatalyst)
-         if controller.presentingViewController == nil {
--            controller.takeWorkflowDismissalConfirmation()()
-+            controller.confirmWorkflowDismissal()
-         }
-         #endif
-     }
-@@ -938,7 +939,7 @@ public class PaywallViewController: UIViewController {
-         guard self.isBeingDismissed || self.isMovingFromParent else { return }
-         let bridge = self.configuration.presentationBridge
-         let presentationID = bridge.workflowPresentationID
--        self.discardExitOfferHandoffIfCompleted()
-+        self.recordPaywallCompletionIfNeeded()
-         guard self.configuration.mode.isFullScreen,
-               let source = bridge.displayedWorkflowDismissalSource(),
-               let work = self.purchaseHandler.makeFlowDismissalHandler(
-@@ -950,23 +951,29 @@ public class PaywallViewController: UIViewController {
-         bridge.stageWorkflowDismissal(for: presentationID, work)
-     }
- 
-+    private final func confirmWorkflowDismissal() {
-+        self.takeWorkflowDismissalConfirmation()(true)
-+    }
-+
-     /// Carries the original Flow's bridge through the exit offer without retaining its controller.
--    private final func takeWorkflowDismissalConfirmation() -> @MainActor () -> Void {
--        self.discardExitOfferHandoffIfCompleted()
-+    private final func takeWorkflowDismissalConfirmation() -> @MainActor (Bool) -> Void {
-+        self.recordPaywallCompletionIfNeeded()
-         let previousConfirmation = self.confirmDismissalBeforeExitOffer
-         self.confirmDismissalBeforeExitOffer = nil
-         let bridge = self.configuration.presentationBridge
--        let confirmation = bridge.workflowDismissalConfirmation(for: bridge.workflowPresentationID)
--        return {
--            previousConfirmation?()
--            confirmation()
-+        let presentationID = bridge.workflowPresentationID
-+        let converted = self.exitOfferConverted
-+        self.exitOfferConverted = false
-+        return { allowsPresentation in
-+            previousConfirmation?(allowsPresentation && !converted)
-+            
-```
-
-**File**: `RevenueCatUI/View+ExitOfferPresentation.swift` (modified, +8/-1)
-```diff
-@@ -128,7 +128,14 @@ final class ExitOfferPresenter: ObservableObject {
-         guard presentationID == self.workflowPresentationID else { return }
-         self.presentedExitOffer = nil
-         self.exitOfferOffering = nil
--        self.finishPaywallPresentation(for: presentationID)
-+        #if os(iOS) && !targetEnvironment(macCatalyst)
-+        // The original close still happened even if the exit offer converted.
-+        self.mainPaywallBridge.workflowDismissalDidComplete(
-+            for: presentationID,
-+            allowsPresentation: !self.purchaseHandler.hasCompletedPaywallInSession
-+        )
-+        #endif
-+        self.purchaseHandler.resetForNewSession()
-     }
- 
- }
-```
-
-**File**: `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift` (modified, +17/-4)
-```diff
-@@ -19,6 +19,14 @@ import XCTest
- final class PaywallDismissalCheckpointTests: TestCase {
- 
-     func testUIKitExitOfferDismissalRecordsOnePaywallClose() async throws {
-+        try await self.assertUIKitExitOffer(completed: false)
-+    }
-+
-+    func testUIKitCompletedExitOfferPreservesOriginalPaywallClose() async throws {
-+        try await self.assertUIKitExitOffer(completed: true)
-+    }
-+
-+    private func assertUIKitExitOffer(completed: Bool) async throws {
-         try await self.withHostedPurchases { _, host, recorder in
-             let offering = TestData.offeringWithMultiPackagePaywall
-             let controller = PaywallViewController(offering: offering)
-@@ -33,7 +41,12 @@ final class PaywallDismissalCheckpointTests: TestCase {
-             await expect(exitOffer.displayedOffering?.identifier).toEventually(equal(offering.identifier))
-             await expect(self.closeCount(recorder)).toNever(beGreaterThan(0), until: .milliseconds(200))
- 
--            await exitOffer.dismiss(animated: false)
-+            if completed {
-+                exitOffer.completeAndDismiss()
-+                await expect(host.presentedViewController).toEventually(beNil())
-+            } else {
-+                await exitOffer.dismiss(animated: false)
-+            }
-             await self.assertCloseCount(1, recorder: recorder)
-         }
-     }
-@@ -42,11 +55,11 @@ final class PaywallDismissalCheckpointTests: TestCase {
-         try await self.assertSwiftUIExitOffer(completion: nil)
-     }
- 
--    func testSwiftUIExitOfferPurchaseRecordsNoPaywallClose() async throws {
-+    func testSwiftUIExitOfferPurchasePreservesOriginalPaywallClose() async throws {
-         try await self.assertSwiftUIExitOffer(completion: .purchase)
-     }
- 
--    func testSwiftUIExitOfferRestoreRecordsNoPaywallClose() async throws {
-+    func testSwiftUIExitOfferRestorePreservesOriginalPaywallClose() async throws {
-         try await self.assertSwiftUIExitOffer(completion: .restore)
-     }
- 
-@@ -144,7 +157,7 @@ final class PaywallDismissalCheckpointTests: TestCase {
-                 state.isMainPresented = false
-             }
-             await expect(state.didFinish).toEventually(beTrue())
--            await self.assertCloseCount(completion == nil ? 1 : 0, recorder: recorder)
-+            await self.assertCloseCount(showsExitOffer || completion == nil ? 1 : 0, recorder: recorder)
-         }
-     }
- 
-```
-
-**File**: `Tests/RevenueCatUIHostedTests/WorkflowPresenterPaywallEventTests.swift` (modified, +1/-1)
-```diff
-@@ -71,7 +71,7 @@ final class WorkflowPresenterPaywallEventTests: TestCase, WorkflowPresenterTestF
-         let bridge = controller.presentationBridgeForTesting
-         let deliverLateSwiftUIDismissal = {
-             // SwiftUI can render again and register A’s disappearing view with B’s ID.
--            bridge.stageSwiftUIWorkflowDismissal(for: bridge.workflowPresentationID) {
-+            bridge.stageSwiftUIWorkflowDismissal(for: bridge.workflowPresentationID) { _ in
-                 XCTFail("The delayed SwiftUI callback must not stage a UIKit dismissal")
-             }
-         }
+@@ -1 +0,0 @@
+-../Tests/TestingApps/PurchaseTester
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
@@ -1167,38 +612,32 @@ GitOrigin-RevId: d7e63c78b9eaaf097d65be83f287800863b53d7f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): move the CustomerInfo cache check off the main thread when the app resigns
+## X. test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64
 
 **RULE**:
-When implementing operations in `Sources/Purchasing/Purchases/Purchases.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `10260fcb`: ios): move the CustomerInfo cache check off the main thread when the app resigns active (RevenueCat/purchases#310). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4b885ed`: test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#647). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Purchasing/Purchases/Purchases.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        self.operationDispatcher.dispatchOnWorkerThread {
-            // Ensure the customer is created server-side before syncing attributes.
-            // That check decodes CustomerInfo, so keep it off the main thread.
-            guard self.hasCachedCustomerInfo(for: self.appUserID) else { return }
-            self.syncSubscriberAttributes()
-        }
+            // On iOS 15, `onDismiss` can be called before UIKit clears the presented controller.
+            await expect(paywall.presentedViewController).toEventually(beNil())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        // Ensure the customer is created server-side before syncing attributes.
-        guard self.hasCachedCustomerInfo(for: self.appUserID) else { return }
-        self.dispatchSyncSubscriberAttributes()
+            XCTAssertNil(paywall.presentedViewController)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `10260fcb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4b885ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

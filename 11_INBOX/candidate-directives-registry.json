@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T07:28:57.620Z",
+  "last_updated": "2026-12-29T07:45:01.484Z",
   "directives": [
     {
       "id": "CD-001",
@@ -201841,6 +201841,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A3CF0B-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-G80W",
+      "directive_title": "update rtc pointer",
+      "source_repo": "webrtc-rs-webrtc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G80W-update-rtc-pointer.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-H3IS",
+      "directive_title": "test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64",
+      "source_repo": "revenuecat-purchases-ios-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H3IS-test-ios-fix-restore-dismissal-test-failing-on-ios-15-revenuecat-purchases-64.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-I698",
+      "directive_title": "Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from",
+      "source_repo": "tursodatabase-limbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I698-merge-build-deps-bump-vite-from-8-3-5-to-8-4-6-in-bindings-javascript-from.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-879FF4",
+      "directive_title": "update rtc pointer",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "webrtc-rs-webrtc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-879FF4-update-rtc-pointer.md",
       "staged_date": "2026-12-29"
     }
   ]

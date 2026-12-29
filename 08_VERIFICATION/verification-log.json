@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-UQ3G",
-    "timestamp": "2026-12-26T13:11:41.980Z",
-    "repository": "Qwen/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "16ae100face70061c6e7bcbe6d158b7e5fbdb4ed9d7c75be75743377206f6469",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-UVU4",
-    "timestamp": "2026-12-26T13:11:49.420Z",
-    "repository": "maotoumao/MusicFree",
-    "learningId": "learn-github-maotoumao-musicfree",
-    "contentHash": "2d62d35cb8211368c6902281e581a21859da1ffa8732feb67e56875e959162b9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-UYOZ",
-    "timestamp": "2026-12-26T13:11:53.123Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "78c5807abf7ff91f62959df720aea6cf3e75474286310c7cb2d62436f2b1b6e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-VPBC",
     "timestamp": "2026-12-26T13:40:27.240Z",
     "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -7490,6 +7445,51 @@
     "repository": "lxml/lxml",
     "learningId": "learn-github-lxml-lxml",
     "contentHash": "1c3f6945fa5ccca836c8243d4f7b4c6e3624b1e90cad1a0780185a3b0a910e58",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-FRD1",
+    "timestamp": "2026-12-29T07:43:08.869Z",
+    "repository": "webrtc-rs/webrtc",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "5aa92a66aefbc0f964f72e44a2c621476c92f09f3acaaf7be42e59535aab133e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-FVWA",
+    "timestamp": "2026-12-29T07:43:14.746Z",
+    "repository": "RevenueCat/purchases-ios",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-G3JP",
+    "timestamp": "2026-12-29T07:43:24.661Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "0eb184d38b9506687a0eb6f4bd332929d5ec7a9f650dd8833aa1b19e03f278c6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

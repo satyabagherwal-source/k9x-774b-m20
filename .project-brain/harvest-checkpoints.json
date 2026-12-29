@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T07:28:44.147Z",
+  "last_updated": "2026-12-29T07:43:24.679Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7686,14 +7686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrtc-rs-webrtc",
-      "content_hash": "79599b4e773bd396bcd81a51bfffbea52a5e74bf9860e111c4aa89cde25a837c",
-      "verified_at": "2026-12-27T06:06:01.100Z",
+      "content_hash": "5aa92a66aefbc0f964f72e44a2c621476c92f09f3acaaf7be42e59535aab133e",
+      "verified_at": "2026-12-29T07:43:08.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T06:06:01.100Z"
+      "last_updated": "2026-12-29T07:43:08.886Z"
     },
     "midudev/preguntas-entrevista-react": {
       "repository": "midudev/preguntas-entrevista-react",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "8bed864616793084a7bddfec9866cb43794a705a72def9ab2cf43433f062ca1a",
-      "verified_at": "2026-12-26T12:54:13.385Z",
+      "content_hash": "0eb184d38b9506687a0eb6f4bd332929d5ec7a9f650dd8833aa1b19e03f278c6",
+      "verified_at": "2026-12-29T07:43:24.678Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T12:54:13.385Z"
+      "last_updated": "2026-12-29T07:43:24.678Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -13866,14 +13866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-revenuecat-purchases-ios",
-      "content_hash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
-      "verified_at": "2026-12-22T07:35:22.135Z",
+      "content_hash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
+      "verified_at": "2026-12-29T07:43:14.763Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:35:22.135Z"
+      "last_updated": "2026-12-29T07:43:14.763Z"
     },
     "reflection/Beam-1.0-501B-A23B": {
       "repository": "reflection/Beam-1.0-501B-A23B",
