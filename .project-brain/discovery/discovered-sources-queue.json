@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T13:18:22.257Z",
+  "updated_at": "2026-12-29T13:39:53.389Z",
   "stats": {
-    "total_discovered": 24049,
-    "approved_pending_harvest": 22884,
+    "total_discovered": 24059,
+    "approved_pending_harvest": 22894,
     "harvested_count": 0,
     "rejected_count": 1165,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22849,
+      "COMMUNITY_AND_EXPERT": 22859,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 275,
       "ENGINEERING_BLOGS": 16,
@@ -520955,6 +520955,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-0441901F2A42": {
+      "id": "SRC-0441901F2A42",
+      "url": "https://github.com/achrefbensaad",
+      "title": "https://github.com/achrefbensaad",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:47.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
+      }
+    },
+    "SRC-56638F95BE6A": {
+      "id": "SRC-56638F95BE6A",
+      "url": "https://github.com/Ankurk99",
+      "title": "https://github.com/Ankurk99",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:47.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
+      }
+    },
+    "SRC-2B362F60222E": {
+      "id": "SRC-2B362F60222E",
+      "url": "https://github.com/kranurag7",
+      "title": "https://github.com/kranurag7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:48.011Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
+      }
+    },
+    "SRC-E1261D8514C0": {
+      "id": "SRC-E1261D8514C0",
+      "url": "https://github.com/AryanBakliwal",
+      "title": "https://github.com/AryanBakliwal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:48.278Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
+      }
+    },
+    "SRC-1641B084E6A7": {
+      "id": "SRC-1641B084E6A7",
+      "url": "https://github.com/Aryan-sharma11",
+      "title": "https://github.com/Aryan-sharma11",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:48.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
+      }
+    },
+    "SRC-0C66EE210FC2": {
+      "id": "SRC-0C66EE210FC2",
+      "url": "https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-e2e-tcus-pipeline/7219/artifact/detail/r7219-dist-0/pytest/restful-v2.xml",
+      "title": "https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-e2e-tcus-pipeline/7219/artifact/detail/r7219-dist-0/pytest/restful-v2.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:51.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-F36270F3AF47": {
+      "id": "SRC-F36270F3AF47",
+      "url": "https://github.com/milvus-io/milvus/blob/master/tests/OWNERS",
+      "title": "https://github.com/milvus-io/milvus/blob/master/tests/OWNERS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:52.428Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-F1223618F171": {
+      "id": "SRC-F1223618F171",
+      "url": "https://github.com/milvus-io/milvus-storage/pull/953",
+      "title": "https://github.com/milvus-io/milvus-storage/pull/953",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:52.858Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-E314AAC2B555": {
+      "id": "SRC-E314AAC2B555",
+      "url": "https://sts.example.com/",
+      "title": "https://sts.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:53.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-D4E440350D34": {
+      "id": "SRC-D4E440350D34",
+      "url": "https://sts.other.com/",
+      "title": "https://sts.other.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:39:53.389Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
       }
     }
   }

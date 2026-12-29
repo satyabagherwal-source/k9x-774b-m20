@@ -4,22 +4,22 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "a6520fa2",
+  "source_version": "9b82122c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T00:42:19.558Z",
+  "timestamp": "2026-12-29T13:39:41.757Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `a6520fa2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T00:42:19.558Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `9b82122c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T13:39:41.757Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `milvus-io/milvus` (Commit: `a6520fa2`)
+- **Target Repository**: `milvus-io/milvus` (Commit: `9b82122c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T00:42:16.604Z  
+> **Harvest Timestamp**: 2026-12-29T13:39:38.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46959 stars
+- **Stars / Engagement**: 46969 stars
 
 ---
 
@@ -371,6 +371,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/pprof"
+	"sync/atomic"
 	"time"
 
 	"github.com/cockroachdb/errors"
@@ -378,42 +379,77 @@ import (
 	"github.com/milvus-io/milvus/internal/util/sessionutil"
 	"github.com/milvus-io/milvus/pkg/v3/mlog"
 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 )
 
-var errStopTimeout = errors.New("stop timeout")
+const dumpPprofTimeout = 3 * time.Second
 
-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+var (
+	errStopTimeout   = errors.New("stop timeout")
+	dumpPprofRunning atomic.Bool
+	forceExit        = os.Exit
+)
+
 func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
-	err := stopWithTimeout(stop, timeout)
-	if errors.Is(err, errStopTimeout) {
-		start := time.Now()
-		dumpPprof()
-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
-			mlog.FieldComponent(paramtable.GetRole()),
-			mlog.Duration("cost", time.Since(start)),
-			mlog.Err(err))
-		sessionutil.RevokeLeasesBeforeExit(time.Second)
-		mlog.Cleanup()
-		os.Exit(1)
-	}
-	return err
-}
-
-// stopWithTimeout stops a component with timeout.
-func stopWithTimeout(stop func() error, timeout time.Duration) error {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
 	future := conc.Go(func() (struct{}, error) {
 		return struct{}{}, stop()
 	})
+	if stopped, _ := waitForStop(future, timeout, nil); stopped {
+		return merr.Wrap(future.Err(), "failed to stop component")
+	}
+
+	start := time.Now()
+	dumpDone := startDumpPprofAsync()
+	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
+	if stopped {
+		stopErr := future.Err()
+		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+			mlog.FieldComponent(paramtable.GetRole()),
+			mlog.Duration("cost", time.Since(start)),
+			mlog.Bool("dumpStarted", dumpDone != nil),
+			mlog.Err(stopErr))
+		return merr.Wrap(stopErr, "failed to stop component")
+	}
+
+	mlog.Info(context.TODO(), "stop progress timeout, force exit",
+		mlog.FieldComponent(paramtable.GetRole()),
+		mlog.Duration("cost", time.Since(start)),
+		mlog.Bool("dumpStarted", dumpDone != nil),
+		mlog.Bool("dumpCompleted", dumpCompleted),
+		mlog.Err(errStopTimeout))
+	sessionutil.RevokeLeasesBeforeExit(time.Second)
+	mlog.Cleanup()
+	forceExit(1)
+	return errStopTimeout
+}
+
+func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
 	select {
 	case <-future.Inner():
-		return errors.Wrap(future.Err(), "failed to stop component")
-	case <-ctx.Done():
-		return errStopTimeout
+	case <-dumpDone:
+		dumpCompleted = true
+	case <-timer.C:
 	}
+	// Recheck without blocking: select may have picked another ready case.
+	return future.Done(), dumpCompleted
+}
+
+func startDumpPprofAsync() <-chan struct{} {
+	// All components clean and write the same directory. If a dump is already
+	// running, wait only for this component's stop or its diagnostic deadline.
+	if !dumpPprofRunning.CompareAndSwap(false, true) {
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		defer dumpPprofRunning.Store(false)
+		dumpPprof()
+	}()
+	return done
 }
 
 // profileType defines the structure for each type of profile to be collected
@@ -1499,14 +1535,14 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57592** (2026-12-27): **test: [3.0] account for calc_distance in streaming reduction schema coverage**
-  *Symptoms*: pr: #54878 issue: #43274  ### What changed  The 3.0 backport in #57459 added `QueryPlanNode.calc_distance`. The streaming reduction schema test still expected only seven fields, so it failed on the 3.0 branch.  Classify `calc_distance` alongside `predicates` in the test, matching #54878. The test still checks every field in the protobuf descriptor. This change only updates the test expectation.  ### Verification  Ran the complete `TestStreamingReductionSchemaCoverage` function in isolation against the 3.0 protobufs. Before the change, only the `QueryPlanNode` case failed with an extra `calc_distance` field. After the change, all nine cases and the enum assertions passed.
+- **Issue #57757** (2026-12-29): **test: check REST cancel error offsets for requestIds**
+  *Symptoms*: issue: #56498 Related to #57551  ### What changed  After #57551, Sonic decodes `requestIds` separately to detect null elements. For `{"requestIds":[123]}`, the invalid number starts at byte 1 in `[123]` and byte 15 in the full request. The previous assertion required a full-request offset, causing [cancel-id-type to fail in CI](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-e2e-tcus-pipeline/7219/artifact/detail/r7219-dist-0/pytest/restful-v2.xml). A non-array value also reports a destination type of `[]*string` with the new decoder.  - Accept either offset origin for `requestIds` and check that the position falls within the malformed element in a mixed list. - Accept `[]string` and `[]*string` for non-array IDs. Keep the existing error code, named field and other field checks.  Only the REST v2 test assertions change.  ### Validation  - Ran eight existing pytest cases against a local HTTP harness with the previous and current Go request decoders using Sonic. All eight passed with each decoder. The harness wrapped decoder errors in the REST 1801 response. - Replayed the numeric ID and non-array cases 1,000 times each per decoder. Checked mixed IDs in both orders, escaped strings and negative cases for unrelated offsets and types. - Ruff lint and format checks and `git diff --check` passed.  Full cluster E2E is left to CI.
   **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **xiaofan-luan** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/proxy/dql/OWNERS](https://github.com/milvus-io/milvus/blob/3.0/internal/proxy/dql/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["xiaofan-luan"]} -->
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"9122f2fc34936ef56a8e34b131cc6a1e1f996a20","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-27T15:08:11.753092Z">2026-12-27T15:08:11.753092Z</relative-time> | `9122f2f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **xiaofan-luan** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[tests/OWNERS](https://github.com/milvus-io/milvus/blob/master/tests/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["xiaofan-luan"]} -->
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"73e286f180d9064ece261889dac9a918f14652f3","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-29T08:50:15.039307Z">2026-12-29T08:50:15.039307Z</relative-time> | `73e286f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
 
-- **Issue #57575** (2026-12-26): **fix: Order NaN after every number in ORDER BY**
-  *Symptoms*: issue: #57424  ### What is wrong  `compareValues` in `internal/util/queryutil/helpers.go` returned 0 when either FLOAT or DOUBLE operand was NaN, so NaN compared equal to every number. The comparison was not a total order, and the rows kept by `ORDER BY ... LIMIT k` depended on `k`.  ### What this changes  NaN now sorts after every other value and equal to itself, for both FLOAT and DOUBLE. This is the order `comparePrimitiveAsc` (`internal/core/src/common/Utils.h`) already uses in the segment sort, and the order PostgreSQL uses. With `DESC` the result is negated as before, so NaN comes first, also the same as the segment sort.  `compareValues` is reached through `compareFieldDataRows`, which serves both `OrderByLimitOperator` and the streaming merge in `reduce_stream_helpers.go`, so both get the same order.  ### Tests  - `TestCompareValues`: NaN cases for Float and Double. - `TestOrderByLimitOperator_NaNOrdering`: a dataset with two NaN rows, a `+Inf` row and finite rows, Float and Double, ASC and DESC. For every limit from 1 to the row count, the result must be the first `limit` rows of the full order. It fails on master for every limit from 2 up.  I ran the two tests against a copy of the cgo-free files of the package, because I did not have a segcore build to link the whole package locally. The full package run is left to CI.  ### Not covered  The separate comparison functions in `internal/proxy/search_agg` and `internal/util/function/chain` are not touched. 
+- **Issue #57756** (2026-12-29): **enhance: [3.0] support CMEK for Vortex columns and TEXT LOB storage**
+  *Symptoms*: issue: #57542 pr: #57543  ## Summary  Backport #57543 to 3.0 using the existing manifest reader, synchronous TEXT LOB cache and segment interfaces. The direct VortexColumn implementation remains specific to master.  - Pass the key retriever through sealed and growing segment TEXT reads and text index builds. Separate cached readers for plaintext and encrypted data. - Pass the cipher plugin context through the segment FFI, Go writers, compaction, manifest statistics and StorageV3 imports. Use the source keyset for snapshot reads, including explicit plaintext sources. - Exercise key rotation, missing or mismatched key contexts and transient KMS failures at open and during reads.  ## Storage dependency  Pinned to [milvus-storage#953](https://github.com/milvus-io/milvus-storage/pull/953), merged into `3.0` as `7f72d3904ff83fe3c87032a1ce8cc390ff417aab`. The merge has the same source tree as the previously tested PR head. CMake now uses the standard branch fetch configuration.  ## Verification  - Verified CMake FetchContent with both a fresh clone and an existing `2b00448b` checkout that lacked the new commit. Both resolved `7f72d390` from the official repository. Reconfigured Milvus core and reran 16 focused C++ tests with the existing binary, all passing. - Built milvus_core and all_tests locally. The existing SealedLazyIndexSlotTest.cpp needed GCC 12 for C++20 array make_shared on this GCC 11 host. - Passed the Go package suites for storagev2/packed, storage, util/importutilv2/b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1523,582 +1559,1077 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `406e812c` (2026-12-27)
-**Commit Message**: fix: phrase_match misses rows when tokens of the analyzer overlap (#57373)
+### Incident Patch 1: `29bbd82c` (2026-12-29)
+**Commit Message**: fix: preserve local file I/O worker priority when growing the pool (#57505)
 
-issue: #57372
+issue: #51245
+issue: #57526
 
-With the `jieba` tokenizer and the `pinyin` filter, `phrase_match(text,
-'上海市')` returns nothing, not even a row whose text is `上海市`. jieba emits
-a long word and also its parts, and the filter spells out each of them.
-That causes two problems:
+### Why this matters
 
-1. **The phrase contains a token twice at one position.** 上海市 has
-`shang` twice at position 0. Since zilliztech/tantivy#34, `PhraseQuery`
-then wants two different positions of `shang` in the text. Of several
-equal tokens at one position, `phrase_match_query` now keeps one. A
-phrase that repeats a word, such as "a a", has its tokens at different
-positions and works as before.
-2. **The positions of a token go back.** 自暴自弃 has `zi` at the positions
-2, 0, 2. The index relies on ascending positions, so a phrase could miss
-the row, or with a slop return a row that does not match.
-zilliztech/tantivy#40 fixes that, and `Cargo.lock` moves to it. The new
-version has no other change.
+After an idle pool grows from one to two workers, Folly can defer
+creation of the second thread until a submission needs it. On Linux, a
+thread submitting at nice 19 can then pass that value to the new shared
+worker. Later requests can run on the same worker at nice 19.
 
-zilliztech/tantivy#40 handles the first problem as well. The copies are
-still removed here, because `PhraseQuery` would read the same posting
-list once for each of them.
+### Changes
 
-Existing in
+Grow the fixed-size pool on the configuration thread under Folly's
+thread-list lock. Keep the existing executor and scheduling queue. The
+new workers start before the new limits are published. Raising the
+minimum with the maximum also prevents idle workers from retiring and
+being recreated by submitters. Shrinking uses Folly's existing resize
+path.
 
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.lock` (modified, +9/-9)
+This relies on the pinned Folly implementation of addThreads, which
+rolls back a partial batch on thread creation failure. Recheck this
+behavior when upgrading Folly.
+
+### Verification
+
+- Added a Linux regression test that submits from a nice-19 thread
+before and after idle growth, with one worker occupied after growth.
+- A local fault injection probe forced thread creation to fail at
+startup and on the second additional worker dur
+
+**File**: `internal/core/src/storage/FileWriterTest.cpp` (modified, +44/-0)
 ```diff
-@@ -3099,7 +3099,7 @@ dependencies = [
- [[package]]
- name = "ownedbytes"
- version = "0.7.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "stable_deref_trait",
- ]
-@@ -4033,7 +4033,7 @@ dependencies = [
- [[package]]
- name = "tantivy"
- version = "0.23.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "aho-corasick",
-  "arc-swap",
-@@ -4144,7 +4144,7 @@ dependencies = [
- [[package]]
- name = "tantivy-bitpacker"
- version = "0.6.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "bitpacking 0.9.2",
- ]
-@@ -4167,7 +4167,7 @@ dependencies = [
- [[package]]
- name = "tantivy-columnar"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "downcast-rs",
-  "fastdivide",
-@@ -4194,7 +4194,7 @@ dependencies = [
- [[package]]
- name = "tantivy-common"
- version = "0.7.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "async-trait",
-  "byteorder",
-@@ -4237,7 +4237,7 @@ dependencies = [
- [[package]]
- name = "tantivy-query-grammar"
- version = "0.22.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "nom",
- ]
-@@ -4255,7 +4255,7 @@ dependencies = [
- [[package]]
- name = "tantivy-sstable"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "futures-util",
-  "itertools 0.14.0",
-@@ -4277,7 +4277,7 @@ dependencies = [
- [[package]]
- name = "tantivy-stacker"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "murmurhash32",
-  "rand_distr",
-@@ -4295,7 +4295,7 @@ dependencies = [
- [[package]]
- name = "tantivy-tokenizer-api"
- version = "0.3.0"
--source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-+source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
- dependencies = [
-  "serde",
- ]
+@@ -9,6 +9,9 @@
+ // is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+ // or implied. See the License for the specific language governing permissions and limitations under the License
+ 
++#ifdef __linux__
++#include <sys/resource.h>
++#endif
+ #include <gtest/gtest.h>
+ #include <stdint.h>
+ #include <algorithm>
+@@ -129,6 +132,47 @@ ReadFile(const std::string& filename) {
+ 
+ }  // namespace
+ 
++#ifdef __linux__
++TEST_F(FileWriterTest, SharedWorkersDoNotInheritSubmitterNice) {
++    using namespace std::chrono_literals;
++    const int expected = getpriority(PRIO_PROCESS, 0);
++    if (expected >= 19 || std::thread::hardware_concurrency() < 2) {
++        GTEST_SKIP();
++    }
++    auto& pool = LocalFileIOPool::GetInstance();
++    pool.Configure(1);
++    auto submit_low = [&] {
++        auto result = std::make_shared<std::promise<int>>();
++        auto future = result->get_future();
++        std::thread submitter([&] {
++            ASSERT_EQ(setpriority(PRIO_PROCESS, 0, 19), 0);
++            pool.GetExecutor()->add(
++                [result] { result->set_value(getpriority(PRIO_PROCESS, 0)); });
++        });
++        submitter.join();
++        ASSERT_EQ(future.wait_for(5s), std::future_status::ready);
++        EXPECT_EQ(future.get(), expected);
++    };
++    submit_low();
++
++    // Grow while idle, then occupy one worker so the next submission
++    // must run on the other one.
++    pool.Configure(2);
++    auto started = std::make_shared<std::promise<void>>();
++    std::promise<void> release;
++    auto gate = release.get_future().share();
++    pool.GetExecutor()->add([started, gate] {
++        started->set_value();
++        gate.wait();
++    });
++    EXPECT_EQ(started->get_future().wait_for(5s), std::future_status::ready);
++    submit_low();
++    release.set_value();
++    pool.Configure(1);
++    pool.Configure(0);
++}
++#endif
++
+ TEST_F(FileWriterTest, BothWriteModesApplyConfiguredBufferSize) {
+     const CDiskWriteRateLimiterConfig limits{100000, 81920, 327680, -1, -1, -1};
+     ASSERT_EQ(InitDiskFileWriterConfig({"direct", 1024, 0, limits}).error_code,
 ```
 
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/index_reader_text.rs` (modified, +63/-1)
+**File**: `internal/core/src/storage/LoadScheduling.cpp` (modified, +21/-0)
 ```diff
-@@ -108,7 +108,11 @@ impl IndexReaderWrapper {
-     // split the query string into multiple tokens using index's default tokenizer,
-     // and then execute the disconjunction of term query.
-     pub(crate) fn phrase_match_query(&self, q: &str, slop: u32, bitset: *mut c_void) -> Result<()> {
--        let terms_with_offset = self.tokenize_terms(q);
-+        let mut terms_with_offset = self.tokenize_terms(q);
-+        // An analyzer can emit a token twice at one position. One copy is enough,
-+        // and PhraseQuery would read its posting list once for each copy.
-+        terms_with_offset.sort_unstable();
-+        terms_with_offset.dedup();
-         if terms_with_offset.len() <= 1 {
-             // tantivy will panic when terms.len() <= 1, so we forward to text match instead.
-             let terms: Vec<Term> = terms_with_offset.into_iter().map(|(_, t)| t).collect();
-@@ -301,6 +305,64 @@ mod tests {
-         assert_eq!(res, vec![0, 1].into_iter().collect::<HashSet<u32>>());
+@@ -483,6 +483,22 @@ class PriorityThreadPoolExecutor final : public folly::CPUThreadPoolExecutor {
+           use_sequence_queue_(use_sequence_queue) {
      }
  
-+    // jieba also emits the parts of a long word, and the pinyin filter spells out
-+    // the word and each part: 上海市 has "shang" twice at one position. A
-+    // decompounder does the same to a word that repeats a part.
-+    #[test]
-+    fn test_phrase_match_with_overlapping_tokens() {
-+        let pinyin = r#"{"tokenizer": "jieba", "filter": ["pinyin"]}"#;
-+        let decompounder = r#"{"tokenizer": "standard",
-+            "filter": [{"type": "decompounder", "word_list": ["bank"]}]}"#;
-+        for (params, texts, phrase, expected) in [
-+            (pinyin, ["我在上海市工作", "伤害是"], "上海市", vec![0]),
-+            (pinyin, ["向量数据库", "数据"], "数据库", vec![0]),
-+            // jieba emits 自弃 before 自暴自弃, so "zi" is at the positions 2, 0, 2.
-+            (pinyin, ["自暴自弃", "自弃"], "自暴自弃", vec![0]),
-+            // The phrase needs "san" at three positions, 三十三万 has only two.
-+            (pinyin, ["三十三三万", "三十三万"], "三十三三万", vec![0]),
-+            (
-+                decompounder,
-+                ["a bankbank", "bankbank a"],
-+                "a bankbank",
-+                vec![0],
-+            ),
-+            (decompounder, ["bankbank", "note"], "bankbank", vec![0]),
-+            // A repeated word is at two positions and stays two tokens.
-+            (decompounder, ["x x", "x y"], "x x", vec![0]),
-+        ] {
-+            let dir = TempDir::new().unwrap();
-+            let mut writer = IndexWriterWrapper::create_text_writer(
-+                "text",
-+                dir.path().to_str().unwrap(),
-+                "doubled",
-+                params,
-+                "",
-+                1,
-+                50_000_000,
-+                false,
-+                false,
-+                TantivyIndexVersion::default_version(),
-+            )
-+            .unwrap();
-+            for (row, text) in texts.iter().enumerate() {
-+                writer.add(*text, Some(row as i64)).unwrap();
-+            }
-+            writer.commit().unwrap();
-+            let reader = writer.create_reader(set_bitset).unwrap();
-+            for slop in [0, 1] {
-+                let mut hits: HashSet<u32> = HashSet::new();
-+                reader
-+                    .phrase_match_query(phrase, slop, &mut hits as *mut _ as *mut c_void)
-+                    .unwrap();
-+                assert_eq!(
-+                    hits,
-+                    expected.iter().copied().collect(),
-+                    "{phrase}, slop {slop}"
-+                );
-+            }
++    void
++    ResizeFixed(size_t count) {
++        if (count <= numThreads()) {
++            setNumThreads(count);
++            return;
 +        }
++        // Folly setNumThreads only raises the maximum. A later submitter
++        // could then spawn a worker with its own nice value. Grow under
++        // Folly's lock and publish the new limit only after startup succeeds.
++        std::unique_lock lock(threadListLock_);
++        addThreads(count - numThreads());
++        activeThreads_.store(count);
++        minThreads_.store(count);
++        maxThreads_.store(count);
 +    }
 +
-     #[test]
-     fn test_read() {
-         let dir = TempDir::new().unwrap();
+     void
+     SetWeights(std::array<size_t, 3> weights) {
+         if (use_sequence_queue_) {
+@@ -594,6 +610,11 @@ MakeLoadPriorityExecutor(std::pair<size_t, size_t> threads,
+         default_num_priorities);
+ }
+ 
++void
++ResizeFixedLoadExecutor(folly::CPUThreadPoolExecutor& executor, size_t count) {
++    dynamic_cast<PriorityThreadPoolExecutor&>(executor).ResizeFixed(count);
++}
++
+ void
+ SetLoadPriorityExecutorWeights(folly::CPUThreadPoolExecutor& executor,
+                                std::array<size_t, 3> weights) {
+```
+
+**File**: `internal/core/src/storage/LoadScheduling.h` (modified, +5/-0)
+```diff
+@@ -43,6 +43,11 @@ MakeLoadPriorityExecutor(std::pair<size_t, size_t> threads,
+                          std::shared_ptr<folly::ThreadFactory> thread_factory,
+                          uint8_t default_num_priorities = 2);
+ 
++// For fixed-size pools from MakeLoadPriorityExecutor({n, n}, ...).
++// Callers serialize resizes and handle disabling the pool separately.
++void
++ResizeFixedLoadExecutor(folly::CPUThreadPoolExecutor& executor, size_t count);
++
+ // Requires an executor returned by MakeLoadPriorityExecutor; default queues ignore weights.
+ void
+ SetLoadPriorityExecutorWeights(folly::CPUThreadPoolExecutor& executor,
+```
+
+**File**: `internal/core/src/storage/LocalFileIOPool.cpp` (modified, +1/-15)
+```diff
+@@ -83,21 +83,7 @@ LocalFileIOPool::Configure(const int worker_count) {
+     if (executor_to_resize != nullptr &&
+         executor_to_resize->numThreads() !=
+             static_cast<size_t>(effective_worker_count)) {
+-        const auto old_worker_count = executor_to_resize->numThreads();
+-        try {
+-            executor_to_resize->setNumThreads(effective_worker_count);
+-        } catch (...) {
+-            const auto resize_error = std::current_exception();
+-            try {
+-                executor_to_resize->setNumThreads(old_worker_count);
+-            } catch (const std::exception& rollback_error) {
+-                LOG_ERROR(
+-                    "Failed to restore local file I/O worker count to {}: {}",
+-                    old_worker_count,
+-                    rollback_error.what());
+-            }
+-            std::rethrow_exception(resize_error);
+-        }
++        ResizeFixedLoadExecutor(*executor_to_resize, effective_worker_count);
+     }
+     if (retired_executor != nullptr) {
+         retired_executor->join();
 ```
 
 ---
 
-### Incident Patch 2: `a6520fa2` (2026-12-27)
-**Commit Message**: fix: preserve source offsets across character mappings and skip empty highlights (#57368)
+### Incident Patch 2: `0abcf271` (2026-12-29)
+**Commit Message**: fix: bound stop-timeout pprof dump and recheck stop before force exit (#57105)
 
-issue: #57367
+issue: #57121
+
+## Why
+
+When a component stop exceeds `GracefulStopTimeout`,
+`exitWhenStopTimeout` discarded the in-flight stop future, blocked
+synchronously in an unbounded `dumpPprof()`, and unconditionally called
+`os.Exit(1)`. If stop finished during the dump, Standalone still
+force-killed live roles; on a genuine hang, unbounded pprof delayed
+lease revocation and failover. `MixCoord` also never marked itself
+`Abnormal` on shutdown, so readiness checks kept reporting `Healthy`
+while stopping.
 
 ## What changed
 
-- **Character mappings.** A single-character replacement can land at its
-original byte offsets while an earlier deletion still shifts the output.
-Record a correction when that shift needs to be reset. This keeps both
-the replacement and the following text aligned with the source.
-- **Lexical highlighting.** Skip zero-width document spans when building
-fragments, after the existing byte-to-rune conversion. An empty span
-cannot consume the fragment budget or render an empty tag. Query terms,
-analyzer output and BM25 term frequencies retain their existing
-semantics.
+- `cmd/components/util.go`: keep the in-flight stop `conc.Future` in
+`exitWhenStopTimeout`, bound timeout diagnostic waiting to `3s` with an
+async `dumpPprof()` guarded by `dumpPprofRunning`, recheck stop
+completion before force-exiting, log `dumpStarted` and `dumpCompleted`,
+wrap stop errors with `merr.Wrap`, and keep
+`sessionutil.RevokeLeasesBeforeExit(time.Second)` right before
+`os.Exit(1)`.
+- `internal/coordinator/mix_coord.go`: set `StateCode_Abnormal` at entry
+to `GracefulStop()` and `Stop()`, and guard the `StandBy -> Healthy`
+transition in `startAndUpdateHealthy()` with atomic CAS on `st
 
-Both cases reproduce on master with a standard tokenizer. There is no
-dependency on a language-specific tokenizer.
-
-## Regression cases
-
-| Case | Before | After |
-| --- | --- | --- |
-| Map `x` to `ab`, then delete `a` and map `b` to `x` | The word in `x!`
-points to the punctuation at `[1,2)` | The word points to `x` at `[0,1)`
-|
-| Map `中` to `x y` with boundary offsets and search for `x` in `中 abc x`
-with one fragment of size 5 | The first match uses the only fragment on
-an empty span | The fragment h
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/char_filter/char_filter.rs` (modified, +6/-1)
+**File**: `cmd/components/util.go` (modified, +59/-23)
 ```diff
-@@ -408,12 +408,17 @@ impl FilteredText {
-                 let (original_start, original_end) = self.correct_offsets(start, end);
-                 output.text.push_str(replacement);
-                 let source = &self.text[start..end];
-+                // An identity span still needs a correction if it cancels an
-+                // earlier shift, e.g. x -> ab followed by deleting a and b -> x.
-                 let preserves_single_char_offsets = !source.is_empty()
-                     && source.chars().nth(1).is_none()
-                     && !replacement.is_empty()
-                     && replacement.chars().nth(1).is_none()
-                     && original_start == output_start
--                    && original_end == output.text.len();
-+                    && original_end == output.text.len()
-+                    && output_corrections
-+                        .last()
-+                        .is_none_or(|last| last.post_delta() == 0);
-                 if !preserves_single_char_offsets {
-                     Self::push_span_correction(
-                         output_corrections,
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/tests/char_filter.rs` (modified, +25/-0)
-```diff
-@@ -275,6 +275,31 @@ fn test_mapping_char_filter_single_character_expansion_uses_full_source_span() {
-     assert!(!stream.advance());
- }
+@@ -6,49 +6,85 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"runtime/pprof"
++	"sync/atomic"
+ 	"time"
  
-+#[test]
-+fn test_chained_mapping_restores_source_offsets_after_partial_deletion() {
-+    let params = r#"{
-+        "char_filter": [
-+            {"type":"mapping", "mappings":["x=>ab", "中=>cd"]},
-+            {"type":"mapping", "mappings":["a=>", "b=>x", "c=>", "d=>猫"]}
-+        ],
-+        "tokenizer":"standard"
-+    }"#;
-+    let mut analyzer = create_analyzer(params, "").unwrap();
-+    // Both parts of each expansion refer to the same source character.
-+    // Deleting the first part must not shift the second or the suffix.
-+    let input = "x 中 ABC";
-+    let mut stream = analyzer.token_stream(input);
-+    for (term, start, end, source) in [("x", 0, 1, "x"), ("猫", 2, 5, "中"), ("ABC", 6, 9, "ABC")]
-+    {
-+        assert!(stream.advance());
-+        let token = stream.token();
-+        assert_eq!(token.text, term);
-+        assert_eq!((token.offset_from, token.offset_to), (start, end));
-+        assert_eq!(&input[token.offset_from..token.offset_to], source);
-+    }
-+    assert!(!stream.advance());
-+}
+ 	"github.com/cockroachdb/errors"
+ 
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+ 
+-var errStopTimeout = errors.New("stop timeout")
++const dumpPprofTimeout = 3 * time.Second
 +
- #[test]
- fn test_mapping_char_filter_boundary_mode_preserves_character_boundaries() {
-     let params = r#"{
-```
-
-**File**: `internal/util/function/highlight/lexical.go` (modified, +4/-0)
-```diff
-@@ -176,6 +176,10 @@ func fetchFragmentsFromOffsets(text string, spans SpanList, fragmentOffset int64
++var (
++	errStopTimeout   = errors.New("stop timeout")
++	dumpPprofRunning atomic.Bool
++	forceExit        = os.Exit
++)
+ 
+-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+ func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
+-	err := stopWithTimeout(stop, timeout)
+-	if errors.Is(err, errStopTimeout) {
+-		start := time.Now()
+-		dumpPprof()
+-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
++	future := conc.Go(func() (struct{}, error) {
++		return struct{}{}, stop()
++	})
++	if stopped, _ := waitForStop(future, timeout, nil); stopped {
++		return merr.Wrap(future.Err(), "failed to stop component")
++	}
++
++	start := time.Now()
++	dumpDone := startDumpPprofAsync()
++	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
++	if stopped {
++		stopErr := future.Err()
++		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+ 			mlog.FieldComponent(paramtable.GetRole()),
+ 			mlog.Duration("cost", time.Since(start)),
+-			mlog.Err(err))
+-		sessionutil.RevokeLeasesBeforeExit(time.Second)
+-		mlog.Cleanup()
+-		os.Exit(1)
++			mlog.Bool("dumpStarted", dumpDone != nil),
++			mlog.Err(stopErr))
++		return merr.Wrap(stopErr, "failed to stop component")
  	}
+-	return err
+-}
  
- 	for i, span := range spans {
-+		// An analyzer expansion can match a term with no source text to highlight.
-+		if span[0] == span[1] {
-+			continue
-+		}
- 		if frag == nil || span[0] > frag.EndOffset {
- 			if !next(&span) {
- 				break
-```
-
-**File**: `internal/util/function/highlight/lexical_test.go` (modified, +66/-1)
-```diff
-@@ -54,7 +54,10 @@ func TestBuildFragments(t *testing.T) {
- 	require.Len(t, result, 2)
- 	require.Len(t, result[0].Fragments, 3)
- 	require.Empty(t, result[1].Fragments)
--	for _, invalid := range []string{"negative search", "negative corpus", "text count", "result count", "negative topk", "topk count", "start offset", "end offset"} {
-+	for _, invalid := range []string{
-+		"negative search", "negative corpus", "text count", "result count", "negative topk",
-+		"topk count", "start offset", "end offset", "zero width inside rune",
-+	} {
- 		t.Run(invalid, func(t *testing.T) {
- 			input := proto.Clone(task).(*querypb.HighlightTask)
- 			analyzed := append([][]*milvuspb.AnalyzerToken(nil), tokens...)
-@@ -76,6 +79,9 @@ func TestBuildFragments(t *testing.T) {
- 				analyzed[2] = []*milvuspb.AnalyzerToken{token("hello", -1, 5)}
- 			case "end offset":
- 				analyzed[2] = []*milvuspb.AnalyzerToken{token("hello", 0, 99)}
-+			case "zero width inside rune":
-+				input.Texts[2] = "中"
-+				analyzed[2] = []*milvuspb.AnalyzerToken{token("hello", 1, 1)}
- 			}
- 			_, err := BuildFragments(input, topks, analyzed)
- 			require.ErrorIs(t, err, merr.ErrServiceInternal)
-@@ -90,6 +96,65 @@ func TestBuildFragments(t *testing.T) {
- 	require.Equal(t, []int64{6, 11}, result[0].Fragments[0].Offsets)
+-// stopWithTimeout stops a component with timeout.
+-func stopWithTimeout(stop func() error, timeout time.Duration) error {
+-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+-	defer cancel()
++	mlog.Info(context.TODO(), "stop progress timeout, force exit",
++		mlog.FieldComponent(paramtable.GetRole()),
++		mlog.Duration("cost", time.Since(start)),
++		mlog.Bool("dumpStarted", dumpDone != nil),
++		mlog.Bool("dumpCompleted", dumpCompleted),
++		mlog.Err(errStopTimeout))
++	sessionutil.RevokeLeasesBeforeExit(time.Second)
++	mlog.Cleanup()
++	forceExit(1)
++	return errStopTimeout
++}
+ 
+-	future := conc.Go(func() (struct{}, error) {
+-		return struct{}{}, stop()
+-	})
++func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
++	timer := time.NewTimer(timeout)
++	defer timer.Stop()
+ 	select {
+ 	case <-future.Inner():
+-		return errors.Wrap(future.Err(), "failed to stop component")
+-	case <-ctx.Done():
+-		return errStopTimeout
++	case <-dumpDone:
++		dumpCompleted = true
++	case <-timer.C:
+ 	}
++	// Recheck without blocking: select may have picked another ready case.
++	return future.Done(), dumpCompleted
++}
++
++func startDumpPprofAsync() <-chan struct{} {
++	// All components clean and write the same directory. If a dump is already
++	// running, wait only for this component's stop or its diagnostic deadline.
++	if !dumpPprofRunning.CompareAndSwap(false, true) {
++		return nil
++	}
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		defer dumpPprofRunning.Store(false)
++		dumpPprof()
++	}()
++	return done
  }
  
-+func TestBuildFragmentsZeroWidthMatches(t *testing.T) {
-+	// Mapping 中 => x y in boundary mode gives x an empty span and y the full character.
-+	expanded := []*milvuspb.AnalyzerToken{{Token: "x"}, {Token: "y", EndOffset: 3}}
-+	literal := []*milvuspb.AnalyzerToken{{Token: "x", EndOffset: 1}}
-+	task := &querypb.HighlightTask{
-+		Texts:         []string{"x", "中", "中 abc x", "中", "x 中", "x"},
-+		SearchTextNum: 2,
-+		CorpusTextNum: 4,
-+		Options:       &querypb.HighlightOptions{FragmentSize: 5, NumOfFragments: 1},
-+	}
-+	tokens := [][]*milvuspb.AnalyzerToken{
-+		literal, expanded,
-+		{
-+			expanded[0], expanded[1],
-+			{Token: "abc", StartOffset: 4, EndOffset: 7},
-+			{Token: "x", StartOffset: 8, EndOffset: 9},
-+		},
-+		expanded,
-+		{
-+			literal[0],
-+			{Token: "x", StartOffset: 2, EndOffset: 2},
-+			{Token: "y", StartOffset: 2, EndOffset: 5},
-+		},
-+		literal,
-+	}
-+	results, err := BuildFragments(task, []int64{3, 1}, tokens)
-+	require.NoError(t, err)
-+	require.Len(t, results, 4)
-+	// The first match must not consume the only fragment or produce an empty tag.
-+	require.Len(t, results[0].Fragments, 1)
-+	fragment := results[0].Fragments[0]
-+	assert.Equal(t, int64(6), fragment.StartOffset)
-+	assert.Equal(t, int64(7), fragment.EndOffset)
-+	assert.Equal(t, []int64{6, 7}, fragment.Offsets)
-+	assert.Empty(t, results[1].Fragments)
-+	// A zero-width match inside a fragment must not add another pair of offsets.
-+	require.Len(t, results[2].Fragments, 1)
-+	assert.Equal(t, []int64{0, 1}, results[2].Fragments[0].Offsets)
-+	// The same zero-width x on the query side still matches a visible x.
-+	require.Len(t, results[3].Fragments, 1)
-+	assert.Equal(t, []int64{0, 1}, results[3].Fragments[0].Offsets)
-+}
-+
-+func TestBuildFragmentsOverlappingMatches(t *testing.T) {
-+	// In source_span mode both terms from 中 => x y cover the same source character.
-+	expanded := []*milvuspb.AnalyzerToken{{Token: "x", EndOffset: 3}, {Token: "y", EndOffset: 3}}
-+	task := &querypb.HighlightTask{
-+		Texts:         []string{"中", "中"},
-+		Queries:       []*querypb.HighlightQuery{{}},
-+		CorpusTextNum: 1,
-+		Options:       &querypb.HighlightOptions{FragmentSize: 5, NumOfFragments: 1},
-+	}
-+	results, err := BuildFragments(task, []int64{1}, [][]*milvuspb.AnalyzerToken{expanded, expanded})
-+	require.NoError(t, err)
-+	require.Len(t, results, 1)
-+	require.Len(t, results[0].Fragments, 1)
-+	require.Equal(t, []int64{0, 1}, results[0].Fragments[0].Offsets)
-+}
-+
- func TestLexicalFragmentsAndOffsets(t *testing.T) {
- 	require.Equal(t, SpanList{{0, 6}, {8, 10}}, mergeOffsets(SpanList{{4, 6}, {0, 3}, {0, 2}, {2, 5}, {8, 10}}))
- 	require.Empty(t, mergeOffsets(nil))
+ // profileType defines the structure for each type of profile to be collected
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_analyzer.py` (modified, +12/-11)
+**File**: `cmd/components/util_test.go` (modified, +176/-21)
 ```diff
-@@ -2048,23 +2048,24 @@ def test_lexical_highlight_original_utf8(self, mode):
-         """
-         target: render lexical hits against original UTF-8 text (C13/C22)
-         method: search original characters and their expanded terms, and vary preceding fragment context
--        expected: highlights preserve the original emoji, coalesce overlapping spans and retain a zero-width tag
-+        expected: highlights preserve the original emoji, coalesce overlapping spans and omit zero-width matches
-         """
-         client = self._client()
-         params = gen_mapping_analyzer_params(["😀=>smile", "中=>x y"], mode=mode)
-         name = create_text_table(self, client, params)
-         texts = {1: "ok 😀 end", 2: "p 中 q"}
-         insert_docs(client, name, texts)
-         flush_and_wait_for_sealed_segments(client, name)
--        x_fragment = "p <em></em>中 q" if mode == "boundary" else "p <em>中</em> q"
--        for query, pk, offset, fragment in [
--            ("😀", 1, 3, "ok <em>😀</em> end"),
--            ("smile", 1, 3, "ok <em>😀</em> end"),
--            ("smile", 1, 0, "<em>😀</em> end"),
--            ("x", 2, 3, x_fragment),
--            ("y", 2, 3, "p <em>中</em> q"),
--            ("中", 2, 3, "p <em>中</em> q"),
--            ("x y", 2, 3, "p <em>中</em> q"),
-+        highlighted_zh = ["p <em>中</em> q"]
-+        for query, pk, offset, expected_fragments in [
-+            ("😀", 1, 3, ["ok <em>😀</em> end"]),
-+            ("smile", 1, 3, ["ok <em>😀</em> end"]),
-+            ("smile", 1, 0, ["<em>😀</em> end"]),
-+            # In boundary mode x still matches the row, but its [2, 2) span has no text to highlight.
-+            ("x", 2, 3, [] if mode == "boundary" else highlighted_zh),
-+            ("y", 2, 3, highlighted_zh),
-+            ("中", 2, 3, highlighted_zh),
-+            ("x y", 2, 3, highlighted_zh),
-         ]:
-             highlighter = LexicalHighlighter(
-                 highlight_search_text=True,
-@@ -2075,7 +2076,7 @@ def test_lexical_highlight_original_utf8(self, mode):
-                 num_of_fragments=1,
-             )
-             hits = assert_sparse_hits(client, name, query, {pk: texts[pk]}, limit=2, highlighter=highlighter)
--            assert hits[0]["highlight"]["text"]["fragments"] == [fragment], (mode, query, offset)
-+            assert hits[0]["highlight"]["text"]["fragments"] == expected_fragments, (mode, query, offset)
-         tokens = client.run_analyzer(texts[2], collection_name=name, field_name="text", with_detail=True).tokens
-         assert [(t["start_offset"], t["end_offset"]) for t in tokens if t["token"] == "x"] == [
-             (2, 2 if mode == "boundary" else 5)
+@@ -1,38 +1,193 @@
+ package components
+ 
+ import (
++	"sync"
++	"sync/atomic"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
++	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/milvus-io/milvus/internal/util/sessionutil"
++	"github.com/milvus-io/milvus/pkg/v3/mlog"
++	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+ )
+ 
+ func TestExitWithTimeout(t *testing.T) {
+-	// only normal path can be tested.
+-	targetErr := errors.New("stop error")
+-	err := exitWhenStopTimeout(func() error {
+-		time.Sleep(1 * time.Second)
+-		return targetErr
+-	}, 5*time.Second)
+-	assert.ErrorIs(t, err, targetErr)
+-}
++	stopErr := errors.New("stop error")
++	for _, tc := range []struct {
++		name        string
++		stopDelay   time.Duration
++		stopErr     error
++		blockStop   bool
++		blockDump   bool
++		wantErr     error
++		wantElapsed time.Duration
++		wantCalls   []string
++	}{
++		{name: "stop succeeds"},
++		{name: "stop fails", stopErr: stopErr, wantErr: stopErr},
++		{
++			name: "stop succeeds during dump", stopDelay: 2 * time.Second, blockDump: true,
++			wantElapsed: 2 * time.Second, wantCalls: []string{"dump"},
++		},
++		{
++			name: "stop fails during dump", stopDelay: 2 * time.Second, stopErr: stopErr, blockDump: true,
++			wantErr: stopErr, wantElapsed: 2 * time.Second, wantCalls: []string{"dump"},
++		},
++		{
++			name: "dump finishes before stop", blockStop: true,
++			wantErr: errStopTimeout, wantElapsed: time.Second,
++			wantCalls: []string{"dump", "revoke", "cleanup", "exit"},
++		},
++		{
++			name: "dump and stop both block", blockStop: true, blockDump: true,
++			wantErr: errStopTimeout, wantElapsed: 4 * time.Second,
++			wantCalls: []string{"dump", "revoke", "cleanup", "exit"},
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			synctest.Test(t, func(t *testing.T) {
++				release := make(chan struct{})
++				calls := make(chan string, 8)
++				dump := mockey.Mock(dumpPprof).To(func() {
++					calls <- "dump"
++					if tc.blockDump {
++						<-release
++					}
++				}).Build()
++				defer dump.UnPatch()
++				revoke := mockey.Mock(sessionutil.RevokeLeasesBeforeExit).To(func(timeout time.Duration) {
++					assert.Equal(t, time.Second, timeout)
++					calls <- "revoke"
++				}).Build()
++				defer revoke.UnPatch()
++				cleanup := mockey.Mock(mlog.Cleanup).To(func() { calls <- "cleanup" }).Build()
++				defer cleanup.UnPatch()
++				originalExit := forceExit
++				forceExit = func(code int) {
++					assert.Equal(t, 1, code)
++					calls <- "exit"
++				}
++				defer func() { forceExit = originalExit }()
++				defer func() {
++					close(release)
++					synctest.Wait()
++				}()
++
++				start := time.Now()
++				err := exitWhenStopTimeout(func() error {
++					if tc.blockStop {
++						<-release
++					}
++					time.Sleep(tc.stopDelay)
++					return tc.stopErr
++				}, time.Second)
+ 
+-func TestStopWithTimeout(t *testing.T) {
+-	ch := make(chan struct{})
+-	stop := func() error {
+-		<-ch
+-		return nil
++				assert.ErrorIs(t, err, tc.wantErr)
++				assert.Equal(t, tc.wantElapsed, time.Since(start))
++				synctest.Wait()
++				var got []string
++				for len(calls) > 0 {
++					got = append(got, <-calls)
++				}
++				assert.Equal(t, tc.wantCalls, got)
++			})
++		})
+ 	}
++}
+ 
+-	err := stopWithTimeout(stop, 1*time.Second)
+-	assert.ErrorIs(t, err, errStopTimeout)
++func TestExitWithTimeout_ConcurrentTimeoutsDeduplicateDump(t *testing.T) {
++	synctest.Test(t, func(t *testing.T) {
++		releaseDump1 := make(chan struct{})
++		releaseDump2 := make(chan struct{})
++		releaseBlockedStop := make(chan struct{})
++		var closePhase1 sync.Once
++		unblockPhase1 := func() {
++			closePhase1.Do(func() {
++				close(releaseDump1)
++				close(releaseBlockedStop)
++			})
++		}
++		var dumpCalls atomic.Int32
++		var exitCalls atomic.Int32
++		var revokeCalls atomic.Int32
+ 
+-	targetErr := errors.New("stop error")
+-	stop = func() error {
+-		return targetErr
+-	}
++		dump := mockey.Mock(dumpPprof).To(func() {
++			if dumpCalls.Add(1) == 1 {
++				<-releaseDump1
++				return
++			}
++			<-releaseDump2
++		}).Build()
++		defer dump.UnPatch()
++		revoke := mockey.Mock(sessionutil.RevokeLeasesBeforeExit).To(func(timeout time.Duration) {
++			assert.Equal(t, time.Second, timeout)
++			revokeCalls.Add(1)
++		}).Build()
++		defer revoke.UnPatch()
++		cleanup := mockey.Mock(mlog.Cleanup).Return().Build()
++		defer cleanup.UnPatch()
++		originalExit := forceExit
++		forceExit = func(code int) {
++			assert.Equal(t, 1, code)
++			exitCalls.Add(1)
++		}
++		defer func() { forceExit = originalExit }()
++		defer func() {
++			unblockPhase1()
++			close(releaseDump2)
++			synctest.Wait()
++		}()
++
++		errCh1 := make(chan error, 1)
++		errCh2 := make(chan error, 1)
++		go func() {
++			errCh1 <- exitWhenStopTimeout(func() error {
++				time.Sleep(2 * time.Second)
++				return nil
++			}, time.Second)
++		}()
++		go func() {
++			errCh2 <- exitWhenStopTimeout(func() error {
++				<-releaseBlockedStop
++				return nil
++			}, time.Second)
++		}()
+ 
+-	err = stopWithTimeout(stop, 1*ti
+```
+
+**File**: `internal/coordinator/mix_coord.go` (modified, +15/-7)
+```diff
+@@ -276,7 +276,9 @@ func (s *mixCoordImpl) enableExternalAccess() {
+ 	RegisterWALCallbacks(s)
+ 
+ 	// Only allocation RPCs can run until every callback is registered.
+-	s.startAndUpdateHealthy()
++	if !s.startAndUpdateHealthy() {
++		return
++	}
+ 	s.recoveryBarrier.Ready()
+ }
+ 
+@@ -313,12 +315,15 @@ func (s *mixCoordImpl) Start() error {
+ 	return nil
+ }
+ 
+-// startAndUpdateHealthy is the internal impl actually start mixcoord
+-// it could be invoked by:
+-// - `Start()` when enableActiveStandBy is false
+-// - `activateFunc` when enableActiveStandBy is true
+-func (s *mixCoordImpl) startAndUpdateHealthy() {
+-	s.UpdateStateCode(commonpb.StateCode_Healthy)
++// startAndUpdateHealthy transitions mixcoord from StandBy to Healthy and
++// starts active-only background work. It returns false when shutdown has
++// already moved the state out of StandBy.
++func (s *mixCoordImpl) startAndUpdateHealthy() bool {
++	if !s.stateCode.CompareAndSwap(int32(commonpb.StateCode_StandBy), int32(commonpb.StateCode_Healthy)) {
++		mlog.Info(s.ctx, "skip mixCoord activation because state is no longer standby",
++			mlog.String("state", s.GetStateCode().String()))
++		return false
++	}
+ 	// task-creation feature counters (see internal/featureusage)
+ 	featureusage.SetEnabled(Params.CommonCfg.FeatureUsageCountersEnabled.GetAsBool())
+ 	s.startPosixCleanupTask()
+@@ -333,6 +338,7 @@ func (s *mixCoordImpl) startAndUpdateHealthy() {
+ 	for _, fn := range fns {
+ 		fn()
+ 	}
++	return true
+ }
+ 
+ // OnActive runs fn once this replica is ACTIVE: sub-coordinators initialized,
+@@ -491,6 +497,7 @@ func (s *mixCoordImpl) posixCleanupLoop(ctx context.Context) {
+ }
+ 
+ func (s *mixCoordImpl) Stop() error {
++	s.UpdateStateCode(commonpb.StateCode_Abnormal)
+ 	mlog.Info(s.ctx, "graceful stop")
+ 	// Deferred, not done first: /management/* is how an operator drives a
+ 	// drain, and unregistering up front would make this coordinator answer 503
+@@ -604,6 +611,7 @@ func (s *mixCoordImpl) GetStateCode() commonpb.StateCode {
+ }
+ 
+ func (s *mixCoordImpl) GracefulStop() {
++	s.UpdateStateCode(commonpb.StateCode_Abnormal)
+ 	if s.streamingCoord != nil {
+ 		s.streamingCoord.Stop()
+ 		s.streamingCoord = nil
+```
+
+**File**: `internal/coordinator/mix_coord_test.go` (modified, +159/-0)
+```diff
+@@ -34,9 +34,11 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/datacoord"
++	internalhttp "github.com/milvus-io/milvus/internal/http"
+ 	"github.com/milvus-io/milvus/internal/metacache"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2"
+ 	"github.com/milvus-io/milvus/internal/rootcoord"
++	streamingcoord "github.com/milvus-io/milvus/internal/streamingcoord/server"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
+ 	"github.com/milvus-io/milvus/internal/util/dependency"
+@@ -165,6 +167,163 @@ func TestMixcoord_EnableActiveStandby(t *testing.T) {
+ 	assert.NoError(t, err)
+ }
+ 
++func TestMixCoord_StopMarksAbnormalBeforeCleanup(t *testing.T) {
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++	core := &mixCoordImpl{
++		ctx:              ctx,
++		cancel:           cancel,
++		streamingCoord:   &streamingcoord.Server{},
++		queryCoordServer: &querycoordv2.Server{},
++		rootcoordServer:  &rootcoord.Core{},
++		session:          &sessionutil.Session{},
++	}
++	checks := 0
++	checkAbnormal := func() {
++		checks++
++		states, err := core.GetComponentStates(t.Context(), &milvuspb.GetComponentStatesRequest{})
++		require.NoError(t, err)
++		assert.Equal(t, commonpb.StateCode_Abnormal, states.GetState().GetStateCode())
++	}
++	streamStop := mockey.Mock((*streamingcoord.Server).Stop).To(func(*streamingcoord.Server) {
++		checkAbnormal()
++	}).Build()
++	defer streamStop.UnPatch()
++	queryStop := mockey.Mock((*querycoordv2.Server).Stop).Return(nil).Build()
++	defer queryStop.UnPatch()
++	rootStop := mockey.Mock((*rootcoord.Core).Stop).Return(nil).Build()
++	defer rootStop.UnPatch()
++	verifier := mockey.Mock(internalhttp.RegisterManagementVerifier).Return().Build()
++	defer verifier.UnPatch()
++
++	core.UpdateStateCode(commonpb.StateCode_Healthy)
++	core.GracefulStop()
++	require.Equal(t, 1, checks)
++	assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++
++	core.UpdateStateCode(commonpb.StateCode_Healthy)
++	// Stop must mark the component unhealthy before it reaches GracefulStop.
++	core.posixCleanupCancel = checkAbnormal
++	require.NoError(t, core.Stop())
++	require.Equal(t, 2, checks)
++	assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++}
++
++func TestMixCoord_ActivationRespectsGracefulStop(t *testing.T) {
++	paramtable.Init()
++
++	t.Run("skips activation when GracefulStop wins", func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		core := &mixCoordImpl{
++			ctx:              ctx,
++			cancel:           cancel,
++			streamingCoord:   &streamingcoord.Server{},
++			queryCoordServer: &querycoordv2.Server{},
++			datacoordServer:  &datacoord.Server{},
++			rootcoordServer:  &rootcoord.Core{},
++			recoveryBarrier:  newRecoveryBarrier(),
++		}
++		core.UpdateStateCode(commonpb.StateCode_StandBy)
++
++		onActiveCalled := false
++		core.OnActive(func() {
++			onActiveCalled = true
++		})
++
++		paused := make(chan struct{})
++		resume := make(chan struct{})
++		mgrRouteCalled := false
++
++		dcDDL := mockey.Mock(datacoord.RegisterDDLCallbacks).Return().Build()
++		defer dcDDL.UnPatch()
++		qcDDL := mockey.Mock(querycoordv2.RegisterDDLCallbacks).Return().Build()
++		defer qcDDL.UnPatch()
++		rcDDL := mockey.Mock(rootcoord.RegisterDDLCallbacks).Return().Build()
++		defer rcDDL.UnPatch()
++		walCB := mockey.Mock(RegisterWALCallbacks).To(func(*mixCoordImpl) {
++			close(paused)
++			<-resume
++		}).Build()
++		defer walCB.UnPatch()
++		mgrRoute := mockey.Mock(RegisterMgrRoute).To(func(*mixCoordImpl) {
++			mgrRouteCalled = true
++		}).Build()
++		defer mgrRoute.UnPatch()
++		streamStop := mockey.Mock((*streamingcoord.Server).Stop).Return().Build()
++		defer streamStop.UnPatch()
++
++		done := make(chan struct{})
++		go func() {
++			defer close(done)
++			core.enableExternalAccess()
++		}()
++
++		<-paused
++		core.GracefulStop()
++		require.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++
++		close(resume)
++		<-done
++
++		assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++		assert.False(t, onActiveCalled)
++		assert.False(t, mgrRouteCalled)
++		assert.Nil(t, core.posixCleanupCancel)
++		core.OnActive(func() {
++			onActiveCalled = true
++		})
++		assert.False(t, onActiveCalled)
++
++		select {
++		case <-core.recoveryBarrier.ready:
++			t.Fatal("recovery barrier should remain closed after shutdown")
++		default:
++		}
++	})
++
++	t.Run("activates from StandBy when not stopped", func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		core := &mixCoordImpl{
++			ctx:              ctx,
++			cancel:           cancel,
++			queryCoordServer: &querycoordv2.Server{},
++			datacoordServer:  &datacoord.Server{},
++			rootcoordServer:  &rootcoord.Core{},
++			recoveryBarrier:  newRecoveryBarrier(),
++		}
++		defer core.stopPosixCleanupTask()
++		core.UpdateStateCode(commo
 ```
 
 ---
 
-### Incident Patch 3: `317bd141` (2026-12-26)
-**Commit Message**: fix: skip the output size check for grouped queries on growing segments (#57572)
+### Incident Patch 3: `0a9c9859` (2026-12-29)
+**Commit Message**: fix: cache DataNode ChunkManager by full StorageConfig with single-flight creation (#57604)
 
-issue: #57567
+issue: #57601
 
-## Problem
+### Summary
 
-With `maxOutputSize` set to 64 KiB, `GROUP BY service ORDER BY count(*)
-DESC LIMIT 1` fails with code 2019 while some rows are in growing
-segments. The same query succeeds after a flush.
+Enables and hardens `chunkMgrFactory` caching in
+`internal/datanode/chunk_mgr_factory.go` so DataNode RPCs reuse
+`storage.ChunkManager` instances instead of creating a fresh
+object-storage client on every task.
 
-#57178 added a check on the materialized size of growing segment results
-that contain a variable-length column. It is meant for ordinary queries
-whose filter selects only the long values of a mostly NULL field.
-Grouped results can also contain variable-length columns, such as a
-VARCHAR grouping key, so the check applies to them too.
+### Root Cause
 
-The rows in a grouped segment result are partial groups. Every one of
-them has to reach the Proxy before it can pick the page, so their size
-says little about the size of the response. In the issue, each growing
-segment holds about 100 KB of partial groups and the response is 2 KB.
+`chunkMgrFactory.cached` and `cacheKey(...)` were declared and
+initialized in `internal/datanode/chunk_mgr_factory.go`, but
+`NewChunkManager` never read or wrote `cached`. Every DataNode RPC
+(`CompactionV2`, `PreImport`/`ImportV2`/`ImportV3`/`ReshardV3`,
+`CreateJobV2`, `CopySegment`, `PKIndex`, etc.) created a brand-new
+`ChunkManager`, causing repeated `BucketExists` calls, connection churn,
+and redundant cloud STS/IAM calls. Additionally, the unused
+`cacheKey(storageType, bucket, address)` omitted 13 other
+`StorageConfig` fields (including `RootPath` and credentials).
 
-Sealed segments decide whether to check from the plan's output fields.
-Aggregation plans have none, so sealed segments never run this check on
-grouped results.
+### Key Changes
 
-## Change
+- **Full, secret-safe cache key**: Computes a length-prefixed SHA-256
+hex digest covering all 16 `*indexpb.StorageConfig` fields forwarded to
+`storage.NewChunkManagerFactory` (`StorageType`, `RootPath`, `Address`,
+`AccessKeyID`, `SecretAccessKey`, `UseSSL`,
 
-Growing segments now run the check only when the plan has output fields.
-Ordinary queries on growing segments a
-
-**File**: `internal/core/src/segcore/SegmentInterface.cpp` (modified, +4/-1)
+**File**: `internal/datanode/chunk_mgr_factory.go` (modified, +208/-7)
 ```diff
-@@ -510,7 +510,10 @@ SegmentInternalInterface::RetrieveWithSnapshot(
-     milvus::futures::throwIfCancelled(cancel_token);
-     // A filter can select only long values from a mostly NULL growing field.
-     // Check the fields actually returned, excluding deferred projections.
--    if (type() == SegmentType::Growing && result_rows > 0) {
-+    // Aggregation has no output fields. Its rows are partial groups, and only
-+    // the final page counts against the limit.
-+    if (type() == SegmentType::Growing && result_rows > 0 &&
-+        !plan->field_ids_.empty()) {
-         const auto& fields = results->fields_data();
-         check_decoded_size =
-             std::any_of(fields.begin(), fields.end(), [](const auto& field) {
-```
-
-**File**: `internal/core/unittest/test_query_group_by.cpp` (modified, +67/-0)
-```diff
-@@ -1000,6 +1000,73 @@ TEST_P(QueryAggTest, PercentilePlanMarksPayloadQuotaScope) {
-     EXPECT_FALSE(sum_plan->plan_node_->has_percentile_);
+@@ -18,29 +18,66 @@ package datanode
+ 
+ import (
+ 	"context"
+-	"fmt"
++	"crypto/sha256"
++	"encoding/binary"
++	"encoding/hex"
++	"sync"
++
++	"github.com/hashicorp/golang-lru/v2/simplelru"
++	"google.golang.org/protobuf/proto"
+ 
+ 	"github.com/milvus-io/milvus/internal/storage"
+ 	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
+-	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+ 
+ type StorageFactory interface {
+ 	NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error)
  }
  
-+// Partial groups are not the query result. The output limit applies to the page
-+// that the Proxy returns, so it must not reject them in either segment type.
-+TEST(QueryAggOutputLimit, PartialGroupsAreNotChargedInAnySegmentType) {
-+    constexpr int64_t num_rows = 50;
-+    constexpr int64_t output_limit = 65536;
-+    auto schema = std::make_shared<Schema>();
-+    schema->AddDebugField(
-+        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
-+    auto pk_id = schema->AddDebugField("id", DataType::INT64);
-+    auto service_id = schema->AddDebugField("service", DataType::VARCHAR);
-+    schema->set_primary_field_id(pk_id);
++type chunkMgrCreateFunc func(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error)
 +
-+    std::set<std::string> services;
-+    auto raw_data = DataGen(schema, num_rows);
-+    for (auto& field : *raw_data.raw_->mutable_fields_data()) {
-+        if (field.field_id() != service_id.get()) {
-+            continue;
-+        }
-+        auto* data =
-+            field.mutable_scalars()->mutable_string_data()->mutable_data();
-+        data->Clear();
-+        for (int64_t row = 0; row < num_rows; ++row) {
-+            auto service = std::to_string(row) + std::string(2048, 'x');
-+            data->Add(std::string(service));
-+            services.insert(std::move(service));
-+        }
-+    }
-+    ASSERT_EQ(static_cast<int64_t>(services.size()), num_rows);
-+
-+    auto sealed = CreateSealedWithFieldDataLoaded(schema, raw_data);
-+    auto growing = CreateGrowingSegment(schema, empty_index_meta);
-+    growing->Insert(growing->PreInsert(num_rows),
-+                    num_rows,
-+                    raw_data.row_ids_.data(),
-+                    raw_data.timestamps_.data(),
-+                    raw_data.SharedRaw());
-+
-+    proto::plan::PlanNode plan_node;
-+    auto* query = plan_node.mutable_query();
-+    query->set_limit(num_rows);
-+    query->add_group_by_field_ids(service_id.get());
-+    query->add_aggregates()->set_op(proto::plan::count);
-+    auto plan =
-+        milvus::query::ProtoParser(schema).CreateRetrievePlan(plan_node);
-+
-+    for (const SegmentInterface* segment :
-+         {static_cast<const SegmentInterface*>(growing.get()),
-+          static_cast<const SegmentInterface*>(sealed.get())}) {
-+        SCOPED_TRACE(segment->type() == SegmentType::Growing ? "growing"
-+                                                             : "sealed");
-+        std::unique_ptr<proto::segcore::RetrieveResults> result;
-+        ASSERT_NO_THROW(
-+            result = segment->Retrieve(
-+                nullptr, plan.get(), MAX_TIMESTAMP, output_limit, false));
-+        EXPECT_GT(static_cast<int64_t>(result->ByteSizeLong()), output_limit);
-+        ASSERT_EQ(result->fields_data_size(), 2);
-+        const auto& keys = result->fields_data(0).scalars().string_data();
-+        const auto& counts = result->fields_data(1).scalars().long_data();
-+        EXPECT_EQ(std::set<std::string>(keys.data().begin(), keys.data().end()),
-+                  services);
-+        ASSERT_EQ(counts.data_size(), num_rows);
-+        for (auto count : counts.data()) {
-+            EXPECT_EQ(count, 1);
-+        }
-+    }
++type chunkMgrFlight struct {
++	done     chan struct{}
++	cm       storage.ChunkManager
++	err      error
++	panicVal any
++	waiters  int
++	finished bool
++	canceled bool
++	cancel   context.CancelFunc
 +}
 +
- TEST_P(QueryAggTest, PercentileCandidateScanDropsEmptyGroups) {
-     const bool nullable = GetParam();
-     auto group_id = field_map_[int64_field];
+ type chunkMgrFactory struct {
+-	cached *typeutil.ConcurrentMap[string, storage.ChunkManager]
++	mu       sync.Mutex
++	cached   *simplelru.LRU[string, storage.ChunkManager]
++	inflight map[string]*chunkMgrFlight
++	createFn chunkMgrCreateFunc
+ }
+ 
++const defaultMaxCachedChunkManagers = 128
++
+ func NewChunkMgrFactory() *chunkMgrFactory {
++	return newChunkMgrFactory(defaultMaxCachedChunkManagers, defaultCreateChunkManager)
++}
++
++func newChunkMgrFactory(maxSize int, createFn chunkMgrCreateFunc) *chunkMgrFactory {
++	if maxSize <= 0 {
++		maxSize = defaultMaxCachedChunkManagers
++	}
++	if createFn == nil {
++		createFn = defaultCreateChunkManager
++	}
++	cached, _ := simplelru.NewLRU[string, storage.ChunkManager](maxSize, nil)
+ 	return &chunkMgrFactory{
+-		cached: typeutil.NewConcurrentMap[string, storage.ChunkManager](),
++		cached:   cached,
++		inflight: make(map[string]*chunkMgrFlight),
++		createFn: createFn,
+ 	}
+ }
+ 
+-func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
++func defaultCreateChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
+ 	chunkManagerFactory := storage.NewChunkManagerFactory(config.GetStorageType(),
+ 		objectstorage.RootPath(config.GetRootPath()),
+ 		objectstorage.Address(config.GetAddress()),
+@@ -62,6 +99,170 @@ func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.S
+ 	return chunkManagerFactory.NewPersistentStorageChunkManager(ctx)
+ }
+ 
+-func (m *chunkMgrFactory) cacheKey(storageType, bucket, address string) string {
+-	return fmt.Sprintf("%s/%s/%s", storageType, bucket, address)
++func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
++
++	key := cacheKey(config)
++
++	m.mu.Lock()
++	if cm, ok := m.cached.Get(key); ok {
++		m.mu.Unlock()
++		return cm, nil
++	}
++
++	f, joining := m.inflight[key]
++	if joining {
++		f.waiters++
++		m.mu.Unlock()
++	} else {
++		// Detach caller cancellation so one waiter timing out or finishing
++		// cannot abort other waiters or poison a cached client whose
++		// credential provider (e.g. GCP OAuth2 TokenSource) retains ctx.
++		// Cancel only if creation fails or every waiter leaves before completion.
++		createCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
++		f = &chunkMgrFlight{
++			done:    make(chan struct{}),
++			waiters: 1,
++			cancel:  cancel,
++		}
++		m.inflight[key] = f
++		m.mu.Unlock()
++
++		var configCopy *indexpb.StorageConfig
++		if config != nil {
++			configCopy = proto.Clone(config).(*indexpb.StorageConfig)
++		}
++
++		go func() {
++			var cm storage.ChunkManager
++			var err error
++			var recovered any
++			func() {
++				defer func() {
++					if r := recover(); r != nil {
++						recovered = r
++					}
++				}()
++				cm, err = m.createFn(createCtx, configCopy)
++			}()
++
++			m.mu.Lock()
++			f.finished = true
++			if recovered != nil {
++				f.panicVal = recovered
++				f.canceled = true
++			} else if err != nil {
++				f.err = err
++				f.canceled = true
++			} else if f.canceled {
++				f.err = context.Canceled
++			} else {
++				m.cached.Add(key, cm)
++				f.cm = cm
++			}
++			if m.inflight[key] == f {
++				delete(m.inflight, key)
++			}
++			shouldCancel := f.canceled
++			close(f.done)
++			m.mu.Unlock()
++
++			if shouldCancel {
++				cancel()
++			}
++		}()
++	}
++
++	select {
++	case <-f.done:
++		if f.panicVal != nil {
++			panic(f.panicVal)
++		}
++		if f.err != nil {
++			return nil, f.err
++		}
++		return f.cm, nil
++	case <-ctx.Done():
++		m.mu.Lock()
++		f.waiters--
++		shouldCancel := !f.finished && f.waiters == 0
++		if shouldCancel {
++			f.canceled = true
++			if m.inflight[key] == f {
++				delete(m.inflight, key)
++			}
++		}
++		m.mu.Unlock()
++		if shouldCancel {
++			f.cancel()
++		}
++		return nil, ctx.Err()
++	}
++}
++
++func cacheKey(config *indexpb.StorageConfig) string {
++	h := sha256.New()
++	var buf [8]byte
++	writeString := func(s string) {
++		binary.LittleEndian.PutUint64(buf[:], uint64
+```
+
+**File**: `internal/datanode/chunk_mgr_factory_test.go` (added, +572/-0)
+```diff
+@@ -0,0 +1,572 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package datanode
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/cockroachdb/errors"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/protobuf/proto"
++
++	"github.com/milvus-io/milvus/internal/storage"
++	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
++	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++func testBaseStorageConfig() *indexpb.StorageConfig {
++	return &indexpb.StorageConfig{
++		StorageType:       "remote",
++		RootPath:          "files",
++		Address:           "s3.example.com:443",
++		AccessKeyID:       "AKIA_SECRET_KEY_ID_12345",
++		SecretAccessKey:   "SUPER_SECRET_ACCESS_KEY_98765",
++		UseSSL:            true,
++		SslCACert:         "/etc/ssl/certs/custom-ca.pem",
++		BucketName:        "milvus-bucket",
++		UseIAM:            false,
++		CloudProvider:     "aws",
++		IAMEndpoint:       "https://sts.example.com",
++		UseVirtualHost:    true,
++		RequestTimeoutMs:  30000,
++		Region:            "us-west-2",
++		GcpCredentialJSON: `{"type":"service_account","project_id":"demo-proj","private_key":"SECRET_PEM"}`,
++		SslTlsMinVersion:  "1.2",
++	}
++}
++
++func newStubChunkManager(root string) storage.ChunkManager {
++	return storage.NewLocalChunkManager(objectstorage.RootPath(root))
++}
++
++func TestChunkMgrFactoryCacheHit(t *testing.T) {
++	var calls atomic.Int32
++	factory := newChunkMgrFactory(16, func(_ context.Context, cfg *indexpb.StorageConfig) (storage.ChunkManager, error) {
++		n := calls.Add(1)
++		return newStubChunkManager(fmt.Sprintf("%s-%d", cfg.GetRootPath(), n)), nil
++	})
++
++	cfg1 := testBaseStorageConfig()
++	cfg2 := proto.Clone(cfg1).(*indexpb.StorageConfig)
++
++	cm1, err := factory.NewChunkManager(context.Background(), cfg1)
++	require.NoError(t, err)
++	cm2, err := factory.NewChunkManager(context.Background(), cfg2)
++	require.NoError(t, err)
++
++	require.Same(t, cm1, cm2)
++	require.Equal(t, int32(1), calls.Load())
++
++	// Nil config should not panic and should behave consistently with zero values.
++	cmNil1, err := factory.NewChunkManager(context.Background(), nil)
++	require.NoError(t, err)
++	cmNil2, err := factory.NewChunkManager(context.Background(), &indexpb.StorageConfig{})
++	require.NoError(t, err)
++	require.Same(t, cmNil1, cmNil2)
++	require.Equal(t, int32(2), calls.Load())
++}
++
++func TestChunkMgrFactoryCacheKeyAllFieldsDistinct(t *testing.T) {
++	base := testBaseStorageConfig()
++	baseKey := cacheKey(base)
++
++	// Key must be a 64-character hex SHA-256 digest and never leak raw secrets.
++	require.Len(t, baseKey, 64)
++	require.NotContains(t, baseKey, base.GetAccessKeyID())
++	require.NotContains(t, baseKey, base.GetSecretAccessKey())
++	require.NotContains(t, baseKey, base.GetGcpCredentialJSON())
++	require.NotContains(t, baseKey, "SECRET")
++
++	mutations := []struct {
++		name   string
++		mutate func(c *indexpb.StorageConfig)
++	}{
++		{"StorageType", func(c *indexpb.StorageConfig) { c.StorageType = "local" }},
++		{"RootPath", func(c *indexpb.StorageConfig) { c.RootPath = "files-v2" }},
++		{"Address", func(c *indexpb.StorageConfig) { c.Address = "s3.other.com:443" }},
++		{"AccessKeyID", func(c *indexpb.StorageConfig) { c.AccessKeyID = "AKIA_ROTATED_KEY_ID" }},
++		{"SecretAccessKey", func(c *indexpb.StorageConfig) { c.SecretAccessKey = "ROTATED_SECRET_KEY" }},
++		{"UseSSL", func(c *indexpb.StorageConfig) { c.UseSSL = !c.UseSSL }},
++		{"SslCACert", func(c *indexpb.StorageConfig) { c.SslCACert = "/etc/ssl/certs/other-ca.pem" }},
++		{"BucketName", func(c *indexpb.StorageConfig) { c.BucketName = "milvus-bucket-2" }},
++		{"UseIAM", func(c *indexpb.StorageConfig) { c.UseIAM = !c.UseIAM }},
++		{"CloudProvider", func(c *indexpb.StorageConfig) { c.CloudProvider = "gcp" }},
++		{"IAMEndpoint", func(c *indexpb.StorageConfig) { c.IAMEndpoint = "https://sts.other.com" }},
++		{"UseVirtualHost", func(c *indexpb.StorageConfig) { c.UseVirtualHost = !c.UseVirtualHost }},
++		{"RequestTimeoutMs", func(c *indexpb.StorageConfig) { c.RequestTimeoutMs = 60000 }},
++		{"Region", func(c *indexpb.StorageConfig) { c.Region = "ap-southeast-1" }},
++		{"GcpCredentialJSON", func(c *indexpb.Stor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57592** (2026-12-27): test: [3.0] account for calc_distance in streaming reduction schema coverage (@xiaofan-luan)
-- **PR #57575** (2026-12-26): fix: Order NaN after every number in ORDER BY (@smaranz)
-- **PR #57572** (2026-12-26): fix: skip the output size check for grouped queries on growing segments (@xiaofan-luan)
-- **PR #57559** (2026-12-25): enhance: make multiScalarIndex.enable a manual switch (@xaxys)
-- **PR #57557** (2026-12-26): fix: [cp3.0] isolate pagination state when reusing Go SDK search iterator options (@xiaofan-luan)
-- **PR #57556** (2026-12-26): fix: isolate pagination state when reusing Go SDK search iterator options (@xiaofan-luan)
+- **PR #57757** (2026-12-29): test: check REST cancel error offsets for requestIds (@xiaofan-luan)
+- **PR #57756** (2026-12-29): enhance: [3.0] support CMEK for Vortex columns and TEXT LOB storage (@ffacs)
+- **PR #57732** (2026-12-29): fix: restore C++ unit test compilation after the test utility header split (@congqixia)
+- **PR #57717** (closed): enhance: use committed manifests for Storage V3 segment file metadata (@xiaofan-luan)
+- **PR #57710** (2026-12-29): fix: [3.0] decode field stats centroids explicitly instead of relying on decoder merge (@liliu-z)
+- **PR #57701** (2026-12-29): fix: Use shared load admission in footer tests (@congqixia)
 
 ---
 
@@ -2118,47 +2649,63 @@ Ordinary queries on growing segments a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. phrase_match misses rows when tokens of the analyzer overlap
+## X. preserve local file I/O worker priority when growing the pool
 
 **RULE**:
-When implementing operations in `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/storage/FileWriterTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `406e812c`: phrase_match misses rows when tokens of the analyzer overlap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29bbd82c`: preserve local file I/O worker priority when growing the pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.lock`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/storage/FileWriterTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
-source = "git+https://github.com/zilliztech/tantivy.git#b6fc44c5c2a579f17d7cd19f5d339f941c2b68a2"
+#ifdef __linux__
+#include <sys/resource.h>
+#endif
+#ifdef __linux__
+TEST_F(FileWriterTest, SharedWorkersDoNotInheritSubmitterNice) {
+    using namespace std::chrono_literals;
+    const int expected = getpriority(PRIO_PROCESS, 0);
+    if (expected >= 19 || std::thread::hardware_concurrency() < 2) {
+        GTEST_SKIP();
+    }
+    auto& pool = LocalFileIOPool::GetInstance();
+    pool.Configure(1);
+    auto submit_low = [&] {
+        auto result = std::make_shared<std::promise<int>>();
+        auto future = result->get_future();
+        std::thread submitter([&] {
+            ASSERT_EQ(setpriority(PRIO_PROCESS, 0, 19), 0);
+            pool.GetExecutor()->add(
+                [result] { result->set_value(getpriority(PRIO_PROCESS, 0)); });
+        });
+        submitter.join();
+        ASSERT_EQ(future.wait_for(5s), std::future_status::ready);
+        EXPECT_EQ(future.get(), expected);
+    };
+    submit_low();
+
+    // Grow while idle, then occupy one worker so the next submission
+    // must run on the other one.
+    pool.Configure(2);
+    auto started = std::make_shared<std::promise<void>>();
+    std::promise<void> release;
+    auto gate = release.get_future().share();
+    pool.GetExecut
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
-source = "git+https://github.com/zilliztech/tantivy.git#e52ef79b91149dddbd38d889f7a7a2ef7269cf38"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `406e812c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29bbd82c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

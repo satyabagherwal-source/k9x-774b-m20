@@ -22611,3 +22611,5 @@ Every entry in this ledger must capture:
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `79760fb4` | Multi-dimensional audit evidence | 2026-12-29T13:17:54.020Z |
 | `learn-github-urllib3-urllib3` | `https://github.com/urllib3/urllib3` | `31cfc875` | Multi-dimensional audit evidence | 2026-12-29T13:17:57.194Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b1c09ff5` | Multi-dimensional audit evidence | 2026-12-29T13:18:09.380Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `42dbcb0e` | Multi-dimensional audit evidence | 2026-12-29T13:39:27.560Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `9b82122c` | Multi-dimensional audit evidence | 2026-12-29T13:39:41.202Z |

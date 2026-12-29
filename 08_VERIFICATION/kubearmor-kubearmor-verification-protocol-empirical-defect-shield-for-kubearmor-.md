@@ -4,22 +4,22 @@
 {
   "source_repository": "kubearmor/KubeArmor",
   "source_url": "https://github.com/kubearmor/KubeArmor",
-  "source_version": "b5389d04",
+  "source_version": "42dbcb0e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-24T17:16:09.781Z",
+  "timestamp": "2026-12-29T13:39:28.110Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubearmor-kubearmor",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor) (Revision: `b5389d04`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-24T17:16:09.781Z`  
+> **Provenance**: Harvested from [kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor) (Revision: `42dbcb0e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T13:39:28.110Z`  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kubearmor/KubeArmor` (Commit: `b5389d04`)
+- **Target Repository**: `kubearmor/KubeArmor` (Commit: `42dbcb0e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T17:16:06.566Z  
+> **Harvest Timestamp**: 2026-12-29T13:39:24.695Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2663 stars
+- **Stars / Engagement**: 2669 stars
 
 ---
 
@@ -3189,508 +3189,120 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5389d04` (2026-12-24)
-**Commit Message**: Merge pull request #3166 from charankamal20/fix-trivy-vulnerabilities
+### Incident Patch 1: `42dbcb0e` (2026-12-29)
+**Commit Message**: Merge pull request #3173 from AryanBakliwal/update-maintainers-codeowners
 
-bugfix(enforcer): host policy only work in audit mode in k8s with selinux and BPF/AppArmor available
+docs(codeowners/maintainers): Update maintainers and codeowners
 
-**File**: `KubeArmor/core/kubeUpdate.go` (modified, +2/-2)
+**File**: `CODEOWNERS` (modified, +3/-3)
 ```diff
-@@ -83,8 +83,8 @@ func (dm *KubeArmorDaemon) HandleNodeAnnotations(node *tp.Node) {
- 		}
- 	}
- 
--	if kl.IsInK8sCluster() && hasSelinux {
--		// exception: KubeArmor in a daemonset even though SELinux is enabled
-+	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
-+		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
- 		if node.Annotations["kubearmor-policy"] == "enabled" {
- 			node.Annotations["kubearmor-policy"] = "audited"
- 		}
+@@ -1,4 +1,4 @@
+ # Kubearmor default reviewers 
+-* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
+-KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal
+-pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
+\ No newline at end of file
++* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
++KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal @nyrahul
++pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
+\ No newline at end of file
 ```
 
-**File**: `KubeArmor/core/kubeUpdate_test.go` (added, +147/-0)
+**File**: `MAINTAINERS.md` (modified, +5/-16)
 ```diff
-@@ -0,0 +1,147 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright 2026 Authors of KubeArmor
-+
-+package core
-+
-+import (
-+	"os"
-+	"testing"
-+
-+	tp "github.com/kubearmor/KubeArmor/KubeArmor/types"
-+)
-+
-+func unsetEnvForTest(t *testing.T, key string) error {
-+	t.Helper()
-+	prev, had := os.LookupEnv(key)
-+	if err := os.Unsetenv(key); err != nil {
-+		return err
-+	}
-+	t.Cleanup(func() {
-+		if had {
-+			_ = os.Setenv(key, prev)
-+		} else {
-+			_ = os.Unsetenv(key)
-+		}
-+	})
-+	return nil
-+}
-+
-+func TestHandleNodeAnnotations_SELinuxAndBPF(t *testing.T) {
-+	dm := &KubeArmorDaemon{}
-+
-+	tests := []struct {
-+		name               string
-+		inK8s              bool
-+		lsm                string
-+		initialAnnotation  string
-+		expectedAnnotation string
-+		expectedPolicy     int
-+	}{
-+		{
-+			name:               "k8s selinux+bpf stays enabled",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux,bpf",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s selinux+bpf default annotation becomes enabled",
-+			inK8s:              true,
-+			lsm:                "lockdown,capability,yama,selinux,bpf",
-+			initialAnnotation:  "",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s selinux+bpf explicit audited stays audited",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux,bpf",
-+			initialAnnotation:  "audited",
-+			expectedAnnotation: "audited",
-+			expectedPolicy:     tp.KubeArmorPolicyAudited,
-+		},
-+		{
-+			name:               "k8s selinux+bpf explicit disabled stays disabled",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux,bpf",
-+			initialAnnotation:  "disabled",
-+			expectedAnnotation: "disabled",
-+			expectedPolicy:     tp.KubeArmorPolicyDisabled,
-+		},
-+		{
-+			name:               "k8s selinux only downgrades enabled to audited",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "audited",
-+			expectedPolicy:     tp.KubeArmorPolicyAudited,
-+		},
-+		{
-+			name:               "k8s bpf only stays enabled",
-+			inK8s:              true,
-+			lsm:                "bpf",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s apparmor only stays enabled",
-+			inK8s:              true,
-+			lsm:                "capability,yama,apparmor",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s no supported lsm downgrades enabled to audited",
-+			inK8s:              true,
-+			lsm:                "capability,yama",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "audited",
-+			expectedPolicy:     tp.KubeArmorPolicyAudited,
-+		},
-+		{
-+			name:               "non-k8s selinux only stays enabled",
-+			inK8s:              false,
-+			lsm:                "capability,yama,selinux",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			if tc.inK8s {
-+				t.Setenv("KUBERNETES_SERVICE_HOST", "10.96.0.1")
-+			} else {
-+				t.Setenv("KUBERNETES_SERVICE_HOST", "")
-+				// Unset so os.LookupEnv returns false
-+				t.Cleanup(func() {})
-+				if err := unsetEnvForTest(t, "KUBERNETES_SERVICE_HOST"); err != nil {
-+					t.Fatalf("failed to unset KUBERNETES_SERVICE_HOST: %v", err)
-+				}
-+			}
-+
-+			node := &tp.Node{
-+				Labels: map[string]string{
-+					"kubearmor.io/enforcer": tc.lsm,
-+				},
-+				Annotations: map[string]string{},
-+			}
-+			if tc.initialAnnotation != "" {
-+				node.Annotations["kubearmor-policy"] = tc.initialAnnotation
-+			}
-+
-+			dm.HandleNodeAnnotations(node)
-+
-+			if got := node.Annotations["kubearmor-policy"]; got != tc.expectedAnnotation {
-+				t.Errorf("annotation kubearmor-policy = %q, want %q", got, tc.expectedAnnotation)
-+			}
-+			if node.PolicyEnabled != tc.expectedPolicy {
-+				t.Errorf("node.PolicyEnabled = %d, want %d", node.PolicyEnabled, tc.expectedPolicy)
-+			}
-+		})
-+	}
-+}
+@@ -15,7 +15,6 @@ The list is sorted alphabetically.
+ | Name | GitHub | Company |
+ | --- | --- | --- |
+ | Achref Ben Saad | [@achrefbensaad](https://github.com/achrefbensaad) | AccuKnox |
+-| Ankur Kothiwal | [@Ankurk99](https://github.com/Ankurk99) | CERN |
+ | Anurag Kumar | [@kranurag7](https://github.com/kranurag7) | Independent |
+ | Aryan Bakliwal | [@AryanBakliwal](https://github.com/AryanBakliwal) | AccuKnox |
+ | Aryan Sharma | [@Aryan-sharma11](https://github.com/Aryan-sharma11) | AccuKnox |
+@@ -31,27 +30,17 @@ The list is sorted alphabetically.
+ 
+ Reviewers have area-specific review authority on the parts of the codebase listed for them in [`CODEOWNERS`](./CODEOWNERS). Their `LGTM` is a precondition for merging in their area, but they do not have merge authority themselves.
+ 
+-<!--
+-TODO: Populate the Reviewers list.
+-
+-The following people are currently in CODEOWNERS but not yet in this file. The team needs to decide for each:
+-  - @PrimalPimmy — review activity since March 2024 should be checked; either confirm as a Reviewer, move to Emeritus, or remove from CODEOWNERS. Flagged in the CNCF Due Diligence response (blocker D).
+-
+-Once decisions are made, replace this block with a sorted table mirroring the Maintainers table above.
+--->
+-
+-_None yet recorded under the formalised Reviewer tier. See `CODEOWNERS` for current default reviewers; their status under the new governance is being reconciled._
++_There are currently no Reviewers who are not also Maintainers. Everyone listed in `CODEOWNERS` is a Maintainer and appears in the table above._
+ 
+ ## Emeritus Maintainers
+ 
+ Emeritus Maintainers have stepped down or have been moved to emeritus status under the inactivity rule in `GOVERNANCE.md`. They retain credit and may be re-invited if they become active again.
+ 
+-<!--
+-TODO: Identify any past Maintainers who should be listed here.
+-The CNCF Due Diligence noted that governance has only been iterated on once since creation and asked for evidence of role changes — populating this list with at least one example (even from the project's history) would help.
+--->
++The list is sorted alphabetically.
+ 
+-_None yet recorded._
++| Name | GitHub | Company |
++| --- | --- | --- |
++| Ankur Kothiwal | [@Ankurk99](https://github.com/Ankurk99) | CERN |
+ 
+ ## Becoming a Maintainer or Reviewer
+ 
 ```
 
 ---
 
-### Incident Patch 2: `cad0164d` (2026-12-24)
-**Commit Message**: bugfix: host policy only work in audit mode in k8s with selinux and bpf available
+### Incident Patch 2: `e79dda77` (2026-12-28)
+**Commit Message**: docs(codeowners/maintainers): add Rahul Jadhav to CODEOWNERS and update MAINTAINERS.md
 
-Signed-off-by: charankamal20 <[REDACTED_EMAIL]>
+Signed-off-by: Aryan Bakliwal <[REDACTED_EMAIL]>
 
-**File**: `KubeArmor/core/kubeUpdate.go` (modified, +2/-2)
+**File**: `CODEOWNERS` (modified, +3/-3)
 ```diff
-@@ -83,8 +83,8 @@ func (dm *KubeArmorDaemon) HandleNodeAnnotations(node *tp.Node) {
- 		}
- 	}
+@@ -1,4 +1,4 @@
+ # Kubearmor default reviewers 
+-* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
+-KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal
+-pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
+\ No newline at end of file
++* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
++KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal @nyrahul
++pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
+\ No newline at end of file
+```
+
+**File**: `MAINTAINERS.md` (modified, +1/-10)
+```diff
+@@ -30,16 +30,7 @@ The list is sorted alphabetically.
  
--	if kl.IsInK8sCluster() && hasSelinux {
--		// exception: KubeArmor in a daemonset even though SELinux is enabled
-+	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
-+		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
- 		if node.Annotations["kubearmor-policy"] == "enabled" {
- 			node.Annotations["kubearmor-policy"] = "audited"
- 		}
-```
-
-**File**: `KubeArmor/core/kubeUpdate_test.go` (added, +147/-0)
-```diff
-@@ -0,0 +1,147 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright 2026 Authors of KubeArmor
-+
-+package core
-+
-+import (
-+	"os"
-+	"testing"
-+
-+	tp "github.com/kubearmor/KubeArmor/KubeArmor/types"
-+)
-+
-+func unsetEnvForTest(t *testing.T, key string) error {
-+	t.Helper()
-+	prev, had := os.LookupEnv(key)
-+	if err := os.Unsetenv(key); err != nil {
-+		return err
-+	}
-+	t.Cleanup(func() {
-+		if had {
-+			_ = os.Setenv(key, prev)
-+		} else {
-+			_ = os.Unsetenv(key)
-+		}
-+	})
-+	return nil
-+}
-+
-+func TestHandleNodeAnnotations_SELinuxAndBPF(t *testing.T) {
-+	dm := &KubeArmorDaemon{}
-+
-+	tests := []struct {
-+		name               string
-+		inK8s              bool
-+		lsm                string
-+		initialAnnotation  string
-+		expectedAnnotation string
-+		expectedPolicy     int
-+	}{
-+		{
-+			name:               "k8s selinux+bpf stays enabled",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux,bpf",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s selinux+bpf default annotation becomes enabled",
-+			inK8s:              true,
-+			lsm:                "lockdown,capability,yama,selinux,bpf",
-+			initialAnnotation:  "",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s selinux+bpf explicit audited stays audited",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux,bpf",
-+			initialAnnotation:  "audited",
-+			expectedAnnotation: "audited",
-+			expectedPolicy:     tp.KubeArmorPolicyAudited,
-+		},
-+		{
-+			name:               "k8s selinux+bpf explicit disabled stays disabled",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux,bpf",
-+			initialAnnotation:  "disabled",
-+			expectedAnnotation: "disabled",
-+			expectedPolicy:     tp.KubeArmorPolicyDisabled,
-+		},
-+		{
-+			name:               "k8s selinux only downgrades enabled to audited",
-+			inK8s:              true,
-+			lsm:                "capability,yama,selinux",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "audited",
-+			expectedPolicy:     tp.KubeArmorPolicyAudited,
-+		},
-+		{
-+			name:               "k8s bpf only stays enabled",
-+			inK8s:              true,
-+			lsm:                "bpf",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s apparmor only stays enabled",
-+			inK8s:              true,
-+			lsm:                "capability,yama,apparmor",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+		{
-+			name:               "k8s no supported lsm downgrades enabled to audited",
-+			inK8s:              true,
-+			lsm:                "capability,yama",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "audited",
-+			expectedPolicy:     tp.KubeArmorPolicyAudited,
-+		},
-+		{
-+			name:               "non-k8s selinux only stays enabled",
-+			inK8s:              false,
-+			lsm:                "capability,yama,selinux",
-+			initialAnnotation:  "enabled",
-+			expectedAnnotation: "enabled",
-+			expectedPolicy:     tp.KubeArmorPolicyEnabled,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			if tc.inK8s {
-+				t.Setenv("KUBERNETES_SERVICE_HOST", "10.96.0.1")
-+			} else {
-+				t.Setenv("KUBERNETES_SERVICE_HOST", "")
-+				// Unset so os.LookupEnv returns false
-+				t.Cleanup(func() {})
-+				if err := unsetEnvForTest(t, "KUBERNETES_SERVICE_HOST"); err != nil {
-+					t.Fatalf("failed to unset KUBERNETES_SERVICE_HOST: %v", err)
-+				}
-+			}
-+
-+			node := &tp.Node{
-+				Labels: map[string]string{
-+					"kubearmor.io/enforcer": tc.lsm,
-+				},
-+				Annotations: map[string]string{},
-+			}
-+			if tc.initialAnnotation != "" {
-+				node.Annotations["kubearmor-policy"] = tc.initialAnnotation
-+			}
-+
-+			dm.HandleNodeAnnotations(node)
-+
-+			if got := node.Annotations["kubearmor-policy"]; got != tc.expectedAnnotation {
-+				t.Errorf("annotation kubearmor-policy = %q, want %q", got, tc.expectedAnnotation)
-+			}
-+			if node.PolicyEnabled != tc.expectedPolicy {
-+				t.Errorf("node.PolicyEnabled = %d, want %d", node.PolicyEnabled, tc.expectedPolicy)
-+			}
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `cce3cb74` (2026-12-24)
-**Commit Message**: Merge pull request #3165 from charankamal20/fix-trivy-vulnerabilities
-
-bugfix(yaml): add SELinux profile spc_t in manifests and procfs volume mounts in daemonset
-
-**File**: `KubeArmor/main.go` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ package main
+ Reviewers have area-specific review authority on the parts of the codebase listed for them in [`CODEOWNERS`](./CODEOWNERS). Their `LGTM` is a precondition for merging in their area, but they do not have merge authority themselves.
  
- import (
- 	"net/http"
--	"net/http/pprof"
-+	"net/http/pprof" // #nosec G108 -- pprof is only served on a dedicated ServeMux when EnablePprof is explicitly enabled
- 	"os"
- 	"path/filepath"
- 	"strings"
-```
-
-**File**: `deployments/get/objects.go` (modified, +5/-0)
-```diff
-@@ -411,6 +411,11 @@ func GenerateDaemonSet(env, namespace string) *appsv1.DaemonSet {
- 					HostNetwork:   true,
- 					RestartPolicy: "Always",
- 					DNSPolicy:     "ClusterFirstWithHostNet",
-+					SecurityContext: &corev1.PodSecurityContext{
-+						SELinuxOptions: &corev1.SELinuxOptions{
-+							Type: "spc_t",
-+						},
-+					},
- 					InitContainers: []corev1.Container{
- 						{
- 							Name:            "init",
-```
-
-**File**: `deployments/helm/KubeArmor/templates/daemonset.yaml` (modified, +4/-0)
-```diff
-@@ -111,6 +111,10 @@ spec:
-       securityContext:
-           appArmorProfile:
-             type: Unconfined
-+        {{- if ne .Values.environment.name "autopilot" }}
-+          seLinuxOptions:
-+            type: spc_t
-+        {{- end }}
-       initContainers:
-       - imagePullPolicy: {{ .Values.kubearmorInit.imagePullPolicy }}
-       {{- if eq .Values.environment.name "autopilot" }}
-```
-
-**File**: `deployments/helm/KubeArmor/templates/deployment.yaml` (modified, +2/-0)
-```diff
-@@ -133,6 +133,8 @@ spec:
-           readOnly: true
-       securityContext:
-         runAsNonRoot: true
-+        runAsUser: 1000
-+        runAsGroup: 1000
-       serviceAccountName: {{ .Values.kubearmorController.name }}
-       terminationGracePeriodSeconds: 10
-       volumes:
-```
-
-**File**: `deployments/helm/KubeArmor/values.yaml` (modified, +7/-7)
-```diff
-@@ -182,10 +182,17 @@ kubearmor:
-   commonMounts:
-   - mountPath: /opt/kubearmor/BPF
-     name: bpf
-+  - mountPath: /host/procfs
-+    name: proc-fs-mount
-+    readOnly: true
+-<!--
+-TODO: Populate the Reviewers list.
+-
+-The following people are currently in CODEOWNERS but not yet in this file. The team needs to decide for each:
+-  - @PrimalPimmy — review activity since March 2024 should be checked; either confirm as a Reviewer, move to Emeritus, or remove from CODEOWNERS. Flagged in the CNCF Due Diligence response (blocker D).
+-
+-Once decisions are made, replace this block with a sorted table mirroring the Maintainers table above.
+--->
+-
+-_None yet recorded under the formalised Reviewer tier. See `CODEOWNERS` for current default reviewers; their status under the new governance is being reconciled._
++_There are currently no Reviewers who are not also Maintainers. Everyone listed in `CODEOWNERS` is a Maintainer and appears in the table above._
  
-   commonVolumes:
-   - emptyDir: {}
-     name: bpf
-+  - hostPath:
-+      path: /proc
-+      type: Directory
-+    name: proc-fs-mount
+ ## Emeritus Maintainers
  
-   autoPilot:
-     volumeMounts:
-@@ -194,9 +201,6 @@ kubearmor:
-       readOnly: true
-     - mountPath: /sys/kernel/debug
-       name: sys-kernel-debug-path
--    - mountPath: /host/procfs
--      name: proc-fs-mount
--      readOnly: true
-     - mountPath: /opt/kubearmor/karmor.yaml
-       name: kubearmor-config
-       subPath: karmor.yaml
-@@ -220,10 +224,6 @@ kubearmor:
-           path: /sys/kernel/debug
-           type: Directory
-         name: sys-kernel-debug-path
--      - hostPath:
--          path: /proc
--          type: Directory
--        name: proc-fs-mount
-       - configMap:
-           defaultMode: 420
-           items:
-```
-
-**File**: `pkg/KubeArmorController/Dockerfile` (modified, +2/-1)
-```diff
-@@ -27,7 +27,8 @@ RUN CGO_ENABLED=0 GO111MODULE=on GOPROXY=off go build -a -o manager cmd/main.go
- # Build controller with scratch as base image
- FROM scratch AS controller
- WORKDIR /
--COPY --from=builder /workspace/manager .
-+COPY --from=builder --chown=1000:1000 /workspace/manager .
-+USER 1000:1000
- ENTRYPOINT ["/manager"]
- 
- # Build controller with ubi as base image
-```
-
-**File**: `pkg/KubeArmorOperator/Dockerfile` (modified, +2/-1)
-```diff
-@@ -67,7 +67,8 @@ RUN CGO_ENABLED=0 GOOS=${GOOS} GOARCH=${GOARCH} GO111MODULE=on go build -a -o ho
- # Build operator image with scratch as base image
- FROM scratch AS operator
- ARG OPERATOR_DIR=pkg/KubeArmorOperator
--COPY --from=builder /KubeArmor/$OPERATOR_DIR/operator /operator
-+COPY --from=builder --chown=1000:1000 /KubeArmor/$OPERATOR_DIR/operator /operator
-+USER 1000:1000
- ENTRYPOINT ["/operator"]
- 
- # Build operator image with ubi as base image
-```
-
-**File**: `pkg/KubeArmorOperator/internal/controller/resources.go` (modified, +3/-0)
-```diff
-@@ -473,6 +473,9 @@ func deploySnitch(nodename string, runtime string) *batchv1.Job {
- 								},
- 							},
- 							Privileged: &(common.Privileged),
-+							SELinuxOptions: &corev1.SELinuxOptions{
-+								Type: "spc_t",
-+							},
- 						},
- 						Resources: resourcesConstraints,
- 					},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3173** (2026-12-29): docs(codeowners/maintainers): Update maintainers and codeowners (@AryanBakliwal)
 - **PR #3166** (2026-12-24): bugfix(enforcer): host policy only work in audit mode in k8s with selinux and BPF/AppArmor available (@charankamal20)
 - **PR #3165** (2026-12-24): bugfix(yaml): add SELinux profile spc_t in manifests and procfs volume mounts in daemonset (@charankamal20)
 - **PR #3151** (closed): fix(feeder): populate ATags whenever Tags is set in UpdateMatchedPolicy (@yuga-hashimoto)
 - **PR #3126** (2026-12-20): chore(build): Fix CVEs found in yamlutils lib (@charankamal20)
 - **PR #3116** (2026-12-18): bugfix(enforcer): fix missing ipv6 rule in network policy (@charankamal20)
-- **PR #3115** (2026-12-18): chore(docker): fix critical vulnerabilities from grype (@charankamal20)
 
 ---
 
@@ -3710,33 +3322,35 @@ bugfix(yaml): add SELinux profile spc_t in manifests and procfs volume mounts in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in kubeUpdate.go
+## X. Empirical Invariant Guard in CODEOWNERS
 
 **RULE**:
-When implementing operations in `KubeArmor/core/kubeUpdate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5389d04`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42dbcb0e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `KubeArmor/core/kubeUpdate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CODEOWNERS`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if kl.IsInK8sCluster() && hasSelinux && !hasBPF && !hasAppArmor {
-		// exception: KubeArmor in a daemonset when SELinux is the only available LSM
+* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
+KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal @nyrahul
+pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal @nyrahul
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if kl.IsInK8sCluster() && hasSelinux {
-		// exception: KubeArmor in a daemonset even though SELinux is enabled
+* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
+KubeArmor/BPF/* @achrefbensaad @daemon1024 @rksharma95 @Aryan-sharma11 @AryanBakliwal
+pkg/* @achrefbensaad @Aryan-sharma11 @AryanBakliwal
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5389d04` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42dbcb0e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

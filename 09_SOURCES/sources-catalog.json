@@ -6093,10 +6093,10 @@
     "repository": "kubearmor/KubeArmor",
     "platform": "github",
     "sourceUrl": "https://github.com/kubearmor/KubeArmor",
-    "sourceVersion": "b5389d04",
+    "sourceVersion": "42dbcb0e",
     "license": "Apache-2.0",
-    "contentHash": "b0fb1fa44348567313332250b2e132744b9c565c2419f8e1fea508632fcf5ea3",
-    "lastHarvestedAt": "2026-12-24T17:16:09.253Z",
+    "contentHash": "7c48628ce8753e14e2d6729a08945cd40b4372d590edad3118abbded5112c5d3",
+    "lastHarvestedAt": "2026-12-29T13:39:27.560Z",
     "learningId": "learn-github-kubearmor-kubearmor"
   },
   "callstack-agent-device": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "a6520fa2",
+    "sourceVersion": "9b82122c",
     "license": "Apache-2.0",
-    "contentHash": "6b696e4b127f5c66a2f433cfd738ec0e54051dc0e4d1f9e19929c466e5983c07",
-    "lastHarvestedAt": "2026-12-28T00:42:19.036Z",
+    "contentHash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
+    "lastHarvestedAt": "2026-12-29T13:39:41.202Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-51BX",
-    "timestamp": "2026-12-26T18:55:38.493Z",
-    "repository": "authelia/authelia",
-    "learningId": "learn-github-authelia-authelia",
-    "contentHash": "fada076d9ab153c64651d5466603b5b88b6295dd89b0f98821953729fa471423",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-XJSO",
-    "timestamp": "2026-12-26T19:17:48.792Z",
-    "repository": "akhilaaa3/Jev-Omni",
-    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "a30363f3465d80ef8bf9845f1ec72ccd994ea77ece11b1d851320780e125ce05",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-XPD8",
     "timestamp": "2026-12-26T19:17:56.012Z",
     "repository": "goodrain/rainbond",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "910f52f581fa8cdb2baa65509881283680ee08571ad600ecaef68c559950de37",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5Z9D",
+    "timestamp": "2026-12-29T13:39:27.553Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "7c48628ce8753e14e2d6729a08945cd40b4372d590edad3118abbded5112c5d3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-69SB",
+    "timestamp": "2026-12-29T13:39:41.195Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T13:18:09.387Z",
-  "total_cycles_completed": 21170,
-  "total_learnings_persisted": 21170,
-  "total_rules_promoted": 17774,
+  "last_updated": "2026-12-29T13:39:41.211Z",
+  "total_cycles_completed": 21172,
+  "total_learnings_persisted": 21172,
+  "total_rules_promoted": 17776,
   "history": [
-    {
-      "timestamp": "2026-12-28T07:33:08.667Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T07:33:15.358Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T07:52:11.752Z",
       "repository": "CaviraOSS/LongMemory",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T13:18:09.387Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T13:39:27.569Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T13:39:41.211Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T13:18:24.312Z",
+  "last_updated": "2026-12-29T13:39:57.370Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42387,
+  "total_items": 42391,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "af3f21e8a03f1b59fd8d5e3172900756802981c1a53a7f58d47258629f2d284e",
+      "content_hash": "34b24c44fe205a0d183f8c82cb722056fab5a78c004705e242d033a216f4d84f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T13:00:53.606Z"
+      "persisted_at": "2026-12-29T13:39:56.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fc04e3aed69f64f67e7a2755c4f93cf66be0973ca3c04695fbc79e18b5b75c5",
+      "content_hash": "e7d01ecf38981b597a176840d98f13d419a96d84f15e3159434b0d967ad6bbb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T13:00:54.051Z"
+      "persisted_at": "2026-12-29T13:39:57.370Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "a6520fa2",
-      "content_hash": "cb41e443cd32948e9f82ee3ac4914b35d39467d57e3c8f04db8171bc8d7cf70f",
+      "source_version": "9b82122c",
+      "content_hash": "f6604065c99bf694f1f7da062a341a09bab4d1ce16b8596c606fee1151a7af00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:42:20.523Z"
+      "persisted_at": "2026-12-29T13:39:42.729Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "5908ab0b5f154e72783c996ecc1234fdd2bcb75624ef16ee1300168a764d122e",
+      "content_hash": "374ceea0cd652dc85b0b5397a05beabe27bc0d63ca6ca3c11b5239d1354662cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T01:06:54.915Z"
+      "persisted_at": "2026-12-29T13:39:54.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -260405,8 +260405,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "a6520fa2",
-      "content_hash": "6b696e4b127f5c66a2f433cfd738ec0e54051dc0e4d1f9e19929c466e5983c07",
+      "source_version": "9b82122c",
+      "content_hash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -260614,6 +260614,11 @@
           "number": 16213,
           "title": "phrase_match misses rows when tokens of the analyzer overlap",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16436,
+          "title": "preserve local file I/O worker priority when growing the pool",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260621,7 +260626,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T00:42:18.423Z",
+      "verified_at": "2026-12-29T13:39:40.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322035,8 +322040,8 @@
       "slug": "kubearmor-kubearmor",
       "platform": "github",
       "source_url": "https://github.com/kubearmor/KubeArmor",
-      "source_version": "b5389d04",
-      "content_hash": "b0fb1fa44348567313332250b2e132744b9c565c2419f8e1fea508632fcf5ea3",
+      "source_version": "42dbcb0e",
+      "content_hash": "7c48628ce8753e14e2d6729a08945cd40b4372d590edad3118abbded5112c5d3",
       "dossier_path": "07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
       "promoted_rules": [
@@ -322089,6 +322094,11 @@
           "number": 15781,
           "title": "Empirical Invariant Guard in kubeUpdate.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16435,
+          "title": "Empirical Invariant Guard in CODEOWNERS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322096,7 +322106,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T17:16:08.737Z",
+      "verified_at": "2026-12-29T13:39:26.928Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322138,10 +322148,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "b5389d04",
-      "content_hash": "21853bc8b766d57effb70f0ae1fc998edd293a5c7d19a4b6d7cb05ad4fec3020",
+      "source_version": "42dbcb0e",
+      "content_hash": "7ffe24187d9487037070ac5fb84abd3fffe62c8c9b5ff19556252ee1d7bad837",
       "domain_letter": "L",
-      "persisted_at": "2026-12-24T17:16:10.256Z"
+      "persisted_at": "2026-12-29T13:39:28.600Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor",
@@ -322150,10 +322160,10 @@
       "relative_path": "12_DECISIONS/ADR-kubearmor-kubearmor-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubea.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in kubearmor/KubeArmor",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "b5389d04",
-      "content_hash": "594cb74cb8d96881b1d481278f88999d697a0f2e18075ee855db2dc13c6e23c6",
+      "source_version": "42dbcb0e",
+      "content_hash": "02eb0f84c26fcbb639aeecb7836ff09c12ce4f65482c0b2a5ebd1cd0fde2e77b",
       "domain_letter": "L",
-      "persisted_at": "2026-12-24T17:16:10.861Z"
+      "persisted_at": "2026-12-29T13:39:29.042Z"
     },
     "agent_contract-agent-contract-kubearmor-kubearmor-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kubearmor-kubearmor-autonomous-specialist-persona",
@@ -322162,10 +322172,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/kubearmor-kubearmor-agent-contract-kubearmor-kubearmor-autonomous-specialist-per.md",
       "title": "Agent Contract: kubearmor/KubeArmor Autonomous Specialist Persona",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "b5389d04",
-      "content_hash": "fe6d4c9819d61203721525352d30afa407b6b1dbd4e606352374711a3471b0d5",
+      "source_version": "42dbcb0e",
+      "content_hash": "ad143a64aa7da4385a602889f595e3c52f130a6042d4685bc4ca08e44c9af927",
       "domain_letter": "L",
-      "persisted_at": "2026-12-24T17:16:11.219Z"
+      "persisted_at": "2026-12-29T13:39:29.415Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor",
@@ -322174,10 +322184,10 @@
       "relative_path": "08_VERIFICATION/kubearmor-kubearmor-verification-protocol-empirical-defect-shield-for-kubearmor-.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubearmor/KubeArmor",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "b5389d04",
-      "content_hash": "b9c1a8b59531c86304a86fa0830a00a5fd01a28a2c541fbaa3f433886f3620ec",
+      "source_version": "42dbcb0e",
+      "content_hash": "8031e19f3816e692899460c1a438cd77b9af1327661a3d9386fe60700b030261",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T17:16:11.580Z"
+      "persisted_at": "2026-12-29T13:39:29.800Z"
     },
     "rule-9319": {
       "learning_id": "rule-9319",
@@ -322239,9 +322249,9 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "857c0850767fdc3c2b80c933150ae5dea074c6031af3dd5ea6b1001a11058dec",
+      "content_hash": "192a4eeb6292e9ca52db278dd4249100ba92063204996991b9f50ed162295c1d",
       "domain_letter": "L",
-      "persisted_at": "2026-12-24T17:16:20.584Z"
+      "persisted_at": "2026-12-29T13:39:49.725Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor-learnings",
@@ -322251,9 +322261,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in kubearmor-kubearmor-learnings",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d194f5ee7d42d365c81ca0eea9ae20fad9ea3d251206fb10210edee353c624c",
+      "content_hash": "67d6459bcacaf8e43776a2b561f53ebe5fe3f0e084ca9ae52efdd5e07628de7f",
       "domain_letter": "L",
-      "persisted_at": "2026-12-24T17:16:21.002Z"
+      "persisted_at": "2026-12-29T13:39:50.164Z"
     },
     "agent_contract-agent-contract-kubearmor-kubearmor-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kubearmor-kubearmor-learnings-autonomous-specialist-persona",
@@ -322263,9 +322273,9 @@
       "title": "Agent Contract: kubearmor-kubearmor-learnings Autonomous Specialist Persona",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e3837ed5122b4be166a0b07d2712cc7c3e0a425bbad1d8bcb9b4bb0bd2db98f",
+      "content_hash": "986def854f0f87c4bbc67e9212daab1d0e5af1bd3799610f428ce3e400ffb32a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-24T17:16:21.360Z"
+      "persisted_at": "2026-12-29T13:39:50.559Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor-learnings",
@@ -322275,9 +322285,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubearmor-kubearmor-learnings",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "45de640b39c63363b9c2ffc842b03809662f4531c0ab7060306b6ba149f4f01f",
+      "content_hash": "527cf7909f1bcafd4473ac5efcba7ae0383472cacecf76d512fe178e27bb7221",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T17:16:21.717Z"
+      "persisted_at": "2026-12-29T13:39:50.928Z"
     },
     "candidate_directive-desktop-hotspot-base64-intrinsic": {
       "item_id": "candidate_directive-desktop-hotspot-base64-intrinsic",
@@ -324450,10 +324460,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "3857d27e",
-      "content_hash": "7f7615721109ffd58a843cd6f7ac0954b446c8f7afb50c60a360ca12e5bec78c",
+      "source_version": "9b82122c",
+      "content_hash": "e9cdba159ccfee873d56b9da406c8171c6e358db351fc039eb774a606a884224",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T07:33:31.746Z"
+      "persisted_at": "2026-12-29T13:39:42.237Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus",
@@ -324499,9 +324509,9 @@
       "title": "Architecture Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "126462c44626cb503895032caa68fe6bfe8fc9e84de1f4f04e8e06a6e9aed545",
+      "content_hash": "36e570c9d429810dd59aa761df48f4d3e9bca33e45b79f1bab558985d67fdac8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T07:33:40.670Z"
+      "persisted_at": "2026-12-29T13:39:54.540Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus-learnings",
@@ -584040,13 +584050,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SDFY-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LJA-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d68a1d5200052a06b865f801272ca2db7a5b843a240a7a1445191375e7dd262",
+      "content_hash": "38c12d0032617b044c75ae85f4e6604693c047a4d4316d67d0d6663276d38416",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T13:00:53.135Z"
+      "persisted_at": "2026-12-29T13:39:56.422Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -597811,6 +597821,58 @@
       "content_hash": "bb010c2de6a00da975f3c7d2e6447bb57995e8c3aa472e6af4746f0395d564fd",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T13:18:23.361Z"
+    },
+    "rule-16435": {
+      "learning_id": "rule-16435",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16435,
+      "title": "Empirical Invariant Guard in CODEOWNERS",
+      "source_url": "https://github.com/kubearmor/KubeArmor",
+      "source_version": "42dbcb0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T13:39:26.928Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-codeowners": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-codeowners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6FZ6-empirical-invariant-guard-in-codeowners.md",
+      "title": "Empirical Invariant Guard in CODEOWNERS",
+      "repository": "kubearmor-kubearmor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9fab84f31c83af49ebdfd5d5ff687054e9ba9b1c64d2986a8f84bd652d2b71bf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T13:39:49.220Z"
+    },
+    "rule-16436": {
+      "learning_id": "rule-16436",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16436,
+      "title": "preserve local file I/O worker priority when growing the pool",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "9b82122c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T13:39:40.663Z"
+    },
+    "candidate_directive-preserve-local-file-i-o-worker-priority-when-growing-the-pool": {
+      "item_id": "candidate_directive-preserve-local-file-i-o-worker-priority-when-growing-the-pool",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6JPH-preserve-local-file-i-o-worker-priority-when-growing-the-pool.md",
+      "title": "preserve local file I/O worker priority when growing the pool",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ce63dce67244b5a673ce4124fee12b41d4023c1b0d5b45ef7a20e4ab750daa2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T13:39:54.055Z"
     }
   },
   "ai-builder-brain": {

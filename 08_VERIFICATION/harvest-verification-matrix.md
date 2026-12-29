@@ -22578,3 +22578,5 @@
 | `CYCLE-20261229-E95Q` | `2026-12-29T13:17:54.014Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16432` | Yes (`3e699e35...`) |
 | `CYCLE-20261229-EBLW` | `2026-12-29T13:17:57.188Z` | `urllib3/urllib3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16433` | Yes (`75e3c3d0...`) |
 | `CYCLE-20261229-EL0E` | `2026-12-29T13:18:09.374Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16434` | Yes (`910f52f5...`) |
+| `CYCLE-20261229-5Z9D` | `2026-12-29T13:39:27.553Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16435` | Yes (`7c48628c...`) |
+| `CYCLE-20261229-69SB` | `2026-12-29T13:39:41.195Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16436` | Yes (`c48ae346...`) |

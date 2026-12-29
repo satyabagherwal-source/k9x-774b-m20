@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "3857d27e",
+  "source_version": "9b82122c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T07:33:31.331Z",
+  "timestamp": "2026-12-29T13:39:41.756Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `3857d27e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T07:33:31.331Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `9b82122c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T13:39:41.756Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T07:33:29.189Z  
+> **Harvest Timestamp**: 2026-12-29T13:39:38.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46858 stars
+- **Stars / Engagement**: 46969 stars
 
 ---
 
@@ -374,6 +374,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime/pprof"
+	"sync/atomic"
 	"time"
 
 	"github.com/cockroachdb/errors"
@@ -381,42 +382,77 @@ import (
 	"github.com/milvus-io/milvus/internal/util/sessionutil"
 	"github.com/milvus-io/milvus/pkg/v3/mlog"
 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 )
 
-var errStopTimeout = errors.New("stop timeout")
+const dumpPprofTimeout = 3 * time.Second
 
-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+var (
+	errStopTimeout   = errors.New("stop timeout")
+	dumpPprofRunning atomic.Bool
+	forceExit        = os.Exit
+)
+
 func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
-	err := stopWithTimeout(stop, timeout)
-	if errors.Is(err, errStopTimeout) {
-		start := time.Now()
-		dumpPprof()
-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
-			mlog.FieldComponent(paramtable.GetRole()),
-			mlog.Duration("cost", time.Since(start)),
-			mlog.Err(err))
-		sessionutil.RevokeLeasesBeforeExit(time.Second)
-		mlog.Cleanup()
-		os.Exit(1)
-	}
-	return err
-}
-
-// stopWithTimeout stops a component with timeout.
-func stopWithTimeout(stop func() error, timeout time.Duration) error {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-
 	future := conc.Go(func() (struct{}, error) {
 		return struct{}{}, stop()
 	})
+	if stopped, _ := waitForStop(future, timeout, nil); stopped {
+		return merr.Wrap(future.Err(), "failed to stop component")
+	}
+
+	start := time.Now()
+	dumpDone := startDumpPprofAsync()
+	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
+	if stopped {
+		stopErr := future.Err()
+		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+			mlog.FieldComponent(paramtable.GetRole()),
+			mlog.Duration("cost", time.Since(start)),
+			mlog.Bool("dumpStarted", dumpDone != nil),
+			mlog.Err(stopErr))
+		return merr.Wrap(stopErr, "failed to stop component")
+	}
+
+	mlog.Info(context.TODO(), "stop progress timeout, force exit",
+		mlog.FieldComponent(paramtable.GetRole()),
+		mlog.Duration("cost", time.Since(start)),
+		mlog.Bool("dumpStarted", dumpDone != nil),
+		mlog.Bool("dumpCompleted", dumpCompleted),
+		mlog.Err(errStopTimeout))
+	sessionutil.RevokeLeasesBeforeExit(time.Second)
+	mlog.Cleanup()
+	forceExit(1)
+	return errStopTimeout
+}
+
+func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
+	timer := time.NewTimer(timeout)
+	defer timer.Stop()
 	select {
 	case <-future.Inner():
-		return errors.Wrap(future.Err(), "failed to stop component")
-	case <-ctx.Done():
-		return errStopTimeout
+	case <-dumpDone:
+		dumpCompleted = true
+	case <-timer.C:
 	}
+	// Recheck without blocking: select may have picked another ready case.
+	return future.Done(), dumpCompleted
+}
+
+func startDumpPprofAsync() <-chan struct{} {
+	// All components clean and write the same directory. If a dump is already
+	// running, wait only for this component's stop or its diagnostic deadline.
+	if !dumpPprofRunning.CompareAndSwap(false, true) {
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		defer dumpPprofRunning.Store(false)
+		dumpPprof()
+	}()
+	return done
 }
 
 // profileType defines the structure for each type of profile to be collected
@@ -926,8 +962,12 @@ import (
 	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1264,76 +1304,230 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAcce
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"slices"
+
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
+}
+
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
+}
+
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
+}
+
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
+
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	// Grow reserves additional slots. Only the observed groups become live.
+	s = slices.Grow(s, max(n, capacity)-len(s))
+	clear(s[len(s):n])
+	return s[:n]
 }
 
 ```
@@ -1344,11 +1538,14 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56833** (2026-12-12): **fix: [3.0] remove stale tsCond field from dead_worker_test.go**
-  *Symptoms*: issue: #56703  ## Why  PR #56742 (`1fa42ece85`) replaced `shardDelegator.tsCond` with the zero-value-ready `WatermarkNotifier` field on `3.0`, before PR #56806 (`dbd09c879a`) merged. Because `internal/querynodev2/delegator/dead_worker_test.go:461` still initialized `tsCond: syncutil.NewContextCond(&sync.Mutex{})`, `internal/querynodev2/delegator` fails `typecheck` / `make static-check` on `3.0`.  ## What changed  - **`internal/querynodev2/delegator/dead_worker_test.go`**:   - Removed the stale `tsCond` field initializer in `TestUpdateSchema_SkipsGoneWorkerOnErrNodeNotFound` (matching the `delegator_test.go` updates in #56742) and the now-unused `syncutil` import.  ## Verification  - Cloud `3.0` Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t ./internal/querynodev2/delegator`, task `go-ut-local-wei-liu-fix-3-0-dea-535b461-997d95fc7f98f4d4-u23866`, candidate `535b461c22`): **PASSED** (`ok github.com/milvus-io/milvus/internal/querynodev2/delegator 27.167s`). - Cloud `3.0` Build + Code Check (`milvus-dev-cli build local . -b 3.0 --code-check`, task `build-local-wei-liu-fix-3-0-dead-wor-535b461-checked-u23866`, candidate `535b461c22`): `Build/install` **PASSED** (352.82s), `check-proto-product` **PASSED** (11.5s), `verifiers` (`make static-check`, `0 issues`) **PASSED** (281.35s).
+- **Issue #57757** (2026-12-29): **test: check REST cancel error offsets for requestIds**
+  *Symptoms*: issue: #56498 Related to #57551  ### What changed  After #57551, Sonic decodes `requestIds` separately to detect null elements. For `{"requestIds":[123]}`, the invalid number starts at byte 1 in `[123]` and byte 15 in the full request. The previous assertion required a full-request offset, causing [cancel-id-type to fail in CI](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-e2e-tcus-pipeline/7219/artifact/detail/r7219-dist-0/pytest/restful-v2.xml). A non-array value also reports a destination type of `[]*string` with the new decoder.  - Accept either offset origin for `requestIds` and check that the position falls within the malformed element in a mixed list. - Accept `[]string` and `[]*string` for non-array IDs. Keep the existing error code, named field and other field checks.  Only the REST v2 test assertions change.  ### Validation  - Ran eight existing pytest cases against a local HTTP harness with the previous and current Go request decoders using Sonic. All eight passed with each decoder. The harness wrapped decoder errors in the REST 1801 response. - Replayed the numeric ID and non-array cases 1,000 times each per decoder. Checked mixed IDs in both orders, escaped strings and negative cases for unrelated offsets and types. - Ruff lint and format checks and `git diff --check` passed.  Full cluster E2E is left to CI.
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **xiaofan-luan** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[tests/OWNERS](https://github.com/milvus-io/milvus/blob/master/tests/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["xiaofan-luan"]} -->
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"73e286f180d9064ece261889dac9a918f14652f3","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-29T08:50:15.039307Z">2026-12-29T08:50:15.039307Z</relative-time> | `73e286f` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
 
-- **Issue #56827** (2026-12-12): **fix: [3.0] defer CopySegment publication until restore finishes**
-  *Symptoms*: issue: #56815  ### Root Cause `SyncCopySegmentTask` cleared `IsImporting` and transitioned copied segments to `Flushed` one segment at a time as DataNode `QueryCopySegment` results arrived (which iterate a Go map in random order). Because a restored collection is not registered in `L0CompactionPolicy.ActiveCollections`, any L0 delete segment published before its sibling L1 segments hit the idle trigger path (`LevelZeroViewIDLE` -> `ForceTrigger`) on the next `L0CompactionTriggerInterval` tick. `L0CompactionTask.targetSegments()` ignored still-`Importing` L1 segments, fast-finished, and dropped the L0 delete segment, causing deleted rows to resurface after restore.  ### Why `master` Is Not Affected (`kind/branch-feature`) This bug is specific to `3.0` and does not reproduce on `master` (checked against `milvus/master` `91244f2df3`), because `master` adopted a different restore publication architecture in PR #52977 (`105fa7a1c7`): 1. On `master`, `SyncCopySegmentTask` (`internal/datacoord/copysegment/task.go`) checks `job.GetCreatesCollection()` and explicitly keeps `IsImporting=true` on every restored segment until job finalization, so `L0CompactionPolicy` never sees copied L0 segments mid-restore. 2. On `master`, `Checker.finishJob` (`internal/datacoord/copysegment/checker.go`, `internal/datacoord/copysegment/restore_compaction.go`) runs dedicated fixed-target `CompactionType_RestoreLevel0DeleteCompaction` (`materializeRestoreDeletes`) after all copy tasks complete while `IsI
+- **Issue #57756** (2026-12-29): **enhance: [3.0] support CMEK for Vortex columns and TEXT LOB storage**
+  *Symptoms*: issue: #57542 pr: #57543  ## Summary  Backport #57543 to 3.0 using the existing manifest reader, synchronous TEXT LOB cache and segment interfaces. The direct VortexColumn implementation remains specific to master.  - Pass the key retriever through sealed and growing segment TEXT reads and text index builds. Separate cached readers for plaintext and encrypted data. - Pass the cipher plugin context through the segment FFI, Go writers, compaction, manifest statistics and StorageV3 imports. Use the source keyset for snapshot reads, including explicit plaintext sources. - Exercise key rotation, missing or mismatched key contexts and transient KMS failures at open and during reads.  ## Storage dependency  Pinned to [milvus-storage#953](https://github.com/milvus-io/milvus-storage/pull/953), merged into `3.0` as `7f72d3904ff83fe3c87032a1ce8cc390ff417aab`. The merge has the same source tree as the previously tested PR head. CMake now uses the standard branch fetch configuration.  ## Verification  - Verified CMake FetchContent with both a fresh clone and an existing `2b00448b` checkout that lacked the new commit. Both resolved `7f72d390` from the official repository. Reconfigured Milvus core and reran 16 focused C++ tests with the existing binary, all passing. - Built milvus_core and all_tests locally. The existing SealedLazyIndexSlotTest.cpp needed GCC 12 for C++20 array make_shared on this GCC 11 host. - Passed the Go package suites for storagev2/packed, storage, util/importutilv2/b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1365,469 +1562,1077 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3857d27e` (2026-12-12)
-**Commit Message**: fix: score QueryView preparation for Worker QN departures (#56821)
+### Incident Patch 1: `29bbd82c` (2026-12-29)
+**Commit Message**: fix: preserve local file I/O worker priority when growing the pool (#57505)
 
-issue: #55284
+issue: #51245
+issue: #57526
 
-### Behavior
+### Why this matters
 
-QueryView preparation scores depend on whether the current Up view can
-still serve. Keep live Worker QNs visible to the score after resource
-group removal. Unassigned workers are excluded from new placement, and
-`GetReplicas` omits empty outbound resource group keys.
+After an idle pool grows from one to two workers, Folly can defer
+creation of the second thread until a submission needs it. On Linux, a
+thread submitting at nice 19 can then pass that value to the new shared
+worker. Later requests can run on the same worker at nice 19.
 
-Use `PublishNodeDown` when QueryCoord confirms a Worker QN loss. Publish
-the offline state before removing resource group membership. The
-existing resolver supplies discovery and ViewSync liveness, including
-its require-leader watch. A confirmed loss suppresses updates for that
-known session until the resolver removes it.
+### Changes
 
-### Scenarios
+Grow the fixed-size pool on the configuration thread under Folly's
+thread-list lock. Keep the existing executor and scheduling queue. The
+new workers start before the new limits are published. Raising the
+minimum with the maximum also prevents idle workers from retiring and
+being recreated by submitters. Shrinking uses Folly's existing resize
+path.
 
-| Scenario | Behavior |
-| --- | --- |
-| Graceful shutdown or live resource group departure | The worker can
-continue serving its existing Up view during the handoff. New placements
-use eligible workers. |
-| Worker process dies and its session is deleted | The first offline
-notification from the resolver or QueryCoord makes the old worker
-unavailable to preparation scoring. |
-| Worker process dies and a new ID registers at the same address |
-QueryCoord marks the old worker offline when the 
+This relies on the pinned Folly implementation of addThreads, which
+rolls back a partial batch on thread creation failure. Recheck this
+behavior when upgrading Folly.
 
-**File**: `docs/design-docs/design_docs/qviews/balancer_cache.md` (modified, +7/-0)
+### Verification
+
+- Added a Linux regression test that submits from a nice-19 thread
+before and after idle growth, with one worker occupied after growth.
+- A local fault injection probe forced thread creation to fail at
+startup and on the second additional worker dur
+
+**File**: `internal/core/src/storage/FileWriterTest.cpp` (modified, +44/-0)
 ```diff
-@@ -302,7 +302,14 @@ subscribers.
- An asynchronous refresh after an unkeyed notification would retain a stale
- cache window. QueryNode discovery waits for its initial resolver state before
- replaying listeners; registration can fail on context cancellation or shutdown.
-+The resolver publishes session availability for Balancer and ViewSync.
-+QueryCoord invalidates known Worker QN sessions in the Balancer cache before
-+unassigning them on deletion, relist, or replacement at the same address.
-+The invalidation lasts until resolver removal and survives intervening resolver
-+updates and resource-group changes for that session.
- ResourceManager publishes membership at its committed in-memory update point.
-+An alive Worker QN without a group can still serve an existing UpView and is
-+absent from the placement index.
+@@ -9,6 +9,9 @@
+ // is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+ // or implied. See the License for the specific language governing permissions and limitations under the License
  
- ### 5.3 DataView ownership and row statistics
++#ifdef __linux__
++#include <sys/resource.h>
++#endif
+ #include <gtest/gtest.h>
+ #include <stdint.h>
+ #include <algorithm>
+@@ -129,6 +132,47 @@ ReadFile(const std::string& filename) {
  
-```
-
-**File**: `internal/querycoordv2/meta/resource_manager.go` (modified, +4/-1)
-```diff
-@@ -1175,7 +1175,9 @@ func (rm *ResourceManager) GetResourceGroupsJSON(ctx context.Context) string {
- 	return string(ret)
- }
+ }  // namespace
  
--func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
-+// CheckNodesInResourceGroup reports offline members before unassigning them.
-+// The callback runs under the resource manager lock.
-+func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context, publishNodeDown func(int64)) {
- 	rm.rwmutex.Lock()
- 	defer rm.rwmutex.Unlock()
- 
-@@ -1188,6 +1190,7 @@ func (rm *ResourceManager) CheckNodesInResourceGroup(ctx context.Context) {
- 			assignedNodes.Insert(node)
- 			info := rm.nodeMgr.Get(node)
- 			if info == nil {
-+				publishNodeDown(node)
- 				rm.handleNodeDown(ctx, node)
- 			} else if info.GetState() == session.NodeStateStopping {
- 				mlog.Warn(context.TODO(), "node is stopping", mlog.Int64("node", node))
-```
-
-**File**: `internal/querycoordv2/meta/resource_manager_test.go` (modified, +7/-3)
-```diff
-@@ -1306,6 +1306,7 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
- 	manager.nodeMgr.Add(nodeInfo1)
- 	manager.nodeMgr.Add(nodeInfo2)
- 	manager.nodeMgr.Add(nodeInfo3)
-+	manager.nodeMgr.Add(session.NewNodeInfo(session.ImmutableNodeInfo{NodeID: 1004, Address: "localhost:1004"}))
- 
- 	// Set node 1002 as stopping
- 	nodeInfo2.SetState(session.NodeStateStopping)
-@@ -1315,9 +1316,12 @@ func TestResourceManager_CheckNodesInResourceGroup(t *testing.T) {
- 	manager.handleNodeUp(ctx, 1001)
- 	manager.handleNodeUp(ctx, 1002)
- 	manager.handleNodeUp(ctx, 1004)
-+	manager.nodeMgr.Remove(1004)
- 
- 	// Act
--	manager.CheckNodesInResourceGroup(ctx)
-+	var offlineNodes []int64
-+	manager.CheckNodesInResourceGroup(ctx, func(id int64) { offlineNodes = append(offlineNodes, id) })
-+	assert.Equal(t, []int64{1004}, offlineNodes)
- 
- 	// Verify final state: offline node (1004) should be removed
- 	finalNodes, err := manager.GetNodes(context.Background(), DefaultResourceGroupName)
-@@ -1359,7 +1363,7 @@ func TestResourceManager_CheckNodesInResourceGroup_AllNodesHealthy(t *testing.T)
- 	manager.handleNodeUp(ctx, 1002)
- 
- 	// Act
--	manager.CheckNodesInResourceGroup(ctx)
-+	manager.CheckNodesInResourceGroup(ctx, func(id int64) { t.Errorf("unexpected offline node %d", id) })
- 
- 	// Verify that healthy nodes remain unchanged
- 	finalNodes, err := manager.GetNodes(ctx, DefaultResourceGroupName)
-@@ -1404,7 +1408,7 @@ func TestResourceManager_CheckNodesInResourceGroup_WithNodeFilter(t *testing.T)
- 		Labels:   map[string]string{"role": "search"},
- 	}))
- 
--	manager.CheckNodesInResourceGroup(ctx)
-+	manager.CheckNodesInResourceGroup(ctx, func(int64) {})
- 
- 	rg := manager.GetResourceGroup(ctx, "rg_filtered")
- 	assert.NotContains(t, rg.GetAllNodes(), int64(1001), "Offline node must be unassigned even when RG uses NodeFilter")
-```
-
-**File**: `internal/querycoordv2/server.go` (modified, +18/-1)
-```diff
-@@ -566,6 +566,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
- 					log.Warn(s.ctx, "ignore stale node add event sharing same address with newer node",
- 						mlog.Int64("existingNodeID", existing.ID()),
- 					)
-+					s.publishQueryNodeDown(nodeID)
- 					return
- 				}
- 				if existing.ID() < nodeID {
-@@ -605,6 +606,7 @@ func (s *Server) handleSessionEvent(event *sessionutil.SessionEvent) {
- 
- 	case sessionutil.SessionDelEvent:
- 		if s.nodeMgr.Get(nodeID) == nil {
-+			s.publishQueryNodeDown(nodeID)
- 			log.Info(s.ctx, "node already removed, skip duplicate SessionDelEvent")
- 			return
- 		}
-@@ -661,6 +663,14 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
- 
- 	sessionMap := s.dedupSessionsByAddress(sessions)
- 
-+	// Discovery can already know about a superseded session on startup even
-+	// though it was never added to NodeManager.
-+	for _, nodeSession := range sessions {
-+		if _, keep := sessionMap[nodeSession.ServerID]; !keep {
-+			s.publishQueryNodeDown(nodeSession.ServerID)
-+		}
-+	}
++#ifdef __linux__
++TEST_F(FileWriterTest, SharedWorkersDoNotInheritSubmitterNice) {
++    using namespace std::chrono_literals;
++    const int expected = getpriority(PRIO_PROCESS, 0);
++    if (expected >= 19 || std::thread::hardware_concurrency() < 2) {
++        GTEST_SKIP();
++    }
++    auto& pool = LocalFileIOPool::GetInstance();
++    pool.Configure(1);
++    auto submit_low = [&] {
++        auto result = std::make_shared<std::promise<int>>();
++        auto future = result->get_future();
++        std::thread submitter([&] {
++            ASSERT_EQ(setpriority(PRIO_PROCESS, 0, 19), 0);
++            pool.GetExecutor()->add(
++                [result] { result->set_value(getpriority(PRIO_PROCESS, 0)); });
++        });
++        submitter.join();
++        ASSERT_EQ(future.wait_for(5s), std::future_status::ready);
++        EXPECT_EQ(future.get(), expected);
++    };
++    submit_low();
 +
- 	// first remove all offline nodes
- 	for _, node := range s.nodeMgr.GetAll() {
- 		nodeSession, ok := sessionMap[node.ID()]
-@@ -706,7 +716,7 @@ func (s *Server) rewatchNodes(sessions map[string]*sessionutil.Session) error {
- 	// Note: Node manager doesn't persist node list, so after query coord restart, we cannot
- 	// update all node statuses in resource manager based on session and node manager's node list.
- 	// Therefore, manual status checking of all nodes in resource manager is needed.
--	s.meta.CheckNodesInResourceGroup(s.ctx)
-+	s.meta.CheckNodesInResourceGroup(s.ctx, s.publishQueryNodeDown)
++    // Grow while idle, then occupy one worker so the next submission
++    // must run on the other one.
++    pool.Configure(2);
++    auto started = std::make_shared<std::promise<void>>();
++    std::promise<void> release;
++    auto gate = release.get_future().share();
++    pool.GetExecutor()->add([started, gate] {
++        started->set_value();
++        gate.wait();
++    });
++    EXPECT_EQ(started->get_future().wait_for(5s), std::future_status::ready);
++    submit_low();
++    release.set_value();
++    pool.Configure(1);
++    pool.Configure(0);
++}
++#endif
++
+ TEST_F(FileWriterTest, BothWriteModesApplyConfiguredBufferSize) {
+     const CDiskWriteRateLimiterConfig limits{100000, 81920, 327680, -1, -1, -1};
+     ASSERT_EQ(InitDiskFileWriterConfig({"direct", 1024, 0, limits}).error_code,
+```
+
+**File**: `internal/core/src/storage/LoadScheduling.cpp` (modified, +21/-0)
+```diff
+@@ -483,6 +483,22 @@ class PriorityThreadPoolExecutor final : public folly::CPUThreadPoolExecutor {
+           use_sequence_queue_(use_sequence_queue) {
+     }
  
- 	return nil
- }
-@@ -723,11 +733,18 @@ func (s *Server) handleNodeUp(node int64) {
++    void
++    ResizeFixed(size_t count) {
++        if (count <= numThreads()) {
++            setNumThreads(count);
++            return;
++        }
++        // Folly setNumThreads only raises the maximum. A later submitter
++        // could then spawn a worker with its own nice value. Grow under
++        // Folly's lock and publish the new limit only after startup succeeds.
++        std::unique_lock lock(threadListLock_);
++        addThreads(count - numThreads());
++        activeThreads_.store(count);
++        minThreads_.store(count);
++        maxThreads_.store(count);
++    }
++
+     void
+     SetWeights(std::array<size_t, 3> weights) {
+         if (use_sequence_queue_) {
+@@ -594,6 +610,11 @@ MakeLoadPriorityExecutor(std::pair<size_t, size_t> threads,
+         default_num_priorities);
  }
  
- func (s *Server) handleNodeDown(node int64) {
-+	s.publishQueryNodeDown(node)
- 	s.meta.HandleNodeDown(context.Background(), node)
- 	metrics.QueryCoordLastHeartbeatTimeStamp.DeleteLabelValues(fmt.Sprint(node))
- 	s.metricsCacheManager.InvalidateSystemInfoMetrics()
- }
- 
-+func (s *Server) publishQueryNodeDown(node int64) {
-+	if runtime := s.qviewsRuntime; runtime != nil && runtime.nodePublisher != nil {
-+		runtime.nodePublisher.PublishNodeDown(node)
-+	}
++void
++ResizeFixedLoadExecutor(folly::CPUThreadPoolExecutor& executor, size_t count) {
++    dynamic_cast<PriorityThreadPoolExecutor&>(executor).ResizeFixed(count);
 +}
 +
- func (s *Server) handleNodeStopping(node int64) {
- 	// mark node as stopping in node manager
- 	s.nodeMgr.Stopping(node)
+ void
+ SetLoadPriorityExecutorWeights(folly::CPUThreadPoolExecutor& executor,
+                                std::array<size_t, 3> weights) {
 ```
 
-**File**: `internal/querycoordv2/server_test.go` (modified, +115/-0)
+**File**: `internal/core/src/storage/LoadScheduling.h` (modified, +5/-0)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 	"fmt"
- 	"math/rand"
+@@ -43,6 +43,11 @@ MakeLoadPriorityExecutor(std::pair<size_t, size_t> threads,
+                          std::shared_ptr<folly::ThreadFactory> thread_factory,
+                          uint8_t default_num_priorities = 2);
+ 
++// For fixed-size pools from MakeLoadPriorityExecutor({n, n}, ...).
++// Callers serialize resizes and handle disabling the pool separately.
++void
++ResizeFixedLoadExecutor(folly::CPUThreadPoolExecutor& executor, size_t count);
++
+ // Requires an executor returned by MakeLoadPriorityExecutor; default queues ignore weights.
+ void
+ SetLoadPriorityExecutorWeights(folly::CPUThreadPoolExecutor& executor,
+```
+
+**File**: `internal/core/src/storage/LocalFileIOPool.cpp` (modified, +1/-15)
+```diff
+@@ -83,21 +83,7 @@ LocalFileIOPool::Configure(const int worker_count) {
+     if (executor_to_resize != nullptr &&
+         executor_to_resize->numThreads() !=
+             static_cast<size_t>(effective_worker_count)) {
+-        const auto old_worker_count = executor_to_resize->numThreads();
+-        try {
+-            executor_to_resize->setNumThreads(effective_worker_count);
+-        } catch (...) {
+-            const auto resize_error = std::current_exception();
+-            try {
+-                executor_to_resize->setNumThreads(old_worker_count);
+-            } catch (const std::exception& rollback_error) {
+-                LOG_ERROR(
+-                    "Failed to restore local file I/O worker count to {}: {}",
+-                    old_worker_count,
+-                    rollback_error.what());
+-            }
+-            std::rethrow_exception(resize_error);
+-        }
++        ResizeFixedLoadExecutor(*executor_to_resize, effective_worker_count);
+     }
+     if (retired_executor != nullptr) {
+         retired_executor->join();
+```
+
+---
+
+### Incident Patch 2: `0abcf271` (2026-12-29)
+**Commit Message**: fix: bound stop-timeout pprof dump and recheck stop before force exit (#57105)
+
+issue: #57121
+
+## Why
+
+When a component stop exceeds `GracefulStopTimeout`,
+`exitWhenStopTimeout` discarded the in-flight stop future, blocked
+synchronously in an unbounded `dumpPprof()`, and unconditionally called
+`os.Exit(1)`. If stop finished during the dump, Standalone still
+force-killed live roles; on a genuine hang, unbounded pprof delayed
+lease revocation and failover. `MixCoord` also never marked itself
+`Abnormal` on shutdown, so readiness checks kept reporting `Healthy`
+while stopping.
+
+## What changed
+
+- `cmd/components/util.go`: keep the in-flight stop `conc.Future` in
+`exitWhenStopTimeout`, bound timeout diagnostic waiting to `3s` with an
+async `dumpPprof()` guarded by `dumpPprofRunning`, recheck stop
+completion before force-exiting, log `dumpStarted` and `dumpCompleted`,
+wrap stop errors with `merr.Wrap`, and keep
+`sessionutil.RevokeLeasesBeforeExit(time.Second)` right before
+`os.Exit(1)`.
+- `internal/coordinator/mix_coord.go`: set `StateCode_Abnormal` at entry
+to `GracefulStop()` and `Stop()`, and guard the `StandBy -> Healthy`
+transition in `startAndUpdateHealthy()` with atomic CAS on `st
+
+**File**: `cmd/components/util.go` (modified, +59/-23)
+```diff
+@@ -6,49 +6,85 @@ import (
  	"os"
-+	"slices"
- 	"strconv"
- 	"sync"
- 	"testing"
-@@ -46,11 +47,14 @@ import (
- 	"github.com/milvus-io/milvus/internal/querycoordv2/mocks"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/params"
- 	"github.com/milvus-io/milvus/internal/querycoordv2/session"
-+	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/channel"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
- 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/registry"
- 	kvfactory "github.com/milvus-io/milvus/internal/util/dependency/kv"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/internal/views/coord/balancer/api"
-+	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
-@@ -1224,6 +1228,117 @@ func TestSessionAddEventReplacesNodeInResourceGroup(t *testing.T) {
- 	assert.Equal(t, "rg1", rm.GetResourceGroupByNodeID(20))
- }
- 
-+func TestQueryViewPublishesWorkerDownBeforeResourceGroupRemoval(t *testing.T) {
-+	const address = "10.0.0.1:21123"
-+	oldSession := createTestSession(10, address, false)
-+	newSession := createTestSession(20, address, false)
-+	for _, tc := range []struct {
-+		name      string
-+		coldStart bool
-+		depart    func(*Server) error
-+	}{
-+		{
-+			name: "session deletion",
-+			depart: func(s *Server) error {
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionDelEvent, Session: oldSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name: "relist misses the old session before a buffered add",
-+			depart: func(s *Server) error {
-+				if err := s.rewatchNodes(map[string]*sessionutil.Session{}); err != nil {
-+					return err
-+				}
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name: "new session replaces the old address",
-+			depart: func(s *Server) error {
-+				s.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: newSession})
-+				return nil
-+			},
-+		},
-+		{
-+			name:      "cold relist deduplicates the old address",
-+			coldStart: true,
-+			depart: func(s *Server) error {
-+				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-10": oldSession, "querynode-20": newSession})
-+			},
-+		},
-+		{
-+			name:      "cold relist only finds the old node in resource group metadata",
-+			coldStart: true,
-+			depart: func(s *Server) error {
-+				return s.rewatchNodes(map[string]*sessionutil.Session{"querynode-20": newSession})
-+			},
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx := t.Context()
-+			catalog := metastoreMocks.NewQueryCoordCatalog(t)
-+			catalog.EXPECT().SaveResourceGroup(mock.Anything, mock.Anything).Return(nil).Maybe()
-+			server := createSimpleTestServer()
-+			server.metricsCacheManager = metricsinfo.NewMetricsCacheManager()
-+			rm := meta.NewResourceManager(catalog, server.nodeMgr)
-+			server.meta = &meta.Meta{ResourceManager: rm}
-+			if tc.coldStart {
-+				catalog.EXPECT().GetResourceGroups(mock.Anything).Return([]*querypb.ResourceGroup{{
-+					Name:   meta.DefaultResourceGroupName,
-+					Nodes:  []int64{10},
-+					Config: rm.GetResourceGroup(ctx, meta.DefaultResourceGroupName).GetConfig(),
-+				}}, nil)
-+				require.NoError(t, rm.Recover(ctx))
-+			}
-+			var onNode func(int64, *qnmanager.NodeInfo)
-+			replay := mockey.Mock((*fakeRuntimeQueryNodeClient).RegisterQueryNodeListener).To(
-+				func(_ *fakeRuntimeQueryNodeClient, _ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
-+					onNode = listener
-+					listener(10, &qnmanager.NodeInfo{ServerID: 10})
-+					return func() {}, nil
-+				},
-+			).Build()
-+			t.Cleanup(func() { replay.UnPatch() })
-+			publisher, err := nodeview.NewQueryNodePublisher(ctx, &fakeRuntimeQueryNodeClient{}, rm)
-+			require.NoError(t, err)
-+			t.Cleanup(publisher.Close)
-+			server.qviewsRuntime = &qviewsRuntime{nodePublisher: publisher}
-+			live := make(map[int64]*api.NodeInfo)
-+			t.Cleanup(publisher.RegisterNodeListener(func(id int64, info *api.NodeInfo) { live[id] = info }))
-+			if !tc.coldStart {
-+				server.handleSessionEvent(&sessionutil.SessionEvent{EventType: sessionutil.SessionAddEvent, Session: oldSession})
-+			}
-+			require.Equal(t, meta.DefaultResourceGroupName, rm.GetResourceGroupByNodeID(10))
-+			require.True(t, live[10].Alive)
-+			var hadOld bool
-+			observedRemoval := false
-+			t.Cleanup(rm.RegisterResourceGroupListener(func(group string, nodes []int64) {
-+				if group != meta.DefaultResourceGroupName {
-+					return
-+				}
-+				containsOld := slices.Contains(nodes, int64(10))
-+				if hadOld && !containsOld {
-+					require.Nil(t, live[10])
-+					observedRemoval = true
-+				}
-+				hadOl
-```
-
-**File**: `internal/views/coord/balancer/cache/cache.go` (modified, +1/-1)
-```diff
-@@ -742,7 +742,7 @@ func (c *Cache) PublishNode(id int64, info *api.NodeInfo) {
- 	oldGroup.nodes = oldGroup.nodes.remove(key[:])
- 	c.storeGroupLocked(old.ResourceGroup, oldGroup)
- 	group := c.groupLocked(next.info.ResourceGroup)
--	if next.info.Alive && !next.info.Stopping {
-+	if next.info.Alive && !next.info.Stopping && next.info.ResourceGroup != "" {
- 		group.nodes = group.nodes.set(key[:], id)
- 	}
- 	c.storeGroupLocked(next.info.ResourceGroup, group)
-```
-
-**File**: `internal/views/coord/balancer/preparation_priority_test.go` (modified, +90/-0)
-```diff
-@@ -1,15 +1,19 @@
- package balancer
- 
- import (
-+	"context"
- 	"testing"
+ 	"path/filepath"
+ 	"runtime/pprof"
++	"sync/atomic"
  	"time"
  
- 	"github.com/bytedance/mockey"
- 	"github.com/stretchr/testify/require"
+ 	"github.com/cockroachdb/errors"
  
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	qnmanager "github.com/milvus-io/milvus/internal/querynodev2/client/manager"
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
- 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
- 	"github.com/milvus-io/milvus/internal/views/coord/loadmgr"
-+	"github.com/milvus-io/milvus/internal/views/coord/nodeview"
- 	"github.com/milvus-io/milvus/internal/views/coord/viewfeedback"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/conc"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
  )
-@@ -165,6 +169,92 @@ func TestPreparationPriorityUpViewHealthAndAutoLoad(t *testing.T) {
- 	})
+ 
+-var errStopTimeout = errors.New("stop timeout")
++const dumpPprofTimeout = 3 * time.Second
++
++var (
++	errStopTimeout   = errors.New("stop timeout")
++	dumpPprofRunning atomic.Bool
++	forceExit        = os.Exit
++)
+ 
+-// exitWhenStopTimeout stops a component with timeout and exit progress when timeout.
+ func exitWhenStopTimeout(stop func() error, timeout time.Duration) error {
+-	err := stopWithTimeout(stop, timeout)
+-	if errors.Is(err, errStopTimeout) {
+-		start := time.Now()
+-		dumpPprof()
+-		mlog.Info(context.TODO(), "stop progress timeout, force exit",
++	future := conc.Go(func() (struct{}, error) {
++		return struct{}{}, stop()
++	})
++	if stopped, _ := waitForStop(future, timeout, nil); stopped {
++		return merr.Wrap(future.Err(), "failed to stop component")
++	}
++
++	start := time.Now()
++	dumpDone := startDumpPprofAsync()
++	stopped, dumpCompleted := waitForStop(future, dumpPprofTimeout, dumpDone)
++	if stopped {
++		stopErr := future.Err()
++		mlog.Info(context.TODO(), "stop finished during timeout diagnostics",
+ 			mlog.FieldComponent(paramtable.GetRole()),
+ 			mlog.Duration("cost", time.Since(start)),
+-			mlog.Err(err))
+-		sessionutil.RevokeLeasesBeforeExit(time.Second)
+-		mlog.Cleanup()
+-		os.Exit(1)
++			mlog.Bool("dumpStarted", dumpDone != nil),
++			mlog.Err(stopErr))
++		return merr.Wrap(stopErr, "failed to stop component")
+ 	}
+-	return err
+-}
+ 
+-// stopWithTimeout stops a component with timeout.
+-func stopWithTimeout(stop func() error, timeout time.Duration) error {
+-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+-	defer cancel()
++	mlog.Info(context.TODO(), "stop progress timeout, force exit",
++		mlog.FieldComponent(paramtable.GetRole()),
++		mlog.Duration("cost", time.Since(start)),
++		mlog.Bool("dumpStarted", dumpDone != nil),
++		mlog.Bool("dumpCompleted", dumpCompleted),
++		mlog.Err(errStopTimeout))
++	sessionutil.RevokeLeasesBeforeExit(time.Second)
++	mlog.Cleanup()
++	forceExit(1)
++	return errStopTimeout
++}
+ 
+-	future := conc.Go(func() (struct{}, error) {
+-		return struct{}{}, stop()
+-	})
++func waitForStop(future *conc.Future[struct{}], timeout time.Duration, dumpDone <-chan struct{}) (stopped, dumpCompleted bool) {
++	timer := time.NewTimer(timeout)
++	defer timer.Stop()
+ 	select {
+ 	case <-future.Inner():
+-		return errors.Wrap(future.Err(), "failed to stop component")
+-	case <-ctx.Done():
+-		return errStopTimeout
++	case <-dumpDone:
++		dumpCompleted = true
++	case <-timer.C:
+ 	}
++	// Recheck without blocking: select may have picked another ready case.
++	return future.Done(), dumpCompleted
++}
++
++func startDumpPprofAsync() <-chan struct{} {
++	// All components clean and write the same directory. If a dump is already
++	// running, wait only for this component's stop or its diagnostic deadline.
++	if !dumpPprofRunning.CompareAndSwap(false, true) {
++		return nil
++	}
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		defer dumpPprofRunning.Store(false)
++		dumpPprof()
++	}()
++	return done
  }
  
-+type priorityTestNodeSources struct {
-+	onNode  func(int64, *qnmanager.NodeInfo)
-+	onGroup func(string, []int64)
-+}
+ // profileType defines the structure for each type of profile to be collected
+```
+
+**File**: `cmd/components/util_test.go` (modified, +176/-21)
+```diff
+@@ -1,38 +1,193 @@
+ package components
+ 
+ import (
++	"sync"
++	"sync/atomic"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
++	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
 +
-+func (s *priorityTestNodeSources) RegisterQueryNodeListener(_ context.Context, listener func(int64, *qnmanager.NodeInfo)) (func(), error) {
-+	s.onNode = listener
-+	return func() {}, nil
-+}
-+
-+func (s *priorityTestNodeSources) RegisterResourceGroupListener(listener func(string, []int64)) func() {
-+	s.onGroup = listener
-+	return func() {}
-+}
-+
-+func TestPreparationPriorityForWorkerDeparture(t *testing.T) {
++	"github.com/milvus-io/milvus/internal/util/sessionutil"
++	"github.com/milvus-io/milvus/pkg/v3/mlog"
++	"github.com/milvus-io/milvus/pkg/v3/util/conc"
+ )
+ 
+ func TestExitWithTimeout(t *testing.T) {
+-	// only normal path can be tested.
+-	targetErr := errors.New("stop error")
+-	err := exitWhenStopTimeout(func() error {
+-		time.Sleep(1 * time.Second)
+-		return targetErr
+-	}, 5*time.Second)
+-	assert.ErrorIs(t, err, targetErr)
+-}
++	stopErr := errors.New("stop error")
 +	for _, tc := range []struct {
-+		name     string
-+		depart   func(*priorityTestNodeSources, *nodeview.QueryNodePublisher)
-+		priority int32
++		name        string
++		stopDelay   time.Duration
++		stopErr     error
++		blockStop   bool
++		blockDump   bool
++		wantErr     error
++		wantElapsed time.Duration
++		wantCalls   []string
 +	}{
++		{name: "stop succeeds"},
++		{name: "stop fails", stopErr: stopErr, wantErr: stopErr},
 +		{
-+			name: "resource group removal with a live session",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onGroup("rg1", []int64{2})
-+			},
-+			priority: 4,
++			name: "stop succeeds during dump", stopDelay: 2 * time.Second, blockDump: true,
++			wantElapsed: 2 * time.Second, wantCalls: []string{"dump"},
 +		},
 +		{
-+			name: "graceful shutdown",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, Stopping: true})
-+				s.onGroup("rg1", []int64{2})
-+			},
-+			priority: 4,
++			name: "stop fails during dump", stopDelay: 2 * time.Second, stopErr: stopErr, blockDump: true,
++			wantErr: stopErr, wantElapsed: 2 * time.Second, wantCalls: []string{"dump"},
 +		},
 +		{
-+			name: "resolver detects session loss before the group update",
-+			depart: func(s *priorityTestNodeSources, _ *nodeview.QueryNodePublisher) {
-+				s.onNode(1, nil)
-+			},
-+			priority: 20,
++			name: "dump finishes before stop", blockStop: true,
++			wantErr: errStopTimeout, wantElapsed: time.Second,
++			wantCalls: []string{"dump", "revoke", "cleanup", "exit"},
 +		},
 +		{
-+			name: "QueryCoord detects session loss before the resolver",
-+			depart: func(s *priorityTestNodeSources, p *nodeview.QueryNodePublisher) {
-+				p.PublishNodeDown(1)
-+				s.onGroup("rg1", []int64{2})
-+				s.onNode(1, &qnmanager.NodeInfo{ServerID: 1, ServerLabels: map[string]string{sessionutil.LabelResourceGroup: "rg1"}})
-+				s.onGroup("rg1", []int64{1, 2})
-+			},
-+			priority: 20,
++			name: "dump and stop both block", blockStop: true, blockDump: true,
++			wantErr: errStopTimeout, wantElapsed: 4 * time.Second,
++			wantCalls: []string{"dump", "revoke", "cleanup", "exit"},
 +		},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			cfg := cfgFor(10, 1, []int64{1}, nil)
-+			cache := newTestCache(cfg)
-+			id := qviews.ShardID{ReplicaID: 1, VChannel: "p_10v0"}
-+			cache.PublishDataView(10, cacheData(10, id.VChannel, 100))
-+			cache.PublishShard(id, cacheStats(10000, 1, 100, coordview.SegmentStateUp, true))
-+			sources := &priorityTestNodeSources{}
-+			publisher, err := nodeview.NewQueryNodePublisher(t.Context(), sources, sources)
-+			require.NoError(t, err)
-+			t.Cleanup(publisher.Close)
-+			t.Cleanup(publisher.RegisterNodeListener(cache.PublishNode))
-+			sources.onGroup("rg1", []int64{1, 2})
-+			sources.onNode(1, &qnmanager.NodeInfo{ServerID: 1})
-+			require.Equal(t, []int64{1}, newPlanningContext(cache).CandidateNodes("rg1"))
-+			sources.onNode(2, &qnmanager.NodeInfo{ServerID: 2})
-+			tc.depart(sources, publisher)
-+			require.Nil(t, cache.GetResourceGroup(""))
++			synctest.Test(t, func(t *testing.T) {
++				release := make(chan struct{})
++				calls := make(chan string, 8)
++				dump := mockey.Mock(dumpPprof).To(func() {
++					calls <- "dump"
++					if tc.blockDump {
++						<-release
++					}
++				}).Build()
++				defer dump.UnPatch()
++				revoke := mockey.Mock(sessionutil.RevokeLeasesBeforeExit).To(func(timeout time.Duration) {
++					assert.Equal(t, time.Second, timeout)
++					calls <- "revoke"
++				}).Build()
++				defer revoke.UnPatch()
++				cleanup := mockey.Mock(mlog.Cleanup).To(func() { calls <- "cleanup" }).Build()
++				defer cleanup.UnPatch()
++				originalExit := forceExit
++				forceExit = func(code int) {
++					assert.Equal(t, 1, code)
++					calls <- "exit"
++				}
++				defer func() { forceExit = originalExit }()
++				defer func() {
++					close(release)
++					synctest.Wait()
++				}()
 +
-+			sample := &viewfeedback.Snapshot{LastAccessUnixNanos: time.Now().UnixNano(), RequestRates: viewfeedback.RequestRates{Last6Windows: 100}}
-+			reader := &benchmarkFeedbackReader{snapshot: priorityFeedbackSnapshot(t, []*loadmgr.LoadConfig{cfg}, map[int64]*viewfeedback.Snapshot{1: sample})}
-+			controller := NewDefaultBalancer(cache, nil, NewDefaultBalancePolicy(WithViewFeedbackReader(reader)), nil)
-+			require.Equal(t, tc.priority, controller.scoringContext().preparationPriority(id))
-+			plan := controller.policy.Plan(cache, []qviews.ShardID{id})
-+			require.Contains(t, plan.Prepares, id)
-+			view := plan.Prepares[id].Build()
-+			require.Equal(t, tc.priority, view.GetMeta().GetControl().GetPreparationPriority())
-+			require.Len(t, view.GetQueryNode(), 1)
-+			require.EqualValues(t, 2, view.GetQueryNode()[0].GetNodeId())
++				start := time.Now()
++				err := exitWhenStopTimeout(func() error {
++					if tc.blockStop {
++						<-release
++					}
++					time.Sleep(tc.stopDelay)
++					return tc.stopErr
++				}, time.Second)
+ 
+-func TestStopWithTimeout(t *testing.T) {
+-	ch := make(chan struct{})
+-	stop := func() error {
+-		<-ch
+-		return nil
++				assert.ErrorIs(t, err, tc.wantErr)
++				assert.Equal(t, tc.wantElapsed, time.Since(start))
++				synctest.Wait()
++				var got []string
++				for len(calls) > 0 {
++					got = append(got, <-calls)
++				}
++				assert.Equal(t, tc.wantCalls, got)
++			})
 +		})
+ 	}
++}
+ 
+-	err := stopWithTimeout(stop, 1*time.Second)
+-	assert.ErrorIs(t, err, errStopTimeout)
++func TestExitWithTimeout_ConcurrentTimeoutsDeduplicateDump(t *testing.T) {
++	synctest.Test(t, func(t *testing.T) {
++		releaseDump1 := make(chan struct{})
++		releaseDump2 := make(chan struct{})
++		releaseBlockedStop := make(chan struct{})
++		var closePhase1 sync.Once
++		unblockPhase1 := func() {
++			closePhase1.Do(func() {
++				close(releaseDump1)
++				close(releaseBlockedStop)
++			})
++		}
++		var dumpCalls atomic.Int32
++		var exitCalls atomic.Int32
++		var revokeCalls atomic.Int32
+ 
+-	targetErr := errors.New("stop error")
+-	stop = func() error {
+-		return targetErr
+-	}
++		dump := mockey.Mock(dumpPprof).To(func() {
++			if dumpCalls.Add(1) == 1 {
++				<-releaseDump1
++				return
++			}
++			<-releaseDump2
++		}).Build()
++		defer dump.UnPatch()
++		revoke := mockey.Mock(sessionutil.RevokeLeasesBeforeExit).To(func(timeout time.Duration) {
++			assert.Equal(t, time.Second, timeout)
++			revokeCalls.Add(1)
++		}).Build()
++		defer revoke.UnPatch()
++		cleanup := mockey.Mock(mlog.Cleanup).Return().Build()
++		defer cleanup.UnPatch()
++		originalExit := forceExit
++		forceExit = func(code int) {
++			assert.Equal(t, 1, code)
++			exitCalls.Add(1)
++		}
++		defer func() { forceExit = originalExit }()
++		defer func() {
++			unblockPhase1()
++			close(releaseDump2)
++			synctest.Wait()
++		}()
++
++		errCh1 := make(chan error, 1)
++		errCh2 := make(chan error, 1)
++		go func() {
++			errCh1 <- exitWhenStopTimeout(func() error {
++				time.Sleep(2 * time.Second)
++				return nil
++			}, time.Second)
++		}()
++		go func() {
++			errCh2 <- exitWhenStopTimeout(func() error {
++				<-releaseBlockedStop
++				return nil
++			}, time.Second)
++		}()
+ 
+-	err = stopWithTimeout(stop, 1*ti
+```
+
+**File**: `internal/coordinator/mix_coord.go` (modified, +15/-7)
+```diff
+@@ -276,7 +276,9 @@ func (s *mixCoordImpl) enableExternalAccess() {
+ 	RegisterWALCallbacks(s)
+ 
+ 	// Only allocation RPCs can run until every callback is registered.
+-	s.startAndUpdateHealthy()
++	if !s.startAndUpdateHealthy() {
++		return
++	}
+ 	s.recoveryBarrier.Ready()
+ }
+ 
+@@ -313,12 +315,15 @@ func (s *mixCoordImpl) Start() error {
+ 	return nil
+ }
+ 
+-// startAndUpdateHealthy is the internal impl actually start mixcoord
+-// it could be invoked by:
+-// - `Start()` when enableActiveStandBy is false
+-// - `activateFunc` when enableActiveStandBy is true
+-func (s *mixCoordImpl) startAndUpdateHealthy() {
+-	s.UpdateStateCode(commonpb.StateCode_Healthy)
++// startAndUpdateHealthy transitions mixcoord from StandBy to Healthy and
++// starts active-only background work. It returns false when shutdown has
++// already moved the state out of StandBy.
++func (s *mixCoordImpl) startAndUpdateHealthy() bool {
++	if !s.stateCode.CompareAndSwap(int32(commonpb.StateCode_StandBy), int32(commonpb.StateCode_Healthy)) {
++		mlog.Info(s.ctx, "skip mixCoord activation because state is no longer standby",
++			mlog.String("state", s.GetStateCode().String()))
++		return false
++	}
+ 	// task-creation feature counters (see internal/featureusage)
+ 	featureusage.SetEnabled(Params.CommonCfg.FeatureUsageCountersEnabled.GetAsBool())
+ 	s.startPosixCleanupTask()
+@@ -333,6 +338,7 @@ func (s *mixCoordImpl) startAndUpdateHealthy() {
+ 	for _, fn := range fns {
+ 		fn()
+ 	}
++	return true
+ }
+ 
+ // OnActive runs fn once this replica is ACTIVE: sub-coordinators initialized,
+@@ -491,6 +497,7 @@ func (s *mixCoordImpl) posixCleanupLoop(ctx context.Context) {
+ }
+ 
+ func (s *mixCoordImpl) Stop() error {
++	s.UpdateStateCode(commonpb.StateCode_Abnormal)
+ 	mlog.Info(s.ctx, "graceful stop")
+ 	// Deferred, not done first: /management/* is how an operator drives a
+ 	// drain, and unregistering up front would make this coordinator answer 503
+@@ -604,6 +611,7 @@ func (s *mixCoordImpl) GetStateCode() commonpb.StateCode {
+ }
+ 
+ func (s *mixCoordImpl) GracefulStop() {
++	s.UpdateStateCode(commonpb.StateCode_Abnormal)
+ 	if s.streamingCoord != nil {
+ 		s.streamingCoord.Stop()
+ 		s.streamingCoord = nil
+```
+
+**File**: `internal/coordinator/mix_coord_test.go` (modified, +159/-0)
+```diff
+@@ -34,9 +34,11 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/datacoord"
++	internalhttp "github.com/milvus-io/milvus/internal/http"
+ 	"github.com/milvus-io/milvus/internal/metacache"
+ 	"github.com/milvus-io/milvus/internal/querycoordv2"
+ 	"github.com/milvus-io/milvus/internal/rootcoord"
++	streamingcoord "github.com/milvus-io/milvus/internal/streamingcoord/server"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster/broadcast"
+ 	"github.com/milvus-io/milvus/internal/util/dependency"
+@@ -165,6 +167,163 @@ func TestMixcoord_EnableActiveStandby(t *testing.T) {
+ 	assert.NoError(t, err)
+ }
+ 
++func TestMixCoord_StopMarksAbnormalBeforeCleanup(t *testing.T) {
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++	core := &mixCoordImpl{
++		ctx:              ctx,
++		cancel:           cancel,
++		streamingCoord:   &streamingcoord.Server{},
++		queryCoordServer: &querycoordv2.Server{},
++		rootcoordServer:  &rootcoord.Core{},
++		session:          &sessionutil.Session{},
++	}
++	checks := 0
++	checkAbnormal := func() {
++		checks++
++		states, err := core.GetComponentStates(t.Context(), &milvuspb.GetComponentStatesRequest{})
++		require.NoError(t, err)
++		assert.Equal(t, commonpb.StateCode_Abnormal, states.GetState().GetStateCode())
++	}
++	streamStop := mockey.Mock((*streamingcoord.Server).Stop).To(func(*streamingcoord.Server) {
++		checkAbnormal()
++	}).Build()
++	defer streamStop.UnPatch()
++	queryStop := mockey.Mock((*querycoordv2.Server).Stop).Return(nil).Build()
++	defer queryStop.UnPatch()
++	rootStop := mockey.Mock((*rootcoord.Core).Stop).Return(nil).Build()
++	defer rootStop.UnPatch()
++	verifier := mockey.Mock(internalhttp.RegisterManagementVerifier).Return().Build()
++	defer verifier.UnPatch()
++
++	core.UpdateStateCode(commonpb.StateCode_Healthy)
++	core.GracefulStop()
++	require.Equal(t, 1, checks)
++	assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++
++	core.UpdateStateCode(commonpb.StateCode_Healthy)
++	// Stop must mark the component unhealthy before it reaches GracefulStop.
++	core.posixCleanupCancel = checkAbnormal
++	require.NoError(t, core.Stop())
++	require.Equal(t, 2, checks)
++	assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++}
++
++func TestMixCoord_ActivationRespectsGracefulStop(t *testing.T) {
++	paramtable.Init()
++
++	t.Run("skips activation when GracefulStop wins", func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		core := &mixCoordImpl{
++			ctx:              ctx,
++			cancel:           cancel,
++			streamingCoord:   &streamingcoord.Server{},
++			queryCoordServer: &querycoordv2.Server{},
++			datacoordServer:  &datacoord.Server{},
++			rootcoordServer:  &rootcoord.Core{},
++			recoveryBarrier:  newRecoveryBarrier(),
++		}
++		core.UpdateStateCode(commonpb.StateCode_StandBy)
++
++		onActiveCalled := false
++		core.OnActive(func() {
++			onActiveCalled = true
++		})
++
++		paused := make(chan struct{})
++		resume := make(chan struct{})
++		mgrRouteCalled := false
++
++		dcDDL := mockey.Mock(datacoord.RegisterDDLCallbacks).Return().Build()
++		defer dcDDL.UnPatch()
++		qcDDL := mockey.Mock(querycoordv2.RegisterDDLCallbacks).Return().Build()
++		defer qcDDL.UnPatch()
++		rcDDL := mockey.Mock(rootcoord.RegisterDDLCallbacks).Return().Build()
++		defer rcDDL.UnPatch()
++		walCB := mockey.Mock(RegisterWALCallbacks).To(func(*mixCoordImpl) {
++			close(paused)
++			<-resume
++		}).Build()
++		defer walCB.UnPatch()
++		mgrRoute := mockey.Mock(RegisterMgrRoute).To(func(*mixCoordImpl) {
++			mgrRouteCalled = true
++		}).Build()
++		defer mgrRoute.UnPatch()
++		streamStop := mockey.Mock((*streamingcoord.Server).Stop).Return().Build()
++		defer streamStop.UnPatch()
++
++		done := make(chan struct{})
++		go func() {
++			defer close(done)
++			core.enableExternalAccess()
++		}()
++
++		<-paused
++		core.GracefulStop()
++		require.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++
++		close(resume)
++		<-done
++
++		assert.Equal(t, commonpb.StateCode_Abnormal, core.GetStateCode())
++		assert.False(t, onActiveCalled)
++		assert.False(t, mgrRouteCalled)
++		assert.Nil(t, core.posixCleanupCancel)
++		core.OnActive(func() {
++			onActiveCalled = true
++		})
++		assert.False(t, onActiveCalled)
++
++		select {
++		case <-core.recoveryBarrier.ready:
++			t.Fatal("recovery barrier should remain closed after shutdown")
++		default:
++		}
++	})
++
++	t.Run("activates from StandBy when not stopped", func(t *testing.T) {
++		ctx, cancel := context.WithCancel(t.Context())
++		defer cancel()
++		core := &mixCoordImpl{
++			ctx:              ctx,
++			cancel:           cancel,
++			queryCoordServer: &querycoordv2.Server{},
++			datacoordServer:  &datacoord.Server{},
++			rootcoordServer:  &rootcoord.Core{},
++			recoveryBarrier:  newRecoveryBarrier(),
++		}
++		defer core.stopPosixCleanupTask()
++		core.UpdateStateCode(commo
+```
+
+---
+
+### Incident Patch 3: `0a9c9859` (2026-12-29)
+**Commit Message**: fix: cache DataNode ChunkManager by full StorageConfig with single-flight creation (#57604)
+
+issue: #57601
+
+### Summary
+
+Enables and hardens `chunkMgrFactory` caching in
+`internal/datanode/chunk_mgr_factory.go` so DataNode RPCs reuse
+`storage.ChunkManager` instances instead of creating a fresh
+object-storage client on every task.
+
+### Root Cause
+
+`chunkMgrFactory.cached` and `cacheKey(...)` were declared and
+initialized in `internal/datanode/chunk_mgr_factory.go`, but
+`NewChunkManager` never read or wrote `cached`. Every DataNode RPC
+(`CompactionV2`, `PreImport`/`ImportV2`/`ImportV3`/`ReshardV3`,
+`CreateJobV2`, `CopySegment`, `PKIndex`, etc.) created a brand-new
+`ChunkManager`, causing repeated `BucketExists` calls, connection churn,
+and redundant cloud STS/IAM calls. Additionally, the unused
+`cacheKey(storageType, bucket, address)` omitted 13 other
+`StorageConfig` fields (including `RootPath` and credentials).
+
+### Key Changes
+
+- **Full, secret-safe cache key**: Computes a length-prefixed SHA-256
+hex digest covering all 16 `*indexpb.StorageConfig` fields forwarded to
+`storage.NewChunkManagerFactory` (`StorageType`, `RootPath`, `Address`,
+`AccessKeyID`, `SecretAccessKey`, `UseSSL`,
+
+**File**: `internal/datanode/chunk_mgr_factory.go` (modified, +208/-7)
+```diff
+@@ -18,29 +18,66 @@ package datanode
+ 
+ import (
+ 	"context"
+-	"fmt"
++	"crypto/sha256"
++	"encoding/binary"
++	"encoding/hex"
++	"sync"
++
++	"github.com/hashicorp/golang-lru/v2/simplelru"
++	"google.golang.org/protobuf/proto"
+ 
+ 	"github.com/milvus-io/milvus/internal/storage"
+ 	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
+-	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+ 
+ type StorageFactory interface {
+ 	NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error)
+ }
+ 
++type chunkMgrCreateFunc func(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error)
++
++type chunkMgrFlight struct {
++	done     chan struct{}
++	cm       storage.ChunkManager
++	err      error
++	panicVal any
++	waiters  int
++	finished bool
++	canceled bool
++	cancel   context.CancelFunc
++}
++
+ type chunkMgrFactory struct {
+-	cached *typeutil.ConcurrentMap[string, storage.ChunkManager]
++	mu       sync.Mutex
++	cached   *simplelru.LRU[string, storage.ChunkManager]
++	inflight map[string]*chunkMgrFlight
++	createFn chunkMgrCreateFunc
+ }
+ 
++const defaultMaxCachedChunkManagers = 128
++
+ func NewChunkMgrFactory() *chunkMgrFactory {
++	return newChunkMgrFactory(defaultMaxCachedChunkManagers, defaultCreateChunkManager)
++}
++
++func newChunkMgrFactory(maxSize int, createFn chunkMgrCreateFunc) *chunkMgrFactory {
++	if maxSize <= 0 {
++		maxSize = defaultMaxCachedChunkManagers
++	}
++	if createFn == nil {
++		createFn = defaultCreateChunkManager
++	}
++	cached, _ := simplelru.NewLRU[string, storage.ChunkManager](maxSize, nil)
+ 	return &chunkMgrFactory{
+-		cached: typeutil.NewConcurrentMap[string, storage.ChunkManager](),
++		cached:   cached,
++		inflight: make(map[string]*chunkMgrFlight),
++		createFn: createFn,
+ 	}
+ }
+ 
+-func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
++func defaultCreateChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
+ 	chunkManagerFactory := storage.NewChunkManagerFactory(config.GetStorageType(),
+ 		objectstorage.RootPath(config.GetRootPath()),
+ 		objectstorage.Address(config.GetAddress()),
+@@ -62,6 +99,170 @@ func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.S
+ 	return chunkManagerFactory.NewPersistentStorageChunkManager(ctx)
+ }
+ 
+-func (m *chunkMgrFactory) cacheKey(storageType, bucket, address string) string {
+-	return fmt.Sprintf("%s/%s/%s", storageType, bucket, address)
++func (m *chunkMgrFactory) NewChunkManager(ctx context.Context, config *indexpb.StorageConfig) (storage.ChunkManager, error) {
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
++
++	key := cacheKey(config)
++
++	m.mu.Lock()
++	if cm, ok := m.cached.Get(key); ok {
++		m.mu.Unlock()
++		return cm, nil
++	}
++
++	f, joining := m.inflight[key]
++	if joining {
++		f.waiters++
++		m.mu.Unlock()
++	} else {
++		// Detach caller cancellation so one waiter timing out or finishing
++		// cannot abort other waiters or poison a cached client whose
++		// credential provider (e.g. GCP OAuth2 TokenSource) retains ctx.
++		// Cancel only if creation fails or every waiter leaves before completion.
++		createCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
++		f = &chunkMgrFlight{
++			done:    make(chan struct{}),
++			waiters: 1,
++			cancel:  cancel,
++		}
++		m.inflight[key] = f
++		m.mu.Unlock()
++
++		var configCopy *indexpb.StorageConfig
++		if config != nil {
++			configCopy = proto.Clone(config).(*indexpb.StorageConfig)
++		}
++
++		go func() {
++			var cm storage.ChunkManager
++			var err error
++			var recovered any
++			func() {
++				defer func() {
++					if r := recover(); r != nil {
++						recovered = r
++					}
++				}()
++				cm, err = m.createFn(createCtx, configCopy)
++			}()
++
++			m.mu.Lock()
++			f.finished = true
++			if recovered != nil {
++				f.panicVal = recovered
++				f.canceled = true
++			} else if err != nil {
++				f.err = err
++				f.canceled = true
++			} else if f.canceled {
++				f.err = context.Canceled
++			} else {
++				m.cached.Add(key, cm)
++				f.cm = cm
++			}
++			if m.inflight[key] == f {
++				delete(m.inflight, key)
++			}
++			shouldCancel := f.canceled
++			close(f.done)
++			m.mu.Unlock()
++
++			if shouldCancel {
++				cancel()
++			}
++		}()
++	}
++
++	select {
++	case <-f.done:
++		if f.panicVal != nil {
++			panic(f.panicVal)
++		}
++		if f.err != nil {
++			return nil, f.err
++		}
++		return f.cm, nil
++	case <-ctx.Done():
++		m.mu.Lock()
++		f.waiters--
++		shouldCancel := !f.finished && f.waiters == 0
++		if shouldCancel {
++			f.canceled = true
++			if m.inflight[key] == f {
++				delete(m.inflight, key)
++			}
++		}
++		m.mu.Unlock()
++		if shouldCancel {
++			f.cancel()
++		}
++		return nil, ctx.Err()
 +	}
 +}
 +
- func TestAutoLoadPriorityAfterShardManagerRemoval(t *testing.T) {
- 	cfg := cfgFor(10, 1, nil, nil)
- 	cfg.AutoLoad = true
++func cacheKey(config *indexpb.StorageConfig) string {
++	h := sha256.New()
++	var buf [8]byte
++	writeString := func(s string) {
++		binary.LittleEndian.PutUint64(buf[:], uint64
 ```
 
-**File**: `internal/views/coord/balancer/providers_test.go` (modified, +2/-2)
+**File**: `internal/datanode/chunk_mgr_factory_test.go` (added, +572/-0)
 ```diff
-@@ -58,12 +58,12 @@ func TestBalancerConsumesRealDataViewManager(t *testing.T) {
- 	require.NoError(t, err)
- 	require.NoError(t, store.Put(ctx, &loadmgr.LoadConfig{
- 		CollectionID: 1, PartitionIDs: []int64{100},
--		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10}},
-+		Replicas: []*loadmgr.ReplicaAssignment{{ReplicaID: 10, ResourceGroup: "rg1"}},
- 	}))
- 	// Use real replaying source hooks; mock only the node source boundary.
- 	nodes := &testNodePublisher{}
- 	nodePatch := mockey.Mock((*testNodePublisher).RegisterNodeListener).To(func(_ *testNodePublisher, listener balancercache.NodeListener) func() {
--		listener(1, &NodeInfo{NodeID: 1, Alive: true})
-+		listener(1, &NodeInfo{NodeID: 1, Alive: true, ResourceGroup: "rg1"})
- 		return func() {}
- 	}).Build()
- 	t.Cleanup(func() { nodePatch.UnPatch() })
+@@ -0,0 +1,572 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package datanode
++
++import (
++	"context"
++	"fmt"
++	"os"
++	"path/filepath"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/cockroachdb/errors"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/protobuf/proto"
++
++	"github.com/milvus-io/milvus/internal/storage"
++	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
++	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++func testBaseStorageConfig() *indexpb.StorageConfig {
++	return &indexpb.StorageConfig{
++		StorageType:       "remote",
++		RootPath:          "files",
++		Address:           "s3.example.com:443",
++		AccessKeyID:       "AKIA_SECRET_KEY_ID_12345",
++		SecretAccessKey:   "SUPER_SECRET_ACCESS_KEY_98765",
++		UseSSL:            true,
++		SslCACert:         "/etc/ssl/certs/custom-ca.pem",
++		BucketName:        "milvus-bucket",
++		UseIAM:            false,
++		CloudProvider:     "aws",
++		IAMEndpoint:       "https://sts.example.com",
++		UseVirtualHost:    true,
++		RequestTimeoutMs:  30000,
++		Region:            "us-west-2",
++		GcpCredentialJSON: `{"type":"service_account","project_id":"demo-proj","private_key":"SECRET_PEM"}`,
++		SslTlsMinVersion:  "1.2",
++	}
++}
++
++func newStubChunkManager(root string) storage.ChunkManager {
++	return storage.NewLocalChunkManager(objectstorage.RootPath(root))
++}
++
++func TestChunkMgrFactoryCacheHit(t *testing.T) {
++	var calls atomic.Int32
++	factory := newChunkMgrFactory(16, func(_ context.Context, cfg *indexpb.StorageConfig) (storage.ChunkManager, error) {
++		n := calls.Add(1)
++		return newStubChunkManager(fmt.Sprintf("%s-%d", cfg.GetRootPath(), n)), nil
++	})
++
++	cfg1 := testBaseStorageConfig()
++	cfg2 := proto.Clone(cfg1).(*indexpb.StorageConfig)
++
++	cm1, err := factory.NewChunkManager(context.Background(), cfg1)
++	require.NoError(t, err)
++	cm2, err := factory.NewChunkManager(context.Background(), cfg2)
++	require.NoError(t, err)
++
++	require.Same(t, cm1, cm2)
++	require.Equal(t, int32(1), calls.Load())
++
++	// Nil config should not panic and should behave consistently with zero values.
++	cmNil1, err := factory.NewChunkManager(context.Background(), nil)
++	require.NoError(t, err)
++	cmNil2, err := factory.NewChunkManager(context.Background(), &indexpb.StorageConfig{})
++	require.NoError(t, err)
++	require.Same(t, cmNil1, cmNil2)
++	require.Equal(t, int32(2), calls.Load())
++}
++
++func TestChunkMgrFactoryCacheKeyAllFieldsDistinct(t *testing.T) {
++	base := testBaseStorageConfig()
++	baseKey := cacheKey(base)
++
++	// Key must be a 64-character hex SHA-256 digest and never leak raw secrets.
++	require.Len(t, baseKey, 64)
++	require.NotContains(t, baseKey, base.GetAccessKeyID())
++	require.NotContains(t, baseKey, base.GetSecretAccessKey())
++	require.NotContains(t, baseKey, base.GetGcpCredentialJSON())
++	require.NotContains(t, baseKey, "SECRET")
++
++	mutations := []struct {
++		name   string
++		mutate func(c *indexpb.StorageConfig)
++	}{
++		{"StorageType", func(c *indexpb.StorageConfig) { c.StorageType = "local" }},
++		{"RootPath", func(c *indexpb.StorageConfig) { c.RootPath = "files-v2" }},
++		{"Address", func(c *indexpb.StorageConfig) { c.Address = "s3.other.com:443" }},
++		{"AccessKeyID", func(c *indexpb.StorageConfig) { c.AccessKeyID = "AKIA_ROTATED_KEY_ID" }},
++		{"SecretAccessKey", func(c *indexpb.StorageConfig) { c.SecretAccessKey = "ROTATED_SECRET_KEY" }},
++		{"UseSSL", func(c *indexpb.StorageConfig) { c.UseSSL = !c.UseSSL }},
++		{"SslCACert", func(c *indexpb.StorageConfig) { c.SslCACert = "/etc/ssl/certs/other-ca.pem" }},
++		{"BucketName", func(c *indexpb.StorageConfig) { c.BucketName = "milvus-bucket-2" }},
++		{"UseIAM", func(c *indexpb.StorageConfig) { c.UseIAM = !c.UseIAM }},
++		{"CloudProvider", func(c *indexpb.StorageConfig) { c.CloudProvider = "gcp" }},
++		{"IAMEndpoint", func(c *indexpb.StorageConfig) { c.IAMEndpoint = "https://sts.other.com" }},
++		{"UseVirtualHost", func(c *indexpb.StorageConfig) { c.UseVirtualHost = !c.UseVirtualHost }},
++		{"RequestTimeoutMs", func(c *indexpb.StorageConfig) { c.RequestTimeoutMs = 60000 }},
++		{"Region", func(c *indexpb.StorageConfig) { c.Region = "ap-southeast-1" }},
++		{"GcpCredentialJSON", func(c *indexpb.Stor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56833** (2026-12-12): fix: [3.0] remove stale tsCond field from dead_worker_test.go (@weiliu1031)
-- **PR #56827** (2026-12-12): fix: [3.0] defer CopySegment publication until restore finishes (@weiliu1031)
-- **PR #56821** (2026-12-12): fix: score QueryView preparation for Worker QN departures (@sijie-ni-0214)
-- **PR #56813** (2026-12-11): fix: Restore ExecuteDQL tests on the QueryView path (@sijie-ni-0214)
-- **PR #56812** (2026-12-11): fix: [3.0] report offline worker node ID in CheckDelegatorDataReady (@bigsheeper)
-- **PR #56810** (closed): fix: check V3 manifest column groups before treating PB binlogs as complete (@weiliu1031)
+- **PR #57757** (2026-12-29): test: check REST cancel error offsets for requestIds (@xiaofan-luan)
+- **PR #57756** (2026-12-29): enhance: [3.0] support CMEK for Vortex columns and TEXT LOB storage (@ffacs)
+- **PR #57732** (2026-12-29): fix: restore C++ unit test compilation after the test utility header split (@congqixia)
+- **PR #57717** (closed): enhance: use committed manifests for Storage V3 segment file metadata (@xiaofan-luan)
+- **PR #57710** (2026-12-29): fix: [3.0] decode field stats centroids explicitly instead of relying on decoder merge (@liliu-z)
+- **PR #57701** (2026-12-29): fix: Use shared load admission in footer tests (@congqixia)
 
 ---
 
@@ -1847,27 +2652,53 @@ QueryCoord marks the old worker offline when the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. score QueryView preparation for Worker QN departures
+## X. preserve local file I/O worker priority when growing the pool
 
 **RULE**:
-When implementing operations in `docs/design-docs/design_docs/qviews/balancer_cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/storage/FileWriterTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3857d27e`: score QueryView preparation for Worker QN departures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29bbd82c`: preserve local file I/O worker priority when growing the pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/qviews/balancer_cache.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/storage/FileWriterTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The resolver publishes session availability for Balancer and ViewSync.
-QueryCoord invalidates known Worker QN sessions in the Balancer cache before
-unassigning them on deletion, relist, or replacement at the same address.
-The invalidation lasts until resolver removal and survives intervening resolver
-updates and resource-group changes for that session.
-An alive Worker QN without a group can still serve an existing UpView and is
-absent from the placement index.
+#ifdef __linux__
+#include <sys/resource.h>
+#endif
+#ifdef __linux__
+TEST_F(FileWriterTest, SharedWorkersDoNotInheritSubmitterNice) {
+    using namespace std::chrono_literals;
+    const int expected = getpriority(PRIO_PROCESS, 0);
+    if (expected >= 19 || std::thread::hardware_concurrency() < 2) {
+        GTEST_SKIP();
+    }
+    auto& pool = LocalFileIOPool::GetInstance();
+    pool.Configure(1);
+    auto submit_low = [&] {
+        auto result = std::make_shared<std::promise<int>>();
+        auto future = result->get_future();
+        std::thread submitter([&] {
+            ASSERT_EQ(setpriority(PRIO_PROCESS, 0, 19), 0);
+            pool.GetExecutor()->add(
+                [result] { result->set_value(getpriority(PRIO_PROCESS, 0)); });
+        });
+        submitter.join();
+        ASSERT_EQ(future.wait_for(5s), std::future_status::ready);
+        EXPECT_EQ(future.get(), expected);
+    };
+    submit_low();
+
+    // Grow while idle, then occupy one worker so the next submission
+    // must run on the other one.
+    pool.Configure(2);
+    auto started = std::make_shared<std::promise<void>>();
+    std::promise<void> release;
+    auto gate = release.get_future().share();
+    pool.GetExecut
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1877,7 +2708,7 @@ absent from the placement index.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3857d27e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29bbd82c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

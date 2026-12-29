@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T13:18:13.887Z",
-    "lastVerified": "2026-12-29T13:18:13.887Z",
+    "lastChecked": "2026-12-29T13:39:45.626Z",
+    "lastVerified": "2026-12-29T13:39:45.626Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -248,9 +248,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T12:09:01.019Z",
+    "lastChecked": "2026-12-29T13:39:34.963Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T12:09:01.019Z"
+    "lastVerified": "2026-12-29T13:39:34.963Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -412,14 +412,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T00:42:16.604Z",
-    "lastVerified": "2026-12-28T00:42:16.604Z",
+    "lastChecked": "2026-12-29T13:39:38.674Z",
+    "lastVerified": "2026-12-29T13:39:38.674Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "6b696e4b127f5c66a2f433cfd738ec0e54051dc0e4d1f9e19929c466e5983c07",
+    "contentHash": "c48ae346c49fee6e7e153aa473e1ef0d50d9a672f092e582f70485b5b1ec1188",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -547,9 +547,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-29T04:19:54.256Z",
+    "lastChecked": "2026-12-29T13:39:30.622Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-29T04:19:54.256Z"
+    "lastVerified": "2026-12-29T13:39:30.622Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2098,9 +2098,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-28T03:59:55.064Z",
+    "lastChecked": "2026-12-29T13:39:27.533Z",
     "revisionIdentifier": "2b748185",
-    "lastVerified": "2026-12-28T03:59:55.064Z"
+    "lastVerified": "2026-12-29T13:39:27.533Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -5646,11 +5646,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubearmor-kubearmor": {
-    "name": "KubeArmor",
+    "name": "kubearmor/KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
-    "lastChecked": "2026-12-27T12:12:56.711Z",
-    "revisionIdentifier": "b5389d04",
-    "lastVerified": "2026-12-27T12:12:56.711Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T13:39:24.695Z",
+    "lastVerified": "2026-12-29T13:39:24.695Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "7c48628ce8753e14e2d6729a08945cd40b4372d590edad3118abbded5112c5d3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -10512,5 +10522,19 @@
     "lastChecked": "2026-12-29T13:17:53.525Z",
     "revisionIdentifier": "180651dc",
     "lastVerified": "2026-12-29T13:17:53.525Z"
+  },
+  "encode-httpx": {
+    "name": "httpx",
+    "officialUrl": "https://github.com/encode/httpx",
+    "lastChecked": "2026-12-29T13:39:22.516Z",
+    "revisionIdentifier": "e347fb5e",
+    "lastVerified": "2026-12-29T13:39:22.516Z"
+  },
+  "ming1016-swiftpamphletapp": {
+    "name": "SwiftPamphletApp",
+    "officialUrl": "https://github.com/ming1016/SwiftPamphletApp",
+    "lastChecked": "2026-12-29T13:39:24.957Z",
+    "revisionIdentifier": "0d07d106",
+    "lastVerified": "2026-12-29T13:39:24.957Z"
   }
 }
