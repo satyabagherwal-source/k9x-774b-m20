@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T12:33:32.552Z",
+  "last_updated": "2026-12-29T13:00:54.051Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42378,
+  "total_items": 42380,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0bdb422ff22f3024d540db2a0bdf6fedc52f128ea404573507ab24540bf05b3",
+      "content_hash": "af3f21e8a03f1b59fd8d5e3172900756802981c1a53a7f58d47258629f2d284e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T10:02:34.344Z"
+      "persisted_at": "2026-12-29T13:00:53.606Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c4e0b762159c864fff7e773ee4366cdf003eefa4c5acafb01594e988aa56e36",
+      "content_hash": "8fc04e3aed69f64f67e7a2755c4f93cf66be0973ca3c04695fbc79e18b5b75c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:02:34.774Z"
+      "persisted_at": "2026-12-29T13:00:54.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "86ad4bdea4b3a42a2630a2aad163dc343d561d20e7ea0298d6bfde22137670bd",
+      "content_hash": "5efeda1285d832b3240eaf3736e2ad248e9c962818d0d5c6860f6bb7a3cba172",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:38:52.955Z"
+      "persisted_at": "2026-12-29T13:00:51.904Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -460018,14 +460018,19 @@
       "slug": "psf-requests",
       "platform": "github",
       "source_url": "https://github.com/psf/requests",
-      "source_version": "76dfda3d",
-      "content_hash": "93a2701361634733117110b69870cca1c5bf5973476ab8a96010c71a745af8eb",
+      "source_version": "c184a0aa",
+      "content_hash": "663d3c3072b5a05734bed18cf437372b5e65cdb2ed76705ac9a3a154dd0576a8",
       "dossier_path": "07_PROJECT_LEARNING/psf-requests-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/psf-requests-learnings.md",
       "promoted_rules": [
         {
           "number": 12744,
           "title": "Bump the actions group with 2 updates",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16431,
+          "title": "broken CI for urllib3 1.x",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -460034,7 +460039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T11:43:36.278Z",
+      "verified_at": "2026-12-29T13:00:39.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -460076,10 +460081,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-technical-construction-intelligence-psf-requests-core-invariants.md",
       "title": "Technical Construction Intelligence: psf/requests Core Invariants",
       "repository": "psf/requests",
-      "source_version": "76dfda3d",
-      "content_hash": "40fd46cd46e7ea414faf87e26666a437111d85f12feca159726db5f99f10a82e",
+      "source_version": "c184a0aa",
+      "content_hash": "dc6a24f6a82f43012597978375768083f2a6477e2aaf9a7fa681fcdc8f74f638",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:43:37.151Z"
+      "persisted_at": "2026-12-29T13:00:41.153Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests",
@@ -460088,10 +460093,10 @@
       "relative_path": "08_VERIFICATION/psf-requests-verification-protocol-empirical-defect-shield-for-psf-requests.md",
       "title": "Verification Protocol: Empirical Defect Shield for psf/requests",
       "repository": "psf/requests",
-      "source_version": "76dfda3d",
-      "content_hash": "5f1f08a2c0a22e49c3f0545f750b1c5cb6dc8f1f45de68eef34d1847ea3ace11",
+      "source_version": "c184a0aa",
+      "content_hash": "167329e74bf34193285eca847b549bb81f204eeab6724eddfc8d8fe2e15384ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:43:37.401Z"
+      "persisted_at": "2026-12-29T13:00:41.708Z"
     },
     "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants",
@@ -460101,9 +460106,9 @@
       "title": "Technical Construction Intelligence: psf-requests-learnings Core Invariants",
       "repository": "psf-requests-learnings",
       "source_version": "HEAD",
-      "content_hash": "0eb6f1e84cafd5d39b6a1194d8627dcc0e5a3efce916e6e3a2270e0b4357feed",
+      "content_hash": "83f1bffcbab6f68dfee6b5642450d0bc92ab4b58095781f9e67f2754cade60c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:43:46.219Z"
+      "persisted_at": "2026-12-29T13:00:48.731Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-psf-requests-learnings",
@@ -460113,9 +460118,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for psf-requests-learnings",
       "repository": "psf-requests-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0c8402a309f7acb9f49e2b8e8f8dd6eab2c1b3dedf8f2ca7414a7f92bb06ed3",
+      "content_hash": "20def91e71c56329032722c6ed5137c973c3d0be37ab7239cfa5d1140d1bc2e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:43:46.465Z"
+      "persisted_at": "2026-12-29T13:00:49.172Z"
     },
     "rule-12745": {
       "learning_id": "rule-12745",
@@ -571841,9 +571846,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4620ae28bfe4297b94cd27f83bf07cd49d33a0377c432fceec35148d2c078b5f",
+      "content_hash": "84262ec720c99a4046229628fa52e79594fe63c0dada876a0b1c007efa0afa66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:38:52.515Z"
+      "persisted_at": "2026-12-29T13:00:51.441Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -584020,13 +584025,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F1TF-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SDFY-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "89dff44539fd85bdc781eeff0fd16c06994dbe72ed527542c44fca03ad0528a6",
+      "content_hash": "6d68a1d5200052a06b865f801272ca2db7a5b843a240a7a1445191375e7dd262",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T10:02:33.844Z"
+      "persisted_at": "2026-12-29T13:00:53.135Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -586233,13 +586238,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FEY3-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SBRA-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a19968020782271d7aa36d6312561b1b4f5fa939ce1c708e6501748e39367aa2",
+      "content_hash": "4062880d1dfae93dd0229993515996c4b75078c41b40e91484b94ce7945d9e03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:38:52.012Z"
+      "persisted_at": "2026-12-29T13:00:50.951Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -597675,6 +597680,32 @@
       "content_hash": "fd3cb69ae6509e8900e5fda5128be006690fad24a85eb7dfc3acad47134d70a3",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T12:32:43.094Z"
+    },
+    "rule-16431": {
+      "learning_id": "rule-16431",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16431,
+      "title": "broken CI for urllib3 1.x",
+      "source_url": "https://github.com/psf/requests",
+      "source_version": "c184a0aa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T13:00:39.748Z"
+    },
+    "candidate_directive-broken-ci-for-urllib3-1-x": {
+      "item_id": "candidate_directive-broken-ci-for-urllib3-1-x",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S9O7-broken-ci-for-urllib3-1-x.md",
+      "title": "broken CI for urllib3 1.x",
+      "repository": "psf-requests-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c438675c6e00a03bd8a0bb16fe8a7cf4b4336a3a0134c1a4fda746c85dfc6599",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T13:00:48.248Z"
     }
   },
   "ai-builder-brain": {

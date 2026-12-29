@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T12:31:56.848Z",
-  "total_cycles_completed": 21166,
-  "total_learnings_persisted": 21166,
-  "total_rules_promoted": 17770,
+  "last_updated": "2026-12-29T13:00:40.281Z",
+  "total_cycles_completed": 21167,
+  "total_learnings_persisted": 21167,
+  "total_rules_promoted": 17771,
   "history": [
-    {
-      "timestamp": "2026-12-28T07:00:59.749Z",
-      "repository": "tencent/Hy-Memory-30B-A3B",
-      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T07:01:15.264Z",
       "repository": "paradedb/paradedb",
@@ -1403,6 +1396,13 @@
       "repository": "axios/axios",
       "learningId": "learn-github-axios-axios",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T13:00:40.281Z",
+      "repository": "psf/requests",
+      "learningId": "learn-github-psf-requests",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

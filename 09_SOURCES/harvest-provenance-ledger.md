@@ -22607,3 +22607,4 @@ Every entry in this ledger must capture:
 | `learn-github-axios-axios` | `https://github.com/axios/axios` | `e9c14fc8` | Multi-dimensional audit evidence | 2026-12-29T12:31:56.840Z |
 | `learn-dom-h-0ce1d163` | `project://axios-axios` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md` | 2026-12-29T12:32:37.659Z |
 | `learn-dom-d-c8e007f0` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T12:33:27.896Z |
+| `learn-github-psf-requests` | `https://github.com/psf/requests` | `c184a0aa` | Multi-dimensional audit evidence | 2026-12-29T13:00:40.273Z |

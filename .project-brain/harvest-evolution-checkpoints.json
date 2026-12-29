@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T12:33:33.380Z",
+  "last_updated": "2026-12-29T13:00:54.465Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-29T10:02:32.898Z",
+      "processed_at": "2026-12-29T13:00:52.386Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-29T08:38:50.465Z",
+      "processed_at": "2026-12-29T13:00:49.650Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4538,7 +4538,7 @@
       "staged_for_review": 1
     },
     "psf-requests-learnings.md": {
-      "processed_at": "2026-12-07T11:43:43.863Z",
+      "processed_at": "2026-12-29T13:00:46.628Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5468,7 +5468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14592,
+  "total_dossiers_evaluated": 14595,
   "total_canonical_promoted": 1272,
-  "total_staged_for_review": 10811
+  "total_staged_for_review": 10814
 }

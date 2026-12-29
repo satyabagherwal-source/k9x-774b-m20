@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T12:33:30.307Z",
+  "last_updated": "2026-12-29T13:00:53.606Z",
   "total_records": 4985,
   "domains": {
     "A": {
@@ -10800,8 +10800,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a0bdb422ff22f3024d540db2a0bdf6fedc52f128ea404573507ab24540bf05b3",
-      "created_at": "2026-12-29T10:02:34.344Z"
+      "content_hash": "af3f21e8a03f1b59fd8d5e3172900756802981c1a53a7f58d47258629f2d284e",
+      "created_at": "2026-12-29T13:00:53.606Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -63441,8 +63441,8 @@
       "title": "Technical Construction Intelligence: psf/requests Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-technical-construction-intelligence-psf-requests-core-invariants.md",
       "repository": "psf/requests",
-      "content_hash": "40fd46cd46e7ea414faf87e26666a437111d85f12feca159726db5f99f10a82e",
-      "created_at": "2026-12-07T11:43:37.151Z"
+      "content_hash": "dc6a24f6a82f43012597978375768083f2a6477e2aaf9a7fa681fcdc8f74f638",
+      "created_at": "2026-12-29T13:00:41.153Z"
     },
     "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-psf-requests-learnings-core-invariants",
@@ -63450,8 +63450,8 @@
       "title": "Technical Construction Intelligence: psf-requests-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-psf-requests-learnings-technical-construction-intelligence-psf-requests-learning.md",
       "repository": "psf-requests-learnings",
-      "content_hash": "0eb6f1e84cafd5d39b6a1194d8627dcc0e5a3efce916e6e3a2270e0b4357feed",
-      "created_at": "2026-12-07T11:43:46.219Z"
+      "content_hash": "83f1bffcbab6f68dfee6b5642450d0bc92ab4b58095781f9e67f2754cade60c7",
+      "created_at": "2026-12-29T13:00:48.731Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-qwen4-35b-a3b-uncensored-gguf-core-inv",
@@ -86081,8 +86081,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4620ae28bfe4297b94cd27f83bf07cd49d33a0377c432fceec35148d2c078b5f",
-      "created_at": "2026-12-29T08:38:52.515Z"
+      "content_hash": "84262ec720c99a4046229628fa52e79594fe63c0dada876a0b1c007efa0afa66",
+      "created_at": "2026-12-29T13:00:51.441Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
