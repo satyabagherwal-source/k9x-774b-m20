@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T06:29:34.505Z",
+  "last_updated": "2026-12-29T06:46:37.352Z",
   "total_records": 4966,
   "domains": {
     "A": {
@@ -10781,8 +10781,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f02529b5abf9f7073b75ffce5f2e79f13879aa57af41b0139d7e2ccc67f50a08",
-      "created_at": "2026-12-29T05:28:52.904Z"
+      "content_hash": "04acf8bb576276e50af4fa250255e8e37d22e82495d3eb5c4a016ba8496002ef",
+      "created_at": "2026-12-29T06:46:37.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10799,8 +10799,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "e379aec1a7bfca205ea3637f6c21d529403e6c374fb0d988f008b64d98257a22",
-      "created_at": "2026-12-27T19:11:39.644Z"
+      "content_hash": "04d89414c28859f720c176048343a59c34c4d856bc99304badddd3ddc8e0f324",
+      "created_at": "2026-12-29T06:46:27.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -10817,8 +10817,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "c2193d42aa5ef2d317271ea368e82b92e8aa1d102ecf6865560b8ebe9cbb6454",
-      "created_at": "2026-12-21T20:30:44.803Z"
+      "content_hash": "05b0b99a0fa726a4e62ac39a80530ffcd7335d9cc5448a3e90af25d980aa7a62",
+      "created_at": "2026-12-29T06:46:34.995Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -35040,8 +35040,8 @@
       "title": "Product Intelligence: transact-rs/sqlx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-product-intelligence-transact-rs-sqlx-core-invariants.md",
       "repository": "transact-rs/sqlx",
-      "content_hash": "e3cf09af5a039cc2cdbafea4e0302e7df23c0485375c05ae1dfc85dc01da8f76",
-      "created_at": "2026-12-21T23:44:52.143Z"
+      "content_hash": "2f6f400ddf44cfc60f30ebd51764641a9a3bcf243b336854c1732adeba3f3dd4",
+      "created_at": "2026-12-29T06:46:15.365Z"
     },
     "domain_intelligence-product-intelligence-transact-rs-sqlx-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-transact-rs-sqlx-learnings-core-invariants",
@@ -35049,8 +35049,8 @@
       "title": "Product Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-transact-rs-sqlx-learnings-product-intelligence-transact-rs-sqlx-learnings-core-.md",
       "repository": "transact-rs-sqlx-learnings",
-      "content_hash": "e6728653141f8b29827bc09d39974c207eec43517e501e6535f5e4c5cc8baa70",
-      "created_at": "2026-12-21T23:45:11.260Z"
+      "content_hash": "07fcf155bfdc5814f8b64f5e771cb661cba403d66169dd3015e5b08ef037e72f",
+      "created_at": "2026-12-29T06:46:32.510Z"
     },
     "domain_intelligence-architecture-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pulumi-pulumi-core-invariants",

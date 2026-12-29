@@ -22554,3 +22554,5 @@ Every entry in this ledger must capture:
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `47daa20d` | Multi-dimensional audit evidence | 2026-12-29T06:27:52.776Z |
 | `learn-dom-k-7157132b` | `project://open-policy-agent-gatekeeper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md` | 2026-12-29T06:28:34.007Z |
 | `learn-dom-k-fa393667` | `project://open-policy-agent-gatekeeper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md` | 2026-12-29T06:29:23.479Z |
+| `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `b6cd9bcb` | Multi-dimensional audit evidence | 2026-12-29T06:46:14.276Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `c7657ad4` | Multi-dimensional audit evidence | 2026-12-29T06:46:26.223Z |

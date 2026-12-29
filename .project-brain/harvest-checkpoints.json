@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T06:27:52.787Z",
+  "last_updated": "2026-12-29T06:46:26.237Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "02d86785bc4bb1919791fb73e06fbb6b6cf4532594f75751f6db4e837b61eabe",
-      "verified_at": "2026-12-21T23:44:51.257Z",
+      "content_hash": "db1de71dcaa57b196a369a8f1e815a4a89e1bd495edb6553ce537e183170f33e",
+      "verified_at": "2026-12-29T06:46:14.289Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:44:51.257Z"
+      "last_updated": "2026-12-29T06:46:14.289Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "a3e35597a6cbbddc7ba3345faf5466a246a30b644a2ba69e46bf7c93b9da4370",
-      "verified_at": "2026-12-27T19:11:38.864Z",
+      "content_hash": "2315aff3be71936b17b8129fe7f5607b9ba074908f50606fe1bd853008c2fb94",
+      "verified_at": "2026-12-29T06:46:26.236Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:11:38.864Z"
+      "last_updated": "2026-12-29T06:46:26.236Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",

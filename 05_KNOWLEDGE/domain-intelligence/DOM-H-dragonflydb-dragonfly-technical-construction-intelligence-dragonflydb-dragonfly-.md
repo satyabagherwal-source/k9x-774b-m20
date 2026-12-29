@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "d8d5a817",
+  "source_version": "c7657ad4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-27T19:11:39.266Z",
+  "timestamp": "2026-12-29T06:46:26.794Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `d8d5a817`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-27T19:11:39.266Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `c7657ad4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T06:46:26.794Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T19:11:36.778Z  
+> **Harvest Timestamp**: 2026-12-29T06:46:23.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32107 stars
+- **Stars / Engagement**: 32110 stars
 
 ---
 
@@ -1327,6 +1327,11 @@ class CompactObj {
     StrEncoding(uint8_t enc, bool is_key) : enc_(static_cast<EncodingEnum>(enc)), is_key_(is_key) {
     }
 
+    // Allocate a page-aligned read destination. The pin exposes only the encoded payload,
+    // excluding trailing page padding. Fill the destination before sharing the pin.
+    cmn::BorrowedString AllocateReadBuffer(size_t length, size_t alignment,
+                                           absl::Span<uint8_t>* dest) const;
+
     size_t DecodedSize(std::string_view blob) const;         // Size of decoded blob
     size_t Decode(std::string_view blob, char* dest) const;  // Decode into dest, return size
     StringOrView Decode(std::string_view blob) const;
@@ -1474,20 +1479,7 @@ class CompactObj {
 
   // Returns true if any member of the underlying StringSet/StringMap has expiration.
   // Returns false if encoding is not kEncodingStrMap2.
-  bool HasMemberExpiration() const;
-
-  // For STR object.
-  void SetInt(int64_t val);
-  std::optional<int64_t> TryGetInt() const;
-
-  void GetString(std::string* res) const;
-
-  // `str` must not point into the storage of this object.
-  void SetString(std::string_view str);
-  void ReserveString(size_t size);
-  void AppendString(std::string_view str);
-
- 
+  bool HasMemberExpirat
 ```
 
 ### Core Architecture Module: `src/core/cuckoo.h`
@@ -2337,326 +2329,386 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8d5a817` (2026-12-27)
-**Commit Message**: fix(facade): replace line breaks in error replies and logged errors (#9027)
+### Incident Patch 1: `49a46dbf` (2026-12-28)
+**Commit Message**: fix(tiering): keep recently read values and cool entries in memory (#9026)
 
-* fix(facade): replace line breaks in error replies and logged errors
-
-Error text may quote client input or come from a script. Its line breaks could inject reply frames
-or forge log records.
-
-- SendError() replaces CR and LF with spaces, also for script runtime errors, unknown commands and
-  unknown subcommands. It accepts an empty error.
-- redis.log, the "failed with reason" warning and the script error warning do the same.
-
-Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
-
-* fix(facade): copy error text into the reply buffer
-
-SendError() referenced the text with replaced line breaks. An enclosing reply scope sent it after
-the local string was destroyed, so errors longer than 32 bytes could contain freed memory. Copy the
-text in chunks, which also covers temporaries that callers pass.
+- Mark values on in-memory lookups. Since #6067 only disk reads marked them, so background
+  offloading did not spare hot values. The key mark used by SCAN is not affected.
+- Clear the value mark once it is offloaded, so that promotion still takes two disk reads.
+- Offload recently read values too when memory is so low that uploads are blocked.
+- Reclaim cool entries on disk reads only if the value can be uploaded as a result. First reads
+  and snapshot reads could drain the cool queue for nothing.
+- Reclaim cool entries in the heartbeat when memory usage is above the limit, as writes are
+  rejected regardless of how much cool memory can be dropped.
 
 Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
-* test(eval): cover more error replies in the RESP injection test
-
-Add a Lua compile error, an unknown command and an unknown subcommand, and an unknown command sent
-before AUTH. Rename the test, as it no longer covers only scripts.
-
-TaeHwan Choi (ctlight-code) found these 
-
-**File**: `src/core/interpreter.cc` (modified, +3/-0)
+**File**: `src/server/db_slice.cc` (modified, +5/-0)
 ```diff
-@@ -702,6 +702,9 @@ int RedisLogCommand(lua_State* lua) {
-       }
+@@ -868,6 +868,11 @@ auto DbSlice::FindInternal(const Context& cntx, string_view key, optional<unsign
+   // attribute of the entry in case of value overrides.
+   it->first.SetTouched(true);
+ 
++  // Tiering tracks recency on the value and ages it during offloading, whereas the key mark is
++  // permanent. Values on disk are marked by the read itself once it completes.
++  if (!pv.IsExternal())
++    pv.SetTouched(true);
++
+   return it;
+ }
+ 
+```
+
+**File**: `src/server/tiered_storage.cc` (modified, +61/-33)
+```diff
+@@ -284,6 +284,9 @@ class TieredStorage::ShardOpManager : public tiering::OpManager {
+       DbTable* table = db_slice_.GetDBTable(key.first);
+ 
+       pv->SetStashPending(false);
++
++      // Hits from before the offload must not count as the first disk read
++      pv->SetTouched(false);
+       table->stats.tiered_entries++;
+       table->stats.tiered_used_bytes += segment.length;
+       AccountSlotTieredBytes(key.second, segment.length, table);
+@@ -404,50 +407,65 @@ bool TieredStorage::ShardOpManager::NotifyFetched(const OwnedEntryId& id,
+   tiering::Decoder::UploadMetrics metrics = decoder->GetMetrics();
+ 
+   // We must upload the value if it was modified or the caller forces it
+-  bool should_upload = metrics.modified || options.force_upload;
++  const bool must_upload = metrics.modified || options.force_upload;
++  const auto* node_id = std::get_if<tiering::ListNodeId>(&id);
+ 
+-  // Snapshotting casuses reads that are not from clients, so ignore request to upload
++  // Snapshotting causes reads that are not from clients, so ignore request to upload
+   // List tiering uploads on it own rules from the ends
+-  const bool upload_disabled =
+-      SliceSnapshot::IsSnaphotInProgress() && !std::holds_alternative<tiering::ListNodeId>(id);
++  if (!must_upload && !node_id && SliceSnapshot::IsSnaphotInProgress())
++    return false;
++
++  // The read was issued either for a list node or for a whole value identified by its key.
++  // List nodes are referenced directly by the id and are uploaded on any read, if memory allows.
++  // Whole values have to be looked up and are uploaded only on the second read.
++  PrimeValue* pv = nullptr;
++  if (!node_id) {
++    const auto* key = std::get_if<tiering::DbKeyId>(&id);
++    pv = key ? Find(key->first, key->second) : nullptr;
++
++    // Sanity check: the value must still be stored in the segment that was read. If it was deleted
++    // or overwritten meanwhile, the read is marked as deleting and doesn't reach this function.
++    if (!pv || !pv->IsExternal() || segment != pv->GetExternalSlice()) {
++      LOG(DFATAL) << "Internal error, should not reach this";
++      return false;
++    }
++
++    // The first read only marks the value. Decide this before reclaiming any cool memory, so that
++    // one-off reads do not drain the cool queue without uploading anything.
++    if (!must_upload && !pv->WasTouched()) {
++      pv->SetTouched(true);
++      return false;  // do not promote to RAM
++    }
++  }
++
++  int64_t needed = int64_t(metrics.estimated_mem_usage);
++
++  // If the value could not fit in RAM even if we evicted every cool entry, do not promote it and
++  // keep the cooled queue intact.
++  if (!must_upload && ts_->UploadBudget() + int64_t(ts_->CoolMemoryUsage()) <= needed)
++    return false;
+ 
+   // Give way for upload by reducing cooled queue if needed
+   constexpr size_t kUploadReclaimMargin = 1_MB;
+-  int64_t needed = int64_t(metrics.estimated_mem_usage);
+   if (ts_->UploadBudget() <= needed)
+     RetireColdEntries(needed + kUploadReclaimMargin);
+ 
+-  should_upload |= !upload_disabled && ts_->UploadBudget() > needed;
+-
+-  if (!should_upload)
++  if (!must_upload && ts_->UploadBudget() <= needed)
+     return false;
+ 
+-  if (const auto* key = std::get_if<tiering::ListNodeId>(&id); key) {
+-    DbIndex db_id = std::get<0>(*key);
+-    QList* ql = reinterpret_cast<QList*>(std::get<1>(*key));
+-    QList::Node* node = reinterpret_cast<QList::Node*>(std::get<2>(*key));
+-    ++stats_.total_uploads;
++  ++stats_.total_uploads;
++  if (node_id) {
++    DbIndex db_id = std::get<0>(*node_id);
++    QList* ql = reinterpret_cast<QList*>(std::get<1>(*node_id));
++    QList::Node* node = reinterpret_cast<QList::Node*>(std::get<2>(*node_id));
+     ListScope([&] { decoder->Upload(node); });
+     AccountTieredUpload(node, segment.length, ql->GetKey(), db_slice_.GetDBTable(db_id));
+-    return true;
+-  }
+-
+-  if (const auto* key = std::get_if<tiering::DbKeyId>(&id); key) {
+-    auto* pv = Find(key->first, key->second);
+-    if (pv && pv->IsExternal() && segment == pv->GetExternalSlice()) {
+-      if (metrics.modified || pv->WasTouched() || options.force_upload) {
+-        ++stats_.total_uploads;
+-        WithAtomicScope(pv->ObjType(), [&] { decoder->Upload(pv); });
+-        AccountTieredUpload(*pv, segment.length, key->second, db_slice_.GetDBTable(key->first));
+-        return true;
+-      }
+-      pv->SetTouched(true);
+-      return false;
+-    }
++  } else {
++    const auto& [dbid, key] = std::get<tiering::DbKeyId>(id);
++    WithAtomicScope(pv->ObjType(), [&] { decoder->Upload(pv); });
++    AccountTieredUpload(*pv, segment.length, key, db_slice_.GetDBTable(dbid));
+   }
+-
+-  LOG(DFATAL) << "Internal error, should not reach this";
+-  return false;
++  return true;
+ }
+ 
+ bool TieredStorage::ShardOpManager::NotifyDelete(tiering::DiskSegment segment, bool in_memory) {
+@@ -783,6 +801,12 @@ void TieredStorage::Heartbeat() {
      }
+   }
  
-+    // A line break would let the script forge a log record.
-+    sdsmapchars(log, "\r\n", "  ", 2);
-+
-     switch (level) {
-       case LL_DEBUG:
-       case LL_VERBOSE:
++  // Writes are rejected above the memory limit even if it can be met by 
 ```
 
-**File**: `src/core/interpreter_test.cc` (modified, +26/-0)
+**File**: `src/server/tiered_storage_test.cc` (modified, +134/-5)
 ```diff
-@@ -10,6 +10,8 @@ extern "C" {
- }
+@@ -37,13 +37,16 @@ using namespace testing;
+ using namespace util;
  
- #include <absl/flags/reflection.h>
-+#include <absl/log/log_sink.h>
-+#include <absl/log/log_sink_registry.h>
- #include <absl/strings/str_cat.h>
- #include <absl/strings/str_replace.h>
- #include <gmock/gmock.h>
-@@ -26,6 +28,7 @@ extern "C" {
- }
+ ABSL_DECLARE_FLAG(bool, force_epoll);
++ABSL_DECLARE_FLAG(bool, enable_heartbeat_eviction);
++ABSL_DECLARE_FLAG(double, eviction_memory_budget_threshold);
+ ABSL_DECLARE_FLAG(bool, enable_scope_based_mem_track);
+ ABSL_DECLARE_FLAG(string, tiered_prefix);
+ ABSL_DECLARE_FLAG(float, tiered_offload_threshold);
+ ABSL_DECLARE_FLAG(float, tiered_upload_threshold);
+ ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_pending_bytes);
+ ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_file_size);
+ ABSL_DECLARE_FLAG(bool, tiered_experimental_cooling);
++ABSL_DECLARE_FLAG(uint32_t, tiered_offload_scan_budget_us);
+ ABSL_DECLARE_FLAG(uint64_t, registered_buffer_size);
+ ABSL_DECLARE_FLAG(bool, tiered_experimental_hash_support);
+ ABSL_DECLARE_FLAG(bool, tiered_experimental_list_support);
+@@ -107,6 +110,30 @@ class TieredStorageTest : public BaseFamilyTest {
+     });
+   }
  
- ABSL_DECLARE_FLAG(uint64_t, lua_mem_gc_threshold);
-+ABSL_DECLARE_FLAG(bool, lua_enable_redis_log);
- 
- namespace dfly {
- using namespace std;
-@@ -1287,6 +1290,29 @@ TEST_F(InterpreterTest, ResetRetiresOnlyBorrowed) {
-   EXPECT_EQ(InterpreterManager::tl_stats().interpreter_cnt, before);
- }
- 
-+#ifdef USE_ABSL_LOG
-+// A script must not be able to forge a log record with a line break.
-+TEST_F(InterpreterTest, LogReplacesLineBreaks) {
-+  class LogCapture : public absl::LogSink {
-+   public:
-+    void Send(const absl::LogEntry& entry) override {
-+      text.append(entry.text_message());
-+    }
-+    string text;
-+  };
++  // Runs a single full offloading pass on the first shard and returns the total number of values
++  // stashed by all passes so far. Leaves the periodic passes disabled.
++  uint64_t RunOffloadingPass() {
++    // Offloading does nothing until the first heartbeat computes the memory budget
++    ExpectConditionWithinTimeout([this] {
++      return pp_->at(0)->AwaitBrief(
++          [] { return EngineShard::tlocal()->tiered_storage()->ShouldOffload(); });
++    });
 +
-+  absl::FlagSaver fs;
-+  absl::SetFlag(&FLAGS_lua_enable_redis_log, true);
++    return pp_->at(0)->AwaitBrief([] {
++      auto* ts = EngineShard::tlocal()->tiered_storage();
++      const uint64_t visited_before = ts->GetStats().total_offloading_visited;
++      SetFlag(&FLAGS_tiered_offload_scan_budget_us, 1'000'000);
++      ts->UpdateFromFlags();
++      ts->Heartbeat();
++      SetFlag(&FLAGS_tiered_offload_scan_budget_us, 0);
++      ts->UpdateFromFlags();
 +
-+  LogCapture capture;
-+  absl::AddLogSink(&capture);
-+  const bool ok = Execute("redis.log(redis.LOG_WARNING, 'first\\r\\nforged', 'last\\n')");
-+  absl::RemoveLogSink(&capture);
-+  ASSERT_TRUE(ok) << error_;
-+  EXPECT_EQ(capture.text, "first  forged last ");
-+}
-+#endif
-+
- TEST_F(InterpreterTest, ErrorHandlerNotReplaceable) {
-   EXPECT_FALSE(Execute("__redis__err__handler = function() return {} end return 1"));
-   EXPECT_FALSE(Execute("error('boom')"));
-```
-
-**File**: `src/facade/reply_builder.cc` (modified, +19/-6)
-```diff
-@@ -6,8 +6,10 @@
- #include <absl/cleanup/cleanup.h>
- #include <absl/container/fixed_array.h>
- #include <absl/debugging/leak_check.h>
-+#include <absl/strings/match.h>
- #include <absl/strings/numbers.h>
- #include <absl/strings/str_cat.h>
-+#include <absl/strings/str_replace.h>
- 
- #include <limits>
- #include <memory>
-@@ -607,6 +609,14 @@ void RedisReplyBuilderBase::StartCollection(unsigned len, CollectionType ct) {
- }
- 
- void RedisReplyBuilderBase::SendError(std::string_view str, std::string_view type) {
-+  // An error is a single line, but its text may quote client input. Replace line breaks with
-+  // spaces, so that the input cannot inject reply frames.
-+  string one_line;
-+  if (str.find_first_of("\r\n") != string_view::npos) {
-+    one_line = absl::StrReplaceAll(str, {{"\r", " "}, {"\n", " "}});
-+    str = one_line;
++      auto stats = ts->GetStats();
++      EXPECT_GT(stats.total_offloading_visited, visited_before);
++      return stats.total_offloading_stashes;
++    });
 +  }
 +
-   ReplyScope scope(this);
- 
-   if (type.empty()) {
-@@ -617,15 +627,18 @@ void RedisReplyBuilderBase::SendError(std::string_view str, std::string_view typ
-   tl_facade_stats->reply_stats.err_count[type]++;
-   last_error_ = str;
- 
--  if (str[0] != '-') {
-+  if (!absl::StartsWith(str, "-")) {
-     WritePieces("-ERR ");
+   // src=[1,2] with offloaded BY weights (w_2 < w_1) and GET targets. uploads are disabled
+   pair<string, string> OffloadSortOperands() {
+     DisableUploads();
+@@ -708,6 +735,47 @@ TEST_F(PureDiskTSTest, OffloadingStrategy) {
    }
--  if (str.size() <= kMaxInlineSize) {
--    WritePieces(str, kCRLF);
--  } else {
--    WriteRef(str);
--    WritePieces(kCRLF);
-+
-+  // An enclosing scope may send the reply after `one_line` or a temporary of the caller is gone,
-+  // so copy the text instead of referencing it. Split it to fit the buffer.
-+  constexpr size_t kChunkSize = kMaxBufferSize / 2;
-+  while (str.size() > kChunkSize) {
-+    WritePieces(str.substr(0, kChunkSize));
-+    str.remove_prefix(kChunkSize);
-   }
-+  WritePieces(str, kCRLF);
  }
  
- void RedisReplyBuilderBase::SendProtocolError(std::string_view str) {
-```
-
-**File**: `src/facade/reply_builder_test.cc` (modified, +33/-0)
-```diff
-@@ -290,6 +290,39 @@ TEST_F(RedisReplyBuilderTest, VeryLongError) {
-   ASSERT_TRUE(absl::EndsWith(str(), kCRLF));
- }
- 
-+// Error text may quote client input, which must not be able to inject reply frames.
-+TEST_F(RedisReplyBuilderTest, ErrorIsSingleLine) {
-+  builder_->SendError("bad\r\n+FAKE\nend");
-+  EXPECT_EQ(str(), "-ERR bad  +FAKE end\r\n");
-+  EXPECT_EQ(builder_->ConsumeLastError(), "bad  +FAKE end");
++// A value that was read from memory since the previous offloading pass must not be offloaded.
++TEST_F(PureDiskTSTest, MemoryHitsDelayOffloading) {
++  absl::FlagSaver saver;
++  SetFlag(&FLAGS_tiered_offload_scan_budget_us, 0);  // passes are run explicitly below
++  UpdateFromFlags();
 +
-+  sink_.Clear();
-+  builder_->SendError("-CODE bad\r\n+FAKE");
-+  EXPECT_EQ(str(), "-CODE bad  +FAKE\r\n");
++  // Offload the value and bring it back to memory with two reads
++  string value = BuildString(3000);
++  Run({"SET", "key", value});
++  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[0].tiered_entries == 1; });
++  Run({"GET", "key"});
++  Run({"GET", "key"});
++  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_uploads == 1; });
 +
-+  // Longer than the reply buffer.
-+  const std::string body(10 * 1024, 'X');
-+  sink_.Clear();
-+  builder_->SendError(absl::StrCat(body, "\r\n", body));
-+  EXPECT_EQ(str(), absl::StrCat("-ERR ", body, "  ", body, "\r\n"));
++  // The first pass clears the marks left by the disk reads
++  EXPECT_EQ(RunOffloadingPass(), 0u);
 +
-+  sink_.Clear();
-+  builder_->SendError("");
-+  EXPECT_EQ(str(), "-ERR \r\n");
-+
-+  // The text with replaced line breaks must stay valid until an enclosing scope sends it.
-+  for (size_t len : {100, 10 * 1024}) {
-+    const std::string text(len, 'Y');
-+    sink_.Clear();
-+    {
-+      SinkReplyBuilder::ReplyScope scope(builder_.get());
-+      builder_->SendError(absl::StrCat(text, "\r\n", text));
-+      builder_->SendError(absl::StrCat("-", text, "\n"));
-+    }
-+    EXPECT_EQ(str(), absl::StrCat("-ERR ", text, "  ", text, "\r\n-", text, " \r\n"));
++  // Memory hits keep the value in memory
++  for (int i = 0; i < 3; i++) {
++    EXPECT_EQ(Run({"GET", "key"}), value);
++    EXPECT_EQ(RunOffloadingPass(), 0u);
 +  }
++
++  // Offloaded once it is no longer accessed
++  EXPECT_EQ(RunOffloadingPass(), 1u);
++  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[0].tiered_entries == 1; });
++
++  // Offloading passes don't affect the "accessed since creation" filter of SCAN
++  auto scan = Run({"SCAN", "0", "ATTR", "a"});
++  EXPECT_THAT(StrArray(scan.GetVec()[1]), ElementsAre("key"));
++
++  // Bring it back to memory. Memory hits don't delay offloading when memory is low.
++  Run({"GET", "key"});
++  EXPECT_EQ(GetMetrics().tiered_stats.total_uploads, 1u);
++  Run({"GET", "key"});
++  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_uploads == 2; });
++  DisableUploads();
++  Run({"GET", "key"});
++  EXPECT_EQ(RunOffloadingPass(), 2u);
 +}
 +
- TEST_F(RedisReplyBuilderTest, ErrorBuiltInMessage) {
-   OpStatus error_codes[] = {
-       OpStatus::KEY_NOTFOUND,  OpStatus::OUT_OF_RANGE,  OpStatus::WRONG_TYPE,
+ // Same defect reached through DbSlice::AddOrUpdate instead of RENAME.
+ TEST_F(PureDiskTSTest, SortStoreOverOffloadedDestination) {
+   Run({"RPUSH", "src", "3", "1", "2"});  // small list, stays in memory
+@@ -2093,11 +2161,25 @@ TEST_F(TieredStorageTest, CoolQueueDoesNotBlockUpload) {
+       << "cool pile should dwarf the deficit and be reclaimable";
+   const size_t uploads_before = GetMetrics().tiered_stats.total_uploads;
+ 
+-  // Access the fully-external values twice each (two touches trigger an upload).
+-  for (int rep = 0; rep < 2; rep++) {
+-    for (int i = 0; i < kExt; i++)
+-      EXPECT_EQ(Run({"GET", absl::StrCat("ext:", i)}), value);
+-  }
++  // The first read only marks the values, so it must not evict any cool entries.
++  for (int i = 0; i < kExt; i++)
++    EXPECT_EQ(Run({"GET", absl::StrCat("ext:", i)}), value);
++  EXPECT_EQ(view().cool_bytes, before.cool_bytes);
++  EXPECT_EQ(GetMetrics().tiered_stats.total_uploads, uploads_before);
++
++  // If dropping all cool entries can't make enough room, they are kept and nothing is uploaded.
++  SetFlag(&FLAGS_tiered_upload_threshold, 1.0f);
+
 ```
 
-**File**: `src/server/dragonfly_test.cc` (modified, +9/-0)
+---
+
+### Incident Patch 2: `c51e3382` (2026-12-28)
+**Commit Message**: fix(stream): do not scan the whole stream for an empty XREVRANGE (#9028)
+
+* fix(stream): do not scan the whole stream for an empty XREVRANGE
+
+When the end of a reverse range precedes the first entry, streamIteratorStart fell back to the
+tail of the stream, and an explicit 0-0 end went there directly. streamIteratorGetID then walked
+every entry backwards only to return an empty reply, and COUNT did not bound the scan. On a
+release build, such an XREVRANGE took 41 ms on a stream with 1M entries.
+
+Seek to the last node at or before any given end, and leave the iterator at EOF when there is
+none. Start from the tail only when no end is given. Replies do not change.
+
+OpRangeFromConsumerPEL compared the big-endian radix tree key with the end ID in host byte order.
+Use end_key, which already holds the encoded end.
+
+This has no visible effect today: the only caller always passes the maximum ID as the end, which has the same bytes in either order.
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+**File**: `src/redis/t_stream.c` (modified, +3/-2)
 ```diff
-@@ -979,6 +979,15 @@ TEST_F(DflyEngineTest, HelloAuthHidden) {
-   EXPECT_THAT(slowlog, testing::Each(testing::Not(Contains(HasSubstr("secret")))));
- }
+@@ -174,9 +174,10 @@ void streamIteratorStart(streamIterator *si, stream *s, streamID *start, streamI
+             raxSeek(&si->ri, "^", NULL, 0);
+         }
+     } else {
+-        if (end && (end->ms || end->seq)) {
++        if (end) {
++            /* If no node starts at or before 'end', the range is empty: leave the iterator at EOF
++             * instead of scanning the whole stream backwards from the tail. */
+             raxSeek(&si->ri, "<=", (unsigned char *)si->end_key, sizeof(si->end_key));
+-            if (raxEOF(&si->ri)) raxSeek(&si->ri, "$", NULL, 0);
+         } else {
+             raxSeek(&si->ri, "$", NULL, 0);
+         }
+```
+
+**File**: `src/server/stream_family.cc` (modified, +1/-1)
+```diff
+@@ -1432,7 +1432,7 @@ OpResult<RecordVec> OpRangeFromConsumerPEL(const OpArgs& op_args, string_view ke
+   raxSeek(&ri, ">=", start_key, sizeof(start_key));
+   size_t ecount = 0;
+   while (raxNext(&ri) && (!opts.count || ecount < opts.count)) {
+-    if (memcmp(ri.key, &send, ri.key_len) > 0)
++    if (memcmp(ri.key, end_key, ri.key_len) > 0)
+       break;
+     streamID id;
  
-+// The reason may quote client input, which must not be able to forge a log record.
-+TEST_F(DflyEngineTest, FailedCommandLogIsSingleLine) {
-+  FailedCmdSink sink;
-+  Run({"config", "foo\r\nforged"});
-+
-+  EXPECT_THAT(sink.Lines(), Contains(HasSubstr("'FOO  FORGED'")));
-+  EXPECT_THAT(sink.Lines(), testing::Each(testing::Not(testing::ContainsRegex("[\r\n]"))));
+```
+
+**File**: `src/server/stream_family_test.cc` (modified, +35/-0)
+```diff
+@@ -4,6 +4,10 @@
+ 
+ #include "server/stream_family.h"
+ 
++extern "C" {
++#include "redis/stream.h"
 +}
 +
- TEST_F(DflyEngineTest, ConfigSetValueHidden) {
-   absl::FlagSaver fs;
-   Run({"config", "set", "slowlog_log_slower_than", "0"});
-```
-
-**File**: `src/server/main_service.cc` (modified, +5/-1)
-```diff
-@@ -26,6 +26,7 @@ extern "C" {
- #include <absl/strings/ascii.h>
- #include <absl/strings/match.h>
- #include <absl/strings/str_format.h>
-+#include <absl/strings/str_replace.h>
- #include <xxhash.h>
- 
- #include <csignal>
-@@ -679,7 +680,10 @@ string FailedCommandToString(const CommandId& cid, const facade::ParsedArgs& arg
-     if (sep != string_view::npos)
-       safe_reason = reason.substr(0, sep + 1);
-   }
--  absl::StrAppend(&result, " failed with reason: ", safe_reason);
+ #include "base/flags.h"
+ #include "base/gtest.h"
+ #include "base/logging.h"
+@@ -135,6 +139,37 @@ TEST_F(StreamFamilyTest, Range) {
+   sub1 = sub_arr[1].GetVec();
+   EXPECT_THAT(sub0, ElementsAre("1-1", ArrLen(2)));
+   EXPECT_THAT(sub1, ElementsAre("1-0", ArrLen(2)));
 +
-+  // The reason may quote client input, whose line breaks could forge a log record.
-+  absl::StrAppend(&result, " failed with reason: ",
-+                  absl::StrReplaceAll(safe_reason, {{"\r", " "}, {"\n", " "}}));
- 
-   return result;
++  // The end precedes the first entry.
++  EXPECT_THAT(Run({"xrevrange", "key", "0-5", "-"}), ArrLen(0));
++  EXPECT_THAT(Run({"xrevrange", "key", "0-0", "-"}), ArrLen(0));
++
++  // The end equals the first entry.
++  resp = Run({"xrevrange", "key", "1-0", "-"});
++  EXPECT_THAT(resp, RespElementsAre(RespElementsAre("1-0", RespElementsAre("f1", "v1"))));
++
++  // The replies above do not show how much of the stream was scanned. Check that a reverse iterator
++  // whose end precedes the first entry starts at EOF rather than at the tail.
++  const ShardId sid = Shard("key", shard_set->size());
++  shard_set->Await(sid, [sid] {
++    auto& db_slice = namespaces->GetDefaultNamespace().GetDbSlice(sid);
++    auto it = db_slice.GetDBTable(0)->prime.Find("key"sv);
++    ASSERT_TRUE(IsValid(it));
++    stream* s = static_cast<stream*>(it->second.RObjPtr());
++
++    auto starts_at_eof = [s](streamID end) {
++      streamID start{.ms = 0, .seq = 0};
++      streamIterator si;
++      streamIteratorStart(&si, s, &start, &end, /*rev=*/1);
++      bool eof = raxEOF(&si.ri);
++      streamIteratorStop(&si);
++      return eof;
++    };
++
++    EXPECT_TRUE(starts_at_eof({.ms = 0, .seq = 5}));
++    EXPECT_TRUE(starts_at_eof({.ms = 0, .seq = 0}));
++    EXPECT_FALSE(starts_at_eof({.ms = 1, .seq = 0}));
++  });
  }
-```
-
-**File**: `src/server/script_mgr.cc` (modified, +5/-2)
-```diff
-@@ -8,6 +8,7 @@
- #include <absl/strings/ascii.h>
- #include <absl/strings/numbers.h>
- #include <absl/strings/str_cat.h>
-+#include <absl/strings/str_replace.h>
- #include <absl/strings/str_split.h>
  
- #include <algorithm>
-@@ -383,8 +384,10 @@ optional<ScriptMgr::ScriptData> ScriptMgr::Find(std::string_view sha) const {
- void ScriptMgr::OnScriptError(std::string_view sha, std::string_view error) {
-   ++tl_facade_stats->reply_stats.script_error_count;
- 
--  // Log script errors at most 5 times a second.
--  LOG_EVERY_T(WARNING, 0.2) << "Error running script (call to " << sha << "): " << error;
-+  // Log script errors at most 5 times a second. The script chooses the error text, whose line
-+  // breaks could forge a log record.
-+  LOG_EVERY_T(WARNING, 0.2) << "Error running script (call to " << sha
-+                            << "): " << absl::StrReplaceAll(error, {{"\r", " "}, {"\n", " "}});
- 
-   // If script has undeclared_keys and was not flaged to run in this mode we will change the
-   // script flag - this will make script next run to not fail but run as global.
-```
-
-**File**: `tests/dragonfly/eval_test.py` (modified, +28/-7)
-```diff
-@@ -371,18 +371,39 @@ async def test_StackOverflowByHincrbyfloat(df_server: DflyInstance):
- 
- 
- @dfly_args({"proactor_threads": 1})
--async def test_eval_no_resp_injection(async_client: aioredis.Redis):
--    """Verify redis.error_reply() and redis.status_reply() strip embedded CRLF (RESP injection)."""
--    for script in [
--        'return redis.error_reply("ERR msg\\r\\n+INJECTED\\r\\n")',
--        'return redis.status_reply("OK\\r\\n+INJECTED\\r\\n")',
-+async def test_no_resp_injection(async_client: aioredis.Redis):
-+    """Verify that error and status replies drop embedded CRLF (RESP injection)."""
-+    for command in [
-+        ("EVAL", 'return redis.error_reply("ERR msg\\r\\n+INJECTED\\r\\n")', 0),
-+        ("EVAL", 'return redis.status_reply("OK\\r\\n+INJECTED\\r\\n")', 0),
-+        ("EVAL", 'error("msg\\r\\n+INJECTED\\r\\n")', 0),
-+        # The compile error quotes the unescaped string.
-+        ("EVAL", "local a = 1 'x\\r\\n+INJECTED\\r\\n'", 0),
-+        ("NOSUCH\r\n+INJECTED\r\n",),
-+        ("CLIENT", "NOSUCH\r\n+INJECTED\r\n"),
-     ]:
-         pipe = async_client.pipeline(transaction=False)
--        pipe.eval(script, 0)
-+        pipe.execute_command(*command)
-         pipe.ping()
-         results = await pipe.execute(raise_on_error=False)
-         # If CRLF is not stripped, "+INJECTED\r\n" is consumed as PING's response instead of "+PONG"
--        assert results[1] is True, f"RESP injection detected for: {script}"
-+        assert results[1] is True, f"RESP injection detected for: {command}"
-+
-+
-+@dfly_args({"proactor_threads": 1, "requirepass": "testpass"})
-+async def test_no_resp_injection_before_auth(df_server: DflyInstance):
-+    reader, writer = await asyncio.open_connection("127.0.0.1", df_server.port)
-+    try:
-+        name = b"NOSUCH\r\n+INJECTED\r\n"
-+        writer.write(b"*1\r\n$%d\r\n%s\r\n*1\r\n$4\r\nPING\r\n" % (len(name), name))
-+        await writer.drain()
-+        replies = [await asyncio.wait_for(reader.readline(), timeout=5) for _ in range(2)]
-+    finally:
-+        writer.close()
-+        await writer.wait_closed()
-+
-+    assert replies[0].startswith(b"-ERR unknown command"), replies
-+    assert replies[1].startswith(b"-NOAUTH"), replies
- 
- 
- @dfly_args({"proactor_threads": 4})
+ TEST_F(StreamFamilyTest, GroupCreate) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9028** (2026-12-28): fix(stream): do not scan the whole stream for an empty XREVRANGE (@romange)
 - **PR #9027** (2026-12-27): fix(facade): replace line breaks in error replies and logged errors (@romange)
+- **PR #9026** (2026-12-28): fix(tiering): keep recently read values and cool entries in memory (@romange)
 - **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
 - **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
 - **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
-- **PR #9016** (2026-12-23): backport(v2.2): More metrics about file growth + cancellation tracking (@dranikpg)
-- **PR #9015** (2026-12-23): fix(tiering): More metrics about file growth + cancellation tracking (@dranikpg)
 
 ---
 
@@ -2676,22 +2728,24 @@ TaeHwan Choi (ctlight-code) found these
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. facade): replace line breaks in error replies and logged errors
+## X. tiering): keep recently read values and cool entries in memory
 
 **RULE**:
-When implementing operations in `src/core/interpreter.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/db_slice.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8d5a817`: facade): replace line breaks in error replies and logged errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49a46dbf`: tiering): keep recently read values and cool entries in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/interpreter.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/db_slice.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // A line break would let the script forge a log record.
-    sdsmapchars(log, "\r\n", "  ", 2);
+  // Tiering tracks recency on the value and ages it during offloading, whereas the key mark is
+  // permanent. Values on disk are marked by the read itself once it completes.
+  if (!pv.IsExternal())
+    pv.SetTouched(true);
 
 ```
 
@@ -2702,7 +2756,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8d5a817` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49a46dbf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

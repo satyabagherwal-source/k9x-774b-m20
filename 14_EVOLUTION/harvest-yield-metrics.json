@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T06:27:52.783Z",
-  "total_cycles_completed": 21120,
-  "total_learnings_persisted": 21120,
-  "total_rules_promoted": 17721,
+  "last_updated": "2026-12-29T06:46:26.232Z",
+  "total_cycles_completed": 21122,
+  "total_learnings_persisted": 21122,
+  "total_rules_promoted": 17723,
   "history": [
-    {
-      "timestamp": "2026-12-28T02:33:17.609Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T02:33:22.261Z",
-      "repository": "MohamedRejeb/compose-rich-editor",
-      "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T02:52:08.940Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
@@ -1403,6 +1389,20 @@
       "repository": "open-policy-agent/gatekeeper",
       "learningId": "learn-github-open-policy-agent-gatekeeper",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T06:46:14.284Z",
+      "repository": "transact-rs/sqlx",
+      "learningId": "learn-github-transact-rs-sqlx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T06:46:26.232Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

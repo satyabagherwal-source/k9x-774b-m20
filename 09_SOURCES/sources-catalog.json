@@ -5283,10 +5283,10 @@
     "repository": "transact-rs/sqlx",
     "platform": "github",
     "sourceUrl": "https://github.com/transact-rs/sqlx",
-    "sourceVersion": "b509740f",
+    "sourceVersion": "b6cd9bcb",
     "license": "Apache-2.0",
-    "contentHash": "02d86785bc4bb1919791fb73e06fbb6b6cf4532594f75751f6db4e837b61eabe",
-    "lastHarvestedAt": "2026-12-21T23:44:51.245Z",
+    "contentHash": "db1de71dcaa57b196a369a8f1e815a4a89e1bd495edb6553ce537e183170f33e",
+    "lastHarvestedAt": "2026-12-29T06:46:14.276Z",
     "learningId": "learn-github-transact-rs-sqlx"
   },
   "bergside-typeui": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "d8d5a817",
+    "sourceVersion": "c7657ad4",
     "license": "NOASSERTION",
-    "contentHash": "a3e35597a6cbbddc7ba3345faf5466a246a30b644a2ba69e46bf7c93b9da4370",
-    "lastHarvestedAt": "2026-12-27T19:11:38.854Z",
+    "contentHash": "2315aff3be71936b17b8129fe7f5607b9ba074908f50606fe1bd853008c2fb94",
+    "lastHarvestedAt": "2026-12-29T06:46:26.223Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {

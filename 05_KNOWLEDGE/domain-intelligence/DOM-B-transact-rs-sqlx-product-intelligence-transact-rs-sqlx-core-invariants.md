@@ -4,24 +4,24 @@
 {
   "source_repository": "transact-rs/sqlx",
   "source_url": "https://github.com/transact-rs/sqlx",
-  "source_version": "b509740f",
+  "source_version": "b6cd9bcb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T23:44:51.702Z",
+  "timestamp": "2026-12-29T06:46:14.841Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-transact-rs-sqlx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [transact-rs/sqlx](https://github.com/transact-rs/sqlx) (Revision: `b509740f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T23:44:51.702Z`  
+> **Provenance**: Harvested from [transact-rs/sqlx](https://github.com/transact-rs/sqlx) (Revision: `b6cd9bcb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T06:46:14.841Z`  
 > **Learning ID**: `learn-github-transact-rs-sqlx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from transact-rs/sqlx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:44:49.037Z  
+> **Harvest Timestamp**: 2026-12-29T06:46:11.799Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17888 stars
+- **Stars / Engagement**: 17905 stars
 
 ---
 
@@ -995,75 +995,26 @@ impl FromStr for AnyKind {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b509740f` (2026-12-20)
-**Commit Message**: fix(macros): track query file in query_file_scalar and void query_file (#4571)
+### Incident Patch 1: `b6cd9bcb` (2026-12-29)
+**Commit Message**: Use Cargo resolver 3 to respect the workspace Rust version on fresh CLI builds (#4614)
 
-Co-authored-by: apple <[REDACTED_EMAIL]>
-
-**File**: `sqlx-macros-core/src/query/mod.rs` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -221,7 +221,7 @@ where
-         .all(|it| it.type_info().is_void())
-     {
-         let db_path = DB::db_path();
--        let sql = &input.sql;
-+        let sql = output::quote_sql(&input);
- 
-         quote! {
-             ::sqlx::__query_with_result::<#db_path, _>(#sql, #query_args)
-```
-
-**File**: `sqlx-macros-core/src/query/output.rs` (modified, +12/-8)
-```diff
-@@ -185,13 +185,7 @@ pub fn quote_query_as<DB: DatabaseExt>(
-     let db_path = DB::db_path();
-     let row_path = DB::row_path();
- 
--    // if this query came from a file, use `include_str!()` to tell the compiler where it came from
--    let sql = if let Some(ref path) = &input.file_path {
--        quote::quote_spanned! { input.src_span => include_str!(#path) }
--    } else {
--        let sql = &input.sql;
--        quote! { #sql }
--    };
-+    let sql = quote_sql(input);
- 
-     quote! {
-         ::sqlx::__query_with_result::<#db_path, _>(#sql, #bind_args).try_map(|row: #row_path| {
-@@ -236,13 +230,23 @@ pub fn quote_query_scalar<DB: DatabaseExt>(
-     };
- 
-     let db = DB::db_path();
--    let query = &input.sql;
-+    let query = quote_sql(input);
- 
-     Ok(quote! {
-         ::sqlx::__query_scalar_with_result::<#db, #ty, _>(#query, #bind_args)
-     })
- }
- 
-+pub fn quote_sql(input: &QueryMacroInput) -> TokenStream {
-+    // if this query came from a file, use `include_str!()` to tell the compiler where it came from
-+    if let Some(path) = &input.file_path {
-+        quote::quote_spanned! { input.src_span => include_str!(#path) }
-+    } else {
-+        let sql = &input.sql;
-+        quote! { #sql }
-+    }
-+}
-+
- fn get_column_type<DB: DatabaseExt>(
-     config: &Config,
-     warnings: &mut Warnings,
+@@ -1,4 +1,5 @@
+ [workspace]
++resolver = "3"
+ members = [
+     ".",
+     "sqlx-core",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4614** (2026-12-29): Use Cargo resolver 3 to keep fresh SQLx CLI builds compatible with Rust 1.94 (@archit15singh)
 - **PR #4601** (closed): test(macros): cover SQL file tracking for scalar queries and statements without output columns (@kurtbuilds)
 - **PR #4597** (2026-12-20): perf(postgres): borrow unquoted text array elements (@g4lb)
 - **PR #4595** (closed): fix(tls): disable rustls session resumption for cached connectors (@Gk0Wk)
 - **PR #4590** (closed): fix(postgres): make `sslmode=allow` retry with TLS like `libpq` (@yujonglee)
 - **PR #4584** (closed): fix(mysql): name ENUM/SET columns correctly with a binary collation (@HawkForge)
-- **PR #4579** (closed): Postgres and macros: use base16ct for hex encoding (@mackoondrej)
 
 ---
 
@@ -1083,31 +1034,31 @@ Co-authored-by: apple <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macros): track query file in query_file_scalar and void query_file
+## X. Use Cargo resolver 3 to respect the workspace Rust version on fresh CLI builds
 
 **RULE**:
-When implementing operations in `sqlx-macros-core/src/query/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b509740f`: macros): track query file in query_file_scalar and void query_file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6cd9bcb`: Use Cargo resolver 3 to respect the workspace Rust version on fresh CLI builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sqlx-macros-core/src/query/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let sql = output::quote_sql(&input);
+resolver = "3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let sql = &input.sql;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b509740f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6cd9bcb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

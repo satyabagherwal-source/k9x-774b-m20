@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T05:51:02.779Z",
+  "timestamp": "2026-12-29T06:46:34.267Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflydb-dragonfly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflydb-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T05:51:02.779Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T06:46:34.267Z`  
 > **Learning ID**: `LEARN-EVO-dragonflydb-dragonfly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `6f31e445`  
+> **Source Version**: `c7657ad4`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T05:50:54.787Z  
+> **Timestamp**: 2026-12-29T06:46:23.897Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T05:50:54.589Z  
+> **Harvest Timestamp**: 2026-12-29T06:46:23.890Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32098 stars
+- **Stars / Engagement**: 32110 stars
 
 ---
 
@@ -1338,6 +1338,11 @@ class CompactObj {
     StrEncoding(uint8_t enc, bool is_key) : enc_(static_cast<EncodingEnum>(enc)), is_key_(is_key) {
     }
 
+    // Allocate a page-aligned read destination. The pin exposes only the encoded payload,
+    // excluding trailing page padding. Fill the destination before sharing the pin.
+    cmn::BorrowedString AllocateReadBuffer(size_t length, size_t alignment,
+                                           absl::Span<uint8_t>* dest) const;
+
     size_t DecodedSize(std::string_view blob) const;         // Size of decoded blob
     size_t Decode(std::string_view blob, char* dest) const;  // Decode into dest, return size
     StringOrView Decode(std::string_view blob) const;
@@ -1485,20 +1490,7 @@ class CompactObj {
 
   // Returns true if any member of the underlying StringSet/StringMap has expiration.
   // Returns false if encoding is not kEncodingStrMap2.
-  bool HasMemberExpiration() const;
-
-  // For STR object.
-  void SetInt(int64_t val);
-  std::optional<int64_t> TryGetInt() const;
-
-  void GetString(std::string* res) const;
-
-  // `str` must not point into the storage of this object.
-  void SetString(std::string_view str);
-  void ReserveString(size_t size);
-  void AppendString(std::string_view str);
-
- 
+  bool HasMemberExpirat
 ```
 
 ### Core Architecture Module: `src/core/cuckoo.h`
@@ -2348,343 +2340,386 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f780612` (2026-12-25)
-**Commit Message**: fix(ACL): Fix unexpected namespace changes (#9019)
+### Incident Patch 1: `49a46dbf` (2026-12-28)
+**Commit Message**: fix(tiering): keep recently read values and cool entries in memory (#9026)
 
-Consider the following sequence of commands:
+- Mark values on in-memory lookups. Since #6067 only disk reads marked them, so background
+  offloading did not spare hot values. The key mark used by SCAN is not affected.
+- Clear the value mark once it is offloaded, so that promotion still takes two disk reads.
+- Offload recently read values too when memory is so low that uploads are blocked.
+- Reclaim cool entries on disk reads only if the value can be uploaded as a result. First reads
+  and snapshot reads could drain the cool queue for nothing.
+- Reclaim cool entries in the heartbeat when memory usage is above the limit, as writes are
+  rejected regardless of how much cool memory can be dropped.
 
-SET foo default-data
-ACL SETUSER alice ON >pass NAMESPACE:ns1 +@all ~*
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
 
-AUTH alice pass
-SET foo ns1-data
-GET foo
-
-This returns ns1-data.
-
-ACL SETUSER alice +get
-
-This unexpectedly moved alice to the default namespace, even though no
-namespace was mentioned in the command. This is because the namespace
-string had default value of empty string, and empty string means a
-default namespace! So when Upsert and then Update was run on the user,
-the namespace got moved to default.
-
-As a result:
-
-AUTH alice pass
-GET foo
-
-This returned "default-data" whereas we would have expected alice to
-remain in ns1 and get ns1-data.
-
-The fix is to represent the namespace update with an optional, where the
-nullopt value represents "no change".
-
-Signed-off-by: Abhijat Malviya <[REDACTED_EMAIL]>
-
-**File**: `docs/namespaces.md` (modified, +7/-0)
+**File**: `src/server/db_slice.cc` (modified, +5/-0)
 ```diff
-@@ -42,6 +42,13 @@ ACL SETUSER user1 NAMESPACE:namespace1 ON >user_pass +@all ~*
+@@ -868,6 +868,11 @@ auto DbSlice::FindInternal(const Context& cntx, string_view key, optional<unsign
+   // attribute of the entry in case of value overrides.
+   it->first.SetTouched(true);
  
- This sets / creates user `user`, using password `user_pass`, using namespace `namespace1`.
- 
-+`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
-+(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
-+user's existing connections so that the next authentication selects the new namespace.
++  // Tiering tracks recency on the value and ages it during offloading, whereas the key mark is
++  // permanent. Values on disk are marked by the read itself once it completes.
++  if (!pv.IsExternal())
++    pv.SetTouched(true);
 +
-+`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
-+feed, or ending in a carriage return.
-+
- For more examples check out `tests/dragonfly/acl_family_test.py` - specifically the
- `test_namespaces` function.
+   return it;
+ }
  
 ```
 
-**File**: `src/server/acl/acl_family.cc` (modified, +27/-11)
+**File**: `src/server/tiered_storage.cc` (modified, +61/-33)
 ```diff
-@@ -22,7 +22,6 @@
- #include "absl/container/flat_hash_map.h"
- #include "absl/container/flat_hash_set.h"
- #include "absl/flags/commandlineflag.h"
--#include "absl/numeric/bits.h"
- #include "absl/strings/ascii.h"
- #include "absl/strings/escaping.h"
- #include "absl/strings/match.h"
-@@ -243,6 +242,11 @@ string DbToString(size_t db) {
-   return db == kAllDbs ? "all" : absl::StrCat(db);
- }
+@@ -284,6 +284,9 @@ class TieredStorage::ShardOpManager : public tiering::OpManager {
+       DbTable* table = db_slice_.GetDBTable(key.first);
  
-+// Default namespace is represented as empty string
-+string NamespaceToString(string_view ns, bool for_acl_save) {
-+  return ns.empty() ? "" : absl::StrCat(for_acl_save ? " NAMESPACE:" : " namespace:", ns);
-+}
+       pv->SetStashPending(false);
 +
- string CategoryRuleToString(uint32_t category, Sign sign) {
-   string_view name = category == ALL ? "all" : kCategoryNames[absl::countr_zero(category)];
-   return absl::StrCat(SignPrefix(sign), "@", absl::AsciiStrToLower(name));
-@@ -280,15 +284,16 @@ string CommandRulesToString(const User& user, const RevCommandsIndexStore& famil
++      // Hits from before the offload must not count as the first disk read
++      pv->SetTouched(false);
+       table->stats.tiered_entries++;
+       table->stats.tiered_used_bytes += segment.length;
+       AccountSlotTieredBytes(key.second, segment.length, table);
+@@ -404,50 +407,65 @@ bool TieredStorage::ShardOpManager::NotifyFetched(const OwnedEntryId& id,
+   tiering::Decoder::UploadMetrics metrics = decoder->GetMetrics();
  
- // Serializes the user to a rule line. The ACL file format has upper-case keywords and full
- // password hashes, the ACL LIST format lower-case keywords and truncated hashes.
--string UserToString(string_view username, const User& user, bool file_format,
-+string UserToString(string_view username, const User& user, bool for_acl_save,
-                     const RevCommandsIndexStore& family_commands) {
-   string_view status =
--      user.IsActive() ? (file_format ? "ON" : "on") : (file_format ? "OFF" : "off");
-+      user.IsActive() ? (for_acl_save ? "ON" : "on") : (for_acl_save ? "OFF" : "off");
-   const string keys = KeysToString(user.Keys());
--  return absl::StrCat(file_format ? "USER " : "user ", username, " ", status, " ",
--                      PasswordsToString(user, file_format), keys, keys.empty() ? "" : " ",
-+  return absl::StrCat(for_acl_save ? "USER " : "user ", username, " ", status, " ",
-+                      PasswordsToString(user, for_acl_save), keys, keys.empty() ? "" : " ",
-                       ChannelsToString(user.PubSub()), " ",
--                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()));
-+                      CommandRulesToString(user, family_commands), " $", DbToString(user.Db()),
-+                      NamespaceToString(user.Namespace(), for_acl_save));
- }
+   // We must upload the value if it was modified or the caller forces it
+-  bool should_upload = metrics.modified || options.force_upload;
++  const bool must_upload = metrics.modified || options.force_upload;
++  const auto* node_id = std::get_if<tiering::ListNodeId>(&id);
  
- string_view ReasonName(AclLog::Reason reason) {
-@@ -340,7 +345,7 @@ void AclFamily::List(CmdArgParser parser, CommandContext* cmd_cntx) {
-   auto* rb = GetRedisReplyBuilder(cmd_cntx);
-   rb->StartArray(reg.registry.size());
-   for (const auto& [username, user] : reg.registry)
--    rb->SendSimpleString(UserToString(username, user, false, family_commands_));
-+    rb->SendBulkString(UserToString(username, user, false, family_commands_));
- }
- 
- void AclFamily::StreamUpdatesToConnections(
-@@ -413,6 +418,7 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
-     return cmd_cntx->SendError(*error);
- 
-   auto& update = get<User::UpdateRequest>(req);
-+  const bool namespace_changed = exists && update.ns && *update.ns != it->second.Namespace();
-   const bool reset_channels = update.reset_channels;
-   const User& user = UpsertUser(username, std::move(update), &reg.registry);
- 
-@@ -421,7 +427,9 @@ void AclFamily::SetUser(CmdArgParser parser, CommandContext* cmd_cntx) {
-   if (!exists)
-     return;
- 
--  if (reset_channels)
-+  // Namespace is set during auth step, it cannot be updated by StreamUpdatesToConnections, so evict
-+  // connections for old namespaces if any.
-+  if (namespace_changed || reset_channels)
-     EvictConnections(
-         [username](const ConnectionContext& cntx) { return cntx.authed_username == username; });
-   else
-@@ -457,8 +465,13 @@ void AclFamily::Save(CmdArgParser parser, CommandContext* cmd_cntx) {
-   string contents;
-   {
-     const auto reg = registry_->GetRegistryWithLock();
--    for (const auto& [username, user] : reg.registry)
-+    for (const auto& [username, user] : reg.registry) {
-+      // The ACL file stores each namespace as a single unquoted token at the end of a line.
-+      const auto& ns = user.Namespace();
-+      if (ns.find_first_of(" \n") != string::npos || ns.ends_with('\r'))
-+        return cmd_cntx->SendError("Cannot save namespace name in ACL file");
-       absl::StrAppend(&contents, UserToString(username, user, true, family_commands_), "\n");
+-  // Snapshotting casuses reads that are not from clients, so ignore request to upload
++  // Snapshotting causes reads that are not from clients, so ignore request to upload
+   // List tiering uploads on it own rules from the ends
+-  const bool upload_disabled =
+-      SliceSnapshot::IsSnaphotInProgress() && !std::holds_alternative<tiering::ListNodeId>(id);
++  if (!must_upload && !node_id && SliceSnapshot::IsSnaphotInProgress())
++    return false;
++
++  // The read was issued either for a list node or for a whole value identified by its key.
++  // List nodes are referenced directly by the id and are uploaded on any read, if memory allows.
++  // Whole values have to be looked up and are uploaded only on the second read.
++  PrimeValue* pv = nullptr;
++  if (!node_id) {
++    const auto* key = std::get_if<tiering::DbKeyId>(&id);
++    pv = key ? Find(key->first, key->second) : nullptr;
++
++    // Sanity check: the value must still be stored in the segment that was read. If it was deleted
++    // or overwritten meanwhile, the read is marked as deleting and doesn't reach this function.
++    if (!pv || !pv->IsExternal() || segment != pv->GetExternalSlice()) {
++      LOG(DFATAL) << "Internal error, should not reach this";
++      return false;
 +    }
++
++    // The first read only marks the value. Decide this before reclaiming any cool memory, so that
++    // one-off reads do not drain the cool queue without uploading anything.
++    if (!must_upload && !pv->WasTouched()) {
++      pv->SetTouched(true);
++      return false;  // do not promote to RAM
++    }
++  }
++
++  int64_t needed = int64_t(metrics.estimated_mem_usage);
++
++  // If the value could not fit in RAM even if we evicted every cool entry, do not promote it and
++  // keep the cooled queue intact.
++  if (!must_upload && ts_->UploadBudget() + int64_t(ts_->CoolMemoryUsage()) <= needed)
++    return false;
+ 
+   // Give way for upload by reducing cooled queue if needed
+   constexpr size_t kUploadReclaimMargin = 1_MB;
+-  int64_t needed = int64_t(metrics.estimated_mem_usage);
+   if (ts_->UploadBudget() <= needed)
+     RetireColdEntries(needed + kUploadReclaimMargin);
+ 
+-  should_upload |= !upload_disabled && ts_->UploadBudget() > needed;
+-
+-  if (!should_upload)
++  if (!must_upload && ts_->UploadBudget() <= needed)
+     return false;
+ 
+-  if (const auto* key = std::get_if<tiering::ListNodeId>(&id); key) {
+-    DbIndex db_id = std::get<0>(*key);
+-    QList* ql = reinterpret_cast<QList*>(std::get<1>(*key));
+-    QList::Node* node = reinterpret_cast<QList::Node*>(std::get<2>(*key));
+-    ++stats_.total_uploads;
++  ++stats_.total_uploads;
++  if (node_id) {
++    DbIndex db_id = std::get<0>(*node_id);
++    QList* ql = reinterpret_cast<QList*>(std::get<1>(*node_id));
++    QList::Node* node = reinterpret_cast<QList::Node*>(std::get<2>(*node_id));
+     ListScope([&] { decoder->Upload(node); });
+     AccountTieredUpload(node, segment.length, ql->GetKey(), db_slice_.GetDBTable(db_id));
+-    return true;
+-  }
+-
+-  if (const auto* key = std::get_if<tiering::DbKeyId>(&id); key) {
+-    auto* pv = Find(key->first, key->second);
+-    if (pv && pv->IsExternal() && segment == pv->GetExternalSlice()) {
+-      if (metrics.modified || pv->WasTouched() || options.force_upload) {
+-        ++stats_.total_uploads;
+-        WithAtomicScope(pv->ObjType(), [&] { decoder->Upload(pv); });
+-        AccountTieredUpload(*pv, segment.length, key->second, db_slice_.GetDBTable(key->first));
+-        return true;
+-      }
+-      pv->SetTouched(true);
+-      return false;
+-    }
++  } else {
++    const auto& [dbid, key] = std::get<tiering::DbKeyId>(id);
++    WithAtomicScope(pv->ObjType(), [&] { decoder->Upload(pv); });
++    AccountTieredUpload(*pv, segment.length, key, db_slice_.GetDBTable(dbid));
+   }
+-
+-  LOG(DFATAL) << "Internal error, should not reach this";
+-  return false;
++  return true;
+ }
+ 
+ bool TieredStorage::ShardOpManager::NotifyDelete(tiering::DiskSegment segment, bool in_memory) {
+@@ -783,6 +801,12 @@ void TieredStorage::Heartbeat() {
+     }
    }
  
-   // Written next to the aclfile and renamed over it, so a reader never sees a partial file.
-@@ -531,9 +544,12 @@ GenericError AclFamily::ParseAclFile(string_view path, UserRequests* requests) c
- 
- void AclFamily::AddUsers(UserRequests requests, UserRegistry::RegistryType* registry) {
-   for (auto& [username, req] : requests) {
--    // Each record starts without commands, also when the file repeats a username.
--    if (registry->contains(username))
-+    // Each record starts without commands and in the default namespace, even for repeated users.
-+    if (registry->contains(username)) {
-       req.updates.insert(req.updates.begin(), CategoryRule(Sign::MINUS, AL
++  // Writes are rejected above the memory limit even if it can be met by 
 ```
 
-**File**: `src/server/acl/user.cc` (modified, +2/-5)
+**File**: `src/server/tiered_storage_test.cc` (modified, +134/-5)
 ```diff
-@@ -84,7 +84,8 @@ void User::Update(UpdateRequest&& req) {
+@@ -37,13 +37,16 @@ using namespace testing;
+ using namespace util;
  
-   SetSelectDb(req.select_db);
+ ABSL_DECLARE_FLAG(bool, force_epoll);
++ABSL_DECLARE_FLAG(bool, enable_heartbeat_eviction);
++ABSL_DECLARE_FLAG(double, eviction_memory_budget_threshold);
+ ABSL_DECLARE_FLAG(bool, enable_scope_based_mem_track);
+ ABSL_DECLARE_FLAG(string, tiered_prefix);
+ ABSL_DECLARE_FLAG(float, tiered_offload_threshold);
+ ABSL_DECLARE_FLAG(float, tiered_upload_threshold);
+ ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_pending_bytes);
+ ABSL_DECLARE_FLAG(strings::MemoryBytesFlag, tiered_max_file_size);
+ ABSL_DECLARE_FLAG(bool, tiered_experimental_cooling);
++ABSL_DECLARE_FLAG(uint32_t, tiered_offload_scan_budget_us);
+ ABSL_DECLARE_FLAG(uint64_t, registered_buffer_size);
+ ABSL_DECLARE_FLAG(bool, tiered_experimental_hash_support);
+ ABSL_DECLARE_FLAG(bool, tiered_experimental_list_support);
+@@ -107,6 +110,30 @@ class TieredStorageTest : public BaseFamilyTest {
+     });
+   }
  
--  SetNamespace(req.ns);
-+  if (req.ns)
-+    namespace_ = std::move(*req.ns);
++  // Runs a single full offloading pass on the first shard and returns the total number of values
++  // stashed by all passes so far. Leaves the periodic passes disabled.
++  uint64_t RunOffloadingPass() {
++    // Offloading does nothing until the first heartbeat computes the memory budget
++    ExpectConditionWithinTimeout([this] {
++      return pp_->at(0)->AwaitBrief(
++          [] { return EngineShard::tlocal()->tiered_storage()->ShouldOffload(); });
++    });
++
++    return pp_->at(0)->AwaitBrief([] {
++      auto* ts = EngineShard::tlocal()->tiered_storage();
++      const uint64_t visited_before = ts->GetStats().total_offloading_visited;
++      SetFlag(&FLAGS_tiered_offload_scan_budget_us, 1'000'000);
++      ts->UpdateFromFlags();
++      ts->Heartbeat();
++      SetFlag(&FLAGS_tiered_offload_scan_budget_us, 0);
++      ts->UpdateFromFlags();
++
++      auto stats = ts->GetStats();
++      EXPECT_GT(stats.total_offloading_visited, visited_before);
++      return stats.total_offloading_stashes;
++    });
++  }
++
+   // src=[1,2] with offloaded BY weights (w_2 < w_1) and GET targets. uploads are disabled
+   pair<string, string> OffloadSortOperands() {
+     DisableUploads();
+@@ -708,6 +735,47 @@ TEST_F(PureDiskTSTest, OffloadingStrategy) {
+   }
  }
  
- void User::SetPasswordHash(std::string_view password, bool is_hashed) {
-@@ -103,10 +104,6 @@ void User::UnsetPassword(std::string_view password) {
-   password_hashes_.erase(StringSHA256(password));
- }
++// A value that was read from memory since the previous offloading pass must not be offloaded.
++TEST_F(PureDiskTSTest, MemoryHitsDelayOffloading) {
++  absl::FlagSaver saver;
++  SetFlag(&FLAGS_tiered_offload_scan_budget_us, 0);  // passes are run explicitly below
++  UpdateFromFlags();
++
++  // Offload the value and bring it back to memory with two reads
++  string value = BuildString(3000);
++  Run({"SET", "key", value});
++  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[0].tiered_entries == 1; });
++  Run({"GET", "key"});
++  Run({"GET", "key"});
++  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_uploads == 1; });
++
++  // The first pass clears the marks left by the disk reads
++  EXPECT_EQ(RunOffloadingPass(), 0u);
++
++  // Memory hits keep the value in memory
++  for (int i = 0; i < 3; i++) {
++    EXPECT_EQ(Run({"GET", "key"}), value);
++    EXPECT_EQ(RunOffloadingPass(), 0u);
++  }
++
++  // Offloaded once it is no longer accessed
++  EXPECT_EQ(RunOffloadingPass(), 1u);
++  ExpectConditionWithinTimeout([&] { return GetMetrics().db_stats[0].tiered_entries == 1; });
++
++  // Offloading passes don't affect the "accessed since creation" filter of SCAN
++  auto scan = Run({"SCAN", "0", "ATTR", "a"});
++  EXPECT_THAT(StrArray(scan.GetVec()[1]), ElementsAre("key"));
++
++  // Bring it back to memory. Memory hits don't delay offloading when memory is low.
++  Run({"GET", "key"});
++  EXPECT_EQ(GetMetrics().tiered_stats.total_uploads, 1u);
++  Run({"GET", "key"});
++  ExpectConditionWithinTimeout([&] { return GetMetrics().tiered_stats.total_uploads == 2; });
++  DisableUploads();
++  Run({"GET", "key"});
++  EXPECT_EQ(RunOffloadingPass(), 2u);
++}
++
+ // Same defect reached through DbSlice::AddOrUpdate instead of RENAME.
+ TEST_F(PureDiskTSTest, SortStoreOverOffloadedDestination) {
+   Run({"RPUSH", "src", "3", "1", "2"});  // small list, stays in memory
+@@ -2093,11 +2161,25 @@ TEST_F(TieredStorageTest, CoolQueueDoesNotBlockUpload) {
+       << "cool pile should dwarf the deficit and be reclaimable";
+   const size_t uploads_before = GetMetrics().tiered_stats.total_uploads;
  
--void User::SetNamespace(const std::string& ns) {
--  namespace_ = ns;
--}
--
- void User::SetSelectDb(std::optional<size_t> db) {
-   if (db) {
-     db_ = *db;
-```
+-  // Access the fully-external values twice each (two touches trigger an upload).
+-  for (int rep = 0; rep < 2; rep++) {
+-    for (int i = 0; i < kExt; i++)
+-      EXPECT_EQ(Run({"GET", absl::StrCat("ext:", i)}), value);
+-  }
++  // The first read only marks the values, so it must not evict any cool entries.
++  for (int i = 0; i < kExt; i++)
++    EXPECT_EQ(Run({"GET", absl::StrCat("ext:", i)}), value);
++  EXPECT_EQ(view().cool_bytes, before.cool_bytes);
++  EXPECT_EQ(GetMetrics().tiered_stats.total_uploads, uploads_before);
++
++  // If dropping all cool entries can't make enough room, they are kept and nothing is uploaded.
++  SetFlag(&FLAGS_tiered_upload_threshold, 1.0f);
 
-**File**: `src/server/acl/user.h` (modified, +3/-3)
-```diff
-@@ -80,7 +80,9 @@ class User final {
- 
-     // DFLY specific
-     std::optional<size_t> select_db;
--    std::string ns;
-+    // if nullopt, the existing namespace is preserved
-+    // if "", namespace is set to default ns
-+    std::optional<std::string> ns;
-   };
- 
-   using CategoryChange = uint32_t;
-@@ -176,8 +178,6 @@ class User final {
-   // For ACL pub/sub
-   void SetPubSub(std::vector<UpdatePubSub> pub_sub);
- 
--  void SetNamespace(const std::string& ns);
--
-   void SetSelectDb(std::optional<size_t> db);
- 
-   // Set NOPASS and remove all passwords
-```
-
-**File**: `tests/dragonfly/acl_family_test.py` (modified, +41/-6)
-```diff
-@@ -376,26 +376,33 @@ async def test_good_acl_file(df_factory, tmp_dir):
- 
-     await client.execute_command("ACL SETUSER roy ON >mypass +@string +hset $1")
-     await client.execute_command("ACL SETUSER shahar >mypass +@set $2")
--    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3")
-+    await client.execute_command("ACL SETUSER vlad ~foo ~bar* +@string $3 NAMESPACE:team")
-+    vlad_rule = "user vlad off ~foo ~bar* resetchannels -@all +@string $3 namespace:TEAM"
- 
-     result = await client.execute_command("ACL LIST")
-     assert 4 == len(result)
-     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
-     assert "user shahar off #ea71c25a7a60224 resetchannels -@all +@set $2" in result
--    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
-+    assert vlad_rule in result
-     assert "user default on nopass ~* &* +@all $all" in result
- 
-     result = await client.execute_command("ACL DELUSER shahar")
-     assert result == 1
- 
--    result = await client.execute_command("ACL SAVE")
-+    await client.execute_command("ACL SAVE")
- 
--    result = await client.execute_command("ACL LOAD")
-+    # A failed save must leave the previous file intact.
-+    for name in ("two words", "two\nlines", "trailing\r"):
-+        await client.execute_command("ACL", "SETUSER", "vlad", f"NAMESPACE:{name}")
-+        with pytest.raises(redis.exceptions.ResponseError, match="Cannot save namespace"):
-+            await client.execute_command("ACL SAVE")
-+
-+    await client.execute_command("ACL LOAD")
- 
-     result = await client.execute_command("ACL LIST")
-     assert 3 == len(result)
-     assert "user roy on #ea71c25a7a60224 resetchannels -@all +@string +hset $1" in result
--    assert "user vlad off ~foo ~bar* resetchannels -@all +@string $3" in result
-+    assert vlad_rule in result
-     assert "user default on nopass ~* &* +@all $all" in result
- 
- 
-@@ -472,9 +479,11 @@ async def connect(user):
-     moved_reader, moved_writer = await connect("moved")
-     gone_reader, gone_writer = await connect("gone")
- 
-+    # The last record for kept omits NAMESPACE, so it uses the default namespace.
-     with open(acl, "w") as f:
-         f.write(
-             "user default on nopass ~* +@all\n"
-+            "user kept on >pass NAMESPACE:other ~* +@all\n"
-             "user kept on >pass ~* -@all +ping\n"
-             "user moved on >pass NAMESPACE:other ~* +@all\n"
-         )
-@@ -806,7 +815,33 @@ async def test_namespaces(df_server):
- 
-     roman = df_server.client()
-     assert await roman.execute_command("AUTH roman roman_pass") == "OK"
--    assert await roman.execute_command("GET foo") == None
-+    assert await roman.execute_command("GET foo") is None
-+
-+    # An unrelated update must preserve the namespace for both existing and new connections.
-+    client_id = await adi.client_id()
-+    await admin.execute_command("ACL SETUSER adi +get")
-+    async with df_server.client(username="adi", password="adi_pass") as fresh:
-+        assert await fresh.get("foo") == "bar2"
-+    await admin.execute_command("ACL SETUSER adi NAMESPACE:ns1")
-+    assert await adi.client_id() == client_id
-+
-+    async def move_adi(client, namespace):
-+        old_id = await client.client_id()
-+        await admin.execute_command(f"ACL SETUSER adi NAMESPACE:{namespace}")
-+
-+        # SETUSER replies before disconnecting clients. Check the old ID in case of a reconnect.
-+        @assert_eventually
-+        async def disconnected():
-+            assert all(int(c["id"]) != old_id for c in await admin.client_list())
-+
-+        await disconnected()
-+
-+    await move_adi(adi, "ns2")
-+    async with df_server.client(username="adi", password="adi_pass") as moved:
-+        assert await moved.get("foo") is None
-+        await move_adi(moved, "")
-+    async with df_server.client(username="adi", password="adi_pass") as restored:
-+        assert await restored.get("foo") == "admin"
- 
- 
- async def test_default_user_bug(df_server):
 ```
 
 ---
 
-### Incident Patch 2: `6f31e445` (2026-12-25)
-**Commit Message**: fix(cms): return error on wrong-type destination in CMS.MERGE (#8928)
+### Incident Patch 2: `c51e3382` (2026-12-28)
+**Commit Message**: fix(stream): do not scan the whole stream for an empty XREVRANGE (#9028)
 
-CmdMerge only checked write_result for KEY_NOTFOUND and INVALID_VALUE,
-falling through to SendOk() when FindMutable returned WRONG_TYPE.
-Forward any remaining non-OK write_result to SendError().
+* fix(stream): do not scan the whole stream for an empty XREVRANGE
 
-Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
+When the end of a reverse range precedes the first entry, streamIteratorStart fell back to the
+tail of the stream, and an explicit 0-0 end went there directly. streamIteratorGetID then walked
+every entry backwards only to return an empty reply, and COUNT did not bound the scan. On a
+release build, such an XREVRANGE took 41 ms on a stream with 1M entries.
 
-**File**: `src/server/cms_family.cc` (modified, +3/-0)
+Seek to the last node at or before any given end, and leave the iterator at EOF when there is
+none. Start from the tail only when no end is given. Replies do not change.
+
+OpRangeFromConsumerPEL compared the big-endian radix tree key with the end ID in host byte order.
+Use end_key, which already holds the encoded end.
+
+This has no visible effect today: the only caller always passes the maximum ID as the end, which has the same bytes in either order.
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+**File**: `src/redis/t_stream.c` (modified, +3/-2)
 ```diff
-@@ -495,6 +495,9 @@ void CmdMerge(CmdArgParser parser, CommandContext* cmd_cntx) {
-   if (write_result == OpStatus::INVALID_VALUE) {
-     return rb->SendError("CMS: dimension mismatch");
-   }
-+  if (write_result != OpStatus::OK) {
-+    return rb->SendError(write_result);
-+  }
-   return rb->SendOk();
- }
+@@ -174,9 +174,10 @@ void streamIteratorStart(streamIterator *si, stream *s, streamID *start, streamI
+             raxSeek(&si->ri, "^", NULL, 0);
+         }
+     } else {
+-        if (end && (end->ms || end->seq)) {
++        if (end) {
++            /* If no node starts at or before 'end', the range is empty: leave the iterator at EOF
++             * instead of scanning the whole stream backwards from the tail. */
+             raxSeek(&si->ri, "<=", (unsigned char *)si->end_key, sizeof(si->end_key));
+-            if (raxEOF(&si->ri)) raxSeek(&si->ri, "$", NULL, 0);
+         } else {
+             raxSeek(&si->ri, "$", NULL, 0);
+         }
+```
+
+**File**: `src/server/stream_family.cc` (modified, +1/-1)
+```diff
+@@ -1432,7 +1432,7 @@ OpResult<RecordVec> OpRangeFromConsumerPEL(const OpArgs& op_args, string_view ke
+   raxSeek(&ri, ">=", start_key, sizeof(start_key));
+   size_t ecount = 0;
+   while (raxNext(&ri) && (!opts.count || ecount < opts.count)) {
+-    if (memcmp(ri.key, &send, ri.key_len) > 0)
++    if (memcmp(ri.key, end_key, ri.key_len) > 0)
+       break;
+     streamID id;
  
 ```
 
-**File**: `src/server/cms_family_test.cc` (modified, +4/-0)
+**File**: `src/server/stream_family_test.cc` (modified, +35/-0)
 ```diff
-@@ -144,6 +144,10 @@ TEST_F(CmsFamilyTest, Merge) {
-   resp = Run("cms.merge noexist 1 A");
-   EXPECT_THAT(resp, ErrArg("CMS: key does not exist"));
+@@ -4,6 +4,10 @@
  
-+  Run({"set", "wrong_type_dest", "foo"});
-+  resp = Run("cms.merge wrong_type_dest 1 A");
-+  EXPECT_THAT(resp, ErrArg("WRONGTYPE"));
+ #include "server/stream_family.h"
+ 
++extern "C" {
++#include "redis/stream.h"
++}
 +
-   resp = Run("cms.merge C 0 A");
-   EXPECT_THAT(resp, ErrArg("CMS: wrong number of keys"));
+ #include "base/flags.h"
+ #include "base/gtest.h"
+ #include "base/logging.h"
+@@ -135,6 +139,37 @@ TEST_F(StreamFamilyTest, Range) {
+   sub1 = sub_arr[1].GetVec();
+   EXPECT_THAT(sub0, ElementsAre("1-1", ArrLen(2)));
+   EXPECT_THAT(sub1, ElementsAre("1-0", ArrLen(2)));
++
++  // The end precedes the first entry.
++  EXPECT_THAT(Run({"xrevrange", "key", "0-5", "-"}), ArrLen(0));
++  EXPECT_THAT(Run({"xrevrange", "key", "0-0", "-"}), ArrLen(0));
++
++  // The end equals the first entry.
++  resp = Run({"xrevrange", "key", "1-0", "-"});
++  EXPECT_THAT(resp, RespElementsAre(RespElementsAre("1-0", RespElementsAre("f1", "v1"))));
++
++  // The replies above do not show how much of the stream was scanned. Check that a reverse iterator
++  // whose end precedes the first entry starts at EOF rather than at the tail.
++  const ShardId sid = Shard("key", shard_set->size());
++  shard_set->Await(sid, [sid] {
++    auto& db_slice = namespaces->GetDefaultNamespace().GetDbSlice(sid);
++    auto it = db_slice.GetDBTable(0)->prime.Find("key"sv);
++    ASSERT_TRUE(IsValid(it));
++    stream* s = static_cast<stream*>(it->second.RObjPtr());
++
++    auto starts_at_eof = [s](streamID end) {
++      streamID start{.ms = 0, .seq = 0};
++      streamIterator si;
++      streamIteratorStart(&si, s, &start, &end, /*rev=*/1);
++      bool eof = raxEOF(&si.ri);
++      streamIteratorStop(&si);
++      return eof;
++    };
++
++    EXPECT_TRUE(starts_at_eof({.ms = 0, .seq = 5}));
++    EXPECT_TRUE(starts_at_eof({.ms = 0, .seq = 0}));
++    EXPECT_FALSE(starts_at_eof({.ms = 1, .seq = 0}));
++  });
+ }
  
+ TEST_F(StreamFamilyTest, GroupCreate) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9028** (2026-12-28): fix(stream): do not scan the whole stream for an empty XREVRANGE (@romange)
+- **PR #9027** (2026-12-27): fix(facade): replace line breaks in error replies and logged errors (@romange)
+- **PR #9026** (2026-12-28): fix(tiering): keep recently read values and cool entries in memory (@romange)
 - **PR #9025** (2026-12-25): test(stream): do not let a host stall fail XReadGroupBlockWakeOnInvalidatedStream (@romange)
 - **PR #9019** (2026-12-25): fix(ACL): Fix unexpected namespace changes (@abhijat)
 - **PR #9018** (closed): fix(ACL): Evict user connections after rule update (@abhijat)
-- **PR #9016** (2026-12-23): backport(v2.2): More metrics about file growth + cancellation tracking (@dranikpg)
-- **PR #9015** (2026-12-23): fix(tiering): More metrics about file growth + cancellation tracking (@dranikpg)
-- **PR #9014** (2026-12-24): fix(json): handle nested and repeated matches of recursive paths (@vyavdoshenko)
 
 ---
 
@@ -2704,26 +2739,24 @@ Signed-off-by: aseeb shibin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ACL): Fix unexpected namespace changes
+## X. tiering): keep recently read values and cool entries in memory
 
 **RULE**:
-When implementing operations in `docs/namespaces.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/db_slice.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f780612`: ACL): Fix unexpected namespace changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `49a46dbf`: tiering): keep recently read values and cool entries in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/namespaces.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/db_slice.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-`ACL SETUSER` preserves the user's namespace when you omit `NAMESPACE:`. An empty name
-(`NAMESPACE:`) moves the user back to the default namespace. Changing the namespace closes the
-user's existing connections so that the next authentication selects the new namespace.
-
-`ACL SAVE` stores namespace names as single tokens. It rejects names containing a space or line
-feed, or ending in a carriage return.
+  // Tiering tracks recency on the value and ages it during offloading, whereas the key mark is
+  // permanent. Values on disk are marked by the read itself once it completes.
+  if (!pv.IsExternal())
+    pv.SetTouched(true);
 
 ```
 
@@ -2734,7 +2767,7 @@ feed, or ending in a carriage return.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f780612` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `49a46dbf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

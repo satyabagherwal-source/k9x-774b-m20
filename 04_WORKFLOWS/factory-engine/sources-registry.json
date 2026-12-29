@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T06:27:57.569Z",
-    "lastVerified": "2026-12-29T06:27:57.569Z",
+    "lastChecked": "2026-12-29T06:46:30.790Z",
+    "lastVerified": "2026-12-29T06:46:30.790Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T05:43:23.165Z",
+    "lastChecked": "2026-12-29T06:46:22.846Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T05:43:23.165Z"
+    "lastVerified": "2026-12-29T06:46:22.846Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -541,9 +541,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-27T22:25:29.761Z",
+    "lastChecked": "2026-12-29T06:46:17.895Z",
     "revisionIdentifier": "bca22474",
-    "lastVerified": "2026-12-27T22:25:29.761Z"
+    "lastVerified": "2026-12-29T06:46:17.895Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -1254,8 +1254,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T22:39:29.798Z",
-    "lastVerified": "2026-12-28T22:39:29.798Z",
+    "lastChecked": "2026-12-29T06:46:18.034Z",
+    "lastVerified": "2026-12-29T06:46:18.034Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4392,11 +4392,21 @@
     "lastVerified": "2026-12-28T21:01:07.044Z"
   },
   "transact-rs-sqlx": {
-    "name": "sqlx",
+    "name": "transact-rs/sqlx",
     "officialUrl": "https://github.com/transact-rs/sqlx",
-    "lastChecked": "2026-12-27T05:04:35.733Z",
-    "revisionIdentifier": "b509740f",
-    "lastVerified": "2026-12-27T05:04:35.733Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T06:46:11.799Z",
+    "lastVerified": "2026-12-29T06:46:11.799Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-transact-rs-sqlx",
+    "contentHash": "db1de71dcaa57b196a369a8f1e815a4a89e1bd495edb6553ce537e183170f33e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-zai-org-glm-5.2": {
     "name": "zai-org/GLM-5.2",
@@ -6485,14 +6495,14 @@
     "officialUrl": "https://github.com/dragonflydb/dragonfly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-27T19:11:36.778Z",
-    "lastVerified": "2026-12-27T19:11:36.778Z",
+    "lastChecked": "2026-12-29T06:46:23.890Z",
+    "lastVerified": "2026-12-29T06:46:23.890Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "a3e35597a6cbbddc7ba3345faf5466a246a30b644a2ba69e46bf7c93b9da4370",
+    "contentHash": "2315aff3be71936b17b8129fe7f5607b9ba074908f50606fe1bd853008c2fb94",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9961,5 +9971,19 @@
     "lastChecked": "2026-12-29T06:26:29.465Z",
     "revisionIdentifier": "dfb23ea5",
     "lastVerified": "2026-12-29T06:26:29.465Z"
+  },
+  "webrecorder-pywb": {
+    "name": "pywb",
+    "officialUrl": "https://github.com/webrecorder/pywb",
+    "lastChecked": "2026-12-29T06:46:10.364Z",
+    "revisionIdentifier": "2e227f23",
+    "lastVerified": "2026-12-29T06:46:10.364Z"
+  },
+  "johnbean393-sidekick": {
+    "name": "Sidekick",
+    "officialUrl": "https://github.com/johnbean393/Sidekick",
+    "lastChecked": "2026-12-29T06:46:12.841Z",
+    "revisionIdentifier": "83b3e6e0",
+    "lastVerified": "2026-12-29T06:46:12.841Z"
   }
 }
