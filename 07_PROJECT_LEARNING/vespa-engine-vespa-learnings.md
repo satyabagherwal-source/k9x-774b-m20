@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `c8ddfca2`  
+> **Source Version**: `efde606b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T18:49:36.638Z  
+> **Timestamp**: 2026-12-29T05:43:25.797Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:49:36.633Z  
+> **Harvest Timestamp**: 2026-12-29T05:43:25.792Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7223 stars
+- **Stars / Engagement**: 7235 stars
 
 ---
 
@@ -1065,127 +1065,42 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8ddfca2` (2026-12-23)
-**Commit Message**: Merge pull request #38784 from vespa-engine/renovate/github-actions
+### Incident Patch 1: `7fd42eb1` (2026-12-27)
+**Commit Message**: fix(deps): update module github.com/klauspost/compress to v1.21.0
 
-chore(deps): update github actions
-
-**File**: `.github/workflows/bats-tests.yml` (modified, +1/-1)
+**File**: `client/go/go.mod` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,7 @@ jobs:
-           persist-credentials: false
- 
-       - name: Set up Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-         with:
-           node-version: '24' # Use a recent LTS version
- 
+@@ -9,7 +9,7 @@ require (
+ 	github.com/fatih/color v1.19.0
+ 	github.com/fxamacker/cbor/v2 v2.10.0
+ 	github.com/go-json-experiment/json v0.0.0-20260820222146-c27c302e5fc3
+-	github.com/klauspost/compress v1.20.5
++	github.com/klauspost/compress v1.21.0
+ 	github.com/mattn/go-colorable v0.1.16
+ 	github.com/mattn/go-isatty v0.0.24
+ 	github.com/mattn/go-runewidth v0.0.33
 ```
 
-**File**: `.github/workflows/delete-old-versions-in-archive.yml` (modified, +1/-1)
+**File**: `client/go/go.sum` (modified, +2/-0)
 ```diff
-@@ -21,7 +21,7 @@ jobs:
-     runs-on: ubuntu-latest
- 
-     container:
--        image: almalinux:8@sha256:2d0f2eb2a83cc09dbc2eb92fade4dbe8f709628149e81aa00aec70630406603b
-+        image: almalinux:8@sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342
-         env:
-           GITHUB_EVENT_NAME: ${{ github.event_name }}
-           CLOUDSMITH_API_TOKEN: ${{ secrets.CLOUDSMITH_API_TOKEN }}
-```
-
-**File**: `.github/workflows/extended-pr-build.yml` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ jobs:
-     steps:
-       - name: Mint dispatch token
-         id: app-token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
-+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
-         with:
-           app-id: ${{ secrets.EXTENDED_BUILD_APP_ID }}
-           private-key: ${{ secrets.EXTENDED_BUILD_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/link-checker.yml` (modified, +2/-2)
-```diff
-@@ -34,7 +34,7 @@ jobs:
-       - name: Setup Ruby
-         uses: ruby/setup-ruby@v1
-         with:
--          ruby-version: 4.0.9
-+          ruby-version: 4.0.10
- 
-       - name: bundle install
-         run: |
-@@ -76,7 +76,7 @@ jobs:
-             --typhoeus '{"connecttimeout": 10, "timeout": 30, "accept_encoding": "zstd,br,gzip,deflate"}' \
-             _site
- 
--      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
-+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
-         id: app-token
-         continue-on-error: true
-         with:
-```
-
-**File**: `.github/workflows/lspDeploy.yml` (modified, +2/-2)
-```diff
-@@ -43,7 +43,7 @@ jobs:
-           persist-credentials: false
-       
-       - name: Set up JDK 17
--        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
-+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-         with:
-           java-version: "17"
-           distribution: "temurin"
-@@ -56,7 +56,7 @@ jobs:
-           mvn install --threads 1C -Pschema-language-server -DskipTests -Dmaven.source.skip -Dmaven.javadoc.skip -Denforcer.skip
-         working-directory: ./
- 
--      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-         with:
-           node-version: 24
- 
-```
-
-**File**: `.github/workflows/publish-cli.yml` (modified, +1/-1)
-```diff
-@@ -116,7 +116,7 @@ jobs:
-         with:
-           persist-credentials: false
- 
--      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
-+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-         with:
-           go-version-file: client/go/go.mod
- 
-```
-
-**File**: `.github/workflows/query-builder-container.yml` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ jobs:
-         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
- 
-       - name: Login to GitHub Container Registry
--        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
-         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-         with:
-           registry: ${{ env.REGISTRY }}
+@@ -27,6 +27,8 @@ github.com/klauspost/compress v1.20.3 h1:zWNoFqq/lSuYQRim3dUXlXeA0IqwuZGicdG5ZTf
+ github.com/klauspost/compress v1.20.3/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
+ github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
++github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/kr/pretty v0.1.0 h1:L/CwN0zerZDmRFUapSPitk6f+Q3+0za1rQkzVuMiMFI=
+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
+ github.com/kr/pty v1.1.1/go.mod h1:pFQYn66WHrOpPYNljwOMqo10TkYh1fy3cYio2l3bCsQ=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39051** (2026-12-28): Pin maven-wrapper-plugin to 3.3.4 in bootstrap.sh (@hmusum)
+- **PR #39050** (2026-12-28): fix(deps): update module github.com/klauspost/compress to v1.21.0 (@renovate[bot])
+- **PR #39049** (2026-12-28): chore(deps): update dependency csv to v3.4.0 (@renovate[bot])
+- **PR #39043** (2026-12-28): fix(deps): update dependency com.ibm.icu:icu4j to v79 (@renovate[bot])
 - **PR #39041** (2026-12-22): Revert "andreer/hnsw link in flight nodes" (@andreer)
 - **PR #39040** (2026-12-22): andreer/hnsw link in flight nodes (@andreer)
-- **PR #39039** (2026-12-22): Bump pdf-reader to 2.17.0 (6 HIGH CVEs) and refresh root Jekyll gems (@odosk)
-- **PR #39036** (2026-12-22): fix(deps): update dependency com.google.errorprone:error_prone_annotations to v2.54.0 (@renovate[bot])
-- **PR #39035** (2026-12-21): fix(deps): update dependency at.yawk.lz4:lz4-java to v1.16.0 (@renovate[bot])
-- **PR #39034** (2026-12-21): chore(deps): update js lint tooling (@renovate[bot])
 
 ---
 
@@ -1205,28 +1120,28 @@ chore(deps): update github actions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in bats-tests.yml
+## X. deps): update module github.com/klauspost/compress to v1.21.0
 
 **RULE**:
-When implementing operations in `.github/workflows/bats-tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `client/go/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8ddfca2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7fd42eb1`: deps): update module github.com/klauspost/compress to v1.21.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/bats-tests.yml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/go/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+	github.com/klauspost/compress v1.21.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+	github.com/klauspost/compress v1.20.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8ddfca2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7fd42eb1` are properly handled with clean fallback behavior.

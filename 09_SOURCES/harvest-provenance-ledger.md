@@ -22540,3 +22540,5 @@ Every entry in this ledger must capture:
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `84bb0825` | Multi-dimensional audit evidence | 2026-12-29T04:51:40.082Z |
 | `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `b3995839` | Multi-dimensional audit evidence | 2026-12-29T05:11:42.280Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `cc534b00` | Multi-dimensional audit evidence | 2026-12-29T05:28:41.579Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `527ea154` | Multi-dimensional audit evidence | 2026-12-29T05:43:15.601Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `efde606b` | Multi-dimensional audit evidence | 2026-12-29T05:43:27.946Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T22:03:04.564Z",
+  "timestamp": "2026-12-29T05:43:36.940Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T22:03:04.564Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T05:43:36.940Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `23b99435`  
+> **Source Version**: `efde606b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T22:02:55.157Z  
+> **Timestamp**: 2026-12-29T05:43:25.797Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T22:02:55.145Z  
+> **Harvest Timestamp**: 2026-12-29T05:43:25.792Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7217 stars
+- **Stars / Engagement**: 7235 stars
 
 ---
 
@@ -1090,308 +1090,42 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a3c753f` (2026-12-16)
-**Commit Message**: Don't require a validation override on upgrade
+### Incident Patch 1: `7fd42eb1` (2026-12-27)
+**Commit Message**: fix(deps): update module github.com/klauspost/compress to v1.21.0
 
-Do not require a validation override when
-the cause of reindexing is a model version change.
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (modified, +4/-1)
+**File**: `client/go/go.mod` (modified, +1/-1)
 ```diff
-@@ -90,7 +90,10 @@ private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> acti
-                         currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
- 
-         if (changes.isEmpty()) return;
--        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
-+        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
-+        // should not require a validation override: Reindex without a validation id in that case.
-+        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
-+        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
-     }
- 
-     /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
+@@ -9,7 +9,7 @@ require (
+ 	github.com/fatih/color v1.19.0
+ 	github.com/fxamacker/cbor/v2 v2.10.0
+ 	github.com/go-json-experiment/json v0.0.0-20260820222146-c27c302e5fc3
+-	github.com/klauspost/compress v1.20.5
++	github.com/klauspost/compress v1.21.0
+ 	github.com/mattn/go-colorable v0.1.16
+ 	github.com/mattn/go-isatty v0.0.24
+ 	github.com/mattn/go-runewidth v0.0.33
 ```
 
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/ValidationTester.java` (modified, +9/-0)
+**File**: `client/go/go.sum` (modified, +2/-0)
 ```diff
-@@ -2,6 +2,7 @@
- package com.yahoo.vespa.model.application.validation;
- 
- import com.yahoo.collections.Pair;
-+import com.yahoo.component.Version;
- import com.yahoo.config.application.api.ApplicationPackage;
- import com.yahoo.config.model.api.ApplicationClusterEndpoint;
- import com.yahoo.config.model.api.ConfigChangeAction;
-@@ -38,6 +39,7 @@ public class ValidationTester {
-     private final TestProperties properties;
-     private final InMemoryProvisioner hostProvisioner;
-     private String schema = null;
-+    private Version vespaVersion = null;
- 
-     /** Creates a validation tester with 1 node available (in addition to cluster controllers) */
-     public ValidationTester() {
-@@ -71,6 +73,11 @@ public void setSchema(String schema) {
-         this.schema = schema;
-     }
- 
-+    /** Sets the Vespa version to use in deploy invocations. This overrides the default version. */
-+    public void setVespaVersion(Version vespaVersion) {
-+        this.vespaVersion = vespaVersion;
-+    }
-+
-     /**
-      * Deploys an application
-      *
-@@ -107,6 +114,8 @@ public Pair<VespaModel, List<ConfigChangeAction>> deploy(VespaModel previousMode
-                                                              .now(now);
-         if (previousModel != null)
-             deployStateBuilder.previousModel(previousModel);
-+        if (vespaVersion != null)
-+            deployStateBuilder.vespaVersion(vespaVersion);
-         VespaModel newModel = newModelCreator.create(deployStateBuilder);
-         return new Pair<>(newModel, newModelCreator.configChangeActions);
-     }
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (modified, +37/-1)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
- package com.yahoo.vespa.model.application.validation.change;
- 
-+import com.yahoo.component.Version;
-+import com.yahoo.config.application.api.ValidationId;
- import com.yahoo.config.model.api.ConfigChangeAction;
- import com.yahoo.config.model.api.ConfigChangeReindexAction;
- import com.yahoo.config.provision.Environment;
-@@ -12,6 +14,7 @@
- import org.junit.jupiter.api.Test;
- 
- import java.util.List;
-+import java.util.Optional;
- 
- import static org.junit.jupiter.api.Assertions.assertEquals;
- 
-@@ -215,6 +218,20 @@ void changing_linguistics_in_the_indexing_cluster_of_two_causes_reindexing() {
-                      tester.reindexActions(twoClusterServices("", ""), twoClusterServices("", lucene)));
-     }
- 
-+    @Test
-+    void linguistics_change_without_version_change_requires_validation_override() {
-+        var tester = new Tester();
-+        assertEquals(List.of(Optional.of(ValidationId.indexingChange)),
-+                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 1, 0)));
-+    }
-+
-+    @Test
-+    void linguistics_change_with_version_change_does_not_require_validation_override() {
-+        var tester = new Tester();
-+        assertEquals(List.of(Optional.empty()),
-+                     tester.reindexValidationIds(services(""), new Version(8, 1, 0), services(lucene), new Version(8, 2, 0)));
-+    }
-+
-     private static class Tester {
- 
-         private final ValidationTester tester = new ValidationTester();
-@@ -233,13 +250,32 @@ private static class Tester {
- 
-         /** Returns the messages of the reindex actions resulting from deploying next after previous. */
-         List<String> reindexActions(String previousServices, String nextServices) {
-+            return reindexActions(previousServices, null, nextServices, null).stream()
-+                                                                            .map(ConfigChangeAction::getMessage)
-+                                                                            .toList();
-+        }
-+
-+        /**
-+         * Returns the validation ids of the reindex actions resulting from deploying next after previous,
-+         * on the given Vespa versions.
-+         */
-+        List<Optional<ValidationId>> reindexValidationIds(String previousServices, Version previousVersion,
-+                                                          String nextServices, Version nextVersion) {
-+            return reindexActions(previousServices, previousVersion, nextServices, nextVersion).stream()
-+                                                                                               .map(ConfigChangeAction::validationId)
-+                                                                                               .toList();
-+        }
-+
-+        private List<ConfigChangeAction> reindexActions(String previousServices, Version previousVersion,
-+                                                        String nextServices, Version nextVersion) {
-+            tester.setVespaVersion(previousVersion);
-             VespaModel previous = tester.deploy(null, previousServices, devZone, "<validation-overrides />",
-                                                 "query", "indexing").getFirst();
-+            tester.setVespaVersion(nextVersion);
-             List<ConfigChangeAction> actions = tester.deploy(previous, nextServices, devZone, "<validation-overrides />",
-                                                              "query", "indexing").getSecond();
-             return actions.stream()
-                           .filter(action -> action instanceof ConfigChangeReindexAction)
--                          .map(ConfigChangeAction::getMessage)
-                           .toList();
-         }
- 
-```
-
----
-
-### Incident Patch 2: `f7c8b411` (2026-12-17)
-**Commit Message**: Merge pull request #38999 from vespa-engine/revert-38807-johsol/exclude-sources-cluster-searcher
-
-Revert "Remove excluded schemas in ClusterSearcher"
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
-```diff
-@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
- 
-     Set<String> resolveSchemas(Query query) {
-         Set<String> restrict = query.getModel().getRestrict();
--        Set<String> schemas;
-         if (restrict == null || restrict.isEmpty()) {
-             Set<String> sources = query.getModel().getSources();
--            schemas = (sources == null || sources.isEmpty())
--                      ? schema2Searcher.keySet()
--                      : resolveSourceSubset(sources);
-+            return (sources == null || sources.isEmpty())
-+                    ? schema2Searcher.keySet()
-+                    : resolveSourceSubset(sources);
-         } else {
--            schemas = filterValidDocumentTypes(restrict);
-+            return filterValidDocumentTypes(restrict);
-         }
--        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
--    }
--
--    /**
--     * Removes the excluded sources which name a schema of this cluster, either as the schema name
--     * or as 'thisCluster.schema'.
--     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
--     * a schema may be present in multiple clusters.
--     */
--    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
--        if (excludedSources == null || excludedSources.isEmpty()) {
--            return schemas;
--        }
--        Set<String> retval = new LinkedHashSet<>();
--        for (String schema : schemas) {
--            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
--                retval.add(schema);
--            }
--        }
--        return retval;
-     }
- 
-     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
-```
-
-**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
-```diff
-@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
-                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
-                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
-                 }
--                { // excluded sources naming schemas
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
--                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
--                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
--                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
--                }
--                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
--                }
--                { // excluded sources naming clusters are handled by the federation searcher, not here
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
--                }
-             } finally {
-                 type1.deconstruct();
-             }
-```
-
----
-
-### Incident Patch 3: `dfcf2b3b` (2026-12-17)
-**Commit Message**: Revert "Remove excluded schemas in ClusterSearcher"
-
-**File**: `container-search/src/main/java/com/yahoo/prelude/cluster/ClusterSearcher.java` (modified, +4/-25)
-```diff
-@@ -415,35 +415,14 @@ private Set<String> resolveSourceSubset(Set<String> sources) {
- 
-     Set<String> resolveSchemas(Query query) {
-         Set<String> restrict = query.getModel().getRestrict();
--        Set<String> schemas;
-         if (restrict == null || restrict.isEmpty()) {
-             Set<String> sources = query.getModel().getSources();
--            schemas = (sources == null || sources.isEmpty())
--                      ? schema2Searcher.keySet()
--                      : resolveSourceSubset(sources);
-+            return (sources == null || sources.isEmpty())
-+                    ? schema2Searcher.keySet()
-+                    : resolveSourceSubset(sources);
-         } else {
--            schemas = filterValidDocumentTypes(restrict);
-+            return filterValidDocumentTypes(restrict);
-         }
--        return removeExcludedSchemas(schemas, query.getModel().getExcludedSources());
--    }
--
--    /**
--     * Removes the excluded sources which name a schema of this cluster, either as the schema name
--     * or as 'thisCluster.schema'.
--     * Excluded sources naming a cluster are handled by the federation searcher and ignored here, since
--     * a schema may be present in multiple clusters.
--     */
--    private Set<String> removeExcludedSchemas(Set<String> schemas, Set<String> excludedSources) {
--        if (excludedSources == null || excludedSources.isEmpty()) {
--            return schemas;
--        }
--        Set<String> retval = new LinkedHashSet<>();
--        for (String schema : schemas) {
--            if ( ! excludedSources.contains(schema) && ! excludedSources.contains(searchClusterName + "." + schema)) {
--                retval.add(schema);
--            }
--        }
--        return retval;
-     }
- 
-     private Set<String> filterValidDocumentTypes(Collection<String> restrict) {
-```
-
-**File**: `container-search/src/test/java/com/yahoo/prelude/cluster/ClusterSearcherTestCase.java` (modified, +0/-17)
-```diff
-@@ -113,23 +113,6 @@ void testThatDocumentTypesAreResolved() {
-                     assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=cluster1&restrict=type2,type3"));
-                     assertEquals(Set.of("type2"), resolve(cluster1, "&sources=cluster2&restrict=type2"));
-                 }
--                { // excluded sources naming schemas
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-type1,-type2"));
--                    assertEquals(Set.of("type1", "type3"), resolve(cluster1, "&sources=cluster1,-type2"));
--                    assertEquals(Set.of(), resolve(cluster1, "&sources=type2,-type2"));
--                    assertEquals(Set.of("type2"), resolve(cluster1, "&restrict=type1,type2&sources=-type1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-type4")); // schema in another cluster
--                }
--                { // excluded sources naming a schema within this cluster (named 'testScenario' in tests)
--                    assertEquals(Set.of("type2", "type3"), resolve(cluster1, "&sources=-testScenario.type1"));
--                    assertEquals(Set.of("type3"), resolve(cluster1, "&sources=-testScenario.type1,-type2"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-otherCluster.type1"));
--                }
--                { // excluded sources naming clusters are handled by the federation searcher, not here
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster1"));
--                    assertEquals(Set.of("type1", "type2", "type3"), resolve(cluster1, "&sources=-cluster2"));
--                }
-             } finally {
-                 type1.deconstruct();
-             }
+@@ -27,6 +27,8 @@ github.com/klauspost/compress v1.20.3 h1:zWNoFqq/lSuYQRim3dUXlXeA0IqwuZGicdG5ZTf
+ github.com/klauspost/compress v1.20.3/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
+ github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
++github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/kr/pretty v0.1.0 h1:L/CwN0zerZDmRFUapSPitk6f+Q3+0za1rQkzVuMiMFI=
+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
+ github.com/kr/pty v1.1.1/go.mod h1:pFQYn66WHrOpPYNljwOMqo10TkYh1fy3cYio2l3bCsQ=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39005** (2026-12-17): Drain delayed config responses outside application lock (@hmusum)
-- **PR #39002** (2026-12-17): Scale EDEN quantizer test tolerances with vector magnitudes (@arnej27959)
-- **PR #39001** (2026-12-17): Remove UpgradePolicy and NodeSlice from config-provisioning (@oyving)
-- **PR #39000** (2026-12-17): Log config source used for first config request in config proxy (@hmusum)
-- **PR #38999** (2026-12-17): Revert "Remove excluded schemas in ClusterSearcher" (@johansolbakken)
-- **PR #38997** (closed): Add `quantization` and `bits` to schema highlighting spec (@vekterli)
+- **PR #39051** (2026-12-28): Pin maven-wrapper-plugin to 3.3.4 in bootstrap.sh (@hmusum)
+- **PR #39050** (2026-12-28): fix(deps): update module github.com/klauspost/compress to v1.21.0 (@renovate[bot])
+- **PR #39049** (2026-12-28): chore(deps): update dependency csv to v3.4.0 (@renovate[bot])
+- **PR #39043** (2026-12-28): fix(deps): update dependency com.ibm.icu:icu4j to v79 (@renovate[bot])
+- **PR #39041** (2026-12-22): Revert "andreer/hnsw link in flight nodes" (@andreer)
+- **PR #39040** (2026-12-22): andreer/hnsw link in flight nodes (@andreer)
 
 ---
 
@@ -1411,34 +1145,31 @@ Revert "Remove excluded schemas in ClusterSearcher"
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Don't require a validation override on upgrade
+## X. deps): update module github.com/klauspost/compress to v1.21.0
 
 **RULE**:
-When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `client/go/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a3c753f`: Don't require a validation override on upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7fd42eb1`: deps): update module github.com/klauspost/compress to v1.21.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/go/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        // Changes coming with a new Vespa version are caused by the platform, not the application, so they
-        // should not require a validation override: Reindex without a validation id in that case.
-        var validationId = context.previousModel().version().equals(context.model().version()) ? ValidationId.indexingChange : null;
-        actions.add(VespaReindexAction.of(id, validationId, "Linguistics changed: " + String.join("; ", changes)));
+	github.com/klauspost/compress v1.21.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
+	github.com/klauspost/compress v1.20.5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a3c753f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7fd42eb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

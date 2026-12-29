@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T05:28:52.904Z",
+  "last_updated": "2026-12-29T05:43:40.436Z",
   "total_records": 4963,
   "domains": {
     "A": {
@@ -14354,8 +14354,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "2117e4b3c727b68548b53c9648c88c04cc3cd4445dd5ecfa47e42f8276a9a6cd",
-      "created_at": "2026-12-28T18:32:17.576Z"
+      "content_hash": "bf2ad6cabbd0a94be2c19f98f617159a848b2aa357f765a146c2044326d9a6ac",
+      "created_at": "2026-12-29T05:43:40.436Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -20649,8 +20649,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "477583703e140f267d6d1e566f866ab4855b7b31af780b0fe2fe1bdc58b2cc89",
-      "created_at": "2026-12-24T18:49:39.586Z"
+      "content_hash": "8eb6a4374589bbb0aabbd2a53193bd532a1a22ec68bbaf8cce9addb8b60670b0",
+      "created_at": "2026-12-29T05:43:28.930Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -20719,8 +20719,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "c3f945695cdaab5014a81534fb138b3909f9d01bf30607d5b79a0ef4b637c9a8",
-      "created_at": "2026-12-20T11:35:55.511Z"
+      "content_hash": "dfd7de9bb502df7dc2269ca3481d605e7e317229e594e423a1047bfd5acb5e1c",
+      "created_at": "2026-12-29T05:43:37.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -60885,8 +60885,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "d5875837bbb9ff5254b9bcc1d53edb728af13998128746899de08af6dba916c6",
-      "created_at": "2026-12-27T04:11:13.787Z"
+      "content_hash": "9e4946a4ab3e0e6073065e7086f3dbed12951e08d240af0e2af35ab0bdf1d30c",
+      "created_at": "2026-12-29T05:43:16.621Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -60894,8 +60894,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "8162ae3bdfff3a6128680d6ecbbf4e7888e2df6bfafce445f67d590646bbfea3",
-      "created_at": "2026-12-27T04:11:21.769Z"
+      "content_hash": "d7ebecc6f40c600590992aa73eea0f64226de176b02646b580018adc50f3c1ba",
+      "created_at": "2026-12-29T05:43:34.844Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",

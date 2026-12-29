@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-KUOQ",
-    "timestamp": "2026-12-26T10:16:03.674Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "45f53fe42be3292f07ff10ff4491140018f42568daddaddfe319b0cc974b8075",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-L2XH",
-    "timestamp": "2026-12-26T10:16:14.357Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "77804652d0366861d1e70febe2d2eef9512a364926821ede75c0a3a7523c4e48",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-JOT9",
     "timestamp": "2026-12-26T10:43:09.021Z",
     "repository": "react-hook-form/react-hook-form",
@@ -7490,6 +7460,36 @@
     "repository": "MariaDB/server",
     "learningId": "learn-github-mariadb-server",
     "contentHash": "22cb7ed379df6acdfe0c86d5333514dcc2f76f9bc307234c21e2700329a97ff5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5KZU",
+    "timestamp": "2026-12-29T05:43:15.594Z",
+    "repository": "mtkennerly/ludusavi",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5UIS",
+    "timestamp": "2026-12-29T05:43:27.941Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

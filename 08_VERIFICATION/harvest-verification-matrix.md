@@ -22507,3 +22507,5 @@
 | `CYCLE-20261229-B8H8` | `2026-12-29T04:51:40.076Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`6f41ac55...`) |
 | `CYCLE-20261229-103L` | `2026-12-29T05:11:42.273Z` | `stakater/Reloader` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`b7dd3aee...`) |
 | `CYCLE-20261229-MULH` | `2026-12-29T05:28:41.573Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16374` | Yes (`22cb7ed3...`) |
+| `CYCLE-20261229-5KZU` | `2026-12-29T05:43:15.594Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16375` | Yes (`be28c748...`) |
+| `CYCLE-20261229-5UIS` | `2026-12-29T05:43:27.941Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16376` | Yes (`ed3c11e0...`) |

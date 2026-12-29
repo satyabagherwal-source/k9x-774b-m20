@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T05:28:53.347Z",
+  "last_updated": "2026-12-29T05:43:40.897Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42227,
+  "total_items": 42232,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223475,9 +223475,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "2117e4b3c727b68548b53c9648c88c04cc3cd4445dd5ecfa47e42f8276a9a6cd",
+      "content_hash": "bf2ad6cabbd0a94be2c19f98f617159a848b2aa357f765a146c2044326d9a6ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T18:32:17.576Z"
+      "persisted_at": "2026-12-29T05:43:40.436Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223487,9 +223487,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "76a5eaeabe1cba43b31246d2131d3dad56173a590cf3a423fa0317e72887abb4",
+      "content_hash": "c73bf5f6efd94d95a33a8f14d14003e63177b844b1f75546b923c599dee3953a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:32:18.000Z"
+      "persisted_at": "2026-12-29T05:43:40.897Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -253125,8 +253125,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "c8ddfca2",
-      "content_hash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
+      "source_version": "efde606b",
+      "content_hash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -253274,6 +253274,11 @@
           "number": 15791,
           "title": "Empirical Invariant Guard in bats-tests.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16376,
+          "title": "update module github.com/klauspost/compress to v1.21.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253281,7 +253286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:49:38.085Z",
+      "verified_at": "2026-12-29T05:43:27.313Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253323,10 +253328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "c8ddfca2",
-      "content_hash": "477583703e140f267d6d1e566f866ab4855b7b31af780b0fe2fe1bdc58b2cc89",
+      "source_version": "efde606b",
+      "content_hash": "8eb6a4374589bbb0aabbd2a53193bd532a1a22ec68bbaf8cce9addb8b60670b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:49:39.586Z"
+      "persisted_at": "2026-12-29T05:43:28.930Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -253335,10 +253340,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "c8ddfca2",
-      "content_hash": "68662536ceaa537a180591148aa7e1a83d3cfe16256821b0bc85622145d2dd2e",
+      "source_version": "efde606b",
+      "content_hash": "7b1ce799dd96ad623c6d0b1fcb89df0f67d40d1d3e48d3b51058160abd7a1fc9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:49:40.014Z"
+      "persisted_at": "2026-12-29T05:43:29.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -253347,10 +253352,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "c8ddfca2",
-      "content_hash": "e6ba34a3ed1b9c080d7e694b2408bac459d53f54207438458c0204f619112aa2",
+      "source_version": "efde606b",
+      "content_hash": "37c5667eeee83ea86586bfd9c7de8ac46da9a9e76f579778986b83892cd920c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:49:40.405Z"
+      "persisted_at": "2026-12-29T05:43:29.802Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -253583,9 +253588,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3f945695cdaab5014a81534fb138b3909f9d01bf30607d5b79a0ef4b637c9a8",
+      "content_hash": "dfd7de9bb502df7dc2269ca3481d605e7e317229e594e423a1047bfd5acb5e1c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T11:35:55.511Z"
+      "persisted_at": "2026-12-29T05:43:37.645Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -253595,9 +253600,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "b285873600ccff042dc5d4190c94d3a7b2e3eef4a7b67b5ff53b6f80c7eee6db",
+      "content_hash": "4a32dcc7b8b3169ad307af7136885f5c81010fdc36ad58b0bdd9c6db6c0d1072",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T11:35:55.961Z"
+      "persisted_at": "2026-12-29T05:43:38.043Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -253607,9 +253612,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "6655587ad6d7328994da8b4579b01fb88c7674f77f086f10a144a8d0f969f78d",
+      "content_hash": "fbcfa61486f405d9b1166902286dddbea643d1c64b9e8b355d8b85e3a17634ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:03:06.201Z"
+      "persisted_at": "2026-12-29T05:43:38.451Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -447552,10 +447557,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "13c0b1ef",
-      "content_hash": "d5875837bbb9ff5254b9bcc1d53edb728af13998128746899de08af6dba916c6",
+      "source_version": "527ea154",
+      "content_hash": "9e4946a4ab3e0e6073065e7086f3dbed12951e08d240af0e2af35ab0bdf1d30c",
       "domain_letter": "L",
-      "persisted_at": "2026-12-27T04:11:13.787Z"
+      "persisted_at": "2026-12-29T05:43:16.621Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -447564,10 +447569,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "13c0b1ef",
-      "content_hash": "23a792041d174a270e42831722d85569aac946624031e4ffbd95dcc221d42464",
+      "source_version": "527ea154",
+      "content_hash": "a2c6322f79441d8b24da42886fb64de3eabc0a83253c3ddd5cfe584d259cdc40",
       "domain_letter": "L",
-      "persisted_at": "2026-12-27T04:11:14.329Z"
+      "persisted_at": "2026-12-29T05:43:17.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -447576,10 +447581,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "13c0b1ef",
-      "content_hash": "6a00322cd25e28fad921313adaeff52c32677cbffd29bb4c8c01063b4248a574",
+      "source_version": "527ea154",
+      "content_hash": "99563077599c4b04524a6b5be9bfc2e03648aabbb24d108da19cbc49d66ba667",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:11:14.740Z"
+      "persisted_at": "2026-12-29T05:43:17.505Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -447615,9 +447620,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "8162ae3bdfff3a6128680d6ecbbf4e7888e2df6bfafce445f67d590646bbfea3",
+      "content_hash": "d7ebecc6f40c600590992aa73eea0f64226de176b02646b580018adc50f3c1ba",
       "domain_letter": "L",
-      "persisted_at": "2026-12-27T04:11:21.769Z"
+      "persisted_at": "2026-12-29T05:43:34.844Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -447627,9 +447632,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "5553f956eb320bace9734cdb4f82384fd658c4bf8c216e5ea6c6bee017aad032",
+      "content_hash": "6d79686eba6230ae600c41eab9ff0e90b52d0b29bfe3f1437d80c04e8756ceee",
       "domain_letter": "L",
-      "persisted_at": "2026-12-27T04:11:22.208Z"
+      "persisted_at": "2026-12-29T05:43:35.303Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -447639,9 +447644,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "620ecc940dcf8729cde59e50013e23f734529abebf1def3b026c51f27717f32c",
+      "content_hash": "387d895072c49ebc37d0364e09c72566ca7c53741ccdf8ae9b95c3bfed2e1494",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T04:11:22.593Z"
+      "persisted_at": "2026-12-29T05:43:35.705Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -456256,8 +456261,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "13c0b1ef",
-      "content_hash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
+      "source_version": "527ea154",
+      "content_hash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -456310,6 +456315,11 @@
           "number": 16112,
           "title": "crate incompatibility on Linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16375,
+          "title": "some potential crashes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -456317,7 +456327,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T04:11:12.107Z",
+      "verified_at": "2026-12-29T05:43:14.862Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -487571,13 +487581,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6PC2-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-63RB-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "87bbbd97786bdbc69e97d2c7af2416d3005106be697fc7c2152d51bf06ed4b4c",
+      "content_hash": "1f134f12ba94eba388f144b53baf21bd81e38d95617e09e3cfd2764d212befee",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T18:32:17.091Z"
+      "persisted_at": "2026-12-29T05:43:39.912Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -595437,6 +595447,70 @@
       "content_hash": "9d9619a64837b89c15a65df4cb62390c38116c0caba85f38d63d8ea00f393200",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T05:28:47.326Z"
+    },
+    "rule-16375": {
+      "learning_id": "rule-16375",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16375,
+      "title": "some potential crashes",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "527ea154",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T05:43:14.862Z"
+    },
+    "candidate_directive-some-potential-crashes": {
+      "item_id": "candidate_directive-some-potential-crashes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZGS-some-potential-crashes.md",
+      "title": "some potential crashes",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba307ac450c6cdf111c8a6571548ef8ab034e908cf65a5affc12a3741b7c2df4",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-29T05:43:34.349Z"
+    },
+    "rule-16376": {
+      "learning_id": "rule-16376",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16376,
+      "title": "update module github.com/klauspost/compress to v1.21.0",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "efde606b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T05:43:27.313Z"
+    },
+    "candidate_directive-update-module-github-com-klauspost-compress-to-v1-21-0": {
+      "item_id": "candidate_directive-update-module-github-com-klauspost-compress-to-v1-21-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5UWG-update-module-github-com-klauspost-compress-to-v1-21-0.md",
+      "title": "update module github.com/klauspost/compress to v1.21.0",
+      "repository": "vespa-engine/vespa",
+      "source_version": "efde606b",
+      "content_hash": "65c7eb1e8c71a0ad24334037cf24481a1e2b194401b27ed37e69adaa3f61715d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T05:43:28.433Z"
+    },
+    "candidate_directive-deps-update-module-github-com-klauspost-compress-to-v1-21-0": {
+      "item_id": "candidate_directive-deps-update-module-github-com-klauspost-compress-to-v1-21-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-61MC-deps-update-module-github-com-klauspost-compress-to-v1-21-0.md",
+      "title": "deps): update module github.com/klauspost/compress to v1.21.0",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ddb7c256db0fdf5ec912da60e75a45ef1b877c369b201127896bf02680b8aa13",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T05:43:37.140Z"
     }
   },
   "ai-builder-brain": {

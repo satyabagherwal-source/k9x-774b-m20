@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T05:28:52.405Z",
+  "last_updated": "2026-12-29T05:43:39.912Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134373,14 +134373,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-6PC2",
+      "id": "CD-63RB",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6PC2-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-63RB-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-28",
+      "date_staged": "2026-12-29",
       "domain_letter": "I"
     },
     {
@@ -201389,6 +201389,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D57107-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-5ZGS",
+      "directive_title": "some potential crashes",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5ZGS-some-potential-crashes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-5UWG",
+      "directive_title": "update module github.com/klauspost/compress to v1.21.0",
+      "source_repo": "vespa-engine/vespa",
+      "source_commit": "efde606b",
+      "staged_file": "11_INBOX/candidate-directives/CD-5UWG-update-module-github-com-klauspost-compress-to-v1-21-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-24E585",
+      "directive_title": "some potential crashes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-24E585-some-potential-crashes.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-61MC",
+      "directive_title": "deps): update module github.com/klauspost/compress to v1.21.0",
+      "source_repo": "vespa-engine-vespa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-61MC-deps-update-module-github-com-klauspost-compress-to-v1-21-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C7A176",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C7A176-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-29"
     }
   ]

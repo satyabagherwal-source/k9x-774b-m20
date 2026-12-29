@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T05:28:41.590Z",
+  "last_updated": "2026-12-29T05:43:27.959Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
-      "verified_at": "2026-12-27T04:11:12.680Z",
+      "content_hash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
+      "verified_at": "2026-12-29T05:43:15.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T04:11:12.680Z"
+      "last_updated": "2026-12-29T05:43:15.613Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
-      "verified_at": "2026-12-24T18:49:38.657Z",
+      "content_hash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
+      "verified_at": "2026-12-29T05:43:27.958Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:49:38.657Z"
+      "last_updated": "2026-12-29T05:43:27.958Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",

@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "13c0b1ef",
+    "sourceVersion": "527ea154",
     "license": "MIT",
-    "contentHash": "709b2c6308f2d3fadfd7683b97e1f413849c72282ce440b60a7cf92bd1c93856",
-    "lastHarvestedAt": "2026-12-27T04:11:12.664Z",
+    "contentHash": "be28c74887bc4d42264caf9a9ff2b19e06c019be6ffa6876691b6b363ad98577",
+    "lastHarvestedAt": "2026-12-29T05:43:15.601Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "c8ddfca2",
+    "sourceVersion": "efde606b",
     "license": "Apache-2.0",
-    "contentHash": "cd2be865c7fb816374d428fbc4a5b410a01d65f110eed19747d6b0fcc408e70d",
-    "lastHarvestedAt": "2026-12-24T18:49:38.646Z",
+    "contentHash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
+    "lastHarvestedAt": "2026-12-29T05:43:27.946Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
