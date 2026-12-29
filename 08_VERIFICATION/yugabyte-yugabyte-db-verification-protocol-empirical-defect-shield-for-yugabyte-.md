@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "e0f0b4f3",
+  "source_version": "51b50864",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-27T11:39:40.989Z",
+  "timestamp": "2026-12-29T02:43:45.924Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `e0f0b4f3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-27T11:39:40.989Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `51b50864`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T02:43:45.924Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `e0f0b4f3`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `51b50864`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T11:39:38.786Z  
+> **Harvest Timestamp**: 2026-12-29T02:43:42.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10710 stars
+- **Stars / Engagement**: 10713 stars
 
 ---
 
@@ -2253,11 +2253,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41839** (2026-12-26): **[#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list**
-  *Symptoms*: ## Summary  Fixes #41701  A DISTINCT over the hash columns and at least one range column of an index, with an IN list on the hash columns and no other condition on the key, fails:  ```sql CREATE TABLE t (k int, v text); CREATE INDEX ON t (k HASH, v ASC); SELECT DISTINCT k, v FROM t WHERE k IN (1, 2, 6); ERROR:  Wrong number of columns in scan target 0, while at least 2 required: 2 vs 0 ```  It needs at least two of the listed keys in the same tablet, so it can come and go with the data and with tablet splits. A batched nested loop join with such an inner scan fails the same way.  This is a regression from 6bd64a90890/D58130 (#31618), which sends the IN list to DocDB as `column_lists`. Such a request has no `condition_expr`, so the lower bound of the scan had no range components. With DISTINCT, `prefix_length` makes `HybridScanChoices` cover range columns too, and `SkipTargetsUpTo` failed to decode them from that bound.  Workaround: `SET yb_push_hash_column_lists_to_docdb = off`.  ## Fix  In `DocPgsqlScanSpec::CalculateBounds`, add kLowest to the lower bound for every range column when the hash keys come without a condition.  The `-Inf, +Inf` bound of the permutation path is not enough here: without a condition the unconstrained columns get inclusive ranges, so `SkipTargetsUpTo` decodes all the columns it covers instead of stopping at the first unconstrained one.  The issue also reports the error with a range-sharded inner index. I could not reproduce that on a build without t
+- **Issue #41989** (2026-12-28): **[YSQL] [Concurrent DDL] CREATE OR REPLACE FUNCTION silently undoes a concurrent ALTER FUNCTION ... RENAME**
+  *Symptoms*: Jira Link: [DB-28112](https://yugabyte.atlassian.net/browse/DB-28112) ### Description  #### Summary  A committed `ALTER FUNCTION ... RENAME` is silently undone when another session runs `CREATE OR REPLACE FUNCTION` on the same function at the same time. Both transactions commit without an error, and the function is left under its old name. PostgreSQL 19 fails the second statement instead.  #### Who hits this  - Two sessions running DDL on the same function, where the `CREATE OR REPLACE FUNCTION` starts before the `RENAME` commits. - Reproduced with table locks and transactional DDL on (flags under Repro), at READ COMMITTED and REPEATABLE READ. - Run one after the other instead, the same statements give the same result as PostgreSQL: both `f` and `f2` exist.  **Impact:** catalog corruption by lost update: a committed DDL disappears without an error.  **Where the fault is** (read from the source, not confirmed in a debugger): `ProcedureCreate()` in `src/postgres/src/backend/catalog/pg_proc.c` fetches the existing `pg_proc` row, then waits in `LockDatabaseObject()`. After the wait it builds the new row from the one it fetched before the wait, and writes it with `CatalogTupleUpdate()`. PostgreSQL has the same order, but there the update fails with `tuple concurrently updated`.  #### Repro  Flags, on yb-master and yb-tserver: `enable_object_locking_for_table_locks=true`, `ysql_yb_ddl_transaction_block_enabled=true`. Single node, RF1.  ```sql CREATE FUNCTION f(int) RETURNS int LAN
 
-- **Issue #41834** (2026-12-25): **[#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down**
-  *Symptoms*: ## Summary  The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`. That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`. The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged. `QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 180 --stop-at-failure -- -p 6 ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --
+- **Issue #41981** (2026-12-28): **[BACKPORT 2025.2][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172)**
+  *Symptoms*: ## Summary  Problem:  A connection whose database is not yet in PgDbCache sends IsDatabaseColocated to its tserver, which looks the database up on the master with GetNamespaceInfo. PgDbCache::GetColocationInfo blocked its caller on a std::shared_future until that answer came back.  IsDatabaseColocated runs on a tserver RPC service thread, and the master's reply is delivered by that same thread pool. A burst of connections to an uncached database could therefore block every worker in GetColocationInfo, leaving no thread to deliver the reply they were all waiting for. The tserver then served nothing until those calls timed out.  Fix:  GetColocationInfo now takes a callback and never blocks its caller. IsDatabaseColocated moves to YB_PG_CLIENT_ASYNC_METHODS and responds from that callback. Concurrent misses for the same database still coalesce into a single master lookup, now issued through the new YBClient::GetNamespaceInfoAsync.  ManyYsqlConnections reaches this deadlock only occasionally. Its body is now shared with ManyYsqlConnectionsWithThrottledCatalogPrefetch, which runs it with ysql_catalog_preload_additional_tables on and master_max_concurrent_ysql_catalog_prefetches at 1: preloading gives each connection a large catalog read and the limit serializes those reads, so the connections reach the rest of startup together and the deadlock reproduces on the first run.  Original commit: 0ea580a59481cf64d9e04879b64a189023c8bfb8 / #36172  ## Test plan  ```bash ./yb_build.sh fastd
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2274,361 +2274,430 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21381243` (2026-12-26)
-**Commit Message**: [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list (#41839)
+### Incident Patch 1: `cb2ce5ae` (2026-12-28)
+**Commit Message**: [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale extension cache after restore (#41401)
 
 ## Summary
 
-Fixes #41701
+`binary_upgrade_create_empty_extension` inserted the `pg_extension` row in an ordinary transaction (allowed by `yb_non_ddl_txn_for_sys_tables_allowed`), and that does not increment the catalog version, so other backends never invalidated their cached entries for the extension.
+Under the YSQL connection manager, the test's expected-to-fail `CREATE EXTENSION pgrowlocks` leaves a negative cache entry in one pooled backend; when that backend later runs `ALTER EXTENSION` or `DROP EXTENSION`, it fails with `extension "pgrowlocks" does not exist`.
+The fix wraps the `InsertExtensionTuple` call in a version-incrementing DDL (`YBAddDdlTxnState`/`YBMergeDdlTxnState`, or `YBIncrementDdlNestingLevel`/`YBDecrementDdlNestingLevel` when transactional DDL is off), so the invalidation reaches every backend.
+It is skipped under `IsBinaryUpgrade` because the catalog version must stay constant during a YSQL major upgrade (see `YbGetDdlMode`).
 
-A DISTINCT over the hash columns and at least one range column of an
-index, with an IN list on the hash columns and no other condition on the
-key, fails:
+With transactional DDL off, an error inside that wrapper would leave DDL state set in the backend, because only `YBTxnDdlProcessUtili
 
-```sql
-CREATE TABLE t (k int, v text);
-CREATE INDEX ON t (k HASH, v ASC);
-SELECT DISTINCT k, v FROM t WHERE k IN (1, 2, 6);
-ERROR:  Wrong number of columns in scan target 0, while at least 2 required: 2 vs 0
-```
-
-It needs at least two of the listed keys in the same tablet, so it can
-come and go with the data and with tablet splits. A batched nested loop
-join with such an inner scan fails the same way.
-
-This is a regression from 6bd64a90890/D58130 (#31618), which sends the
-IN list to DocDB as `column_lists`. Such a request has no
-`condition_expr`, so the lower bound of the scan had no range
-components. With DISTINCT, `prefix_length` makes `HybridScanChoices`
-cover range columns too, and `SkipTargetsUpTo` failed to decode them
-from that bound.
-
-Workaround: `SET yb_push_hash_column_lists_to_docdb = off`.
-
-## Fix
-
-In `DocPgsqlScanSpec::CalculateBounds`, add kLowest to the lower bound
-for every range column when the hash keys come w
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out` (modified, +165/-0)
+**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java` (modified, +5/-4)
 ```diff
-@@ -1794,3 +1794,168 @@ set yb_fetch_row_limit = 37;
- 
- reset yb_fetch_row_limit;
- DROP TABLE test_hash_in_chunks;
-+-- GHI #41701
-+-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
-+-- columns and no other condition. The error needs two listed keys in one tablet,
-+-- so the indexes have one tablet. Both settings must return the same rows.
-+CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
-+CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
-+CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
-+INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
-+CREATE TABLE test_distinct_hash_in_outer (k int);
-+INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
-+\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
-+\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
-+\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
-+\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
-+\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 + r3) FROM (SELECT DISTINCT h1, r1, r2, r3 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3)) s;'
-+\set Q3 'SELECT DISTINCT h1, h2, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2) AND h2 IN (0, 1) ORDER BY h1, h2, r1;'
-+\set Q4 'SELECT DISTINCT o.k, i.h1, i.r1 FROM test_distinct_hash_in_outer o LEFT JOIN test_distinct_hash_in i ON o.k = i.h1 ORDER BY o.k, i.r1;'
-+:H1 EXPLAIN (COSTS OFF) :Q1
-+                                       QUERY PLAN                                       
-+----------------------------------------------------------------------------------------
-+ Sort
-+   Sort Key: h1, r1
-+   ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in
-+         Index Cond: (h1 = ANY ('{1,2,3}'::integer[]))
-+         Distinct Keys: h1, r1
-+(5 rows)
-+
-+:H1 EXPLAIN (COSTS OFF) :Q2
-+                                                          QUERY PLAN                                                           
-+-------------------------------------------------------------------------------------------------------------------------------
-+ Aggregate
-+   ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in
-+         Index Cond: (h1 = ANY ('{1,2,3}'::integer[]))
-+         Distinct Keys: test_distinct_hash_in.h1, test_distinct_hash_in.r1, test_distinct_hash_in.r2, test_distinct_hash_in.r3
-+(4 rows)
-+
-+:H2 EXPLAIN (COSTS OFF) :Q3
-+                                        QUERY PLAN                                         
-+-------------------------------------------------------------------------------------------
-+ Sort
-+   Sort Key: h1, h2, r1
-+   ->  Distinct Index Only Scan using test_distinct_hash_in_h1_h2 on test_distinct_hash_in
-+         Index Cond: ((h1 = ANY ('{1,2}'::integer[])) AND (h2 = ANY ('{0,1}'::integer[])))
-+         Distinct Keys: h1, h2, r1
-+(5 rows)
-+
-+:BNL EXPLAIN (COSTS OFF) :Q4
-+                                              QUERY PLAN                                              
-+------------------------------------------------------------------------------------------------------
-+ Sort
-+   Sort Key: o.k, i.r1
-+   ->  HashAggregate
-+         Group Key: o.k, i.r1, i.h1
-+         ->  YB Batched Nested Loop Left Join
-+               Join Filter: (o.k = i.h1)
-+               ->  Seq Scan on test_distinct_hash_in_outer o
-+               ->  Distinct Index Only Scan using test_distinct_hash_in_h1 on test_distinct_hash_in i
-+                     Index Cond: (h1 = ANY (ARRAY[o.k, $1, $2, ..., $1023]))
-+                     Distinct Keys: i.h1, i.r1
-+(10 rows)
-+
-+set yb_push_hash_column_lists_to_docdb = false;
-+:H1 :Q1
-+ h1 | r1 
-+----+----
-+  1 |  0
-+  1 |  1
-+  2 |  0
-+  2 |  1
-+  3 |  0
-+  3 |  1
-+(6 rows)
-+
-+:H1 :Q2
-+ count |  sum   
-+-------+--------
-+   210 | 435330
-+(1 row)
-+
-+:H2 :Q3
-+ h1 | h2 | r1 
-+----+----+----
-+  1 |  0 |  0
-+  1 |  0 |  1
-+  1 |  1 |  0
-+  1 |  1 |  1
-+  2 |  0 |  0
-+  2 |  0 |  1
-+  2 |  1 |  0
-+  2 |  1 |  1
-+(8 rows)
-+
-+:BNL :Q4
-+ k | h1 | r1 
-+---+----+----
-+ 1 |  1 |  0
-+ 1 |  1 |  1
-+ 2 |  2 |  0
-+ 2 |  2 |  1
-+ 9 |    |   
-+(5 rows)
-+
-+set yb_push_hash_column_lists_to_docdb = true;
-+:H1 :Q1
-+ h1 | r1 
-+----+----
-+  1 |  0
-+  1 |  1
-+  2 |  0
-+  2 |  1
-+  3 |  0
-+  3 |  1
-+(6 rows)
-+
-+:H1 :Q2
-+ count |  sum   
-+-------+--------
-+   210 | 435330
-+(1 row)
-+
-+:H2 :Q3
-+ h1 | h2 | r1 
-+----+----+----
-+  1 |  0 |  0
-+  1 |  0 |  1
-+  1 |  1 |  0
-+  1 |  1 |  1
-+  2 |  0 |  0
-+  2 |  0 |  1
-+  2 |  1 |  0
-+  2 |  1 |  1
-+(8 rows)
-+
-+:BNL :Q4
-+ k | h1 | r1 
-+---+----+----
-+ 1 |  1 |  0
-+ 1 |  1 |  1
-+ 2 |  2 |  0
-+ 2 |  2 |  1
-+ 9 |    |   
-+(5 rows)
-+
-+-- Later pages resume from a row key instead of the low
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.hash_in_queries.sql` (modified, +39/-0)
-```diff
-@@ -382,3 +382,42 @@ set yb_fetch_row_limit = 37;
- :H :Q
- reset yb_fetch_row_limit;
- DROP TABLE test_hash_in_chunks;
-+
-+-- GHI #41701
-+-- DISTINCT on a prefix that includes range columns, with an IN list on the hash
-+-- columns and no other condition. The error needs two listed keys in one tablet,
-+-- so the indexes have one tablet. Both settings must return the same rows.
-+CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
-+CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
-+CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
-+INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
-+CREATE TABLE test_distinct_hash_in_outer (k int);
-+INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
-+\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
-+\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
-+\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
-+\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
-+\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 + r3) FROM (SELECT DISTINCT h1, r1, r2, r3 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3)) s;'
-+\set Q3 'SELECT DISTINCT h1, h2, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2) AND h2 IN (0, 1) ORDER BY h1, h2, r1;'
-+\set Q4 'SELECT DISTINCT o.k, i.h1, i.r1 FROM test_distinct_hash_in_outer o LEFT JOIN test_distinct_hash_in i ON o.k = i.h1 ORDER BY o.k, i.r1;'
-+:H1 EXPLAIN (COSTS OFF) :Q1
-+:H1 EXPLAIN (COSTS OFF) :Q2
-+:H2 EXPLAIN (COSTS OFF) :Q3
-+:BNL EXPLAIN (COSTS OFF) :Q4
-+set yb_push_hash_column_lists_to_docdb = false;
-+:H1 :Q1
-+:H1 :Q2
-+:H2 :Q3
-+:BNL :Q4
-+set yb_push_hash_column_lists_to_docdb = true;
-+:H1 :Q1
-+:H1 :Q2
-+:H2 :Q3
-+:BNL :Q4
-+-- Later pages resume from a row key instead of the lower bound.
-+set yb_fetch_row_limit = 2;
-+:H1 :Q1
-+:H1 :Q2
-+reset yb_fetch_row_limit;
-+DROP TABLE test_distinct_hash_in_outer;
-+DROP TABLE test_distinct_hash_in;
-```
-
-**File**: `src/yb/docdb/doc_pgsql_scanspec.cc` (modified, +10/-1)
-```diff
-@@ -511,9 +511,18 @@ qlexpr::ScanBounds DocPgsqlScanSpec::CalculateBounds(
-         single_hash = single_hash && (option.front() == option.back());
-       }
+@@ -82,10 +82,10 @@ public PgRegressBuilder setDirs(File inputDir, File outputDir) throws RuntimeExc
+       throw new RuntimeException("Failed to create directory " + outputDir);
      }
-+    auto lower_range_components =
-+        DoRangeComponents(qlexpr::BoundType::kLower, nullptr, &lower_trivial);
-+    if (append_hashed_component && !range_bounds()) {
-+      // DoRangeComponents returns no unconstrained columns without a condition, which only
-+      // encoded_hash_keys allows here. HybridScanChoices decodes a component of the lower bound for
-+      // every column it covers, and prefix_length can make it cover any of the range columns.
-+      lower_range_components.resize(
-+          schema.num_range_key_columns(), KeyEntryValue(KeyEntryType::kLowest));
-+    }
-     lower_bound_encoder.
-         Hash(hash_code, hashed_components).
--        Range(DoRangeComponents(qlexpr::BoundType::kLower, nullptr, &lower_trivial));
-+        Range(lower_range_components);
  
-     if (append_hashed_component) {
-       hashed_components.clear();
+-    // pg_regress-based executables (both pg_regress and pg_isolation_regress) look up expected
+-    // files in outputDir before inputDir and post-process them in place before diffing (see
+-    // addPostProcessEnvVar).  Give each run a private copy so runs sharing inputDir don't rewrite
+-    // the same files.
++    // pg_regress-based executables (both pg_regress and pg_isolation_regress) post-process expected
++    // files in place before diffing (see addPostProcessEnvVar).  Give each run a private copy so
++    // runs sharing inputDir don't rewrite the same files.  pg_regress finds it through
++    // --expecteddir, pg_isolation_regress through --outputdir.
+     try {
+       FileUtils.copyDirectory(new File(inputDir, "expected"), new File(outputDir, "expected"));
+     } catch (IOException ex) {
+@@ -127,6 +127,7 @@ public PgRegressBuilder setDirs(File inputDir, File outputDir) throws RuntimeExc
+ 
+     args.add("--inputdir=" + inputDir);
+     args.add("--outputdir=" + outputDir);
++    args.add("--expecteddir=" + outputDir);
+     return this;
+   }
+ 
 ```
 
-**File**: `src/yb/docdb/scan_choices-test.cc` (modified, +52/-2)
+**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgRegressContribPgrowlocksTxnDdl.java` (added, +29/-0)
 ```diff
-@@ -142,6 +142,10 @@ class ScanChoicesTest : public YBTest {
-  protected:
-   void SetupCondition(PgsqlConditionPB *cond_ptr, const std::vector<TestCondition> &conds);
-   void InitializeScanChoicesInstance(const Schema& schema, const PgsqlConditionPB& cond);
-+  void InitializeScanChoicesInstance(const Schema& schema, const DocPgsqlScanSpec& spec);
+@@ -0,0 +1,29 @@
++// Copyright (c) YugabyteDB, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
++// in compliance with the License.  You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software distributed under the License
++// is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
++// or implied.  See the License for the specific language governing permissions and limitations
++// under the License.
++//
++package org.yb.pgsql;
 +
-+  // What PrepareIterator does with the scan's lower bound.
-+  Result<bool> SkipTargetsUpToLowerBound();
- 
-   bool IsScanChoicesFinished();
-   void AdjustForRangeConstraints();
-@@ -225,18 +229,27 @@ void ScanChoicesTest::SetupCondition(
- // Initializes an instance of ScanChoices in choices_
- void ScanChoicesTest::InitializeScanChoicesInstance(
-     const Schema& schema, const PgsqlConditionPB& cond) {
--  auto doc_read_context = DocReadContext::TEST_Create(schema);
--  current_schema_ = &schema;
-   dockv::KeyEntryValues empty_components;
-   DocPgsqlScanSpec spec(
-       schema, rocksdb::kDefaultQueryId, nullptr, {}, empty_components,
-       PgsqlConditionPBPtr(&cond), std::nullopt /* hash_code */, std::nullopt /* max_hash_code */,
-       DocKey(), true);
-+  InitializeScanChoicesInstance(schema, spec);
-+}
++import org.junit.runner.RunWith;
++import org.yb.minicluster.MiniYBClusterBuilder;
++import org.yb.YBTestRunner;
 +
-+void ScanChoicesTest::InitializeScanChoicesInstance(
-+    const Schema& schema, const DocPgsqlScanSpec& spec) {
-+  auto doc_read_context = DocReadContext::TEST_Create(schema);
-+  current_schema_ = &schema;
-   const auto& bounds = spec.bounds();
-   choices_ = down_pointer_cast<HybridScanChoices>(CHECK_RESULT(ScanChoices::Create(
-       doc_read_context, spec, bounds, {}, AllowVariableBloomFilter::kFalse)));
- }
- 
-+Result<bool> ScanChoicesTest::SkipTargetsUpToLowerBound() {
-+  return choices_->SkipTargetsUpTo(choices_->lower_doc_key_);
-+}
-+
- bool ScanChoicesTest::IsScanChoicesFinished() {
-   return choices_->Finished() ||
-          choices_->scan_target_.AsSlice() >= choices_->upper_doc_key_;
-@@ -545,6 +558,43 @@ TEST_F(ScanChoicesTest, HashColumnListsNoPermutationInTablet) {
-             in_range.request->encoded_hash_keys().ShortDebugString());
- }
- 
-+// prefix_length (DISTINCT) makes scan choices cover range columns that encoded_hash_keys does not
-+// constrain. The scan starts at its lower bound, so the bound needs a component for each of them.
-+TEST_F(ScanChoicesTest, HashColumnListsDistinctPrefix) {
-+  const Schema schema(
-+      {ColumnSchema("h", DataType::INT32, ColumnKind::HASH),
-+       ColumnSchema("r1", DataType::INT32, ColumnKind::RANGE_ASC_NULL_FIRST),
-+       ColumnSchema("r2", DataType::INT32, ColumnKind::RANGE_DESC_NULL_FIRST),
-+       ColumnSchema("r3", DataType::INT32, ColumnKind::RANGE_ASC_NULL_FIRST)},
-+      {10_ColId, 11_ColId, 12_ColId, 13_ColId});
-+
-+  ThreadSafeArena arena;
-+  LWPgsqlReadRequestPB request(&arena);
-+  auto* list = request.mutable_column_lists()->add_column_list()->mutable_list_value();
-+  for (int32_t value : {1, 2}) {
-+    list->add_elems()->set_int32_value(value);
-+  }
-+  const auto expanded = ASSERT_RESULT(ExpandHashColumnListChunk(
-+      schema, request, HashColumnListChunk(), arena));
-+  ASSERT_NE(expanded.request, nullptr);
-+  ASSERT_EQ(HashColumnListChunkKeyCount(*expanded.request), 2U);
-+  const auto hash_key_options = ASSERT_RESULT(HashKeyOptions::Decode(
-+      expanded.request->encoded_hash_keys(), schema, /* is_forward_scan= */ true));
-+
-+  dockv::KeyEntryValues empty_components;
-+  const DocKey empty_key;
-+  for (size_t prefix_length = 0; prefix_length <= schema.num_key_columns(); ++prefix_length) {
-+    SCOPED_TRACE(Format("prefix_length: $0", prefix_length));
-+    DocPgsqlScanSpec spec(
-+        schema, rocksdb::kDefaultQueryId, SharedSmallArena(), {}, empty_components,
-+        nullptr /* condition */, std::nullopt /* hash_code */, std::nullopt /* max_hash_code */,
-+        empty_key, /* is_forward_scan= */ true, empty_key, empty_key, prefix_length,
-+        &hash_key_options);
-+    InitializeScanChoicesInstance(schema, spec);
-+    ASSERT_TRUE(ASSERT_RESULT(SkipTargetsUpToLowerBound()));
++/**
++ * Runs the pgrowlocks schedule with transactional DDL, which debug builds turn off by default.
++ */
++@RunWith(value=YBTestRunner.class)
++public class TestPgRegressContribPgrowlocksTxnDdl extends TestPgRegressContribPgrowlocks {
++  @Override
++  protected void customizeMiniClusterBuilder(MiniYBClusterBuilder builder) {
++    super.customizeMiniClusterBuilder(builder);
++    toggleDDLMode(builder, /* useLegacy */ false);
 +  }
 +}
+```
+
+**File**: `src/postgres/src/backend/tcop/postgres.c` (modified, +2/-0)
+```diff
+@@ -6414,6 +6414,8 @@ yb_prepare_transaction_for_retry(int attempt, bool is_read_restart, YbRetryKind
+ {
+ 	Assert(retry_kind != YB_RETRY_NONE);
+ 
++	YbClearDdlStateBeforeRetry();
 +
- // A growing chunk stops after kHashColumnListVisitCap permutations even when few of them hash into
- // the range, and the following chunks still find every permutation in the range.
- TEST_F(ScanChoicesTest, HashColumnListsVisitCap) {
+ 	if (retry_kind == YB_RETRY_STATEMENT)
+ 	{
+ 		/*
+```
+
+**File**: `src/postgres/src/backend/utils/adt/pg_upgrade_support.c` (modified, +27/-0)
+```diff
+@@ -31,6 +31,9 @@
+ #include "utils/memutils.h"
+ #include "utils/pg_lsn.h"
+ 
++/* YB includes */
++#include "pg_yb_utils.h"
++
+ 
+ #define CHECK_IS_BINARY_UPGRADE									\
+ do {															\
+@@ -260,6 +263,8 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
+ 	Datum		extCondition;
+ 	List	   *requiredExtensions;
+ 
++	bool		yb_bump_catalog_version = IsYugaByteEnabled() && !IsBinaryUpgrade;
++
+ 	CHECK_IS_BINARY_UPGRADE;
+ 
+ 	/* We must check these things before dereferencing the arguments */
+@@ -302,6 +307,20 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
+ 		}
+ 	}
+ 
++	/*
++	 * YB: Insert the pg_extension row in a DDL that increments the catalog
++	 * version, so that other backends drop stale (e.g. negative) cache entries
++	 * for the extension.  A major upgrade keeps the catalog version constant
++	 * (see YbGetDdlMode).
++	 */
++	if (yb_bump_catalog_version)
++	{
++		if (YBIsDdlTransactionBlockEnabled())
++			YBAddDdlTxnState(YB_DDL_MODE_VERSION_INCREMENT);
++		else
++			YBIncrementDdlNestingLevel(YB_DDL_MODE_VERSION_INCREMENT);
++	}
++
+ 	InsertExtensionTuple(text_to_cstring(extName),
+ 						 GetUserId(),
+ 						 get_namespace_oid(text_to_cstring(schemaName), false),
+@@ -311,6 +330,14 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
+ 						 extCondition,
+ 						 requiredExtensions);
+ 
++	if (yb_bump_catalog_version)
++	{
++		if (YBIsDdlTransactionBlockEnabled())
++			YBMergeDdlTxnState();
++		else
++			YBDecrementDdlNestingLevel();
++	}
++
+ 	PG_RETURN_VOID();
+ }
+ 
+```
+
+**File**: `src/postgres/src/backend/utils/misc/pg_yb_utils.c` (modified, +34/-4)
+```diff
+@@ -1534,6 +1534,7 @@ typedef struct
+ static YbDdlTransactionState ddl_transaction_state = {0};
+ 
+ static void YBResetEnableSpecialDDLMode();
++static void YBClearDdlTransactionState();
+ static void YBResetDdlState();
+ 
+ void
+@@ -1590,6 +1591,17 @@ YBCAbortTransaction()
+ 
+ 	if (ddl_transaction_state.use_regular_txn_block)
+ 		YBResetDdlState();
++	/*
++	 * An error after YBIncrementDdlNestingLevel outside YBTxnDdlProcessUtility,
++	 * including one in the DDL commit (at nesting level 0), leaves the state
++	 * set.  Its mem_context may already be freed, so do not use
++	 * YBResetDdlState.
++	 */
++	else if (ddl_transaction_state.mem_context)
++	{
++		YBClearDdlTransactionState();
++		YBResetEnableSpecialDDLMode();
++	}
+ 
+ 	/*
+ 	 * If a DDL operation during a DDL txn fails, the txn will be aborted before
+@@ -2846,6 +2858,26 @@ YBResetDdlState()
+ 	HandleYBStatus(status);
+ }
+ 
++/*
++ * A query layer retry does not abort the transaction, so it must drop the DDL
++ * state left by an error after YBIncrementDdlNestingLevel outside
++ * YBTxnDdlProcessUtility.  As in YBCAbortTransaction, mem_context may already
++ * be freed.  A failed commit RPC leaves only the pggate state.
++ */
++void
++YbClearDdlStateBeforeRetry()
++{
++	if (YBIsDdlTransactionBlockEnabled())
++		return;
++
++	if (ddl_transaction_state.mem_context)
++	{
++		YBClearDdlTransactionState();
++		YBResetEnableSpecialDDLMode();
++	}
++	HandleYBStatus(YBCPgClearSeparateDdlTxnMode());
++}
++
+ bool
+ YBIsDdlTransactionBlockEnabled()
+ {
+@@ -3894,10 +3926,10 @@ YBCommitTransactionContainingDDL()
+ 
+ 	ddl_txn_block_commit_in_progress = use_regular_txn_block;
+ 	YBClearDdlTransactionState();
++	yb_maybe_test_fail_ddl(true /* before_commit_rpc */ );
+ 
+ 	if (use_regular_txn_block)
+ 	{
+-		yb_maybe_test_fail_ddl(true /* before_commit_rpc */ );
+ 		HandleYBStatus(YBCPgCommitPlainTransactionContainingDDL(MyDatabaseId, is_silent_altering));
+ 		ddl_txn_block_commit_in_progress = false;
+ 		/*
+@@ -10922,9 +10954,7 @@ YbNewTruncateColocatedIgnoreNotFound(Relation rel, YbcPgTransactionSetting trans
+  * 0 = disabled, 1 = ERROR, 2 = FATAL, 3 = PANIC, 4 = crash, 5 = conflict,
+  * 6 = deadlock, all raised at the start of YBCommitTransactionContainingDDL.
+  * 7 = conflict and 8 = deadlock are raised just before the commit RPC
+- * (before_commit_rpc), standing in for an error from that RPC.  That point is
+- * reached only when a transaction with DDL transaction state commits through a
+- * regular transaction block (transactional DDL); until then they stay set.
++ * (before_commit_rpc), standing in for an error from that RPC.
+  * Resets to 0 after triggering.
+  */
+ static void
+```
+
+**File**: `src/postgres/src/include/pg_yb_utils.h` (modified, +1/-0)
+```diff
+@@ -1222,6 +1222,7 @@ typedef enum YbDdlMode
+ 
+ void		YBIncrementDdlNestingLevel(YbDdlMode mode);
+ void		YBDecrementDdlNestingLevel();
++extern void YbClearDdlStateBeforeRetry();
+ 
+ extern void YBAddDdlTxnState(YbDdlMode mode);
+ extern void YBAddDdlTxnStateExtended(YbDdlMode mode, bool block_ddl_concurrency_in_db);
+```
+
+**File**: `src/yb/yql/pgwrapper/pg_catalog_version-test.cc` (modified, +60/-0)
+```diff
+@@ -4205,6 +4205,66 @@ TEST_F(PgCatalogVersionTest, RefreshMaterializedViewConcurrently) {
+   ASSERT_STR_CONTAINS(result, "Mouse");
+ }
+ 
++class PgCatalogVersionLegacyDdlTest : public PgCatalogVersionTest {
++ protected:
++  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* options) override {
++    PgCatalogVersionTest::UpdateMiniClusterOptions(options);
++    ToggleDDLMode(options->extra_master_flags, /* use_legacy = */ true);
++    ToggleDDLMode(options->extra_tserver_flags, /* use_legacy = */ true);
++  }
++};
++
++// An error between YBIncrementDdlNestingLevel and YBDecrementDdlNestingLevel outside a DDL
++// statement must not leave the backend in DDL state, or its next DDL fails.
++TEST_F(PgCatalogVersionLegacyDdlTest, DdlAfterErrorInCreateEmptyExtension) {
++  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++  ASSERT_NOK_STR_CONTAINS(
++      conn.Fetch("SELECT binary_upgrade_create_empty_extension("
++                 "'pgrowlocks', 'no_such_schema', true, '1.2', NULL, NULL, ARRAY[]::text[])"),
++      "schema \"no_such_schema\" does not exist");
++  ASSERT_OK(conn.Execute("RESET yb_binary_restore"));
++
++  const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
++  ASSERT_OK(conn.Execute("CREATE VIEW v AS SELECT 1 AS a"));
++  ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version + 1);
++}
++
++// An error while the DDL transaction commits must not leave its mode to the next DDL.
++TEST_F(PgCatalogVersionLegacyDdlTest, DdlAfterCreateEmptyExtensionCommitError) {
++  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
++  const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++  ASSERT_OK(conn.Execute("SET yb_test_fail_next_ddl = 1"));
++  ASSERT_NOK_STR_CONTAINS(
++      conn.Fetch("SELECT binary_upgrade_create_empty_extension("
++                 "'pgrowlocks', 'public', true, '1.2', NULL, NULL, ARRAY[]::text[])"),
++      "Failed DDL operation as requested");
++  // Not RESET: a non-DDL utility statement clears the DDL state.
++  ASSERT_OK(conn.Fetch("SELECT set_config('yb_binary_restore', 'false', false)"));
++  ASSERT_OK(conn.Execute("CREATE TEMP TABLE t (k INT)"));
++  ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version);
++}
++
++// A query layer retry does not abort the transaction, so it must clear the DDL state itself.
++TEST_F(PgCatalogVersionLegacyDdlTest, RetryCreateEmptyExtension) {
++  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++  // Fail the first attempt with a conflict at the start of the DDL commit (5) or at its RPC (7).
++  for (const auto mode : {5, 7}) {
++    SCOPED_TRACE(Format("yb_test_fail_next_ddl = $0", mode));
++    const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
++    ASSERT_OK(conn.ExecuteFormat("SET yb_test_fail_next_ddl = $0", mode));
++    ASSERT_OK(conn.FetchFormat(
++        "SELECT binary_upgrade_create_empty_extension("
++        "'ext$0', 'public', true, '1.2', NULL, NULL, ARRAY[]::text[])", mode));
++    ASSERT_EQ(ASSERT_RESULT(conn.FetchRow<PGUint64>(Format(
++        "SELECT count(*) FROM pg_extension WHERE extname = 'ext$0'", mode))), 1);
++    ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version + 1);
++    ASSERT_EQ(ASSERT_RESULT(conn.FetchRow<std::string>("SHOW yb_test_fail_next_ddl")), "0");
++  }
++}
++
+ // GHI 31309: reproduce the race condition where a new connection sees the master catalog
+ // version (already incremented by a DDL commit) but the local tserver does not yet have
+ // the corresponding invalidation messages (because YBCPgSetTserverCatalogMessageList has
+```
+
+---
+
+### Incident Patch 2: `28b32e7a` (2026-12-28)
+**Commit Message**: [#41547] DocDB: Fix PgObjectLocksTest.StaleCommitFromExpiredLeaseRejectedUnderConflictingLock (#41548)
+
+## Summary
+
+In the commit variant of `TestStaleOpRejectedUnderConflictingLock`, the test runs `leader_stepdown` to move the status tablet leader off the origin tserver, then waits until `GetTabletLeaderIndex` returns a different index. While the new leader is being elected the tablet has no leader, so `GetTabletLeaderIndex` returns `NotFound`, and `VERIFY_RESULT` passed that error straight out of `WaitFor`, failing the test instead of retrying. The wait now treats `NotFound` as "not yet" and keeps polling within its existing `30 * kTimeMultiplier` second timeout, while any other error still fails the test.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
+
+## Test plan
+
+./yb_build.sh release --clang21 --cxx-test pg_object_locks-test --gtest-filter PgObjectLocksTest.StaleCommitFromExpiredLeaseRejectedUnderConflictingLock -n 180 --stop-at-failure -- -p 6
+Ran the above locally with no failures.
+Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-
+
+**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +6/-1)
+```diff
+@@ -3627,7 +3627,12 @@ void PgObjectLocksTest::TestStaleOpRejectedUnderConflictingLock(StaleOpKind kind
+           Format("leader_stepdown $0 $1", status_tablet, locker_ts->uuid())));
+       ASSERT_OK(WaitFor(
+           [&]() -> Result<bool> {
+-            return VERIFY_RESULT(cluster_->GetTabletLeaderIndex(status_tablet)) != origin_idx;
++            auto status_leader_idx = cluster_->GetTabletLeaderIndex(status_tablet);
++            // No leader is reported while the new one is being elected.
++            if (!status_leader_idx.ok() && status_leader_idx.status().IsNotFound()) {
++              return false;
++            }
++            return VERIFY_RESULT(std::move(status_leader_idx)) != origin_idx;
+           },
+           MonoDelta::FromSeconds(30 * kTimeMultiplier),
+           Format("Leader of status tablet $0 to move off the origin", status_tablet)));
+```
+
+---
+
+### Incident Patch 3: `03df98ae` (2026-12-28)
+**Commit Message**: [#41792] YSQL: Fix tserver crash reading `pg_stat_replication` when a replication slot was never streamed (#41793)
+
+## Summary
+
+A replication slot has no `active_pid` until a walsender first streams it and `InitVirtualWALForCDC` writes the value, but `ListSlotEntries` treated a missing `active_pid` as an illegal state. With any walsender running, a single never-streamed slot therefore made a read of `pg_stat_replication` fail an `RSTATUS_DCHECK`, which crashes the tserver in debug builds. `ListSlotEntries` now reports a missing `active_pid` as `0` (no walsender), as `ListReplicationSlots` already does. Separately from the fix, the test was changed to reproduce the crash reliably: it creates an extra slot that is never streamed, and no longer waits for slots to become active, which never guaranteed an `active_pid` because a slot counts as active from its creation. This fixes the flaky test `PgBuiltinGlobalViewsTest.TestGvPgStatReplication`.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
+
+## Test plan
+
+./yb_build.sh fastdebug --gcc15 --cxx-test pg_global_views-test --gtest-filter PgBuiltinGlob
+
+**File**: `src/yb/tserver/pg_client_service.cc` (modified, +2/-4)
+```diff
+@@ -1920,9 +1920,6 @@ class PgClientServiceImpl::Impl : public SessionProvider, public SessionRegistry
+       RSTATUS_DCHECK(
+           entry.last_pub_refresh_time.has_value(), IllegalState,
+           "Slot entry for stream $0 does not have last pub refresh time", entry.key.stream_id);
+-      RSTATUS_DCHECK(
+-          entry.active_pid.has_value(), IllegalState,
+-          "Slot entry for stream $0 does not have active pid", entry.key.stream_id);
+ 
+       auto slot_entry = resp->add_slot_entries();
+       slot_entry->set_stream_id(entry.key.stream_id.ToString());
+@@ -1931,7 +1928,8 @@ class PgClientServiceImpl::Impl : public SessionProvider, public SessionRegistry
+       slot_entry->set_xmin(entry.xmin.value());
+       slot_entry->set_record_id_commit_time_ht(entry.record_id_commit_time.value());
+       slot_entry->set_last_pub_refresh_time(entry.last_pub_refresh_time.value());
+-      slot_entry->set_active_pid(entry.active_pid.value());
++      // Unset until the slot is streamed for the first time.
++      slot_entry->set_active_pid(entry.active_pid.value_or(0));
+     }
+ 
+     return Status::OK();
+```
+
+**File**: `src/yb/yql/pgwrapper/pg_global_views-test.cc` (modified, +2/-12)
+```diff
+@@ -1267,8 +1267,9 @@ TEST_F(PgBuiltinGlobalViewsTest, TestGvPgStatReplication) {
+   ASSERT_OK(conn_->Execute("CREATE TABLE gv_repl_tbl (k INT PRIMARY KEY)"));
+   ASSERT_OK(conn_->Execute("INSERT INTO gv_repl_tbl VALUES (1)"));
+ 
++  // The last slot is never streamed, so it has no active_pid. The view must tolerate that.
+   std::vector<std::string> slot_names;
+-  for (int i = 0; i < num_tservers; ++i) {
++  for (int i = 0; i <= num_tservers; ++i) {
+     slot_names.push_back(Format("gv_repl_slot_$0", i));
+     ASSERT_OK(conn_->FetchFormat(
+         "SELECT * FROM pg_create_logical_replication_slot('$0', 'test_decoding')",
+@@ -1300,17 +1301,6 @@ TEST_F(PgBuiltinGlobalViewsTest, TestGvPgStatReplication) {
+     recv_procs.push_back(std::move(proc));
+   }
+ 
+-  // pg_stat_replication reads every slot's active_pid, which is persisted only
+-  // once a walsender attaches. Wait for all slots to go active first (via
+-  // pg_replication_slots, which does not read active_pid) so the subsequent
+-  // global-view query sees a fully populated active_pid for every slot.
+-  ASSERT_OK(LoggedWaitFor([this, num_tservers]() -> Result<bool> {
+-    auto active_slots = VERIFY_RESULT(conn_->FetchRow<int64_t>(
+-        "SELECT count(*) FROM pg_replication_slots WHERE active"));
+-    return active_slots == static_cast<int64_t>(num_tservers);
+-  }, 30s * kTimeMultiplier,
+-     "Waiting for all replication slots to become active"));
+-
+   ASSERT_OK(LoggedWaitFor([this]() -> Result<bool> {
+     return VerifyTserverUuidsInView("pg_stat_replication").ok();
+   }, 30s * kTimeMultiplier,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41839** (2026-12-26): [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list (@muralivemulapati)
-- **PR #41834** (2026-12-25): [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (@csi-fix)
-- **PR #41831** (2026-12-27): [#41830] Agents: Flag binary strings printed as raw bytes in reviews (@spolitov)
-- **PR #41795** (2026-12-25): [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (@csi-fix)
-- **PR #41783** (closed): [#28346] YSQL: Run local reads in the tserver thread of the session (prototype) (@pao214)
-- **PR #41761** (2026-12-25): [#41760] DocDB: Wait for tablet leaders before dumping or compacting tablets in vector index test helpers (@csi-fix)
+- **PR #41981** (2026-12-28): [BACKPORT 2025.2][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172) (@myang2021)
+- **PR #41980** (2026-12-28): [BACKPORT 2026.1][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172) (@myang2021)
+- **PR #41971** (2026-12-28): [2026.2][DEVOPS-4141] test-automation: mac regression tests (@svarnau)
+- **PR #41965** (closed): [#41963] CDC: Fix replication slots that get stuck or skip rows after DDL on the publisher (@suranjan)
+- **PR #41905** (2026-12-28): [#35978] CDC: Keep a slot's replica identity when TRUNCATE or a rewrite replaces the table (@suranjan)
+- **PR #41878** (closed): [#28346] YSQL: Send transaction events to the session once, in order (prototype) (@pao214)
 
 ---
 
@@ -2648,45 +2717,38 @@ for every range column when the hash keys come w
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list
+## X. [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale ex
 
 **RULE**:
-When implementing operations in `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21381243`: [#41701] DocDB: Fix DISTINCT with a pushed-down hash column IN list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb2ce5ae`: [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale extension cache after restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/test/regress/expected/yb.orig.hash_in_queries.out`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
--- GHI #41701
--- DISTINCT on a prefix that includes range columns, with an IN list on the hash
--- columns and no other condition. The error needs two listed keys in one tablet,
--- so the indexes have one tablet. Both settings must return the same rows.
-CREATE TABLE test_distinct_hash_in (h1 int, h2 int, r1 int, r2 int, r3 int);
-CREATE INDEX test_distinct_hash_in_h1 ON test_distinct_hash_in (h1 HASH, r1 ASC, r2 DESC, r3 ASC) SPLIT INTO 1 TABLETS;
-CREATE INDEX test_distinct_hash_in_h1_h2 ON test_distinct_hash_in ((h1, h2) HASH, r1 ASC) SPLIT INTO 1 TABLETS;
-INSERT INTO test_distinct_hash_in SELECT i % 4, i % 3, (i / 4) % 2, i % 5, i % 7 FROM generate_series(1, 840) i;
-CREATE TABLE test_distinct_hash_in_outer (k int);
-INSERT INTO test_distinct_hash_in_outer VALUES (1), (2), (9);
-\set H1 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1) */'
-\set H2 '/*+ IndexOnlyScan(test_distinct_hash_in test_distinct_hash_in_h1_h2) */'
-\set BNL '/*+ Leading((o i)) YbBatchedNL(o i) IndexOnlyScan(i test_distinct_hash_in_h1) */'
-\set Q1 'SELECT DISTINCT h1, r1 FROM test_distinct_hash_in WHERE h1 IN (1, 2, 3) ORDER BY h1, r1;'
-\set Q2 'SELECT count(*), sum(h1 * 1000 + r1 * 100 + r2 * 10 
+    // pg_regress-based executables (both pg_regress and pg_isolation_regress) post-process expected
+    // files in place before diffing (see addPostProcessEnvVar).  Give each run a private copy so
+    // runs sharing inputDir don't rewrite the same files.  pg_regress finds it through
+    // --expecteddir, pg_isolation_regress through --outputdir.
+    args.add("--expecteddir=" + outputDir);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    // pg_regress-based executables (both pg_regress and pg_isolation_regress) look up expected
+    // files in outputDir before inputDir and post-process them in place before diffing (see
+    // addPostProcessEnvVar).  Give each run a private copy so runs sharing inputDir don't rewrite
+    // the same files.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21381243` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb2ce5ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

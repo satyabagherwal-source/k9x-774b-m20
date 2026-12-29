@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T02:24:15.079Z",
+  "last_updated": "2026-12-29T02:44:02.149Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T23:47:57.807Z",
@@ -723,7 +723,7 @@
       "staged_for_review": 1
     },
     "vi-websocat-learnings.md": {
-      "processed_at": "2026-11-26T20:23:09.493Z",
+      "processed_at": "2026-12-29T02:43:52.073Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -823,7 +823,7 @@
       "staged_for_review": 1
     },
     "yugabyte-yugabyte-db-learnings.md": {
-      "processed_at": "2026-12-26T01:28:54.316Z",
+      "processed_at": "2026-12-29T02:43:58.630Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5353,7 +5353,7 @@
       "staged_for_review": 1
     },
     "authelia-authelia-learnings.md": {
-      "processed_at": "2026-12-28T18:46:47.264Z",
+      "processed_at": "2026-12-29T02:43:54.561Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14493,
+  "total_dossiers_evaluated": 14496,
   "total_canonical_promoted": 1262,
-  "total_staged_for_review": 10721
+  "total_staged_for_review": 10724
 }

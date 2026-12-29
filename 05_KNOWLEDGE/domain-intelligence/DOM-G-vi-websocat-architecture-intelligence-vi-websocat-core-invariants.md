@@ -4,24 +4,24 @@
 {
   "source_repository": "vi/websocat",
   "source_url": "https://github.com/vi/websocat",
-  "source_version": "c8d91850",
+  "source_version": "1eadccc6",
   "license": "MIT",
-  "timestamp": "2026-11-26T20:22:53.287Z",
+  "timestamp": "2026-12-29T02:43:31.782Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vi-websocat",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vi/websocat](https://github.com/vi/websocat) (Revision: `c8d91850`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T20:22:53.287Z`  
+> **Provenance**: Harvested from [vi/websocat](https://github.com/vi/websocat) (Revision: `1eadccc6`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T02:43:31.782Z`  
 > **Learning ID**: `learn-github-vi-websocat`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vi/websocat:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vi-websocat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vi/websocat](https://github.com/vi/websocat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:22:51.649Z  
+> **Harvest Timestamp**: 2026-12-29T02:43:28.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line client for WebSockets, like netcat (or curl) for ws:// with advanced socat-like functions
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 8761 stars
+- **Stars / Engagement**: 8795 stars
 
 ---
 
@@ -1963,7 +1963,7 @@ impl Read for JsonRpcWrapper {
         for &c in b[..n].iter() {
             match s {
                 PS::BeforeMethodName => {
-                    if c == b' ' || c == b'\t' || c == b'\n' {
+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
                         // ignore
                     } else {
                         method.push(c);
@@ -1971,14 +1971,14 @@ impl Read for JsonRpcWrapper {
                     }
                 }
                 PS::InsideMethodName => {
-                    if c == b' ' || c == b'\t' || c == b'\n' {
+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
                         s = PS::AfterMethodName;
                     } else {
                         method.push(c);
                     }
                 }
                 PS::AfterMethodName => {
-                    if c == b' ' || c == b'\t' || c == b'\n' {
+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
                         // ignore
                     } else {
                         params.push(c);
@@ -2002,7 +2002,22 @@ impl Read for JsonRpcWrapper {
         let _ = bb.write_all(format!("{}", self.1).as_bytes());
         self.1 += 1;
         let _ = bb.write_all(b", \"method\":\"");
-        let _ = bb.write_all(&method);
+        for c in method {
+            match c {
+                b'"' => {
+                    let _ = bb.write_all(b"\\\"");
+                }
+                b'\\' => {
+                    let _ = bb.write_all(b"\\\\");
+                }
+                0..=0x1f => {
+                    let _ = write!(bb, "\\u{:04x}", c);
+                }
+                _ => {
+                    let _ = bb.write_all(&[c]);
+                }
+            }
+        }
         let _ = bb.write_all(b"\", \"params\":");
         let needs_brackets = params.is_empty() || params[0] != b'{' && params[0] != b'[';
         if !params.is_empty() && params[params.len() - 1] == b'\n' {
@@ -2029,6 +2044,38 @@ impl Read for JsonRpcWrapper {
 }
 impl AsyncRead for JsonRpcWrapper {}
 
+#[cfg(test)]
+mod tests {
+    use super::JsonRpcWrapper;
+    use std::io::Read;
+
+    fn convert(input: &'static [u8]) -> String {
+        let mut w = JsonRpcWrapper(Box::new(std::io::Cursor::new(input)), 1, false);
+        let mut buf = [0u8; 256];
+        let n = w.read(&mut buf).unwrap();
+        String::from_utf8(buf[..n].to_vec()).unwrap()
+    }
+
+    #[test]
+    fn jsonrpc_escapes_method_name() {
+        assert_eq!(
+            convert(b"say\"hello\\world\x01\n"),
+            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"say\\\"hello\\\\world\\u0001\", \"params\":[]}\n"
+        );
+    }
+
+    #[test]
+    fn jsonrpc_crlf_line_endings() {
+        let expected = "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"ping\", \"params\":[]}\n";
+        assert_eq!(convert(b"ping\n"), expected);
+        assert_eq!(convert(b"ping\r\n"), expected);
+        assert_eq!(
+            convert(b"add\r\n[1,2]\r\n"),
+            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"add\", \"params\":[1,2]}\n"
+        );
+    }
+}
+
 ```
 
 
@@ -2037,14 +2084,11 @@ impl AsyncRead for JsonRpcWrapper {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #321** (2026-11-26): **Fix line2msg: sending the stripped line terminator as an extra message**
-  *Symptoms*: `line2msg:` sends the line terminator as its own extra message when it should strip it. This hits `-0` / `--null-terminated` (always strips `\0`) and `--linemode-strip-newlines`.  ### Repro  ``` $ websocat -b -u ws-l:127.0.0.1:1234 lengthprefixed:writefile:/tmp/out.dat & $ printf 'ab\0cd\0' | websocat -0 ws://127.0.0.1:1234/ $ xxd /tmp/out.dat 00000000: 0000 0002 6162 0000 0001 0000 0000 0263  ....ab.........c 00000010: 6400 0000 0100                           d..... ```  The server gets 4 messages: `ab`, `\0`, `cd`, `\0`. Expected 2: `ab`, `cd`.  Same with `printf 'ab\ncd\n' | websocat --linemode-strip-newlines ws://...`: you get `ab`, `\n`, `cd`, `\n`. It only works when one read holds exactly one line (the fast path in `read()`). With several lines in one read, or a line split over two reads, it breaks.  ### Cause  `Line2PacketWrapper::deliver_the_line` in `src/line_peer.rs` (around line 181) trims the terminator first by checking `buf[n - 1]`. Then it copies `queue[0..n]` into `buf` and drains only `n` bytes from the queue. Two problems:  - `buf` still holds the old data from the last inner read, not this line, so the check is often wrong. - When it does trim, `n` is now one short, so the terminator stays in the queue and is sent later as a one-byte message.  ### Fix  Copy and drain the whole line first, then trim the terminator from the copy in `buf`. The too-long-line path is unchanged.  One note: an empty line in strip mode now gives a zero-length read (EOF), same as t
+- **Issue #331** (2026-12-28): **Escape JSON-RPC method names when formatting requests**
+  *Symptoms*: The `jsonrpc:` overlay copies method names into a quoted JSON string without escaping them. A method containing a quote, backslash, or control character therefore emits malformed or altered JSON.  Escape those bytes when writing the method string, preserving normal UTF-8 and existing parameters.  The new regression fails on HEAD and passes after the fix. All 7 library tests and 7 integration tests passed. The existing `unix` and `abstract_` tests fail with Operation not permitted on both pristine HEAD and the patch. `cargo clippy --locked` and `git diff --check` passed.
 
-- **Issue #319** (2026-11-14): **Fix root package version in Cargo.lock**
-  *Symptoms*: Cargo.toml declares websocat 1.14.2, but the root package entry in Cargo.lock still declares 1.14.1. This makes locked Cargo operations require a lockfile update, blocking the Homebrew 1.14.2 update in https://github.com/Homebrew/homebrew-core/pull/324983.  Update only the root package version to match Cargo.toml; dependency versions and checksums are unchanged.  Validation: `cargo fetch --locked --target aarch64-apple-darwin` succeeds with the existing Homebrew Rust toolchain.
-  **Post-Mortem & Fix Analysis**:
-  > Shall I re-tag `v1.14.2` or does Homebrew rely on `master` ref?
-  > > Shall I re-tag `v1.14.2` or does Homebrew rely on `master` ref?  with the patch, homebrew would be fine, I think it is better to cut a new release if you want (to roll forward :) )
+- **Issue #330** (2026-12-25): **Make cmd tests pass on macOS and slow machines**
+  *Symptoms*: Follow-up to #326, only the tests part. `--quiet` / `--debug` will be a separate PR.  On my Mac 5 of the 7 tests in `tests/cmd.rs` fail (`cargo test --features ioful_tests`). Now all 7 pass.  **`cmd_endpoint`, `exec_endpoint`**: they now use `/usr/bin/printf`. That alone was not enough: the macOS `printf` does not know `\x00` and prints `ABCx00DEF`. So I also changed it to the octal `\000`, which works in both GNU and macOS `printf`.  **`tricky`, `async_fd`, `async_fd_exec`**: the sleep is now 0.5 by default, and `WEBSOCAT_TEST_SLEEP` overrides it (in seconds, there is a comment next to it). It is still a plain `sleep` in the same shell script.  I also had to raise `--global-timeout-ms` of the listener from 500 to 10000. With a 0.5 s sleep the listener was already gone when the client connected. The listener still exits as soon as the exchange is done, so a passing run of `cmd.rs` takes about 0.55 s (0.77 s before, with the failures). The downside: if one of these 3 tests fails, it now takes 10 s to say so.  Checked on macOS only: - full run: 133 passed, 0 failed (128 and 5 before) - `cmd.rs` 20 times in a row: all passed - 0.5 s is still not always enough here when cargo has just rebuilt something: 2 of 17 such runs got "Connection refused". With `WEBSOCAT_TEST_SLEEP=2`, 14 of 14 passed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2061,133 +2105,126 @@ impl AsyncRead for JsonRpcWrapper {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8d91850` (2026-11-26)
-**Commit Message**: Merge pull request #321 from bardrop-oss/fix-line2msg-trim-newline
+### Incident Patch 1: `1eadccc6` (2026-12-28)
+**Commit Message**: Merge pull request #331 from metraflaxtech-png/fix/jsonrpc-method-name-escaping
 
-Fix line2msg: sending the stripped line terminator as an extra message
+Escape JSON-RPC method names when formatting requests
 
-**File**: `src/line_peer.rs` (modified, +81/-5)
+**File**: `src/jsonrpc_peer.rs` (modified, +24/-1)
 ```diff
-@@ -168,7 +168,8 @@ struct Line2PacketWrapper {
- impl Line2PacketWrapper {
-     #[allow(clippy::collapsible_if)]
-     fn deliver_the_line(&mut self, buf: &mut [u8], mut n: usize) -> Option<usize> {
--        if n > buf.len() {
-+        let too_long = n > buf.len();
-+        if too_long {
-             if self.drop_too_long_lines {
-                 error!("Dropping too long line of {} bytes because of buffer (-B option) is only {} bytes", n, buf.len());
-                 drop(self.queue.drain(0..n));
-@@ -177,7 +178,14 @@ impl Line2PacketWrapper {
-                 warn!("Splitting too long line of {} bytes because of buffer (-B option) is only {} bytes", n, buf.len());
-                 n = buf.len();
-             }
--        } else {
+@@ -103,7 +103,22 @@ impl Read for JsonRpcWrapper {
+         let _ = bb.write_all(format!("{}", self.1).as_bytes());
+         self.1 += 1;
+         let _ = bb.write_all(b", \"method\":\"");
+-        let _ = bb.write_all(&method);
++        for c in method {
++            match c {
++                b'"' => {
++                    let _ = bb.write_all(b"\\\"");
++                }
++                b'\\' => {
++                    let _ = bb.write_all(b"\\\\");
++                }
++                0..=0x1f => {
++                    let _ = write!(bb, "\\u{:04x}", c);
++                }
++                _ => {
++                    let _ = bb.write_all(&[c]);
++                }
++            }
 +        }
+         let _ = bb.write_all(b"\", \"params\":");
+         let needs_brackets = params.is_empty() || params[0] != b'{' && params[0] != b'[';
+         if !params.is_empty() && params[params.len() - 1] == b'\n' {
+@@ -142,6 +157,14 @@ mod tests {
+         String::from_utf8(buf[..n].to_vec()).unwrap()
+     }
+ 
++    #[test]
++    fn jsonrpc_escapes_method_name() {
++        assert_eq!(
++            convert(b"say\"hello\\world\x01\n"),
++            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"say\\\"hello\\\\world\\u0001\", \"params\":[]}\n"
++        );
++    }
 +
-+        // Take the whole line (including its terminator) out of the queue,
-+        // then trim the terminator from the copy in `buf`.
-+        buf[0..n].copy_from_slice(&self.queue[0..n]);
-+        drop(self.queue.drain(0..n));
-+
-+        if !too_long {
-             if !self.retain_newlines && !self.null_terminated {
-                 if n > 0 && (buf[n - 1] == b'\n') {
-                     n -= 1
-@@ -192,9 +200,6 @@ impl Line2PacketWrapper {
+     #[test]
+     fn jsonrpc_crlf_line_endings() {
+         let expected = "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"ping\", \"params\":[]}\n";
+```
+
+---
+
+### Incident Patch 2: `5bbb2ab4` (2026-12-27)
+**Commit Message**: Merge pull request #328 from basil-k-aji-dev/fix/jsonrpc-crlf-method-name
+
+Treat CR as whitespace in the jsonrpc parser
+
+**File**: `src/jsonrpc_peer.rs` (modified, +27/-3)
+```diff
+@@ -64,22 +64,22 @@ impl Read for JsonRpcWrapper {
+         for &c in b[..n].iter() {
+             match s {
+                 PS::BeforeMethodName => {
+-                    if c == b' ' || c == b'\t' || c == b'\n' {
++                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
+                         // ignore
+                     } else {
+                         method.push(c);
+                         s = PS::InsideMethodName;
+                     }
                  }
-             }
-         }
--
--        buf[0..n].copy_from_slice(&self.queue[0..n]);
--        drop(self.queue.drain(0..n));
-         Some(n)
+                 PS::InsideMethodName => {
+-                    if c == b' ' || c == b'\t' || c == b'\n' {
++                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
+                         s = PS::AfterMethodName;
+                     } else {
+                         method.push(c);
+                     }
+                 }
+                 PS::AfterMethodName => {
+-                    if c == b' ' || c == b'\t' || c == b'\n' {
++                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
+                         // ignore
+                     } else {
+                         params.push(c);
+@@ -129,3 +129,27 @@ impl Read for JsonRpcWrapper {
      }
  }
-@@ -282,3 +287,74 @@ impl Read for Line2PacketWrapper {
-     }
- }
- impl AsyncRead for Line2PacketWrapper {}
+ impl AsyncRead for JsonRpcWrapper {}
 +
 +#[cfg(test)]
 +mod tests {
-+    use super::Line2PacketWrapper;
-+    use std::collections::VecDeque;
++    use super::JsonRpcWrapper;
 +    use std::io::Read;
 +
-+    /// Returns one prepared chunk per `read` call, then EOF.
-+    struct Chunks(VecDeque<&'static [u8]>);
-+    impl Read for Chunks {
-+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-+            match self.0.pop_front() {
-+                Some(c) => {
-+                    buf[..c.len()].copy_from_slice(c);
-+                    Ok(c.len())
-+                }
-+                None => Ok(0),
-+            }
-+        }
-+    }
-+    impl tokio_io::AsyncRead for Chunks {}
-+
-+    fn messages(
-+        chunks: &[&'static [u8]],
-+        retain_newlines: bool,
-+        null_terminated: bool,
-+    ) -> Vec<Vec<u8>> {
-+        let mut w = Line2PacketWrapper {
-+            inner: Box::new(Chunks(chunks.iter().cloned().collect())),
-+            queue: vec![],
-+            retain_newlines,
-+            allow_incomplete_lines: true,
-+            drop_too_long_lines: false,
-+            eof: false,
-+            null_terminated,
-+        };
-+        let mut buf = [0u8; 64];
-+        let mut ret = vec![];
-+        loop {
-+            let n = w.read(&mut buf).unwrap();
-+            if n == 0 {
-+                break;
-+            }
-+            ret.push(buf[..n].to_vec());
-+        }
-+        ret
++    fn convert(input: &'static [u8]) -> String {
++        let mut w = JsonRpcWrapper(Box::new(std::io::Cursor::new(input)), 1, false);
++        let mut buf = [0u8; 256];
++        let n = w.read(&mut buf).unwrap();
++        String::from_utf8(buf[..n].to_vec()).unwrap()
 +    }
 +
 +    #[test]
-+    fn line2msg_strip_newlines() {
-+        let expected = vec![b"ab".to_vec(), b"cd".to_vec()];
-+        assert_eq!(messages(&[b"ab\ncd\n"], false, false), expected);
-+        assert_eq!(messages(&[b"ab\r\ncd\r\n"], false, false), expected);
-+        assert_eq!(messages(&[b"ab", b"\ncd\n"], false, false), expected);
-+        assert_eq!(messages(&[b"ab\r", b"\ncd\n"], false, false), expected);
-+    }
-+
-+    #[test]
-+    fn line2msg_null_terminated() {
-+        let expected = vec![b"ab".to_vec(), b"cd".to_vec()];
-+        assert_eq!(messages(&[b"ab\0cd\0"], true, true), expected);
-+        assert_eq!(messages(&[b"ab", b"\0cd\0"], true, true), expected);
-+    }
-+
-+    #[test]
-+    fn line2msg_retain_newlines() {
-+        let expected = vec![b"ab\n".to_vec(), b"cd\n".to_vec()];
-+        assert_eq!(messages(&[b"ab\ncd\n"], true, false), expected);
-+        assert_eq!(messages(&[b"ab", b"\ncd\n"], true, false), expected);
++    fn jsonrpc_crlf_line_endings() {
++        let expected = "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"ping\", \"params\":[]}\n";
++        assert_eq!(convert(b"ping\n"), expected);
++        assert_eq!(convert(b"ping\r\n"), expected);
++        assert_eq!(
++            convert(b"add\r\n[1,2]\r\n"),
++            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"add\", \"params\":[1,2]}\n"
++        );
 +    }
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #321** (2026-11-26): Fix line2msg: sending the stripped line terminator as an extra message (@bardrop)
-- **PR #319** (2026-11-14): Fix root package version in Cargo.lock (@chenrui333)
-- **PR #318** (2026-11-18): Finish an unfinished packet write before sending EOF with -E (@bardrop)
-- **PR #317** (2026-11-13): Don't write WebSocket close reason (and other control payloads) to the output stream (@bardrop)
-- **PR #315** (2026-11-12): Don't auto-enable async stdio for character devices on Mac (@StevenLi-phoenix)
-- **PR #314** (2026-11-12): Fix l-ws-abstract: alias and ws-l: misuse in help examples (@StevenLi-phoenix)
+- **PR #331** (2026-12-28): Escape JSON-RPC method names when formatting requests (@metraflaxtech-png)
+- **PR #330** (2026-12-25): Make cmd tests pass on macOS and slow machines (@bardrop)
+- **PR #328** (2026-12-27): Treat CR as whitespace in the jsonrpc parser (@basil-k-aji-dev)
+- **PR #327** (2026-12-27): Keep sending a long unfinished last line in line2msg at EOF (@basil-k-aji-dev)
+- **PR #326** (2026-12-20): Write logs to stderr instead of stdout (@bardrop)
+- **PR #325** (2026-12-15): Send the last line as a complete message when input ends without a newline (@bardrop)
 
 ---
 
@@ -2207,74 +2244,54 @@ Fix line2msg: sending the stripped line terminator as an extra message
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in line_peer.rs
+## X. Empirical Invariant Guard in jsonrpc_peer.rs
 
 **RULE**:
-When implementing operations in `src/line_peer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vi/websocat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/jsonrpc_peer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vi/websocat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8d91850`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1eadccc6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/line_peer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jsonrpc_peer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let too_long = n > buf.len();
-        if too_long {
-        }
-
-        // Take the whole line (including its terminator) out of the queue,
-        // then trim the terminator from the copy in `buf`.
-        buf[0..n].copy_from_slice(&self.queue[0..n]);
-        drop(self.queue.drain(0..n));
-
-        if !too_long {
-
-#[cfg(test)]
-mod tests {
-    use super::Line2PacketWrapper;
-    use std::collections::VecDeque;
-    use std::io::Read;
-
-    /// Returns one prepared chunk per `read` call, then EOF.
-    struct Chunks(VecDeque<&'static [u8]>);
-    impl Read for Chunks {
-        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-            match self.0.pop_front() {
-                Some(c) => {
-                    buf[..c.len()].copy_from_slice(c);
-                    Ok(c.len())
+        for c in method {
+            match c {
+                b'"' => {
+                    let _ = bb.write_all(b"\\\"");
                 }
-                None => Ok(0),
+                b'\\' => {
+                    let _ = bb.write_all(b"\\\\");
+                }
+                0..=0x1f => {
+                    let _ = write!(bb, "\\u{:04x}", c);
+                }
+                _ => {
+                    let _ = bb.write_all(&[c]);
+                }
             }
         }
+    #[test]
+    fn jsonrpc_escapes_method_name() {
+        assert_eq!(
+            convert(b"say\"hello\\world\x01\n"),
+            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"say\\\"hello\\\\world\\u0001\", \"params\":[]}\n"
+        );
     }
-    impl tokio_io::AsyncRead for Chunks {}
 
-    fn messages(
-        chunks: &[&'static [u8]],
-        retain_newlines: bool,
-        null_terminated: bool,
-    ) -> Vec<Vec<u8>> {
-        let mut w = Line2PacketWrapper {
-            inner: Box::new(Chunks(chunks.iter().cloned().collect())),
-            queue: vec![]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if n > buf.len() {
-        } else {
-
-        buf[0..n].copy_from_slice(&self.queue[0..n]);
-        drop(self.queue.drain(0..n));
+        let _ = bb.write_all(&method);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8d91850` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1eadccc6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

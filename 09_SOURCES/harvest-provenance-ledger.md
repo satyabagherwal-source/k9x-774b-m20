@@ -22519,3 +22519,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `469e503d` | Multi-dimensional audit evidence | 2026-12-29T02:03:39.294Z |
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `7c57c7b0` | Multi-dimensional audit evidence | 2026-12-29T02:23:50.156Z |
 | `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `ba9bf652` | Multi-dimensional audit evidence | 2026-12-29T02:23:58.653Z |
+| `learn-github-vi-websocat` | `https://github.com/vi/websocat` | `1eadccc6` | Multi-dimensional audit evidence | 2026-12-29T02:43:31.221Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `3654f4d3` | Multi-dimensional audit evidence | 2026-12-29T02:43:42.712Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `51b50864` | Multi-dimensional audit evidence | 2026-12-29T02:43:45.337Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `388bf883` | Multi-dimensional audit evidence | 2026-12-29T02:43:46.801Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T02:24:13.920Z",
+  "last_updated": "2026-12-29T02:44:01.335Z",
   "total_records": 4959,
   "domains": {
     "A": {
@@ -18722,8 +18722,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "31958da87ee8d391fb7f53be6778556b898d2a4ba82afb66b54baae6505c3ce7",
-      "created_at": "2026-12-29T01:31:27.975Z"
+      "content_hash": "871a037fa1359a56f9b3279f12105e0314446f2534ab33e5aac53b974bf58905",
+      "created_at": "2026-12-29T02:43:47.880Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -23955,8 +23955,8 @@
       "title": "Architecture Intelligence: vi/websocat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vi-websocat-architecture-intelligence-vi-websocat-core-invariants.md",
       "repository": "vi/websocat",
-      "content_hash": "2fc4696afbfe18a507c67e80ac8f93d8a54bdb5acecd4454644c4a9128fd4b5c",
-      "created_at": "2026-11-26T20:22:53.515Z"
+      "content_hash": "ba94fc15d0ce96021f797eaedcfbd7be483184da4612f84c3cbb480e15be2dc2",
+      "created_at": "2026-12-29T02:43:32.275Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-preview-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-preview-core-invaria",
@@ -23973,8 +23973,8 @@
       "title": "Architecture Intelligence: vi-websocat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vi-websocat-learnings-architecture-intelligence-vi-websocat-learnings-core-invar.md",
       "repository": "vi-websocat-learnings",
-      "content_hash": "8048c8227976822af98109f9ec35d0ce155406489c1de2b74fbaf316782ee13b",
-      "created_at": "2026-11-26T20:23:10.221Z"
+      "content_hash": "407ad8d61fb669f4d13308299d06bb49937d5b6746386b0937edc256bbb12238",
+      "created_at": "2026-12-29T02:43:53.655Z"
     },
     "DOM-D-20A9ABE9": {
       "record_id": "DOM-D-20A9ABE9",
@@ -29910,8 +29910,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "5763d5d9ac28c136eef406c78130a29229d5ea5c76504d93dc386742f00365c9",
-      "created_at": "2026-12-26T01:28:46.416Z"
+      "content_hash": "9f70195734a300bec68ab0b45cf4659b8c105e3bca07a9782a42a26ffb5eba80",
+      "created_at": "2026-12-29T02:43:46.431Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -33615,8 +33615,8 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-learnings-quality-verification-intelligence-yugabyte-yugaby.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "33bbf2181cf47b654b4668398a3f0380261bd3c7c91c556e4ab281bf68d1e4ec",
-      "created_at": "2026-12-26T01:28:55.905Z"
+      "content_hash": "428d6264200f737dff0148ee2b31fadf4c7d251b159786a6ecc951eaaf7e0d37",
+      "created_at": "2026-12-29T02:44:01.335Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -89103,8 +89103,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "d40784a754b74d399b0661511ce73b573f7e57c0b462766992f53b5a3d35fea2",
-      "created_at": "2026-12-28T18:46:02.782Z"
+      "content_hash": "6b44656147450e4e8029c1952fad8d9ce35a854eb09fb111f8d3d4a586527761",
+      "created_at": "2026-12-29T02:43:43.822Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89112,8 +89112,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "d83de6557e68b621b9975ecb357c263984d107fe3f93c88fc0812a67454c3a05",
-      "created_at": "2026-12-28T18:46:54.848Z"
+      "content_hash": "1637c8de79c905223623c3a42a3be0e37757cd0be71813c04a04032fbaab4335",
+      "created_at": "2026-12-29T02:43:57.695Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",

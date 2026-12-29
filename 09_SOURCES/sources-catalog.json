@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a5f2c48d",
+    "sourceVersion": "388bf883",
     "license": "Apache-2.0",
-    "contentHash": "3276bde2eacf8efca2051e38962e8e2b64821f422b400298b535eb021265fd71",
-    "lastHarvestedAt": "2026-12-29T01:31:26.997Z",
+    "contentHash": "87e3adc5002c355b9f9c1ccbf7ee5551fce46948a9cf6ad98703774d2c1d3456",
+    "lastHarvestedAt": "2026-12-29T02:43:46.801Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4393,10 +4393,10 @@
     "repository": "vi/websocat",
     "platform": "github",
     "sourceUrl": "https://github.com/vi/websocat",
-    "sourceVersion": "c8d91850",
+    "sourceVersion": "1eadccc6",
     "license": "MIT",
-    "contentHash": "8e4472c6dffc37316d98d8a121d2f8288c5afa8314a9b02477710c6a10108407",
-    "lastHarvestedAt": "2026-11-26T20:22:53.006Z",
+    "contentHash": "8c31b3ab008a86f2ebd072ed8b0745624fc28df0f6c7fd6f00e51397fb576ce4",
+    "lastHarvestedAt": "2026-12-29T02:43:31.221Z",
     "learningId": "learn-github-vi-websocat"
   },
   "keybase-client": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "e0f0b4f3",
+    "sourceVersion": "51b50864",
     "license": "NOASSERTION",
-    "contentHash": "f212f3d9e2dbf9a8f19103a74cc54e4bc263e5cb6aea85ac7e761b267e3ba5d9",
-    "lastHarvestedAt": "2026-12-27T11:39:40.590Z",
+    "contentHash": "bc2cd465c8be7bb5841ec2603ef7fa1f9e5b80dec6594bf4c55cb96aeead907b",
+    "lastHarvestedAt": "2026-12-29T02:43:45.337Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "41097911",
+    "sourceVersion": "3654f4d3",
     "license": "Apache-2.0",
-    "contentHash": "3358adeeed007d60ed8520e568bbf444c99dd2c7d1956936796362c028ce4506",
-    "lastHarvestedAt": "2026-12-28T18:46:01.854Z",
+    "contentHash": "c700db6ac5da925039f133cc304dfb99cde283ccc73563bbc69b77dfe25c6f4c",
+    "lastHarvestedAt": "2026-12-29T02:43:42.712Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {

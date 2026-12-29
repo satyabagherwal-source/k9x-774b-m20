@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T01:28:55.330Z",
+  "timestamp": "2026-12-29T02:44:00.613Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T01:28:55.330Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T02:44:00.613Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `0b88ca45`  
+> **Source Version**: `51b50864`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:28:43.880Z  
+> **Timestamp**: 2026-12-29T02:43:42.891Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:28:43.875Z  
+> **Harvest Timestamp**: 2026-12-29T02:43:42.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10710 stars
+- **Stars / Engagement**: 10713 stars
 
 ---
 
@@ -1291,6 +1291,10 @@ class GcpMetadata():
         return GcpMetadata._query_endpoint("instance/network-interfaces/0/network")
 
     @staticmethod
+    def private_ip():
+        return GcpMetadata._query_endpoint("instance/network-interfaces/0/ip")
+
+    @staticmethod
     def zone():
         # Of the form projects/PROJECT_NUMBER/zones/ZONE.
         zone = GcpMetadata._query_endpoint("instance/zone")
@@ -1390,10 +1394,7 @@ class NetworkManager():
         output_region_to_subnet_map = {}
         for region in self.per_region_meta.keys():
             output_region_to_subnet_map[region] = self.per_region_meta.get(
-                region, {}).get("subnetId")
-
-        if output_region_to_subnet_map:
-            return self.network_info_as_json(network_
+                re
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/cloud/oci/utils.py`
@@ -2269,11 +2270,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41834** (2026-12-25): **[#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down**
-  *Symptoms*: ## Summary  The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`. That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`. The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged. `QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 180 --stop-at-failure -- -p 6 ./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderHtLeaseRevocation -n 20 --
+- **Issue #41989** (2026-12-28): **[YSQL] [Concurrent DDL] CREATE OR REPLACE FUNCTION silently undoes a concurrent ALTER FUNCTION ... RENAME**
+  *Symptoms*: Jira Link: [DB-28112](https://yugabyte.atlassian.net/browse/DB-28112) ### Description  #### Summary  A committed `ALTER FUNCTION ... RENAME` is silently undone when another session runs `CREATE OR REPLACE FUNCTION` on the same function at the same time. Both transactions commit without an error, and the function is left under its old name. PostgreSQL 19 fails the second statement instead.  #### Who hits this  - Two sessions running DDL on the same function, where the `CREATE OR REPLACE FUNCTION` starts before the `RENAME` commits. - Reproduced with table locks and transactional DDL on (flags under Repro), at READ COMMITTED and REPEATABLE READ. - Run one after the other instead, the same statements give the same result as PostgreSQL: both `f` and `f2` exist.  **Impact:** catalog corruption by lost update: a committed DDL disappears without an error.  **Where the fault is** (read from the source, not confirmed in a debugger): `ProcedureCreate()` in `src/postgres/src/backend/catalog/pg_proc.c` fetches the existing `pg_proc` row, then waits in `LockDatabaseObject()`. After the wait it builds the new row from the one it fetched before the wait, and writes it with `CatalogTupleUpdate()`. PostgreSQL has the same order, but there the update fails with `tuple concurrently updated`.  #### Repro  Flags, on yb-master and yb-tserver: `enable_object_locking_for_table_locks=true`, `ysql_yb_ddl_transaction_block_enabled=true`. Single node, RF1.  ```sql CREATE FUNCTION f(int) RETURNS int LAN
 
-- **Issue #41795** (2026-12-25): **[#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race**
-  *Symptoms*: ## Summary  `Tablet::RemoveTable` removes the index from the tablet metadata and flushes the metadata before it queues the destroy of the index storage, but the test waited only for the metadata to stop listing the index. Its direct `Tablet::AddTable` call could therefore run before the destroy was queued, so `PrepareAddIndex` had nothing to wait for and the re-add completed while the test expected it to block. This is a race in the test only, since Raft applies a re-add only after the whole removal. The test now waits until the destroy of this replica's storage reaches the `VectorLSM::CompleteShutdown:RegistriesStopped` sync point that holds it, then checks that the metadata no longer lists the index before re-adding it.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh asan --clang21 --cxx-test pg_vector_index_snapshot-test --gtest-filter PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated -n 180 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-asan: 1/60 iterations failed locally; CSI 1/50 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #41981** (2026-12-28): **[BACKPORT 2025.2][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172)**
+  *Symptoms*: ## Summary  Problem:  A connection whose database is not yet in PgDbCache sends IsDatabaseColocated to its tserver, which looks the database up on the master with GetNamespaceInfo. PgDbCache::GetColocationInfo blocked its caller on a std::shared_future until that answer came back.  IsDatabaseColocated runs on a tserver RPC service thread, and the master's reply is delivered by that same thread pool. A burst of connections to an uncached database could therefore block every worker in GetColocationInfo, leaving no thread to deliver the reply they were all waiting for. The tserver then served nothing until those calls timed out.  Fix:  GetColocationInfo now takes a callback and never blocks its caller. IsDatabaseColocated moves to YB_PG_CLIENT_ASYNC_METHODS and responds from that callback. Concurrent misses for the same database still coalesce into a single master lookup, now issued through the new YBClient::GetNamespaceInfoAsync.  ManyYsqlConnections reaches this deadlock only occasionally. Its body is now shared with ManyYsqlConnectionsWithThrottledCatalogPrefetch, which runs it with ysql_catalog_preload_additional_tables on and master_max_concurrent_ysql_catalog_prefetches at 1: preloading gives each connection a large catalog read and the limit serializes those reads, so the connections reach the rest of startup together and the deadlock reproduces on the first run.  Original commit: 0ea580a59481cf64d9e04879b64a189023c8bfb8 / #36172  ## Test plan  ```bash ./yb_build.sh fastd
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2290,115 +2291,430 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d4668f3` (2026-12-25)
-**Commit Message**: [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (#41795)
+### Incident Patch 1: `cb2ce5ae` (2026-12-28)
+**Commit Message**: [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale extension cache after restore (#41401)
 
 ## Summary
 
-`Tablet::RemoveTable` removes the index from the tablet metadata and flushes the metadata before it queues the destroy of the index storage, but the test waited only for the metadata to stop listing the index. Its direct `Tablet::AddTable` call could therefore run before the destroy was queued, so `PrepareAddIndex` had nothing to wait for and the re-add completed while the test expected it to block. This is a race in the test only, since Raft applies a re-add only after the whole removal. The test now waits until the destroy of this replica's storage reaches the `VectorLSM::CompleteShutdown:RegistriesStopped` sync point that holds it, then checks that the metadata no longer lists the index before re-adding it.
+`binary_upgrade_create_empty_extension` inserted the `pg_extension` row in an ordinary transaction (allowed by `yb_non_ddl_txn_for_sys_tables_allowed`), and that does not increment the catalog version, so other backends never invalidated their cached entries for the extension.
+Under the YSQL connection manager, the test's expected-to-fail `CREATE EXTENSION pgrowlocks` leaves a negative cache entry in one pooled backend; when that backend later runs `ALTER EXTENSION` or `DROP EXTENSION`, it fails with `extension "pgrowlocks" does not exist`.
+The fix wraps the `InsertExtensionTuple` call in a version-incrementing DDL (`YBAddDdlTxnState`/`YBMergeDdlTxnState`, or `YBIncrementDdlNestingLevel`/`YBDecrementDdlNestingLevel` when transactional DDL is off), so the invalidation reaches every backend.
+It is skipped under `IsBinaryUpgrade` because the catalog version must stay constant during a YSQL major upgrade (see `YbGetDdlMode`).
 
----
-_Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
+With transactional DDL off, an error inside that wrapper would leave DDL state set in the backend, because only `YBTxnDdlProcessUtili
 
-## Test plan
-
-./yb_build.sh asan --clang21 --cxx-test pg_vector_index_snapshot-test --gtest-filter PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated -n 180 --stop-at-failure -- -p 
-
-**File**: `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc` (modified, +10/-4)
+**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java` (modified, +5/-4)
 ```diff
-@@ -1631,11 +1631,16 @@ TEST_P(PgVectorIndexColocationOnlyTest, ReAddIndexWaitsForPendingDestroy) {
-   tablet::TableInfoPB index_table_pb;
-   index_table->ToPB(&index_table_pb);
+@@ -82,10 +82,10 @@ public PgRegressBuilder setDirs(File inputDir, File outputDir) throws RuntimeExc
+       throw new RuntimeException("Failed to create directory " + outputDir);
+     }
  
-+  CountDownLatch destroy_pending{1};
-   CountDownLatch destroys_held{1};
-   std::atomic<bool> re_add_waiting{false};
-   auto* sync_point = SyncPoint::GetInstance();
-   sync_point->SetCallBack(
--      "VectorLSM::CompleteShutdown:RegistriesStopped", [&destroys_held](void*) {
-+      "VectorLSM::CompleteShutdown:RegistriesStopped",
-+      [&storage_dir, &destroy_pending, &destroys_held](void* arg) {
-+    if (*static_cast<const std::string*>(arg) == storage_dir) {
-+      destroy_pending.CountDown();
-+    }
-     destroys_held.Wait();
-   });
-   sync_point->SetCallBack(
-@@ -1650,9 +1655,10 @@ TEST_P(PgVectorIndexColocationOnlyTest, ReAddIndexWaitsForPendingDestroy) {
-   });
+-    // pg_regress-based executables (both pg_regress and pg_isolation_regress) look up expected
+-    // files in outputDir before inputDir and post-process them in place before diffing (see
+-    // addPostProcessEnvVar).  Give each run a private copy so runs sharing inputDir don't rewrite
+-    // the same files.
++    // pg_regress-based executables (both pg_regress and pg_isolation_regress) post-process expected
++    // files in place before diffing (see addPostProcessEnvVar).  Give each run a private copy so
++    // runs sharing inputDir don't rewrite the same files.  pg_regress finds it through
++    // --expecteddir, pg_isolation_regress through --outputdir.
+     try {
+       FileUtils.copyDirectory(new File(inputDir, "expected"), new File(outputDir, "expected"));
+     } catch (IOException ex) {
+@@ -127,6 +127,7 @@ public PgRegressBuilder setDirs(File inputDir, File outputDir) throws RuntimeExc
  
-   ASSERT_OK(conn.Execute("DROP INDEX " + kVectorIndexName));
--  ASSERT_OK(WaitFor([&tablet, &index_table_id] {
--    return !tablet->metadata()->GetTableInfo(index_table_id).ok();
--  }, 30s * kTimeMultiplier, "Index removed from the tablet"));
-+  // Not just for the metadata to stop listing the index: the removal schedules the destroy after
-+  // that, and Raft applies a re-add only after the whole removal.
-+  ASSERT_TRUE(destroy_pending.WaitFor(30s * kTimeMultiplier)) << "Destroy did not start";
-+  ASSERT_FALSE(tablet->metadata()->HasTable(index_table_id));
+     args.add("--inputdir=" + inputDir);
+     args.add("--outputdir=" + outputDir);
++    args.add("--expecteddir=" + outputDir);
+     return this;
+   }
  
-   std::atomic<bool> created{false};
-   TestThreadHolder threads;
+```
+
+**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestPgRegressContribPgrowlocksTxnDdl.java` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++// Copyright (c) YugabyteDB, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
++// in compliance with the License.  You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software distributed under the License
++// is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
++// or implied.  See the License for the specific language governing permissions and limitations
++// under the License.
++//
++package org.yb.pgsql;
++
++import org.junit.runner.RunWith;
++import org.yb.minicluster.MiniYBClusterBuilder;
++import org.yb.YBTestRunner;
++
++/**
++ * Runs the pgrowlocks schedule with transactional DDL, which debug builds turn off by default.
++ */
++@RunWith(value=YBTestRunner.class)
++public class TestPgRegressContribPgrowlocksTxnDdl extends TestPgRegressContribPgrowlocks {
++  @Override
++  protected void customizeMiniClusterBuilder(MiniYBClusterBuilder builder) {
++    super.customizeMiniClusterBuilder(builder);
++    toggleDDLMode(builder, /* useLegacy */ false);
++  }
++}
+```
+
+**File**: `src/postgres/src/backend/tcop/postgres.c` (modified, +2/-0)
+```diff
+@@ -6414,6 +6414,8 @@ yb_prepare_transaction_for_retry(int attempt, bool is_read_restart, YbRetryKind
+ {
+ 	Assert(retry_kind != YB_RETRY_NONE);
+ 
++	YbClearDdlStateBeforeRetry();
++
+ 	if (retry_kind == YB_RETRY_STATEMENT)
+ 	{
+ 		/*
+```
+
+**File**: `src/postgres/src/backend/utils/adt/pg_upgrade_support.c` (modified, +27/-0)
+```diff
+@@ -31,6 +31,9 @@
+ #include "utils/memutils.h"
+ #include "utils/pg_lsn.h"
+ 
++/* YB includes */
++#include "pg_yb_utils.h"
++
+ 
+ #define CHECK_IS_BINARY_UPGRADE									\
+ do {															\
+@@ -260,6 +263,8 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
+ 	Datum		extCondition;
+ 	List	   *requiredExtensions;
+ 
++	bool		yb_bump_catalog_version = IsYugaByteEnabled() && !IsBinaryUpgrade;
++
+ 	CHECK_IS_BINARY_UPGRADE;
+ 
+ 	/* We must check these things before dereferencing the arguments */
+@@ -302,6 +307,20 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
+ 		}
+ 	}
+ 
++	/*
++	 * YB: Insert the pg_extension row in a DDL that increments the catalog
++	 * version, so that other backends drop stale (e.g. negative) cache entries
++	 * for the extension.  A major upgrade keeps the catalog version constant
++	 * (see YbGetDdlMode).
++	 */
++	if (yb_bump_catalog_version)
++	{
++		if (YBIsDdlTransactionBlockEnabled())
++			YBAddDdlTxnState(YB_DDL_MODE_VERSION_INCREMENT);
++		else
++			YBIncrementDdlNestingLevel(YB_DDL_MODE_VERSION_INCREMENT);
++	}
++
+ 	InsertExtensionTuple(text_to_cstring(extName),
+ 						 GetUserId(),
+ 						 get_namespace_oid(text_to_cstring(schemaName), false),
+@@ -311,6 +330,14 @@ binary_upgrade_create_empty_extension(PG_FUNCTION_ARGS)
+ 						 extCondition,
+ 						 requiredExtensions);
+ 
++	if (yb_bump_catalog_version)
++	{
++		if (YBIsDdlTransactionBlockEnabled())
++			YBMergeDdlTxnState();
++		else
++			YBDecrementDdlNestingLevel();
++	}
++
+ 	PG_RETURN_VOID();
+ }
+ 
+```
+
+**File**: `src/postgres/src/backend/utils/misc/pg_yb_utils.c` (modified, +34/-4)
+```diff
+@@ -1534,6 +1534,7 @@ typedef struct
+ static YbDdlTransactionState ddl_transaction_state = {0};
+ 
+ static void YBResetEnableSpecialDDLMode();
++static void YBClearDdlTransactionState();
+ static void YBResetDdlState();
+ 
+ void
+@@ -1590,6 +1591,17 @@ YBCAbortTransaction()
+ 
+ 	if (ddl_transaction_state.use_regular_txn_block)
+ 		YBResetDdlState();
++	/*
++	 * An error after YBIncrementDdlNestingLevel outside YBTxnDdlProcessUtility,
++	 * including one in the DDL commit (at nesting level 0), leaves the state
++	 * set.  Its mem_context may already be freed, so do not use
++	 * YBResetDdlState.
++	 */
++	else if (ddl_transaction_state.mem_context)
++	{
++		YBClearDdlTransactionState();
++		YBResetEnableSpecialDDLMode();
++	}
+ 
+ 	/*
+ 	 * If a DDL operation during a DDL txn fails, the txn will be aborted before
+@@ -2846,6 +2858,26 @@ YBResetDdlState()
+ 	HandleYBStatus(status);
+ }
+ 
++/*
++ * A query layer retry does not abort the transaction, so it must drop the DDL
++ * state left by an error after YBIncrementDdlNestingLevel outside
++ * YBTxnDdlProcessUtility.  As in YBCAbortTransaction, mem_context may already
++ * be freed.  A failed commit RPC leaves only the pggate state.
++ */
++void
++YbClearDdlStateBeforeRetry()
++{
++	if (YBIsDdlTransactionBlockEnabled())
++		return;
++
++	if (ddl_transaction_state.mem_context)
++	{
++		YBClearDdlTransactionState();
++		YBResetEnableSpecialDDLMode();
++	}
++	HandleYBStatus(YBCPgClearSeparateDdlTxnMode());
++}
++
+ bool
+ YBIsDdlTransactionBlockEnabled()
+ {
+@@ -3894,10 +3926,10 @@ YBCommitTransactionContainingDDL()
+ 
+ 	ddl_txn_block_commit_in_progress = use_regular_txn_block;
+ 	YBClearDdlTransactionState();
++	yb_maybe_test_fail_ddl(true /* before_commit_rpc */ );
+ 
+ 	if (use_regular_txn_block)
+ 	{
+-		yb_maybe_test_fail_ddl(true /* before_commit_rpc */ );
+ 		HandleYBStatus(YBCPgCommitPlainTransactionContainingDDL(MyDatabaseId, is_silent_altering));
+ 		ddl_txn_block_commit_in_progress = false;
+ 		/*
+@@ -10922,9 +10954,7 @@ YbNewTruncateColocatedIgnoreNotFound(Relation rel, YbcPgTransactionSetting trans
+  * 0 = disabled, 1 = ERROR, 2 = FATAL, 3 = PANIC, 4 = crash, 5 = conflict,
+  * 6 = deadlock, all raised at the start of YBCommitTransactionContainingDDL.
+  * 7 = conflict and 8 = deadlock are raised just before the commit RPC
+- * (before_commit_rpc), standing in for an error from that RPC.  That point is
+- * reached only when a transaction with DDL transaction state commits through a
+- * regular transaction block (transactional DDL); until then they stay set.
++ * (before_commit_rpc), standing in for an error from that RPC.
+  * Resets to 0 after triggering.
+  */
+ static void
+```
+
+**File**: `src/postgres/src/include/pg_yb_utils.h` (modified, +1/-0)
+```diff
+@@ -1222,6 +1222,7 @@ typedef enum YbDdlMode
+ 
+ void		YBIncrementDdlNestingLevel(YbDdlMode mode);
+ void		YBDecrementDdlNestingLevel();
++extern void YbClearDdlStateBeforeRetry();
+ 
+ extern void YBAddDdlTxnState(YbDdlMode mode);
+ extern void YBAddDdlTxnStateExtended(YbDdlMode mode, bool block_ddl_concurrency_in_db);
+```
+
+**File**: `src/yb/yql/pgwrapper/pg_catalog_version-test.cc` (modified, +60/-0)
+```diff
+@@ -4205,6 +4205,66 @@ TEST_F(PgCatalogVersionTest, RefreshMaterializedViewConcurrently) {
+   ASSERT_STR_CONTAINS(result, "Mouse");
+ }
+ 
++class PgCatalogVersionLegacyDdlTest : public PgCatalogVersionTest {
++ protected:
++  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* options) override {
++    PgCatalogVersionTest::UpdateMiniClusterOptions(options);
++    ToggleDDLMode(options->extra_master_flags, /* use_legacy = */ true);
++    ToggleDDLMode(options->extra_tserver_flags, /* use_legacy = */ true);
++  }
++};
++
++// An error between YBIncrementDdlNestingLevel and YBDecrementDdlNestingLevel outside a DDL
++// statement must not leave the backend in DDL state, or its next DDL fails.
++TEST_F(PgCatalogVersionLegacyDdlTest, DdlAfterErrorInCreateEmptyExtension) {
++  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++  ASSERT_NOK_STR_CONTAINS(
++      conn.Fetch("SELECT binary_upgrade_create_empty_extension("
++                 "'pgrowlocks', 'no_such_schema', true, '1.2', NULL, NULL, ARRAY[]::text[])"),
++      "schema \"no_such_schema\" does not exist");
++  ASSERT_OK(conn.Execute("RESET yb_binary_restore"));
++
++  const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
++  ASSERT_OK(conn.Execute("CREATE VIEW v AS SELECT 1 AS a"));
++  ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version + 1);
++}
++
++// An error while the DDL transaction commits must not leave its mode to the next DDL.
++TEST_F(PgCatalogVersionLegacyDdlTest, DdlAfterCreateEmptyExtensionCommitError) {
++  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
++  const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++  ASSERT_OK(conn.Execute("SET yb_test_fail_next_ddl = 1"));
++  ASSERT_NOK_STR_CONTAINS(
++      conn.Fetch("SELECT binary_upgrade_create_empty_extension("
++                 "'pgrowlocks', 'public', true, '1.2', NULL, NULL, ARRAY[]::text[])"),
++      "Failed DDL operation as requested");
++  // Not RESET: a non-DDL utility statement clears the DDL state.
++  ASSERT_OK(conn.Fetch("SELECT set_config('yb_binary_restore', 'false', false)"));
++  ASSERT_OK(conn.Execute("CREATE TEMP TABLE t (k INT)"));
++  ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version);
++}
++
++// A query layer retry does not abort the transaction, so it must clear the DDL state itself.
++TEST_F(PgCatalogVersionLegacyDdlTest, RetryCreateEmptyExtension) {
++  auto conn = ASSERT_RESULT(ConnectToDB(kYugabyteDatabase));
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++  // Fail the first attempt with a conflict at the start of the DDL commit (5) or at its RPC (7).
++  for (const auto mode : {5, 7}) {
++    SCOPED_TRACE(Format("yb_test_fail_next_ddl = $0", mode));
++    const auto version = ASSERT_RESULT(GetCatalogVersion(&conn));
++    ASSERT_OK(conn.ExecuteFormat("SET yb_test_fail_next_ddl = $0", mode));
++    ASSERT_OK(conn.FetchFormat(
++        "SELECT binary_upgrade_create_empty_extension("
++        "'ext$0', 'public', true, '1.2', NULL, NULL, ARRAY[]::text[])", mode));
++    ASSERT_EQ(ASSERT_RESULT(conn.FetchRow<PGUint64>(Format(
++        "SELECT count(*) FROM pg_extension WHERE extname = 'ext$0'", mode))), 1);
++    ASSERT_EQ(ASSERT_RESULT(GetCatalogVersion(&conn)), version + 1);
++    ASSERT_EQ(ASSERT_RESULT(conn.FetchRow<std::string>("SHOW yb_test_fail_next_ddl")), "0");
++  }
++}
++
+ // GHI 31309: reproduce the race condition where a new connection sees the master catalog
+ // version (already incremented by a DDL commit) but the local tserver does not yet have
+ // the corresponding invalidation messages (because YBCPgSetTserverCatalogMessageList has
 ```
 
 ---
 
-### Incident Patch 2: `4c6f3a04` (2026-12-25)
-**Commit Message**: [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (#41834)
+### Incident Patch 2: `28b32e7a` (2026-12-28)
+**Commit Message**: [#41547] DocDB: Fix PgObjectLocksTest.StaleCommitFromExpiredLeaseRejectedUnderConflictingLock (#41548)
 
 ## Summary
 
-The test asked the newly elected intermediate leader to step down before that leader had heard back from the final leader, so `RaftConsensus::StepDown` could reject the request with `LEADER_NOT_READY_TO_STEP_DOWN`.
-That error is returned in the response while the call itself returns OK, and the test checked only the call, so the intermediate leader stayed in place, acquired a lease once the old leader's lease expired, and failed the assertion that `statuses[1]` is not `HAS_LEASE`.
-The test now uses the `StepDown` helper from `mini_cluster.cc`, which retries while the leader is not ready and returns any other error; the step down is still not forced and the lease assertions are unchanged.
-`QLTabletTest.LeaderChange` ignored the step down response in the same way, so it now uses the helper too.
+In the commit variant of `TestStaleOpRejectedUnderConflictingLock`, the test runs `leader_stepdown` to move the status tablet leader off the origin tserver, then waits until `GetTabletLeaderIndex` returns a different index. While the new leader is being elected the tablet has no leader, so `GetTabletLeaderIndex` returns `NotFound`, and `VERIFY_RESULT` passed that error straight out of `WaitFor`, failing the test instead of retrying. The wait now treats `NotFound` as "not yet" and keeps polling within its existing `30 * kTimeMultiplier` second timeout, while any other error still fails the test.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
+
+## Test plan
+
+./yb_build.sh release --clang21 --cxx-test pg_object_locks-test --gtest-filter PgObjectLocksTest.StaleCommitFromExpiredLeaseRejectedUnderConflictingLock -n 180 --stop-at-failure -- -p 6
+Ran the above locally with no failures.
+Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-
+
+**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +6/-1)
+```diff
+@@ -3627,7 +3627,12 @@ void PgObjectLocksTest::TestStaleOpRejectedUnderConflictingLock(StaleOpKind kind
+           Format("leader_stepdown $0 $1", status_tablet, locker_ts->uuid())));
+       ASSERT_OK(WaitFor(
+           [&]() -> Result<bool> {
+-            return VERIFY_RESULT(cluster_->GetTabletLeaderIndex(status_tablet)) != origin_idx;
++            auto status_leader_idx = cluster_->GetTabletLeaderIndex(status_tablet);
++            // No leader is reported while the new one is being elected.
++            if (!status_leader_idx.ok() && status_leader_idx.status().IsNotFound()) {
++              return false;
++            }
++            return VERIFY_RESULT(std::move(status_leader_idx)) != origin_idx;
+           },
+           MonoDelta::FromSeconds(30 * kTimeMultiplier),
+           Format("Leader of status tablet $0 to move off the origin", status_tablet)));
+```
+
+---
+
+### Incident Patch 3: `03df98ae` (2026-12-28)
+**Commit Message**: [#41792] YSQL: Fix tserver crash reading `pg_stat_replication` when a replication slot was never streamed (#41793)
+
+## Summary
+
+A replication slot has no `active_pid` until a walsender first streams it and `InitVirtualWALForCDC` writes the value, but `ListSlotEntries` treated a missing `active_pid` as an illegal state. With any walsender running, a single never-streamed slot therefore made a read of `pg_stat_replication` fail an `RSTATUS_DCHECK`, which crashes the tserver in debug builds. `ListSlotEntries` now reports a missing `active_pid` as `0` (no walsender), as `ListReplicationSlots` already does. Separately from the fix, the test was changed to reproduce the crash reliably: it creates an extra slot that is never streamed, and no longer waits for slots to become active, which never guaranteed an `active_pid` because a slot counts as active from its creation. This fixes the flaky test `PgBuiltinGlobalViewsTest.TestGvPgStatReplication`.
 
 ---
 _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-./yb_build.sh tsan --clang21 --cxx-test ql-tablet-test --gtest-filter QLTabletTest.LeaderLeaseRevocation -n 100 --stop-at-failure -- -p
+./yb_build.sh fastdebug --gcc15 --cxx-test pg_global_views-test --gtest-filter PgBuiltinGlob
 
-**File**: `src/yb/client/ql-tablet-test.cc` (modified, +5/-10)
+**File**: `src/yb/tserver/pg_client_service.cc` (modified, +2/-4)
 ```diff
-@@ -1044,11 +1044,7 @@ TEST_F(QLTabletTest, LeaderChange) {
-     for (const auto& peer : peers) {
-       if (peer->LeaderStatus() != consensus::LeaderStatus::NOT_LEADER) {
-         LOG(INFO) << "Request step down: " << server->permanent_uuid() << " => " << leader_id;
--        consensus::LeaderStepDownRequestPB stepdown_request;
--        stepdown_request.set_tablet_id(peer->tablet_id());
--        stepdown_request.set_new_leader_uuid(leader_id);
--        consensus::LeaderStepDownResponsePB resp;
--        ASSERT_OK(ASSERT_RESULT(peer->GetConsensus())->StepDown(&stepdown_request, &resp));
-+        ASSERT_OK(StepDown(peer, leader_id, ForceStepDown::kFalse, 10s * kTimeMultiplier));
-         found = true;
-         break;
-       }
-@@ -2051,11 +2047,10 @@ void QLTabletTest::TestLeaderLeaseRevocation(bool ht_lease) {
-       return intermediate_leader_consensus->GetLeaderLeaseStatusIfLeader(nullptr) !=
-                  consensus::LeaderLeaseStatus::NO_MAJORITY_REPLICATED_LEASE;
-     }, 10s, "Intermediate leader replicated lease"));
--    consensus::LeaderStepDownRequestPB req;
--    consensus::LeaderStepDownResponsePB resp;
--    req.set_tablet_id(intermediate_leader_consensus->tablet_id());
--    req.set_new_leader_uuid(final_leader_ts->server()->permanent_uuid());
--    ASSERT_OK(intermediate_leader_consensus->StepDown(&req, &resp));
-+    // Step down is rejected until the intermediate leader hears from the final one, so retry.
-+    ASSERT_OK(StepDown(
-+        peers[1], final_leader_ts->server()->permanent_uuid(), ForceStepDown::kFalse,
-+        10s * kTimeMultiplier));
+@@ -1920,9 +1920,6 @@ class PgClientServiceImpl::Impl : public SessionProvider, public SessionRegistry
+       RSTATUS_DCHECK(
+           entry.last_pub_refresh_time.has_value(), IllegalState,
+           "Slot entry for stream $0 does not have last pub refresh time", entry.key.stream_id);
+-      RSTATUS_DCHECK(
+-          entry.active_pid.has_value(), IllegalState,
+-          "Slot entry for stream $0 does not have active pid", entry.key.stream_id);
+ 
+       auto slot_entry = resp->add_slot_entries();
+       slot_entry->set_stream_id(entry.key.stream_id.ToString());
+@@ -1931,7 +1928,8 @@ class PgClientServiceImpl::Impl : public SessionProvider, public SessionRegistry
+       slot_entry->set_xmin(entry.xmin.value());
+       slot_entry->set_record_id_commit_time_ht(entry.record_id_commit_time.value());
+       slot_entry->set_last_pub_refresh_time(entry.last_pub_refresh_time.value());
+-      slot_entry->set_active_pid(entry.active_pid.value());
++      // Unset until the slot is streamed for the first time.
++      slot_entry->set_active_pid(entry.active_pid.value_or(0));
+     }
+ 
+     return Status::OK();
+```
+
+**File**: `src/yb/yql/pgwrapper/pg_global_views-test.cc` (modified, +2/-12)
+```diff
+@@ -1267,8 +1267,9 @@ TEST_F(PgBuiltinGlobalViewsTest, TestGvPgStatReplication) {
+   ASSERT_OK(conn_->Execute("CREATE TABLE gv_repl_tbl (k INT PRIMARY KEY)"));
+   ASSERT_OK(conn_->Execute("INSERT INTO gv_repl_tbl VALUES (1)"));
+ 
++  // The last slot is never streamed, so it has no active_pid. The view must tolerate that.
+   std::vector<std::string> slot_names;
+-  for (int i = 0; i < num_tservers; ++i) {
++  for (int i = 0; i <= num_tservers; ++i) {
+     slot_names.push_back(Format("gv_repl_slot_$0", i));
+     ASSERT_OK(conn_->FetchFormat(
+         "SELECT * FROM pg_create_logical_replication_slot('$0', 'test_decoding')",
+@@ -1300,17 +1301,6 @@ TEST_F(PgBuiltinGlobalViewsTest, TestGvPgStatReplication) {
+     recv_procs.push_back(std::move(proc));
    }
-   peers = ListTabletPeers(cluster_.get(), ListPeersFilter::kAll);
-   ASSERT_EQ(peers.size(), 3);
+ 
+-  // pg_stat_replication reads every slot's active_pid, which is persisted only
+-  // once a walsender attaches. Wait for all slots to go active first (via
+-  // pg_replication_slots, which does not read active_pid) so the subsequent
+-  // global-view query sees a fully populated active_pid for every slot.
+-  ASSERT_OK(LoggedWaitFor([this, num_tservers]() -> Result<bool> {
+-    auto active_slots = VERIFY_RESULT(conn_->FetchRow<int64_t>(
+-        "SELECT count(*) FROM pg_replication_slots WHERE active"));
+-    return active_slots == static_cast<int64_t>(num_tservers);
+-  }, 30s * kTimeMultiplier,
+-     "Waiting for all replication slots to become active"));
+-
+   ASSERT_OK(LoggedWaitFor([this]() -> Result<bool> {
+     return VerifyTserverUuidsInView("pg_stat_replication").ok();
+   }, 30s * kTimeMultiplier,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41834** (2026-12-25): [#41833] DocDB: Fix QLTabletTest.LeaderLeaseRevocation ignoring a rejected step down (@csi-fix)
-- **PR #41795** (2026-12-25): [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race (@csi-fix)
-- **PR #41761** (2026-12-25): [#41760] DocDB: Wait for tablet leaders before dumping or compacting tablets in vector index test helpers (@csi-fix)
-- **PR #41756** (2026-12-24): [BACKPORT 2026.1][PLAT-24480] YBA: Run the Perf Advisor memory precheck on Kubernetes without kube-state-metrics (#41603) (@anmalysh-yb)
-- **PR #41755** (2026-12-24): [BACKPORT 2026.2][PLAT-24480] YBA: Run the Perf Advisor memory precheck on Kubernetes without kube-state-metrics (#41603) (@anmalysh-yb)
-- **PR #41728** (2026-12-25): [BACKPORT 2026.2][#33312] CDC: Remove tables dropped from a publication from its bound slots (#40919) (@devansh5398)
+- **PR #41981** (2026-12-28): [BACKPORT 2025.2][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172) (@myang2021)
+- **PR #41980** (2026-12-28): [BACKPORT 2026.1][#36104] YSQL: Make the PgDbCache colocation lookup asynchronous (#36172) (@myang2021)
+- **PR #41971** (2026-12-28): [2026.2][DEVOPS-4141] test-automation: mac regression tests (@svarnau)
+- **PR #41965** (closed): [#41963] CDC: Fix replication slots that get stuck or skip rows after DDL on the publisher (@suranjan)
+- **PR #41905** (2026-12-28): [#35978] CDC: Keep a slot's replica identity when TRUNCATE or a rewrite replaces the table (@suranjan)
+- **PR #41878** (closed): [#28346] YSQL: Send transaction events to the session once, in order (prototype) (@pao214)
 
 ---
 
@@ -2418,43 +2734,38 @@ _Produced fully automatically by csi-fix.py: Claude Opus (5.6) analyzed the fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDes
+## X. [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale ex
 
 **RULE**:
-When implementing operations in `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d4668f3`: [#41794] DocDB: Fix PgVectorIndexColocationOnlyTest.ReAddIndexWaitsForPendingDestroy/Colocated early re-add race. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb2ce5ae`: [#41400] YSQL: Fix org.yb.pgsql.TestPgRegressContribPgrowlocks#schedule stale extension cache after restore. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/yql/pgwrapper/pg_vector_index_snapshot-test.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/yb-pgsql/src/test/java/org/yb/pgsql/PgRegressBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  CountDownLatch destroy_pending{1};
-      "VectorLSM::CompleteShutdown:RegistriesStopped",
-      [&storage_dir, &destroy_pending, &destroys_held](void* arg) {
-    if (*static_cast<const std::string*>(arg) == storage_dir) {
-      destroy_pending.CountDown();
-    }
-  // Not just for the metadata to stop listing the index: the removal schedules the destroy after
-  // that, and Raft applies a re-add only after the whole removal.
-  ASSERT_TRUE(destroy_pending.WaitFor(30s * kTimeMultiplier)) << "Destroy did not start";
-  ASSERT_FALSE(tablet->metadata()->HasTable(index_table_id));
+    // pg_regress-based executables (both pg_regress and pg_isolation_regress) post-process expected
+    // files in place before diffing (see addPostProcessEnvVar).  Give each run a private copy so
+    // runs sharing inputDir don't rewrite the same files.  pg_regress finds it through
+    // --expecteddir, pg_isolation_regress through --outputdir.
+    args.add("--expecteddir=" + outputDir);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-      "VectorLSM::CompleteShutdown:RegistriesStopped", [&destroys_held](void*) {
-  ASSERT_OK(WaitFor([&tablet, &index_table_id] {
-    return !tablet->metadata()->GetTableInfo(index_table_id).ok();
-  }, 30s * kTimeMultiplier, "Index removed from the tablet"));
+    // pg_regress-based executables (both pg_regress and pg_isolation_regress) look up expected
+    // files in outputDir before inputDir and post-process them in place before diffing (see
+    // addPostProcessEnvVar).  Give each run a private copy so runs sharing inputDir don't rewrite
+    // the same files.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d4668f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb2ce5ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

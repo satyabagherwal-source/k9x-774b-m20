@@ -22486,3 +22486,7 @@
 | `CYCLE-20261229-B63A` | `2026-12-29T02:03:39.286Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16353` | Yes (`d8b7bc84...`) |
 | `CYCLE-20261229-14EE` | `2026-12-29T02:23:50.150Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16354` | Yes (`505c1bcc...`) |
 | `CYCLE-20261229-1AYE` | `2026-12-29T02:23:58.646Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16355` | Yes (`5338df41...`) |
+| `CYCLE-20261229-QFPQ` | `2026-12-29T02:43:31.214Z` | `vi/websocat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16356` | Yes (`8c31b3ab...`) |
+| `CYCLE-20261229-QOKX` | `2026-12-29T02:43:42.705Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16357` | Yes (`c700db6a...`) |
+| `CYCLE-20261229-QQLU` | `2026-12-29T02:43:45.330Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16358` | Yes (`bc2cd465...`) |
+| `CYCLE-20261229-QRQI` | `2026-12-29T02:43:46.794Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16359` | Yes (`87e3adc5...`) |
