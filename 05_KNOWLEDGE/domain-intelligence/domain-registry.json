@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T01:46:16.269Z",
+  "last_updated": "2026-12-29T02:03:56.142Z",
   "total_records": 4959,
   "domains": {
     "A": {
@@ -10747,8 +10747,8 @@
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "9db935358ae73a58eb41ab6e144f52a7209a3a1798ec0d2bb14f91ba47267e85",
-      "created_at": "2026-12-28T17:16:26.360Z"
+      "content_hash": "98726c65e538da60782283e31fb735417504d365e626c1bf62956b99d0358308",
+      "created_at": "2026-12-29T02:03:40.331Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -10765,8 +10765,8 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-learnings-content-information-intelligence-dathere-qsv-learnings-cor.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "fbf4f7a85339b91f296921616e3e2b46809f896fc7e88e7fde73faaa86319647",
-      "created_at": "2026-12-28T17:16:34.655Z"
+      "content_hash": "f5f94cc0ce48df2712b8a3bcc37feeed0efc492b451e3b49cbcada9a2b4d884f",
+      "created_at": "2026-12-29T02:03:56.142Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -19520,8 +19520,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "d9ac389111d35c350c2f341a956334072f379acc416e503b6f4aa59e441a9110",
-      "created_at": "2026-12-27T11:08:54.267Z"
+      "content_hash": "65a62b6cfd7a792954b5a47093a828150deb319f92a62d65a8ed0c86b5f4c585",
+      "created_at": "2026-12-29T02:03:34.771Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -19598,8 +19598,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "ef5757be627af5e2b586fc49eff20ffaae09ba6dc25255463772a37d63ef0408",
-      "created_at": "2026-12-27T11:09:01.441Z"
+      "content_hash": "bb42e9bb1690c6d7e44c5b4264550974116fb3c810afaaf36cf95e4b9d92a022",
+      "created_at": "2026-12-29T02:03:49.305Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -23937,8 +23937,8 @@
       "title": "Architecture Intelligence: Nasiko-Labs/nasiko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-architecture-intelligence-nasiko-labs-nasiko-core-invariants.md",
       "repository": "Nasiko-Labs/nasiko",
-      "content_hash": "1891cab6ba2d043fef223d11f39620d4a67b49922fe67c6ab7c3b84129360b36",
-      "created_at": "2026-12-24T04:32:29.167Z"
+      "content_hash": "0b76adf853b2bedfc3687834cf1100d53234504d49116f8fd51b1517fd471879",
+      "created_at": "2026-12-29T02:03:32.299Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -23946,8 +23946,8 @@
       "title": "Architecture Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nasiko-labs-nasiko-learnings-architecture-intelligence-nasiko-labs-nasiko-learni.md",
       "repository": "nasiko-labs-nasiko-learnings",
-      "content_hash": "3eaca327c80e54965725bd58fd4870ca0ad5f47fade4e583543bb4e992b60b00",
-      "created_at": "2026-12-24T04:32:44.103Z"
+      "content_hash": "7cecf8f45ed0af27f6e56863241b3b34bf18e427b78676dde1af98a2cbfc99dc",
+      "created_at": "2026-12-29T02:03:45.488Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-core-invariants",

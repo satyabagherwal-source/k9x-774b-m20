@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T11:09:00.740Z",
+  "timestamp": "2026-12-29T02:03:48.440Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T11:09:00.740Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T02:03:48.440Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from starrocks-starrocks-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `5a964fe0`  
+> **Source Version**: `fbea5e43`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T11:08:51.113Z  
+> **Timestamp**: 2026-12-29T02:03:31.117Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T11:08:51.104Z  
+> **Harvest Timestamp**: 2026-12-29T02:03:31.110Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12379 stars
+- **Stars / Engagement**: 12384 stars
 
 ---
 
@@ -1842,546 +1842,530 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a26f4699` (2026-12-26)
-**Commit Message**: [UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest (#88339)
+### Incident Patch 1: `2ead11ed` (2026-12-28)
+**Commit Message**: [BugFix] Fix the profile of a failed query saying Finished or Running (#87810)
 
-Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
+Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/common/ThreadPoolManagerTest.java` (modified, +117/-50)
+**File**: `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java` (modified, +24/-4)
 ```diff
-@@ -17,21 +17,30 @@
+@@ -1181,6 +1181,7 @@ public void execute() throws Exception {
+                         new ExecuteExceptionHandler.RetryContext(0, execPlan, context, parsedStmt);
+                 for (int i = 0; i < retryTime; i++) {
+                     boolean needRetry = false;
++                    Throwable failure = null;
+                     retryContext.setRetryTime(i);
+                     // The plan this attempt actually runs. A previous iteration's
+                     // ExecuteExceptionHandler.handle() may have replaced it via rebuildExecPlan(), so the
+@@ -1207,12 +1208,17 @@ public void execute() throws Exception {
+                             LOG.info("transfer QueryId: {} to {}", DebugUtil.printId(context.getQueryId()),
+                                     DebugUtil.printId(uuid));
+                             context.setExecutionId(UUIDUtil.toTUniqueId(uuid));
++                            // The failed attempt left its error in the state, and the profile of this one reads it.
++                            boolean isQuery = context.getState().isQuery();
++                            context.getState().reset();
++                            context.getState().setIsQuery(isQuery);
+                             retryContext.prepareRetry();
+                         }
  
- package com.starrocks.common;
- 
-+import com.google.common.collect.Sets;
- import com.starrocks.metric.Metric;
-+import com.starrocks.metric.MetricLabel;
- import com.starrocks.metric.MetricRepo;
-+import com.starrocks.metric.StarRocksMetricRegistry;
- import com.starrocks.server.GlobalStateMgr;
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.Test;
- 
- import java.lang.reflect.Field;
-+import java.util.Collection;
- import java.util.List;
- import java.util.Map;
-+import java.util.Set;
-+import java.util.UUID;
-+import java.util.concurrent.Callable;
- import java.util.concurrent.CountDownLatch;
-+import java.util.concurrent.Future;
- import java.util.concurrent.RejectedExecutionException;
- import java.util.concurrent.ScheduledThreadPoolExecutor;
- import java.util.concurrent.ThreadPoolExecutor;
- import java.util.concurrent.TimeUnit;
- import java.util.function.BooleanSupplier;
-+import java.util.function.Predicate;
- 
- public class ThreadPoolManagerTest {
- 
-@@ -80,64 +89,122 @@ public void testCheckpointThreadDoesNotBufferMetrics() throws Exception {
-     }
- 
-     @Test
--    public void testNormal() throws InterruptedException {
--        ThreadPoolExecutor testCachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, "test_cache_pool", true);
--        ThreadPoolExecutor testFixedThreaddPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2,
--                "test_fixed_thread_pool", true);
--
--        ThreadPoolManager.registerThreadPoolMetric("test_cache_pool", testCachedPool);
--        ThreadPoolManager.registerThreadPoolMetric("test_fixed_thread_pool", testFixedThreaddPool);
--
--        List<Metric> metricList = MetricRepo.getMetricsByName("thread_pool");
--
--        Assertions.assertEquals(8, metricList.size());
--        Assertions.assertEquals(ThreadPoolManager.LogDiscardPolicy.class,
--                testCachedPool.getRejectedExecutionHandler().getClass());
--        Assertions.assertEquals(ThreadPoolManager.BlockedPolicy.class,
--                testFixedThreaddPool.getRejectedExecutionHandler().getClass());
--
--        Runnable task = () -> {
-+    public void testNormal() throws Exception {
-+        Field poolMapField = ThreadPoolManager.class.getDeclaredField("nameToThreadPoolMap");
-+        poolMapField.setAccessible(true);
-+        @SuppressWarnings("unchecked")
-+        Map<String, ThreadPoolExecutor> poolMap = (Map<String, ThreadPoolExecutor>) poolMapField.get(null);
-+        String suffix = UUID.randomUUID().toString();
-+        String cachedName = "test_cache_pool_" + suffix;
-+        String fixedName = "test_fixed_thread_pool_" + suffix;
-+        Assertions.assertFalse(poolMap.containsKey(cachedName));
-+        Assertions.assertFalse(poolMap.containsKey(fixedName));
-+
-+        ThreadPoolExecutor cachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, cachedName, true);
-+        try {
-+            ThreadPoolExecutor fixedPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2, fixedName, true);
-             try {
--                Thread.sleep(1000);
--            } catch (Exception e) {
--                e.printStackTrace();
-+                assertPoolMetrics(cachedName, cachedPool, fixedName, fixedPool);
-+                Assertions.assertEquals(ThreadPoolManager.LogDiscardPolicy.class,
-+                        cachedPool.getRejectedExecutionHandler().getClass());
-+                Assertions.assertEquals(ThreadPoolManager.BlockedPolicy.class,
-+                        fixedPool.getRejectedExecutionHandler().getClass());
-+
-+                assertPoolSaturation(cachedPool, 0, 2);
-+                assertPoolSaturation(fixedPool, 2, 4);
-+            } finally {
-+                shutdownTestPool(poolMap, fixedName, fixedPool);
-             }
--        };
--        for (int i = 0; i < 4; i++) {
--            testCachedPool.submit(task);
-+        } finally {
-+            shutdownTestPool(poolMap, cachedName, cachedPool);
-         }
-+    }
- 
--        Thread.sleep(200);
--
--        Assertions.assertEquals(2, testCachedPool.getPoolSize());
--        Assertions.assertTrue(2 >= testCachedPool.getActiveCount());
--        Assertions.assertEquals(0, testCachedPool.getQueue().size());
--        Assertions.assertTrue(0 <= testCachedPool.getCompletedTaskCount());
--
--        Thread.sleep(1500);
--
--        Assertions.assertEquals(2, testCachedPool.getPoolSize());
--        Assertions.assertEquals(0, testCachedPool.getActiveCount());
--        Assertions.assertEquals(0, testCachedPool.getQueue().size());
--        Assertions.assertEquals(2, testCachedPool.getCompletedTaskCount());
--
--        for (int i = 0; i < 4; i++) {
--            testFixedThreaddPool.submit(task);
-+    private static void assertPoolMetrics(String cachedName, ThreadPoolExecutor cachedPool,
-+                                          String fixedName, ThreadPoolExecutor fixedPool) throws ReflectiveOperationException {
-+        // The public removal API would delete every pool's gauges, including those of other tests.
-+        Field r
-```
-
----
-
-### Incident Patch 2: `5e46a700` (2026-12-27)
-**Commit Message**: [BugFix] Fix exchange sink attachment memory ownership and in-flight backpressure (#88392)
-
-Signed-off-by: tqqq <[REDACTED_EMAIL]>
-Signed-off-by: wanpengfei-git <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: wanpengfei-git <[REDACTED_EMAIL]>
-
-**File**: `be/src/exec/pipeline/exchange/exchange_sink_operator.cpp` (modified, +96/-20)
-```diff
-@@ -15,7 +15,9 @@
- #include "exec/pipeline/exchange/exchange_sink_operator.h"
- 
- #include <arpa/inet.h>
-+#include <malloc.h>
- 
-+#include <cstring>
- #include <iostream>
- #include <memory>
- #include <random>
-@@ -49,6 +51,20 @@
- 
- namespace starrocks::pipeline {
- 
-+namespace {
-+
-+Status attachment_alloc_failed_status(size_t data_size) {
-+    MemTracker* exceed_tracker = tls_exceed_mem_tracker;
-+    if (exceed_tracker != nullptr) {
-+        tls_exceed_mem_tracker = nullptr;
-+        return Status::MemoryLimitExceeded(exceed_tracker->err_msg(
-+                fmt::format("try consume:{}", CurrentThread::current().try_consume_mem_size())));
-+    }
-+    return Status::MemoryAllocFailed(fmt::format("failed to allocate {} bytes for exchange attachment", data_size));
-+}
-+
-+} // namespace
-+
- class ExchangeSinkOperator::Channel {
- public:
-     // Create channel to send data to particular ipaddress/port/query/node
-@@ -86,7 +102,8 @@ class ExchangeSinkOperator::Channel {
-     // This function is only used when broadcast, because request can be reused
-     // by all the channels.
-     Status send_chunk_request(RuntimeState* state, PTransmitChunkParamsPtr chunk_request,
--                              const butil::IOBuf& attachment, size_t request_byte_size);
-+                              const butil::IOBuf& attachment, size_t request_byte_size,
-+                              AttachmentMemAccountingPtr attachment_mem = nullptr);
- 
-     // Used when doing shuffle.
-     // This function will copy selective rows in chunks to batch.
-@@ -398,9 +415,11 @@ Status ExchangeSinkOperator::Channel::send_one_chunk(RuntimeState* state, const
-         _chunk_request->set_eos(eos);
-         _chunk_request->set_use_pass_through(_use_pass_through);
-         butil::IOBuf attachment;
--        TRY_CATCH_BAD_ALLOC(_parent->construct_brpc_attachment(_chunk_request, attachment));
--        TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,     std::move(_chunk_request), attachment,
--                                  _current_request_bytes,      _brpc_dest_addr};
-+        StatusOr<AttachmentMemAccountingPtr> attachment_mem = Status::OK();
-+        TRY_CATCH_BAD_ALLOC(attachment_mem = _parent->construct_brpc_attachment(_chunk_request, attachment));
-+        RETURN_IF_ERROR(attachment_mem.status());
-+        TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,      std::move(_chunk_request), attachment,
-+                                  _current_request_bytes,      _brpc_dest_addr, attachment_mem.value()};
-         RETURN_IF_ERROR(_parent->_buffer->add_request(info));
-         _current_request_bytes = 0;
-         _chunk_request.reset();
-@@ -411,7 +430,8 @@ Status ExchangeSinkOperator::Channel::send_one_chunk(RuntimeState* state, const
- }
- 
- Status ExchangeSinkOperator::Channel::send_chunk_request(RuntimeState* state, PTransmitChunkParamsPtr chunk_request,
--                                                         const butil::IOBuf& attachment, size_t request_byte_size) {
-+                                                         const butil::IOBuf& attachment, size_t request_byte_size,
-+                                                         AttachmentMemAccountingPtr attachment_mem) {
-     if (_ignore_local_data) {
-         return Status::OK();
-     }
-@@ -420,8 +440,8 @@ Status ExchangeSinkOperator::Channel::send_chunk_request(RuntimeState* state, PT
-     chunk_request->set_be_number(_parent->_be_number);
-     chunk_request->set_eos(false);
-     chunk_request->set_use_pass_through(_use_pass_through);
--    TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,     std::move(chunk_request), attachment,
--                              request_byte_size,           _brpc_dest_addr};
-+    TransmitChunkInfo info = {this->_fragment_instance_id, _brpc_stub,      std::move(chunk_request), attachment,
-+                              request_byte_size,           _brpc_dest_addr, std::move(attachment_mem)};
-     RETURN_IF_ERROR(_parent->_buffer->add_request(info));
- 
-     return Status::OK();
-@@ -697,12 +717,16 @@ Status ExchangeSinkOperator::push_chunk(RuntimeState* state, const ChunkPtr& chu
-             // 3. if request bytes exceede the threshold, send current request
-             if (_current_request_bytes > config::max_transmit_batched_bytes) {
-                 butil::IOBuf attachment;
--                construct_brpc_attachment(_chunk_request, attachment);
-+                StatusOr<AttachmentMemAccountingPtr> attachment_mem = Status::OK();
-+                TRY_CATCH_BAD_ALLOC(attachment_mem = construct_brpc_attachment(_chunk_request, attachment));
-+                RETURN_IF_ERROR(attachment_mem.status());
-+                // The same attachment is sent to every non-pass-through channel; charge/release it once.
-+                auto attachment_mem_ptr = attachment_mem.value();
-                 for (auto idx : _channel_indices) {
-                     if (!_channels[idx]->use_pass_through()) {
-                         
-```
-
-**File**: `be/src/exec/pipeline/exchange/exchange_sink_operator.h` (modified, +4/-2)
-```diff
-@@ -85,8 +85,10 @@ class ExchangeSinkOperator final : public Operator {
-     // For other chunk, only serialize the chunk data to ChunkPB.
-     Status serialize_chunk(const Chunk* chunk, ChunkPB* dst, bool* is_first_chunk, int num_receivers = 1);
- 
--    // Return the physical bytes of attachment.
--    int64_t construct_brpc_attachment(const PTransmitChunkParamsPtr& _chunk_request, butil::IOBuf& attachment);
-+    // Build attachment using explicitly owned payload buffers and return the accounting token
-+    // shared by the payload deleters.
-+    StatusOr<AttachmentMemAccountingPtr> construct_brpc_attachment(const PTransmitChunkParamsPtr& _chunk_request,
-+                                                                   butil::IOBuf& attachment);
- 
-     std::string get_name() const override;
- 
-```
-
-**File**: `be/src/exec/pipeline/exchange/sink_buffer.cpp` (modified, +10/-4)
-```diff
-@@ -172,7 +172,9 @@ bool SinkBuffer::is_full() const {
-     }
-     bool is_full = buffer_size > max_buffer_size;
- 
--    if (!is_full && buffer_size > 0) {
-+    // _buffered_mem_usage covers both queued requests and in-flight RPCs; it must be checked even when
-+    // the queue is empty, otherwise a slow receiver lets in-flight bytes exceed the memory limit unchecked.
-+    if (!is_full) {
-         is_full = _buffered_mem_usage->consumption() > _memory_limit;
-     }
-     int64_t last_full_timestamp = _last_full_timestamp;
-@@ -544,9 +546,13 @@ Status SinkBuffer::_try_to_send_rpc(const TUniqueId& instance_id, const std::fun
-         update_peak(_peak_request_bytes, static_cast<int64_t>(request.attachment.size()));
-         ++context.num_in_flight_rpcs;
- 
--        // Attachment will be released by process_mem_tracker in closure->Run() in bthread, when receiving the response,
--        // so decrease the memory usage of attachment from instance_mem_tracker immediately before sending the request.
--        _mem_tracker->release_without_root(request.attachment.size());
-+        // The physical attachment stays charged to the process root until closure->Run() in bthread frees it.
-+        // Decrease it from the sender chain immediately before sending, but only once for a shared broadcast
-+        // attachment and by the physical bytes that were actually charged (not logical attachment.size()).
-+        if (request.attachment_mem != nullptr &&
-+            !request.attachment_mem->released.exchange(true, std::memory_order_acq_rel)) {
-+            _mem_tracker->release_without_root(request.attachment_mem->physical_bytes);
-+        }
- 
-         closure->cntl.Reset();
-         closure->cntl.set_timeout_ms(_brpc_timeout_ms);
-```
-
-**File**: `be/src/exec/pipeline/exchange/sink_buffer.h` (modified, +15/-0)
-```diff
-@@ -44,6 +44,18 @@ struct ClosureContext {
-     int64_t send_timestamp;
- };
- 
-+// One physical exchange attachment can be shared by several broadcast destination requests:
-+// copying butil::IOBuf shares the underlying blocks, and the allocator hook charges the attachment
-+// bytes only once (on the sender's thread tracker). Track that single charge so SinkBuffer can
-+// release it once from the sender chain when the attachment first goes in flight; the process root
-+// keeps the physical charge until the bRPC closure releases the request attachment.
-+struct AttachmentMemAccounting {
-+    explicit AttachmentMemAccounting(int64_t bytes = 0) : physical_bytes(bytes) {}
-+    int64_t physical_bytes;
-+    std::atomic<bool> released{false};
-+};
-+using AttachmentMemAccountingPtr = std::shared_ptr<AttachmentMemAccounting>;
-+
- struct TransmitChunkInfo {
-     // For BUCKET_SHUFFLE_HASH_PARTITIONED, multiple channels may be related to
-     // a same exchange source fragment instance, so we should use fragment_instance_id
-@@ -56,6 +68,9 @@ struct TransmitChunkInfo {
-     // maybe passthrough or rpc request (physical attachment size)
-     size_t request_byte_size;
-     const TNetworkAddress brpc_addr;
-+    // Physical payload charge shared by requests built from the same attachment.
-+    // Set by ExchangeSinkOperator from construct_brpc_attachment(); null means no payload.
-+    AttachmentMemAccountingPtr attachment_mem;
- };
- 
- // TimeTrace is introduced to estimate time more accurately.
-```
-
-**File**: `be/test/exec/pipeline/exchange_sink_operator_test.cpp` (modified, +155/-0)
-```diff
-@@ -55,6 +55,8 @@
- #include "gen_cpp/data.pb.h"
- #include "gen_cpp/internal_service.pb.h"
- #include "gutil/casts.h"
-+#include "runtime/current_thread.h"
-+#include "runtime/runtime_env.h"
- #include "runtime/runtime_state.h"
- #include "testutil/column_test_helper.h"
- #include "testutil/exprs_test_helper.h"
-@@ -156,6 +158,34 @@ class ExchangeSinkOperatorTest : public ::testing::Test {
-     AlwaysOverflowCodec _overflow_codec;
- };
- 
-+// REGRESSION (#2): construct_brpc_attachment must account for the payload buffer it
-+// explicitly allocates (including small payloads that do not allocate an IOBuf data block)
-+// and must not clear protobuf payloads until all chunks were attached successfully.
-+TEST_F(ExchangeSinkOperatorTest, construct_brpc_attachment_accounts_owned_payload_bytes) {
-+    auto op = _factory->create(1, 0);
-+    ASSERT_OK(op->prepare_local_state(_runtime_state.get()));
-+    auto* sink = down_cast<ExchangeSinkOperator*>(op.get());
-+
-+    auto request = std::make_shared<PTransmitChunkParams>();
-+    auto* small = request->add_chunks();
-+    small->set_data(std::string(100, 'a'));
-+    auto* large = request->add_chunks();
-+    large->set_data(std::string(128 * 1024, 'b'));
-+
-+    butil::IOBuf attachment;
-+    auto result = sink->construct_brpc_attachment(request, attachment);
-+    ASSERT_OK(result.status());
-+    ASSERT_NE(nullptr, result.value());
-+    EXPECT_EQ(100 + 128 * 1024, attachment.size());
-+    EXPECT_GT(result.value()->physical_bytes, 0);
-+    EXPECT_GE(result.value()->physical_bytes, static_cast<int64_t>(attachment.size()));
-+    EXPECT_FALSE(result.value()->released.load());
-+    EXPECT_TRUE(request->chunks(0).data().empty());
-+    EXPECT_TRUE(request->chunks(1).data().empty());
-+
-+    op->close(_runtime_state.get());
-+}
-+
- // When enable_rpc_compress_overflow_skip=true and the codec reports overflow,
- // serialize_chunk should succeed (skip compression rather than error).
- TEST_F(ExchangeSinkOperatorTest, serialize_chunk_overflow_skip_enabled) {
-@@ -1115,4 +1145,129 @@ TEST_F(SinkBufferCancelTest, notify_when_last_sender_leaves_after_cancel) {
-     EXPECT_TRUE(observer.notified_finished);
- }
- 
-+// REGRESSION (E2): _buffered_mem_usage covers queued requests and in-flight RPCs. Once a request
-+// has been sent the queue can be empty while the in-flight bytes still exceed the limit; is_full()
-+// must stay true so the upstream operator remains backpressured.
-+TEST_F(SinkBufferCancelTest, is_full_checks_in_flight_memory_when_queue_empty) {
-+    brpc::Server server;
-+    HangingInternalService service(/*expected_requests*/ 1);
-+    brpc::ServerOptions options;
-+    options.num_threads = 2;
-+    ASSERT_EQ(server.AddService(&service, brpc::SERVER_DOESNT_OWN_SERVICE), 0);
-+    ASSERT_EQ(server.Start(0, &options), 0);
-+    DeferOp stop_server([&] {
-+        service.release.count_down();
-+        server.Stop(0);
-+        server.Join();
-+    });
-+
-+    auto dest_id = make_dest_id(/*lo*/ 1001);
-+    auto buffer = make_remote_sink_buffer(server.listen_address().port, dest_id);
-+    buffer->incr_sinker(_runtime_state.get());
-+    auto stub = std::make_shared<PInternalService_RecoverableStub>(server.listen_address(), "");
-+    ASSERT_OK(stub->reset_channel());
-+
-+    constexpr size_t kLimit = 512;
-+    constexpr size_t kRequestBytes = 1024;
-+    auto request = make_request(dest_id, server.listen_address().port, stub);
-+    request.request_byte_size = kRequestBytes;
-+    request.attachment.append(std::string(100, 'x'));
-+    buffer->update_memory_limit(kLimit);
-+    ASSERT_OK(buffer->add_request(request));
-+    ASSERT_TRUE(service.received.wait_for(std::chrono::seconds(10)));
-+
-+    ASSERT_EQ(static_cast<int64_t>(kRequestBytes), buffer->_buffered_mem_usage->consumption());
-+    ASSERT_EQ(kLimit, buffer->_memory_limit);
-+    EXPECT_TRUE(buffer->is_full());
-+
-+    buffer->cancel_one_sinker(_runtime_state.get());
-+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
-+    while (!buffer->is_finished() && std::chrono::steady_clock::now() < deadline) {
-+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
-+    }
-+    EXPECT_TRUE(buffer->is_finished());
-+}
-+
-+// REGRESSION (E1): a broadcast/UNPARTITIONED exchange builds one physical attachment and copies the
-+// IOBuf into several channel requests. Those copies share the underlying blocks, so the allocator
-+// charged the attachment physical bytes once. Sending it to two destinations must release that
-+// single physical charge once from the sender chain (not attachment.size() once per request).
-+TEST_F(SinkBufferCancelTest, shared_attachment_is_released_once_by_physical_bytes) {
-+    brpc::Server server;
-+    HangingInternalService service(/*expected_requests*/ 2);
-+    brpc::ServerOptions options;
-+    options.num_threads = 4;
-+    ASSERT_EQ(server.AddService(&service, brpc::SERVER_DOESNT_OWN_SERVICE), 0);
-+    ASSERT_EQ(server.Start(0, &options), 0);
-+    DeferOp stop_server([&] {
-+        service.release.c
-```
-
----
-
-### Incident Patch 3: `c0328822` (2026-12-26)
-**Commit Message**: [UT] Avoid the real poll timeout in the routine load empty queue test (#88341)
-
-Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/load/routineload/RoutineLoadSchedulerTest.java` (modified, +112/-2)
-```diff
-@@ -34,9 +34,11 @@
- 
- package com.starrocks.load.routineload;
- 
-+import com.google.common.base.Defaults;
- import com.google.common.collect.Lists;
- import com.google.common.collect.Maps;
- import com.google.common.collect.Sets;
-+import com.google.common.reflect.Reflection;
- import com.starrocks.catalog.Database;
- import com.starrocks.catalog.OlapTable;
- import com.starrocks.common.DdlException;
-@@ -52,12 +54,25 @@
- import mockit.Expectations;
- import mockit.Injectable;
- import mockit.Mocked;
-+import org.apache.logging.log4j.Level;
-+import org.apache.logging.log4j.LogManager;
-+import org.apache.logging.log4j.core.LogEvent;
-+import org.apache.logging.log4j.core.Logger;
-+import org.apache.logging.log4j.core.appender.AbstractAppender;
-+import org.apache.logging.log4j.core.async.AsyncLoggerConfig;
-+import org.apache.logging.log4j.core.config.LoggerConfig;
-+import org.apache.logging.log4j.core.config.Property;
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.Test;
- 
- import java.util.ArrayList;
- import java.util.List;
- import java.util.UUID;
-+import java.util.concurrent.CopyOnWriteArrayList;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.LinkedBlockingQueue;
-+import java.util.concurrent.ScheduledExecutorService;
-+import java.util.concurrent.TimeUnit;
- 
- public class RoutineLoadSchedulerTest {
- 
-@@ -132,15 +147,110 @@ public void testNormalRunOneCycle(@Mocked GlobalStateMgr globalStateMgr,
- 
-     @Test
-     public void testEmptyTaskQueue(@Injectable RoutineLoadMgr routineLoadManager) throws InterruptedException {
--        RoutineLoadTaskScheduler routineLoadTaskScheduler = new RoutineLoadTaskScheduler(routineLoadManager);
-         new Expectations() {
-             {
-                 routineLoadManager.getClusterIdleSlotNum();
-                 result = 1;
-                 times = 1;
-             }
-         };
--        routineLoadTaskScheduler.runAfterLeaseValid();
-+
-+        // Return the empty-queue timeout result without waiting. Assert outside the scheduler's catch blocks.
-+        class EmptyTaskQueue extends LinkedBlockingQueue<RoutineLoadTaskInfo> {
-+            private int polls;
-+            private long timeout;
-+            private TimeUnit unit;
-+
-+            @Override
-+            public RoutineLoadTaskInfo poll(long timeout, TimeUnit unit) {
-+                polls++;
-+                this.timeout = timeout;
-+                this.unit = unit;
-+                return null;
-+            }
-+        }
-+
-+        EmptyTaskQueue queue = new EmptyTaskQueue();
-+        List<String> dispatchCalls = new CopyOnWriteArrayList<>();
-+        List<String> scheduledCalls = new CopyOnWriteArrayList<>();
-+        ExecutorService dispatch = Reflection.newProxy(ExecutorService.class, (proxy, method, args) -> {
-+            dispatchCalls.add(method.getName());
-+            return Defaults.defaultValue(method.getReturnType());
-+        });
-+        ScheduledExecutorService scheduled = Reflection.newProxy(ScheduledExecutorService.class, (proxy, method, args) -> {
-+            scheduledCalls.add(method.getName());
-+            return Defaults.defaultValue(method.getReturnType());
-+        });
-+
-+        // Both process and runAfterLeaseValid can log a failure and return. Observe the existing
-+        // synchronous configuration directly so other loggers keep their runtime levels.
-+        Logger logger = (Logger) LogManager.getLogger(RoutineLoadTaskScheduler.class);
-+        LoggerConfig config = logger.get();
-+        Assertions.assertEquals(Logger.class, logger.getClass(), "Capture requires a synchronous logger");
-+        Assertions.assertFalse(config instanceof AsyncLoggerConfig);
-+        Assertions.assertNull(logger.getContext().getConfiguration().getFilter());
-+        Assertions.assertNull(config.getFilter());
-+        Assertions.assertTrue(logger.isWarnEnabled());
-+
-+        Thread caller = Thread.currentThread();
-+        List<Level> warnings = new ArrayList<>();
-+        AbstractAppender capture = new AbstractAppender("emptyQueue-" + UUID.randomUUID(), null, null,
-+                true, Property.EMPTY_ARRAY) {
-+            @Override
-+            public void append(LogEvent event) {
-+                if (Thread.currentThread() == caller && logger.getName().equals(event.getLoggerName())
-+                        && event.getLevel().isMoreSpecificThan(Level.WARN)) {
-+                    warnings.add(event.getLevel());
+                         handleQueryStmt(attemptPlan);
+                         break;
+                     } catch (Exception e) {
++                        failure = e;
+                         // For Arrow Flight SQL, FE doesn't know whether the client has already pull data from BE.
+                         // So FE cannot decide whether it is able to retry.
+                         if (i == retryTime - 1 || context.isArrowFlightSql()) {
+@@ -1238,6 +1244,9 @@ public void execute() throws Exception {
+                         } else {
+                             throw e;
+                         }
++                    } catch (Error e) {
++                        failure = e;
++                        throw e;
+                     } finally {
+                         recordScanStatsAttempt(i, attemptStartMs, attemptPlan, needRetry);
+                         boolean isAsync = false;
+@@ -1250,6 +1259,13 @@ public void execute() throws Exception {
+                                 // reset compute resource
+                                 context.ensureCurrentComputeResourceAvailable();
+                             } else {
++                                if (failure != null) {
++                                    // The final profile is built below from the state, before the exception reaches
++                                    // the handlers of this method, and a failure that no BE reported, e.g. the client
++                                    // is gone, has not touched the state yet. Not for an attempt that is retried:
++                                    // MySQLReadListener stops the query of a client that left only while it is running.
++                                    context.getState().setError(LogUtil.getUnwoundExceptionMessage(failure));
++                                }
+                                 // Release all resources after the query finish as soon as possible, as query profile is
+                                 // asynchronous which can be delayed a long time.
+                                 if (coord != null) {
+@@ -2354,10 +2370,14 @@ private void responseFields(RawScopedTimer timer, List<String> colNames, List<Ex
+     public void processQueryStatisticsFromResult(RowBatch batch, ExecPlan execPlan, boolean isOutfileQuery) {
+         if (batch != null && parsedStmt.getOrigStmt() != null && parsedStmt.getOrigStmt().getOrigStmt() != null) {
+             statisticsForAuditLog = batch.getQueryStatistics();
+-            if (!isOutfileQuery) {
+-                context.getState().setEof();
+-            } else {
+-                context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
++            // The batch that reports a failure carries statistics as well. Recording them must not turn the error
++            // in the state into a success.
++            if (batch.getInternalErrorCode() == null) {
++                if (!isOutfileQuery) {
++                    context.getState().setEof();
++                } else {
++                    context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
 +                }
+             }
+ 
+             // A failed batch is still passed here so its statistics reach the audit log, but its
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/qe/StmtExecutorTest.java` (modified, +240/-0)
+```diff
+@@ -65,6 +65,7 @@
+ import com.starrocks.qe.QueryDetail.QueryMemState;
+ import com.starrocks.qe.QueryState.MysqlStateType;
+ import com.starrocks.qe.scheduler.Coordinator;
++import com.starrocks.rpc.RpcException;
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.server.MetadataMgr;
+ import com.starrocks.server.RunMode;
+@@ -119,7 +120,9 @@
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.Test;
+ 
++import java.io.IOException;
+ import java.lang.reflect.Field;
++import java.nio.channels.ClosedChannelException;
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.HashMap;
+@@ -132,7 +135,9 @@
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicLong;
+ import java.util.concurrent.atomic.AtomicReference;
++import java.util.function.Consumer;
+ import java.util.function.Function;
++import java.util.function.Supplier;
+ 
+ public class StmtExecutorTest {
+     private static class DummyPlanNode extends PlanNode {
+@@ -3116,6 +3121,241 @@ public RowBatch getNext() throws Exception {
+         }
+     }
+ 
++    // ---- the state a query's profile reports ----
++
++    // Query State of the profile snapshots taken while an attempt runs, and of the final profiles.
++    private static final List<String> SNAPSHOT_STATES = Lists.newArrayList();
++    private static final List<String> FINAL_STATES = Lists.newArrayList();
++    // Whether the state said "running" each time a failed attempt was handed over to be retried.
++    private static final List<Boolean> RUNNING_AT_RETRY = Lists.newArrayList();
++
++    private interface FetchResult {
++        RowBatch next(ConnectContext ctx) throws Exception;
++    }
++
++    // What the coordinator hands out when a BE failed, or the query was killed, and the BE sent its statistics along:
++    // the state is an error by then, and the batch carries the failure instead of an exception.
++    private static RowBatch failedBatch(ConnectContext ctx, InternalErrorCode code, String msg) {
++        ctx.getState().setError(msg);
++        RowBatch batch = new RowBatch();
++        batch.setStatus(Status.internalError(msg));
++        batch.setInternalErrorCode(code);
++        PQueryStatistics statistics = new PQueryStatistics();
++        statistics.scanRows = 7L;
++        statistics.returnedRows = 0L;
++        batch.setQueryStatistics(statistics);
++        return batch;
++    }
++
++    private static String queryStateOf(RuntimeProfile profile) {
++        return profile.getChild("Summary").getInfoString(ProfileManager.QUERY_STATE);
++    }
++
++    // Runs "SELECT 1" with a profile through execute(). Attempt n ends the way fetches[n - 1] says.
++    private static ConnectContext runProfiledQuery(DefaultCoordinator coordinator, FetchResult... fetches)
++            throws Exception {
++        SNAPSHOT_STATES.clear();
++        FINAL_STATES.clear();
++        ConnectContext ctx = UtFrameUtils.createDefaultCtx();
++        ConnectContext.threadLocalInfo.set(ctx);
++        UUID queryId = UUIDUtil.genUUID();
++        ctx.setQueryId(queryId);
++        ctx.setExecutionId(UUIDUtil.toTUniqueId(queryId));
++        ctx.getSessionVariable().setEnableProfile(true);
++        // Keep the statement off the FE-side constant fast path so it goes through a coordinator.
++        ctx.getSessionVariable().setEnableConstantExecuteInFE(false);
++        // A command starts from a state that is neither finished nor failed.
++        ctx.getState().reset();
++        String sql = "SELECT 1";
++        StatementBase stmt = SqlParser.parseSingleStatement(sql, SqlModeHelper.MODE_DEFAULT);
++        stmt.setOrigStmt(new OriginStatement(sql, 0));
++        StmtExecutor executor = new StmtExecutor(ctx, stmt);
++
++        // This harness has no leader elected, so keep execute() on the local path.
++        new MockUp<StmtExecutor>() {
++            @Mock
++            public boolean isForwardToLeader() {
++                return false;
++            }
++        };
++        // No warehouse is registered in this harness; the counter is not what is under test.
++        new MockUp<WarehouseMetricMgr>() {
++            @Mock
++            public static void increaseUnfinishedQueries(Long warehouseId, Long delta) {
++            }
++        };
++        new MockUp<StatementPlanner>() {
++            @Mock
++            public static ExecPlan plan(StatementBase ignoredStmt, ConnectContext ignoredCtx) {
++                return buildMinimalExecPlan(1);
++            }
++        };
++        new MockUp<DefaultCoordinator.Factory>() {
++            @Mock
++            public DefaultCoordinator createQueryScheduler(ConnectContext context, List<PlanFragment> fragments,
++                                                           List<ScanNode> scanNodes, TDescriptorTable descTable,
++                                                           ExecPlan plan) {
++                return coordinator;
++            }
++        };
++        // The minimal plan has no sinks for the real conversion to visit.
++   
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/MetadataResultQueueScanReleaseTest.java` (modified, +33/-0)
+```diff
+@@ -15,10 +15,13 @@
+ package com.starrocks.sql.plan;
+ 
+ import com.starrocks.common.FeConstants;
++import com.starrocks.common.InternalErrorCode;
+ import com.starrocks.common.StarRocksException;
++import com.starrocks.common.Status;
+ import com.starrocks.connector.exception.StarRocksConnectorException;
+ import com.starrocks.planner.DescriptorTable;
+ import com.starrocks.planner.HdfsScanNode;
++import com.starrocks.proto.PQueryStatistics;
+ import com.starrocks.qe.DefaultCoordinator;
+ import com.starrocks.qe.RowBatch;
+ import com.starrocks.qe.StmtExecutor;
+@@ -121,6 +124,36 @@ public void clear() {
+         assertTrue(connectContext.getState().getErrorMessage().contains("backend unavailable"));
+     }
+ 
++    @Test
++    public void testFailureReportedWithStatisticsEndsInErrorState() throws Exception {
++        ExecPlan plan = getExecPlan(HIVE_QUERY);
++        new MockUp<DefaultCoordinator>() {
++            @Mock
++            public void exec() {
++            }
++
++            @Mock
++            public Status getExecStatus() {
++                return Status.internalError("read hive file failed");
++            }
++
++            @Mock
++            public RowBatch getNext() {
++                connectContext.getState().setError("read hive file failed");
++                RowBatch batch = new RowBatch();
++                batch.setStatus(Status.internalError("read hive file failed"));
++                batch.setInternalErrorCode(InternalErrorCode.INTERNAL_ERR);
++                batch.setQueryStatistics(new PQueryStatistics());
++                return batch;
 +            }
 +        };
 +
-+        RoutineLoadTaskScheduler routineLoadTaskScheduler = new RoutineLoadTaskScheduler(routineLoadManager);
-+        ExecutorService threadPool = Deencapsulation.getField(routineLoadTaskScheduler, "threadPool");
-+        try {
-+            ScheduledExecutorService scheduledPool =
-+                    Deencapsulation.getField(routineLoadTaskScheduler, "scheduledExecutorService");
-+            try {
-+                Deencapsulation.setField(routineLoadTaskScheduler, "needScheduleTasksQueue", queue);
-+        
++        execute(plan);
++
++        assertTrue(connectContext.getState().isError());
++        assertTrue(connectContext.getState().getErrorMessage().contains("read hive file failed"));
++    }
++
+     @Test
+     public void testFailureBeforeSchedulingReleasesScansAndKeepsCause() throws Exception {
+         ExecPlan plan = getExecPlan(HIVE_QUERY);
+```
+
+**File**: `test/sql/test_profile/R/test_failed_query_profile` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++-- name: test_failed_query_profile_state
++create database db_${uuid0};
++-- result:
++-- !result
++use db_${uuid0};
++-- result:
++-- !result
++create table t0(v1 int, v2 int) duplicate key(v1) distributed by hash(v1) buckets 3 properties("replication_num" = "1");
++-- result:
++-- !result
++insert into t0 values (1, 1), (2, 2), (3, 3);
++-- result:
++-- !result
++set enable_profile = true;
++-- result:
++-- !result
++set enable_async_profile = false;
++-- result:
++-- !result
++select count(*) from t0 where v2 > 0;
++-- result:
++3
++-- !result
++[UC]qid=select last_query_id();
++select get_query_profile('${qid}') like '%Query State: Finished%';
++-- result:
++1
++-- !result
++[UC]select assert_true(v1 < 0) from t0;
++[UC]qid=select last_query_id();
++select get_query_profile('${qid}') like '%Query State: Error%';
++-- result:
++1
++-- !result
++[UC]select /*+ SET_VAR(query_timeout=1) */ sleep(3) from t0;
++[UC]qid=select last_query_id();
++select get_query_profile('${qid}') like '%Query State: Error%';
++-- result:
++1
++-- !result
++CLEANUP {
++    drop database if exists db_${uuid0} force;
++} END CLEANUP
+```
+
+**File**: `test/sql/test_profile/T/test_failed_query_profile` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++-- name: test_failed_query_profile_state
++-- The profile of a query says how the query ended: a query that failed on a BE is an Error, not Finished.
++create database db_${uuid0};
++use db_${uuid0};
++create table t0(v1 int, v2 int) duplicate key(v1) distributed by hash(v1) buckets 3 properties("replication_num" = "1");
++insert into t0 values (1, 1), (2, 2), (3, 3);
++set enable_profile = true;
++set enable_async_profile = false;
++select count(*) from t0 where v2 > 0;
++[UC]qid=select last_query_id();
++select get_query_profile('${qid}') like '%Query State: Finished%';
++-- the message names the BE, so the case only looks at the profile
++[UC]select assert_true(v1 < 0) from t0;
++[UC]qid=select last_query_id();
++select get_query_profile('${qid}') like '%Query State: Error%';
++[UC]select /*+ SET_VAR(query_timeout=1) */ sleep(3) from t0;
++[UC]qid=select last_query_id();
++select get_query_profile('${qid}') like '%Query State: Error%';
++CLEANUP {
++    drop database if exists db_${uuid0} force;
++} END CLEANUP
+```
+
+---
+
+### Incident Patch 2: `0a15d283` (2026-12-29)
+**Commit Message**: [BugFix] Reject an outer column in a window function of a subquery as unsupported correlation (#88163)
+
+Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: stdpain <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/transformer/QueryTransformer.java` (modified, +17/-0)
+```diff
+@@ -384,6 +384,7 @@ private OptExprBuilder window(OptExprBuilder subOpt, List<AnalyticExpr> window)
+         // ever eliminates (and the FE would end up serializing a TExprNode without a node_type), and an
+         // IN/EXISTS subquery would dereference the null builder.
+         subOpt = windowSubquery(subOpt, projectExpressions);
++        rejectOuterColumns(window, projectExpressions, subOpt.getExpressionMapping());
+ 
+         final ExpressionMapping expressionMapping = subOpt.getExpressionMapping();
+         boolean allColumnRef = true;
+@@ -478,6 +479,22 @@ private OptExprBuilder window(OptExprBuilder subOpt, List<AnalyticExpr> window)
+         return subOpt;
+     }
+ 
++    /**
++     * An outer column in a window function (its arguments, PARTITION BY or ORDER BY) is correlation, which a
++     * subquery supports only in its WHERE clause. The window translations do not collect correlation and would
++     * plan such a column inside the subquery, which never produces it, so reject it here.
++     */
++    private void rejectOuterColumns(List<AnalyticExpr> window, List<Expr> partitionAndOrderExpressions,
++                                    ExpressionMapping expressionMapping) {
++        List<ColumnRefOperator> correlation = new ArrayList<>();
++        for (Expr expression : Iterables.concat(window, partitionAndOrderExpressions)) {
++            SqlToScalarOperatorTranslator.translate(expression, expressionMapping, correlation, columnRefFactory);
++        }
++        if (!correlation.isEmpty()) {
++            throw unsupportedException("Only support use correlated columns in the where clause of subqueries");
++        }
++    }
++
+     /**
+      * Plan every subquery used by a window's PARTITION BY/ORDER BY expressions into an Apply operator on top of
+      * subOpt, and record the resulting column reference in the expression mapping so that any later translation of
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SubqueryTest.java` (modified, +27/-0)
+```diff
+@@ -224,6 +224,33 @@ public void testConstScalarSubQuery() throws Exception {
+                 "     partitions=0/1");
+     }
+ 
++    @Test
++    public void testOuterColumnInSubqueryWindow() throws Exception {
++        // an outer column in a window function of a subquery was planned inside the subquery and failed late with
++        // "missing statistic of col" or "Invalid plan"
++        String[] sqls = {
++                "select (select sum(t0.v2) over () from t1 limit 1) from t0",
++                "select (select sum(v4 + t0.v2) over (partition by v5) from t1 limit 1) from t0",
++                "select (select row_number() over (partition by t0.v2) from t1 limit 1) from t0",
++                "select (select row_number() over (order by t0.v2) from t1 limit 1) from t0",
++                "select (select row_number() over (order by t0.v2 + v5) from t1 limit 1) from t0",
++                "select (select v4 from t1 order by sum(t0.v2) over () limit 1) from t0",
++                "select (select v4 from t1 order by row_number() over (order by t0.v2) limit 1) from t0",
++                "select * from t0 where v1 in (select row_number() over (partition by t0.v2) from t1)",
++                "select * from t0 where exists (select lag(t0.v3) over (order by v4) from t1)",
++        };
++        for (String sql : sqls) {
++            assertExceptionMsgContains(sql, "Only support use correlated columns in the where clause of subqueries");
++        }
++
++        assertContains(getFragmentPlan("select (select sum(v4) over (partition by v5 order by v6 + 1) " +
++                "from t1 limit 1) from t0"), "ASSERT NUMBER OF ROWS");
++        assertContains(getFragmentPlan("select * from t0 where v1 in " +
++                "(select row_number() over (partition by v5) from t1 where t1.v6 > 1)"), "LEFT SEMI JOIN");
++        assertContains(getFragmentPlan("select v1, sum(v2) over (partition by v3 order by v1 + 1) from t0 " +
++                "where v1 in (select v4 from t1)"), "ANALYTIC");
++    }
++
+     @Test
+     public void testOuterColumnInSubqueryOrderBy() throws Exception {
+         // an outer column in the ORDER BY of a subquery was planned inside the subquery and failed late with
+```
+
+---
+
+### Incident Patch 3: `2b515af0` (2026-12-29)
+**Commit Message**: [BugFix] Check the skew join column only for the salting skew join (#88165)
+
+Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: stdpain <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +7/-16)
+```diff
+@@ -1386,7 +1386,8 @@ public Scope visitJoin(JoinRelation join, Scope parentScope) {
+                 // and table_a.col_struct.a = table_b.col_struct.a
+                 checkJoinEqual(joinEqual);
+ 
+-                if (HintNode.HINT_JOIN_SKEW.equals(join.getJoinHint())) {
++                if (HintNode.HINT_JOIN_SKEW.equals(join.getJoinHint()) &&
++                        session.getSessionVariable().isEnableOptimizerSkewJoinOptimizeV1()) {
+                     checkSkewColumnInJoinEquality(join, joinEqual, joinScope);
+                 }
+             } else {
+@@ -1636,15 +1637,14 @@ private Type computeCompatibleType(List<Field> fields) {
+         }
+ 
+         /**
+-         * The skew join rewrite salts the join on the ON equality whose one side is the skew column. Check here that
+-         * there is such an equality (a cast around the column is allowed), so that an unusable hint is reported
+-         * the same way whatever the optimizer later does to the join. The broadcast-based skew join
+-         * (enable_optimize_skew_join_v2) also handles a side that is any expression of the skew column alone,
+-         * e.g. abs(col) = abs(other).
++         * The salting skew join rewrite (enable_optimize_skew_join_v1) salts the join on the ON equality whose one
++         * side is the skew column, and fails in the optimizer when there is none. Check here that there is such an
++         * equality (a cast around the column is allowed), so that an unusable hint is reported the same way
++         * whatever the optimizer later does to the join. The broadcast-based skew join
++         * (enable_optimize_skew_join_v2) is not checked: it plans a plain shuffle join when the hint cannot be used.
+          */
+         private void checkSkewColumnInJoinEquality(JoinRelation join, Expr onPredicate, Scope joinScope) {
+             SlotRef skewColumn = (SlotRef) join.getSkewColumn();
+-            boolean allowExpression = session.getSessionVariable().isEnableOptimizerSkewJoinOptimizeV2();
+             for (Expr conjunct : AnalyzerUtils.extractConjuncts(onPredicate)) {
+                 if (!(conjunct instanceof BinaryPredicate predicate) || !predicate.getOp().isEquivalence()) {
+                     continue;
+@@ -1656,15 +1656,6 @@ private void checkSkewColumnInJoinEquality(JoinRelation join, Expr onPredicate,
+                     if (side instanceof SlotRef slot && isSameColumn(slot, skewColumn, joinScope)) {
+                         return;
+                     }
+-                    if (allowExpression) {
+-                        // lambda arguments are bound in the lambda's own scope, not in the join scope
+-                        List<SlotRef> slots = new ArrayList<>();
+-                        side.collect(SlotRef.class, slots);
+-                        slots.removeIf(SlotRef::isFromLambda);
+-                        if (!slots.isEmpty() && slots.stream().allMatch(s -> isSameColumn(s, skewColumn, joinScope))) {
+-                            return;
+-                        }
+-                    }
+                 }
+             }
+             // name the column as written: the analyzed form is qualified with the database
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SkewJoinColumnEqualityTest.java` (modified, +12/-18)
+```diff
+@@ -76,33 +76,27 @@ public void testOtherShapesStillPlan(String sql) throws Exception {
+ 
+     @ParameterizedTest
+     @ValueSource(strings = {
+-            // a lambda argument in another equality is not a join-scope column
++            // an equality on another column
++            "select t0.v1 from t0 join [skew|t0.v1(1, 2)] t1 on t0.v2 = t1.v5",
++            // the hinted column is not the join key
++            "select t0.v1 from t0 left join [skew|t0.v2(1, 2)] t1 on t0.v1 = t1.v4",
++            // a non-equi ON
++            "select t0.v1 from t0 join [skew|t0.v1(1, 2)] t1 on t0.v1 < t1.v4",
++            // the column is wrapped in a function
++            "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 on abs(t0.v1) = abs(t1.v4)",
++            // lambda arguments
+             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
+                     "on array_sum(array_map(x -> x + t0.v2, [1])) = t1.v5 and t0.v1 = t1.v4",
+-            // a side reading only the skew column besides lambda arguments
+             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
+                     "on array_sum(array_map(x -> x + t0.v1, [1])) = t1.v4",
+-    })
+-    public void testLambdaArgumentsInSkewJoinV2(String sql) throws Exception {
+-        connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(true);
+-        try {
+-            assertContains(getFragmentPlan(sql), "OUTPUT EXPRS");
+-        } finally {
+-            connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(false);
+-        }
+-    }
+-
+-    @ParameterizedTest
+-    @ValueSource(strings = {
+-            // only a lambda argument and another column: not an expression of the skew column
+             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
+                     "on array_sum(array_map(x -> x + t0.v2, [1])) = t1.v5",
+     })
+-    public void testLambdaWithoutSkewColumnIsRejectedInSkewJoinV2(String sql) {
++    public void testSkewJoinV2IsNotChecked(String sql) throws Exception {
++        // the broadcast-based skew join plans a plain shuffle join when the hint cannot be used
+         connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(true);
+         try {
+-            Throwable exception = assertThrows(StarRocksPlannerException.class, () -> getFragmentPlan(sql));
+-            assertThat(exception.getMessage(), containsString("must be one side of an equality in the ON clause"));
++            assertContains(getFragmentPlan(sql), "OUTPUT EXPRS");
+         } finally {
+             connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(false);
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #88408** (2026-12-27): [Enhancement] Pre-filter the aggregation of a shared CTE with its consumers' join keys (backport #88403) (@mergify[bot])
-- **PR #88407** (2026-12-27): [Enhancement] Bound GROUP BY and IS NULL estimates by scan statistics (backport #88402) (@mergify[bot])
-- **PR #88406** (2026-12-27): [BugFix] Do not defer Iceberg per-file constant columns in global late materialization (backport #88400) (@mergify[bot])
-- **PR #88405** (2026-12-27): [Enhancement] Complete the sampled statistics of external tables over query-triggered collections (backport #88399) (@mergify[bot])
-- **PR #88404** (2026-12-27): [Enhancement] Read only the needed pages in Iceberg v3 late materialization lookups (backport #88401) (@mergify[bot])
-- **PR #88403** (2026-12-27): [Enhancement] Pre-filter the aggregation of a shared CTE with its consumers' join keys (@starrocks-bot[bot])
+- **PR #88574** (2026-12-29): [BugFix] Drop a lake compaction whose index sstable inputs were replaced (backport #88486) (@mergify[bot])
+- **PR #88573** (2026-12-29): [BugFix] Drop a lake compaction whose index sstable inputs were replaced (backport #88486) (@mergify[bot])
+- **PR #88572** (2026-12-29): [Enhancement] Unshare split tablets of tables without file bundling with ALTER TABLE COMPACT (backport #88491) (@mergify[bot])
+- **PR #88558** (2026-12-29): [BugFix] Append no split morsel to the queue of a finished driver (backport #88533) (@mergify[bot])
+- **PR #88557** (2026-12-29): [BugFix] Avoid idle pulls in the nested-loop join probe (backport #87239) (@mergify[bot])
+- **PR #88556** (2026-12-29): [BugFix] Avoid idle pulls in the nested-loop join probe (backport #87239) (@mergify[bot])
 
 ---
 
@@ -2401,77 +2385,50 @@ Signed-off-by: alvin-phoenix-ai <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest
+## X. [BugFix] Fix the profile of a failed query saying Finished or Running
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/test/java/com/starrocks/common/ThreadPoolManagerTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a26f4699`: [UT] Replace fixed sleeps with task synchronization in ThreadPoolManagerTest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ead11ed`: [BugFix] Fix the profile of a failed query saying Finished or Running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/test/java/com/starrocks/common/ThreadPoolManagerTest.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import com.google.common.collect.Sets;
-import com.starrocks.metric.MetricLabel;
-import com.starrocks.metric.StarRocksMetricRegistry;
-import java.util.Collection;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Future;
-import java.util.function.Predicate;
-    public void testNormal() throws Exception {
-        Field poolMapField = ThreadPoolManager.class.getDeclaredField("nameToThreadPoolMap");
-        poolMapField.setAccessible(true);
-        @SuppressWarnings("unchecked")
-        Map<String, ThreadPoolExecutor> poolMap = (Map<String, ThreadPoolExecutor>) poolMapField.get(null);
-        String suffix = UUID.randomUUID().toString();
-        String cachedName = "test_cache_pool_" + suffix;
-        String fixedName = "test_fixed_thread_pool_" + suffix;
-        Assertions.assertFalse(poolMap.containsKey(cachedName));
-        Assertions.assertFalse(poolMap.containsKey(fixedName));
-
-        ThreadPoolExecutor cachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, cachedName, true);
-        try {
-            ThreadPoolExecutor fixedPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2, fixedName, true);
-                as
+                    Throwable failure = null;
+                            // The failed attempt left its error in the state, and the profile of this one reads it.
+                            boolean isQuery = context.getState().isQuery();
+                            context.getState().reset();
+                            context.getState().setIsQuery(isQuery);
+                        failure = e;
+                    } catch (Error e) {
+                        failure = e;
+                        throw e;
+                                if (failure != null) {
+                                    // The final profile is built below from the state, before the exception reaches
+                                    // the handlers of this method, and a failure that no BE reported, e.g. the client
+                                    // is gone, has not touched the state yet. Not for an attempt that is retried:
+                                    // MySQLReadListener stops the query of a client that left only while it is running.
+                                    context.getState().setError(LogUtil.getUnwoundExceptionMessage(failure));
+                                }
+            // The 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    public void testNormal() throws InterruptedException {
-        ThreadPoolExecutor testCachedPool = ThreadPoolManager.newDaemonCacheThreadPool(2, "test_cache_pool", true);
-        ThreadPoolExecutor testFixedThreaddPool = ThreadPoolManager.newDaemonFixedThreadPool(2, 2,
-                "test_fixed_thread_pool", true);
-
-        ThreadPoolManager.registerThreadPoolMetric("test_cache_pool", testCachedPool);
-        ThreadPoolManager.registerThreadPoolMetric("test_fixed_thread_pool", testFixedThreaddPool);
-
-        List<Metric> metricList = MetricRepo.getMetricsByName("thread_pool");
-
-        Assertions.assertEquals(8, metricList.size());
-        Assertions.assertEquals(ThreadPoolManager.LogDiscardPolicy.class,
-                testCachedPool.getRejectedExecutionHandler().getClass());
-        Assertions.assertEquals(ThreadPoolManager.BlockedPolicy.class,
-                testFixedThreaddPool.getRejectedExecutionHandler().getClass());
-
-        Runnable task = () -> {
-                Thread.sleep(1000);
-            } catch (Exception e) {
-                e.printStackTrace();
-        };
-        for (int i = 0; i < 4; i++) {
-            testCachedPool.submit(task);
-        Thread.sleep(20
+            if (!isOutfileQuery) {
+                context.getState().setEof();
+            } else {
+                context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a26f4699` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ead11ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

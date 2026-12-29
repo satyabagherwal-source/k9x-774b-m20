@@ -22481,3 +22481,6 @@
 | `CYCLE-20261229-5R4F` | `2026-12-29T01:31:26.991Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16349` | Yes (`3276bde2...`) |
 | `CYCLE-20261229-OFG5` | `2026-12-29T01:45:58.325Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16350` | Yes (`6588e67a...`) |
 | `CYCLE-20261229-OIBK` | `2026-12-29T01:46:02.048Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8413` | Yes (`5988bde6...`) |
+| `CYCLE-20261229-AZUQ` | `2026-12-29T02:03:31.202Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16351` | Yes (`2b14aa26...`) |
+| `CYCLE-20261229-B1RA` | `2026-12-29T02:03:33.670Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16352` | Yes (`c6894677...`) |
+| `CYCLE-20261229-B63A` | `2026-12-29T02:03:39.286Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16353` | Yes (`d8b7bc84...`) |

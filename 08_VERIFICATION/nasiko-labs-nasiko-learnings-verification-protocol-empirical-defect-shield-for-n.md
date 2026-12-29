@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T04:32:43.574Z",
+  "timestamp": "2026-12-29T02:03:44.660Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nasiko-labs-nasiko-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nasiko-labs-nasiko-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T04:32:43.574Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T02:03:44.660Z`  
 > **Learning ID**: `LEARN-EVO-nasiko-labs-nasiko-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source**: github ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
-> **Source Version**: `00e7c47b`  
+> **Source Version**: `748bd0bb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T04:32:26.914Z  
+> **Timestamp**: 2026-12-29T02:03:28.586Z  
 > **Learning ID**: `learn-github-nasiko-labs-nasiko`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T04:32:26.909Z  
+> **Harvest Timestamp**: 2026-12-29T02:03:28.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Open Runtime for AI Agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11842 stars
+- **Stars / Engagement**: 11827 stars
 
 ---
 
@@ -2276,48 +2276,388 @@ class _Operation:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31654b9c` (2026-12-22)
-**Commit Message**: fix(ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2136)
+### Incident Patch 1: `dbbae992` (2026-12-28)
+**Commit Message**: Coding sessions: fix review findings on PR 1340
+
+- A carried permission card's answer reaches the agent once: taking the
+  card up on a new connection claims it (drops `carried_over`), so a
+  request asked again later with the same call id gets a card of its own
+  instead of the old approval.
+- The background heartbeat reads `cancel_requested_at` under the row
+  lock (CTE ... FOR UPDATE), so a cancel committed as the beat runs is
+  returned or left for the next beat, never cleared unseen.
+- A deployed Codex agent with HITL on is put in its Read-only mode before
+  every prompt, and the turn is refused when it cannot be: codex-acp no
+  longer takes `-c` flags, so the mode is the only thing that makes an
+  image without Nasiko's patch ask.
+- HARNESS_MOCK_VARIANTS gains `coding-turn-failed`, matching MOCK_VARIANTS.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 [synced-from-private]
 
-**File**: `ui/scripts/check-budgets.ts` (modified, +15/-1)
+**File**: `server/src/coding/carried_cards.rs` (modified, +30/-3)
 ```diff
-@@ -1,6 +1,7 @@
- // Bundle budgets (plan §2, §8 Phase 4), from the Vite manifest, gzipped: the shell (the entry and its static
- // imports, what every page loads first) ≤ 200 KB JS and ≤ 40 KB CSS; every lazily loaded chunk ≤ 120 KB.
--// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted.
-+// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted; in a live build (the
-+// dist/nasiko-spa.json the build writes says `"apiMode": "live"`) it must not be there at all.
- // An edition may raise its own limits in `<app>/budgets.json` ({"shellJs": 205}, KB), next to its dist/.
- // Usage: node scripts/check-budgets.ts [dist…]   (default: every edition's dist/, scripts/editions.ts)
- import { existsSync, readdirSync, readFileSync } from 'node:fs'
-@@ -42,6 +43,10 @@ export function check(dist: string, log: (line: string) => void = console.log):
-     : {}
-   for (const [k, kb] of Object.entries(limits))
-     if (k in budget) budget[k as keyof typeof BUDGET] = kb * KB
-+  const spaFile = join(dist, 'nasiko-spa.json')
-+  const live =
-+    existsSync(spaFile) &&
-+    (JSON.parse(readFileSync(spaFile, 'utf8')) as { apiMode?: string }).apiMode === 'live'
-   let ok = true
-   const report = (label: string, size: number, max: number | null) => {
-     const over = max !== null && size > max
-@@ -82,6 +87,15 @@ export function check(dist: string, log: (line: string) => void = console.log):
-     if (i < 8 || (c.max !== null && c.size > c.max)) report(c.file, c.size, c.max)
-   })
-   log(`     ${lazy.length} lazy chunks checked`)
-+  // A live build never starts the mocks, so their chunks only add download size: the loader must sit behind the
-+  // build-time literal (app-core/env.ts MOCKS_COMPILED_IN), as app-shell's mount.tsx does.
-+  if (live) {
-+    const mockChunks = Object.entries(manifest).filter(([key]) => MOCK_ONLY.test(key))
-+    for (const [key, c] of mockChunks) {
-+      ok = false
-+      log(`FAIL mock code in a live build: ${c.file} (${key})`)
+@@ -79,8 +79,10 @@ pub(crate) async fn keep_for_the_next_connection(
+ 
+ /// The card an earlier connection showed for the request `tool_call_id` of `asker` (its subagent's
+ /// session, `None` for the session's own), when it is still to be taken up: pending, or left open
+-/// for the next connection and answered since. The newest such card; `None` when there is none.
++/// for the next connection and answered since. The newest such card, claimed ([`claim`]); `None`
++/// when there is none.
+ pub(crate) async fn find(
++    db: &PgPool,
+     store: &dyn HitlStore,
+     session_id: &str,
+     owner: Uuid,
+@@ -95,11 +97,36 @@ pub(crate) async fn find(
+         }
+     };
+     let oldest = chrono::Utc::now() - OLDEST_CARRIED;
+-    cards
++    let card = cards
+         .into_iter()
+         .filter(|card| card.created_at > oldest && still_to_take_up(card))
+         .filter(|card| is_for(&card.question, asker, tool_call_id))
+-        .max_by_key(|card| card.created_at)
++        .max_by_key(|card| card.created_at)?;
++    claim(db, card.id).await.then_some(card)
++}
++
++/// Take the [`CARRIED`] mark off the card `id` as a connection takes it up, so its answer reaches
++/// the agent once: a request asked again later with the same id (a retry, another reconnect, a
++/// harness that reuses ids) gets a card of its own. A card still pending is taken up whatever its
++/// mark, and is marked again if this connection leaves it open too. `false` when an answered card
++/// was claimed by another connection first, or the claim could not be written (the request is then
++/// asked anew rather than answered by a card that may have reached the agent already).
++async fn claim(db: &PgPool, id: Uuid) -> bool {
++    let claimed = sqlx::query(
++        "UPDATE hitl_requests SET question = question - $2 \
++         WHERE id = $1 AND (status = 'pending' OR question ? $2)",
++    )
++    .bind(id)
++    .bind(CARRIED)
++    .execute(db)
++    .await;
++    match claimed {
++        Ok(done) => done.rows_affected() == 1,
++        Err(e) => {
++            tracing::warn!(hitl_id = %id, error = %e, "coding HITL: a card to take up again could not be claimed");
++            false
++        }
 +    }
-+  }
-   // Two chunks that import each other evaluate one before the other's bindings exist: a CommonJS dep that rolldown
-   // parks in a route chunk which imports `charts` broke every page ("m is not a function"). Any static cycle fails.
-   const cycle = findCycle(manifest)
+ }
+ 
+ /// Take `card` up on a new connection: hold its answer to the files it kept, as `guard` held it
+```
+
+**File**: `server/src/coding/lifecycle.rs` (modified, +12/-3)
+```diff
+@@ -238,18 +238,27 @@ pub struct BackgroundBeat {
+ /// pending-approval pointer, the heartbeat itself) stays valid. Renewing this way on every beat
+ /// means a rename a database blip missed lands on the next one. Reads the session's picked mode,
+ /// and takes any cancel requested since the last beat. `None` when the lease is lost.
++///
++/// The cancel is read under the row's lock (`FOR UPDATE`), so one that commits as the beat runs is
++/// either returned here or left for the next beat; a plain subquery would read it from the
++/// statement's snapshot and the update would clear it unseen.
+ pub async fn heartbeat_as(
+     db: &PgPool,
+     lease: &TurnLease,
+     lease_secs: i64,
+     active_turn_id: &str,
+ ) -> sqlx::Result<Option<BackgroundBeat>> {
+     let renewed: Option<(Option<String>, bool)> = sqlx::query_as(
+-        "UPDATE chat_sessions AS s \
++        "WITH before AS ( \
++             SELECT session_id, cancel_requested_at FROM chat_sessions \
++             WHERE session_id = $1 AND turn_owner = $2 AND turn_fence = $4 \
++             FOR UPDATE \
++         ) \
++         UPDATE chat_sessions AS s \
+          SET lease_expires_at = now() + ($3::bigint * interval '1 second'), active_turn_id = $5, \
+              cancel_requested_at = NULL \
+-         FROM (SELECT cancel_requested_at FROM chat_sessions WHERE session_id = $1) AS before \
+-         WHERE s.session_id = $1 AND s.turn_owner = $2 AND s.turn_fence = $4 \
++         FROM before \
++         WHERE s.session_id = before.session_id \
+          RETURNING s.desired_mode, before.cancel_requested_at IS NOT NULL",
+     )
+     .bind(&lease.session_id)
+```
+
+**File**: `server/src/coding/modes/apply.rs` (modified, +72/-0)
+```diff
+@@ -95,6 +95,32 @@ pub async fn apply_session_mode(
+     }
+ }
+ 
++/// Put the agent in its native mode for `ask`, and fail unless it ends in a mode `map` knows to
++/// allow no more than that. For an agent nothing else makes ask (no gate holds its own tools), so
++/// a turn is refused rather than run with the agent acting unasked. The error says why.
++pub async fn hold_to_asking(
++    agent: &dyn ModeAgent,
++    session: &SessionId,
++    map: &ModeMap,
++) -> Result<(), String> {
++    let wanted = Wanted {
++        effective: SessionMode::Ask,
++        map,
++    };
++    let applied = apply_session_mode(agent, session, &wanted).await;
++    let asks = applied
++        .agent_mode_id
++        .as_deref()
++        .and_then(|id| map.known_mode_of(id))
++        .is_some_and(|level| level <= SessionMode::Ask);
++    if asks {
++        return Ok(());
++    }
++    Err(applied
++        .warning
++        .unwrap_or_else(|| "it advertised no modes".to_owned()))
++}
++
+ async fn switch(
+     agent: &dyn ModeAgent,
+     session: &SessionId,
+@@ -497,4 +523,50 @@ mod tests {
+         assert_eq!(agent.calls(), ["default"]);
+         assert!(applied.warning.unwrap().contains("stricter"));
+     }
++
++    fn codex_modes(current: &str) -> SessionModes {
++        modes(
++            ModeSurface::Legacy,
++            current,
++            &["read-only", "workspace-write", "agent-full-access"],
++        )
++    }
++
++    fn codex_map() -> ModeMap {
++        HarnessModes::of(CodingAgentKind::Codex).mode_map()
++    }
++
++    #[tokio::test]
++    async fn an_agent_held_to_asking_is_switched_to_its_mode_for_ask() {
++        let agent = FakeAgent::new(Some(codex_modes("agent-full-access")), Reply::Accepts);
++        let session = SessionId::new("s");
++        assert_eq!(hold_to_asking(&agent, &session, &codex_map()).await, Ok(()));
++        assert_eq!(agent.calls(), ["read-only"]);
++    }
++
++    #[tokio::test]
++    async fn an_agent_that_cannot_be_held_to_asking_is_refused() {
++        let session = SessionId::new("s");
++        let no_modes = FakeAgent::new(None, Reply::Accepts);
++        assert!(
++            hold_to_asking(&no_modes, &session, &codex_map())
++                .await
++                .is_err()
++        );
++        let refuses = FakeAgent::new(Some(codex_modes("agent-full-access")), Reply::Rejects);
++        assert!(
++            hold_to_asking(&refuses, &session, &codex_map())
++                .await
++                .is_err()
++        );
++        let unknown = FakeAgent::new(
++            Some(modes(ModeSurface::Legacy, "yolo", &["yolo"])),
++            Reply::Accepts,
++        );
++        assert!(
++            hold_to_asking(&unknown, &session, &codex_map())
++                .await
++                .is_err()
++        );
++    }
+ }
+```
+
+**File**: `server/src/coding/permission.rs` (modified, +7/-8)
+```diff
+@@ -156,8 +156,8 @@ pub struct HitlPermissionDelegate {
+     subagents: Option<TurnSubagents>,
+     /// Whether a request may be one an earlier connection already showed a card for, which is then
+     /// taken up again (`carried_cards`): a harness session's shim hands a request the agent still
+-    /// waits on to the next connection.
+-    takes_up_cards: bool,
++    /// waits on to the next connection. Holds the database the card taken up is claimed in.
++    takes_up_cards: Option<sqlx::PgPool>,
+ }
+ 
+ /// A permission request, and the id its tool call goes by off the ACP wire: a subagent's is keyed
+@@ -198,14 +198,14 @@ impl HitlPermissionDelegate {
+             turn_deadline: None,
+             approvals: None,
+             subagents: None,
+-            takes_up_cards: false,
++            takes_up_cards: None,
+         }
+     }
+ 
+     /// Take up again the card an earlier connection showed for a request the agent sends anew,
+     /// rather than ask a person twice (see `carried_cards`).
+-    pub fn taking_up_earlier_cards(mut self) -> Self {
+-        self.takes_up_cards = true;
++    pub fn taking_up_earlier_cards(mut self, db: sqlx::PgPool) -> Self {
++        self.takes_up_cards = Some(db);
+         self
+     }
+ 
+@@ -321,10 +321,9 @@ impl HitlPermissionDelegate {
+         request: &RequestPermissionRequest,
+         asker: Option<&Asker>,
+     ) -> Option<nasiko_hitl::HitlRequest> {
+-        if !self.takes_up_cards {
+-            return None;
+-        }
++        let db = self.takes_up_cards.as_ref()?;
+         let card = super::carried_cards::find(
++            db,
+             self.store.as_ref(),
+             &self.session_id,
+             self.owner_user_id,
+```
+
+**File**: `server/src/coding/proxy.rs` (modified, +3/-1)
+```diff
+@@ -135,7 +135,9 @@ pub fn classify_image(image: &str) -> Option<CodingAgentKind> {
+ /// adapter runs in `permissionMode = "default"`); and the Codex harness image
+ /// starts its adapter in Workspace access, which the image patches to ask before
+ /// every patch and every command its rules do not allow
+-/// (`agents/harnesses/codex/patch-modes.mjs`). The Codex adapter takes no `-c`
++/// (`agents/harnesses/codex/patch-modes.mjs`); a deployed Codex agent with HITL on,
++/// whose image may lack that patch, is put in Read-only before every prompt and
++/// refused when it cannot be (`turn::hold_codex_to_asking`). The Codex adapter takes no `-c`
+ /// flags: its web search is turned off through [`CODEX_CONFIG_ENV`] instead (see
+ /// [`routed_model_env`]).
+ pub fn derive_acp_command(image: &str) -> Option<Vec<String>> {
+```
+
+**File**: `server/src/coding/turn.rs` (modified, +30/-1)
+```diff
+@@ -413,6 +413,12 @@ async fn start_turn(
+     // fail loud instead of leaving the agent silently toolless.
+     let params = session_params(state, &req.session_token, cwd, conn.capabilities().mcp_http)?;
+     let acp_session = open_acp_session(&state.db, &conn, lease, params).await?;
++    if req.hitl_enabled
++        && super::proxy::classify_image(&req.spec.image)
++            == Some(super::proxy::CodingAgentKind::Codex)
++    {
++        hold_codex_to_asking(&conn, &acp_session).await?;
++    }
+ 
+     // Accumulate a telemetry event from the turn's updates (NAS-841), attributed
+     // to the user the proxy resolved. Metadata-only: the proxy already wrote the
+@@ -479,6 +485,27 @@ async fn start_turn(
+ /// and the new id is re-recorded so later turns stop retrying the dead one.
+ ///
+ /// Shared by the exec path and the harness path (`sessions::turn`).
++/// Under HITL, put a deployed Codex agent in its Read-only mode before the prompt. Nothing else can
++/// make it ask: `codex-acp` takes no `-c` flags, and Codex refuses `approval_policy = "untrusted"` in
++/// its config. Nasiko's harness image patches Read-only to ask before every patch and every command
++/// its rules do not allow (`agents/harnesses/codex/patch-modes.mjs`); an image without the patch runs
++/// Codex's own read-only sandbox there, where an edit asks and a command asks or fails. An agent that
++/// cannot be put there is refused rather than run unasked.
++async fn hold_codex_to_asking(
++    conn: &AcpConnection,
++    session: &SessionId,
++) -> Result<(), CodingTurnError> {
++    let map = super::modes::harness_modes::HarnessModes::of(super::proxy::CodingAgentKind::Codex)
++        .mode_map();
++    super::modes::apply::hold_to_asking(conn, session, &map)
++        .await
++        .map_err(|why| {
++            CodingTurnError::Setup(format!(
++                "approvals are on, but the Codex agent could not be put in its read-only mode, so it would act without asking: {why}"
++            ))
++        })
++}
++
+ pub(crate) async fn open_acp_session(
+     db: &sqlx::PgPool,
+     conn: &AcpConnection,
+@@ -2195,7 +2222,9 @@ fn hitl_delegate(
+     // Only a harness session records its pending card on the row, and only its shim hands a
+     // request the agent still waits on to the next connection.
+     if let Some(sink) = input.pending_sink {
+-        delegate = delegate.with_pending_sink(sink).taking_up_earlier_cards();
++        delegate = delegate
++            .with_pending_sink(sink)
++            .taking_up_earlier_cards(state.db.clone());
+     }
+     if let Some(cancel) = input.cancel {
+         delegate = delegate.with_cancel(cancel);
+```
+
+**File**: `server/tests/harness_turn_e2e.rs` (modified, +10/-0)
+```diff
+@@ -6119,6 +6119,16 @@ async fn an_answer_given_while_no_connection_held_the_card_reaches_the_agent() {
+         1,
+         "nobody was asked twice"
+     );
++    let still_carried: bool =
++        sqlx::query_scalar("SELECT question ? 'carried_over' FROM hitl_requests WHERE id = $1")
++            .bind(card)
++            .fetch_one(db)
++            .await
++            .unwrap();
++    assert!(
++        !still_carried,
++        "the answer reaches the agent once: a request asked again with the same id gets a card of its own"
++    );
+     let _ = std::fs::remove_dir_all(&dir);
+     w.server.cleanup().await;
+ }
+```
+
+**File**: `ui/shared/features/src/harnesses/search.ts` (modified, +1/-0)
+```diff
+@@ -90,6 +90,7 @@ export const HARNESS_MOCK_VARIANTS = [
+   'coding-session',
+   'coding-turn-running',
+   'coding-agents-working',
++  'coding-turn-failed',
+   // LLM router page variants; same reason.
+   'router-empty',
+   'router-409',
+```
+
+---
+
+### Incident Patch 2: `7eec0674` (2026-12-28)
+**Commit Message**: ui(mocks): format the Zoma logo entry (symptom: prettier --check failed on mcpLogos.ts after #1503)
+
+Prettier keeps a short key on the same line as its value; #1503 split it.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+[synced-from-private]
+
+**File**: `ui/shared/mocks/src/mcpLogos.ts` (modified, +1/-2)
+```diff
+@@ -72,8 +72,7 @@ export const MCP_LOGOS: Readonly<Record<string, string>> = {
+     'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzI0MF83MDI1KSI+PGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAxXzI0MF83MDI1KSI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMTIuODYgMEgxNS4xM0M2LjcyIDAgMCA2LjcyIDAgMTUuMTNWMTEyLjY1QzAgMTIxLjA2IDYuNzIgMTI3Ljc5IDE1LjEzIDEyNy43OUgxMTIuNjVDMTIxLjA2IDEyNy43OSAxMjcuNzkgMTIxLjA2IDEyNy43OSAxMTIuNjVWMTUuMzRDMTI4IDYuNzIgMTIxLjI3IDAgMTEyLjg2IDBaTTU1LjA2IDkyLjI2QzU1LjA2IDk1LjAwIDUyLjc1IDk3LjMxIDUwLjAyIDk3LjMxSDI4Ljc5QzI2LjA2IDk3LjMxIDIzLjc1IDk1LjAwIDIzLjc1IDkyLjI2VjI4Ljc5QzIzLjc1IDI2LjA2IDI2LjA2IDIzLjc1IDI4Ljc5IDIzLjc1SDUwLjIzQzUyLjk2IDIzLjc1IDU1LjI3IDI2LjA2IDU1LjI3IDI4Ljc5VjkyLjI2SDU1LjA2Wk0xMDQuNDYgNjMuMDVDMTA0LjQ2IDY1Ljc4IDEwMi4zNSA2OC4wOSA5OS40MSA2OC4zMEM5OS40MSA2OC4zMCA5OS40MSA2OC4zMCA5OS4yMCA2OC4zMEg3Ny45N0M3NS4yNCA2OC4zMCA3Mi45MyA2NS45OSA3Mi45MyA2My4yNlYyOC43OUM3Mi45MyAyNi4wNiA3NS4yNCAyMy43NSA3Ny45NyAyMy43NUg5OS40MUMxMDIuMTQgMjMuNzUgMTA0LjQ2IDI2LjA2IDEwNC40NiAyOC43OVY2My4wNVoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8yNDBfNzAyNSkiLz48L2c+PC9nPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8yNDBfNzAyNSIgeDE9IjY0LjA0MiIgeTE9IjEyOC4wODQiIHgyPSI2NC4wNDIiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwNTJDQyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2ODRGRiIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJjbGlwMF8yNDBfNzAyNSI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IndoaXRlIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAxXzI0MF83MDI1Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0id2hpdGUiLz48L2NsaXBQYXRoPjwvZGVmcz48L3N2Zz4=',
+   zendesk:
+     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZmZiIvPjxzdmcgeD0iMyIgeT0iMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwLjAwIDAuMDAgMjU2LjAwIDI1Ni4wMCI+PGcgc3Ryb2tlLXdpZHRoPSIyLjAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggc3Ryb2tlPSIjODk4OTg3IiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiIGQ9IiBNIDEzNS4yNCAxNTUuNTQgTCAxMzcuMTQgMTUyLjE1IEEgMC41NSAwLjMxIC0yOS4wIDAgMSAxMzcuMTkgMTUyLjA3IEwgMjAzLjI1IDcyLjAyIEEgMS4wNCAxLjAzIDI1LjkgMCAwIDIwMi42NyA3MC4zNSBRIDIwMC40NiA2OS44NyAxOTguNTAgNjkuOTEgUSAxNjguMTkgNzAuNDYgMTQ1LjcxIDcwLjAwIEMgMTQyLjczIDY5Ljk0IDEzOS4xNyA3MC4yMiAxMzUuOTIgNzAuMzMgQSAxLjE0IDEuMTMgLTg5LjQgMCAwIDEzNC44NCA3MS40MCBRIDEzNC4yOCA4Mi42MCAxMzQuNjEgOTEuNTIgQyAxMzUuMTEgMTA1LjQ5IDEzNC40OCAxMTYuNjkgMTM0Ljc0IDEzMS41MCBRIDEzNC44MCAxMzQuODAgMTM0LjE4IDE0Ny4wMyBRIDEzNC4xMCAxNDguNjUgMTM0LjY3IDE1NS40MSBBIDAuMzEgMC4zMCA1Ny41IDAgMCAxMzUuMjQgMTU1LjU0IiAvPjxwYXRoIHN0cm9rZT0iIzg5ODk4NyIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSIgTSA1Mi44NiA3Mi42NSBDIDU1LjQyIDg0Ljg5IDYyLjQ0IDk2LjczIDc0LjM5IDEwMS44NyBDIDgxLjc4IDEwNS4wNiA4OS41MyAxMDYuNTggOTcuMTcgMTAzLjkwIFEgOTcuMjYgMTAzLjg3IDEwNC40NCAxMDEuMTkgQSA3LjY5IDcuNTAgLTcwLjUgMCAwIDEwNS43NiAxMDAuNTQgQyAxMTUuMjcgOTQuNjQgMTIzLjg3IDgzLjQyIDEyMy40MSA3MS43NyBBIDEuNDQgMS40MyAtODcuNyAwIDAgMTIyLjE0IDcwLjM5IFEgMTE4LjgzIDY5Ljk4IDExNS43NSA3MC4wMCBRIDg3LjkzIDcwLjE5IDU5LjI1IDcwLjI0IFEgNTYuNDEgNzAuMjQgNTMuODQgNzEuMDEgQSAxLjQyIDEuNDAgLTE0LjUgMCAwIDUyLjg2IDcyLjY1IiAvPjxwYXRoIHN0cm9rZT0iIzg5ODk4NyIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSIgTSAxMjIuNTUgMTg1LjIxIEEgMC45NCAwLjk0IDAuMCAwIDAgMTIzLjQ5IDE4NC4yNyBMIDEyMy40OSAxMDIuNTIgQSAwLjk0IDAuOTQgMC4wIDAgMCAxMjEuODIgMTAxLjkyIEwgNTQuMzYgMTgzLjY3IEEgMC45NCAwLjk0IDAuMCAwIDAgNTUuMDggMTg1LjIxIEwgMTIyLjU1IDE4NS4yMSIgLz48cGF0aCBzdHJva2U9IiM4OTg5ODciIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iIE0gMTM0Ljg4IDE4NS4wNSBMIDIwNC44OSAxODUuMjkgQSAwLjA5IDAuMDkgMC4wIDAgMCAyMDQuOTkgMTg1LjIwIEEgMzQuOTUgMzQuOTUgMC4wIDAgMCAxNzAuMTYgMTUwLjEzIEwgMTY5Ljg2IDE1MC4xMyBBIDM0Ljk1IDM0Ljk1IDAuMCAwIDAgMTM0Ljc5IDE4NC45NSBBIDAuMDkgMC4wOSAwLjAgMCAwIDEzNC44OCAxODUuMDUiIC8+PC9nPjxwYXRoIGZpbGw9IiMxMjEzMGUiIGQ9IiBNIDI1Ni4wMCAwLjAwIEwgMjU2LjAwIDI1Ni4wMCBMIDAuMDAgMjU2LjAwIEwgMC4wMCAwLjAwIEwgMjU2LjAwIDAuMDAgWiBNIDEzNS4yNCAxNTUuNTQgTCAxMzcuMTQgMTUyLjE1IEEgMC41NSAwLjMxIC0yOS4wIDAgMSAxMzcuMTkgMTUyLjA3IEwgMjAzLjI1IDcyLjAyIEEgMS4wNCAxLjAzIDI1LjkgMCAwIDIwMi42NyA3MC4zNSBRIDIwMC40NiA2OS44NyAxOTguNTAgNjkuOTEgUSAxNjguMTkgNzAuNDYgMTQ1LjcxIDcwLjAwIEMgMTQyLjczIDY5Ljk0IDEzOS4xNyA3MC4yMiAxMzUuOTIgNzAuMzMgQSAxLjE0IDEuMTMgLTg5LjQgMCAwIDEzNC44NCA3MS40MCBRIDEzNC4yOCA4Mi42MCAxMzQuNjEgOTEuNTIgQyAxMzUuMTEgMTA1LjQ5IDEzNC40OCAxMTYuNjkgMTM0Ljc0IDEzMS41MCBRIDEzNC44MCAxMzQuODAgMTM0LjE4IDE0Ny4wMyBRIDEzNC4xMCAxNDguNjUgMTM0LjY3IDE1NS40MSBBIDAuMzEgMC4zMCA1Ny41IDAgMCAxMzUuMjQgMTU1LjU0IFogTSA1Mi44NiA3Mi42NSBDIDU1LjQyIDg0Ljg5IDYyLjQ0IDk2LjczIDc0LjM5IDEwMS44NyBDIDgxLjc4IDEwNS4wNiA4OS41MyAxMDYuNTggOTcuMTcgMTAzLjkwIFEgOTcuMjYgMTAzLjg3IDEwNC40NCAxMDEuMTkgQSA3LjY5IDcuNTAgLTcwLjUgMCAwIDEwNS43NiAxMDAuNTQgQyAxMTUuMjcgOTQuNjQgMTIzLjg3IDgzLjQyIDEyMy40MSA3MS43NyBBIDEuNDQgMS40MyAtODcuNyAwIDAgMTIyLjE0IDcwLjM5IFEgMTE4LjgzIDY5Ljk4IDExNS43NSA3MC4wMC
+```
+
+---
+
+### Incident Patch 3: `d2b01a95` (2026-12-28)
+**Commit Message**: ui(mocks): add Zoma to the mock MCP logos (symptom: mcpLogos.test.ts failed on development after #1500)
+
+#1500 added ZOMA to oss/mcp-gateway/src/logos.rs but not to the mock table the
+test compares it with, so UI tests (3/6) failed on the development → staging PR.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+[synced-from-private]
+
+**File**: `ui/shared/mocks/src/mcpLogos.ts` (modified, +2/-0)
+```diff
+@@ -72,6 +72,8 @@ export const MCP_LOGOS: Readonly<Record<string, string>> = {
+     'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzI0MF83MDI1KSI+PGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAxXzI0MF83MDI1KSI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMTIuODYgMEgxNS4xM0M2LjcyIDAgMCA2LjcyIDAgMTUuMTNWMTEyLjY1QzAgMTIxLjA2IDYuNzIgMTI3Ljc5IDE1LjEzIDEyNy43OUgxMTIuNjVDMTIxLjA2IDEyNy43OSAxMjcuNzkgMTIxLjA2IDEyNy43OSAxMTIuNjVWMTUuMzRDMTI4IDYuNzIgMTIxLjI3IDAgMTEyLjg2IDBaTTU1LjA2IDkyLjI2QzU1LjA2IDk1LjAwIDUyLjc1IDk3LjMxIDUwLjAyIDk3LjMxSDI4Ljc5QzI2LjA2IDk3LjMxIDIzLjc1IDk1LjAwIDIzLjc1IDkyLjI2VjI4Ljc5QzIzLjc1IDI2LjA2IDI2LjA2IDIzLjc1IDI4Ljc5IDIzLjc1SDUwLjIzQzUyLjk2IDIzLjc1IDU1LjI3IDI2LjA2IDU1LjI3IDI4Ljc5VjkyLjI2SDU1LjA2Wk0xMDQuNDYgNjMuMDVDMTA0LjQ2IDY1Ljc4IDEwMi4zNSA2OC4wOSA5OS40MSA2OC4zMEM5OS40MSA2OC4zMCA5OS40MSA2OC4zMCA5OS4yMCA2OC4zMEg3Ny45N0M3NS4yNCA2OC4zMCA3Mi45MyA2NS45OSA3Mi45MyA2My4yNlYyOC43OUM3Mi45MyAyNi4wNiA3NS4yNCAyMy43NSA3Ny45NyAyMy43NUg5OS40MUMxMDIuMTQgMjMuNzUgMTA0LjQ2IDI2LjA2IDEwNC40NiAyOC43OVY2My4wNVoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8yNDBfNzAyNSkiLz48L2c+PC9nPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8yNDBfNzAyNSIgeDE9IjY0LjA0MiIgeTE9IjEyOC4wODQiIHgyPSI2NC4wNDIiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwNTJDQyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2ODRGRiIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJjbGlwMF8yNDBfNzAyNSI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IndoaXRlIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImNsaXAxXzI0MF83MDI1Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0id2hpdGUiLz48L2NsaXBQYXRoPjwvZGVmcz48L3N2Zz4=',
+   zendesk:
+     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZmZiIvPjxzdmcgeD0iMyIgeT0iMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwLjAwIDAuMDAgMjU2LjAwIDI1Ni4wMCI+PGcgc3Ryb2tlLXdpZHRoPSIyLjAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggc3Ryb2tlPSIjODk4OTg3IiB2ZWN0b3ItZWZmZWN0PSJub24tc2NhbGluZy1zdHJva2UiIGQ9IiBNIDEzNS4yNCAxNTUuNTQgTCAxMzcuMTQgMTUyLjE1IEEgMC41NSAwLjMxIC0yOS4wIDAgMSAxMzcuMTkgMTUyLjA3IEwgMjAzLjI1IDcyLjAyIEEgMS4wNCAxLjAzIDI1LjkgMCAwIDIwMi42NyA3MC4zNSBRIDIwMC40NiA2OS44NyAxOTguNTAgNjkuOTEgUSAxNjguMTkgNzAuNDYgMTQ1LjcxIDcwLjAwIEMgMTQyLjczIDY5Ljk0IDEzOS4xNyA3MC4yMiAxMzUuOTIgNzAuMzMgQSAxLjE0IDEuMTMgLTg5LjQgMCAwIDEzNC44NCA3MS40MCBRIDEzNC4yOCA4Mi42MCAxMzQuNjEgOTEuNTIgQyAxMzUuMTEgMTA1LjQ5IDEzNC40OCAxMTYuNjkgMTM0Ljc0IDEzMS41MCBRIDEzNC44MCAxMzQuODAgMTM0LjE4IDE0Ny4wMyBRIDEzNC4xMCAxNDguNjUgMTM0LjY3IDE1NS40MSBBIDAuMzEgMC4zMCA1Ny41IDAgMCAxMzUuMjQgMTU1LjU0IiAvPjxwYXRoIHN0cm9rZT0iIzg5ODk4NyIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSIgTSA1Mi44NiA3Mi42NSBDIDU1LjQyIDg0Ljg5IDYyLjQ0IDk2LjczIDc0LjM5IDEwMS44NyBDIDgxLjc4IDEwNS4wNiA4OS41MyAxMDYuNTggOTcuMTcgMTAzLjkwIFEgOTcuMjYgMTAzLjg3IDEwNC40NCAxMDEuMTkgQSA3LjY5IDcuNTAgLTcwLjUgMCAwIDEwNS43NiAxMDAuNTQgQyAxMTUuMjcgOTQuNjQgMTIzLjg3IDgzLjQyIDEyMy40MSA3MS43NyBBIDEuNDQgMS40MyAtODcuNyAwIDAgMTIyLjE0IDcwLjM5IFEgMTE4LjgzIDY5Ljk4IDExNS43NSA3MC4wMCBRIDg3LjkzIDcwLjE5IDU5LjI1IDcwLjI0IFEgNTYuNDEgNzAuMjQgNTMuODQgNzEuMDEgQSAxLjQyIDEuNDAgLTE0LjUgMCAwIDUyLjg2IDcyLjY1IiAvPjxwYXRoIHN0cm9rZT0iIzg5ODk4NyIgdmVjdG9yLWVmZmVjdD0ibm9uLXNjYWxpbmctc3Ryb2tlIiBkPSIgTSAxMjIuNTUgMTg1LjIxIEEgMC45NCAwLjk0IDAuMCAwIDAgMTIzLjQ5IDE4NC4yNyBMIDEyMy40OSAxMDIuNTIgQSAwLjk0IDAuOTQgMC4wIDAgMCAxMjEuODIgMTAxLjkyIEwgNTQuMzYgMTgzLjY3IEEgMC45NCAwLjk0IDAuMCAwIDAgNTUuMDggMTg1LjIxIEwgMTIyLjU1IDE4NS4yMSIgLz48cGF0aCBzdHJva2U9IiM4OTg5ODciIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iIE0gMTM0Ljg4IDE4NS4wNSBMIDIwNC44OSAxODUuMjkgQSAwLjA5IDAuMDkgMC4wIDAgMCAyMDQuOTkgMTg1LjIwIEEgMzQuOTUgMzQuOTUgMC4wIDAgMCAxNzAuMTYgMTUwLjEzIEwgMTY5Ljg2IDE1MC4xMyBBIDM0Ljk1IDM0Ljk1IDAuMCAwIDAgMTM0Ljc5IDE4NC45NSBBIDAuMDkgMC4wOSAwLjAgMCAwIDEzNC44OCAxODUuMDUiIC8+PC9nPjxwYXRoIGZpbGw9IiMxMjEzMGUiIGQ9IiBNIDI1Ni4wMCAwLjAwIEwgMjU2LjAwIDI1Ni4wMCBMIDAuMDAgMjU2LjAwIEwgMC4wMCAwLjAwIEwgMjU2LjAwIDAuMDAgWiBNIDEzNS4yNCAxNTUuNTQgTCAxMzcuMTQgMTUyLjE1IEEgMC41NSAwLjMxIC0yOS4wIDAgMSAxMzcuMTkgMTUyLjA3IEwgMjAzLjI1IDcyLjAyIEEgMS4wNCAxLjAzIDI1LjkgMCAwIDIwMi42NyA3MC4zNSBRIDIwMC40NiA2OS44NyAxOTguNTAgNjkuOTEgUSAxNjguMTkgNzAuNDYgMTQ1LjcxIDcwLjAwIEMgMTQyLjczIDY5Ljk0IDEzOS4xNyA3MC4yMiAxMzUuOTIgNzAuMzMgQSAxLjE0IDEuMTMgLTg5LjQgMCAwIDEzNC44NCA3MS40MCBRIDEzNC4yOCA4Mi42MCAxMzQuNjEgOTEuNTIgQyAxMzUuMTEgMTA1LjQ5IDEzNC40OCAxMTYuNjkgMTM0Ljc0IDEzMS41MCBRIDEzNC44MCAxMzQuODAgMTM0LjE4IDE0Ny4wMyBRIDEzNC4xMCAxNDguNjUgMTM0LjY3IDE1NS40MSBBIDAuMzEgMC4zMCA1Ny41IDAgMCAxMzUuMjQgMTU1LjU0IFogTSA1Mi44NiA3Mi42NSBDIDU1LjQyIDg0Ljg5IDYyLjQ0IDk2LjczIDc0LjM5IDEwMS44NyBDIDgxLjc4IDEwNS4wNiA4OS41MyAxMDYuNTggOTcuMTcgMTAzLjkwIFEgOTcuMjYgMTAzLjg3IDEwNC40NCAxMDEuMTkgQSA3LjY5IDcuNTAgLTcwLjUgMCAwIDEwNS43NiAxMDAuNTQgQyAxMTUuMjcgOTQuNjQgMTIzLjg3IDgzLjQyIDEyMy40MSA3MS43NyBBIDEuNDQgMS40MyAtODcuNyAwIDAgMTIyLjE0IDcwLjM5IFEgMTE4LjgzIDY5Ljk4IDExNS43NSA3MC4wMC
 ```
 
 #### Recent Merged Pull Requests:
@@ -2325,8 +2665,8 @@ Observed empirical fixes and code patches:
 - **PR #409** (closed): feat(server): optionally refuse unknown migration history at startup (@Sharathvc23)
 - **PR #408** (closed): fix(agent-proxy): preserve standard MCP routing metadata (@Sharathvc23)
 - **PR #400** (2026-12-07): feat(evals): add C language support to replay eval harness (@samirahamed-27)
+- **PR #398** (closed): BUILDATATHON (@pratyushjaiswal0806-dot)
 - **PR #394** (2026-12-07): evals: Python (pytest) support for replay evals, and tasks from commit history (@Sohan258oss)
-- **PR #385** (2026-12-07): feat(evals): fail patches that game the grader, honest small-sample ranges, Go repos (@ANDROIDHASSAN)
 
 ---
 
@@ -2346,45 +2686,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2
+## X. Coding sessions: fix review findings on PR 1340
 
 **RULE**:
-When implementing operations in `ui/scripts/check-budgets.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/coding/carried_cards.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31654b9c`: ui): keep mock-only code out of live builds; the budget check fails on it (NAS-2136). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbbae992`: Coding sessions: fix review findings on PR 1340. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/scripts/check-budgets.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/coding/carried_cards.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted; in a live build (the
-// dist/nasiko-spa.json the build writes says `"apiMode": "live"`) it must not be there at all.
-  const spaFile = join(dist, 'nasiko-spa.json')
-  const live =
-    existsSync(spaFile) &&
-    (JSON.parse(readFileSync(spaFile, 'utf8')) as { apiMode?: string }).apiMode === 'live'
-  // A live build never starts the mocks, so their chunks only add download size: the loader must sit behind the
-  // build-time literal (app-core/env.ts MOCKS_COMPILED_IN), as app-shell's mount.tsx does.
-  if (live) {
-    const mockChunks = Object.entries(manifest).filter(([key]) => MOCK_ONLY.test(key))
-    for (const [key, c] of mockChunks) {
-      ok = false
-      log(`FAIL mock code in a live build: ${c.file} (${key})`)
-    }
-  }
+/// for the next connection and answered since. The newest such card, claimed ([`claim`]); `None`
+/// when there is none.
+    db: &PgPool,
+    let card = cards
+        .max_by_key(|card| card.created_at)?;
+    claim(db, card.id).await.then_some(card)
+}
+
+/// Take the [`CARRIED`] mark off the card `id` as a connection takes it up, so its answer reaches
+/// the agent once: a request asked again later with the same id (a retry, another reconnect, a
+/// harness that reuses ids) gets a card of its own. A card still pending is taken up whatever its
+/// mark, and is marked again if this connection leaves it open too. `false` when an answered card
+/// was claimed by another connection first, or the claim could not be written (the request is then
+/// asked anew rather than answered by a card that may have reached the agent already).
+async fn claim(db: &PgPool, id: Uuid) -> bool {
+    let claimed = sqlx::query(
+        "UPDATE hitl_requests SET question = question - $2 \
+         WHERE id = $1 AND (status = 'pending' OR question ? $2)",
+    )
+    .bind(id)
+    .bind(CARRIED)
+    .execute(db)
+    .await;
+    match claimed {
+        Ok(done) => done.rows_affected() == 1,
+        Err(e) => {
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// The mock worker (MSW + seed) only loads in mock mode and is reported, not budgeted.
+/// for the next connection and answered since. The newest such card; `None` when there is none.
+    cards
+        .max_by_key(|card| card.created_at)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31654b9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbbae992` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

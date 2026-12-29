@@ -22514,3 +22514,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a5f2c48d` | Multi-dimensional audit evidence | 2026-12-29T01:31:26.997Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `d9d08666` | Multi-dimensional audit evidence | 2026-12-29T01:45:58.332Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `57de772d` | Multi-dimensional audit evidence | 2026-12-29T01:46:02.054Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `748bd0bb` | Multi-dimensional audit evidence | 2026-12-29T02:03:31.210Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `fbea5e43` | Multi-dimensional audit evidence | 2026-12-29T02:03:33.678Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `469e503d` | Multi-dimensional audit evidence | 2026-12-29T02:03:39.294Z |

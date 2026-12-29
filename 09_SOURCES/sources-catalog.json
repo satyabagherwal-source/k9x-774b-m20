@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "0fc0d65a",
+    "sourceVersion": "469e503d",
     "license": "NOASSERTION",
-    "contentHash": "e05178d531ab376098f0d548040dcef20cda7fe28b528bd13d0c138aaabc5079",
-    "lastHarvestedAt": "2026-12-28T21:33:36.612Z",
+    "contentHash": "d8b7bc8400c464f5e5b43198ca3bee0f3c4c2b6879d1e4a1102ab455bc2091eb",
+    "lastHarvestedAt": "2026-12-29T02:03:39.294Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "00e7c47b",
+    "sourceVersion": "748bd0bb",
     "license": "NOASSERTION",
-    "contentHash": "4823d9a35fb6719c1afa0572a68afdabff824a89c302734a2cb6f1d08da5e940",
-    "lastHarvestedAt": "2026-12-24T04:32:28.477Z",
+    "contentHash": "2b14aa261aaa4ed72123860793cd2398cc312118595c8d200cad2058dce8cd45",
+    "lastHarvestedAt": "2026-12-29T02:03:31.210Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "5a964fe0",
+    "sourceVersion": "fbea5e43",
     "license": "Apache-2.0",
-    "contentHash": "2a56b21b117f1f7e7dd60372023c6ab509c939d830c6eec36d15e29552fe7513",
-    "lastHarvestedAt": "2026-12-27T11:08:53.283Z",
+    "contentHash": "c689467795ffc60b6317c6a4ca3bc687d931c32876b78b286e7acb72cb9bf961",
+    "lastHarvestedAt": "2026-12-29T02:03:33.678Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {

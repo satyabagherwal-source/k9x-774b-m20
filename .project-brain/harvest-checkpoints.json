@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T01:46:02.067Z",
+  "last_updated": "2026-12-29T02:03:39.307Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "e05178d531ab376098f0d548040dcef20cda7fe28b528bd13d0c138aaabc5079",
-      "verified_at": "2026-12-28T21:33:36.625Z",
+      "content_hash": "d8b7bc8400c464f5e5b43198ca3bee0f3c4c2b6879d1e4a1102ab455bc2091eb",
+      "verified_at": "2026-12-29T02:03:39.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T21:33:36.625Z"
+      "last_updated": "2026-12-29T02:03:39.306Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6561,14 +6561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nasiko-labs-nasiko",
-      "content_hash": "4823d9a35fb6719c1afa0572a68afdabff824a89c302734a2cb6f1d08da5e940",
-      "verified_at": "2026-12-24T04:32:28.484Z",
+      "content_hash": "2b14aa261aaa4ed72123860793cd2398cc312118595c8d200cad2058dce8cd45",
+      "verified_at": "2026-12-29T02:03:31.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T04:32:28.484Z"
+      "last_updated": "2026-12-29T02:03:31.222Z"
     },
     "berty/berty": {
       "repository": "berty/berty",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "2a56b21b117f1f7e7dd60372023c6ab509c939d830c6eec36d15e29552fe7513",
-      "verified_at": "2026-12-27T11:08:53.295Z",
+      "content_hash": "c689467795ffc60b6317c6a4ca3bc687d931c32876b78b286e7acb72cb9bf961",
+      "verified_at": "2026-12-29T02:03:33.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T11:08:53.295Z"
+      "last_updated": "2026-12-29T02:03:33.691Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",

@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T01:46:06.731Z",
-    "lastVerified": "2026-12-29T01:46:06.731Z",
+    "lastChecked": "2026-12-29T02:03:43.828Z",
+    "lastVerified": "2026-12-29T02:03:43.828Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -146,22 +146,21 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T00:54:29.765Z",
-    "lastVerified": "2026-12-29T00:54:29.765Z",
+    "lastChecked": "2026-12-29T02:03:36.812Z",
+    "lastVerified": "2026-12-29T02:03:36.812Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "e05178d531ab376098f0d548040dcef20cda7fe28b528bd13d0c138aaabc5079",
+    "contentHash": "d8b7bc8400c464f5e5b43198ca3bee0f3c4c2b6879d1e4a1102ab455bc2091eb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "0fc0d65a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2047,12 +2046,12 @@
     "lastVerified": "2026-12-28T03:59:55.064Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T18:12:55.392Z",
-    "lastVerified": "2026-12-28T18:12:55.392Z",
+    "lastChecked": "2026-12-29T02:03:19.706Z",
+    "lastVerified": "2026-12-29T02:03:19.706Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2061,7 +2060,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ebf6ac9a"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3323,11 +3323,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nasiko-labs-nasiko": {
-    "name": "nasiko",
+    "name": "Nasiko-Labs/nasiko",
     "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "lastChecked": "2026-12-27T00:37:06.118Z",
-    "revisionIdentifier": "00e7c47b",
-    "lastVerified": "2026-12-27T00:37:06.118Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T02:03:28.388Z",
+    "lastVerified": "2026-12-29T02:03:28.388Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "2b14aa261aaa4ed72123860793cd2398cc312118595c8d200cad2058dce8cd45",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-google-bert-bert-base-uncased": {
     "name": "google-bert/bert-base-uncased",
@@ -5394,14 +5404,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-27T11:08:51.104Z",
-    "lastVerified": "2026-12-27T11:08:51.104Z",
+    "lastChecked": "2026-12-29T02:03:31.110Z",
+    "lastVerified": "2026-12-29T02:03:31.110Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "2a56b21b117f1f7e7dd60372023c6ab509c939d830c6eec36d15e29552fe7513",
+    "contentHash": "c689467795ffc60b6317c6a4ca3bc687d931c32876b78b286e7acb72cb9bf961",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6095,9 +6105,9 @@
   "open-policy-agent-opa": {
     "name": "opa",
     "officialUrl": "https://github.com/open-policy-agent/opa",
-    "lastChecked": "2026-12-27T17:14:28.252Z",
+    "lastChecked": "2026-12-29T02:03:17.263Z",
     "revisionIdentifier": "229de473",
-    "lastVerified": "2026-12-27T17:14:28.252Z"
+    "lastVerified": "2026-12-29T02:03:17.263Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -9556,5 +9566,19 @@
     "lastChecked": "2026-12-29T01:45:47.037Z",
     "revisionIdentifier": "27f3e87c",
     "lastVerified": "2026-12-29T01:45:47.037Z"
+  },
+  "m0ntydad0n-pseo-engine-oss": {
+    "name": "pseo-engine-oss",
+    "officialUrl": "https://github.com/m0ntydad0n/pseo-engine-oss",
+    "lastChecked": "2026-12-29T02:03:12.030Z",
+    "revisionIdentifier": "945ce349",
+    "lastVerified": "2026-12-29T02:03:12.030Z"
+  },
+  "realm-realm-kotlin": {
+    "name": "realm-kotlin",
+    "officialUrl": "https://github.com/realm/realm-kotlin",
+    "lastChecked": "2026-12-29T02:03:14.628Z",
+    "revisionIdentifier": "9cdc4556",
+    "lastVerified": "2026-12-29T02:03:14.628Z"
   }
 }

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T01:46:02.062Z",
-  "total_cycles_completed": 21083,
-  "total_learnings_persisted": 21083,
-  "total_rules_promoted": 17683,
+  "last_updated": "2026-12-29T02:03:39.302Z",
+  "total_cycles_completed": 21086,
+  "total_learnings_persisted": 21086,
+  "total_rules_promoted": 17686,
   "history": [
-    {
-      "timestamp": "2026-12-27T22:41:18.228Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T22:41:31.161Z",
-      "repository": "datalevin/datalevin",
-      "learningId": "learn-github-datalevin-datalevin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T22:45:01.400Z",
-      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T23:03:16.755Z",
       "repository": "Qwen/Qwen3-4B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T01:46:02.062Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T02:03:31.218Z",
+      "repository": "Nasiko-Labs/nasiko",
+      "learningId": "learn-github-nasiko-labs-nasiko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T02:03:33.686Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T02:03:39.302Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
