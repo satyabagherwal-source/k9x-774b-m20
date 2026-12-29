@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "1b5d9793",
+    "sourceVersion": "7a1453fe",
     "license": "NOASSERTION",
-    "contentHash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
-    "lastHarvestedAt": "2026-12-29T15:48:27.958Z",
+    "contentHash": "ed3c26ac0d45c830e82062a52f83d239a67e4d366f7c366c603ea0e934c5c4f3",
+    "lastHarvestedAt": "2026-12-29T23:46:53.407Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "86f4feb3",
+    "sourceVersion": "82476168",
     "license": "MIT",
-    "contentHash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
-    "lastHarvestedAt": "2026-12-27T23:32:32.253Z",
+    "contentHash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
+    "lastHarvestedAt": "2026-12-29T23:46:43.401Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -8483,10 +8483,10 @@
     "repository": "tauri-apps/tauri",
     "platform": "github",
     "sourceUrl": "https://github.com/tauri-apps/tauri",
-    "sourceVersion": "cb1e194f",
+    "sourceVersion": "c85537e4",
     "license": "Apache-2.0",
-    "contentHash": "29a14ae38e9ce92603c4bb795990436a60802efd4a57e53e3ac67763294a0d43",
-    "lastHarvestedAt": "2026-12-22T23:40:43.767Z",
+    "contentHash": "052582b4219281a2d4d069f5267058d8a5f208b05be414402cf72d5e7c85ce27",
+    "lastHarvestedAt": "2026-12-29T23:46:48.458Z",
     "learningId": "learn-github-tauri-apps-tauri"
   },
   "oliviertassinari-react-swipeable-views": {
@@ -10263,10 +10263,10 @@
     "repository": "dubzzz/fast-check",
     "platform": "github",
     "sourceUrl": "https://github.com/dubzzz/fast-check",
-    "sourceVersion": "1ee59510",
+    "sourceVersion": "9ea4ff8f",
     "license": "MIT",
-    "contentHash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
-    "lastHarvestedAt": "2026-12-21T21:25:54.634Z",
+    "contentHash": "1423d616dc2685fb0b8f987eea55fb63406676ceffc20f8e1091a8ce8ab0914c",
+    "lastHarvestedAt": "2026-12-29T23:46:45.861Z",
     "learningId": "learn-github-dubzzz-fast-check"
   },
   "react-react-native": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T23:32:43.062Z",
+  "timestamp": "2026-12-29T23:46:58.952Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T23:32:43.062Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T23:46:58.952Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `86f4feb3`  
+> **Source Version**: `82476168`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T23:32:30.922Z  
+> **Timestamp**: 2026-12-29T23:46:41.314Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T23:32:30.913Z  
+> **Harvest Timestamp**: 2026-12-29T23:46:41.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5516 stars
+- **Stars / Engagement**: 5514 stars
 
 ---
 
@@ -209,7 +209,9 @@ use crate::acp::acp_client::errors::acp_internal_error;
 use crate::acp::acp_client::errors::AcpError;
 use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
 use crate::acp::acp_client::pre_assignment::CarriedPrompts;
-use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
+use crate::acp::acp_client::rate_limit::{
+    captured_rate_limit_reset, clear_captured_rejections, take_rate_limit_from_captured_rejection,
+};
 use crate::acp::acp_client::reset::{
     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
 };
@@ -404,9 +406,7 @@ impl Session {
                         {
                             self.stand_down_idle_completion();
                             *shared.cancel_deadline.lock().unwrap() = None;
-                            shared.publish_terminal(owner, "agent_unresponsive".into(), vec![]).await;
-                            break;
-   
+                            shared.publish_terminal(owner, "agent_unresponsive
 ```
 
 ### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
@@ -701,7 +701,7 @@ pub(super) async fn forward_lifecycle_signals(
 //! Per-session ownership of a structured-view runner.
 
 use crate::time::Timestamp;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tokio_util::sync::CancellationToken;
@@ -986,7 +986,7 @@ pub(crate) struct AdapterRetirementRoute {
 /// Holds an admission unsettled until its prompt's publication ends.
 pub struct AdmissionGuard(Arc<Construction>);
 
-impl Drop for AdmissionGuard {
+impl Drop for Admis
 ```
 
 ### Core Architecture Module: `src/acp/state.rs`
@@ -2261,16 +2261,14 @@ pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8205** (2026-12-27): **Closing the sidebar loses keyboard focus**
-  *Symptoms*: When the sidebar closes while focus is inside it, focus goes to the page body. This happens with Ctrl/Cmd+B and when the window crosses the wide/narrow breakpoint.  Expected: focus moves to a visible control, such as the button that opens the sidebar.  Follow-up from #8183.  _Note: this issue was drafted by Claude Opus 5.6 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._ 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/agent-of-empires/agent-of-empires/issues/7036 </dd> </dl> </details> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5354 - feat(plugin): render lazy panes on demand instead of pushing them [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  T
+- **Issue #8422** (2026-12-29): **Copilot CLI: long tool runs show as idle, questions as running, the empty prompt as waiting**
+  *Symptoms*: ### What happened?  With Copilot CLI 1.0.129 in a terminal session, AoE shows the wrong status in three common situations:  | Copilot is | Its footer | AoE shows | Expected | | --- | --- | --- | --- | | running a tool, no output for 15 s | `◉ Running bash · 19s · 22.3 KiB ctrl+c interrupt` | idle | running | | asking a question | `↑/↓ select · enter accept · ctrl+d decline · esc cancel` | running | waiting | | at its empty prompt | `/ commands · ? help · tab next tab` | waiting | idle |  It's more than a display problem, because MCP `send` uses the same detection. It refuses a session at its empty prompt with `waiting`, and it types into an open question. I tested `send` against a script that prints these screens, not against a real Copilot session.  **Steps**  1. Start a terminal session with Copilot CLI and have it run `sleep 60`. After about 15 seconds without output, the footer changes from "Working" to "Running bash". 2. Have it ask you a multiple choice question and leave that open. 3. Answer it and let the turn finish, so Copilot is back at its empty prompt.  **Cause**  It's all in [`copilot.toml`](https://github.com/agent-of-empires/agent-of-empires/blob/v1.31.0/src/tmux/detect/manifests/copilot.toml):  - Tool run: `footer_activity` looks for "ctrl+c to interrupt", but the footer says "ctrl+c interrupt". "Working" still matches, so it only goes wrong once the footer changes to "Running bash". - Question: `footer_activity` takes "esc cancel" as running. That came with 
 
-- **Issue #8193** (2026-12-27): **fix(process): the output exceeded message names no command**
-  *Symptoms*: Part of #5308. Follow-up of the review of PR #8149.  A capture over the limit can reach a user as `IO error: command output exceeded 67108864 bytes`, which names no command and gives a raw byte count.  Suggested text, with the program name added where it is known: "`docker` printed more than 64 MiB, so AoE stopped it and did not use its output. Run it in a terminal to see what it prints."  _Note: Claude drafted this comment via back-and-forth with me._
+- **Issue #8407** (2026-12-29): **Nix build of main is failing**
+  *Symptoms*: `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/52531377453 Commit: ca554abb8760dd1efe17a527efa33d91833bad37  Close this once a `Push to Cachix` run on main succeeds.
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#8149 - fix(process): bound the output AoE captures from commands [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Ha
-  > Duplicate of #8200, which covers the same message.  _Note: Claude drafted this comment via back-and-forth with me._
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/agent-of-empires/agent-of-empires/issues/6315 </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>  You can configure auto-planning by selecting labels in the issue_enrichment configuration.
+  > Failed again. `nix build .#aoe-with-web` failed, so main does not build under Nix.  Run: https://github.com/agent-of-empires/agent-of-empires/actions/runs/52532689952 Commit: d5113e063704ab650bb44e626252fce11a3da572
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2287,1179 +2285,1022 @@ pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `86f4feb3` (2026-12-27)
-**Commit Message**: feat(tui): show a one-time code for a new device (#8098)
+### Incident Patch 1: `c455657a` (2026-12-29)
+**Commit Message**: fix(cli): let attach wait out the Daemon's own short locks (#8450)
 
-* feat(server): sign in a new device with a one-time code
+* fix(cli): let attach wait out the Daemon's own short locks
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Since #8379, attach retried while the Daemon was busy before it chose a
+Session, but was refused at once when a lock was taken after that. The
+Daemon takes the same locks itself when it reloads or saves a status, so
+an attach right after another change could be refused. It now tries the
+chosen Session again for up to one second.
 
-* feat(web): add a device from the menu and from Settings
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(server): let the same browser collect its sign-in again after a lost answer
-
-For 30 seconds, and only one login stays: the first one is dropped. A
-code that ended because of too many wrong codes now says so.
+The attach e2e tests that block the handoff now stop with the command's
+message when it ends early, instead of timing out.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(web): keep asking after a lost answer to Allow, and catch mistyped codes
+* fix(cli): let the attach retry limit apply only to new tries
 
-A mistyped code is no longer sent or saved as a token, a scanned code is
-dropped in a browser that is signed in, and the focus follows each step.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(server): finish a new device's sign-in when its connection drops midway
-
-Otherwise the login stays in the list while the code does not know it,
-and the next try adds a second one.
+The limit also ran over a request in progress, so it could cut off the
+second the Daemon now takes for the selected Session. The API docs say
+what the Daemon does in that second.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(web): give up on a device sign-in question that hangs, and ask again
+---------
 
-Also says that a device may be signed in already after a lo
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `docs/api.md` (modified, +25/-0)
+**File**: `docs/api.md` (modified, +4/-1)
 ```diff
-@@ -35,6 +35,31 @@ stream with one absolute budget, including explicit longer operation timeouts.
- Read-only mode (`aoe serve --read-only`) blocks every write endpoint
- with `403 read_only`. Read endpoints work normally.
+@@ -2207,7 +2207,10 @@ returns an epoch-bound target for an existing, running Terminal pane. It
+ does not start a Session, run launch hooks or attach a tmux client.
+ `409 attach_selection_busy` means no Session has been selected yet. The
+ CLI briefly retries only that refusal, on the same Daemon and epoch.
+-It does not retry `409 lifecycle_locked`, which can follow selection.
++Once a Session is selected, the Daemon tries again for up to one second
++while a lock it needs is taken, and checks the Session anew each time. If
++the lock stays taken, it answers `409 lifecycle_locked`. The CLI does not
++retry that.
  
-+## Device sign-in
-+
-+A new device signs in with a one-time code that a signed-in browser or the TUI shows; see
-+[Adding a device](guides/web-dashboard.md#authentication). It calls these two routes without any
-+credentials. `device_binding_secret` is 32 random bytes in base64url that the device makes and keeps:
-+the code, and then the login, work only with it.
-+
-+| Endpoint | Description |
-+| --- | --- |
-+| `POST /api/login/device/claim` | Body `{"code", "device_binding_secret"}`. Ties the code to this device: `{"number"}`, which the person compares on both devices. The same device may claim again until Allow and gets the same number; no other device can. |
-+| `POST /api/login/device/collect` | Body `{"code", "device_binding_secret", "finish"?}`. `202` `{"ok": false}` while the code waits for Allow, then `200` `{"ok": true}`. Only `"finish": true` signs the device in and sets the login cookie; without it the answer just says whether it may. |
-+
-+Each step has its own time limit:
-+
-+| Step | Limit |
-+| --- | --- |
-+| Claim | 2 minutes after the code was made |
-+| Allow | 2 minutes after the first claim |
-+| Collect | What is left of those 2 minutes after Allow, at least 30 seconds |
-+| Collect again, when the answer was lost | 30 seconds after the sign-in, for the same login |
-+
-+Errors: `404` `device_code_ended`, as `AoE-Error-Code` too, for a code that is wrong, used by another
-+device, closed or past its limit; `400` `bad_request`; and `429` `rate_limited` with `Retry-After` after 5
-+wrong codes from one address. The Unix socket answers `409` `conflict`, and CityHall mode `403` `cityhall_mode`.
-+
- ## MCP server
- 
- Set `[mcp] enabled = true` in global `config.toml`, then restart the
+ The Daemon checks the profile and runtime epoch at admission. The CLI asks
+ tmux to check the server PID and the session and pane IDs on the admitted
 ```
 
-**File**: `docs/guides/web-dashboard.md` (modified, +1/-1)
+**File**: `src/cli/session.rs` (modified, +9/-15)
 ```diff
-@@ -266,7 +266,7 @@ native clients on the owner-verified Unix API retain the local-owner exemption.
- - **Rate limiting**: 5 rejected credentials of one kind (token, passphrase, passkey, or one-time code) from an IP trigger a 15-minute lockout; wrong one-time codes lock out only further codes. A request that carries no credential doesn't count, except an MCP OAuth callback with no `state`, or with neither `code` nor `error`. A rejected login session cookie doesn't count either.
- - **Token rotation**: in `--remote` mode the token rotates every 4 hours with a 5-minute grace period for active sessions. Tailnet-only serving does not rotate the token.
- - **Device tracking**: connected devices (the signed-in login sessions, with browser, origin IP, and last seen) are visible in Settings > Devices & passkeys (in the Access group), where you can revoke one device or sign every device out. Terminals and other connections a device has open close at once when its login ends.
--- **Adding a device**: with a passphrase configured, a signed-in browser can sign in another one from its … menu (Add a device) or Settings > Devices & passkeys. After step-up it shows a QR code and a typed code, at an address the new device can open. The code works once, for one browser, for two minutes. Both screens then show the same number, and nothing is signed in until you choose Allow. Many wrong codes, from any device, end a code nobody has used yet; make a new one then. Closing the dialog before Allow ends the code; after Allow, the new device finishes signing in unless someone went back on it first, and you can sign it out under Settings > Devices & passkeys. The new device gets its own login session, never the token or passphrase. A `--read-only` Daemon makes no codes.
-+- **Adding a device**: with a passphrase configured, a signed-in browser can sign in another one from its … menu (Add a device) or Settings > Devices & passkeys. After step-up it shows a QR code and a typed code, at an address the new device can open. The code works once, for one browser, for two minutes. Both screens then show the same number, and nothing is signed in until you choose Allow. Many wrong codes, from any device, end a code nobody has used yet; make a new one then. Closing the dialog before Allow ends the code; after Allow, the new device finishes signing in unless someone went back on it first, and you can sign it out under Settings > Devices & passkeys. The new device gets its own login session, never the token or passphrase. In the TUI, the Web dashboard view of a running Tunnel shows such a code instead of the token's QR code, renews it while the view is open, and asks there: `A` allows, `N` refuses. The TUI is the local owner, so it needs no step-up. A `--read-only` Daemon makes no codes.
- - **Session persistence**: login sessions are persisted to an owner-only `login_sessions.toml` in the app dir, so signed-in devices survive an `aoe serve` restart instead of being re-prompted for the passphrase. A passphrase change drops every persisted session, while running without a passphrase leaves the file as it is; set `auth.persist_sessions = false` to force re-authentication on every restart.
- - **Passkeys**: with a passphrase configured, enrol one under Settings > Devices & passkeys. Sign-in needs HTTPS or `localhost` and an allowlisted origin; a passkey works only on its enrolled origin. Public keys live in owner-only `passkeys.json`. Changing the passphrase removes all passkeys and login sessions. Adding or removing a passkey requires step-up passphrase confirmation; passkey sign-in does not satisfy step-up.
- - **Step-up elevation**: writes that can plant code for, or widen, the next session spawn require passphrase confirmation valid for 15 minutes. This covers the `sandbox` and `worktree` sections plus `acp.restrict_agents`, `skills.auto_propagate`, `session.smart_rename_model`, and `session.inherit_host_environment`. The gate is per field; ordinary preference writes need no elevation. Passkey sign-in does not satisfy step-up.
-```
-
-**File**: `src/server/device_code.rs` (modified, +21/-3)
-```diff
-@@ -89,8 +89,8 @@ pub(super) enum Collect {
-     Ended,
+@@ -1575,24 +1575,18 @@ async fn admit_terminal_attach(
+     query: &crate::daemon::TerminalAttachQuery,
+     epoch: &str,
+ ) -> Result<crate::daemon::TerminalAttachTarget, DaemonClientError> {
+-    use std::time::Duration;
++    use tokio::time::{sleep, Duration, Instant};
+ 
+-    let request = || daemon.terminal_attach_target(query, epoch);
+-    let busy = match request().await {
+-        Err(busy) if attach_selection_busy(&busy) => busy,
+-        response => return response,
+-    };
+-    tokio::time::timeout(Duration::from_secs(1), async {
+-        loop {
+-            tokio::time::sleep(Duration::from_millis(100)).await;
+-            match request().await {
+-                Err(error) if attach_selection_busy(&error) => continue,
+-                response => break response,
++    // Limits only new tries: once a Session is selected, the Daemon may take its own second.
++    let deadline = Instant::now() + Duration::from_secs(1);
++    loop {
++        match daemon.terminal_attach_target(query, epoch).await {
++            Err(error) if attach_selection_busy(&error) && Instant::now() < deadline => {
++                sleep(Duration::from_millis(100)).await;
+             }
++            response => return response,
+         }
+-    })
+-    .await
+-    .unwrap_or(Err(busy))
++    }
  }
  
--/// The live codes, one for each session that made one: its new code replaces its last, unless that
--/// one is allowed.
-+/// The live codes. A session has one: its new code replaces its last, unless that one is allowed.
-+/// The local owner has one for each open TUI view, and each view closes its own.
- #[derive(Default)]
- pub(super) struct DeviceCodes {
-     codes: Mutex<Vec<DeviceCode>>,
-@@ -115,7 +115,9 @@ impl DeviceCodes {
+ fn attach_selection_busy(error: &DaemonClientError) -> bool {
+```
+
+**File**: `src/server/api/sessions/ensure.rs` (modified, +48/-23)
+```diff
+@@ -402,28 +402,44 @@ pub async fn terminal_attach_target(
+             }
+         }
+     };
+-    let Ok(lock) = state.instance_lock(&selected.id).await.try_lock_owned() else {
+-        return attach_busy(ApiErrorCode::LifecycleLocked);
+-    };
+-    let response = tokio::task::spawn_blocking(move || {
+-        let _guards = (namespace, lock);
+-        match observe_terminal_attach_target(&state, &selected) {
+-            Ok(target) => (
+-                [
+-                    (RUNTIME_EPOCH_HEADER, state.runtime.epoch()),
+-                    ("cache-control", "no-store"),
+-                ],
+-                Json(target),
+-            )
+-                .into_response(),
+-            Err(error) => attach_target_rejection(&state, &selected, error),
++    let namespace = Arc::new(namespace);
++    let selected = Arc::new(selected);
++    let deadline = tokio::time::Instant::now() + ATTACH_BUSY_LIMIT;
++    // The CLI cannot retry this: selecting by title again could find another Session.
++    let observed = loop {
++        let observed = match state.instance_lock(&selected.id).await.try_lock_owned() {
++            Ok(lock) => {
++                let (state, selected) = (state.clone(), selected.clone());
++                let guards = (namespace.clone(), lock);
++                tokio::task::spawn_blocking(move || {
++                    let _guards = guards;
++                    observe_terminal_attach_target(&state, &selected)
++                })
++                .await
++                .unwrap_or_else(|error| Err(error.into()))
++            }
++            Err(_) => Err(AttachTargetBusy.into()),
++        };
++        match observed {
++            Err(error)
++                if error.is::<AttachTargetBusy>() && tokio::time::Instant::now() < deadline =>
++            {
++                tokio::time::sleep(ATTACH_BUSY_POLL).await;
++            }
++            observed => break observed,
+         }
+-    })
+-    .await;
+-    response.unwrap_or_else(|error| {
+-        tracing::warn!(target: "http.api.sessions", %error, "native attach admission task failed");
+-        attach_target_unavailable()
+-    })
++    };
++    match observed {
++        Ok(target) => (
++            [
++                (RUNTIME_EPOCH_HEADER, state.runtime.epoch()),
++                ("cache-control", "no-store"),
++            ],
++            Json(target),
++        )
++            .into_response(),
++        Err(error) => attach_target_rejection(&state, &selected, error),
++    }
+ }
+ 
+ fn attach_target_rejection(
+@@ -491,6 +507,10 @@ fn ambiguous_attach_target() -> axum::response::Response {
+     )
+ }
+ 
++/// Outlasts the Daemon's own reloads and status writes, which hold the same locks.
++const ATTACH_BUSY_LIMIT: std::time::Duration = std::time::Duration::from_secs(1);
++const ATTACH_BUSY_POLL: std::time::Duration = std::time::Duration::from_millis(50);
++
+ #[derive(Debug, thiserror::Error)]
+ #[error("Terminal attach admission is busy")]
+ struct AttachTargetBusy;
+@@ -1273,7 +1293,7 @@ mod tests {
+                 ),
+             )
+             .await
+-            .expect("admission must not wait for an exclusion");
++            .expect("admission must not wait long for an exclusion");
+             assert_eq!(response.headers()[ERROR_CODE_HEADER], expected.as_str());
+             assert!(state.profile_namespace.try_write().is_ok());
          };
-         let id = super::generate_token();
-         let mut codes = self.live(now);
--        codes.retain(|code| code.owner.as_deref() != owner || code.is_allowed());
-+        codes.retain(|code| {
-+            code.owner.is_none() || code.owner.as_deref() != owner || code.is_allowed()
+@@ -1282,8 +1302,13 @@ mod tests {
+         admit(ApiErrorCode::AttachSelectionBusy).await;
+         drop(publication);
+ 
+-        let _instance = state.instance_lock(&identifier).await.lock_owned().await;
++        let instance = state.instance_lock(&identifier).await.lock_owned().await;
+         admit(ApiErrorCode::LifecycleLocked).await;
++
++        // Released after the first try; the row was never stored, so the next one gets that far.
++        tokio::join!(admit(ApiErrorCode::SessionNotFound), async {
++            drop(instance)
 +        });
-         codes.push(DeviceCode {
-             id: id.clone(),
-             owner: owner.map(str::to_string),
-@@ -742,6 +744,22 @@ mod tests {
-         assert_eq!(codes.collect(&new.code, &PHONE, after), Collect::Ended);
+     }
+ 
+     #[tokio::test]
+```
+
+**File**: `tests/e2e/session_attach.rs` (modified, +5/-0)
+```diff
+@@ -548,6 +548,11 @@ fn block_handoff(h: &mut TuiTestHarness, id: &str) -> (ReleaseOnDrop, PathBuf) {
+     let handoff = ReleaseOnDrop(release);
+     attach_from_pty(h, id, &status);
+     wait_until(TIMEOUT, POLL, || {
++        assert!(
++            !status.exists(),
++            "attach ended before the handoff: {}",
++            tmux(h, &["capture-pane", "-pt", "=attach-client:"])
++        );
+         entered
+             .is_file()
+             .then_some(())
+```
+
+---
+
+### Incident Patch 2: `d5ebe3df` (2026-12-29)
+**Commit Message**: fix(acp): give omp sessions MCP credentials by whole-value reference (#8430) (#8441)
+
+* fix(acp): give omp sessions MCP credentials by whole-value reference
+
+omp acp replaces an MCP header or env value that is exactly an environment variable name
+with that variable's value. Reference style is now per agent profile (McpEnvRefs):
+Claude keeps Braced, omp gets WholeValue, and the minted variable carries the bearer for
+HTTP and the bare token for the stdio forwarder. Plugin servers, the built-in aoe server
+and OAuth proxy logins flow to omp sessions as they do to Claude Code.
+
+Closes #8430
+
+* test(acp): cover omp whole-value references in plugin and launch tests
+
+Formatter-wrapped call sites and the new omp assertions left out of the
+previous commit.
+
+Refs #8430
+
+* test(acp): cover omp whole-value proxy on the socket route
+
+Refs #8430
+
+* fix(acp): tell the MCP guide omp gets plugin servers and update the omp tests
+
+The plugin-served servers guide still said other agents get none, and the
+foreign-entries test built a Braced fixture for omp. Both now follow the
+per-agent reference style.
+
+Refs #8430
+
+* fix(acp): keep omp stdio MCP servers from being shared across sessions
+
+omp shares std
+
+**File**: `docs/api.md` (modified, +9/-7)
+```diff
+@@ -107,14 +107,16 @@ daemon-wide bearer keeps working unchanged. A session credential has the same
+ authority as the daemon-wide bearer on `/mcp`: `list_sessions` is not scoped to the
+ caller, so one session can list every session.
+ 
+-With `[mcp] enabled`, every Session AoE launches under an agent that expands
+-`${VAR}` in MCP entries (Claude Code, `claude` and `claude-code`) gets an `aoe`
+-entry pointing at `/mcp`, unless a server already holds that key. It carries a
+-second credential, derived from the same secret but distinct from the one above:
++With `[mcp] enabled`, every Session AoE launches under an agent that takes a
++credential by reference in MCP entries (Claude Code, `claude` and `claude-code`,
++and OMP, `omp`) gets an `aoe` entry pointing at `/mcp`, unless a server already
++holds that key. It carries a second credential, derived from the same secret but
++distinct from the one above:
+ `hex(HMAC-SHA256(secret, "aoe-scoped-mcp-v1" ‖ len(session_id) ‖ session_id))`,
+-sent with `X-AoE-Session`, by reference (`Authorization: Bearer ${AOE_PLUGIN_MCP_CRED_<id>}`),
+-so the value lives in the agent's environment and not on its command line. Like
+-the one above it works only while the session is neither archived nor trashed.
++sent with `X-AoE-Session`, by reference (`Authorization: Bearer ${AOE_PLUGIN_MCP_CRED_<id>}`
++for Claude Code, the bare `AOE_PLUGIN_MCP_CRED_AUTH_<id>` for OMP), so the value lives in
++the agent's environment and not on its command line. Like the one above it works
++only while the session is neither archived nor trashed.
+ Unlike it, this one passes the passphrase login, from any source, on exactly
+ `/mcp`, so a Session works under `--auth=passphrase` and `--behind-proxy`. Anyone
+ holding the value can use it that way, including through a tunnel, which is why
+```
+
+**File**: `docs/development/internals/structured-view.md` (modified, +1/-1)
+```diff
+@@ -515,7 +515,7 @@ Claude-family provider changes restart the worker, preserve conversation and rea
+ 
+ ## Agent profiles
+ 
+-A profile holds capability gates, the card-classifier alias map, MCP prefixes and title separator, special-title patterns, the memory path regex, the free-text options (`free_text_options`), and the help the dashboard shows: the sign-in steps (`sign_in`), startup error hints (`startup_error_hints`) and whether a usage limit quotes the agent (`use_agent_wording`). `resolve_for` in `src/acp/agent_profiles.rs` takes it from the `[agent_integrations.profile]` declaration of the plugin that wins the tool (see Agent profile in `docs/plugin-api.md`; only a reserved-namespace plugin such as `aoe.claude` can supply the profile of a replaceable bundled fallback key (`claude`, `omp`), and no plugin can for other built-in keys; a user custom agent with the same name shadows the plugin tool and its profile), else from the core table in that file. Each session row sends it to clients as the versioned `agent_profile` object (`AgentProfileWire`, `v`); the web client reads it from the row and keeps no per-agent table. A plugin profile sets the presentation fields; one it omits takes a neutral default, not the core entry's value. The one-shot banner patterns, `native_config_agent`, `expands_mcp_env_refs`, `ignores_mcp_servers`, `loads_native_mcp_servers`, `silent_orphan_grace_floor` and the fullscreen probe stay daemon-only and come only from the core table. Prompt execution (reset and compact aliases, driven reset, queue batching, the YOLO mode at spawn and reset) and approval-mode classification (`classify_mode`) resolve the picked ACP agent through `resolve_session`, which returns the core profile for that agent id under the session's configured reset alias, the provenance of the registry row that launches it, and the `Execution` prompts run with: core's, with the execution fields of the launching row's own plugin profile applied only when that row is Builtin or Featured. A worker pins its `Execution` at spawn (`WorkerHandle::pinned`, also passed to the runner as `--execution`, which writes it into its first record before the adapter starts), and a reattach restores it from the record, falling back to core's under the session config for a record without one. A live runner not reattached yet is classified from its record the same way. A neutral-boot launch or respawn pins core's execution, since the adapter then runs without the plugin's proxy, and a respawn whose plugin row changed pins the current row's. Its prompts and its row's client profile read that pin, except that a worker launched through a custom agent's own `agent_acp_cmd` (recorded as `Execution::own_command`) takes the `agent_clear_alias` configured now (`live_execution`), since the daemon drives that reset itself, so a plugin change reaches it only on restart; a session with no worker resolves live. `client_profile` puts the same `Execution` on the client profile, so the payload shows what runs. Classification floors both core's YOLO mode id and the executed one as unattended, so a plugin can add a floor but never lift core's. An agent is reviewed only when its core entry carries the reviewed flag and core or a featured plugin runs it: a non-featured plugin takeover (a dev plugin in `aoe.*` included), the user's `agent_acp_cmd`, a custom tool that inherits an agent through `agent_detect_as` and a request key no row serves stay unreviewed. Changing its shape needs a `WIRE_VERSION` bump. An added field doesn't, since the wire reads a missing field as its default.
++A profile holds capability gates, the card-classifier alias map, MCP prefixes and title separator, special-title patterns, the memory path regex, the free-text options (`free_text_options`), and the help the dashboard shows: the sign-in steps (`sign_in`), startup error hints (`startup_error_hints`) and whether a usage limit quotes the agent (`use_agent_wording`). `resolve_for` in `src/acp/agent_profiles.rs` takes it from the `[agent_integrations.profile]` declaration of the plugin that wins the tool (see Agent profile in `docs/plugin-api.md`; only a reserved-namespace plugin such as `aoe.claude` can supply the profile of a replaceable bundled fallback key (`claude`, `omp`), and no plugin can for other built-in keys; a user custom agent with the same name shadows the plugin tool and its profile), else from the core table in that file. Each session row sends it to clients as the versioned `agent_profile` object (`AgentProfileWire`, `v`); the web client reads it from the row and keeps no per-agent table. A plugin profile sets the presentation fields; one it omits takes a neutral default, not the core entry's value. The one-shot banner patterns, `native_config_agent`, `mcp_env_refs`, `ignores_mcp_servers`, `loads_native_mcp_servers`, `silent_orphan_grace_floor` and the fullscreen probe stay daemon-only and come only from the core table. Prompt execution (reset and compact aliases, 
+```
+
+**File**: `docs/guides/mcp-control.md` (modified, +2/-2)
+```diff
+@@ -75,7 +75,7 @@ The tools and their arguments are listed in the [HTTP API reference](../api.md#m
+ 
+ ## Sessions launched by AoE
+ 
+-With the setting on, a Session AoE launches under Claude Code gets the `aoe` server itself, with no `aoe mcp config` and no entry to paste. Its tools identify the Session (`whoami`), report to the Session that manages it (`send_to_parent`) and send to, read, wait on and create Sessions (`send`, `read_output`, `wait_for`, `create_session`, `list_sessions`), ask the user for a wider level, a link or an adoption (`request_access`, `request_link`, `request_adopt`, `find_session`), and answer approvals (`list_approvals`, `approve`), within the reach of its `mcp.access` level. A host Session gets the entry only when the daemon has an HTTP address a host can use: a loopback or wildcard bind, or a specific address with `--dangerously-allow-plaintext-remote`. Without one, the daemon withholds its URL and the Session gets no entry even with the setting on.
++With the setting on, a Session AoE launches under Claude Code or OMP gets the `aoe` server itself, with no `aoe mcp config` and no entry to paste. Its tools identify the Session (`whoami`), report to the Session that manages it (`send_to_parent`) and send to, read, wait on and create Sessions (`send`, `read_output`, `wait_for`, `create_session`, `list_sessions`), ask the user for a wider level, a link or an adoption (`request_access`, `request_link`, `request_adopt`, `find_session`), and answer approvals (`list_approvals`, `approve`), within the reach of its `mcp.access` level. A host Session gets the entry only when the daemon has an HTTP address a host can use: a loopback or wildcard bind, or a specific address with `--dangerously-allow-plaintext-remote`. Without one, the daemon withholds its URL and the Session gets no entry even with the setting on.
+ 
+ ### How far a Session's tools reach
+ 
+@@ -97,7 +97,7 @@ A leaked credential is as strong as everything its level reaches, because a prom
+ 
+ The entry carries a credential that belongs to that Session alone. Unlike the pasted token, it works under `--auth passphrase` and `--behind-proxy`, because the daemon accepts it without the passphrase login on `/mcp`. What it reaches is set by the Session's level above, and `suggest_session` is not offered. The details and the limits of that scope are in the [HTTP API reference](../api.md#mcp-server). Anyone who obtains the credential, for example from the agent's environment, can use it from any address that reaches the daemon, so treat a Session's environment as holding it.
+ 
+-A server you configured under the key `aoe` is left alone and no entry is added. To stop a Session getting the server, switch the key `aoe` off for a profile, project or Session, or globally, as described in [Switching servers on and off](mcp-servers.md#switching-servers-on-and-off). Agents other than Claude Code and terminal-view Sessions get no entry; connect those by hand as described above. A sandboxed Session cannot use `create_session`, since the Session it creates could run outside the sandbox. It gets the entry only over the sandbox HTTP address (a wildcard bind, `host.containers.internal` in the allowed hosts and plaintext remote access enabled, see [MCP Servers](mcp-servers.md)). The plugin socket does not carry `/mcp`, and AoE never forwards a daemon address or token into a sandbox, so a sandboxed Session without that address has no `aoe` server and cannot be connected by hand either.
++A server you configured under the key `aoe` is left alone and no entry is added. To stop a Session getting the server, switch the key `aoe` off for a profile, project or Session, or globally, as described in [Switching servers on and off](mcp-servers.md#switching-servers-on-and-off). Terminal-view Sessions, and agents other than Claude Code and OMP, get no entry; connect those by hand as described above. A sandboxed Session cannot use `create_session`, since the Session it creates could run outside the sandbox. It gets the entry only over the sandbox HTTP address (a wildcard bind, `host.containers.internal` in the allowed hosts and plaintext remote access enabled, see [MCP Servers](mcp-servers.md)). The plugin socket does not carry `/mcp`, and AoE never forwards a daemon address or token into a sandbox, so a sandboxed Session without that address has no `aoe` server and cannot be connected by hand either.
+ 
+ ## Known limits
+ 
+```
+
+**File**: `docs/guides/mcp-servers.md` (modified, +3/-3)
+```diff
+@@ -52,11 +52,11 @@ A plugin holding the `mcp.rewrite` capability can drop and replace servers per s
+ 
+ ## Plugin-served servers
+ 
+-With `[mcp] enabled`, Claude Code Sessions also get AoE's own `aoe` server, limited by its `[mcp] access` level, by default to the Session, the Sessions it started and its siblings; see [Controlling AoE over MCP](mcp-control.md#sessions-launched-by-aoe). It is not shown by `aoe mcp list` or the dashboard either.
++With `[mcp] enabled`, Claude Code and OMP Sessions also get AoE's own `aoe` server, limited by its `[mcp] access` level, by default to the Session, the Sessions it started and its siblings; see [Controlling AoE over MCP](mcp-control.md#sessions-launched-by-aoe). It is listed under Built-in servers in `aoe mcp list` and in the dashboard's MCP controls, and switched like any other server.
+ 
+ A plugin holding the `mcp.serve` capability can offer MCP servers to your sessions. They appear in the agent as `<plugin id with . as _>__<server>`, for example `acme_tools__docs`, or under the bare server name if the plugin chooses, and their provenance is `plugin:<plugin id>`. A plugin entry replaces any entry of the same key from your own files; AoE notifies you when an offered entry does, but not when a rewrite hook replaces one. AoE forwards the agent's calls to the plugin and gives the agent a credential that opens only that server for that session.
+ 
+-They are listed and switchable as described in [Switching servers on and off](#switching-servers-on-and-off). Terminal-view sessions get none. They do not need `mcp.enabled`. Sandboxed sessions on Linux reach them through a socket AoE mounts into the container, with no setup. When a sandbox cannot use that socket (not Linux, a VM-backed runtime such as Docker Desktop, a container created before the mount, a container user that cannot open it, an image without `node`, or a container AoE could not check, which it treats as unable), it falls back to an HTTP address only when the daemon admits it (a wildcard bind, `host.containers.internal` allowed, and plaintext remote access enabled); otherwise AoE notifies you instead of dropping the servers silently. Limits, covered runtimes and the protocol are in the [Plugin API](../plugin-api.md#serving-mcp-servers-api_version--26). A rewrite hook sees these entries with credential references, not values. For Claude Code the credential value lives in the agent's environment (inherited by its child processes), not on its command line, and AoE does not forward it in any entry it did not create (a config file Claude Code loads itself is not covered, see the Plugin API); other agents get no plugin-served servers, and AoE notifies you, because a literal credential would show on their command line. Pi is the exception: its adapter never connects MCP servers, so Pi sessions get no plugin-served servers and no notice, and plugins are not asked to serve them. Details are in the Plugin API.
++They are listed and switchable as described in [Switching servers on and off](#switching-servers-on-and-off). Terminal-view sessions get none. They do not need `mcp.enabled`. Sandboxed sessions on Linux reach them through a socket AoE mounts into the container, with no setup. When a sandbox cannot use that socket (not Linux, a VM-backed runtime such as Docker Desktop, a container created before the mount, a container user that cannot open it, an image without `node`, or a container AoE could not check, which it treats as unable), it falls back to an HTTP address only when the daemon admits it (a wildcard bind, `host.containers.internal` allowed, and plaintext remote access enabled); otherwise AoE notifies you instead of dropping the servers silently. Limits, covered runtimes and the protocol are in the [Plugin API](../plugin-api.md#serving-mcp-servers-api_version--26). A rewrite hook sees these entries with credential references, not values. For Claude Code and OMP the credential value lives in the agent's environment (inherited by its child processes; for OMP, a name containing `AUTH` keeps its stdio servers from being shared between sessions), not on its command line, and AoE does not forward it in any entry it did not create (a config file the agent loads itself, such as Claude Code's `~/.claude.json`, is not covered, see the Plugin API); other agents get no plugin-served servers, and AoE notifies you, because a literal credential would show on their command line. Pi is the exception: its adapter never connects MCP servers, so Pi sessions get no plugin-served servers and no notice, and plugins are not asked to serve them. Details are in the Plugin API.
+ 
+ ## Switching servers on and off
+ 
+@@ -146,7 +146,7 @@ Which servers qualify:
+ - Project-local servers log in with `aoe mcp login <name> --project <path-or-name>`; the dashboard and TUI cannot offer them yet. `-p/--profile` picks the profile whose servers are resolved; the TUI uses the profile it shows.
+ - When several layers define a name, the definition session
+```
+
+**File**: `docs/plugin-api.md` (modified, +3/-3)
+```diff
+@@ -857,7 +857,7 @@ After AoE merges the MCP layers and before it hands the set to the agent, on eve
+ 
+ A server a plugin contributed carries `"plugin": "<plugin id>"`, so a hook can filter by who contributed it. AoE sets it, never a reply: on entries from `mcp.session.servers` (the serving plugin), and on entries an earlier hook added, full definitions and `serve` markers alike (that hook's plugin). A later hook that replaces the entry by name becomes its contributor, and a dropped entry loses it. User, project, agent-native and built-in servers never carry it, so the first hook sees it only on `mcp.session.servers` entries. `plugin` is accepted back on an `add` entry and ignored.
+ 
+-The hook request is built per hook, so every `mcp.rewrite` plugin sees the `mcp.session.servers` entries, not only the serving plugin. Their credential is a `${AOE_PLUGIN_MCP_CRED_<id>}` reference, never the value, and a reference only works in the entry AoE minted it for (see [Serving MCP servers](#serving-mcp-servers-api_version--26)), so a hook cannot obtain a working credential by copying, modifying or re-adding entries. `mcp.rewrite` is still a high-trust grant: a hook can add a stdio command that runs as you, or in the container, and read the agent's environment. This is defense in depth, not a boundary. Entries added with `serve` (below) are likewise never shown to any hook with a credential.
++The hook request is built per hook, so every `mcp.rewrite` plugin sees the `mcp.session.servers` entries, not only the serving plugin. Their credential is a reference to an environment variable (`${AOE_PLUGIN_MCP_CRED_<id>}` for Claude Code, the bare `AOE_PLUGIN_MCP_CRED_AUTH_<id>` for OMP), never the value, and a reference only works in the entry AoE minted it for (see [Serving MCP servers](#serving-mcp-servers-api_version--26)), so a hook cannot obtain a working credential by copying, modifying or re-adding entries. `mcp.rewrite` is still a high-trust grant: a hook can add a stdio command that runs as you, or in the container, and read the agent's environment. This is defense in depth, not a boundary. Entries added with `serve` (below) are likewise never shown to any hook with a credential.
+ 
+ The `result` is an edit; unknown fields are rejected:
+ 
+@@ -910,7 +910,7 @@ The host sends the worker these requests. All carry host-allocated string ids of
+ 
+ The agent receives each server under the key `<prefix>__<server>`, where `<prefix>` is the plugin id with `.` replaced by `_`, or under the bare `<server>` with `"prefix": false`. The entry points at `/mcp/plugins/<plugin id>/<server>` on the daemon and carries a credential derived for that session and server, plus an `X-AoE-Session` header; the credential opens only that endpoint and lives as long as its session; it is revoked only when the session is trashed or archived. Being scoped to one plugin server of one live session, it passes the passphrase login on that endpoint from any source, including through `--remote`, `--behind-proxy` or any tunnel, so anyone holding it can reach that endpoint without logging in. Sandboxes need this: Podman with pasta delivers their traffic with the host's address as source, which is not local. The daemon-wide token and plain session credentials still need the login from a non-local source. Policy rules or allowlists written against tool names must use the entry key: agents see tools as `mcp__<key>__<tool>`. Plugin entries replace user-layer entries of the same key, and AoE raises one notification per launch for each plugin that did, naming the replaced keys. The notice fires at launch before the rewrite hooks run, so a hook that later drops or replaces such a key can leave it looking stale. When two plugins produce the same key, an entry under its own plugin's prefix beats an unprefixed one, so no plugin can take another's namespace; otherwise the lowest plugin id keeps it, counting only servers that are switched on. The other plugin's entry is skipped and AoE notifies that plugin, naming the key. How they are listed and switched off is in the [MCP servers guide](guides/mcp-servers.md#switching-servers-on-and-off).
+ 
+-Credentials stay off the agent's command line where the agent allows it. An agent's MCP entries can end up on its process command line, which every local user can read, so a plugin entry carries the credential only as a reference: `Authorization: Bearer ${AOE_PLUGIN_MCP_CRED_<id>}` for `http`, `AOE_PLUGIN_MCP_TOKEN=${AOE_PLUGIN_MCP_CRED_<id>}` in the forwarder's `env`. `<id>` is a short hash of the credential itself, so it is unique per server and session, stable across respawns, and cannot be computed from public data such as plugin and server names. The value is set in the agent process's environment and the agent expands the reference itself. That environment is readable by you and not by other users, but every child of the agent inherits it: each tool or shell command and every stdio MCP server, in sandboxes too. This is no wide
+```
+
+**File**: `src/acp/agent_profiles.rs` (modified, +9/-6)
+```diff
+@@ -259,10 +259,10 @@ pub struct AgentProfile {
+     /// When true, the agent implements the ACP subagents RFD, so aoe declares
+     /// the client capability and each subagent arrives as a child session.
+     pub supports_subagents: bool,
+-    /// The agent expands `${VAR}` in MCP entries from its own environment, so aoe can pass
+-    /// plugin credentials as references and keep the values off the command line. Verified
+-    /// for `claude-agent-acp` only; other agents get no plugin entries.
+-    pub expands_mcp_env_refs: bool,
++    /// How the agent takes a minted MCP credential from its own process environment, so aoe
++    /// can pass credentials by reference and keep the values off the command line. Verified
++    /// for `claude-agent-acp` and `omp acp`; other agents get no credentials.
++    pub mcp_env_refs: Option<crate::acp::mcp_rewrite::McpEnvRefs>,
+     /// The adapter accepts `mcpServers` but never connects them, so withholding plugin
+     /// entries loses nothing and needs no notice.
+     pub ignores_mcp_servers: bool,
+@@ -461,7 +461,7 @@ impl AgentProfile {
+             emits_heartbeat_keepalives: false,
+             native_config_agent: None,
+             supports_subagents: false,
+-            expands_mcp_env_refs: false,
++            mcp_env_refs: None,
+             ignores_mcp_servers: false,
+             loads_native_mcp_servers: false,
+             todos: false,
+@@ -580,7 +580,7 @@ pub static CLAUDE: CoreProfile = LazyLock::new(|| {
+         p.execution.yolo_mode_id = Some("bypassPermissions".into());
+         p.native_config_agent = Some("claude");
+         p.supports_subagents = true;
+-        p.expands_mcp_env_refs = true;
++        p.mcp_env_refs = Some(crate::acp::mcp_rewrite::McpEnvRefs::Braced);
+         p.todos = true;
+         p.skills = true;
+         p.execution.legacy_mode_fallback = true;
+@@ -833,6 +833,9 @@ pub static OMP: CoreProfile = LazyLock::new(|| {
+         p.key = "omp".into();
+         p.execution.clear_aliases = strs(&["/new"]);
+         p.native_config_agent = Some("omp");
++        // `omp acp` replaces a header or `env` value that is exactly an environment variable
++        // name with that variable's value; `Bearer ${NAME}` stays literal.
++        p.mcp_env_refs = Some(crate::acp::mcp_rewrite::McpEnvRefs::WholeValue);
+     })
+ });
+ 
+```
+
+**File**: `src/acp/mcp_config.rs` (modified, +17/-11)
+```diff
+@@ -120,9 +120,10 @@ pub fn drop_daemon_servers(
+         .collect()
+ }
+ 
+-/// What happens to the `${NAME}` credential references aoe minted. A reference belongs to the
+-/// one entry aoe minted it for, with its transport unchanged; it is never honoured anywhere
+-/// else, and an entry that mentions the credential namespace without owning it is dropped.
++/// What happens to the credential references aoe minted (see `McpEnvRefs`). A reference
++/// belongs to the one entry aoe minted it for, with its transport unchanged; it is never
++/// honoured anywhere else, and an entry that mentions the credential namespace without owning
++/// it is dropped.
+ #[derive(Clone, Copy)]
+ pub enum PluginCredentials<'a> {
+     /// The agent expands references from its own environment: an owner's references pass
+@@ -247,14 +248,19 @@ fn mentions_credential_namespace(transport: &ProjectMcpTransport) -> bool {
+     }
+ }
+ 
+-/// Whether any env or header value of `server` mentions `needle`.
+-pub fn mentions(server: &McpServer, needle: &str) -> bool {
+-    match server {
+-        McpServer::Stdio(s) => s.env.iter().any(|e| e.value.contains(needle)),
+-        McpServer::Http(s) => s.headers.iter().any(|h| h.value.contains(needle)),
+-        McpServer::Sse(s) => s.headers.iter().any(|h| h.value.contains(needle)),
+-        _ => false,
+-    }
++/// Whether any env or header value of `server` carries `refs`' reference to `name`.
++pub fn references(
++    server: &McpServer,
++    refs: crate::acp::mcp_rewrite::McpEnvRefs,
++    name: &str,
++) -> bool {
++    let values: Vec<&str> = match server {
++        McpServer::Stdio(s) => s.env.iter().map(|e| e.value.as_str()).collect(),
++        McpServer::Http(s) => s.headers.iter().map(|h| h.value.as_str()).collect(),
++        McpServer::Sse(s) => s.headers.iter().map(|h| h.value.as_str()).collect(),
++        _ => Vec::new(),
++    };
++    values.iter().any(|value| refs.references(value, name))
+ }
+ 
+ fn to_env(env: BTreeMap<String, String>) -> Vec<EnvVariable> {
+```
+
+**File**: `src/acp/mcp_oauth_inject.rs` (modified, +80/-21)
+```diff
+@@ -156,7 +156,7 @@ pub fn inject_oauth_proxies(
+     logins: &OAuthLogins,
+     route: Result<ProxyRoute<'_>, Unrouted>,
+     session_id: &str,
+-    agent_expands_vars: bool,
++    refs: Option<crate::acp::mcp_rewrite::McpEnvRefs>,
+ ) -> InjectedOAuth {
+     let mut out = InjectedOAuth::default();
+     if logins.is_empty() {
+@@ -168,11 +168,11 @@ pub fn inject_oauth_proxies(
+             out.servers.push(server);
+             continue;
+         };
+-        if !agent_expands_vars {
++        let Some(refs) = refs else {
+             out.skipped.push(server.def.name.clone());
+             out.servers.push(server);
+             continue;
+-        }
++        };
+         let route = match route {
+             Ok(route) => route,
+             Err(Unrouted::Host) => {
+@@ -194,7 +194,7 @@ pub fn inject_oauth_proxies(
+             out.headers_dropped
+                 .push(format!("{} ({})", server.def.name, names.join(", ")));
+         }
+-        let (def, credential) = proxy_entry(server.def, &id, route, session_id);
++        let (def, credential) = proxy_entry(server.def, &id, route, session_id, refs);
+         out.credentials.push(credential);
+         out.servers.push(ResolvedMcpServer { def, ..server });
+     }
+@@ -219,10 +219,13 @@ fn proxy_entry(
+     id: &McpAuthKeyId,
+     route: ProxyRoute<'_>,
+     session_id: &str,
++    refs: crate::acp::mcp_rewrite::McpEnvRefs,
+ ) -> (ProjectMcpServer, McpCredentialVar) {
+     let value = route.secret.oauth_proxy_credential_for(session_id, id);
+-    let name = crate::plugin::mcp_serve::credential_var_name(&value);
+-    let reference = format!("${{{name}}}");
++    let minted = match route.route {
++        PluginRoute::Socket => refs.stdio_env(&value),
++        PluginRoute::Http(_) => refs.authorization(&value),
++    };
+     let mut own: BTreeMap<String, String> = match &def.transport {
+         ProjectMcpTransport::Http { headers, .. } => headers
+             .iter()
+@@ -234,7 +237,7 @@ fn proxy_entry(
+     let transport = match route.route {
+         PluginRoute::Socket => {
+             let mut env: BTreeMap<String, String> = [
+-                (socket::TOKEN_ENV.to_string(), reference),
++                (socket::TOKEN_ENV.to_string(), minted.text.clone()),
+                 (socket::SESSION_ENV.to_string(), session_id.to_string()),
+             ]
+             .into();
+@@ -257,17 +260,12 @@ fn proxy_entry(
+         }
+         PluginRoute::Http(base_url) => {
+             let url = format!("{base_url}/mcp/oauth/{}", id.as_str());
+-            own.insert("Authorization".to_string(), format!("Bearer {reference}"));
++            own.insert("Authorization".to_string(), minted.text.clone());
+             own.insert("X-AoE-Session".to_string(), session_id.to_string());
+             ProjectMcpTransport::Http { url, headers: own }
+         }
+     };
+-    let credential = McpCredentialVar {
+-        name,
+-        value,
+-        owner: def.name.clone(),
+-        expected: transport.clone(),
+-    };
++    let credential = McpCredentialVar::for_entry(def.name.clone(), transport.clone(), minted);
+     (
+         ProjectMcpServer {
+             name: def.name,
+@@ -391,6 +389,7 @@ pub mod test_support {
+ mod tests {
+     use super::test_support::*;
+     use super::*;
++    use crate::acp::mcp_rewrite::McpEnvRefs;
+     use crate::session::mcp::mcp_auth::McpAuthKey;
+     use crate::session::mcp::mcp_model::McpProvenance;
+     use crate::session::mcp::project_mcp::{ProjectMcpServer, ProjectMcpTransport};
+@@ -436,7 +435,8 @@ mod tests {
+ 
+         fn inject(&self, servers: Vec<ResolvedMcpServer>, expands: bool) -> InjectedOAuth {
+             let logins = self.logins(self.dir.path());
+-            inject_oauth_proxies(servers, &logins, self.route(), SESSION, expands)
++            let refs = expands.then_some(crate::acp::mcp_rewrite::McpEnvRefs::Braced);
++            inject_oauth_proxies(servers, &logins, self.route(), SESSION, refs)
+         }
+     }
+ 
+@@ -496,7 +496,7 @@ mod tests {
+             headers: [
+                 (
+                     "Authorization".to_string(),
+-                    format!("Bearer {}", var.reference()),
++                    format!("Bearer ${{{}}}", var.name),
+                 ),
+                 ("X-AoE-Session".to_string(), SESSION.to_string()),
+             ]
+@@ -544,7 +544,13 @@ mod tests {
+                 route,
+                 secret: &fixture.secret,
+             });
+-            inject_oauth_proxies(vec![entry()], &logins, route, SESSION, true)
++            inject_oauth_proxies(
++                vec![entry()],
++                &logins,
++                route,
++                SESSION,
++                Some(McpEnvRefs::Braced),
++            )
+         };
+ 
+         let out = inject(PluginRoute::Http(BASE));
+@@ -682,6 +688,41 @@ mod tests {
+         assert!(skipped_notice(&[]).is_none());
      }
  
 +    #[test]
-+    fn a_code_of_one_terminal_view_leaves_the_code_of_another_alone() {
-+        let now = Instant::now();
-+        let codes = DeviceCodes::default();
-+        let first = codes.start(None, now);
-+        let second = codes.start(None, now);
-+        codes.claim(&first.code, &PHONE, "", ip(), now).unwrap();
-+        codes.start(None, now);
-+        assert!(codes.allow(&first.id, None, now));
-+        assert!(matches!(
-+            codes.collect(&first.code, &PHONE, now),
-+            Collect::SignedIn { .. }
-+        ));
-+        assert!(codes.claim(&second.code, &OTHER, "", ip(), now).is_some());
-+    }
-+
-     /// The logins as a Daemon that starts now finds them.
-     fn restarted(passphrase: Option<&str>) -> LoginManager {
-         LoginManager::with_persistence(passphrase, &crate::session::get_app_dir().unwrap())
++    fn whole_value_agent_gets_a_socket_proxy_entry_with_the_bare_name() {
++        let fixture = Fixture::new();
++        fixture.log_in(&McpP
 ```
 
-**File**: `src/tui/dialogs/serve/device.rs` (added, +602/-0)
-```diff
-@@ -0,0 +1,602 @@
-+//! One-time codes for the open Tunnel view: made, watched and renewed on a thread of their own.
-+//! Closing the view ends the code.
-+
-+use std::future::Future;
-+use std::path::PathBuf;
-+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
-+use std::time::Duration;
-+
-+use reqwest::Method;
-+use tokio::sync::mpsc;
-+use tokio::time::Instant;
-+
-+use crate::acp::client::{CodedError, HttpClient};
-+use crate::daemon::{ApiErrorCode, DeviceCodeStatus, NewDeviceCode};
-+
-+const POLL_EVERY: Duration = Duration::from_secs(1);
-+/// How long to wait after asking for a code failed.
-+const RETRY_AFTER: Duration = Duration::from_secs(5);
-+/// The same after the Daemon refused, which it logs each time.
-+const RETRY_REFUSED: Duration = Duration::from_secs(60);
-+/// The least an allowed code lives on in the Daemon.
-+const ALLOWED_FOR: Duration = Duration::from_secs(30);
-+/// How long the end of a code stays announced before the next one shows.
-+const ANNOUNCED_FOR: Duration = Duration::from_secs(4);
-+const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
-+const CODES: &str = "/api/login/device-codes";
-+
-+/// Without `Debug`, as it holds the code.
-+#[derive(Clone, Default, PartialEq, Eq)]
-+pub(super) enum DeviceStep {
-+    /// The Daemon makes no code here, so the view shows its own link.
-+    #[default]
-+    Unavailable,
-+    /// A code is still being made.
-+    Starting,
-+    Code {
-+        code: String,
-+        link: String,
-+        address: String,
-+    },
-+    Asking {
-+        id: String,
-+        number: u8,
-+        device: String,
-+        ip: String,
-+    },
-+    /// Answered here; the Daemon has yet to say how it went.
-+    Answered {
-+        allow: bool,
-+        device: String,
-+    },
-+    /// Why the last code ended without a sign-in.
-+    Ended(&'static str),
-+    SigningIn {
-+        device: String,
-+    },
-+    SignedIn {
-+        device: String,
-+    },
-+}
-+
-+/// Names the code it answers, so an answer that arrives late can't reach the next device.
-+struct Answer {
-+    id: String,
-+    allow: bool,
-+}
-+
-+pub(super) struct DeviceCodes {
-+    step: Arc<Mutex<DeviceStep>>,
-+    /// Dropping it ends the worker, which ends the code.
-+    answers: mpsc::UnboundedSender<Answer>,
-+}
-+
-+impl DeviceCodes {
-+    pub(super) fn open() -> Self {
-+        // Looked up once, so that every request goes to the Daemon this view was opened on.
-+        Self::spawn(LocalDaemon {
-+            socket: crate::daemon::host_transport::local_socket_path().ok(),
-+        })
-+    }
-+
-+    fn spawn(daemon: impl Daemon + Send + 'static) -> Self {
-+        let step = Arc::new(Mutex::new(DeviceStep::Starting));
-+        let (answers, receiver) = mpsc::unbounded_channel();
-+        let shown = Arc::clone(&step);
-+        let started = tokio::runtime::Builder::new_current_thread()
-+            .enable_all()
-+            .build()
-+            .and_then(|runtime| {
-+                std::thread::Builder::new()
-+                    .name("aoe-device-codes".to_owned())
-+                    .spawn(move || runtime.block_on(run(daemon, &shown, receiver)))
-+            });
-+        if let Err(error) = started {
-+            tracing::warn!(target: "tui.dialog", %error, "Device code worker could not start");
-+            *lock(&step) = DeviceStep::Unavailable;
-+        }
-+        Self { step, answers }
-+    }
-+
-+    pub(super) fn step(&self) -> DeviceStep {
-+        lock(&self.step).clone()
-+    }
-+
-+    /// Answers the question about the code `id`, once: it then no longer asks.
-+    pub(super) fn answer(&self, id: &str, allow: bool) {
-+        let mut step = lock(&self.step);
-+        let device = match &*step {
-+            DeviceStep::Asking {
-+                id: asked, device, ..
-+            } if asked == id => device.clone(),
-+            _ => return,
-+        };
-+        // Sent under the lock, see `run`.
-+        let _ = self.answers.send(Answer {
-+            id: id.to_owned(),
-+            allow,
-+        });
-+        *step = DeviceStep::Answered { allow, device };
-+    }
-+}
-+
-+fn lock(step: &Mutex<DeviceStep>) -> MutexGuard<'_, DeviceStep> {
-+    step.lock().unwrap_or_else(PoisonError::into_inner)
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum Failure {
-+    /// The code has ended; another can be made.
-+    Ended,
-+    /// This Daemon makes no codes, as without a passphrase or in an older version.
-+    Refused,
-+    Other,
-+}
-+
-+impl From<CodedError> for Failure {
-+    fn from(error: CodedError) -> Self {
-+        match error {
-+            CodedError::Api {
-+                code: Some(ApiErrorCode::DeviceCodeEnded),
-+                ..
-+            } => Self::Ended,
-+            CodedError::Api { status, .. } if status.is_client_error() => Self::Refused,
-+            _ => Self::Other,
-+        }
-+    }
-+}
-+
-+trait Daemon {
-+    fn make(&self) -> impl Future<Output = Result<NewDeviceCode, Failure>> + Send;
-+    fn status(&self, id: &str) -> impl Future<Output = Result<DeviceCodeStatus, Failure>> + Send;
+---
 
-```
+### Incident Patch 3: `f07711bf` (2026-12-29)
+**Commit Message**: fix(cli): attach to the pane admitted by the Daemon (#8379)
 
-**File**: `src/tui/dialogs/serve/mod.rs` (modified, +49/-1)
+* fix(cli): attach to the pane admitted by the Daemon
+
+- Keep native tmux handoff in the CLI and capture in the Daemon.
+- Refuse stopped sessions and changed pane targets without disk fallback.
+
+Refs #4852
+
+* fix(cli): refuse contended attach admission
+
+- Try title, lifecycle and profile flocks without holding a waiting worker.
+- Keep the strict bound-profile read and existing admission checks.
+
+* fix(cli): bind attach switches to their source pane
+
+- Use the admitted server to look up an exact source session and client.
+- Refuse linked panes before a same-queue native switch.
+
+* fix(cli): refuse attach during publication contention
+
+- Keep attach admission off the blocking publication and repair paths.
+- Prove the busy reply while the publication writer still holds its guard.
+
+* fix(cli): attach to archived panes left running
+
+- Keep archive status intact without relaxing launch or trash checks.
+- Cover exact same-client switching into an archived running pane.
+
+* fix(cli): attach to live shell panes without launching
+
+- Keep agent readiness for automatic input, not for interactive attach.
+- Cover an archived shell pane 
+
+**File**: `CONTEXT.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- //! Remote access view: a controller for the background `aoe serve` lifecycle, which outlives the TUI.
+@@ -250,7 +250,7 @@ A scheduled re-invocation of an Agent, started by the Agent itself rather than b
+ _Avoid_: monitor
  
- mod daemon;
-+mod device;
- mod jobs;
- mod render;
- mod words;
-@@ -20,6 +21,7 @@ use crate::tui::components::hover::HoverState;
- use crate::tui::dialogs::{contains, hit, target_rects};
- use crate::tui::styles::Theme;
- use daemon::*;
-+use device::{DeviceCodes, DeviceStep};
- pub(crate) use jobs::ServeJobs;
- use jobs::{Submitter, Ticket};
- use work::{run_job, Job, JobResult, StartingObservation};
-@@ -909,6 +911,9 @@ pub struct ServeView {
-     access_checked_at: Option<Instant>,
-     /// The observed daemon serves a `--tailnet` route, so a private route is its healthy state.
-     tailnet: bool,
-+    /// Held while a Tunnel's view is open.
-+    device_codes: Option<DeviceCodes>,
-+    device: DeviceStep,
+ **Attach**:
+-Entering a Session's tmux pane from the TUI. Unrelated to attaching a Worktree to an existing branch.
++Entering a Session's tmux pane from the TUI or CLI. Unrelated to attaching a Worktree to an existing branch.
+ 
+ **Live-send**:
+ An attach mode that keeps the TUI on the home view and forwards keystrokes to whichever pane is on screen: agent, Paired terminal or Tool session.
+```
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +12/-1)
+```diff
+@@ -53,6 +53,8 @@ pub enum ApiErrorCode {
+     AgentExtensionRefused,
+     /// Another plugin operation holds the operation lock.
+     AgentExtensionBusy,
++    /// Terminal attach could not read canonical state before selecting a Session.
++    AttachSelectionBusy,
+     LifecycleLocked,
+     TrashIncomplete,
+     LifecycleSuperseded,
+@@ -189,6 +191,7 @@ pub enum ApiErrorCode {
+     /// The profile's default snooze duration is out of range.
+     InvalidSnoozeDuration,
+     SessionNotFound,
++    AmbiguousSession,
+     /// The runtime serves no such surface (for example, a keys write to a worker's terminal).
+     SurfaceUnavailable,
+     ProjectNotFound,
+@@ -261,6 +264,7 @@ impl ApiErrorCode {
+             Self::LocalOwnerRequired => "local_owner_required",
+             Self::AgentExtensionRefused => "agent_extension_refused",
+             Self::AgentExtensionBusy => "agent_extension_busy",
++            Self::AttachSelectionBusy => "attach_selection_busy",
+             Self::LifecycleLocked => "lifecycle_locked",
+             Self::TrashIncomplete => "trash_incomplete",
+             Self::LifecycleSuperseded => "lifecycle_superseded",
+@@ -364,6 +368,7 @@ impl ApiErrorCode {
+             Self::WorktreeRestoreFailed => "worktree_restore_failed",
+             Self::InvalidSnoozeDuration => "invalid_snooze_duration",
+             Self::SessionNotFound => "session_not_found",
++            Self::AmbiguousSession => "ambiguous_session",
+             Self::SurfaceUnavailable => "surface_unavailable",
+             Self::ProjectNotFound => "project_not_found",
+             Self::ProfileNotFound => "profile_not_found",
+@@ -407,7 +412,8 @@ impl ApiErrorCode {
+             | Self::LocalOwnerRequired
+             | Self::CityhallMode
+             | Self::PullDisabled => StatusCode::FORBIDDEN,
+-            Self::LifecycleLocked
++            Self::AttachSelectionBusy
++            | Self::LifecycleLocked
+             | Self::TrashIncomplete
+             | Self::LifecycleSuperseded
+             | Self::StaleTarget
+@@ -517,6 +523,7 @@ impl ApiErrorCode {
+             | Self::McpProjectRequired
+             | Self::McpLoginInvalid
+             | Self::SpeechAddressRefused
++            | Self::AmbiguousSession
+             | Self::SurfaceUnavailable => StatusCode::BAD_REQUEST,
+             Self::SessionNotFound
+             | Self::ProjectNotFound
+@@ -624,6 +631,7 @@ impl ApiErrorCode {
+             b"local_owner_required" => Self::LocalOwnerRequired,
+             b"agent_extension_refused" => Self::AgentExtensionRefused,
+             b"agent_extension_busy" => Self::AgentExtensionBusy,
++            b"attach_selection_busy" => Self::AttachSelectionBusy,
+             b"lifecycle_locked" => Self::LifecycleLocked,
+             b"trash_incomplete" => Self::TrashIncomplete,
+             b"lifecycle_superseded" => Self::LifecycleSuperseded,
+@@ -727,6 +735,7 @@ impl ApiErrorCode {
+             b"worktree_restore_failed" => Self::WorktreeRestoreFailed,
+             b"invalid_snooze_duration" => Self::InvalidSnoozeDuration,
+             b"session_not_found" => Self::SessionNotFound,
++            b"ambiguous_session" => Self::AmbiguousSession,
+             b"surface_unavailable" => Self::SurfaceUnavailable,
+             b"project_not_found" => Self::ProjectNotFound,
+             b"profile_not_found" => Self::ProfileNotFound,
+@@ -1192,6 +1201,7 @@ mod tests {
+             LocalOwnerRequired,
+             AgentExtensionRefused,
+             AgentExtensionBusy,
++            AttachSelectionBusy,
+             LifecycleLocked,
+             TrashIncomplete,
+             LifecycleSuperseded,
+@@ -1295,6 +1305,7 @@ mod tests {
+             PullDisabled,
+             InvalidSnoozeDuration,
+             SessionNotFound,
++            AmbiguousSession,
+             SurfaceUnavailable,
+             ProjectNotFound,
+             ProfileNotFound,
+```
+
+**File**: `aoe-daemon-client/src/lib.rs` (modified, +43/-0)
+```diff
+@@ -85,6 +85,7 @@ enum ErrorDetails {
+     Default,
+     SetBase,
+     GuardedTerminalRestart,
++    TerminalAttach,
  }
  
- impl ServeView {
-@@ -1009,6 +1014,8 @@ impl ServeView {
-             restart_probe: RestartProbe::default(),
-             access_checked_at: None,
-             tailnet: false,
-+            device_codes: None,
-+            device: DeviceStep::default(),
-             pending_launch: None,
-             launch_in_flight: false,
-             stop_requested: false,
-@@ -1531,6 +1538,19 @@ impl ServeView {
-             .take()
-             .filter(|(_, when)| now.saturating_duration_since(*when) <= CONFIRM_TTL)
-             .map(|(action, _)| action);
-+        if let (DeviceStep::Asking { id, .. }, Some(codes)) = (&self.device, &self.device_codes) {
-+            let allow = match code {
-+                _ if armed.is_some() => None,
-+                KeyCode::Char('a' | 'A') => Some(true),
-+                KeyCode::Char('n' | 'N') => Some(false),
-+                _ => None,
-+            };
-+            if let Some(allow) = allow {
-+                codes.answer(id, allow);
-+                self.device = codes.step();
-+                return ServeAction::Continue;
+ /// Failure from constructing or calling a [`DaemonClient`].
+@@ -686,6 +687,26 @@ impl DaemonClient {
+         self.request_mutation(self.http.post(url), epoch).await
+     }
+ 
++    pub async fn terminal_attach_target(
++        &self,
++        query: &TerminalAttachQuery,
++        epoch: &str,
++    ) -> Result<TerminalAttachTarget, DaemonClientError> {
++        let url = format!("{}/terminal-attach", self.sessions_url);
++        let response = self
++            .request_response_with_peer(
++                self.http
++                    .get(url)
++                    .query(query)
++                    .header(RUNTIME_EPOCH_HEADER, epoch),
++                None,
++                ErrorDetails::TerminalAttach,
++            )
++            .await?;
++        validate_receipt_epoch(response.headers(), epoch)?;
++        decode_json(response).await
++    }
++
+     /// Prepare the agent pane; apply the receipt snapshot before using its target.
+     pub async fn ensure_agent(
+         &self,
+@@ -1659,6 +1680,28 @@ impl DaemonClient {
+         let status = response.status();
+         if !status.is_success() {
+             let code = ApiErrorCode::from_headers(status, response.headers(), false);
++            if details == ErrorDetails::TerminalAttach {
++                let (body, truncated) = if self.is_unix()
++                    && !self.authenticated()
++                    && matches!(
++                        code,
++                        Some(
++                            ApiErrorCode::SessionNotRunning
++                                | ApiErrorCode::SurfaceUnavailable
++                                | ApiErrorCode::LaunchIndeterminate
++                        )
++                    ) {
++                    self.read_error_body(&mut response).await?
++                } else {
++                    (String::new(), false)
++                };
++                return Err(DaemonClientError::Status {
++                    status,
++                    code,
++                    body,
++                    truncated,
++                });
++            }
+             if matches!(
+                 code,
+                 Some(
+```
+
+**File**: `aoe-daemon-client/src/runtime.rs` (modified, +3/-0)
+```diff
+@@ -163,6 +163,9 @@ pub struct RuntimeInfo {
+     /// Supports Terminal start with selection fencing and physical pane admission.
+     #[serde(default)]
+     pub cli_terminal_start: bool,
++    /// Supports local-only, running-only Terminal attach.
++    #[serde(default)]
++    pub cli_terminal_attach: bool,
+     /// Supports the Daemon-owned Terminal restart batch.
+     #[serde(default)]
+     pub cli_terminal_restart_all: bool,
+```
+
+**File**: `aoe-daemon-client/src/wire.rs` (modified, +17/-0)
+```diff
+@@ -1614,6 +1614,23 @@ pub struct TerminalTarget {
+     pub input_pane: Option<crate::LegacyToolObservation>,
+ }
+ 
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct TerminalAttachQuery {
++    pub identifier: String,
++    /// Empty selects the Daemon's default profile.
++    pub profile: String,
++}
++
++#[derive(Debug, Serialize, Deserialize)]
++pub struct TerminalAttachTarget {
++    pub id: String,
++    pub profile: String,
++    pub lifecycle_generation: u64,
++    pub pane: crate::LegacyToolObservation,
++    pub pane_birth: crate::ProcessBirthIdentity,
++}
++
+ #[derive(Serialize, Deserialize)]
+ pub struct UpdateArchiveBody {
+     pub archived: bool,
+```
+
+**File**: `docs/api.md` (modified, +39/-0)
+```diff
+@@ -2158,6 +2158,45 @@ agent and provider at delivery time.
+ Saved prompts live in the session store. Builds that predate the feature can
+ drop them when rewriting that store. See [Downgrading](upgrading.md#downgrading).
+ 
++## CLI Terminal session attach
++
++`aoe session attach` requires a local Daemon that advertises
++`cli_terminal_attach: true`. `GET /api/sessions/terminal-attach` takes
++`identifier` and `profile` (empty for the Daemon's default) and requires the
++current `AoE-Runtime-Epoch` header. The Daemon resolves the selector and
++returns an epoch-bound target for an existing, running Terminal pane. It
++does not start a Session, run launch hooks or attach a tmux client.
++`409 attach_selection_busy` means no Session has been selected yet. The
++CLI briefly retries only that refusal, on the same Daemon and epoch.
++It does not retry `409 lifecycle_locked`, which can follow selection.
++
++The Daemon checks the profile and runtime epoch at admission. The CLI asks
++tmux to check the server PID and the session and pane IDs on the admitted
++socket in the same command queue as the attach. It never falls back to a
++pane or session name. Attach refuses a stopped Session, a dead pane, an
++unconfirmed launch, an ambiguous selector, a remote or unreachable Daemon,
++and read-only or CityHall mode. It does not read Sessions from disk.
++A Terminal Session left running by `archive --no-kill` stays archived.
++A live pane can be attached even if its agent has returned to a shell.
++
++Inside tmux, attach switches the selected source session's most recently
++active client, including in session groups. If that client has a private
++active pane, run attach from outside tmux. Attach refuses when a modal
++pane prevents selecting the admitted pane.
++
++Tmux refreshes the session environment, including `SSH_AUTH_SOCK` when
++configured, if it can show that `update-environment` contains only literal
++names outside `AOE_*`. Patterns, AoE metadata names, and older tmux
++versions that cannot display the full list skip the refresh. This protects
++the hidden environment used to identify the pane and capture conversations.
++
++This guarantees the exact pane, not a particular process incarnation inside
++it. Process birth is checked before the native command. At the handoff,
++tmux checks liveness and PID, but cannot distinguish a same-pane respawn
++that reuses the same PID. A foreground command change alone does not
++replace the pane. The Daemon owns conversation capture; detaching the
++client does not stop it.
++
+ ## CLI Terminal session stop
+ 
+ `aoe session stop` selects a Terminal session in the requested profile, or
+```
+
+**File**: `src/acp/client/passphrase_session.rs` (modified, +1/-0)
+```diff
+@@ -751,6 +751,7 @@ pub mod test_daemon {
+                 cli_no_sandbox: false,
+                 cli_terminal_stop: false,
+                 cli_terminal_start: false,
++                cli_terminal_attach: false,
+                 cli_terminal_restart_all: false,
+                 cli_orphan_session_cleanup: false,
+                 cli_session_import_per_target: false,
+```
+
+**File**: `src/cli/session.rs` (modified, +188/-83)
+```diff
+@@ -1524,34 +1524,138 @@ fn restart_terminal_refusal(error: DaemonClientError, id: &str) -> anyhow::Error
+     }
+ }
+ 
+-fn supervise_attach_capture(
+-    inst: &mut Instance,
+-    attach: impl FnOnce(&Instance) -> Result<()>,
+-) -> Result<()> {
+-    inst.maybe_start_poller();
+-    let result = attach(inst);
+-    inst.stop_and_flush_poller();
+-    result
++async fn attach_session(profile: &str, args: SessionIdArgs) -> Result<()> {
++    if let Some(url) = std::env::var_os("AOE_DAEMON_URL") {
++        anyhow::ensure!(
++            url.to_str().is_some_and(|url| url.trim().is_empty()),
++            "Terminal attach requires the local Daemon. Unset AOE_DAEMON_URL and try again."
++        );
++    }
++    let endpoint = super::daemon_start::require_local_read_daemon().await?;
++    anyhow::ensure!(
++        endpoint.unix_path().is_some(),
++        "Terminal attach requires the local Unix socket."
++    );
++    let daemon = crate::acp::client::HttpClient::new(endpoint)?
++        .daemon_client()
++        .await?;
++    let info = daemon.runtime_info().await.map_err(refusal)?;
++    anyhow::ensure!(
++        info.protocol_version == RUNTIME_PROTOCOL_VERSION && info.cli_terminal_attach,
++        "The running Daemon does not support Terminal attach. Run `aoe serve --restart`, \
++         or restart its foreground process or service, then try again."
++    );
++    let query = crate::daemon::TerminalAttachQuery {
++        identifier: args.identifier,
++        profile: profile.to_owned(),
++    };
++    let target = admit_terminal_attach(&daemon, &query, &info.epoch)
++        .await
++        .map_err(|error| attach_refusal(error, &query.identifier))?;
++    anyhow::ensure!(
++        info.tmux_socket.as_deref() == Some(target.pane.server.socket.as_str()),
++        "The Daemon's tmux socket changed. Nothing was attached."
++    );
++    anyhow::ensure!(
++        profile.is_empty() || profile == target.profile,
++        "The selected session's profile changed. Nothing was attached."
++    );
++    verify_terminal_socket(info.tmux_socket.as_deref(), "attached")?;
++    crate::tmux::Session::attach_to_observed(&target).map_err(|error| {
++        if error.is::<crate::tmux::InputTargetChanged>() {
++            anyhow::anyhow!("The selected pane changed. Nothing was attached.")
++        } else {
++            error
++        }
++    })
+ }
+ 
+-async fn attach_session(profile: &str, args: SessionIdArgs) -> Result<()> {
+-    let storage = Storage::open_unwatched(profile)?;
+-    let (instances, _) = storage.load_with_groups()?;
++async fn admit_terminal_attach(
++    daemon: &crate::daemon::DaemonClient,
++    query: &crate::daemon::TerminalAttachQuery,
++    epoch: &str,
++) -> Result<crate::daemon::TerminalAttachTarget, DaemonClientError> {
++    use std::time::Duration;
+ 
+-    let inst = super::resolve_session(&args.identifier, &instances)?;
+-    bail_if_acp(inst, "attach")?;
+-    let tmux_session = crate::tmux::Session::new(&inst.id, &inst.title)?;
++    let request = || daemon.terminal_attach_target(query, epoch);
++    let busy = match request().await {
++        Err(busy) if attach_selection_busy(&busy) => busy,
++        response => return response,
++    };
++    tokio::time::timeout(Duration::from_secs(1), async {
++        loop {
++            tokio::time::sleep(Duration::from_millis(100)).await;
++            match request().await {
++                Err(error) if attach_selection_busy(&error) => continue,
++                response => break response,
 +            }
 +        }
-         let (mode, transport) = self.context();
-         let mut confirmed = None;
-         let intent = match code {
-@@ -1684,7 +1704,35 @@ impl ServeView {
++    })
++    .await
++    .unwrap_or(Err(busy))
++}
  
-     /// Drain one bounded result and expire UI clocks. No process or filesystem work.
-     pub fn tick(&mut self) -> bool {
--        self.tick_at(Instant::now())
-+        let changed = self.tick_at(Instant::now());
-+        self.watch_devices() || changed
-+    }
+-    if !tmux_session.exists() {
+-        bail!(
+-            "Session is not running. Start it first with: aoe session start {}",
+-            args.identifier
+-        );
+-    }
++fn attach_selection_busy(error: &DaemonClientError) -> bool {
++    matches!(
++        error,
++        DaemonClientError::Status {
++            code: Some(ApiErrorCode::AttachSelectionBusy),
++            ..
++        }
++    )
++}
 +
-+    /// Keeps a one-time code going while a running Tunnel's view is open, and none otherwise.
-+    fn watch_devices(&mut self) -> bool {
-+        let wanted = cfg!(feature = "web")
-+            && self.target.is_some()
-+            && !self.stop_requested
-+            && matches!(
-+                self.state,
-+                ServeViewState::Active {
-+                    mode: ServeMode::Tunnel,
-+                    ..
-+                }
++fn attach_refusal(error: DaemonClientError, identifier: &str) -> anyhow::Error {
++    use reqwest::StatusCode;
+ 
+-    let mut working = inst.clone();
+-    working.source_profile = profile.to_string();
+-    supervise_attach_capture(&mut working, |_| tmux_session.attach())
++    let DaemonClientError::Status {
++        status,
++        code,
++        body,
++        truncated,
++    } = error
++    else {
++        return refusal(error);
++    };
++    let message = match (code, status) {
++        (Some(ApiErrorCode::SessionNotFound) | None, StatusCode::NOT_FOUND) => {
++            return anyhow::anyhow!(
++                "Session not found: {}. Run `aoe list` to see your sessions.",
++                super::terminal_text(identifier)
 +            );
-+        if !wanted {
-+            self.device_codes = None;
-+        } else if self.device_codes.is_none() {
-+            self.device_codes = Some(DeviceCodes::open());
 +        }
-+        let step = self
-+            .device_codes
-+            .as_ref()
-+            .map(DeviceCodes::step)
-+            .unwrap_or_default();
-+        let changed = step != self.device;
-+        self.device = step;
-+        changed
-     }
- 
-     /// [`Self::tick`] at `now`, which arms and expires the confirm window.
-```
-
-**File**: `src/tui/dialogs/serve/render.rs` (modified, +302/-61)
-```diff
-@@ -7,6 +7,7 @@ use ratatui::widgets::*;
- 
- use crossterm::event::{KeyCode, KeyEvent};
- 
-+use super::device::DeviceStep;
- use super::{
-     funnel_reset_applies, Flash, LinkChange, Logins, PendingConfirm, RestartEffect, ServeMode,
-     ServeMouse, ServeView, ServeViewState, TransportStatus, TunnelTransport, Unasked, FLASH_TTL,
-@@ -565,20 +566,92 @@ fn render_qr(_url: &str) -> String {
-     String::new()
- }
- 
--const HANDOFF_INSTALL: &str = "Scan with your phone's camera, or open the link on any phone or computer. For notifications, install it (iPhone: Share › Add to Home Screen; Android and desktop: the browser's Install app), open it, sign in with the passphrase, and turn them on.";
--const HANDOFF_QUICK_TUNNEL: &str = "Scan with your phone's camera, or open the link on any phone or computer. The address changes on restart, so an installed app stops working; use Tailscale Funnel for that.";
-+// Each goes on from "open", see `handoff_line`.
-+const HANDOFF_INSTALL: &str = "the link on any phone or computer. For notifications, install it (iPhone: Share › Add to Home Screen; Android and desktop: the browser's Install app), open it, sign in with the passphrase, and turn them on.";
-+const HANDOFF_QUICK_TUNNEL: &str = "the link on any phone or computer. The address changes on restart, so an installed app stops working; use Tailscale Funnel for that.";
-+const HANDOFF_CODE: &str = "the address on any device and type the code, then choose Allow here. For notifications, install it first (iPhone: Share › Add to Home Screen; Android and desktop: the browser's Install app), open it, and type a new code there.";
-+const HANDOFF_CODE_QUICK_TUNNEL: &str = "the address on any device and type the code, then choose Allow here. The address changes on restart: add the device again then, or use Tailscale Funnel.";
- 
--/// The line above the QR code. Tunnel only, because install and push need HTTPS. The host
-+/// What to do on the new device. Tunnel only, because install and push need HTTPS. The host
- /// rather than the transport spots a quick tunnel, since a reattached Daemon has no transport.
--fn handoff_line(mode: ServeMode, url: &str, scannable: bool) -> Option<&'static str> {
--    if mode != ServeMode::Tunnel || !scannable || !cfg!(feature = "web") {
-+fn handoff_line(mode: ServeMode, url: &str, one_time: bool, qr_drawn: bool) -> Option<String> {
-+    if mode != ServeMode::Tunnel || !cfg!(feature = "web") {
-         return None;
-     }
--    let quick = super::link_host(url).is_some_and(|host| host.ends_with(".trycloudflare.com"));
--    Some(if quick {
--        HANDOFF_QUICK_TUNNEL
-+    let how = if qr_drawn {
-+        "Scan with your phone's camera, or open"
-     } else {
--        HANDOFF_INSTALL
-+        "Open"
-+    };
-+    let quick = super::link_host(url).is_some_and(|host| host.ends_with(".trycloudflare.com"));
-+    let what = match (one_time, quick) {
-+        (true, true) => HANDOFF_CODE_QUICK_TUNNEL,
-+        (true, false) => HANDOFF_CODE,
-+        (false, true) => HANDOFF_QUICK_TUNNEL,
-+        (false, false) => HANDOFF_INSTALL,
-+    };
-+    Some(format!("{how} {what}"))
-+}
-+
-+/// The keys, on as many lines as `width` needs, with no key apart from what it does.
-+fn key_lines(
-+    keys: Vec<(&'static str, &'static str)>,
-+    width: u16,
-+    key_style: Style,
-+    text_style: Style,
-+) -> Vec<Line<'static>> {
-+    let mut lines = vec![Line::default()];
-+    for (key, what) in keys {
-+        let hint = Line::from(vec![
-+            Span::styled(key, key_style),
-+            Span::styled(format!(": {what}"), text_style),
-+        ]);
-+        let line = lines.last_mut().expect("starts with one line");
-+        if line.spans.is_empty() {
-+            *line = hint;
-+        } else if line.width() + 2 + hint.width() <= width as usize {
-+            line.push_span("  ");
-+            line.extend(hint);
-+        } else {
-+            lines.push(hint);
-+        }
-+    }
-+    lines
-+}
-+
-+/// What the view says in place of the QR code once a new device has used the code.
-+fn device_lines(step: &DeviceStep, theme: &Theme) -> Option<Vec<Line<'static>>> {
-+    let text = Style::default().fg(theme.text);
-+    let strong = Style::default().fg(theme.accent).bold();
-+    Some(match step {
-+        DeviceStep::Unavailable | DeviceStep::Code { .. } => return None,
-+        DeviceStep::Starting => vec![Line::styled("Getting a code...", text)],
-+        DeviceStep::Asking {
-+            number, device, ip, ..
-+        } => vec![
-+            Line::styled("Allow this device?", strong),
-+            Line::from(""),
-+            Line::styled(format!("{device} used your code, from {ip}."), text),
-+            Line::from(""),
-+            Line::styled(number.to_string(), strong),
-+            Line::from(""),
-+            Line::styled(
-+                "Allow it only if your new device shows the same number. It can then type into your sessions.",
-+                text,
-+            ),
-+        ],
-+        DeviceStep::Answered { allow, device } =
-```
-
-**File**: `src/tui/dialogs/serve/tests.rs` (modified, +4/-2)
-```diff
-@@ -32,7 +32,7 @@ fn error_state() -> ServeViewState {
-     }
- }
- 
--fn active_state(mode: ServeMode) -> ServeViewState {
-+pub(super) fn active_state(mode: ServeMode) -> ServeViewState {
-     ServeViewState::Active {
-         mode,
-         transport: (mode == ServeMode::Tunnel).then_some(TunnelTransport::Cloudflare),
-@@ -64,7 +64,7 @@ fn wait_for_at(view: &mut ServeView, now: Instant, predicate: impl Fn(&ServeView
- }
- 
- #[track_caller]
--fn wait_for(view: &mut ServeView, predicate: impl Fn(&ServeView) -> bool) {
-+pub(super) fn wait_for(view: &mut ServeView, predicate: impl Fn(&ServeView) -> bool) {
-     let deadline = Instant::now() + Duration::from_secs(10);
-     while !predicate(view) {
-         view.tick();
-@@ -377,6 +377,8 @@ fn held_work_leaves_keys_clicks_ticks_and_render_usable() {
-             }
-             exercise_rx.recv_timeout(Duration::from_secs(10)).unwrap();
-             view.tick();
-+            // No Daemon answers here, so the link's own QR code stays.
-+            wait_for(&mut view, |view| view.device != DeviceStep::Starting);
-             assert!(matches!(
-                 view.handle_key(KeyEvent::from(
-                     code.filter(|_| held == Held::Restart)
-```
-
-**File**: `web/src/components/DeviceSignIn.tsx` (modified, +9/-13)
-```diff
-@@ -116,12 +116,6 @@ function WaitForAllow({
-     };
-   }, [code]);
- 
--  const back = (
--    <button type="button" onClick={onBack} className={`${BUTTON_SECONDARY} mt-6 w-full phone-landscape:mt-3`}>
--      Back
--    </button>
--  );
--
-   return (
-     <div className="h-(--app-height) flex items-center justify-center bg-surface-900 p-4 safe-area-inset">
-       <div
-@@ -143,12 +137,9 @@ function WaitForAllow({
-             <Spinner /> Signing in…
-           </p>
-         ) : number === null ? (
--          <>
--            <p className="flex items-center justify-center gap-2">
--              <Spinner /> Checking the code…
--            </p>
--            {back}
--          </>
-+          <p className="flex items-center justify-center gap-2">
-+            <Spinner /> Checking the code…
-+          </p>
-         ) : (
-           <>
-             <h1 className="text-lg font-semibold">Almost there</h1>
-@@ -161,9 +152,14 @@ function WaitForAllow({
-             <p className="mt-6 flex items-center justify-center gap-2 text-text-secondary phone-landscape:mt-3">
-               <Spinner /> Waiting for Allow…
-             </p>
--            {back}
-           </>
-         )}
-+        {/* One button for both steps, so it keeps the focus when the number arrives. */}
-+        {!error && !finishing && (
-+          <button type="button" onClick={onBack} className={`${BUTTON_SECONDARY} mt-6 w-full phone-landscape:mt-3`}>
-+            Back
-+          </button>
-+        )}
-       </div>
-     </div>
-   );
-```
-
----
-
-### Incident Patch 2: `b338c733` (2026-12-27)
-**Commit Message**: fix(web): keep a terminal link's address while the terminal resizes (#8083)
-
-* fix(web): keep a terminal link's address while the terminal resizes
-
-Rows on screen were read at the new width before the resized frame came, so a complete URL
-could take in the next row.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(web): keep a frame's width only in the view that sizes the pane
-
-A read-only viewer, or one without control, kept the width it asked for though the pane never
-had it, so a URL broken at the pane's edge stayed cut after the screen narrowed.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(web): read links at the screen's width once a view loses the pane's size
-
-Another view's resized frame can come before this view hears it lost control, so the width kept
-for that frame may be wrong.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(web): forget a frame's width when control of the pane changes hands
-
-Another view may have sized the frame on screen before this view lost
-control. The kept width was ignored until control came back, and then cut
-a link's address again. A frame from before a change now counts as of
-unknown width until the next one c
-
-**File**: `web/src/components/LiveTerminalView.tsx` (modified, +1/-0)
-```diff
-@@ -701,6 +701,7 @@ export function LiveTerminalView({ session, readOnly, active = true, surface = "
-           transport={live.state.transport}
-           armAgentClipboard={armAgentClipboard}
-           connected={live.state.connected}
-+          isOwner={live.state.isOwner}
-           active={active}
-           reading={live.state.reading}
-           sendResize={live.sendResize}
-```
-
-**File**: `web/src/components/MobileLiveTerminal.tsx` (modified, +24/-4)
-```diff
-@@ -65,6 +65,8 @@ export interface MobileLiveTerminalProps {
-   /** Arms the parent's gesture-bound clipboard write before an agent selection release crosses the socket. */
-   armAgentClipboard?: () => void;
-   connected: boolean;
-+  /** This view sizes the pane; in any other the pane's width is unknown. */
-+  isOwner: boolean;
-   active: boolean;
-   /** Off the live edge: the capture window is widened and the jump-to-latest button shows. */
-   reading: boolean;
-@@ -141,6 +143,7 @@ export function MobileLiveTerminal({
-   transport,
-   armAgentClipboard,
-   connected,
-+  isOwner,
-   active,
-   reading,
-   sendResize,
-@@ -181,6 +184,18 @@ export function MobileLiveTerminal({
-   }
-   const scrollerRef = useRef<HTMLDivElement>(null);
- 
-+  // The pane width last sent when each frame came: a resize shows only in a later frame.
-+  const [paneCols, setPaneCols] = useState(0);
-+  // Another view may have sized a frame that came before control changed hands, so its width is unknown from then on.
-+  const [control, setControl] = useState({
-+    isOwner,
-+    frameBefore: null as LiveFrame | null,
-+    frameCols: new WeakMap<LiveFrame, number>(),
-+  });
-+  if (control.isOwner !== isOwner) setControl({ isOwner, frameBefore: streamFrame, frameCols: new WeakMap() });
-+  const { frameBefore, frameCols } = control;
-+  if (isOwner && streamFrame && streamFrame !== frameBefore && paneCols > 0 && !frameCols.has(streamFrame))
-+    frameCols.set(streamFrame, paneCols);
-   // A selection holds the painted frame.
-   const absorbExposedHistory = useCallback(
-     (held: LiveFrame | null, next: LiveFrame | null) => {
-@@ -191,9 +206,12 @@ export function MobileLiveTerminal({
-       // A frame too short for the whole prefix (scrollback cleared mid-selection) would refold forever.
-       if (older <= 0 || older > nextLines.length) return null;
-       const wrapped = (next.wrapped ?? []).filter((i) => i < older).concat((held.wrapped ?? []).map((i) => i + older));
--      return { ...held, lines: nextLines.slice(0, older).concat(heldLines), wrapped };
-+      const merged = { ...held, lines: nextLines.slice(0, older).concat(heldLines), wrapped };
-+      const cols = frameCols.get(held);
-+      if (cols) frameCols.set(merged, cols);
-+      return merged;
-     },
--    [reading],
-+    [reading, frameCols],
-   );
-   const shiftSelect = useShiftSelection(scrollerRef);
-   // Held from a Shift press, so no repaint moves the pressed text before the drag reaches it.
-@@ -250,14 +268,15 @@ export function MobileLiveTerminal({
-     () => new WeakMap<AnsiSegment[], { cols: number; rows: AnsiSegment[][]; key: string }>(),
-   );
-   const [runCache] = useState((): WrappedRunCache => new WeakMap());
-+  const rowCols = frame ? frameCols.get(frame) : undefined;
-   const visual = useMemo(() => {
-     const cols = renderCols > 0 ? renderCols : Number.POSITIVE_INFINITY;
-     const rows: AnsiSegment[][] = [];
-     const lineStartRow: number[] = new Array(lines.length);
-     const keys: string[] = new Array(lines.length);
-     const source: Array<{ line: number; wrap: number }> = [];
-     // Wrapped runs link as one line; a run's rows keep their identity while its lines do.
--    const runs = linkifyWrappedRuns(lines, frame?.wrapped, runCache, cols);
-+    const runs = linkifyWrappedRuns(lines, frame?.wrapped, runCache, rowCols || cols);
-     for (let i = 0; i < lines.length; i++) {
-       const line = lines[i]!;
-       const run = runs.get(i);
-@@ -277,7 +296,7 @@ export function MobileLiveTerminal({
-     }
-     const screenStart = Math.max(0, lines.length - (frame?.rows ?? 0));
-     return { keys, rows, lineStartRow, source, screenStart };
--  }, [lines, frame?.rows, frame?.wrapped, renderCols, wrapCache, runCache]);
-+  }, [lines, frame?.rows, frame?.wrapped, rowCols, renderCols, wrapCache, runCache]);
-   const screenRows = frame?.rows ?? 0;
-   const spacerLines = Math.max(0, (frame?.history ?? 0) - Math.max(0, lines.length - screenRows));
-   // A full-screen mouse app's scrollback is not capturable: no spacer, no native scroll, wheels go to the app.
-@@ -652,6 +671,7 @@ export function MobileLiveTerminal({
-       if (cols < 20 || rows < 5) return;
-       rowsRef.current = rows;
-       setRenderCols(cols);
-+      setPaneCols(cols);
-       sendResize(cols, rows);
-       if (!readingRef.current) setWindow(rows * LIVE_WINDOW_SCREENS);
-     };
-```
-
-**File**: `web/src/components/__tests__/MobileLiveTerminal.wrappedLinks.test.tsx` (modified, +41/-1)
-```diff
-@@ -8,12 +8,14 @@ vi.mock("../../hooks/useWebSettings", () => ({
-   useWebSettings: () => ({ settings: { mobileFontSize: 14, desktopFontSize: 14 }, update: vi.fn() }),
- }));
- 
--stubElementSize({ clientWidth: () => 240, clientHeight: () => 600 });
-+let width = 240;
-+stubElementSize({ clientWidth: () => width, clientHeight: () => 600 });
- const observers = installResizeObserver();
- 
- beforeEach(() => {
-   vi.useFakeTimers();
-   observers.clear();
-+  width = 240;
- });
- afterEach(() => vi.useRealTimers());
- 
-@@ -55,3 +57,41 @@ it("links a URL Claude Code broke in its prompt, the cursor's row included", ()
-     ["end", href],
-   ]);
- });
-+
-+it("joins a broken URL at the screen's width in a view that does not size the pane", () => {
-+  const lines = ["see https://example.com/abcd", "  end", "$ "];
-+  width = 480;
-+  const view = renderLiveTerminal({ frame: linesFrame(lines, { rows: 3 }), isOwner: false });
-+  observers.settle();
-+  width = 240;
-+  observers.settle();
-+  const anchors = [...view.container.querySelectorAll("a")];
-+  expect(anchors.map((a) => a.getAttribute("href"))).toEqual(Array(2).fill("https://example.com/abcdend"));
-+});
-+
-+it("uses the screen's width for a frame from before the view lost the pane's size, also once it has it again", () => {
-+  width = 480;
-+  const view = renderLiveTerminal({ frame: linesFrame(["$ "], { rows: 3 }) });
-+  observers.settle();
-+  // Another view takes the size, and its resized frame comes before this view hears of it.
-+  const frame = linesFrame(["see https://example.com/abcd", "  end", "$ "], { rows: 3 });
-+  view.rerenderWith({ frame });
-+  view.rerenderWith({ frame, isOwner: false });
-+  width = 240;
-+  observers.settle();
-+  const hrefs = () => [...view.container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-+  expect(hrefs()).toEqual(Array(2).fill("https://example.com/abcdend"));
-+  view.rerenderWith({ frame, isOwner: true });
-+  expect(hrefs()).toEqual(Array(2).fill("https://example.com/abcdend"));
-+});
-+
-+it("keeps the target of a URL while a narrower screen still shows the wider frame's rows", () => {
-+  const lines = ["see https://example.com/abcd", "  run the tests next", "$ "];
-+  width = 480;
-+  const view = renderLiveTerminal({ frame: linesFrame(lines, { rows: 3 }) });
-+  observers.settle();
-+  width = 240;
-+  observers.settle();
-+  const anchors = [...view.container.querySelectorAll("a")];
-+  expect(anchors.map((a) => a.getAttribute("href"))).toEqual(["https://example.com/abcd"]);
-+});
-```
-
-**File**: `web/src/components/__tests__/liveTerminalHarness.tsx` (modified, +1/-0)
-```diff
-@@ -41,6 +41,7 @@ export function liveProps(over: Partial<MobileLiveTerminalProps> = {}): MobileLi
-     frame: liveFrame(),
-     readOnly: false,
-     connected: true,
-+    isOwner: true,
-     active: true,
-     reading: false,
-     sendResize: vi.fn(),
-```
-
----
-
-### Incident Patch 3: `697921f5` (2026-12-27)
-**Commit Message**: fix(speech): keep My words right after a slow answer (#8068)
-
-* fix(speech): keep My words right after a slow answer
-
-- A deadline that passes while the answer is read is no longer taken for a Daemon without My words.
-- A delete without an answer reads the list again, and offers Undo if the word is gone.
-- A draft holds only the fields typed in, so it cannot bring back what a save changed meanwhile.
-- The two focus-only tests move to the browser suite, and the queue test waits until Undo is offered.
-- The API docs name the limits of the list.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(speech): keep removing the Speech connection working in Safari
-
-- Know a body that is not JSON by the error's name: Safari's error for an empty answer looked like a lost connection.
-- Keep the code of a refusal whose body breaks off.
-- Look in the list after any change to My words without an answer, not only a delete, and wait 5 seconds for it.
-- A word whose capitals changed elsewhere does not count as deleted.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(speech): judge a My words save without an answer as the Daemon does
-
-- A rename counts as saved only once the old wor
-
-**File**: `docs/api.md` (modified, +1/-1)
-```diff
-@@ -203,7 +203,7 @@ response carries the sign-in. All of it answers `403` in CityHall mode.
- | `PUT /api/speech` | Body `{"provider": "own" \| "openai" \| "elevenlabs" \| "xai", "address"?, "model"?, "sign_in"?}`. `sign_in` is `{"kind": "none"}`, `{"kind": "key", "key"}`, `{"kind": "basic", "user", "password"}` or `{"kind": "header", "name", "value"}`; without it the saved one is kept while provider and address stay the same. An address needs no scheme, port or `/v1`. The connection is tested and saved only when it works: `{"connection", "seconds"}`. Needs an elevated session and a read-write Daemon. |
- | `DELETE /api/speech` | Forgets the connection and its sign-in (`204`). Same requirements as `PUT`. |
- | `GET /api/speech/words` | My words, newest first: `{"words": [{"word", "heard"}], "hinted"}`. `heard` lists what is always replaced by `word`. They apply only to the user's own server: the `hinted` words used last, up to 50 of them and 400 characters, go along as hints, and the replacements run on every answer, in any case and as whole words; Korean letters may follow, and in Chinese, Japanese, Thai and other scripts without spaces between words they run anywhere. A list that cannot be read is skipped, and the text comes back as heard. A cloud provider gets none of it; a plugin page the user dictates into gets the text with the replacements. Refused on a read-only Daemon. |
--| `PUT /api/speech/words` | Body `{"word", "heard"?, "replaces"?}` adds a word, or edits the one named by `replaces`. `heard` is the whole list of texts to replace: without it, as with `[]`, none are kept. Answers like `GET`. `400` with a `message` when the word is already in the list, another word already replaces it or the same text, it would replace another word in the list, the word named by `replaces` is gone, or the list is full. Needs a read-write Daemon. |
-+| `PUT /api/speech/words` | Body `{"word", "heard"?, "replaces"?}` adds a word, or edits the one named by `replaces`. `heard` is the whole list of texts to replace: without it, as with `[]`, none are kept. Answers like `GET`. `400` with a `message` when the word is already in the list, another word already replaces it or the same text, it would replace another word in the list, the word named by `replaces` is gone, or a limit is passed: 1,000 words, 20 texts per word, 50 characters each. Needs a read-write Daemon. |
- | `DELETE /api/speech/words` | Body `{"word"}`. Answers like `GET`. Same requirement as `PUT`. |
- | `POST /api/speech/transcriptions` | The body is a WAV file of at most 10 MB. `AoE-Speech-Hints` may carry words to expect, one per line, percent-encoded; the Daemon puts My words before them and common developer words such as worktree and rebase after them. `AoE-Speech-Provider` may name the `provider` the recording began with; once another one is connected, the request is refused with `speech_changed` and no sound leaves the Daemon. Answers `{"text"}`. Nothing of the recording, the hints or the text is stored or logged, apart from when one of My words was last used. Refused on a read-only Daemon. |
- 
-```
-
-**File**: `web/src/components/MyWords.tsx` (modified, +9/-12)
-```diff
-@@ -3,6 +3,7 @@ import { Plus, Search } from "lucide-react";
- 
- import { useBusy } from "../hooks/useBusy";
- import {
-+  cleanSpeechWord,
-   deleteSpeechWord,
-   explainSpeech,
-   fetchSpeechWords,
-@@ -35,13 +36,13 @@ const contains = (text: string, part: string) => text.toLowerCase().includes(par
- /** Where the user was when the answer came: `gone` once the form was closed, `elsewhere` with the focus outside it. */
- type Left = "here" | "elsewhere" | "gone";
- 
--/** What is typed in a row that is not saved yet. */
--type Draft = { word: string; heard: string };
-+/** What is typed in a row that is not saved yet: only the fields typed in, since a save can still change the others. */
-+type Draft = { word?: string; heard?: string };
- 
- function Edit({
-   entry,
-   isNew,
--  draft = { word: entry.word, heard: entry.heard.join(", ") },
-+  draft,
-   onType,
-   onSaved,
-   onDeleted,
-@@ -57,7 +58,7 @@ function Edit({
-   onRestored: (list: SpeechWords) => void;
-   onCancel: () => void;
- }) {
--  const { word, heard } = draft;
-+  const { word = entry.word, heard = entry.heard.join(", ") } = draft ?? {};
-   const [busy, setBusy] = useBusy();
-   const [error, setError] = useState<string | null>(null);
-   const first = useRef<HTMLInputElement>(null);
-@@ -90,7 +91,7 @@ function Edit({
-     const texts = untouched ? entry.heard : heard.split(/[,，、､،]/).filter((text) => text.trim());
-     const result = await saveSpeechWord({ word, heard: texts }, isNew ? undefined : entry.word);
-     setBusy(false);
--    if (result.ok) onSaved(result, left(), word.trim().replace(/\s+/g, " "));
-+    if (result.ok) onSaved(result, left(), cleanSpeechWord(word));
-     else refused(explainSpeech(result));
-   };
-   const remove = async () => {
-@@ -129,7 +130,7 @@ function Edit({
-               autoCapitalize="off"
-               autoCorrect="off"
-               spellCheck={false}
--              onChange={(e) => onType({ word: e.target.value, heard })}
-+              onChange={(e) => onType({ ...draft, word: e.target.value })}
-             />
-           </label>
-           <label>
-@@ -141,7 +142,7 @@ function Edit({
-               autoCapitalize="off"
-               autoCorrect="off"
-               spellCheck={false}
--              onChange={(e) => onType({ word, heard: e.target.value })}
-+              onChange={(e) => onType({ ...draft, heard: e.target.value })}
-             />
-           </label>
-         </div>
-@@ -219,11 +220,7 @@ function List({ list, onChange }: { list: SpeechWords; onChange: (list: SpeechWo
-   /** Takes what was typed since a word was sent to the name it was saved under. */
-   const follow = (word: string) => {
-     const from = added?.word ?? editing ?? typed;
--    setDrafts(({ [key]: draft, ...rest }) => ({
--      ...rest,
--      // A draft begun after Cancel still has the old name, and saving it would undo the rename.
--      [`edit ${word}`]: draft?.word === from ? { ...draft, word } : draft,
--    }));
-+    setDrafts(({ [key]: draft, ...rest }) => ({ ...rest, [`edit ${word}`]: draft }));
-     setOpen((now) => {
-       if (now && "word" in now) return now.word === editing ? { ...now, word } : now;
-       return now && (now.added ?? now.adding) === from ? { ...now, added: word } : now;
-```
-
-**File**: `web/src/components/__tests__/MyWords.test.tsx` (modified, +92/-29)
-```diff
-@@ -174,17 +174,17 @@ it("sends a change once the one before it is answered, so the newest list stays"
-     http.delete("*/api/speech/words", () => HttpResponse.json({ words: [nginx], hinted: 1 })),
-     http.put("*/api/speech/words", () => new Promise<Response>((resolve) => waiting.push(resolve))),
-   );
--  let undo: () => unknown = () => {};
-+  let undo: (() => unknown) | undefined;
-   toastBus.handler = { error: vi.fn(), info: vi.fn(), infoAction: (_, __, act) => ((undo = act), () => {}) };
-   render(<MyWords />);
-   fireEvent.click(await screen.findByRole("button", { name: "Edit merge" }));
-   fireEvent.click(screen.getByRole("button", { name: "Delete" }));
--  await waitFor(() => expect(rows()).toEqual(["Edit nginx"]));
-+  await waitFor(() => expect(undo).toBeDefined());
- 
-   const fetched = vi.spyOn(window, "fetch");
-   fireEvent.click(screen.getByRole("button", { name: "Edit nginx" }));
-   fireEvent.click(screen.getByRole("button", { name: "Save" }));
--  undo();
-+  undo!();
-   await waitFor(() => expect(waiting).toHaveLength(1));
-   // Undo asked too, but its request waits.
-   expect(fetched).toHaveBeenCalledOnce();
-@@ -282,6 +282,14 @@ it.each([
-   expect(await screen.findByText(message)).toBeTruthy();
- });
- 
-+it("does not take a deadline that passes within the answer for an older Daemon", async () => {
-+  const late = new DOMException("The body took too long.", "TimeoutError");
-+  const cut = new Response(new ReadableStream({ pull: (body) => body.error(late) }));
-+  vi.spyOn(window, "fetch").mockResolvedValueOnce(cut);
-+  render(<MyWords />);
-+  expect(await screen.findByText("Could not reach the Daemon.")).toBeTruthy();
-+});
-+
- /** Answers each change only when the test says so. */
- const slowly = (sent: unknown[] = []) => {
-   const waiting: ((answer: Response) => void)[] = [];
-@@ -321,25 +329,6 @@ it("goes on as an edit when a word is added while its form is open again", async
-   expect(sent.at(-1)).toEqual({ word: "zsh", heard: ["z shell"], replaces: "zsh" });
- });
- 
--it("leaves the focus where the user put it while a change was on its way", async () => {
--  const words = ["merge", "nginx"].map((word) => ({ word, heard: [] as string[] }));
--  server.use(listed(...words));
--  const answer = slowly();
--  render(<MyWords />);
--  for (const [button, left] of [
--    ["Save", words],
--    ["Delete", words.slice(1)],
--  ] as const) {
--    fireEvent.click(await screen.findByRole("button", { name: "Edit merge" }));
--    press(button);
--    const filter = screen.getByRole("button", { name: /^Replacing/ });
--    filter.focus();
--    await answer(...left);
--    await waitFor(() => expect(screen.queryByLabelText("Word")).toBeNull());
--    expect(document.activeElement).toBe(filter);
--  }
--});
--
- it("keeps an open row under Replacing when an earlier save takes its last replacement", async () => {
-   const words = [
-     { word: "merge", heard: ["murge, twice"] },
-@@ -391,13 +380,6 @@ it("shows a change that is answered after the list was closed and opened again,
-   await waitFor(() => expect(rows()).toEqual(["Edit merge", "Edit nginx"]));
- });
- 
--it("moves the focus to the first new row on Show all", async () => {
--  server.use(listed(...Array.from({ length: 14 }, (_, n) => ({ word: `term${n + 10}`, heard: [] }))));
--  render(<MyWords />);
--  fireEvent.click(await screen.findByRole("button", { name: "Show all 14" }));
--  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Edit term22" }));
--});
--
- it("gives up on a change without an answer, and lets the next one through", async () => {
-   const words = [{ word: "merge", heard: [] }];
-   server.use(listed(...words));
-@@ -406,6 +388,7 @@ it("gives up on a change without an answer, and lets the next one through", asyn
-   fireEvent.click(await screen.findByRole("button", { name: "Edit merge" }));
-   const deadline = new AbortController();
-   vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(deadline.signal);
-+  fireEvent.change(heardField(), { target: { value: "murge" } });
-   press("Save");
-   await screen.findByRole("group");
-   await waitFor(() => expect(AbortSignal.timeout).toHaveBeenCalled());
-@@ -415,3 +398,83 @@ it("gives up on a change without an answer, and lets the next one through", asyn
-   await answer(...words);
-   await waitFor(() => expect(screen.queryByLabelText("Word")).toBeNull());
- });
-+
-+it("keeps what a save changed when only the word was typed before its answer", async () => {
-+  const nginx = { word: "nginx", heard: [] };
-+  const sent: unknown[] = [];
-+  server.use(listed({ word: "merge", heard: [] }, nginx));
-+  const answer = slowly(sent);
-+  render(<MyWords />);
-+  fireEvent.click(await screen.findByRole("button", { name: "Edit merge" }));
-+  fireEvent.change(heardField(), { target: { value: "murge" } });
-+  press("Save");
-+  press("Edit nginx");
-+  press("Edit merge");
-+  press("Cancel");
-+  press("Edit merge");
-+  fireEvent.change(screen.getByLabelText("Word"), { target: { value: "Merge" } });
-+  await answer({ 
-```
-
-**File**: `web/src/lib/api.test.ts` (modified, +35/-0)
-```diff
-@@ -2184,3 +2184,38 @@ describe("closing a home tab after another page started a newer shell with its n
-     vi.restoreAllMocks();
-   });
- });
-+
-+it("takes an empty answer for a removed Speech connection, in Safari too", async () => {
-+  const empty = new Response(null, { status: 204 });
-+  // Safari's error for a body that is not JSON.
-+  empty.json = () => Promise.reject(new DOMException("", "SyntaxError"));
-+  fetchSpy.mockResolvedValueOnce(empty);
-+  expect(await api.forgetSpeech()).toEqual({ ok: true });
-+});
-+
-+it("keeps the code of a Speech refusal whose body breaks off", async () => {
-+  const cut = new ReadableStream({ pull: (body) => body.error(new TypeError("network error")) });
-+  fetchSpy.mockResolvedValueOnce(new Response(cut, { status: 409, headers: { "AoE-Error-Code": "speech_changed" } }));
-+  expect(await api.transcribeSpeech(new Blob(), [], "own")).toMatchObject({ ok: false, code: "speech_changed" });
-+});
-+
-+const speechWord = (word: string, ...heard: string[]) => ({ word, heard });
-+it.each([
-+  ["a rename that another word stood in for", ["beta"], "alpha", [["alpha"], ["beta"]], false],
-+  ["a rename that went through", ["beta"], "alpha", [["beta"]], true],
-+  ["a rename in capitals only", ["Alpha"], "alpha", [["Alpha"]], true],
-+  ["texts the Daemon keeps apart", ["odos", "ΟΔΟΣ", "οδος"], undefined, [["odos", "ΟΔΟΣ", "οδος"]], true],
-+  ["spaces as the Daemon counts them", ["a\u0085b", "\uFEFFc"], undefined, [["a b", "\uFEFFc"]], true],
-+] as const)("judges a save of My words without an answer by the list: %s", async (_, sent, replaces, list, ok) => {
-+  fetchSpy.mockRejectedValueOnce(new TypeError("network error"));
-+  const words = list.map(([word, ...heard]) => speechWord(word, ...heard));
-+  fetchSpy.mockResolvedValueOnce(json({ words, hinted: words.length }));
-+  const [word, ...heard] = sent;
-+  expect((await api.saveSpeechWord(speechWord(word, ...heard), replaces)).ok).toBe(ok);
-+});
-+
-+it("counts a delete without an answer as done while a word the Daemon keeps apart is left", async () => {
-+  fetchSpy.mockRejectedValueOnce(new TypeError("network error"));
-+  fetchSpy.mockResolvedValueOnce(json({ words: [speechWord("ΟΔΟΣ")], hinted: 1 }));
-+  expect((await api.deleteSpeechWord("οδος")).ok).toBe(true);
-+});
-```
-
-**File**: `web/src/lib/api.ts` (modified, +39/-6)
-```diff
-@@ -5036,20 +5036,45 @@ async function askWords(init: RequestInit): Promise<({ ok: true } & SpeechWords)
- 
- let lastAsked: Promise<unknown> = Promise.resolve();
- /** One at a time: each answer is the whole list, so a late one would bring an old list back. */
--function askWordsInTurn(init: RequestInit) {
-+function askWordsInTurn(init: RequestInit, deadline = SETUP_REQUEST_TIMEOUT_MS) {
-   // With a deadline, so that one without an answer cannot hold back the rest.
--  const asked = lastAsked.then(() => askWords({ ...init, signal: AbortSignal.timeout(SETUP_REQUEST_TIMEOUT_MS) }));
-+  const asked = lastAsked.then(() => askWords({ ...init, signal: AbortSignal.timeout(deadline) }));
-   lastAsked = asked;
-   return asked;
- }
- 
- export const fetchSpeechWords = () => askWordsInTurn({});
- 
-+/** Without an answer a change may still be saved, so `saved` looks for it in the list. */
-+async function changeWords(init: RequestInit, saved: (words: SpeechWord[]) => boolean) {
-+  const answer = await askWordsInTurn(init);
-+  if (answer.ok || answer.code !== null) return answer;
-+  // Shorter, since the user has waited for one deadline already.
-+  const now = await askWordsInTurn({}, 5_000);
-+  return now.ok && saved(now.words) ? now : answer;
-+}
-+
-+/** Letter by letter, as the Daemon does: a whole word would turn a final Σ into another letter. */
-+const lower = (text: string) => Array.from(text, (letter) => letter.toLowerCase()).join("");
-+const sameText = (a: string, b: string) => lower(a) === lower(b);
-+
-+/** Spaces as the Daemon keeps them. `\s` differs from it in U+0085 and U+FEFF. */
-+export const cleanSpeechWord = (text: string) => text.replace(/\p{White_Space}+/gu, " ").replace(/^ | $/g, "");
-+
- /** `replaces` is the word as it was before an edit. */
- export const saveSpeechWord = (entry: SpeechWord, replaces?: string) =>
--  askWordsInTurn(jsonInit("PUT", { ...entry, replaces }));
-+  changeWords(jsonInit("PUT", { ...entry, replaces }), (words) => {
-+    // The Daemon drops extra spaces, repeats and the word itself.
-+    const word = cleanSpeechWord(entry.word);
-+    const heard = entry.heard.map(cleanSpeechWord).filter((text) => text !== word);
-+    const kept = heard.filter((text, index) => heard.findIndex((other) => sameText(other, text)) === index);
-+    // The new name can also be another word of the list, and then the rename was not saved.
-+    if (replaces && !sameText(replaces, word) && words.some((known) => sameText(known.word, replaces))) return false;
-+    return words.some((known) => known.word === word && known.heard.join("\n") === kept.join("\n"));
-+  });
- 
--export const deleteSpeechWord = (word: string) => askWordsInTurn(jsonInit("DELETE", { word }));
-+export const deleteSpeechWord = (word: string) =>
-+  changeWords(jsonInit("DELETE", { word }), (words) => !words.some((known) => sameText(known.word, word)));
- 
- export type SpeechText = { ok: true; text: string } | SpeechRefusal;
- 
-@@ -5082,9 +5107,17 @@ export function transcribeSpeech(wav: Blob, hints: string[], provider: string):
- async function askSpeech<T>(url: string, init: RequestInit): Promise<({ ok: true } & T) | SpeechRefusal> {
-   try {
-     const reply = await fetch(url, init);
--    const payload = ((await reply.json().catch(() => null)) as Payload | null) ?? {};
-+    const body = await reply.json().catch((error: Error) => {
-+      // By name, since Safari's error for a body that is not JSON is no `SyntaxError` object.
-+      if (error.name === "SyntaxError" || !reply.ok) return null;
-+      // The deadline passed or the connection broke while the body was read.
-+      throw error;
-+    });
-+    const payload = (body as Payload | null) ?? {};
-     if (reply.ok) return { ok: true, ...(payload as unknown as T) };
--    const code = reply.headers.get("aoe-error-code") ?? stringField(payload, "error") ?? null;
-+    // A 4xx is a refusal, whatever became of its body. A 5xx can come from a proxy after the Daemon did the work.
-+    const unnamed = reply.status < 500 ? "refused" : null;
-+    const code = reply.headers.get("aoe-error-code") ?? stringField(payload, "error") ?? unnamed;
-     return { ok: false, code, message: stringField(payload, "message") ?? null };
-   } catch {
-     return { ok: false, code: null, message: null };
-```
-
-**File**: `web/tests/my-words.spec.ts` (modified, +28/-1)
-```diff
-@@ -1,10 +1,14 @@
-+import type { Route } from "@playwright/test";
- import { test, expect } from "./helpers/mockedTest";
- 
--test("a refused word keeps the focus in its form, and Escape closes only the form", async ({ page }) => {
-+test.beforeEach(async ({ page }) => {
-   const connection = { provider: "own", address: "http://my-desktop:8090", model: "asr", signed_in: false };
-   await page.route("**/api/speech", (r) =>
-     r.fulfill({ json: { connection: { ...connection, live_drafts: true }, local_server: null, cloud_providers: [] } }),
-   );
-+});
-+
-+test("a refused word keeps the focus in its form, and Escape closes only the form", async ({ page }) => {
-   const message = "“pool request” is already replaced by “pull request”";
-   await page.route("**/api/speech/words", (r) =>
-     r.request().method() === "GET"
-@@ -23,3 +27,26 @@ test("a refused word keeps the focus in its form, and Escape closes only the for
-   await expect(row).toBeFocused();
-   await expect(page).toHaveURL(/\/settings\/speech$/);
- });
-+
-+test("a late answer leaves the focus where the user put it, and Show all moves it to the first new row", async ({
-+  page,
-+}) => {
-+  let words = Array.from({ length: 14 }, (_, n) => ({ word: `term${n + 10}`, heard: [] }));
-+  const waiting: Route[] = [];
-+  const answer = (r: Route) => r.fulfill({ json: { words, hinted: words.length } });
-+  await page.route("**/api/speech/words", (r) => (r.request().method() === "GET" ? answer(r) : void waiting.push(r)));
-+  await page.goto("/settings/speech");
-+  const filter = page.getByRole("button", { name: /^Replacing/ });
-+  for (const change of ["Save", "Delete"]) {
-+    await page.getByRole("button", { name: "Edit term10" }).click();
-+    await page.getByRole("button", { name: change, exact: true }).click();
-+    await expect.poll(() => waiting.length).toBe(1);
-+    await filter.focus();
-+    if (change === "Delete") words = words.slice(1);
-+    await answer(waiting.pop()!);
-+    await expect(page.getByLabel("Word", { exact: true })).toHaveCount(0);
-+    await expect(filter).toBeFocused();
-+  }
-+  await page.getByRole("button", { name: "Show all 13" }).click();
-+  await expect(page.getByRole("button", { name: "Edit term23" })).toBeFocused();
-+});
++        (Some(ApiErrorCode::ProfileNotFound), _) =>
++            "That profile does not exist. Run `aoe profile list` to see your profiles.",
++        (Some(ApiErrorCode::RuntimeEpochMismatch), _) =>
++            "The Daemon changed before attach. Nothing was attached. Try again.",
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8250** (closed): feat(docker): let a takeover with another command declare its sandbox login argv (@Seluj78)
-- **PR #8230** (2026-12-27): test(web): wait for the drop marker before releasing a dragged tab (@njbrake)
-- **PR #8227** (2026-12-27): fix(web): wrap compact sidebar counts at larger text sizes (@jerome-benoit)
-- **PR #8226** (2026-12-27): fix(web): preserve keyboard focus when closing sidebar (@jerome-benoit)
-- **PR #8220** (2026-12-27): fix(web): retain prompts with unknown fallback delivery (@jerome-benoit)
-- **PR #8219** (2026-12-27): test(web): keep a cancelled tab drag from clicking the tab (@njbrake)
+- **PR #8462** (2026-12-29): test(plugin): cover sandboxed provider status and its pane fallback (@Seluj78)
+- **PR #8456** (2026-12-29): test: leave no sleep process behind the orphan scan tests (@Raj-Vaghela)
+- **PR #8450** (2026-12-29): fix(cli): let attach wait out the Daemon's own short locks (@njbrake)
+- **PR #8449** (2026-12-29): fix(acp): send text attachments as text resources instead of blobs (@cwrau)
+- **PR #8447** (2026-12-29): fix(web): use platform-specific path separator in env isolation check (@PedroCostinha)
+- **PR #8443** (2026-12-29): chore(plugins): pin featured plugin releases for agent-of-empires.desks (@agent-of-empires-bot)
 
 ---
 
@@ -3479,13 +3320,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): show a one-time code for a new device
+## X. cli): let attach wait out the Daemon's own short locks
 
 **RULE**:
 When implementing operations in `docs/api.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `86f4feb3`: tui): show a one-time code for a new device. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c455657a`: cli): let attach wait out the Daemon's own short locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/api.md`.
@@ -3493,36 +3334,20 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Device sign-in
-
-A new device signs in with a one-time code that a signed-in browser or the TUI shows; see
-[Adding a device](guides/web-dashboard.md#authentication). It calls these two routes without any
-credentials. `device_binding_secret` is 32 random bytes in base64url that the device makes and keeps:
-the code, and then the login, work only with it.
-
-| Endpoint | Description |
-| --- | --- |
-| `POST /api/login/device/claim` | Body `{"code", "device_binding_secret"}`. Ties the code to this device: `{"number"}`, which the person compares on both devices. The same device may claim again until Allow and gets the same number; no other device can. |
-| `POST /api/login/device/collect` | Body `{"code", "device_binding_secret", "finish"?}`. `202` `{"ok": false}` while the code waits for Allow, then `200` `{"ok": true}`. Only `"finish": true` signs the device in and sets the login cookie; without it the answer just says whether it may. |
-
-Each step has its own time limit:
-
-| Step | Limit |
-| --- | --- |
-| Claim | 2 minutes after the code was made |
-| Allow | 2 minutes after the first claim |
-| Collect | What is left of those 2 minutes after Allow, at least 30 seconds |
-| Collect again, w
+Once a Session is selected, the Daemon tries again for up to one second
+while a lock it needs is taken, and checks the Session anew each time. If
+the lock stays taken, it answers `409 lifecycle_locked`. The CLI does not
+retry that.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+It does not retry `409 lifecycle_locked`, which can follow selection.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `86f4feb3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c455657a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

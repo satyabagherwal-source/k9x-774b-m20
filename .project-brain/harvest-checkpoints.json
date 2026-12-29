@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T23:32:07.360Z",
+  "last_updated": "2026-12-29T23:46:53.418Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
-      "verified_at": "2026-12-29T15:48:27.969Z",
+      "content_hash": "ed3c26ac0d45c830e82062a52f83d239a67e4d366f7c366c603ea0e934c5c4f3",
+      "verified_at": "2026-12-29T23:46:53.417Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T15:48:27.969Z"
+      "last_updated": "2026-12-29T23:46:53.417Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
-      "verified_at": "2026-12-27T23:32:32.440Z",
+      "content_hash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
+      "verified_at": "2026-12-29T23:46:43.412Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:32:32.440Z"
+      "last_updated": "2026-12-29T23:46:43.412Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -12771,14 +12771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tauri-apps-tauri",
-      "content_hash": "29a14ae38e9ce92603c4bb795990436a60802efd4a57e53e3ac67763294a0d43",
-      "verified_at": "2026-12-22T23:40:43.779Z",
+      "content_hash": "052582b4219281a2d4d069f5267058d8a5f208b05be414402cf72d5e7c85ce27",
+      "verified_at": "2026-12-29T23:46:48.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T23:40:43.779Z"
+      "last_updated": "2026-12-29T23:46:48.469Z"
     },
     "oliviertassinari/react-swipeable-views": {
       "repository": "oliviertassinari/react-swipeable-views",
@@ -15411,14 +15411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dubzzz-fast-check",
-      "content_hash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
-      "verified_at": "2026-12-21T21:25:54.642Z",
+      "content_hash": "1423d616dc2685fb0b8f987eea55fb63406676ceffc20f8e1091a8ce8ab0914c",
+      "verified_at": "2026-12-29T23:46:45.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:25:54.642Z"
+      "last_updated": "2026-12-29T23:46:45.871Z"
     },
     "react/react-native": {
       "repository": "react/react-native",

@@ -4,22 +4,22 @@
 {
   "source_repository": "tauri-apps/tauri",
   "source_url": "https://github.com/tauri-apps/tauri",
-  "source_version": "cb1e194f",
+  "source_version": "c85537e4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T23:40:44.304Z",
+  "timestamp": "2026-12-29T23:46:48.882Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tauri-apps-tauri",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `cb1e194f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T23:40:44.304Z`  
+> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `c85537e4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T23:46:48.882Z`  
 > **Learning ID**: `learn-github-tauri-apps-tauri`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tauri-apps/tauri` (Commit: `cb1e194f`)
+- **Target Repository**: `tauri-apps/tauri` (Commit: `c85537e4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T23:40:41.385Z  
+> **Harvest Timestamp**: 2026-12-29T23:46:46.256Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113985 stars
+- **Stars / Engagement**: 114358 stars
 
 ---
 
@@ -1174,14 +1174,14 @@ impl CommandExt for Command {
     self.stdout(os_pipe::dup_stdout()?);
     self.stderr(os_pipe::dup_stderr()?);
     let program = self.get_program().to_string_lossy().into_owned();
-    log::debug!(action = "Running"; "Command `{} {}`", program, self.get_args().map(|arg| arg.to_string_lossy()).fold(String::new(), |acc, arg| format!("{acc} {arg}")));
+    log::debug!(action = "Running"; "Command `{} {}`", program, self.get_args().map(|arg| arg.to_string_lossy()).collect::<Vec::<_>>().join(" "));
 
     self.status()
   }
 
   fn output_ok(&mut self) -> crate::Result<Output> {
     let program = self.get_program().to_string_lossy().into_owned();
-    log::debug!(action = "Running"; "Command `{} {}`", program, self.get_args().map(|arg| arg.to_string_lossy()).fold(String::new(), |acc, arg| format!("{acc} {arg}")));
+    log::debug!(action = "Running"; "Command `{} {}`", program, self.get_args().map(|arg| arg.to_string_lossy()).collect::<Vec::<_>>().join(" "));
 
     self.stdout(Stdio::piped());
     self.stderr(Stdio::piped());
@@ -1937,7 +1937,10 @@ impl CapabilityFile {
     let path = path.as_ref();
     let capability_file =
       std::fs::read_to_string(path).map_err(|e| super::Error::ReadFile(e, path.into()))?;
-    let ext = path.extension().unwrap().to_string_lossy().to_string();
+    let ext = path
+      .extension()
+      .map(|e| e.to_string_lossy().to_string())
+      .unwrap_or_default();
     let file: Self = match ext.as_str() {
       "toml" => toml::from_str(&capability_file)?,
       "json" => serde_json::from_str(&capability_file)?,
@@ -1963,7 +1966,6 @@ impl<'de> Deserialize<'de> for CapabilityFile {
         }
 
         let value: serde_json::Map<String, serde_json::Value> = map.deserialize()?;
-        if value.contains_key("capabilitie
 ```
 
 ### Core Architecture Module: `crates/tauri-utils/src/acl/identifier.rs`
@@ -2287,13 +2289,11 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16877** (2026-12-22): **fix(bundler): pass relative path to cp --parents in linuxdeploy gtk plugin**
-  *Symptoms*: In `crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gtk.sh`, `copy_tree` passes an absolute path (such as `/usr/share/glib-2.0/schemas`) directly to `cp --archive --parents --target-directory="$dst"`.  On distributions shipping `uutils/coreutils <= 0.13.0` (e.g. Ubuntu 26.10), `cp --parents` joins the source path onto `--target-directory` using `Path::join`, which drops `$dst` when the source starts with `/` and causes `cp` to fail with `are the same file`. (Fixed upstream after `0.13.0` in uutils/coreutils@47c66a0.)  This updates `copy_tree` to `pushd /` and strip leading slashes from absolute source paths before calling `cp --parents` (matching the relative-path approach already used by `copy_lib_tree`), while keeping relative inputs unchanged.  Closes #16866 
+- **Issue #16929** (2026-12-28): **[feat] [v3][CEF] Support 120 Hz ProMotion displays on macOS**
+  *Symptoms*: ### Describe the problem  Can a standard Tauri 3 CEF window on macOS already render above 60 fps on a ProMotion display? A 60 fps limit on `requestAnimationFrame` would halve the opportunities to redraw a canvas terminal during fast scrolling on a 120 Hz screen. I have not benchmarked the CEF alpha.  ### Describe the solution you would like  Please let foreground CEF windows follow the active display’s refresh rate while respecting adaptive refresh and macOS power settings. One way to verify this is to measure `requestAnimationFrame` intervals during continuous canvas animation while moving the window between 60 Hz and 120 Hz displays.  If this already works, please document the tested configuration. Otherwise, please consider a supported way to enable it.  ### Alternatives considered  Changing private WKWebView preferences relies on undocumented Apple APIs. I would prefer an officially supported option.  ### Additional context  A maintainer [suggested revisiting this with CEF](https://github.com/tauri-apps/tauri/issues/13978#issuecomment-3173678989).
 
-- **Issue #16872** (2026-12-21): **fix(cli): hide private key in `tauri signer sign --help`**
-  *Symptoms*: Fix https://github.com/tauri-apps/tauri/security/advisories/GHSA-mjp2-7478-7788
-  **Post-Mortem & Fix Analysis**:
-  > <!-- Covector Action --> <!-- Covector Action --> ### Package Changes Through fc9314c2715f0fa1e89ac2f5f41e03e351d3bb19 There are 7 changes which include tauri-codegen with patch, tauri with patch, @tauri-apps/cli with patch, tauri-cli with patch, tauri-utils with patch, tauri-build with patch, tauri-bundler with patch  <details> <summary><i>Planned Package Versions</i></summary>  The following package releases are the planned based on the context of changes in this pull request. | package | current | next |   |----|----|----| | tauri-utils | 2.11.1 | 2.11.2 |  tauri-bundler | 2.11.1 | 2.11.2 |  tauri-runtime | 2.13.1 | 2.13.2 |  tauri-runtime-wry | 2.14.0 | 2.14.1 |  tauri-codegen | 2.8.1 | 2.8.2 |  tauri-macros | 2.8.1 | 2.8.2 |  tauri-plugin | 2.8.1 | 2.8.2 |  tauri-build | 2.8.1 | 2.8.2 |  tauri | 2.13.1 | 2.13.2 |  @tauri-apps/cli | 2.13.1 | 2.13.2 |  tauri-cli | 2.13.1 | 2.13.2 |  </details>  [Add another change file through the GitHub UI by following this link.](https://github.co
+- **Issue #16928** (2026-12-28): **[feat] [v3][CEF] Support and verify high refresh rates on macOS ProMotion displays (120 Hz)**
+  *Symptoms*: ### Describe the problem  In a terminal app, smooth scrolling through long output and dragging split panes both depend on how often the webview can draw. On a 120 Hz MacBook Pro display, a 60 Hz limit on `requestAnimationFrame` gives a canvas-based terminal only half as many opportunities to redraw.  The earlier WKWebView discussion in #13978 [suggested revisiting this with CEF](https://github.com/tauri-apps/tauri/issues/13978#issuecomment-3173678989). Could the Tauri 3 team verify high refresh rate support in a regular, windowed CEF webview on macOS? I haven't measured the CEF alpha myself, so I don't know whether it already works by default.  ### Describe the solution you'd like  Let foreground CEF windows follow the active display's refresh rate, including ProMotion up to 120 Hz, while respecting macOS power management and adaptive refresh rates.  A useful check would be to run a continuous canvas animation in a visible window, measure frame intervals with `requestAnimationFrame`, then move the window between a 60 Hz display and a ProMotion display. Can callbacks go above 60 fps under active animation and adjust when the window changes displays?  If this already works out of the box, a short note in the CEF docs confirming the tested configuration would be enough. If the runtime limits the frame rate, please consider lifting that limit or exposing a supported way to opt in.  ### Alternatives considered  Changing private WKWebView preferences depends on undocumented Apple A
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2310,285 +2310,338 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1df0c180` (2026-12-22)
-**Commit Message**: fix(runtime-wry): release the window store before native teardown (#16844)
+### Incident Patch 1: `3da58562` (2026-12-23)
+**Commit Message**: fix(cli): return an error instead of panicking when the app has no version (#16883)
 
-WebView2 can dispatch messages while closing a controller. Drop removed
-windows and webviews after releasing the store so those messages can
-access it again.
+* fix(cli): return an error instead of panicking when the app has no version
 
-Keep the store borrow and dispatcher lock out of the native reparent
-call. Recheck the destination and look up the webview by ID afterwards
-in case the window list changed.
+* chore: remove the test and merge the change files
 
-Closes #16811
-
-**File**: `.changes/runtime-wry-window-teardown.md` (added, +6/-0)
+**File**: `.changes/cli-missing-project-error.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,6 @@
-+---
-+tauri: "patch:bug"
-+tauri-runtime-wry: "patch:bug"
-+---
-+
-+Fix a panic when native callbacks access windows during window or webview teardown, for example when WebView2 closes a controller on Windows.
+@@ -3,4 +3,4 @@
+ "@tauri-apps/cli": patch:bug
+ ---
+ 
+-Commands run outside of a Tauri project now fail with an error message instead of panicking, which aborted the process in release builds.
++Commands run outside of a Tauri project, or in an app that sets no version in `tauri.conf.json` or `Cargo.toml`, now fail with an error message instead of panicking, which aborted the process in release builds.
 ```
 
-**File**: `crates/tauri-runtime-wry/src/lib.rs` (modified, +61/-30)
+**File**: `crates/tauri-cli/src/interface/rust.rs` (modified, +8/-6)
 ```diff
-@@ -464,6 +464,16 @@ pub enum ActiveTracingSpan {
+@@ -1082,19 +1082,21 @@ impl RustAppSettings {
+       .workspace
+       .and_then(|v| v.package);
  
- pub struct WindowsStore(pub RefCell<BTreeMap<WindowId, WindowWrapper>>);
+-    let version = config.version.clone().unwrap_or_else(|| {
+-      cargo_package_settings
++    let version = match config.version.clone() {
++      Some(version) => version,
++      None => cargo_package_settings
+         .version
+         .clone()
+-        .expect("Cargo manifest must have the `package.version` field")
++        .context(
++          "The app version is not set, add `version` to tauri.conf.json or to the `[package]` section of Cargo.toml",
++        )?
+         .resolve("version", || {
+           ws_package_settings
+             .as_ref()
+             .and_then(|p| p.version.clone())
+             .context("Couldn't inherit value for `version` from workspace")
+-        })
+-        .expect("Cargo project does not have a version")
+-    });
++        })?,
++    };
  
-+impl WindowsStore {
-+  fn remove_window(&self, id: WindowId) -> bool {
-+    // Dropping a webview can dispatch native messages (e.g. WebView2's Close)
-+    // that access the store again. End the borrow before dropping the window.
-+    // See https://github.com/tauri-apps/tauri/issues/16811
-+    let removed = self.0.borrow_mut().remove(&id);
-+    removed.is_some()
-+  }
-+}
-+
- // Deliberately does not borrow the inner `RefCell`: formatting can happen re-entrantly
- // while the store is already borrowed (e.g. from an event loop callback),
- // which would panic with "already borrowed".
-@@ -1699,9 +1709,14 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
- 
-   fn close(&self) -> Result<()> {
-     self.run_on_main_thread_with_webview(|_, webview, windows, window_id| {
--      if let Some(window) = windows.0.borrow_mut().get_mut(&window_id) {
--        window.webviews.retain(|w| w.0.id != webview.0.id);
--      }
-+      // Release the store before dropping the webview.
-+      // See https://github.com/tauri-apps/tauri/issues/16811
-+      let removed = windows
-+        .0
-+        .borrow_mut()
-+        .get_mut(&window_id)
-+        .and_then(|w| w.take_webview(webview.0.id));
-+      drop(removed);
-     })
-   }
- 
-@@ -1788,15 +1803,14 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
- 
-   #[cfg(desktop)]
-   fn reparent(&self, new_parent_window_id: WindowId) -> Result<()> {
--    let mut current_window_id = self.window_id.lock().unwrap();
+     let package_settings = PackageSettings {
+       product_name: config
+```
+
+**File**: `crates/tauri-cli/tests/missing_project.rs` (removed, +0/-27)
+```diff
+@@ -1,27 +0,0 @@
+-// Copyright 2019-2024 Tauri Programme within The Commons Conservancy
+-// SPDX-License-Identifier: Apache-2.0
+-// SPDX-License-Identifier: MIT
 -
--    let window_id_before_reparent = *current_window_id;
-+    let current_window_id = self.window_id.clone();
-     let webview_id = self.webview_id;
-     self
-       .context
-       .run_on_main_thread_with_event_loop_blocking(move |_, windows| {
--        let mut windows = windows.0.borrow_mut();
--        let new_parent = windows
-+        let source_id = *current_window_id.lock().unwrap();
-+        let store = windows.0.borrow();
-+        let new_parent = store
-           .get(&new_parent_window_id)
-           .ok_or(Error::FailedToSendMessage)?;
-         let new_parent_window = new_parent.inner.clone().ok_or(Error::FailedToSendMessage)?;
-@@ -1809,15 +1823,13 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
-         ))]
-         let new_parent_gtk_fixed = new_parent.gtk_fixed.clone();
- 
--        let webviews = &mut windows
--          .get_mut(&window_id_before_reparent)
--          .ok_or(Error::FailedToSendMessage)?
--          .webviews;
--        let index = webviews
--          .iter()
--          .position(|webview| webview.0.id == webview_id)
-+        let webview = store
-+          .get(&source_id)
-+          .and_then(|w| w.webviews.iter().find(|w| w.0.id == webview_id))
-+          .cloned()
-           .ok_or(Error::FailedToSendMessage)?;
--        let webview = &webviews[index];
-+        // Release the store in case native reparenting re-enters the dispatcher.
-+        drop(store);
- 
-         #[cfg(target_os = "macos")]
-         let reparent_result = {
-@@ -1847,18 +1859,25 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
-           log::error!("failed to reparent webview: {e}");
-           Error::FailedToSendMessage
-         })?;
--        let webview = webviews.remove(index);
--        windows
-+
-+        // Recheck the destination and source in case they changed during the call.
-+        let mut store = windows.0.borrow_mut();
-+        store
-+          .get(&new_parent_window_id)
-+          .and_then(|w| w.inner.as_ref())
-+          .ok_or(Error::FailedToSendMessage)?;
-+        let moved = store
-+          .get_mut(&source_id)
-+          .and_then(|w| w.take_webview(webview_id))
-+          .ok_or(Error::FailedToSendMessage)?;
-+        store
-           .get_mut(&new_parent_window_id)
-           .unwrap()
-           .webviews
--          .push(webview);
--        Ok::<_, Error>(())
--      })??;
+-use std::process::Command;
 -
--    *current_window_id = new_parent_window_id;
+-#[test]
+-fn commands_fail_without_panicking_outside_a_project() {
+-  let temp_dir = tempfile::tempdir().unwrap();
 -
--    Ok(())
-+          .push(moved);
-+        *current_window_id.lock().unwrap() = new_parent_window_id;
-+        Ok(())
-+      })?
-   }
- 
-   #[cfg(not(desktop))]
-@@ -2643,6 +2662,14 @@ pub struct WindowWrapper {
- }
- 
- impl WindowWrapper {
-+  fn take_webview(&mut self, id: WebviewId) -> Option<WebviewWrapper> {
-+    let index = self
-+      .webviews
-+      .iter()
-+      .position(|webview| webview.0.id == id)?;
-+    Some(self.webviews.remove(index))
-+  }
-+
-   pub fn label(&self) -> &str {
-     &self.label
-   }
-@@ -3965,8 +3992,7 @@ fn handle_event_loop<T: UserEvent>(
-             on_close_requested(callback, window_id, windows);
-           }
-           TaoWindowEvent::Destroyed => {
--            let removed = windows.0.borrow_mut().remove(&window_id).is_some();
--            if removed {
-+            if windows.remove_window(window_id) {
-               let is_empty = windows.0.borrow().is_empty();
-               if is_empty {
-         
+-  for command in ["build", "dev", "bundle", "icon"] {
+-    let output = Command::new(env!("CARGO_BIN_EXE_cargo-tauri"))
+-      .arg(command)
+-      .current_dir(temp_dir.path())
+-      .env_remove("TAURI_APP_PATH")
+-      .output()
+-      .expect("failed to run cargo-tauri");
+-    let stderr = String::from_utf8_lossy(&output.stderr);
+-
+-    // a panic exits with 101, or aborts in release builds
+-    assert_eq!(output.status.code(), Some(1), "`{command}`: {stderr}");
+-    assert!(
+-      stderr.contains("Couldn't recognize the current folder as a Tauri project"),
+-      "`{command}`: {stderr}"
+-    );
+-  }
+-}
 ```
 
 ---
 
-### Incident Patch 2: `9b7ecc6d` (2026-12-21)
-**Commit Message**: fix: `Menu.popup` locks resource table (#16870)
+### Incident Patch 2: `0154e170` (2026-12-28)
+**Commit Message**: fix(acl): avoid panics on unusual capability and permission paths (#16878)
 
-**File**: `.changes/popup-webview-resource-table-deadlock.md` (added, +5/-0)
+* fix(acl): avoid panics on unusual capability and permission paths
+
+`CapabilityFile::load` and `parse_permissions` unwrapped
+`Path::extension`, so a file without an extension panicked instead of
+returning `Error::UnknownCapabilityFormat` / `Error::UnknownPermissionFormat`.
+`parse_permissions` is reachable with arbitrary paths through
+`read_permissions`, which reads them from a JSON list.
+
+`parse_capabilities` and `define_permissions` unwrapped
+`parent().file_name()` when filtering the schema folder, which panicked
+when a path's parent has no file name: directory-less glob matches such
+as `*.json` (empty parent), `../x.json`, or a file at the filesystem
+root. Both now share an `is_in_folder` helper.
+
+* test(acl): remove the tests for unusual paths
+
+**File**: `.changes/acl-capability-load-panics.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+tauri: "patch:bug"
++"tauri-utils": patch:bug
 +---
 +
-+Fix a deadlock calling menu APIs while a popup's open through `Menu.popup`.
++Fix panics when loading capability or permission files without an extension, or when filtering glob matches whose parent has no file name (e.g. `*.json`).
 ```
 
-**File**: `crates/tauri/src/menu/plugin.rs` (modified, +2/-3)
+**File**: `crates/tauri-utils/src/acl/build.rs` (modified, +13/-4)
 ```diff
-@@ -710,14 +710,13 @@ async fn popup<R: Runtime>(
-     .unwrap_or(Some(current_window));
+@@ -6,7 +6,9 @@
  
-   if let Some(window) = window {
--    let resources_table = webview.resources_table();
-     match kind {
-       ItemKind::Menu => {
--        let menu = resources_table.get::<Menu<R>>(rid)?;
-+        let menu = webview.resources_table().get::<Menu<R>>(rid)?;
-         menu.popup_inner(window, at)?;
-       }
-       ItemKind::Submenu => {
--        let submenu = resources_table.get::<Submenu<R>>(rid)?;
-+        let submenu = webview.resources_table().get::<Submenu<R>>(rid)?;
-         submenu.popup_inner(window, at)?;
-       }
-       _ => return Err(crate::Error::UnexpectedMenuKind),
+ use std::{
+   collections::{BTreeMap, HashMap},
+-  env, fs,
++  env,
++  ffi::OsStr,
++  fs,
+   path::{Path, PathBuf},
+ };
+ 
+@@ -51,10 +53,17 @@ const CAPABILITIES_SCHEMA_FOLDER_NAME: &str = "schemas";
+ 
+ const CORE_PLUGIN_PERMISSIONS_TOKEN: &str = "__CORE_PLUGIN__";
+ 
++fn is_in_folder(path: &Path, folder: &str) -> bool {
++  path.parent().and_then(Path::file_name) == Some(OsStr::new(folder))
++}
++
+ fn parse_permissions(paths: Vec<PathBuf>) -> Result<Vec<PermissionFile>, Error> {
+   let mut permissions = Vec::new();
+   for path in paths {
+-    let ext = path.extension().unwrap().to_string_lossy().to_string();
++    let ext = path
++      .extension()
++      .map(|e| e.to_string_lossy().to_string())
++      .unwrap_or_default();
+     let permission_file = fs::read_to_string(&path).map_err(|e| Error::ReadFile(e, path))?;
+     let permission: PermissionFile = match ext.as_str() {
+       "toml" => toml::from_str(&permission_file)?,
+@@ -85,7 +94,7 @@ pub fn define_permissions<F: Fn(&Path) -> bool>(
+     })
+     .filter(|p| filter_fn(p))
+     // filter schemas
+-    .filter(|p| p.parent().unwrap().file_name().unwrap() != PERMISSION_SCHEMAS_FOLDER_NAME)
++    .filter(|p| !is_in_folder(p, PERMISSION_SCHEMAS_FOLDER_NAME))
+     .collect::<Vec<PathBuf>>();
+ 
+   // Files inside `out_dir` are listed relative to it so the list survives the target dir being
+@@ -232,7 +241,7 @@ pub fn parse_capabilities(pattern: &str) -> Result<BTreeMap<String, Capability>,
+     })
+     // filter schema files
+     // TODO: remove this before stable
+-    .filter(|p| p.parent().unwrap().file_name().unwrap() != CAPABILITIES_SCHEMA_FOLDER_NAME)
++    .filter(|p| !is_in_folder(p, CAPABILITIES_SCHEMA_FOLDER_NAME))
+   {
+     match CapabilityFile::load(&path)? {
+       CapabilityFile::Capability(capability) => {
+```
+
+**File**: `crates/tauri-utils/src/acl/capability.rs` (modified, +4/-1)
+```diff
+@@ -270,7 +270,10 @@ impl CapabilityFile {
+     let path = path.as_ref();
+     let capability_file =
+       std::fs::read_to_string(path).map_err(|e| super::Error::ReadFile(e, path.into()))?;
+-    let ext = path.extension().unwrap().to_string_lossy().to_string();
++    let ext = path
++      .extension()
++      .map(|e| e.to_string_lossy().to_string())
++      .unwrap_or_default();
+     let file: Self = match ext.as_str() {
+       "toml" => toml::from_str(&capability_file)?,
+       "json" => serde_json::from_str(&capability_file)?,
 ```
 
 ---
 
-### Incident Patch 3: `0f80b2cf` (2026-12-21)
-**Commit Message**: fix(utils): match inline CSP sources as whole tokens (#16839)
+### Incident Patch 3: `c438aa1a` (2026-12-23)
+**Commit Message**: fix(cli): return an error instead of panicking outside of a Tauri project (#16881)
 
-* fix(utils): match inline CSP sources as whole tokens
-
-* test(utils): cover whitespace variations in inline CSP sources
-
-* fix(utils): revert v1 config change and bump tauri
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.changes/csp-inline-contains.md` (added, +6/-0)
+**File**: `.changes/cli-missing-project-error.md` (added, +6/-0)
 ```diff
 @@ -0,0 +1,6 @@
 +---
-+"tauri": patch:bug
-+"tauri-utils": patch:bug
++"tauri-cli": patch:bug
++"@tauri-apps/cli": patch:bug
 +---
 +
-+Fix `CspDirectiveSources::contains` for inline CSP source lists with a single source and avoid matching tokens that are only a prefix of a longer source.
++Commands run outside of a Tauri project now fail with an error message instead of panicking, which aborted the process in release builds.
 ```
 
-**File**: `crates/tauri-utils/src/config.rs` (modified, +24/-1)
+**File**: `crates/tauri-cli/src/acl/capability/new.rs` (modified, +1/-1)
 ```diff
-@@ -2918,7 +2918,7 @@ impl CspDirectiveSources {
-   /// Whether the given source is configured on this directive or not.
-   pub fn contains(&self, source: &str) -> bool {
-     match self {
--      Self::Inline(s) => s.contains(&format!("{source} ")) || s.contains(&format!(" {source}")),
-+      Self::Inline(s) => s.split_whitespace().any(|token| token == source),
-       Self::List(l) => l.contains(&source.into()),
-     }
-   }
-@@ -6319,6 +6319,29 @@ mod test {
-     );
-   }
+@@ -37,7 +37,7 @@ pub struct Options {
+ }
  
-+  #[test]
-+  fn csp_directive_sources_contains() {
-+    let inline = CspDirectiveSources::Inline("self".into());
-+    assert!(inline.contains("self"));
-+    assert!(!inline.contains("sel"));
+ pub fn command(options: Options) -> Result<()> {
+-  let dirs = crate::helpers::app_paths::resolve_dirs();
++  let dirs = crate::helpers::app_paths::resolve_dirs()?;
+ 
+   let identifier = match options.identifier {
+     Some(i) => i,
+```
+
+**File**: `crates/tauri-cli/src/acl/permission/ls.rs` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ pub struct Options {
+ }
+ 
+ pub fn command(options: Options) -> Result<()> {
+-  let dirs = crate::helpers::app_paths::resolve_dirs();
++  let dirs = crate::helpers::app_paths::resolve_dirs()?;
+ 
+   let acl_manifests_path = dirs
+     .tauri
+```
+
+**File**: `crates/tauri-cli/src/add.rs` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ pub struct Options {
+ }
+ 
+ pub fn command(options: Options) -> Result<()> {
+-  let dirs = crate::helpers::app_paths::resolve_dirs();
++  let dirs = crate::helpers::app_paths::resolve_dirs()?;
+   run(options, &dirs)
+ }
+ 
+```
+
+**File**: `crates/tauri-cli/src/build.rs` (modified, +1/-1)
+```diff
+@@ -90,7 +90,7 @@ pub struct Options {
+ }
+ 
+ pub fn command(mut options: Options, verbosity: u8) -> Result<()> {
+-  let dirs = crate::helpers::app_paths::resolve_dirs();
++  let dirs = crate::helpers::app_paths::resolve_dirs()?;
+ 
+   if options.no_sign {
+     log::warn!("--no-sign flag detected: Signing will be skipped.");
+```
+
+**File**: `crates/tauri-cli/src/bundle.rs` (modified, +1/-1)
+```diff
+@@ -128,7 +128,7 @@ impl From<crate::build::Options> for Options {
+ }
+ 
+ pub fn command(options: Options, verbosity: u8) -> crate::Result<()> {
+-  let dirs = crate::helpers::app_paths::resolve_dirs();
++  let dirs = crate::helpers::app_paths::resolve_dirs()?;
+ 
+   let ci = options.ci;
+ 
+```
+
+**File**: `crates/tauri-cli/src/dev.rs` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@ pub struct Options {
+ }
+ 
+ pub fn command(options: Options) -> Result<()> {
+-  let dirs = crate::helpers::app_paths::resolve_dirs();
++  let dirs = crate::helpers::app_paths::resolve_dirs()?;
+ 
+   let r = command_internal(options, dirs);
+   if r.is_err() {
+```
+
+**File**: `crates/tauri-cli/src/helpers/app_paths.rs` (modified, +19/-11)
+```diff
+@@ -16,6 +16,8 @@ use tauri_utils::{
+   platform::Target,
+ };
+ 
++use crate::{Result, error::Context};
 +
-+    let inline_multi = CspDirectiveSources::Inline("'self' https://tauri.app".into());
-+    assert!(inline_multi.contains("'self'"));
-+    assert!(inline_multi.contains("https://tauri.app"));
-+    assert!(!inline_multi.contains("https://tauri.app.example"));
-+    assert!(!inline_multi.contains("tauri.app"));
-+
-+    let inline_whitespace = CspDirectiveSources::Inline("  'self'\thttps://tauri.app  \n".into());
-+    assert!(inline_whitespace.contains("'self'"));
-+    assert!(inline_whitespace.contains("https://tauri.app"));
-+    assert!(!inline_whitespace.contains("https://tauri.app.example"));
-+    assert!(!inline_whitespace.contains("tauri.app"));
-+
-+    let list = CspDirectiveSources::List(vec!["'self'".into()]);
-+    assert!(list.contains("'self'"));
-+    assert!(!list.contains("sel"));
-+  }
-+
-   #[test]
-   fn window_config_default_same_as_deserialize() {
-     let config_from_deserialization: WindowConfig = serde_json::from_str("{}").unwrap();
+ const TAURI_GITIGNORE: &[u8] = include_bytes!("../../tauri.gitignore");
+ // path to the Tauri app (Rust crate) directory, usually `<project>/src-tauri/`
+ const ENV_TAURI_APP_PATH: &str = "TAURI_APP_PATH";
+@@ -134,20 +136,26 @@ pub fn resolve_tauri_dir() -> Option<PathBuf> {
+   })
+ }
+ 
+-pub fn resolve_dirs() -> Dirs {
+-  let tauri = TAURI_DIR.get_or_init(|| resolve_tauri_dir().unwrap_or_else(|| {
+-    let env_var_name = env_tauri_app_path().is_some().then(|| format!("`{ENV_TAURI_APP_PATH}`"));
+-    panic!("Couldn't recognize the {} folder as a Tauri project. It must contain a `{}`, `{}` or `{}` file in any subfolder.",
+-      env_var_name.as_deref().unwrap_or("current"),
+-      ConfigFormat::Json.into_file_name(),
+-      ConfigFormat::Json5.into_file_name(),
+-      ConfigFormat::Toml.into_file_name()
+-    )
+-  }));
++pub fn resolve_dirs() -> Result<Dirs> {
++  let tauri = match TAURI_DIR.get() {
++    Some(dir) => dir,
++    None => {
++      let dir = resolve_tauri_dir().with_context(|| {
++        let env_var_name = env_tauri_app_path().is_some().then(|| format!("`{ENV_TAURI_APP_PATH}`"));
++        format!("Couldn't recognize the {} folder as a Tauri project. It must contain a `{}`, `{}` or `{}` file in any subfolder.",
++          env_var_name.as_deref().unwrap_or("current"),
++          ConfigFormat::Json.into_file_name(),
++          ConfigFormat::Json5.into_file_name(),
++          ConfigFormat::Toml.into_file_name()
++        )
++      })?;
++      TAURI_DIR.get_or_init(|| dir)
++    }
++  };
+   let frontend = FRONTEND_DIR.get_or_init(|| {
+     resolve_frontend_dir().unwrap_or_else(|| tauri.parent().unwrap().to_path_buf())
+   });
+-  Dirs { tauri, frontend }
++  Ok(Dirs { tauri, frontend })
+ }
+ 
+ pub fn resolve_frontend_dir() -> Option<PathBuf> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16877** (2026-12-22): fix(bundler): pass relative path to cp --parents in linuxdeploy gtk plugin (@k1yr5)
-- **PR #16872** (2026-12-21): fix(cli): hide private key in `tauri signer sign --help` (@Legend-Master)
-- **PR #16870** (2026-12-21): fix: `Menu.popup` locks resource table (@Legend-Master)
-- **PR #16868** (2026-12-21): refactor: move everything in `WebviewWrapper` to a single `Rc` (@Legend-Master)
-- **PR #16865** (2026-12-21): chore(deps): update rust crate resvg to 0.51 (@renovate[bot])
-- **PR #16864** (2026-12-21): docs: csp common mistakes (@Legend-Master)
+- **PR #16927** (2026-12-28): chore(deps): update worker-rs crates to 0.10 (@renovate[bot])
+- **PR #16926** (2026-12-28): chore(deps): bump jackson to 2.23.1 (@Legend-Master)
+- **PR #16925** (2026-12-28): Enable renovate gradle package updates (@Legend-Master)
+- **PR #16909** (closed): fix(utils): avoid panicking on non-finite acl::Value floats (fix #15477) (@Andr1mon)
+- **PR #16904** (closed): fix(api): resolve declarations under Node16 and NodeNext (@Pasukalu)
+- **PR #16900** (closed): fix(bundler): pass -fips to light.exe for FIPS-compliant MSI builds (@k1yr5)
 
 ---
 
@@ -2608,36 +2661,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime-wry): release the window store before native teardown
+## X. cli): return an error instead of panicking when the app has no version
 
 **RULE**:
-When implementing operations in `.changes/runtime-wry-window-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/cli-missing-project-error.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1df0c180`: runtime-wry): release the window store before native teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3da58562`: cli): return an error instead of panicking when the app has no version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/runtime-wry-window-teardown.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/cli-missing-project-error.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-tauri: "patch:bug"
-tauri-runtime-wry: "patch:bug"
----
-
-Fix a panic when native callbacks access windows during window or webview teardown, for example when WebView2 closes a controller on Windows.
+Commands run outside of a Tauri project, or in an app that sets no version in `tauri.conf.json` or `Cargo.toml`, now fail with an error message instead of panicking, which aborted the process in release builds.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Commands run outside of a Tauri project now fail with an error message instead of panicking, which aborted the process in release builds.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1df0c180` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3da58562` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-OIIZ",
-    "timestamp": "2026-12-27T06:22:38.027Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "56ad0b3ea37dce0bce96de1fdb026a36727acc9640787d5c1cb8c8b2c2be1527",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-OWL8",
-    "timestamp": "2026-12-27T06:22:56.252Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "dc58e559de536b2390bd365903a79282597dbc16344aa0ef1101bdf8a792b3b4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-PCRN",
-    "timestamp": "2026-12-27T06:23:17.219Z",
-    "repository": "XiaochangXu/AVBox",
-    "learningId": "learn-github-xiaochangxu-avbox",
-    "contentHash": "4abb37d7172921cab005aa76db53011deb90ff18acbb217ffd1d2aeddf00409e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-7JBH",
-    "timestamp": "2026-12-27T06:37:25.517Z",
-    "repository": "meta-llama/Llama-2-7b",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-    "contentHash": "cc0f8e3033158c13d1b18e17cc654aeaa7a05440ebe09f8a8f168bb09516ada6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-7UHH",
     "timestamp": "2026-12-27T06:37:39.989Z",
     "repository": "sfu-db/connector-x",
@@ -7492,6 +7432,66 @@
     "contentHash": "655b147be429fd0723642168b6437f5672844524285ec709d0d98581c95af535",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-UXC2",
+    "timestamp": "2026-12-29T23:46:43.394Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-UZ8E",
+    "timestamp": "2026-12-29T23:46:45.854Z",
+    "repository": "dubzzz/fast-check",
+    "learningId": "learn-github-dubzzz-fast-check",
+    "contentHash": "1423d616dc2685fb0b8f987eea55fb63406676ceffc20f8e1091a8ce8ab0914c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-V18J",
+    "timestamp": "2026-12-29T23:46:48.451Z",
+    "repository": "tauri-apps/tauri",
+    "learningId": "learn-github-tauri-apps-tauri",
+    "contentHash": "052582b4219281a2d4d069f5267058d8a5f208b05be414402cf72d5e7c85ce27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-V520",
+    "timestamp": "2026-12-29T23:46:53.400Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "ed3c26ac0d45c830e82062a52f83d239a67e4d366f7c366c603ea0e934c5c4f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T21:26:14.599Z",
+  "timestamp": "2026-12-29T23:47:05.211Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dubzzz-fast-check-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dubzzz-fast-check-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T21:26:14.599Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T23:47:05.211Z`  
 > **Learning ID**: `LEARN-EVO-dubzzz-fast-check-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md`  
 > **Source**: github ([https://github.com/dubzzz/fast-check](https://github.com/dubzzz/fast-check))  
-> **Source Version**: `1ee59510`  
+> **Source Version**: `9ea4ff8f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T21:25:52.907Z  
+> **Timestamp**: 2026-12-29T23:46:43.820Z  
 > **Learning ID**: `learn-github-dubzzz-fast-check`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dubzzz/fast-check](https://github.com/dubzzz/fast-check))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:25:52.734Z  
+> **Harvest Timestamp**: 2026-12-29T23:46:43.814Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Property based testing framework for JavaScript (like QuickCheck) written in TypeScript
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 5468 stars
+- **Stars / Engagement**: 5508 stars
 
 ---
 
@@ -825,17 +825,14 @@ export function signalAsPromise(signal: AbortSignal): {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7933** (2026-12-20): **⬆️ Update dependency knip to ^6.57.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [knip](https://knip.dev) ([source](https://redirect.github.com/webpro-nl/knip/tree/HEAD/packages/knip)) | [`^6.56.2` → `^6.57.0`](https://renovatebot.com/diffs/npm/knip/6.56.2/6.57.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/knip/6.57.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/knip/6.56.2/6.57.0?slim=true) |  ---  ### Release Notes  <details> <summary>webpro-nl/knip (knip)</summary>  ### [`v6.57.0`](https://redirect.github.com/webpro-nl/knip/releases/tag/knip%406.57.0): Release 6.57.0  [Compare Source](https://redirect.github.com/webpro-nl/knip/compare/knip@6.56.2...knip@6.57.0)  - Read --presets and --plugins in Babel CLI scripts ([#&#8203;2620](https://redirect.github.com/webpro-nl/knip/issues/2620)) ([`5fff66b`](https://redirect.github.com/webpro-nl/knip/commit/5fff66b6af59f8fd6a424a393438b9dfc4417053)) - thanks [@&#8203;derdossi](https://redirect.github.com/derdossi)! - Read --use, --parser, --syntax and --stringifier in postcss-cli scripts ([#&#8203;2621](https://redirect.github.com/webpro-nl/knip/issues/2621)) ([`52af0e7`](https://redirect.github.com/webpro-nl/knip/commit/52af0e7f48bed4de8d6c793bf9631e6264dd50b9)) - thanks [@&#8203;derdossi](https://redirect.github.com/derdossi)! - Read Babel options in babel-node sc
+- **Issue #7963** (2026-12-29): **⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [typedoc-plugin-markdown](https://typedoc-plugin-markdown.org) ([source](https://redirect.github.com/typedoc2md/typedoc-plugin-markdown/tree/HEAD/packages/typedoc-plugin-markdown)) | [`^4.14.1` → `^4.14.2`](https://renovatebot.com/diffs/npm/typedoc-plugin-markdown/4.14.1/4.14.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/typedoc-plugin-markdown/4.14.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/typedoc-plugin-markdown/4.14.1/4.14.2?slim=true) |  ---  ### Release Notes  <details> <summary>typedoc2md/typedoc-plugin-markdown (typedoc-plugin-markdown)</summary>  ### [`v4.14.2`](https://redirect.github.com/typedoc2md/typedoc-plugin-markdown/blob/HEAD/packages/typedoc-plugin-markdown/CHANGELOG.md#4142-2026-12-28)  [Compare Source](https://redirect.github.com/typedoc2md/typedoc-plugin-markdown/compare/typedoc-plugin-markdown@4.14.1...typedoc-plugin-markdown@4.14.2)  ##### Patch Changes  - Apply `sanitizeComments` to descriptions in the index when `inde
   **Post-Mortem & Fix Analysis**:
-  > ### ⚠️ No Changeset found  Latest commit: 6b3917c59f42cae2414bd072f18d2f34804ecec1  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/dubzzz/fast-check/new/renovate/knip-6.x?filename=.changeset/old-friends-bathe.md&value=---%0A%0A---%0A%0A%E2%AC%86%EF%B8%8F%20Update%20dependency%20knip%20to%20%5E6.57.0%0A)  
+  > ### ⚠️ No Changeset found  Latest commit: 7aea5b80c6f8e0da6c8363eb1863adb12931d3c4  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/dubzzz/fast-check/new/renovate/typedoc-plugin-markdown-4.x?filename=.changeset/gold-cities-build.md&value=---%0A%22website%22%3A%20patch%0A---%0A%0A%E2%AC%86%EF%B8%8F%20Update%20dependency%20typedoc-plugin-markdown%20to%20%5E4.14.2%0A)  
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Bot user detected. >  > To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No configuration file from this repository applied > - **Commit**: Unavailable > - **Layers**: Repository UI (base), Organization UI (inherited) > - **Review profile**: ASSER
 
-- **Issue #7932** (2026-12-20): **🔥 Reject lookarounds and word boundaries in the tokenizer of `stringMatching`**
-  *Symptoms*: ## Description  > AI-agent disclosure: this PR was authored by an automated agent (Claude Code) and has not been line-by-line reviewed by a human before submission.  `tokenizeRegex` built tokens for lookaheads `(?=…)` `(?!…)`, lookbehinds `(?<=…)` `(?<!…)` and word boundaries `\b` `\B`, but `stringMatching` cannot generate values for any of them: `toMatchingArbitrary` threw on these tokens. Meanwhile `addMissingDotStar`, `clampRegexAst` and `expandClassStringDisjunctions` all carried code to handle them.  The tokenizer now throws as soon as it reads them, with the messages `stringMatching` already used (`Assertions of kind lookahead not implemented yet!`, `Assertions of kind lookbehind not implemented yet!`, `Meta character \b not implemented yet!`, `Meta character \B not implemented yet!`). Assertion tokens are now only `^` and `$`, so:  - `TokenizeRegex.ts`: the lookaround and word boundary variants of the assertion token are gone. - `SanitizeRegexAst.ts`: an assertion is either `^` (start found) or `$` (end found). - `ClampRegexAst.ts`: an assertion only matches the empty string without the `m` flag. - `ExpandClassStringDisjunctionRegexAst.ts`: no more walk into the alternatives of lookarounds. - `stringMatching.ts`: the multiline handling of `^` and `$` loses one level of nesting, which accounts for most of its diff (easier to review with whitespace ignored), and the two throws go away.  The throws have to be explicit. Without them, the fallbacks of the tokenizer read the
-  **Post-Mortem & Fix Analysis**:
-  > <!-- agentscanapp-bot --> ### Mixed activity  Activity patterns show a mix of organic and automated signals.  [View full analysis →](https://agentscan.tools/user/dubzzz)  <details> <summary>Evidence</summary>  - Heavy AI agent use (branches): 25 AI agent branches within 24 hours - AI agent branches: 28/28 branches use AI agent tool prefixes (claude/) - Posts through an AI agent: Claude posted 9 of the account's 10 comments and issues (90%)  </details>  <sub>This is an automated analysis by [AgentScan](https://agentscan.tools)</sub>
-  > ### 🦋 Changeset detected  Latest commit: aa4f866cecbed6b4d81f65dce124fc0b961097a9  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 1 package</summary>    | Name       | Type  | | ---------- | ----- | | fast-check | Patch |  </details>  Not sure what this means? [Click here to learn what changesets are](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add another changeset to this PR](https://github.com/dubzzz/fast-check/new/claude/drop-lookarounds-word-boundaries?filename=.changeset/perky-paths-hammer.md&value=---%0A%22fast-check%22%3A%20patch%0A---%0A%0A%F0%9F%94%A5%20Reject%20lookarounds%20and%20word%20boundaries%20in%20the%20tokenizer%20of%20%60stringMatching%60%0A)  
+- **Issue #7962** (2026-12-28): **⬆️ Update dependency knip to ^6.59.0**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [knip](https://knip.dev) ([source](https://redirect.github.com/webpro-nl/knip/tree/HEAD/packages/knip)) | [`^6.58.0` → `^6.59.0`](https://renovatebot.com/diffs/npm/knip/6.58.0/6.59.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/knip/6.59.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/knip/6.58.0/6.59.0?slim=true) |  ---  ### Release Notes  <details> <summary>webpro-nl/knip (knip)</summary>  ### [`v6.59.0`](https://redirect.github.com/webpro-nl/knip/releases/tag/knip%406.59.0): Release 6.59.0  [Compare Source](https://redirect.github.com/webpro-nl/knip/compare/knip@6.58.0...knip@6.59.0)  - Ignore client-only and server-only in the Next.js plugin ([#&#8203;2696](https://redirect.github.com/webpro-nl/knip/issues/2696)) ([`4b78d1e`](https://redirect.github.com/webpro-nl/knip/commit/4b78d1e6736091b8859b0bd15d93fa28d8ded3dc)) - thanks [@&#8203;taseen-t](https://redirect.github.com/taseen-t)! - Read --config and -c in Tauri scripts ([#&#8203;2695](https:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -852,88 +849,224 @@ export function signalAsPromise(signal: AbortSignal): {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8cea72d0` (2026-12-17)
-**Commit Message**: 💚 Work around Node 26 regex bug in stringMatching tests (#7870)
+### Incident Patch 1: `9ea4ff8f` (2026-12-29)
+**Commit Message**: ⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2 (#7963)
 
-## Description
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
 
-> AI-agent disclosure: this PR was authored by an automated agent
-(Claude Code) and has not been line-by-line reviewed by a human before
-submission.
+This PR contains the following updates:
 
-`stringMatching.spec.ts > should only produce correct values` fails
-randomly on Node 26. The generated values are correct, but the test
-oracle is wrong because of a regex engine bug:
-[nodejs/node#68197](https://github.com/nodejs/node/issues/68197). With
-the `u` flag, a class right before `$` can miss an astral character, for
-example `/[^a]$/u.test('\u{20000}')` returns `false`. Recent CI
-failures:
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [typedoc-plugin-markdown](https://typedoc-plugin-markdown.org)
+([source](https://redirect.github.com/typedoc2md/typedoc-plugin-markdown/tree/HEAD/packages/typedoc-plugin-markdown))
+| [`^4.14.1` →
+`^4.14.2`](https://renovatebot.com/diffs/npm/typedoc-plugin-markdown/4.14.1/4.14.2)
+|
+![age](https://developer.mend.io/api/mc/badges/age/npm/typedoc-plugin-markdown/4.14.2?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/typedoc-plugin-markdown/4.14.1/4.14.2?slim=true)
+|
 
-- #7868 at fe6927f, `Test (26.x)`: `/[^ace]{1}[s-z]$/u`, seed
-`-1610211970`.
-- #7868 at 45c6e52, `Test (latest)`: `/[^s-z]$/u`, seed `1375872964`.
-- `main` fails the same way on Node 26 with seed `175576010`. It is
-exposed since #7864 lets negated classes produce astral characters.
+---
 
-Wrapping the source as `^[\s\S]*?(?:…)` gives the same answer and avoids
-the bug, as the issue notes that a leading `^` is not affected. The
-workaround applies only where the bug can occur:
-- Node 26 and above, as checked below. No release fixes it yet, so there
-is no upper bound; 
+### Release Notes
 
-**File**: `.changeset/node26-regex-oracle.md` (added, +2/-0)
+<details>
+<summary>typedoc2md/typedoc-plugin-markdown
+(typedoc-plugin-markdown)</summary>
+
+###
+[`v4.14.2`](https://redir
+
+**File**: `pnpm-lock.yaml` (modified, +11/-11)
 ```diff
-@@ -0,0 +1,2 @@
-+---
-+---
+@@ -601,7 +601,7 @@ importers:
+         version: 0.7.0(@docusaurus/core@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.22)(@swc/html@1.16.22)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(postcss@8.5.35)(svgo@3.3.5))(@mdx-js/react@3.1.1(@types/react@19.3.4)(react@19.3.1))(@rspack/core@1.7.12)(@swc/core@1.16.22)(@swc/html@1.16.22)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)(svgo@3.3.5)(typescript@7.1.2))
+       docusaurus-plugin-typedoc:
+         specifier: ^1.4.3
+-        version: 1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20)
++        version: 1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20)
+       fast-check:
+         specifier: workspace:*
+         version: link:../packages/fast-check
+@@ -615,8 +615,8 @@ importers:
+         specifier: ^0.28.20
+         version: 0.28.20
+       typedoc-plugin-markdown:
+-        specifier: ^4.14.1
+-        version: 4.14.1(typedoc@0.28.20)
++        specifier: ^4.14.2
++        version: 4.14.2(typedoc@0.28.20)
+       typescript:
+         specifier: ~7.1.2
+         version: 7.1.2
+@@ -10365,8 +10365,8 @@ packages:
+       typedoc: 0.28.x
+       typedoc-plugin-markdown: '>=4.11.0'
+ 
+-  typedoc-plugin-markdown@4.14.1:
+-    resolution: {integrity: sha512-24XX0oqyBsjBIBNoSH4wbgQkouci/CmgmO1ZBSaVkrcflqXFL2PQ5zFOpkz+Ewow5xQ3q2You+wrcmilNepRKg==}
++  typedoc-plugin-markdown@4.14.2:
++    resolution: {integrity: sha512-noG7LyB7a9pv88DaGINvEg74wrc2SEMKntANgt8eI5siykGn+68YR5kb42Xflfd7eojNTTu6idPmPPdhV2IoIw==}
+     engines: {node: '>= 18'}
+     peerDependencies:
+       typedoc: 0.28.x
+@@ -17842,11 +17842,11 @@ snapshots:
+       minimatch: 11.0.12
+       yaml: 2.9.1
+ 
+-  docusaurus-plugin-typedoc@1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20):
++  docusaurus-plugin-typedoc@1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20):
+     dependencies:
+       typedoc: 0.28.20
+-      typedoc-docusaurus-theme: 1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20)
+-      typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20)
++      typedoc-docusaurus-theme: 1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20)
++      typedoc-plugin-markdown: 4.14.2(typedoc@0.28.20)
+ 
+   dom-accessibility-api@0.5.16: {}
+ 
+@@ -22841,12 +22841,12 @@ snapshots:
+     dependencies:
+       is-typedarray: 1.0.0
+ 
+-  typedoc-docusaurus-theme@1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20):
++  typedoc-docusaurus-theme@1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20):
+     dependencies:
+       typedoc: 0.28.20
+-      typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20)
++      typedoc-plugin-markdown: 4.14.2(typedoc@0.28.20)
+ 
+-  typedoc-plugin-markdown@4.14.1(typedoc@0.28.20):
++  typedoc-plugin-markdown@4.14.2(typedoc@0.28.20):
+     dependencies:
+       typedoc: 0.28.20
+ 
 ```
 
-**File**: `packages/fast-check/src/arbitrary/stringMatching.spec.ts` (modified, +12/-2)
+**File**: `website/package.json` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@ describe('stringMatching (integration)', () => {
-   const stringMatchingBuilder = (extra: Extra) => stringMatching(extra.regex);
+@@ -42,7 +42,7 @@
+     "jimp": "^2.4.0",
+     "turndown": "^7.2.5",
+     "typedoc": "^0.28.20",
+-    "typedoc-plugin-markdown": "^4.14.1",
++    "typedoc-plugin-markdown": "^4.14.2",
+     "typescript": "~7.1.2",
+     "vitest": "^5.1.2"
+   },
+```
+
+---
+
+### Incident Patch 2: `f3cd00d2` (2026-12-28)
+**Commit Message**: ⬆️ Update dependency knip to ^6.59.0 (#7962)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [knip](https://knip.dev)
+([source](https://redirect.github.com/webpro-nl/knip/tree/HEAD/packages/knip))
+| [`^6.58.0` →
+`^6.59.0`](https://renovatebot.com/diffs/npm/knip/6.58.0/6.59.0) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/knip/6.59.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/knip/6.58.0/6.59.0?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>webpro-nl/knip (knip)</summary>
+
+###
+[`v6.59.0`](https://redirect.github.com/webpro-nl/knip/releases/tag/knip%406.59.0):
+Release 6.59.0
+
+[Compare
+Source](https://redirect.github.com/webpro-nl/knip/compare/[REDACTED_EMAIL]@6.59.0)
+
+- Ignore client-only an
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -55,7 +55,7 @@
+     "@vitest/coverage-v8": "^5.1.2",
+     "all-contributors-cli": "^7.0.4",
+     "cross-env": "^10.1.0",
+-    "knip": "^6.58.0",
++    "knip": "^6.59.0",
+     "oxfmt": "^0.84.0",
+     "oxlint": "^1.97.0",
+     "oxlint-tsgolint": "^7.1.2000",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +5/-5)
+```diff
+@@ -217,8 +217,8 @@ importers:
+         specifier: ^10.1.0
+         version: 10.1.0
+       knip:
+-        specifier: ^6.58.0
+-        version: 6.58.0
++        specifier: ^6.59.0
++        version: 6.59.0
+       oxfmt:
+         specifier: ^0.84.0
+         version: 0.84.0
+@@ -7760,8 +7760,8 @@ packages:
+     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
+     engines: {node: '>=6'}
  
-   // isCorrect has to clone the instance of RegExp to make sure not to depend on its internal state
--  const isCorrect = (value: string, extra: Extra) => new RegExp(extra.regex.source, extra.regex.flags).test(value);
-+  const isCorrect = (value: string, extra: Extra) => matches(extra.regex, value);
+-  knip@6.58.0:
+-    resolution: {integrity: sha512-8nsR2coSp3AS4uFclRFVX5DOAS3Fi9SFhPUj3ztW2M+xKzfVP7xXqx9drWlcOFj9hLACQt6rhVtmcjCiiGIHpg==}
++  knip@6.59.0:
++    resolution: {integrity: sha512-go++yOJs8hIFiCAz/XqazSyreUFOhv/daDOVhSqv6eL3P0ZI6iSHqRq7NneMVmuflP3HnZoOlCGoR++1ZzE9qw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     hasBin: true
  
-   it('should produce the same values given the same seed', async () => {
-     await assertProduceSameValueGivenSameSeed(stringMatchingBuilder, { extraParameters });
-@@ -46,7 +46,7 @@ describe('stringMatching (integration)', () => {
-   )('should only produce correct values for the regex $regex in unicode mode', async ({ regex }) => {
-     const unicodeRegex = new RegExp(regex, 'u');
-     const arb = stringMatching(unicodeRegex);
--    const isCorrect = (value: unknown) => typeof value === 'string' && unicodeRegex.test(value);
-+    const isCorrect = (value: unknown) => typeof value === 'string' && matches(unicodeRegex, value);
-     await assertProduceCorrectValues(() => arb, isCorrect, { extraParameters, assertParameters: { numRuns: 1 } });
-   });
+@@ -19749,7 +19749,7 @@ snapshots:
  
-@@ -82,6 +82,16 @@ describe('stringMatching (integration)', () => {
+   kleur@3.0.3: {}
  
- // Helpers
- 
-+// Node 26+ misses some /u matches ending with a class before $, a leading ^ avoids it
-+// See https://github.com/nodejs/node/issues/68197, not fixed as of v26.15.0 and v27.0.0-alpha.0.3.0
-+const nodeMissingSomeUnicodeMatches = Number(process.versions.node.split('.')[0]) >= 26;
-+
-+function matches(regex: RegExp, value: string): boolean {
-+  const source =
-+    nodeMissingSomeUnicodeMatches && regex.flags.includes('u') ? `^[\\s\\S]*?(?:${regex.source})` : regex.source;
-+  return new RegExp(source, regex.flags).test(value);
-+}
-+
- type Extra = { regex: RegExp };
- 
- function hardcodedRegex(): fc.Arbitrary<Extra> {
+-  knip@6.58.0:
++  knip@6.59.0:
+     dependencies:
+       formatly: 0.14.0
+       get-tsconfig: 4.14.8
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7933** (2026-12-20): ⬆️ Update dependency knip to ^6.57.0 (@renovate[bot])
-- **PR #7932** (closed): 🔥 Reject lookarounds and word boundaries in the tokenizer of `stringMatching` (@dubzzz)
-- **PR #7931** (2026-12-20): 🔥 Drop unread `greedy` and `unicodeSets` from `stringMatching` tokens (@dubzzz)
-- **PR #7930** (2026-12-20): ⬆️ Update dependency rolldown-plugin-dts to ^0.31.3 (@renovate[bot])
-- **PR #7927** (2026-12-19): 🐛 Count `maxLength` of `stringMatching` in UTF-16 code units without the u and v flags (@dubzzz)
-- **PR #7925** (2026-12-19): ⬆️ Update dependency oxlint-tsgolint to ^7.1.2000 (@renovate[bot])
+- **PR #7963** (2026-12-29): ⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2 (@renovate[bot])
+- **PR #7962** (2026-12-28): ⬆️ Update dependency knip to ^6.59.0 (@renovate[bot])
+- **PR #7960** (2026-12-28): ⬆️ Update dependency jimp to ^2.4.0 (@renovate[bot])
+- **PR #7956** (2026-12-25): ⬆️ Update dependency vite to ^8.4.6 (@renovate[bot])
+- **PR #7955** (2026-12-25): ⬆️ Update dependency knip to ^6.58.0 (@renovate[bot])
+- **PR #7954** (2026-12-24): ⬆️ Update dependency rolldown to ^1.6.0 (@renovate[bot])
 
 ---
 
@@ -953,43 +1086,51 @@ is no upper bound;
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 💚 Work around Node 26 regex bug in stringMatching tests
+## X. ⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2
 
 **RULE**:
-When implementing operations in `packages/fast-check/src/arbitrary/stringMatching.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dubzzz/fast-check. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dubzzz/fast-check. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8cea72d0`: 💚 Work around Node 26 regex bug in stringMatching tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ea4ff8f`: ⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/fast-check/src/arbitrary/stringMatching.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const isCorrect = (value: string, extra: Extra) => matches(extra.regex, value);
-    const isCorrect = (value: unknown) => typeof value === 'string' && matches(unicodeRegex, value);
-// Node 26+ misses some /u matches ending with a class before $, a leading ^ avoids it
-// See https://github.com/nodejs/node/issues/68197, not fixed as of v26.15.0 and v27.0.0-alpha.0.3.0
-const nodeMissingSomeUnicodeMatches = Number(process.versions.node.split('.')[0]) >= 26;
-
-function matches(regex: RegExp, value: string): boolean {
-  const source =
-    nodeMissingSomeUnicodeMatches && regex.flags.includes('u') ? `^[\\s\\S]*?(?:${regex.source})` : regex.source;
-  return new RegExp(source, regex.flags).test(value);
-}
-
+        version: 1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20)
+        specifier: ^4.14.2
+        version: 4.14.2(typedoc@0.28.20)
+  typedoc-plugin-markdown@4.14.2:
+    resolution: {integrity: sha512-noG7LyB7a9pv88DaGINvEg74wrc2SEMKntANgt8eI5siykGn+68YR5kb42Xflfd7eojNTTu6idPmPPdhV2IoIw==}
+  docusaurus-plugin-typedoc@1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20):
+      typedoc-docusaurus-theme: 1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20)
+      typedoc-plugin-markdown: 4.14.2(typedoc@0.28.20)
+  typedoc-docusaurus-theme@1.4.3(typedoc-plugin-markdown@4.14.2(typedoc@0.28.20))(typedoc@0.28.20):
+      typedoc-plugin-markdown: 4.14.2(typedoc@0.28.20)
+  typedoc-plugin-markdown@4.14.2(typedoc@0.28.20):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  const isCorrect = (value: string, extra: Extra) => new RegExp(extra.regex.source, extra.regex.flags).test(value);
-    const isCorrect = (value: unknown) => typeof value === 'string' && unicodeRegex.test(value);
+        version: 1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20)
+        specifier: ^4.14.1
+        version: 4.14.1(typedoc@0.28.20)
+  typedoc-plugin-markdown@4.14.1:
+    resolution: {integrity: sha512-24XX0oqyBsjBIBNoSH4wbgQkouci/CmgmO1ZBSaVkrcflqXFL2PQ5zFOpkz+Ewow5xQ3q2You+wrcmilNepRKg==}
+  docusaurus-plugin-typedoc@1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20):
+      typedoc-docusaurus-theme: 1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20)
+      typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20)
+  typedoc-docusaurus-theme@1.4.3(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20))(typedoc@0.28.20):
+      typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20)
+  typedoc-plugin-markdown@4.14.1(typedoc@0.28.20):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8cea72d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ea4ff8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

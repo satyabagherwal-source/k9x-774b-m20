@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T23:32:46.543Z",
+  "last_updated": "2026-12-29T23:47:10.147Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42616,
+  "total_items": 42626,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "1b5d9793",
-      "content_hash": "2eea13025aaf353c6318450c1a480ebc16490b6c36dded11e0e985b347f74515",
+      "source_version": "7a1453fe",
+      "content_hash": "f3848925bacaf55c0ee8db117c27bea642d3f3071b93c786abaa76ac70d7fb9f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T15:48:28.914Z"
+      "persisted_at": "2026-12-29T23:46:54.224Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "1b5d9793",
-      "content_hash": "be56e6035419c78f627b16d95cc6f60898b76a634974927dafff5acb60496050",
+      "source_version": "7a1453fe",
+      "content_hash": "b6a56d2e0b40c58390fa522a5718572d0f69935db4420b69210610283583d612",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T15:48:29.380Z"
+      "persisted_at": "2026-12-29T23:46:54.576Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -226130,8 +226130,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "1b5d9793",
-      "content_hash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
+      "source_version": "7a1453fe",
+      "content_hash": "ed3c26ac0d45c830e82062a52f83d239a67e4d366f7c366c603ea0e934c5c4f3",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226799,6 +226799,11 @@
           "number": 16447,
           "title": "no overriding advice beside a stopped packaged service",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16514,
+          "title": "show the regressions Criterion finds in the benchmark report",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226806,7 +226811,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T15:48:27.407Z",
+      "verified_at": "2026-12-29T23:46:52.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242185,8 +242190,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "86f4feb3",
-      "content_hash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
+      "source_version": "82476168",
+      "content_hash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -242324,6 +242329,11 @@
           "number": 15840,
           "title": "remove a worktree at background priority only from the trash",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16511,
+          "title": "let attach wait out the Daemon's own short locks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242331,7 +242341,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T23:32:31.625Z",
+      "verified_at": "2026-12-29T23:46:42.882Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242373,10 +242383,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "92550d28",
-      "content_hash": "5296d8ce988fc7d26ad2b5754b19553978c620f0014f4e68d0e7b9d055a26b86",
+      "source_version": "82476168",
+      "content_hash": "e0fbc971b6d2d4883289d55edf348dcd34f61a6bacd26558f2fa3e3129269260",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T01:34:16.895Z"
+      "persisted_at": "2026-12-29T23:46:44.268Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -242386,9 +242396,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "594369e78d5c2132244da48c7b5a02151fb3e9674ae7dd76ca82496014dea89a",
+      "content_hash": "c120c0de01ac07522c7ba23b8414c8175501abf9d23e626b9db2fd241f861cfb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T23:32:44.197Z"
+      "persisted_at": "2026-12-29T23:46:59.918Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -242988,9 +242998,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "e707f653f4cdc142bc977ea4d26bc3f6e39b38fac3de858318b5402561371aaf",
+      "content_hash": "d9cd97f053cab4557336e7d1e504e2023227543a584be297823ac3b29b90528f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-25T01:34:25.492Z"
+      "persisted_at": "2026-12-29T23:46:59.566Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -292707,8 +292717,8 @@
       "slug": "tauri-apps-tauri",
       "platform": "github",
       "source_url": "https://github.com/tauri-apps/tauri",
-      "source_version": "cb1e194f",
-      "content_hash": "29a14ae38e9ce92603c4bb795990436a60802efd4a57e53e3ac67763294a0d43",
+      "source_version": "c85537e4",
+      "content_hash": "052582b4219281a2d4d069f5267058d8a5f208b05be414402cf72d5e7c85ce27",
       "dossier_path": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "promoted_rules": [
@@ -292766,6 +292776,11 @@
           "number": 15530,
           "title": "release the window store before native teardown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16513,
+          "title": "return an error instead of panicking when the app has no version",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292773,7 +292788,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T23:40:43.193Z",
+      "verified_at": "2026-12-29T23:46:47.921Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292827,10 +292842,10 @@
       "relative_path": "08_VERIFICATION/tauri-apps-tauri-verification-protocol-empirical-defect-shield-for-tauri-apps-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps/tauri",
       "repository": "tauri-apps/tauri",
-      "source_version": "cb1e194f",
-      "content_hash": "94c6cce35a59f3bbb6c01cee65b3f1b68e1f59c341666ae534e5e4f2dc570169",
+      "source_version": "c85537e4",
+      "content_hash": "0198b4a397e7559ffc7e1654f06c42142722f29c535c7696500a108b510a9132",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T23:40:45.214Z"
+      "persisted_at": "2026-12-29T23:46:49.640Z"
     },
     "rule-8866": {
       "learning_id": "rule-8866",
@@ -292938,9 +292953,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps-tauri-learnings",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f541930c6ed9cfbb88f8781602147253a3166fa3e680b39f1e2b37969e65ef5",
+      "content_hash": "752a429596840e5d2b5261e3355cb1a7e13dfe9fd40630247f5cad3dc6004cca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T23:41:43.639Z"
+      "persisted_at": "2026-12-29T23:47:10.147Z"
     },
     "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries": {
       "item_id": "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries",
@@ -298415,8 +298430,8 @@
       "slug": "dubzzz-fast-check",
       "platform": "github",
       "source_url": "https://github.com/dubzzz/fast-check",
-      "source_version": "1ee59510",
-      "content_hash": "a654baa43082397752b8d4aa4f8e41c53626f91559e525336a616cffad6f2091",
+      "source_version": "9ea4ff8f",
+      "content_hash": "1423d616dc2685fb0b8f987eea55fb63406676ceffc20f8e1091a8ce8ab0914c",
       "dossier_path": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dubzzz-fast-check-learnings.md",
       "promoted_rules": [
@@ -298469,6 +298484,11 @@
           "number": 15334,
           "title": "💚 Work around Node 26 regex bug in stringMatching tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16512,
+          "title": "⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -298476,7 +298496,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T21:25:54.259Z",
+      "verified_at": "2026-12-29T23:46:45.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298570,10 +298590,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-technical-construction-intelligence-dubzzz-fast-check-core-inv.md",
       "title": "Technical Construction Intelligence: dubzzz/fast-check Core Invariants",
       "repository": "dubzzz/fast-check",
-      "source_version": "1ee59510",
-      "content_hash": "11ba8249ff7c249f6ea49b45e043465f041f9e97a802c259ef162f1b53552f26",
+      "source_version": "9ea4ff8f",
+      "content_hash": "6dc6a9f3e0adc9b107e959d2f9693b8344e04b14cc080daf6cbb911d2fe23bf0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:25:55.347Z"
+      "persisted_at": "2026-12-29T23:46:46.726Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check",
@@ -298582,10 +298602,10 @@
       "relative_path": "08_VERIFICATION/dubzzz-fast-check-verification-protocol-empirical-defect-shield-for-dubzzz-fast-.md",
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz/fast-check",
       "repository": "dubzzz/fast-check",
-      "source_version": "1ee59510",
-      "content_hash": "1363ae3ce00123f3faff59220746f0997ec36ad11ebf72bc13a3dd6808f3052b",
+      "source_version": "9ea4ff8f",
+      "content_hash": "3f960e9641b7db583d8ec15f675b6ce6189efe85633255e1e06f8fede2c7c4c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:25:55.704Z"
+      "persisted_at": "2026-12-29T23:46:47.169Z"
     },
     "rule-8937": {
       "learning_id": "rule-8937",
@@ -298685,9 +298705,9 @@
       "title": "Technical Construction Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "5574825f18f42a6f7e0bbcab1089b412669515c7a1c9f1fb6e011b4411b43203",
+      "content_hash": "71811a21f49bc93d1d2a9dfb01b7300e60c6bbc2295343a35b1838cd722bab8a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:26:15.137Z"
+      "persisted_at": "2026-12-29T23:47:05.811Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dubzzz-fast-check-learnings",
@@ -298697,9 +298717,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dubzzz-fast-check-learnings",
       "repository": "dubzzz-fast-check-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a79f76bc34385ecc8013401329ffec3a3e12558f04b584d71bb44eca96ec615",
+      "content_hash": "bb6b3598c3c0e1e7f300fa36fd10fefdc3c53f5b8d293568d4954f21256ea2a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:26:15.441Z"
+      "persisted_at": "2026-12-29T23:47:06.157Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-learnings-core-invariants",
@@ -398838,10 +398858,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "repository": "tauri-apps/tauri",
-      "source_version": "cb1e194f",
-      "content_hash": "2e6347f913f37acb5fa1b10b6dfcbb71fd94ece816ced277261d2b9446d44cb8",
+      "source_version": "c85537e4",
+      "content_hash": "0a82db6ed809084c3952dff4af7ac32358b7491dbde571c3e567ad4840b04c1b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T23:40:44.764Z"
+      "persisted_at": "2026-12-29T23:46:49.281Z"
     },
     "candidate_directive-bundler-adding-gstreamer-plugin-to-linux-bundler": {
       "item_id": "candidate_directive-bundler-adding-gstreamer-plugin-to-linux-bundler",
@@ -398863,9 +398883,9 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cbb3f6a5275c43682341ff9fb1154f427c4fc3c72494b2e57bc39db8baf2c83",
+      "content_hash": "10cb6f78d02894a1024779bd31852d9a007bbdb6ed62b5ce362811307420c48f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T23:41:43.200Z"
+      "persisted_at": "2026-12-29T23:47:09.788Z"
     },
     "candidate_directive-nuc-162-population-instance-removal": {
       "item_id": "candidate_directive-nuc-162-population-instance-removal",
@@ -601223,6 +601243,134 @@
       "content_hash": "66b1272fb88122ef012e16caae13ffbaf8717e2f63949d3bb5184212d69362b5",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T23:32:42.691Z"
+    },
+    "rule-16511": {
+      "learning_id": "rule-16511",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16511,
+      "title": "let attach wait out the Daemon's own short locks",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "82476168",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T23:46:42.882Z"
+    },
+    "candidate_directive-let-attach-wait-out-the-daemon-s-own-short-locks": {
+      "item_id": "candidate_directive-let-attach-wait-out-the-daemon-s-own-short-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UXO4-let-attach-wait-out-the-daemon-s-own-short-locks.md",
+      "title": "let attach wait out the Daemon's own short locks",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "82476168",
+      "content_hash": "4e5492cbde9aa42fae378a8e6245f0a7b79c1c4fd0a3a72e3fe8ac34b14349c0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T23:46:43.830Z"
+    },
+    "rule-16512": {
+      "learning_id": "rule-16512",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16512,
+      "title": "⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2",
+      "source_url": "https://github.com/dubzzz/fast-check",
+      "source_version": "9ea4ff8f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T23:46:45.404Z"
+    },
+    "candidate_directive-update-dependency-typedoc-plugin-markdown-to-4-14-2": {
+      "item_id": "candidate_directive-update-dependency-typedoc-plugin-markdown-to-4-14-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VEC2-update-dependency-typedoc-plugin-markdown-to-4-14-2.md",
+      "title": "⬆️ Update dependency typedoc-plugin-markdown to ^4.14.2",
+      "repository": "dubzzz-fast-check-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d94d72465acb3a5fda12267bc1045852b7fc1fdc82e359e2fe078aca7e9e980c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T23:47:05.427Z"
+    },
+    "rule-16513": {
+      "learning_id": "rule-16513",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16513,
+      "title": "return an error instead of panicking when the app has no version",
+      "source_url": "https://github.com/tauri-apps/tauri",
+      "source_version": "c85537e4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T23:46:47.921Z"
+    },
+    "candidate_directive-return-an-error-instead-of-panicking-when-the-app-has-no-version": {
+      "item_id": "candidate_directive-return-an-error-instead-of-panicking-when-the-app-has-no-version",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V1KH-return-an-error-instead-of-panicking-when-the-app-has-no-version.md",
+      "title": "return an error instead of panicking when the app has no version",
+      "repository": "tauri-apps/tauri",
+      "source_version": "c85537e4",
+      "content_hash": "51664e47230a3c7a92b691fa4ce8ae65ec830ce805d64ff743f634c98b7d2422",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T23:46:48.883Z"
+    },
+    "rule-16514": {
+      "learning_id": "rule-16514",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16514,
+      "title": "show the regressions Criterion finds in the benchmark report",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "7a1453fe",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T23:46:52.889Z"
+    },
+    "candidate_directive-show-the-regressions-criterion-finds-in-the-benchmark-report": {
+      "item_id": "candidate_directive-show-the-regressions-criterion-finds-in-the-benchmark-report",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V5E3-show-the-regressions-criterion-finds-in-the-benchmark-report.md",
+      "title": "show the regressions Criterion finds in the benchmark report",
+      "repository": "freenet/freenet-core",
+      "source_version": "7a1453fe",
+      "content_hash": "ac9a9138ddc130cc0f8c693ffa62404cc5569153f3ccf7293454e587327485b2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T23:46:53.837Z"
+    },
+    "candidate_directive-cli-let-attach-wait-out-the-daemon-s-own-short-locks": {
+      "item_id": "candidate_directive-cli-let-attach-wait-out-the-daemon-s-own-short-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V9IM-cli-let-attach-wait-out-the-daemon-s-own-short-locks.md",
+      "title": "cli): let attach wait out the Daemon's own short locks",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "564ebdc821524be32a60f5e6e5404a0aec4cc027fe4e74407ea9d6165aadd256",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T23:46:59.184Z"
+    },
+    "candidate_directive-cli-return-an-error-instead-of-panicking-when-the-app-has-no-version": {
+      "item_id": "candidate_directive-cli-return-an-error-instead-of-panicking-when-the-app-has-no-version",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VHDW-cli-return-an-error-instead-of-panicking-when-the-app-has-no-version.md",
+      "title": "cli): return an error instead of panicking when the app has no version",
+      "repository": "tauri-apps-tauri-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e350e3957bd80cffd5a9387462771bf1a56ce0ecad5aec0119a6f0a314140692",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T23:47:09.381Z"
     }
   },
   "ai-builder-brain": {

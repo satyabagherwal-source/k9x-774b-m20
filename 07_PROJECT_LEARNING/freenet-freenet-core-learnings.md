@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `1b5d9793`  
+> **Source Version**: `7a1453fe`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T15:48:25.848Z  
+> **Timestamp**: 2026-12-29T23:46:51.296Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T15:48:25.843Z  
+> **Harvest Timestamp**: 2026-12-29T23:46:51.291Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3337 stars
+- **Stars / Engagement**: 3352 stars
 
 ---
 
@@ -1737,11 +1737,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7013** (2026-12-29): **fix(installer): no overriding advice beside a stopped packaged service**
-  *Symptoms*: ## Problem  When a user declines a service (answering `n`, or `FREENET_NO_SERVICE=1`), `install.sh` prints two `service install` commands for later. If systemd already knows a stopped `freenet` unit from outside `/etc/systemd/system`, such as one from a package, both commands are bad advice. `service install --system` overrides the packaged unit for the current user, so the node changes user and data directory. `service install` adds a second node beside it.  ## Solution  The installer still warns that nothing supervises the node. It then names the existing unit and says how to start or replace it, instead of printing those commands. This is the text it already printed when the user accepted a service, now shared as `explain_other_system_unit`.  That text named the binary just installed, but the re-run it recommends can install another copy (after `curl | sudo sh`, or with a custom `FREENET_INSTALL_DIR`), so it no longer names a path.  ## Testing  - `sh scripts/test-install-sh.sh` passes (514 checks), and `shellcheck -x` is clean on both scripts. - The new and tightened checks fail against the old `install.sh`. They cover `FREENET_NO_SERVICE=1`, the answer `n`, and a failed user service install. - Another check covers a stopped unit that this installer wrote, which still gets the usual commands. It fails if that condition is removed. - The tests stub `systemctl`. This was not tried on a real system with a packaged unit.  Existing tests missed this because they covered an exis
+- **Issue #7022** (2026-12-29): **ci: show the regressions Criterion finds in the benchmark report**
+  *Symptoms*: ## Problem  The benchmark report could say "Regressions: 0" when Criterion had just printed "Performance has regressed". For a benchmark with a throughput, Criterion prints the change as a block with its own `time:` line. `scripts/parse_bench_output.py` took that line for the next benchmark and stopped reading. In Performance Benchmarks run 52527622546 on main it missed a +36.7% change this way.  The parser also crashed on the Unicode minus that Criterion prints for improvements. The workflows read the crash's exit code 1 as "regression detected", so a crash could post a regression comment on a PR.  ## Solution  - **Parser:** it reads the whole change block, accepts the Unicode minus, keeps the number in the throughput, and writes the documented `change_type` values to the JSON. Benchmarks that Criterion drops are listed, and those without a baseline count as "new" instead of "no change". - **`benchmarks.yml`:** the PR comment is posted only when the parser found a regression, not when it crashed. A crash now shows its error in the job log. - **`benchmarks-extended.yml`:** it no longer comments on PRs. Its micro-benchmarks run on shared runners, and nightly run 52431976840, which compared a commit with itself, reported 39 of 59 benchmarks as regressed. The step summary and artifacts still show the results. - **`ci.yml`** runs the new parser tests, and `ci-guide.md` matches the new behavior.  **What to expect:** now that regressions are visible, `benchmarks.yml` will comment o
 
-- **Issue #7012** (2026-12-29): **test(bench): time only the transfer in the warm-connection benchmark**
-  *Symptoms*: ## Problem  The `warm_connection` benchmark is meant to time a transfer on a connection that is already warm. Its timer started before the connection was made, so CI reported handshake + three warm-up messages + transfer as warm throughput.  Moving the timer alone would not work. The benchmark read a virtual clock that moves in 10 ms steps, at least about 1 ms of real time apart, while a whole iteration in CI takes roughly 0.5 ms. A short window would often read zero, and Criterion drops a benchmark that has a zero sample. `transport/connection/establish` was already missing from CI results for that reason: nothing advances its virtual clock.  ## Solution  - `warm_connection` times only the 16 KB transfer after the warm-up. - The cold-start, warm and connection-setup benchmarks report wall-clock time. They simulate no network delay, so this measures the cost of the transport code. The mock peers still run on virtual time. - The cold-start timer stops before the connections are torn down. - `ci-guide.md`, the benchmark comments and the CI summary text now say what is timed and on which clock.  **Ignore the first benchmark comparison.** The benchmark names are unchanged, so it sets wall-clock times against main's old virtual-time baseline. Cold and warm will probably show a large false improvement. This ends once main saves a new baseline.  ## Testing  - A short unoptimized run of `transport_ci` at da81f38c9 printed a time for all three benchmarks, including `establish`. The co
+- **Issue #7021** (2026-12-29): **fix(installer): treat 'curl | doas sh' like 'curl | sudo sh'**
+  *Symptoms*: ## Problem  Three cases where `install.sh`, run as root for another user, gave wrong advice or lost an answer:  1. **`curl | doas sh`** (Alpine ships doas, not sudo). The script looked only at `SUDO_USER`, so the user who ran doas counted as a root login. The closing hints named `/root/.local/bin/freenet`, which that user cannot run, and other advice said `sudo`. 2. **`curl | sudo sh` into root's home.** The script asked the telemetry question, then could not save the answer, because the user who ran sudo cannot run root's binary. 3. **A symlinked install directory, or one with a trailing slash.** The closing hints compared the path in a stopped system service's unit with the install path as strings, so they advised `sudo rm`, which leaves the unit behind, instead of `uninstall`.  ## Solution  - Take the user from `DOAS_USER` when `SUDO_USER` is unset, in the same order as the binary does, and say `doas` in what is printed. Commands that run as that user go through `su`, because the usual `doas.conf` does not let root run a command as another user without a password. - Skip the telemetry question when the user cannot run the installed binary. The re-run that the installer advises asks it. - Compare the two paths with `-ef` too, as the advice on an existing service already does.  Two side effects:  - `curl | doas sh` can now set up a system service, as sudo does, when the user can run the binary and write to its directory. Before, it refused. - On a machine with doas and no su
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1758,652 +1758,920 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b5d9793` (2026-12-29)
-**Commit Message**: fix(installer): no overriding advice beside a stopped packaged service (#7013)
+### Incident Patch 1: `7a1453fe` (2026-12-29)
+**Commit Message**: ci: show the regressions Criterion finds in the benchmark report (#7022)
 
-**File**: `scripts/install.sh` (modified, +37/-22)
+**File**: `.github/workflows/benchmarks-extended.yml` (modified, +7/-42)
 ```diff
-@@ -974,7 +974,8 @@ resolve_service_action() {
+@@ -34,7 +34,7 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 60  # Extended benchmarks take longer
+     # Job will fail on severe regressions (>25%) for nightly/main builds
+-    # PRs only get informational comments, not failures
++    # PRs only get the step summary, not failures
+ 
+     env:
+       CARGO_TARGET_DIR: ${{ github.workspace }}/target
+@@ -164,23 +164,16 @@ jobs:
+           PARSE_EXIT=$?
+           set -e
+ 
+-          if [ $PARSE_EXIT -eq 0 ]; then
+-            echo "regression_detected=false" >> $GITHUB_OUTPUT
+-            echo "severe_regression=false" >> $GITHUB_OUTPUT
+-          elif [ $PARSE_EXIT -eq 1 ]; then
+-            echo "regression_detected=true" >> $GITHUB_OUTPUT
+-            echo "severe_regression=false" >> $GITHUB_OUTPUT
+-          elif [ $PARSE_EXIT -eq 2 ]; then
+-            echo "regression_detected=true" >> $GITHUB_OUTPUT
++          if [ $PARSE_EXIT -eq 2 ]; then
+             echo "severe_regression=true" >> $GITHUB_OUTPUT
+           else
+-            echo "regression_detected=false" >> $GITHUB_OUTPUT
+             echo "severe_regression=false" >> $GITHUB_OUTPUT
+           fi
+ 
+           # Append parsed results
+           echo "" >> $GITHUB_STEP_SUMMARY
+           cat bench_summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || {
++            cat parsed_output.txt  # the parser's error, for the job log
+             echo "⚠️ Failed to parse results" >> $GITHUB_STEP_SUMMARY
+             echo '```' >> $GITHUB_STEP_SUMMARY
+             # Strip ANSI escape codes for clean markdown output
+@@ -212,37 +205,6 @@ jobs:
+           path: target/criterion
+           key: criterion-extended-main-${{ runner.os }}-${{ github.sha }}
+ 
+-      # Post PR comment if regressions detected
+-      - name: Comment on PR
+-        if: github.event_name == 'pull_request' && steps.parse_results.outputs.regression_detected == 'true'
+-        uses: actions/github-script@v9
+-        with:
+-          script: |
+-            const fs = require('fs');
+-
+-            let body;
+-            try {
+-              body = fs.readFileSync('bench_pr_comment.md', 'utf8');
+-            } catch (error) {
+-              body = `## ⚠️ Extended Benchmark Regressions Detected
+-
+-            Some extended benchmarks show performance regressions.
+-
+-            **Note**: Extended benchmarks include high-latency and packet-loss scenarios
+-            which have higher variance than standard CI benchmarks.
+-
+-            [View full results](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})`;
+-            }
+-
+-            body += `\n\n[View full benchmark summary](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})`;
+-
+-            github.rest.issues.createComment({
+-              issue_number: context.issue.number,
+-              owner: context.repo.owner,
+-              repo: context.repo.repo,
+-              body: body
+-            });
+-
+       # Upload results as artifacts
+       - name: Upload Benchmark Results
+         uses: actions/upload-artifact@v7
+@@ -257,7 +219,10 @@ jobs:
+           retention-days: 90  # Keep extended results longer
+ 
+       # Fail nightly/main builds on severe throughput regressions (>25%)
+-      # PRs only get informational comments, not failures
++      # PRs only get the step summary, not failures. No benchmark in this suite
++      # counts as a throughput benchmark while the groups in #5932 are disabled,
++      # so this cannot fire yet. Two runs of the same code can differ by more
++      # than 25% on shared runners: revisit the threshold before enabling them.
+       - name: Fail on Severe Regressions
+         if: steps.parse_results.outputs.severe_regression == 'true' && github.event_name != 'pull_request'
+         run: |
+```
+
+**File**: `.github/workflows/benchmarks.yml` (modified, +8/-6)
+```diff
+@@ -167,18 +167,20 @@ jobs:
+           python3 --version
+ 
+           # Run parser script
+-          if python3 scripts/parse_bench_output.py bench_output.txt > parsed_output.txt 2>&1; then
+-            echo "regression_detected=false" >> $GITHUB_OUTPUT
+-            PARSE_EXIT=0
+-          else
+-            # Script exits with 1 if regressions found
++          python3 scripts/parse_bench_output.py bench_output.txt > parsed_output.txt 2>&1 || true
++
++          # The script writes this file only if it found regressions. Its exit
++          # code does not tell: 1 means regressions, but also a crash.
++          if [ -f bench_pr_comment.md ]; then
+             echo "regression_detected=true" >> $GITHUB_OUTPUT
+-            PARSE_EXIT=$?
++          else
++            echo "regression_detected=false" >> $GITHUB_OUTPUT
+           fi
+ 
+           # Append parsed results to summary
+           echo "" >> $GITHUB_STEP_SUMMARY
+           cat bench_summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || {
++            cat parsed_output.txt  # the parser's error, for the job log
+             echo "⚠️ Failed to parse benchmark results" >> $GITHUB_STEP_SUMMARY
+             echo '```' >> $GITHUB_STEP_SUMMARY
+             # Strip ANSI escape codes for clean markdown output
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +5/-0)
+```diff
+@@ -498,6 +498,11 @@ jobs:
+       - name: Self-test apt_update.sh
+         run: bash scripts/ci_apt_update_test.sh
+ 
++      # The benchmark workflows do not run when only the parser changes, and
++      # they stay green when it misreads Criterion's output.
++      - name: Self-test parse_bench_output.py
++        run: python3 scripts/parse_bench_output_test.py
++
+       # install.sh now sets up a supervised service by default (issue #4073) so
+       # new nodes auto-update. The system-vs-user + lingering decision is the
+       # load-bearing new logic; these smoke tests pin it without needing real
+```
+
+**File**: `docs/architecture/transport/benchmarking/ci-guide.md` (modified, +10/-3)
+```diff
+@@ -99,17 +99,24 @@ Structured JSON output for programmatic analysis:
+   "summary": {
+     "total": 42,
+     "regressions": 3,
++    "severe_regressions": 0,
+     "improvements": 2,
+-    "no_change": 37
+-  }
++    "no_change": 37,
++    "new": 0,
++    "dropped": 1,
++    "severe_regression_threshold": 25.0
++  },
++  "dropped": ["transport/connection/establish"]
+ }
+ ```
+ 
++`dropped` lists benchmarks that Criterion ran but gave no result for, because a sample took zero time per iteration.
++
+ ### 2. `bench_summary.md`
+ Markdown summary with tables of regressions and improvements
+ 
+ ### 3. `bench_pr_comment.md`
+-PR comment text (posted automatically if regressions detected)
++PR comment text, written only if there are regressions. `benchmarks.yml` posts it on the PR; it is informational, and noise on shared runners can trigger it. `benchmarks-extended.yml` does not post one, because its micro-benchmarks show regressions on nearly every run: read its step summary instead.
+ 
+ ## When Reviewing PRs with Benchmark Warnings
+ 
+```
+
+**File**: `scripts/parse_bench_output.py` (modified, +79/-33)
+```diff
+@@ -32,6 +32,14 @@ def strip_ansi_codes(text: str) -> str:
+     return ANSI_ESCAPE_PATTERN.sub('', text)
+ 
+ 
++def normalize_minus(text: str) -> str:
++    """Replace the Unicode minus (U+2212) that Criterion prints with '-'.
++
++    float() rejects U+2212.
++    """
++    return text.replace('\u2212', '-')
++
++
+ class ChangeType(Enum):
+     REGRESSION = "regression"
+     IMPROVEMENT = "improvement"
+@@ -65,7 +73,7 @@ def parse_change_percent(change_str: Optional[str]) -> Optional[float]:
+     if not change_str:
+         return None
+     try:
+-        # Remove % and +/- signs, parse as float
++        # Remove % and +, keep a minus sign, parse as float
+         cleaned = change_str.strip().replace('%', '').replace('+', '')
+         return float(cleaned)
+     except ValueError:
+@@ -148,40 +156,57 @@ def parse_criterion_output(output: str) -> List[BenchmarkResult]:
+                 i += 1
+                 continue
+ 
+-            # Look ahead for change information
++            # Look ahead for throughput, change and verdict. Without a throughput,
++            # Criterion prints the change on one line:
++            #         time:   [2.0816 ns 2.0923 ns 2.1078 ns]
++            #         change: [-69.201% -68.830% -68.457%] (p = 0.00 < 0.01)
++            #         Performance has improved.
++            # With one, it prints a block that has its own time: and thrpt: lines:
++            #         time:   [2.8548 ms 3.0126 ms 3.1396 ms]
++            #         thrpt:  [4.9768 MiB/s 5.1865 MiB/s 5.4732 MiB/s]
++            #  change:
++            #         time:   [+27.754% +36.724% +46.891%] (p = 0.00 < 0.05)
++            #         thrpt:  [-31.922% -26.860% -21.724%]
++            #         Performance has regressed.
+             change_percent = None
+-            change_type = ChangeType.NO_CHANGE
++            change_type = ChangeType.NEW_BENCHMARK  # until a change line shows a baseline
+             confidence = None
+             throughput = None
++            in_change_block = False
+ 
+-            # Check next few lines for change, throughput, and status
+-            for j in range(i + 1, min(i + 6, len(lines))):
+-                next_line = lines[j]
++            for next_line in lines[i + 1:]:
++                if next_line.startswith('Benchmarking '):
++                    break
++                if next_line.strip() == 'change:':
++                    in_change_block = True
++                    continue
++                # Outside a change block, a time: line is the next benchmark's
++                if 'time:' in next_line and not in_change_block:
++                    break
+ 
+-                # Throughput line: "thrpt:  [1.2345 GiB/s 1.3456 GiB/s 1.4567 GiB/s]"
+                 thrpt_match = re.search(r'thrpt:\s+\[(.+?)\]', next_line)
+-                if thrpt_match:
+-                    thrpt_values = thrpt_match.group(1).strip().split()
+-                    throughput = thrpt_values[1] if len(thrpt_values) > 1 else thrpt_values[0]
++                if thrpt_match and not in_change_block:
++                    # [low, unit, estimate, unit, high, unit]
++                    throughput = ' '.join(thrpt_match.group(1).split()[2:4])
+ 
+-                # Change line: "change: [-1.23% +2.34% +5.67%] (p = 0.02 < 0.05)"
+-                change_match = re.search(r'change:\s+\[(.+?)\]\s*(\(p\s*=\s*.+?\))?', next_line)
++                label = 'time' if in_change_block else 'change'
++                change_match = re.search(label + r':\s+\[(.+?)\]\s*(\(p\s*=\s*.+?\))?', next_line)
+                 if change_match:
+-                    change_values = change_match.group(1).strip().split()
+-                    change_percent = change_values[1] if len(change_values) > 1 else change_values[0]
++                    # [low, estimate, high]
++                    change_percent = change_match.group(1).split()[1]
++                    change_type = ChangeType.NO_CHANGE  # unless the verdict says otherwise
+                     if change_match.group(2):
+                         confidence = change_match.group(2).strip('()')
+ 
+-                # Status lines
++                # The verdict is the last line we need
+                 if 'Performance has regressed' in next_line:
+                     change_type = ChangeType.REGRESSION
+-                elif 'Performance has improved' in next_line:
++                    break
++                if 'Performance has improved' in next_line:
+                     change_type = ChangeType.IMPROVEMENT
+-                elif 'No change in performance detected' in next_line:
+-                    change_type = ChangeType.NO_CHANGE
+-
+-                # Stop if we hit the next benchmark (new time: line)
+-                if 'time:' in next_line and next_line != line:
++                    break
++                if ('No change in performance detected' in next_line
++                        or 'Change within noise threshold' in next_line):
+                     break
+ 
+             results.append(BenchmarkResult(
+@@ -198,12 +223
+```
+
+**File**: `scripts/parse_bench_output_test.py` (added, +195/-0)
+```diff
+@@ -0,0 +1,195 @@
++#!/usr/bin/env python3
++"""Tests for parse_bench_output.py.
++
++The Criterion output below is copied from CI runs of freenet-core.
++
++Run: python3 scripts/parse_bench_output_test.py
++"""
++
++import json
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++SCRIPT = Path(__file__).resolve().parent / "parse_bench_output.py"
++
++# Performance Benchmarks run 52527622546. Benchmarks with a throughput print
++# the change as a block, and Criterion drops the last benchmark.
++TRANSPORT_CI = """\
++Benchmarking slow_start/cold_start/16kb_transfer
++Benchmarking slow_start/cold_start/16kb_transfer: Warming up for 3.0000 s
++Benchmarking slow_start/cold_start/16kb_transfer: Collecting 10 samples in estimated 5.0182 s (12k iterations)
++Benchmarking slow_start/cold_start/16kb_transfer: Analyzing
++slow_start/cold_start/16kb_transfer
++                        time:   [2.8548 ms 3.0126 ms 3.1396 ms]
++                        thrpt:  [4.9768 MiB/s 5.1865 MiB/s 5.4732 MiB/s]
++                 change:
++                        time:   [+27.754% +36.724% +46.891%] (p = 0.00 < 0.05)
++                        thrpt:  [−31.922% −26.860% −21.724%]
++                        Performance has regressed.
++
++Benchmarking slow_start/warm_connection/16kb_warm
++Benchmarking slow_start/warm_connection/16kb_warm: Warming up for 3.0000 s
++Benchmarking slow_start/warm_connection/16kb_warm: Collecting 10 samples in estimated 5.0205 s (9900 iterations)
++Benchmarking slow_start/warm_connection/16kb_warm: Analyzing
++slow_start/warm_connection/16kb_warm
++                        time:   [3.3309 ms 3.4743 ms 3.5920 ms]
++                        thrpt:  [4.3499 MiB/s 4.4973 MiB/s 4.6909 MiB/s]
++                 change:
++                        time:   [+19.862% +27.676% +35.688%] (p = 0.00 < 0.05)
++                        thrpt:  [−26.301% −21.677% −16.571%]
++                        Change within noise threshold.
++
++Benchmarking transport/connection/establish
++Benchmarking transport/connection/establish: Warming up for 3.0000 s
++Benchmarking transport/connection/establish: Collecting 10 samples in estimated 5.0096 s (17k iterations)
++Benchmarking transport/connection/establish: Analyzing
++Criterion.rs ERROR: At least one measurement of benchmark transport/connection/establish took zero time per iteration. This should not be possible. If using iter_custom, please verify that your routine is correctly measured.
++
++"""
++
++# Extended Performance Benchmarks run 52431976840: a block with a regression.
++THROUGHPUT_REGRESSED = """\
++Benchmarking allocation/packet_data/box/64
++Benchmarking allocation/packet_data/box/64: Warming up for 500.00 ms
++Benchmarking allocation/packet_data/box/64: Collecting 100 samples in estimated 3.0000 s (302M iterations)
++Benchmarking allocation/packet_data/box/64: Analyzing
++allocation/packet_data/box/64
++                        time:   [9.8429 ns 9.8575 ns 9.8749 ns]
++                        thrpt:  [101.27 Melem/s 101.45 Melem/s 101.60 Melem/s]
++                 change:
++                        time:   [+63.801% +65.071% +66.915%] (p = 0.00 < 0.01)
++                        thrpt:  [−40.089% −39.420% −38.950%]
++                        Performance has regressed.
++Found 22 outliers among 100 measurements (22.00%)
++  6 (6.00%) high mild
++  16 (16.00%) high severe
++"""
++
++# The same run: no throughput, so the change is on one line. Criterion writes
++# negative numbers with U+2212, not an ASCII hyphen.
++ONE_LINE_IMPROVED = """\
++Benchmarking level0/crypto/nonce/counter
++Benchmarking level0/crypto/nonce/counter: Warming up for 500.00 ms
++Benchmarking level0/crypto/nonce/counter: Collecting 100 samples in estimated 3.0000 s (1.4B iterations)
++Benchmarking level0/crypto/nonce/counter: Analyzing
++level0/crypto/nonce/counter
++                        time:   [2.0816 ns 2.0923 ns 2.1078 ns]
++                        change: [−69.201% −68.830% −68.457%] (p = 0.00 < 0.01)
++                        Performance has improved.
++Found 7 outliers among 100 measurements (7.00%)
++  2 (2.00%) low mild
++  2 (2.00%) high mild
++  3 (3.00%) high severe
++"""
++
++
++class ParseBenchOutputTest(unittest.TestCase):
++    def run_parser(self, bench_output):
++        """Run the script as the workflows do; return (exit code, json, summary, comment)."""
++        with tempfile.TemporaryDirectory() as tmp:
++            tmp = Path(tmp)
++            (tmp / "bench_output.txt").write_text(bench_output, encoding="utf-8")
++            proc = subprocess.run(
++                [sys.executable, str(SCRIPT), "bench_output.txt"],
++                cwd=tmp, capture_output=True, text=True,
++            )
++            self.assertNotIn("Traceback", proc.stderr)
++            self.assertTrue((tmp / "bench_summary.md").exists(), proc.stderr)
++            comment = tmp / "bench_pr_comment.md"
++            return (
++                proc.returncode,
++                json.loads((tmp / "bench_results.json").read_text(encoding="utf-8")),
++            
+```
+
+---
+
+### Incident Patch 2: `4034fdc6` (2026-12-29)
+**Commit Message**: fix(installer): treat 'curl | doas sh' like 'curl | sudo sh' (#7021)
+
+**File**: `scripts/install.sh` (modified, +84/-43)
+```diff
+@@ -760,6 +760,32 @@ is_root() {
+     [ "$(id -u 2>/dev/null)" = "0" ]
  }
  
- # Loud warning printed whenever a node is left unsupervised. $2 = "warn-only"
--# skips the `service install` commands, for callers where they cannot work.
-+# skips the `service install` commands, for callers where they cannot work. Nor
-+# are they printed beside a stopped system service from elsewhere.
- # No command line carries a trailing `# ...` comment (see print_closing_hints).
- # If this run stopped a user service, the node need not end up unsupervised:
- # start that service again, first of all, instead of warning. Likewise a launchd
-@@ -1004,6 +1005,13 @@ warn_unsupervised() {
-     if [ "${2:-}" = "warn-only" ]; then
-         return 0
-     fi
-+    if ! has_system_unit; then
-+        idle_unit=$(other_system_unit)
-+        if [ -n "$idle_unit" ]; then
-+            explain_other_system_unit "$idle_unit" 0
-+            return 0
-+        fi
++# How this run became root, if it did: "sudo" or "doas" (see note_doas_user).
++root_via=sudo
++
++# `curl ... | doas sh` (Alpine ships doas, not sudo) sets DOAS_USER instead of
++# SUDO_USER. Treat it as `curl ... | sudo sh`: from here on SUDO_USER is the user who
++# became root, and what the comments below say of sudo holds for doas too. The binary
++# also looks at SUDO_USER first, then DOAS_USER.
++note_doas_user() {
++    if is_root && [ -z "${SUDO_USER:-}" ] && [ "${DOAS_USER:-root}" != "root" ]; then
++        SUDO_USER=$DOAS_USER
++        root_via=doas
 +    fi
++}
++
++# As root, run the command "$@" as the user who ran sudo, with that user's HOME.
++# After doas use su, as doas.conf need not let root run commands as another user. -s:
++# that user's own shell may be fish, say.
++as_sudo_user() {
++    if [ "$root_via" = "doas" ]; then
++        # shellcheck disable=SC2016  # expanded by the shell that su starts
++        su -s /bin/sh -c '"$@"' -- "$SUDO_USER" sh "$@"
++    else
++        sudo -H -u "$SUDO_USER" -- "$@"
++    fi
++}
++
+ # True if sudo can run WITHOUT an interactive password prompt.
+ sudo_noninteractive_ok() {
+     has_cmd sudo && sudo -n true 2>/dev/null
+@@ -807,7 +833,7 @@ sudo_user_has_unit() {
+ # root's home, where that user cannot run it.
+ sudo_user_lacks() {
+     is_root && [ "${SUDO_USER:-root}" != "root" ] &&
+-        ! sudo -u "$SUDO_USER" sh -c "test $1 \"\$1\"" sh "$2" 2>/dev/null
++        ! as_sudo_user test "$1" "$2" 2>/dev/null
+ }
+ 
+ # Echo the `User=` value of the existing system unit (empty if none/unset).
+@@ -826,6 +852,14 @@ existing_system_unit_binary() {
+         | head -n1 | awk '{print $1}'
+ }
+ 
++# True if the binary $1 that a unit runs is the installed binary $2. -ef: the unit
++# holds a resolved path, $2 may go through a symlink or `//`. A shell without -ef just
++# compares the strings.
++is_same_binary() {
++    # shellcheck disable=SC3013
++    [ "$1" = "$2" ] || [ "$1" -ef "$2" ] 2>/dev/null
++}
++
+ # Decide whether it is safe to refresh an existing system unit. The binary
+ # derives the service `User=` (and home/log/ExecStart paths) from the user the
+ # refresh runs as, so refreshing as a DIFFERENT user would silently re-point
+@@ -1084,7 +1118,7 @@ warn_unsupervised() {
+     fi
      echo "To set up auto-updating supervision later, run ONE of these."
      echo "A system service (best on servers):"
-     printf '  sudo %s service install --system\n' "$(shell_word "$bin")"
-@@ -1012,6 +1020,33 @@ warn_unsupervised() {
+-    printf '  sudo %s service install --system\n' "$(shell_word "$bin")"
++    printf '  %s %s service install --system\n' "$(root_cmd)" "$(shell_word "$bin")"
+     echo "A user service (enables lingering):"
+     printf '  %s service install\n' "$(shell_word "$bin")"
+     echo ""
+@@ -1098,7 +1132,7 @@ explain_rerun_without_root() {
+     else
+         echo "To set up auto-updating supervision later, re-run the installer as"
+         # printf, not echo: dash's echo expands the backslash in DOMAIN\name.
+-        printf "'%s' WITHOUT sudo:\n" "$SUDO_USER"
++        printf "'%s' WITHOUT %s:\n" "$SUDO_USER" "$root_via"
+     fi
+     echo "  curl -fsSL https://freenet.org/install.sh | sh"
+     echo ""
+@@ -1112,9 +1146,9 @@ explain_sudo_user_unit() {
+     # shellcheck disable=SC2034
+     loop_hint_shown=1
+     echo ""
+-    warn "'$SUDO_USER' already has a Freenet user service. This run used sudo, so it left"
++    warn "'$SUDO_USER' already has a Freenet user service. This run used $root_via, so it left"
+     warn "that service as it is, and set up no other. To make it run this version,"
+-    warn "re-run the installer as '$SUDO_USER' WITHOUT sudo:"
++    warn "re-run the installer as '$SUDO_USER' WITHOUT $root_via:"
+     warn "  curl -fsSL https://freenet.org/install.sh | sh"
      echo ""
  }
- 
-+# Say that the systemd system service with the unit file $1, which this installer
-+# did not set up (see other_system_unit), was left alone, and how to replace it.
-+#   $2 = was_active ("1"/"0")
-+# `service install --system` would write a unit that overrides that one, for the
-+# current user: the node would change user and data directory. A user service
-+# would be a second node beside it.
-+explain_other_system_unit() {
-+    warn "Freenet already has a system service that this installer did not set up:"
-+    warn "  $1"
-+    warn "It was left as it is, and this run set up no other service. If it came from"
-+    warn "a package, your package manager updates it."
-+    if [ "$2" = "1" ]; then
-+        warn "It still runs the version it was started with. To restart it:"
-+        warn "  sudo systemctl restart freenet"
-+    else
-+        warn "It is not running. To start it:"
-+        warn "  sudo systemctl start freenet"
-+    fi
-+    # No `service install --system` command here: it would skip the checks in the
-+    # system) branch of setup_service. A re-run goes through them.
-+    warn "To run the version from this installer as the service instead, first stop and"
-+    warn "remove that one (uninstall its package, if it has one). Then log in as the"
-+    warn "user the node should run as, and re-run the installer without sudo:"
-+    warn "  curl -fsSL https://freenet.org/install.sh | sh"
-+    warn "The new service may not use the old one's data and identity."
-+}
-+
- # Say how to move the existing systemd system service to the new version, when
- # this run installed the binary $1 but neither started nor restarted that service.
- #   $2 = was_active ("1"/"0", optional, defaults to "1")
-@@ -1652,27 +1687,7 @@ setup_service() {
-             fi
-             ;;
-         keep)
--            # `service install --system` would write a unit that overrides this
--            # one, for the current user: the node would change user and data
--            # directory. A user service would be a second node beside it.
--            warn "Freenet already has a system service that this installer did not set up:"
--            warn "  $(other_system_unit)"
--            warn "It was left as it is, and no other service was set up. If it came from a"
--            warn "package, your package manager updates it."
--            if [ "$system_was_active" = "1" ]; then
--                warn "It still runs the version it was started with. To restart it:"
--                warn "  sudo systemctl restart freenet"
--            else
--                warn "It is not running. To start it:"
--                warn "  sudo systemctl start freenet"
--            fi
--            # No `service install --system` command here: it would skip the checks
--            # of the system) branch above. A re-run goes through them.
--            warn "To run '$bin' as the service instead, first stop and"
--            warn "remove that one (uninstall its package, if it has one). Then log in as the"
--            warn "user the node should run as, and re-run the installer without sudo:"
--            warn "  curl -fsSL https://freenet.org/install.sh | sh"
--            warn "The new service may not use the old one's data and identity."
-+            explain_other_system_unit "$(other_system_unit)" "$system_was_active"
-             ;;
-         *)
-             # Unreachable by construction — but a `case` with no default arm
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +32/-1)
-```diff
-@@ -1535,6 +1535,7 @@ done
- # shellcheck disable=SC2016
- unsup=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
-     . "$INSTALL"
-+    other_system_unit() { :; }
-     warn_unsupervised "/opt/My Apps/freenet"
- ' 2>&1)
- case "$unsup" in
-@@ -2666,6 +2667,7 @@ run_main_service() {
-                 "--user start freenet")
-                     echo start >> "$SVC_DIR/calls"; echo active > "$SVC_DIR/state" ;;
-                 is-active*) return 3 ;;
-+                "show -p FragmentPath freenet") echo "FragmentPath=" ;;
-                 *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
-             esac
-         }
-@@ -3017,12 +3019,41 @@ for who in 'sudo() { [ "$1" != -n ] || return 0; shift; "$@"; }' 'sudo() { retur
-             # user can run and update this binary (under /root after `sudo sh`).
-             *"NOT running under a service manager"*|*"installed as a system service"*|*"Freenet service started."*|*"/freenet service install"*|*"/freenet' service install"*)
-                 fail "main: says so, and how to replace it (is-active: $sys_rc, $who)" "got: $svc_out" ;;
--            *"did not set up:"*"$OTHER_UNIT"*"sudo systemctl $verb freenet"*"remove that one"*"re-run the installer without sudo"*)
-+            *"did not set up:"*"$OTHER_UNIT"*"sudo systemctl $verb freenet"*"To run the version from this installer as the service instead"*"remove that one"*"re-run the installer without sudo"*)
-                 pass "main: says so, and how to replace it (is-active: $sys_rc, $who)" ;;
-             *) fail "main: says so, and how to replace it (is-active: $sys_rc, $who)" "got: $svc_out" ;;
-         esac
-     done
- done
-+# The same unit, stopped, when no service is set up: no command that would
-+# override it or add a user service beside it. Also when refreshing an existing
-+# user service fails.
-+for how in FREENET_NO_SERVICE=1 "answer n" "user service install fails"; do
-+    no_service=0 answer=n user_unit="" want_calls=""
-+    case "$how" in
-+        FREENET_NO_SERVICE=1) no_service=1 ;;
-+        "user service"*) answer=y user_unit='has_user_unit() { return 0; }' want_calls=bin-install ;;
-+    esac
-+    run_main_service "FAKE_BIN_FAIL=install; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=3; $PACKAGED
-+        $user_unit" inactive "$no_service" "$answer"
-+    check_eq "main ($how): a stopped packaged system service is left alone" "$want_calls rc=0" "$svc_calls rc=$svc_rc"
-+    case "$svc_out" in
-+        *"/freenet service install"*|*"/freenet' service install"*)
-+            fail "main ($how): advises no command that overrides a packaged service" "got: $svc_out" ;;
-+        *"NOT running under a service manager"*"did not set up:"*"$OTHER_UNIT"*"this run set up no other service"*"sudo systemctl start freenet"*"To run the version from this installer as the service instead"*)
-+            pass "main ($how): advises no command that overrides a packaged service" ;;
-+        *) fail "main ($how): advises no command that overrides a packaged service" "got: $svc_out" ;;
-+    esac
-+done
-+# systemd also reports the file of a unit that this installer wrote, in
-+# /etc/systemd/system. That one is not from elsewhere: keep the usual commands.
-+run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=3; $PACKAGED
-+    has_system_unit() { return 0; }" inactive 0 n
-+case "$svc_out" in
-+    *"did not set up:"*) fail "main (answer n): a stopped service of ours is not called someone else's" "got: $svc_out" ;;
-+    *"service install --system"*) pass "main (answer n): a stopped service of ours is not called someone else's" ;;
-+    *) fail "main (answer n): a stopped service of ours is not called someone else's" "got: $svc_out" ;;
-+esac
- # shellcheck disable=SC2016
- run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP"'
-     has_user_unit() { return 1; }
-```
-
----
-
-### Incident Patch 2: `d032e50c` (2026-12-29)
-**Commit Message**: fix: make logging unconditional so builds without `trace` compile (#7011)
-
-**File**: `crates/core/Cargo.toml` (modified, +8/-5)
-```diff
-@@ -227,8 +227,8 @@ opentelemetry-jaeger = { workspace = true, features = ["collector_client", "isah
- tracing = { workspace = true, features = ["release_max_level_info"] }
- tracing-core = { workspace = true }
- tracing-opentelemetry = { workspace = true, optional = true }
--tracing-subscriber = { workspace = true, features = ["json"], optional = true }
--tracing-appender = { workspace = true, optional = true }
-+tracing-subscriber = { workspace = true, features = ["json"] }
-+tracing-appender = { workspace = true }
- # Non-optional: the SDK metrics pipeline (tracing::otel) ships in every build.
- # default-features = false + explicit list drops the logs exporter; only metrics
- # is a goal here (see docs/design/otel-metrics-exporter.md, non-goals). It does
-@@ -398,10 +398,13 @@ chrono = { workspace = true }
- winres = "0.1"
- 
- [features]
--default = ["redb", "trace", "websocket", "wasmtime-backend"]
-+default = ["redb", "websocket", "wasmtime-backend"]
- sqlite = ["sqlx"]
--trace = ["tracing-subscriber", "tracing-appender"]
--trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "trace", "tracing-opentelemetry"]
-+# Does nothing: logging is in every build. Kept so that commands and dependents
-+# naming it still work. Do not put code behind it
-+# (tests/trace_feature_gates_nothing.rs).
-+trace = []
-+trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "tracing-opentelemetry"]
- websocket = ["axum/ws"]
- testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection", "dep:turmoil", "tokio/test-util"]
- console-subscriber = ["dep:console-subscriber", "tokio/tracing"]
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +0/-1)
-```diff
-@@ -10058,7 +10058,6 @@ mod tests {
-         fbb.finished_data().to_vec()
-     }
- 
--    #[cfg(feature = "trace")]
-     #[tokio::test(start_paused = true)]
-     async fn flatbuffers_client_errors_use_error_union_tag_and_dedup_blocked_node_queries() {
-         let key_bytes = [0x42u8; 32];
-```
-
-**File**: `crates/core/src/config.rs` (modified, +29/-37)
-```diff
-@@ -9287,55 +9287,47 @@ impl GlobalTestMetrics {
- /// See `tracing::tracer::init_cli_stderr_tracer` for why stderr specifically
- /// (#5244).
- pub fn set_cli_logger(level: tracing::level_filters::LevelFilter) {
--    #[cfg(feature = "trace")]
-+    static CLI_LOGGER_SET: AtomicBool = AtomicBool::new(false);
-+    if CLI_LOGGER_SET
-+        .compare_exchange(
-+            false,
-+            true,
-+            std::sync::atomic::Ordering::Release,
-+            std::sync::atomic::Ordering::SeqCst,
-+        )
-+        .is_err()
-     {
--        static CLI_LOGGER_SET: AtomicBool = AtomicBool::new(false);
--        if CLI_LOGGER_SET
--            .compare_exchange(
--                false,
--                true,
--                std::sync::atomic::Ordering::Release,
--                std::sync::atomic::Ordering::SeqCst,
--            )
--            .is_err()
--        {
--            return;
--        }
-+        return;
-+    }
- 
--        // Best-effort: a CLI subcommand that cannot install a subscriber must
--        // still do its job. Failing the update because logging could not start
--        // would turn a diagnostics problem into an outage.
--        if let Err(e) = crate::tracing::tracer::init_cli_stderr_tracer(level) {
--            eprintln!("Warning: could not initialize logging for this command: {e}");
--        }
-+    // Best-effort: a CLI subcommand that cannot install a subscriber must
-+    // still do its job. Failing the update because logging could not start
-+    // would turn a diagnostics problem into an outage.
-+    if let Err(e) = crate::tracing::tracer::init_cli_stderr_tracer(level) {
-+        eprintln!("Warning: could not initialize logging for this command: {e}");
-     }
--    #[cfg(not(feature = "trace"))]
--    let _ = level;
- }
- 
- pub fn set_logger(
-     level: Option<tracing::level_filters::LevelFilter>,
-     endpoint: Option<String>,
-     log_dir: Option<&Path>,
- ) {
--    #[cfg(feature = "trace")]
-+    static LOGGER_SET: AtomicBool = AtomicBool::new(false);
-+    if LOGGER_SET
-+        .compare_exchange(
-+            false,
-+            true,
-+            std::sync::atomic::Ordering::Release,
-+            std::sync::atomic::Ordering::SeqCst,
-+        )
-+        .is_err()
-     {
--        static LOGGER_SET: AtomicBool = AtomicBool::new(false);
--        if LOGGER_SET
--            .compare_exchange(
--                false,
--                true,
--                std::sync::atomic::Ordering::Release,
--                std::sync::atomic::Ordering::SeqCst,
--            )
--            .is_err()
--        {
--            return;
--        }
--
--        crate::tracing::tracer::init_tracer(level, endpoint, log_dir)
--            .expect("failed tracing initialization")
-+        return;
-     }
-+
-+    crate::tracing::tracer::init_tracer(level, endpoint, log_dir)
-+        .expect("failed tracing initialization")
- }
- 
- /// Parse the remote gateway index, dropping an entry that does not deserialize
-```
-
-**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +0/-1)
-```diff
-@@ -1102,7 +1102,6 @@ mod tests {
-     /// refusal may write a line each time, whichever limit it met.
-     ///
-     /// FALSIFY by logging every refusal of any one reason: 50 lines.
--    #[cfg(feature = "trace")]
-     #[tokio::test(start_paused = true)]
-     #[serial_test::serial]
-     async fn repeated_refusals_do_not_repeat_the_log_line() {
-```
-
-**File**: `crates/core/src/contract/executor/pool_tests/subscriber_limit_tests.rs` (modified, +2/-16)
-```diff
-@@ -594,7 +594,6 @@ async fn test_reconnection_does_not_inflate_client_count() {
- /// process-global `tracing` `Interest` to `never`, and the event then never
- /// arrives (#4927). Every test in this file asserting on captured logs depends
- /// on that helper's fix — do not inline a bare `set_default` capture back here.
--#[cfg(feature = "trace")]
- fn install_log_capture() -> (
-     std::sync::Arc<std::sync::Mutex<Vec<String>>>,
-     tracing::subscriber::DefaultGuard,
-@@ -616,7 +615,6 @@ fn install_log_capture() -> (
- ///
- /// The mock executor has no shared storage, so this exercises the LOCAL-storage
- /// (`else`) branch — see the `_shared_*` tests below for the shared branch.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_absent_local_snapshot_does_not_warn() {
-     let mut executor = create_executor().await;
-@@ -671,7 +669,6 @@ async fn send_update_notification_absent_local_snapshot_does_not_warn() {
- /// committed update must still emit a WARN — an empty snapshot is as silent a
- /// drop as a missing one, and is the MORE diagnostic case (a subscriber was
- /// registered and lost). LOCAL-storage branch.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_empty_local_snapshot_emits_warn() {
-     let mut executor = create_executor().await;
-@@ -734,7 +731,6 @@ async fn send_update_notification_empty_local_snapshot_emits_warn() {
- /// produced the 22k/day storm (`shared_notifications.get(&instance_id) ==
- /// None` for a network-hosted contract with no local client). See the
- /// local-storage sibling above for the full rationale.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_absent_shared_snapshot_does_not_warn() {
-     let mut executor = create_executor().await;
-@@ -786,7 +782,6 @@ async fn send_update_notification_absent_shared_snapshot_does_not_warn() {
- /// present-but-EMPTY shared subscriber vec (the state the in-place channel-
- /// closed `retain` leaves behind) must still emit a shared-storage WARN rather
- /// than snapshotting `Some([])` and returning silently.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn send_update_notification_empty_shared_snapshot_emits_warn() {
-     let mut executor = create_executor().await;
-@@ -859,7 +854,6 @@ async fn send_update_notification_empty_shared_snapshot_emits_warn() {
- /// at DEBUG, and counted, at the point of loss), so the entry is dropped when
- /// it goes empty and every subsequent update reads as ABSENT (DEBUG). Two
- /// committed updates must therefore produce ONE WARN, not two.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn empty_shared_snapshot_warns_once_not_on_every_update() {
-     let mut executor = create_executor().await;
-@@ -932,7 +926,6 @@ async fn empty_shared_snapshot_warns_once_not_on_every_update() {
- }
- 
- /// Captured lines at `level` reporting a subscriber lost to a closed channel.
--#[cfg(feature = "trace")]
- fn channel_closed_lines(logs: &[String], level: &str) -> usize {
-     logs.iter()
-         .filter(|l| {
-@@ -953,7 +946,6 @@ fn channel_closed_lines(logs: &[String], level: &str) -> usize {
- /// client normally leaves (every page reload, #6070), so it is reported once,
- /// at DEBUG, never as an ERROR. Dropping the entry there means no subsequent
- /// update warns about it at all.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn closed_subscriber_channel_drops_entry_at_point_of_loss() {
-     let mut executor = create_executor().await;
-@@ -1037,7 +1029,6 @@ async fn closed_subscriber_channel_drops_entry_at_point_of_loss() {
- /// ran `retain` — it never pruned `subscriber_summaries` and never dropped the
- /// emptied entry. The pooled executor is what production uses, but this branch
- /// is what the mock/simulation harness runs, so it was untested in both senses.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn closed_subscriber_channel_drops_entry_at_point_of_loss_local() {
-     let mut executor = create_executor().await;
-@@ -1117,7 +1108,6 @@ async fn closed_subscriber_channel_drops_entry_at_point_of_loss_local() {
- /// another update is handled BEFORE the client's Disconnect, which is the race
- /// that logged an ERROR per reload; in even cycles the Disconnect comes first.
- /// The Disconnect is the pool's own `remove_shared_client`.
--#[cfg(feature = "trace")]
- #[tokio::test(flavor = "current_thread")]
- async fn reconnecting_clients_leave_no_stale_subscriptions() {
-     use crate::contract::executor::runtime::remove_shared_client;
-@@ -1230,8 +1220,8 @@ async fn reconnecting_clients_leave_no_stale_subscriptions() {
- /// Also the only test asserting a live subscriber actually RECEIVES its
- /// notification, which pins that the fan-out path still works at all.
- ///
--/// No `trace` gate: this asserts on map state and a delivered notification,
--//
-```
-
-**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ pub(in crate::contract::executor) use delegates::resolve_message_origin;
- #[cfg(test)]
- pub(in crate::contract::executor) use executor_impl::{LocalVerdict, fanout_warning_threshold};
- pub use pool::RuntimePool;
--#[cfg(all(test, feature = "trace"))]
-+#[cfg(test)]
- pub(in crate::contract::executor) use pool::remove_shared_client;
- pub(crate) use pool::{ExportAdmission, ExportDone, MAX_CONCURRENT_EXPORTS};
- #[cfg(test)]
-```
-
-**File**: `crates/core/src/generated.rs` (modified, +0/-1)
-```diff
-@@ -1,7 +1,6 @@
- #![allow(unused_imports, dead_code, clippy::all)]
- 
- // Generated FlatBuffers code — exempt from project-wide restriction lints.
--#[cfg(feature = "trace")]
- #[allow(clippy::undocumented_unsafe_blocks, clippy::let_underscore_must_use)]
- pub(crate) mod topology_generated;
- use freenet_stdlib::prelude::ContractKey;
-```
-
-**File**: `crates/core/src/operations/update.rs` (modified, +0/-1)
-```diff
-@@ -3341,7 +3341,6 @@ mod tests {
-             );
-         }
- 
--        #[cfg(feature = "trace")]
-         #[test]
-         fn update_contract_failure_logs_debug_for_scheduler_timeout() {
-             let (messages, guard) = crate::util::test_log_capture::install();
-```
-
----
-
-### Incident Patch 3: `315e824d` (2026-12-29)
-**Commit Message**: fix(installer): leave a packaged systemd system service alone (#7010)
-
-**File**: `scripts/install.sh` (modified, +47/-5)
-```diff
-@@ -765,11 +765,26 @@ sudo_noninteractive_ok() {
-     has_cmd sudo && sudo -n true 2>/dev/null
- }
- 
--# True if a system-wide systemd unit already exists.
-+# True if a system-wide systemd unit already exists where `freenet service
-+# install --system` writes it.
- has_system_unit() {
-     [ -f /etc/systemd/system/freenet.service ]
- }
- 
-+# Echo the unit file of a freenet system service that systemd loads from
-+# anywhere else (a distribution package's in /usr/lib/systemd/system, say).
-+# Empty if there is none. Only meaningful when has_system_unit is false: a unit
-+# in /etc/systemd/system overrides the others. -s: a masked unit is a link to
-+# /dev/null or an empty file.
-+other_system_unit() {
-+    has_cmd systemctl || return 0
-+    other_unit=$(systemctl show -p FragmentPath freenet 2>/dev/null \
-+        | sed -n 's/^FragmentPath=//p' | head -n1)
-+    if [ -s "$other_unit" ]; then
-+        printf '%s\n' "$other_unit"
-+    fi
-+}
-+
- # True if a user systemd unit already exists for the invoking user.
- has_user_unit() {
-     [ -f "${HOME:-}/.config/systemd/user/freenet.service" ]
-@@ -907,7 +922,8 @@ restore_install_context() {
- # a re-run refreshes it instead of creating a duplicate of the other type.
- #   $1 = interactive ("1"/"0")
- #   $2 = install_dir (path to the install directory)
--# Echoes "system" or "user".
-+# Echoes "system", "user", or "keep" (a system service this installer did not set
-+# up exists: install nothing over or beside it).
- resolve_service_action() {
-     interactive=$1
-     install_dir=${2:-"$HOME/.local/bin"}
-@@ -929,6 +945,10 @@ resolve_service_action() {
-         echo "user"
-         return
+@@ -1132,16 +1166,16 @@ explain_other_system_unit() {
+     warn "a package, your package manager updates it."
+     if [ "$2" = "1" ]; then
+         warn "It still runs the version it was started with. To restart it:"
+-        warn "  sudo systemctl restart freenet"
++        warn "  $(root_cmd) systemctl restart freenet"
+     else
+         warn "It is not running. To start it:"
+-        warn "  sudo systemctl start freenet"
++        warn "  $(root_cmd) systemctl start freenet"
      fi
-+    if [ -n "$(other_system_unit)" ]; then
-+        echo "keep"
-+        return
-+    fi
- 
-     am_root=0
-     if is_root; then
-@@ -1227,9 +1247,8 @@ linux_service_is_active() {
- 
- # Decide whether to start, restart, or leave stopped a Linux systemd service
- # after `service install` succeeds. Pure function so it is unit-testable. An
--# active service is restarted even without an existing unit: its unit is then
--# somewhere we do not look (a distribution package's, say), and `start` would do
--# nothing to it.
-+# active service is restarted even without an existing unit (its file was deleted
-+# while it ran, say): `start` would do nothing to it.
- #   $1 = had_existing_unit ("1"/"0")
- #   $2 = was_active        ("1"/"0")
- # Echoes "start", "restart", or "none".
-@@ -1632,6 +1651,29 @@ setup_service() {
-                 warn_unsupervised "$bin"
-             fi
-             ;;
-+        keep)
-+            # `service install --system` would write a unit that overrides this
-+            # one, for the current user: the node would change user and data
-+            # directory. A user service would be a second node beside it.
-+            warn "Freenet already has a system service that this installer did not set up:"
-+            warn "  $(other_system_unit)"
-+            warn "It was left as it is, and no other service was set up. If it came from a"
-+            warn "package, your package manager updates it."
-+            if [ "$system_was_active" = "1" ]; then
-+                warn "It still runs the version it was started with. To restart it:"
-+                warn "  sudo systemctl restart freenet"
-+            else
-+                warn "It is not running. To start it:"
-+                warn "  sudo systemctl start freenet"
-+            fi
-+            # No `service install --system` command here: it would skip the checks
-+            # of the system) branch above. A re-run goes through them.
-+            warn "To run '$bin' as the service instead, first stop and"
-+            warn "remove that one (uninstall its package, if it has one). Then log in as the"
-+            warn "user the node should run as, and re-run the installer without sudo:"
-+            warn "  curl -fsSL https://freenet.org/install.sh | sh"
-+            warn "The new service may not use the old one's data and identity."
-+            ;;
-         *)
-             # Unreachable by construction — but a `case` with no default arm
-             # fails SILENTLY, installing no service and saying nothing, which is
+     # No `service install --system` command here: it would skip the checks in the
+     # system) branch of setup_service. A re-run goes through them.
+     warn "To run the version from this installer as the service instead, first stop and"
+     warn "remove that one (uninstall its package, if it has one). Then log in as the"
+-    warn "user the node should run as, and re-run the installer without sudo:"
++    warn "user the node should run as, and re-run the installer without $(root_cmd):"
+     warn "  curl -fsSL https://freenet.org/install.sh | sh"
+     warn "The new service may not use the old one's data and identity."
+ }
+@@ -1166,12 +1200,9 @@ explain_system_service() {
+         service_verb=start
+         info "Your existing Freenet system service was no
 ```
 
-**File**: `scripts/test-install-sh.sh` (modified, +87/-3)
+**File**: `scripts/test-install-sh.sh` (modified, +126/-8)
 ```diff
-@@ -230,6 +230,54 @@ check_eq "resolve: existing user unit -> user" "user" \
-         has_user_unit() { return 0; }
-     ' 0)"
+@@ -41,8 +41,8 @@ check_eq() {
+     fi
+ }
  
-+# ── other_system_unit: a unit outside /etc/systemd/system ──────────────────
+-# This may itself run under sudo; the tests that need the variable set it.
+-unset SUDO_USER
++# This may itself run under sudo or doas; the tests that need these set them.
++unset SUDO_USER DOAS_USER
+ 
+ # Scratch space of this run alone: two runs at once must not share a path.
+ TEST_TMP=$(mktemp -d) || exit 2
+@@ -2019,9 +2019,6 @@ calls=$(SUDO_USER=alice run_setup_scenario '
+     has_cmd() { case "$1" in sudo|xdg-open) return 0 ;; *) return 1 ;; esac; }
+     sudo() {
+         printf "SUDO:%s\n" "$*" >> "$SVC_LOG"
+-        if [ "$1" = "-u" ] && [ "$3" = "sh" ]; then
+-            return 0
+-        fi
+         if [ "$1" = "-H" ] && [ "$2" = "-u" ]; then
+             shift 3
+         fi
+@@ -2089,9 +2086,6 @@ calls=$(SUDO_USER=alice FAKE_OLD_BIN=1 run_setup_scenario '
+     has_cmd() { case "$1" in sudo|xdg-open) return 0 ;; *) return 1 ;; esac; }
+     sudo() {
+         printf "SUDO:%s\n" "$*" >> "$SVC_LOG"
+-        if [ "$1" = "-u" ] && [ "$3" = "sh" ]; then
+-            return 0
+-        fi
+         if [ "$1" = "-H" ] && [ "$2" = "-u" ]; then
+             shift 3
+         fi
+@@ -2114,6 +2108,34 @@ case "$calls" in
+         ;;
+ esac
+ 
++# 12c. The same two after `curl | doas sh`: as the doas user, through su, without sudo
++for old_bin in "" 1; do
++    # shellcheck disable=SC2016
++    calls=$(DOAS_USER=alice FAKE_OLD_BIN="$old_bin" run_setup_scenario '
++        is_root() { return 0; }
++        has_system_unit() { return 1; }
++        has_user_unit() { return 1; }
++        has_cmd() { [ "$1" = xdg-open ]; }
++        sudo() { echo "SUDO:$*" >> "$SVC_LOG"; return 127; }
++        su() {
++            [ "$1 $2 $3 $4 $5 $6 $7" = "-s /bin/sh -c \"\$@\" -- alice sh" ] || return 1
++            shift 7
++            echo "SU:$*" >> "$SVC_LOG"
++            # No opt-out marker in the home of the doas user.
++            [ "$1" != sh ] || return 1
++            "$@"
++        }
++        note_doas_user
++    ' 0 0 | grep -v '^SU:test\|^SU:sh -c')
++    if [ -n "$old_bin" ]; then
++        old_calls=$(printf '\nSU:%s service url-handler register\nBIN:service url-handler register' "$FAKE_SVC_BIN")
++    else
++        old_calls=""
++    fi
++    expected=$(printf 'BIN:service install --system\nSU:%s service url-handler register --respect-opt-out\nBIN:service url-handler register --respect-opt-out%s\nBIN:service start --system' "$FAKE_SVC_BIN" "$old_calls")
++    check_eq "setup_service: doas install registers url-handler as the doas user (old binary: ${old_bin:-0})" "$expected" "$calls"
++done
 +
-+OTHER_UNIT="$TEST_TMP/packaged-freenet.service"
-+printf '[Service]\nUser=freenet\nExecStart=/usr/bin/freenet network\n' > "$OTHER_UNIT"
-+other_unit_with() {
-+    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" OTHER_UNIT="$OTHER_UNIT" sh -eu -c '
-+        . "$INSTALL"
-+        eval "$1"
-+        other_system_unit || echo "failed: $?"
-+    ' _ "$1" 2>&1
+ # 13. Fresh non-root sudo install failure falls back to user service and starts it
+ # shellcheck disable=SC2016
+ calls=$(FAKE_INSTALL_SYS_FAIL=1 run_setup_scenario '
+@@ -2176,6 +2198,7 @@ run_tel_scenario() {
+     tty_ok=$3
+     env_val=$4
+     already_prompted=${5:-0}
++    stubs=${6:-:}
+     log_file=$(mktemp)
+     (
+         FREENET_INSTALL_SH_LIB=1
+@@ -2200,6 +2223,7 @@ run_tel_scenario() {
+             printf '#!/bin/sh\nif [ "$2" = "--check-prompted" ]; then exit 1; fi\necho "$*" >> "%s"\n' "$log_file" > "$fake_bin"
+         fi
+         chmod +x "$fake_bin"
++        eval "$stubs"
+         printf '%s' "$input" | configure_telemetry "$fake_bin" "$src" "$tty_ok" >/dev/null
+         rm -f "$fake_bin"
+     )
+@@ -2217,6 +2241,28 @@ check_eq "configure_telemetry: already prompted skips re-prompt" "" "$(run_tel_s
+ " "stdin" "1" "" "1")"
+ check_eq "configure_telemetry: env true enables without prompt" "set-telemetry-preference --enabled=true" "$(run_tel_scenario "" "" "0" "true")"
+ check_eq "configure_telemetry: env false disables without prompt" "set-telemetry-preference --enabled=false" "$(run_tel_scenario "" "" "0" "false")"
++# `curl | sudo sh` (or doas): the answer is the user's, so it is saved as that user.
++# If that user cannot run the binary, it could not be saved: ask nothing, because
++# the run that the installer advises instead asks.
++# shellcheck disable=SC2016
++{
++    check_eq "configure_telemetry (sudo sh): saves the answer as the sudo user" "set-telemetry-preference --enabled=true" "$(run_tel_scenario "y
++" "stdin" "1" "" "" 'SUDO_USER=alice; is_root() { return 0; }
++        sudo() { while [ "$1" != alice ]; do shift; done; shift; [ "$1" != -- ] || shift; "$@"; }')"
++    check_eq "configure_telemetry (sudo sh, user cannot run the binary): does not ask" "" "$(run_tel_scenario "y
++" "stdin" "1" "" "" 'SUDO_USER=alice; is_root() { return 0; }
++        sudo() { case "$*" in *"test -x"*) ;; *) echo "sudo $*" >> "$log_file" ;; esac; return 1; }')"
++    # doas may not let root run a command as another user; su always does. The `--`
++    # stops su from reading the command's options as its own.
++    check_eq "configure_telemetry (doas sh): saves the answer as the doas user, with su" \
++        '-s /bin/sh -c "$@" -- alice sh BIN set-telemetry-preference --enabled=true' \
++        "$(run_tel_scenario "y
++" "stdin" "1" "" "" 'DOAS_USER=alice; is_root() { return 0; }; note_doas_user
++        su() { case "$*" 
+```
+
+---
+
+### Incident Patch 3: `43ee824b` (2026-12-29)
+**Commit Message**: fix(uninstall): keep the data of a node that is still running (#7020)
+
+**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +280/-1)
+```diff
+@@ -1,7 +1,9 @@
+ use anyhow::{Context, Result};
+ use directories::ProjectDirs;
+ use freenet::tracing::tracer::get_log_dir;
++use std::fs::TryLockError;
+ use std::path::{Path, PathBuf};
++use std::time::{Duration, Instant};
+ 
+ #[cfg(unix)]
+ use super::wrapper::log_wrapper_event;
+@@ -1376,7 +1378,22 @@ pub(super) fn purge_data_dirs(home_override: Option<&Path>) -> Result<()> {
+     // user's XDG dirs via the manually-constructed paths. Otherwise use
+     // ProjectDirs, which resolves from the current user.
+     if let Some(home) = home_override {
+-        for (label, dir) in linux_system_purge_dirs(home) {
++        let dirs = linux_system_purge_dirs(home);
++        // Not "run this again": the service that led to this home is removed by
++        // now, so the same command would purge another user's directories.
++        let listed: Vec<_> = dirs.iter().map(|(_, d)| d.display().to_string()).collect();
++        let after_stopping = format!(
++            "delete these directories yourself: {}. Do not run this purge again: with the \
++             service gone, it would look in another user's directories. To remove the \
++             program, run `freenet uninstall --keep-data`.",
++            listed.join(", ")
++        );
++        ensure_no_node_uses(
++            dirs.iter().map(|(_, dir)| dir),
++            &after_stopping,
++            DATABASE_CLOSE_WAIT,
++        )?;
++        for (label, dir) in dirs {
+             remove_if_exists(label, &dir)?;
+         }
+     } else {
+@@ -1387,6 +1404,71 @@ pub(super) fn purge_data_dirs(home_override: Option<&Path>) -> Result<()> {
+     Ok(())
+ }
+ 
++/// How long a node that is shutting down gets to close its database.
++const DATABASE_CLOSE_WAIT: Duration = if cfg!(test) {
++    Duration::ZERO
++} else {
++    Duration::from_secs(5)
++};
++
++/// Fail if a node still has its database open in one of `data_dirs` after
++/// `wait`. `after_stopping` tells the user what to do once it is stopped.
++///
++/// This does not see a node that keeps its data elsewhere (`--data-dir`) but its
++/// config, logs or cache in the directories being purged.
++fn ensure_no_node_uses<'a>(
++    data_dirs: impl Iterator<Item = &'a PathBuf>,
++    after_stopping: &str,
++    wait: Duration,
++) -> Result<()> {
++    let deadline = Instant::now() + wait;
++    for dir in data_dirs {
++        // A network node's database, and that of `freenet local`.
++        let db_dir = dir.join("db");
++        for database in [db_dir.join("db"), db_dir.join("local").join("db")] {
++            while database_is_open(&database).with_context(|| {
++                format!(
++                    "Freenet's data was not removed. Could not check whether a node is using {}. \
++                     If one is, stop it, then {after_stopping}",
++                    database.display()
++                )
++            })? {
++                anyhow::ensure!(
++                    Instant::now() < deadline,
++                    "Freenet's data was not removed. A running Freenet node is using {}. \
++                     Stop it, then {after_stopping}",
++                    dir.display()
++                );
++                std::thread::sleep(Duration::from_millis(200));
++            }
++        }
++    }
++    Ok(())
 +}
-+# shellcheck disable=SC2016
-+SHOW_UNIT='has_cmd() { [ "$1" = systemctl ]; }
-+    systemctl() { [ "$*" = "show -p FragmentPath freenet" ] && echo "FragmentPath=$FRAGMENT"; }'
-+check_eq "other_system_unit: echoes the file systemd loads" "$OTHER_UNIT" \
-+    "$(other_unit_with "$SHOW_UNIT; FRAGMENT=\$OTHER_UNIT")"
-+check_eq "other_system_unit: empty when systemd knows no unit" "" \
-+    "$(other_unit_with "$SHOW_UNIT; FRAGMENT=")"
-+# Masked: systemd names the link or the empty file itself.
-+ln -s /dev/null "$TEST_TMP/masked-link.service"
-+: > "$TEST_TMP/masked-empty.service"
-+for masked in masked-link masked-empty; do
-+    check_eq "other_system_unit: empty for a masked unit ($masked)" "" \
-+        "$(other_unit_with "$SHOW_UNIT; FRAGMENT='$TEST_TMP/$masked.service'")"
-+done
-+check_eq "other_system_unit: empty when systemctl fails" "" \
-+    "$(other_unit_with 'has_cmd() { return 0; }; systemctl() { return 1; }')"
-+# shellcheck disable=SC2016
-+check_eq "other_system_unit: empty without systemctl" "" \
-+    "$(other_unit_with 'has_cmd() { return 1; }; systemctl() { echo "FragmentPath=$OTHER_UNIT"; }')"
 +
-+# Neither overridden nor given a second service beside it, however much access
-+# this run has. An /etc unit or an existing user unit is still refreshed.
-+for resolve_case in 'keep|1|1|0' 'keep|1|1|1' 'system|0|1|0' 'user|1|0|0'; do
-+    IFS='|' read -r want sys_rc user_rc sudo_rc <<EOF
-+$resolve_case
-+EOF
-+    check_eq "resolve: packaged unit (/etc unit: $sys_rc, user unit: $user_rc, sudo: $sudo_rc; 0 = yes) -> $want" "$want" \
-+        "$(resolve_with "
-+            is_root() { return 1; }
-+            sudo_noninteractive_ok() { return $sudo_rc; }
-+            has_cmd() { return 1; }
-+            has_system_unit() { return $sys_rc; }
-+            has_user_unit() { return $user_rc; }
-+            other_system_unit() { echo /usr/lib/systemd/system/freenet.service; }
-+        " 0 /usr/local/bin)"
-+done
++/// Whether a process has the redb database at `path` open.
++///
++/// redb locks the file while it is open, and the system releases the lock when
++/// the process ends, however it ends. This asks for the lock directly: opening
++/// the database with redb can panic if it is damaged, and on Windows waits for as
++/// long as a node with redb older than 4.3 runs.
++fn database_is_open(path: &Path) -> std::io::Result<bool> {
++    use std::io::ErrorKind;
++    let file = match std::fs::File::open(path) {
++        Ok(file) => file,
++        Err(e) if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::NotADirectory) => {
++            return Ok(false);
++        }
++        Err(e) => return Err(e),
++    };
++    match file.try_lock_shared() {
++        Err(TryLockError::WouldBlock) => Ok(true),
++        // An error is a file system without locks, where a purge goes ahead as it
++        // did before this check.
++        Ok(()) | Err(TryLockError::Error(_)) => Ok(false),
++    }
++}
 +
- # ── resolve_service_action: fresh install, elevation detection ─────────────
+ /// Home directory whose XDG dirs a Linux purge must target, or `None` to purge
+ /// the invoking user's own `ProjectDirs`. In system mode the service user's
+ /// home from the unit wins, then the `SUDO_USER` fallback. Known gap, unchanged
+@@ -1551,7 +1633,15 @@ impl DataLeaves {
+ /// empty `...\Freenet\` parent. By collecting parents, deduping, and visiting
+ /// them deepest-first, we tidy up without ever attempting to remove a parent
+ /// that still holds a sibling app's data.
++///
++/// Nothing is removed if a node has a database open in the data directory.
+ pub(super) fn purge_leaves_and_collapse(leaves: &DataLeaves) -> Result<()> {
++    ensure_no_node_uses(
++        leaves.data_local.iter().chain(&leaves.data_roaming),
++        "run this again.",
++        DATA
+```
+
+**File**: `scripts/test-uninstall-sh.sh` (modified, +108/-3)
+```diff
+@@ -48,10 +48,13 @@ assert_present() {
+     fi
+ }
  
- check_eq "resolve: fresh + root + system dir -> system" "system" \
-@@ -1789,8 +1837,8 @@ calls=$(run_setup_scenario '
- expected=$(printf 'SUDO:-- %s service install --system\nBIN:service install --system\nSUDO:-- %s service restart --system\nBIN:service restart --system' "$FAKE_SVC_BIN" "$FAKE_SVC_BIN")
- check_eq "setup_service: upgrade active system service restarts" "$expected" "$calls"
+-# The real systemctl would talk to the systemd of whoever runs this suite.
++# The real systemctl would talk to the systemd of whoever runs this suite, and
++# stop their own Freenet. This one has no service loaded, for every case below.
+ stubs=$(mktemp -d)
+-printf '#!/bin/sh\nexit 0\n' >"$stubs/systemctl"
++# shellcheck disable=SC2016  # expanded by the stub
++printf '#!/bin/sh\n[ "$2" != status ]\n' >"$stubs/systemctl"
+ chmod +x "$stubs/systemctl"
++PATH="$stubs:$PATH"
  
--# 3b. ACTIVE system service whose unit is not in /etc/systemd/system (a
--# distribution package's, say): `start` would do nothing to it.
-+# 3b. ACTIVE system service without a unit file (deleted while it ran, say):
-+# `start` would do nothing to it.
- # shellcheck disable=SC2016
- calls=$(run_setup_scenario '
-     is_root() { return 1; }
-@@ -1799,7 +1847,7 @@ calls=$(run_setup_scenario '
-     has_user_unit() { return 1; }
-     has_cmd() { case "$1" in sudo) return 0 ;; *) return 1 ;; esac; }
- ' 1 0)
--check_eq "setup_service: active system service with a unit elsewhere restarts" "$expected" "$calls"
-+check_eq "setup_service: active system service without a unit file restarts" "$expected" "$calls"
+ run_case() {
+     # $1: test name, rest: args passed to uninstall.sh
+@@ -71,7 +74,7 @@ run_case() {
+     # Plant a sibling file so we can verify shared XDG parents survive.
+     echo "other app" > "$home/.local/share/other-app.txt"
  
- # 4. Upgrade of STOPPED system service: refreshes unit and leaves stopped
- # shellcheck disable=SC2016
-@@ -2944,6 +2992,42 @@ EOF
-         esac
-     done
- done
-+# A system service whose unit is outside /etc/systemd/system (a distribution
-+# package's, say): neither override it nor add a user service, whether or not
-+# sudo works, as root too.
-+# shellcheck disable=SC2016
-+PACKAGED='has_user_unit() { return 1; }
-+    systemctl() {
-+        case "$*" in
-+            "show -p FragmentPath freenet") echo "FragmentPath=$OTHER_UNIT" ;;
-+            "is-active --quiet freenet") return "$SYS_RC" ;;
-+            "--user is-active"*) return 3 ;;
-+            *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
-+        esac
-+    }'
-+# shellcheck disable=SC2016
-+for who in 'sudo() { [ "$1" != -n ] || return 0; shift; "$@"; }' 'sudo() { return 1; }' \
-+    'SUDO_USER=alice; is_root() { return 0; }; sudo() { return 0; }'; do
-+    for sys_rc in 0 3; do
-+        run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=$sys_rc; $PACKAGED; $who" inactive 0 y
-+        check_eq "main: a packaged system service is left alone (is-active: $sys_rc, $who)" " rc=0" "$svc_calls rc=$svc_rc"
-+        if [ "$sys_rc" = 0 ]; then verb=restart; else verb=start; fi
-+        case "$svc_out" in
-+  
+-    PATH="$stubs:$PATH" HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" FREENET_ALLOW_ROOT=1 sh "$UNINSTALL" "$@" </dev/null \
++    HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" FREENET_ALLOW_ROOT=1 sh "$UNINSTALL" "$@" </dev/null \
+         >"$home/out.log" 2>&1
+     status=$?
+ 
+@@ -117,6 +120,108 @@ fi
+ finish_case
+ cleanup_case
+ 
++# ── Case 1b: --purge keeps the data of a running node ──────────────────────
++#
++# A node holds a lock on its database: db/db, or db/local/db for `freenet local`.
++
++if [ "$(uname -s)" = "Linux" ] && command -v flock >/dev/null 2>&1; then
++    for db in db/db db/local/db; do
++        case_name="--purge keeps the data of a running node ($db)"
++        case_fails_before=$fails
++        home=$(mktemp -d)
++        data="$home/.local/share/freenet"
++        mkdir -p "$data/db/local" "$home/.config/freenet"
++        touch "$data/$db"
++        (flock -x 9 && touch "$home/locked" && exec sleep 60) 9<"$data/$db" &
++        node=$!
++        while [ ! -e "$home/locked" ] && kill -0 "$node" 2>/dev/null; do sleep 0.1; done
++        for running in yes no; do
++            if [ "$running" = no ]; then
++                kill "$node"
++                wait "$node" 2>/dev/null
++            fi
++            HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" FREENET_ALLOW_ROOT=1 \
++                sh "$UNINSTALL" --purge --yes </dev/null >"$home/out.log" 2>&1
++            st=$?
++            if [ "$running" = yes ]; then
++                [ "$st" -ne 0 ] || fail "$case_name" "exited 0 while the node ran"
++                grep -q "The data was not removed" "$home/out.log" ||
++                    fail "$case_name" "output: $(cat "$home/out.log")"
++                assert_present "$case_name" "$data/$db"
++                assert_present "$case_name" "$home/.config/freenet"
++            else
++                [ "$st" -eq 0 ] || fail "$case_name" "exited $st after the node stopped"
++                assert_absent "$case_name" "$data"
++            fi
++        done
++        if [ "$fails" -eq "$case_fails_before" ]; then
++            pass "$case_name"
++        fi
++        rm -rf "$home"
++    done
++
++    # $1: test name, $2: exit status, $3: "kept" or "gone", $4: PATH prefix. Uses $home.
++    lock_case() {
++        case_fails_before=$fails
++        PATH="${4:-}$PATH" HOME="$home" XDG_DATA_HOME="$home/.local/share" XDG_CONFIG_HOME="$home/.config" \
++            FREENET_ALLOW_ROOT=1 sh "$UNINSTALL" --purge --yes </dev/null >"$home/out.log" 2>&1
++        st=$?
++        [ "$st" -eq "$2" ] || fail "$1" "exit $st, output: $(cat "$home/out.log")"
++        if [ "$3" = kept ]; then
++            assert_present "$1" "$home/.local/share/freenet/db/db"
++        else
++            assert_absent "$1" "$home/.local/share/freenet"
++        fi
++        if [ "$fails" -eq "$case_fails_before" ]; then pass "$1"; fi
++        rm -rf "$home"
++    }
++    lock_home() {
++        home=$(mktemp -d)
++        mkdir -p "$home/.local/share/freenet/db"
++        touch "$home/.local/share/freenet/db/db"
++    }
++
++    lock_home
++    (flock -x 9 && touch "$home/locked" && exec sleep 2) 9<"$home/.local/share/freenet/db/db" &
++    node=$!
++    while [ ! -e "$home/locked" ] && kill -0 "$node" 2>/dev/null; do sleep 0.1; done
++    lock_case "--purge waits for a node that is shutting down" 0 gone
++
++    lock_home
++    mkdir -p "$home/shims" "$home/.config/systemd/user"
++    touch "$home/.config/systemd/user/freenet.service"
++    (flock -x 9 && touch "$home/locked" && exec sleep 60) 9<"$home/.local/share/freenet/db/db" &
++    node=$!
++    while [ ! -e "$home/locked" ] && kill -0 "$node" 2>/dev/null; do sleep 0.1; done
++    # shellcheck disable=SC2016  # expanded by the stub
++    printf '#!/bin/sh\n[ "$2" != stop ] || kill %s\n' "$node" >"$home/shims/systemctl"
++    chmod +x "$home/shims/systemctl"
++    lock_case "--purge stops the service before it looks for a running node" 0 gone "$home/shims:"
++    kill "$node" 2>/dev/null
++
++    lock_home
++    mkdir "$home/shims"
++    printf '#!/bin/sh\necho "flock: : No locks available" >&2\nexit 1\n' >"$home/shims/flock"
++    chmod +x "$home/shims/flock"
++    lock_case "--purge goe
+```
+
+**File**: `scripts/uninstall.sh` (modified, +31/-0)
+```diff
+@@ -229,6 +229,35 @@ stop_user_service() {
+     fi
+ }
+ 
++# --- Linux helpers ---------------------------------------------------------
++
++# Fail if a node still has its database open after a few seconds: it holds a lock
++# on the file while it runs. Without `flock` (util-linux, BusyBox) this cannot tell.
++linux_ensure_stopped() {
++    command -v flock >/dev/null 2>&1 || return 0
++    le_wait=5
++    # A network node's database, and that of `freenet local`.
++    for le_db in "${HOME}/.local/share/freenet/db/db" "${HOME}/.local/share/freenet/db/local/db"; do
++        [ -e "$le_db" ] || continue
++        [ -r "$le_db" ] ||
++            error "The data was not removed. Could not check whether a node is using ${le_db}.
++If one is, stop it. Then run this again with --purge, as a user who may read that file."
++        while :; do
++            le_status=0
++            le_error=$(flock -s -n "$le_db" true 2>&1) || le_status=$?
++            # 1 is "locked", unless flock itself prints an error: BusyBox does that and
++            # exits 1 on a file system without locks.
++            [ "$le_status" -eq 1 ] || break
++            case "$le_error" in *"flock: "*) break ;; esac
++            [ "$le_wait" -gt 0 ] ||
++                error "The data was not removed. A running Freenet node is using ${HOME}/.local/share/freenet.
++Stop it, then run this again with --purge."
++            sleep 1
++            le_wait=$((le_wait - 1))
++        done
++    done
++}
++
+ # --- macOS helpers ---------------------------------------------------------
+ #
+ # Freenet.app opened from Finder is not a launchd job of ours, so unloading the
+@@ -680,6 +709,8 @@ if should_purge; then
+         # And root's: sudo keeps $HOME on a Mac, so a node started with it uses
+         # this user's directories.
+         mac_ensure_stopped "$(id -u) 0" "The data was not removed."
++    else
++        linux_ensure_stopped
+     fi
+     info "Removing data, config, cache, and logs..."
+     if [ "$OS" = "linux" ]; then
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7013** (2026-12-29): fix(installer): no overriding advice beside a stopped packaged service (@sanity)
-- **PR #7012** (2026-12-29): test(bench): time only the transfer in the warm-connection benchmark (@sanity)
-- **PR #7011** (2026-12-29): fix: make logging unconditional so builds without `trace` compile (@sanity)
-- **PR #7010** (2026-12-29): fix(installer): leave a packaged systemd system service alone (@sanity)
-- **PR #7008** (2026-12-29): docs(bench): name benchmark targets, features and groups that exist (@sanity)
-- **PR #7007** (2026-12-29): docs: run targeted tests per commit, one full local run per branch (@sanity)
+- **PR #7022** (2026-12-29): ci: show the regressions Criterion finds in the benchmark report (@sanity)
+- **PR #7021** (2026-12-29): fix(installer): treat 'curl | doas sh' like 'curl | sudo sh' (@sanity)
+- **PR #7020** (2026-12-29): fix(uninstall): keep the data of a node that is still running (@sanity)
+- **PR #7019** (2026-12-29): ci: give macOS Service Unit 60 minutes so a cold run can finish (@sanity)
+- **PR #7018** (2026-12-29): fix(installer): stop advising commands the sudo user can't run (@sanity)
+- **PR #7017** (2026-12-29): fix(installer): see the sudo user's own service after 'curl | sudo sh' (@sanity)
 
 ---
 
@@ -2423,70 +2691,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. installer): no overriding advice beside a stopped packaged service
+## X. ci: show the regressions Criterion finds in the benchmark report
 
 **RULE**:
-When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/benchmarks-extended.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b5d9793`: installer): no overriding advice beside a stopped packaged service. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7a1453fe`: ci: show the regressions Criterion finds in the benchmark report. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks-extended.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# skips the `service install` commands, for callers where they cannot work. Nor
-# are they printed beside a stopped system service from elsewhere.
-    if ! has_system_unit; then
-        idle_unit=$(other_system_unit)
-        if [ -n "$idle_unit" ]; then
-            explain_other_system_unit "$idle_unit" 0
-            return 0
-        fi
-    fi
-# Say that the systemd system service with the unit file $1, which this installer
-# did not set up (see other_system_unit), was left alone, and how to replace it.
-#   $2 = was_active ("1"/"0")
-# `service install --system` would write a unit that overrides that one, for the
-# current user: the node would change user and data directory. A user service
-# would be a second node beside it.
-explain_other_system_unit() {
-    warn "Freenet already has a system service that this installer did not set up:"
-    warn "  $1"
-    warn "It was left as it is, and this run set up no other service. If it came from"
-    warn "a package, your package manager updates it."
-    if [ "$2" = "1" ]; then
-        warn "It still runs the version it was started with. To restart it:"
-        warn "  sudo systemctl restart freenet"
-    else
-        warn "It is not running.
+    # PRs only get the step summary, not failures
+          if [ $PARSE_EXIT -eq 2 ]; then
+            cat parsed_output.txt  # the parser's error, for the job log
+      # PRs only get the step summary, not failures. No benchmark in this suite
+      # counts as a throughput benchmark while the groups in #5932 are disabled,
+      # so this cannot fire yet. Two runs of the same code can differ by more
+      # than 25% on shared runners: revisit the threshold before enabling them.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# skips the `service install` commands, for callers where they cannot work.
-            # `service install --system` would write a unit that overrides this
-            # one, for the current user: the node would change user and data
-            # directory. A user service would be a second node beside it.
-            warn "Freenet already has a system service that this installer did not set up:"
-            warn "  $(other_system_unit)"
-            warn "It was left as it is, and no other service was set up. If it came from a"
-            warn "package, your package manager updates it."
-            if [ "$system_was_active" = "1" ]; then
-                warn "It still runs the version it was started with. To restart it:"
-                warn "  sudo systemctl restart freenet"
-            else
-                warn "It is not running. To start it:"
-                warn "  sudo systemctl start freenet"
-            fi
-            # No `service install --system` command here: it would skip the checks
-            # of the system) branch above. A re-run goes through them.
-            warn "To run '$bin' as the service instead, first stop and"
-            warn "remove that one (uninstall i
+    # PRs only get informational comments, not failures
+          if [ $PARSE_EXIT -eq 0 ]; then
+            echo "regression_detected=false" >> $GITHUB_OUTPUT
+            echo "severe_regression=false" >> $GITHUB_OUTPUT
+          elif [ $PARSE_EXIT -eq 1 ]; then
+            echo "regression_detected=true" >> $GITHUB_OUTPUT
+            echo "severe_regression=false" >> $GITHUB_OUTPUT
+          elif [ $PARSE_EXIT -eq 2 ]; then
+            echo "regression_detected=true" >> $GITHUB_OUTPUT
+            echo "regression_detected=false" >> $GITHUB_OUTPUT
+      # Post PR comment if regressions detected
+      - name: Comment on PR
+        if: github.event_name == 'pull_request' && steps.parse_results.outputs.regression_detected == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+
+            let body;
+            try {
+              body = fs.readFileSync('bench_pr_comment.md', 'utf8');
+            } catch (error) {
+              body = `## ⚠️ Extended Benchmark Regressions Detected
+
+            Some extended benchmarks show performance regressions.
+
+            **Note**: Extended benchmarks include high-latency and packe
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b5d9793` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7a1453fe` are properly handled with clean fallback behavior.

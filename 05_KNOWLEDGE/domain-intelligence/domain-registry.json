@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T23:32:46.129Z",
+  "last_updated": "2026-12-29T23:47:09.788Z",
   "total_records": 5019,
   "domains": {
     "A": {
@@ -12385,8 +12385,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "2eea13025aaf353c6318450c1a480ebc16490b6c36dded11e0e985b347f74515",
-      "created_at": "2026-12-29T15:48:28.914Z"
+      "content_hash": "f3848925bacaf55c0ee8db117c27bea642d3f3071b93c786abaa76ac70d7fb9f",
+      "created_at": "2026-12-29T23:46:54.224Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -18350,8 +18350,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "5296d8ce988fc7d26ad2b5754b19553978c620f0014f4e68d0e7b9d055a26b86",
-      "created_at": "2026-12-25T01:34:16.895Z"
+      "content_hash": "e0fbc971b6d2d4883289d55edf348dcd34f61a6bacd26558f2fa3e3129269260",
+      "created_at": "2026-12-29T23:46:44.268Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -18377,8 +18377,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "e707f653f4cdc142bc977ea4d26bc3f6e39b38fac3de858318b5402561371aaf",
-      "created_at": "2026-12-25T01:34:25.492Z"
+      "content_hash": "d9cd97f053cab4557336e7d1e504e2023227543a584be297823ac3b29b90528f",
+      "created_at": "2026-12-29T23:46:59.566Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -29632,8 +29632,8 @@
       "title": "Technical Construction Intelligence: dubzzz/fast-check Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-technical-construction-intelligence-dubzzz-fast-check-core-inv.md",
       "repository": "dubzzz/fast-check",
-      "content_hash": "11ba8249ff7c249f6ea49b45e043465f041f9e97a802c259ef162f1b53552f26",
-      "created_at": "2026-12-21T21:25:55.347Z"
+      "content_hash": "6dc6a9f3e0adc9b107e959d2f9693b8344e04b14cc080daf6cbb911d2fe23bf0",
+      "created_at": "2026-12-29T23:46:46.726Z"
     },
     "domain_intelligence-technical-construction-intelligence-trinodb-trino-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trinodb-trino-core-invariants",
@@ -29718,8 +29718,8 @@
       "title": "Technical Construction Intelligence: dubzzz-fast-check-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dubzzz-fast-check-learnings-technical-construction-intelligence-dubzzz-fast-chec.md",
       "repository": "dubzzz-fast-check-learnings",
-      "content_hash": "5574825f18f42a6f7e0bbcab1089b412669515c7a1c9f1fb6e011b4411b43203",
-      "created_at": "2026-12-21T21:26:15.137Z"
+      "content_hash": "71811a21f49bc93d1d2a9dfb01b7300e60c6bbc2295343a35b1838cd722bab8a",
+      "created_at": "2026-12-29T23:47:05.811Z"
     },
     "DOM-H-C6C068D9": {
       "record_id": "DOM-H-C6C068D9",
@@ -51738,8 +51738,8 @@
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "2e6347f913f37acb5fa1b10b6dfcbb71fd94ece816ced277261d2b9446d44cb8",
-      "created_at": "2026-12-22T23:40:44.764Z"
+      "content_hash": "0a82db6ed809084c3952dff4af7ac32358b7491dbde571c3e567ad4840b04c1b",
+      "created_at": "2026-12-29T23:46:49.281Z"
     },
     "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -51747,8 +51747,8 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-learnings-content-information-intelligence-tauri-apps-tauri-lea.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "6cbb3f6a5275c43682341ff9fb1154f427c4fc3c72494b2e57bc39db8baf2c83",
-      "created_at": "2026-12-22T23:41:43.200Z"
+      "content_hash": "10cb6f78d02894a1024779bd31852d9a007bbdb6ed62b5ce362811307420c48f",
+      "created_at": "2026-12-29T23:47:09.788Z"
     },
     "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",

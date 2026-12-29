@@ -22719,3 +22719,7 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7aaa5d9d` | Multi-dimensional audit evidence | 2026-12-29T23:32:06.974Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `31a80454` | Multi-dimensional audit evidence | 2026-12-29T23:32:07.249Z |
 | `learn-dom-h-44356b54` | `project://software-mansion-react-native-screens` | `668e37b0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md` | 2026-12-29T23:32:37.934Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `82476168` | Multi-dimensional audit evidence | 2026-12-29T23:46:43.401Z |
+| `learn-github-dubzzz-fast-check` | `https://github.com/dubzzz/fast-check` | `9ea4ff8f` | Multi-dimensional audit evidence | 2026-12-29T23:46:45.861Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `c85537e4` | Multi-dimensional audit evidence | 2026-12-29T23:46:48.458Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `7a1453fe` | Multi-dimensional audit evidence | 2026-12-29T23:46:53.407Z |

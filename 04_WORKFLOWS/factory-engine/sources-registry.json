@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T23:32:11.971Z",
-    "lastVerified": "2026-12-29T23:32:11.971Z",
+    "lastChecked": "2026-12-29T23:46:57.422Z",
+    "lastVerified": "2026-12-29T23:46:57.422Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T22:51:49.563Z",
+    "lastChecked": "2026-12-29T23:46:51.222Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T22:51:49.563Z"
+    "lastVerified": "2026-12-29T23:46:51.222Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1128,14 +1128,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T15:48:25.843Z",
-    "lastVerified": "2026-12-29T15:48:25.843Z",
+    "lastChecked": "2026-12-29T23:46:51.291Z",
+    "lastVerified": "2026-12-29T23:46:51.291Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
+    "contentHash": "ed3c26ac0d45c830e82062a52f83d239a67e4d366f7c366c603ea0e934c5c4f3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2915,9 +2915,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-28T12:25:26.522Z",
+    "lastChecked": "2026-12-29T23:46:48.545Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-28T12:25:26.522Z"
+    "lastVerified": "2026-12-29T23:46:48.545Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -4313,9 +4313,9 @@
   "nitrictech-nitric": {
     "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
-    "lastChecked": "2026-12-28T16:57:11.520Z",
+    "lastChecked": "2026-12-29T23:46:43.511Z",
     "revisionIdentifier": "f70d26d0",
-    "lastVerified": "2026-12-28T16:57:11.520Z"
+    "lastVerified": "2026-12-29T23:46:43.511Z"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -7549,14 +7549,14 @@
     "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T23:32:30.913Z",
-    "lastVerified": "2026-12-27T23:32:30.913Z",
+    "lastChecked": "2026-12-29T23:46:41.135Z",
+    "lastVerified": "2026-12-29T23:46:41.135Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "66920f827b19c424a21d0165d9445a8ade23fa78148bb439bd4ef9cb1ef26d93",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 14,
+    "contentHash": "a50afa9093da804b773e06ae78012dbda76aa7e1101dfbe8f2a8817ba4072824",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11560,6 +11560,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-software-mansion-react-native-screens",
     "contentHash": "6f429c495c092197e0447428cb2ff512a71164a2ec33a65def27800f6a7aa4be",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dubzzz-fast-check": {
+    "name": "dubzzz/fast-check",
+    "officialUrl": "https://github.com/dubzzz/fast-check",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T23:46:43.814Z",
+    "lastVerified": "2026-12-29T23:46:43.814Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dubzzz-fast-check",
+    "contentHash": "1423d616dc2685fb0b8f987eea55fb63406676ceffc20f8e1091a8ce8ab0914c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tauri-apps-tauri": {
+    "name": "tauri-apps/tauri",
+    "officialUrl": "https://github.com/tauri-apps/tauri",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T23:46:46.256Z",
+    "lastVerified": "2026-12-29T23:46:46.256Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tauri-apps-tauri",
+    "contentHash": "052582b4219281a2d4d069f5267058d8a5f208b05be414402cf72d5e7c85ce27",
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
