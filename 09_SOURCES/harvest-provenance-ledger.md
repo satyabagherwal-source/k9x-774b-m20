@@ -22562,3 +22562,5 @@ Every entry in this ledger must capture:
 | `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `8abd4855` | Multi-dimensional audit evidence | 2026-12-29T07:16:27.572Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `6f0f4ca5` | Multi-dimensional audit evidence | 2026-12-29T07:16:34.079Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `d2f39214` | Multi-dimensional audit evidence | 2026-12-29T07:16:39.216Z |
+| `learn-github-telemt-telemt` | `https://github.com/telemt/telemt` | `70e3eccf` | Multi-dimensional audit evidence | 2026-12-29T07:28:41.709Z |
+| `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `677b7243` | Multi-dimensional audit evidence | 2026-12-29T07:28:44.138Z |

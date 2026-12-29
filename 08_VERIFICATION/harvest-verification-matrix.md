@@ -22529,3 +22529,5 @@
 | `CYCLE-20261229-HFSF` | `2026-12-29T07:16:27.567Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16392` | Yes (`df7b55e6...`) |
 | `CYCLE-20261229-HKT6` | `2026-12-29T07:16:34.074Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16393` | Yes (`adbec48c...`) |
 | `CYCLE-20261229-HORV` | `2026-12-29T07:16:39.211Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16394` | Yes (`65151bed...`) |
+| `CYCLE-20261229-X694` | `2026-12-29T07:28:41.704Z` | `telemt/telemt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16395` | Yes (`10eadf8d...`) |
+| `CYCLE-20261229-X84L` | `2026-12-29T07:28:44.133Z` | `lxml/lxml` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16396` | Yes (`1c3f6945...`) |

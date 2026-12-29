@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-88ZD",
-    "timestamp": "2026-12-26T12:54:13.369Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "8bed864616793084a7bddfec9866cb43794a705a72def9ab2cf43433f062ca1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-8B5C",
-    "timestamp": "2026-12-26T12:54:16.176Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "5574a172b8340e620d2e67cd9b78e922fa1c6e66773105e1ba176f6077b62c6f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-UQ3G",
     "timestamp": "2026-12-26T13:11:41.980Z",
     "repository": "Qwen/Qwen-Image-2.1",
@@ -7490,6 +7460,36 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "65151bed7f3b7552baec88d4a03d56b6dc96ef60f9baf01892809f1758f005bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-X694",
+    "timestamp": "2026-12-29T07:28:41.704Z",
+    "repository": "telemt/telemt",
+    "learningId": "learn-github-telemt-telemt",
+    "contentHash": "10eadf8d4cdf47ac608c2005e7d626a9af6c1a7083d7b5b004a62ad3f1342796",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-X84L",
+    "timestamp": "2026-12-29T07:28:44.133Z",
+    "repository": "lxml/lxml",
+    "learningId": "learn-github-lxml-lxml",
+    "contentHash": "1c3f6945fa5ccca836c8243d4f7b4c6e3624b1e90cad1a0780185a3b0a910e58",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

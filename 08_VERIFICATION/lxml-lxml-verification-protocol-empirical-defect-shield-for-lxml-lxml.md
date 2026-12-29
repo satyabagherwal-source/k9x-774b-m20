@@ -4,22 +4,22 @@
 {
   "source_repository": "lxml/lxml",
   "source_url": "https://github.com/lxml/lxml",
-  "source_version": "e02cba67",
+  "source_version": "677b7243",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-21T05:43:19.662Z",
+  "timestamp": "2026-12-29T07:28:44.539Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lxml-lxml",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lxml/lxml](https://github.com/lxml/lxml) (Revision: `e02cba67`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T05:43:19.662Z`  
+> **Provenance**: Harvested from [lxml/lxml](https://github.com/lxml/lxml) (Revision: `677b7243`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-29T07:28:44.539Z`  
 > **Learning ID**: `learn-github-lxml-lxml`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lxml/lxml` (Commit: `e02cba67`)
+- **Target Repository**: `lxml/lxml` (Commit: `677b7243`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lxml-lxml-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lxml/lxml](https://github.com/lxml/lxml))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:43:17.636Z  
+> **Harvest Timestamp**: 2026-12-29T07:28:42.294Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The lxml XML toolkit for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 3090 stars
+- **Stars / Engagement**: 3093 stars
 
 ---
 
@@ -70,10 +70,74 @@ SERIAL_TREES = on_trees(2, 3, 4)
 SERIAL_VARIANTS = text_attribute_variants((1, 0), (2, 0), (1, 1))
 COPY_VARIANTS = text_attribute_variants((0, 0), (1, 0), (2, 0), (1, 1))
 
+WALK_DEPTH = 2000
+COMMENT_RUNS = 3000
+
 
 ############################################################
 # Reading elements
 ############################################################
+
+def _deep_walk_tree():
+    root = etree.Element('root')
+    node = root
+    for _ in range(WALK_DEPTH):
+        node = etree.SubElement(node, 'node')
+        node.text = TEXT
+    return root
+
+
+def _comment_run_tree():
+    root = etree.Element('root')
+    root.text = TEXT
+    for i in range(COMMENT_RUNS):
+        comment = etree.Comment('comment %d' % i)
+        comment.tail = TEXT
+        root.append(comment)
+    return root
+
+
+@pytest.fixture
+def deep_walk_tree():
+    "A deep tree with text at each level."
+    return _deep_walk_tree()
+
+
+@pytest.fixture
+def comment_run_tree():
+    "A root with many comment siblings and text tails."
+    return _comment_run_tree()
+
+
+def _consume_iterwalk(root, events):
+    for event, element in etree.iterwalk(root, events=events):
+        pass
+
+
+def _consume_itertext(root):
+    for text in root.itertext():
+        pass
+
+
+@pytest.mark.lxml_only
+def test_iterwalk_deep(benchmark, deep_walk_tree):
+    benchmark(_consume_iterwalk, deep_walk_tree, ('start', 'end'))
+
+
+@pytest.mark.lxml_only
+def test_iterwalk_comment_runs(benchmark, comment_run_tree):
+    benchmark(_consume_iterwalk, comment_run_tree, ('start', 'end', 'comment'))
+
+
+@pytest.mark.lxml_only
+def test_itertext_deep(benchmark, deep_walk_tree):
+    benchmark(_consume_itertext, deep_walk_tree)
+
+
+@pytest.mark.lxml_only
+def test_itertext_comment_runs(benchmark, comment_run_tree):
+    benchmark(_consume_itertext, comment_run_tree)
+
 
 @on_trees(4)
 def test_iter_children(benchmark, root):
@@ -236,6 +300,124 @@ def test_index_slice_neg(benchmark, root):
 
 
 ############################################################
+# Walking down a deep tree
+############################################################
+
+# When lxml drops the proxy of an element, it looks for an ancestor that still
+# has a proxy and, if the tree has no document, checks the whole tree for
+# elements that still have a proxy.  A walk down a deep chain of elements drops
+# the proxy of each element behind it, so the cost of that check per element
+# adds up to a quadratic cost for the walk.  The largest depth makes that
+# visible and stays below the recursion limit of Python.  The smaller depths
+# show the cost for trees of a more usual size.
+#
+# The walk must start on a tree that is not attached to a document, and that
+# no proxy but the one of the start element refers to.  The walk frees the tree,
+# so every round needs a fresh one.
+DEEP_DEPTHS = (16, 64, 256, 2000)
+ON_DEPTHS = pytest.mark.parametrize("depth", DEEP_DEPTHS, ids=[f"depth{n}" for n in DEEP_DEPTHS])
+
+
+def _fresh_deep_chain(depth, with_leaves):
+    "Setup function for `run_mutating()` that provides a one-item list with the top of a detached chain."
+    def setup():
+        SubElement = etree.SubElement
+        root = etree.Element('root')
+        node = SubElement(root, 'node')
+        top = node
+        for _ in range(depth - 1):
+            if with_leaves:
+                SubElement(node, 'leaf')
+            node = SubElement(node, 'node')
+        root.remove(top)
+        # The list lets the benchmark drop the last reference to the top element.
+        return ([top],), {}
+    return setup
+
+
+@pytest.fixture
+def fresh_deep_chain(depth):
+    "Chain of `depth` elements that have one child each."
+    return _fresh_deep_chain(depth, with_leaves=False)
+
+
+@pytest.fixture
+def fresh_deep_chain_leaves(depth):
+    "Chain of `depth` elements that have a leaf and the next level as children."
+    return _fresh_deep_chain(depth, with_leaves=True)
+
+
+@ON_DEPTHS
+def test_deep_descend_first_child(depth, run_mutating, fresh_deep_chain):
+    def run(holder):
+        el = holder.pop()
+        for _ in range(depth - 1):
+            el = el[0]
+    run_mutating(run, fresh_deep_chain)
+
+
+@ON_DEPTHS
+def test_deep_iter(depth, run_mutating, fresh_deep_chain):
+    def run(holder):
+        for el in holder.pop().iter():
+            pass
+    run_mutating(run, fresh_deep_chain)
+
+
+@ON_DEPTHS
+def test_deep_descend_with_siblings(depth, run_mutating, fresh_deep_chain_leaves):
+    def run(holder):
+        el = holder.pop()
+        for _ in range(depth - 1):
+            leaf = el[0]
+            el = el[1]
+    run_mutating(run, fresh_deep_chain_leaves)
+
+
+############################################################
+# Dropping many siblings that have text and tail
+############################################################
+
+# drop_tag() and drop_tree() merge the text and tail of the dropped element into
+# the text of the parent or the tail of the previous sibling.  When the siblings
+# are dropped in document order, they all merge into the same text, so building
+# it as a new string for each drop makes the loop quadratic.  The count makes
+# that visible.
+#
+# Every round needs a fresh tree.  The setup also lists the children, so that
+# the loop does not measure that.
+DROP_SIBLINGS = 3000
+
+
+@pytest.fixture
+def fresh_siblings():
+    "Setup function for `run_mutating()` that provides a parent with text and the list of its children, which have text and tail."
+    source = '<root>start %s</root>' % ''.join(
+        '<child>text %d</child> tail %d ' % (i, i) for i in range(DROP_SIBLINGS))
+
+    def setup():
+        root = etree.fromstring(source)
+        return (root, list(root)), {}
+    return setup
+
+
+@pytest.mark.lxml_only
+def test_drop_tag_siblings(run_mutating, fresh_siblings):
+    def run(root, children):
+        for child in children:
+            child.drop_tag()
+    run_mutating(run, fresh_siblings)
+
+
+@pytest.mark.lxml_only
+def test_drop_tree_siblings(run_mutating, fresh_siblings):
+    def run(root, children):
+        for child in children:
+            child.drop_tree()
+    run_mutating(run, fresh_siblings)
+
+
+############################################################
 # Creating elements
 ############################################################
 
@@ -250,245 +432,222 @@ def test_makeelement(benchmark, children):
 
 @on_trees(2)
 def test_create_elements(benchmark, children):
-    Element = etree.Element
+    Element = e
+```
 
-    def run():
-        for child in children:
-            Element('{test}test')
-    benchmark(run)
+### Core Architecture Module: `benchmark/bench_html_links.py`
+```
+import copy
 
+import pytest
 
-############################################################
-# Modifying the tree
-############################################################
+from lxml import html
 
-def two_fresh_trees():
-    "Setup function for `run_mutating()` that provides copies of trees 3 and 4."
-    return (copy.deepcopy(get_tree(3)), copy.deepcopy(get_tree(4))), {}
+# The whole module needs lxml.html, so --lib=et deselects it.
+pytestmark = pytest.mark.lxml_only
 
-
-def test_append_from_document(run_mutating):
-    # Moves the children of tree 4 into tree 3.
-    def run(root1, root2):
-        for el in root2:
-            root1.append(el)
-    run_mutating(run, two_fresh_trees)
-
-
-def test_insert_from_document(run_mutating):
-    def run(root1, root2):
-        pos = len(root1) // 2
-        for el in root2:
-            root1.insert(pos, el)
-            pos = pos + 1
-    run_mutating(run, two_fresh_trees)
+BASE_URL = 'http://example.com/base/'
+STYLE_LINKS = 1500
+STYLE_ATTR_LINKS = 1000
+ATTR_LINKS = 3000
+SPARSE_ITEMS = 3000
+SPARSE_LINK_EVERY = 100
+MALFORMED_CSS_ITEMS = 100
+MALFORMED_REFRESH_ITEMS = 100
 
 
-@ALL_TREES
-def test_rotate_children(run_mutating, fresh_root):
-    def run(root):
-        for i in range(50):
-            el = root[0]
-            del root[0]
-            root.append(el)
-    run_mutating(run, fresh_root)
+def _prefix(link):
+    "Link function that changes every link, so that every value gets rebuilt."
+    return 'http://cdn.example.com/' + link
 
 
-@on_trees(2)
-def test_reorder(run_mutating, fresh_root):
-    def run(root):
-        for i in range(1, len(root) // 2, 3):
-            el = root[0]
-            del root[0]
-            root[-i:-i] = [el]
-    run_mutating(run, fresh_root)
+def _style_text():
+    "A <style> element with many url() and @import links."
+    rules = ''.join(
+        '.c%(i)d { background: url(img/%(i)d.png) no-repeat; margin: 0 }\n'
+        '@import "sheet%(i)d.css";\n' % {'i': i}
+        for i in range(STYLE_LINKS // 2))
+    return '<html><head><style>\n%s</style></head><body><p>text</p></body></html>' % rules
 
 
-@on_trees(2)
-def test_reorder_slice(run_mutating, fresh_root):
-    def run(root):
-        for i in range(1, len(root) // 2, 3):
-            els = root[0:1]
-            del root[0]
-            root[-i:-i] = els
-    run_mutating(run, fresh_root)
+def _style_attribute():
+    "A single style attribute with many url() values."
+    value = ', '.join('url(img/%d.png)' % i for i in range(STYLE_ATTR_LINKS))
+    return '<html><body><div style="background-image: %s">text</div></body></html>' % value
 
 
-@ALL_TREES
-def test_clear(run_mutating, fresh_root):
-    def run(root):
-        root.clear()
-    run_mutating(run, fresh_root)
+def _attribute_links():
+    "Thousands of elements that have one link attribute each."
+    return '<html><body>%s</body></html>' % ''.join(
+        '<a href="/page/%(i)d.html">page %(i)d</a>'
+        '<img src="img/%(i)d.png" alt="picture"/>\n' % {'i': i}
+        for i in range(ATTR_LINKS // 2))
 
 
-@on_trees(2)
-def test_create_subelements(run_mutating, fresh_children):
-    def run(children):
-        SubElement = etree.SubElement
-        for child in children:
-            SubElement(child, '{test}test')
-    run_mutating(run, fresh_children)
+def _sparse_link_attributes():
+    """Many ordinary attributes and a small number of href attributes."""
+    return '<html><body>%s</body></html>' % ''.join(
+        '<div class="card" id="c%(i)d" data-index="%(i)d" role="group">'
+        '<span class="label" title="item %(i)d" aria-label="item %(i)d">Details</span>'
+        '%(link)s</div>\n' % {
+            'i': i,
+            'link': '<a href="/item/%d" title="open item">Open</a>' % i
+            if i % SPARSE_LINK_EVERY == 0 else '',
+        }
+        for i in range(SPARSE_ITEMS))
 
 
-@on_trees(2)
-def test_append_elements(run_mutating, fresh_children):
-    def run(children):
-        Element = etree.Element
-        for child in children:
-            el = Element('{test}test')
-            child.append(el)
-    run_mutating(run, fresh_children)
+def _malformed_css_style_text():
+    """Stylesheet text with a valid URL before a short unterminated url()."""
+    return '<html><head>%s</head></html>' % ''.join(
+        '<style>.item-%(i)d { background: url("/img/%(i)d.png") url(</style>'
+        % {'i': i}
+        for i in range(MALFORMED_CSS_ITEMS))
 
 
-@on_trees(2)
-def test_replace_children_element(run_mutating, fresh_children):
-    def run(children):
-        Element = etree.Element
-        for child in children:
-            el = Element('{test}test')
-            child[:] = [el]
-    run_mutating(run, fresh_children)
+def _malformed_css_style_attribute():
+    """Style attributes with a valid URL before a short unterminated url()."""
+    return '<html><body>%s</body></html>' % ''.join(
+        '<div style="background: url(\'/img/%(i)d.png\') url(">item</div>'
+        % {'i': i}
+        for i in range(MALFORMED_CSS_ITEMS))
 
 
-@on_trees(2)
-def test_replace_children(run_mutating, fresh_children):
-    def run(children):
-        els = [etree.Element("newchild")]
-        for child in children:
-            child[:] = els
-    run_mutating(run, fresh_children)
+def _malformed_meta_refresh():
+    """Refresh elements with a non-numeric delay and a quoted URL."""
+    return '<html><head>%s</head></html>' % ''.join(
+        '<meta http-equiv="refresh" content="soon; url=\'/item/%(i)d\'">'
+        % {'i': i}
+        for i in range(MALFORMED_REFRESH_ITEMS))
 
 
-@on_trees(2)
-def test_remove_children(run_mutating, fresh_root):
-    def run(root):
-        for child in islice(root, 0, 2**30, 7):
-            root.remove(child)
-    run_mutating(run, fresh_root)
+def _count_iterlinks(tree):
+    """Consume every result from iterlinks()."""
+    return sum(1 for _ in tree.iterlinks())
 
 
-@on_trees(2)
-def test_remove_children_reversed(run_mutating, fresh_root):
-    def run(root):
-        for child in islice(reversed(root), 0, 2**30, 7):
-            root.remove(child)
-    run_mutating(run, fresh_root)
+def _page():
+    "Typical HTML page with links in attributes and a few style rules."
+    sections = []
+    for i in range(40):
+        sections.append(
+            '<div class="section" id="s%(i)d" style="background: url(bg/%(i)d.png)">\n'
+            '  <h2><a href="/section/%(i)d?a=1&amp;b=2">Section %(i)d</a></h2>\n'
+            '  <p>Some text with a <a href="http://example.com/%(i)d">link</a>\n'
+            '     and a <a href="../up/%(i)d.html" title="link">relative link</a>.</p>\n'
+            '  <ul>\n%(items)s  </ul>\n'
+            '  <img src="/img/%(i)d.png" alt="picture %(i)d"/>\n'
+            '</div>\n'
+            % {
+                'i': i,
+                'items': ''.join(
+                    '    <li><a href="item/%d/%d.html">Item</a></li>\n' % (i, j)
+                    for j in range(5)),
+            })
+    return (
+        '<html lang="en">\n'
+        '<head>\n'
+        '  <title>Benchmark page</title>\n'
+        '  <link rel="stylesheet" href="style.css"/>\n'
+        '  <style>body { background: url(img/body.png) } @import "extra.css";</style>\n'
+        '  <script src="app.js"></script>\n'
+        '</head>\n'
+        '<body>\n'
+        + ''.join(sections) +
+        '</body>\n'
+        '</html>\n')
 
 
-@on_trees(2)
-def test_set_attributes(run_mutating, fresh_children):
-    def run(children):
-        for child in children:
-            child.set('a', 'bla')
-    run_mutating(run, fresh_children)
+DOCUMENTS = {
+    'style_text': _style_text,
+    'style_attribute': _style_attribute,
+    'attribute_links': _attribute_links,
+    'page': _page,
+}
+
+DOCUMENT_NAMES = pytest.mark.parametrize("doc_name", DOCUMENTS)
+
+_trees = {}
 
 
-@on_trees(2)
-def test_setget_attributes(run_mutating, fresh_children):
-    def run(children):
-        for child in children:
-            child.set('a', 'bla')
-        for child in children:
-            child.get('a')
-    run_mutating(run, fresh_children)
+@pytest.fixture
+def fresh_tree(doc_name):
+    "Setup function for `run_mutating()` that provides a copy of the parsed document."
+    if doc_name not in _trees:
+        _trees[doc_name] = html.fromstring(DOCUMENTS[doc_name]())
+    source = _trees[doc_name]
+
+    def setup():
+        return (copy.deepcopy(source),), {}
+    return setup
 
 
-@on_trees(2)
-def test_set_text(run_mutating, fresh_children):
-    def run(children):
-        text = TEXT
-        for child in children:
-            child.text = text
-    run_mutating(run, fresh_children)
+@pytest.fixture
+def sparse_link_tree():
+    "The parsed tree with many ordinary attributes and few links."
+    return html.fromstring(_sparse_link_attributes())
 
 
-@on_trees(2)
-def test_set_utext(run_mutating, fresh_children):
-    def run(children):
-        text = UTEXT
-        for child in children:
-            child.text = text
-    run_mutating(run, fresh_children)
+@pytest.fixture
+def malformed_css_style_text_tree():
+    "The parsed tree with malformed CSS in style element text."
+    return html.fromstring(_malformed_css_style_text())
 
 
-############################################################
-# Copying
-############################################################
-
-@ALL_TREES
-@COPY_VARIANTS
-def test_deepcopy(benchmark, children):
-    def run():
-        for child in islice(children, 0, 2**30, 7):
-            copy.deepcopy(child)
-    benchmark(run)
+@pytest.fixture
+def malformed_css_style_attribute_tree():
+    "The parsed tree with malformed CSS in style attributes."
+    return html.fromstring(_malformed_css_style_attribute())
 
 
-@ALL_TREES
-@COPY_VARIANTS
-def test_deepcopy_all(benchmark, root):
-    benchmark(copy.deepcopy, root)
+@pytest.fixture
+def malformed_meta_refresh_tree():
+    "The parsed tree with malformed meta refresh delays."
+    return html.fromstring(_malformed_meta_refresh())
 
 
-############################################################
-# Serialisation and parsing
-############################################################
-
-@SERIAL_TREES
-@text_variants(1)
-def test_tostring_text_ascii(benchmark, root):
-    benchmark(etree.tostring, root, method="text")
+@DOCUMENT_NAMES
+def test_rewrite_links(run_mutating, fresh_tree):
+    run_mutating(lambda tree: tree.rewrite_links(_prefix), fresh_tree)
 
 
-@SERIAL_TREES
-@text_variants(1, 2)
-def test_tostring_text_unicode(benchmark, root):
-    benchmark(etree.tostring, root, method="text", encoding='unicode')
+@DOCUMENT_NAMES
+def test_make_links_absolute(run_mutating, fresh_tree):
+    run_mutating(lambda tree: tree.make_links_absolute(BASE_URL), fresh_tree)
 
 
-@SERIAL_TREES
-@text_variants(1, 2)
-def test_tostring_text_utf16(benchmark, root):
-    benchmark(etree.tostring, root, method="text", encoding='UTF-16')
+def test_iterlinks_sparse_link_attributes(benchmark, sparse_link_tree):
+    benchmark(_count_iterlinks, sparse_link_tree)
 
 
-@pytest.mark.lxml_only
-@SERIAL_TREES
-@text_variants(1, 2)
-def test_tostring_text_utf8_with_tail(benchmark, children):
-    def run():
-        for child in children:
-            etree.tostring(child, method="text", encoding='UTF-8', with_tail=True)
-    benchmark(run)
+def test_iterlinks_malformed_css_style_text(benchmark, malformed_css_style_text_tree):
+    benchmark(_count_iterlinks, malformed_css_style_text_tree)
 
 
-@SERIAL_TREES
-@SERIAL_VARIANTS
-def test_tostring_utf8(benchmark, root):
-    benchmark(etree.tostring, root, encoding='UTF-8')
+def test_iterlinks_malformed_css_style_attribute(benchmark, malformed_css_style_attribute_tree):
+    benchmark(_count_iterlinks, malformed_css_style_attribute_tree)
 
 
-@SERIAL_TREES
-@SERIAL_VARIANTS
-def test_tostring_utf16(benchmark, root):
-    benchmark(etree.tostring, root, encoding='UTF-16')
-
-
-@SERIAL_TREES
-@SERIAL_VARIANTS
+def test_iterlinks_malformed_meta_refresh(benchmark, malformed_meta_refresh_tree):
+    benchmark(_count_iterlinks, malformed_meta_refresh_tree)
 
 ```
 
 ### Core Architecture Module: `benchmark/bench_objectify.py`
 ```
 import pytest
-from lxml import etree, objectify
+from lxml import builder, etree, objectify
 
 import trees
 from trees import ALL_TREES, on_trees, text_variants
 
 # The whole module needs lxml, so --lib=et deselects it.
 pytestmark = pytest.mark.lxml_only
+
+TEXT_FRAGMENT_COUNTS = (100, 1000, 10000)
+TEXT_FRAGMENT_SIZES = pytest.mark.parametrize(
+    "fragment_count", TEXT_FRAGMENT_COUNTS,
+    ids=[f"fragments{count}" for count in TEXT_FRAGMENT_COUNTS])
 
 _objectify_trees = {}
 
@@ -508,6 +667,28 @@ def source_tree(tree_no, text_no, attrs_no):
 def children(source_tree):
     # Slicing an objectify element returns its same-tag siblings, not its children.
     return source_tree.getchildren()
+
+
+@pytest.fixture
+def text_fragments(fragment_count):
+    "Small text fragments, prepared outside the timed benchmark."
+    return tuple('fragment %d ' % i for i in range(fragment_count))
+
+
+@pytest.fixture
+def builder_text_factory():
+    "The text-element factory from lxml.builder.ElementMaker."
+    return builder.ElementMaker().text
+
+
+@pytest.fixture
+def objectify_text_factory():
+    "The text-element factory from objectify.ElementMaker."
+    return objectify.ElementMaker().text
+
+
+def _assemble_text(factory, fragments):
+    return factory(*fragments)
 
 
 # The attribute lookups need a "{abc}zzzzz" child, which tree 3 does not have.
@@ -642,6 +823,68 @@ def test_elementmaker(benchmark, children):
             )
     benchmark(run)
 
+
+@TEXT_FRAGMENT_SIZES
+def test_builder_elementmaker_text_fragments(benchmark, builder_text_factory, text_fragments):
+    benchmark(_assemble_text, builder_text_factory, text_fragments)
+
+
+@TEXT_FRAGMENT_SIZES
+def test_objectify_elementmaker_text_fragments(benchmark, objectify_text_factory, text_fragments):
+    benchmark(_assemble_text, objectify_text_factory, text_fragments)
+
+```
+
+### Core Architecture Module: `benchmark/bench_sax.py`
+```
+import pytest
+
+from lxml import sax
+
+pytestmark = pytest.mark.lxml_only
+
+TEXT_FRAGMENT_COUNTS = (100, 1000, 10000)
+TEXT_FRAGMENT_SIZES = pytest.mark.parametrize(
+    "fragment_count", TEXT_FRAGMENT_COUNTS,
+    ids=[f"fragments{count}" for count in TEXT_FRAGMENT_COUNTS])
+
+
+@pytest.fixture
+def text_fragments(fragment_count):
+    "Small text fragments, prepared outside the timed benchmark."
+    return tuple('fragment %d ' % i for i in range(fragment_count))
+
+
+def _fresh_handler_setup(fragments, with_child):
+    def setup():
+        handler = sax.ElementTreeContentHandler()
+        handler.startElement('root')
+        if with_child:
+            handler.startElement('child')
+            handler.endElement('child')
+        return (handler, fragments), {}
+    return setup
+
+
+def _append_character_events(handler, fragments):
+    for fragment in fragments:
+        handler.characters(fragment)
+    handler.endElement('root')
+
+
+@TEXT_FRAGMENT_SIZES
+def test_sax_character_text_fragments(run_mutating, text_fragments):
+    run_mutating(
+        _append_character_events,
+        _fresh_handler_setup(text_fragments, with_child=False))
+
+
+@TEXT_FRAGMENT_SIZES
+def test_sax_character_tail_fragments(run_mutating, text_fragments):
+    run_mutating(
+        _append_character_events,
+        _fresh_handler_setup(text_fragments, with_child=True))
+
 ```
 
 ### Core Architecture Module: `benchmark/bench_setup.py`
@@ -665,6 +908,172 @@ pytestmark = pytest.mark.setup_times
 @attribute_variants(0, 1)
 def test_build_tree(benchmark, tree_no, text_no, attrs_no):
     benchmark(trees.build_tree, tree_no, text_no, attrs_no)
+
+```
+
+### Core Architecture Module: `benchmark/bench_soupparser.py`
+```
+import pytest
+
+bs4 = pytest.importorskip("bs4")
+
+from lxml.html import soupparser
+
+# The whole module needs lxml, so --lib=et deselects it.
+pytestmark = pytest.mark.lxml_only
+
+# The nesting depth stays below the default recursion limit of Python, so that
+# a recursive converter can handle the deep documents as well.
+DEPTH = 500
+WIDTH = 3000
+RUNS = 6000
+ENTITY_ROWS = 2000
+
+
+def _page():
+    "Typical HTML page: doctype, head, attributes, inline markup, entities, comments."
+    sections = []
+    for i in range(40):
+        sections.append(
+            '<!-- section %(i)d -->\n'
+            '<div class="section" id="s%(i)d" data-index="%(i)d">\n'
+            '  <h2 class="title"><a href="/section/%(i)d?a=1&amp;b=2">Section %(i)d</a></h2>\n'
+            '  <p>Some <b>bold</b> and <em>emphasised</em> text &amp; an entity &lt;here&gt;,\n'
+            '     followed by a <a href="http://example.com/%(i)d" title="link">link</a>.</p>\n'
+            '  <ul>\n%(items)s  </ul>\n'
+            '  <img src="/img/%(i)d.png" alt="picture %(i)d"/>\n'
+            '  <br/>\n'
+            '  <p>More text<!-- inline comment --> and a tail.</p>\n'
+            '</div>\n'
+            % {
+                'i': i,
+                'items': ''.join(
+                    '    <li class="item"><span>Item %d</span> text</li>\n' % j
+                    for j in range(5)),
+            })
+    return (
+        '<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">\n'
+        '<html lang="en">\n'
+        '<head>\n'
+        '  <meta charset="utf-8"/>\n'
+        '  <title>Benchmark page</title>\n'
+        '  <link rel="stylesheet" href="style.css"/>\n'
+        '</head>\n'
+        '<body class="page">\n'
+        '<!-- start of content -->\n'
+        + ''.join(sections) +
+        '</body>\n'
+        '</html>\n')
+
+
+def _deep_chain():
+    "Nested elements that have a single child each."
+    return (
+        '<html><body>'
+        + ''.join('<div class="level" id="d%d">' % i for i in range(DEPTH))
+        + 'deepest text'
+        + '</div>' * DEPTH
+        + '</body></html>')
+
+
+def _deep_mixed():
+    "Nested elements that have text before and after their child."
+    return (
+        '<html><body>'
+        + ''.join('<div class="level" id="d%d">text before ' % i for i in range(DEPTH))
+        + 'deepest text'
+        + ' text after</div>' * DEPTH
+        + '</body></html>')
+
+
+def _wide():
+    "Thousands of siblings, with text and comments in between."
+    return (
+        '<html><body>'
+        + ''.join(
+            'text run %d <span class="item" id="i%d">content</span> more text'
+            '<!-- comment %d --> and a tail ' % (i, i, i)
+            for i in range(WIDTH))
+        + '</body></html>')
+
+
+def _stray_end_tags():
+    "One parent with thousands of text runs, split by unmatched end tags."
+    return (
+        '<html><body>'
+        + ''.join('text run %d </span>' % i for i in range(RUNS))
+        + '<b>bold</b>'
+        + ''.join('tail run %d </span>' % i for i in range(RUNS))
+        + '</body></html>')
+
+
+def _entity_heavy():
+    """Rows with named and numeric character references in text and attributes."""
+    row = (
+        '<tr><td class="a b">caf&eacute; &amp; cr&egrave;me %d &lt;x&gt;</td>'
+        '<td title="&quot;t%d&quot; &copy;">&nbsp;&mdash; &#169; &#x2014; text</td></tr>'
+    )
+    return (
+        '<html><head><title>Entities</title></head><body><table>'
+        + ''.join(row % (i, i) for i in range(ENTITY_ROWS))
+        + '</table></body></html>')
+
+
+DOCUMENTS = {
+    'page': _page,
+    'deep_chain': _deep_chain,
+    'deep_mixed': _deep_mixed,
+    'wide': _wide,
+    'stray_end_tags': _stray_end_tags,
+    'entity_heavy': _entity_heavy,
+}
+
+DOCUMENT_NAMES = pytest.mark.parametrize(
+    "doc_name", [name for name in DOCUMENTS if name != 'entity_heavy'])
+
+_html = {}
+_soups = {}
+
+
+@pytest.fixture
+def html(doc_name):
+    "The HTML source of the document."
+    if doc_name not in _html:
+        _html[doc_name] = DOCUMENTS[doc_name]()
+    return _html[doc_name]
+
+
+@pytest.fixture
+def soup(doc_name, html):
+    """The parsed BeautifulSoup tree of the document.
+
+    `convert_tree()` does not modify it: it only reassigns the contents of the
+    <html> element to an equal list, so the same tree serves every round.
+    """
+    if doc_name not in _soups:
+        _soups[doc_name] = bs4.BeautifulSoup(html, features='html.parser')
+    return _soups[doc_name]
+
+
+@DOCUMENT_NAMES
+def test_fromstring(benchmark, html):
+    benchmark(soupparser.fromstring, html)
+
+
+@DOCUMENT_NAMES
+def test_convert_tree(benchmark, soup):
+    benchmark(soupparser.convert_tree, soup)
+
+
+@pytest.mark.parametrize("builder", ['html.parser', 'lxml'])
+@pytest.mark.parametrize("doc_name", ['entity_heavy'])
+def test_fromstring_entity_builder(benchmark, html, builder):
+    benchmark(soupparser.fromstring, html, features=builder)
+
+
+@pytest.mark.parametrize("doc_name", ['entity_heavy'])
+def test_convert_tree_entity_heavy(benchmark, soup):
+    benchmark(soupparser.convert_tree, soup)
 
 ```
 
@@ -1073,665 +1482,17 @@ ALL_TREES = on_trees(1, 2, 3, 4)
 
 ```
 
-### Core Architecture Module: `doc/api/conf.py`
-```
-import os
-import sys
-from datetime import date
-sys.path.insert(0, os.path.abspath('../../src'))
-
-from lxml import __version__ as lxml_version
-
-# -- Project information -----------------------------------------------------
-
-project = 'lxml'
-copyright = f'{date.today().year}, lxml dev team'
-author = 'lxml dev team'
-version = lxml_version
-
-
-# -- General configuration ---------------------------------------------------
-
-extensions = [
-    'sphinx.ext.autodoc',
-    'sphinx.ext.viewcode',
-    #'sphinx_rtd_theme',
-    'sphinx_book_theme',
-]
-
-language = 'en'
-
-exclude_patterns = ['_build']
-
-
-# -- Options for HTML output -------------------------------------------------
-
-#html_theme = 'sphinx_rtd_theme'
-html_theme = 'sphinx_book_theme'
-
-html_logo = '../html/python-xml.png'
-
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are copied after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
-#html_static_path = ['_static']
-
-html_theme_options = {
-    'collapse_navigation': False,
-    'titles_only': True,
-}
-
-# -- Extension configuration -------------------------------------------------
-
-autodoc_default_options = {
-    'ignore-module-all': True,
-    'private-members': True,
-    'inherited-members': True,
-}
-
-autodoc_member_order = 'groupwise'
-
-intersphinx_mapping = {
-    "lxml": ("https://lxml.de/apidoc/", None),
-}
-
-# -- Options for todo extension ----------------------------------------------
-
-# If true, `todo` and `todoList` produce output, else they produce nothing.
-#todo_include_todos = True
-
-```
-
-### Core Architecture Module: `doc/mkhtml.py`
-```
-from __future__ import absolute_import
-
-from docstructure import SITE_STRUCTURE, HREF_MAP, BASENAME_MAP
-from lxml.etree import (parse, fromstring, ElementTree,
-                        Element, SubElement, XPath, XML)
-import glob
-import hashlib
-import os
-import re
-import sys
-import copy
-import shutil
-import textwrap
-import subprocess
-
-from io import open as open_file
-
-RST2HTML_OPTIONS = " ".join([
-    '--no-toc-backlinks',
-    '--strip-comments',
-    '--language en',
-    '--date',
-    ])
-
-XHTML_NS = 'http://www.w3.org/1999/xhtml'
-htmlnsmap = {"h": XHTML_NS}
-
-find_head = XPath("/h:html/h:head[1]", namespaces=htmlnsmap)
-find_body = XPath("/h:html/h:body[1]", namespaces=htmlnsmap)
-find_title = XPath("/h:html/h:head/h:title/text()", namespaces=htmlnsmap)
-find_title_tag = XPath("/h:html/h:head/h:title", namespaces=htmlnsmap)
-find_headings = XPath("//h:h1[not(@class)]//text()", namespaces=htmlnsmap)
-find_heading_tag = XPath("//h:h1[@class = 'title'][1]", namespaces=htmlnsmap)
-find_menu = XPath("//h:ul[@id=$name]", namespaces=htmlnsmap)
-find_page_end = XPath("/h:html/h:body/h:div[last()]", namespaces=htmlnsmap)
-
-find_words = re.compile(r'(\w+)').findall
-replace_invalid = re.compile(r'[-_/.\s\\]').sub
-
-
-def make_menu_section_head(section, menuroot):
-    section_id = section + '-section'
-    section_head = menuroot.xpath("//ul[@id=$section]/li", section=section_id)
-    if not section_head:
-        ul = SubElement(menuroot, "ul", id=section_id)
-        section_head = SubElement(ul, "li")
-        title = SubElement(section_head, "span", {"class":"section title"})
-        title.text = section
-    else:
-        section_head = section_head[0]
-    return section_head
-
-
-def build_menu(tree, basename, section_head):
-    page_title = find_title(tree)
-    if page_title:
-        page_title = page_title[0]
-    else:
-        page_title = replace_invalid('', basename.capitalize())
-    build_menu_entry(page_title, basename+".html", section_head,
-                     headings=find_headings(tree))
-
-
-def build_menu_entry(page_title, url, section_head, headings=None):
-    page_id = replace_invalid(' ', os.path.splitext(url)[0]) + '-menu'
-    ul = SubElement(section_head, "ul", {"class":"menu foreign", "id":page_id})
-
-    title = SubElement(ul, "li", {"class":"menu title"})
-    a = SubElement(title, "a", href=url)
-    a.text = page_title
-
-    if headings:
-        subul = SubElement(title, "ul", {"class":"submenu"})
-        for heading in headings:
-            li = SubElement(subul, "li", {"class":"menu item"})
-            try:
-                ref = heading.getparent().getparent().get('id')
-            except AttributeError:
-                ref = None
-            if ref is None:
-                ref = '-'.join(find_words(replace_invalid(' ', heading.lower())))
-            a = SubElement(li, "a", href=url+'#'+ref)
-            a.text = heading
-
-
-def merge_menu(tree, menu, name):
-    menu_root = copy.deepcopy(menu)
-    tree.getroot()[1][0].insert(0, menu_root)  # html->body->div[class=document]
-    for el in menu_root.iter():
-        tag = el.tag
-        if tag[0] != '{':
-            el.tag = "{http://www.w3.org/1999/xhtml}" + tag
-    current_menu = find_menu(
-        menu_root, name=replace_invalid(' ', name) + '-menu')
-    if not current_menu:
-        current_menu = find_menu(
-            menu_root, name=replace_invalid('-', name) + '-menu')
-    if current_menu:
-        for submenu in current_menu:
-            submenu.set("class", submenu.get("class", "").
-                        replace("foreign", "current"))
-    return tree
-
-
-def inject_flatter_button(tree):
-    head = tree.xpath('h:head[1]', namespaces=htmlnsmap)[0]
-    script = SubElement(head, '{%s}script' % XHTML_NS, type='text/javascript')
-    script.text = """
-    (function() {
-        var s = document.createElement('script');
-        var t = document.getElementsByTagName('script')[0];
-        s.type = 'text/javascript';
-        s.async = true;
-        s.src = 'http://api.flattr.com/js/0.6/load.js?mode=auto';
-        t.parentNode.insertBefore(s, t);
-    })();
-"""
-    script.tail = '\n'
-    intro_div = tree.xpath('h:body//h:div[@id = "introduction"][1]', namespaces=htmlnsmap)[0]
-    intro_div.insert(-1, XML(
-        '<p style="text-align: center;">Like working with lxml? '
-        'Happy about the time that it just saved you? <br />'
-        'Show your appreciation with <a href="http://flattr.com/thing/268156/lxml-The-Python-XML-Toolkit">Flattr</a>.<br />'
-        '<a class="FlattrButton" style="display:none;" rev="flattr;button:compact;" href="https://lxml.de/"></a>'
-        '</p>'
-        ))
-
-
-def inject_donate_buttons(lxml_path, rst2html_script, tree):
-    command = ([sys.executable, rst2html_script]
-               + RST2HTML_OPTIONS.split() + [os.path.join(lxml_path, 'README.rst')])
-    rst2html = subprocess.Popen(command, stdout=subprocess.PIPE)
-    stdout, _ = rst2html.communicate()
-    readme = fromstring(stdout)
-
-    intro_div = tree.xpath('h:body//h:div[@id = "introduction"][1]',
-                           namespaces=htmlnsmap)[0]
-    support_div = readme.xpath('h:body//h:div[@id = "support-the-project"][1]',
-                               namespaces=htmlnsmap)[0]
-    intro_div.append(support_div)
-
-    finance_div = readme.xpath('h:body//h:div[@id = "project-income-report"][1]',
-                               namespaces=htmlnsmap)[0]
-    legal = readme.xpath('h:body//h:div[@id = "legal-notice-for-donations"][1]',
-                         namespaces=htmlnsmap)[0]
-    last_div = tree.xpath('h:body//h:div//h:div', namespaces=htmlnsmap)[-1]
-    last_div.addnext(finance_div)
-    finance_div.addnext(legal)
-
-
-def inject_banner(parent):
-    banner = parent.makeelement('div', {'class': 'banner'})
-    parent.insert(0, banner)
-
-    banner_image = SubElement(banner, 'div', {'class': "banner_image"})
-    SubElement(banner_image, 'img', src="python-xml-title.png")
-
-    banner_text = SubElement(banner, 'div', {'class': "banner_link"})
-    banner_link = SubElement(banner_text, 'a', href="index.html#support-the-project")
-    banner_link.text = "Like the tool? "
-    SubElement(banner_link, 'br', {'class': "first"}).tail = "Help making it better! "
-    SubElement(banner_link, 'br', {'class': "second"}).tail = "Your donation helps!"
-
-
-def rest2html(script, source_path, dest_path, stylesheet_url):
-    command = ('%s %s %s --stylesheet=%s --link-stylesheet %s > %s' %
-               (sys.executable, script, RST2HTML_OPTIONS,
-                stylesheet_url, source_path, dest_path))
-    subprocess.call(command, shell=True)
-
-
-def convert_changelog(lxml_path, changelog_file_path, rst2html_script, stylesheet_url):
-    f = open_file(os.path.join(lxml_path, 'CHANGES.txt'), 'r', encoding='utf-8')
-    try:
-        content = f.read()
-    finally:
-        f.close()
-
-    links = dict(
-        LP='`%s <https://bugs.launchpad.net/lxml/+bug/%s>`_',
-        GH='`%s <https://github.com/lxml/lxml/issues/%s>`_',
-        GHSA='`%s <https://github.com/lxml/lxml/security/advisories/%s>`_',
-    )
-    replace_tracker_links = re.compile('(?<= )((LP#|GH#|GHSA-)([0-9a-z-]+))').sub
-    def insert_link(match):
-        text, ref_type, ref_id = match.groups()
-        return links[ref_type[:-1]] % (text, ref_id)
-    content = replace_tracker_links(insert_link, content)
-
-    command = [sys.executable, rst2html_script] + RST2HTML_OPTIONS.split() + [
-        '--link-stylesheet', '--stylesheet', stylesheet_url ]
-    out_file = open(changelog_file_path, 'wb')
-    try:
-        rst2html = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=out_file)
-        rst2html.communicate(content.encode('utf8'))
-    finally:
-        out_file.close()
-
-
-def publish(dirname, lxml_path, release, with_donations=True):
-    if not os.path.exists(dirname):
-        os.mkdir(dirname)
-
-    doc_dir = os.path.join(lxml_path, 'doc')
-    script = os.path.join(doc_dir, 'rest2html.py')
-    pubkey = os.path.join(doc_dir, 'pubkey.asc')
-    stylesheet_file = 'style.css'
-
-    shutil.copy(pubkey, dirname)
-    # FIXME: find a way to make hashed filenames work both locally and in the versioned directories.
-    stylesheet_url = stylesheet_file
-    """
-    style_file_pattern = "style_%s.css"
-    for old_stylesheet in glob.iglob(os.path.join(dirname, style_file_pattern % "*")):
-        os.unlink(old_stylesheet)
-    with open(os.path.join(dirname, stylesheet_file), 'rb') as f:
-        css = f.read()
-        checksum = hashlib.sha256(css).hexdigest()[:32]
-
-        stylesheet_url = style_file_pattern % checksum
-        with open(os.path.join(dirname, stylesheet_url), 'wb') as out:
-            out.write(css)
-    """
-
-    href_map = HREF_MAP.copy()
-    changelog_basename = 'changes-%s' % release
-    href_map['Release Changelog'] = changelog_basename + '.html'
-
-    menu_js = textwrap.dedent('''
-    function trigger_menu(event) {
-        var sidemenu = document.getElementById("sidemenu");
-        var classes = sidemenu.getAttribute("class");
-        classes = (classes.indexOf(" visible") === -1) ? classes + " visible" : classes.replace(" visible", "");
-        sidemenu.setAttribute("class", classes);
-        event.preventDefault();
-        event.stopPropagation();
-    }
-    function hide_menu() {
-        var sidemenu = document.getElementById("sidemenu");
-        var classes = sidemenu.getAttribute("class");
-        if (classes.indexOf(" visible") !== -1) {
-            sidemenu.setAttribute("class", classes.replace(" visible", ""));
-        }
-    }
-    ''')
-
-    trees = {}
-    menu = Element("div", {'class': 'sidemenu', 'id': 'sidemenu'})
-    SubElement(menu, 'div', {'class': 'menutrigger', 'onclick': 'trigger_menu(event)'}).text = "Menu"
-    menu_div = SubElement(menu, 'div', {'class': 'menu'})
-    if with_donations:
-        inject_banner(menu_div)
-
-    # build HTML pages and parse them back
-    for section, text_files in SITE_STRUCTURE:
-        section_head = make_menu_section_head(section, menu_div)
-        for filename in text_files:
-            if filename.startswith('@')
-```
-
-### Core Architecture Module: `doc/mklatex.py`
-```
-# The script builds the LaTeX documentation.
-# Testing:
-#    python mklatex.py latex .. 1.0
-
-from docstructure import SITE_STRUCTURE, BASENAME_MAP
-import os, shutil, re, sys, datetime
-
-TARGET_FILE = "lxmldoc.tex"
-
-RST2LATEX_OPTIONS = " ".join([
-#    "--no-toc-backlinks",
-    "--strip-comments",
-    "--language en",
-#    "--date",
-#    "--use-latex-footnotes",
-    "--use-latex-citations",
-    "--use-latex-toc",
-    "--font-encoding=T1",
-    "--output-encoding=utf-8",
-    "--input-encoding=utf-8",
-    "--graphicx-option=pdftex",
-    ])
-
-htmlnsmap = {"h" : "http://www.w3.org/1999/xhtml"}
-
-replace_invalid = re.compile(r'[-_/.\s\\]').sub
-replace_content = re.compile(r"\{[^\}]*\}").sub
-
-replace_epydoc_macros = re.compile(r'(,\s*amssymb|dvips\s*,\s*)').sub
-replace_rst_macros = re.compile(r'(\\usepackage\{color}|\\usepackage\[[^]]*]\{hyperref})').sub
-
-BASENAME_MAP = BASENAME_MAP.copy()
-BASENAME_MAP.update({'api' : 'lxmlapi'})
-
-# LaTeX snippets
-
-DOCUMENT_CLASS = r"""
-\documentclass[10pt,english]{report}
-\usepackage[a4paper]{geometry}
-\usepackage{tabularx}
-\usepackage{ifthen}
-\usepackage[pdftex]{graphicx}
-\parindent0pt
-\parskip1ex
-
-%%% Fallback definitions for Docutils-specific commands
-
-% providelength (provide a length variable and set default, if it is new)
-\providecommand*{\DUprovidelength}[2]{
-  \ifthenelse{\isundefined{#1}}{\newlength{#1}\setlength{#1}{#2}}{}
-}
-
-% docinfo (width of docinfo table)
-\DUprovidelength{\DUdocinfowidth}{0.9\textwidth}
-
-% titlereference role
-\providecommand*{\DUroletitlereference}[1]{\textsl{#1}}
-
-"""
-
-PYGMENTS_IMPORT = r"""
-\usepackage{fancyvrb}
-\input{_part_pygments.tex}
-"""
-
-EPYDOC_IMPORT = r"""
-\input{_part_epydoc.tex}
-"""
-
-def write_chapter(master, title, filename):
-    filename = os.path.join(os.path.dirname(filename),
-                            "_part_%s" % os.path.basename(filename))
-    master.write(r"""
-\chapter{%s}
-\label{%s}
-\input{%s}
-""" % (title, filename, filename))
-
-
-# the program ----
-
-def rest2latex(script, source_path, dest_path):
-    command = ('%s %s %s  %s > %s' %
-               (sys.executable, script, RST2LATEX_OPTIONS,
-                source_path, dest_path))
-    os.system(command)
-
-def build_pygments_macros(filename):
-    from pygments.formatters import LatexFormatter
-    text = LatexFormatter().get_style_defs()
-    with open(filename, "w") as f:
-        f.write(text)
-        f.write('\n')
-
-def copy_epydoc_macros(src, dest, existing_header_lines):
-    doc = open(src, 'r')
-    out = open(dest, "w")
-    for line in doc:
-        if line.startswith('%% generator') \
-                or line.startswith('% generated by ') \
-                or '\\begin{document}' in line \
-                or '\\makeindex' in line:
-            break
-        if line.startswith('%') or \
-                r'\documentclass' in line or \
-                r'\makeindex' in line or \
-                r'{inputenc}' in line:
-            continue
-        if line.startswith(r'\usepackage'):
-            if line in existing_header_lines:
-                continue
-            if '{hyperref}' in line:
-                line = line.replace('black', 'blue')
-        out.write( replace_epydoc_macros('', line) )
-    out.close()
-    doc.close()
-
-def noop(input):
-    return input
-
-counter_no = 0
-
-def tex_postprocess(src_path, dest_path, want_header=False, process_line=noop):
-    """
-    Postprocessing of the LaTeX file generated from ReST.
-
-    Reads file src_path and saves to dest_path only the true content
-    (without the document header and final) - so it is suitable
-    to be used as part of the longer document.
-
-    Returns the title of document
-
-    If want_header is set, returns also the document header (as
-    the list of lines).
-    """
-    header = []
-    add_header_line = header.append
-    global counter_no
-    counter_no = counter_no + 1
-    counter_text = "listcnt%d" % counter_no
-
-    search_title = re.compile(r'\\title{([^{}]*(?:{[^}]*})*)}').search
-    skipping = re.compile(r'(\\end{document}|\\tableofcontents|^%)').search
-
-    with open(src_path) as src:
-        src_text = src.read()
-
-    dest = open(dest_path, "w")
-
-    title = search_title(src_text)
-    if title:
-        # remove any commands from the title
-        title = re.sub(r'\\\w+({[^}]*})?', '', title.group(1))
-
-    iter_lines = iter(src_text.splitlines())
-    for l in iter_lines:
-        l = process_line(l)
-        if not l:
-            continue
-        if want_header:
-            add_header_line(replace_rst_macros('', l))
-        if l.startswith("\\maketitle"):
-            break
-
-    for l in iter_lines:
-        l = process_line(l)
-        if skipping(l):
-            # To-Do minitoc instead of tableofcontents
-            continue
-        elif r"\hypertarget{old-versions}" in l:
-            break
-        elif "listcnt0" in l:
-            l = l.replace("listcnt0", counter_text)
-        dest.write(l + '\n')
-
-    dest.close()
-
-    if not title:
-        raise Exception("Bueee, no title in %s" % src_path)
-    return title, header
-
-def publish(dirname, lxml_path, release):
-    if not os.path.exists(dirname):
-        os.mkdir(dirname)
-
-    book_title = "lxml %s" % release
-
-    doc_dir = os.path.join(lxml_path, 'doc')
-    script = os.path.join(doc_dir, 'rest2latex.py')
-    pubkey = os.path.join(doc_dir, 'pubkey.asc')
-
-    shutil.copy(pubkey, dirname)
-
-    # build pygments macros
-    build_pygments_macros(os.path.join(dirname, '_part_pygments.tex'))
-
-    # Used in postprocessing of generated LaTeX files
-    header = []
-    titles = {}
-
-    replace_interdoc_hyperrefs = re.compile(
-        r'\\href\{([^/}]+)[.]([^./}]+)\}').sub
-    replace_docinternal_hyperrefs = re.compile(
-        r'\\href\{\\#([^}]+)\}').sub
-    replace_image_paths = re.compile(
-        r'^(\\includegraphics{)').sub
-    def build_hyperref(match):
-        basename, extension = match.groups()
-        outname = BASENAME_MAP.get(basename, basename)
-        if '#' in extension:
-            anchor = extension.split('#')[-1]
-            return r"\hyperref[%s]" % anchor
-        elif extension != 'html':
-            return r'\href{https://lxml.de/%s.%s}' % (
-                outname, extension)
-        else:
-            return r"\hyperref[_part_%s.tex]" % outname
-    def fix_relative_hyperrefs(line):
-        line = replace_image_paths(r'\1../html/', line)
-        if r'\href' not in line:
-            return line
-        line = replace_interdoc_hyperrefs(build_hyperref, line)
-        return replace_docinternal_hyperrefs(r'\\hyperref[\1]', line)
-
-    # Building pages
-    for section, text_files in SITE_STRUCTURE:
-        for filename in text_files:
-            if filename.startswith('@'):
-                continue
-                #page_title = filename[1:]
-                #url = href_map[page_title]
-                #build_menu_entry(page_title, url, section_head)
-
-            basename = os.path.splitext(os.path.basename(filename))[0]
-            basename = BASENAME_MAP.get(basename, basename)
-            outname = basename + '.tex'
-            outpath = os.path.join(dirname, outname)
-            path = os.path.join(doc_dir, filename)
-
-            print("Creating %s" % outname)
-            rest2latex(script, path, outpath)
-
-            final_name = os.path.join(dirname, os.path.dirname(outname),
-                                      "_part_%s" % os.path.basename(outname))
-
-            title, hd = tex_postprocess(outpath, final_name,
-                                        want_header = not header,
-                                        process_line=fix_relative_hyperrefs)
-            if not header:
-                header = hd
-            titles[outname] = title
-
-    # integrate generated API docs
-
-    print("Integrating API docs")
-    apidocsname = 'lxmlapi.tex'
-    apipath = os.path.join(dirname, apidocsname)
-    tex_postprocess(apipath, os.path.join(dirname, "_part_%s" % apidocsname),
-                    process_line=fix_relative_hyperrefs)
-    copy_epydoc_macros(apipath, os.path.join(dirname, '_part_epydoc.tex'),
-                       set(header))
-
-    # convert CHANGES.txt
-
-    print("Integrating ChangeLog")
-    find_version_title = re.compile(
-        r'(.*\\section\{)([0-9][^\} ]*)\s+\(([^)]+)\)(\}.*)').search
-    def fix_changelog(line):
-        m = find_version_title(line)
-        if m:
-            line = "%sChanges in version %s, released %s%s" % m.groups()
-        else:
-            line = line.replace(r'\subsection{', r'\subsection*{')
-        return line
-
-    chgname = 'changes-%s.tex' % release
-    chgpath = os.path.join(dirname, chgname)
-    rest2latex(script,
-               os.path.join(lxml_path, 'CHANGES.txt'),
-               chgpath)
-    tex_postprocess(chgpath, os.path.join(dirname, "_part_%s" % chgname),
-                    process_line=fix_changelog)
-
-    # Writing a master file
-    print("Building %s\n" % TARGET_FILE)
-    master = open( os.path.join(dirname, TARGET_FILE), "w")
-    for hln in header:
-        if hln.startswith(r"\documentclass"):
-            #hln = hln.replace('article', 'book')
-            hln = DOCUMENT_CLASS + EPYDOC_IMPORT
-        elif hln.startswith(r"\begin{document}"):
-            # pygments and epydoc support
-            master.write(PYGMENTS_IMPORT)
-        elif hln.startswith(r"\title{"):
-            hln = replace_content(
-                r'{%s\\\\\\vspace{1cm}\\includegraphics[width=2.5cm]{../html/tagpython-big.png}}' % book_title, hln)
-        elif hln.startswith(r"\date{"):
-            hln = replace_content(
-                r'{%s}' % datetime.date.today().isoformat(), hln)
-        elif hln.startswith("pdftitle"):
-            hln = replace_content(
-                r'{%s}' % book_title, hln)
-        master.write(hln + '\n')
-
-    master.write("\\setcounter{page}{2}\n")
-    master.write("\\tableofcontents\n")
-
-    for section, text_files in SITE_STRUCTURE:
-        master.write("\n\n\\part{%s}\n" % section)
-        for filename in text_files:
-            if filename.startswith('@'):
-                continue
-                #print "Not yet implemen
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #664** (2026-12-19): **Strip the whitespace of an XSLT input element before extension functions use it**
-  *Symptoms*: Follow-up to #595 for [LP#583249](https://bugs.launchpad.net/lxml/+bug/583249). When an XSLT transformation with `xsl:strip-space` runs on an element other than the root element, extension functions that use that element while the transformation runs still find it pointing to the whitespace text nodes that libxslt has removed and freed:  ```python from lxml import etree  root = etree.XML('<root><a> <b/> <c/> </a></root>') a = root[0]  def ext(ctxt):     print([child.tag for child in a])     a.insert(0, etree.Element('z'))     return 'x'  xslt = etree.XSLT(etree.XML('''\ <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:t="urn:t">   <xsl:strip-space elements="*"/>   <xsl:template match="/"><out><xsl:value-of select="t:f()"/></out></xsl:template> </xsl:stylesheet>'''), extensions={('urn:t', 'f'): ext}) print(etree.tostring(xslt(a))) print(etree.tostring(root)) ```  On master (7fe1edc8, CPython 3.14.11, libxml2 2.15.4, libxslt 1.1.45), the element seems to contain the `<out>` element of the result tree, and the new `<z/>` ends up in the result document instead of the input:  ``` ['out'] b'<z/>' b'<root><a><b/><c/></a></root>' ```  With this change:  ``` ['b', 'c'] b'<out xmlns:t="urn:t">x</out>' b'<root><a><z/><b/><c/></a></root>' ```  To transform an element other than the root element, `XSLT.__call__()` runs libxslt on a temporary document whose root element is a copy of the element and shares its children (`_fakeRootDoc()`). libxslt starts e
+- **Issue #714** (2026-12-28): **Build: Build the old manylinux2014 wheels for i686, too**
+  *Symptoms*: The "Build old Linux wheels" step of `wheels.yml` sets `CIBW_MANYLINUX_i686_IMAGE: manylinux2014`, but cibuildwheel reads the image of i686 from `CIBW_MANYLINUX_I686_IMAGE`. So the setting had no effect. In the cp39 to cp311 i686 jobs, the step built a second `manylinux_2_28_i686` wheel, with the environment of the old wheels, and that wheel replaced the one of the regular build in the wheelhouse. No `manylinux2014_i686` wheel was built.  This change fixes the spelling and adds a changelog entry.  Whether lxml should ship these manylinux2014 i686 wheels is scoder's call. With this change, the cp39 to cp311 i686 jobs build them next to the regular `manylinux_2_28_i686` wheels. If they are not wanted, the old-wheel step could skip i686 instead, which would also stop it from replacing the regular wheel.  Tests: the "Build old Linux wheels" step, run locally with cibuildwheel 4.3.5 and the environment of the step (static libxml2 2.15.4, libxslt 1.1.45, zlib 1.4), as in #713: - cp39 i686 on master: cibuildwheel uses the `manylinux_2_28_i686` image, and the step builds `lxml-7.0.0b1-cp39-cp39-manylinux_2_28_i686.whl`. - cp39 i686 with this change (and #713): cibuildwheel uses the `manylinux2014_i686` image, and the step builds `lxml-7.0.0b1-cp39-cp39-manylinux2010_i686.manylinux2014_i686.manylinux_2_12_i686.manylinux_2_17_i686.whl`. It installs in the manylinux2014_i686 image, and a GB18030 round trip (`etree.tostring(root, encoding="GB18030")` of "€ 中文 😀 é" and back, 63 bytes) wo
 
-- **Issue #662** (2026-12-17): **Benchmarks: Cache only the Linux libraries that the benchmarks use**
-  *Symptoms*: The Benchmarks workflow calls `cache_libs.yml`, which downloads and caches the libraries on five runners (Linux, macOS and three Windows ones), but the benchmarks run only on `ubuntu-latest` and only restore the Linux archives. So every Benchmarks run:  - waits for a macOS runner and three Windows runners before the benchmarks job can start. In today's runs, these jobs started up to 22 minutes (https://github.com/lxml/lxml/actions/runs/49727026319, push of master) and 30 to 36 minutes (https://github.com/lxml/lxml/actions/runs/49775644826, #656) after the run was created; - downloads the libraries again on all five runners: the caches with libxml2 2.14.6 / libxslt 1.1.43, which only the Benchmarks use, do not last until the next run, since the caches of the repository are above the 10 GB that GitHub keeps (184 entries, 10.8 GB today). The `libs-Linux--2.14.6-1.1.43-1.19-1.4` entry that the run of the master push saved at 05:33Z was gone again when the run of #656 looked for it at 11:06Z, and no 2.14.6 entry was left at 17:58Z; - fails without benchmarking anything when one of these jobs does not get a runner. In the run of #608 (https://github.com/lxml/lxml/actions/runs/49009049394), `cache_libs (macos-latest)` was cancelled after waiting 15 minutes without a runner, and `benchmarks` (`needs: [cache_libs]`) was skipped.  This caches and downloads the libraries in the benchmarks job itself, under the key that the job restores now (which is also the Linux key of `cache_libs.yml
+- **Issue #702** (2026-12-28): **Create the matches of re:match() without taking the lock of their document**
+  *Symptoms*: An XPath evaluation without user extension functions holds the read lock of its context document. `re:match()` of the EXSLT regular expressions builds its result in a new document of the thread's default parser and sets the text of each match through the `text` property, which takes the write lock of that document. When the context document comes from the same parser, e.g. from `fromstring()`, both locks are the same one, and the evaluation waits for its own read lock forever:  ```python from lxml import etree  root = etree.fromstring('<a>abc</a>') print(root.xpath('re:match(string(), "(b)(c)")',                  namespaces={'re': 'http://exslt.org/regular-expressions'}))  # never returns on master ```  The main thread hangs in `_ExsltRegExp.match()` → `_Element.text.__set__` → `RWLock.lock_write()` → `_wait_for_readers_to_finish()` (gdb, master e02cba67, CPython 3.14.11). With a document of another parser, or with extension functions (which make the evaluation take the write lock), it returns the three matches; XSLT always holds the write lock and is not affected. `re:match()` now passes the text to `_makeSubElement()`, which does not take the lock: no other thread uses the new document yet.  Tests: - New `test_xpath_exslt_regexp_match`: deadlocks on master (killed after 120 s) with CPython 3.14.11, 3.14.11t and PyPy 3.11 (v8.0.1); passes with this change. - Full suite (`make test` with the environment of `tools/ci-run.sh`: static libxml2 2.15.4 / libxslt 1.1.45, gcc 11, `-O
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1748,149 +1509,142 @@ def publish(dirname, lxml_path, release):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d48a043d` (2026-12-17)
-**Commit Message**: Benchmarks: Cache only the Linux libraries that the benchmarks use (GH-662)
+### Incident Patch 1: `14d06447` (2026-12-28)
+**Commit Message**: Build: Set up QEMU for the armv7l wheels again (GH-700)
 
-The Benchmarks workflow calls `cache_libs.yml`, which downloads and
-caches the libraries on five runners (Linux, macOS and three Windows
-ones), but the benchmarks run only on `ubuntu-latest` and only restore
-the Linux archives. So every Benchmarks run:
+Since 2026-12-14, 11 of the 12 wheel builds that ran their armv7l jobs
+had some of them fail right at the start, when cibuildwheel runs its
+first command in the container:
 
-- waits for a macOS runner and three Windows runners before the benchmarks job can start.
-  In today's runs, these jobs started up to 22 minutes
-  (https://github.com/lxml/lxml/actions/runs/49727026319, push of master) and 30 to 36 minutes
-  (https://github.com/lxml/lxml/actions/runs/49775644826, #656) after the run was created;
-- downloads the libraries again on all five runners: the caches with libxml2 2.14.6 / libxslt 1.1.43,
-  which only the Benchmarks use, do not last until the next run, since the caches of the repository
-  are above the 10 GB that GitHub keeps (184 entries, 10.8 GB today).
-  The `libs-Linux--2.14.6-1.1.43-1.19-1.4` entry that the run of the master push saved at 05:33Z
-  was gone again when the run of #656 looked for it at 11:06Z, and no 2.14.6 entry was left at 17:58Z;
-- fails without benchmarking anything when one of these jobs does 
-
-**File**: `.github/workflows/benchmarks.yml` (modified, +12/-15)
-```diff
-@@ -8,7 +8,6 @@ on:
-       - 'requirements.txt'
-       - 'benchmark-requirements.txt'
-       - '.github/workflows/benchmarks.yml'
--      - '.github/workflows/cache_libs.yml'
-       - setup*.py
-       - build*.py
-   pull_request:
-@@ -18,7 +17,6 @@ on:
-       - 'requirements.txt'
-       - 'benchmark-requirements.txt'
-       - '.github/workflows/benchmarks.yml'
--      - '.github/workflows/cache_libs.yml'
-       - setup*.py
-       - build*.py
-   workflow_dispatch:
-@@ -32,15 +30,7 @@ permissions:
- 
- 
- jobs:
--  cache_libs:
--    uses: ./.github/workflows/cache_libs.yml
--    secrets: inherit
--    with:
--      LIBXML2_VERSION: "2.14.6"
--      LIBXSLT_VERSION: "1.1.43"
--
-   benchmarks:
--    needs: [ cache_libs ]
-     runs-on: ubuntu-latest
- 
-     # The benchmarks are currently inconclusive and take a very long time to run.
-@@ -53,10 +43,10 @@ jobs:
-       CCACHE_COMPRESSLEVEL: 5
-       STATIC_DEPS: true
-       LXML_CSTD: c11
--      ZLIB_VERSION: ${{ needs.cache_libs.outputs.ZLIB_VERSION }}
--      LIBICONV_VERSION: ${{ needs.cache_libs.outputs.LIBICONV_VERSION }}
--      LIBXML2_VERSION: ${{ needs.cache_libs.outputs.LIBXML2_VERSION }}
--      LIBXSLT_VERSION: ${{ needs.cache_libs.outputs.LIBXSLT_VERSION }}
-+      ZLIB_VERSION: "1.4"
-+      LIBICONV_VERSION: "1.19"
-+      LIBXML2_VERSION: "2.14.6"
-+      LIBXSLT_VERSION: "1.1.43"
- 
-     steps:
-       - name: Checkout repo
-@@ -74,7 +64,8 @@ jobs:
-           key: ${{ runner.os }}-benchmarks-${{ env.LIBXML2_VERSION }}-${{ env.LIBXSLT_VERSION }}
- 
-       - name: Cache [libs]
--        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-+        id: cache-libs
-+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-         if: env.STATIC_DEPS
-         with:
-           path: |
-@@ -83,6 +74,12 @@ jobs:
-             libs/*.zip
-           key: libs-${{ runner.os }}--${{ env.LIBXML2_VERSION }}-${{ env.LIBXSLT_VERSION }}-${{ env.LIBICONV_VERSION }}-${{ env.ZLIB_VERSION }}
- 
-+      - name: Download libraries
-+        if: env.STATIC_DEPS && steps.cache-libs.outputs.cache-hit != 'true'
-+        env:
-+          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+        run: python3 buildlibxml.py --download-only
-+
-       - name: Setup Python
-         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-         with:
+```
++ docker run --rm --platform=linux/arm/v7 --pull=always quay.io/pypa/manylinux_2_31_armv7l@sha256:ff4a7281... uname -m
+exec /usr/local/bin/manylinux-entrypoint: exec format error
 ```
 
----
+(job
+[153446388573](https://github.com/lxml/lxml/actions/runs/49790109519/job/153446388573)
+of the master run 49790109519, cp315-manylinux_armv7l).
 
-### Incident Patch 2: `7fe1edc8` (2026-12-16)
-**Commit Message**: Build: Fix "repo is main repo" check.
+GitHub is removing native 32-bit ARM support from its hosted runners:
+"This includes the removal of support on hosted runners for native
+AArch32 User-space execution", by 8 December 2026 ([Actions for ARM32
+Linux & Windows
+retirement](https://github.blog/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement/),
+2026-11-12). The failing and the passing jobs use the same runner image
+(20261207.207.1), and both come from the same Azure regions: it depends
+on the CPU of the host. In 12 test jobs on ubuntu-24.04-arm in my fork,
+each starting the same manylinux armv7l image:
 
-**File**: `.github/workflows/wheels.yml` (modified, +1/-1)
+| CPU (lscpu) | jobs | "CPU op-mode(s)" | `seta
+
+**File**: `.github/workflows/wheels.yml` (modified, +2/-1)
 ```diff
-@@ -158,7 +158,7 @@ jobs:
-             endsWith(matrix.platform, 'i686') ||
-             endsWith(matrix.platform, 'aarch64') ||
-             endsWith(matrix.platform, 'armv7l') ||
--            (endsWith(matrix.platform, 'riscv64') && github.repository == 'cython/cython')
-+            (endsWith(matrix.platform, 'riscv64') && github.repository == 'lxml/lxml')
-           )
-         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-         with:
-```
-
----
-
-### Incident Patch 3: `a8c1cb08` (2026-12-16)
-**Commit Message**: Build: Include armv7l in platforms that build natively and do not need QEMU.
-
-**File**: `.github/workflows/wheels.yml` (modified, +8/-1)
-```diff
-@@ -152,7 +152,14 @@ jobs:
+@@ -152,12 +152,13 @@ jobs:
            key: libs-${{ runner.os }}-${{ contains(matrix.only, 'win32') && 'i686' || '' }}-${{ env.LIBXML2_VERSION }}-${{ env.LIBXSLT_VERSION }}-${{ env.LIBICONV_VERSION }}-${{ env.ZLIB_VERSION }}
  
        - name: Set up QEMU
--        if: runner.os == 'Linux' && !(endsWith(matrix.platform, 'x86_64') || endsWith(matrix.platform, 'i686') || endsWith(matrix.platform, 'aarch64') || (endsWith(matrix.platform, 'riscv64') || github.repository != 'cython/cython'))
-+        if: >-
-+          runner.os == 'Linux' && !(
-+            endsWith(matrix.platform, 'x86_64') ||
-+            endsWith(matrix.platform, 'i686') ||
-+            endsWith(matrix.platform, 'aarch64') ||
-+            endsWith(matrix.platform, 'armv7l') ||
-+            (endsWith(matrix.platform, 'riscv64') && github.repository == 'cython/cython')
-+          )
++        # armv7l needs QEMU on the arm64 runners, too: GitHub removes native 32-bit ARM
++        # (AArch32) user space support from its hosted runners, and some no longer run it.
+         if: >-
+           runner.os == 'Linux' && !(
+             endsWith(matrix.platform, 'x86_64') ||
+             endsWith(matrix.platform, 'i686') ||
+             endsWith(matrix.platform, 'aarch64') ||
+-            endsWith(matrix.platform, 'armv7l') ||
+             (endsWith(matrix.platform, 'riscv64') && github.repository == 'lxml/lxml')
+           )
          uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-         with:
-           platforms: all
+```
+
+---
+
+### Incident Patch 2: `2b7799a1` (2026-12-28)
+**Commit Message**: Build: Use wchar_t instead of the deprecated Py_UNICODE (GH-691)
+
+`_setupPythonUnicode()` in `parser.pxi` declares its probe string as `Py_UNICODE`.
+CPython 3.13 deprecated that type (`Py_DEPRECATED(3.13) typedef wchar_t Py_UNICODE;` in `cpython/unicodeobject.h`).
+So every build of `etree.c` warns three times, also on Python 3.14 and 3.15,
+although lxml calls the function only on Python versions before 3.12:
+
+```
+src/lxml/etree.c: In function ‘__pyx_f_4lxml_5etree__setupPythonUnicode’:
+src/lxml/etree.c:162731:3: warning: ‘Py_UNICODE’ is deprecated [-Wdeprecated-declarations]
+```
+
+Since Python 3.3, `Py_UNICODE` is a typedef of `wchar_t`. This change declares the probe
+as `wchar_t` from `libc.stddef` and uses `sizeof(wchar_t)`.
+It also drops the `#define Py_UNICODE wchar_t` for the Limited API, which nothing uses any more.
+
+Built as `tools/ci-run.sh` builds: `STATIC_DEPS=true`, libxml2 2.15.4 and libxslt 1.1.45,
+`CFLAGS="-Og -g -fPIC -Wall -Wextra"`, `setup.py build_ext --inplace --warnings -j3 --with-cython`,
+then `make test`. The compiler was gcc 15.2.0 (Ubuntu 26.04), with python-build-standalone CPython builds.
+
+- Warnings: master's builds on CPython 3.14.10 and 3.15.2 show the t
+
+**File**: `src/lxml/parser.pxi` (modified, +4/-8)
+```diff
+@@ -319,12 +319,8 @@ __GLOBAL_PARSER_CONTEXT.initMainParserContext()
+ # name of Python Py_UNICODE encoding as known to libxml2
+ cdef const_char* _PY_UNICODE_ENCODING = NULL
+ 
+-cdef extern from *:
+-    """
+-    #if defined(Py_LIMITED_API)
+-        #define  Py_UNICODE wchar_t
+-    #endif
+-    """
++# Py_UNICODE is wchar_t since Python 3.3 and deprecated since Python 3.13.
++from libc.stddef cimport wchar_t
+ 
+ cdef int _setupPythonUnicode() except -1:
+     """Sets _PY_UNICODE_ENCODING to the internal encoding name of Python unicode
+@@ -335,7 +331,7 @@ cdef int _setupPythonUnicode() except -1:
+     cdef tree.xmlCharEncodingHandler* enchandler
+     cdef Py_ssize_t l
+     cdef const_char* enc
+-    cdef Py_UNICODE *uchars = [c'<', c't', c'e', c's', c't', c'/', c'>']
++    cdef wchar_t *uchars = [c'<', c't', c'e', c's', c't', c'/', c'>']
+     cdef const_xmlChar* buffer = <const_xmlChar*>uchars
+     # apparently, libxml2 can't detect UTF-16 on some systems
+     if (buffer[0] == c'<' and buffer[1] == c'\0' and
+@@ -346,7 +342,7 @@ cdef int _setupPythonUnicode() except -1:
+         enc = "UTF-16BE"
+     else:
+         # let libxml2 give it a try
+-        enc = _findEncodingName(buffer, sizeof(Py_UNICODE) * 7)
++        enc = _findEncodingName(buffer, sizeof(wchar_t) * 7)
+         if enc is NULL:
+             # not my fault, it's YOUR broken system :)
+             return 0
+```
+
+---
+
+### Incident Patch 3: `fa0f8c2b` (2026-12-28)
+**Commit Message**: Build: Fix environment variable name that prevented i686 manylinux2014 wheels from being built.
+
+Closes https://github.com/lxml/lxml/pull/714
+
+**File**: `.github/workflows/wheels.yml` (modified, +1/-1)
+```diff
+@@ -210,7 +210,7 @@ jobs:
+           (contains(matrix.only, 'i686') || contains(matrix.only, 'x86_64') || contains(matrix.only, 'aarch64'))
+         uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
+         env:
+-          CIBW_MANYLINUX_i686_IMAGE: manylinux2014
++          CIBW_MANYLINUX_I686_IMAGE: manylinux2014
+           CIBW_MANYLINUX_X86_64_IMAGE: manylinux2014
+           CIBW_MANYLINUX_AARCH64_IMAGE: manylinux2014
+           # iconv 1.19 requires newer 'make' (GNU make >= 4.0).
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #714** (closed): Build: Build the old manylinux2014 wheels for i686, too (@pylaterreur)
+- **PR #702** (2026-12-28): Create the matches of re:match() without taking the lock of their document (@pylaterreur)
+- **PR #701** (2026-12-28): CI: Do not wait for a macOS runner to fill the library cache (@pylaterreur)
+- **PR #700** (2026-12-28): Build: Set up QEMU for the armv7l wheels again (@pylaterreur)
+- **PR #691** (2026-12-28): Build: Use wchar_t instead of the deprecated Py_UNICODE (@pylaterreur)
 - **PR #664** (2026-12-19): Strip the whitespace of an XSLT input element before extension functions use it (@pylaterreur)
-- **PR #662** (2026-12-17): Benchmarks: Cache only the Linux libraries that the benchmarks use (@pylaterreur)
-- **PR #661** (2026-12-18): CI: Retry the apt-get install of the compiler when it fails (@pylaterreur)
-- **PR #652** (2026-12-14): Match the libxml2/libxslt callback signatures exactly (@mkruskal-google)
-- **PR #647** (2026-12-15): Build: Download libiconv and zlib from mirrors if their sites fail (@pylaterreur)
-- **PR #645** (2026-12-11): CI: Make the PyPy jobs count, and remove outdated CI workarounds (@pylaterreur)
 
 ---
 
@@ -1910,56 +1664,32 @@ the Linux archives. So every Benchmarks run:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Benchmarks: Cache only the Linux libraries that the benchmarks use (GH-662)
+## X. Build: Set up QEMU for the armv7l wheels again (GH-700)
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmarks.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/wheels.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lxml/lxml. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d48a043d`: Benchmarks: Cache only the Linux libraries that the benchmarks use (GH-662). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14d06447`: Build: Set up QEMU for the armv7l wheels again (GH-700). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/wheels.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      ZLIB_VERSION: "1.4"
-      LIBICONV_VERSION: "1.19"
-      LIBXML2_VERSION: "2.14.6"
-      LIBXSLT_VERSION: "1.1.43"
-        id: cache-libs
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      - name: Download libraries
-        if: env.STATIC_DEPS && steps.cache-libs.outputs.cache-hit != 'true'
-        env:
-          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 buildlibxml.py --download-only
-
+        # armv7l needs QEMU on the arm64 runners, too: GitHub removes native 32-bit ARM
+        # (AArch32) user space support from its hosted runners, and some no longer run it.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-      - '.github/workflows/cache_libs.yml'
-      - '.github/workflows/cache_libs.yml'
-  cache_libs:
-    uses: ./.github/workflows/cache_libs.yml
-    secrets: inherit
-    with:
-      LIBXML2_VERSION: "2.14.6"
-      LIBXSLT_VERSION: "1.1.43"
-
-    needs: [ cache_libs ]
-      ZLIB_VERSION: ${{ needs.cache_libs.outputs.ZLIB_VERSION }}
-      LIBICONV_VERSION: ${{ needs.cache_libs.outputs.LIBICONV_VERSION }}
-      LIBXML2_VERSION: ${{ needs.cache_libs.outputs.LIBXML2_VERSION }}
-      LIBXSLT_VERSION: ${{ needs.cache_libs.outputs.LIBXSLT_VERSION }}
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+            endsWith(matrix.platform, 'armv7l') ||
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d48a043d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14d06447` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T07:16:51.126Z",
+  "last_updated": "2026-12-29T07:28:58.734Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T06:46:35.914Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-27T15:59:30.345Z",
+      "processed_at": "2026-12-29T07:28:56.789Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -653,7 +653,7 @@
       "staged_for_review": 1
     },
     "lxml-lxml-learnings.md": {
-      "processed_at": "2026-12-21T05:43:28.960Z",
+      "processed_at": "2026-12-29T07:28:53.767Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -923,9 +923,9 @@
       "staged_for_review": 1
     },
     "telemt-telemt-learnings.md": {
-      "processed_at": "2026-11-15T18:17:21.031Z",
+      "processed_at": "2026-12-29T07:28:51.418Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "rdfjs-n3.js-learnings.md": {
       "processed_at": "2026-12-03T05:45:00.251Z",
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14547,
+  "total_dossiers_evaluated": 14550,
   "total_canonical_promoted": 1265,
-  "total_staged_for_review": 10773
+  "total_staged_for_review": 10776
 }

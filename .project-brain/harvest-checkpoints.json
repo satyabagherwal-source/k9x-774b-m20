@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T07:16:39.225Z",
+  "last_updated": "2026-12-29T07:28:44.147Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8286,14 +8286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-telemt-telemt",
-      "content_hash": "90de0edaa9635f840ac1daf41092570a84737fd78d2be5fce7e5ef709a826265",
-      "verified_at": "2026-11-15T18:17:17.706Z",
+      "content_hash": "10eadf8d4cdf47ac608c2005e7d626a9af6c1a7083d7b5b004a62ad3f1342796",
+      "verified_at": "2026-12-29T07:28:41.718Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-15T18:17:17.706Z"
+      "last_updated": "2026-12-29T07:28:41.718Z"
     },
     "react-native-modal/react-native-modal": {
       "repository": "react-native-modal/react-native-modal",
@@ -14016,14 +14016,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lxml-lxml",
-      "content_hash": "bd43f3b1302036dfe24135c201eac5e44ea1333a7e54d2f511ea6be09e1525c7",
-      "verified_at": "2026-12-21T05:43:19.298Z",
+      "content_hash": "1c3f6945fa5ccca836c8243d4f7b4c6e3624b1e90cad1a0780185a3b0a910e58",
+      "verified_at": "2026-12-29T07:28:44.146Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:43:19.298Z"
+      "last_updated": "2026-12-29T07:28:44.146Z"
     },
     "mazzzystar/Queryable": {
       "repository": "mazzzystar/Queryable",

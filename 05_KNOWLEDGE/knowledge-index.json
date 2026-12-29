@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T07:16:50.779Z",
+  "last_updated": "2026-12-29T07:28:58.385Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42271,
+  "total_items": 42279,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215176,8 +215176,8 @@
       "slug": "telemt-telemt",
       "platform": "github",
       "source_url": "https://github.com/telemt/telemt",
-      "source_version": "dac7aeee",
-      "content_hash": "90de0edaa9635f840ac1daf41092570a84737fd78d2be5fce7e5ef709a826265",
+      "source_version": "70e3eccf",
+      "content_hash": "10eadf8d4cdf47ac608c2005e7d626a9af6c1a7083d7b5b004a62ad3f1342796",
       "dossier_path": "07_PROJECT_LEARNING/telemt-telemt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/telemt-telemt-learnings.md",
       "promoted_rules": [
@@ -215200,6 +215200,11 @@
           "number": 8640,
           "title": "Bounded-Frame Body Ingestion with Saturating Cap Defense",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16395,
+          "title": "retry DATA after one fairshare sweep + isolate persistent queue overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215207,7 +215212,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-15T18:17:17.561Z",
+      "verified_at": "2026-12-29T07:28:41.176Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215249,10 +215254,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-telemt-telemt-technical-construction-intelligence-telemt-telemt-core-invariants.md",
       "title": "Technical Construction Intelligence: telemt/telemt Core Invariants",
       "repository": "telemt/telemt",
-      "source_version": "dac7aeee",
-      "content_hash": "58961c15ff6ccaf88226cba782419b022c76d57e82d1f0834b11a5bd8c44b702",
+      "source_version": "70e3eccf",
+      "content_hash": "da764fd78a4873c77d462466e5f41bb276044a38fa75fcb63cbd457be169c0cc",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T18:17:18.127Z"
+      "persisted_at": "2026-12-29T07:28:42.495Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-telemt-telemt": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-telemt-telemt",
@@ -215274,9 +215279,9 @@
       "title": "Technical Construction Intelligence: telemt-telemt-learnings Core Invariants",
       "repository": "telemt-telemt-learnings",
       "source_version": "HEAD",
-      "content_hash": "6657b28791313df4961ce728b75c1fc31c12d5be860993fd1f83b559aa7bd9f2",
+      "content_hash": "fadae4613dc945393feca31907f51c90d8084b2ff567600264c1175a4f2b3052",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T18:17:21.510Z"
+      "persisted_at": "2026-12-29T07:28:52.669Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-telemt-telemt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-telemt-telemt-learnings",
@@ -215286,9 +215291,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for telemt-telemt-learnings",
       "repository": "telemt-telemt-learnings",
       "source_version": "HEAD",
-      "content_hash": "d309190f90011ccb50c6023db6a759345ac960187bf883e1522eb126e42872e6",
+      "content_hash": "58974c07f064481631076cb1df177bf682fb8e22b193d4ba0e2178a9fbab4171",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T18:17:21.708Z"
+      "persisted_at": "2026-12-29T07:28:53.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-comfy-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-comfy-learnings-core-invar",
@@ -238552,9 +238557,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ced339ed18a61413d766b1a2472aa612c47f2227acd9d2f1b4ed149ad62f8414",
+      "content_hash": "a48cceb4ac27f8d6331349102031b067621857d55ec8543ddddd2400b0915e15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T15:59:31.663Z"
+      "persisted_at": "2026-12-29T07:28:58.016Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238564,9 +238569,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ddd1cf48baca6a188f0cb67808584e00ce23b058b04eb6c8659cc80460a623c",
+      "content_hash": "0d2c1a29a14e66a181d6801e3e2970ab15ae619b7c47858a4bd988488c011262",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T15:59:31.986Z"
+      "persisted_at": "2026-12-29T07:28:58.385Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -283840,8 +283845,8 @@
       "slug": "lxml-lxml",
       "platform": "github",
       "source_url": "https://github.com/lxml/lxml",
-      "source_version": "e02cba67",
-      "content_hash": "bd43f3b1302036dfe24135c201eac5e44ea1333a7e54d2f511ea6be09e1525c7",
+      "source_version": "677b7243",
+      "content_hash": "1c3f6945fa5ccca836c8243d4f7b4c6e3624b1e90cad1a0780185a3b0a910e58",
       "dossier_path": "07_PROJECT_LEARNING/lxml-lxml-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lxml-lxml-learnings.md",
       "promoted_rules": [
@@ -283874,6 +283879,11 @@
           "number": 15230,
           "title": "Cache only the Linux libraries that the benchmarks use (GH-662)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16396,
+          "title": "Set up QEMU for the armv7l wheels again (GH-700)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283881,7 +283891,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:43:18.890Z",
+      "verified_at": "2026-12-29T07:28:43.653Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283935,10 +283945,10 @@
       "relative_path": "08_VERIFICATION/lxml-lxml-verification-protocol-empirical-defect-shield-for-lxml-lxml.md",
       "title": "Verification Protocol: Empirical Defect Shield for lxml/lxml",
       "repository": "lxml/lxml",
-      "source_version": "e02cba67",
-      "content_hash": "5adb7f67d8db85e3e3d68afa239cd674a439ba861c555c63bbea7972d55d6622",
+      "source_version": "677b7243",
+      "content_hash": "66a959d2b7142ae8c949b5ee18a79f6395f2f23475e7a1acbe072d30a507adde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:43:20.249Z"
+      "persisted_at": "2026-12-29T07:28:45.314Z"
     },
     "candidate_directive-pre-release-fixes-v1-8-0": {
       "item_id": "candidate_directive-pre-release-fixes-v1-8-0",
@@ -283984,9 +283994,9 @@
       "title": "Research & Knowledge Intelligence: lxml-lxml-learnings Core Invariants",
       "repository": "lxml-lxml-learnings",
       "source_version": "HEAD",
-      "content_hash": "23c613498e620af8fa30f0b11af6903e965956b398adbf89f0ed38198342df58",
+      "content_hash": "5b5f7c5aee1f2af9da19133c0425bee743d91641a81e22f12fd0db231b7c06d9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T05:43:31.259Z"
+      "persisted_at": "2026-12-29T07:28:55.992Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lxml-lxml-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lxml-lxml-learnings",
@@ -283996,9 +284006,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lxml-lxml-learnings",
       "repository": "lxml-lxml-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f86196065670c92cf25c7630007f197d940268ae090c1e623d0f6e86848f7d5",
+      "content_hash": "50cbdd6d85e46887fba199f24032a619179a74ba07044f41ad04eb4036250454",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:43:31.596Z"
+      "persisted_at": "2026-12-29T07:28:56.374Z"
     },
     "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants",
@@ -334917,10 +334927,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lxml-lxml-research-knowledge-intelligence-lxml-lxml-core-invariants.md",
       "title": "Research & Knowledge Intelligence: lxml/lxml Core Invariants",
       "repository": "lxml/lxml",
-      "source_version": "e02cba67",
-      "content_hash": "39aece86cfebdf287cc58a186e6bb002dafee5f73efb63060279203fa3581cb5",
+      "source_version": "677b7243",
+      "content_hash": "bd73112c909c2ab42c863ec5f8a719758a5adad86afdcee74dd79f481d9ce2d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T05:43:19.975Z"
+      "persisted_at": "2026-12-29T07:28:44.964Z"
     },
     "rule-9598": {
       "learning_id": "rule-9598",
@@ -465964,13 +465974,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AEAQ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XIJ7-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "395d0bb09b3bbcc57618946833a6a950a489c927aa20c251891aa8fd48aab447",
+      "content_hash": "620de45df376c150648aedabbdd507d929642fbd365cd623fcc86b0129878555",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T15:59:31.298Z"
+      "persisted_at": "2026-12-29T07:28:57.620Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -596105,6 +596115,106 @@
       "content_hash": "4630af85d2957a7ffac438f34c7d3df5c2fbe7a959196fde03ac1e6c47100a60",
       "domain_letter": "D",
       "persisted_at": "2026-12-29T07:16:39.625Z"
+    },
+    "rule-16395": {
+      "learning_id": "rule-16395",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16395,
+      "title": "retry DATA after one fairshare sweep + isolate persistent queue overflow",
+      "source_url": "https://github.com/telemt/telemt",
+      "source_version": "70e3eccf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:28:41.176Z"
+    },
+    "candidate_directive-retry-data-after-one-fairshare-sweep-isolate-persistent-queue-overflow": {
+      "item_id": "candidate_directive-retry-data-after-one-fairshare-sweep-isolate-persistent-queue-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X6K2-retry-data-after-one-fairshare-sweep-isolate-persistent-queue-overflow.md",
+      "title": "retry DATA after one fairshare sweep + isolate persistent queue overflow",
+      "repository": "telemt/telemt",
+      "source_version": "70e3eccf",
+      "content_hash": "f032220377cecf060902a2621e00741c84e9502be983e6ec22adb16d846188d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T07:28:42.100Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-telemt-telemt": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-telemt-telemt",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-telemt-telemt-adr-subsystem-boundary-modular-decoupling-in-telemt-telemt.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in telemt/telemt",
+      "repository": "telemt/telemt",
+      "source_version": "70e3eccf",
+      "content_hash": "0c49b4fdb3611b311332ef29d6439c84e4ff41e9e17370f49ea680b7942c5139",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T07:28:42.897Z"
+    },
+    "rule-16396": {
+      "learning_id": "rule-16396",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16396,
+      "title": "Set up QEMU for the armv7l wheels again (GH-700)",
+      "source_url": "https://github.com/lxml/lxml",
+      "source_version": "677b7243",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T07:28:43.653Z"
+    },
+    "candidate_directive-set-up-qemu-for-the-armv7l-wheels-again-gh-700": {
+      "item_id": "candidate_directive-set-up-qemu-for-the-armv7l-wheels-again-gh-700",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X8FU-set-up-qemu-for-the-armv7l-wheels-again-gh-700.md",
+      "title": "Set up QEMU for the armv7l wheels again (GH-700)",
+      "repository": "lxml/lxml",
+      "source_version": "677b7243",
+      "content_hash": "4ad2be3b301e192b4f8898c209200cacb6497a4f2609ad676c425f6c17e32a94",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T07:28:44.539Z"
+    },
+    "candidate_directive-me-retry-data-after-one-fairshare-sweep-isolate-persistent-queue-overflow": {
+      "item_id": "candidate_directive-me-retry-data-after-one-fairshare-sweep-isolate-persistent-queue-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XEEE-me-retry-data-after-one-fairshare-sweep-isolate-persistent-queue-overflow.md",
+      "title": "ME: retry DATA after one fairshare sweep + isolate persistent queue overflow",
+      "repository": "telemt-telemt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e46f95220af1852b50295d9866aaa76382af413e81650873c9d9d31eac44058d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T07:28:52.264Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-telemt-telemt-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-telemt-telemt-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-telemt-telemt-learnings-adr-subsystem-boundary-modular-decoupling-in-telemt-tele.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in telemt-telemt-learnings",
+      "repository": "telemt-telemt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "579bb69a638ae335bfda8d09e71fbb62203ac41bab576848297ce923644fe816",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T07:28:53.025Z"
+    },
+    "candidate_directive-build-set-up-qemu-for-the-armv7l-wheels-again-gh-700": {
+      "item_id": "candidate_directive-build-set-up-qemu-for-the-armv7l-wheels-again-gh-700",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XGYI-build-set-up-qemu-for-the-armv7l-wheels-again-gh-700.md",
+      "title": "Build: Set up QEMU for the armv7l wheels again (GH-700)",
+      "repository": "lxml-lxml-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b43a3b673dcbcf62b1d58f73c17b21151aa0274378888cec5b9b701e1582b3c4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T07:28:55.579Z"
     }
   },
   "ai-builder-brain": {

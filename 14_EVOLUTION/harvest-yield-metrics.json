@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T07:16:39.222Z",
-  "total_cycles_completed": 21128,
-  "total_learnings_persisted": 21128,
-  "total_rules_promoted": 17729,
+  "last_updated": "2026-12-29T07:28:44.144Z",
+  "total_cycles_completed": 21130,
+  "total_learnings_persisted": 21130,
+  "total_rules_promoted": 17731,
   "history": [
-    {
-      "timestamp": "2026-12-28T03:06:41.242Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T03:22:48.958Z",
-      "repository": "fishaudio/drama-3",
-      "learningId": "learn-huggingface-fishaudio-drama-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T03:22:51.530Z",
       "repository": "apache/arrow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T07:16:39.222Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T07:28:41.715Z",
+      "repository": "telemt/telemt",
+      "learningId": "learn-github-telemt-telemt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T07:28:44.144Z",
+      "repository": "lxml/lxml",
+      "learningId": "learn-github-lxml-lxml",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

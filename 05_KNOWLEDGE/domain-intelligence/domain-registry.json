@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T07:16:50.367Z",
+  "last_updated": "2026-12-29T07:28:58.016Z",
   "total_records": 4966,
   "domains": {
     "A": {
@@ -12911,8 +12911,8 @@
       "title": "Technical Construction Intelligence: telemt/telemt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-telemt-telemt-technical-construction-intelligence-telemt-telemt-core-invariants.md",
       "repository": "telemt/telemt",
-      "content_hash": "58961c15ff6ccaf88226cba782419b022c76d57e82d1f0834b11a5bd8c44b702",
-      "created_at": "2026-11-15T18:17:18.127Z"
+      "content_hash": "da764fd78a4873c77d462466e5f41bb276044a38fa75fcb63cbd457be169c0cc",
+      "created_at": "2026-12-29T07:28:42.495Z"
     },
     "domain_intelligence-technical-construction-intelligence-telemt-telemt-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-telemt-telemt-learnings-core-invariants",
@@ -12920,8 +12920,8 @@
       "title": "Technical Construction Intelligence: telemt-telemt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-telemt-telemt-learnings-technical-construction-intelligence-telemt-telemt-learni.md",
       "repository": "telemt-telemt-learnings",
-      "content_hash": "6657b28791313df4961ce728b75c1fc31c12d5be860993fd1f83b559aa7bd9f2",
-      "created_at": "2026-11-15T18:17:21.510Z"
+      "content_hash": "fadae4613dc945393feca31907f51c90d8084b2ff567600264c1175a4f2b3052",
+      "created_at": "2026-12-29T07:28:52.669Z"
     },
     "DOM-D-DFE22270": {
       "record_id": "DOM-D-DFE22270",
@@ -17757,8 +17757,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "ced339ed18a61413d766b1a2472aa612c47f2227acd9d2f1b4ed149ad62f8414",
-      "created_at": "2026-12-27T15:59:31.663Z"
+      "content_hash": "a48cceb4ac27f8d6331349102031b067621857d55ec8543ddddd2400b0915e15",
+      "created_at": "2026-12-29T07:28:58.016Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -27269,8 +27269,8 @@
       "title": "Research & Knowledge Intelligence: lxml-lxml-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lxml-lxml-learnings-research-knowledge-intelligence-lxml-lxml-learnings-core-inv.md",
       "repository": "lxml-lxml-learnings",
-      "content_hash": "23c613498e620af8fa30f0b11af6903e965956b398adbf89f0ed38198342df58",
-      "created_at": "2026-12-21T05:43:31.259Z"
+      "content_hash": "5b5f7c5aee1f2af9da19133c0425bee743d91641a81e22f12fd0db231b7c06d9",
+      "created_at": "2026-12-29T07:28:55.992Z"
     },
     "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gravitl-netmaker-learnings-core-invariants",
@@ -38966,8 +38966,8 @@
       "title": "Research & Knowledge Intelligence: lxml/lxml Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lxml-lxml-research-knowledge-intelligence-lxml-lxml-core-invariants.md",
       "repository": "lxml/lxml",
-      "content_hash": "39aece86cfebdf287cc58a186e6bb002dafee5f73efb63060279203fa3581cb5",
-      "created_at": "2026-12-21T05:43:19.975Z"
+      "content_hash": "bd73112c909c2ab42c863ec5f8a719758a5adad86afdcee74dd79f481d9ce2d0",
+      "created_at": "2026-12-29T07:28:44.964Z"
     },
     "DOM-D-E91F893C": {
       "record_id": "DOM-D-E91F893C",
