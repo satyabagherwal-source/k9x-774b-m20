@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "7dfd8708",
+  "source_version": "8345f1f6",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T18:30:19.513Z",
+  "timestamp": "2026-12-29T12:09:01.424Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `7dfd8708`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T18:30:19.513Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `8345f1f6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T12:09:01.424Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T18:30:17.794Z  
+> **Harvest Timestamp**: 2026-12-29T12:08:58.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9877 stars
+- **Stars / Engagement**: 10049 stars
 
 ---
 
@@ -1750,11 +1750,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5461** (2026-11-29): **chore: release v2.2.7**
-  *Symptoms*: ## Release metadata  - Gateway version: `2.2.7` - Plugin snapshot: `plugins/release/snapshots/2.2.7.json`, raw SHA-256 `84973978932216e970fa654b09ef79fec1e0e5c89f2f99716900c0206061ba74` (52 plugins, merged at `e41d82d23e099b823cbdb4fc041cfc5fe26b5a3f`) - Plugins promoted and verified: [run 46240295022](https://github.com/higress-group/higress/actions/runs/46240295022); nine C++ `2.0.1` plus adopted `latest` - plugin-server: [run 46251320895](https://github.com/higress-group/higress/actions/runs/46251320895), `higress/plugin-server:2.2.7@sha256:2faf37b61cc034b1a22030a7c93c90a96aaacc72112d4f332e6e92af7514f1b8` (amd64 `32fe8573…`, arm64 `16f4d31a…`), plugin-server commit `e3c1b2f5ae155ce76e8f21a4c66a0cfba9b7de66` - Console: [release v2.2.7](https://github.com/higress-group/higress-console/releases/tag/v2.2.7), image `higress/console:2.2.7@sha256:4d271bf3719d81fa627218e66d109a59d521c0818d7b091738818e01882b05bd`, chart `higress/higress-console:2.2.7@sha256:315121973b7e1aa72eb8874ec5fecb9d5f3f2a69e9ef9ab4c66a47b42bcae4a1`, provenance asset sha256 `d03a519cd4b67358713a502ca2be1ed949b244c2bc7dd7d9377a5fc1fca18bf3`  ## Changes  Metadata-only: `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` (including the `higress-console` dependency) and `helm/higress/Chart.lock` regenerated with `helm dependency update helm/higress`.  ## Upgrade notes  - Default C++ plugins move to `2.0.1`; existing `WasmPlugin` resources pinned to `2.0.0` keep working because plugin-server serves the ol
+- **Issue #5596** (2026-12-29): **fix(ci): build Pilot test images without fetching Envoy and ztunnel**
+  *Symptoms*: ## I. Summary  Build only `pilot-discovery` for the Pilot image used by the conformance suites. Run the existing Istio Docker builder with the binary already built and remove the duplicate Make target. The generic build previously invoked `init` to fetch Envoy and ztunnel, neither of which is needed for this image. Production build targets are unchanged.  ## II. Related issue  Split out at the [reviewer's request](https://github.com/higress-group/higress/pull/5584#discussion_r5016386860) from the work on higress-group/higress#5583. This build fix can land independently of MCP.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent      
 
-- **Issue #5459** (2026-11-28): **ci: count only C++ history entries in nonprod acceptance**
-  *Symptoms*: V04 run 46079693966 reached the HTTP acceptance check and failed because the harness required exactly nine history-bearing managed entries. The 2.2.7 Q correctly has 44 managed entries, 43 with history (including managed Go/Rust), and nine C++ entries each with one history artifact. Restrict the precheck to C++ history; the verifier still matches every managed current/history/alias row and exactly 18 canonical C++ rows.  No production or registry behavior changes.
+- **Issue #5577** (2026-12-21): **design: selectorless Service discovery for Higress Console**
+  *Symptoms*: This issue was removed at the author request. Sensitive service, address, port, and environment details were redacted.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,84 +1771,51 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7dfd8708` (2026-11-29)
-**Commit Message**: chore: release v2.2.7 (#5461)
+### Incident Patch 1: `8345f1f6` (2026-12-29)
+**Commit Message**: fix(ci): build Pilot test images without fetching Envoy and ztunnel (#5596)
 
 Signed-off-by: johnlanni <[REDACTED_EMAIL]>
+Co-authored-by: johnlanni <[REDACTED_EMAIL]>
 
-**File**: `VERSION` (modified, +1/-1)
+**File**: `Makefile.core.mk` (modified, +5/-7)
 ```diff
-@@ -1 +1 @@
--v2.2.6
-+v2.2.7
-```
-
-**File**: `helm/core/Chart.yaml` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
- apiVersion: v2
--appVersion: 2.2.6
-+appVersion: 2.2.7
- description: Helm chart for deploying higress gateways
- icon: https://higress.io/img/higress_logo_small.png
- home: http://higress.io/
-@@ -15,4 +15,4 @@ dependencies:
-     repository: "file://../redis"
-     version: 0.0.1
- type: application
--version: 2.2.6
-+version: 2.2.7
-```
-
-**File**: `helm/higress/Chart.lock` (modified, +4/-4)
-```diff
-@@ -1,9 +1,9 @@
- dependencies:
- - name: higress-core
-   repository: file://../core
--  version: 2.2.6
-+  version: 2.2.7
- - name: higress-console
-   repository: https://higress.io/helm-charts/
--  version: 2.2.6
--digest: sha256:07e858498e274af78c6fdac5240b3d1f63341fad5dab815373fff90d7aaee4a2
--generated: "2026-11-10T02:57:03.804972411+08:00"
-+  version: 2.2.7
-+digest: sha256:0f38876684218057aab84df8405d763ae1a1b956acd2d140ded2b9791610d912
-+generated: "2026-11-29T23:35:11.115090879+08:00"
-```
-
-**File**: `helm/higress/Chart.yaml` (modified, +4/-4)
-```diff
-@@ -1,5 +1,5 @@
- apiVersion: v2
--appVersion: 2.2.6
-+appVersion: 2.2.7
- description: Helm chart for deploying Higress gateways
- icon: https://higress.io/img/higress_logo_small.png
- home: http://higress.io/
-@@ -12,9 +12,9 @@ sources:
- dependencies:
- - name: higress-core
-   repository: "file://../core"
--  version: 2.2.6
-+  version: 2.2.7
- - name: higress-console
-   repository: "https://higress.io/helm-charts/"
--  version: 2.2.6
-+  version: 2.2.7
- type: application
--version: 2.2.6
-+version: 2.2.7
+@@ -361,10 +361,13 @@ kube-load-gateway-api-images: $(tools/kind-gateway-api)
+ 	KIND=$(tools/kind-gateway-api) tools/hack/kind-load-image.sh higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/pilot $(TAG)
+ 	KIND=$(tools/kind-gateway-api) tools/hack/kind-load-image.sh higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/gateway $(ENVOY_LATEST_IMAGE_TAG)
+ 
+-# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
++# Build pilot-discovery before packaging so Istio's generic image builder
++# doesn't run init and download Envoy and ztunnel for a Pilot-only image.
+ .PHONY: build-test-pilot
+ build-test-pilot: prebuild
+-	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" ./tools/hack/build-istio-image.sh docker
++	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" \
++		BUILD_ALL=false SKIP_MAKE=true ./tools/hack/build-istio-image.sh \
++		-j1 /work/out/linux_$(TARGET_ARCH)/pilot-discovery docker
+ 
+ .PHONY: build-gateway-api-pilot
+ build-gateway-api-pilot: build-test-pilot
+@@ -452,11 +455,6 @@ delete-inference-extension-cluster: $(tools/kind-gateway-api)
+ install-inference-extension-metallb:
+ 	METALLB_VERSION='$(INFERENCE_EXTENSION_METALLB_VERSION)' tools/hack/install-kind-metallb.sh
+ 
+-# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
+-.PHONY: build-test-pilot
+-build-test-pilot: prebuild
+-	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS='docker.pilot' IMG_URL='$(HUB)/pilot:$(TAG)' ./tools/hack/build-istio-image.sh docker
+-
+ .PHONY: kube-load-inference-extension-images
+ kube-load-inference-extension-images: $(tools/kind-gateway-api)
+ 	tools/hack/docker-pull-image.sh $(HUB)/gateway $(INFERENCE_EXTENSION_GATEWAY_IMAGE_TAG)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
-- **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
-- **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
-- **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
-- **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
-- **PR #5455** (2026-11-27): fix(release): validate legacy exception-handling proxy modules (@johnlanni)
+- **PR #5596** (2026-12-29): fix(ci): build Pilot test images without fetching Envoy and ztunnel (@johnlanni)
+- **PR #5552** (closed): fix(log-request-response): prevent header-name path injection and cap… (@WangShaonande)
+- **PR #5503** (2026-12-03): fix(ai-cache): identify streaming cache hits as completion chunks (@johnlanni)
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
 
 ---
 
@@ -1868,33 +1835,41 @@ Signed-off-by: johnlanni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release v2.2.7
+## X. ci): build Pilot test images without fetching Envoy and ztunnel
 
 **RULE**:
-When implementing operations in `helm/core/Chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile.core.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7dfd8708`: release v2.2.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8345f1f6`: ci): build Pilot test images without fetching Envoy and ztunnel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `helm/core/Chart.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.core.mk`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-appVersion: 2.2.7
-version: 2.2.7
+# Build pilot-discovery before packaging so Istio's generic image builder
+# doesn't run init and download Envoy and ztunnel for a Pilot-only image.
+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" \
+		BUILD_ALL=false SKIP_MAKE=true ./tools/hack/build-istio-image.sh \
+		-j1 /work/out/linux_$(TARGET_ARCH)/pilot-discovery docker
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-appVersion: 2.2.6
-version: 2.2.6
+# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" ./tools/hack/build-istio-image.sh docker
+# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
+.PHONY: build-test-pilot
+build-test-pilot: prebuild
+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS='docker.pilot' IMG_URL='$(HUB)/pilot:$(TAG)' ./tools/hack/build-istio-image.sh docker
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7dfd8708` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8345f1f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

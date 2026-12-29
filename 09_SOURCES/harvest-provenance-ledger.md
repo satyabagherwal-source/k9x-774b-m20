@@ -22599,3 +22599,6 @@ Every entry in this ledger must capture:
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `0d6ff798` | Multi-dimensional audit evidence | 2026-12-29T11:46:50.790Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `2075c092` | Multi-dimensional audit evidence | 2026-12-29T11:47:03.142Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e908330b` | Multi-dimensional audit evidence | 2026-12-29T11:47:05.450Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `592a8cad` | Multi-dimensional audit evidence | 2026-12-29T12:08:53.585Z |
+| `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `b749f194` | Multi-dimensional audit evidence | 2026-12-29T12:08:56.603Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `8345f1f6` | Multi-dimensional audit evidence | 2026-12-29T12:09:00.899Z |

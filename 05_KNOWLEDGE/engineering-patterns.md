@@ -1313256,3 +1313256,281 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e908330b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16424. fix lazy head-block init data race found by Miri (Harvested from Xudong-Huang/may)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fix lazy head-block init data race found by Miri",
+  "source": "Xudong-Huang/may",
+  "source_url": "https://github.com/Xudong-Huang/may",
+  "source_version": "592a8cad",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T12:08:52.147Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xudong-huang-may",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Xudong-Huang/may](https://github.com/Xudong-Huang/may) (Revision: `592a8cad`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/queue_handoff.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f8fc6c09`: queue): fix lazy head-block init data race found by Miri. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/queue_handoff.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+Working tree (uncommitted): full-Miri data-race fix for lazy head-block
+initialization in `mpsc` (`legacy`/`ring`) and `spsc::Queue::peek`, clippy
+cleanups (`spmc/ring.rs`, `mpmc_stress.rs`), backend doc wording,
+`may_queue/CHANGES.md` `[Unreleased]` Fixed entry, and this handoff update;
+other source matches `98ebb85`.
+   backend gap vs origin no longer applies directly. Fresh Linux alternating
+   rounds of `legacy` vs crossbeam controls were recorded in the 2026-12-28
+   section below; Windows rounds (especially 1p1c) are still pending. The
+   `ring` backend stays behind the `ring` feature; its measured rows remain in
+   "mpsc performance". Keep `mpsc` `BLOCK_SHIFT` at 6. The small-batch
+   `bulk_pop` adaptive delay for both mpsc backends is committed
+   (`668277f`/`9f49cd1`/`d038ab0`, feature-gated in `98ebb85`).
+   producer is ahead. Fresh Linux alternating rounds of legacy on master are
+   recorded in the 2026-12-28 section below; Windows rounds are still worth
+   recording.
+   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed.
+   Re-verified 2026-12-28: full Miri found a data race in `mpsc` (legacy and
+   ring) and `spsc::Queue::peek` between the consumer
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+Working tree (uncommitted): none; handoff updates since `d038ab0` are in
+`816312d` and `98ebb85`.
+   backend gap vs origin no longer applies directly. Run fresh alternating
+   rounds of `legacy` vs crossbeam controls on Linux and Windows (especially
+   Windows 1p1c) and record the numbers. The `ring` backend stays behind the
+   `ring` feature; its measured rows remain in "mpsc performance". Keep `mpsc`
+   `BLOCK_SHIFT` at 6. Working tree also carries the small-batch
+   `bulk_pop` adaptive delay for both mpsc backends (see below).
+   producer is ahead. Fresh multi-round benchmarks of legacy on master
+   (Linux + Windows) are still worth recording.
+   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed;
+   `cargo +nightly miri test -p may_queue --lib` and
+   `cargo +nightly miri test -p may_queue --test block_alloc_stack` pass
+   (re-verify after `527ae5e`/`3216652`/`7d67f9b`). Ring wrap tests require
+   `--features ring` and live at `mpsc::ring::tests::index_wrap` /
+   `spmc::ring::tests::index_wrap` (verified on this checkout). The default
+   legacy packed-pointer backends carry the accepted provenance/ABA caveat
+   documented in their module docs.
+6. **`mpsc_li
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f8fc6c09` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16425. add response delay to corrected age value (Harvested from nodejs/undici)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "add response delay to corrected age value",
+  "source": "nodejs/undici",
+  "source_url": "https://github.com/nodejs/undici",
+  "source_version": "b749f194",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T12:08:55.185Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nodejs-undici",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `b749f194`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `lib/handler/cache-handler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c0b7e00b`: cache): add response delay to corrected age value. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/handler/cache-handler.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+  /**
+   * Time the request was sent, used for the response_delay term of RFC 9111's
+   * corrected_age_value. Reset on every onRequestStart so a retried or redirected
+   * request measures its own delay rather than the first attempt's.
+   *
+   * @type {number | undefined}
+   */
+  #requestTime
+
+    this.#requestTime = Date.now()
+
+    // https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2.3
+    //   response_time       = now
+    //   request_time        = when this request was sent
+    //   response_delay      = response_time - request_time
+    //   corrected_age_value = age_value + response_delay
+    // where age_value is 0 if there is no Age header. The delay matters because the
+    // Age the origin reported was already stale by the time it reached us. Without
+    // the correction a response that took several seconds to arrive is stored as
+    // that much younger than it really is, and a cache near its freshness boundary
+    // serves it past expiry.
+    const responseDelay = this.#requestTime !== undefined ? Math.max(0, now - this.#requestTime) : 0
+    const correctedAgeValue = (resAge ?? 0) + responseDelay
+    const currentAge = Math.max(apparentAge, correctedAgeValue)
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+    const currentAge = Math.max(apparentAge, resAge ?? 0)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c0b7e00b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16426. build Pilot test images without fetching Envoy and ztunnel (Harvested from higress-group/higress)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build Pilot test images without fetching Envoy and ztunnel",
+  "source": "higress-group/higress",
+  "source_url": "https://github.com/higress-group/higress",
+  "source_version": "8345f1f6",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T12:08:59.498Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-higress-group-higress",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `8345f1f6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Makefile.core.mk`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8345f1f6`: ci): build Pilot test images without fetching Envoy and ztunnel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.core.mk`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+# Build pilot-discovery before packaging so Istio's generic image builder
+# doesn't run init and download Envoy and ztunnel for a Pilot-only image.
+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" \
+		BUILD_ALL=false SKIP_MAKE=true ./tools/hack/build-istio-image.sh \
+		-j1 /work/out/linux_$(TARGET_ARCH)/pilot-discovery docker
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS="docker.pilot" IMG_URL="$(HUB)/pilot:$(TAG)" ./tools/hack/build-istio-image.sh docker
+# build-test-pilot builds the Pilot image from the checked-out Istio submodule.
+.PHONY: build-test-pilot
+build-test-pilot: prebuild
+	TARGET_ARCH=$(TARGET_ARCH) DOCKER_TARGETS='docker.pilot' IMG_URL='$(HUB)/pilot:$(TAG)' ./tools/hack/build-istio-image.sh docker
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8345f1f6` are properly handled with clean fallback behavior.

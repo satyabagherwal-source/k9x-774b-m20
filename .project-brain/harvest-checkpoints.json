@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T11:47:05.459Z",
+  "last_updated": "2026-12-29T12:09:00.914Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "fa1a14d2809a22f9059afa2a79c71b3dd2f7a295048582253897e42b6b7db8a3",
-      "verified_at": "2026-12-11T07:39:23.702Z",
+      "content_hash": "2c6fcb3e61b32769f92b7abb6ae7491f3da70f1db6f87a9967bc20b5828136e2",
+      "verified_at": "2026-12-29T12:09:00.913Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T07:39:23.702Z"
+      "last_updated": "2026-12-29T12:09:00.913Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
-      "verified_at": "2026-12-27T10:40:45.949Z",
+      "content_hash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
+      "verified_at": "2026-12-29T12:08:53.601Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T10:40:45.949Z"
+      "last_updated": "2026-12-29T12:08:53.601Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -14406,14 +14406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nodejs-undici",
-      "content_hash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
-      "verified_at": "2026-12-21T09:54:22.392Z",
+      "content_hash": "f7151b84123ff4548d0b75f081316ef7dcebfeff27eba9a89ca5b8fad0374dd3",
+      "verified_at": "2026-12-29T12:08:56.617Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T09:54:22.392Z"
+      "last_updated": "2026-12-29T12:08:56.617Z"
     },
     "jordansinger/SwiftUI-Kit": {
       "repository": "jordansinger/SwiftUI-Kit",

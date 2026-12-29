@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T11:47:15.817Z",
+  "last_updated": "2026-12-29T12:09:20.636Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42358,
+  "total_items": 42367,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221646,8 +221646,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "52ef96d3",
-      "content_hash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
+      "source_version": "592a8cad",
+      "content_hash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -221715,6 +221715,11 @@
           "number": 15775,
           "title": "run concurrent-resume race tests on a dedicated thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16424,
+          "title": "fix lazy head-block init data race found by Miri",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221722,7 +221727,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T10:40:45.190Z",
+      "verified_at": "2026-12-29T12:08:52.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221764,10 +221769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "repository": "Xudong-Huang/may",
-      "source_version": "52ef96d3",
-      "content_hash": "2f3e78198e8c53f6c2751dce9530f5ebe5517b778b9494d00423ddd3e76c5d2c",
+      "source_version": "592a8cad",
+      "content_hash": "a62919aa001e107678a2034b2522efa77aa76272f43642231d850ff15080279a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T10:40:46.880Z"
+      "persisted_at": "2026-12-29T12:08:54.825Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may",
@@ -222160,9 +222165,9 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "426c0cf4e6be9d0bc4efaa5cb21064e3dfb17212dde8e7b3f918e61b19e70f3a",
+      "content_hash": "61451f2d96aa0a2f813b6c6d35a438a19c36abf613087dcc5c4aa498b06f89e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T10:41:00.783Z"
+      "persisted_at": "2026-12-29T12:09:07.522Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings",
@@ -222172,9 +222177,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "96a113d5c290a51f7b4d648922df6c3cceba5aedf27d7c0411371afbb001879e",
+      "content_hash": "a58c4932dd1de774178245469b081af5ad3adc90f7c1d708a0b603bbe4bd33ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T10:41:01.669Z"
+      "persisted_at": "2026-12-29T12:09:08.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -231704,8 +231709,8 @@
       "slug": "higress-group-higress",
       "platform": "github",
       "source_url": "https://github.com/higress-group/higress",
-      "source_version": "6bfed3cc",
-      "content_hash": "fa1a14d2809a22f9059afa2a79c71b3dd2f7a295048582253897e42b6b7db8a3",
+      "source_version": "8345f1f6",
+      "content_hash": "2c6fcb3e61b32769f92b7abb6ae7491f3da70f1db6f87a9967bc20b5828136e2",
       "dossier_path": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "promoted_rules": [
@@ -231773,6 +231778,11 @@
           "number": 13426,
           "title": "preserve JSON values when renaming and mapping",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16426,
+          "title": "build Pilot test images without fetching Envoy and ztunnel",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231780,7 +231790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T07:39:23.272Z",
+      "verified_at": "2026-12-29T12:09:00.162Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231834,10 +231844,10 @@
       "relative_path": "08_VERIFICATION/higress-group-higress-verification-protocol-empirical-defect-shield-for-higress-.md",
       "title": "Verification Protocol: Empirical Defect Shield for higress-group/higress",
       "repository": "higress-group/higress",
-      "source_version": "6bfed3cc",
-      "content_hash": "3fc08f1cef181dfb05c2a8d08d04a71972258d236f9de21fb34783b56bcc12f3",
+      "source_version": "8345f1f6",
+      "content_hash": "ac351964c183064acc0da2035f09d56ae8774b21a534bf3c6440e48bd34799c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:39:24.612Z"
+      "persisted_at": "2026-12-29T12:09:02.616Z"
     },
     "learn-github-mitmproxy-mitmproxy": {
       "learning_id": "learn-github-mitmproxy-mitmproxy",
@@ -232363,9 +232373,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for higress-group-higress-learnings",
       "repository": "higress-group-higress-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8303b59bd762b1db6a0b18c55118f0240e33c3a03f6c1b3dbb1852eea8f49a7",
+      "content_hash": "3ce41bd83a7810a44cd8ed0362ee64cb125c910eca040a041d3df0680e50e75e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T07:39:29.573Z"
+      "persisted_at": "2026-12-29T12:09:20.636Z"
     },
     "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized": {
       "learning_id": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
@@ -286651,8 +286661,8 @@
       "slug": "nodejs-undici",
       "platform": "github",
       "source_url": "https://github.com/nodejs/undici",
-      "source_version": "fa3bee44",
-      "content_hash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
+      "source_version": "b749f194",
+      "content_hash": "f7151b84123ff4548d0b75f081316ef7dcebfeff27eba9a89ca5b8fad0374dd3",
       "dossier_path": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "promoted_rules": [
@@ -286690,6 +286700,11 @@
           "number": 15252,
           "title": "accept raw deflate responses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16425,
+          "title": "add response delay to corrected age value",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286697,7 +286712,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T09:54:22.051Z",
+      "verified_at": "2026-12-29T12:08:55.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286739,10 +286754,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-technical-construction-intelligence-nodejs-undici-core-invariants.md",
       "title": "Technical Construction Intelligence: nodejs/undici Core Invariants",
       "repository": "nodejs/undici",
-      "source_version": "fa3bee44",
-      "content_hash": "f9c2137cb7bbfa375559f3c9f523d5f02aca1dd751ba96f4310fe500f405d9c8",
+      "source_version": "b749f194",
+      "content_hash": "183d36371754c001e5172510145bdd4d19313ae7c0e8772a1563049277e776d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T09:54:23.105Z"
+      "persisted_at": "2026-12-29T12:08:57.776Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici",
@@ -286751,10 +286766,10 @@
       "relative_path": "08_VERIFICATION/nodejs-undici-verification-protocol-empirical-defect-shield-for-nodejs-undici.md",
       "title": "Verification Protocol: Empirical Defect Shield for nodejs/undici",
       "repository": "nodejs/undici",
-      "source_version": "fa3bee44",
-      "content_hash": "b96c80673d837e9a783f03ff36e78899ba7dbe163036179aa08cbb971ab3b9c3",
+      "source_version": "b749f194",
+      "content_hash": "3e7e4053c3869f9ea58b5c0036d804e002882d92514dd329c1140fec16676a9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T09:54:23.464Z"
+      "persisted_at": "2026-12-29T12:08:58.377Z"
     },
     "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired": {
       "item_id": "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired",
@@ -286776,9 +286791,9 @@
       "title": "Technical Construction Intelligence: nodejs-undici-learnings Core Invariants",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a931294c455447e9481c15a07bd6a0f47c8d41c98787234810b8dbc8f1b618a",
+      "content_hash": "6c90f6ed561033cc0e9885f6e169f99b9b46227f9336774ff9e0c77685c0d45c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T09:54:32.900Z"
+      "persisted_at": "2026-12-29T12:09:16.613Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings",
@@ -286788,9 +286803,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nodejs-undici-learnings",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e84c4d53a6c0778f4f460eecaf00b5123811e1b69c5a158319f8eb88bac674f",
+      "content_hash": "371ee681a8f0ded102758e632f28b32955c4662daffc46b108d0b7415d7bf140",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T09:54:33.174Z"
+      "persisted_at": "2026-12-29T12:09:17.122Z"
     },
     "rule-8803": {
       "learning_id": "rule-8803",
@@ -398799,10 +398814,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-design-intelligence-higress-group-higress-core-invariants.md",
       "title": "Design Intelligence: higress-group/higress Core Invariants",
       "repository": "higress-group/higress",
-      "source_version": "7dfd8708",
-      "content_hash": "7899f6f912e61f99bc70df392263a6e14e6375fd6613c89ed1bad275beabd19d",
+      "source_version": "8345f1f6",
+      "content_hash": "112bb85519f36abf67b030d6add157def6e878d3ad97992b87e2c57c9e136d8b",
       "domain_letter": "F",
-      "persisted_at": "2026-11-29T18:30:19.734Z"
+      "persisted_at": "2026-12-29T12:09:02.069Z"
     },
     "rule-11138": {
       "learning_id": "rule-11138",
@@ -398838,9 +398853,9 @@
       "title": "Design Intelligence: higress-group-higress-learnings Core Invariants",
       "repository": "higress-group-higress-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0d984936cb71f50a2ac625b13c8375fb26d9d91710b815feb785e7c2d4fafbc",
+      "content_hash": "a4f92deede81d479588950debd32944fd516435b73a24dbb39bb5d4bd59e18d2",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T20:05:51.235Z"
+      "persisted_at": "2026-12-29T12:09:20.080Z"
     },
     "rule-11139": {
       "learning_id": "rule-11139",
@@ -597386,6 +597401,120 @@
       "content_hash": "c5a088c7b5ec4f152eb54b54177ea0070001ec1e61ef5d2d4846e074b5b4670d",
       "domain_letter": "K",
       "persisted_at": "2026-12-29T11:47:12.886Z"
+    },
+    "rule-16424": {
+      "learning_id": "rule-16424",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16424,
+      "title": "fix lazy head-block init data race found by Miri",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "592a8cad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:08:52.821Z"
+    },
+    "candidate_directive-fix-lazy-head-block-init-data-race-found-by-miri": {
+      "item_id": "candidate_directive-fix-lazy-head-block-init-data-race-found-by-miri",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XITZ-fix-lazy-head-block-init-data-race-found-by-miri.md",
+      "title": "fix lazy head-block init data race found by Miri",
+      "repository": "Xudong-Huang/may",
+      "source_version": "592a8cad",
+      "content_hash": "446bb76abb14e5a777fe0f4e301d65a75c7399a09faaf4b5e35e3d97cd739361",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T12:08:54.169Z"
+    },
+    "rule-16425": {
+      "learning_id": "rule-16425",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16425,
+      "title": "add response delay to corrected age value",
+      "source_url": "https://github.com/nodejs/undici",
+      "source_version": "b749f194",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:08:55.922Z"
+    },
+    "candidate_directive-add-response-delay-to-corrected-age-value": {
+      "item_id": "candidate_directive-add-response-delay-to-corrected-age-value",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XL41-add-response-delay-to-corrected-age-value.md",
+      "title": "add response delay to corrected age value",
+      "repository": "nodejs/undici",
+      "source_version": "b749f194",
+      "content_hash": "457afaa566d25db02046b7d0a765e215cadecfeda6837d014c52b866edeb2c41",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T12:08:57.122Z"
+    },
+    "rule-16426": {
+      "learning_id": "rule-16426",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16426,
+      "title": "build Pilot test images without fetching Envoy and ztunnel",
+      "source_url": "https://github.com/higress-group/higress",
+      "source_version": "8345f1f6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:09:00.162Z"
+    },
+    "candidate_directive-build-pilot-test-images-without-fetching-envoy-and-ztunnel": {
+      "item_id": "candidate_directive-build-pilot-test-images-without-fetching-envoy-and-ztunnel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XOFJ-build-pilot-test-images-without-fetching-envoy-and-ztunnel.md",
+      "title": "build Pilot test images without fetching Envoy and ztunnel",
+      "repository": "higress-group/higress",
+      "source_version": "8345f1f6",
+      "content_hash": "7d5bbe02ddf9dba0373443cabdde1f007f4ab6d2d494bf989d87b865f131e619",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T12:09:01.425Z"
+    },
+    "candidate_directive-queue-fix-lazy-head-block-init-data-race-found-by-miri": {
+      "item_id": "candidate_directive-queue-fix-lazy-head-block-init-data-race-found-by-miri",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XSMJ-queue-fix-lazy-head-block-init-data-race-found-by-miri.md",
+      "title": "queue): fix lazy head-block init data race found by Miri",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0873fb6343ca1e4d10f81385a8f67db3413a51aa29d188ae93034fcf38c3ba81",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T12:09:06.860Z"
+    },
+    "candidate_directive-cache-add-response-delay-to-corrected-age-value": {
+      "item_id": "candidate_directive-cache-add-response-delay-to-corrected-age-value",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XZQ3-cache-add-response-delay-to-corrected-age-value.md",
+      "title": "cache): add response delay to corrected age value",
+      "repository": "nodejs-undici-learnings",
+      "source_version": "HEAD",
+      "content_hash": "647ecaeae19d274eb4c51cc1e133868480acb74250d476abf67741299f30fd27",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T12:09:16.060Z"
+    },
+    "candidate_directive-ci-build-pilot-test-images-without-fetching-envoy-and-ztunnel": {
+      "item_id": "candidate_directive-ci-build-pilot-test-images-without-fetching-envoy-and-ztunnel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y2BO-ci-build-pilot-test-images-without-fetching-envoy-and-ztunnel.md",
+      "title": "ci): build Pilot test images without fetching Envoy and ztunnel",
+      "repository": "higress-group-higress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f60d50915c287d4ee4d221ce7857e49f0c55ed641f044a9cfbaf815900bca24d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T12:09:19.429Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source**: github ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
-> **Source Version**: `52ef96d3`  
+> **Source Version**: `592a8cad`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T10:40:44.594Z  
+> **Timestamp**: 2026-12-29T12:08:50.925Z  
 > **Learning ID**: `learn-github-xudong-huang-may`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T10:40:44.587Z  
+> **Harvest Timestamp**: 2026-12-29T12:08:50.707Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: rust stackful coroutine library
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2451 stars
+- **Stars / Engagement**: 2452 stars
 
 ---
 
@@ -497,47 +497,6 @@ use std::cell::UnsafeCell;
 use std::fmt;
 use std::ops::Deref;
 
-// /// `AtomicU32` providing an additional `unsync_load` function.
-// pub(crate) struct AtomicU32 {
-//     inner: UnsafeCell<std::sync::atomic::AtomicU32>,
-// }
-
-// unsafe impl Send for AtomicU32 {}
-// unsafe impl Sync for AtomicU32 {}
-
-// impl AtomicU32 {
-//     pub(crate) const fn new(val: u32) -> AtomicU32 {
-//         let inner = UnsafeCell::new(std::sync::atomic::AtomicU32::new(val));
-//         AtomicU32 { inner }
-//     }
-
-//     /// Performs an unsynchronized load.
-//     ///
-//     /// # Safety
-//     ///
-//     /// All mutations must have happened before the unsynchronized load.
-//     /// Additionally, there must be no concurrent mutations.
-//     pub(crate) unsafe fn unsync_load(&self) -> u32 {
-//         core::ptr::read(self.inner.get() as *const u32)
-//     }
-// }
-
-// impl Deref for AtomicU32 {
-//     type Target = std::sync::atomic::AtomicU32;
-
-//     fn deref(&self) -> &Self::Target {
-//         // safety: it is always safe to access `&self` fns on the inner value as
-//         // we never perform unsafe mutations.
-//         unsafe { &*self.inner.get() }
-//     }
-// }
-
-// impl fmt::Debug for AtomicU32 {
-//     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-//         self.deref().fmt(fmt)
-//     }
-// }
-
 pub(crate) struct AtomicUsize {
     inner: UnsafeCell<std::sync::atomic::AtomicUsize>,
 }
@@ -919,16 +878,80 @@ pub mod spsc;
 /// A tight bulk consumer can otherwise keep the queue at a few slots and
 /// bounce the current slot cache line with the producer on every item; a
 /// brief pause lets producers fill the line/block first.
+#[cfg(feature = "adaptive_bulk_delay")]
 pub(crate) const SMALL_BATCH_SPINS: usize = 64;
 
-/// Apply the small-batch adaptive `bulk_pop` delay when `len < limit`.
+/// Number of small `bulk_pop` batches that reuse a detected concurrent-producer
+/// pause before `progressed()` is polled again.
+#[cfg(feature = "adaptive_bulk_delay")]
+pub(crate) const SMALL_BATCH_DELAY_REARM: usize = 16;
+
+/// Apply the small-batch `bulk_pop` pause to `delay` (a per-queue hint) when
+/// `len < limit`.
+///
+/// `delay > 0` means a concurrent producer was recently observed advancing
+/// while a small batch was claimed; the pause is then reused for the next
+/// `SMALL_BATCH_DELAY_REARM` small batches without polling. Once it reaches 0,
+/// `progressed()` decides whether the producer is advancing now and re-arms
+/// the hint. Sparse/latency-sensitive consumers whose producer is not moving
+/// leave the hint at 0 and skip the 64-spin pause.
+#[cfg(feature = "adaptive_bulk_delay")]
 #[inline]
-pub(crate) fn delay_small_bulk_batch(len: usize, limit: usize) {
-    if len < limit {
-        for _ in 0..SMALL_BATCH_SPINS {
-            std::hint::spin_loop();
-        }
+pub(crate) fn delay_small_bulk_batch(
+    len: usize,
+    limit: usize,
+    delay: &atomic::AtomicUsize,
+    progressed: impl FnOnce() -> bool,
+) {
+    use std::sync::atomic::Ordering;
+
+    if len >= limit {
+        return;
     }
+    let remaining = delay.load(Ordering::Relaxed);
+    if remaining != 0 {
+        delay.store(remaining - 1, Ordering::Relaxed);
+    } else if progressed() {
+        delay.store(SMALL_BATCH_DELAY_REARM - 1, Ordering::Relaxed);
+    } else {
+        return;
+    }
+    for _ in 0..SMALL_BATCH_SPINS {
+        std::hint::spin_loop();
+    }
+}
+
+/// No-op version of [`delay_small_bulk_batch`] when `adaptive_bulk_delay` is
+/// disabled: small `bulk_pop` batches are neither paused nor checked for
+/// producer progress.
+#[cfg(not(feature = "adaptive_bulk_delay"))]
+#[inline(always)]
+pub(crate) fn delay_small_bulk_batch(
+    _len: usize,
+    _limit: usize,
+    _delay: &atomic::AtomicUsize,
+    _progressed: impl FnOnce() -> bool,
+) {
+}
+
+/// Extra `spin_loop` iterations after a failed producer tail CAS.
+const CONTENDED_PUSH_SPINS: usize = 16;
+
+/// Back off after a producer push has already failed one tail CAS.
+///
+/// The first failure uses plain `Backoff::spin`, so an isolated collision pays
+/// only the original backoff cost. If the retry also fails, `Backoff::spin`
+/// caps at 64 iterations and is fresh on every push, so under many-producer
+/// contention retries keep colliding on the shared tail word. Add a fixed
+/// pause and yield so the producer that won the CAS can make progress, and so
+/// contending producers stay fair.
+#[inline]
+pub(crate) fn contended_push_backoff(backoff: &crossbeam_utils::Backoff) {
+    backoff.spin();
+    for _ in 0..CONTENDED_PUSH_SPINS {
+        std::hint::spin_loop();
+    }
+    std::thread::yield_now();
 }
 
 #[cfg(all(nightly, test))]
@@ -1105,8 +1128,11 @@ impl<T> BlockNode<T> {
     fn get(&self, id: usize) -> T {
         debug_assert!(id < BLOCK_SIZE);
         let data = unsafe { self.data.get_unchecked(id) };
-        while data.ready.load(Ordering::Acquire) == 0 {
-            std::hint::spin_loop();
+        if data.ready.load(Ordering::Acquire) == 0 {
+            let backoff = Backoff::new();
+            while data.ready.load(Ordering::Acquire) == 0 {
+                backoff.snooze();
+            }
         }
         unsafe { data.value.get().read().assume_init() }
     }
@@ -1166,11 +1192,7 @@ fn pack<T>(ptr: *const BlockNode<T>, index: usize) -> *mut BlockNode<T> {
 /// the switch bit; `start` tracks the global start index of the head block so
 /// `len`/`is_empty` can compute the pop index without dereferencing a block.
 #[derive(Debug)]
-struct Head<T> {
-    /// Ring index of the next pop (top bits are the switch and has-next flags).
-    index: AtomicUsize,
-
-  
+struct Head<T>
 ```
 
 ### Core Architecture Module: `may_queue/src/mpsc/legacy.rs`
@@ -1305,8 +1327,11 @@ impl<T> BlockNode<T> {
     fn get(&self, id: usize) -> T {
         debug_assert!(id < BLOCK_SIZE);
         let data = unsafe { self.data.get_unchecked(id) };
-        while data.ready.load(Ordering::Acquire) == 0 {
-            std::hint::spin_loop();
+        if data.ready.load(Ordering::Acquire) == 0 {
+            let backoff = Backoff::new();
+            while data.ready.load(Ordering::Acquire) == 0 {
+                backoff.snooze();
+            }
         }
         unsafe { data.value.get().read().assume_init() }
     }
@@ -1382,7 +1407,14 @@ struct Head<T> {
     index: AtomicUsize,
 
     /// Block containing the next pop index.
+    ///
+    /// The consumer loads this with `Acquire` (not `unsync_load`): the first
+    /// producer stores the initial block here during lazy initialization.
     block: AtomicPtr<BlockNode<T>>,
+
+    /// Adaptive small-batch `bulk_pop` delay hint: `0` when idle, `> 0` while
+    /// reusing a recent observation of a concurrently advancing producer.
+    delay: AtomicUsize,
 }
 
 impl<T> Head<T> {
@@ -1390,6 +1422,7 @@ impl<T> Head<T> {
         Head {
             index: AtomicUsize::new(0),
             block: AtomicPtr::new(block),
+            delay: AtomicUsize::new(0),
         }
     }
 }
@@ -1407,8 +1440,9 @@ struct Tail<T> {
 
 /// An unbounded multi-producer, single-consumer queue.
 ///
-/// On 64-bit targets this uses the original packed-pointer tail algorithm;
-/// see the [`mpsc`](super) module documentation for the accepted
+/// This is the default backend (selected when the `ring` feature is
+/// disabled); it uses the original packed-pointer tail algorithm on all
+/// targets. See the [`mpsc`](super) module documentation for the accepted
 /// provenance/ABA caveats.
 #[derive(Debug)]
 pub struct Queue<T> {
@@ -1445,25 +1479,7 @@ impl<T> Queue<T> {
 
     /// Install the block after `next_block` if it is not there yet.
     fn ensure_next_next(next_block: *mut BlockNode<T>) {
-        let next = unsafe { &*next_block };
-        if next.next.load(Ordering::Acquire).is_null() {
-            let new_block = BlockNode::new(next.start + BLOCK_SIZE);
-            if next
-                .next
-                .compare_exchange(
-                    ptr::null_mut(),
-                    new_block,
-                    Ordering::AcqRel,
-                    Ordering::Acquire,
-                )
-                .is_err()
-            {
-                drop(unsafe { Box::from_raw(new_block) });
-            }
-        }
-    }
-
-    /// push a value to the back of queue
+        let nex
 ```
 
 ### Core Architecture Module: `may_queue/src/mpsc/mod.rs`
@@ -1888,8 +1904,11 @@ impl<T> BlockNode<T> {
     fn get(&self, id: usize) -> T {
         debug_assert!(id < BLOCK_SIZE);
         let data = unsafe { self.data.get_unchecked(id) };
-        while data.ready.load(Ordering::Acquire) == 0 {
-            std::hint::spin_loop();
+        if data.ready.load(Ordering::Acquire) == 0 {
+            let backoff = Backoff::new();
+            while data.ready.load(Ordering::Acquire) == 0 {
+                backoff.snooze();
+            }
         }
         unsafe { data.value.get().read().assume_init() }
     }
@@ -1948,7 +1967,14 @@ struct Head<T> {
     index: AtomicUsize,
 
     /// Block containing the next pop index.
+    ///
+    /// The consumer loads this with `Acquire` (not `unsync_load`): the first
+    /// producer stores the initial block here during lazy initialization.
     block: AtomicPtr<BlockNode<T>>,
+
+    /// Adaptive small-batch `bulk_pop` delay hint: `0` when idle, `> 0` while
+    /// reusing a recent observation of a concurrently advancing producer.
+    delay: AtomicUsize,
 }
 
 impl<T> Head<T> {
@@ -1956,6 +1982,7 @@ impl<T> Head<T> {
         Head {
             index: AtomicUsize::new(0),
             block: AtomicPtr::new(block),
+            delay: AtomicUsize::new(0),
         }
     }
 }
@@ -1977,9 +2004,9 @@ struct Tail<T> {
 
 /// An unbounded multi-producer, single-consumer queue.
 ///
-/// On non-64-bit targets this uses the ring-index plus block-hint algorithm;
-/// see the [`mpsc`](super) module documentation for the theoretical
-/// index-wrap ABA caveat.
+/// This is the `ring` feature backend; it uses the ring-index plus block-hint
+/// algorithm on all targets. See the [`mpsc`](super) module documentation for
+/// the theoretical index-wrap ABA caveat.
 #[derive(Debug)]
 pub struct Queue<T> {
     // -----------------------------------------
@@ -2036,25 +2063,12 @@ impl<T> Queue<T> {
     /// push a value to the back of queue
     pub fn push(&self, v: T) {
         let backoff = Backoff::new();
+        let mut failed_once = false;
         let mut tail_index = self.tail.index.load(Ordering::Acquire);
         let mut cached_block_start = usize::MAX;
         let mut block_ptr = ptr::null_mut();
 
-        loop {
-            if tail_index & TAIL_SWITCH != 0 {
-                backoff.spin();
-                tail_index = self.tail.index.load(Ordering::Acquire);
-                cached_block_start = usize::MAX;
-                continue;
-            }
-
-            let block_start = tail_index & !BLOCK_MASK;
-            if block_start != cached_block_start {
-                block_ptr = self.tail.block.load(Ordering::Acquire);
-                cached_block_start = block_start;
-            }
-            if block_ptr.is_null() {
-                std::hint::cold_path
+        loop
 ```
 
 
@@ -2081,539 +2095,489 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf0772a8` (2026-12-26)
-**Commit Message**: fix(queue): add undelayed bulk_pop for scheduler and work stealing
+### Incident Patch 1: `f8fc6c09` (2026-12-29)
+**Commit Message**: fix(queue): fix lazy head-block init data race found by Miri
 
-Add may_queue::mpsc::Queue::bulk_pop_no_delay in both legacy and ring
-backends using a const-generic DELAY on bulk_pop_inner/fast_bulk_pop,
-and make spmc::Steal::steal_into use the undelayed bulk_pop path. The
-small-batch adaptive delay stays on the public bulk_pop paths for tight
-streaming bulk consumers, but scheduler-style callers that drain many
-small batches can skip the 64-spin pause.
-
-This addresses the may bench regressions from the mpsc/spmc small-batch
-delay (smoke_bench_1 6.05 -> 7.32 ms, spawn_bench 0.92 -> ~1.5-1.8 ms;
-verified against saved bench binaries). Update the may_queue README,
-changelog, and queue handoff notes.
+- load consumer head.block atomically with Acquire in mpsc legacy/ring pop, bulk_pop, and peek, and spsc peek; the first producer publishes the initial block during lazy init
+- clean up all-features clippy warnings and stale backend docs
+- record full Miri verification and fresh Linux benchmark results in docs/queue_handoff.md and may_queue/CHANGES.md
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `docs/queue_handoff.md` (modified, +30/-0)
+**File**: `docs/queue_handoff.md` (modified, +118/-28)
 ```diff
-@@ -1227,6 +1227,36 @@ Investigation of the slow `bulk_1p1c_bench`/`bulk_4p4c_test` (~42/48 ms vs
-   (81+4+8), `--all-features` (84+4+8), `--no-default-features --lib spsc`
-   (13) pass; Miri `spsc::tests::split_send_not_sync` passes.
+@@ -9,8 +9,11 @@ Latest queue benchmark/example commit: `816312d` (`spsc` bench `Backoff`
+ reset and `mpmc_stress` consumer backoff fix)
+ Latest queue test commit: `ededa62`
+ Latest queue docs/changelog commit: `16a6c09`
+-Working tree (uncommitted): none; handoff updates since `d038ab0` are in
+-`816312d` and `98ebb85`.
++Working tree (uncommitted): full-Miri data-race fix for lazy head-block
++initialization in `mpsc` (`legacy`/`ring`) and `spsc::Queue::peek`, clippy
++cleanups (`spmc/ring.rs`, `mpmc_stress.rs`), backend doc wording,
++`may_queue/CHANGES.md` `[Unreleased]` Fixed entry, and this handoff update;
++other source matches `98ebb85`.
  
-+### `may` bench regression fix: undelayed `bulk_pop` paths (2026-12-26)
-+
-+- `cargo +nightly bench --bench lib` on `may` regressed after `1410cf3` once the
-+  queue work landed. Alternating medians of saved bench binaries showed two
-+  unrelated causes:
-+  - `yield_bench` (19.6 -> 31.8 ms) and `smoke_bench` (2.40 -> 3.62 ms): fat
-+    LTO stopped inlining `generator`'s `GeneratorImpl::resume` in the worker
-+    loop after `be3683f`/`9f49cd1` (it flipped back at `7856d63`). The
-+    out-of-line `resume` symbol is present in every slow binary and absent in
-+    every fast one. Fixed by `generator-rs` master `5e6ed5c` (force-inline the
-+    resume hot path); `may` now pins that generator rev.
-+  - `smoke_bench_1` (6.05 -> 7.32 ms) and `spawn_bench` (0.92 -> ~1.5-1.8 ms):
-+    the new small-batch delay in `mpsc::bulk_pop` (`668277f`, adjusted in
-+    `9f49cd1`) pauses every small batch drained by `Scheduler::collect_global`,
-+    and the `spmc::bulk_pop` delay (`7856d63`, raised to 64 spins in `358d68c`)
-+    pauses `Steal::steal_into` batches. Each small batch paid 64 `spin_loop`
-+    (`pause`) iterations on the scheduler path.
-+- Fix: keep the delayed `bulk_pop` for tight streaming bulk consumers, but add
-+  undelayed paths for scheduler-style callers:
-+  - `mpsc::Queue::bulk_pop_no_delay` in both backends, using a const-generic
-+    `DELAY` on `bulk_pop_inner`/`fast_bulk_pop`; `Scheduler::collect_global`
-+    and the selector `free_ev` drain call it.
-+  - `spmc::Steal::steal_into` calls the crate-private undelayed
-+    `bulk_pop_no_delay` (`spmc` legacy/ring `bulk_pop_inner::<false>`); the
-+    public `Queue::bulk_pop` / `Receiver::bulk_pop` stay delayed.
-+- Verification: `cargo test -p may_queue` (default/ring/all-features) and
-+  `may` `cargo test --lib` pass; alternating medians with the fixed tree are
-+  `yield_bench` 20.3 ms, `smoke_bench` 2.45 ms, `smoke_bench_1` 6.02 ms,
-+  `spawn_bench` 0.92 ms (matching `1410cf3`: 19.6 / 2.40 / 6.05 / 0.92 ms).
-+
- ## Verification commands
+ ## 2026-12-25 master state
  
- ```powershell
+@@ -872,12 +875,13 @@ legacy against origin/crossbeam before citing these ring rows. `mpsc`
+    changes.
+ 2. **mpsc perf**: master now defaults to `legacy` (original packed-pointer tail
+    + `block_start` + `ensure_next_next` + `READY_SPINS`), so the earlier ring
+-   backend gap vs origin no longer applies directly. Run fresh alternating
+-   rounds of `legacy` vs crossbeam controls on Linux and Windows (especially
+-   Windows 1p1c) and record the numbers. The `ring` backend stays behind the
+-   `ring` feature; its measured rows remain in "mpsc performance". Keep `mpsc`
+-   `BLOCK_SHIFT` at 6. Working tree also carries the small-batch
+-   `bulk_pop` adaptive delay for both mpsc backends (see below).
++   backend gap vs origin no longer applies directly. Fresh Linux alternating
++   rounds of `legacy` vs crossbeam controls were recorded in the 2026-12-28
++   section below; Windows rounds (especially 1p1c) are still pending. The
++   `ring` backend stays behind the `ring` feature; its measured rows remain in
++   "mpsc performance". Keep `mpsc` `BLOCK_SHIFT` at 6. The small-batch
++   `bulk_pop` adaptive delay for both mpsc backends is committed
++   (`668277f`/`9f49cd1`/`d038ab0`, feature-gated in `98ebb85`).
+ 3. **spmc**: master now defaults to `legacy`, recovering the original public
+    `pop` `1p2c` performance (see the 2026-12-21 spmc update table: Windows
+    23.75 ms vs crossbeam 56.91 ms; WSL2 25.6-26.3 ms vs crossbeam 46.3-47.8
+@@ -887,8 +891,9 @@ legacy against origin/crossbeam before citing these ring rows. `mpsc`
+    2026-12-25/26 `has_next` and small-batch `bulk_pop` delay optimizations are
+    implemented in both backends (committed in `34014b3`/`47df108`/`7856d63`,
+    see the sections below) and give a large `pop`/streaming-bulk win when the
+-   producer is ahead. Fresh multi-round benchmarks of legacy on master
+-   (Linux + Windows) are still worth recording.
++   producer is ahead. Fresh Linux alternating rounds of legacy on master are
++   recorded in the 2026-12-28 section below; Windows rounds are still worth
++   recording.
+ 4. **32-bit soundness**: the `ring` backends mask indices into the
+    `0..SWITCH` ring, so indices repeat every ~2^31 pushes (`mpsc` ring) or
+    ~2^30 pushes (`spmc` ring and `mpmc`) on 32-bit; a thread stalled across a
+@@ -904,22 +909,33 @@ legacy against origin/crossbeam before citing these ring rows. `mpsc`
+    `portable-atomic`; see rejected approaches.
+ 5. **Full Miri**: the boxed `AtomicOption` fallback stores the boxed value
+    behind an `AtomicPtr`, preserving pointer provenance, so the pre-existing
+-   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed;
+-   `cargo +nightly miri test -p may_queue --lib` and
+-   `cargo +nightly miri test -p may_queue --test block_alloc_stack` pass
+-   (re-verify after `527ae5e`/`3216652`/`7d67f9b`). Ring wrap tests require
+-   `--features ring` and live at `mpsc::ring::tests::index_wrap` /
+-   `spmc::ring::tests::index_wrap` (verified on this checkout). The default
+-   legacy packed-pointer backends carry the accepted provenance/ABA caveat
+-   documented in their module docs.
+-6. **`mpsc_list_v1.rs`** remains untouched and was not reviewed for
+-   ABA/reclamation issues in this pass; `mpsc_list.rs` was removed.
+-7. **Minor docs**: `mpsc::Queue::len` now documents approximate semantics
+-   (resolved). Some backend struct docs still say "On 64-bit targets this
+-   uses..." in `mpsc/legacy.rs` and `spmc/legacy.rs` and "On non-64-bit
+-   targets..." in the `ring` files even though backend selection is now the
+-   `ring` feature on all targets; root `docs/` is excluded from published
+-   crate package.
++   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed.
++   Re-verified 2026-12-28: full Miri found a data race in `mpsc` (legacy and
++   ring) and `spsc::Queue::peek` between the consumer's `head.block`
++   `unsync_load` and the first producer's lazy-init `head.block` `Release`
++   store; the consumer now uses an atomic `Acquire` load (fixed in the
++   working tree, see the 2026-12-28 section below). After the fix,
++   `cargo +nightly miri test -p may_queue --lib` (86 passed),
++   `cargo +nightly miri test -p may_queue --test block_alloc_stack` (4 passed),
++   the ring wrap tests (`mpsc::ring::tests::index_wrap`,
++   `mpsc::ring::t
 ```
 
 **File**: `may_queue/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - In `mpmc` `bulk_pop` and `spmc` `bulk_pop` (legacy and ring backends), pause small batches (`len < BLOCK_SIZE`) with 64 `spin_loop` iterations before copying so a tight consumer does not bounce the current slot cache line with the producer on every item; full-block batches and empty returns are not delayed (sparse single-item batches pay the brief pause). The delay constants and helper are shared in the crate root (`SMALL_BATCH_SPINS = 64`, `delay_small_bulk_batch(len, BLOCK_SIZE)`)
- - Apply the same shared small-batch adaptive delay to `mpsc` `bulk_pop` in both `legacy` and `ring` backends, before copying in both the `fast_bulk_pop` ready-prefix path (two-pass ready scan, then delay, then `get_ready` copy) and the tail fallback; improves streaming `bulk_pop` throughput by ~25-32% at the same sparse-latency tradeoff
- - Add a per-block `published` count to `spsc` so `pop`/`bulk_pop` read the head block's published slot count instead of the producer-hot tail index; `READY_SPINS = 4` retries a just-published slot before the tail fallback, `published == BLOCK_SIZE` acts as a full-block (`HAS_NEXT`) hint for `bulk_pop`, and small bulk batches use the shared adaptive delay. Producer stores `tail.index` before `published` so the consumer cannot advance past the committed tail, and `inner_cache` clears the count before reusing a block
-+- Add `mpsc::Queue::bulk_pop_no_delay` (both backends) and use it from the scheduler's global-queue drain and `free_ev` cleanup; `spmc::Steal::steal_into` now uses the undelayed `bulk_pop` path too. The small-batch adaptive delay is intended for tight streaming bulk consumers and otherwise penalises latency-sensitive small-batch drains and work stealing
+@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ## [0.3.1] - 2026-12-25
+ ### Fixed
  
-```
-
-**File**: `may_queue/README.md` (modified, +13/-3)
-```diff
-@@ -28,6 +28,14 @@ allocation if never pushed to. `bulk_pop` returns a `SmallVec<[T; BLOCK_SIZE]>`
- holding up to one block's worth of values inline, so calling it with a large
- `T` on a small stack can use significant stack space.
- 
-+`bulk_pop` briefly pauses before copying a small non-empty partial batch
-+(`len < BLOCK_SIZE`) to avoid bouncing the current slot cache line with a tight
-+producer; empty returns and full-block batches are not delayed, and the delay
-+is shared by all block queues. `mpsc::Queue::bulk_pop_no_delay` exposes the
-+same batch pop without that pause for latency-sensitive callers (for example a
-+scheduler draining small batches of tasks); `spmc::Steal::steal_into` uses the
-+undelayed path internally.
-+
- ## Quick start
- 
- ### MPSC channel
-@@ -105,7 +113,9 @@ assert_eq!(dst.pop(), Some(2));
- ```
- 
- `Local` is `!Sync` and is owned by one thread at a time; `Steal` can be shared
--and used to steal tasks into another `Local`.
-+and used to steal tasks into another `Local`. `steal_into` uses the undelayed
-+batch pop path, since a thief usually steals a small batch and should not pause
-+before running the stolen task.
- 
- ## Safety
- 
-@@ -115,8 +125,8 @@ operations as `unsafe fn` or keep the queue `!Sync`:
- 
- - `spmc::Queue::push` is `unsafe` (single producer); use `Sender::push` or
-   `Local::push_back`.
--- `mpsc::Queue::pop`/`bulk_pop`/`peek` are `unsafe` (single consumer); use the
--  `Receiver` methods.
-+- `mpsc::Queue::pop`/`bulk_pop`/`bulk_pop_no_delay`/`peek` are `unsafe`
-+  (single consumer); use the `Receiver` methods.
- - `spsc::Queue` is `!Sync` and has no split handles of its own; use
-   `spsc::channel()`/`Queue::split()`.
++- Fix a data race found by Miri in `mpsc` (`legacy` and `ring` backends) and `spsc::Queue::peek`: the consumer read the head block pointer with `unsync_load` while the first producer published the initial block into it; the consumer now uses an atomic `Acquire` load of the head block
+ - Reset the `Backoff` after each successful pop in the `spsc` `multi_1p1c_test` benchmark so empty-poll bursts do not leave it calling `yield_now()` on every miss (matching the fresh backoff per pop used by the other queue benchmarks)
+ - Fix the `mpmc_stress` example's consumer empty-poll backoff: advance `empty_streak` on every empty poll so the spin-then-sleep ladder actually sleeps after `SPIN_LIMIT` spins, and use a separate streak for the 4-empty shutdown check after producers finish
  
 ```
 
-**File**: `may_queue/src/mpsc/legacy.rs` (modified, +32/-5)
+**File**: `may_queue/examples/mpmc_stress.rs` (modified, +1/-1)
 ```diff
-@@ -477,7 +477,7 @@ impl<T> Queue<T> {
-     /// The caller must ensure single-consumer access and pass the current head
-     /// block for `index`.
-     #[inline]
--    unsafe fn fast_bulk_pop(
-+    unsafe fn fast_bulk_pop<const DELAY: bool>(
-         &self,
-         index: usize,
-         head_ptr: *mut BlockNode<T>,
-@@ -496,7 +496,9 @@ impl<T> Queue<T> {
-         if count == 0 {
-             return SmallVec::new();
-         }
--        crate::delay_small_bulk_batch(count, BLOCK_SIZE);
-+        if DELAY {
-+            crate::delay_small_bulk_batch(count, BLOCK_SIZE);
-+        }
-         let mut value = SmallVec::with_capacity(count);
-         for i in start..ready_end {
-             value.push(unsafe { head.get_ready(i) });
-@@ -525,12 +527,35 @@ impl<T> Queue<T> {
-     /// If the head slot has not been published yet, this may spin until the
-     /// producer(s) that reserved the current block's slots publish them.
-     ///
-+    /// Small partial batches are briefly paused before copying to avoid
-+    /// bouncing the producer's slot cache line; use
-+    /// [`Self::bulk_pop_no_delay`] to skip that pause.
+@@ -498,7 +498,7 @@ fn producer_worker(shared: Arc<Shared>, idx: usize, producer: usize, seed: u64)
+ 
+         // Backpressure: check the length only every LEN_CHECK_INTERVAL pushes
+         // and wait for consumers to drain when the queue is at/over the cap.
+-        if shared.max_len != 0 && seq % LEN_CHECK_INTERVAL == 0 {
++        if shared.max_len != 0 && seq.is_multiple_of(LEN_CHECK_INTERVAL) {
+             let mut wait_streak = 0usize;
+             while queue.len() >= shared.max_len {
+                 if shared.stopping() || shared.stop_producers.load(Ordering::Relaxed) {
+```
+
+**File**: `may_queue/src/mpsc/legacy.rs` (modified, +9/-5)
+```diff
+@@ -205,6 +205,9 @@ struct Head<T> {
+     index: AtomicUsize,
+ 
+     /// Block containing the next pop index.
 +    ///
-     /// # Safety
-     ///
-     /// Only one thread may consume items from the queue at a time (this
++    /// The consumer loads this with `Acquire` (not `unsync_load`): the first
++    /// producer stores the initial block here during lazy initialization.
+     block: AtomicPtr<BlockNode<T>>,
+ 
+     /// Adaptive small-batch `bulk_pop` delay hint: `0` when idle, `> 0` while
+@@ -235,8 +238,9 @@ struct Tail<T> {
+ 
+ /// An unbounded multi-producer, single-consumer queue.
+ ///
+-/// On 64-bit targets this uses the original packed-pointer tail algorithm;
+-/// see the [`mpsc`](super) module documentation for the accepted
++/// This is the default backend (selected when the `ring` feature is
++/// disabled); it uses the original packed-pointer tail algorithm on all
++/// targets. See the [`mpsc`](super) module documentation for the accepted
+ /// provenance/ABA caveats.
+ #[derive(Debug)]
+ pub struct Queue<T> {
+@@ -415,7 +419,7 @@ impl<T> Queue<T> {
      /// includes `pop` and `bulk_pop`). The head position is updated with
      /// unsynchronized loads and stores.
-     pub unsafe fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        unsafe { self.bulk_pop_inner::<true>() }
-+    }
-+
-+    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
-+    ///
-+    /// Use this from latency-sensitive consumers that drain many small
-+    /// batches, such as a scheduler moving newly spawned coroutines from a
-+    /// global queue to a local run queue. The delay in [`Self::bulk_pop`] is
-+    /// meant for tight streaming producers/consumers and would otherwise add
-+    /// a spin pause to every small batch.
-+    ///
-+    /// # Safety
-+    ///
-+    /// Same requirements as [`Self::bulk_pop`].
-+    pub unsafe fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        unsafe { self.bulk_pop_inner::<false>() }
-+    }
-+
-+    unsafe fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-         let pop_index = unsafe { self.head.index.unsync_load() };
-         let mut head_ptr = unsafe { self.head.block.unsync_load() };
+     pub unsafe fn pop(&self) -> Option<T> {
+-        let mut head_ptr = unsafe { self.head.block.unsync_load() };
++        let mut head_ptr = self.head.block.load(Ordering::Acquire);
          if head_ptr.is_null() {
-@@ -546,7 +571,7 @@ impl<T> Queue<T> {
-                 std::hint::spin_loop();
-             }
-         }
--        let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
-+        let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
-         if !v.is_empty() {
-             return v;
-         }
-@@ -557,7 +582,7 @@ impl<T> Queue<T> {
-         for _ in 0..READY_SPINS {
-             std::hint::spin_loop();
-             if head.is_ready(id) {
--                let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
-+                let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
-                 if !v.is_empty() {
-                     return v;
-                 }
-@@ -571,7 +596,9 @@ impl<T> Queue<T> {
+             std::hint::cold_path();
+             loop {
+@@ -566,7 +570,7 @@ impl<T> Queue<T> {
  
-         // only pop within a block
-         let end = bulk_end(pop_index, push_index);
--        crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
-+        if DELAY {
-+            crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
-+        }
-         let value = head.copy_to_bulk(pop_index, end);
- 
-         let new_index = end;
+     unsafe fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+         let pop_index = unsafe { self.head.index.unsync_load() };
+-        let mut head_ptr = unsafe { self.head.block.unsync_load() };
++        let mut head_ptr = self.head.block.load(Ordering::Acquire);
+         if head_ptr.is_null() {
+             std::hint::cold_path();
+             loop {
+@@ -655,7 +659,7 @@ impl<T> Queue<T> {
+     /// while the returned reference is held.
+     #[inline]
+     pub unsafe fn peek(&self) -> Option<&T> {
+-        let mut head_ptr = unsafe { self.head.block.unsync_load() };
++        let mut head_ptr = self.head.block.load(Ordering::Acquire);
+         if head_ptr.is_null() {
+             std::hint::cold_path();
+             loop {
 ```
 
-**File**: `may_queue/src/mpsc/ring.rs` (modified, +32/-5)
+**File**: `may_queue/src/mpsc/ring.rs` (modified, +9/-6)
 ```diff
-@@ -448,7 +448,7 @@ impl<T> Queue<T> {
-     /// The caller must ensure single-consumer access and pass the current head
-     /// block for `index`.
-     #[inline]
--    unsafe fn fast_bulk_pop(
-+    unsafe fn fast_bulk_pop<const DELAY: bool>(
-         &self,
-         index: usize,
-         head_ptr: *mut BlockNode<T>,
-@@ -466,7 +466,9 @@ impl<T> Queue<T> {
-         if count == 0 {
-             return SmallVec::new();
-         }
--        crate::delay_small_bulk_batch(count, BLOCK_SIZE);
-+        if DELAY {
-+            crate::delay_small_bulk_batch(count, BLOCK_SIZE);
-+        }
-         let mut value = SmallVec::with_capacity(count);
-         for i in start..ready_end {
-             value.push(unsafe { head.get_ready(i) });
-@@ -495,12 +497,35 @@ impl<T> Queue<T> {
-     /// If the head slot has not been published yet, this may spin until the
-     /// producer(s) that reserved the current block's slots publish them.
-     ///
-+    /// Small partial batches are briefly paused before copying to avoid
-+    /// bouncing the producer's slot cache line; use
-+    /// [`Self::bulk_pop_no_delay`] to skip that pause.
+@@ -182,6 +182,9 @@ struct Head<T> {
+     index: AtomicUsize,
+ 
+     /// Block containing the next pop index.
 +    ///
-     /// # Safety
-     ///
-     /// Only one thread may consume items from the queue at a time (this
++    /// The consumer loads this with `Acquire` (not `unsync_load`): the first
++    /// producer stores the initial block here during lazy initialization.
+     block: AtomicPtr<BlockNode<T>>,
+ 
+     /// Adaptive small-batch `bulk_pop` delay hint: `0` when idle, `> 0` while
+@@ -216,9 +219,9 @@ struct Tail<T> {
+ 
+ /// An unbounded multi-producer, single-consumer queue.
+ ///
+-/// On non-64-bit targets this uses the ring-index plus block-hint algorithm;
+-/// see the [`mpsc`](super) module documentation for the theoretical
+-/// index-wrap ABA caveat.
++/// This is the `ring` feature backend; it uses the ring-index plus block-hint
++/// algorithm on all targets. See the [`mpsc`](super) module documentation for
++/// the theoretical index-wrap ABA caveat.
+ #[derive(Debug)]
+ pub struct Queue<T> {
+     // -----------------------------------------
+@@ -383,7 +386,7 @@ impl<T> Queue<T> {
      /// includes `pop` and `bulk_pop`). The head position is updated with
      /// unsynchronized loads and stores.
-     pub unsafe fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        unsafe { self.bulk_pop_inner::<true>() }
-+    }
-+
-+    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
-+    ///
-+    /// Use this from latency-sensitive consumers that drain many small
-+    /// batches, such as a scheduler moving newly spawned coroutines from a
-+    /// global queue to a local run queue. The delay in [`Self::bulk_pop`] is
-+    /// meant for tight streaming producers/consumers and would otherwise add
-+    /// a spin pause to every small batch.
-+    ///
-+    /// # Safety
-+    ///
-+    /// Same requirements as [`Self::bulk_pop`].
-+    pub unsafe fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        unsafe { self.bulk_pop_inner::<false>() }
-+    }
-+
-+    unsafe fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+     pub unsafe fn pop(&self) -> Option<T> {
+-        let mut head_ptr = unsafe { self.head.block.unsync_load() };
++        let mut head_ptr = self.head.block.load(Ordering::Acquire);
          let pop_index = unsafe { self.head.index.unsync_load() };
-         let mut head_ptr = unsafe { self.head.block.unsync_load() };
          if head_ptr.is_null() {
-@@ -517,7 +542,7 @@ impl<T> Queue<T> {
-                 std::hint::spin_loop();
-             }
-         }
--        let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
-+        let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
-         if !v.is_empty() {
-             return v;
-         }
-@@ -528,7 +553,7 @@ impl<T> Queue<T> {
-         for _ in 0..READY_SPINS {
-             std::hint::spin_loop();
-             if head.is_ready(id) {
--                let v = unsafe { self.fast_bulk_pop(pop_index, head_ptr) };
-+                let v = unsafe { self.fast_bulk_pop::<DELAY>(pop_index, head_ptr) };
-                 if !v.is_empty() {
-                     return v;
-                 }
-@@ -545,7 +570,9 @@ impl<T> Queue<T> {
-         let start = pop_index & BLOCK_MASK;
-         let len = cmp::min(available, BLOCK_SIZE - start);
-         let end = (pop_index + len) & INDEX_MASK;
--        crate::delay_small_bulk_batch(len, BLOCK_SIZE);
-+        if DELAY {
-+            crate::delay_small_bulk_batch(len, BLOCK_SIZE);
-+        }
-         let value = head.copy_to_bulk(pop_index, len);
+             std::hint::cold_path();
+@@ -536,7 +539,7 @@ impl<T> Queue<T> {
  
-         let new_index = end;
-```
-
-**File**: `may_queue/src/spmc/legacy.rs` (modified, +22/-1)
-```diff
-@@ -514,11 +514,30 @@ impl<T> Queue<T> {
-     /// Pop a batch of elements from the queue, or return an empty vec if the
-     /// queue is empty. The batch never crosses a block boundary.
-     ///
-+    /// Small partial batches are briefly paused before copying to avoid
-+    /// bouncing the producer's slot cache line; work stealing uses an
-+    /// undelayed batch pop internally.
-+    ///
-     /// The returned `SmallVec` stores up to `BLOCK_SIZE` values inline, so
-     /// calling this with a large `T` on a small stack can use
-     /// `size_of::<T>() * BLOCK_SIZE` bytes of stack.
+     unsafe fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
+         let pop_index = unsafe { self.head.index.unsync_load() };
+-        let mut head_ptr = unsafe { self.head.block.unsync_load() };
++        let mut head_ptr = self.head.block.load(Ordering::Acquire);
+         if head_ptr.is_null() {
+             std::hint::cold_path();
+             loop {
+@@ -631,7 +634,7 @@ impl<T> Queue<T> {
      #[inline]
-     pub fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        self.bulk_pop_inner::<true>()
-+    }
-+
-+    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
-+    ///
-+    /// Used by [`Steal::steal_into`](super::Steal::steal_into): work stealing
-+    /// usually takes a small batch, and delaying there makes the thief wait
-+    /// before it can run the stolen task.
-+    #[inline]
-+    pub(super) fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        self.bulk_pop_inner::<false>()
-+    }
-+
-+    #[inline]
-+    fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-         let mut head = self.head.ptr.load(Ordering::Acquire);
- 
-         'outer: loop {
-@@ -633,7 +652,9 @@ impl<T> Queue<T> {
-                         }
-                     }
- 
--                    crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
-+                    if DELAY {
-+                        crate::delay_small_bulk_batch(end - pop_index, BLOCK_SIZE);
-+                    }
-                     // get the data
-                     let value = block.copy_to_bulk(pop_index, end);
- 
+     pub unsafe fn peek(&self) -> Option<&T> {
+         let pop_index = unsafe { self.head.index.unsync_load() };
+-        let mut head_ptr = unsafe { self.head.block.unsync_load() };
++        let mut head_ptr = self.head.block.load(Ordering::Acquire);
+         if head_ptr.is_null() {
+             std::hint::cold_path();
+             loop {
 ```
 
-**File**: `may_queue/src/spmc/mod.rs` (modified, +4/-1)
+**File**: `may_queue/src/spmc/legacy.rs` (modified, +4/-3)
 ```diff
-@@ -265,6 +265,9 @@ impl<T> Steal<T> {
-     /// newest task within that stolen batch, or `None` if the queue is empty.
-     /// The remaining tasks are pushed into `dst` in FIFO order.
-     ///
-+    /// This uses the undelayed batch pop path, since a thief usually takes a
-+    /// small batch and should not pause before running the stolen task.
-+    ///
-     /// If `self` and `dst` refer to the same queue, this is a no-op returning
-     /// `None`.
-     ///
-@@ -275,7 +278,7 @@ impl<T> Steal<T> {
-         if Arc::ptr_eq(&self.0, &dst.0) {
+@@ -210,9 +210,10 @@ struct Tail<T> {
+ 
+ /// spmc unbounded queue
+ ///
+-/// On 64-bit targets this uses the original packed-pointer head algorithm; see
+-/// the [`spmc`](super) module documentation for the accepted provenance/ABA
+-/// caveats.
++/// This is the default backend (selected when the `ring` feature is
++/// disabled); it uses the original packed-pointer head algorithm on all
++/// targets. See the [`spmc`](super) module documentation for the accepted
++/// provenance/ABA caveats.
+ #[derive(Debug)]
+ pub struct Queue<T> {
+     // ----------------------------------------
+```
+
+**File**: `may_queue/src/spmc/ring.rs` (modified, +7/-8)
+```diff
+@@ -165,9 +165,9 @@ struct Tail<T> {
+ 
+ /// spmc unbounded queue
+ ///
+-/// On non-64-bit targets this uses the ring-index plus block-hint algorithm;
+-/// see the [`spmc`](super) module documentation for the theoretical index-wrap
+-/// ABA caveat.
++/// This is the `ring` feature backend; it uses the ring-index plus block-hint
++/// algorithm on all targets. See the [`spmc`](super) module documentation for
++/// the theoretical index-wrap ABA caveat.
+ #[derive(Debug)]
+ pub struct Queue<T> {
+     // ----------------------------------------
+@@ -379,20 +379,19 @@ impl<T> Queue<T> {
+             let has_next = head_index & HEAD_HAS_NEXT != 0;
+             let index = head_index & INDEX_MASK;
+             let start = index & BLOCK_MASK;
+-            let len;
+-            if has_next {
++            let len = if has_next {
+                 // The whole block is already pushed; consume the rest of it
+                 // without loading the tail.
+-                len = BLOCK_SIZE - start;
++                BLOCK_SIZE - start
+             } else {
+                 let tail_index = self.tail.index.load(Ordering::Acquire);
+                 tail_snapshot = tail_index;
+                 if index == tail_index {
+                     return SmallVec::new();
+                 }
+                 let available = wrap_distance(index, tail_index);
+-                len = std::cmp::min(available, BLOCK_SIZE - start);
+-            }
++                std::cmp::min(available, BLOCK_SIZE - start)
++            };
+ 
+             let block_ptr = self.head.block.load(Ordering::Acquire);
+             let end = (index + len) & INDEX_MASK;
+```
+
+**File**: `may_queue/src/spsc.rs` (modified, +1/-1)
+```diff
+@@ -299,7 +299,7 @@ impl<T> Queue<T> {
              return None;
          }
--        let mut v = self.0.bulk_pop();
-+        let mut v = self.0.bulk_pop_no_delay();
-         let ret = v.pop();
-         for t in v {
-             dst.push_back(t);
-```
-
-**File**: `may_queue/src/spmc/ring.rs` (modified, +20/-1)
-```diff
-@@ -341,10 +341,27 @@ impl<T> Queue<T> {
-     /// Pop a batch of elements from the queue, or return an empty vec if the
-     /// queue is empty. The batch never crosses a block boundary.
-     ///
-+    /// Small partial batches are briefly paused before copying to avoid
-+    /// bouncing the producer's slot cache line; work stealing uses an
-+    /// undelayed batch pop internally.
-+    ///
-     /// The returned `SmallVec` stores up to `BLOCK_SIZE` values inline, so
-     /// calling this with a large `T` on a small stack can use
-     /// `size_of::<T>() * BLOCK_SIZE` bytes of stack.
-     pub fn bulk_pop(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        self.bulk_pop_inner::<true>()
-+    }
-+
-+    /// Like [`Self::bulk_pop`], but skips the small-batch adaptive delay.
-+    ///
-+    /// Used by [`Steal::steal_into`](super::Steal::steal_into): work stealing
-+    /// usually takes a small batch, and delaying there makes the thief wait
-+    /// before it can run the stolen task.
-+    pub(super) fn bulk_pop_no_delay(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-+        self.bulk_pop_inner::<false>()
-+    }
-+
-+    fn bulk_pop_inner<const DELAY: bool>(&self) -> SmallVec<[T; BLOCK_SIZE]> {
-         let backoff = Backoff::new();
-         let mut head_index = self.head.index.load(Ordering::Acquire);
-         loop {
-@@ -396,7 +413,9 @@ impl<T> Queue<T> {
-                         let next_head = end | if next_has_next { HEAD_HAS_NEXT } else { 0 };
-                         self.head.index.store(next_head, Ordering::Release);
-                     }
--                    crate::delay_small_bulk_batch(len, BLOCK_SIZE);
-+                    if DELAY {
-+                        crate::delay_small_bulk_batch(len, BLOCK_SIZE);
-+                    }
-                     let value = block.copy_to_bulk(index, len);
-                     if block.mark_slots_read(len) {
-                         let _unused_block = unsafe { Box::from_raw(block_ptr) };
-```
-
----
-
-### Incident Patch 2: `1d8367c2` (2026-12-26)
-**Commit Message**: perf(scheduler): use undelayed bulk_pop and pin generator inline fix
-
-Use may_queue's bulk_pop_no_delay in Scheduler::collect_global and the
-selector free_ev drain so draining small batches of coroutines does not
-pay the small-batch bulk_pop spin pause. Pin generator to generator-rs
-5e6ed5c, which force-inlines resume/resume_gen/raw_send so LTO cannot
-leave the coroutine context switch out of line on every resume.
-
-Restores may's yield/smoke/spawn benches to the 1410cf3 numbers.
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ features = ["io_uring"]
- [dependencies]
- log = "0.4"
- smallvec = "1"
--generator = "0.8.17"
-+generator = { git = "https://github.com/Xudong-Huang/generator-rs.git", rev = "5e6ed5c7997969cd7969abdb99dc5f5d36d2df0d" }
- may_queue = { version = "0.3.1", path = "may_queue" }
- parking_lot = "0.13"
- core_affinity = "0.8"
-```
-
-**File**: `src/io/sys/unix/select_loop.rs` (modified, +1/-1)
-```diff
-@@ -257,6 +257,6 @@ impl ShardState {
-         // instead swallow the wakeup for a push that races with it and leave
-         // the entry stranded.
-         self.free_ev_armed.swap(false, Ordering::AcqRel);
--        while unsafe { !self.free_ev.bulk_pop().is_empty() } {}
-+        while unsafe { !self.free_ev.bulk_pop_no_delay().is_empty() } {}
-     }
- }
-```
-
-**File**: `src/scheduler.rs` (modified, +2/-2)
-```diff
-@@ -481,12 +481,12 @@ impl Scheduler {
-     #[inline]
-     pub fn collect_global(&self, id: usize) {
-         let global = unsafe { self.global_queues.get_unchecked(id) };
--        let mut v = unsafe { global.bulk_pop() };
-+        let mut v = unsafe { global.bulk_pop_no_delay() };
-         while !v.is_empty() {
-             for co in v {
-                 self.local_push(id, co);
-             }
--            v = unsafe { global.bulk_pop() };
-+            v = unsafe { global.bulk_pop_no_delay() };
-         }
+ 
+-        let head = unsafe { &*self.head.block.unsync_load() };
++        let head = unsafe { &*self.head.block.load(Ordering::Acquire) };
+         Some(unsafe { head.peek(index) })
      }
  
 ```
 
 ---
 
-### Incident Patch 3: `336009d7` (2026-12-25)
-**Commit Message**: perf(test): back off with sleep in mpmc_stress poll loops
+### Incident Patch 2: `816312d5` (2026-12-28)
+**Commit Message**: fix(queue): reset spsc bench backoff and fix mpmc_stress empty backoff
 
-Waiting producers spinning on len() hammer head/tail loads and contend
-with active workers. Fold the spin-then-sleep policy into wait_backoff
-so the producer backpressure loop and consumer empty-wait loops share
-one ladder with named constants.
+- spsc multi_1p1c_test: reset Backoff after each successful pop so empty
+  polls do not leave it calling yield_now() on every miss
+- mpmc_stress: advance consumer empty_streak on every empty poll so the
+  spin-then-sleep backoff works, with a separate done_empty_streak for the
+  4-empty shutdown check
+- record spsc 1p1c thread-placement findings from Windows, WSL2, and the
+  Linux host in the queue handoff doc
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-
-**File**: `may_queue/examples/mpmc_stress.rs` (modified, +15/-6)
+**File**: `docs/queue_handoff.md` (modified, +63/-7)
 ```diff
-@@ -67,6 +67,12 @@ const BULK_BATCH: usize = 64;
- /// Check the queue length for backpressure once every this many pushes.
- const LEN_CHECK_INTERVAL: u64 = 1000;
+@@ -1,14 +1,16 @@
+ # may_queue queue redesign handoff
  
-+/// Poll iterations to spin before backing off with a sleep.
-+const SPIN_LIMIT: usize = 64;
+ Date: 2026-12-28
+-Branch: `master` (HEAD `52ef96d`)
+-Latest queue library commit: `52ef96d` (clippy fixes after `efb6f10` spsc published count)
++Branch: `master` (HEAD `d038ab0`)
++Latest queue library commit: `d038ab0` (adaptive progress-gated small-batch
++`bulk_pop` delay)
+ Latest queue test commit: `ededa62`
+ Latest queue docs/changelog commit: `16a6c09`
+-Working tree (uncommitted): adaptive progress-gated small-batch `bulk_pop`
+-delay across `spsc`/`mpsc`/`spmc`/`mpmc` (see "2026-12-28 adaptive
+-small-batch bulk_pop delay" below) and the matching `may_queue/CHANGES.md`
+-update; other source matches `52ef96d`.
++Working tree (uncommitted): `spsc` `multi_1p1c_test` benchmark `Backoff`
++reset fix, `mpmc_stress` consumer backoff fix, `may_queue/CHANGES.md`
++`[Unreleased]` notes, and this handoff section (see "2026-12-28 spsc 1p1c
++benchmark placement and Backoff fix" below); other source matches
++`d038ab0`.
+ 
+ ## 2026-12-25 master state
+ 
+@@ -1285,7 +1287,7 @@ Investigation of the slow `bulk_1p1c_bench`/`bulk_4p4c_test` (~42/48 ms vs
+ 
+ The unconditional 64-spin small-batch delay added a large latency to sparse
+ `bulk_pop` calls (one item per call). It is now progress-gated in all four
+-queues (uncommitted working tree; see header):
++queues (committed in `d038ab0`):
+ 
+ - Shared helper in `lib.rs`: `delay_small_bulk_batch(len, limit, delay_hint,
+   progressed)` takes a per-queue `AtomicUsize` hint stored in the head cache
+@@ -1345,6 +1347,60 @@ queues (uncommitted working tree; see header):
+   cargo doc -p may_queue --no-deps` pass. `may_queue/CHANGES.md` `[Unreleased]`
+   and this handoff section are the doc updates.
+ 
++## 2026-12-28 spsc 1p1c benchmark placement and `Backoff` fix
 +
-+/// Sleep interval once the spin budget is exhausted.
-+const SLEEP_BACKOFF: Duration = Duration::from_micros(50);
++Investigating why `spsc::bench::multi_1p1c_test` looks slower on WSL2 than on
++the native Windows host showed the gap is thread placement (shared-core vs
++separate-core cache-line transfer), not queue code, and uncovered a
++benchmark-only `Backoff` reuse bug:
 +
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- enum BackendKind {
-     May,
-@@ -454,12 +460,15 @@ fn validate_item(item: &Item, producers: usize, queue: &Backend<Item>) {
-     }
- }
++- Measurements (1M items, default features): Windows i7-12700H (6 P-cores with
++  SMT + 8 E-cores), WSL2 on the same host, and the native Linux i7-12700K host
++  (8 P-cores with SMT + 4 E-cores, Linux 5.15.0-139-generic, 20 logical CPUs):
++
++| Case | Windows | WSL2 | Linux host |
++|---|---:|---:|---:|
++| `multi_1p1c_test` unpinned | 4.65-5.04 ms | 6.13-6.75 ms | 9.57-13.44 ms |
++| `bulk_pop_1p1c_bench` unpinned | 2.37 ms | 2.08 ms | 3.99-4.48 ms |
++| `single_thread_test` | 1.54 ns | 1.39 ns | 1.23-1.26 ns |
++| `multi_1p1c_test` pinned SMT siblings | 1.5-2.2 ms (probe), 2.58-2.78 ms (bench) | 7.7-7.9 ms (guest `0,1`) | 1.55-1.58 ms |
++| `multi_1p1c_test` pinned E-core pair | 2.5-4.2 ms (`12,13`) | — | 2.28 ms (`16,17`) |
++| `multi_1p1c_test` pinned different P cores | 4.5-16 ms (median ~10) | ~6.4-7.9 ms (any 2 vCPUs) | 9.7-15.8 ms |
++| `multi_1p1c_test` pinned one CPU | 4.6-5.0 ms | 4.0 ms | 11.8 ms |
++| `bulk_pop_1p1c_bench` pinned siblings | — | — | 1.18 ms |
++
++- Cause: the per-item cross-thread `published`/data cache-line traffic is
++  ~5-10x cheaper when both threads share L1/L2 (SMT siblings on a P-core, or
++  two E-cores sharing the cluster L2) than when they run on separate cores.
++  Windows 11's scheduler (Thread Director / hybrid aware, active migration)
++  averages ~4.7 ms unpinned; Linux 5.15 spreads the two runnable threads onto
++  different P-cores (probe: consumer CPU 0/8, producer 2/3/6/12) so it is the
++  slowest unpinned. WSL2 sees a synthetic 10-core x 2-thread topology that
++  does not reflect the host's 6 P-core + 8 E-core layout, and guest affinity
++  cannot create host SMT sharing (`taskset -c 0,1` is no faster than other
++  2-vCPU masks). Pinned to SMT siblings the Linux host matches Windows
++  (1.55 ms; `single_thread_test` 1.26 vs 1.54 ns), so the queue
++  implementation is not slower.
++- Benchmark bug fixed: `multi_1p1c_test` created one `Backoff` before the 1M
++  loop and never called `reset()` on success, so after 6 empty polls every
++  `None` called `yield_now()`/`sched_yield()`; when both threads time-slice
++  on one CPU the Linux host paid ~58k yields per iteration (~3 ms snooze time
++  and ~11.8 ms total vs 4.0 ms on WSL). The benchmark now calls
++  `backoff.reset()` after each successful pop, matching the fresh
++  backoff-per-pop behavior of the other queues' `block_pop` helpers.
++- Recommendation: treat unpinned 1p1c numbers as scheduler-placement
++  measurements; for apples-to-apples comparisons pin both threads to SMT
++  siblings (`taskset -c 0,1` on Linux, process affinity mask `0x3` on Windows)
++  or compare single-thread/bulk paths.
++- Benchmark/example backoff audit: all other queue benches pop via
++  `ScBlockPop::block_pop()`, which creates a fresh `Backoff` per call (no
++  persistent state), the bulk benches do not use `Backoff`, and the root `may`
++  benches do not use `Backoff`. A separate `mpmc_stress` example bug was fixed
++  too: the consumer's `empty_streak` only adva
+```
+
+**File**: `may_queue/CHANGES.md` (modified, +5/-0)
+```diff
+@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Add a per-block `published` count to `spsc` so `pop`/`bulk_pop` read the head block's published slot count instead of the producer-hot tail index; `READY_SPINS = 4` retries a just-published slot before the tail fallback, `published == BLOCK_SIZE` acts as a full-block (`HAS_NEXT`) hint for `bulk_pop`, and small bulk batches use the shared adaptive delay. Producer stores `tail.index` before `published` so the consumer cannot advance past the committed tail, and `inner_cache` clears the count before reusing a block
+ - Add `mpsc::Queue::bulk_pop_no_delay` (both backends) and use it from the scheduler's global-queue drain and `free_ev` cleanup; `spmc::Steal::steal_into` now uses the undelayed `bulk_pop` path too. The small-batch adaptive delay is intended for tight streaming bulk consumers and otherwise penalises latency-sensitive small-batch drains and work stealing
  
-+/// Backoff for poll loops: spin briefly, then sleep. Sleeping after the spin
-+/// budget avoids hammering `len()`: repeated head/tail loads from waiting
-+/// threads contend with active workers and can dominate the whole run.
- #[inline]
--fn spin_or_yield(streak: usize) {
--    if streak < 64 {
-+fn wait_backoff(streak: usize) {
-+    if streak < SPIN_LIMIT {
-         std::hint::spin_loop();
-     } else {
--        thread::yield_now();
-+        thread::sleep(SLEEP_BACKOFF);
-     }
- }
++### Fixed
++
++- Reset the `Backoff` after each successful pop in the `spsc` `multi_1p1c_test` benchmark so empty-poll bursts do not leave it calling `yield_now()` on every miss (matching the fresh backoff per pop used by the other queue benchmarks)
++- Fix the `mpmc_stress` example's consumer empty-poll backoff: advance `empty_streak` on every empty poll so the spin-then-sleep ladder actually sleeps after `SPIN_LIMIT` spins, and use a separate streak for the 4-empty shutdown check after producers finish
++
+ ## [0.3.1] - 2026-12-25
  
-@@ -495,7 +504,7 @@ fn producer_worker(shared: Arc<Shared>, idx: usize, producer: usize, seed: u64)
-                 if shared.stopping() || shared.stop_producers.load(Ordering::Relaxed) {
-                     break;
-                 }
--                spin_or_yield(wait_streak);
-+                wait_backoff(wait_streak);
-                 wait_streak = wait_streak.saturating_add(1);
-             }
-         }
-@@ -549,7 +558,7 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+ Performance, `const` initialization, and robustness release. Adds `mpmc`, makes
+```
+
+**File**: `may_queue/examples/mpmc_stress.rs` (modified, +9/-4)
+```diff
+@@ -542,6 +542,7 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+     let mut popped_sums = vec![0u64; shared.producers];
+     let mut stored_ops = 0u64;
+     let mut empty_streak = 0usize;
++    let mut done_empty_streak = 0usize;
+ 
+     loop {
+         if shared.stopping() {
+@@ -553,15 +554,17 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+             let batch = queue.bulk_pop();
+             if batch.is_empty() {
+                 if shared.producers_done.load(Ordering::Relaxed) {
+-                    empty_streak += 1;
+-                    if empty_streak >= 4 {
++                    done_empty_streak += 1;
++                    if done_empty_streak >= 4 {
                          break;
                      }
                  }
--                spin_or_yield(empty_streak);
-+                wait_backoff(empty_streak);
+                 wait_backoff(empty_streak);
++                empty_streak = empty_streak.saturating_add(1);
                  continue;
              }
              empty_streak = 0;
-@@ -594,7 +603,7 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
++            done_empty_streak = 0;
+             bulk_ops += 1;
+             ops += 1;
+             let mut last_p = OP_NONE;
+@@ -585,6 +588,7 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+             match queue.pop() {
+                 Some(item) => {
+                     empty_streak = 0;
++                    done_empty_streak = 0;
+                     validate_item(&item, shared.producers, queue);
+                     let p = item.producer as usize;
+                     popped_counts[p] += 1;
+@@ -598,12 +602,13 @@ fn consumer_worker(shared: Arc<Shared>, idx: usize, consumer: usize, seed: u64)
+                 }
+                 None => {
+                     if shared.producers_done.load(Ordering::Relaxed) {
+-                        empty_streak += 1;
+-                        if empty_streak >= 4 {
++                        done_empty_streak += 1;
++                        if done_empty_streak >= 4 {
                              break;
                          }
                      }
--                    spin_or_yield(empty_streak);
-+                    wait_backoff(empty_streak);
+                     wait_backoff(empty_streak);
++                    empty_streak = empty_streak.saturating_add(1);
                      continue;
                  }
              }
+```
+
+**File**: `may_queue/src/spsc.rs` (modified, +4/-1)
+```diff
+@@ -928,7 +928,10 @@ mod bench {
+             for i in 0..total_work {
+                 let v = loop {
+                     match rx.pop() {
+-                        Some(v) => break v,
++                        Some(v) => {
++                            backoff.reset();
++                            break v;
++                        }
+                         None => backoff.snooze(),
+                     }
+                 };
 ```
 
 #### Recent Merged Pull Requests:
@@ -2642,13 +2606,13 @@ Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. queue): add undelayed bulk_pop for scheduler and work stealing
+## X. queue): fix lazy head-block init data race found by Miri
 
 **RULE**:
 When implementing operations in `docs/queue_handoff.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf0772a8`: queue): add undelayed bulk_pop for scheduler and work stealing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f8fc6c09`: queue): fix lazy head-block init data race found by Miri. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/queue_handoff.md`.
@@ -2656,31 +2620,49 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### `may` bench regression fix: undelayed `bulk_pop` paths (2026-12-26)
-
-- `cargo +nightly bench --bench lib` on `may` regressed after `1410cf3` once the
-  queue work landed. Alternating medians of saved bench binaries showed two
-  unrelated causes:
-  - `yield_bench` (19.6 -> 31.8 ms) and `smoke_bench` (2.40 -> 3.62 ms): fat
-    LTO stopped inlining `generator`'s `GeneratorImpl::resume` in the worker
-    loop after `be3683f`/`9f49cd1` (it flipped back at `7856d63`). The
-    out-of-line `resume` symbol is present in every slow binary and absent in
-    every fast one. Fixed by `generator-rs` master `5e6ed5c` (force-inline the
-    resume hot path); `may` now pins that generator rev.
-  - `smoke_bench_1` (6.05 -> 7.32 ms) and `spawn_bench` (0.92 -> ~1.5-1.8 ms):
-    the new small-batch delay in `mpsc::bulk_pop` (`668277f`, adjusted in
-    `9f49cd1`) pauses every small batch drained by `Scheduler::collect_global`,
-    and the `spmc::bulk_pop` delay (`7856d63`, raised to 64 spins in `358d68c`)
-    pauses `Steal::steal_into` batches. Each small batch paid 64 `spin_loop`
-    (`pause`) iterations on the scheduler path.
-- Fix: keep the delayed `bulk_pop` for tight streaming bulk consumers, bu
+Working tree (uncommitted): full-Miri data-race fix for lazy head-block
+initialization in `mpsc` (`legacy`/`ring`) and `spsc::Queue::peek`, clippy
+cleanups (`spmc/ring.rs`, `mpmc_stress.rs`), backend doc wording,
+`may_queue/CHANGES.md` `[Unreleased]` Fixed entry, and this handoff update;
+other source matches `98ebb85`.
+   backend gap vs origin no longer applies directly. Fresh Linux alternating
+   rounds of `legacy` vs crossbeam controls were recorded in the 2026-12-28
+   section below; Windows rounds (especially 1p1c) are still pending. The
+   `ring` backend stays behind the `ring` feature; its measured rows remain in
+   "mpsc performance". Keep `mpsc` `BLOCK_SHIFT` at 6. The small-batch
+   `bulk_pop` adaptive delay for both mpsc backends is committed
+   (`668277f`/`9f49cd1`/`d038ab0`, feature-gated in `98ebb85`).
+   producer is ahead. Fresh Linux alternating rounds of legacy on master are
+   recorded in the 2026-12-28 section below; Windows rounds are still worth
+   recording.
+   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed.
+   Re-verified 2026-12-28: full Miri found a data race in `mpsc` (legacy and
+   ring) and `spsc::Queue::peek` between the consumer
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Working tree (uncommitted): none; handoff updates since `d038ab0` are in
+`816312d` and `98ebb85`.
+   backend gap vs origin no longer applies directly. Run fresh alternating
+   rounds of `legacy` vs crossbeam controls on Linux and Windows (especially
+   Windows 1p1c) and record the numbers. The `ring` backend stays behind the
+   `ring` feature; its measured rows remain in "mpsc performance". Keep `mpsc`
+   `BLOCK_SHIFT` at 6. Working tree also carries the small-batch
+   `bulk_pop` adaptive delay for both mpsc backends (see below).
+   producer is ahead. Fresh multi-round benchmarks of legacy on master
+   (Linux + Windows) are still worth recording.
+   `atomic_option::tests::boxed_concurrent_hand_off` Miri failure is fixed;
+   `cargo +nightly miri test -p may_queue --lib` and
+   `cargo +nightly miri test -p may_queue --test block_alloc_stack` pass
+   (re-verify after `527ae5e`/`3216652`/`7d67f9b`). Ring wrap tests require
+   `--features ring` and live at `mpsc::ring::tests::index_wrap` /
+   `spmc::ring::tests::index_wrap` (verified on this checkout). The default
+   legacy packed-pointer backends carry the accepted provenance/ABA caveat
+   documented in their module docs.
+6. **`mpsc_li
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf0772a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f8fc6c09` are properly handled with clean fallback behavior.

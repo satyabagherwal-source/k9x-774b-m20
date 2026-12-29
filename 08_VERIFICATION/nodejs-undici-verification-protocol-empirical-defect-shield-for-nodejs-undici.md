@@ -4,22 +4,22 @@
 {
   "source_repository": "nodejs/undici",
   "source_url": "https://github.com/nodejs/undici",
-  "source_version": "fa3bee44",
+  "source_version": "b749f194",
   "license": "MIT",
-  "timestamp": "2026-12-21T09:54:22.740Z",
+  "timestamp": "2026-12-29T12:08:57.122Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nodejs-undici",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `fa3bee44`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T09:54:22.740Z`  
+> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `b749f194`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T12:08:57.122Z`  
 > **Learning ID**: `learn-github-nodejs-undici`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nodejs/undici` (Commit: `fa3bee44`)
+- **Target Repository**: `nodejs/undici` (Commit: `b749f194`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T09:54:20.824Z  
+> **Harvest Timestamp**: 2026-12-29T12:08:53.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An HTTP/1.1 client, written from scratch for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7850 stars
+- **Stars / Engagement**: 7853 stars
 
 ---
 
@@ -714,413 +714,644 @@ await run()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5cacdd1` (2026-12-16)
-**Commit Message**: fix(decompress): accept raw deflate responses (#6381)
+### Incident Patch 1: `c0b7e00b` (2026-12-21)
+**Commit Message**: fix(cache): add response delay to corrected age value (#5659)
 
-* fix(decompress): accept raw deflate responses
+* fix(cache): add response delay to corrected age value
 
-Some servers send raw DEFLATE with `Content-Encoding: deflate`, causing `interceptors.decompress()` to fail with `Z_DATA_ERROR` on responses that `fetch()` can read. Share Fetch's format detection with the interceptor so each deflate stage can choose its decoder from its first non-empty chunk.
+RFC 9111 section 4.2.3 computes a stored response's initial age from
 
-Pause the inner zlib stream when the readable buffer fills and resume it when the consumer asks for more data. Otherwise an unread Fetch response can buffer the entire decompressed body.
+  response_delay        = response_time - request_time
+  corrected_age_value   = age_value + response_delay
+  corrected_initial_age = max(apparent_age, corrected_age_value)
 
-Wait for zlib to finish before signaling the end of the decoded response. This preserves the interceptor's rejection of truncated zlib trailers while allowing Fetch to keep its more permissive flush settings.
+CacheHandler captured a single timestamp at response-header time and computed
+max(apparentAge, resAge), so response_delay was always zero and corrected_age_value
+reduced to the bare Age the origin sent.
 
-Refs: https://github.com/jsdom/jsdom/issues/1981
-Fixes: https://github.com/nodejs/undici/issues/6275
+The delay matters because the Age an origin reports is already out of date by the
+time the response finishes arriving. Dropping it stores a slow response as younger
+than it is, and a response near its freshness boundary is then served after it has
+actually expired. Against an origin reporting Age: 100 that takes 3 seconds to
+respond, the cache served an age of 100 where the RFC requires at least 103.
 
-Co-authored-by: GPT-6.3 Astra · Extra High <[REDACTED_EMAIL]>
+onRequestStart now records the request time, and the correction adds the resulting
+delay. The field resets on every onRequestStart so a retried or redirected request
+measures its own delay. A missing Age is treated as age_value
 
-* test(fetch): cover backpressure for unread deflate bodies
-
-Check that both raw and zlib-wrapped deflate streams buffer less than 1 MiB while unread and deliver the full 16 MiB once consumption starts.
-
-Refs: https://github.com/nodejs/u
-
-**File**: `docs/docs/api/Interceptors.md` (modified, +3/-2)
+**File**: `lib/handler/cache-handler.js` (modified, +24/-1)
 ```diff
-@@ -199,8 +199,9 @@ const agent = new Agent().compose(
- ## `interceptors.decompress([opts])`
- 
- Automatically decompresses response bodies encoded with `gzip`, `x-gzip`,
--`br` (Brotli), `deflate`, or `zstd`. Any other coding, including `compress`
--and `x-compress`, is left untouched, matching `fetch()`. As required by
-+`br` (Brotli), `deflate`, or `zstd`. Like `fetch()`, the interceptor accepts both
-+zlib-wrapped and raw DEFLATE streams for `Content-Encoding: deflate`.
-+Any other coding, including `compress` and `x-compress`, is left untouched. As required by
- [RFC 9659](https://www.rfc-editor.org/rfc/rfc9659.html), a `zstd` frame that
- requires a window size larger than 8 MB fails to decode.
- 
-```
-
-**File**: `lib/core/inflate.js` (added, +62/-0)
-```diff
-@@ -0,0 +1,62 @@
-+'use strict'
-+
-+const { Duplex } = require('node:stream')
-+const zlib = require('node:zlib')
-+
-+// Some servers omit the zlib wrapper for `Content-Encoding: deflate` (RFC 9110 §8.4.1.2).
-+// Choose the decoder from the first non-empty chunk of this decoding stage.
-+class InflateStream extends Duplex {
-+  #options
-+  #inflate
-+
-+  constructor (options) {
-+    super()
-+    this.#options = options
-+  }
-+
-+  #getInflater (firstByte) {
-+    if (!this.#inflate) {
-+      // The low nibble of the zlib header is the compression method (8 for DEFLATE).
-+      // For empty input, let zlib apply the caller's `finishFlush` policy.
-+      const inflate = firstByte === undefined || (firstByte & 0x0F) === 0x08
-+        ? zlib.createInflate(this.#options)
-+        : zlib.createInflateRaw(this.#options)
-+      this.#inflate = inflate
-+      inflate.on('data', chunk => {
-+        if (!this.push(chunk)) {
-+          inflate.pause()
-+        }
-+      })
-+      // Only end the readable side once zlib has flushed and checked the trailer.
-+      inflate.on('end', () => this.push(null))
-+      inflate.on('error', err => this.destroy(err))
-+    }
-+    return this.#inflate
-+  }
-+
-+  _read () {
-+    this.#inflate?.resume()
-+  }
-+
-+  _write (chunk, encoding, callback) {
-+    if (chunk.length === 0) {
-+      callback()
-+      return
-+    }
-+    this.#getInflater(chunk[0]).write(chunk, encoding, callback)
-+  }
-+
-+  _final (callback) {
-+    this.#getInflater().end(callback)
-+  }
-+
-+  _destroy (err, callback) {
-+    this.#inflate?.destroy()
-+    callback(err)
-+  }
-+}
-+
-+/** @param {zlib.ZlibOptions} [options] */
-+module.exports = function createInflate (options) {
-+  return new InflateStream(options)
-+}
-```
-
-**File**: `lib/interceptor/decompress.js` (modified, +6/-5)
-```diff
-@@ -1,13 +1,14 @@
- 'use strict'
- 
--const { createInflate, createGunzip, createBrotliDecompress, createZstdDecompress, constants } = require('node:zlib')
-+const { createGunzip, createBrotliDecompress, createZstdDecompress, constants } = require('node:zlib')
- const { pipeline, Transform: TransformStream } = require('node:stream')
-+const createInflate = require('../core/inflate')
- const { InvalidArgumentError, ResponseExceededMaxSizeError } = require('../core/errors')
- const DecoratorHandler = require('../handler/decorator-handler')
- 
- /** @typedef {import('node:stream').Transform} Transform */
- /** @typedef {import('node:stream').Transform} Controller */
--/** @typedef {Transform&import('node:zlib').Zlib} DecompressorStream */
-+/** @typedef {import('node:stream').Duplex} DecompressorStream */
- 
- class DecompressController {
-   #onPause
-@@ -114,7 +115,7 @@ function createMaxSizeLimiter (maxSize) {
-  */
- 
- class DecompressHandler extends DecoratorHandler {
--  /** @type {Transform[]} */
-+  /** @type {DecompressorStream[]} */
-   #decompressors = []
-   /** @type {Record<string, string | string[]> | undefined} */
-   #trailers
-@@ -286,7 +287,7 @@ class DecompressHandler extends DecoratorHandler {
-    * Creates a chain of decompressors for multiple content encodings
-    *
-    * @param {string} encodings - Comma-separated list of content encodings
--   * @returns {Array<Transform>} - Array of decompressor and limiting streams
-+   * @returns {Array<DecompressorStream>} - Array of decompressor and limiting streams
-    * @throws {Error} - If the number of content-encodings exceeds the maximum allowed
+@@ -267,6 +267,15 @@ class CacheHandler {
     */
-   #createDecompressionChain (encodings) {
-@@ -318,7 +319,7 @@ class DecompressHandler extends DecoratorHandler {
-       return decompressors
+   #history
+ 
++  /**
++   * Time the request was sent, used for the response_delay term of RFC 9111's
++   * corrected_age_value. Reset on every onRequestStart so a retried or redirected
++   * request measures its own delay rather than the first attempt's.
++   *
++   * @type {number | undefined}
++   */
++  #requestTime
++
+   /**
+    * Called when a validating (304) response does not identify the same
+    * representation as the cached value, so the cached body must not be reused
+@@ -293,6 +302,7 @@ class CacheHandler {
+   onRequestStart (controller, context) {
+     this.#writeStream?.destroy()
+     this.#writeStream = undefined
++    this.#requestTime = Date.now()
+     this.#downstreamController = new CacheController(controller)
+     // The redirect handler threads the list of visited URLs through the
+     // handler-chain context. Keep a reference to it (it is mutated as redirects
+@@ -450,7 +460,20 @@ class CacheHandler {
      }
  
--    /** @type {Transform[]} */
-+    /** @type {DecompressorStream[]} */
-     const streams = []
-     for (let i = 0; i < decompressors.length; i++) {
-       streams.push(decompressors[i])
+     const apparentAge = resDate ? Math.max(0, now - resDate.getTime()) : 0
+-    const currentAge = Math.max(apparentAge, resAge ?? 0)
++
++    // https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2.3
++    //   response_time       = now
++    //   request_time        = when this request was sent
++    //   response_delay      = response_time - request_time
++    //   corrected_age_value = age_value + response_delay
++    // where age_value is 0 if there is no Age header. The delay matters because the
++    // Age the origin reported was already stale by the time it reached us. Without
++    // the correction a response that took several seconds to arrive is stored as
++    // that much younger than it really is, and a cache near its freshness boundary
++    // serves it past expiry.
++    const responseDelay = this.#requestTime !== undefined ? Math.max(0, now - this.#requestTime) : 0
++    const correctedAgeValue = (resAge ?? 0) + responseDelay
++    const currentAge = Math.max(apparentAge, correctedAgeValue)
+ 
+     const hasValidator =
+       (typeof resHeaders.etag === 'string' && isEtagUsable(resHeaders.etag)) ||
 ```
 
-**File**: `lib/web/fetch/util.js` (modified, +1/-51)
+**File**: `test/interceptors/cache-corrected-age.js` (added, +130/-0)
 ```diff
-@@ -1,7 +1,6 @@
- 'use strict'
- 
--const { Transform } = require('node:stream')
--const zlib = require('node:zlib')
-+const createInflate = require('../../core/inflate')
- const { redirectStatusSet, referrerPolicyTokens, badPortsSet } = require('./constants')
- const { getGlobalOrigin } = require('./global')
- const { collectAnHTTPQuotedString, parseMIMEType } = require('./data-url')
-@@ -1241,55 +1240,6 @@ function buildContentRange (rangeStart, rangeEnd, fullLength) {
-   return contentRange
- }
- 
--// A Stream, which pipes the response to zlib.createInflate() or
--// zlib.createInflateRaw() depending on the first byte of the Buffer.
--// If the lower byte of the first byte is 0x08, then the stream is
--// interpreted as a zlib stream, otherwise it's interpreted as a
--// raw deflate stream.
--class InflateStream extends Transform {
--  #zlibOptions
--
--  /** @param {zlib.ZlibOptions} [zlibOptions] */
--  constructor (zlibOptions) {
--    super()
--    this.#zlibOptions = zlibOptions
--  }
--
--  _transform (chunk, encoding, callback) {
--    if (!this._inflateStream) {
--      if (chunk.length === 0) {
--        callback()
--        return
--      }
--      this._inflateStream = (chunk[0] & 0x0F) === 0x08
--        ? zlib.createInflate(this.#zlibOptions)
--        : zlib.createInflateRaw(this.#zlibOptions)
--
--      this._inflateStream.on('data', this.push.bind(this))
--      this._inflateStream.on('end', () => this.push(null))
--      this._inflateStream.on('error', (err) => this.destroy(err))
--    }
--
--    this._inflateStream.write(chunk, encoding, callback)
--  }
--
--  _final (callback) {
--    if (this._inflateStream) {
--      this._inflateStream.end()
--      this._inflateStream = null
--    }
--    callback()
--  }
--}
--
--/**
-- * @param {zlib.ZlibOptions} [zlibOptions]
-- * @returns {InflateStream}
-- */
--function createInflate (zlibOptions) {
--  return new InflateStream(zlibOptions)
--}
--
- /**
-  * @see https://fetch.spec.whatwg.org/#concept-header-extract-mime-type
-  * @param {import('./headers').HeadersList} headers
-```
-
-**File**: `test/fetch/util.js` (modified, +20/-0)
-```diff
-@@ -1,6 +1,7 @@
- 'use strict'
- 
- const { describe, test } = require('node:test')
-+const zlib = require('node:zlib')
- const util = require('../../lib/web/fetch/util')
- const { HeadersList } = require('../../lib/web/fetch/headers')
- 
-@@ -310,3 +311,22 @@ describe('isOriginIPPotentiallyTrustworthy()', () => {
-     })
-   })
- })
+@@ -0,0 +1,130 @@
++'use strict'
 +
-+describe('createInflate', () => {
-+  for (const [name, deflate] of [['zlib', zlib.deflateSync], ['raw', zlib.deflateRawSync]]) {
-+    test(`buffers a bounded amount when not read (${name} deflate)`, async (t) => {
-+      const size = 16 * 1024 * 1024
-+      const inflate = util.createInflate()
-+      inflate.end(deflate(Buffer.alloc(size)))
++const { createServer } = require('node:http')
++const { describe, test, after } = require('node:test')
++const { once } = require('node:events')
++const { strictEqual } = require('node:assert')
++const FakeTimers = require('@sinonjs/fake-timers')
++const { Client, interceptors } = require('../../index')
 +
-+      await new Promise((resolve) => setTimeout(resolve, 100))
-+      t.assert.ok(inflate.readableLength < 1024 * 1024, `buffered ${inflate.readableLength} bytes`)
++// RFC 9111 section 4.2.3 computes a stored response's initial age as
++//
++//   response_delay        = response_time - request_time
++//   corrected_age_value   = age_value + response_delay
++//   corrected_initial_age = max(apparent_age, corrected_age_value)
++//
++// The response_delay term exists because the Age an origin reports was already out
++// of date by the time the response finished arriving. Dropping it stores a slow
++// response as younger than it is, so a cache sitting near its freshness boundary
++// keeps serving after the response has actually expired.
++//
++// The response delay is injected by advancing a fake clock inside the origin handler,
++// which runs after the request was sent (fixing request_time) and before the response
++// is received (fixing response_time). That makes the delay exact and deterministic
++// rather than a real timer, which is flaky under load.
++describe('Cache Interceptor - corrected age value', () => {
++  test('adds the response delay to the origin Age header', async () => {
++    const clock = FakeTimers.install({ toFake: ['Date'] })
++    const delayMs = 2000
++    const upstreamAge = 100
 +
-+      let total = 0
-+      for await (const chunk of inflate) {
-+        total += chunk.length
-+      }
-+      t.assert.strictEqual(total, size)
++    const server = createServer({ joinDuplicateHeaders: true }, (_, res) => {
++      clock.tick(delayMs) // the response arrives delayMs after the request was sent
++      res.setHeader('cache-control', 'public, max-age=600')
++      res.setHeader('age', String(upstreamAge))
++      res.setHeader('date', new Date().toUTCString())
++      res.end('asd')
++    }).listen(0)
++
++    const client = new Client(`http://localhost:${server.address().port}`)
++      .compose(interceptors.cache())
++
++    after(async () => {
++      server.close()
++      await client.close()
++      clock.uninstall()
 +    })
-+  }
-+})
-```
-
-**File**: `test/interceptors/decompress.js` (modified, +37/-1)
-```diff
-@@ -4,7 +4,7 @@ const { test, after } = require('node:test')
- const assert = require('node:assert/strict')
- const { createServer } = require('node:http')
- const { once } = require('node:events')
--const { createGzip, createDeflate, createBrotliCompress, createZstdCompress, deflateSync, gzipSync } = require('node:zlib')
-+const { createGzip, createDeflate, createBrotliCompress, createZstdCompress, deflateRawSync, deflateSync, gzipSync } = require('node:zlib')
- const { tspl } = require('@matteo.collina/tspl')
- 
- const { Client, DecoratorHandler, errors, getGlobalDispatcher, setGlobalDispatcher, request, interceptors } = require('../..')
-@@ -345,6 +345,37 @@ test('should decompress deflate response', async t => {
-   await t.completed
- })
- 
-+function decompressDeflate (...chunks) {
-+  const output = []
-+  const { promise, resolve, reject } = Promise.withResolvers()
-+  const { controller, sourceHandler } = createControlledDispatch({
-+    onResponseStart () {},
-+    onResponseData (controller, chunk) { output.push(chunk) },
-+    onResponseEnd () { resolve(Buffer.concat(output)) },
-+    onResponseError (controller, err) { reject(err) }
++
++    await once(server, 'listening')
++
++    const first = await client.request({ origin: 'localhost', method: 'GET', path: '/' })
++    await first.body.text()
++
++    const second = await client.request({ origin: 'localhost', method: 'GET', path: '/' })
++    await second.body.text()
++
++    // corrected_initial_age = age_value + response_delay = 100 + 2 = 102, and no time
++    // passes between caching and serving, so the served age is exactly that.
++    strictEqual(Number(second.headers.age), upstreamAge + delayMs / 1000)
 +  })
-+  sourceHandler.onResponseStart(controller, 200, { 'content-encoding': 'deflate' }, 'OK')
-+  for (const chunk of chunks) {
-+    sourceHandler.onResponseData(controller, chunk)
-+  }
-+  sourceHandler.onResponseEnd(controller, {})
-+  return promise
-+}
 +
-+for (const [format, compress] of [['zlib-wrapped', deflateSync], ['raw', deflateRawSync]]) {
-+  test(`should detect ${format} deflate from the first non-empty chunk`, async () => {
-+    const data = Buffer.from('This response is compressed with deflate.')
-+    const compressed = compress(data)
-+    const body = await decompressDeflate(Buffer.alloc(0), compressed.subarray(0, 1), compressed.subarray(1))
-+    assert.deepEqual(body, data)
++  test('ages a response without an Age header by the response delay alone', async () => {
++    // RFC 9111 treats a missing Age header as age_value = 0, so corrected_age_value
++    // reduces to the response delay itself and must not be counted twice.
++    const clock = FakeTimers.install({ toFake: ['Date'] })
++    const delayMs = 1000
++
++    const server = createServer({ joinDuplicateHeaders: true }, (_, res) => {
++      clock.tick(delayMs)
++      res.setHeader('cache-control', 'public, max-age=600')
++      res.setHeader('date', new Date().toUTCString())
++      res.end('asd')
++    }).listen(0)
++
++    const client = new Client(`http://localhost:${server.address().port}`)
++      .compose(interceptors.cache())
++
++    after(async () => {
++      server.close()
++      await client.close()
++      clock.uninstall()
++    })
++
++    await once(server, 'listening')
++
++    const first = await client.request({ origin: 'localhost', method: 'GET', path: '/' })
++    await first.body.text()
++
++    const second = await client.request({ origin: 'localhost', method: 'GET', path: '/' })
++    await second.body.text()
++
++    strictEqual(Number(second.headers.age), delayMs / 1000)
 +  })
-+}
 +
-+test('should reject a truncated zlib trailer after the compressed input ends', async () => {
-+  const compressed = deflateSync('truncated').subarray(0, -2)
-+  await assert.rejects(decompressDeflate(compressed), { code: 'Z_BUF_ERROR' })
-+})
++  test('serves a cache miss once the corrected age exceeds max-age', async () => {
++    // The point of the correction. max-age is 3 and the origin reports an age of 2,
++    // so an uncorrected cache stores this as fresh for another second. Adding the
++    // 2 second response delay puts the corrected age at 4, already past max-age, so
++    // the entry must not be reused.
++    const clock = FakeTimers.install({ toFake: ['Date'] })
++    let requestsToOrigin = 0
 +
- test('should decompress brotli response', async t => {
-   t = tspl(t, { plan: 3 })
- 
-@@ -1122,6 +1153,11 @@ for (const { name, contentEncoding, compress } of [
-     name: 'chained decoders',
-     contentEncoding: 'gzip, deflate',
-     compress: payload => deflateSync(gzipSync(payload))
-+  },
-+  {
-+    name: 'raw deflate inside gzip',
-+    contentEncoding: 'deflate, gzip',
-+    compress: payload => gzipSync(deflateRawSync(payload))
-   }
- ]) {
-   test(`decompress backpressure delays ${name} completion after the final chunk`, { timeout: 5000 }, async () => {
++    const server = createServer({ joinDuplicateHeaders: true }, (_, res) => {
++      requestsToOrigin++
++      clock.tick(2000)
++      res.setHeader('cache-control', 'public, max-age=3')
++      res.setHeader('age', '2')
++      res.setHeader('date', new Date().toUTCString())
++      res.end('asd')
++    }).listen(0)
++
++    const client = new Client(`http://localhost:${server.address().port}`)
++      .compose(interceptors.cache())
++
++    after(async () => {
++      server.close()
++      await client.close()
++      clock.uninstall()
++    })
++
++    await once(server, 'listening')
++
++    const first = await client.request({ origin: 'localhost', method: 'GET', path: '/' })
++    await first.body.text()
++    strictEqual(requests
 ```
 
 ---
 
-### Incident Patch 2: `fa3bee44` (2026-12-20)
-**Commit Message**: fix(types): add BalancedPool maxWeightPerServer and errorPenalty options (#6417)
+### Incident Patch 2: `b4bb7987` (2026-12-23)
+**Commit Message**: fix(stream): remove request-owned drain listener on writable completion (#5986)
 
-**File**: `test/types/balanced-pool.test-d.ts` (modified, +2/-0)
+**File**: `lib/api/api-stream.js` (modified, +8/-4)
 ```diff
-@@ -9,6 +9,8 @@ expectAssignable<BalancedPool>(new BalancedPool(new URL('http://localhost'), {})
- expectAssignable<BalancedPool>(new BalancedPool('', { factory: () => new Dispatcher() }))
- expectAssignable<BalancedPool>(new BalancedPool('', { factory: (origin, opts) => new Client(origin, opts) }))
- expectAssignable<BalancedPool>(new BalancedPool('', { connections: 1 }))
-+expectAssignable<BalancedPool>(new BalancedPool('', { maxWeightPerServer: 50, errorPenalty: 10 }))
-+expectAssignable<BalancedPool.Options>({ maxWeightPerServer: 50, errorPenalty: 10 })
- expectAssignable<BalancedPool>(new BalancedPool(['http://localhost:4242', 'http://www.nodejs.org']))
- expectAssignable<BalancedPool>(new BalancedPool([new URL('http://localhost:4242'), new URL('http://www.nodejs.org')], {}))
+@@ -167,12 +167,16 @@ class StreamHandler extends AsyncResource {
+       throw new InvalidReturnValueError('expected Writable')
+     }
+ 
++    const onDrain = () => controller.resume()
++
+     trackWritableLifecycle(res, (err, fromErrorEvent) => {
+-      const { callback, res, opaque, trailers, abort } = this
++      const { callback, res: writable, opaque, trailers, abort } = this
++
++      res.removeListener('drain', onDrain)
+ 
+       this.res = null
+-      if (err || !res?.readable) {
+-        util.destroy(res, fromErrorEvent ? undefined : err)
++      if (err || !writable?.readable) {
++        util.destroy(writable, fromErrorEvent ? undefined : err)
+       }
+ 
+       this.callback = null
+@@ -187,7 +191,7 @@ class StreamHandler extends AsyncResource {
+ 
+     this.responseStarted = true
+ 
+-    res.on('drain', () => controller.resume())
++    res.on('drain', onDrain)
+ 
+     this.res = res
  
 ```
 
-**File**: `types/balanced-pool.d.ts` (modified, +10/-1)
+**File**: `test/client-stream-drain-retention.js` (added, +178/-0)
 ```diff
-@@ -7,7 +7,7 @@ export default BalancedPool
- type BalancedPoolConnectOptions = Omit<Dispatcher.ConnectOptions, 'origin'>
- 
- declare class BalancedPool extends Dispatcher {
--  constructor (url: string | string[] | URL | URL[], options?: Pool.Options)
-+  constructor (url: string | string[] | URL | URL[], options?: BalancedPool.Options)
- 
-   addUpstream (upstream: string | URL): BalancedPool
-   removeUpstream (upstream: string | URL): BalancedPool
-@@ -28,3 +28,12 @@ declare class BalancedPool extends Dispatcher {
-     callback: (err: Error | null, data: Dispatcher.ConnectData) => void
-   ): void
- }
+@@ -0,0 +1,178 @@
++'use strict'
 +
-+declare namespace BalancedPool {
-+  export interface Options extends Pool.Options {
-+    /** The maximum weight any single upstream can reach. Default `100`. */
-+    maxWeightPerServer?: number;
-+    /** The amount by which an upstream's weight is decreased on a connection error and increased on a successful connection. Default `15`. */
-+    errorPenalty?: number;
++const assert = require('node:assert/strict')
++const { channel } = require('node:diagnostics_channel')
++const { once } = require('node:events')
++const { createServer, get } = require('node:http')
++const { createSecureServer } = require('node:http2')
++const { Writable } = require('node:stream')
++const { test } = require('node:test')
++const { setImmediate: nextTurn, setTimeout: delay } = require('node:timers/promises')
++
++const pem = require('@metcoder95/https-pem')
++const { Client } = require('..')
++
++test('api-stream.js / stream should release unread H2 buffers when a retained ServerResponse closes', { timeout: 10000, skip: !global.gc && 'requires --expose-gc' }, async t => {
++  let nativeReference
++  let firstSession
++  let reusedSession = false
++  let sessionCount = 0
++  let heldResponse
++  let browser = null
++  let client = null
++  const sessions = new Set()
++  const terminal = Promise.withResolvers()
++  const userDrain = () => {}
++  const created = channel('http2.client.stream.created')
++  const onCreated = ({ stream, headers }) => {
++    if (headers[':path'] === '/cancel') {
++      nativeReference = new WeakRef(stream)
++      firstSession = stream.session
++    } else {
++      reusedSession = stream.session === firstSession
++    }
 +  }
-+}
++  created.subscribe(onCreated)
++
++  const upstream = createSecureServer(await pem.generate({ opts: { keySize: 2048 } }))
++  upstream.on('session', session => {
++    sessionCount++
++    sessions.add(session)
++    session.on('error', () => {})
++    session.once('close', () => sessions.delete(session))
++  })
++  upstream.on('stream', (stream, headers) => {
++    stream.on('error', () => {})
++    stream.respond({ ':status': 200 })
++    if (headers[':path'] !== '/cancel') {
++      stream.end('healthy')
++      return
++    }
++    const chunk = Buffer.alloc(16 * 1024)
++    let remaining = 2 * 1024 * 1024
++    const write = () => {
++      while (!stream.destroyed && remaining > 0) {
++        remaining -= chunk.length
++        if (!stream.write(chunk)) {
++          stream.once('drain', write)
++          return
++        }
++      }
++      if (!stream.destroyed) stream.end()
++    }
++    write()
++  })
++
++  const downstream = createServer((request, response) => {
++    // The response deliberately outlives the request, as an application owner may.
++    heldResponse = response
++    // Force backpressure independently of the platform's socket buffer capacity.
++    response.cork()
++    response.on('drain', userDrain)
++    client.stream({ path: '/cancel', method: 'GET' }, () => response)
++      .then(() => terminal.resolve(null), error => terminal.resolve(error.code))
++  })
++
++  t.after(async () => {
++    created.unsubscribe(onCreated)
++    browser?.destroy()
++    heldResponse?.destroy()
++    firstSession?.destroy()
++    for (const session of sessions) session.destroy()
++    await client?.destroy()
++    downstream.closeAllConnections()
++    await Promise.all([closeServer(downstream), closeServer(upstream)])
++  })
++  await once(upstream.listen(0, '127.0.0.1'), 'listening')
++  client = new Client(`https://127.0.0.1:${upstream.address().port}`, {
++    allowH2: true,
++    connect: { rejectUnauthorized: false }
++  })
++  await once(downstream.listen(0, '127.0.0.1'), 'listening')
++  browser = get(`http://127.0.0.1:${downstream.address().port}`)
++  browser.on('error', () => {})
++  browser.on('response', response => {
++    response.on('error', () => {})
++    response.pause()
++  })
++
++  await waitFor(() => heldResponse?.writableNeedDrain && unreadBytes(nativeReference) > 0)
++  const unreadBeforeAbort = unreadBytes(nativeReference)
++  browser.destroy()
++  assert.equal(await bounded(terminal.promise), 'ERR_STREAM_PREMATURE_CLOSE')
++  await collect()
++  const unreadAfterTerminal = unreadBytes(nativeReference)
++  const ownedDrainCount = heldResponse.listeners('drain').filter(listener => listener !== userDrain).length
++
++  // This causal control changes only the retained response's request-owned listener.
++  // It must release the unread native stream without closing the reused H2 session.
++  removeRequestDrain(heldResponse, userDrain)
++  await collect()
++  const unreadAfterListenerRemoval = unreadBytes(nativeReference)
++  assert.equal(unreadAfterListenerRemoval, 0)
++  assert.deepEqual(heldResponse.listeners('drain'), [userDrain])
++
++  let healthyBody = ''
++  const healthy = new Writable({
++    write (chunk, encoding, callback) {
++      healthyBody += chunk.toString()
++      callback()
++    }
++  })
++  healthy.on('drain', userDrain)
++  await bounded(client.stream({ path: '/healthy', method: 'GET' }, () => healthy))
++  assert.equal(healthyBody, 'healthy')
++  assert.equal(reusedSession, true)
++  assert.equal(sessionCount, 1)
++  const healthyOwnedDrainCount = healthy.listeners('drain').filter(listener => listener !== userDrain).length
++
++  t.diagnostic(JSON.stringify({ unreadBeforeAbort, unreadAfterTerminal, unreadAfterListenerRemoval, ownedDrainCount, healthyOwnedDrainCount, s
+```
+
+**File**: `test/http2-abort-retention.js` (added, +138/-0)
+```diff
+@@ -0,0 +1,138 @@
++'use strict'
++
++const assert = require('node:assert/strict')
++const { channel } = require('node:diagnostics_channel')
++const { once } = require('node:events')
++const { createSecureServer } = require('node:http2')
++const { Writable } = require('node:stream')
++const { test } = require('node:test')
++const { setTimeout: delay } = require('node:timers/promises')
++
++const pem = require('@metcoder95/https-pem')
++const { Client } = require('..')
++
++test('should release unread H2 response streams and reuse their session when the destination closes under backpressure', { timeout: 8000 }, async t => {
++  const sessions = new Set()
++  let sessionCount = 0
++  let requests = 0
++  let firstNative
++  let firstSession
++  let reusedSession = false
++  const nativeClosed = Promise.withResolvers()
++  const clientSessionClosed = Promise.withResolvers()
++  const wroteResponse = Promise.withResolvers()
++  const bodyBytes = 256 * 1024
++  const observation = { bodyBytes, unreadBeforeAbort: 0, requests: 0, sessionCount: 0, reusedSession: false, abortedCode: null, healthyStatus: null, nativeClosed: false, gracefulClosed: false }
++  const created = channel('http2.client.stream.created')
++  const onCreated = ({ stream, headers }) => {
++    if (headers[':path'] === '/abort-retention') {
++      firstNative = new WeakRef(stream)
++      firstSession = stream.session
++      stream.once('close', () => {
++        observation.nativeClosed = true
++        nativeClosed.resolve()
++      })
++      firstSession.once('close', () => {
++        observation.gracefulClosed = true
++        clientSessionClosed.resolve()
++      })
++    } else if (headers[':path'] === '/healthy-retention') {
++      reusedSession = stream.session === firstSession
++    }
++  }
++  created.subscribe(onCreated)
++
++  const server = createSecureServer(await pem.generate({ opts: { keySize: 2048 } }))
++  server.on('error', () => {})
++  server.on('secureConnection', socket => socket.on('error', () => {}))
++  server.on('session', session => {
++    sessionCount++
++    sessions.add(session)
++    session.on('error', () => {})
++    session.once('close', () => sessions.delete(session))
++  })
++  server.on('stream', (stream, headers) => {
++    requests++
++    stream.on('error', () => {})
++    stream.respond({ ':status': 200 })
++    stream.end(headers[':path'] === '/abort-retention' ? Buffer.alloc(bodyBytes) : 'healthy')
++  })
++
++  let client = null
++  t.after(async () => {
++    observation.requests = requests
++    observation.sessionCount = sessionCount
++    observation.reusedSession = reusedSession
++    t.diagnostic(JSON.stringify(observation))
++    created.unsubscribe(onCreated)
++    firstSession?.destroy()
++    for (const session of sessions) session.destroy()
++    client?.destroy().catch(() => {})
++    if (server.listening) {
++      const closed = once(server, 'close')
++      server.close()
++      await bounded(closed, 1000, 'fixture cleanup timed out')
++    }
++  })
++  await once(server.listen(0, '127.0.0.1'), 'listening')
++  client = new Client(`https://127.0.0.1:${server.address().port}`, {
++    allowH2: true,
++    connect: { rejectUnauthorized: false }
++  })
++
++  const destination = new Writable({
++    highWaterMark: 1,
++    write (chunk, encoding, callback) {
++      wroteResponse.resolve()
++      // Leaving this write pending gives the consumer real backpressure.
++    }
++  })
++  const abortedResponse = client.stream({ path: '/abort-retention', method: 'GET' }, () => destination)
++    .then(() => null, error => error.code)
++  await bounded(wroteResponse.promise, 2000, 'response body did not reach destination')
++  const deadline = Date.now() + 2000
++  while ((observation.unreadBeforeAbort = unreadBytes(firstNative)) === 0 && Date.now() < deadline) {
++    await delay(10)
++  }
++  assert.ok(observation.unreadBeforeAbort > 0, 'the native response must contain unread bytes before abort')
++  destination.destroy()
++  observation.abortedCode = await bounded(abortedResponse, 1000, 'destination close did not settle the request')
++  assert.equal(observation.abortedCode, 'ERR_STREAM_PREMATURE_CLOSE')
++
++  let healthyBody = ''
++  const healthy = await bounded(client.stream({ path: '/healthy-retention', method: 'GET' }, ({ statusCode }) => {
++    observation.healthyStatus = statusCode
++    assert.equal(statusCode, 200)
++    return new Writable({
++      write (chunk, encoding, callback) {
++        healthyBody += chunk.toString()
++        callback()
++      }
++    })
++  }), 2000, 'healthy request did not settle')
++  assert.ok(healthy)
++  assert.equal(healthyBody, 'healthy')
++  assert.equal(requests, 2)
++  assert.equal(sessionCount, 1)
++  assert.equal(reusedSession, true)
++
++  await bounded(nativeClosed.promise, 1000, 'aborted native response remained attached after a healthy request')
++  firstSession.close()
++  await bounded(clientSessionClosed.promise, 1000, 'the reused H2 session did not close gracefully')
++})
++
++function unreadBytes (reference) {
++  return reference?.deref()?.readab
 ```
 
 ---
 
-### Incident Patch 3: `fb627074` (2026-12-16)
-**Commit Message**: fix(types): declare MockAgent isMockActive (#6355)
+### Incident Patch 3: `b749f194` (2026-12-28)
+**Commit Message**: build(deps-dev): bump rolldown from 1.5.1 to 1.6.0 (#6488)
 
-The getter is documented in docs/docs/api/MockAgent.md and exists at runtime, but was missing from the type declarations.
+Bumps [rolldown](https://github.com/rolldown/rolldown/tree/HEAD/packages/rolldown) from 1.5.1 to 1.6.0.
+- [Release notes](https://github.com/rolldown/rolldown/releases)
+- [Changelog](https://github.com/rolldown/rolldown/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rolldown/rolldown/commits/v1.6.0/packages/rolldown)
 
-Signed-off-by: vansharora21 <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: rolldown
+  dependency-version: 1.6.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+...
 
-**File**: `test/types/mock-agent.test-d.ts` (modified, +3/-0)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +72/-72)
 ```diff
-@@ -33,6 +33,9 @@ expectAssignable<MockAgent>(new MockAgent({}))
-   // activate
-   expectAssignable<void>(mockAgent.activate())
- 
-+  // isMockActive
-+  expectType<boolean>(mockAgent.isMockActive)
-+
-   // enableNetConnect
-   expectAssignable<void>(mockAgent.enableNetConnect())
-   expectAssignable<void>(mockAgent.enableNetConnect(''))
-```
-
-**File**: `types/mock-agent.d.ts` (modified, +2/-0)
-```diff
-@@ -21,6 +21,8 @@ declare class MockAgent<TMockAgentOptions extends MockAgent.Options = MockAgent.
-   deactivate (): void
-   /** Enables mocking in a MockAgent instance. When instantiated, a MockAgent is automatically activated. Therefore, this method is only effective after `MockAgent.deactivate` has been called. */
-   activate (): void
-+  /** `true` while mocking is active, `false` after `MockAgent.deactivate` has been called. */
-+  readonly isMockActive: boolean
-   /** Define host matchers so only matching requests that aren't intercepted by the mock dispatchers will be attempted. */
-   enableNetConnect (): void
-   enableNetConnect (host: string): void
+@@ -1589,9 +1589,9 @@
+       }
+     },
+     "node_modules/@oxc-project/types": {
+-      "version": "0.163.0",
+-      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz",
+-      "integrity": "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==",
++      "version": "0.164.0",
++      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.164.0.tgz",
++      "integrity": "sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==",
+       "dev": true,
+       "license": "MIT",
+       "funding": {
+@@ -1939,9 +1939,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-android-arm-eabi": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz",
+-      "integrity": "sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==",
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.6.0.tgz",
++      "integrity": "sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==",
+       "cpu": [
+         "arm"
+       ],
+@@ -1956,9 +1956,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-android-arm64": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz",
+-      "integrity": "sha512-ZGDeOW5VTJjqNGBccaRLQ2xCU8FmeZ/7uKLGt8ud2CrhCtOf77ejZvVqifZPfKDtVd3DLC+zRYuRj3VDpFcGbw==",
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.6.0.tgz",
++      "integrity": "sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1973,9 +1973,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-darwin-arm64": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz",
+-      "integrity": "sha512-rLXMSLD/YiQp+rvjB8lQZXILCLvt1fXTUkHF72tkCo0YaKA4zHD/L3KltDIWybiiFCixlfFeZxcC/wNnTNRzuA==",
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.6.0.tgz",
++      "integrity": "sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1990,9 +1990,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-darwin-x64": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz",
+-      "integrity": "sha512-0jj1HVC0M+ofl/6/URm/LtD3YvOhyUsVjBtVvJyaNE4OAY8xLTz7M0+25YxHTPV/ryiAyEvGOSv1HTnUNd2DXQ==",
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.6.0.tgz",
++      "integrity": "sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==",
+       "cpu": [
+         "x64"
+       ],
+@@ -2007,9 +2007,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-freebsd-x64": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.1.tgz",
+-      "integrity": "sha512-pkyga8EVQe6g6JlPm8Qsx1UQSPKKV56b3FsZi7Gwm6ojrZYgsuxiqLsFlFmTT3yy3IqIJKgG+NHfUwocCtODxg==",
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.6.0.tgz",
++      "integrity": "sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==",
+       "cpu": [
+         "x64"
+       ],
+@@ -2024,9 +2024,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.1.tgz",
+-      "integrity": "sha512-rZmS50ekyXBRBIiVCIV1PJT/JBnaON/5wTHJprgz1vXGo8c+MsFviaR0BV9oveelE+uc1pg3cW/nPBrTAk7lgQ==",
++      "version": "1.6.0",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.6.0.tgz",
++      "integrity": "sha512-8cKhSRoBx+lZlsSC2wLmxFYRZTdhFL9i2nbmX7X87yV3q0684LJuV/BGLXfegeLq5UDY4I4aaEiMkx3hRaZhlw==",
+       "cpu": [
+         "arm"
+       ],
+@@ -2041,9 +2041,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-linux-arm64-gnu": {
+-      "version": "1.5.1",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.5.1.tgz",
+-      "integrity": "sha512-vvm+sVfYdnlvOS4dnwQcbb073UofKXT/zKkexXfOpo1JvYfLjQZypfQoKNLCmuft1+T4uvcNvmJKVAPox2gXbQ==",
++      "version": "1.6.0",
++      "resolved": "https://regis
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6417** (2026-12-20): fix(types): add BalancedPool maxWeightPerServer and errorPenalty options (@vansharora21)
-- **PR #6415** (closed): fix(websocket): transition established WebSocket to CLOSING in failWebsocketConnection (@Shashankcodelover)
-- **PR #6414** (closed): perf(fetch): fast-path cached-source Response bodies (@61465)
-- **PR #6411** (closed): fix(websocket): stop delivering messages after connection failure (@furkanarslangray-design)
-- **PR #6408** (closed): fix(websocket): stop delivering frames after failWebsocketConnection (@alabahri)
-- **PR #6405** (closed): fix(websocket): handle rejected Blob reads in SendQueue without deadlocking (@onlineopti)
+- **PR #6488** (2026-12-28): build(deps-dev): bump rolldown from 1.5.1 to 1.6.0 (@dependabot[bot])
+- **PR #6487** (2026-12-28): build(deps-dev): bump node-forge from 1.4.5 to 1.5.0 (@dependabot[bot])
+- **PR #6483** (closed): perf(readable): avoid Buffer.concat when decoding multi-chunk UTF-8 text (@chafreaky)
+- **PR #6478** (closed): fix(fetch): destroy node stream when cancelling an unread body (@kanalia7355)
+- **PR #6464** (closed): fix(fetch): destroy a node stream when its unread body is cancelled (@pjborowiecki)
+- **PR #6460** (closed): fix(cache): keep response body readable after cache.add()/addAll() (@maxxhaj)
 
 ---
 
@@ -1140,34 +1371,54 @@ Signed-off-by: vansharora21 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. decompress): accept raw deflate responses
+## X. cache): add response delay to corrected age value
 
 **RULE**:
-When implementing operations in `docs/docs/api/Interceptors.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/handler/cache-handler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5cacdd1`: decompress): accept raw deflate responses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c0b7e00b`: cache): add response delay to corrected age value. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/api/Interceptors.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/handler/cache-handler.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-`br` (Brotli), `deflate`, or `zstd`. Like `fetch()`, the interceptor accepts both
-zlib-wrapped and raw DEFLATE streams for `Content-Encoding: deflate`.
-Any other coding, including `compress` and `x-compress`, is left untouched. As required by
+  /**
+   * Time the request was sent, used for the response_delay term of RFC 9111's
+   * corrected_age_value. Reset on every onRequestStart so a retried or redirected
+   * request measures its own delay rather than the first attempt's.
+   *
+   * @type {number | undefined}
+   */
+  #requestTime
+
+    this.#requestTime = Date.now()
+
+    // https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2.3
+    //   response_time       = now
+    //   request_time        = when this request was sent
+    //   response_delay      = response_time - request_time
+    //   corrected_age_value = age_value + response_delay
+    // where age_value is 0 if there is no Age header. The delay matters because the
+    // Age the origin reported was already stale by the time it reached us. Without
+    // the correction a response that took several seconds to arrive is stored as
+    // that much younger than it really is, and a cache near its freshness boundary
+    // serves it past expiry.
+    const responseDelay = this.#requestTime !== undefined ? Math.max(0, now - this.#requestTime) : 0
+    const correctedAgeValue = (resAge ?? 0) + responseDelay
+    const currentAge = Math.max(apparentAge, correctedAgeValue)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-`br` (Brotli), `deflate`, or `zstd`. Any other coding, including `compress`
-and `x-compress`, is left untouched, matching `fetch()`. As required by
+    const currentAge = Math.max(apparentAge, resAge ?? 0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5cacdd1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c0b7e00b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -60,9 +60,9 @@
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "lastChecked": "2026-12-27T23:32:39.073Z",
+    "lastChecked": "2026-12-29T12:08:58.676Z",
     "revisionIdentifier": "14df84ad",
-    "lastVerified": "2026-12-27T23:32:39.073Z"
+    "lastVerified": "2026-12-29T12:08:58.676Z"
   },
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T11:47:09.484Z",
-    "lastVerified": "2026-12-29T11:47:09.484Z",
+    "lastChecked": "2026-12-29T12:09:05.673Z",
+    "lastVerified": "2026-12-29T12:09:05.673Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-12-29T03:12:27.766Z",
+    "lastChecked": "2026-12-29T12:08:56.332Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2026-12-29T03:12:27.766Z"
+    "lastVerified": "2026-12-29T12:08:56.332Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -248,9 +248,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T10:40:53.126Z",
+    "lastChecked": "2026-12-29T12:09:01.019Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T10:40:53.126Z"
+    "lastVerified": "2026-12-29T12:09:01.019Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1774,11 +1774,21 @@
     "lastVerified": "2026-12-26T16:25:16.349Z"
   },
   "higress-group-higress": {
-    "name": "higress",
+    "name": "higress-group/higress",
     "officialUrl": "https://github.com/higress-group/higress",
-    "lastChecked": "2026-12-28T02:52:12.151Z",
-    "revisionIdentifier": "6bfed3cc",
-    "lastVerified": "2026-12-28T02:52:12.151Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T12:08:58.265Z",
+    "lastVerified": "2026-12-29T12:08:58.265Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-higress-group-higress",
+    "contentHash": "2c6fcb3e61b32769f92b7abb6ae7491f3da70f1db6f87a9967bc20b5828136e2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -5388,14 +5398,14 @@
     "officialUrl": "https://github.com/Xudong-Huang/may",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T10:40:44.587Z",
-    "lastVerified": "2026-12-27T10:40:44.587Z",
+    "lastChecked": "2026-12-29T12:08:50.707Z",
+    "lastVerified": "2026-12-29T12:08:50.707Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 6,
+    "contentHash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10404,5 +10414,29 @@
     "lastChecked": "2026-12-29T11:46:49.250Z",
     "revisionIdentifier": "b8f3dff0",
     "lastVerified": "2026-12-29T11:46:49.250Z"
+  },
+  "nodejs-undici": {
+    "name": "nodejs/undici",
+    "officialUrl": "https://github.com/nodejs/undici",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T12:08:53.868Z",
+    "lastVerified": "2026-12-29T12:08:53.868Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nodejs-undici",
+    "contentHash": "f7151b84123ff4548d0b75f081316ef7dcebfeff27eba9a89ca5b8fad0374dd3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nalexn-viewinspector": {
+    "name": "ViewInspector",
+    "officialUrl": "https://github.com/nalexn/ViewInspector",
+    "lastChecked": "2026-12-29T12:08:50.759Z",
+    "revisionIdentifier": "4d5e732c",
+    "lastVerified": "2026-12-29T12:08:50.759Z"
   }
 }

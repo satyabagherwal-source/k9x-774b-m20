@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T11:47:15.467Z",
+  "last_updated": "2026-12-29T12:09:20.080Z",
   "total_records": 4983,
   "domains": {
     "A": {
@@ -14059,8 +14059,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "2f3e78198e8c53f6c2751dce9530f5ebe5517b778b9494d00423ddd3e76c5d2c",
-      "created_at": "2026-12-27T10:40:46.880Z"
+      "content_hash": "a62919aa001e107678a2034b2522efa77aa76272f43642231d850ff15080279a",
+      "created_at": "2026-12-29T12:08:54.825Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -14095,8 +14095,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "426c0cf4e6be9d0bc4efaa5cb21064e3dfb17212dde8e7b3f918e61b19e70f3a",
-      "created_at": "2026-12-27T10:41:00.783Z"
+      "content_hash": "61451f2d96aa0a2f813b6c6d35a438a19c36abf613087dcc5c4aa498b06f89e2",
+      "created_at": "2026-12-29T12:09:07.522Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -27679,8 +27679,8 @@
       "title": "Technical Construction Intelligence: nodejs/undici Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-technical-construction-intelligence-nodejs-undici-core-invariants.md",
       "repository": "nodejs/undici",
-      "content_hash": "f9c2137cb7bbfa375559f3c9f523d5f02aca1dd751ba96f4310fe500f405d9c8",
-      "created_at": "2026-12-21T09:54:23.105Z"
+      "content_hash": "183d36371754c001e5172510145bdd4d19313ae7c0e8772a1563049277e776d9",
+      "created_at": "2026-12-29T12:08:57.776Z"
     },
     "domain_intelligence-technical-construction-intelligence-nodejs-undici-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nodejs-undici-learnings-core-invariants",
@@ -27688,8 +27688,8 @@
       "title": "Technical Construction Intelligence: nodejs-undici-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-learnings-technical-construction-intelligence-nodejs-undici-learni.md",
       "repository": "nodejs-undici-learnings",
-      "content_hash": "3a931294c455447e9481c15a07bd6a0f47c8d41c98787234810b8dbc8f1b618a",
-      "created_at": "2026-12-21T09:54:32.900Z"
+      "content_hash": "6c90f6ed561033cc0e9885f6e169f99b9b46227f9336774ff9e0c77685c0d45c",
+      "created_at": "2026-12-29T12:09:16.613Z"
     },
     "domain_intelligence-technical-construction-intelligence-axios-axios-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-axios-axios-core-invariants",
@@ -51738,8 +51738,8 @@
       "title": "Design Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-design-intelligence-higress-group-higress-core-invariants.md",
       "repository": "higress-group/higress",
-      "content_hash": "7899f6f912e61f99bc70df392263a6e14e6375fd6613c89ed1bad275beabd19d",
-      "created_at": "2026-11-29T18:30:19.734Z"
+      "content_hash": "112bb85519f36abf67b030d6add157def6e878d3ad97992b87e2c57c9e136d8b",
+      "created_at": "2026-12-29T12:09:02.069Z"
     },
     "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-higress-group-higress-learnings-core-invariants",
@@ -51747,8 +51747,8 @@
       "title": "Design Intelligence: higress-group-higress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-higress-group-higress-learnings-design-intelligence-higress-group-higress-learni.md",
       "repository": "higress-group-higress-learnings",
-      "content_hash": "a0d984936cb71f50a2ac625b13c8375fb26d9d91710b815feb785e7c2d4fafbc",
-      "created_at": "2026-11-28T20:05:51.235Z"
+      "content_hash": "a4f92deede81d479588950debd32944fd516435b73a24dbb39bb5d4bd59e18d2",
+      "created_at": "2026-12-29T12:09:20.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-shifthackz-sdai-kmp-learnings-core-invariants",

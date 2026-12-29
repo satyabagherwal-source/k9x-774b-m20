@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T11:47:05.456Z",
-  "total_cycles_completed": 21160,
-  "total_learnings_persisted": 21160,
-  "total_rules_promoted": 17763,
+  "last_updated": "2026-12-29T12:09:00.909Z",
+  "total_cycles_completed": 21163,
+  "total_learnings_persisted": 21163,
+  "total_rules_promoted": 17766,
   "history": [
-    {
-      "timestamp": "2026-12-28T06:34:58.488Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T06:35:02.804Z",
-      "repository": "momenbasel/PureMac",
-      "learningId": "learn-github-momenbasel-puremac",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T06:48:59.050Z",
-      "repository": "datalab-to/indra-ocr",
-      "learningId": "learn-huggingface-datalab-to-indra-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T06:49:01.563Z",
       "repository": "apache/maka",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T11:47:05.456Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T12:08:53.595Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T12:08:56.613Z",
+      "repository": "nodejs/undici",
+      "learningId": "learn-github-nodejs-undici",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T12:09:00.909Z",
+      "repository": "higress-group/higress",
+      "learningId": "learn-github-higress-group-higress",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

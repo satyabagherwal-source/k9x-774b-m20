@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "6bfed3cc",
+    "sourceVersion": "8345f1f6",
     "license": "Apache-2.0",
-    "contentHash": "fa1a14d2809a22f9059afa2a79c71b3dd2f7a295048582253897e42b6b7db8a3",
-    "lastHarvestedAt": "2026-12-11T07:39:23.693Z",
+    "contentHash": "2c6fcb3e61b32769f92b7abb6ae7491f3da70f1db6f87a9967bc20b5828136e2",
+    "lastHarvestedAt": "2026-12-29T12:09:00.899Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -5893,10 +5893,10 @@
     "repository": "Xudong-Huang/may",
     "platform": "github",
     "sourceUrl": "https://github.com/Xudong-Huang/may",
-    "sourceVersion": "52ef96d3",
+    "sourceVersion": "592a8cad",
     "license": "Apache-2.0",
-    "contentHash": "b70b36f21c509b107f75e480b85b83a53a5760c69de32254a7f3d1e962e46a3e",
-    "lastHarvestedAt": "2026-12-27T10:40:45.805Z",
+    "contentHash": "04527a4a3ebb3bc7cb90a01eaf069ab67ebaae66ab2c2e28e96ff091dd7cd376",
+    "lastHarvestedAt": "2026-12-29T12:08:53.585Z",
     "learningId": "learn-github-xudong-huang-may"
   },
   "rcbyr-keen-slider": {
@@ -9573,10 +9573,10 @@
     "repository": "nodejs/undici",
     "platform": "github",
     "sourceUrl": "https://github.com/nodejs/undici",
-    "sourceVersion": "fa3bee44",
+    "sourceVersion": "b749f194",
     "license": "MIT",
-    "contentHash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
-    "lastHarvestedAt": "2026-12-21T09:54:22.384Z",
+    "contentHash": "f7151b84123ff4548d0b75f081316ef7dcebfeff27eba9a89ca5b8fad0374dd3",
+    "lastHarvestedAt": "2026-12-29T12:08:56.603Z",
     "learningId": "learn-github-nodejs-undici"
   },
   "jordansinger-swiftui-kit": {
