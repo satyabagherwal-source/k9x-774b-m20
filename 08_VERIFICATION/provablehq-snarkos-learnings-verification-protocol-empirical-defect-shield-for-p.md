@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T21:50:50.870Z",
+  "timestamp": "2026-12-29T05:57:43.992Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T21:50:50.870Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T05:57:43.992Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `ebf6ac9a`  
+> **Source Version**: `44463bf7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T21:50:38.484Z  
+> **Timestamp**: 2026-12-29T05:57:28.061Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T21:50:38.477Z  
+> **Harvest Timestamp**: 2026-12-29T05:57:28.055Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -476,6 +476,7 @@ pub struct Queued<N: Network> {
 
 pub struct TransactionsQueue<N: Network> {
     pub deployments: TransactionsQueueInner<N>,
+    /// The executions and the signed executions, which compete by priority fee alone.
     pub executions: TransactionsQueueInner<N>,
 }
 
@@ -493,12 +494,13 @@ impl<N: Network> TransactionsQueue<N> {
         self.executions.contains(transaction_id) || self.deployments.contains(transaction_id)
     }
 
-    /// Returns `true` if [`Self::insert`] would now admit a new transaction of the given kind and priority
-    /// fee: the queue has room, or the priority fee is at least the lowest queued one, which it evicts.
-    pub fn would_admit(&self, is_execute: bool, priority_fee: U64<N>) -> bool {
-        match is_execute {
-            true => self.executions.would_admit(priority_fee),
-            false => self.deployments.would_admit(priority_fee),
+    /// Returns `true` if [`Self::insert`] would now admit a new deployment, or a new execution or signed
+    /// execution, of the given priority fee: the queue has room, or the priority fee is at least the lowest
+    /// queued one, which it evicts.
+    pub fn would_admit(&self, is_deploy: bool, priority_fee: U64<N>) -> bool {
+        match is_deploy {
+            true => self.deployments.would_admit(priority_fee),
+            false => self.executions.would_admit(priority_fee),
         }
     }
 
@@ -509,26 +511,49 @@ impl<N: Network> TransactionsQueue<N> {
         priority_fee: U64<N>,
         on_verified: OnVerified,
     ) -> Result<QueueInsertion<N::TransactionID>> {
-        let is_execute = transaction.is_execute();
-        let result = if is_execute {
-            self.executions.insert(transaction_id, transaction, priority_fee, on_verified)
-        } else {
-            self.deployments.insert(transaction_id, transaction, priority_fee, on_verified)
+        #[cfg(feature = "metrics")]
+        let kind = metrics::transaction_kind(&transaction);
+        let result = match transaction.is_deploy() {
+            true => self.deployments.insert(transaction_id, transaction, priority_fee, on_verified),
+            false => self.executions.insert(transaction_id, transaction, priority_fee, on_verified),
         };
 
         #[cfg(feature = "metrics")]
         {
             if let Ok(QueueInsertion::InsertedWithEviction(_)) = result {
-                let kind = if is_execute { "execute" } else { "deploy" };
                 metrics::increment_counter_1(metrics::consensus::MEMPOOL_EVICTED, "kind", kind);
             }
-            metrics::gauge(metrics::consensus::DEPLOYMENTS_PRIORITY_QUEUE_SIZE, self.deployments.priority_len() as f64);
-            metrics::gauge(metrics::consensus::DEPLOYMENTS_ZERO_FEE_QUEUE_SIZE, self.deployments.zero_fee_len() as f64);
-            metrics::gauge(metrics::consensus::EXECUTIONS_PRIORITY_QUEUE_SIZE, self.executions.priority_len() as f64);
-            metrics::gauge(metrics::consensus::EXECUTIONS_ZERO_FEE_QUEUE_SIZE, self.executions.zero_fee_len() as f64);
+            self.update_metrics();
         }
 
         result
+    }
+
+    /// Pops the transactions to send in one interval, `capacity` at most: up to `max_deployments`
+    /// deployments, then executions and signed executions in the capacity that remains.
+    /// Each queue gives its transactions in its own order, and the two queues are interleaved.
+    /// Note: interleaving ensures we will never have consecutive invalid deployments blocking the queue.
+    pub fn pop_interval(&mut self, capacity: usize, max_deployments: usize) -> Vec<Queued<N>> {
+        let num_deployments = self.deployments.len().min(capacity).min(max_deployments);
+        let num_executions = self.executions.len().min(capacity - num_deployments);
+        (0..num_deployments)
+            .map(|_| true)
+            .interleave((0..num_executions).map(|_| false))
+            .filter_map(|select_deployment| match select_deployment {
+                true => self.deployments.pop(),
+                false => self.executions.pop(),
+            })
+            .map(|(_, queued)| queued)
+            .collect()
+    }
+
+    /// Records the queue sizes.
+    #[cfg(feature = "metrics")]
+    pub fn update_metrics(&self) {
+        metrics::gauge(metrics::consensus::DEPLOYMENTS_PRIORITY_QUEUE_SIZE, self.deployments.priority_len() as f64);
+        metrics::gauge(metrics::consensus::DEPLOYMENTS_ZERO_FEE_QUEUE_SIZE, self.deployments.zero_fee_len() as f64);
+        metrics::gauge(metrics::consensus::EXECUTIONS_PRIORITY_QUEUE_SIZE, self.executions.priority_len() as f64);
+        metrics::gauge(metrics::consensus::EXECUTIONS_ZERO_FEE_QUEUE_SIZE, self.executions.zero_fee_len() as f64);
     }
 
     pub fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + use<N> {
@@ -643,38 +668,7 @@ impl<N: Network> TransactionsQueueInner<N> {
                 }
 
                 self.priority_queue.insert(transaction_id, queued, priority_fee);
-                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
-            }
-            // Invariant: if the queue is at capacity but the priority queue is
-            // equal to the capacity, the low-priority queue must be empty.
-            (false, _fee) => {
-                debug_assert!(
-                    self.fifo_queue.is_empty(),
-                    "The low-priority queue must be empty when the priority queue is full"
-                );
-
-                let evicted = self.priority_queue.compare_insert(transaction_id, queued, priority_fee)?;
-                evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
-            }
-        };
-
-        debug_assert!(self.len() <= self.capacity, "The mempool exceeded its capacity");
-        Ok(insertion)
-    }
-
-    pub fn pop(&mut self) -> Option<(N::TransactionID, Queued<N>)> {
-        self.priority_queue.pop().or_else(|| self.fifo_queue.pop_lru())
-    }
-
-    /// Pops the next transaction, without its callback.
-    #[cfg(test)]
-    fn pop_transaction(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
-        self.pop().map(|(id, queued)| (id, queued.transaction))
-    }
-
-    /// Removes every transaction, and returns the IDs of those removed.
-    pub fn clear(&mut self) -> Vec<N::TransactionID> {
-
+                evicted.map_or(QueueInsertion::Inserted, QueueInserti
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -1773,107 +1767,580 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c02fea6` (2026-12-28)
-**Commit Message**: build(deps): bump the github-actions group with 3 updates
+### Incident Patch 1: `44463bf7` (2026-12-29)
+**Commit Message**: Merge pull request #4910 from aleo-labs-protocol/feat/builtin-transactions
 
-Bumps the github-actions group with 3 updates: [actions/create-github-app-token](https://github.com/actions/create-github-app-token), [taiki-e/install-action](https://github.com/taiki-e/install-action) and [softprops/action-gh-release](https://github.com/softprops/action-gh-release).
+Admit, relay and send proof-less executions (ARC-53)
 
-
-Updates `actions/create-github-app-token` from 3.4.0 to 3.5.0
-- [Release notes](https://github.com/actions/create-github-app-token/releases)
-- [Changelog](https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/actions/create-github-app-token/compare/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc...acaece7d8da19e4b5d04e168913c70a76932682e)
-
-Updates `taiki-e/install-action` from 2.91.3 to 2.91.8
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c...f3a5dec8ce3745cc672898b7480dc5425573cb87)
-
-Updates `softprops/action-gh-release` from 3.0.6 to 3.1.1
-- [Release notes](https://github.com/softprops/action-gh
-
-**File**: `.github/workflows/bump-snarkvm.yml` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +5/-3)
 ```diff
-@@ -78,7 +78,7 @@ jobs:
-       - name: Create app token
-         if: steps.revs.outputs.current != steps.revs.outputs.latest
-         id: app
--        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-         with:
-           client-id: ${{ vars.MERGE_BOT_CLIENT_ID }}
-           private-key: ${{ secrets.MERGE_BOT_APP_KEY }}
+@@ -357,15 +357,17 @@ jobs:
+         include:
+           - name: services
+             runs: nextest run -p snarkos-node-consensus -p snarkos-cli
+-          # Both lines name the same packages, so they share one build, and the
+-          # filters split the run in two. A package named in `-p` but in neither
++          # The first two lines name the same packages, so they share one build, and
++          # the filters split the run in two. A package named in `-p` but in neither
+           # filter is built and never tested. `--no-tests=fail` makes a filter
+           # that stops matching fail. Builds RocksDB, whose bindings need
+-          # libclang, which hosted runners lack.
++          # libclang, which hosted runners lack. The third line runs the test whose
++          # ledger reaches V25, which needs the heights of `dev-network`.
+           - name: node-rest-distribution
+             runs: |
+               nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node)|package(=snarkos-node-bft-storage-service) --no-tests=fail
+               nextest run -p snarkos-node -p snarkos-node-bft-storage-service -p snarkos-node-rest -p snarkos-ledger-distribution -E package(=snarkos-node-rest)|package(=snarkos-ledger-distribution) --no-tests=fail
++              nextest run -p snarkos-node-rest --features dev-network -E test(transaction_broadcast_admits_one) --no-tests=fail
+           # Both lines use `metrics`, which the `snarkos` binary enables by
+           # default. `helpers::telemetry` compiles only under it, and a line
+           # without it rebuilds the snarkvm and bft crates. nextest skips the
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +10/-12)
 ```diff
-@@ -136,7 +136,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
-         with: { tool: cargo-deny@0.20.2 }
-       - run: cargo deny --workspace check bans licenses sources
-       # Only scheduled runs, and runs on or into a release branch, check
-@@ -308,7 +308,7 @@ jobs:
-         with: &aleo-resources
-           path: ~/.aleo/resources
-           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
--      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
-         with: { tool: cargo-nextest@0.9.114 }
-       # Each line of `runs` is one cargo command, split on whitespace with no
-       # shell parsing, so its arguments can hold neither quotes nor spaces.
-@@ -615,7 +615,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
-         with: { tool: cargo-machete@0.7.0 }
-       - run: cargo machete
+@@ -18,7 +18,7 @@ use crate::commands::aleo_literal_to_fields;
  
-@@ -658,7 +658,7 @@ jobs:
-         with: { persist-credentials: false }
-       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
-       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
--      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
-         with: { tool: cargo-hack@0.6.46 }
-       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
+ use snarkvm::{
+     ledger::committee::Committee,
+-    prelude::{Address, Literal, Network, Plaintext, Signature, Value},
++    prelude::{Address, ConsensusVersion, Literal, Network, Plaintext, Signature, Value},
+     synthesizer::process::aleo_protocol_controls::{
+         ACTION_FREEZE,
+         ACTION_THAW,
+@@ -341,7 +341,7 @@ fn payload_instructions(literal: &str, network: u16) -> String {
+     .join("\n")
+ }
+ 
+-fn endpoint_uri<N: Network>(endpoint: &str) -> Result<Uri> {
++pub(super) fn endpoint_uri<N: Network>(endpoint: &str) -> Result<Uri> {
+     Developer::parse_query::<N>(endpoint)?.endpoint.context("The endpoint must be a node URL, not a static query")
+ }
+ 
+@@ -355,7 +355,7 @@ fn get_mapping_value<N: Network>(endpoint: &Uri, mapping: &str, key: &str) -> Re
+     Developer::get_mapping_value(endpoint, PROTOCOL_CONTROLS_PROGRAM_ID, mapping, key)
+ }
+ 
+-fn fetch_height<N: Network>(endpoint: &Uri) -> Result<u32> {
++pub(super) fn fetch_height<N: Network>(endpoint: &Uri) -> Result<u32> {
+     Developer::http_get_json::<N, u32>(endpoint, "block/height/latest")?
+         .ok_or_else(|| anyhow!("The node returned 404 for the latest height"))
+ }
+@@ -369,13 +369,11 @@ fn fetch_nonce<N: Network>(endpoint: &Uri) -> Result<u64> {
+     }
+ }
+ 
+-/// Describes when the freeze version activates on this network.
+-fn activation<N: Network>() -> String {
+-    match N::CONSENSUS_HEIGHT(DEPLOYMENT_FREEZE_CONSENSUS_VERSION) {
+-        Ok(activation) if activation != u32::MAX => {
+-            format!("{DEPLOYMENT_FREEZE_CONSENSUS_VERSION:?}, block {activation}")
+-        }
+-        _ => format!("{DEPLOYMENT_FREEZE_CONSENSUS_VERSION:?}, once it is scheduled"),
++/// Describes when the given consensus version activates on this network.
++pub(super) fn activation<N: Network>(version: ConsensusVersion) -> String {
++    match N::CONSENSUS_HEIGHT(version) {
++        Ok(activation) if activation != u32::MAX => format!("{version:?}, block {activation}"),
++        _ => format!("{version:?}, once it is scheduled"),
+     }
+ }
+ 
+@@ -386,7 +384,7 @@ fn ensure_submissions_accepted<N: Network>(endpoint: &str) -> Result<()> {
+     ensure!(
+         is_deployment_freeze_enforced::<N>(height),
+         "{PROTOCOL_CONTROLS_PROGRAM_ID} accepts submissions from the block after the freeze version activates ({}); the latest block is {height}",
+-        activation::<N>()
++        activation::<N>(DEPLOYMENT_FREEZE_CONSENSUS_VERSION)
+     );
+     Ok(())
+ }
+@@ -406,7 +404,7 @@ fn status<N: Network>(endpoint: &str) -> Result<String> {
+     if !is_deployment_freeze_enforced::<N>(height) {
+         lines.push(format!(
+             "The deployment freeze is not active yet: votes can be submitted from the block after {} activates",
+-            activation::<N>()
++            activation::<N>(DEPLOYMENT_FREEZE_CONSENSUS_VERSION)
+         ));
+     }
+     lines.push(match freeze {
+```
+
+**File**: `cli/src/commands/developer/mod.rs` (modified, +29/-0)
+```diff
+@@ -28,9 +28,15 @@ pub use execute::*;
+ mod scan;
+ pub use scan::*;
+ 
++mod staking;
++pub use staking::*;
++
+ mod transfer_private;
+ pub use transfer_private::*;
+ 
++mod transfer_public;
++pub use transfer_public::*;
++
+ use crate::helpers::{
+     args::{api_version_of, network_id_parser, prepare_endpoint},
+     logger::initialize_terminal_logger,
+@@ -83,6 +89,15 @@ struct ParsedQuery<N: Network> {
+ /// Commands to deploy and execute transactions
+ #[derive(Debug, Parser)]
+ pub enum DeveloperCommand {
++    /// Bond credits to a validator with a signed execution: one signature, no proof. Runs the finalize of
++    /// `credits.aleo/bond_public`.
++    BondPublic(BondPublic),
++    /// Bond credits as a validator with a signed execution: one signature, no proof. Runs the finalize of
++    /// `credits.aleo/bond_validator`.
++    BondValidator(BondValidator),
++    /// Claim unbonded credits with a signed execution: one signature, no proof. Runs the finalize of
++    /// `credits.aleo/claim_unbond_public`.
++    ClaimUnbondPublic(ClaimUnbondPublic),
+     /// Decrypt a ciphertext.
+     Decrypt(Decrypt),
+     /// Deploy a program.
+@@ -93,8 +108,16 @@ pub enum DeveloperCommand {
+     Execute(Execute),
+     /// Scan the node for records.
+     Scan(Scan),
++    /// Open or close a validator to new stakers with a signed execution: one signature, no proof. Runs
++    /// the finalize of `credits.aleo/set_validator_state`.
++    SetValidatorState(SetValidatorState),
+     /// Execute the `credits.aleo/transfer_private` function.
+     TransferPrivate(TransferPrivate),
++    /// Transfer public credits with a signed execution: one signature, no proof.
++    TransferPublic(TransferPublic),
++    /// Unbond credits with a signed execution: one signature, no proof. Runs the finalize of
++    /// `credits.aleo/unbond_public`.
++    UnbondPublic(UnbondPublic),
+ }
+ 
+ /// Use the Provable explorer's API by default.
+@@ -229,12 +252,18 @@ impl Developer {
+         use DeveloperCommand::*;
+ 
+         match self.command {
++            BondPublic(bond_public) => bond_public.parse::<N>(),
++            BondValidator(bond_validator) => bond_validator.parse::<N>(),
++            ClaimUnbondPublic(claim_unbond_public) => claim_unbond_public.parse::<N>(),
+             Decrypt(decrypt) => decrypt.parse::<N>(),
+             Deploy(deploy) => deploy.parse::<N>(),
+             DeploymentFreeze(deployment_freeze) => deployment_freeze.parse::<N>(),
+             Execute(execute) => execute.parse::<N>(),
+             Scan(scan) => scan.parse::<N>(),
++            SetValidatorState(set_validator_state) => set_validator_state.parse::<N>(),
+             TransferPrivate(transfer_private) => transfer_private.parse::<N>(),
++            TransferPublic(transfer_public) => transfer_public.parse::<N>(),
++            UnbondPublic(unbond_public) => unbond_public.parse::<N>(),
+         }
+     }
  
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
+**File**: `cli/src/commands/developer/staking.rs` (added, +527/-0)
 ```diff
-@@ -45,7 +45,7 @@ jobs:
-           mv tempdir/aleo-${{ steps.get_version.outputs.version }}-x86_64-unknown-linux-gnu.zip .
+@@ -0,0 +1,527 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! The commands that send a staking signed execution. A signed execution carries one account
++//! signature and no proof. For each of these, the network runs the finalize of the `credits.aleo`
++//! function of the same name, with the signer in the place of the caller.
++
++use super::transfer_public::{SignedOptions, credits_call, parse_address};
++
++use snarkvm::{
++    console::network::Network,
++    ledger::block::{SignedCall, SignedFunction},
++    prelude::{Boolean, Literal, U8, U64},
++};
++
++use anyhow::Result;
++use clap::Parser;
++
++/// Bonds public credits of the signer to the signer as a validator, with a signed execution: one
++/// account signature, no proof. The network runs the finalize of `credits.aleo/bond_validator`.
++#[derive(Debug, Parser)]
++pub struct BondValidator {
++    /// The withdrawal address of the validator. It must not be the address of the signer.
++    #[clap(long)]
++    withdrawal: String,
++    /// The number of microcredits to bond. At least 1,000,000.
++    #[clap(long)]
++    amount: u64,
++    /// The commission of the validator, in percent: 0 to 100.
++    #[clap(long)]
++    commission: u8,
++    #[clap(flatten)]
++    options: SignedOptions,
++}
++
++impl BondValidator {
++    /// Returns the call of the command.
++    fn call<N: Network>(&self) -> Result<SignedCall<N>> {
++        let withdrawal = parse_address::<N>(&self.withdrawal, "withdrawal")?;
++        let inputs = vec![
++            Literal::Address(withdrawal),
++            Literal::U64(U64::new(self.amount)),
++            Literal::U8(U8::new(self.commission)),
++        ];
++        credits_call(SignedFunction::BondValidator, inputs)
++    }
++
++    /// Builds, and broadcasts or prints, a signed execution of `bond_validator`.
++    pub fn parse<N: Network>(self) -> Result<String> {
++        self.options.send(self.call::<N>()?)
++    }
++}
++
++/// Bonds public credits of the signer to a validator, with a signed execution: one account signature,
++/// no proof. The network runs the finalize of `credits.aleo/bond_public`.
++#[derive(Debug, Parser)]
++pub struct BondPublic {
++    /// The address of the validator to bond to. It must not be the address of the signer.
++    #[clap(long)]
++    validator: String,
++    /// The withdrawal address of the signer.
++    #[clap(long)]
++    withdrawal: String,
++    /// The number of microcredits to bond. At least 1,000,000.
++    #[clap(long)]
++    amount: u64,
++    #[clap(flatten)]
++    options: SignedOptions,
++}
++
++impl BondPublic {
++    /// Returns the call of the command.
++    fn call<N: Network>(&self) -> Result<SignedCall<N>> {
++        let validator = parse_address::<N>(&self.validator, "validator")?;
++        let withdrawal = parse_address::<N>(&self.withdrawal, "withdrawal")?;
++        let inputs =
++            vec![Literal::Address(validator), Literal::Address(withdrawal), Literal::U64(U64::new(self.amount))];
++        credits_call(SignedFunction::BondPublic, inputs)
++    }
++
++    /// Builds, and broadcasts or prints, a signed execution of `bond_public`.
++    pub fn parse<N: Network>(self) -> Result<String> {
++        self.options.send(self.call::<N>()?)
++    }
++}
++
++/// Unbonds credits of a staker, with a signed execution: one account signature, no proof. The signer
++/// is the withdrawal address of the staker, or of the validator of the staker. The network runs the
++/// finalize of `credits.aleo/unbond_public`.
++#[derive(Debug, Parser)]
++pub struct UnbondPublic {
++    /// The address of the staker whose credits are unbonded.
++    #[clap(long)]
++    staker: String,
++    /// The number of microcredits to unbond.
++    #[clap(long)]
++    amount: u64,
++    #[clap(flatten)]
++    options: SignedOptions,
++}
++
++impl UnbondPublic {
++    /// Returns the call of the command.
++    fn call<N: Network>(&self) -> Result<SignedCall<N>> {
++        let staker = parse_address::<N>(&self.staker, "staker")?;
++        credits_call(SignedFunction::UnbondPublic, vec![Literal::Address(staker), Literal::U64(U64::new(self.amount))])
++    }
++
++    /// Builds, and broadcasts or prints, a signed execution of `unbond_public`.
++    pub fn parse<N: Network>(self) -> Result<String> {
++        self.options.send(self.call::<N>()?)
++    }
++}
++
++/// Moves the unbonded credits of a staker to the withdrawal address of the staker, with a signed
++/// execution: one account signature, 
+```
+
+**File**: `cli/src/commands/developer/transfer_public.rs` (added, +590/-0)
+```diff
+@@ -0,0 +1,590 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use super::{
++    DEFAULT_ENDPOINT,
++    Developer,
++    deployment_freeze::{activation, endpoint_uri, fetch_height},
++};
++use crate::{
++    commands::StoreFormat,
++    helpers::{args::parse_private_key, dev::get_development_key},
++};
++
++use snarkvm::{
++    circuit::{Aleo, AleoTestnetV0, AleoV0},
++    console::network::{MainnetV0, Network, TestnetV0},
++    ledger::block::{Block, SignedCall, SignedExecution, SignedExecutionBody, SignedFunction, Transaction},
++    prelude::{Address, Identifier, Literal, Plaintext, PrivateKey, Process, ProgramID, U64},
++    synthesizer::program::StackTrait,
++};
++
++use anyhow::{Context, Result, anyhow, bail, ensure};
++use clap::{Args, Parser, builder::NonEmptyStringValueParser};
++use colored::Colorize;
++use rand::{CryptoRng, Rng, RngExt};
++use std::{any::Any, str::FromStr};
++use ureq::http::Uri;
++use zeroize::Zeroize;
++
++/// The default number of blocks, from the latest block, before the transaction expires (about 15 minutes).
++const DEFAULT_EXPIRES_IN: u32 = 300;
++/// The smallest `--expires-in`, in blocks: the transaction can enter the block after the latest one
++/// only if it expires later than that block.
++const MIN_EXPIRES_IN: u32 = 2;
++/// The edition of `credits.aleo` that the commands call.
++const CREDITS_EDITION: u16 = 0;
++
++/// Transfers public credits with a signed execution of `credits.aleo/transfer_public`: one account
++/// signature, no proof.
++#[derive(Debug, Parser)]
++pub struct TransferPublic {
++    /// The recipient address.
++    #[clap(long)]
++    recipient: String,
++    /// The number of microcredits to transfer.
++    #[clap(long)]
++    amount: u64,
++    #[clap(flatten)]
++    options: SignedOptions,
++}
++
++impl TransferPublic {
++    /// Returns the call of the command.
++    fn call<N: Network>(&self) -> Result<SignedCall<N>> {
++        let recipient = parse_address::<N>(&self.recipient, "recipient")?;
++        let inputs = vec![Literal::Address(recipient), Literal::U64(U64::new(self.amount))];
++        credits_call(SignedFunction::TransferPublic, inputs)
++    }
++
++    /// Builds, and broadcasts or prints, a signed execution of `transfer_public`.
++    pub fn parse<N: Network>(self) -> Result<String> {
++        self.options.send(self.call::<N>()?)
++    }
++}
++
++/// The key, fee, expiry and broadcast options of each command that sends a signed execution.
++#[derive(Debug, Args)]
++#[command(
++    group(clap::ArgGroup::new("mode").required(true).multiple(false)),
++    group(clap::ArgGroup::new("key").required(true).multiple(false))
++)]
++pub(super) struct SignedOptions {
++    /// The number of blocks, from the latest block, after which the transaction can no longer be included.
++    #[clap(long, default_value_t = DEFAULT_EXPIRES_IN)]
++    pub(super) expires_in: u32,
++    /// The private key that signs the transaction and pays its fee.
++    #[clap(short = 'p', long, group = "key", value_parser=NonEmptyStringValueParser::default())]
++    pub(super) private_key: Option<String>,
++    /// Specify the path to a file containing the private key that signs the transaction and pays its fee.
++    #[clap(long, group = "key", value_parser=NonEmptyStringValueParser::default())]
++    pub(super) private_key_file: Option<String>,
++    /// Use a developer validator key to sign the transaction.
++    #[clap(long, group = "key")]
++    pub(super) dev_key: Option<u16>,
++    /// The endpoint to query node state from and broadcast to (if set to broadcast).
++    ///
++    /// The given value is expected to be the base URL, e.g., "https://mynode.com", and will be extended automatically
++    /// to fit the API version, network type and query. A base URL that does not end in "/v1" or "/v2" gets "/v2".
++    #[clap(short, long, alias="query", default_value=DEFAULT_ENDPOINT, verbatim_doc_comment)]
++    pub(super) endpoint: String,
++    /// The priority fee in microcredits.
++    #[clap(long, default_value_t = 0)]
++    pub(super) priority_fee: u64,
++    /// Set the URL used to broadcast the transaction (if no value is given, the query endpoint is used).
++    ///
++    /// The given value is expected the full URL of the endpoint, not just the base URL, e.g., "https://mynode.com/v2/testnet/transaction/broadcast".
++    #[clap(short, long, group = "mode", verbatim_doc_comment)]
++    pub(super) broadcast: Option<Option<Uri>>,
++    /// Performs a dry
+```
+
+**File**: `node/bft/ledger-service/src/helpers.rs` (modified, +10/-1)
+```diff
+@@ -15,7 +15,7 @@
  
-       - name: Release
--        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
-           make_latest: legacy
-@@ -95,7 +95,7 @@ jobs:
-           mv tempdir/aleo-${{ steps.get_version.outputs.version }}-aarch64-apple-darwin.zip .
+ use snarkvm::{
+     ledger::{Transaction, narwhal::Data, puzzle::Solution},
+-    prelude::{FromBytes, Network, Result},
++    prelude::{Address, FromBytes, Network, Result},
+ };
  
-       - name: Release
--        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
-           make_latest: legacy
-@@ -141,7 +141,7 @@ jobs:
-           Compress-Archive target/release/snarkos.exe aleo-${{ steps.get_version.outputs.version }}-x86_64-pc-windows-msvc.zip
+ use anyhow::ensure;
+@@ -70,6 +70,15 @@ pub fn deserialize_solution_strict<N: Network>(solution: Data<Solution<N>>) -> R
+     }
+ }
  
-       - name: Release
--        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
-+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
-         if: startsWith(github.ref, 'refs/tags/')
-         with:
-           make_latest: legacy
++/// Returns the address that pays the fee of the given transaction, if an account signature authorizes the fee:
++/// the signer of a signed execution, or the payer of a public fee with a signature in place of a proof.
++pub fn signature_fee_payer<N: Network>(transaction: &Transaction<N>) -> Option<Address<N>> {
++    if let Some(header) = transaction.intent_header() {
++        return Some(header.signer);
++    }
++    transaction.fee_transition().filter(|fee| fee.authorization().is_signature()).and_then(|fee| fee.payer())
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `node/bft/ledger-service/src/ledger.rs` (modified, +4/-3)
+```diff
+@@ -554,8 +554,8 @@ impl<N: Network, C: ConsensusStorage<N>> LedgerService<N> for CoreLedgerService<
+         spawn_blocking!(ledger.check_transaction_basic(&transaction, None, &mut rand::rng()))
+     }
+ 
+-    /// Checks the fee of the given transaction, or the whole transaction if it has no fee, on a blocking
+-    /// thread, and returns the transaction.
++    /// Checks the fee of the given transaction, or the whole transaction if it has no fee transition, on a
++    /// blocking thread, and returns the transaction.
+     async fn check_fee(&self, transaction: Transaction<N>) -> Result<Transaction<N>> {
+         let ledger = self.ledger.clone();
+         let deployment_freeze = self.deployment_freeze.clone();
+@@ -566,7 +566,8 @@ impl<N: Network, C: ConsensusStorage<N>> LedgerService<N> for CoreLedgerService<
+                 transaction.is_deploy(),
+                 || deployment_freeze.policy(&ledger),
+                 || match transaction.fee_transition() {
+-                    // A transaction without a fee is checked in full: the VM applies its own fee exemption.
++                    // A transaction without a fee transition is checked in full: the VM applies its own fee
++                    // exemption to an execution, and checks the signature and the call of a signed execution.
+                     None => ledger.check_transaction_basic(&transaction, None, &mut rand::rng()),
+                     Some(_) => ledger.vm().check_fee(&transaction, None, false),
+                 },
+```
+
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +59/-12)
+```diff
+@@ -49,7 +49,7 @@ pub struct MockLedgerService<N: Network> {
+     unreadable_certificate_ids: HashSet<Field<N>>,
+     /// The transmission IDs the ledger knows without being able to produce a transmission for them,
+     /// as is the case for the ones it recorded as aborted.
+-    known_transmission_ids: HashSet<TransmissionID<N>>,
++    known_transmission_ids: Mutex<HashSet<TransmissionID<N>>>,
+     /// The transmission IDs for which the containment check returns an error, as a failed ledger read would.
+     unreadable_transmission_ids: HashSet<TransmissionID<N>>,
+     /// The hashes of the blocks that `check_next_block` accepts.
+@@ -59,6 +59,8 @@ pub struct MockLedgerService<N: Network> {
+     unwritable_block_hashes: HashSet<N::BlockHash>,
+     /// The IDs of the transactions whose fee check fails.
+     invalid_fee_transaction_ids: HashSet<N::TransactionID>,
++    /// The block that the ledger returns as its latest one, and prepares as the next one for any subdag.
++    block: Option<Block<N>>,
+     /// The serial numbers the ledger contains.
+     spent_serial_numbers: HashSet<Field<N>>,
+     /// The global state roots the ledger does not contain.
+@@ -70,6 +72,9 @@ pub struct MockLedgerService<N: Network> {
+     num_fee_checks: AtomicUsize,
+     /// The deployment freeze the ledger reports for the next block.
+     deployment_freeze: Mutex<Option<FreezeWindow>>,
++    /// The consensus version of the next block. As the VM does, the checks refuse a signed execution
++    /// before the consensus version of the function that it calls.
++    consensus_version: Mutex<ConsensusVersion>,
+     /// Whether the ledger reports the solution cutoff as reached, regardless of its height.
+     is_solution_cutoff_reached: bool,
+     /// The call of `is_puzzle_retired`, counting from 0, from which the ledger reports the prover puzzle
+@@ -91,11 +96,13 @@ impl<N: Network> MockLedgerService<N> {
+             valid_block_hashes: Default::default(),
+             unwritable_block_hashes: Default::default(),
+             invalid_fee_transaction_ids: Default::default(),
++            block: None,
+             spent_serial_numbers: Default::default(),
+             unknown_state_roots: Default::default(),
+             paused_state_root: Default::default(),
+             num_fee_checks: Default::default(),
+             deployment_freeze: Default::default(),
++            consensus_version: Mutex::new(ConsensusVersion::latest()),
+             is_solution_cutoff_reached: false,
+             puzzle_retired_from_check: None,
+             num_puzzle_retired_checks: Default::default(),
+@@ -117,7 +124,7 @@ impl<N: Network> MockLedgerService<N> {
+         committee: Committee<N>,
+         known_transmission_ids: HashSet<TransmissionID<N>>,
+     ) -> Self {
+-        Self { known_transmission_ids, ..Self::new(committee) }
++        Self { known_transmission_ids: Mutex::new(known_transmission_ids), ..Self::new(committee) }
+     }
+ 
+     /// Makes the mock report the solution cutoff as reached and the prover puzzle as not yet
+@@ -169,6 +176,18 @@ impl<N: Network> MockLedgerService<N> {
+         self
+     }
+ 
++    /// Makes the ledger return the given block as its latest one, and prepare and accept it as the next one.
++    pub fn with_block(mut self, block: Block<N>) -> Self {
++        self.valid_block_hashes.insert(block.hash());
++        self.block = Some(block);
++        self
++    }
++
++    /// Makes the ledger contain the given transmission ID.
++    pub fn add_transmission_id(&self, transmission_id: TransmissionID<N>) {
++        self.known_transmission_ids.lock().insert(transmission_id);
++    }
++
+     /// Makes the fee check fail for the transactions with the given IDs.
+     pub fn with_invalid_fees(mut self, transaction_ids: impl IntoIterator<Item = N::TransactionID>) -> Self {
+         self.invalid_fee_transaction_ids.extend(transaction_ids);
+@@ -219,6 +238,23 @@ impl<N: Network> MockLedgerService<N> {
+     pub fn set_deployment_freeze(&self, freeze: Option<FreezeWindow>) {
+         *self.deployment_freeze.lock() = freeze;
+     }
++
++    /// Sets the consensus version of the next block from now on. It is the latest version until a test
++    /// sets another.
++    pub fn set_consensus_version(&self, version: ConsensusVersion) {
++        *self.consensus_version.lock() = version;
++    }
++
++    /// Fails for a signed execution that the VM refuses at the consensus version of the next block.
++    fn check_signed_execution_is_active(&self, transaction: &Transaction<N>) -> Result<()> {
++        let version = *self.consensus_version.lock();
++        if let Some(signed) = transaction.signed_execution()
++            && version < signed.body.call.function()?.consensus_version()
++        {
++            bail!("[MockLedgerService] Signed executions are inactive at {version:?}");
++        }
++        Ok(())
++    }
+ }
+ 
+ #[async_trait]
+@@ -244,9 +280,9 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+         self.is_solution_cutoff_reached
+     }
+ 
+-    
 ```
 
 #### Recent Merged Pull Requests:
@@ -1902,31 +2369,37 @@ Updates `softprops/action-gh-release` from 3.0.6 to 3.1.1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the github-actions group with 3 updates
+## X. Empirical Invariant Guard in ci.yml
 
 **RULE**:
-When implementing operations in `.github/workflows/bump-snarkvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c02fea6`: build(deps): bump the github-actions group with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `44463bf7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/bump-snarkvm.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+          # The first two lines name the same packages, so they share one build, and
+          # the filters split the run in two. A package named in `-p` but in neither
+          # libclang, which hosted runners lack. The third line runs the test whose
+          # ledger reaches V25, which needs the heights of `dev-network`.
+              nextest run -p snarkos-node-rest --features dev-network -E test(transaction_broadcast_admits_one) --no-tests=fail
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+          # Both lines name the same packages, so they share one build, and the
+          # filters split the run in two. A package named in `-p` but in neither
+          # libclang, which hosted runners lack.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c02fea6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `44463bf7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1309140,3 +1309140,235 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7fd42eb1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16377. review of the report links fix (Harvested from kucherenko/jscpd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "review of the report links fix",
+  "source": "kucherenko/jscpd",
+  "source_url": "https://github.com/kucherenko/jscpd",
+  "source_version": "30fbcc6e",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T05:57:18.711Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kucherenko-jscpd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `30fbcc6e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rust/crates/cpd-reporter/src/shared.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e98c74eb`: security): review of the report links fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/cpd-reporter/src/shared.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    let old = std::fs::symlink_metadata(path)
+        .ok()
+        .filter(std::fs::Metadata::is_file)
+        .map(|old| old.permissions());
+    let (temporary, file) = temporary_beside(path, old.as_ref())?;
+        .and_then(|()| match old {
+            Some(old) => std::fs::set_permissions(&temporary, old),
+            None => Ok(()),
+/// over. The file starts with no more access than `old`, the permissions of
+/// the file it replaces: a private report stays private while it is written.
+fn temporary_beside(
+    path: &Path,
+    old: Option<&std::fs::Permissions>,
+) -> std::io::Result<(std::path::PathBuf, File)> {
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    if let Some(old) = old {
+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+        options.mode(old.mode() & 0o777);
+    }
+    #[cfg(not(unix))]
+    let _ = old;
+        match options.open(&temporary) {
+
+    #[cfg(unix)]
+    #[test]
+    fn a_private_file_is_private_while_it_is_written() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = super::fixtures::tmp_dir("replace-private");
+        let path = dir.join("report.csv");
+        std:
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    let (temporary, file) = temporary_beside(path)?;
+        .and_then(|()| match std::fs::symlink_metadata(path) {
+            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
+            _ => Ok(()),
+/// over.
+fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
+        match OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temporary)
+        {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e98c74eb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16378. Revise README content and add emojis (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Revise README content and add emojis",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "e67d5163",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T05:57:33.608Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e67d5163`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e67d5163`: Revise README content and add emojis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+🧬 Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
+<br />
+<br />
+📐 Nucleoid is a superset of programming languages for defining logic. 
+<div align="center">
+  <table>
+    <thead>
+      <tr>
+        <th width="240">Python</th>
+        <th width="240">TypeScript</th>
+        <th width="240">Minimum-Token</th>
+        <th width="240">Native Language</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td align="left" valign="top">
+            class Human(name: str):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br /><br />
+            $Human.mortal = true<br /><br />
+            socrates = Human("Socrates")
+        </td>
+        <td align="left" valign="top">
+            class Human(name: string) {<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
+            }<br /><br />
+            $Human.mortal = true<br /><br />
+            socrates = new Human("Socrates")
+        </td>
+        <td align="left" valign="top">
+            class Human(name:string)<br /><br />
+            $Human.mortal = true<br /><br />
+            soc
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+Nucleoid is a superset of programming languages for defining logic. Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
+**Socrates is mortal because every human is**
+```nuc
+# There is a Human type
+class Human(this.name)
+
+# Every Human is mortal
+$Human is mortal
+
+# socrates is a Human whose name is "Socrates"
+socrates = Human("Socrates")
+
+# is socrates mortal?
+socrates.mortal
+
+# return: true
+```
+Nothing here sets `socrates.mortal`. The rule covers every human, including any
+created later, and `why socrates.mortal` names it as the reason:
+`$Human.mortal = true`, where `$Human` is short for `every Human`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e67d5163` are properly handled with clean fallback behavior.

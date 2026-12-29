@@ -4,22 +4,22 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "21e20cf0",
+  "source_version": "30fbcc6e",
   "license": "MIT",
-  "timestamp": "2026-12-27T04:25:15.042Z",
+  "timestamp": "2026-12-29T05:57:20.123Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `21e20cf0`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T04:25:15.042Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `30fbcc6e`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T05:57:20.123Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kucherenko/jscpd` (Commit: `21e20cf0`)
+- **Target Repository**: `kucherenko/jscpd` (Commit: `30fbcc6e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T04:25:12.310Z  
+> **Harvest Timestamp**: 2026-12-29T05:57:17.629Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6755 stars
+- **Stars / Engagement**: 6761 stars
 
 ---
 
@@ -1928,454 +1928,665 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `967f1396` (2026-12-26)
-**Commit Message**: Merge branch 'fix-1415' into HEAD
+### Incident Patch 1: `e98c74eb` (2026-12-28)
+**Commit Message**: fix(security): review of the report links fix
 
-# Conflicts:
-#	rust/CHANGELOG.md
+**File**: `rust/crates/cpd-reporter/src/shared.rs` (modified, +45/-11)
+```diff
+@@ -817,14 +817,18 @@ pub fn replace_file(
+     path: &Path,
+     write: impl FnOnce(&mut BufWriter<File>) -> std::io::Result<()>,
+ ) -> std::io::Result<()> {
+-    let (temporary, file) = temporary_beside(path)?;
++    let old = std::fs::symlink_metadata(path)
++        .ok()
++        .filter(std::fs::Metadata::is_file)
++        .map(|old| old.permissions());
++    let (temporary, file) = temporary_beside(path, old.as_ref())?;
+     let mut out = BufWriter::new(file);
+     let written = write(&mut out)
+         // Dropping the writer would hide the error of the last write.
+         .and_then(|()| out.flush())
+-        .and_then(|()| match std::fs::symlink_metadata(path) {
+-            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
+-            _ => Ok(()),
++        .and_then(|()| match old {
++            Some(old) => std::fs::set_permissions(&temporary, old),
++            None => Ok(()),
+         });
+     // Windows does not rename a file that is still open.
+     drop(out);
+@@ -837,17 +841,26 @@ pub fn replace_file(
+ 
+ /// A new file in the folder of `path`. `create_new` refuses a name that is
+ /// taken, by a link too, so a link committed under a guessed name is passed
+-/// over.
+-fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
++/// over. The file starts with no more access than `old`, the permissions of
++/// the file it replaces: a private report stays private while it is written.
++fn temporary_beside(
++    path: &Path,
++    old: Option<&std::fs::Permissions>,
++) -> std::io::Result<(std::path::PathBuf, File)> {
++    let mut options = OpenOptions::new();
++    options.write(true).create_new(true);
++    #[cfg(unix)]
++    if let Some(old) = old {
++        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
++        options.mode(old.mode() & 0o777);
++    }
++    #[cfg(not(unix))]
++    let _ = old;
+     let mut attempt = 0u32;
+     loop {
+         let name = format!(".jscpd-{}-{attempt}.tmp", std::process::id());
+         let temporary = path.with_file_name(name);
+-        match OpenOptions::new()
+-            .write(true)
+-            .create_new(true)
+-            .open(&temporary)
+-        {
++        match options.open(&temporary) {
+             Err(e) if e.kind() == ErrorKind::AlreadyExists && attempt < 1000 => attempt += 1,
+             opened => return opened.map(|file| (temporary, file)),
+         }
+@@ -1217,6 +1230,27 @@ mod replace_file_tests {
+         assert_eq!(std::fs::read_to_string(&path).unwrap(), "report");
+         assert!(!std::fs::symlink_metadata(&path).unwrap().is_symlink());
+     }
++
++    #[cfg(unix)]
++    #[test]
++    fn a_private_file_is_private_while_it_is_written() {
++        use std::os::unix::fs::PermissionsExt;
++        let dir = super::fixtures::tmp_dir("replace-private");
++        let path = dir.join("report.csv");
++        std::fs::write(&path, "old").unwrap();
++        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
++        let mode =
++            |file: &std::path::Path| std::fs::metadata(file).unwrap().permissions().mode() & 0o777;
++        replace_file(&path, |out| {
++            for entry in std::fs::read_dir(&dir)? {
++                assert_eq!(mode(&entry?.path()), 0o600);
++            }
++            out.write_all(b"new")
++        })
++        .unwrap();
++        assert_eq!(mode(&path), 0o600);
++        assert_eq!(std::fs::read_to_string(&path).unwrap(), "new");
++    }
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `rust/crates/cpd/src/options.rs` (modified, +20/-6)
+```diff
+@@ -573,13 +573,23 @@ pub fn is_inside_git_dir(dir: &std::path::Path) -> bool {
+         path.components()
+             .any(|part| part.as_os_str().eq_ignore_ascii_case(".git"))
+     };
++    if names_git(dir) {
++        return true;
++    }
++    let Ok(dir) = std::path::absolute(dir) else {
++        return false;
++    };
+     // The folder may not exist yet: its nearest existing parent tells where
+-    // links lead.
+-    names_git(dir)
+-        || dir
+-            .ancestors()
+-            .find_map(|parent| parent.canonicalize().ok())
+-            .is_some_and(|real| names_git(&real))
++    // links lead. `.git` can be a link itself, to a folder of another name.
++    dir.ancestors()
++        .find_map(|parent| parent.canonicalize().ok())
++        .is_some_and(|real| {
++            names_git(&real)
++                || dir
++                    .ancestors()
++                    .filter_map(|parent| parent.join(".git").canonicalize().ok())
++                    .any(|git| real.starts_with(git))
++        })
+ }
+ 
+ #[cfg(test)]
+@@ -601,6 +611,10 @@ mod git_dir_tests {
+             std::os::unix::fs::symlink(".git", root.join("report")).unwrap();
+             assert!(is_inside_git_dir(&root.join("report")));
+             assert!(is_inside_git_dir(&root.join("report/new/deep")));
++            std::fs::rename(root.join(".git"), root.join("metadata")).unwrap();
++            std::os::unix::fs::symlink("metadata", root.join(".git")).unwrap();
++            assert!(is_inside_git_dir(&root.join("report/new")));
++            assert!(!is_inside_git_dir(&root.join("other")));
+             std::fs::remove_dir_all(&root).ok();
+         }
+     }
+```
+
+**File**: `rust/crates/cpd/tests/integration.rs` (modified, +24/-6)
+```diff
+@@ -6297,9 +6297,14 @@ fn no_report_is_written_through_a_link() {
+     ];
+     // The first pass shows which files the reports are; each of them is then
+     // a link to the same target.
+-    for args in runs {
+-        run(args);
+-    }
++    let run_all = || {
++        for args in runs {
++            let out = run(args);
++            let stderr = String::from_utf8_lossy(&out.stderr);
++            assert!(out.status.success(), "{args:?}: {stderr}");
++        }
++    };
++    run_all();
+     let files: Vec<PathBuf> = std::fs::read_dir(&report)
+         .unwrap()
+         .map(|entry| entry.unwrap().path())
+@@ -6311,9 +6316,7 @@ fn no_report_is_written_through_a_link() {
+         std::fs::remove_file(file).unwrap();
+         std::os::unix::fs::symlink(&target, file).unwrap();
+     }
+-    for args in runs {
+-        run(args);
+-    }
++    run_all();
+     assert_eq!(std::fs::read_to_string(&target).unwrap(), "mine");
+     for file in &files {
+         let meta = std::fs::symlink_metadata(file).unwrap();
+@@ -6341,6 +6344,21 @@ fn only_the_flag_can_send_reports_into_a_git_folder() {
+             .output()
+             .expect("failed to run cpd")
+     };
++    // From inside `.git`, a folder that doesn't exist yet has no `.git` in
++    // its own path.
++    std::fs::write(
++        root.join(".git/.jscpd.json"),
++        r#"{"reporters": ["json"], "output": "report"}"#,
++    )
++    .unwrap();
++    let inside = Command::new(cpd_bin())
++        .arg("../a.js")
++        .current_dir(root.join(".git"))
++        .output()
++        .expect("failed to run cpd");
++    assert!(!inside.status.success());
++    assert!(!root.join(".git/report").exists());
++
+     let refused = run(&["."]);
+     let stderr = String::from_utf8_lossy(&refused.stderr);
+     assert_eq!(refused.status.code(), Some(1), "{stderr}");
+```
+
+---
+
+### Incident Patch 2: `ee2b15a8` (2026-12-28)
+**Commit Message**: fix(security): never write a report through a link
+
+Reports, badges and the baseline go to a new temporary file renamed into place, and a config file can no longer set an output inside a .git folder. GHSA-x7fq-hvcv-7m6q
 
 **File**: `rust/CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -24,6 +24,10 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -6,6 +6,10 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- - **The XML report counted one line too few per clone.** A clone of lines 2 to 5 was written as `<duplication lines="3">`, while the console and JSON reports say 4. The XML report now uses the same count as the console, so lines inside a clone that do not match are left out as well. A `--similarity` pair shows all its lines. ([#1428](https://github.com/kucherenko/jscpd/pull/1428), thanks [@arturict](https://github.com/arturict))
+ ## Unreleased
  
-+- **Xcode warnings counted one line too few.** `--reporters xcode` wrote `Found 14 lines (2-16)` for a clone that the console and the statistics count as 15 lines. ([#1415](https://github.com/kucherenko/jscpd/pull/1415), thanks [@DaniilPak](https://github.com/DaniilPak))
++### Security
 +
-+- **`--blame` named the wrong author.** `git blame --porcelain` gives the author only on the first line of each commit, and jscpd kept the last author it had read. A line of an older commit below a line of a newer one was put down to the newer commit's author and date, though with the right commit hash. Every line now has its own author. ([#1427](https://github.com/kucherenko/jscpd/pull/1427), thanks [@arturict](https://github.com/arturict))
++- **A scanned repository could make a report overwrite a file outside the report folder, and git then ran its command.** Reports were written through any link already at their path. A repository could commit `report/jscpd-report.csv` as a link into `.git` and choose part of the text through `.jscpd.json`, so the next `git status` after `jscpd .` ran a command of the repository's author. Reports, badges and the baseline now go to a new temporary file that is renamed into place, so a link is replaced and never followed. A config file can no longer set an `output` inside a `.git` folder; `--output` still can. Reported by Adam Palmer ([@adam-palmer1](https://github.com/adam-palmer1), [CWA Security](https://cwasec.com)). ([GHSA-x7fq-hvcv-7m6q](https://github.com/kucherenko/jscpd/security/advisories/GHSA-x7fq-hvcv-7m6q))
 +
- ### Other
+ ### Bug Fixes
  
- - **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
+ - **Markdown prose no longer matches merely because its words can be renamed.** Both `--ignore-identifiers` modes preserve words outside fenced code, while exact prose copies and renamed code in fenced blocks remain detectable. Reported by [@abrahamguo](https://github.com/abrahamguo). ([#1403](https://github.com/kucherenko/jscpd/issues/1403), [#1404](https://github.com/kucherenko/jscpd/pull/1404), thanks [@himanshujain112](https://github.com/himanshujain112))
 ```
 
-**File**: `rust/crates/cpd-finder/src/blame.rs` (modified, +9/-2)
+**File**: `rust/crates/cpd-reporter/src/badge.rs` (modified, +8/-4)
 ```diff
-@@ -9,8 +9,15 @@ fn blame_file(file_path: &str, repo_root: &Path) -> Option<HashMap<u32, (String,
-     let absolute = std::path::Path::new(file_path).canonicalize().ok()?;
-     let relative = absolute.strip_prefix(repo_root.canonicalize().ok()?).ok()?;
+@@ -2,10 +2,10 @@
  
-+    // `--porcelain` names the author only on the first line of each commit;
-+    // `--line-porcelain` does so on every line.
-     let output = crate::git::command(repo_root)
--        .args(["blame", "--porcelain", "--", &relative.to_string_lossy()])
-+        .args([
-+            "blame",
-+            "--line-porcelain",
-+            "--",
-+            &relative.to_string_lossy(),
-+        ])
-         .output()
-         .ok()?;
- 
-@@ -59,7 +66,7 @@ fn blame_file(file_path: &str, repo_root: &Path) -> Option<HashMap<u32, (String,
- }
- 
- /// Enrich clone fragments with git blame data.
--/// Uses `git blame --porcelain` to get per-line author info.
-+/// Uses `git blame --line-porcelain` to get per-line author info.
- /// Safe to call on non-git directories (returns empty BlameMap).
- /// Returns a BlameMap with per-file per-line blame data for use by reporters.
- pub fn enrich(clones: &mut [CpdClone], repo_root: &Path) -> BlameMap {
-```
-
-**File**: `rust/crates/cpd-finder/tests/blame_git_integration.rs` (modified, +0/-1)
-```diff
-@@ -93,7 +93,6 @@ fn blame_names_the_author_of_each_line() {
- }
- 
- #[test]
--#[ignore = "known bug: blame.rs reads author lines only where git porcelain prints them (a commit's first line) and keeps the last author seen, so a line of an earlier commit after a newer one is attributed to the newer author"]
- fn a_line_keeps_its_own_author_after_a_line_by_someone_else() {
-     let (repo, a, b) = two_author_repo("interleaved");
-     let mut clones = vec![CpdClone::exact(
-```
-
-**File**: `rust/crates/cpd-reporter/src/xcode.rs` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ impl Reporter for XcodeReporter {
-         for clone in clones {
-             let fa = &clone.fragment_a;
-             let fb = &clone.fragment_b;
--            let line_count = fa.end.line.saturating_sub(fa.start.line);
-+            let line_count = clone.reported_lines();
-             println!(
-                 "{}:{}:{}: warning: Found {} lines ({}-{}) duplicated on file {} ({}-{})",
-                 host_file(&fa.source_id),
-```
-
-**File**: `rust/crates/cpd-reporter/tests/console_output.rs` (modified, +19/-4)
-```diff
-@@ -288,7 +288,14 @@ fn run_scenario(name: &str, dir: &Path) {
-         }
-         "xcode" => {
-             let clone = clone_of(dir, (2, 5), (7, 10), 12);
--            run_clone_reporter("xcode", &options(true), &[clone], &stats(1, 0));
-+            let mut gapped = clone.clone();
-+            gapped.unmatched_lines = [1, 1];
-+            // Other clones hold every line of this pair.
-+            let mut similar = clone.clone();
-+            similar.similarity_method = Some(cpd_core::models::SimilarityMethod::Ast);
-+            similar.unmatched_lines = [4, 4];
-+            let clones = [clone, gapped, similar];
-+            run_clone_reporter("xcode", &options(true), &clones, &stats(3, 0));
-         }
-         "xcode-block" => {
-             // A Markdown fence is a source of its own, `guide.md:markup`.
-@@ -630,15 +637,23 @@ fn console_full_blame_without_a_blame_map_leaves_authors_empty() {
- fn xcode_prints_one_warning_per_clone_in_xcode_syntax() {
-     let out = capture("xcode");
-     let lines = lines(&out);
--    assert_eq!(lines.len(), 2, "{out}");
-+    assert_eq!(lines.len(), 4, "{out}");
-     let (location, message) = lines[0].split_once(": warning: ").expect(lines[0]);
-     assert!(location.ends_with("a.js:2:0"), "{location}");
-     assert!(
--        message.starts_with("Found 3 lines (2-5) duplicated on file ")
-+        message.starts_with("Found 4 lines (2-5) duplicated on file ")
-             && message.ends_with("b.js (7-10)"),
-         "{message}"
-     );
--    assert_eq!(lines[1], "Found 1 clones.");
-+    assert!(
-+        lines[1].contains("Found 3 lines (2-5)"),
-+        "a line that does not match is not counted: {out}"
-+    );
-+    assert!(
-+        lines[2].contains("Found 4 lines (2-5)"),
-+        "a --similarity pair shows all its lines: {out}"
-+    );
-+    assert_eq!(lines[3], "Found 3 clones.");
- }
- 
- #[test]
-```
-
----
-
-### Incident Patch 2: `21e20cf0` (2026-12-26)
-**Commit Message**: Merge pull request #1385 from robin11030o/fix/reporter-line-counts
-
-fix(reporter): newDuplicatedLines, markdown Total row and --similarity header lines
-
-**File**: `rust/CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -28,6 +28,12 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- - **`--blame` named the wrong author.** `git blame --porcelain` gives the author only on the first line of each commit, and jscpd kept the last author it had read. A line of an older commit below a line of a newer one was put down to the newer commit's author and date, though with the right commit hash. Every line now has its own author. ([#1427](https://github.com/kucherenko/jscpd/pull/1427), thanks [@arturict](https://github.com/arturict))
- 
-+- **The console header of a `--similarity` clone gave too few lines.** It printed only the lines no other clone covers, such as `a.ts [1:8 - 36:2] (3 lines, 259 tokens)`, while the JSON report gives `"lines": 36` for the same clone and `--kind ast` printed 36. The header now gives the lines of the clone, and so does `lines` in the clone lists of the MCP server; the statistics still count a line covered by several clones once. ([#1357](https://github.com/kucherenko/jscpd/issues/1357), [#1385](https://github.com/kucherenko/jscpd/pull/1385), thanks [@robin11030o](https://github.com/robin11030o))
-+
-+- **The Markdown report wrote the total row twice.** The table ended with `| Total: | 4 | 138 | ...` and then `| **Total:** | 4 | 138 | ...`. It now ends with one `**Total:**` row, as in 4.x. ([#1357](https://github.com/kucherenko/jscpd/issues/1357), [#1385](https://github.com/kucherenko/jscpd/pull/1385), thanks [@robin11030o](https://github.com/robin11030o))
-+
-+- **`newDuplicatedLines` was one line short per new clone.** The JSON report counted the lines of a new clone as its last line minus its first, while `duplicatedLines` counts both ends, so two new clones of 30 and 39 lines gave `newDuplicatedLines` 67 next to `duplicatedLines` 69. A new clone now adds the lines it adds to `duplicatedLines`, in the JSON report and in the `jscpd_new_duplicated_lines` gauge of `openmetrics`. With `--similarity` the number was too high instead, because a line held by a function pair and by another clone counted twice. A script that compares the number with a limit may need a new limit. ([#1357](https://github.com/kucherenko/jscpd/issues/1357), [#1385](https://github.com/kucherenko/jscpd/pull/1385), thanks [@robin11030o](https://github.com/robin11030o))
-+
- ### Other
- 
- - **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
-```
-
-**File**: `rust/crates/cpd-reporter/src/baseline.rs` (modified, +6/-9)
-```diff
-@@ -261,8 +261,8 @@ pub fn mark_new_first(
- }
- 
- /// Fill `newClones` / `newDuplicatedLines` on the total and per-format stat
--/// rows from the `is_new` markers. Line counting mirrors `duplicated_lines`
--/// in cpd-finder statistics (fragment A end line minus start line).
-+/// rows from the `is_new` markers. Lines are counted as `duplicated_lines`
-+/// in cpd-finder statistics counts them: [`CpdClone::matched_lines`].
- pub fn apply_to_stats(clones: &[CpdClone], stats: &mut Statistics) {
-     stats.total.new_clones = 0;
-     stats.total.new_duplicated_lines = 0;
-@@ -271,11 +271,7 @@ pub fn apply_to_stats(clones: &[CpdClone], stats: &mut Statistics) {
-         row.new_duplicated_lines = 0;
-     }
-     for clone in clones.iter().filter(|c| c.is_new) {
--        let lines = clone
--            .fragment_a
--            .end
--            .line
--            .saturating_sub(clone.fragment_a.start.line) as u64;
-+        let lines = clone.matched_lines();
-         stats.total.new_clones += 1;
-         stats.total.new_duplicated_lines += lines;
-         if let Some(row) = stats.formats.get_mut(&clone.format) {
-@@ -432,9 +428,10 @@ mod tests {
-         let mut stats = one_clone_stats();
-         apply_to_stats(&clones, &mut stats);
-         assert_eq!(stats.total.new_clones, 1);
--        assert_eq!(stats.total.new_duplicated_lines, 9);
-+        // Lines 1-10, as `duplicatedLines` counts them (#1357).
-+        assert_eq!(stats.total.new_duplicated_lines, 10);
-         assert_eq!(stats.formats["javascript"].new_clones, 1);
--        assert_eq!(stats.formats["javascript"].new_duplicated_lines, 9);
-+        assert_eq!(stats.formats["javascript"].new_duplicated_lines, 10);
-     }
- 
-     #[test]
-```
-
-**File**: `rust/crates/cpd-reporter/src/console.rs` (modified, +1/-2)
-```diff
-@@ -31,10 +31,9 @@ impl Reporter for ConsoleReporter {
-     ) -> Result<(), ReporterError> {
-         report_console_style(clones, ctx.stats, &self.style, BoxChars::ascii(), |clone| {
-             let fa = &clone.fragment_a;
--            // What the statistics count, so the header and the table agree.
-             // For an embedded block that is the code itself, not the host
-             // text the span happens to reach across (issue #1090).
--            let lines = clone.matched_lines();
-+            let lines = clone.reported_lines();
-             print_clone_header(&self.style, clone);
-             println!(
-                 " - {} [{}:{} - {}:{}] ({} lines, {} tokens)",
-```
-
-**File**: `rust/crates/cpd-reporter/src/markdown_reporter.rs` (modified, +14/-2)
-```diff
-@@ -64,11 +64,11 @@ impl Reporter for MarkdownReporter {
-         let sep = "|--------|---------------|-------------|--------------|--------------|------------------|-------------------|";
-         md.push_str(&format!("{}\n{}\n", header, sep));
- 
-+        // The last row is the total, in bold as in 4.x.
-         for_each_sorted_format(ctx.stats, |fmt, row| {
-+            let fmt = if fmt == "Total:" { "**Total:**" } else { fmt };
-             md.push_str(&format!("{}\n", stat_row(fmt, row)));
-         });
--        md.push_str(&stat_row("**Total:**", total));
--        md.push('\n');
- 
-         write_report_file(output_dir, &self.file_name, &md, &self.style, "Markdown")?;
-         Ok(())
-@@ -135,4 +135,16 @@ mod tests {
-         let (_dir, content) = run_markdown_report(&[]);
-         assert!(content.contains("javascript"));
-     }
-+
-+    #[test]
-+    fn markdown_writes_the_total_row_once() {
-+        let (_dir, content) = run_markdown_report(&[]);
-+        let totals: Vec<&str> = content
-+            .lines()
-+            .filter(|line| line.contains("Total:"))
-+            .collect();
-+        assert_eq!(totals.len(), 1, "{content}");
-+        assert!(totals[0].starts_with("| **Total:** |"), "{content}");
-+        assert!(content.ends_with("|\n"), "{content:?}");
-+    }
- }
-```
-
-**File**: `rust/crates/cpd-reporter/tests/console_output.rs` (modified, +21/-1)
-```diff
-@@ -7,7 +7,9 @@
- // `--blame` columns, summaries.
- 
- use cpd_core::deadcode::{Category, Finding, Reason, Stats, SymbolKind};
--use cpd_core::models::{BlameEntry, CpdClone, Fragment, Location, StatRow, Statistics};
-+use cpd_core::models::{
-+    BlameEntry, CpdClone, Fragment, Location, SimilarityMethod, StatRow, Statistics,
-+};
- use cpd_finder::blame::BlameMap;
- use cpd_reporter::context::ReportContext;
- use cpd_reporter::deadcode::{DeadCodeContext, create_dead_code_reporter};
-@@ -212,6 +214,14 @@ fn run_scenario(name: &str, dir: &Path) {
-             run_clone_reporter("console", &options(false), &[clone], &stats(1, 0));
-         }
-         "console-empty" => run_clone_reporter("console", &options(true), &[], &stats(0, 0)),
-+        "console-similar" => {
-+            // A `--similarity` pair whose lines 2-5 hold 3 lines of token
-+            // clones: the statistics count 1 line, the header the pair.
-+            let mut clone = clone_of(dir, (2, 5), (7, 10), 12);
-+            clone.similarity_method = Some(SimilarityMethod::Ast);
-+            clone.unmatched_lines = [3, 3];
-+            run_clone_reporter("console", &options(true), &[clone], &stats(1, 0));
-+        }
-         "console-new" => {
-             let mut clone = clone_of(dir, (2, 5), (7, 10), 12);
-             clone.is_new = true;
-@@ -465,6 +475,16 @@ fn console_names_each_clone_with_its_two_locations_and_size() {
-     assert!(has_line(&out, "Found 1 clones."), "{out}");
- }
- 
-+#[test]
-+fn console_gives_a_similarity_clone_all_of_its_lines() {
-+    let out = capture("console-similar");
-+    assert!(
-+        out.lines()
-+            .any(|l| l.ends_with("a.js [2:1 - 5:14] (4 lines, 50 tokens)")),
-+        "{out}"
-+    );
-+}
-+
- #[test]
- fn console_prints_the_statistics_table() {
-     let out = capture("console");
-```
-
-**File**: `rust/crates/cpd-similarity/src/lib.rs` (modified, +3/-2)
-```diff
-@@ -819,8 +819,9 @@ impl<'a> Coverage<'a> {
- 
- /// Leave out of the lines of each `--similarity` pair in `clones` the lines
- /// that the clones of the token passes there already hold in its files, so
--/// a line counts once. Statistics and the console read what remains (see
--/// [`CpdClone::matched_lines`]). Run it on the clones a report shows, after
-+/// a line counts once. Statistics read what remains (see
-+/// [`CpdClone::matched_lines`]), a report of one pair all its lines (see
-+/// [`CpdClone::reported_lines`]). Run it on the clones a report shows, after
- /// `--kind` drops any.
- pub fn discount_token_lines(clones: &mut [CpdClone]) {
-     let token_clone =
-```
-
-**File**: `rust/crates/cpd/src/mcp/tests.rs` (modified, +27/-0)
-```diff
-@@ -1241,6 +1241,33 @@ fn gap_clones_alone_can_be_asked_for() {
-     assert_eq!(methods, [&json!("gap")], "{gap}");
- }
- 
-+#[test]
-+fn a_function_pair_gives_all_its_lines_next_to_exact_clones() {
-+    // The line inserted in the middle cuts the token clone in two, and the
-+    // two hold nearly every line of the pair.
-+    let line = |i: usize| format!("  const v{i} = compute{i}(items, rate, {i}) + offset{i};\n");
-+    let top: String = (1..=5).map(line).collect();
-+    let end: String = (6..=10).map(line).collect();
-+    let function = |middle: &str| {
-+        format!("function one(items, rate) {{\n{top}{middle}{end}  return v1 + v10;\n}}\n")
-+    };
-+    let dir = project(&[
-+        ("one.js", &function("")),
-+        ("two.js", &function("  if (rate > 3) { log(items); }\n")),
-+    ]);
-+    let mut s = McpServer::new(Settings::of_run(run_config(&dir, 30)));
-+    let found = payload(&call(
-+        &mut s,
-+        "check_current_directory",
-+        json!({ "kinds": ["exact", "ast"] }),
-+    ));
-+    assert_eq!(found["byKind"]["exact"], 2, "{found}");
-+    let dups = found["duplications"].as_array().unwrap();
-+    let pair = dups.iter().find(|d| d["method"] == "ast").expect("a pair");
-+    let span = pair["endA"].as_u64().unwrap() - pair["startA"].as_u64().unwrap() + 1;
-+    assert_eq!(pair["lines"], span, "{found}");
-+}
-+
- #[test]
- fn a_semantic_check_of_a_format_without_functions_says_why() {
-     let dir = project(&[("one.js", ADD), ("two.js", ADD)]);
-```
-
-**File**: `rust/crates/cpd/src/mcp/tools.rs` (modified, +1/-1)
-```diff
-@@ -322,7 +322,7 @@ fn clone_json(project: &Project, clone: &CpdClone) -> Value {
-         "fileB": project.display_path(&b.source_id),
-         "startB": b.start.line,
-         "endB": b.end.line,
--        "lines": clone.fragment_lines(0),
-+        "lines": clone.reported_lines(),
-         "tokens": clone.token_count,
-     });
-     add_near_miss(&mut value, clone);
-```
-
----
-
-### Incident Patch 3: `bd22f36c` (2026-12-26)
-**Commit Message**: fix(mcp): a function pair shows all its lines, as in the console
-
-**File**: `rust/crates/cpd-reporter/src/console.rs` (modified, +3/-10)
-```diff
-@@ -3,7 +3,7 @@
  use crate::context::ReportContext;
  use crate::reporter::{Reporter, ReporterError, ReporterOptions};
- use crate::shared::{BoxChars, Style, format_location, print_clone_header, report_console_style};
--use cpd_core::models::{CpdClone, SimilarityMethod};
-+use cpd_core::models::CpdClone;
+-use crate::shared::Style;
++use crate::shared::{Style, replace_file};
+ use cpd_core::health::Health;
+ use cpd_core::models::CpdClone;
+-use std::{fs, path::Path};
++use std::{fs, io::Write, path::Path};
+ 
+ pub struct BadgeReporter {
+     style: Style,
+@@ -35,11 +35,15 @@ impl Reporter for BadgeReporter {
+         let pct = format!("{:.1}%", ctx.stats.total.percentage);
+         let color = duplication_color(ctx.stats.total.percentage);
+         let badge_svg = make_badge("duplication", &pct, color);
+-        fs::write(output_dir.join("jscpd-badge.svg"), badge_svg)?;
++        replace_file(&output_dir.join("jscpd-badge.svg"), |out| {
++            out.write_all(badge_svg.as_bytes())
++        })?;
+ 
+         let lines_str = ctx.stats.total.duplicated_lines.to_string();
+         let lines_badge = make_badge("dup lines", &lines_str, "#3498db");
+-        fs::write(output_dir.join("jscpd-lines-badge.svg"), lines_badge)?;
++        replace_file(&output_dir.join("jscpd-lines-badge.svg"), |out| {
++            out.write_all(lines_badge.as_bytes())
++        })?;
+ 
+         println!(
+             "{}",
+```
+
+**File**: `rust/crates/cpd-reporter/src/baseline.rs` (modified, +2/-8)
+```diff
+@@ -24,6 +24,7 @@ use cpd_core::hash::snippet_pair_hash;
+ use cpd_core::models::{CpdClone, Statistics};
+ use serde::{Deserialize, Serialize};
+ use std::collections::{BTreeMap, HashMap};
++use std::io::Write;
  use std::path::Path;
  
- pub struct ConsoleReporter {
-@@ -31,16 +31,9 @@ impl Reporter for ConsoleReporter {
-     ) -> Result<(), ReporterError> {
-         report_console_style(clones, ctx.stats, &self.style, BoxChars::ascii(), |clone| {
-             let fa = &clone.fragment_a;
--            // What the statistics count, so the header and the table agree.
-             // For an embedded block that is the code itself, not the host
--            // text the span happens to reach across (issue #1090). A
--            // `--similarity` pair leaves out of that the lines other clones
--            // hold, so a line counts once; its header shows the whole pair,
--            // as the json report does (#1357).
--            let lines = match clone.similarity_method {
--                Some(SimilarityMethod::Ast) => fa.end.line.saturating_sub(fa.start.line) as u64 + 1,
--                _ => clone.matched_lines(),
--            };
-+            // text the span happens to reach across (issue #1090).
-+            let lines = clone.reported_lines();
-             print_clone_header(&self.style, clone);
-             println!(
-                 " - {} [{}:{} - {}:{}] ({} lines, {} tokens)",
+ pub const BASELINE_VERSION: u32 = 2;
+@@ -151,14 +152,7 @@ pub fn save(path: &Path, baseline: &BaselineFile) -> Result<(), BaselineError> {
+         path: display.clone(),
+         error: e.to_string(),
+     })?;
+-    // A temporary file renamed into place: a run stopped halfway leaves the
+-    // old file whole, and a symlink at `path` is replaced, not followed.
+-    let name = path.file_name().unwrap_or_default().to_string_lossy();
+-    let temporary = path.with_file_name(format!(".{name}.{}.tmp", std::process::id()));
+-    let written =
+-        std::fs::write(&temporary, content + "\n").and_then(|()| std::fs::rename(&temporary, path));
+-    written.map_err(|e| {
+-        let _ = std::fs::remove_file(&temporary);
++    crate::shared::replace_file(path, |out| writeln!(out, "{content}")).map_err(|e| {
+         BaselineError::Io {
+             path: display,
+             error: e,
 ```
 
-**File**: `rust/crates/cpd/src/mcp/tests.rs` (modified, +27/-0)
+**File**: `rust/crates/cpd-reporter/src/sarif.rs` (modified, +3/-8)
 ```diff
-@@ -1241,6 +1241,33 @@ fn gap_clones_alone_can_be_asked_for() {
-     assert_eq!(methods, [&json!("gap")], "{gap}");
+@@ -4,12 +4,11 @@
+ use crate::context::ReportContext;
+ use crate::reporter::{Reporter, ReporterError, ReporterOptions};
+ use crate::rules::{self, rule_id};
+-use crate::shared::{Style, clone_pair_hash, path_from_base, print_saved_report, uri_path};
++use crate::shared::{Style, clone_pair_hash, path_from_base, uri_path, write_report_file};
+ use cpd_core::models::CpdClone;
+ use serde_json::{Value, json};
+ use std::{
+     collections::HashMap,
+-    fs,
+     path::{Path, PathBuf},
+ };
+ 
+@@ -164,9 +163,6 @@ impl Reporter for SarifReporter {
+         ctx: &ReportContext,
+         output_dir: &Path,
+     ) -> Result<(), ReporterError> {
+-        fs::create_dir_all(output_dir)?;
+-        let path = output_dir.join(&self.file_name);
+-
+         let over_threshold = self
+             .threshold
+             .is_some_and(|t| ctx.stats.total.percentage > t);
+@@ -338,8 +334,7 @@ impl Reporter for SarifReporter {
+ 
+         let content = serde_json::to_string_pretty(&sarif)
+             .map_err(|e| ReporterError::Format(e.to_string()))?;
+-        fs::write(&path, content)?;
+-        print_saved_report(&self.style, "SARIF", &path);
++        write_report_file(output_dir, &self.file_name, content, &self.style, "SARIF")?;
+         Ok(())
+     }
+ }
+@@ -391,7 +386,7 @@ mod tests {
+                 .unwrap()
+                 .to_owned();
+             let path = dir.join(name);
+-            fs::write(&path, &lines).unwrap();
++            std::fs::write(&path, &lines).unwrap();
+             fragment.source_id = path.to_string_lossy().into_owned();
+         }
+     }
+```
+
+**File**: `rust/crates/cpd-reporter/src/shared.rs` (modified, +85/-6)
+```diff
+@@ -3,8 +3,8 @@
+ use cpd_core::models::{CloneKind, CpdClone, Fragment, SimilarityMethod, StatRow, Statistics};
+ use std::collections::BTreeMap;
+ use std::collections::HashMap;
+-use std::fs::File;
+-use std::io::{BufWriter, Write};
++use std::fs::{File, OpenOptions};
++use std::io::{BufWriter, ErrorKind, Write};
+ use std::path::Path;
+ 
+ /// ANSI terminal styling that respects `--no-colors`.
+@@ -804,14 +804,56 @@ pub fn write_report_file_with(
+ ) -> Result<std::path::PathBuf, std::io::Error> {
+     std::fs::create_dir_all(output_dir)?;
+     let path = output_dir.join(filename);
+-    let mut out = BufWriter::new(File::create(&path)?);
+-    write(&mut out)?;
+-    // Dropping the writer would hide the error of the last write.
+-    out.flush()?;
++    replace_file(&path, write)?;
+     print_saved_report(style, label, &path);
+     Ok(path)
  }
  
-+#[test]
-+fn a_function_pair_gives_all_its_lines_next_to_exact_clones() {
-+    // The line inserted in the middle cuts the token clone in two, and the
-+    // two hold nearly every line of the pair.
-+    let line = |i: usize| format!("  const v{i} = compute{i}(items, rate, {i}) + offset{i};\n");
-+    let top: String = (1..=5).map(line).collect();
-+    let end: String = (6..=10).map(line).collect();
-+    let function = |middle: &str| {
-+        format!("function one(items, rate) {{\n{top}{middle}{end}  return v1 + v10;\n}}\n")
-+    };
-+    let dir = project(&[
-+        ("one.js", &function("")),
-+        ("two.js", &function("  if (rate > 3) { log(items); }\n")),
-+    ]);
-+    let mut s = McpServer::new(Settings::of_run(run_config(&dir, 30)));
-+    let found = payload(&call(
-+        &mut s,
-+        "check_current_directory",
-+        json!({ "kinds": ["exact", "ast"] }),
-+    ));
-+    assert_eq!(found["byKind"]["exact"], 2, "{found}");
-+    let dups = found["duplications"].as_array().unwrap();
-+    let pair = dups.iter().find(|d| d["method"] == "ast").expect("a pair");
-+    let span = pair["endA"].as_u64().unwrap() - pair["startA"].as_u64().unwrap() + 1;
-+    assert_eq!(pair["lines"], span, "{found}");
++/// Write the file at `path` through a temporary file renamed into place. A
++/// scanned repository can commit a link where jscpd writes, so a link at
++/// `path` is replaced, never followed: its target may be a file git or a
++/// shell runs. A run stopped halfway leaves the old file whole.
++pub fn replace_file(
++    path: &Path,
++    write: impl FnOnce(&mut BufWriter<File>) -> std::io::Result<()>,
++) -> std::io::Result<()> {
++    let (temporary, file) = temporary_beside(path)?;
++    let mut out = BufWriter::new(file);
++    let written = write(&mut out)
++        // Dropping the writer would hide the error of the last write.
++        .and_then(|()| out.flush())
++        .and_then(|()| match std::fs::symlink_metadata(path) {
++            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
++            _ => Ok(()),
++        });
++    // Windows does not rename a file that is still open.
++    drop(out);
++    written
++        .and_then(|()| std::fs::rename(&temporary, path))
++        .inspect_err(|_| {
++            let _ = std::fs::remove_file(&temporary);
++        })
 +}
 +
- #[test]
- fn a_semantic_check_of_a_format_without_functions_says_why() {
-     let dir = project(&[("one.js", ADD), ("two.js", ADD)]);
++/// A new file in the folder of `path`. `create_new` refuses a name that is
++/// taken, by a link too, so a link committed under a guessed name is passed
++/// over.
++fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
++    let mut attempt = 0u32;
++    loop {
++        let name = format!(".jscpd-{}-{attempt}.tmp", std::process::id());
++        let temporary = path.with_file_name(name);
++        match OpenOptions::new()
++            .write(true)
++            .create_new(true)
++            .open(&temporary)
++        {
++            Err(e) if e.kind() == ErrorKind::AlreadyExists && attempt < 1000 => attempt += 1,
++            opened => return opened.map(|file| (temporary, file)),
++        }
++    }
++}
++
+ /// Print the opt-in blocks that follow a console-style report: the
+ /// `--summary` tables and the `--history` chart. Shared by every reporter that
+ /// writes to stdout so the two features render the same everywhere.
+@@ -1140,6 +1182,43 @@ mod path_tests {
+     }
+ }
+ 
++#[cfg(test)]
++mod replace_file_tests {
++    use super::replace_file;
++    use std::io::Write;
++
++    #[test]
++    fn a_failed_write_keeps_the_old_file_and_leaves_no_temporary_one() {
++        let dir = super::fixtures::tmp_dir("replace-failed");
++        let path = dir.join("report.csv");
++        std::fs::write(&path, "old").unwrap();
++        let failed = replace_file(&path, |out| {
++            out.write_all(b"half")?;
++            Err(std::io::Error::other("stopped"))
++        });
++        assert!(failed.is_err());
++        assert_eq!(std::fs::read_to_string(&path).unwrap(), "old");
++        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn links_at_the_path_and_at_the_temporary_name_are_not_followed() {
++        let dir = super::fixtures::tmp_dir("replace-link");
++        let target = dir.join("target");
++        std::fs::write(&target, "mine").unwrap();
++        let path = dir.join("report.csv");
++        let guessed = dir.join(format!(".jscpd-{}-0.tmp", std::process::id()));
++        for link in [&path, &guessed] {
++            std::os::unix::fs::symlink(&target, link).unwrap();
++        }
++        replace_file(&path, |out| out.write_all(b"report")).unwrap();
++        assert_eq!(std::fs::read_to_string(&target).unwrap(), "mine");
++        assert_eq!(std::fs::read_to_string(&path).unwrap(), "report");
++        assert!(!std::fs::symlink_metadata(&path).unwrap().is_symlink());
++    }
++}
++
+ #[cfg(test)]
+ mod label_tests {
+     use super::*;
 ```
 
-**File**: `rust/crates/cpd/src/mcp/tools.rs` (modified, +1/-1)
+**File**: `rust/crates/cpd/src/main.rs` (modified, +6/-0)
 ```diff
-@@ -322,7 +322,7 @@ fn clone_json(project: &Project, clone: &CpdClone) -> Value {
-         "fileB": project.display_path(&b.source_id),
-         "startB": b.start.line,
-         "endB": b.end.line,
--        "lines": clone.fragment_lines(0),
-+        "lines": clone.reported_lines(),
-         "tokens": clone.token_count,
-     });
-     add_near_miss(&mut value, clone);
+@@ -459,6 +459,12 @@ fn load_options(cli: &Cli) -> Result<Options, Exit> {
+     if let Some(problem) = options::report_name_problem(&opts.report_name) {
+         return Err(fatal(format!("--report-name: {problem}")));
+     }
++    if cli.output.is_none() && options::is_inside_git_dir(&opts.output_dir) {
++        return Err(fatal(format!(
++            "output: {:?} is inside a .git folder, and a config file cannot send reports there; use another folder",
++            opts.output_dir
++        )));
++    }
+     Ok(opts)
+ }
+ 
+```
+
+**File**: `rust/crates/cpd/src/options.rs` (modified, +41/-0)
+```diff
+@@ -565,6 +565,47 @@ pub fn report_name_problem(name: &str) -> Option<String> {
+     None
+ }
+ 
++/// Whether a report folder lies in a `.git` folder, by its own text or
++/// through a link. git runs what files in there say, so a config file,
++/// which comes with the scanned repository, may not send reports to it.
++pub fn is_inside_git_dir(dir: &std::path::Path) -> bool {
++    let names_git = |path: &std::path::Path| {
++        path.components()
++            .any(|part| part.as_os_str().eq_ignore_ascii_case(".git"))
++    };
++    // The folder may not exist yet: its nearest existing parent tells where
++    // links lead.
++    names_git(dir)
++        || dir
++            .ancestors()
++            .find_map(|parent| parent.canonicalize().ok())
++            .is_some_and(|real| names_git(&real))
++}
++
++#[cfg(test)]
++mod git_dir_tests {
++    use super::is_inside_git_dir;
++    use std::path::Path;
++
++    #[test]
++    fn a_git_folder_is_found_by_name_and_through_a_link() {
++        for dir in [".git", ".git/x/../../report", "a/.GIT/hooks"] {
++            assert!(is_inside_git_dir(Path::new(dir)), "{dir}");
++        }
++        for dir in ["report", "../reports", ".github/report", "x.git/report"] {
++            assert!(!is_inside_git_dir(Path::new(dir)), "{dir}");
++        }
++        #[cfg(unix)]
++        {
++            let root = crate::testing::project(&[(".git/HEAD", "")]);
++            std::os::unix::fs::symlink(".git", root.join("report")).unwrap();
++            assert!(is_inside_git_dir(&root.join("report")));
++            assert!(is_inside_git_dir(&root.join("report/new/deep")));
++            std::fs::remove_dir_all(&root).ok();
++        }
++    }
++}
++
+ #[cfg(test)]
+ mod report_name_tests {
+     use super::report_name_problem;
+```
+
+**File**: `rust/crates/cpd/tests/integration.rs` (modified, +82/-0)
+```diff
+@@ -6268,3 +6268,85 @@ fn similarity_and_baseline_stay_deterministic_across_runs_and_workers() {
+ 
+     let _ = std::fs::remove_dir_all(&root);
+ }
++
++/// A scanned repository can commit links where the reports go; no reporter
++/// writes through them (GHSA-x7fq-hvcv-7m6q).
++#[cfg(unix)]
++#[test]
++fn no_report_is_written_through_a_link() {
++    let root = std::env::temp_dir().join(format!("cpd-report-links-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&root);
++    let report = root.join("report");
++    std::fs::create_dir_all(&report).unwrap();
++    std::fs::write(root.join("a.js"), "const a = 1;\n").unwrap();
++    let run = |args: &[&str]| {
++        Command::new(cpd_bin())
++            .args(args)
++            .current_dir(&root)
++            .output()
++            .expect("failed to run cpd")
++    };
++    let runs: [&[&str]; 3] = [
++        &[
++            ".",
++            "-r",
++            "json,csv,xml,html,markdown,sarif,badge,edn,codeclimate,openmetrics",
++        ],
++        &[".", "--dead-code", "-r", "json,csv,xml,html,markdown,sarif"],
++        &[".", "--dashboard", "-r", "json,html,markdown"],
++    ];
++    // The first pass shows which files the reports are; each of them is then
++    // a link to the same target.
++    for args in runs {
++        run(args);
++    }
++    let files: Vec<PathBuf> = std::fs::read_dir(&report)
++        .unwrap()
++        .map(|entry| entry.unwrap().path())
++        .collect();
++    assert!(files.len() >= 15, "{files:?}");
++    let target = root.join("target");
++    std::fs::write(&target, "mine").unwrap();
++    for file in &files {
++        std::fs::remove_file(file).unwrap();
++        std::os::unix::fs::symlink(&target, file).unwrap();
++    }
++    for args in runs {
++        run(args);
++    }
++    assert_eq!(std::fs::read_to_string(&target).unwrap(), "mine");
++    for file in &files {
++        let meta = std::fs::symlink_metadata(file).unwrap();
++        assert!(meta.is_file(), "{} is still a link", file.display());
++    }
++    let _ = std::fs::remove_dir_all(&root);
++}
++
++/// The config file comes with the scanned repository, the flag does not.
++#[test]
++fn only_the_flag_can_send_reports_into_a_git_folder() {
++    let root = std::env::temp_dir().join(format!("cpd-report-in-git-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&root);
++    std::fs::create_dir_all(root.join(".git")).unwrap();
++    std::fs::write(root.join("a.js"), "const a = 1;\n").unwrap();
++    std::fs::write(
++        root.join(".jscpd.json"),
++        r#"{"reporters": ["json"], "output": ".git/x"}"#,
++    )
++    .unwrap();
++    let run = |args: &[&str]| {
++        Command::new(cpd_bin())
++            .args(args)
++            .current_dir(&root)
++            .output()
++            .expect("failed to run cpd")
++    };
++    let refused = run(&["."]);
++    let stderr = String::from_utf8_lossy(&refused.stderr);
++    assert_eq!(refused.status.code(), Some(1), "{stderr}");
++    assert!(stderr.contains("inside a .git folder"), "{stderr}");
++    assert!(!root.join(".git/x").exists());
++    assert!(run(&[".", "--output", ".git/x"]).status.success());
++    assert!(root.join(".git/x/jscpd-report.json").is_file());
++    let _ = std::fs::remove_dir_all(&root);
++}
+```
+
+---
+
+### Incident Patch 3: `fcac8c5c` (2026-12-28)
+**Commit Message**: docs(changelog): memory and speed first in 5.5.0
+
+**File**: `rust/CHANGELOG.md` (modified, +26/-8)
+```diff
+@@ -6,6 +6,32 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+ 
+ ## 5.5.0
+ 
++### Less memory, faster reports
++
++A scan needs about half the memory, and big repositories save even more. The clones and the reports are the same.
++
++| Peak memory | Before | After |
++|---|---|---|
++| PostHog, 91 million tokens, on a GitHub runner with 16 GB | does not fit | 3.5 GB |
++| Another project, 78,000 TypeScript files | 10.7 GB | 4.9 GB |
++
++| Time to scan PostHog and write the report | Before | After |
++|---|---|---|
++| `--reporters json` | 17.8 s | 16.3 s |
++| `--reporters xml` | 33.1 s | 26.3 s |
++| `--reporters sarif` | 35.6 s | 31.1 s |
++| `--reporters codeclimate` | 25.8 s | 21.9 s |
++
++What changed:
++
++- **A scan needs about half the memory.** jscpd kept the text of every token of every scanned file until the end of the run, though after a file is read only its counts are used: tokens, lines and complexity. It now keeps the counts and drops the tokens. On a TypeScript codebase of 78,000 files the peak went from 10.7 GB to 4.9 GB with the same report. Rust callers of the crates: `RunResult.sources` and `compute_summary` now work with `SourceStats` instead of `SourceFile`. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1305](https://github.com/kucherenko/jscpd/pull/1305), thanks [@md384](https://github.com/md384))
++
++- **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
++
++- **The JSON report takes almost no memory of its own.** The reporter held every clone with its fragment, every file it read them from and the finished text until the file was written. It now writes the clones one at a time and keeps one source file. On the PostHog tree (80,026 clones, a 244 MB report) the peak with `--reporters json` went from 4.9 GB to 3.5 GB, the same as without a report, and the report is the same. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1409](https://github.com/kucherenko/jscpd/pull/1409), thanks [@lkjsxc](https://github.com/lkjsxc))
++
++- **Big reports are written faster.** For every fragment the JSON, XML, SARIF and CodeClimate reporters walked its file from the first line, and all but JSON copied the whole file first. They now note where its lines start when they read a file, as the HTML report does. On the PostHog tree (80,026 clones) a run with `--reporters xml` went from 33.1 s to 26.3 s, `sarif` from 35.6 s to 31.1 s, `codeclimate` from 25.8 s to 21.9 s and `json` from 17.8 s to 16.3 s, with the same reports. ([#1412](https://github.com/kucherenko/jscpd/pull/1412), thanks [@lkjsxc](https://github.com/lkjsxc))
++
+ ### Security
+ 
+ - **A scanned repository could make a report overwrite a file outside the report folder, and git then ran its command.** Reports were written through any link already at their path. A repository could commit `report/jscpd-report.csv` as a link into `.git` and choose part of the text through `.jscpd.json`, so the next `git status` after `jscpd .` ran a command of the repository's author. Reports, badges and the baseline now go to a new temporary file that is renamed into place, so a link is replaced and never followed. A config file can no longer set an `output` inside a `.git` folder; `--output` still can. Reported by Adam Palmer ([@adam-palmer1](https://github.com/adam-palmer1), [CWA Security](https://cwasec.com)). ([GHSA-x7fq-hvcv-7m6q](https://github.com/kucherenko/jscpd/security/advisories/GHSA-x7fq-hvcv-7m6q))
+@@ -44,14 +70,6 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+ 
+ ### Other
+ 
+-- **Matching clones takes less memory on big trees.** Detection kept a table entry for every run of `--min-tokens` tokens in the scan, though most of them occur once and can match nothing. It now finds the runs that repeat first, in two bits per slot, and stores only those. On the PostHog tree (91 million tokens, 66,765 sources) the peak went from 16.5 GB to 14.1 GB with the same clones; the rest is mostly the display tokens of the scanned files. ([#1391](https://github.com/kucherenko/jscpd/issues/1391), [#1407](https://github.com/kucherenko/jscpd/pull/1407), thanks [@lkjsxc](https://github.com/lkjsxc))
+-
+-- **A scan needs about half the memory.** jscpd kept the text of every token of every scanned file until the end of the run, though after a file is read only its counts are used: tokens, lines and complexity. It now keeps the counts and drops the tokens.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1428** (2026-12-26): fix(reporter): count both ends in the line count of the XML report (@arturict)
-- **PR #1427** (2026-12-26): fix(blame): name the author of every line (@arturict)
-- **PR #1426** (2026-12-25): fix(walker): absolute folder in --ignore with a relative scan path (@kucherenko)
-- **PR #1425** (2026-12-25): fix(dead-code): follow every import of a config in a subfolder scan (@kucherenko)
-- **PR #1424** (2026-12-25): chore(deps): bump jiff from 1.1.0 to 1.1.1 in /rust (@dependabot[bot])
-- **PR #1423** (2026-12-25): chore(deps): bump regex from 1.13.1 to 1.13.2 in /rust (@dependabot[bot])
+- **PR #1438** (2026-12-28): feat(cli): --no-prose leaves Markdown prose out of detection (@leninworld)
+- **PR #1437** (2026-12-28): fix: close the ways around the .git guard, keep Windows access rules, no old reports in the Action (@kucherenko)
+- **PR #1436** (2026-12-28): docs(changelog): memory and speed first in 5.5.0 (@kucherenko)
+- **PR #1434** (2026-12-28): release: cpd-v5.5.0 (@kucherenko)
+- **PR #1433** (2026-12-28): release: v4.3.1 (@kucherenko)
+- **PR #1430** (2026-12-27): fix(tokenizer): rename a JS name that is a keyword elsewhere (@abrahamguo)
 
 ---
 
@@ -2395,34 +2606,72 @@ fix(reporter): newDuplicatedLines, markdown Total row and --similarity header li
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'fix-1415' into HEAD
+## X. security): review of the report links fix
 
 **RULE**:
-When implementing operations in `rust/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/cpd-reporter/src/shared.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `967f1396`: Merge branch 'fix-1415' into HEAD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e98c74eb`: security): review of the report links fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/cpd-reporter/src/shared.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Xcode warnings counted one line too few.** `--reporters xcode` wrote `Found 14 lines (2-16)` for a clone that the console and the statistics count as 15 lines. ([#1415](https://github.com/kucherenko/jscpd/pull/1415), thanks [@DaniilPak](https://github.com/DaniilPak))
+    let old = std::fs::symlink_metadata(path)
+        .ok()
+        .filter(std::fs::Metadata::is_file)
+        .map(|old| old.permissions());
+    let (temporary, file) = temporary_beside(path, old.as_ref())?;
+        .and_then(|()| match old {
+            Some(old) => std::fs::set_permissions(&temporary, old),
+            None => Ok(()),
+/// over. The file starts with no more access than `old`, the permissions of
+/// the file it replaces: a private report stays private while it is written.
+fn temporary_beside(
+    path: &Path,
+    old: Option<&std::fs::Permissions>,
+) -> std::io::Result<(std::path::PathBuf, File)> {
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    if let Some(old) = old {
+        use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+        options.mode(old.mode() & 0o777);
+    }
+    #[cfg(not(unix))]
+    let _ = old;
+        match options.open(&temporary) {
 
-- **`--blame` named the wrong author.** `git blame --porcelain` gives the author only on the first line of each commit, and jscpd kept the last author it had read. A line of an older commit below a line of a newer one was put down to the newer commit's author and date, though with the right commit hash. Every line now has its own author. ([#1427](https://github.com/kucherenko/jscpd/pull/1427), thanks [@arturict](https://github.com/arturict))
-
+    #[cfg(unix)]
+    #[test]
+    fn a_private_file_is_private_while_it_is_written() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = super::fixtures::tmp_dir("replace-private");
+        let path = dir.join("report.csv");
+        std:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    let (temporary, file) = temporary_beside(path)?;
+        .and_then(|()| match std::fs::symlink_metadata(path) {
+            Ok(old) if old.is_file() => std::fs::set_permissions(&temporary, old.permissions()),
+            _ => Ok(()),
+/// over.
+fn temporary_beside(path: &Path) -> std::io::Result<(std::path::PathBuf, File)> {
+        match OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temporary)
+        {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `967f1396` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e98c74eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

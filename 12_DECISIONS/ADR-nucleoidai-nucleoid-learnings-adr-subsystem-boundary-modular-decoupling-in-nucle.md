@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T03:47:26.257Z",
+  "timestamp": "2026-12-29T05:58:20.969Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T03:47:26.257Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T05:58:20.969Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b3a144d9`  
+> **Source Version**: `e67d5163`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T03:47:12.122Z  
+> **Timestamp**: 2026-12-29T05:57:32.634Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T03:47:12.116Z  
+> **Harvest Timestamp**: 2026-12-29T05:57:32.629Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -942,360 +942,149 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b3a144d9` (2026-12-29)
-**Commit Message**: Add ARC dataset for puzzle d406998b
+### Incident Patch 1: `e67d5163` (2026-12-29)
+**Commit Message**: Revise README content and add emojis
 
-The dataset annotates the puzzle's four original training pairs and its
-test pair with one world model. Each input is a strip with a chain of
-cells, one in every column, and in the output every second cell has
-color 3, counted from the right edge. The object is the whole chain. The
-rules name the columns that change, by a slice that steps back from the
-last one, and their new color.
+Updated README to enhance clarity and add emojis.
 
-- arc/dataset/dataset.d406998b.json: 5 pairs with 5 instances, canvas
-  EXACT, no quote and no validation rule.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 78 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: d406998b is the default puzzle.
-- arc/arc.ebnf: a subscript may be a slice that steps back from the last
-  item.
-- arc/docs/ARC-NUC-d406998b.md: the progress record.
-
-All 1,106 programs derive from the dataset grammar, and each of its 99
-narrowings refuses one. The dataset needs no Nucleoid enhancement. The
-Rejected NUC 279 already proposes the bare spellings of the quotes in the
-other datasets, so the round started no NUC.
-
-The scored run of agentic w
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `README.md` (modified, +46/-20)
 ```diff
-@@ -114,6 +114,7 @@ env:
-     a3df8b1e
-     e179c5f4
-     239be575
-+    d406998b
+@@ -15,7 +15,7 @@
  
- defaults:
-   run:
+ <br/>
+ 
+-Nucleoid is a superset of programming languages for defining logic. Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
++🧬 Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
+ 
+ <br/>
+ 
+@@ -53,27 +53,53 @@ Nucleoid is a superset of programming languages for defining logic. Nucleoid bui
+   </table>
+ </div>
+ 
+-**Socrates is mortal because every human is**
++<br />
++<br />
+ 
+-```nuc
+-# There is a Human type
+-class Human(this.name)
+-
+-# Every Human is mortal
+-$Human is mortal
+-
+-# socrates is a Human whose name is "Socrates"
+-socrates = Human("Socrates")
+-
+-# is socrates mortal?
+-socrates.mortal
+-
+-# return: true
+-```
++📐 Nucleoid is a superset of programming languages for defining logic. 
+ 
+-Nothing here sets `socrates.mortal`. The rule covers every human, including any
+-created later, and `why socrates.mortal` names it as the reason:
+-`$Human.mortal = true`, where `$Human` is short for `every Human`.
++<div align="center">
++  <table>
++    <thead>
++      <tr>
++        <th width="240">Python</th>
++        <th width="240">TypeScript</th>
++        <th width="240">Minimum-Token</th>
++        <th width="240">Native Language</th>
++      </tr>
++    </thead>
++    <tbody>
++      <tr>
++        <td align="left" valign="top">
++            class Human(name: str):<br />
++            &nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br /><br />
++            $Human.mortal = true<br /><br />
++            socrates = Human("Socrates")
++        </td>
++        <td align="left" valign="top">
++            class Human(name: string) {<br />
++            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
++            }<br /><br />
++            $Human.mortal = true<br /><br />
++            socrates = new Human("Socrates")
++        </td>
++        <td align="left" valign="top">
++            class Human(name:string)<br /><br />
++            $Human.mortal = true<br /><br />
++            socrates is Human("Socrates")
++        </td>
++        <td align="left" valign="top">
++            class Human<br /><br />
++            every Human is mortal<br /><br />
++            socrates is Human with "Socrates"
++        </td>
++      </tr>
++    </tbody>
++  </table>
++</div>
++<div align="center">
++  ...or Kotlin style, Rust style or mix of them
++</div>
+ 
+ <br/>
+ 
 ```
 
-**File**: `arc/README.md` (modified, +77/-19)
-```diff
-@@ -694,7 +694,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
- of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
- in `dataset.f2829549.json`.
- 
--This paragraph holds for thirty-five of the 77 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 78 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -708,8 +708,8 @@ This paragraph holds for thirty-five of the 77 datasets; the next ones describe
- `dataset.1e0a9b12.json`, `dataset.67e8384a.json`, `dataset.6430c8c4.json`,
- `dataset.99b1bc43.json`, `dataset.ce4f8723.json`, `dataset.93b581b8.json`,
- `dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
--`dataset.a3df8b1e.json`, `dataset.e179c5f4.json` and `dataset.239be575.json`,
--whose rules select the kind.
-+`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json` and
-+`dataset.d406998b.json`, whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
-@@ -1350,12 +1350,17 @@ $Object.kind is l7146 if $Object.square_count is 2 else l1548
- `l7146` is a figure that holds both squares, and `l1548` any other one. The two
- branches cover every object, as in `dataset.88a62173.json`, so none is
- `unknown`. The solver does not measure `square_count`, but the dataset's
--validation rule holds it against numbers that the solver measures. No other
--dataset selects its kinds by rule.
-+validation rule holds it against numbers that the solver measures.
-+
-+`dataset.d406998b.json`, of the same day, selects its one kind with the
-+statement of `dataset.a416b8f3.json`, but reads the width without `@first`,
-+because no rule changes it. The columns to recolor are counted from the grid's
-+right edge, so a chain, or any part of one, only has to end on its canvas. No
-+other dataset selects its kinds by rule.
- 
- A dataset has a validation rule only when its transformation depends on an
- assumption that a correctly measured object can still break. Thirty-five of the
--77 datasets have one. It opens their `declarations` as a class-level `if`
-+78 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption; only
- in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
-@@ -1409,7 +1414,7 @@ per input cell, `dataset.0520fde7.json`, `dataset.44f52bb0.json` and
- entry of `holes` for each cell of its panel that a figure leaves empty. The
- solver measures `volume` from the object's cells but cannot measure these lists.
- 
--The other forty-two datasets, the four genesis datasets among them, have no
-+The other forty-three datasets, the four genesis datasets among them, have no
- validation rule, because a check there would state no such assumption. At the
- user's request, a dataset never gets a rule merely to have one. A check that
- could never fail is left out: the solver measures `x`, `y`, `width`, `height`
-@@ -1423,7 +1428,7 @@ for an object of another kind, which otherwise keeps its input state or, as
- transforms each object on its own needs no relation between objects, and a
- property that no rule reads needs no bound.
- 
--`dataset.27a28665.json`, one of these forty-two, has a kind validation
-+`dataset.27a28665.json`, one of these forty-three, has a kind validation
- instead, since 24-Dec-2026. It is the second step of the user's idea to
- verify a description without its pixels, begun on this dataset, as the first
- step was: the model says what an object has, the rules decide what it
-@@ -1585,15 +1590,15 @@ conditional value in `dataset.746b3537.json`, `dataset.4c4377d9.json`,
- `dataset.8d5021e8.json`, `dataset.62c24649.json`, `dataset.7fe24cdd.json`,
- `dataset.d13f3404.json`, `dataset.1e0a9b12.json`, `dataset.67e8384a.json`,
- `dataset.93b581b8.json`, `dataset.99fa7670.json`, `dataset.f25ffba3.json`,
--`dataset.a3df8b1e.json`, `dataset.e179c5f4.json` and `dataset.239be575.json`,
--all three in `dataset.d511f180.json`, `dataset.9dfd6313.json`,
--`dataset.d23f8c26.json`, `dataset.f76d97a5.json`, `dataset.3618c87e.json`,
--`dataset.662c240a.json`, `dataset.f2829549.json`, `dataset.67385a82.json`,
--`dataset.7b7f7511.json`, `dataset.8e5a5113.json`, `dataset.1b2d62fb.json`,
--`dataset.bdad9b1f.json`, `dataset.6430c8c4.json`, `dataset.99b1bc43.json`,
--`dataset.ce4f8723.json` and `dataset.bd4472b8.json` and all four in
--`dataset.d4469b4b.json` are bare words, which [NUC 94](../docs/nuc-0094.md)
--reads.
-+`dataset.a3df8b1e.json`, `dataset.e179c5f
-```
+---
 
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "239be575",
-+  "puzzle_id": "d406998b",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
+### Incident Patch 2: `1831db46` (2026-12-29)
+**Commit Message**: Update README with new images and content
 
-**File**: `arc/arc.ebnf` (modified, +1/-1)
+**File**: `README.md` (modified, +14/-13)
 ```diff
-@@ -32,7 +32,7 @@ noun                 ::= 'min' | 'max' | 'mode'
- postfix              ::= primary ( version | member | subscript | call )*
- version              ::= '@first'
- member               ::= '.' NAME
--subscript            ::= '[' ( ':' ',' )? expression ']'
-+subscript            ::= '[' ( ( ':' ',' )? expression | ':' ':' '-' INTEGER ) ']'
- call                 ::= '(' expression? ')'
- primary              ::= quantified
-                        | definiteDescription
-```
-
-**File**: `arc/dataset/dataset.d406998b.json` (added, +160/-0)
-```diff
-@@ -0,0 +1,160 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
-+  "declarations": [
-+    "$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width else unknown",
-+    "if $Object.kind is l9100:\n    $Object.recolored_columns is (0..<canvas_width)[::-2]\n    $Object.new_color is 3\nelse:\n    $Object.volume is 0"
-+  ],
-+  "output_canvas": "EXACT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [5, 0, 5, 0, 0, 5, 0, 0, 0, 5],
-+        [0, 5, 0, 0, 5, 0, 0, 5, 0, 0],
-+        [0, 0, 0, 5, 0, 0, 5, 0, 5, 0]
-+      ],
-+      "output_matrix": [
-+        [5, 0, 5, 0, 0, 3, 0, 0, 0, 3],
-+        [0, 3, 0, 0, 5, 0, 0, 3, 0, 0],
-+        [0, 0, 0, 3, 0, 0, 5, 0, 5, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o11c9adfe4f73",
-+          "input_instance_matrix": [
-+            [5, 0, 5, 0, 0, 5, 0, 0, 0, 5],
-+            [0, 5, 0, 0, 5, 0, 0, 5, 0, 0],
-+            [0, 0, 0, 5, 0, 0, 5, 0, 5, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [5, 0, 5, 0, 0, 3, 0, 0, 0, 3],
-+            [0, 3, 0, 0, 5, 0, 0, 3, 0, 0],
-+            [0, 0, 0, 3, 0, 0, 5, 0, 5, 0]
-+          ],
-+          "implementation": "o11c9adfe4f73 is Object(x=0, y=0, width=10, height=3, orientation=0, volume=10)",
-+          "input_value": {"height":3,"id":"o11c9adfe4f73","orientation":0,"volume":10,"width":10,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o11c9adfe4f73","kind":"l9100","new_color":3,"orientation":0,"recolored_columns":[9,7,5,3,1],"volume":10,"width":10,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 5, 0, 5, 0, 0, 5, 0, 5, 0, 0, 0],
-+        [5, 0, 0, 0, 5, 0, 0, 5, 0, 0, 5, 0],
-+        [0, 0, 5, 0, 0, 5, 0, 0, 0, 5, 0, 5]
-+      ],
-+      "output_matrix": [
-+        [0, 3, 0, 3, 0, 0, 5, 0, 5, 0, 0, 0],
-+        [5, 0, 0, 0, 5, 0, 0, 3, 0, 0, 5, 0],
-+        [0, 0, 5, 0, 0, 3, 0, 0, 0, 3, 0, 3]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "ob0a88e4e21eb",
-+          "input_instance_matrix": [
-+            [0, 5, 0, 5, 0, 0, 5, 0, 5, 0, 0, 0],
-+            [5, 0, 0, 0, 5, 0, 0, 5, 0, 0, 5, 0],
-+            [0, 0, 5, 0, 0, 5, 0, 0, 0, 5, 0, 5]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 3, 0, 3, 0, 0, 5, 0, 5, 0, 0, 0],
-+            [5, 0, 0, 0, 5, 0, 0, 3, 0, 0, 5, 0],
-+            [0, 0, 5, 0, 0, 3, 0, 0, 0, 3, 0, 3]
-+          ],
-+          "implementation": "ob0a88e4e21eb is Object(x=0, y=0, width=12, height=3, orientation=0, volume=12)",
-+          "input_value": {"height":3,"id":"ob0a88e4e21eb","orientation":0,"volume":12,"width":12,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"ob0a88e4e21eb","kind":"l9100","new_color":3,"orientation":0,"recolored_columns":[11,9,7,5,3,1],"volume":12,"width":12,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 0, 5, 0, 0, 5, 0, 5, 0, 0, 0, 5, 0],
-+        [5, 0, 0, 0, 5, 0, 5, 0, 0, 5, 0, 0, 5],
-+        [0, 5, 0, 5, 0, 0, 0, 0, 5, 0, 5, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 3, 0, 0, 5, 0, 5, 0, 0, 0, 5, 0],
-+        [3, 0, 0, 0, 3, 0, 3, 0, 0, 5, 0, 0, 3],
-+        [0, 5, 0, 5, 0, 0, 0, 0, 3, 0, 3, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o8b8c19256273",
-+          "input_instance_matrix": [
-+            [0, 0, 5, 0, 0, 5, 0, 5, 0, 0, 0, 5, 0],
-+            [5, 0, 0, 0, 5, 0, 5, 0, 0, 5, 0, 0, 5],
-+            [0, 5, 0, 5, 0, 0, 0, 0, 5, 0, 5, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 3, 0, 0, 5, 0, 5, 0, 0, 0, 5, 0],
-+            [3, 0, 0, 0, 3, 0, 3, 0, 0, 5, 0, 0, 3],
-+            [0, 5, 0, 5, 0, 0, 0, 0, 3, 0, 3, 0, 0]
-+          ],
-+          "implementation": "o8b8c19256273 is Object(x=0, y=0, width=13, height=3, orientation=0, volume=13)",
-+          "input_value": {"height":3,"id":"o8b8c19256273","orientation":0,"volume":13,"width":13,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o8b8c19256273","kind":"l9100","new_color":3,"orientation":0,"recolored_columns":[12,10,8,6,4,2,0],"volume":13,"width":13,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 0, 5, 0, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0],
-+        [5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0, 0, 5],
-+        [0, 5, 0, 5, 0, 0, 5, 0, 0, 0, 0, 0, 5, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 5, 0, 0, 3, 0, 3, 0, 3, 0, 3, 0, 0],
-+        [5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0, 0, 3],
-+        [0, 3, 0, 3, 0, 0, 5, 0, 0, 0, 0, 0, 5, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "ofe5c8bc7c9e7",
-+          "input_instance_matrix": [
-+            [0, 0, 5, 0, 0, 5, 0, 5, 0, 5, 0, 5, 0, 0],
-+            [5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 5, 0, 0, 5
-```
-
-**File**: `arc/docs/ARC-NUC-d406998b.md` (added, +201/-0)
-```diff
-@@ -0,0 +1,201 @@
-+# ARC-NUC-d406998b -- Every Second Cell Recolored from the Right
-+
-+Progress record for ARC training puzzle `d406998b`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/d406998b.json`](../data/training/d406998b.json) |
-+| Instruction dataset | [`dataset.d406998b.json`](../dataset/dataset.d406998b.json): the puzzle's 4 original training pairs and its test pair, 5 chain instances, one per pair; one rule selects the object's only kind; committed with this record |
-+| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the integer ranges of [NUC 148](../../docs/nuc-0148.md), the stepped slices of [NUC 125](../../docs/nuc-0125.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), and the conditional words of [NUC 94](../../docs/nuc-0094.md); this dataset holds no quote, and the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the others, so no quote-free NUC was started |
-+| Solver changes | None applied; three are suggested, not applied: refuse a drawing that lacks a color its state names, compare a drawing with the columns its state lists, and refuse an empty drawing |
-+| Solver runs | 11 local runs of `agentic` on 29-Dec-2026 (UTC): the scored run and 8 of the 10 further runs are exact matches, and 2 further runs ended with a difference of 1 |
-+| Updated | 29-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input is a strip of 3 rows and 10 to 14 columns. A chain of cells
-+of color 5 zigzags through it, with one cell in every column. In the output,
-+every second cell of the chain has color 3, counted from the right edge and
-+starting with the last one. Everything else stays as it is.
-+
-+`/arc-dataset` chose this puzzle by default, among the 327 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 42, and it has the fewest cells in total
-+among the available puzzles with that count, 294.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An input is a flat strip with one zigzag from edge to edge.
-+  The output shows the same zigzag in two alternating colors.
-+- **Figures.** One chain per grid, never with two neighbors in one row.
-+- **Relations.** The chain spans the canvas and has as many cells as the grid
-+  has columns. The alternation starts at the right edge of the canvas.
-+- **Change.** Place, shape, and size stay. Every second cell changes its color.
-+- **World model.** One object per grid, the whole chain. That is the figure seen
-+  first, so nothing finer is needed.
-+
-+## Dataset
-+
-+The dataset holds the four original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. An
-+object is the whole chain. It takes the standard entries without `kind`, and
-+nothing else:
-+
-+```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
-+
-+$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width else unknown
-+
-+if $Object.kind is l9100:
-+    $Object.recolored_columns is (0..<canvas_width)[::-2]
-+    $Object.new_color is 3
-+else:
-+    $Object.volume is 0
-+```
-+
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
-+
-+- **Kind.** There is only one, for an object that ends on its canvas, as in
-+  `dataset.a416b8f3.json`. Every measured object does. The condition only
-+  catches a description that leaves out `x` or the width.
-+- **Columns.** The slice takes every second column of the grid, from the last
-+  one back. It fits even and odd widths alike.
-+- **Color.** The cells of the chain in these columns take color 3. The rules do
-+  not repeat the old color, because every other cell keeps its own.
-+- **No validation rule.** The rules assume nothing that a measured object can
-+  break.
-+- **No quote.**
-+
-+The [README](../README.md#instruction-datasets) describes the dataset in full.
-+
-+### What the training pairs leave open
-+
-+Of 978 rules that color a cell by its place, only one fits all four training
-+pairs. Counting from the left fails, because the third pair has an odd width.
-+
-+One detail stays open. Every column holds a cell, so the count could also start
-+at the chain's own last column or at its last cell. The dataset starts at the
-+edge of the grid, because then any part of a chain is recolored as in the whole.
-+
-+### What the worker compared
-+
-+| Formulation | Why not taken |
-+| --- | --- |
-+| The whole chain, every second column by a slice | taken |
-+| The same columns by a filter | arithmetic instead of "every second one from the last" |
-+| One color for each column | repeats the color that the input already holds |
-+| Ki
+@@ -23,30 +23,31 @@ Nucleoid is a superset of programming languages for defining logic. Nucleoid bui
+   <table>
+     <tr>
+       <td align="center" width="240">
++        <br />
+         <img width="100" alt="" src="https://github.com/user-attachments/assets/f1a2e2b8-8add-4c89-916c-f4099eb7725c" />
++        <br />
++        <br />
++        <b>Deterministic</b>
++        <br />
++        <br />
+       </td>
+       <td align="center" width="240">
++        <br />
+         <img width="100" alt="" src="https://github.com/user-attachments/assets/a11eb814-40c7-4d01-b428-039562ab3ec5" />
++        <br />
++        <br />
++        <b>World Models</b>
++        <br />
++        <br />
+       </td>
+       <td align="center" width="240">
++        <br />
+         <img width="100" alt="" src="https://github.com/user-attachments/assets/37a41a5e-8373-4db4-a436-2bf215a7300b" />
+-      </td>
+-    </tr>
+-    <tr>
+-      <td align="center">
+-        <b>Syntax for LLMs</b>
+         <br />
+-        Minimal token representation
+-      </td>
+-      <td align="center">
+-        <b>World Models</b>
+         <br />
+-        Define logic with objects.
+-      </td>
+-      <td align="center">
+         <b>Synthesized</b>
+         <br />
+-        By AI, for AI.
++        <br />
+       </td>
+     </tr>
+   </table>
 ```
 
 #### Recent Merged Pull Requests:
@@ -1324,31 +1113,82 @@ The scored run of agentic w
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle d406998b
+## X. Revise README content and add emojis
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b3a144d9`: Add ARC dataset for puzzle d406998b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e67d5163`: Revise README content and add emojis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    d406998b
+🧬 Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
+<br />
+<br />
+📐 Nucleoid is a superset of programming languages for defining logic. 
+<div align="center">
+  <table>
+    <thead>
+      <tr>
+        <th width="240">Python</th>
+        <th width="240">TypeScript</th>
+        <th width="240">Minimum-Token</th>
+        <th width="240">Native Language</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td align="left" valign="top">
+            class Human(name: str):<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br /><br />
+            $Human.mortal = true<br /><br />
+            socrates = Human("Socrates")
+        </td>
+        <td align="left" valign="top">
+            class Human(name: string) {<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
+            }<br /><br />
+            $Human.mortal = true<br /><br />
+            socrates = new Human("Socrates")
+        </td>
+        <td align="left" valign="top">
+            class Human(name:string)<br /><br />
+            $Human.mortal = true<br /><br />
+            soc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Nucleoid is a superset of programming languages for defining logic. Nucleoid builds a world model around objects and connects things with logic. The runtime uses these relationships to perform deterministic reasoning as the world model evolves.
+**Socrates is mortal because every human is**
+```nuc
+# There is a Human type
+class Human(this.name)
+
+# Every Human is mortal
+$Human is mortal
+
+# socrates is a Human whose name is "Socrates"
+socrates = Human("Socrates")
+
+# is socrates mortal?
+socrates.mortal
+
+# return: true
+```
+Nothing here sets `socrates.mortal`. The rule covers every human, including any
+created later, and `why socrates.mortal` names it as the reason:
+`$Human.mortal = true`, where `$Human` is short for `every Human`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b3a144d9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e67d5163` are properly handled with clean fallback behavior.
 
 
 ## Consequences

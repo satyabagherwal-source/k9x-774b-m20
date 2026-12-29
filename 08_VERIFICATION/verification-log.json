@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-JOT9",
-    "timestamp": "2026-12-26T10:43:09.021Z",
-    "repository": "react-hook-form/react-hook-form",
-    "learningId": "learn-github-react-hook-form-react-hook-form",
-    "contentHash": "b4621d4fb73267547bfde150051b47db1f62ee4dbca29a7946f4a86938ae8a13",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-KXV8",
-    "timestamp": "2026-12-26T10:44:07.412Z",
-    "repository": "black-forest-labs/FLUX.1-dev",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "904d8c242c5776184325cbc11726b1b4ff2c191aebb59045305e4b4f4bd8ced7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-GTAO",
-    "timestamp": "2026-12-26T11:08:54.480Z",
-    "repository": "bee-san/Ciphey",
-    "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "578740e6ecd6b7848a1289f66a7fc5f810ec0c6852f7f4f9535fee2be0f3e8b0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-HZFZ",
     "timestamp": "2026-12-26T11:09:49.103Z",
     "repository": "max-sixty/worktrunk",
@@ -7490,6 +7445,51 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "ed3c11e0dfa98c82e4149cf9ce16a5c907b30b6c847cb2c107faeba56e85fa14",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-NOBE",
+    "timestamp": "2026-12-29T05:57:19.706Z",
+    "repository": "kucherenko/jscpd",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "89861c511ef038e0e017e9434c78aa16ddd733a96449e591d56c443430dc1f2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-NVTE",
+    "timestamp": "2026-12-29T05:57:29.426Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "0d6fbb7304d50a0519261a7e9a6b43442c777fee40808ef68fa544093eca7ff7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-NZSL",
+    "timestamp": "2026-12-29T05:57:34.581Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "6f5a7a9b3d84682555d22a6d71e30e50281eb448a743fd6dc8dd1ebbf450e6e2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

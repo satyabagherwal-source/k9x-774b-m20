@@ -22542,3 +22542,7 @@ Every entry in this ledger must capture:
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `cc534b00` | Multi-dimensional audit evidence | 2026-12-29T05:28:41.579Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `527ea154` | Multi-dimensional audit evidence | 2026-12-29T05:43:15.601Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `efde606b` | Multi-dimensional audit evidence | 2026-12-29T05:43:27.946Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `30fbcc6e` | Multi-dimensional audit evidence | 2026-12-29T05:57:19.713Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `44463bf7` | Multi-dimensional audit evidence | 2026-12-29T05:57:29.433Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e67d5163` | Multi-dimensional audit evidence | 2026-12-29T05:57:34.588Z |
+| `learn-dom-i-a225b03f` | `project://nucleoidai-nucleoid` | `e67d5163` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T05:58:18.326Z |

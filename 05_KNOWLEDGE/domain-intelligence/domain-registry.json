@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T05:43:40.436Z",
-  "total_records": 4963,
+  "last_updated": "2026-12-29T05:58:21.614Z",
+  "total_records": 4964,
   "domains": {
     "A": {
       "total": 62,
@@ -4091,7 +4091,7 @@
       ]
     },
     "I": {
-      "total": 299,
+      "total": 300,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4391,7 +4391,8 @@
         "domain_intelligence-content-information-intelligence-vanniktech-emoji-core-invariants",
         "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-stakater-reloader-core-invariants",
-        "domain_intelligence-content-information-intelligence-stakater-reloader-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-stakater-reloader-learnings-core-invariants",
+        "DOM-I-A225B03F"
       ]
     },
     "J": {
@@ -11069,8 +11070,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "d521acea353053ac3aecee6981d974bea4d872eefae7ee4ce2affd080d276fb9",
-      "created_at": "2026-12-28T21:50:41.373Z"
+      "content_hash": "a15dcc62ee932c6da860faa963a5d2426ae596986a9afa6a8044644a9018bb16",
+      "created_at": "2026-12-29T05:57:30.223Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12302,8 +12303,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "7ca265383638054dedcbb7a5686613999a1006c55688313ff642bbae9b5a335c",
-      "created_at": "2026-12-28T21:50:51.618Z"
+      "content_hash": "1b0aaacc6eb8926b10a56649f5f949aee25a0e84290d775dfae6bd99fd773267",
+      "created_at": "2026-12-29T05:57:44.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -12425,8 +12426,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "d7c179325ce55019e7d7abca0ed5b692a2bbce584f6fede318d776db4e7700e5",
-      "created_at": "2026-12-27T04:25:15.560Z"
+      "content_hash": "df4c1e35d2b1a51c7a44f4f7ea3bf2911a81399aaf6e1b9d9ed3e0cc9298cd20",
+      "created_at": "2026-12-29T05:57:20.499Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -12443,8 +12444,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "4089e1282ef1cf0df4c0f3375d868bc23bf03e9fa85f3714b4137a736b06850f",
-      "created_at": "2026-12-27T04:25:38.897Z"
+      "content_hash": "1a20f77a6f88b47cd07a3e30d02ccec16efb5e344219b5df57fec9879c6ed11d",
+      "created_at": "2026-12-29T05:57:42.505Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -18726,8 +18727,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "3cbd7923f6e8fc9d90e5606f5d4eb0bde29ce3997058c7c35f57a332496eef7d",
-      "created_at": "2026-12-29T03:47:15.806Z"
+      "content_hash": "de053d7b34547dd624196ba37ad31c57904bd4642091a3bbabe2da0ab7d44cb6",
+      "created_at": "2026-12-29T05:57:35.377Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18786,8 +18787,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "23903b6a4a5bead2ae465650195d02532459e605766a780e539b9b1885763232",
-      "created_at": "2026-12-29T03:47:27.064Z"
+      "content_hash": "c585d27541a310df6094f4cf875cbce6587b246882bb9784146f395a0bf1d544",
+      "created_at": "2026-12-29T05:58:21.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -90369,6 +90370,48 @@
       "repository": "stakater-reloader-learnings",
       "content_hash": "5dd0a177857ed6e4e3bd3943e7621ba158294c52841a24d190309b7edce32af5",
       "created_at": "2026-12-29T05:11:48.034Z"
+    },
+    "DOM-I-A225B03F": {
+      "record_id": "DOM-I-A225B03F",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Revise README content and add emojis",
+      "content": "When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "467f477fa9c52068dad8eaf472ff6ede413059c9692a3470c6bbb1734ba07baf",
+      "summary": "Prevents defects observed in production commit `e67d5163`: Revise README content and add emojis. Unvalidated execution paths cause runtime e -> When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurr",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "e67d5163",
+        "observed_at": "2026-12-29T05:57:32.634Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T05:58:18.262Z"
     }
   }
 }

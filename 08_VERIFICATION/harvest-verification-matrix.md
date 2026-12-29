@@ -22509,3 +22509,7 @@
 | `CYCLE-20261229-MULH` | `2026-12-29T05:28:41.573Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16374` | Yes (`22cb7ed3...`) |
 | `CYCLE-20261229-5KZU` | `2026-12-29T05:43:15.594Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16375` | Yes (`be28c748...`) |
 | `CYCLE-20261229-5UIS` | `2026-12-29T05:43:27.941Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16376` | Yes (`ed3c11e0...`) |
+| `CYCLE-20261229-NOBE` | `2026-12-29T05:57:19.706Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16377` | Yes (`89861c51...`) |
+| `CYCLE-20261229-NVTE` | `2026-12-29T05:57:29.426Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`0d6fbb73...`) |
+| `CYCLE-20261229-NZSL` | `2026-12-29T05:57:34.581Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16378` | Yes (`6f5a7a9b...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T05:58:18.326Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-A225B03F` [Domain I] | Yes (`467f477f...`) |
