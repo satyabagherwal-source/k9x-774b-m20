@@ -22630,3 +22630,6 @@ Every entry in this ledger must capture:
 | `learn-github-digitalbazaar-pyld` | `https://github.com/digitalbazaar/pyld` | `d2241b5f` | Multi-dimensional audit evidence | 2026-12-29T15:48:20.566Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `1b5d9793` | Multi-dimensional audit evidence | 2026-12-29T15:48:27.958Z |
 | `learn-github-jtrivedi-wave` | `https://github.com/jtrivedi/Wave` | `d37f2b67` | Multi-dimensional audit evidence | 2026-12-29T16:09:12.941Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `cd7e1e91` | Multi-dimensional audit evidence | 2026-12-29T16:31:06.116Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3264009b` | Multi-dimensional audit evidence | 2026-12-29T16:31:09.072Z |
+| `learn-dom-h-d5088733` | `project://clockworklabs-spacetimedb` | `cd7e1e91` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md` | 2026-12-29T16:31:59.106Z |

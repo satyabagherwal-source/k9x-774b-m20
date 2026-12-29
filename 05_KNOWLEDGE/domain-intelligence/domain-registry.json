@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T16:09:25.160Z",
-  "total_records": 4990,
+  "last_updated": "2026-12-29T16:32:12.134Z",
+  "total_records": 4993,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1588,
+      "total": 1590,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1742,7 +1742,9 @@
         "DOM-D-AB6853D4",
         "domain_intelligence-research-knowledge-intelligence-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learni",
         "DOM-D-C8E007F0",
-        "DOM-D-616131B8"
+        "DOM-D-616131B8",
+        "domain_intelligence-research-knowledge-intelligence-nucleoidai-nucleoid-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-nucleoidai-nucleoid-learnings-core-invariants"
       ]
     },
     "E": {
@@ -2738,7 +2740,7 @@
       ]
     },
     "H": {
-      "total": 1365,
+      "total": 1366,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4104,7 +4106,8 @@
         "DOM-H-9190AB90",
         "DOM-H-0CE1D163",
         "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants",
+        "DOM-H-D5088733"
       ]
     },
     "I": {
@@ -10760,8 +10763,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0621311d38bc4c8500850deb5d5b4d9386bcede37000b4695a5c761e07ac0c69",
-      "created_at": "2026-12-29T15:48:45.888Z"
+      "content_hash": "ee74441d97c18f995d7badc29b2466a67037102c79d0b0b696379abb6f1cd7d9",
+      "created_at": "2026-12-29T16:32:12.134Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -31264,8 +31267,8 @@
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "e4665d57415af871d3db9539e27e6594bedaefc9796fc94c40d8f570e7755f40",
-      "created_at": "2026-12-19T13:58:49.969Z"
+      "content_hash": "18c029b1df30fa170fc493c3f39ce57778d759f66f0199356ccbb55e96b74ced",
+      "created_at": "2026-12-29T16:31:07.258Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv",
@@ -31273,8 +31276,8 @@
       "title": "Technical Construction Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-learnings-technical-construction-intelligence-clockwor.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "df0b20342561465f7a8debb33fcf1030ca231a8f8f491fbb71f8d38f605f89f6",
-      "created_at": "2026-12-18T06:05:35.311Z"
+      "content_hash": "1aa9e2aa50f2b50c462df2bc1e706c207cf8b2690361d3905ef09842b0860ca9",
+      "created_at": "2026-12-29T16:32:00.906Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ornith-ai-ornith-1-5-122b-core-invariants",
@@ -90970,6 +90973,66 @@
       "repository": "jtrivedi-wave-learnings",
       "content_hash": "99193aa5ca0ff229bb0b43e5627391b3278d4abae94642c8cd397c2d6b7a8470",
       "created_at": "2026-12-29T16:09:19.278Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nucleoidai-nucleoid-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nucleoidai-nucleoid-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: NucleoidAI/Nucleoid Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-nucleoidai-nucleoid-research-knowledge-intelligence-nucleoidai-nucleoid-core-inv.md",
+      "repository": "NucleoidAI/Nucleoid",
+      "content_hash": "1dbec42157369bc4c9bff6cca1c203e8754c9b9b1082768f3596ebd61d3e805a",
+      "created_at": "2026-12-29T16:31:10.191Z"
+    },
+    "DOM-H-D5088733": {
+      "record_id": "DOM-H-D5088733",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "bindings-typescript): support cross-bundle Range instances in index scans",
+      "content": "When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "9cc2b0694dc32fd9722ed09f836bc25045b69d35a677152083793483beb9aecf",
+      "summary": "Prevents defects observed in production commit `09c10cbb`: bindings-typescript): support cross-bundle Range instances in index scans. Unvali -> When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe ",
+      "provenance": {
+        "source_uri": "project://clockworklabs-spacetimedb/clockworklabs-spacetimedb-learnings.md",
+        "source_version": "cd7e1e91",
+        "observed_at": "2026-12-29T16:31:03.587Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (clockworklabs-spacetimedb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of clockworklabs-spacetimedb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T16:31:59.010Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-nucleoidai-nucleoid-learnings-research-knowledge-intelligence-nucleoidai-nucleoi.md",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "content_hash": "951e422ed1c0f00cc7b1cc99fbced56246cf841882be0e39810a330493f3e6ec",
+      "created_at": "2026-12-29T16:32:07.517Z"
     }
   }
 }

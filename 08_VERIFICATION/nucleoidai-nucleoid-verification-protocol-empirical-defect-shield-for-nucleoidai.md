@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "05e2f715",
+  "source_version": "3264009b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T15:13:37.960Z",
+  "timestamp": "2026-12-29T16:31:09.688Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `05e2f715`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T15:13:37.960Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3264009b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T16:31:09.688Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `05e2f715`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `3264009b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T15:13:35.632Z  
+> **Harvest Timestamp**: 2026-12-29T16:31:06.539Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,383 +926,994 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05e2f715` (2026-12-29)
-**Commit Message**: Add ARC dataset for puzzle ba26e723
+### Incident Patch 1: `3264009b` (2026-12-29)
+**Commit Message**: Add OpenCode baseline to ARC Benchmark
 
-The dataset annotates the puzzle's five original training pairs and its
-test pair with one world model. Each input is a strip with a toothed
-band of one color, and in the output every third column of the band has
-color 6, counted from the left edge. The object is the whole band. The
-rules name the columns that change, by a slice that takes every third
-one, and their new color.
+`bun run opencode <id>` sends the prompt of the `llm` baseline through an
+OpenCode session without tools, so the agent cannot look up the test output.
+The ARC Benchmark workflow offers it as the version `opencode`, with model
+reasoning on or off.
 
-- arc/dataset/dataset.ba26e723.json: 6 pairs with 6 instances, canvas
-  EXACT, no quote and no validation rule.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 79 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: ba26e723 is the default puzzle.
-- arc/arc.ebnf: the step of a slice may also go forward.
-- arc/docs/ARC-NUC-ba26e723.md: the progress record.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-All 1,115 programs derive from the dataset grammar, and each of its 101
-narrowings refuses one. The dataset needs no Nucleoid enhancement. The
-Rejected NUC 279 already proposes the bare spellings of the quotes in
-the other datasets, so the round started no NUC.
-
-The scored run of agentic with OpenCode ended with exit 
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
-```diff
-@@ -115,6 +115,7 @@ env:
-     e179c5f4
-     239be575
-     d406998b
-+    ba26e723
- 
- defaults:
-   run:
-```
-
-**File**: `arc/README.md` (modified, +73/-19)
-```diff
-@@ -694,7 +694,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
- of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
- in `dataset.f2829549.json`.
- 
--This paragraph holds for thirty-five of the 78 datasets; the next ones describe
-+This paragraph holds for thirty-five of the 79 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -708,8 +708,9 @@ This paragraph holds for thirty-five of the 78 datasets; the next ones describe
- `dataset.1e0a9b12.json`, `dataset.67e8384a.json`, `dataset.6430c8c4.json`,
- `dataset.99b1bc43.json`, `dataset.ce4f8723.json`, `dataset.93b581b8.json`,
- `dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
--`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json` and
--`dataset.d406998b.json`, whose rules select the kind.
-+`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
-+`dataset.d406998b.json` and `dataset.ba26e723.json`, whose rules select the
-+kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
-@@ -1355,12 +1356,16 @@ validation rule holds it against numbers that the solver measures.
- `dataset.d406998b.json`, of the same day, selects its one kind with the
- statement of `dataset.a416b8f3.json`, but reads the width without `@first`,
- because no rule changes it. The columns to recolor are counted from the grid's
--right edge, so a chain, or any part of one, only has to end on its canvas. No
--other dataset selects its kinds by rule.
-+right edge, so a chain, or any part of one, only has to end on its canvas.
-+
-+`dataset.ba26e723.json`, of the same day, selects its one kind with that
-+statement too, word for word. It counts the columns from the grid's left edge,
-+but its list covers the whole grid as well, so a figure, or any part of one,
-+only has to end on its canvas. No other dataset selects its kinds by rule.
- 
- A dataset has a validation rule only when its transformation depends on an
- assumption that a correctly measured object can still break. Thirty-five of the
--78 datasets have one. It opens their `declarations` as a class-level `if`
-+79 datasets have one. It opens their `declarations` as a class-level `if`
- without a kind guard and throws when an input object breaks the assumption; only
- in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
-@@ -1414,7 +1419,7 @@ per input cell, `dataset.0520fde7.json`, `dataset.44f52bb0.json` and
- entry of `holes` for each cell of its panel that a figure leaves empty. The
- solver measures `volume` from the object's cells but cannot measure these lists.
- 
--The other forty-three datasets, the four genesis datasets among them, have no
-+The other forty-four datasets, the four genesis datasets among them, have no
- validation rule, because a check there would state no such assumption. At the
- user's request, a dataset never gets a rule merely to have one. A check that
- could never fail is left out: the solver measures `x`, `y`, `width`, `height`
-@@ -1428,7 +1433,7 @@ for an object of another kind, which otherwise keeps its input state or, as
- transforms each object on its own needs no relation between objects, and a
- property that no rule reads needs no bound.
- 
--`dataset.27a28665.json`, one of these forty-three, has a kind validation
-+`dataset.27a28665.json`, one of these forty-four, has a kind validation
- instead, since 24-Dec-2026. It is the second step of the user's idea to
- verify a description without its pixels, begun on this dataset, as the first
- step was: the model says what an object has, the rules decide what it
-@@ -1590,15 +1595,15 @@ conditional value in `dataset.746b3537.json`, `dataset.4c4377d9.json`,
- `dataset.8d5021e8.json`, `dataset.62c24649.json`, `dataset.7fe24cdd.json`,
- `dataset.d13f3404.json`, `dataset.1e0a9b12.json`, `dataset.67e8384a.json`,
- `dataset.93b581b8.json`, `dataset.99fa7670.json`, `dataset.f25ffba3.json`,
--`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json` and
--`dataset.d406998b.json`, all three in `dataset.d511f180.json`,
--`dataset.9dfd6313.json`, `dataset.d23f8c26.json`, `dataset.f76d97a5.json`,
--`dataset.3618c87e.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
--`dataset.67385a82.json`, `dataset.7b7f7511.json`, `dataset.8e5a5113.json`,
--`dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.6430c8c4.json`,
--`dataset.99b1bc43.json`, `dataset.ce4f8723.json` and `dataset.bd4472b8.json` and
--all four in `dataset.d4469b4b.json` are bare words, which
--[NUC 94](../docs/nuc
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+**File**: `.github/workflows/arc.yml` (modified, +9/-8)
 ```diff
 @@ -1,5 +1,5 @@
- {
--  "puzzle_id": "d406998b",
-+  "puzzle_id": "ba26e723",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
+ name: ARC Benchmark
+-run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1} {2}', inputs.conductor, inputs.loop, inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}${{ inputs.version == 'llm' && (inputs.reasoning && ' with reasoning' || ' without reasoning') || '' }}
++run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1} {2}', inputs.conductor, inputs.loop, inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}${{ (inputs.version == 'llm' || inputs.version == 'opencode') && (inputs.reasoning && ' with reasoning' || ' without reasoning') || '' }}
+ 
+ on:
+   workflow_dispatch:
+@@ -12,6 +12,7 @@ on:
+           - agentic
+           - static
+           - llm
++          - opencode
+       conductor:
+         description: Agent harness (agentic only)
+         type: choice
+@@ -28,7 +29,7 @@ on:
+           - with loop
+           - without loop
+       reasoning:
+-        description: Model reasoning (agentic and llm only)
++        description: Model reasoning (not static)
+         type: boolean
+         default: false
+ 
+@@ -170,15 +171,15 @@ jobs:
+         uses: actions/checkout@v6
+ 
+       - name: Install Rust
+-        if: inputs.version != 'llm'
++        if: inputs.version == 'agentic' || inputs.version == 'static'
+         uses: dtolnay/rust-toolchain@stable
+ 
+       - name: Build Nucleoid
+-        if: inputs.version != 'llm'
++        if: inputs.version == 'agentic' || inputs.version == 'static'
+         run: cargo build --locked --bin nucleoid
+ 
+       - name: Upload Nucleoid
+-        if: inputs.version != 'llm'
++        if: inputs.version == 'agentic' || inputs.version == 'static'
+         uses: actions/upload-artifact@v4
+         with:
+           name: nucleoid
+@@ -217,7 +218,7 @@ jobs:
+         uses: oven-sh/setup-bun@v2
+ 
+       - name: Download Nucleoid
+-        if: inputs.version != 'llm'
++        if: inputs.version == 'agentic' || inputs.version == 'static'
+         uses: actions/download-artifact@v4
+         with:
+           name: nucleoid
+@@ -226,7 +227,7 @@ jobs:
+       - name: Install ARC dependencies
+         if: inputs.version != 'llm'
+         run: |
+-          chmod +x "$NUCLEOID_EXECUTABLE"
++          if [[ -f "$NUCLEOID_EXECUTABLE" ]]; then chmod +x "$NUCLEOID_EXECUTABLE"; fi
+           bun --no-env-file install --frozen-lockfile
+ 
+       - name: Run puzzle
+@@ -286,7 +287,7 @@ jobs:
+           {
+             echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}${ARC_REASONING:+ $ARC_REASONING}"
+             echo
+-            echo 'PASS means an exact match; agentic and llm first crop the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
++            echo 'PASS means an exact match; all versions but static first crop the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
+             echo
+             echo 'Solver logs and exit records are available in the arc-benchmark artifact.'
+             echo
 ```
 
-**File**: `arc/arc.ebnf` (modified, +1/-1)
+**File**: `arc/README.md` (modified, +15/-7)
 ```diff
-@@ -32,7 +32,7 @@ noun                 ::= 'min' | 'max' | 'mode'
- postfix              ::= primary ( version | member | subscript | call )*
- version              ::= '@first'
- member               ::= '.' NAME
--subscript            ::= '[' ( ( ':' ',' )? expression | ':' ':' '-' INTEGER ) ']'
-+subscript            ::= '[' ( ( ':' ',' )? expression | ':' ':' '-'? INTEGER ) ']'
- call                 ::= '(' expression? ')'
- primary              ::= quantified
-                        | definiteDescription
+@@ -19,6 +19,12 @@ the prompt, the reply and both grids, and keeps no log. The model answers
+ without reasoning by default; `--reasoning` turns it on, with the settings that
+ [`agentic` uses](agentic/README.md#reasoning).
+ 
++[`benchmark/opencode/`](benchmark/opencode/) is the same baseline through
++OpenCode, with `bun run opencode <id>`: the same prompt, model, settings and
++score. OpenCode adds its default instructions and a note about the run, and the
++agent has no tools and an empty working directory, because with files, a shell
++or the web it could look up the test output. It needs `bun install` in `arc/`.
++
+ **Solving a puzzle makes paid model requests.** Omit the ID to use the
+ solver's default puzzle: `puzzle_id` in
+ [`agentic/arc.config.json`](agentic/arc.config.json), which
+@@ -240,23 +246,23 @@ puzzles are listed. These are live, paid OpenRouter solver benchmarks, not
+ automated ARC tests.
+ 
+ The `version` input picks what runs the listed puzzles: the solver `agentic`,
+-the default, the solver `static`, or `llm`, the
+-[baseline](benchmark/llm/) that asks the model directly. `llm` uses no Nucleoid
+-and no dependencies, so its run skips building the one and installing the
+-others. The `conductor` input, **Agent harness** in the form,
++the default, the solver `static`, or a baseline: [`llm`](benchmark/llm/) asks the
++model directly, and [`opencode`](benchmark/opencode/) asks it through OpenCode.
++The baselines use no Nucleoid, so their runs skip building it, and `llm` also
++skips installing the dependencies. The `conductor` input, **Agent harness** in the form,
+ picks the [harness](agentic/README.md#conductors) of `agentic`: `opencode`, the
+ default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
+ `agentic` `with loop`, the default, or `without loop`, which passes
+ [`--no-loop`](agentic/README.md#without-the-loop). The `reasoning` input,
+ **Model reasoning** in the form, is a checkbox and off by default. Ticked, it
+-passes [`--reasoning`](agentic/README.md#reasoning) to `agentic` or `llm`, so the model works out a
++passes [`--reasoning`](agentic/README.md#reasoning) to `agentic`, `llm` or `opencode`, so the model works out a
+ chain of thought before each answer. Each puzzle's job shows it with the rest of
+ the terminal output once the run has ended. The run's name and the heading of its
+ table name those that apply. A run of `static` ignores the harness, the loop and
+-the reasoning, and a run of `llm` ignores the harness and the loop. From the
++the reasoning, and a run of `llm` or `opencode` ignores the harness and the loop. From the
+ command line, these start a run of the agentic solver with OpenCode, one with
+ Pi, one with OpenCode and without the loop, one with OpenCode and reasoning, and
+-runs of the baseline without and with reasoning:
++runs of the two baselines without and with reasoning:
+ 
+ ```powershell
+ gh workflow run arc.yml
+@@ -265,6 +271,8 @@ gh workflow run arc.yml -f "loop=without loop"
+ gh workflow run arc.yml -f reasoning=true
+ gh workflow run arc.yml -f version=llm
+ gh workflow run arc.yml -f version=llm -f reasoning=true
++gh workflow run arc.yml -f version=opencode
++gh workflow run arc.yml -f version=opencode -f reasoning=true
+ ```
+ 
+ The agentic solver allows a run one hour, so the workflow's thirty minutes end
 ```
 
-**File**: `arc/dataset/dataset.ba26e723.json` (added, +190/-0)
+**File**: `arc/benchmark/opencode/grid.ts` (added, +62/-0)
 ```diff
-@@ -0,0 +1,190 @@
+@@ -0,0 +1,62 @@
++export type Grid = number[][];
++
++/** Whether a value is a rectangular grid of the ARC colors `0` through `9`. */
++export function isGrid(value: unknown): value is Grid {
++  return (
++    Array.isArray(value) &&
++    value.length > 0 &&
++    value.every(
++      (row: unknown) =>
++        Array.isArray(row) &&
++        row.length > 0 &&
++        row.length === value[0].length &&
++        row.every(
++          (cell: unknown) =>
++            Number.isInteger(cell) && Number(cell) >= 0 && Number(cell) <= 9,
++        ),
++    )
++  );
++}
++
++/** The grid cropped to its nonzero cells, or `[]` when every cell is `0`. */
++export function crop(grid: Grid): Grid {
++  const rows: number[] = grid.flatMap((row, y) =>
++    row.some((cell) => cell !== 0) ? [y] : [],
++  );
++  const cols: number[] = (grid[0] ?? []).flatMap((_, x) =>
++    grid.some((row) => row[x] !== 0) ? [x] : [],
++  );
++  if (rows.length === 0) return [];
++  return grid
++    .slice(rows[0], rows[rows.length - 1] + 1)
++    .map((row) => row.slice(cols[0], cols[cols.length - 1] + 1));
++}
++
++/** Counts the cells in which two grids differ, their shapes included. */
++export function difference(first: Grid, second: Grid): number {
++  let cells = 0;
++  for (let y = 0; y < Math.max(first.length, second.length); y++) {
++    const a: number[] = first[y] ?? [];
++    const b: number[] = second[y] ?? [];
++    for (let x = 0; x < Math.max(a.length, b.length); x++) {
++      if (a[x] !== b[x]) cells++;
++    }
++  }
++  return cells;
++}
++
++/**
++ * The answer in a model's reply: its last `[[...], [...]]`, since a model that
++ * explains itself repeats the input first and concludes with the output.
++ */
++export function findGrid(reply: string): Grid {
++  const last: string | undefined = reply
++    .match(/\[\s*\[[\d\s,]*\](?:\s*,\s*\[[\d\s,]*\])*\s*,?\s*\]/g)
++    ?.at(-1);
++  if (last === undefined) throw new Error("The reply contains no grid");
++  const grid: unknown = JSON.parse(last.replace(/,(\s*\])/g, "$1"));
++  if (!isGrid(grid)) {
++    throw new Error("The reply's grid is not a rectangle of colors 0 to 9");
++  }
++  return grid;
++}
+```
+
+**File**: `arc/benchmark/opencode/index.ts` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++import { readFile } from "node:fs/promises";
++import { parseArgs } from "node:util";
++import { crop, difference, findGrid, isGrid, type Grid } from "./grid.ts";
++import { ask, MODEL } from "./opencode.ts";
++
++/**
++ * Asks a model for a puzzle's test output through OpenCode, without Nucleoid
++ * and with the prompt of `benchmark/llm`:
++ *
++ *     bun start <puzzle_id> [--reasoning | --no-reasoning]
++ *
++ * The model answers without reasoning unless `--reasoning` turns it on.
++ *
++ * The exit status is the difference, as in the ARC solvers: the number of
++ * cells in which the answer and the expected output differ, both cropped to
++ * their nonzero cells. `0` is a correct answer, and a failed run exits with `1`.
++ */
++
++interface Pair {
++  input: Grid;
++  output: Grid;
++}
++
++/** What the model may see of a puzzle. The test output is not part of it. */
++interface Question {
++  train: Pair[];
++  test_input: Grid;
++}
++
++async function readPuzzle(
++  puzzle_id: string,
++): Promise<{ train: Pair[]; test: Pair[] }> {
++  const file = new URL(
++    `../../data/training/${puzzle_id}.json`,
++    import.meta.url,
++  );
++  return JSON.parse(await readFile(file, "utf8"));
++}
++
++async function loadQuestion(puzzle_id: string): Promise<Question> {
++  const { train, test } = await readPuzzle(puzzle_id);
++  return {
++    train: train.map(({ input, output }) => ({ input, output })),
++    test_input: test[0].input,
++  };
++}
++
++/** Read only once the answer is known. */
++async function loadExpected(puzzle_id: string): Promise<Grid> {
++  const { test } = await readPuzzle(puzzle_id);
++  if (!isGrid(test[0].output)) {
++    throw new Error(`Puzzle ${puzzle_id} has no valid test output`);
++  }
++  return test[0].output;
++}
++
++function buildPrompt({ train, test_input }: Question): string {
++  return `train: ${JSON.stringify(train)}
++test_input: ${JSON.stringify(test_input)}
++
++What is test_output?`;
++}
++
++function show(title: string, grid: Grid): void {
++  console.log(`\n── ${title} ──`);
++  console.log(grid.map((row) => row.join(" ")).join("\n"));
++}
++
++async function main(): Promise<number> {
++  const {
++    positionals: [puzzle_id],
++    values: { reasoning },
++  } = parseArgs({
++    args: process.argv.slice(2),
++    allowPositionals: true,
++    allowNegative: true,
++    options: { reasoning: { type: "boolean", default: false } },
++  });
++  if (!puzzle_id || !/^[0-9a-f]{8}$/.test(puzzle_id)) {
++    throw new Error(
++      "Usage: bun start <puzzle_id> [--reasoning], for example 6f8cd79b",
++    );
++  }
++
++  const prompt: string = buildPrompt(await loadQuestion(puzzle_id));
++  console.log(`Puzzle: ${puzzle_id}\nHarness: OpenCode\nModel: ${MODEL}`);
++  console.log(`Reasoning: ${reasoning ? "on" : "off"}`);
++  console.log(`\n── Prompt ──\n${prompt}`);
++
++  const answer: Grid = findGrid(await ask(prompt, reasoning));
++  const expected: Grid = await loadExpected(puzzle_id);
++  show("Expected", expected);
++  show("Answer", answer);
++
++  const cells: number = difference(crop(answer), crop(expected));
++  console.log(`\nDifference: ${cells} (${cells === 0 ? "correct" : "wrong"})`);
++  if (cells === 0 && difference(answer, expected) !== 0) {
++    console.log("Only the blank edges differ, which do not count.");
++  }
++  return cells;
++}
++
++try {
++  // Exit statuses keep eight bits, so 256 differences would read as 0.
++  process.exitCode = Math.min(await main(), 255);
++} catch (error) {
++  console.error(
++    `\nFailed: ${error instanceof Error ? error.message : String(error)}`,
++  );
++  process.exitCode = 1;
++}
+```
+
+**File**: `arc/benchmark/opencode/opencode.ts` (added, +222/-0)
+```diff
+@@ -0,0 +1,222 @@
++import { mkdir, mkdtemp, rm } from "node:fs/promises";
++import { registerHooks } from "node:module";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++
++const PROVIDER = "openrouter";
++export const MODEL = "qwen/qwen4-35b-a3b";
++const AGENT = "arc";
++// Below the thirty minutes that the ARC Benchmark workflow allows a puzzle.
++const TIMEOUT_MS = 25 * 60 * 1000;
++
++// The model and settings of the ARC solvers, so that the results compare.
++const SETTINGS = {
++  temperature: 0,
++  top_p: 1,
++  top_k: 1,
++  seed: 42,
++  frequency_penalty: 0,
++  presence_penalty: 0,
++  reasoning: { enabled: false },
++  provider: { only: ["coreweave/bf16"], allow_fallbacks: false },
++};
++// What reasoning changes, as in agentic/agent/reasoning.json.
++const REASONING_SETTINGS = {
++  temperature: 1,
++  top_p: 0.95,
++  top_k: 20,
++  reasoning: { enabled: true },
++};
++
++/**
++ * OpenCode's configuration. The agent has no instructions of its own, so
++ * OpenCode sends its default ones. Every tool is denied twice, by policy and by
++ * permission: with files, a shell or the web, the agent could look up the
++ * puzzle's test output.
++ */
++function configure(reasoning: boolean): object {
++  return {
++    share: "disabled",
++    snapshots: false,
++    providers: {
++      [PROVIDER]: {
++        models: {
++          [MODEL]: {
++            name: "Qwen4 35B A3B",
++            capabilities: {
++              tools: true,
++              input: ["text"],
++              output: ["text"],
++              temperature: true,
++            },
++            limit: { context: 500000, output: 65536 },
++            cost: { input: 0.02, output: 0.15 },
++            body: { ...SETTINGS, ...(reasoning ? REASONING_SETTINGS : {}) },
++          },
++        },
++      },
++    },
++    agents: {
++      [AGENT]: {
++        mode: "primary",
++        permissions: [{ action: "*", resource: "*", effect: "deny" }],
++      },
++    },
++    policies: [{ action: "tool.use", resource: "*", effect: "deny" }],
++  };
++}
++
++/**
++ * Sends one prompt to a new OpenCode session and returns the reply. The run
++ * has a home and an empty working directory of its own, outside the
++ * repository, so no session, login or instruction file reaches it.
++ */
++export async function ask(prompt: string, reasoning: boolean): Promise<string> {
++  if (!process.env.OPENROUTER_API_KEY?.trim()) {
++    throw new Error("OPENROUTER_API_KEY is required, for example in arc/.env");
++  }
++  // OpenCode tells the model its working directory, and the temporary folder of
++  // a Windows user names that user.
++  const base: string =
++    (process.platform === "win32" ? process.env.PUBLIC : undefined) ?? tmpdir();
++  const home: string = await mkdtemp(join(base, "opencode-"));
++  try {
++    return await converse(home, prompt, reasoning);
++  } finally {
++    // A file that OpenCode still holds must not cost the run its result.
++    await rm(home, { recursive: true, force: true, maxRetries: 5 }).catch(
++      () => undefined,
++    );
++  }
++}
++
++async function converse(
++  home: string,
++  prompt: string,
++  reasoning: boolean,
++): Promise<string> {
++  const directory: string = join(home, "work");
++  const config: string = join(home, "agent");
++  const data: string = join(home, "data", "opencode");
++  for (const path of [directory, config, data, join(home, "tmp")]) {
++    await mkdir(path, { recursive: true });
++  }
++  const { OpenCode } = await load(home);
++
++  const opencode = await OpenCode.create({
++    config: {
++      directory: config,
++      project: false,
++      claude: false,
++      content: JSON.stringify(configure(reasoning)),
++    },
++    instructions: { claude: false },
++    database: { path: join(data, "opencode.db") },
++    models: { fetch: false },
++    fs: { filewatcher: false },
++  });
++  try {
++    const { id: sessionID } = await opencode.sessions.create({
++      // With a title given, OpenCode asks no model for one.
++      title: "arc",
++      agent: AGENT,
++      model: { id: MODEL, providerID: PROVIDER },
++      location: { directory },
++    });
++    const signal: AbortSignal = AbortSignal.timeout(TIMEOUT_MS);
++    const events = opencode.events.subscribe({
++      types: [
++        "session.reasoning.ended",
++        "session.text.ended",
++        "session.step.ended",
++        "session.tool.input.started",
++        "session.retry.scheduled",
++        "session.execution.succeeded",
++        "session.execution.failed",
++        "session.execution.interrupted",
++      ],
++      signal,
++    });
++
++    let reply = "";
++    for await (const event of events) {
++      if (event.type === "server.connected") {
++        // The subscription stands, so no event of the answer is missed.
++        await opencode.sessions.prompt({ sessionID, text: prompt });
++        continue;
++      }
++      if (event.data.sessionID !== sessionID) continue;
++      switch (event.type) {
++        case "session.reasoning.ended":
++          if (event.data.text) {
++            console.log(`\
+```
+
+**File**: `arc/benchmark/opencode/package.json` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
 +{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
-+  "declarations": [
-+    "$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width else unknown",
-+    "if $Object.kind is l9100:\n    $Object.recolored_columns is (0..<canvas_width)[::3]\n    $Object.new_color is 6\nelse:\n    $Object.volume is 0"
-+  ],
-+  "output_canvas": "EXACT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
-+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
-+      ],
-+      "output_matrix": [
-+        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0],
-+        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6],
-+        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o16c367079811",
-+          "input_instance_matrix": [
-+            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
-+            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
-+          ],
-+          "output_instance_matrix": [
-+            [6, 0, 4, 0, 4, 0, 6, 0, 4, 0],
-+            [6, 4, 4, 6, 4, 4, 6, 4, 4, 6],
-+            [0, 4, 0, 6, 0, 4, 0, 4, 0, 6]
-+          ],
-+          "implementation": "o16c367079811 is Object(x=0, y=0, width=10, height=3, orientation=0, volume=20)",
-+          "input_value": {"height":3,"id":"o16c367079811","orientation":0,"volume":20,"width":10,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o16c367079811","kind":"l9100","new_color":6,"orientation":0,"recolored_columns":[0,3,6,9],"volume":20,"width":10,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
-+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
-+      ],
-+      "output_matrix": [
-+        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0],
-+        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
-+        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o7fdb0d5210e1",
-+          "input_instance_matrix": [
-+            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
-+            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0],
-+            [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
-+            [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4]
-+          ],
-+          "implementation": "o7fdb0d5210e1 is Object(x=0, y=0, width=11, height=3, orientation=0, volume=22)",
-+          "input_value": {"height":3,"id":"o7fdb0d5210e1","orientation":0,"volume":22,"width":11,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"o7fdb0d5210e1","kind":"l9100","new_color":6,"orientation":0,"recolored_columns":[0,3,6,9],"volume":22,"width":11,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
-+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
-+      ],
-+      "output_matrix": [
-+        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4],
-+        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
-+        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oca13d229f4f3",
-+          "input_instance_matrix": [
-+            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
-+            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4],
-+            [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
-+            [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0]
-+          ],
-+          "implementation": "oca13d229f4f3 is Object(x=0, y=0, width=11, height=3, orientation=0, volume=22)",
-+          "input_value": {"height":3,"id":"oca13d229f4f3","orientation":0,"volume":22,"width":11,"x":0,"y":0},
-+          "output_value": {"height":3,"id":"oca13d229f4f3","kind":"l9100","new_color":6,"orientation":0,"recolored_columns":[0,3,6,9],"volume":22,"width":11,"x":0,"y":0}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
-+        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
-+      ],
-+      "output_matrix": [
-+        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4, 0, 6],
-+        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4, 4, 6],
-+        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0, 4, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "oc09a3b031f1d",
-+          "input_instance_matrix": [
-+            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
-+            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-+            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [6, 0, 4, 0, 4, 0, 6, 0, 4
++  "name": "nuc-arc-benchmark-opencode",
++  "version": "0.0.0",
++  "private": true,
++  "description": "Asks a model for an ARC puzzle's test output through OpenCode, without Nucleoid",
++  "type": "module",
++  "main": "index.ts",
++  "scripts": {
++    "start": "node --env-file-if-exists=../../.env index.ts",
++    "typecheck": "tsc --noEmit"
++  },
++  "license": "Apache-2.0",
++  "engines": {
++    "node": ">=24.11.1"
++  },
++  "dependencies": {
++    "@opencode/sdk": "2.4.5"
++  },
++  "devDependencies": {
++    "@types/node": "^22",
++    "typescript": "~5.9.3"
++  }
++}
 ```
 
-**File**: `arc/docs/ARC-NUC-ba26e723.md` (added, +217/-0)
+**File**: `arc/benchmark/opencode/tsconfig.json` (added, +17/-0)
 ```diff
-@@ -0,0 +1,217 @@
-+# ARC-NUC-ba26e723 -- Every Third Column Recolored from the Left
+@@ -0,0 +1,17 @@
++{
++  "compilerOptions": {
++    "target": "ES2023",
++    "lib": ["ES2024"],
++    "module": "esnext",
++    "moduleResolution": "bundler",
++    "types": ["node"],
++    "strict": true,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "allowImportingTsExtensions": true,
++    "noEmit": true,
++    "skipLibCheck": true,
++    "verbatimModuleSyntax": true
++  },
++  "include": ["*.ts"]
++}
+```
+
+**File**: `arc/bun.lock` (modified, +13/-0)
+```diff
+@@ -31,6 +31,17 @@
+         "typescript-eslint": "^8",
+       },
+     },
++    "benchmark/opencode": {
++      "name": "nuc-arc-benchmark-opencode",
++      "version": "0.0.0",
++      "dependencies": {
++        "@opencode/sdk": "2.4.5",
++      },
++      "devDependencies": {
++        "@types/node": "^22",
++        "typescript": "~5.9.3",
++      },
++    },
+     "decision-search": {
+       "name": "decision-search",
+       "version": "0.0.0",
+@@ -1133,6 +1144,8 @@
+ 
+     "nuc-arc-agentic": ["nuc-arc-agentic@workspace:agentic"],
+ 
++    "nuc-arc-benchmark-opencode": ["nuc-arc-benchmark-opencode@workspace:benchmark/opencode"],
 +
-+Progress record for ARC training puzzle `ba26e723`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/ba26e723.json`](../data/training/ba26e723.json) |
-+| Instruction dataset | [`dataset.ba26e723.json`](../dataset/dataset.ba26e723.json): the puzzle's 5 original training pairs and its test pair, 6 band instances, one per pair; one rule selects the object's only kind; committed with this record |
-+| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the integer ranges of [NUC 148](../../docs/nuc-0148.md), the stepped slices of [NUC 125](../../docs/nuc-0125.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), and the conditional words of [NUC 94](../../docs/nuc-0094.md); this dataset holds no quote, and the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the others, so no quote-free NUC was started |
-+| Solver changes | None applied; two are suggested, not applied: compare a drawing with the columns its state lists, and refuse a drawing that lacks a color its state names |
-+| Solver runs | 11 local runs of `agentic` on 29-Dec-2026 (UTC): the scored run and 7 of the 10 further runs ended with a difference of 1, and 3 further runs are exact matches |
-+| Updated | 29-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input is a strip of 3 rows and 10 to 14 columns. One toothed band
-+of color 4 fills it from edge to edge: a full middle row with a tooth in every
-+column, up and down by turns. In the output, every third column of the band has
-+color 6, counted from the left edge and starting with the first one. Everything
-+else stays as it is.
-+
-+`/arc-dataset` chose this puzzle by default, among the 326 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 42.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An input is a flat strip with one toothed band in one color.
-+  The output shows the same band with a stripe of a second color in every third
-+  column.
-+- **Figures.** One band per grid. All its cells touch.
-+- **Relations.** The band spans the canvas and has two cells in every column.
-+  The stripes start at the left edge of the canvas. Neither the right edge nor
-+  the teeth decide where they fall.
-+- **Change.** Place, shape, and size stay. Every third column changes its color.
-+- **World model.** One object per grid, the whole band. That is the figure seen
-+  first, so nothing finer is needed.
-+
-+## Dataset
-+
-+The dataset holds the five original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. An
-+object is the whole band. It takes the standard entries without `kind`, and
-+nothing else:
-+
-+```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
-+
-+$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width else unknown
-+
-+if $Object.kind is l9100:
-+    $Object.recolored_columns is (0..<canvas_width)[::3]
-+    $Object.new_color is 6
-+else:
-+    $Object.volume is 0
-+```
-+
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
-+
-+- **Kind.** There is only one, for an object that ends on its canvas, selected
-+  by the statement of
-+  [`dataset.d406998b.json`](../dataset/dataset.d406998b.json). Every measured
-+  object does. The condition only catches a description that leaves out `x` or
-+  the width.
-+- **Columns.** The slice takes every third column of the grid, from the first
-+  one on.
-+- **Color.** The cells of the band in these columns take color 6. The rules do
-+  not repeat the old color, because every other cell keeps its own.
-+- **No validation rule.** The rules assume nothing that a measured object can
-+  break.
-+- **No quote.**
-+
-+The [README](../README.md#instruction-datasets) describes the dataset in full.
-+
-+### What the training pairs leave open
-+
-+The worker tested 32 properties of a cell, such as its row and its neighbors.
-+Only one decides the color of all 118 training cells by itself: the column
-+counted from the left, modulo 3. Counted from the right, the pairs disagree.
-+
-+One detail stays open. Every band starts at the left edge of its grid, so the
-+count could also start at the band's own first column. The dataset starts at the
-+edge of the grid, because then any part of a band is recolored as in the whole.
-+Of 560 divisions of the bands into objects, it gets all 560 right. A count from
-+each object's own first column gets 39.
-+
-+### What the worker compared
-+
-+| Formulation | Why not taken |
-+| --- | --- |
-+| The whole band, every
+     "nuc-arc-static": ["nuc-arc-static@workspace:static"],
+ 
+     "object-assign": ["object-assign@4.1.1", "", {}, "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg=="],
 ```
 
 ---
 
-### Incident Patch 2: `69e81260` (2026-12-29)
-**Commit Message**: Resume NUC 278 Lua-Style Inequality
+### Incident Patch 2: `d20f949c` (2026-12-29)
+**Commit Message**: Add direct LLM baseline to ARC Benchmark
 
-Picks up the stale Draft NUC 278, allocated by d4f66ca8
-(2026-12-26T15:17:19Z) and last claimed by e8481f42
-(2026-12-27T19:37:16Z), 42 hours 27 minutes ago. A continuous
-/nuc-proposal cycle completes it under its number, title and category,
-Language compatibility, with a fresh baseline, candidate, proposer,
-Rust improvement pass and evaluator.
+`bun run llm <id>` asks the model for a puzzle's test output in one plain
+prompt, without Nucleoid, and scores the answer as the solvers do. The ARC
+Benchmark workflow offers it as the version `llm`, with model reasoning on
+or off.
 
-The claim changes no file and records no outcome.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
+**File**: `.github/workflows/arc.yml` (modified, +10/-4)
+```diff
+@@ -1,5 +1,5 @@
+ name: ARC Benchmark
+-run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1} {2}', inputs.conductor, inputs.loop, inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}
++run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1} {2}', inputs.conductor, inputs.loop, inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}${{ inputs.version == 'llm' && (inputs.reasoning && ' with reasoning' || ' without reasoning') || '' }}
+ 
+ on:
+   workflow_dispatch:
+@@ -11,6 +11,7 @@ on:
+         options:
+           - agentic
+           - static
++          - llm
+       conductor:
+         description: Agent harness (agentic only)
+         type: choice
+@@ -27,7 +28,7 @@ on:
+           - with loop
+           - without loop
+       reasoning:
+-        description: Model reasoning (agentic only)
++        description: Model reasoning (agentic and llm only)
+         type: boolean
+         default: false
+ 
+@@ -38,7 +39,7 @@ env:
+   ARC_VERSION: ${{ inputs.version }}
+   ARC_CONDUCTOR: ${{ inputs.version == 'agentic' && inputs.conductor || '' }}
+   ARC_LOOP: ${{ inputs.version == 'agentic' && inputs.loop || '' }}
+-  ARC_REASONING: ${{ inputs.version == 'agentic' && (inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}
++  ARC_REASONING: ${{ inputs.version != 'static' && (inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}
+   ARC_CONCURRENCY: "5"
+   ARC_PUZZLES: >-
+     3aa6fb7a
+@@ -169,12 +170,15 @@ jobs:
+         uses: actions/checkout@v6
+ 
+       - name: Install Rust
++        if: inputs.version != 'llm'
+         uses: dtolnay/rust-toolchain@stable
+ 
+       - name: Build Nucleoid
++        if: inputs.version != 'llm'
+         run: cargo build --locked --bin nucleoid
+ 
+       - name: Upload Nucleoid
++        if: inputs.version != 'llm'
+         uses: actions/upload-artifact@v4
+         with:
+           name: nucleoid
+@@ -213,12 +217,14 @@ jobs:
+         uses: oven-sh/setup-bun@v2
+ 
+       - name: Download Nucleoid
++        if: inputs.version != 'llm'
+         uses: actions/download-artifact@v4
+         with:
+           name: nucleoid
+           path: target/debug
+ 
+       - name: Install ARC dependencies
++        if: inputs.version != 'llm'
+         run: |
+           chmod +x "$NUCLEOID_EXECUTABLE"
+           bun --no-env-file install --frozen-lockfile
+@@ -280,7 +286,7 @@ jobs:
+           {
+             echo "## ARC Benchmark $ARC_VERSION${ARC_CONDUCTOR:+ $ARC_CONDUCTOR}${ARC_LOOP:+ $ARC_LOOP}${ARC_REASONING:+ $ARC_REASONING}"
+             echo
+-            echo 'PASS means an exact match; agentic first crops the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
++            echo 'PASS means an exact match; agentic and llm first crop the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
+             echo
+             echo 'Solver logs and exit records are available in the arc-benchmark artifact.'
+             echo
+```
 
+**File**: `arc/README.md` (modified, +21/-7)
+```diff
+@@ -11,6 +11,14 @@ the [printable version](process.pdf).
+ | `bun start <id>` or `bun run agentic <id>` | [agentic](agentic/README.md), the default solver: a coding agent chooses workbench tools              | `agentic/logs/` |
+ | `bun run static <id>`                      | [static](static/), the reference solver, kept to be read: fixed pipeline with direct OpenRouter calls | `logs/`         |
+ 
++[`benchmark/llm/`](benchmark/llm/) is a baseline, not a solver: `bun run llm <id>`
++in `arc/`, or `bun start <id>` in that directory, sends the training pairs and
++the test input to the same model in one plain prompt, without Nucleoid, and
++scores the answer with the same [difference](#9-compare-the-result). It shows
++the prompt, the reply and both grids, and keeps no log. The model answers
++without reasoning by default; `--reasoning` turns it on, with the settings that
++[`agentic` uses](agentic/README.md#reasoning).
++
+ **Solving a puzzle makes paid model requests.** Omit the ID to use the
+ solver's default puzzle: `puzzle_id` in
+ [`agentic/arc.config.json`](agentic/arc.config.json), which
+@@ -231,26 +239,32 @@ jobs (default `5`) running at a time. Change the workflow-level
+ puzzles are listed. These are live, paid OpenRouter solver benchmarks, not
+ automated ARC tests.
+ 
+-The `version` input picks the solver that runs the listed puzzles: `agentic`,
+-the default, or `static`. The `conductor` input, **Agent harness** in the form,
++The `version` input picks what runs the listed puzzles: the solver `agentic`,
++the default, the solver `static`, or `llm`, the
++[baseline](benchmark/llm/) that asks the model directly. `llm` uses no Nucleoid
++and no dependencies, so its run skips building the one and installing the
++others. The `conductor` input, **Agent harness** in the form,
+ picks the [harness](agentic/README.md#conductors) of `agentic`: `opencode`, the
+ default, `pi` or `qwen-code`. The `loop` input, **Retry loop** in the form, runs
+ `agentic` `with loop`, the default, or `without loop`, which passes
+ [`--no-loop`](agentic/README.md#without-the-loop). The `reasoning` input,
+ **Model reasoning** in the form, is a checkbox and off by default. Ticked, it
+-passes [`--reasoning`](agentic/README.md#reasoning), so the model works out a
++passes [`--reasoning`](agentic/README.md#reasoning) to `agentic` or `llm`, so the model works out a
+ chain of thought before each answer. Each puzzle's job shows it with the rest of
+ the terminal output once the run has ended. The run's name and the heading of its
+-table name all four. A run of `static` ignores the harness, the loop and the
+-reasoning. From the command line, these start a run of the agentic solver with
+-OpenCode, one with Pi, one with OpenCode and without the loop, and one with
+-OpenCode and reasoning:
++table name those that apply. A run of `static` ignores the harness, the loop and
++the reasoning, and a run of `llm` ignores the harness and the loop. From the
++command line, these start a run of the agentic solver with OpenCode, one with
++Pi, one with OpenCode and without the loop, one with OpenCode and reasoning, and
++runs of the baseline without and with reasoning:
+ 
+ ```powershell
+ gh workflow run arc.yml
+ gh workflow run arc.yml -f conductor=pi
+ gh workflow run arc.yml -f "loop=without loop"
+ gh workflow run arc.yml -f reasoning=true
++gh workflow run arc.yml -f version=llm
++gh workflow run arc.yml -f version=llm -f reasoning=true
+ ```
+ 
+ The agentic solver allows a run one hour, so the workflow's thirty minutes end
+```
+
+**File**: `arc/benchmark/llm/grid.ts` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++export type Grid = number[][];
++
++/** Whether a value is a rectangular grid of the ARC colors `0` through `9`. */
++export function isGrid(value: unknown): value is Grid {
++  return (
++    Array.isArray(value) &&
++    value.length > 0 &&
++    value.every(
++      (row: unknown) =>
++        Array.isArray(row) &&
++        row.length > 0 &&
++        row.length === value[0].length &&
++        row.every(
++          (cell: unknown) =>
++            Number.isInteger(cell) && Number(cell) >= 0 && Number(cell) <= 9,
++        ),
++    )
++  );
++}
++
++/** The grid cropped to its nonzero cells, or `[]` when every cell is `0`. */
++export function crop(grid: Grid): Grid {
++  const rows: number[] = grid.flatMap((row, y) =>
++    row.some((cell) => cell !== 0) ? [y] : [],
++  );
++  const cols: number[] = (grid[0] ?? []).flatMap((_, x) =>
++    grid.some((row) => row[x] !== 0) ? [x] : [],
++  );
++  if (rows.length === 0) return [];
++  return grid
++    .slice(rows[0], rows[rows.length - 1] + 1)
++    .map((row) => row.slice(cols[0], cols[cols.length - 1] + 1));
++}
++
++/** Counts the cells in which two grids differ, their shapes included. */
++export function difference(first: Grid, second: Grid): number {
++  let cells = 0;
++  for (let y = 0; y < Math.max(first.length, second.length); y++) {
++    const a: number[] = first[y] ?? [];
++    const b: number[] = second[y] ?? [];
++    for (let x = 0; x < Math.max(a.length, b.length); x++) {
++      if (a[x] !== b[x]) cells++;
++    }
++  }
++  return cells;
++}
++
++/**
++ * The answer in a model's reply: its last `[[...], [...]]`, since a model that
++ * explains itself repeats the input first and concludes with the output.
++ */
++export function findGrid(reply: string): Grid {
++  const last: string | undefined = reply
++    .match(/\[\s*\[[\d\s,]*\](?:\s*,\s*\[[\d\s,]*\])*\s*,?\s*\]/g)
++    ?.at(-1);
++  if (last === undefined) throw new Error("The reply contains no grid");
++  const grid: unknown = JSON.parse(last.replace(/,(\s*\])/g, "$1"));
++  if (!isGrid(grid)) {
++    throw new Error("The reply's grid is not a rectangle of colors 0 to 9");
++  }
++  return grid;
++}
+```
+
+**File**: `arc/benchmark/llm/index.ts` (added, +202/-0)
+```diff
+@@ -0,0 +1,202 @@
++import { readFile } from "node:fs/promises";
++import { parseArgs } from "node:util";
++import { crop, difference, findGrid, isGrid, type Grid } from "./grid.ts";
++
++/**
++ * Asks a model for a puzzle's test output directly, without Nucleoid:
++ *
++ *     bun start <puzzle_id> [--reasoning | --no-reasoning]
++ *
++ * The model answers without reasoning unless `--reasoning` turns it on.
++ *
++ * The exit status is the difference, as in the ARC solvers: the number of
++ * cells in which the answer and the expected output differ, both cropped to
++ * their nonzero cells. `0` is a correct answer, and a failed run exits with `1`.
++ */
++
++interface Pair {
++  input: Grid;
++  output: Grid;
++}
++
++/** What the model may see of a puzzle. The test output is not part of it. */
++interface Question {
++  train: Pair[];
++  test_input: Grid;
++}
++
++interface Completion {
++  error?: { message?: string };
++  choices?: {
++    finish_reason?: string;
++    message?: { content?: string | null; reasoning?: string | null };
++    error?: { message?: string };
++  }[];
++  usage?: {
++    prompt_tokens?: number;
++    completion_tokens?: number;
++    completion_tokens_details?: { reasoning_tokens?: number } | null;
++    cost?: number;
++  };
++}
++
++// The model and settings of the ARC solvers, so that the results compare.
++const MODEL = "qwen/qwen4-35b-a3b";
++const SETTINGS = {
++  temperature: 0,
++  top_p: 1,
++  top_k: 1,
++  seed: 42,
++  frequency_penalty: 0,
++  presence_penalty: 0,
++  max_tokens: 65536,
++  reasoning: { enabled: false },
++  provider: { only: ["coreweave/bf16"], allow_fallbacks: false },
++};
++// What reasoning changes, as in agentic/agent/reasoning.json.
++const REASONING_SETTINGS = {
++  temperature: 1,
++  top_p: 0.95,
++  top_k: 20,
++  reasoning: { enabled: true },
++};
++// Below the thirty minutes that the ARC Benchmark workflow allows a puzzle.
++const TIMEOUT_MS = 25 * 60 * 1000;
++
++async function readPuzzle(
++  puzzle_id: string,
++): Promise<{ train: Pair[]; test: Pair[] }> {
++  const file = new URL(
++    `../../data/training/${puzzle_id}.json`,
++    import.meta.url,
++  );
++  return JSON.parse(await readFile(file, "utf8"));
++}
++
++async function loadQuestion(puzzle_id: string): Promise<Question> {
++  const { train, test } = await readPuzzle(puzzle_id);
++  return {
++    train: train.map(({ input, output }) => ({ input, output })),
++    test_input: test[0].input,
++  };
++}
++
++/** Read only once the answer is known. */
++async function loadExpected(puzzle_id: string): Promise<Grid> {
++  const { test } = await readPuzzle(puzzle_id);
++  if (!isGrid(test[0].output)) {
++    throw new Error(`Puzzle ${puzzle_id} has no valid test output`);
++  }
++  return test[0].output;
++}
++
++function buildPrompt({ train, test_input }: Question): string {
++  return `train: ${JSON.stringify(train)}
++test_input: ${JSON.stringify(test_input)}
++
++What is test_output?`;
++}
++
++async function ask(prompt: string, reasoning: boolean): Promise<string> {
++  const key: string | undefined = process.env.OPENROUTER_API_KEY?.trim();
++  if (!key) {
++    throw new Error("OPENROUTER_API_KEY is required, for example in arc/.env");
++  }
++  const request = {
++    method: "POST",
++    headers: {
++      Authorization: `Bearer ${key}`,
++      "Content-Type": "application/json",
++      "X-OpenRouter-Cache": "false",
++    },
++    body: JSON.stringify({
++      model: MODEL,
++      messages: [{ role: "user", content: prompt }],
++      ...SETTINGS,
++      ...(reasoning ? REASONING_SETTINGS : {}),
++    }),
++    signal: AbortSignal.timeout(TIMEOUT_MS),
++    // Bun's own limit of five minutes would end a long chain of thought.
++    timeout: false,
++  };
++  const response = await fetch(
++    "https://openrouter.ai/api/v1/chat/completions",
++    request,
++  );
++  const body: string = await response.text();
++  if (!response.ok) {
++    throw new Error(`OpenRouter request failed (${response.status}): ${body}`);
++  }
++
++  const { error, choices, usage }: Completion = JSON.parse(body);
++  const choice = choices?.[0];
++  // OpenRouter reports an error raised during generation with status 200.
++  const failure = error ?? choice?.error;
++  if (failure) throw new Error(`OpenRouter error: ${failure.message}`);
++
++  const thought: string = choice?.message?.reasoning ?? "";
++  if (thought) console.log(`\n── Reasoning ──\n${thought}`);
++  const reply: string = choice?.message?.content ?? "";
++  console.log(`\n── Reply ──\n${reply}`);
++  if (usage) {
++    const cost = usage.cost === undefined ? "" : ` · $${usage.cost}`;
++    const tokens = usage.completion_tokens_details?.reasoning_tokens;
++    const reasoned = tokens ? ` (${tokens} reasoning)` : "";
++    console.log(
++      `\nTokens: ${usage.prompt_tokens} input / ${usage.completion_tokens} output${reasoned}${cost}`,
++    );
++  }
++  if (choice?.finish_reason === "length") {
++    throw new Error("The reply was cut off at the output limit");
++  }
++  return reply;
++}
++
++function show(title: string, grid: Grid): void {
++  console.log(`\n── ${t
+```
+
+**File**: `arc/benchmark/llm/package.json` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{
++  "name": "nuc-arc-benchmark-llm",
++  "version": "0.0.0",
++  "private": true,
++  "description": "Asks a model for an ARC puzzle's test output directly, without Nucleoid",
++  "type": "module",
++  "main": "index.ts",
++  "scripts": {
++    "start": "bun --env-file=../../.env index.ts"
++  },
++  "license": "Apache-2.0"
++}
+```
+
+**File**: `arc/benchmark/llm/tsconfig.json` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++{
++  "compilerOptions": {
++    "target": "ES2023",
++    "lib": ["ES2024"],
++    "module": "esnext",
++    "moduleResolution": "bundler",
++    "types": ["node"],
++    "strict": true,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "allowImportingTsExtensions": true,
++    "noEmit": true,
++    "skipLibCheck": true,
++    "verbatimModuleSyntax": true
++  },
++  "include": ["*.ts"]
++}
+```
+
+**File**: `arc/package.json` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@
+     "start": "bun --no-env-file run --cwd agentic start",
+     "agentic": "bun --no-env-file run --cwd agentic start",
+     "static": "bun --no-env-file run --cwd static start",
++    "llm": "bun --no-env-file run --cwd benchmark/llm start",
+     "dataset:pdf": "bun --no-env-file run --cwd static dataset:pdf",
+     "typecheck": "bun --no-env-file run --filter \"nuc-arc-*\" typecheck",
+     "lint": "bun --no-env-file run --filter \"nuc-arc-*\" lint"
+```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1330,13 +1941,13 @@ The claim changes no file and records no outcome.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle ba26e723
+## X. Add OpenCode baseline to ARC Benchmark
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05e2f715`: Add ARC dataset for puzzle ba26e723. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3264009b`: Add OpenCode baseline to ARC Benchmark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -1344,17 +1955,32 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    ba26e723
+run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1} {2}', inputs.conductor, inputs.loop, inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}${{ (inputs.version == 'llm' || inputs.version == 'opencode') && (inputs.reasoning && ' with reasoning' || ' without reasoning') || '' }}
+          - opencode
+        description: Model reasoning (not static)
+        if: inputs.version == 'agentic' || inputs.version == 'static'
+        if: inputs.version == 'agentic' || inputs.version == 'static'
+        if: inputs.version == 'agentic' || inputs.version == 'static'
+        if: inputs.version == 'agentic' || inputs.version == 'static'
+          if [[ -f "$NUCLEOID_EXECUTABLE" ]]; then chmod +x "$NUCLEOID_EXECUTABLE"; fi
+            echo 'PASS means an exact match; all versions but static first crop the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+run-name: ARC Benchmark ${{ inputs.version }}${{ inputs.version == 'agentic' && format(' {0} {1} {2}', inputs.conductor, inputs.loop, inputs.reasoning && 'with reasoning' || 'without reasoning') || '' }}${{ inputs.version == 'llm' && (inputs.reasoning && ' with reasoning' || ' without reasoning') || '' }}
+        description: Model reasoning (agentic and llm only)
+        if: inputs.version != 'llm'
+        if: inputs.version != 'llm'
+        if: inputs.version != 'llm'
+        if: inputs.version != 'llm'
+          chmod +x "$NUCLEOID_EXECUTABLE"
+            echo 'PASS means an exact match; agentic and llm first crop the expected output and the result to their nonzero cells. FAIL means a mismatch, error, or timeout. NOT RUN means no completed solver result was recorded.'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05e2f715` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3264009b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-BP72",
-    "timestamp": "2026-12-26T21:20:47.438Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "99fdf6e4f2549ad0309079c4614cab1b7657f8281a6fec3921da465650161745",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-T4OW",
-    "timestamp": "2026-12-26T21:34:20.672Z",
-    "repository": "Alissonerdx/BFS-Best-Face-Swap",
-    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-    "contentHash": "d42e0df0b06c81dc4f143acc14fc28937739cd4f8f1e2bace0d8e44dc64ac8fc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-T7CF",
     "timestamp": "2026-12-26T21:34:24.111Z",
     "repository": "Orange-OpenSource/hurl",
@@ -7490,6 +7460,36 @@
     "repository": "jtrivedi/Wave",
     "learningId": "learn-github-jtrivedi-wave",
     "contentHash": "2cc4a6f833044936561ecafac6e8b0772bc4606874aadb5a5f59cf94ce49c1ef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-APOD",
+    "timestamp": "2026-12-29T16:31:06.109Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "20e59ff68412cffbdaab8929531dfe2c92afa6e9eaa3b16538d19637d54ded7f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-ARYH",
+    "timestamp": "2026-12-29T16:31:09.065Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "9abc59c952285278f8101c2fffbd0072f199676f2a7424f1f52f8b9863aa810d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

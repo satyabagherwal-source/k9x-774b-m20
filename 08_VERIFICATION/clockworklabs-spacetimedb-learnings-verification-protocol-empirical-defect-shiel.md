@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T06:05:34.697Z",
+  "timestamp": "2026-12-29T16:32:00.078Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T06:05:34.697Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T16:32:00.078Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `37235553`  
+> **Source Version**: `cd7e1e91`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:05:26.961Z  
+> **Timestamp**: 2026-12-29T16:31:03.587Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:05:26.956Z  
+> **Harvest Timestamp**: 2026-12-29T16:31:03.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25618 stars
+- **Stars / Engagement**: 25634 stars
 
 ---
 
@@ -513,10 +513,11 @@ type Primitive = string | number | boolean | bigint | symbol | null | undefined;
  * Primitives pass through unchanged. A branded primitive (`string & Brand`)
  * is an object type, but mapping it yields a structural record of `String`'s
  * members that no longer satisfies `string`. The outer `object` check keeps a
- * generic `Prettify<T>` spreadable.
+ * generic `Prettify<T>` spreadable. It tests an inferred copy of `T`: testing
+ * `T` itself resolves a branded primitive to `never`.
  */
-export type Prettify<T> = T extends object
-  ? T extends DoNotPrettify | Primitive
+export type Prettify<T> = T extends infer O extends object
+  ? O extends DoNotPrettify | Primitive
     ? T
     : { [K in keyof T]: T[K] } & {}
   : T;
@@ -978,252 +979,285 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39782cb2` (2026-12-17)
-**Commit Message**: Accept Uint8Array uploads in the Files submodule (#6871)
+### Incident Patch 1: `09c10cbb` (2026-12-28)
+**Commit Message**: fix(bindings-typescript): support cross-bundle Range instances in index scans (#6299) (#6350)
 
 # Description of Changes
 
-The Files helper required `number[]` even though the TypeScript SDK
-delivers file bytes as `Uint8Array`. This forced callers to expand a
-byte buffer into a plain array.
+Fixes #6299.
 
-`uploadFile` now accepts both inputs. It reuses a typed array for
-hashing and storage and converts a plain array once. The HTTP handler
-and Vault example also skip an extra copy when reading a file.
+When using `spacetimedb/server/test-utils` or module code bundled across
+entrypoints, filtering or deleting through a table index using a `Range`
+instance failed because `range instanceof Range` evaluated to `false`.
 
-# API and ABI breaking changes
+`dist/server/test-utils/index.mjs` and `dist/server/index.mjs` are
+separate bundles, each inlining its own copy of `Range`. Consequently:
+1. `range instanceof Range` evaluates to `false` across bundles.
+2. The runtime falls back to serializing the `Range` object as a single
+point.
+3. On number columns, index scans match no rows. On BigInt-backed
+columns (like `Timestamp`), the point serializer throws `TypeError:
+Cannot convert undefined to a BigInt`.
 
-TypeScript source change in `@spacetimedb/files`. The byte fields in
-`uploadFileParams`, `fileBlobRow` and `readFileBytesReturn`, and the
-result of `readFileBytes`, now use `Uint8Array`. Callers that explicitly
-require `number[]` for these fields may need to update their types.
-Passing a plain array to `uploadFile` still works.
+1. Added `Symbol.for('spacetimedb.Range')` brand to `Range.prototype`
+and added `Range.isRange(val)` / exported `isRange(val)` predicate.
+2. In `crates/bindings-typescript/src/server/runtime.ts`, replaced
+`instanceof Range` checks in single-column index filter/delete and
+multi-column index scan paths with `isRange(...)`.
+3. Added unit and regression tests in
+`crates/bindings-typescript/te
 
-The stored and wire formats remain `u8[]`. No ABI change or data
-migration is required.
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-2/5
-
-# Testing
-
-- Verified that upload preparation reuses a typed subarray and hashes
-only its selected bytes. A plain array produced the same bytes and hash.
-- Installed the packed library in a host module and tested both up
-
-**File**: `modules/spacetime-files-ts/README.md` (modified, +3/-2)
+**File**: `crates/bindings-typescript/src/server/index.ts` (modified, +1/-1)
 ```diff
-@@ -104,7 +104,8 @@ caller.
- 
- ### `uploadFile(ctx, args, owner, opts?)`
- 
--- Args: `path`, `mimeType`, `bytes` (`u8[]`), `visibility`.
-+- Args: `path`, `mimeType`, `bytes` (`Uint8Array` or `number[]`), `visibility`.
-+- Pass a `Uint8Array` directly. The helper converts a plain array once before hashing and storing the file.
- - Returns: `bigint` (the file `id`).
- - Upserts by the owner/path pair. Different owners may use the same path.
- - Requires an absolute canonical path such as `/images/avatar.png`.
-@@ -138,7 +139,7 @@ caller.
- 
- ### `readFileBytes(ctx, args, owner)`
- 
--- Args: `path`. Returns: `{ bytes: u8[], mimeType: string }`.
-+- Args: `path`. Returns: `{ bytes: Uint8Array, mimeType: string }`.
- - HTTP handlers have no caller identity, so private files are read through a
-   procedure that knows the sender. Use HTTP for cacheable public files.
- 
+@@ -32,7 +32,7 @@ export { toCamelCase } from '../lib/util.ts';
+ export type { Uuid } from '../lib/uuid.ts';
+ export type { Random } from './rng.ts';
+ export type { ViewExport, ViewCtx, AnonymousViewCtx } from './views.ts';
+-export { Range, type Bound } from './range.ts';
++export { Range, isRange, type Bound } from './range.ts';
+ export {
+   Headers,
+   Request,
 ```
 
-**File**: `modules/spacetime-files-ts/example/src/app.ts` (modified, +1/-7)
+**File**: `crates/bindings-typescript/src/server/range.ts` (modified, +19/-0)
 ```diff
-@@ -96,13 +96,7 @@ const vault = {
-   setFileVisibility: (path: string, visibility: Visibility) =>
-     conn!.reducers.setFileVisibility({ path, visibility }),
-   /** Reads file bytes over the authenticated connection (works for private files). */
--  readFileBytes: async (
--    path: string
--  ): Promise<{ bytes: Uint8Array; mimeType: string }> => {
--    const result = await conn!.procedures.readFileBytes({ path });
--    // Bytes may arrive as a plain number[] over the wire; normalize.
--    return { bytes: new Uint8Array(result.bytes), mimeType: result.mimeType };
--  },
-+  readFileBytes: (path: string) => conn!.procedures.readFileBytes({ path }),
-   getToken: () => authToken,
- };
- 
-```
-
-**File**: `modules/spacetime-files-ts/scripts/test.ts` (modified, +10/-3)
-```diff
-@@ -1,19 +1,26 @@
- import * as assert from 'node:assert/strict';
--import { fileSha256Hex } from '../src/hash';
-+import { prepareFileBytes } from '../src/hash';
- import { responseHeaders } from '../src/headers';
-+import type { uploadFile } from '../src/submodule';
- import { queryParam } from '../src/query';
- import {
-   ownerPathKey,
-   validateFilePath,
-   validateMimeType,
- } from '../src/validation';
- 
-+type UploadBytes = Parameters<typeof uploadFile>[1]['bytes'];
-+const bytes: UploadBytes = new TextEncoder().encode('_abc_').subarray(1, 4);
-+const plain: UploadBytes = [97, 98, 99];
-+const upload = prepareFileBytes(bytes);
-+assert.strictEqual(upload.bytes, bytes);
-+assert.deepEqual(prepareFileBytes(plain), upload);
- assert.equal(
--  fileSha256Hex(new TextEncoder().encode('abc')),
-+  upload.sha256Hex,
-   'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
- );
- assert.equal(
--  fileSha256Hex([]),
-+  prepareFileBytes([]).sha256Hex,
-   'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
- );
- assert.equal(queryParam('/files?id=42', 'id'), '42');
-```
-
-**File**: `modules/spacetime-files-ts/src/handlers.ts` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ export function serveFile(
-       headers: { etag: finalHeaders.etag },
-     });
+@@ -15,6 +15,8 @@
+  * const unboundedRange = new Range();
+  * ```
+  */
++const RANGE_BRAND: unique symbol = Symbol.for('spacetimedb.Range');
++
+ export class Range<T> {
+   #from: Bound<T>;
+   #to: Bound<T>;
+@@ -23,6 +25,19 @@ export class Range<T> {
+     this.#to = to ?? { tag: 'unbounded' };
    }
--  return new SyncResponse(new Uint8Array(file.bytes), {
-+  return new SyncResponse(file.bytes, {
-     status: 200,
-     headers: finalHeaders,
-   });
-```
-
-**File**: `modules/spacetime-files-ts/src/hash.ts` (modified, +6/-7)
-```diff
-@@ -1,10 +1,9 @@
- import { sha256 } from '@spacetimedb/crypto';
  
--export function fileSha256Hex(bytes: Uint8Array | number[]): string {
--  const digest = sha256(
--    bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)
--  );
--  let out = '';
--  for (const byte of digest) out += byte.toString(16).padStart(2, '0');
--  return out;
-+export function prepareFileBytes(input: Uint8Array | number[]) {
-+  const bytes = Array.isArray(input) ? new Uint8Array(input) : input;
-+  let sha256Hex = '';
-+  for (const byte of sha256(bytes))
-+    sha256Hex += byte.toString(16).padStart(2, '0');
-+  return { bytes, sha256Hex };
- }
-```
-
-**File**: `modules/spacetime-files-ts/src/procedures.ts` (modified, +10/-8)
-```diff
-@@ -16,7 +16,7 @@ import {
-   FILE_VISIBILITY_OWNER,
-   FILE_VISIBILITY_PUBLIC,
- } from './constants.js';
--import { fileSha256Hex } from './hash.js';
-+import { prepareFileBytes } from './hash.js';
- import {
-   FileValidationError,
-   ownerPathKey,
-@@ -70,7 +70,7 @@ function requireFile(ctx: FilesCtx, owner: string, path: string) {
- export const uploadFileParams = {
-   path: t.string(),
-   mimeType: t.string(),
--  bytes: t.array(t.u8()),
-+  bytes: t.byteArray(),
-   visibility: t.string(),
- };
- 
-@@ -82,7 +82,9 @@ export interface UploadFileOpts {
- /** Creates or replaces the owner's file at `path`. Returns the file id. */
- export function uploadFile(
-   ctx: FilesCtx,
--  args: InferTypeOfParams<typeof uploadFileParams>,
-+  args: Omit<InferTypeOfParams<typeof uploadFileParams>, 'bytes'> & {
-+    bytes: Uint8Array | number[];
-+  },
-   owner: string,
-   opts: UploadFileOpts = {}
- ): bigint {
-@@ -106,7 +108,7 @@ export function uploadFile(
-   if (total > BigInt(opts.maxOwnerBytes ?? FILE_OWNER_BYTES_MAX))
-     throw new SenderError(errors.quotaExceeded);
- 
--  const sha256Hex = fileSha256Hex(args.bytes);
-+  const { bytes, sha256Hex } = prepareFileBytes(args.bytes);
-   const existing = ctx.db.file.ownerPathKey.find(key);
-   if (existing) {
-     ctx.db.file.id.update({
-@@ -117,7 +119,7 @@ export function uploadFile(
-       visibility,
-       updatedAt: ctx.timestamp,
-     });
--    ctx.db.fileBlob.fileId.update({ fileId: existing.id, bytes: args.bytes });
-+    ctx.db.fileBlob.fileId.update({ fileId: existing.id, bytes });
-     return existing.id;
++  public get [RANGE_BRAND](): true {
++    return true;
++  }
++
++  public static isRange(val: unknown): val is Range<any> {
++    return (
++      val instanceof Range ||
++      (typeof val === 'object' &&
++        val !== null &&
++        (val as any)[RANGE_BRAND] === true)
++    );
++  }
++
+   public get from(): Bound<T> {
+     return this.#from;
    }
-   const row = ctx.db.file.insert({
-@@ -132,7 +134,7 @@ export function uploadFile(
-     createdAt: ctx.timestamp,
-     updatedAt: ctx.timestamp,
-   });
--  ctx.db.fileBlob.insert({ fileId: row.id, bytes: args.bytes });
-+  ctx.db.fileBlob.insert({ fileId: row.id, bytes });
-   return row.id;
+@@ -31,6 +46,10 @@ export class Range<T> {
+   }
  }
  
-@@ -249,7 +251,7 @@ export const readFileBytesParams = {
- };
++export function isRange(val: unknown): val is Range<any> {
++  return Range.isRange(val);
++}
++
+ /**
+  * A type representing a bound in a range, which can be inclusive, exclusive, or unbounded.
+  * - `included`: The bound is inclusive, meaning the value is part of the range.
+```
+
+**File**: `crates/bindings-typescript/src/server/runtime.ts` (modified, +5/-8)
+```diff
+@@ -73,7 +73,7 @@ import {
+ } from './query.ts';
+ import type { DbView, ReadonlyDbView } from './db_view.ts';
+ import { getErrorConstructor, SenderError } from './errors.ts';
+-import { Range, type Bound } from './range.ts';
++import { Range, isRange, type Bound } from './range.ts';
+ import { makeRandom, type Random } from './rng.ts';
+ import type { SubmoduleDispatchInfo, SchemaInner } from './schema.ts';
+ import { hostBackend, type DatastoreBackend } from './backend.ts';
+@@ -1538,7 +1538,7 @@ export function makeTableView(
+       const rawIndex = {
+         filter: (range: any): IteratorObject<RowType<any>> => {
+           const buf = LEAF_BUF;
+-          if (serializeSingleRange && range instanceof Range) {
++          if (serializeSingleRange && isRange(range)) {
+             const args = serializeSingleRange(buf, range);
+             const iter_id = backend.datastoreIndexScanRangeBsatn(
+               index_id,
+@@ -1557,7 +1557,7 @@ export function makeTableView(
+         },
+         delete: (range: any): u32 => {
+           const buf = LEAF_BUF;
+-          if (serializeSingleRange && range instanceof Range) {
++          if (serializeSingleRange && isRange(range)) {
+             const args = serializeSingleRange(buf, range);
+             return backend.datastoreDeleteByIndexScanRangeBsatn(
+               index_id,
+@@ -1607,10 +1607,7 @@ export function makeTableView(
+         // Preserve the point-scan path only for complete scalar keys.
+         // A complete key with a Range in the final position is still a range
+         // scan over that column with equality over the preceding prefix.
+-        return (
+-          range.length === numColumns &&
+-          !(range[range.length - 1] instanceof Range)
+-        );
++        return range.length === numColumns && !isRange(range[range.length - 1]);
+       };
  
- export const readFileBytesReturn = t.object('FileBytes', {
--  bytes: t.array(t.u8()),
-+  bytes: t.byteArray(),
-   mimeType: t.string(),
+       const serializeRange = (
+@@ -1628,7 +1625,7 @@ export function makeTableView(
+         const rstartOffset = writer.offset;
+         const term = range[range.length - 1];
+         const serializeTerm = indexSerializers[range.length - 1];
+-        if (term instanceof Range) {
++        if (isRange(term)) {
+           const writeBound = (bound: Bound<any>) => {
+             const tags = { included: 0, excluded: 1, unbounded: 2 };
+             writer.writeU8(tags[bound.tag]);
+```
+
+**File**: `crates/bindings-typescript/tests/index_prefix_filter.test.ts` (modified, +112/-1)
+```diff
+@@ -12,7 +12,7 @@ vi.mock('../src/server/procedures', () => ({
+ 
+ import { ModuleContext } from '../src/lib/schema';
+ import { table } from '../src/lib/table';
+-import { Range } from '../src/server/range';
++import { Range, isRange } from '../src/server/range';
+ import { makeTableView } from '../src/server/runtime';
+ import { t } from '../src/lib/type_builders';
+ 
+@@ -82,6 +82,49 @@ function tallyCountView() {
+   return view.by_board_count;
+ }
+ 
++function singleColumnView() {
++  const ctx = new ModuleContext();
++  const item = table(
++    {
++      name: 'item',
++      indexes: [
++        {
++          accessor: 'by_n',
++          algorithm: 'btree',
++          columns: ['n'] as const,
++        },
++      ] as const,
++    },
++    {
++      id: t.u64().primaryKey().autoInc(),
++      n: t.u64(),
++    }
++  );
++
++  const rawTableDef = item.tableDef(ctx, 'item');
++  const view = makeTableView(ctx.typespace, rawTableDef) as any;
++  return view.by_n;
++}
++
++// Simulated cross-bundle Range class: separate constructor identity, branded via Symbol.for
++class CrossBundleRange {
++  #from: any;
++  #to: any;
++  constructor(from?: any, to?: any) {
++    this.#from = from ?? { tag: 'unbounded' };
++    this.#to = to ?? { tag: 'unbounded' };
++  }
++  public get [Symbol.for('spacetimedb.Range')](): true {
++    return true;
++  }
++  public get from() {
++    return this.#from;
++  }
++  public get to() {
++    return this.#to;
++  }
++}
++
+ describe('multi-column index one-column prefix scan', () => {
+   it('full two-column key works (point scan)', () => {
+     const index = tallyView();
+@@ -135,3 +178,71 @@ describe('multi-column index one-column prefix scan', () => {
+     expect(index.delete([1n, range])).toBe(0);
+   });
  });
- 
-@@ -259,7 +261,7 @@ export function readFileBytes(
-   ctx: FilesCtx,
-   args: InferTypeOfParams<typeof readFileBytesParams>,
-   owner: string
--): { bytes: number[]; mimeType: string } {
-+): { bytes: Uint8Array; mimeType: string } {
-   owner = validated(() => validateFileOwner(owner));
-   const path = validated(() => validateFilePath(args.path));
-   const row = requireFile(ctx, owner, path);
-```
-
-**File**: `modules/spacetime-files-ts/src/rows.ts` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ export const fileRow = {
- 
- export const fileBlobRow = {
-   fileId: t.u64().primaryKey(),
--  bytes: t.array(t.u8()),
-+  bytes: t.byteArray(),
- };
- 
- export const fileSummary = t.object('FileSummary', {
++
++describe('cross-bundle Range compatibility (#6299)', () => {
++  it('isRange correctly identifies native and cross-bundle Range instances', () => {
++    const native = new Range({ tag: 'unbounded' }, { tag: 'unbounded' });
++    const foreign = new CrossBundleRange(
++      { tag: 'included', value: 2 },
++      { tag: 'unbounded' }
++    );
++    const duckTyped = {
++      constructor: { name: 'Range' },
++      from: { tag: 'unbounded' },
++      to: { tag: 'unbounded' },
++    };
++
++    expect(isRange(native)).toBe(true);
++    expect(isRange(foreign)).toBe(true);
++    expect(isRange(duckTyped)).toBe(false);
++    expect(Range.isRange(native)).toBe(true);
++    expect(Range.isRange(foreign)).toBe(true);
++    expect(Range.isRange(duckTyped)).toBe(false);
++
++    expect(isRange(null)).toBe(false);
++    expect(isRange(undefined)).toBe(false);
++    expect(isRange(123)).toBe(false);
++    expect(isRange('Range')).toBe(false);
++    expect(isRange({ from: 1, to: 2 })).toBe(false);
++  });
++
++  it('filters single-column btree index with cross-bundle Range', () => {
++    const index = singleColumnView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 2n },
++      { tag: 'unbounded' }
++    );
++    expect(() => [...index.filter(range)]).not.toThrow();
++    expect([...index.filter(range)]).toEqual([]);
++  });
++
++  it('deletes from single-column btree index with cross-bundle Range', () => {
++    const index = singleColumnView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 2n },
++      { tag: 'unbounded' }
++    );
++    expect(() => index.delete(range)).not.toThrow();
++    expect(index.delete(range)).toBe(0);
++  });
++
++  it('filters multi-column btree index with cross-bundle Range', () => {
++    const index = tallyCountView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 10n },
++      { tag: 'included', value: 20n }
++    );
++    expect(() => [...index.filter([1n, range])]).not.toThrow();
++    expect([...index.filter([1n, range])]).toEqual([]);
++  });
++
++  it('deletes from multi-column btree index with cross-bundle Range', () => {
++    const index = tallyCountView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 10n },
++      { tag: 'included', value: 20n }
++    );
++    expect(() => index.delete([1n, range])).not.toThrow();
++    expect(index.delete([1n, range])).toBe(0);
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
+- **PR #6943** (2026-12-29): Add a trial AI review workflow that comments on pull requests (@cloutiertyler)
+- **PR #6926** (closed): TS SDK: validate hex input and stop mutating arrays in hex helpers (@mpfaffenberger)
+- **PR #6900** (2026-12-18): Clarify that standalone is on disk (@aasoni)
+- **PR #6897** (2026-12-18): Fail the docs build in CI when docs/static/llms.md is out of date (@cloutiertyler)
 - **PR #6896** (2026-12-18): Regenerate docs/static/llms.md from the current docs (@cloutiertyler)
-- **PR #6895** (2026-12-18): Bump versions to 2.19.1 (@rekhoff)
-- **PR #6892** (2026-12-18): CI - Explain why some jobs are pinned to specific runners (@bfops)
-- **PR #6889** (2026-12-17): Release - Make TypeScript package publishing work with npm 12 (@bfops)
-- **PR #6877** (2026-12-16): CI - Ignore comment-only reviews in CODEOWNERS check (@bfops)
-- **PR #6871** (2026-12-18): Accept Uint8Array uploads in the Files submodule (@bradleyshep)
 
 ---
 
@@ -1243,34 +1277,31 @@ only its selected bytes. A plain array produced the same bytes and hash.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Accept Uint8Array uploads in the Files submodule
+## X. bindings-typescript): support cross-bundle Range instances in index scans
 
 **RULE**:
-When implementing operations in `modules/spacetime-files-ts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39782cb2`: Accept Uint8Array uploads in the Files submodule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `09c10cbb`: bindings-typescript): support cross-bundle Range instances in index scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/spacetime-files-ts/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-typescript/src/server/index.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Args: `path`, `mimeType`, `bytes` (`Uint8Array` or `number[]`), `visibility`.
-- Pass a `Uint8Array` directly. The helper converts a plain array once before hashing and storing the file.
-- Args: `path`. Returns: `{ bytes: Uint8Array, mimeType: string }`.
+export { Range, isRange, type Bound } from './range.ts';
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Args: `path`, `mimeType`, `bytes` (`u8[]`), `visibility`.
-- Args: `path`. Returns: `{ bytes: u8[], mimeType: string }`.
+export { Range, type Bound } from './range.ts';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39782cb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `09c10cbb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

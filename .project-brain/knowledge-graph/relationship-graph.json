@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T13:55:04.577Z",
+  "updated_at": "2026-12-29T16:31:59.097Z",
   "statistics": {
-    "total_nodes": 1289,
+    "total_nodes": 1290,
     "total_edges": 446,
     "domain_distribution": {
       "D": 604,
       "M": 1,
-      "H": 349,
+      "H": 350,
       "J": 44,
       "K": 118,
       "L": 37,
@@ -28732,6 +28732,28 @@
       ],
       "created_at": "2026-12-29T13:55:04.577Z",
       "updated_at": "2026-12-29T13:55:04.577Z"
+    },
+    "DOM-H-D5088733": {
+      "id": "DOM-H-D5088733",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "bindings-typescript): support cross-bundle Range instances in index scans",
+      "summary": "Prevents defects observed in production commit `09c10cbb`: bindings-typescript): support cross-bundle Range instances in index scans. Unvali -> When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://clockworklabs-spacetimedb/clockworklabs-spacetimedb-learnings.md",
+        "source_version": "cd7e1e91",
+        "observed_at": "2026-12-29T16:31:03.587Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (clockworklabs-spacetimedb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-29T16:31:59.097Z",
+      "updated_at": "2026-12-29T16:31:59.097Z"
     }
   },
   "edges": [

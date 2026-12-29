@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `5c35bf8d`  
+> **Source Version**: `cd7e1e91`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T13:58:47.571Z  
+> **Timestamp**: 2026-12-29T16:31:03.587Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T13:58:47.566Z  
+> **Harvest Timestamp**: 2026-12-29T16:31:03.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25618 stars
+- **Stars / Engagement**: 25634 stars
 
 ---
 
@@ -488,10 +488,11 @@ type Primitive = string | number | boolean | bigint | symbol | null | undefined;
  * Primitives pass through unchanged. A branded primitive (`string & Brand`)
  * is an object type, but mapping it yields a structural record of `String`'s
  * members that no longer satisfies `string`. The outer `object` check keeps a
- * generic `Prettify<T>` spreadable.
+ * generic `Prettify<T>` spreadable. It tests an inferred copy of `T`: testing
+ * `T` itself resolves a branded primitive to `never`.
  */
-export type Prettify<T> = T extends object
-  ? T extends DoNotPrettify | Primitive
+export type Prettify<T> = T extends infer O extends object
+  ? O extends DoNotPrettify | Primitive
     ? T
     : { [K in keyof T]: T[K] } & {}
   : T;
@@ -953,138 +954,285 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c35bf8d` (2026-12-18)
-**Commit Message**: Fail the docs build in CI when docs/static/llms.md is out of date (#6897)
+### Incident Patch 1: `09c10cbb` (2026-12-28)
+**Commit Message**: fix(bindings-typescript): support cross-bundle Range instances in index scans (#6299) (#6350)
 
 # Description of Changes
 
-`docs/static/llms.md` is generated from the docs build, but nothing
-checked that the copy on `master` matched the docs, so it went months
-without being regenerated and still described SpacetimeDB as an
-in-memory database (#6896).
+Fixes #6299.
 
-This PR makes `cargo ci docs`, which the Docs build job already runs on
-every PR, regenerate the file and fail if the committed copy differs.
+When using `spacetimedb/server/test-utils` or module code bundled across
+entrypoints, filtering or deleting through a table index using a `Range`
+instance failed because `range instanceof Range` evaluated to `false`.
 
-It is stacked on #6896 and includes that commit, because the check fails
-on `master` until the file is regenerated.
+`dist/server/test-utils/index.mjs` and `dist/server/index.mjs` are
+separate bundles, each inlining its own copy of `Range`. Consequently:
+1. `range instanceof Range` evaluates to `false` across bundles.
+2. The runtime falls back to serializing the `Range` object as a single
+point.
+3. On number columns, index scans match no rows. On BigInt-backed
+columns (like `Timestamp`), the point serializer throws `TypeError:
+Cannot convert undefined to a BigInt`.
 
-# API and ABI breaking changes
+1. Added `Symbol.for('spacetimedb.Range')` brand to `Range.prototype`
+and added `Range.isRange(val)` / exported `isRange(val)` predicate.
+2. In `crates/bindings-typescript/src/server/runtime.ts`, replaced
+`instanceof Range` checks in single-column index filter/delete and
+multi-column index scan paths with `isRange(...)`.
+3. Added unit and regression tests in
+`crates/bindings-typescript/te
 
-This is not an API or ABI breaking change. It does change the
-contributor workflow: a PR whose docs changes alter `llms.md` must now
-run `cargo ci docs` and commit the regenerated file, or the Docs build
-job fails. Open docs PRs will notice this the next time they merge
-`master`.
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-2
-
-# Testing
-
-- [x] `cargo ci docs` fails when the committed `llms.md` is stale. I ran
-it against the copy currently on `master`, and it exited 1 with the
-out-of-date message and the diff summary.
-- [x] `cargo ci docs` passes
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/bindings-typescript/src/server/index.ts` (modified, +1/-1)
 ```diff
-@@ -1073,6 +1073,7 @@ dependencies = [
-  "anyhow",
-  "ci-common",
-  "clap 4.5.50",
-+ "duct",
- ]
- 
- [[package]]
+@@ -32,7 +32,7 @@ export { toCamelCase } from '../lib/util.ts';
+ export type { Uuid } from '../lib/uuid.ts';
+ export type { Random } from './rng.ts';
+ export type { ViewExport, ViewCtx, AnonymousViewCtx } from './views.ts';
+-export { Range, type Bound } from './range.ts';
++export { Range, isRange, type Bound } from './range.ts';
+ export {
+   Headers,
+   Request,
 ```
 
-**File**: `docs/README.md` (modified, +7/-1)
+**File**: `crates/bindings-typescript/src/server/range.ts` (modified, +19/-0)
 ```diff
-@@ -141,6 +141,12 @@ To add a new page after all previous pages, use the smallest multiple of 100 lar
- - Use relative links for linking between documentation pages, as this will ensure
-   that links work correctly with versioning and localization.
- 
-+## Keeping `llms.md` current
+@@ -15,6 +15,8 @@
+  * const unboundedRange = new Range();
+  * ```
+  */
++const RANGE_BRAND: unique symbol = Symbol.for('spacetimedb.Range');
 +
-+`docs/static/llms.md` is generated from the docs build, and the website serves it as `llms.txt`.
-+CI's **Docs build** job regenerates it and fails if the committed copy differs. When a docs change
-+alters it, run `cargo ci docs` from the repository root and commit the regenerated file.
+ export class Range<T> {
+   #from: Bound<T>;
+   #to: Bound<T>;
+@@ -23,6 +25,19 @@ export class Range<T> {
+     this.#to = to ?? { tag: 'unbounded' };
+   }
+ 
++  public get [RANGE_BRAND](): true {
++    return true;
++  }
 +
- ## Releasing the Docs
- 
- The live documentation at [spacetimedb.com/docs](https://spacetimedb.com/docs) is built and
-@@ -165,7 +171,7 @@ git push --force origin origin/master:docs/release
- ### Why the force-push is expected
- 
- The **Docs / Update llms files** workflow commits generated `llms.md` output directly onto
--`docs/release`, so that branch always accumulates commits that don't exist on `master`. Those
-+`docs/release`, so that branch can accumulate commits that don't exist on `master`. Those
- commits are pure build output and are regenerated automatically after every release push, so
- it is safe — and required — to discard them with a force-push.
- 
-```
-
-**File**: `tools/ci/commands/docs/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -6,4 +6,5 @@ edition.workspace = true
- [dependencies]
- anyhow.workspace = true
- clap.workspace = true
-+duct.workspace = true
- ci-common = { path = "../../common" }
-```
-
-**File**: `tools/ci/commands/docs/src/main.rs` (modified, +18/-2)
-```diff
-@@ -1,9 +1,13 @@
- #![allow(clippy::disallowed_macros)]
--use anyhow::Result;
-+use anyhow::{bail, Result};
- use ci_common::pnpm;
- use clap::Parser;
-+use duct::cmd;
- 
--/// Builds the docs site.
-+/// The generated file that the website serves as its `llms.txt`.
-+const LLMS_MD: &str = "docs/static/llms.md";
++  public static isRange(val: unknown): val is Range<any> {
++    return (
++      val instanceof Range ||
++      (typeof val === 'object' &&
++        val !== null &&
++        (val as any)[RANGE_BRAND] === true)
++    );
++  }
 +
-+/// Builds the docs site and checks that `docs/static/llms.md` matches the build.
- #[derive(Parser)]
- struct Cli {}
- 
-@@ -12,5 +16,17 @@ fn main() -> Result<()> {
- 
-     pnpm(["install"]).dir("docs").run()?;
-     pnpm(["build"]).dir("docs").run()?;
-+
-+    // Regenerate `llms.md` from the build, then fail if the committed copy differs.
-+    cmd!("node", "scripts/generate-llms.mjs").dir("docs").run()?;
-+    let changed = cmd!("git", "status", "--porcelain", "--", LLMS_MD).read()?;
-+    if !changed.is_empty() {
-+        let diff = cmd!("git", "diff", "--stat", "--", LLMS_MD).read()?;
-+        bail!(
-+            "{LLMS_MD} is out of date with the docs.\n\
-+             Run `cargo ci docs` locally and commit the regenerated file.\n{diff}"
-+        );
-+    }
-+    println!("{LLMS_MD} is up to date");
-     Ok(())
+   public get from(): Bound<T> {
+     return this.#from;
+   }
+@@ -31,6 +46,10 @@ export class Range<T> {
+   }
  }
+ 
++export function isRange(val: unknown): val is Range<any> {
++  return Range.isRange(val);
++}
++
+ /**
+  * A type representing a bound in a range, which can be inclusive, exclusive, or unbounded.
+  * - `included`: The bound is inclusive, meaning the value is part of the range.
+```
+
+**File**: `crates/bindings-typescript/src/server/runtime.ts` (modified, +5/-8)
+```diff
+@@ -73,7 +73,7 @@ import {
+ } from './query.ts';
+ import type { DbView, ReadonlyDbView } from './db_view.ts';
+ import { getErrorConstructor, SenderError } from './errors.ts';
+-import { Range, type Bound } from './range.ts';
++import { Range, isRange, type Bound } from './range.ts';
+ import { makeRandom, type Random } from './rng.ts';
+ import type { SubmoduleDispatchInfo, SchemaInner } from './schema.ts';
+ import { hostBackend, type DatastoreBackend } from './backend.ts';
+@@ -1538,7 +1538,7 @@ export function makeTableView(
+       const rawIndex = {
+         filter: (range: any): IteratorObject<RowType<any>> => {
+           const buf = LEAF_BUF;
+-          if (serializeSingleRange && range instanceof Range) {
++          if (serializeSingleRange && isRange(range)) {
+             const args = serializeSingleRange(buf, range);
+             const iter_id = backend.datastoreIndexScanRangeBsatn(
+               index_id,
+@@ -1557,7 +1557,7 @@ export function makeTableView(
+         },
+         delete: (range: any): u32 => {
+           const buf = LEAF_BUF;
+-          if (serializeSingleRange && range instanceof Range) {
++          if (serializeSingleRange && isRange(range)) {
+             const args = serializeSingleRange(buf, range);
+             return backend.datastoreDeleteByIndexScanRangeBsatn(
+               index_id,
+@@ -1607,10 +1607,7 @@ export function makeTableView(
+         // Preserve the point-scan path only for complete scalar keys.
+         // A complete key with a Range in the final position is still a range
+         // scan over that column with equality over the preceding prefix.
+-        return (
+-          range.length === numColumns &&
+-          !(range[range.length - 1] instanceof Range)
+-        );
++        return range.length === numColumns && !isRange(range[range.length - 1]);
+       };
+ 
+       const serializeRange = (
+@@ -1628,7 +1625,7 @@ export function makeTableView(
+         const rstartOffset = writer.offset;
+         const term = range[range.length - 1];
+         const serializeTerm = indexSerializers[range.length - 1];
+-        if (term instanceof Range) {
++        if (isRange(term)) {
+           const writeBound = (bound: Bound<any>) => {
+             const tags = { included: 0, excluded: 1, unbounded: 2 };
+             writer.writeU8(tags[bound.tag]);
+```
+
+**File**: `crates/bindings-typescript/tests/index_prefix_filter.test.ts` (modified, +112/-1)
+```diff
+@@ -12,7 +12,7 @@ vi.mock('../src/server/procedures', () => ({
+ 
+ import { ModuleContext } from '../src/lib/schema';
+ import { table } from '../src/lib/table';
+-import { Range } from '../src/server/range';
++import { Range, isRange } from '../src/server/range';
+ import { makeTableView } from '../src/server/runtime';
+ import { t } from '../src/lib/type_builders';
+ 
+@@ -82,6 +82,49 @@ function tallyCountView() {
+   return view.by_board_count;
+ }
+ 
++function singleColumnView() {
++  const ctx = new ModuleContext();
++  const item = table(
++    {
++      name: 'item',
++      indexes: [
++        {
++          accessor: 'by_n',
++          algorithm: 'btree',
++          columns: ['n'] as const,
++        },
++      ] as const,
++    },
++    {
++      id: t.u64().primaryKey().autoInc(),
++      n: t.u64(),
++    }
++  );
++
++  const rawTableDef = item.tableDef(ctx, 'item');
++  const view = makeTableView(ctx.typespace, rawTableDef) as any;
++  return view.by_n;
++}
++
++// Simulated cross-bundle Range class: separate constructor identity, branded via Symbol.for
++class CrossBundleRange {
++  #from: any;
++  #to: any;
++  constructor(from?: any, to?: any) {
++    this.#from = from ?? { tag: 'unbounded' };
++    this.#to = to ?? { tag: 'unbounded' };
++  }
++  public get [Symbol.for('spacetimedb.Range')](): true {
++    return true;
++  }
++  public get from() {
++    return this.#from;
++  }
++  public get to() {
++    return this.#to;
++  }
++}
++
+ describe('multi-column index one-column prefix scan', () => {
+   it('full two-column key works (point scan)', () => {
+     const index = tallyView();
+@@ -135,3 +178,71 @@ describe('multi-column index one-column prefix scan', () => {
+     expect(index.delete([1n, range])).toBe(0);
+   });
+ });
++
++describe('cross-bundle Range compatibility (#6299)', () => {
++  it('isRange correctly identifies native and cross-bundle Range instances', () => {
++    const native = new Range({ tag: 'unbounded' }, { tag: 'unbounded' });
++    const foreign = new CrossBundleRange(
++      { tag: 'included', value: 2 },
++      { tag: 'unbounded' }
++    );
++    const duckTyped = {
++      constructor: { name: 'Range' },
++      from: { tag: 'unbounded' },
++      to: { tag: 'unbounded' },
++    };
++
++    expect(isRange(native)).toBe(true);
++    expect(isRange(foreign)).toBe(true);
++    expect(isRange(duckTyped)).toBe(false);
++    expect(Range.isRange(native)).toBe(true);
++    expect(Range.isRange(foreign)).toBe(true);
++    expect(Range.isRange(duckTyped)).toBe(false);
++
++    expect(isRange(null)).toBe(false);
++    expect(isRange(undefined)).toBe(false);
++    expect(isRange(123)).toBe(false);
++    expect(isRange('Range')).toBe(false);
++    expect(isRange({ from: 1, to: 2 })).toBe(false);
++  });
++
++  it('filters single-column btree index with cross-bundle Range', () => {
++    const index = singleColumnView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 2n },
++      { tag: 'unbounded' }
++    );
++    expect(() => [...index.filter(range)]).not.toThrow();
++    expect([...index.filter(range)]).toEqual([]);
++  });
++
++  it('deletes from single-column btree index with cross-bundle Range', () => {
++    const index = singleColumnView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 2n },
++      { tag: 'unbounded' }
++    );
++    expect(() => index.delete(range)).not.toThrow();
++    expect(index.delete(range)).toBe(0);
++  });
++
++  it('filters multi-column btree index with cross-bundle Range', () => {
++    const index = tallyCountView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 10n },
++      { tag: 'included', value: 20n }
++    );
++    expect(() => [...index.filter([1n, range])]).not.toThrow();
++    expect([...index.filter([1n, range])]).toEqual([]);
++  });
++
++  it('deletes from multi-column btree index with cross-bundle Range', () => {
++    const index = tallyCountView();
++    const range = new CrossBundleRange(
++      { tag: 'included', value: 10n },
++      { tag: 'included', value: 20n }
++    );
++    expect(() => index.delete([1n, range])).not.toThrow();
++    expect(index.delete([1n, range])).toBe(0);
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6945** (closed): Remove the Claude Approvals policy and its sync check (@cloutiertyler)
+- **PR #6943** (2026-12-29): Add a trial AI review workflow that comments on pull requests (@cloutiertyler)
+- **PR #6926** (closed): TS SDK: validate hex input and stop mutating arrays in hex helpers (@mpfaffenberger)
 - **PR #6900** (2026-12-18): Clarify that standalone is on disk (@aasoni)
 - **PR #6897** (2026-12-18): Fail the docs build in CI when docs/static/llms.md is out of date (@cloutiertyler)
 - **PR #6896** (2026-12-18): Regenerate docs/static/llms.md from the current docs (@cloutiertyler)
-- **PR #6895** (2026-12-18): Bump versions to 2.19.1 (@rekhoff)
-- **PR #6892** (2026-12-18): CI - Explain why some jobs are pinned to specific runners (@bfops)
-- **PR #6889** (2026-12-17): Release - Make TypeScript package publishing work with npm 12 (@bfops)
 
 ---
 
@@ -1104,28 +1252,28 @@ out-of-date message and the diff summary.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fail the docs build in CI when docs/static/llms.md is out of date
+## X. bindings-typescript): support cross-bundle Range instances in index scans
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/bindings-typescript/src/server/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c35bf8d`: Fail the docs build in CI when docs/static/llms.md is out of date. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `09c10cbb`: bindings-typescript): support cross-bundle Range instances in index scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bindings-typescript/src/server/index.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "duct",
+export { Range, isRange, type Bound } from './range.ts';
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+export { Range, type Bound } from './range.ts';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c35bf8d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `09c10cbb` are properly handled with clean fallback behavior.

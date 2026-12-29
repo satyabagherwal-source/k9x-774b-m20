@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T16:09:24.700Z",
+  "last_updated": "2026-12-29T16:32:11.579Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-S986",
+      "id": "CD-C46Y",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S986-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C46Y-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -203134,6 +203134,57 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B665B3-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-AQ5I",
+      "directive_title": "support cross-bundle Range instances in index scans",
+      "source_repo": "clockworklabs/SpacetimeDB",
+      "source_commit": "cd7e1e91",
+      "staged_file": "11_INBOX/candidate-directives/CD-AQ5I-support-cross-bundle-range-instances-in-index-scans.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-C0ME",
+      "directive_title": "Add OpenCode baseline to ARC Benchmark",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C0ME-add-opencode-baseline-to-arc-benchmark.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-BVIT",
+      "directive_title": "bindings-typescript): support cross-bundle Range instances in index scans",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BVIT-bindings-typescript-support-cross-bundle-range-instances-in-index-scans.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9BE63A",
+      "directive_title": "Add OpenCode baseline to ARC Benchmark",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9BE63A-add-opencode-baseline-to-arc-benchmark.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-13E1C1",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-13E1C1-daemon-build-watcher-index-requests-from.md",
       "staged_date": "2026-12-29"
     }
   ]

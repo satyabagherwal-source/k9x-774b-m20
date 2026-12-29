@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "05e2f715",
+    "sourceVersion": "3264009b",
     "license": "Apache-2.0",
-    "contentHash": "16689c2ec371daf92e557eabb3a7d714b388e149f8b409846fd72ee5702d1381",
-    "lastHarvestedAt": "2026-12-29T15:13:37.520Z",
+    "contentHash": "9abc59c952285278f8101c2fffbd0072f199676f2a7424f1f52f8b9863aa810d",
+    "lastHarvestedAt": "2026-12-29T16:31:09.072Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "5c35bf8d",
+    "sourceVersion": "cd7e1e91",
     "license": "NOASSERTION",
-    "contentHash": "d7a0d63674641bbe944c3d8e8f5d85b9464be08a5c62a77a7e7dc1e1f0246081",
-    "lastHarvestedAt": "2026-12-19T13:58:49.297Z",
+    "contentHash": "20e59ff68412cffbdaab8929531dfe2c92afa6e9eaa3b16538d19637d54ded7f",
+    "lastHarvestedAt": "2026-12-29T16:31:06.116Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {

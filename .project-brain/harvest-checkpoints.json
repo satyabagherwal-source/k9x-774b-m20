@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T16:09:12.952Z",
+  "last_updated": "2026-12-29T16:31:09.086Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "16689c2ec371daf92e557eabb3a7d714b388e149f8b409846fd72ee5702d1381",
-      "verified_at": "2026-12-29T15:13:37.530Z",
+      "content_hash": "9abc59c952285278f8101c2fffbd0072f199676f2a7424f1f52f8b9863aa810d",
+      "verified_at": "2026-12-29T16:31:09.085Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T15:13:37.530Z"
+      "last_updated": "2026-12-29T16:31:09.085Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "d7a0d63674641bbe944c3d8e8f5d85b9464be08a5c62a77a7e7dc1e1f0246081",
-      "verified_at": "2026-12-19T13:58:49.307Z",
+      "content_hash": "20e59ff68412cffbdaab8929531dfe2c92afa6e9eaa3b16538d19637d54ded7f",
+      "verified_at": "2026-12-29T16:31:06.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T13:58:49.307Z"
+      "last_updated": "2026-12-29T16:31:06.130Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
