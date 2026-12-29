@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T03:47:14.710Z",
+  "last_updated": "2026-12-29T04:20:04.694Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "68da04d8c3f828f109dc41824566fdff56a37b5025d6cbe865384bae60c598d4",
-      "verified_at": "2026-12-27T14:39:32.032Z",
+      "content_hash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
+      "verified_at": "2026-12-29T04:20:04.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T14:39:32.032Z"
+      "last_updated": "2026-12-29T04:20:04.693Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
-      "verified_at": "2026-12-27T20:02:43.850Z",
+      "content_hash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
+      "verified_at": "2026-12-29T04:19:57.803Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T20:02:43.850Z"
+      "last_updated": "2026-12-29T04:19:57.803Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",

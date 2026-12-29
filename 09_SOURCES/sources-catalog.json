@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "7b2e0a97",
+    "sourceVersion": "ec4d92fa",
     "license": "Apache-2.0",
-    "contentHash": "68da04d8c3f828f109dc41824566fdff56a37b5025d6cbe865384bae60c598d4",
-    "lastHarvestedAt": "2026-12-27T14:39:32.019Z",
+    "contentHash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
+    "lastHarvestedAt": "2026-12-29T04:20:04.681Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -11443,10 +11443,10 @@
     "repository": "fabio-rovai/open-ontologies",
     "platform": "github",
     "sourceUrl": "https://github.com/fabio-rovai/open-ontologies",
-    "sourceVersion": "7805bf34",
+    "sourceVersion": "2a9cc55f",
     "license": "MIT",
-    "contentHash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
-    "lastHarvestedAt": "2026-12-27T20:02:43.837Z",
+    "contentHash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
+    "lastHarvestedAt": "2026-12-29T04:19:57.790Z",
     "learningId": "learn-github-fabio-rovai-open-ontologies"
   },
   "hf-liquidai-lfm3-vl-2b": {

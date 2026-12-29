@@ -4,24 +4,24 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "9e6b6b42",
+  "source_version": "2a9cc55f",
   "license": "MIT",
-  "timestamp": "2026-12-24T20:55:20.946Z",
+  "timestamp": "2026-12-29T04:19:58.356Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `9e6b6b42`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T20:55:20.946Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `2a9cc55f`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T04:19:58.356Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fabio-rovai/open-ontologies:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T20:55:18.051Z  
+> **Harvest Timestamp**: 2026-12-29T04:19:55.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3575 stars
+- **Stars / Engagement**: 3614 stars
 
 ---
 
@@ -1816,11 +1816,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #541** (2026-12-23): **The tool count test does not read N-tool, a count split over a line end, or more than one word before tools**
-  *Symptoms*: ## What happens  `no_file_states_a_tool_count_this_build_cannot_justify` in `tests/readme_claims_test.rs` fails when a file states a tool total the server does not have. It reads a number followed by the word `tools`, with a qualifier such as `MCP` allowed between them. Three other ways of writing the same total go unread.  ## Reproduce  Append one sentence to `docs/reasoning.md`, run the test, remove the sentence. The server registers 124 tools and a default build advertises 116, so 113 is wrong in every case.  | sentence appended | result | |---|---| | `A sentence with a planted count: 113 MCP tools here.` | FAILED, as it should | | `... the full 113-tool engine here.` | ok | | `... 113 registered tools here.` | ok | | `... 113 MCP` then a line break, then `tools here.` | ok |  ```sh cargo test --test readme_claims_test no_file_states_a_tool_count ```  The first form in the wild: `python/README.md` said "the full 100-tool engine" until it was corrected by hand, and the test had been passing.  A smaller fault in the same test: the failure message quotes the line after the qualifier has been taken out. For the first sentence above it prints  ``` docs/reasoning.md:233: "113 tool" (A sentence with a planted count: 113 tools here.) ```  and the file says `113 MCP tools here.`, so searching the file for the quoted text finds nothing. The line number is right.  ## Why it matters  Three files stated totals the server had outgrown (110, 109 and 113) before the test was extended to r
+- **Issue #595** (2026-12-27): **Label normalisation splits an acronym after an accented letter, so align misses RéseauCPU and CPU Réseau**
+  *Symptoms*: Label normalisation in `src/align.rs` (`normalize_label()`) looks at the byte at the same index as the letter. This does not take into account the previous letter, i.e., the letter that is the preceding one. This can cause issues with a letter that is represented by two bytes, such as "é", which will result in an acronym being split up into individual letters.  For example, "RéseauCPU" will result in "réseau c pu". `align` will not find a match between "RéseauCPU" and "CPU Réseau".  ```turtle # a.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://a.example/X> a owl:Class ; rdfs:label "RéseauCPU" .  # b.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://b.example/Y> a owl:Class ; rdfs:label "CPU Réseau" . ```  ```console $ open-ontologies --version open-ontologies 3.0.0 $ open-ontologies align a.ttl b.ttl --dry-run --json | jq '.candidates | length' 0 ```  Expected: one candidate with `label_similarity` 1.0, since both labels normalise to the words "réseau" and "cpu". 
 
-- **Issue #539** (2026-12-23): **workflow_guidance_test reads a skill file as one text and misses a workflow that drops onto_defects**
-  *Symptoms*: ## What happens  `tests/workflow_guidance_test.rs` is meant to fail when a guide reaches `onto_reason` without naming `onto_defects` first. For a skill file it compares the first mention of each name in the whole file. A skill file holds several workflows, so once one of them names `onto_defects` early, the others can lose the step and the test still passes.  ## Reproduce  Delete the data pipeline step in `SKILL.md` that names the check:  ``` 4. `onto_defects`, then `onto_dlp_boundary` -- look for declarations that contradict each other, and learn which axioms the rules cannot see ```  ```sh cargo test --test workflow_guidance_test # test result: ok. 2 passed ```  The pipeline now goes from `onto_shacl` straight to `onto_reason`, and the test passes because the Verify section further up names `onto_defects` before any `onto_reason`.  ## Why  ```rust fn assert_checks_first(name: &str, text: &str) {     let Some(reason) = first_reason(text) else { return };     let defects = text.find("onto_defects") ...     assert!(defects < reason, ...); } ```  is called once per skill file with the whole file as `text`. For the prompts the test is sound, because each prompt is cut out and checked on its own.  ## What would fix it  Check each numbered workflow of a skill file on its own, the way the prompts are split. Or say in the test header that a skill file is checked as one text and what that cannot see. 
+- **Issue #591** (2026-12-27): **With idle_ttl_secs above 0, 68 tools use an evicted store without restoring it, so reads see no triples and writes are lost**
+  *Symptoms*: When [cache] idle_ttl_secs is greater than 0, the MCP server will clear the store after the specified number of idle seconds and restore the store on the next tool call that runs ensure_loaded. In the MCP server, only 11 of the 127 tools run ensure_loaded, including onto_query, onto_save and onto_stats. The other 68 tools use the store without running it.  In the case of a tool that reads from the store, such as onto_reason, it will answer over an empty store and report a fixpoint over 0 triples. In the case of a tool that writes to the store, such as onto_load with inline Turtle, it will report "ok", and the next time onto_query is run, the MCP server will restore the store from the cache, and the triple it wrote will not be there.  ### Reproduce  Synthetic: a three-triple file, a config with a one-second TTL, and a stdio session driven by the script below. `serve` reads its config from `--config`, not from the data dir.  ```bash mkdir -p dd && printf '[cache]\nidle_ttl_secs = 1\nevictor_interval_secs = 1\n' > dd/config.toml cat > tiny.ttl <<'TTL' @prefix : <http://example.org/evict#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . :Espresso rdfs:subClassOf :Coffee . :Coffee rdfs:subClassOf :Drink . :cup a :Espresso . TTL python3 drive.py "$(which open-ontologies)" "$PWD/dd" "$PWD/tiny.ttl" ```  <details><summary>drive.py</summary>  ```python import json, subprocess, sys, time binary, data_dir, ttl = sys.argv[1:4] p = subprocess.Popen([binary, "--data-dir", data_di
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1837,278 +1837,423 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30d32264` (2026-12-24)
-**Commit Message**: The changelog records the incremental blank-object fix
+### Incident Patch 1: `313be82d` (2026-12-27)
+**Commit Message**: The cache readers and the tools that drop or rebuild the store run without restoring it first
+
+Restoring before every tool call made onto_cache_status and onto_cache_list report a store they had just restored, idle for 0 seconds, so an eviction could no longer be seen. A restore that failed also blocked onto_clear, onto_unload, onto_recompile and onto_cache_remove, which are the calls that recover from it, and it reached the client as a protocol error. These six tools now skip the restore, and a failed restore is a tool result with isError that names them. The eviction tests keep their cache inside the test directory, because the home cache was shared between them.
+
+**File**: `src/server.rs` (modified, +26/-4)
+```diff
+@@ -3830,6 +3830,21 @@ fn first_calls(advertised: impl Fn(&str) -> bool) -> String {
+     out
+ }
+ 
++/// Tools that run without first restoring an evicted store. The two cache
++/// readers report whether the store was evicted and how long it has been
++/// idle, so a restore would erase what they are asked about. The other four
++/// drop the active ontology or rebuild it from its source, so a restore would
++/// be thrown away, and a restore that fails would block the one call that
++/// gets the server out of it.
++const RUNS_WITHOUT_RESTORE: &[&str] = &[
++    "onto_cache_status",
++    "onto_cache_list",
++    "onto_clear",
++    "onto_unload",
++    "onto_recompile",
++    "onto_cache_remove",
++];
++
+ // ─── ServerHandler ──────────────────────────────────────────────────────────
+ 
+ #[tool_handler(router = self.tool_router)]
+@@ -3868,11 +3883,18 @@ impl ServerHandler for OpenOntologiesServer {
+     ) -> Result<CallToolResponse, rmcp::ErrorData> {
+         // Restore an evicted store before any tool runs, so tools that read or
+         // write the graph never see the empty store left by the idle evictor.
+-        if let Err(e) = self.registry.ensure_loaded() {
+-            return Err(rmcp::ErrorData::internal_error(
+-                format!("ensure_loaded: {e}"),
+-                None,
++        // A restore that fails is the tool's failure, reported as its result.
++        if !RUNS_WITHOUT_RESTORE.contains(&request.name.as_ref())
++            && let Err(e) = self.registry.ensure_loaded()
++        {
++            let text = Self::err_json(format!(
++                "the ontology was evicted after idle_ttl_secs and could not be restored: {e}. \
++                 onto_clear or onto_unload drops it, onto_recompile reloads it from its source, \
++                 onto_cache_remove deletes its cache"
+             ));
++            return Ok(CallToolResponse::Complete(rmcp::model::CallToolResult::error(vec![
++                rmcp::model::ContentBlock::text(text),
++            ])));
+         }
+         let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
+         let mut response = self.tool_router.call(call).await?;
+```
+
+**File**: `tests/idle_eviction_restore_test.rs` (modified, +109/-1)
+```diff
+@@ -15,10 +15,16 @@ struct Session {
+ 
+ impl Session {
+     fn start(dir: &std::path::Path) -> Self {
++        // The compile cache and the eviction snapshot stay inside the test's
++        // own directory. The default is the user's home cache, which every
++        // test here would share, so one test's snapshot could break another's.
+         let config = dir.join("config.toml");
+         std::fs::write(
+             &config,
+-            "[cache]\nidle_ttl_secs = 1\nevictor_interval_secs = 1\n",
++            format!(
++                "[cache]\ndir = '{}'\nidle_ttl_secs = 1\nevictor_interval_secs = 1\n",
++                dir.join("cache").display()
++            ),
+         )
+         .unwrap();
+         let mut child = Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
+@@ -131,3 +137,105 @@ fn inline_load_after_eviction_keeps_restored_store_and_new_triple() {
+         "inline triple written after eviction was lost"
+     );
+ }
++
++/// The whole JSON-RPC response of a tool call, after checking it is a tool
++/// result. A failure the tool reports is a result with `isError`, never a
++/// protocol error that drops the text the client needs.
++fn tool(s: &mut Session, name: &str, args: serde_json::Value) -> serde_json::Value {
++    let r = s.rpc(
++        "tools/call",
++        serde_json::json!({"name": name, "arguments": args}),
++    );
++    assert!(
++        r.get("error").is_none(),
++        "{name} answered with a protocol error, not a tool result: {r}"
++    );
++    r
++}
++
++fn text(r: &serde_json::Value) -> &str {
++    r["result"]["content"][0]["text"].as_str().unwrap()
++}
++
++/// Load the three-triple file, wait until the idle evictor has cleared it and
++/// return the path of the eviction snapshot it wrote.
++fn load_and_idle(s: &mut Session, dir: &std::path::Path) -> std::path::PathBuf {
++    let ttl = dir.join("tiny.ttl");
++    std::fs::write(
++        &ttl,
++        "@prefix : <http://example.org/evict#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n:Espresso rdfs:subClassOf :Coffee .\n:Coffee rdfs:subClassOf :Drink .\n:cup a :Espresso .\n",
++    )
++    .unwrap();
++    s.call("onto_load", serde_json::json!({"path": ttl.to_str().unwrap()}));
++    std::thread::sleep(std::time::Duration::from_secs(4));
++    std::fs::read_dir(dir.join("cache"))
++        .unwrap()
++        .map(|e| e.unwrap().path())
++        .find(|p| p.to_string_lossy().ends_with(".evicted"))
++        .expect("the evictor wrote no snapshot")
++}
++
++#[test]
++fn cache_status_reports_an_eviction_instead_of_undoing_it() {
++    let dir = tempfile::tempdir().unwrap();
++    let mut s = Session::start(dir.path());
++    load_and_idle(&mut s, dir.path());
++
++    let status: serde_json::Value =
++        serde_json::from_str(text(&tool(&mut s, "onto_cache_status", serde_json::json!({}))))
++            .unwrap();
++    assert_eq!(status["active"]["evicted"], true, "{status}");
++    assert_eq!(status["active"]["in_memory_triples"], 0, "{status}");
++    let list: serde_json::Value =
++        serde_json::from_str(text(&tool(&mut s, "onto_cache_list", serde_json::json!({}))))
++            .unwrap();
++    assert_eq!(list["entries"][0]["in_memory"], false, "{list}");
++
++    // A tool that reads the store still restores it.
++    assert_eq!(count(&mut s), "3");
++    let status: serde_json::Value =
++        serde_json::from_str(text(&tool(&mut s, "onto_cache_status", serde_json::json!({}))))
++            .unwrap();
++    assert_eq!(status["active"]["evicted"], false, "{status}");
++}
++
++/// After a restore that cannot succeed, a tool that reads the store reports
++/// it as a tool error naming the way out, and `recovery` still runs.
++fn a_broken_snapshot_leaves_a_way_out(recovery: &str, args: serde_json::Value, after: &str) {
++    let dir = tempfile::tempdir().unwrap();
++    let mut s = Session::start(dir.path());
++    let snapshot = load_and_idle(&mut s, dir.path());
++    std::fs::write(&snapshot, "this is not N-Quads <\n").unwrap();
++
++    let r = tool(
++        &mut s,
++        "onto_query",
++        serde_json::json!({"query": "SELECT * WHERE { ?s ?p ?o }"}),
++    );
++    assert_eq!(r["result"]["isError"], true, "{r}");
++    assert!(text(&r).contains(recovery), "the error does not name {recovery}: {r}");
++
++    let r = tool(&mut s, recovery, args);
++    assert_ne!(r["result"]["isError"], true, "{recovery} was blocked: {r}");
++    assert_eq!(count(&mut s), after, "store after {recovery}");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_clear() {
++    a_broken_snapshot_leaves_a_way_out("onto_clear", serde_json::json!({}), "0");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_unload() {
++    a_broken_snapshot_leaves_a_way_out("onto_unload", serde_json::json!({}), "0");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_cache_remove() {
++    a_broken_snapshot_leaves_a_way_out("onto_cache_remove", serde_json::json!({"name": "tiny"}), "0");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_recompile() {
++    a_broken_snapshot_leaves_a_way_out("on
+```
+
+---
+
+### Incident Patch 2: `f108f042` (2026-12-28)
+**Commit Message**: The changelog records the documents report fix for #603
 
 **File**: `CHANGELOG.md` (modified, +7/-0)
 ```diff
-@@ -135,6 +135,13 @@ All notable changes to Open Ontologies are documented here.
+@@ -42,6 +42,13 @@ All notable changes to Open Ontologies are documented here.
  
  ### Fixed
  
-+- **`onto_reason_incremental` concludes from a new edge whose object is a blank
-+  node (#562).** In the past, if the object of a new edge was a blank node, the
-+  incremental reasoner would skip three rules (range, symmetric, inverse:
-+  `rdfs3`, `prp-symp`, `prp-inv1` and `prp-inv2`) and still report the result as
-+  complete. In this fix, the incremental reasoner now skips only the literal
-+  object (which cannot be the subject) and gets the same conclusions as the full
-+  reasoner.
- - **`onto_reason_incremental` now concludes through an anonymous inverse
-   property (#559).** `onto_reason_incremental` now handles anonymous inverse
-   properties by giving the blank nodes the same names as `onto_reason` (decision
++- **`onto_documents_report` leaves out facts that `apply` removed (#603).**
++  When `apply` took a fact out of the store (for example, one of two chief
++  executives that two documents named), the documents report still counted it
++  as kept and listed it in the contradiction. The report now counts only the
++  facts that are still in the store, and counts the facts taken out since the
++  documents were read. We keep the record of where the fact came from, so if a
++  later change puts the fact back in, the report will show the sentence again.
+ - **`plan` counts each affected triple once.** The blast radius added up the
+   references to each removed term, so a triple between two removed terms counted
+   twice and `triples_affected` could exceed the number of triples in the store.
 ```
 
 ---
 
-### Incident Patch 2: `777dc753` (2026-12-24)
-**Commit Message**: The changelog records the incremental anonymous inverse fix and the blank-node join fix
+### Incident Patch 3: `2a9cc55f` (2026-12-28)
+**Commit Message**: Merge pull request #611 from fabio-rovai/fix/ossie-concepts-and-dl-abox
 
-Two Fixed entries: onto_reason_incremental now names anonymous inverses as onto_reason does (#559), and the incremental transitive join binds its term instead of writing it into the query text.
+Read the newer Ossie layout, and stop annotation properties affecting owl-dl reasoning
 
-**File**: `CHANGELOG.md` (modified, +20/-0)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -135,6 +135,26 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
-+- **`onto_reason_incremental` now concludes through an anonymous inverse
-+  property (#559).** `onto_reason_incremental` now handles anonymous inverse
-+  properties by giving the blank nodes the same names as `onto_reason` (decision
-+  0022). This eliminates the error "The predicate of a triple must be an IRI"
-+  and allows the store to retain the blank node. A conclusion with one of these
-+  names as its predicate is used in the run and not written, and the run reports
-+  it in a new field, `anonymous_inverse_properties`. A store that declares an
-+  anonymous inverse `owl:TransitiveProperty` is now refused. The reason it gives
-+  says to run `onto_reason`. The incremental reasoner can't do that join because
-+  the old edges it needs are not in the store. The incremental reasoner now
-+  counts the conclusions it cannot write in any RDF format, in
-+  `skipped_unserialisable`, and shows up to three of them in `skipped_examples`.
-+  `sample_inferences` and `materialized` now reflect only the triples it
-+  actually wrote.
-+- **The incremental transitive join on a blank individual joins only that
-+  individual's edges.** The incremental reasoner was putting the joined term
-+  directly in the query text. The issue was that a blank node in a query is
-+  considered a variable, which in turn would match all the edges of the property
-+  and conclude triples that do not follow. Now the term is passed as a value in
-+  the query, which gives the correct conclusions.
- - **The `owl-rl` and `owl-rl-ext` profiles now conclude through an anonymous
-   inverse property (#528).** An anonymous inverse is a blank node written with
-   `owl:inverseOf`. In the run, each such blank node is assigned a reserved IRI,
-```
-
----
-
-### Incident Patch 3: `feb20aa9` (2026-12-24)
-**Commit Message**: Merge pull request #570 from fabio-rovai/fix/529-product-support
-
-A tracked run records keys and chains in product form
-
-**File**: `CHANGELOG.md` (modified, +14/-0)
-```diff
-@@ -123,6 +123,20 @@ All notable changes to Open Ontologies are documented here.
+@@ -6,6 +6,16 @@ All notable changes to Open Ontologies are documented here.
  
  ### Changed
  
-+- **`reason --track-derivations` records a key and a property chain in
-+  product form (#529).** Since #518, a tracked run was refused when one
-+  conclusion had more than 10,000 instances of a key or a property chain,
-+  because those instances are a product. Now the run records them by their
-+  factors, so the count is a sum. A key now gets one record for each key
-+  property and shared value, and one record that joins them. A property chain
-+  now gets one record for each link reached from a start, and one record for
-+  each conclusion. A graph with a key of 6 properties and 8 shared values each
-+  is now tracked in 198 records. Before this change the run was refused at
-+  262,144 instances. A withdrawal keeps exactly what the full record kept. A
-+  differential test compares the two records over 256 random graphs. The
-+  ledger format is now `oo-derivation-ledger/2`, and a version 1 ledger can
-+  still be read. `onto_provenance` and `onto_justify` still have a limit of
-+  10,000. Decision 0023 gives the design.
- - **The equality rules no longer conclude again an identity the closure
-   already holds.** A clique of 300 names took 24 seconds on a debug build
-   and now takes 2 seconds. The closure is the same.
++- **`onto_ossie_import` reads the `concepts` layout.** Newer Ossie documents
++  list their components under `concepts`, each with a `name`, where earlier ones
++  used `ontology` and `concept`. The importer refused them with "missing field
++  `ontology`". It now reads both, and refuses a document that has both lists
++  (#609).
++- **`reason --profile owl-dl` gives an annotation property's domain and range
++  no logical effect.** An `owl:AnnotationProperty` with a datatype range was
++  read as a data property, so its domain typed every individual that carried
++  it. MITRE D3FEND was reported inconsistent for that reason, and HermiT finds
++  it consistent (#610).
+ - **`align` holds back rows that would make the merge incoherent.** Two rows
+   can each look right and still, when written together, put an entity under
+   two classes the ontologies declare disjoint. `align` now holds the weakest
 ```
 
-**File**: `docs/decisions/0023-a-product-of-supports-is-recorded-by-its-factors.md` (added, +126/-0)
+**File**: `src/ossie.rs` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,126 @@
-+# 0023 · A product of supports is recorded by its factors
-+
-+- **Status**: implemented · `src/reason.rs` (`SupportNode`, `Node`, `SupportRecord`,
-+  `expand_product`, `Reasoner::tracked_derivation_graph`, `run_in_scope`),
-+  `src/truth_maintenance.rs` (`LEDGER_FORMAT`, `Ledger::record`, `Ledger::grounded`,
-+  `Ledger::explain`, `Ledger::export_certificate`), `src/truth_maintenance/storage.rs`,
-+  `src/reason_incremental.rs` · `tests/derivation_product_form_test.rs`,
-+  `tests/derivation_product_form_differential_test.rs`, `tests/derivation_ledger_v1_test.rs`,
-+  `tests/derivation_capture_limit_test.rs`, `tests/lean_certificate_test.rs`
-+  (`durable_proof_forest_over_a_product_checks_whole_steps`),
-+  `tests/derivation_product_form_measure_test.rs` · issues #518, #529
-+- **Written**: 2026-12-24
-+- **Related**: decision 0001 (an inference is not an assertion), decision 0002 (an inference
-+  carries a certificate), decision 0021 (a rule that concludes an identity assumes it at the one
-+  pair it proves)
-+
-+## The problem
-+
-+A tracked run keeps a ledger of the instances of the rules. When an assertion is withdrawn, a
-+conclusion remains only if one of its recorded instances still stands. This means that the ledger
-+must contain every instance of a conclusion.
-+
-+For `prp-key`, the instances of one conclusion are a product. There is one for every choice of a
-+shared value at each key property. Six properties with eight shared values each give 262,144
-+instances.
-+
-+For `prp-spo2`, it is the same. There is one instance for every path through a property chain.
-+Six links through layers of eight nodes give 32,768 instances.
-+
-+From issue #518 until this change, a tracked run was refused when one conclusion had more than
-+10,000 instances. Issue #529 asks for the support to be recorded as the product it is. A partial
-+ledger is not allowed. A missing instance is a support that the withdrawal cannot see.
-+
-+## The rule
-+
-+**A tracked run records the support of `prp-key` and `prp-spo2` by its factors, joined through
-+support nodes that are not triples. Every other rule is recorded one instance at a time, as
-+before.**
-+
-+1. For `prp-key` there is one record per key property, pair of individuals and shared value. It
-+   concludes a node, `shared_value`, from `x p z` and `y p z`. One joining record then concludes
-+   `x owl:sameAs y` from the `owl:hasKey` triple, its list cells, the two typings and one node per
-+   key property. The count is a sum, not a product.
-+2. For `prp-spo2`, there is one record for each link a start reaches on a path to an end. The
-+   record concludes a node, `chain_prefix`, from the link and the node one link shorter. One record
-+   for each conclusion then concludes `start p end` from the `owl:propertyChainAxiom` triple, the
-+   list cells and the last node. If the link does not lead to an end, it is not recorded.
-+3. The expanded form leaves out an instance that cites its own conclusion. For a key, a value that
-+   is `y` itself at an `owl:sameAs` position is left out of its node, which leaves out exactly
-+   those instances. A chain keeps such a path, because other paths share its nodes. The records
-+   need the conclusion to ground the conclusion, so they ground nothing.
-+4. `Ledger::grounded` starts from active evidence and grounds triples and support nodes alike. A
-+   node is grounded when one of its records is. Unfolded through its nodes, each record gives back
-+   the expanded instances. So both ledgers ground the same triples after any withdrawal.
-+5. `export_certificate` writes no step for a node. For each conclusion of a joining record, it
-+   expands one witness, through the record that grounded each node first, in the premise order the
-+   expanded rule uses. The certificate format and the checkers (Lean, Isabelle and Rocq) are
-+   unchanged and the checkers check each step whole.
-+6. `Ledger::explain` treats a support node like a triple. For a product it also returns
-+   `witnesses`. A witness gives the rule, the conclusion and one instance whose premises are all
-+   triples.
-+7. The ledger format is now `oo-derivation-ledger/2`. A record can conclude a node and has a
-+   support list. This support list is not included when it is empty. The ledger written as /1 will
-+   still be readable and the meaning of the records will not change. The triple conclusion will be
-+   written the same way in both the `oo-derivation-ledger/1` and the `oo-derivation-ledger/2`. The
-+   index keys will not change.
-+8. Provenance and justification read the graph of every instance, `Reasoner::derivation_graph`.
-+   This graph is still refused when one conclusion has more than 10,000 instances. A tracked run
-+   records the product form instead. It has no such limit for keys and chains.
-+9. A tracked run computes its closure and its certificate with the same walk as an untracked run.
-+   The only thing that is new is the records.
-+10. The incremental reasoner refuses a store that has
-```
-
-**File**: `docs/decisions/README.md` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ and whose benefit is not gets dropped the first time it is inconvenient.
- | [0020](0020-an-identity-carries-every-statement-and-is-paid-for-by-the-graph-that-states-it.md) | An identity carries every statement, and the graph that states one pays for it | An engine missing a contradiction because it did not carry a statement across an `owl:sameAs`, on the argument that no tracked file stated one |
- | [0021](0021-a-rule-that-concludes-an-identity-assumes-it-at-the-one-pair-it-proves.md) | A rule that concludes an identity assumes it at the one pair it proves | An engine missing a contradiction and an entailment because three rules conclude `owl:sameAs` and its checkers assumed only the half of the identity condition that reads one |
- | [0022](0022-an-anonymous-inverse-is-named-for-the-run-and-spelled-blank-in-the-store.md) | An anonymous inverse is named for the run, and spelled blank in the store | An axiom over `ObjectInverseOf(:r)` concluding nothing, because the step OWL 2 RL takes through it has a blank node for its predicate and RDF has no spelling for that triple |
-+| [0023](0023-a-product-of-supports-is-recorded-by-its-factors.md) | A product of supports is recorded by its factors | A tracked run that never came back, and then one that was refused, because a key's and a chain's instances of one conclusion are a product and the ledger recorded each one |
+@@ -66,13 +66,19 @@ pub struct OssieDocument {
+     pub ai_context: Option<serde_json::Value>,
+     #[serde(default)]
+     pub requires: Vec<String>,
++    /// The component list. Ossie writers put it under `ontology:` or, since the
++    /// layout changed within 0.3.0.dev0, under `concepts:`. The version string
++    /// does not tell the two apart, so both are read (#609).
++    #[serde(alias = "concepts")]
+     pub ontology: Vec<Component>,
+     #[serde(default)]
+     pub ontology_mappings: Option<serde_json::Value>,
+ }
  
- This table is not the whole set. Decisions 0009, 0010 and 0011 are in this directory and have no row
- here, and the number 0009 was used twice by two records written in parallel. Both are stated rather
+ #[derive(Debug, Deserialize)]
+ pub struct Component {
++    /// The concept's name: `concept:`, or `name:` in the `concepts:` layout.
++    #[serde(alias = "name")]
+     pub concept: String,
+     #[serde(rename = "type")]
+     pub concept_type: String,
 ```
 
-**File**: `docs/reasoning.md` (modified, +11/-7)
+**File**: `src/tableaux.rs` (modified, +20/-2)
 ```diff
-@@ -95,13 +95,17 @@ N-Quads dataset dump was about 328 MB for 126,760 data triples. These are
- workload-specific measurements, not fixed overhead ratios or performance
- guarantees. Rule applications and alternative supports determine ledger size.
+@@ -156,6 +156,7 @@ const OWL_ASYMMETRIC: &str = "<http://www.w3.org/2002/07/owl#AsymmetricProperty>
+ const OWL_PROPERTY_DISJOINT_WITH: &str = "<http://www.w3.org/2002/07/owl#propertyDisjointWith>";
+ const OWL_ALL_DISJOINT_PROPERTIES: &str = "<http://www.w3.org/2002/07/owl#AllDisjointProperties>";
+ const OWL_PROPERTY_CHAIN: &str = "<http://www.w3.org/2002/07/owl#propertyChainAxiom>";
++const OWL_ANNOTATION_PROPERTY: &str = "<http://www.w3.org/2002/07/owl#AnnotationProperty>";
+ const OWL_DATATYPE_PROPERTY: &str = "<http://www.w3.org/2002/07/owl#DatatypeProperty>";
+ const OWL_NEGATIVE_PROPERTY_ASSERTION: &str =
+     "<http://www.w3.org/2002/07/owl#NegativePropertyAssertion>";
+@@ -678,6 +679,19 @@ impl OwlParser {
+         self.index.by_subject.get(node).is_some_and(|ps| ps.iter().any(|(p, o)| p == RDF_TYPE && o == RDFS_DATATYPE))
+     }
  
--Tracking records every instance of a rule. A property chain (`prp-spo2`) has one
--instance per path and a key (`prp-key`) has one per choice of shared values, so
--the count for one conclusion is a product. A run is refused when one conclusion
--has more than 10,000 instances of either rule. The error gives the rule and the
--conclusion, and nothing is written. Run without `--track-derivations` in that
--case. [#529](https://github.com/fabio-rovai/open-ontologies/issues/529) tracks a
--compact record.
-+A property chain (`prp-spo2`) has one instance per path and a key (`prp-key`)
-+has one per choice of shared values, so the count for one conclusion is a
-+product. A tracked run records the key in product form. It has one record for
-+each key property and each shared value, and one record that joins them. A
-+property chain is also recorded in product form. It gets one record per link
-+reached from a start, and one record per conclusion. The number of records is a
-+sum, not a product. Withdrawal keeps exactly what the full record kept.
-+`onto_provenance` and `onto_justify` still read every instance. They are refused
-+when one conclusion has more than 10,000 instances, and the error names the rule
-+and the conclusion. Decision 0023 gives the design
-+([#529](https://github.com/fabio-rovai/open-ontologies/issues/529)).
++    /// Whether `node` is declared an annotation property and neither an object
++    /// nor a data property. Its domain and range are then
++    /// `AnnotationPropertyDomain` and `AnnotationPropertyRange`, which the
++    /// Direct Semantics gives no meaning. MITRE D3FEND's `attack-id`, with a
++    /// class for its domain and `xsd:string` for its range, was read as a data
++    /// property, and the ontology as inconsistent (#610).
++    fn is_annotation_only(&self, node: &str) -> bool {
++        self.index.by_subject.get(node).is_some_and(|ps| {
++            let is = |t: &str| ps.iter().any(|(p, o)| p == RDF_TYPE && o == t);
++            is(OWL_ANNOTATION_PROPERTY) && !is(OWL_DATATYPE_PROPERTY) && !is(OWL_OBJECT_PROPERTY)
++        })
++    }
++
+     /// Whether `node` is a data range by its form (Mapping to RDF Graphs,
+     /// Table 12), which is how the OWL API tells a data restriction.
+     fn is_data_range(&self, node: &str) -> bool {
+@@ -813,7 +827,8 @@ impl OwlParser {
+                 }
+                 // A datatype range is what the OWL API reads a data property
+                 // from (`a_datatype_range_makes_an_undeclared_property_a_data_property`).
+-                if p == RDFS_RANGE && o != OWL_THING && self.is_data_range(o) {
++                // Not from an annotation property's, which is an annotation.
++                if p == RDFS_RANGE && o != OWL_THING && self.is_data_range(o) && !self.is_annotation_only(s) {
+                     by_range.push(s.clone());
+                 }
+             }
+@@ -1532,6 +1547,9 @@ impl OwlParser {
+             })
+             .collect();
+         for (prop_str, cls_str, is_domain) in domain_range_raw {
++            if self.is_annotation_only(&prop_str) {
++                continue;
++            }
+             let role = self.role_of(&prop_str);
+             // `DataPropertyRange(p D)`: the range goes on the value's node,
+             // where `add_role_edge` puts every range.
+@@ -1576,7 +1594,7 @@ impl OwlParser {
+             OWL_OBJECT_PROPERTY,
+             OWL_TRANSITIVE,
+             "<http://www.w3.org/2002/07/owl#DatatypeProperty>",
+-            "<http://www.w3.org/2002/07/owl#AnnotationProperty>",
++            OWL_ANNOTATION_PROPERTY,
+             "<http://www.w3.org/2002/07/owl#FunctionalProperty>",
+             "<http://www.w3.org/2002/07/owl#InverseFunctionalProperty>",
+             "<http://www.w3.org/2002/07/owl#SymmetricProperty>",
+```
+
+**File**: `tests/ossie_import_test.rs` (modified, +43/-0)
+```diff
+@@ -142,3 +142,46 @@ fn requires_parser_does_not_treat_nan_as_xsd_decimal() {
+     assert!(!result.turtle.contains("owl:withRestrictions"));
+     assert!(result.issues.iter().any(|issue| issue.kind == "REQUIRES_NOT_EXPRESSIBLE"));
+ }
++
++/// The same document in the two layouts Ossie writers use. Both carry
++/// `version: 0.3.0.dev0`, so only the keys differ (#609).
++fn layout(list_key: &str, name_key: &str) -> String {
++    format!(
++        "version: 0.3.0.dev0
++name: sales
++{list_key}:
++- {name_key}: Orders
++  type: EntityType
++  identify_by: [order_id]
++  relationships:
++  - name: order_id
++    roles: [{{concept: Integer}}]
++    multiplicity: OneToOne
++  - name: customers
++    roles: [{{concept: Customers}}]
++    multiplicity: ManyToOne
++- {name_key}: Customers
++  type: EntityType
++"
++    )
++}
++
++#[test]
++fn the_concepts_layout_compiles_to_the_same_graph_as_the_ontology_layout() {
++    let compile = |source: String| {
++        let document = parse_document(&source).expect("layout parses");
++        to_owl_shacl(&document, Some(BASE), true).expect("layout converts")
++    };
++    let old = compile(layout("ontology", "concept"));
++    let new = compile(layout("concepts", "name"));
++    assert_eq!(new.concepts, 2);
++    assert_eq!(new.relationships, 2);
++    assert_eq!(new.turtle, old.turtle);
++}
++
++#[test]
++fn a_document_with_both_component_lists_is_refused() {
++    let both = format!("{}concepts: []\n", layout("ontology", "concept"));
++    let err = parse_document(&both).expect_err("two component lists are ambiguous");
++    assert!(err.contains("duplicate field"), "{err}");
++}
+```
+
+**File**: `tests/tableaux_datatypes_test.rs` (modified, +31/-0)
+```diff
+@@ -2367,6 +2367,37 @@ fn a_datatype_range_makes_an_undeclared_property_a_data_property() {
+     );
+ }
  
- A tracked run rejects publication if a concurrent write changes its source
- generation. Retry against the current dataset in that case. Untracked runs
-```
-
-**File**: `python/src/open_ontologies_lite/horn/reason.py` (modified, +1/-1)
-```diff
-@@ -250,7 +250,7 @@ def _facts(store, graphs) -> tuple[list[Fact], list[str]]:
-     The default is the DEFAULT GRAPH ALONE, which is where `OntologyEngine.load()`
-     puts everything, so this package's own users lose nothing by it. The Rust
-     engine flattens every named graph here EXCEPT the inferred one
--    (`src/reason.rs:4789`, `graph.triples_in_scope(&scope)`). Before
-+    (`src/reason.rs:5224`, `graph.triples_in_scope(&scope)`). Before
-     15 September 2026 it excepted nothing, which was the defect above: a store
-     holding a prior materialisation turned derived triples into assertions.
-     """
-```
-
-**File**: `python/tests/test_horn_differential.py` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@
- The assertion is SET EQUALITY OF DERIVED TRIPLES against the Rust `run_horn`, over
- the same `builtin_rules.tsv`. Byte identity of the two `horn.tsv` files is NOT a
- goal and must not be asserted: the Rust emitter sorts interned `u32` triples
--(`src/reason.rs:4859`, `all.sort_unstable()` over `Vec<(u32,u32,u32)>`), so its
-+(`src/reason.rs:5294`, `all.sort_unstable()` over `Vec<(u32,u32,u32)>`), so its
- line order is first-appearance order in the store, not lexicographic order.
- Reproducing it from Python would mean reimplementing the interner and betting on
- identical store-iteration order across two bindings, to buy nothing the set
-```
-
-**File**: `python/tests/test_horn_fixpoint_and_scope.py` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@
- ASSERTIONS. The checker could not detect it: the soundness theorem is conditional
- on the assertions, and it is TOLD what they are, so the result was a green
- absolute verdict about a graph nobody asserted. It now reads
--`src/reason.rs:4789`, `graph.triples_in_scope(&scope)`, and the
-+`src/reason.rs:5224`, `graph.triples_in_scope(&scope)`, and the
- inferred graph is out of scope.
- 
- The two engines still differ in HOW, and the difference is deliberate. Rust
-```
-
-**File**: `src/inputs.rs` (modified, +3/-3)
-```diff
-@@ -336,9 +336,9 @@ pub struct OntoRulesImportInput {
- #[derive(Deserialize, JsonSchema)]
- pub struct OntoReasonInput {
-     /// Opt in to durable evidence and derivation capture. Default false. Every
--    /// rule instance is recorded. A property chain has one per path and a key one
--    /// per choice of shared values, so the run is refused, by rule and conclusion,
--    /// when one conclusion has more than 10000 instances.
-+    /// rule instance is recorded, except that a property chain and a key are
-+    /// recorded in product form: one record per link reached from a start and
-+    /// one per shared key value, not one per path or per choice of shared values.
-     pub track_derivations: Option<bool>,
-     /// Reasoning profile: rdfs (default), owl-rl
-     pub profile: Option<String>,
++/// HermiT: consistent. The domain and range of an annotation property have no
++/// logical meaning (OWL 2 Direct Semantics, Section 2), so a datatype range
++/// makes a data property only of a property not declared an annotation one
++/// (#610).
++#[test]
++fn a_datatype_range_leaves_an_annotation_property_an_annotation_property() {
++    let v = owl_dl(
++        r#"
++        :A a owl:Class ; owl:disjointWith :B .
++        :B a owl:Class .
++        :n a owl:AnnotationProperty ; rdfs:domain :A ; rdfs:range xsd:string .
++        :a a owl:NamedIndividual , :B ; :n "x" , 4 .
++        "#,
++    );
++    complete(&v);
++    assert_eq!(v["consistent"], true, "{v}");
++}
++
++/// HermiT: inconsistent. The same ontology with `n` a data property.
++#[test]
++fn the_same_domain_on_a_data_property_still_clashes() {
++    inconsistent(
++        r#"
++        :A a owl:Class ; owl:disjointWith :B .
++        :B a owl:Class .
++        :n a owl:DatatypeProperty ; rdfs:domain :A ; rdfs:range xsd:string .
++        :a a owl:NamedIndividual , :B ; :n "x" .
++        "#,
++    );
++}
++
+ /// HermiT: inconsistent. `p` has a datatype range, so `1` and `2` are its
+ /// values.
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #571** (2026-12-24): Land #564, #565, #566 and #567 (@fabio-rovai)
-- **PR #570** (2026-12-24): A tracked run records keys and chains in product form (@fabio-rovai)
-- **PR #569** (2026-12-24): A support verdict records who judged it and the hash of the source copy they read (@fabio-rovai)
-- **PR #567** (2026-12-24): Add 40 everyday requests that test tool choice (@jkelleman)
-- **PR #566** (2026-12-24): Keep non-ASCII letters in the names onto_induce makes (@dante01yoon)
-- **PR #565** (2026-12-24): Label every tool as read-only, additive or destructive (@jkelleman)
+- **PR #611** (2026-12-28): Read the newer Ossie layout, and stop annotation properties affecting owl-dl reasoning (@fabio-rovai)
+- **PR #604** (2026-12-28): onto_documents_report leaves out facts that apply removed (@fabio-rovai)
+- **PR #602** (2026-12-28): plan counts each affected triple once, and apply keeps the sources graph when it reloads (@fabio-rovai)
+- **PR #601** (2026-12-27): align holds back rows that would put an entity under two disjoint classes (@fabio-rovai)
+- **PR #600** (2026-12-27): Every tool call restores an evicted store, except the cache readers and the recovery tools (@fabio-rovai)
+- **PR #599** (2026-12-28): apply keeps the record of document sources when it reloads the store (@dholakashyap)
 
 ---
 
@@ -2128,37 +2273,58 @@ A tracked run records keys and chains in product form
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The changelog records the incremental blank-object fix
+## X. The cache readers and the tools that drop or rebuild the store run without resto
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30d32264`: The changelog records the incremental blank-object fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `313be82d`: The cache readers and the tools that drop or rebuild the store run without restoring it first. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`onto_reason_incremental` concludes from a new edge whose object is a blank
-  node (#562).** In the past, if the object of a new edge was a blank node, the
-  incremental reasoner would skip three rules (range, symmetric, inverse:
-  `rdfs3`, `prp-symp`, `prp-inv1` and `prp-inv2`) and still report the result as
-  complete. In this fix, the incremental reasoner now skips only the literal
-  object (which cannot be the subject) and gets the same conclusions as the full
-  reasoner.
+/// Tools that run without first restoring an evicted store. The two cache
+/// readers report whether the store was evicted and how long it has been
+/// idle, so a restore would erase what they are asked about. The other four
+/// drop the active ontology or rebuild it from its source, so a restore would
+/// be thrown away, and a restore that fails would block the one call that
+/// gets the server out of it.
+const RUNS_WITHOUT_RESTORE: &[&str] = &[
+    "onto_cache_status",
+    "onto_cache_list",
+    "onto_clear",
+    "onto_unload",
+    "onto_recompile",
+    "onto_cache_remove",
+];
+
+        // A restore that fails is the tool's failure, reported as its result.
+        if !RUNS_WITHOUT_RESTORE.contains(&request.name.as_ref())
+            && let Err(e) = self.registry.ensure_loaded()
+        {
+            let text = Self::err_json(format!(
+                "the ontology was evicted after idle_ttl_secs and could not be restored: {e}. \
+                 onto_clear or onto_unload drops it, onto_recompile reloads it from its source, \
+                 onto_cache_remove deletes its cache"
+            return Ok(CallToolResponse::Complete(rmcp::model::CallToolResult::error(vec![
+              
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if let Err(e) = self.registry.ensure_loaded() {
+            return Err(rmcp::ErrorData::internal_error(
+                format!("ensure_loaded: {e}"),
+                None,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30d32264` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `313be82d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

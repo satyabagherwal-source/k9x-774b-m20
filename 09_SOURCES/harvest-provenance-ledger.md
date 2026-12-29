@@ -22532,3 +22532,5 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `b94485bc` | Multi-dimensional audit evidence | 2026-12-29T03:26:36.549Z |
 | `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `c4773bb8` | Multi-dimensional audit evidence | 2026-12-29T03:46:59.413Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b3a144d9` | Multi-dimensional audit evidence | 2026-12-29T03:47:14.695Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `2a9cc55f` | Multi-dimensional audit evidence | 2026-12-29T04:19:57.790Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `ec4d92fa` | Multi-dimensional audit evidence | 2026-12-29T04:20:04.681Z |

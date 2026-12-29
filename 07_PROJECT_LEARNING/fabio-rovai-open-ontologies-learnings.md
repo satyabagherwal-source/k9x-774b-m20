@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source**: github ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
-> **Source Version**: `7805bf34`  
+> **Source Version**: `2a9cc55f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T20:02:41.468Z  
+> **Timestamp**: 2026-12-29T04:19:55.352Z  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T20:02:41.461Z  
+> **Harvest Timestamp**: 2026-12-29T04:19:55.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 3599 stars
+- **Stars / Engagement**: 3614 stars
 
 ---
 
@@ -1805,8 +1805,8 @@ mod tests {
 - **Issue #595** (2026-12-27): **Label normalisation splits an acronym after an accented letter, so align misses RéseauCPU and CPU Réseau**
   *Symptoms*: Label normalisation in `src/align.rs` (`normalize_label()`) looks at the byte at the same index as the letter. This does not take into account the previous letter, i.e., the letter that is the preceding one. This can cause issues with a letter that is represented by two bytes, such as "é", which will result in an acronym being split up into individual letters.  For example, "RéseauCPU" will result in "réseau c pu". `align` will not find a match between "RéseauCPU" and "CPU Réseau".  ```turtle # a.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://a.example/X> a owl:Class ; rdfs:label "RéseauCPU" .  # b.ttl @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . <http://b.example/Y> a owl:Class ; rdfs:label "CPU Réseau" . ```  ```console $ open-ontologies --version open-ontologies 3.0.0 $ open-ontologies align a.ttl b.ttl --dry-run --json | jq '.candidates | length' 0 ```  Expected: one candidate with `label_similarity` 1.0, since both labels normalise to the words "réseau" and "cpu". 
 
-- **Issue #584** (2026-12-26): **onto_extract_scaffold marks every property optional, so onto_extract_validate never reports a missing required field**
-  *Symptoms*: onto_extract_scaffold builds each property with required set to false. This happens at src/extract_scaffold.rs line 77 (main, c6522d92). onto_extract_validate can never report missing_required for a scaffold the tool built, because nothing else sets it.  In other words, an extraction that leaves out a field the ontology requires is counted as valid.  ## Repro  Load this, then call `onto_extract_scaffold` with `class_iri` `http://example.org/scaffold-repro#Person`:  ```turtle @prefix ex: <http://example.org/scaffold-repro#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> . ex:Person a owl:Class ; rdfs:label "Person" . ex:name a owl:DatatypeProperty ; rdfs:domain ex:Person ; rdfs:range xsd:string ; rdfs:label "name" . ex:Person rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:name ; owl:minCardinality 1 ] . ex:PersonShape a sh:NodeShape ; sh:targetClass ex:Person ;   sh:property [ sh:path ex:name ; sh:minCount 1 ] . ```  The scaffold says:  ```json "property_schema":[{"property_iri":"http://example.org/scaffold-repro#name","property_label":"name","range":"http://www.w3.org/2001/XMLSchema#string","required":false}] ```  Passing that scaffold and `[{}]` to `onto_extract_validate` returns:  ```json {"total":1,"valid":1,"mean_conformance":0.0,"issues":[],"per_instance_scores":[0.0]} ```  ## Expected  This is what should happen
+- **Issue #591** (2026-12-27): **With idle_ttl_secs above 0, 68 tools use an evicted store without restoring it, so reads see no triples and writes are lost**
+  *Symptoms*: When [cache] idle_ttl_secs is greater than 0, the MCP server will clear the store after the specified number of idle seconds and restore the store on the next tool call that runs ensure_loaded. In the MCP server, only 11 of the 127 tools run ensure_loaded, including onto_query, onto_save and onto_stats. The other 68 tools use the store without running it.  In the case of a tool that reads from the store, such as onto_reason, it will answer over an empty store and report a fixpoint over 0 triples. In the case of a tool that writes to the store, such as onto_load with inline Turtle, it will report "ok", and the next time onto_query is run, the MCP server will restore the store from the cache, and the triple it wrote will not be there.  ### Reproduce  Synthetic: a three-triple file, a config with a one-second TTL, and a stdio session driven by the script below. `serve` reads its config from `--config`, not from the data dir.  ```bash mkdir -p dd && printf '[cache]\nidle_ttl_secs = 1\nevictor_interval_secs = 1\n' > dd/config.toml cat > tiny.ttl <<'TTL' @prefix : <http://example.org/evict#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . :Espresso rdfs:subClassOf :Coffee . :Coffee rdfs:subClassOf :Drink . :cup a :Espresso . TTL python3 drive.py "$(which open-ontologies)" "$PWD/dd" "$PWD/tiny.ttl" ```  <details><summary>drive.py</summary>  ```python import json, subprocess, sys, time binary, data_dir, ttl = sys.argv[1:4] p = subprocess.Popen([binary, "--data-dir", data_di
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1823,318 +1823,423 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64ed5f61` (2026-12-27)
-**Commit Message**: The crate description, the contributing guide and the Python README call the reasoner OWL 2 DL
+### Incident Patch 1: `313be82d` (2026-12-27)
+**Commit Message**: The cache readers and the tools that drop or rebuild the store run without restoring it first
 
-These were the last three places outside code comments and the regression notes that still named the logic SHOIQ. The regression notes keep SHOIQ where they explain the nominal rule and pairwise blocking, which is what those letters mean there.
+Restoring before every tool call made onto_cache_status and onto_cache_list report a store they had just restored, idle for 0 seconds, so an eviction could no longer be seen. A restore that failed also blocked onto_clear, onto_unload, onto_recompile and onto_cache_remove, which are the calls that recover from it, and it reached the client as a protocol error. These six tools now skip the restore, and a failed restore is a tool result with isError that names them. The eviction tests keep their cache inside the test directory, because the home cache was shared between them.
 
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `src/server.rs` (modified, +26/-4)
 ```diff
-@@ -51,7 +51,7 @@ The codebase is organized into domain modules under `src/`:
- | `ontology.rs` | Core RDF operations (validate, load, diff, lint) |
- | `state.rs` | SQLite state database (versions, feedback, locks) |
- | `config.rs` | TOML configuration loading |
--| `tableaux.rs` | SHOIQ tableaux reasoner |
-+| `tableaux.rs` | OWL 2 DL (SROIQ(D)) tableaux reasoner |
- | `align.rs` | Cross-ontology alignment (7 weighted signals) |
- | `reason.rs` | RDFS/OWL-RL inference |
- | `ingest.rs` | Data format parsing (CSV, JSON, XLSX, Parquet, etc.) |
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ edition = "2024"
- # cargo refuses this crate by name, and `cargo update` prefers dependency
- # versions that still build on it.
- rust-version = "1.89"
--description = "AI-native ontology engine: an MCP server and CLI for building, validating, querying and reasoning over RDF and OWL, with a native SHOIQ tableaux reasoner, SHACL validation and SPARQL. Single binary, no JVM."
-+description = "AI-native ontology engine: an MCP server and CLI for building, validating, querying and reasoning over RDF and OWL, with a native OWL 2 DL tableaux reasoner, SHACL validation and SPARQL. Single binary, no JVM."
- license = "MIT"
- repository = "https://github.com/fabio-rovai/open-ontologies"
- documentation = "https://docs.rs/open-ontologies"
-```
-
-**File**: `python/README.md` (modified, +1/-1)
-```diff
-@@ -242,7 +242,7 @@ report["conforms"]           # None, because nothing was examined
+@@ -3830,6 +3830,21 @@ fn first_calls(advertised: impl Fn(&str) -> bool) -> String {
+     out
+ }
  
- ## Relationship to the Rust engine
- 
--This is the **Python layer** of the project. For the full engine (three-layer Dynamics/Causal/Planner architecture, HNSW semantic search, SHOIQ tableaux reasoning, PDDL planning, governance, 129 tools), use the [Rust build](https://github.com/fabio-rovai/open-ontologies). HNSW semantic search there is a compile-time feature, so build with `--features embeddings`; the published binaries do not carry it. Same Oxigraph core; pick the weight class you need.
-+This is the **Python layer** of the project. For the full engine (three-layer Dynamics/Causal/Planner architecture, HNSW semantic search, OWL 2 DL tableaux reasoning, PDDL planning, governance, 129 tools), use the [Rust build](https://github.com/fabio-rovai/open-ontologies). HNSW semantic search there is a compile-time feature, so build with `--features embeddings`; the published binaries do not carry it. Same Oxigraph core; pick the weight class you need.
- 
- ## License
- 
-```
-
----
-
-### Incident Patch 2: `1ef86bde` (2026-12-27)
-**Commit Message**: The changelog gives the measured count of pairs the told fix restores
-
-Before the fix the engine reported 224,751 of the 683,182 pairs HermiT entails on ore_ont_2397, so it missed 458,431. The entry now says that, in place of a product of the class and superclass counts that did not match it.
-
-**File**: `CHANGELOG.md` (modified, +2/-2)
-```diff
-@@ -329,8 +329,8 @@ All notable changes to Open Ontologies are documented here.
-   axioms, without waiting for the subsumption sweep. In the past, a run that was
-   stopped by its budget did not report the remaining pairs of classes, which
-   would have been reported if the sweep had been continued. On one ORE 2015
--  file, where 59 superclasses are declared below owl:Thing, this left 7,771
--  classes times 59 pairs not reported.
-+  file, where 59 superclasses are declared below owl:Thing, this left 458,431
-+  of its 683,182 pairs not reported.
- - **`onto_extract_scaffold` marks required properties (#584).** Before this
-   change, `onto_extract_scaffold` marked every property as optional, which
-   resulted in `onto_extract_validate` not reporting any missing required
-```
-
----
-
-### Incident Patch 3: `cc159003` (2026-12-27)
-**Commit Message**: Merge pull request #588 from dholakashyap/fix/batch-diff-drift-formats
-
-drift, and diff in a batch, read RDF/XML and relative-IRI Turtle
-
-**File**: `CHANGELOG.md` (modified, +9/-0)
-```diff
-@@ -3,6 +3,15 @@
- All notable changes to Open Ontologies are documented here.
- 
- ## [Unreleased]
-+### Changed
++/// Tools that run without first restoring an evicted store. The two cache
++/// readers report whether the store was evicted and how long it has been
++/// idle, so a restore would erase what they are asked about. The other four
++/// drop the active ontology or rebuild it from its source, so a restore would
++/// be thrown away, and a restore that fails would block the one call that
++/// gets the server out of it.
++const RUNS_WITHOUT_RESTORE: &[&str] = &[
++    "onto_cache_status",
++    "onto_cache_list",
++    "onto_clear",
++    "onto_unload",
++    "onto_recompile",
++    "onto_cache_remove",
++];
 +
-+- **`drift`, and `diff` in a `batch`, read RDF/XML and relative-IRI Turtle.**
-+  CLI `drift` and the `batch` forms of `diff` and `drift` gave the raw file to
-+  the Turtle parser, so an RDF/XML `.owl` file failed with "Invalid IRI code
-+  point" and `<#Dog> a owl:Class .` with "No scheme found in an absolute IRI",
-+  while CLI `diff` and `onto_diff` read both since #317. They now read the
-+  files the same way, with relative IRIs in both versions resolved against the
-+  old file.
+ // ─── ServerHandler ──────────────────────────────────────────────────────────
+ 
+ #[tool_handler(router = self.tool_router)]
+@@ -3868,11 +3883,18 @@ impl ServerHandler for OpenOntologiesServer {
+     ) -> Result<CallToolResponse, rmcp::ErrorData> {
+         // Restore an evicted store before any tool runs, so tools that read or
+         // write the graph never see the empty store left by the idle evictor.
+-        if let Err(e) = self.registry.ensure_loaded() {
+-            return Err(rmcp::ErrorData::internal_error(
+-                format!("ensure_loaded: {e}"),
+-                None,
++        // A restore that fails is the tool's failure, reported as its result.
++        if !RUNS_WITHOUT_RESTORE.contains(&request.name.as_ref())
++            && let Err(e) = self.registry.ensure_loaded()
++        {
++            let text = Self::err_json(format!(
++                "the ontology was evicted after idle_ttl_secs and could not be restored: {e}. \
++                 onto_clear or onto_unload drops it, onto_recompile reloads it from its source, \
++                 onto_cache_remove deletes its cache"
+             ));
++            return Ok(CallToolResponse::Complete(rmcp::model::CallToolResult::error(vec![
++                rmcp::model::ContentBlock::text(text),
++            ])));
+         }
+         let call = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
+         let mut response = self.tool_router.call(call).await?;
+```
+
+**File**: `tests/idle_eviction_restore_test.rs` (modified, +109/-1)
+```diff
+@@ -15,10 +15,16 @@ struct Session {
+ 
+ impl Session {
+     fn start(dir: &std::path::Path) -> Self {
++        // The compile cache and the eviction snapshot stay inside the test's
++        // own directory. The default is the user's home cache, which every
++        // test here would share, so one test's snapshot could break another's.
+         let config = dir.join("config.toml");
+         std::fs::write(
+             &config,
+-            "[cache]\nidle_ttl_secs = 1\nevictor_interval_secs = 1\n",
++            format!(
++                "[cache]\ndir = '{}'\nidle_ttl_secs = 1\nevictor_interval_secs = 1\n",
++                dir.join("cache").display()
++            ),
+         )
+         .unwrap();
+         let mut child = Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
+@@ -131,3 +137,105 @@ fn inline_load_after_eviction_keeps_restored_store_and_new_triple() {
+         "inline triple written after eviction was lost"
+     );
+ }
++
++/// The whole JSON-RPC response of a tool call, after checking it is a tool
++/// result. A failure the tool reports is a result with `isError`, never a
++/// protocol error that drops the text the client needs.
++fn tool(s: &mut Session, name: &str, args: serde_json::Value) -> serde_json::Value {
++    let r = s.rpc(
++        "tools/call",
++        serde_json::json!({"name": name, "arguments": args}),
++    );
++    assert!(
++        r.get("error").is_none(),
++        "{name} answered with a protocol error, not a tool result: {r}"
++    );
++    r
++}
++
++fn text(r: &serde_json::Value) -> &str {
++    r["result"]["content"][0]["text"].as_str().unwrap()
++}
++
++/// Load the three-triple file, wait until the idle evictor has cleared it and
++/// return the path of the eviction snapshot it wrote.
++fn load_and_idle(s: &mut Session, dir: &std::path::Path) -> std::path::PathBuf {
++    let ttl = dir.join("tiny.ttl");
++    std::fs::write(
++        &ttl,
++        "@prefix : <http://example.org/evict#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n:Espresso rdfs:subClassOf :Coffee .\n:Coffee rdfs:subClassOf :Drink .\n:cup a :Espresso .\n",
++    )
++    .unwrap();
++    s.call("onto_load", serde_json::json!({"path": ttl.to_str().unwrap()}));
++    std::thread::sleep(std::time::Duration::from_secs(4));
++    std::fs::read_dir(dir.join("cache"))
++        .unwrap()
++        .map(|e| e.unwrap().path())
++        .find(|p| p.to_string_lossy().ends_with(".evicted"))
++        .expect("the evictor wrote no snapshot")
++}
++
++#[test]
++fn cache_status_reports_an_eviction_instead_of_undoing_it() {
++    let dir = tempfile::tempdir().unwrap();
++    let mut s = Session::start(dir.path());
++    load_and_idle(&mut s, dir.path());
++
++    let status: serde_json::Value =
++        serde_json::from_str(text(&tool(&mut s, "onto_cache_status", serde_json::json!({}))))
++            .unwrap();
++    assert_eq!(status["active"]["evicted"], true, "{status}");
++    assert_eq!(status["active"]["in_memory_triples"], 0, "{status}");
++    let list: serde_json::Value =
++        serde_json::from_str(text(&tool(&mut s, "onto_cache_list", serde_json::json!({}))))
++            .unwrap();
++    assert_eq!(list["entries"][0]["in_memory"], false, "{list}");
++
++    // A tool that reads the store still restores it.
++    assert_eq!(count(&mut s), "3");
++    let status: serde_json::Value =
++        serde_json::from_str(text(&tool(&mut s, "onto_cache_status", serde_json::json!({}))))
++            .unwrap();
++    assert_eq!(status["active"]["evicted"], false, "{status}");
++}
++
++/// After a restore that cannot succeed, a tool that reads the store reports
++/// it as a tool error naming the way out, and `recovery` still runs.
++fn a_broken_snapshot_leaves_a_way_out(recovery: &str, args: serde_json::Value, after: &str) {
++    let dir = tempfile::tempdir().unwrap();
++    let mut s = Session::start(dir.path());
++    let snapshot = load_and_idle(&mut s, dir.path());
++    std::fs::write(&snapshot, "this is not N-Quads <\n").unwrap();
++
++    let r = tool(
++        &mut s,
++        "onto_query",
++        serde_json::json!({"query": "SELECT * WHERE { ?s ?p ?o }"}),
++    );
++    assert_eq!(r["result"]["isError"], true, "{r}");
++    assert!(text(&r).contains(recovery), "the error does not name {recovery}: {r}");
++
++    let r = tool(&mut s, recovery, args);
++    assert_ne!(r["result"]["isError"], true, "{recovery} was blocked: {r}");
++    assert_eq!(count(&mut s), after, "store after {recovery}");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_clear() {
++    a_broken_snapshot_leaves_a_way_out("onto_clear", serde_json::json!({}), "0");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_unload() {
++    a_broken_snapshot_leaves_a_way_out("onto_unload", serde_json::json!({}), "0");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_cache_remove() {
++    a_broken_snapshot_leaves_a_way_out("onto_cache_remove", serde_json::json!({"name": "tiny"}), "0");
++}
++
++#[test]
++fn a_broken_snapshot_does_not_block_recompile() {
++    a_broken_snapshot_leaves_a_way_out("on
+```
+
+---
+
+### Incident Patch 2: `f108f042` (2026-12-28)
+**Commit Message**: The changelog records the documents report fix for #603
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -42,6 +42,13 @@ All notable changes to Open Ontologies are documented here.
  
  ### Fixed
  
++- **`onto_documents_report` leaves out facts that `apply` removed (#603).**
++  When `apply` took a fact out of the store (for example, one of two chief
++  executives that two documents named), the documents report still counted it
++  as kept and listed it in the contradiction. The report now counts only the
++  facts that are still in the store, and counts the facts taken out since the
++  documents were read. We keep the record of where the fact came from, so if a
++  later change puts the fact back in, the report will show the sentence again.
+ - **`plan` counts each affected triple once.** The blast radius added up the
+   references to each removed term, so a triple between two removed terms counted
+   twice and `triples_affected` could exceed the number of triples in the store.
 ```
 
-**File**: `src/batch.rs` (modified, +17/-14)
+---
+
+### Incident Patch 3: `2a9cc55f` (2026-12-28)
+**Commit Message**: Merge pull request #611 from fabio-rovai/fix/ossie-concepts-and-dl-abox
+
+Read the newer Ossie layout, and stop annotation properties affecting owl-dl reasoning
+
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -1055,18 +1055,25 @@ impl BatchRunner {
-         }
-     }
+@@ -6,6 +6,16 @@ All notable changes to Open Ontologies are documented here.
  
-+    /// Two versions of an ontology as Turtle, read as the CLI's `diff` reads
-+    /// them: RDF/XML and the other formats are converted, and relative IRIs in
-+    /// both resolve against the old file.
-+    fn read_versions(old: &str, new: &str) -> Result<(String, String), Value> {
-+        let read = |path: &str| {
-+            GraphStore::read_as_turtle_against(path, old)
-+                .map_err(|e| json!({"error": format!("Cannot read {path}: {e}")}))
-+        };
-+        Ok((read(old)?, read(new)?))
-+    }
-+
-     fn exec_diff(&self, args: &[String]) -> Value {
-         use crate::ontology::OntologyService;
-         if args.len() < 2 {
-             return json!({"error": "diff requires two file paths"});
-         }
--        let old = match std::fs::read_to_string(&args[0]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[0], e)}),
--        };
--        let new = match std::fs::read_to_string(&args[1]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[1], e)}),
-+        let (old, new) = match Self::read_versions(&args[0], &args[1]) {
-+            Ok(versions) => versions,
-+            Err(e) => return e,
-         };
-         let result = OntologyService::diff(&old, &new)
-             .unwrap_or_else(crate::output::error_json);
-@@ -1403,13 +1410,9 @@ impl BatchRunner {
-         if args.len() < 2 {
-             return json!({"error": "drift requires two file paths"});
-         }
--        let v1 = match std::fs::read_to_string(&args[0]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[0], e)}),
--        };
--        let v2 = match std::fs::read_to_string(&args[1]) {
--            Ok(s) => s,
--            Err(e) => return json!({"error": format!("reading {}: {}", args[1], e)}),
-+        let (v1, v2) = match Self::read_versions(&args[0], &args[1]) {
-+            Ok(versions) => versions,
-+            Err(e) => return e,
-         };
-         let detector = crate::drift::DriftDetector::new(self.db.clone());
-         let result = detector.detect(&v1, &v2)
+ ### Changed
+ 
++- **`onto_ossie_import` reads the `concepts` layout.** Newer Ossie documents
++  list their components under `concepts`, each with a `name`, where earlier ones
++  used `ontology` and `concept`. The importer refused them with "missing field
++  `ontology`". It now reads both, and refuses a document that has both lists
++  (#609).
++- **`reason --profile owl-dl` gives an annotation property's domain and range
++  no logical effect.** An `owl:AnnotationProperty` with a datatype range was
++  read as a data property, so its domain typed every individual that carried
++  it. MITRE D3FEND was reported inconsistent for that reason, and HermiT finds
++  it consistent (#610).
+ - **`align` holds back rows that would make the merge incoherent.** Two rows
+   can each look right and still, when written together, put an entity under
+   two classes the ontologies declare disjoint. `align` now holds the weakest
 ```
 
-**File**: `src/main.rs` (modified, +21/-18)
+**File**: `src/ossie.rs` (modified, +6/-0)
 ```diff
-@@ -2116,6 +2116,25 @@ fn build_main_graph(
-     }
+@@ -66,13 +66,19 @@ pub struct OssieDocument {
+     pub ai_context: Option<serde_json::Value>,
+     #[serde(default)]
+     pub requires: Vec<String>,
++    /// The component list. Ossie writers put it under `ontology:` or, since the
++    /// layout changed within 0.3.0.dev0, under `concepts:`. The version string
++    /// does not tell the two apart, so both are read (#609).
++    #[serde(alias = "concepts")]
+     pub ontology: Vec<Component>,
+     #[serde(default)]
+     pub ontology_mappings: Option<serde_json::Value>,
  }
  
-+/// Two versions of an ontology as Turtle, for `diff` and `drift`.
-+///
-+/// Read as lint does: an RDF/XML file is converted rather than handed to the
-+/// Turtle parser, and errors stay JSON. Both sides resolve relative IRIs
-+/// against the old file, so `<#Dog>` is the same IRI in both versions.
-+fn read_versions(old_path: &str, new_path: &str, pretty: bool) -> (String, String) {
-+    let read = |path: &str| match GraphStore::read_as_turtle_against(path, old_path) {
-+        Ok(c) => c,
-+        Err(e) => {
-+            output_json(
-+                &serde_json::json!({"error": format!("Cannot read {path}: {e}")}),
-+                pretty,
-+            );
-+            std::process::exit(1);
-+        }
+ #[derive(Debug, Deserialize)]
+ pub struct Component {
++    /// The concept's name: `concept:`, or `name:` in the `concepts:` layout.
++    #[serde(alias = "name")]
+     pub concept: String,
+     #[serde(rename = "type")]
+     pub concept_type: String,
+```
+
+**File**: `src/tableaux.rs` (modified, +20/-2)
+```diff
+@@ -156,6 +156,7 @@ const OWL_ASYMMETRIC: &str = "<http://www.w3.org/2002/07/owl#AsymmetricProperty>
+ const OWL_PROPERTY_DISJOINT_WITH: &str = "<http://www.w3.org/2002/07/owl#propertyDisjointWith>";
+ const OWL_ALL_DISJOINT_PROPERTIES: &str = "<http://www.w3.org/2002/07/owl#AllDisjointProperties>";
+ const OWL_PROPERTY_CHAIN: &str = "<http://www.w3.org/2002/07/owl#propertyChainAxiom>";
++const OWL_ANNOTATION_PROPERTY: &str = "<http://www.w3.org/2002/07/owl#AnnotationProperty>";
+ const OWL_DATATYPE_PROPERTY: &str = "<http://www.w3.org/2002/07/owl#DatatypeProperty>";
+ const OWL_NEGATIVE_PROPERTY_ASSERTION: &str =
+     "<http://www.w3.org/2002/07/owl#NegativePropertyAssertion>";
+@@ -678,6 +679,19 @@ impl OwlParser {
+         self.index.by_subject.get(node).is_some_and(|ps| ps.iter().any(|(p, o)| p == RDF_TYPE && o == RDFS_DATATYPE))
+     }
+ 
++    /// Whether `node` is declared an annotation property and neither an object
++    /// nor a data property. Its domain and range are then
++    /// `AnnotationPropertyDomain` and `AnnotationPropertyRange`, which the
++    /// Direct Semantics gives no meaning. MITRE D3FEND's `attack-id`, with a
++    /// class for its domain and `xsd:string` for its range, was read as a data
++    /// property, and the ontology as inconsistent (#610).
++    fn is_annotation_only(&self, node: &str) -> bool {
++        self.index.by_subject.get(node).is_some_and(|ps| {
++            let is = |t: &str| ps.iter().any(|(p, o)| p == RDF_TYPE && o == t);
++            is(OWL_ANNOTATION_PROPERTY) && !is(OWL_DATATYPE_PROPERTY) && !is(OWL_OBJECT_PROPERTY)
++        })
++    }
++
+     /// Whether `node` is a data range by its form (Mapping to RDF Graphs,
+     /// Table 12), which is how the OWL API tells a data restriction.
+     fn is_data_range(&self, node: &str) -> bool {
+@@ -813,7 +827,8 @@ impl OwlParser {
+                 }
+                 // A datatype range is what the OWL API reads a data property
+                 // from (`a_datatype_range_makes_an_undeclared_property_a_data_property`).
+-                if p == RDFS_RANGE && o != OWL_THING && self.is_data_range(o) {
++                // Not from an annotation property's, which is an annotation.
++                if p == RDFS_RANGE && o != OWL_THING && self.is_data_range(o) && !self.is_annotation_only(s) {
+                     by_range.push(s.clone());
+                 }
+             }
+@@ -1532,6 +1547,9 @@ impl OwlParser {
+             })
+             .collect();
+         for (prop_str, cls_str, is_domain) in domain_range_raw {
++            if self.is_annotation_only(&prop_str) {
++                continue;
++            }
+             let role = self.role_of(&prop_str);
+             // `DataPropertyRange(p D)`: the range goes on the value's node,
+             // where `add_role_edge` puts every range.
+@@ -1576,7 +1594,7 @@ impl OwlParser {
+             OWL_OBJECT_PROPERTY,
+             OWL_TRANSITIVE,
+             "<http://www.w3.org/2002/07/owl#DatatypeProperty>",
+-            "<http://www.w3.org/2002/07/owl#AnnotationProperty>",
++            OWL_ANNOTATION_PROPERTY,
+             "<http://www.w3.org/2002/07/owl#FunctionalProperty>",
+             "<http://www.w3.org/2002/07/owl#InverseFunctionalProperty>",
+             "<http://www.w3.org/2002/07/owl#SymmetricProperty>",
+```
+
+**File**: `tests/ossie_import_test.rs` (modified, +43/-0)
+```diff
+@@ -142,3 +142,46 @@ fn requires_parser_does_not_treat_nan_as_xsd_decimal() {
+     assert!(!result.turtle.contains("owl:withRestrictions"));
+     assert!(result.issues.iter().any(|issue| issue.kind == "REQUIRES_NOT_EXPRESSIBLE"));
+ }
++
++/// The same document in the two layouts Ossie writers use. Both carry
++/// `version: 0.3.0.dev0`, so only the keys differ (#609).
++fn layout(list_key: &str, name_key: &str) -> String {
++    format!(
++        "version: 0.3.0.dev0
++name: sales
++{list_key}:
++- {name_key}: Orders
++  type: EntityType
++  identify_by: [order_id]
++  relationships:
++  - name: order_id
++    roles: [{{concept: Integer}}]
++    multiplicity: OneToOne
++  - name: customers
++    roles: [{{concept: Customers}}]
++    multiplicity: ManyToOne
++- {name_key}: Customers
++  type: EntityType
++"
++    )
++}
++
++#[test]
++fn the_concepts_layout_compiles_to_the_same_graph_as_the_ontology_layout() {
++    let compile = |source: String| {
++        let document = parse_document(&source).expect("layout parses");
++        to_owl_shacl(&document, Some(BASE), true).expect("layout converts")
 +    };
-+    (read(old_path), read(new_path))
++    let old = compile(layout("ontology", "concept"));
++    let new = compile(layout("concepts", "name"));
++    assert_eq!(new.concepts, 2);
++    assert_eq!(new.relationships, 2);
++    assert_eq!(new.turtle, old.turtle);
 +}
 +
- fn output_json(value: &serde_json::Value, pretty: bool) {
-     if json_mode() || pretty {
-         if pretty {
-@@ -3441,22 +3460,7 @@ async fn async_main() -> anyhow::Result<()> {
-         }
-         Commands::Diff { old_path, new_path } => {
-             use open_ontologies::ontology::OntologyService;
--            // Read both sides as lint does: an RDF/XML file is converted rather
--            // than handed to the Turtle parser, and errors stay JSON. Both sides
--            // resolve relative IRIs against the old file, so `<#Dog>` is the same
--            // IRI in both versions.
--            let read = |path: &str| match GraphStore::read_as_turtle_against(path, &old_path) {
--                Ok(c) => c,
--                Err(e) => {
--                    output_json(
--                        &serde_json::json!({"error": format!("Cannot read {path}: {e}")}),
--                        cli.pretty,
--                    );
--                    std::process::exit(1);
--                }
--            };
--            let old = read(&old_path);
--            let new = read(&new_path);
-+            let (old, new) = read_versions(&old_path, &new_path, cli.pretty);
-             let result = OntologyService::diff(&old, &new)
-                 .unwrap_or_else(open_ontologies::output::error_json);
-             output_result_checked(&result, cli.pretty);
-@@ -4630,8 +4634,7 @@ async fn async_main() -> anyhow::Result<()> {
-         }
-         Commands::Drift { file_a, file_b } => {
-             let (db, _graph) = setup(&cli.data_dir)?;
--            let v1 = std::fs::read_to_string(&file_a)?;
--            let v2 = std::fs::read_to_string(&file_b)?;
-+            let (v1, v2) = read_versions(&file_a, &file_b, cli.pretty);
-             let detector = open_ontologies::drift::DriftDetector::new(db);
-             let result = detector
-                 .detect(&v1, &v2)
++#[test]
++fn a_document_with_both_component_lists_is_refused() {
++    let both = format!("{}concepts: []\n", layout("ontology", "concept"));
++    let err = parse_document(&both).expect_err("two component lists are ambiguous");
++    assert!(err.contains("duplicate field"), "{err}");
++}
 ```
 
-**File**: `tests/mcp_lint_diff_formats_test.rs` (modified, +78/-1)
+**File**: `tests/tableaux_datatypes_test.rs` (modified, +31/-0)
 ```diff
-@@ -7,7 +7,8 @@
- //! They used to pass the raw file to the Turtle parser, so an RDF/XML `.owl`
- //! file failed with "Invalid IRI code point" and Turtle with relative IRIs
- //! failed with "No scheme found in an absolute IRI", while CLI `lint` and
--//! `onto_validate` accepted the same files.
-+//! `onto_validate` accepted the same files. CLI `drift` and the `batch` forms
-+//! of `diff` and `drift` did the same, and are tested here too.
- 
- use open_ontologies::graph::GraphStore;
- use open_ontologies::inputs::{OntoDiffInput, OntoLintInput};
-@@ -181,3 +182,79 @@ fn cli_diff_names_the_file_it_cannot_read() {
-     let err = out["error"].as_str().unwrap_or_default();
-     assert!(err.starts_with(&format!("Cannot read {missing}: ")), "{out}");
+@@ -2367,6 +2367,37 @@ fn a_datatype_range_makes_an_undeclared_property_a_data_property() {
+     );
  }
-+
-+/// Runs `args` in a data directory of its own and parses the one JSON line.
-+fn cli(tmp: &tempfile::TempDir, args: &[&str]) -> serde_json::Value {
-+    let out = std::process::Command::new(env!("CARGO_BIN_EXE_open-ontologies"))
-+        .arg("--data-dir")
-+        .arg(tmp.path().join("data"))
-+        .args(args)
-+        .output()
-+        .unwrap();
-+    let stdout = String::from_utf8_lossy(&out.stdout);
-+    serde_json::from_str(stdout.trim()).unwrap_or_else(|e| panic!("not JSON ({e}): {stdout}"))
-+}
-+
-+/// The same command as a `batch` line.
-+fn batch(tmp: &tempfile::TempDir, command: &str, old: &str, new: &str) -> serde_json::Value {
-+    let commands = serde_json::json!([{"command": command, "args": [old, new]}]);
-+    let file = write(tmp, "commands.json", &commands.to_string());
-+    cli(tmp, &["batch", &file])["result"].clone()
-+}
-+
-+/// `batch` has its own `diff`, and it still gave the raw file to the Turtle
-+/// parser after the CLI and MCP ones stopped.
+ 
++/// HermiT: consistent. The domain and range of an annotation property have no
++/// logical meaning (OWL 2 Direct Semantics, Section 2), so a datatype range
++/// makes a data property only of a property not declared an annotation one
++/// (#610).
 +#[test]
-+fn batch_diff_reads_what_cli_diff_reads() {
-+    let tmp = tempfile::tempdir().unwrap();
-+    let ttl = write(&tmp, "a.ttl", TURTLE);
-+    let owl = write(&tmp, "a.owl", RDF_XML);
-+    let out = batch(&tmp, "diff", &owl, &ttl);
-+    assert!(out.get("error").is_none(), "{out}");
-+    assert_eq!(
-+        (&out["added"], &out["removed"]),
-+        (&0.into(), &0.into()),
-+        "{out}"
++fn a_datatype_range_leaves_an_annotation_property_an_annotation_property() {
++    let v = owl_dl(
++        r#"
++        :A a owl:Class ; owl:disjointWith :B .
++        :B a owl:Class .
++        :n a owl:AnnotationProperty ; rdfs:domain :A ; rdfs:range xsd:string .
++        :a a owl:NamedIndividual , :B ; :n "x" , 4 .
++        "#,
 +    );
++    complete(&v);
++    assert_eq!(v["consistent"], true, "{v}");
++}
 +
-+    let v1 = write(&tmp, "v1.ttl", REL_V1);
-+    let v2 = write(&tmp, "v2.ttl", REL_V2);
-+    let out = batch(&tmp, "diff", &v1, &v2);
-+    assert!(out.get("error").is_none(), "{out}");
-+    assert_eq!(
-+        (&out["added"], &out["removed"]),
-+        (&1.into(), &0.into()),
-+        "{out}"
++/// HermiT: inconsistent. The same ontology with `n` a data property.
++#[test]
++fn the_same_domain_on_a_data_property_still_clashes() {
++    inconsistent(
++        r#"
++        :A a owl:Class ; owl:disjointWith :B .
++        :B a owl:Class .
++        :n a owl:DatatypeProperty ; rdfs:domain :A ; rdfs:range xsd:string .
++        :a a owl:NamedIndividual , :B ; :n "x" .
++        "#,
 +    );
 +}
 +
-+#[test]
-+fn drift_reads_rdf_xml_and_relative_iris() {
-+    let tmp = tempfile::tempdir().unwrap();
-+    let ttl = write(&tmp, "a.ttl", TURTLE);
-+    let owl = write(&tmp, "a.owl", RDF_XML);
-+    let v1 = write(&tmp, "v1.ttl", REL_V1);
-+    let v2 = write(&tmp, "v2.ttl", REL_V2);
-+
-+    for same in [
-+        cli(&tmp, &["drift", &owl, &ttl]),
-+        batch(&tmp, "drift", &owl, &ttl),
-+    ] {
-+        assert!(same.get("error").is_none(), "{same}");
-+        assert_eq!(same["v1_count"], 2, "{same}");
-+        assert_eq!(same["drift_velocity"], 0.0, "{same}");
-+    }
-+    for grown in [
-+        cli(&tmp, &["drift", &v1, &v2]),
-+        batch(&tmp, "drift", &v1, &v2),
-+    ] {
-+        assert!(grown.get("error").is_none(), "{grown}");
-+        assert_eq!(grown["removed"], serde_json::json!([]), "{grown}");
-+        let added = grown["added"].as_array().unwrap();
-+        assert_eq!(added.len(), 1, "{grown}");
-+        assert!(
-+            added[0].as_str().unwrap().ends_with("v1.ttl#Cow"),
-+            "{grown}"
-+        );
-+    }
-+}
+ /// HermiT: inconsistent. `p` has a datatype range, so `1` and `2` are its
+ /// values.
+ #[test]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #597** (2026-12-27): align keeps a row for each copy an ontology declares (@fabio-rovai)
-- **PR #596** (2026-12-27): align reads properties and individuals as well as classes (@fabio-rovai)
-- **PR #594** (2026-12-27): open-ontologies-lite 0.6.0 (@fabio-rovai)
-- **PR #592** (2026-12-27): Version 3.0.0 (@fabio-rovai)
-- **PR #590** (2026-12-27): onto_justify answers under owl-dl, and unsatisfiable classes are sorted into root and derived with a one-file report (@fabio-rovai)
-- **PR #589** (2026-12-27): apply deletes a removed triple from the graph that holds it (@dholakashyap)
+- **PR #611** (2026-12-28): Read the newer Ossie layout, and stop annotation properties affecting owl-dl reasoning (@fabio-rovai)
+- **PR #604** (2026-12-28): onto_documents_report leaves out facts that apply removed (@fabio-rovai)
+- **PR #602** (2026-12-28): plan counts each affected triple once, and apply keeps the sources graph when it reloads (@fabio-rovai)
+- **PR #601** (2026-12-27): align holds back rows that would put an entity under two disjoint classes (@fabio-rovai)
+- **PR #600** (2026-12-27): Every tool call restores an evicted store, except the cache readers and the recovery tools (@fabio-rovai)
+- **PR #599** (2026-12-28): apply keeps the record of document sources when it reloads the store (@dholakashyap)
 
 ---
 
@@ -2154,28 +2259,55 @@ drift, and diff in a batch, read RDF/XML and relative-IRI Turtle
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The crate description, the contributing guide and the Python README call the rea
+## X. The cache readers and the tools that drop or rebuild the store run without resto
 
 **RULE**:
-When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64ed5f61`: The crate description, the contributing guide and the Python README call the reasoner OWL 2 DL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `313be82d`: The cache readers and the tools that drop or rebuild the store run without restoring it first. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `tableaux.rs` | OWL 2 DL (SROIQ(D)) tableaux reasoner |
+/// Tools that run without first restoring an evicted store. The two cache
+/// readers report whether the store was evicted and how long it has been
+/// idle, so a restore would erase what they are asked about. The other four
+/// drop the active ontology or rebuild it from its source, so a restore would
+/// be thrown away, and a restore that fails would block the one call that
+/// gets the server out of it.
+const RUNS_WITHOUT_RESTORE: &[&str] = &[
+    "onto_cache_status",
+    "onto_cache_list",
+    "onto_clear",
+    "onto_unload",
+    "onto_recompile",
+    "onto_cache_remove",
+];
+
+        // A restore that fails is the tool's failure, reported as its result.
+        if !RUNS_WITHOUT_RESTORE.contains(&request.name.as_ref())
+            && let Err(e) = self.registry.ensure_loaded()
+        {
+            let text = Self::err_json(format!(
+                "the ontology was evicted after idle_ttl_secs and could not be restored: {e}. \
+                 onto_clear or onto_unload drops it, onto_recompile reloads it from its source, \
+                 onto_cache_remove deletes its cache"
+            return Ok(CallToolResponse::Complete(rmcp::model::CallToolResult::error(vec![
+              
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `tableaux.rs` | SHOIQ tableaux reasoner |
+        if let Err(e) = self.registry.ensure_loaded() {
+            return Err(rmcp::ErrorData::internal_error(
+                format!("ensure_loaded: {e}"),
+                None,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64ed5f61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `313be82d` are properly handled with clean fallback behavior.

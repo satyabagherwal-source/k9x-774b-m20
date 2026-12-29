@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T04:03:48.053Z",
+  "last_updated": "2026-12-29T04:20:18.173Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42211,
+  "total_items": 42215,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f2dc279eefae03f8c7d88fd22ca05c585aa37099a222be0e342dcd59021f556",
+      "content_hash": "ebc4e418bfa17652edf12a134aa325728640e6b0f292640e3d061ebaef702353",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:03:41.762Z"
+      "persisted_at": "2026-12-29T04:20:18.173Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -252178,8 +252178,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "08f662e7",
-      "content_hash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
+      "source_version": "ec4d92fa",
+      "content_hash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -252367,6 +252367,11 @@
           "number": 15997,
           "title": "Fix DyNumber precision and exponent validation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16370,
+          "title": "endless growth of error tree",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252374,7 +252379,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T03:39:23.503Z",
+      "verified_at": "2026-12-29T04:20:04.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252428,10 +252433,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "08f662e7",
-      "content_hash": "2fa49299037d3680f9acc1c6224d47d5d72c4a61ef5dd75507afbddc249bbd39",
+      "source_version": "ec4d92fa",
+      "content_hash": "990c7b0563e8977de5b9aab88e03c82bc1d6c3418ee377b7c60e45330b065aba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T03:39:25.431Z"
+      "persisted_at": "2026-12-29T04:20:06.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -252489,9 +252494,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf2d3171ec6f209e7a7df0a49059ceb7593ca27d96333df2679b7a6b67a79e06",
+      "content_hash": "9d9b0c5ae7a4973bc6de84afa690a8bbb53d0a159640812691fd3d84ca890f6e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:40:26.388Z"
+      "persisted_at": "2026-12-29T04:20:15.143Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -272516,8 +272521,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "7805bf34",
-      "content_hash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
+      "source_version": "2a9cc55f",
+      "content_hash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -272590,6 +272595,11 @@
           "number": 16186,
           "title": "The crate description, the contributing guide and the Python README call the rea",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16369,
+          "title": "The cache readers and the tools that drop or rebuild the store run without resto",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272597,7 +272607,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T20:02:43.247Z",
+      "verified_at": "2026-12-29T04:19:57.181Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272651,10 +272661,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "7805bf34",
-      "content_hash": "c19705f9a2221fa69ea938d0d37776984c1480baabe06475b3a59b2d4491f04e",
+      "source_version": "2a9cc55f",
+      "content_hash": "5fda4ba590d2cb952fc85e2026e71bea9bd81a918c591b3edca80c5462518849",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:02:45.367Z"
+      "persisted_at": "2026-12-29T04:19:59.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -272688,9 +272698,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "4851fa2cd9c093517de0e05efc4568b0d466092bd2b05ff0597aaeedc08236e5",
+      "content_hash": "f948fdf9d5813d09ae3b20c6531971cfcffa22e5c85a4d5bba70734652fa3291",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T20:03:40.051Z"
+      "persisted_at": "2026-12-29T04:20:12.215Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -277293,10 +277303,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "08f662e7",
-      "content_hash": "406631744b82a2156290f5f40131965b65a8135be6644e9e34d98394f6fbc746",
+      "source_version": "ec4d92fa",
+      "content_hash": "285ae84b6a4d409f0b72e1676bc5bac74bff5d6a2abdbbb552045d3f038d2bac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T03:39:24.967Z"
+      "persisted_at": "2026-12-29T04:20:05.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -277318,9 +277328,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbb7e47298879fcc89f713aa338e778e2a01d5b516a644fd8a86dc10352651b3",
+      "content_hash": "daccf87aa8e84058d32929636374286979772db5734c31cf2c31301a80b17948",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T14:40:25.920Z"
+      "persisted_at": "2026-12-29T04:20:14.693Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -332903,10 +332913,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "9e6b6b42",
-      "content_hash": "bac15ad8be334f31f91d01b0c2959c8bf42bec549f60e41dc3886dc2c85e4293",
+      "source_version": "2a9cc55f",
+      "content_hash": "de945c76d3cdd7d34b31180f593127030a7001713b2060d285223c0d4a0df60d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:55:21.406Z"
+      "persisted_at": "2026-12-29T04:19:58.847Z"
     },
     "rule-9561": {
       "learning_id": "rule-9561",
@@ -363843,9 +363853,9 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ac82731cd5bbaedd9f15dcb48b034d9e7bea87ba1a5de4e815c6fab5a1d93a7",
+      "content_hash": "ec875951e9eeb023ad766d3e0f87373c73c8d339cbdbd792fa1664e409552753",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T20:56:35.483Z"
+      "persisted_at": "2026-12-29T04:20:11.774Z"
     },
     "rule-10267": {
       "learning_id": "rule-10267",
@@ -571541,9 +571551,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7355de990deeee9fca0e4f501fba6020b0de9a9503d12d98e2e73c6cfe097c8d",
+      "content_hash": "8f0148a5e97a3873ab849b24f565e71c365cfef1a9b8857dc429ea485edc82f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:03:41.320Z"
+      "persisted_at": "2026-12-29T04:20:17.729Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585933,13 +585943,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LITZ-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6VNF-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1719f785fae3426607c26339dbf938ad465ea9357ffc510a363edb10802a364",
+      "content_hash": "27d77e8a5c5cc7d042a31ab9511e7e7c917516ae7656b1d2f3d8f0df654c2212",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:03:40.824Z"
+      "persisted_at": "2026-12-29T04:20:17.212Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -595198,6 +595208,58 @@
       "content_hash": "efedbc6fa74177995686eee5dd48a68ec2eb1d4130302b64b9aac87bba0cd08b",
       "domain_letter": "I",
       "persisted_at": "2026-12-29T03:47:22.323Z"
+    },
+    "rule-16369": {
+      "learning_id": "rule-16369",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16369,
+      "title": "The cache readers and the tools that drop or rebuild the store run without resto",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "2a9cc55f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T04:19:57.181Z"
+    },
+    "candidate_directive-the-cache-readers-and-the-tools-that-drop-or-rebuild-the-store-run-without-resto": {
+      "item_id": "candidate_directive-the-cache-readers-and-the-tools-that-drop-or-rebuild-the-store-run-without-resto",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6R2U-the-cache-readers-and-the-tools-that-drop-or-rebuild-the-store-run-without-resto.md",
+      "title": "The cache readers and the tools that drop or rebuild the store run without resto",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2091f06c8ff9a8b9ec3c81b8b45952d22e812d4fa0ccf210150357b7355ab4b5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T04:20:11.288Z"
+    },
+    "rule-16370": {
+      "learning_id": "rule-16370",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16370,
+      "title": "endless growth of error tree",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "ec4d92fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T04:20:04.076Z"
+    },
+    "candidate_directive-endless-growth-of-error-tree": {
+      "item_id": "candidate_directive-endless-growth-of-error-tree",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6TAV-endless-growth-of-error-tree.md",
+      "title": "endless growth of error tree",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d398f77d8a50b68a7341c77cfa6dbca6b295f6e0a6ae577b42f4b5448619ccff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T04:20:14.168Z"
     }
   },
   "ai-builder-brain": {

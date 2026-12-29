@@ -77,8 +77,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T04:03:38.807Z",
-    "lastVerified": "2026-12-29T04:03:38.807Z",
+    "lastChecked": "2026-12-29T04:20:09.156Z",
+    "lastVerified": "2026-12-29T04:20:09.156Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -151,8 +151,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T03:12:32.767Z",
-    "lastVerified": "2026-12-29T03:12:32.767Z",
+    "lastChecked": "2026-12-29T04:19:59.794Z",
+    "lastVerified": "2026-12-29T04:19:59.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -518,9 +518,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-28T20:17:36.360Z",
+    "lastChecked": "2026-12-29T04:19:54.256Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-28T20:17:36.360Z"
+    "lastVerified": "2026-12-29T04:19:54.256Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3771,9 +3771,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-27T02:33:59.263Z",
+    "lastChecked": "2026-12-29T04:19:44.262Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-27T02:33:59.263Z"
+    "lastVerified": "2026-12-29T04:19:44.262Z"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -5887,14 +5887,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-27T14:39:29.613Z",
-    "lastVerified": "2026-12-27T14:39:29.613Z",
+    "lastChecked": "2026-12-29T04:20:02.274Z",
+    "lastVerified": "2026-12-29T04:20:02.274Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "68da04d8c3f828f109dc41824566fdff56a37b5025d6cbe865384bae60c598d4",
+    "contentHash": "88aad4af7a5b5daa5eb05ca1cc6d4439cd8627eccf7193bb0e615552005215ff",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6591,14 +6591,14 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T20:02:41.461Z",
-    "lastVerified": "2026-12-27T20:02:41.461Z",
+    "lastChecked": "2026-12-29T04:19:55.213Z",
+    "lastVerified": "2026-12-29T04:19:55.213Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "eda2ec81cdadf4941c9f91c44f8318e17ab267b94cc6a040089fd4039e103874",
+    "contentHash": "a19227084f353c4c82b3c0baccefb77b4d7bad4f403c3e3b875ec8cb3017f28b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9752,5 +9752,19 @@
     "lastChecked": "2026-12-29T04:03:28.774Z",
     "revisionIdentifier": "68e76907",
     "lastVerified": "2026-12-29T04:03:28.774Z"
+  },
+  "agamm-pseo-next": {
+    "name": "pseo-next",
+    "officialUrl": "https://github.com/agamm/pseo-next",
+    "lastChecked": "2026-12-29T04:19:46.791Z",
+    "revisionIdentifier": "2f816d2c",
+    "lastVerified": "2026-12-29T04:19:46.791Z"
+  },
+  "aakira-napier": {
+    "name": "Napier",
+    "officialUrl": "https://github.com/AAkira/Napier",
+    "lastChecked": "2026-12-29T04:19:49.286Z",
+    "revisionIdentifier": "50835e2e",
+    "lastVerified": "2026-12-29T04:19:49.286Z"
   }
 }

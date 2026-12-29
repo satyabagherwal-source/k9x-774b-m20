@@ -22499,3 +22499,5 @@
 | `CYCLE-20261229-9UKE` | `2026-12-29T03:26:36.542Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16366` | Yes (`7295d98c...`) |
 | `CYCLE-20261229-024S` | `2026-12-29T03:46:59.404Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16367` | Yes (`d17b5b4e...`) |
 | `CYCLE-20261229-0DXB` | `2026-12-29T03:47:14.687Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16368` | Yes (`0cb0ef75...`) |
+| `CYCLE-20261229-6GNS` | `2026-12-29T04:19:57.784Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16369` | Yes (`a1922708...`) |
+| `CYCLE-20261229-6LZ6` | `2026-12-29T04:20:04.674Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16370` | Yes (`88aad4af...`) |

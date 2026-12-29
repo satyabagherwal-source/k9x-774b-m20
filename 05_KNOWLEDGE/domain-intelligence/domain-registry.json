@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T04:03:47.233Z",
+  "last_updated": "2026-12-29T04:20:17.729Z",
   "total_records": 4961,
   "domains": {
     "A": {
@@ -26220,8 +26220,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "0523f5d05cf74fab66c553106deecd87db98ba6c8396e0b9376a08b557c83fe4",
-      "created_at": "2026-12-27T14:39:33.152Z"
+      "content_hash": "285ae84b6a4d409f0b72e1676bc5bac74bff5d6a2abdbbb552045d3f038d2bac",
+      "created_at": "2026-12-29T04:20:05.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -26238,8 +26238,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "bbb7e47298879fcc89f713aa338e778e2a01d5b516a644fd8a86dc10352651b3",
-      "created_at": "2026-12-27T14:40:25.920Z"
+      "content_hash": "daccf87aa8e84058d32929636374286979772db5734c31cf2c31301a80b17948",
+      "created_at": "2026-12-29T04:20:14.693Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -38508,8 +38508,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-quality-verification-intelligence-fabio-rovai-open-o.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "bac15ad8be334f31f91d01b0c2959c8bf42bec549f60e41dc3886dc2c85e4293",
-      "created_at": "2026-12-24T20:55:21.406Z"
+      "content_hash": "de945c76d3cdd7d34b31180f593127030a7001713b2060d285223c0d4a0df60d",
+      "created_at": "2026-12-29T04:19:58.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-qwen3-8-27b-opencode-adapted-core-in",
@@ -44803,8 +44803,8 @@
       "title": "Quality & Verification Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fabio-rovai-open-ontologies-learnings-quality-verification-intelligence-fabio-ro.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "0ac82731cd5bbaedd9f15dcb48b034d9e7bea87ba1a5de4e815c6fab5a1d93a7",
-      "created_at": "2026-12-24T20:56:35.483Z"
+      "content_hash": "ec875951e9eeb023ad766d3e0f87373c73c8d339cbdbd792fa1664e409552753",
+      "created_at": "2026-12-29T04:20:11.774Z"
     },
     "DOM-H-23B9B1A9": {
       "record_id": "DOM-H-23B9B1A9",
@@ -86057,8 +86057,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7355de990deeee9fca0e4f501fba6020b0de9a9503d12d98e2e73c6cfe097c8d",
-      "created_at": "2026-12-29T04:03:41.320Z"
+      "content_hash": "8f0148a5e97a3873ab849b24f565e71c365cfef1a9b8857dc429ea485edc82f5",
+      "created_at": "2026-12-29T04:20:17.729Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
