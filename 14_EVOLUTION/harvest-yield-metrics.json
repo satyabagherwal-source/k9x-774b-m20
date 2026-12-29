@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T20:25:39.592Z",
-  "total_cycles_completed": 21237,
-  "total_learnings_persisted": 21237,
-  "total_rules_promoted": 17829,
+  "last_updated": "2026-12-29T20:42:48.218Z",
+  "total_cycles_completed": 21239,
+  "total_learnings_persisted": 21239,
+  "total_rules_promoted": 17831,
   "history": [
-    {
-      "timestamp": "2026-12-28T20:31:21.602Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T20:31:26.431Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T20:45:14.487Z",
       "repository": "gocd/gocd",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T20:25:39.592Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:42:37.832Z",
+      "repository": "preactjs/preact",
+      "learningId": "learn-github-preactjs-preact",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T20:42:48.218Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

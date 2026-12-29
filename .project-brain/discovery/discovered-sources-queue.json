@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T20:25:53.780Z",
+  "updated_at": "2026-12-29T20:42:58.168Z",
   "stats": {
-    "total_discovered": 24193,
-    "approved_pending_harvest": 23011,
+    "total_discovered": 24196,
+    "approved_pending_harvest": 23014,
     "harvested_count": 0,
     "rejected_count": 1182,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22989,
-      "OFFICIAL_DOCUMENTATION": 700,
+      "COMMUNITY_AND_EXPERT": 22991,
+      "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 186,
@@ -524007,6 +524007,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
         "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-27066C56FB05": {
+      "id": "SRC-27066C56FB05",
+      "url": "https://hub.docker.com/r/paradedb/paradedb/tags",
+      "title": "https://hub.docker.com/r/paradedb/paradedb/tags",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:42:57.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
+        "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-8A446E73A089": {
+      "id": "SRC-8A446E73A089",
+      "url": "https://paradedb.com/install.sh?tag=0.28.4-pg18",
+      "title": "https://paradedb.com/install.sh?tag=0.28.4-pg18",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:42:57.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
+        "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-B82CF379431F": {
+      "id": "SRC-B82CF379431F",
+      "url": "https://docs.rs/tantivy/latest/tantivy/aggregati",
+      "title": "https://docs.rs/tantivy/latest/tantivy/aggregati",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T20:42:58.168Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
+        "fileName": "paradedb-paradedb-learnings.md"
       }
     }
   }

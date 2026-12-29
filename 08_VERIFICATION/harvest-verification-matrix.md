@@ -22653,3 +22653,5 @@
 | `CYCLE-20261229-O6FQ` | `2026-12-29T20:25:31.286Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16486` | Yes (`10018a08...`) |
 | `CYCLE-20261229-OCOW` | `2026-12-29T20:25:39.392Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16487` | Yes (`c0d6a013...`) |
 | `CYCLE-20261229-OCU0` | `2026-12-29T20:25:39.576Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16475` | Yes (`c5a48a23...`) |
+| `CYCLE-20261229-A6IH` | `2026-12-29T20:42:37.817Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16488` | Yes (`18df0ac2...`) |
+| `CYCLE-20261229-AEIZ` | `2026-12-29T20:42:48.203Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16489` | Yes (`935f05ef...`) |

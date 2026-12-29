@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "abb790ca",
+    "sourceVersion": "a2e4334a",
     "license": "AGPL-3.0",
-    "contentHash": "81586d8cf49f62ed7f593cf5117c4eaf8e09452e3254bba50e6be33295cb47de",
-    "lastHarvestedAt": "2026-12-28T07:01:15.258Z",
+    "contentHash": "935f05efe72eda5982c83fe921d20350abb5fd722f538c90dfc0928eb33c295e",
+    "lastHarvestedAt": "2026-12-29T20:42:48.210Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -10073,10 +10073,10 @@
     "repository": "preactjs/preact",
     "platform": "github",
     "sourceUrl": "https://github.com/preactjs/preact",
-    "sourceVersion": "de320a8d",
+    "sourceVersion": "c3867676",
     "license": "MIT",
-    "contentHash": "2893f1fcb8cb0e8bfd8e1b44558f94244a28af1e8574d7e0ec4727e15c22f6ae",
-    "lastHarvestedAt": "2026-12-21T18:28:53.738Z",
+    "contentHash": "18df0ac2a8e5eb491c76fc7265b10e125c08691e74b2e2db1d7916a6a24a4525",
+    "lastHarvestedAt": "2026-12-29T20:42:37.824Z",
     "learningId": "learn-github-preactjs-preact"
   },
   "alyssaxuu-later": {

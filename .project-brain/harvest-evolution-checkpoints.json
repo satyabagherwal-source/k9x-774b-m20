@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T20:25:55.892Z",
+  "last_updated": "2026-12-29T20:43:03.174Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T14:18:46.180Z",
@@ -1163,7 +1163,7 @@
       "staged_for_review": 1
     },
     "preactjs-preact-learnings.md": {
-      "processed_at": "2026-12-21T18:29:00.585Z",
+      "processed_at": "2026-12-29T20:42:53.075Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1298,7 +1298,7 @@
       "staged_for_review": 1
     },
     "paradedb-paradedb-learnings.md": {
-      "processed_at": "2026-12-28T07:01:20.477Z",
+      "processed_at": "2026-12-29T20:42:56.366Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-29T17:01:19.822Z",
+      "processed_at": "2026-12-29T20:43:00.262Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5498,7 +5498,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14670,
+  "total_dossiers_evaluated": 14673,
   "total_canonical_promoted": 1280,
-  "total_staged_for_review": 10881
+  "total_staged_for_review": 10884
 }

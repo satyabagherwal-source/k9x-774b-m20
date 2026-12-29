@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T18:29:01.835Z",
+  "timestamp": "2026-12-29T20:42:54.722Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-preactjs-preact-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [preactjs-preact-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T18:29:01.835Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T20:42:54.722Z`  
 > **Learning ID**: `LEARN-EVO-preactjs-preact-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from preactjs-preact-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/preactjs-preact-learnings.md`  
 > **Source**: github ([https://github.com/preactjs/preact](https://github.com/preactjs/preact))  
-> **Source Version**: `de320a8d`  
+> **Source Version**: `c3867676`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:28:51.635Z  
+> **Timestamp**: 2026-12-29T20:42:35.339Z  
 > **Learning ID**: `learn-github-preactjs-preact`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/preactjs-preact-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/preactjs/preact](https://github.com/preactjs/preact))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:28:51.495Z  
+> **Harvest Timestamp**: 2026-12-29T20:42:35.142Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚛️ Fast 3kB React alternative with the same modern API. Components & Virtual DOM.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 39056 stars
+- **Stars / Engagement**: 39102 stars
 
 ---
 
@@ -1004,10 +1004,7 @@ export function useImperativeHandle(ref, createHandle, args) {
 		() => {
 			if (typeof ref == 'function') {
 				const result = ref(createHandle());
-				return () => {
-					ref(null);
-					if (typeof result == 'function') result();
-				};
+				return typeof result == 'function' ? result : () => ref(null);
 			} else if (ref) {
 				ref.current = createHandle();
 				return () => (ref.current = null);
@@ -1045,7 +1042,9 @@ export function useCallback(callback, args) {
 }
 
 /**
- * @param {import('./internal').PreactContext} contex
+ * @param {import('./internal').PreactContext} context
+ */
+export function u
 ```
 
 ### Core Architecture Module: `hooks/src/internal.d.ts`
@@ -1241,8 +1240,7 @@ export function render(vnode, parentDom) {
 	parentDom._children = createVNode(Fragment, { children: [vnode] });
 
 	// List of effects that need to be called after diffing.
-	let commitQueue = [],
-		refQueue = [];
+	let commitQueue, refQueue;
 
 	diff(
 		parentDom,
@@ -1257,11 +1255,11 @@ export function render(vnode, parentDom) {
 			: parentDom.firstChild
 				? slice.call(parentDom.childNodes)
 				: NULL,
-		commitQueue,
+		(commitQueue = []),
 		oldVNode ? oldVNode._dom : parentDom.firstChild,
 		// @ts-expect-error we are doing a bit-wise operation so it's either 0 or true
 		isHydrating,
-		refQueue
+		(refQueue = [])
 	);
 
 	// Flush all queued effects
@@ -1318,242 +1316,153 @@ export function hydrate(vnode, parentDom) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de320a8d` (2026-12-16)
-**Commit Message**: Merge pull request #5436 from yorhagengyue/fix/debug-owner-frames
+### Incident Patch 1: `edfcab1a` (2026-12-22)
+**Commit Message**: Fix double ref cleanup in useImperativeHandle
 
-fix(debug): keep owner stacks without retaining old renders
-
-**File**: `debug/src/component-stack.js` (modified, +13/-9)
+**File**: `hooks/src/index.js` (modified, +1/-4)
 ```diff
-@@ -85,9 +85,8 @@ function isPossibleOwner(vnode) {
-  */
- export function getOwnerStack(vnode) {
- 	const stack = [vnode];
--	let next = vnode;
--	while ((next = ownerMap.get(next)) != null) {
--		stack.push(next);
-+	for (let owner = ownerMap.get(vnode); owner; owner = owner.parent) {
-+		stack.push(owner);
- 	}
- 
- 	return stack.reduce((acc, owner) => {
-@@ -155,7 +154,7 @@ export function setupComponentStack() {
- 			restore(
- 				level,
- 				+(renderStack[level[0]] == vnode),
--				+(ownerStack[level[1]] == vnode)
-+				+(ownerStack[level[1]]?.vnode == vnode)
- 			);
- 		}
- 		try {
-@@ -171,16 +170,21 @@ export function setupComponentStack() {
- 	};
- 
- 	options.vnode = vnode => {
--		ownerMap.set(
--			vnode,
--			ownerStack.length > 0 ? ownerStack[ownerStack.length - 1] : null
--		);
-+		const owner = ownerStack[ownerStack.length - 1];
-+		if (owner) ownerMap.set(vnode, owner.frame);
- 		if (oldVNode) oldVNode(vnode);
- 	};
- 
- 	options._render = vnode => {
- 		if (isPossibleOwner(vnode)) {
--			ownerStack.push(vnode);
-+			ownerStack.push({
-+				vnode,
-+				frame: {
-+					type: vnode.type,
-+					__source: vnode.__source,
-+					parent: ownerMap.get(vnode)
-+				}
-+			});
- 		}
- 
- 		if (oldRender) oldRender(vnode);
+@@ -307,10 +307,7 @@ export function useImperativeHandle(ref, createHandle, args) {
+ 		() => {
+ 			if (typeof ref == 'function') {
+ 				const result = ref(createHandle());
+-				return () => {
+-					ref(null);
+-					if (typeof result == 'function') result();
+-				};
++				return typeof result == 'function' ? result : () => ref(null);
+ 			} else if (ref) {
+ 				ref.current = createHandle();
+ 				return () => (ref.current = null);
 ```
 
-**File**: `debug/test/browser/component-stack.test.jsx` (modified, +31/-1)
+**File**: `hooks/test/browser/useImperativeHandle.test.jsx` (modified, +10/-15)
 ```diff
-@@ -1,8 +1,13 @@
- import { createElement, render, Component, options } from 'preact';
- import { useState } from 'preact/hooks';
- import { setupRerender } from 'preact/test-utils';
--import { captureOwnerStack, getCurrentVNode } from 'preact/debug';
-+import {
-+	captureOwnerStack,
-+	getCurrentVNode,
-+	getOwnerStack
-+} from 'preact/debug';
- import { vi } from 'vitest';
-+import { cdp } from 'vitest/browser';
- import { setupScratch, teardown } from '../../../test/_util/helpers';
- 
- describe('component stack', () => {
-@@ -86,6 +91,31 @@ describe('component stack', () => {
- 		expect(lines[2].indexOf('Bar') > -1).to.equal(true);
+@@ -34,28 +34,23 @@ describe('useImperativeHandle', () => {
+ 		expect(ref.current.test()).to.equal('test');
  	});
  
-+	it('should keep the owner stack of a cached child without retaining props', async () => {
-+		let child, data;
-+
-+		function Owner({ value }) {
-+			data = new WeakRef(value);
-+			child = <span />;
-+			return null;
-+		}
-+
-+		function Parent() {
-+			return (
-+				<Owner value={{}} __source={{ fileName: 'App.jsx', lineNumber: 7 }} />
-+			);
-+		}
-+
-+		render(<Parent />, scratch);
-+		render(null, scratch);
-+		await cdp().send('HeapProfiler.collectGarbage');
-+
-+		expect(data.deref()).to.equal(undefined);
-+		expect(getOwnerStack(child)).to.equal(
-+			'  in span\n  in Owner (at App.jsx:7)\n  in Parent\n'
-+		);
-+	});
-+
- 	it('should capture the owner stack during render and return null otherwise', () => {
- 		let capturedStack;
+-	it('Calls ref unmounting function', () => {
+-		let ref;
+-		const unmount = vi.fn();
++	it('only calls the ref cleanup function when one is returned', () => {
++		const handle = { test: () => 'test' };
++		const cleanup = vi.fn();
++		const ref = vi.fn(() => cleanup);
  
+ 		function Comp() {
+-			useImperativeHandle(
+-				r => {
+-					ref = r;
+-					return unmount;
+-				},
+-				() => ({ test: () => 'test' }),
+-				[]
+-			);
++			useImperativeHandle(ref, () => handle, []);
+ 			return <p>Test</p>;
+ 		}
+ 
+ 		render(<Comp />, scratch);
+-		expect(ref).to.have.property('test');
+-		expect(ref.test()).to.equal('test');
++		expect(ref).toHaveBeenCalledExactlyOnceWith(handle);
++		expect(cleanup).not.toHaveBeenCalled();
++
+ 		render(null, scratch);
+-		expect(unmount).toHaveBeenCalledOnce();
+-		expect(ref).to.equal(null);
++		expect(cleanup).toHaveBeenCalledOnce();
++		expect(ref).toHaveBeenCalledOnce();
+ 	});
+ 
+ 	it('calls createHandle after every render by default', () => {
 ```
 
 ---
 
-### Incident Patch 2: `36c45efb` (2026-12-14)
-**Commit Message**: fix(debug): keep owner stacks without retaining old renders
+### Incident Patch 2: `992dec0f` (2026-12-24)
+**Commit Message**: Prevent crashes with customElementRegistry
 
-Keep only the component type, source and parent frame for each owner. Drop the reference to the owner vnode once rendering finishes.
-
-Cover cached children across renders and check their stack after garbage collection.
-
-**File**: `debug/src/component-stack.js` (modified, +15/-9)
+**File**: `src/diff/index.js` (modified, +6/-1)
 ```diff
-@@ -44,6 +44,8 @@ let renderStack = [];
-  */
- let ownerStack = [];
+@@ -580,10 +580,15 @@ function diffElementNodes(
+ 		// Without `is`, the parent doubles as the creation options so its
+ 		// `customElementRegistry` (scoped registries on shadow roots/elements) is
+ 		// inherited. The spec throws when `is` and a registry are both passed.
++		// Chrome 137/138 can expose a `null` registry but throw when it's passed.
+ 		dom = doc.createElementNS(
+ 			namespace,
+ 			nodeType,
+-			newProps.is ? newProps : parentDom
++			newProps.is
++				? newProps
++				: parentDom.customElementRegistry
++					? parentDom
++					: UNDEFINED
+ 		);
  
-+// Children can outlive a render. Keep only the stack frames they share,
-+// since a reference to the owner vnode would retain its entire subtree.
- const ownerMap = new WeakMap();
- 
- /**
-@@ -85,9 +87,8 @@ function isPossibleOwner(vnode) {
-  */
- export function getOwnerStack(vnode) {
- 	const stack = [vnode];
--	let next = vnode;
--	while ((next = ownerMap.get(next)) != null) {
--		stack.push(next);
-+	for (let owner = ownerMap.get(vnode); owner; owner = owner.parent) {
-+		stack.push(owner);
- 	}
- 
- 	return stack.reduce((acc, owner) => {
-@@ -155,7 +156,7 @@ export function setupComponentStack() {
- 			restore(
- 				level,
- 				+(renderStack[level[0]] == vnode),
--				+(ownerStack[level[1]] == vnode)
-+				+(ownerStack[level[1]]?.vnode == vnode)
- 			);
- 		}
- 		try {
-@@ -171,16 +172,21 @@ export function setupComponentStack() {
- 	};
- 
- 	options.vnode = vnode => {
--		ownerMap.set(
--			vnode,
--			ownerStack.length > 0 ? ownerStack[ownerStack.length - 1] : null
--		);
-+		const owner = ownerStack[ownerStack.length - 1];
-+		if (owner) ownerMap.set(vnode, owner.frame);
- 		if (oldVNode) oldVNode(vnode);
- 	};
- 
- 	options._render = vnode => {
- 		if (isPossibleOwner(vnode)) {
--			ownerStack.push(vnode);
-+			ownerStack.push({
-+				vnode,
-+				frame: {
-+					type: vnode.type,
-+					__source: vnode.__source,
-+					parent: ownerMap.get(vnode)
-+				}
-+			});
- 		}
- 
- 		if (oldRender) oldRender(vnode);
+ 		// we are creating a new node, so we can assume this is a new subtree (in
 ```
 
-**File**: `debug/test/browser/component-stack.test.jsx` (modified, +31/-1)
+**File**: `test/browser/render.test.jsx` (modified, +41/-0)
 ```diff
-@@ -1,8 +1,13 @@
- import { createElement, render, Component, options } from 'preact';
- import { useState } from 'preact/hooks';
- import { setupRerender } from 'preact/test-utils';
--import { captureOwnerStack, getCurrentVNode } from 'preact/debug';
-+import {
-+	captureOwnerStack,
-+	getCurrentVNode,
-+	getOwnerStack
-+} from 'preact/debug';
- import { vi } from 'vitest';
-+import { cdp } from 'vitest/browser';
- import { setupScratch, teardown } from '../../../test/_util/helpers';
+@@ -2660,6 +2660,47 @@ describe('render()', () => {
+ 			expect(div.firstChild.customElementRegistry).to.equal(registry);
+ 		});
  
- describe('component stack', () => {
-@@ -86,6 +91,31 @@ describe('component stack', () => {
- 		expect(lines[2].indexOf('Bar') > -1).to.equal(true);
- 	});
- 
-+	it('should keep the owner stack of a cached child without retaining props', async () => {
-+		let child, data;
-+
-+		function Owner({ value }) {
-+			data = new WeakRef(value);
-+			child = <span />;
-+			return null;
-+		}
-+
-+		function Parent() {
-+			return (
-+				<Owner value={{}} __source={{ fileName: 'App.jsx', lineNumber: 7 }} />
++		it('renders when the browser rejects the null registry of the parent', () => {
++			// Chrome 137/138 can expose `null` on every element while rejecting it
++			// as a creation option
++			const proto = Element.prototype;
++			const descriptor = Object.getOwnPropertyDescriptor(
++				proto,
++				'customElementRegistry'
 +			);
-+		}
++			const { createElementNS } = Document.prototype;
++			const spy = vi
++				.spyOn(document, 'createElementNS')
++				.mockImplementation(function (ns, type, options) {
++					if (options && options.customElementRegistry === null) {
++						throw new TypeError('Failed to convert value');
++					}
++					return createElementNS.call(this, ns, type);
++				});
++			Object.defineProperty(proto, 'customElementRegistry', {
++				configurable: true,
++				value: null
++			});
 +
-+		render(<Parent />, scratch);
-+		render(null, scratch);
-+		await cdp().send('HeapProfiler.collectGarbage');
++			try {
++				render(
++					<div>
++						<p>Hello</p>
++					</div>,
++					scratch
++				);
++			} finally {
++				spy.mockRestore();
++				if (descriptor) {
++					Object.defineProperty(proto, 'customElementRegistry', descriptor);
++				} else {
++					delete proto.customElementRegistry;
++				}
++			}
 +
-+		expect(data.deref()).to.equal(undefined);
-+		expect(getOwnerStack(child)).to.equal(
-+			'  in span\n  in Owner (at App.jsx:7)\n  in Parent\n'
-+		);
-+	});
++			expect(scratch.innerHTML).to.equal('<div><p>Hello</p></div>');
++		});
 +
- 	it('should capture the owner stack during render and return null otherwise', () => {
- 		let capturedStack;
- 
+ 		it('falls back to the global document for containers without an ownerDocument', () => {
+ 			// A fake container like `createRootFragment()` from preact-root-fragment
+ 			const container = {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5448** (2026-12-26): golf bytes (@JoviDeCroock)
+- **PR #5446** (2026-12-24): prevent crashes with customElementRegistry (@JoviDeCroock)
+- **PR #5444** (2026-12-24): fix double ref cleanup in useImperativeHandle (@JoviDeCroock)
+- **PR #5443** (2026-12-24): Hydration snapshots (@JoviDeCroock)
 - **PR #5442** (closed): Element creation (@JoviDeCroock)
 - **PR #5441** (closed): Event storage (@JoviDeCroock)
-- **PR #5437** (closed): Resume hydration at the first unclaimed DOM candidate (@JoviDeCroock)
-- **PR #5436** (2026-12-16): fix(debug): keep owner stacks without retaining old renders (@yorhagengyue)
-- **PR #5430** (2026-12-07): Go to TS7 and bump some deps that resulted in "critical" warnings (@JoviDeCroock)
-- **PR #5429** (2026-12-05): 11.3.0 (@JoviDeCroock)
 
 ---
 
@@ -1573,51 +1482,34 @@ Cover cached children across renders and check their stack after garbage collect
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in component-stack.js
+## X. double ref cleanup in useImperativeHandle
 
 **RULE**:
-When implementing operations in `debug/src/component-stack.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in preactjs/preact. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `hooks/src/index.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in preactjs/preact. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de320a8d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `edfcab1a`: double ref cleanup in useImperativeHandle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `debug/src/component-stack.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `hooks/src/index.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-	for (let owner = ownerMap.get(vnode); owner; owner = owner.parent) {
-		stack.push(owner);
-				+(ownerStack[level[1]]?.vnode == vnode)
-		const owner = ownerStack[ownerStack.length - 1];
-		if (owner) ownerMap.set(vnode, owner.frame);
-			ownerStack.push({
-				vnode,
-				frame: {
-					type: vnode.type,
-					__source: vnode.__source,
-					parent: ownerMap.get(vnode)
-				}
-			});
+				return typeof result == 'function' ? result : () => ref(null);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-	let next = vnode;
-	while ((next = ownerMap.get(next)) != null) {
-		stack.push(next);
-				+(ownerStack[level[1]] == vnode)
-		ownerMap.set(
-			vnode,
-			ownerStack.length > 0 ? ownerStack[ownerStack.length - 1] : null
-		);
-			ownerStack.push(vnode);
+				return () => {
+					ref(null);
+					if (typeof result == 'function') result();
+				};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de320a8d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `edfcab1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

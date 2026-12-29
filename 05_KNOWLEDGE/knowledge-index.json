@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T20:25:55.486Z",
+  "last_updated": "2026-12-29T20:43:02.794Z",
   "total_verified_learnings": 9448,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42549,
+  "total_items": 42553,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221908,8 +221908,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "abb790ca",
-      "content_hash": "81586d8cf49f62ed7f593cf5117c4eaf8e09452e3254bba50e6be33295cb47de",
+      "source_version": "a2e4334a",
+      "content_hash": "935f05efe72eda5982c83fe921d20350abb5fd722f538c90dfc0928eb33c295e",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -222092,6 +222092,11 @@
           "number": 16247,
           "title": "Add migration guidance for SQL and six ORMs and update Prisma 8 setup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16489,
+          "title": "avoid the stack depth error for a filter over an aliased join",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222099,7 +222104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T07:01:14.804Z",
+      "verified_at": "2026-12-29T20:42:47.608Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222153,10 +222158,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "abb790ca",
-      "content_hash": "8b6143b67423a1aed74ab3ce0a847a3ba6aa80cb588d5e8dbc16411726661f95",
+      "source_version": "a2e4334a",
+      "content_hash": "c7308de505fc17c995c45a8406040ec09523e81d9e2ee94cd98f6fe3f7d513e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:01:16.478Z"
+      "persisted_at": "2026-12-29T20:42:49.742Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -267667,10 +267672,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "abb790ca",
-      "content_hash": "52a2c43ad6b669670479b6277e738779b8d58a47225e3ee2c5be03e7528d43c3",
+      "source_version": "a2e4334a",
+      "content_hash": "2a2c7548bd6f0783acf6ab479ba7cab48e6b5eac5fe9690a80ce87e6ffc201c8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:01:16.009Z"
+      "persisted_at": "2026-12-29T20:42:49.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -286295,9 +286300,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8794608981b91b1b6ff098557cb40f38ff6c9f615afb4230d5b516de55eceaf7",
+      "content_hash": "b28659e022227913daa732c75633efb956e3b5878e4c3e58ef6d142792d1460d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:01:23.575Z"
+      "persisted_at": "2026-12-29T20:42:59.352Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -286307,9 +286312,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "28301da8e5f4fbb0bc646ee3de2d61963819c0b32d7592368e2b05e504999424",
+      "content_hash": "4cbeb86e2d18a8aef832bbbb2c914d7b61d71b62562eb92db403d6d2f1875d10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:01:23.944Z"
+      "persisted_at": "2026-12-29T20:42:59.785Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -293965,8 +293970,8 @@
       "slug": "preactjs-preact",
       "platform": "github",
       "source_url": "https://github.com/preactjs/preact",
-      "source_version": "de320a8d",
-      "content_hash": "2893f1fcb8cb0e8bfd8e1b44558f94244a28af1e8574d7e0ec4727e15c22f6ae",
+      "source_version": "c3867676",
+      "content_hash": "18df0ac2a8e5eb491c76fc7265b10e125c08691e74b2e2db1d7916a6a24a4525",
       "dossier_path": "07_PROJECT_LEARNING/preactjs-preact-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/preactjs-preact-learnings.md",
       "promoted_rules": [
@@ -293994,6 +293999,11 @@
           "number": 15315,
           "title": "Empirical Invariant Guard in component-stack.js",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16488,
+          "title": "double ref cleanup in useImperativeHandle",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294001,7 +294011,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T18:28:53.102Z",
+      "verified_at": "2026-12-29T20:42:37.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294043,10 +294053,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-preactjs-preact-architecture-intelligence-preactjs-preact-core-invariants.md",
       "title": "Architecture Intelligence: preactjs/preact Core Invariants",
       "repository": "preactjs/preact",
-      "source_version": "de320a8d",
-      "content_hash": "2cfcf062117319ef9180f14173e6d6144f36e8b44955aceabbb124e328334416",
+      "source_version": "c3867676",
+      "content_hash": "bfe5fe79d351191e666b58192e77c2425281e0384466e67a485f29d8bd4a68c9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T18:28:54.706Z"
+      "persisted_at": "2026-12-29T20:42:38.905Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact",
@@ -294055,10 +294065,10 @@
       "relative_path": "08_VERIFICATION/preactjs-preact-verification-protocol-empirical-defect-shield-for-preactjs-preac.md",
       "title": "Verification Protocol: Empirical Defect Shield for preactjs/preact",
       "repository": "preactjs/preact",
-      "source_version": "de320a8d",
-      "content_hash": "89b222d9ce9ecbcbd4cc5f068d37ac8d690a8654041fefbd53602bf5eacee2b2",
+      "source_version": "c3867676",
+      "content_hash": "db4449bd9a81920002c330c3973afd6ebf9d31a09d13467cbd2966059d72b73a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:28:55.162Z"
+      "persisted_at": "2026-12-29T20:42:39.350Z"
     },
     "learn-github-krakend-krakend-ce": {
       "learning_id": "learn-github-krakend-krakend-ce",
@@ -294187,9 +294197,9 @@
       "title": "Architecture Intelligence: preactjs-preact-learnings Core Invariants",
       "repository": "preactjs-preact-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f8ff5cababe78ed2339f3f6661df1c474e168cc4d393a2fb1e1560b4a1689a3",
+      "content_hash": "37f08b0de3e0358cf280e7d9c7029a4a515099c58b2ae78438fb0dbcf94cb5bd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T18:29:02.507Z"
+      "persisted_at": "2026-12-29T20:42:55.441Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-preactjs-preact-learnings",
@@ -294199,9 +294209,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for preactjs-preact-learnings",
       "repository": "preactjs-preact-learnings",
       "source_version": "HEAD",
-      "content_hash": "d739cb65c3fbee8382169ccf867ec283146eac473395c2f53d6551d93911c99d",
+      "content_hash": "fff78fab125d04f42d4df4d961c7979608ac15e1fcaa2a114c40267c42679348",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:29:02.835Z"
+      "persisted_at": "2026-12-29T20:42:55.877Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-learnings-core-invariants",
@@ -548497,13 +548507,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DLZ8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AP28-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d24258ab2fa63dcc9207521b2a96b2720c47990a52b29a5a307eda73ed5e8aee",
+      "content_hash": "f4c9ef0111b4ec0e6610965c03130abab8d0b5cffef99edc66fd112c96c16f6a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:01:20.900Z"
+      "persisted_at": "2026-12-29T20:43:01.857Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -548513,9 +548523,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "9547fdc8ec94e5a82491920d2aa6edce1e037384bcda34bbdaf78515985bd0df",
+      "content_hash": "36c399887671772d038d3be0a9fb78ae3b3fa24949ae79518fff29629f45d157",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:01:21.294Z"
+      "persisted_at": "2026-12-29T20:43:02.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -548525,9 +548535,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "487ab1eb5e00d0784b64e91a3259d3ca312d630cfcc2a473a797f5e7f36c8534",
+      "content_hash": "c34513716b583d4084bdcf124ccd7cb3582935a69da9556403b6b2ed8a1efe50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T17:01:21.684Z"
+      "persisted_at": "2026-12-29T20:43:02.794Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -600248,6 +600258,58 @@
       "content_hash": "3c52b437a7fd0ee32f7e0f49b5fed53e4237c9af1b10f719a026516ecd03bbf6",
       "domain_letter": "I",
       "persisted_at": "2026-12-29T20:25:54.518Z"
+    },
+    "rule-16488": {
+      "learning_id": "rule-16488",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16488,
+      "title": "double ref cleanup in useImperativeHandle",
+      "source_url": "https://github.com/preactjs/preact",
+      "source_version": "c3867676",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T20:42:37.183Z"
+    },
+    "candidate_directive-double-ref-cleanup-in-useimperativehandle": {
+      "item_id": "candidate_directive-double-ref-cleanup-in-useimperativehandle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AJQF-double-ref-cleanup-in-useimperativehandle.md",
+      "title": "double ref cleanup in useImperativeHandle",
+      "repository": "preactjs-preact-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c49ac63505bc2b4f7b4289ce2d0cd78ed2a6a01284c7a46e8906da58d0fe126",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T20:42:54.952Z"
+    },
+    "rule-16489": {
+      "learning_id": "rule-16489",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16489,
+      "title": "avoid the stack depth error for a filter over an aliased join",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "a2e4334a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T20:42:47.608Z"
+    },
+    "candidate_directive-avoid-the-stack-depth-error-for-a-filter-over-an-aliased-join": {
+      "item_id": "candidate_directive-avoid-the-stack-depth-error-for-a-filter-over-an-aliased-join",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AMRA-avoid-the-stack-depth-error-for-a-filter-over-an-aliased-join.md",
+      "title": "avoid the stack depth error for a filter over an aliased join",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b095bf792636f372d225a30175992af90d796f7313247ee27d293093af3d9b3b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T20:42:58.871Z"
     }
   },
   "ai-builder-brain": {

@@ -22686,3 +22686,5 @@ Every entry in this ledger must capture:
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `17596119` | Multi-dimensional audit evidence | 2026-12-29T20:25:31.292Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `04c93ad8` | Multi-dimensional audit evidence | 2026-12-29T20:25:39.399Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2b74db6f` | Multi-dimensional audit evidence | 2026-12-29T20:25:39.583Z |
+| `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `c3867676` | Multi-dimensional audit evidence | 2026-12-29T20:42:37.824Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `a2e4334a` | Multi-dimensional audit evidence | 2026-12-29T20:42:48.210Z |
