@@ -22637,3 +22637,6 @@
 | `CYCLE-20261229-H3MQ` | `2026-12-29T19:24:01.826Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16473` | Yes (`c5ab8fa9...`) |
 | `CYCLE-20261229-H6Y2` | `2026-12-29T19:24:06.122Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16474` | Yes (`ecabb0fe...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T19:24:51.587Z` | `rollup-rollup` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F0734C3B` [Domain D] | Yes (`b3ff5b5e...`) |
+| `CYCLE-20261229-3S3L` | `2026-12-29T19:41:39.969Z` | `thom-heinrich/piratecontextprotocol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`88f3b850...`) |
+| `CYCLE-20261229-41KZ` | `2026-12-29T19:41:52.259Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16476` | Yes (`4d4ab654...`) |
+| `CYCLE-20261229-46GW` | `2026-12-29T19:41:58.592Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16477` | Yes (`6367f782...`) |

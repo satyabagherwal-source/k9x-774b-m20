@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T19:25:03.758Z",
-  "total_verified_learnings": 9445,
+  "last_updated": "2026-12-29T19:42:12.419Z",
+  "total_verified_learnings": 9446,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42511,
+  "total_items": 42520,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112610,10 +112610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "d9d08666",
-      "content_hash": "98f07362abeb8e6d2baa42eddbd99110d7c1d8a562c8c8aaf8fe7793180770e5",
+      "source_version": "aea06609",
+      "content_hash": "4e03ff7197522ceb6afc5f3be0c2a5345df1513718cd3f55449203eb7dcf2399",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T01:45:59.394Z"
+      "persisted_at": "2026-12-29T19:41:59.682Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy",
@@ -112634,10 +112634,10 @@
       "relative_path": "08_VERIFICATION/mitmproxy-mitmproxy-verification-protocol-empirical-defect-shield-for-mitmproxy-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy/mitmproxy",
       "repository": "mitmproxy/mitmproxy",
-      "source_version": "d9d08666",
-      "content_hash": "aa341b358fafe74089a229f4897595d7f73f3e2bb461d0ac79eff06bbf9d0668",
+      "source_version": "aea06609",
+      "content_hash": "a7a19095cc714125618ce07e68db433caf1dde97d88d1326abd276f123b652e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T01:45:59.865Z"
+      "persisted_at": "2026-12-29T19:42:00.136Z"
     },
     "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default": {
       "item_id": "candidate_directive-merge-pull-request-131190-from-groeneai-null-as-default-type-default",
@@ -112719,9 +112719,9 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ea7c35bd78f64e570b8fbdfdf09cd962b7c24bbf5247c13edfae3dac6668001",
+      "content_hash": "ee12776925dc882321be7b005998a1bfffb23309970dc6edd7d886c77bd026fd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T01:46:09.072Z"
+      "persisted_at": "2026-12-29T19:42:11.958Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mitmproxy-mitmproxy-learnings",
@@ -112743,9 +112743,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mitmproxy-mitmproxy-learnings",
       "repository": "mitmproxy-mitmproxy-learnings",
       "source_version": "HEAD",
-      "content_hash": "277c7768931dd24db255978ac0dccf4485be3bca5a48a49b7a553cf6c0060589",
+      "content_hash": "a468beba30a696bc466d1b76c244d86525369034b9e433115e3e2c8718e6f307",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T01:46:09.543Z"
+      "persisted_at": "2026-12-29T19:42:12.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -231917,8 +231917,8 @@
       "slug": "mitmproxy-mitmproxy",
       "platform": "github",
       "source_url": "https://github.com/mitmproxy/mitmproxy",
-      "source_version": "d9d08666",
-      "content_hash": "6588e67a8e904de6f7afcb296b3b29e1d45230755774f13151886caffb5ae73c",
+      "source_version": "aea06609",
+      "content_hash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
       "dossier_path": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
       "promoted_rules": [
@@ -232006,6 +232006,11 @@
           "number": 16350,
           "title": "focus jumping after a removal in reversed flow order",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16477,
+          "title": "console crashes on empty command results and flows without messages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232013,7 +232018,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T01:45:57.685Z",
+      "verified_at": "2026-12-29T19:41:57.970Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242338,8 +242343,8 @@
       "slug": "koderover-zadig",
       "platform": "github",
       "source_url": "https://github.com/koderover/zadig",
-      "source_version": "7eafba1f",
-      "content_hash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
+      "source_version": "18842098",
+      "content_hash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
       "dossier_path": "07_PROJECT_LEARNING/koderover-zadig-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/koderover-zadig-learnings.md",
       "promoted_rules": [
@@ -242427,6 +242432,11 @@
           "number": 15906,
           "title": "resolve recorded images with chart defaults",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16476,
+          "title": "optimize MongoDB indexes and dequeue completed skipped workflows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242434,7 +242444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T10:00:15.929Z",
+      "verified_at": "2026-12-29T19:41:51.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242500,10 +242510,10 @@
       "relative_path": "08_VERIFICATION/koderover-zadig-verification-protocol-empirical-defect-shield-for-koderover-zadi.md",
       "title": "Verification Protocol: Empirical Defect Shield for koderover/zadig",
       "repository": "koderover/zadig",
-      "source_version": "7eafba1f",
-      "content_hash": "9dff18df5757fed592afdca466e2f98cb15aac34e3840a33d01010e00614cb05",
+      "source_version": "18842098",
+      "content_hash": "ac499b0e06d616ff2740f78e7a013f175a218358e0f26a9c4fbd1272c2bf3c6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:00:17.717Z"
+      "persisted_at": "2026-12-29T19:41:53.778Z"
     },
     "learn-github-projectdiscovery-nuclei": {
       "learning_id": "learn-github-projectdiscovery-nuclei",
@@ -242971,9 +242981,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for koderover-zadig-learnings",
       "repository": "koderover-zadig-learnings",
       "source_version": "HEAD",
-      "content_hash": "9543fe350b4b415aa7aaa8f620426320de4773b24ffecd10e868dd04965a1b13",
+      "content_hash": "fd40c59d6e2f405af10b7278526a1d34cc4f62e1ba5607160d29f6743c3d3404",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T10:01:45.862Z"
+      "persisted_at": "2026-12-29T19:42:09.260Z"
     },
     "learn-huggingface-argmaxinc-whisperkit-coreml": {
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
@@ -263997,26 +264007,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/ynqa/jnv",
-      "source_version": "ade59514",
+      "source_url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "source_version": "73668669",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-29T17:17:19.682Z"
+      "verified_at": "2026-12-29T19:41:39.435Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YL9N-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4BVA-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "ynqa-jnv-learnings",
+      "repository": "thom-heinrich-piratecontextprotocol-learnings",
       "source_version": "HEAD",
-      "content_hash": "d67a6e8e49d67cc8f751a50545df3937397c5fffa38f465b384f29df7f4eb26e",
+      "content_hash": "df07160fe35397863bbf89d5c68ec0a02e3f59b55f8d777deb06d2c471939686",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T17:17:39.758Z"
+      "persisted_at": "2026-12-29T19:42:05.594Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -292434,10 +292444,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "repository": "koderover/zadig",
-      "source_version": "7eafba1f",
-      "content_hash": "08a74647e0c68a9aec81b10313ec3b20820f1a259548a8d344bbfaa6f24647c0",
+      "source_version": "18842098",
+      "content_hash": "009c1a737bc2c72d8c320fdff08b1add06d638c154bc93deb8e5945abbfd7d3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T10:00:17.332Z"
+      "persisted_at": "2026-12-29T19:41:53.332Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -292507,9 +292517,9 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "repository": "koderover-zadig-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3ff33b99146fdd1ff2e02a2e0b9ee513457ed26f91dc6cfafa157ed1df31737",
+      "content_hash": "204cf60e3da06d3772c3328f766043b44568fbda1ca9282cd86351d71b6b74d3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-25T10:01:45.410Z"
+      "persisted_at": "2026-12-29T19:42:08.804Z"
     },
     "learn-github-vitejs-vite": {
       "learning_id": "learn-github-vitejs-vite",
@@ -599656,6 +599666,139 @@
       "content_hash": "97aa8bf82d239e8dbb39e127d4da201cc56a9a26753a5068932678995237fe4c",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T19:25:02.735Z"
+    },
+    "learn-github-thom-heinrich-piratecontextprotocol": {
+      "learning_id": "learn-github-thom-heinrich-piratecontextprotocol",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "thom-heinrich/piratecontextprotocol",
+      "repository": "thom-heinrich/piratecontextprotocol",
+      "slug": "thom-heinrich-piratecontextprotocol",
+      "platform": "github",
+      "source_url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "source_version": "73668669",
+      "content_hash": "88f3b850c1c2783df7ec971d6f22cb70adb90ca3964eb28e86969b2848c5d647",
+      "dossier_path": "07_PROJECT_LEARNING/thom-heinrich-piratecontextprotocol-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/thom-heinrich-piratecontextprotocol-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7277,
+          "title": "Empirical Invariant Guard in README.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T19:41:39.435Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thom-heinrich-piratecontextprotocol-architecture-intelligence-thom-heinrich-pira.md",
+      "title": "Architecture Intelligence: thom-heinrich/piratecontextprotocol Core Invariants",
+      "repository": "thom-heinrich/piratecontextprotocol",
+      "source_version": "73668669",
+      "content_hash": "36912056a7a6bc9458a8541a1a54847713964514bdc10db4ac8401ea3b9cf147",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T19:41:41.073Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-thom-heinrich-piratecontextpro": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-thom-heinrich-piratecontextpro",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/thom-heinrich-piratecontextprotocol-learnings-verification-protocol-empirical-de.md",
+      "title": "Verification Protocol: Empirical Defect Shield for thom-heinrich-piratecontextprotocol-learnings",
+      "repository": "thom-heinrich-piratecontextprotocol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fca87cbd1ba487375b3e2faa5a4e6c549af786f118665a88288556602d56286d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T19:42:06.562Z"
+    },
+    "rule-16476": {
+      "learning_id": "rule-16476",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16476,
+      "title": "optimize MongoDB indexes and dequeue completed skipped workflows",
+      "source_url": "https://github.com/koderover/zadig",
+      "source_version": "18842098",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:41:51.639Z"
+    },
+    "candidate_directive-optimize-mongodb-indexes-and-dequeue-completed-skipped-workflows": {
+      "item_id": "candidate_directive-optimize-mongodb-indexes-and-dequeue-completed-skipped-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4212-optimize-mongodb-indexes-and-dequeue-completed-skipped-workflows.md",
+      "title": "optimize MongoDB indexes and dequeue completed skipped workflows",
+      "repository": "koderover/zadig",
+      "source_version": "18842098",
+      "content_hash": "4295975e5545695c9e69f41a8726ccc072ecfde54046d8d3517f56caadb8d5fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T19:41:52.839Z"
+    },
+    "rule-16477": {
+      "learning_id": "rule-16477",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16477,
+      "title": "console crashes on empty command results and flows without messages",
+      "source_url": "https://github.com/mitmproxy/mitmproxy",
+      "source_version": "aea06609",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T19:41:57.970Z"
+    },
+    "candidate_directive-console-crashes-on-empty-command-results-and-flows-without-messages": {
+      "item_id": "candidate_directive-console-crashes-on-empty-command-results-and-flows-without-messages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4GDI-console-crashes-on-empty-command-results-and-flows-without-messages.md",
+      "title": "console crashes on empty command results and flows without messages",
+      "repository": "mitmproxy-mitmproxy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f5458c320d77adbf2d2474fe3478679decf0603da576d30cdf2a7fac6934a2b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T19:42:11.431Z"
+    },
+    "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv": {
+      "item_id": "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thom-heinrich-piratecontextprotocol-learnings-architecture-intelligence-thom-hei.md",
+      "title": "Architecture Intelligence: thom-heinrich-piratecontextprotocol-learnings Core Invariants",
+      "repository": "thom-heinrich-piratecontextprotocol-learnings",
+      "source_version": "HEAD",
+      "content_hash": "abd994d22b99b1c399994196695d5b0dfaabd70884bf633dfd54c5be53e0970f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T19:42:06.105Z"
+    },
+    "candidate_directive-workflow-optimize-mongodb-indexes-and-dequeue-completed-skipped-workflows": {
+      "item_id": "candidate_directive-workflow-optimize-mongodb-indexes-and-dequeue-completed-skipped-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DYF-workflow-optimize-mongodb-indexes-and-dequeue-completed-skipped-workflows.md",
+      "title": "workflow): optimize MongoDB indexes and dequeue completed skipped workflows",
+      "repository": "koderover-zadig-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b76be5d76a50db99eb196394fa88ac0bf386ceec39a9ad8f4cf4d9f017cb6b59",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-29T19:42:08.296Z"
     }
   },
   "ai-builder-brain": {

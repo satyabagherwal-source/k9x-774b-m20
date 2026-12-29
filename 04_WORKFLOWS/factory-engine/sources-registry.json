@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T19:24:10.745Z",
-    "lastVerified": "2026-12-29T19:24:10.745Z",
+    "lastChecked": "2026-12-29T19:42:03.112Z",
+    "lastVerified": "2026-12-29T19:42:03.112Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T18:27:52.681Z",
+    "lastChecked": "2026-12-29T19:41:54.424Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T18:27:52.681Z"
+    "lastVerified": "2026-12-29T19:41:54.424Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1920,9 +1920,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-28T06:06:38.661Z",
+    "lastChecked": "2026-12-29T19:41:51.614Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-28T06:06:38.661Z"
+    "lastVerified": "2026-12-29T19:41:51.614Z"
   },
   "unhappychoice-gitlogue": {
     "name": "unhappychoice/gitlogue",
@@ -2047,22 +2047,21 @@
     "revisionIdentifier": "394db87f"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy",
+    "name": "mitmproxy/mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-29T10:17:10.057Z",
-    "lastVerified": "2026-12-29T10:17:10.057Z",
+    "lastChecked": "2026-12-29T19:41:56.098Z",
+    "lastVerified": "2026-12-29T19:41:56.098Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "6588e67a8e904de6f7afcb296b3b29e1d45230755774f13151886caffb5ae73c",
+    "contentHash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d9d08666"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -3337,11 +3336,21 @@
     "lastVerified": "2026-12-27T00:05:01.409Z"
   },
   "koderover-zadig": {
-    "name": "zadig",
+    "name": "koderover/zadig",
     "officialUrl": "https://github.com/koderover/zadig",
-    "lastChecked": "2026-12-28T10:02:22.816Z",
-    "revisionIdentifier": "7eafba1f",
-    "lastVerified": "2026-12-28T10:02:22.816Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T19:41:49.769Z",
+    "lastVerified": "2026-12-29T19:41:49.769Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "doobidoo-mcp-memory-service": {
     "name": "doobidoo/mcp-memory-service",
@@ -11073,5 +11082,36 @@
     "lastChecked": "2026-12-29T19:23:47.432Z",
     "revisionIdentifier": "e72164ce",
     "lastVerified": "2026-12-29T19:23:47.432Z"
+  },
+  "thom-heinrich-piratecontextprotocol": {
+    "name": "thom-heinrich/piratecontextprotocol",
+    "officialUrl": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-29T19:41:38.065Z",
+    "lastVerified": "2026-12-29T19:41:38.065Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-thom-heinrich-piratecontextprotocol",
+    "contentHash": "88f3b850c1c2783df7ec971d6f22cb70adb90ca3964eb28e86969b2848c5d647",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "evanw-esbuild": {
+    "name": "esbuild",
+    "officialUrl": "https://github.com/evanw/esbuild",
+    "lastChecked": "2026-12-29T19:41:42.119Z",
+    "revisionIdentifier": "f6058f83",
+    "lastVerified": "2026-12-29T19:41:42.119Z"
+  },
+  "shpigford-chops": {
+    "name": "chops",
+    "officialUrl": "https://github.com/Shpigford/chops",
+    "lastChecked": "2026-12-29T19:41:44.303Z",
+    "revisionIdentifier": "9d379d58",
+    "lastVerified": "2026-12-29T19:41:44.303Z"
   }
 }

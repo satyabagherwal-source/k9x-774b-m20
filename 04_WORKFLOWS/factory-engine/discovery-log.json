@@ -25327,5 +25327,20 @@
     "downloads": 7776,
     "qualityScore": 4910,
     "discoveredAt": "2026-12-29T18:46:03.299Z"
+  },
+  {
+    "name": "piratecontextprotocol",
+    "fullName": "thom-heinrich/piratecontextprotocol",
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.",
+    "stars": 1923,
+    "forks": 95,
+    "openIssues": 3,
+    "language": "Python",
+    "qualityScore": 1146,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-29T19:37:55.012Z"
   }
 ]

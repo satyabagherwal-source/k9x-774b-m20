@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T01:46:08.389Z",
+  "timestamp": "2026-12-29T19:42:11.189Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T01:46:08.389Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T19:42:11.189Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mitmproxy-mitmproxy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `d9d08666`  
+> **Source Version**: `aea06609`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T01:45:56.049Z  
+> **Timestamp**: 2026-12-29T19:41:56.105Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T01:45:55.926Z  
+> **Harvest Timestamp**: 2026-12-29T19:41:56.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 48172 stars
+- **Stars / Engagement**: 48191 stars
 
 ---
 
@@ -1336,13 +1336,15 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8759** (2026-12-29): **Fix console crashes on empty command results and flows without messages**
+  *Symptoms*: #### Description  Two actions in the console raise an `IndexError` when a list is empty:  - Running a command that returns an empty list, for example `:cut @all request.host` with no flows. It now opens an empty data viewer. - Listing the edit options (`console.edit.focus.options`) for a TCP, UDP or WebSocket flow that has no messages yet. The message option is now left out, and the others, such as `comment`, still work.  The new tests cover both cases and fail without the change.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for the review! I used your version of the `vals` block and split the changelog entry in two.  You're right about the WebSocket assertion. That option only shows up when the message has an interactive view, so the old check could never fail. The test now uses a MsgPack message, checks that the option is offered, then clears the messages and checks that it's gone. All three cases fail without the fix.  Codecov was missing the lines for flows that do have messages, and the same test covers those now. 
+
 - **Issue #8758** (2026-12-28): **Treat Connection header options as case-insensitive**
   *Symptoms*: #### Description  `connection_close()` compares the `Connection` header with lowercase `close` and `keep-alive`, so other spellings are ignored:  - `Connection: Close` on HTTP/1.1 is treated as persistent. - `Connection: Keep-Alive` on HTTP/1.0 is treated as close.  RFC 9110, section 7.6.1 says connection options are case-insensitive. This lowercases them before the comparison.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
   **Post-Mortem & Fix Analysis**:
   > LGTM 🚀 
-
-- **Issue #8755** (2026-12-27): **Return "time" from view.order before the order is changed**
-  *Symptoms*: #### Description  Fixes #8754.  `view.order` returned an empty string until the order was changed, because `default_order` and `orders["time"]` were two different objects. `orders["time"]` now uses `default_order`.  I added an assert to `test_orders`. It fails without the fix and passes with it, and `tox -e lint` passes. `test_integration` in the console tests fails on my Windows machine both with and without this change.  AI use: Github Copilot (GPT and Claude) reviewed these changes and helped with the code.  #### Checklist   - [x] I have updated tests where applicable.  - [x] I have added an entry to the CHANGELOG. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1359,97 +1361,177 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9d08666` (2026-12-28)
-**Commit Message**: Fix focus jumping after a removal in reversed flow order (#8732)
+### Incident Patch 1: `aea06609` (2026-12-29)
+**Commit Message**: Fix console crashes on empty command results and flows without messages (#8759)
 
-* Fix focus jumping after a removal in reversed flow order
+* Fix console crashes on empty command results and flows without messages
 
 * [autofix.ci] apply automated fixes
 
+* test the edit options of flows with messages
+
+* address review: simplify the data viewer and check the websocket option
+
+* create the flows inside the test
+
 ---------
 
-Co-authored-by: Harith Nabil <[REDACTED_EMAIL]>
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-Co-authored-by: Matteo Luppi <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -25,6 +25,9 @@
- - Fix curl exports of URLs that contain brackets or braces, such as `?filter[name]=foo` or `?id={1,2}`.
-   curl treated them as glob patterns and failed or sent different requests.
-   ([#8753](https://github.com/mitmproxy/mitmproxy/pull/8753), @naitik2608)
-+- Console: Fix the focus jumping to a distant flow when the focused flow is deleted while the flow
-+  list order is reversed.
-+  ([#8732](https://github.com/mitmproxy/mitmproxy/pull/8732), @harithnabilf)
+@@ -28,6 +28,11 @@
+ - Console: Fix the focus jumping to a distant flow when the focused flow is deleted while the flow
+   list order is reversed.
+   ([#8732](https://github.com/mitmproxy/mitmproxy/pull/8732), @harithnabilf)
++- Console: Fix a crash when a command returns an empty list, such as `cut` with a filter that matches
++  no flows.
++  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
++- Console: Fix a crash when editing a TCP, UDP or WebSocket flow that has no messages yet.
++  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
  - Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
    ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
  
 ```
 
-**File**: `mitmproxy/addons/view.py` (modified, +2/-2)
+**File**: `mitmproxy/tools/console/consoleaddons.py` (modified, +7/-5)
 ```diff
-@@ -437,7 +437,7 @@ def remove(self, flows: Sequence[mitmproxy.flow.Flow]) -> None:
-                 if f in self._view:
-                     # We manually pass the index here because multiple flows may have the same
-                     # sorting key, and we cannot reconstruct the index from that.
--                    idx = self._view.index(f)
-+                    idx = self.index(f)
-                     self._view.remove(f)
-                     self.sig_view_remove.send(flow=f, index=idx)
-                 del self._store[f.id]
-@@ -652,7 +652,7 @@ def update(self, flows: Sequence[mitmproxy.flow.Flow]) -> None:
-                         self.sig_view_update.send(flow=f)
-                 else:
-                     try:
--                        idx = self._view.index(f)
-+                        idx = self.index(f)
-                     except ValueError:
-                         pass  # The value was not in the view
-                     else:
+@@ -422,11 +422,13 @@ def add_message_edit_option(
+             raise exceptions.CommandError("No flow selected.")
+ 
+         if isinstance(flow, tcp.TCPFlow):
+-            focus_options.append("tcp-message")
+-            add_message_edit_option("tcp-message", flow.messages[-1])
++            if flow.messages:
++                focus_options.append("tcp-message")
++                add_message_edit_option("tcp-message", flow.messages[-1])
+         elif isinstance(flow, udp.UDPFlow):
+-            focus_options.append("udp-message")
+-            add_message_edit_option("udp-message", flow.messages[-1])
++            if flow.messages:
++                focus_options.append("udp-message")
++                add_message_edit_option("udp-message", flow.messages[-1])
+         elif isinstance(flow, http.HTTPFlow):
+             focus_options.extend(
+                 [
+@@ -448,7 +450,7 @@ def add_message_edit_option(
+             )
+             add_message_edit_option("request-body", flow.request)
+             add_message_edit_option("response-body", flow.response)
+-            if flow.websocket:
++            if flow.websocket and flow.websocket.messages:
+                 add_message_edit_option(
+                     "websocket-message", flow.websocket.messages[-1]
+                 )
 ```
 
-**File**: `test/mitmproxy/addons/test_view.py` (modified, +24/-0)
+**File**: `mitmproxy/tools/console/grideditor/editors.py` (modified, +8/-3)
 ```diff
-@@ -635,6 +635,30 @@ def test_focus():
-     assert f.index is None
+@@ -207,10 +207,15 @@ def __init__(
+             # Whatever vals is, make it a list of rows containing lists of column values.
+             if not isinstance(vals, list):
+                 vals = [vals]
+-            if not isinstance(vals[0], list):
+-                vals = [[i] for i in vals]
++            if not vals:
++                # An empty result has no row to count columns from.
++                # Use a single empty column so the grid still renders.
++                self.columns = [col_viewany.Column("")]
++            else:
++                if not isinstance(vals[0], list):
++                    vals = [[i] for i in vals]
++                self.columns = [col_viewany.Column("")] * len(vals[0])
+ 
+-            self.columns = [col_viewany.Column("")] * len(vals[0])
+         super().__init__(master, vals, self.callback)
+ 
+     def callback(self, vals):
+```
+
+**File**: `test/mitmproxy/tools/console/test_flowview.py` (modified, +33/-2)
+```diff
+@@ -1,10 +1,15 @@
+ import sys
+ from unittest import mock
+ 
++import pytest
++
+ from mitmproxy import http
+ from mitmproxy.test import tflow
+ from mitmproxy.tools.console.flowview import FlowDetails
+ 
++MSGPACK_WITH_TRUE = b"\x81\xa5hello\xc3"
++MSGPACK_WITH_FALSE = b"\x81\xa5hello\xc2"
++
+ 
+ async def test_flowview(console):
+     for f in tflow.tflows():
+@@ -19,8 +24,6 @@ def _edit(data: str) -> str:
  
  
-+@pytest.mark.parametrize("order_reversed", [False, True])
-+def test_focus_after_removal(order_reversed):
-+    v = view.View()
-+    v.add([tft(start=i) for i in range(6)])
-+    v.set_reversed(order_reversed)
-+    flows = list(v)
+ async def test_edit(console, monkeypatch, caplog):
+-    MSGPACK_WITH_TRUE = b"\x81\xa5hello\xc3"
+-    MSGPACK_WITH_FALSE = b"\x81\xa5hello\xc2"
+     f = tflow.tflow(
+         req=http.Request.make(
+             "POST",
+@@ -37,6 +40,34 @@ async def test_edit(console, monkeypatch, caplog):
+     assert f.request.content == MSGPACK_WITH_FALSE
+ 
+ 
++@pytest.mark.parametrize(
++    "make_flow, message_option",
++    [
++        (tflow.ttcpflow, "tcp-message"),
++        (tflow.tudpflow, "udp-message"),
++        (tflow.twebsocketflow, "websocket-message"),
++    ],
++)
++async def test_edit_options_messages(console, make_flow, message_option):
++    f = make_flow()
 +
-+    # Deleting the focused flow moves the focus to the flow below it.
-+    v.focus.flow = flows[1]
-+    v.remove([flows[1]])
-+    assert v.focus.flow is flows[2]
++    def has_message_option() -> bool:
++        options = console.commands.execute("console.edit.focus.options")
++        assert "comment" in options
++        return any(option.startswith(message_option) for option in options)
 +
-+    # The same applies if the focused flow no longer matches the filter.
-+    v.set_filter(flowfilter.parse("!~marked"))
-+    flows[2].marked = ":default:"
-+    v.update([flows[2]])
-+    assert v.focus.flow is flows[3]
++    message_holder = getattr(f, "websocket", None) or f
++    # WebSocket messages are only offered if they have an interactive view.
++    message_holder.messages[-1].content = MSGPACK_WITH_TRUE
++    await console.load_flow(f)
++    console.type("<enter>")
++    console.commands.execute("console.flowview.mode.set msgpack")
++    assert has_message_option()
 +
-+    # There is nothing below the last flow, so the focus moves up.
-+    v.focus.flow = flows[5]
-+    v.remove([flows[5]])
-+    assert v.focus.flow is flows[4]
++    message_holder.messages.clear()
++    assert not has_message_option()
 +
 +
- def test_settings():
-     v = view.View()
-     f = tft()
+ async def test_content_missing_returns_error(console):
+     # message.raw_content is None -> expect "[content missing]" error text
+     f_missing = tflow.tflow(
+```
+
+**File**: `test/mitmproxy/tools/console/test_integration.py` (modified, +5/-0)
+```diff
+@@ -20,3 +20,8 @@ def test_keybindings_home_end(console):
+ def test_replay_count(console):
+     console.type(":replay.server.count<enter>")
+     assert "Data viewer" in console.screen_contents()
++
++
++def test_command_returning_empty_list(console):
++    console.type(":cut @all request.host<enter>")
++    assert "Data viewer" in console.screen_contents()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8759** (2026-12-29): Fix console crashes on empty command results and flows without messages (@ebubekirrcihangirr6060)
 - **PR #8758** (2026-12-28): Treat Connection header options as case-insensitive (@ebubekirrcihangirr6060)
 - **PR #8755** (2026-12-27): Return "time" from view.order before the order is changed (@DagaVedant)
 - **PR #8753** (2026-12-26): Fix curl export of URLs with brackets or braces (@naitik2608)
 - **PR #8752** (2026-12-26): console: highlight the focused row in the flow list (@SICG1)
 - **PR #8745** (closed): Fix HttpLayer.connections leaking entries for closed connections (@akshaytheflash)
-- **PR #8740** (2026-12-26): Pad the Magisk certificate subject hash to 8 digits (@ebubekirrcihangirr6060)
 
 ---
 
@@ -1469,13 +1551,13 @@ Co-authored-by: Matteo Luppi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. focus jumping after a removal in reversed flow order
+## X. console crashes on empty command results and flows without messages
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9d08666`: focus jumping after a removal in reversed flow order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aea06609`: console crashes on empty command results and flows without messages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1483,9 +1565,11 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Console: Fix the focus jumping to a distant flow when the focused flow is deleted while the flow
-  list order is reversed.
-  ([#8732](https://github.com/mitmproxy/mitmproxy/pull/8732), @harithnabilf)
+- Console: Fix a crash when a command returns an empty list, such as `cut` with a filter that matches
+  no flows.
+  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
+- Console: Fix a crash when editing a TCP, UDP or WebSocket flow that has no messages yet.
+  ([#8759](https://github.com/mitmproxy/mitmproxy/pull/8759), @ebubekirrcihangirr6060)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1495,7 +1579,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9d08666` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aea06609` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

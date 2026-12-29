@@ -22670,3 +22670,6 @@ Every entry in this ledger must capture:
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `47667792` | Multi-dimensional audit evidence | 2026-12-29T19:24:01.832Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `6f56438d` | Multi-dimensional audit evidence | 2026-12-29T19:24:06.129Z |
 | `learn-dom-d-f0734c3b` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-29T19:24:51.587Z |
+| `learn-github-thom-heinrich-piratecontextprotocol` | `https://github.com/thom-heinrich/piratecontextprotocol` | `73668669` | Multi-dimensional audit evidence | 2026-12-29T19:41:39.976Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `18842098` | Multi-dimensional audit evidence | 2026-12-29T19:41:52.266Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `aea06609` | Multi-dimensional audit evidence | 2026-12-29T19:41:58.599Z |

@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "d9d08666",
+    "sourceVersion": "aea06609",
     "license": "MIT",
-    "contentHash": "6588e67a8e904de6f7afcb296b3b29e1d45230755774f13151886caffb5ae73c",
-    "lastHarvestedAt": "2026-12-29T01:45:58.332Z",
+    "contentHash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
+    "lastHarvestedAt": "2026-12-29T19:41:58.599Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "7eafba1f",
+    "sourceVersion": "18842098",
     "license": "NOASSERTION",
-    "contentHash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
-    "lastHarvestedAt": "2026-12-25T10:00:16.480Z",
+    "contentHash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
+    "lastHarvestedAt": "2026-12-29T19:41:52.266Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -15738,5 +15738,15 @@
     "contentHash": "daee2a0e4d8f6aefe7b3c6b482b813b7788f77a5f95814451facce4b84c1a275",
     "lastHarvestedAt": "2026-12-29T18:48:18.458Z",
     "learningId": "learn-huggingface-inclusionai-agent-venus-35ba3b"
+  },
+  "thom-heinrich-piratecontextprotocol": {
+    "repository": "thom-heinrich/piratecontextprotocol",
+    "platform": "github",
+    "sourceUrl": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "sourceVersion": "73668669",
+    "license": "MIT",
+    "contentHash": "88f3b850c1c2783df7ec971d6f22cb70adb90ca3964eb28e86969b2848c5d647",
+    "lastHarvestedAt": "2026-12-29T19:41:39.976Z",
+    "learningId": "learn-github-thom-heinrich-piratecontextprotocol"
   }
 }

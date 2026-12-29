@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T19:24:06.140Z",
-  "total_cycles_completed": 21222,
-  "total_learnings_persisted": 21222,
-  "total_rules_promoted": 17815,
+  "last_updated": "2026-12-29T19:41:58.609Z",
+  "total_cycles_completed": 21225,
+  "total_learnings_persisted": 21225,
+  "total_rules_promoted": 17818,
   "history": [
-    {
-      "timestamp": "2026-12-28T18:46:01.863Z",
-      "repository": "authelia/authelia",
-      "learningId": "learn-github-authelia-authelia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T19:02:54.753Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T19:03:03.044Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T19:03:05.791Z",
       "repository": "MaterializeInc/materialize",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T19:24:06.140Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T19:41:39.986Z",
+      "repository": "thom-heinrich/piratecontextprotocol",
+      "learningId": "learn-github-thom-heinrich-piratecontextprotocol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T19:41:52.277Z",
+      "repository": "koderover/zadig",
+      "learningId": "learn-github-koderover-zadig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T19:41:58.609Z",
+      "repository": "mitmproxy/mitmproxy",
+      "learningId": "learn-github-mitmproxy-mitmproxy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

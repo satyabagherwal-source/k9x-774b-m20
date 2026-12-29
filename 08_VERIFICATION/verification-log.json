@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-E3A8",
-    "timestamp": "2026-12-27T01:34:35.552Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "77f7c475f17ff46a439ebebf81128a79aba6f4a9b947e1324581fbd13c702c9b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-E55I",
-    "timestamp": "2026-12-27T01:34:37.974Z",
-    "repository": "argoproj/argo-events",
-    "learningId": "learn-github-argoproj-argo-events",
-    "contentHash": "2f39853c3bbe4fddfe8a6aebbfaf82f729f0aee7f08942796b9203b59853c097",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-YO7B",
-    "timestamp": "2026-12-27T01:50:35.783Z",
-    "repository": "Comfy-Org/MiniMax-H3",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "7ca0aa2429f7004f6d3d6115c86db06fc6e8a6ae6acbaf0e7e974cc07d9039f9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-YZJE",
     "timestamp": "2026-12-27T01:50:50.474Z",
     "repository": "pixeltable/pixeltable",
@@ -7490,6 +7445,51 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "ecabb0fe61d684b55690190631d6f640b51c35c743dea6853aa6be4fa1b24ee9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-3S3L",
+    "timestamp": "2026-12-29T19:41:39.969Z",
+    "repository": "thom-heinrich/piratecontextprotocol",
+    "learningId": "learn-github-thom-heinrich-piratecontextprotocol",
+    "contentHash": "88f3b850c1c2783df7ec971d6f22cb70adb90ca3964eb28e86969b2848c5d647",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-41KZ",
+    "timestamp": "2026-12-29T19:41:52.259Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-46GW",
+    "timestamp": "2026-12-29T19:41:58.592Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

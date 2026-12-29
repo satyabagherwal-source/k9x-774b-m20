@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T19:24:08.424Z",
+  "last_updated": "2026-12-29T19:41:58.614Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "6588e67a8e904de6f7afcb296b3b29e1d45230755774f13151886caffb5ae73c",
-      "verified_at": "2026-12-29T01:45:58.344Z",
+      "content_hash": "6367f782177907d5def9960e46d6828ce58df234e389ee020ca68537278e41fc",
+      "verified_at": "2026-12-29T19:41:58.613Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T01:45:58.344Z"
+      "last_updated": "2026-12-29T19:41:58.613Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -5571,14 +5571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "2ded0a8251e3cb548a3e532c03316452f877413539def8042e151f3b78c25d44",
-      "verified_at": "2026-12-25T10:00:16.491Z",
+      "content_hash": "4d4ab654056d791f675b00c991b12757c3160d2aeff7d2f24b00887fe51db9dd",
+      "verified_at": "2026-12-29T19:41:52.281Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T10:00:16.491Z"
+      "last_updated": "2026-12-29T19:41:52.281Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -23819,6 +23819,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T18:48:18.471Z"
+    },
+    "thom-heinrich/piratecontextprotocol": {
+      "repository": "thom-heinrich/piratecontextprotocol",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-thom-heinrich-piratecontextprotocol",
+      "content_hash": "88f3b850c1c2783df7ec971d6f22cb70adb90ca3964eb28e86969b2848c5d647",
+      "verified_at": "2026-12-29T19:41:39.990Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T19:41:39.990Z"
     }
   },
   "repos": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-25T10:01:44.749Z",
+  "timestamp": "2026-12-29T19:42:08.058Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-koderover-zadig-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [koderover-zadig-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-25T10:01:44.749Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T19:42:08.058Z`  
 > **Learning ID**: `LEARN-EVO-koderover-zadig-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source**: github ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
-> **Source Version**: `7eafba1f`  
+> **Source Version**: `18842098`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T10:00:14.614Z  
+> **Timestamp**: 2026-12-29T19:41:49.776Z  
 > **Learning ID**: `learn-github-koderover-zadig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T09:55:13.705Z  
+> **Harvest Timestamp**: 2026-12-29T19:41:49.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zadig: An AI-powered, cloud-native, distributed DevOps platform designed for developers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3302 stars
+- **Stars / Engagement**: 3309 stars
 
 ---
 
@@ -1227,415 +1227,249 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7eafba1f` (2026-12-25)
-**Commit Message**: fix(helm): resolve recorded images with chart defaults (#5166)
+### Incident Patch 1: `18842098` (2026-12-29)
+**Commit Message**: fix(workflow): optimize MongoDB indexes and dequeue completed skipped workflows (#5177)
 
-* fix(helm): resolve recorded images with chart defaults
+* fix(workflow): optimize MongoDB indexes and queue cleanup
 
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
-* fix(helm): fail workflow jobs with missing chart configuration
+* fix(workflow): drop redundant task indexes after index creation
 
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
-
-* fix(helm): centralize chart values access for service templates
-
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
+Signed-off-by: Patrick Zhao <[REDACTED_EMAIL]>
 
-**File**: `pkg/microservice/aslan/core/common/repository/models/service.go` (modified, +10/-0)
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/job_info.go` (modified, +8/-0)
 ```diff
-@@ -343,6 +343,16 @@ func (Service) TableName() string {
- 	return "template_service"
+@@ -52,6 +52,14 @@ func (c *JobInfoColl) EnsureIndex(ctx context.Context) error {
+ 			},
+ 			Options: options.Index().SetUnique(false),
+ 		},
++		{
++			Keys: bson.D{
++				bson.E{Key: "workflow_name", Value: 1},
++				bson.E{Key: "type", Value: 1},
++				bson.E{Key: "task_id", Value: -1},
++			},
++			Options: options.Index().SetUnique(false),
++		},
+ 	}
+ 
+ 	_, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx))
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/vm/vm_job.go` (modified, +8/-0)
+```diff
+@@ -63,6 +63,14 @@ func (c *VMJobColl) EnsureIndex(ctx context.Context) error {
+ 			},
+ 			Options: options.Index().SetUnique(false),
+ 		},
++		{
++			Keys: bson.D{
++				bson.E{Key: "workflow_name", Value: 1},
++				bson.E{Key: "task_id", Value: 1},
++				bson.E{Key: "job_name", Value: 1},
++			},
++			Options: options.Index().SetUnique(false),
++		},
+ 	}
+ 
+ 	_, err := c.Indexes().CreateMany(ctx, indexes, mongotool.CreateIndexOptions(ctx))
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_queue.go` (modified, +10/-7)
+```diff
+@@ -50,16 +50,19 @@ func (c *WorkflowQueueColl) GetCollectionName() string {
  }
  
-+func (svc *Service) GetHelmChartValues() (string, error) {
-+	if svc == nil {
-+		return "", fmt.Errorf("Helm service template is nil")
+ func (c *WorkflowQueueColl) EnsureIndex(ctx context.Context) error {
+-	mod := mongo.IndexModel{
+-		Keys: bson.D{
+-			bson.E{Key: "task_id", Value: 1},
+-			bson.E{Key: "workflow_name", Value: 1},
+-			bson.E{Key: "create_time", Value: 1},
++	mod := []mongo.IndexModel{
++		{
++			Keys: bson.D{
++				bson.E{Key: "task_id", Value: 1},
++				bson.E{Key: "workflow_name", Value: 1},
++				bson.E{Key: "create_time", Value: 1},
++			},
++			Options: options.Index().SetUnique(true),
+ 		},
+-		Options: options.Index().SetUnique(true),
++		{Keys: bson.M{"create_time": 1}},
+ 	}
+ 
+-	_, err := c.Indexes().CreateOne(ctx, mod, mongotool.CreateIndexOptions(ctx))
++	_, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx))
+ 
+ 	return err
+ }
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_task_v4.go` (modified, +19/-2)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/config"
+ 	"github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/models"
++	"github.com/koderover/zadig/v2/pkg/tool/log"
+ 	mongotool "github.com/koderover/zadig/v2/pkg/tool/mongo"
+ )
+ 
+@@ -97,6 +98,7 @@ func (c *WorkflowTaskv4Coll) EnsureIndex(ctx context.Context) error {
+ 				bson.E{Key: "is_archived", Value: 1},
+ 				bson.E{Key: "is_deleted", Value: 1},
+ 				bson.E{Key: "create_time", Value: 1},
++				bson.E{Key: "project_name", Value: 1},
+ 			},
+ 			Options: options.Index().SetUnique(false),
+ 		},
+@@ -112,9 +114,24 @@ func (c *WorkflowTaskv4Coll) EnsureIndex(ctx context.Context) error {
+ 		},
+ 	}
+ 
+-	_, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx))
++	if _, err := c.Indexes().CreateMany(ctx, mod, mongotool.CreateIndexOptions(ctx)); err != nil {
++		return err
 +	}
-+	if svc.HelmChart == nil {
-+		return "", fmt.Errorf("service %s/%s revision %d has no Helm Chart configuration", svc.ProductName, svc.ServiceName, svc.Revision)
+ 
+-	return err
++	for _, name := range []string{
++		"workflow_name_1_is_archived_1_is_deleted_1",
++		"workflow_name_1_is_archived_1_is_deleted_1_create_time_1",
++	} {
++		if _, err := c.Indexes().DropOne(ctx, name); err != nil && !isIndexNotFound(err) {
++			log.Warnf("failed to drop workflow_task index %s: %v", name, err)
++		}
 +	}
-+	return svc.HelmChart.ValuesYaml, nil
++	return nil
 +}
 +
- func (svc *Service) GetHelmCreateFrom() (*CreateFromChartTemplate, error) {
- 	if svc.CreateFrom == nil {
- 		return nil, fmt.Errorf("service %s, create_from is nil", svc.ServiceName)
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/helm/helm.go` (modified, +9/-3)
-```diff
-@@ -623,10 +623,11 @@ func MergeHelmContainers(current, templates []*commonmodels.Container) []*common
++func isIndexNotFound(err error) bool {
++	var cmdErr mongo.CommandError
++	return errors.As(err, &cmdErr) && cmdErr.Code == 27
  }
  
- // GeneMergedValues generate values.yaml used to install or upgrade helm chart, like param in after option -f
-+// chartValues: default values from the selected chart, used only to resolve recorded images
- // defaultValues: global values yaml
- // productSvc: environment service, contains service's values yaml, override kvs and zadig recorded containers. And productSvc will be updated with correct image and values yaml in this function
- // images: ovrride images, used to deploy image feature in workflow and update container image feature in environment
--func (s *HelmDeployService) GenMergedValues(productSvc *commonmodels.ProductService, defaultValues string, images []string) (string, error) {
-+func (s *HelmDeployService) GenMergedValues(productSvc *commonmodels.ProductService, chartValues, defaultValues string, images []string) (string, error) {
- 	envValuesYaml := productSvc.GetServiceRender().GetOverrideYaml()
- 	overrideKVs := productSvc.GetServiceRender().OverrideValues
- 
-@@ -715,9 +716,14 @@ func (s *HelmDeployService) GenMergedValues(productSvc *commonmodels.ProductServ
- 		return "", fmt.Errorf("failed to merge override values, err: %s", err)
- 	}
- 
--	// 4. update container image in productSvc
-+	// 4. Resolve recorded images from the same defaults and overrides as Helm.
-+	// Keep chart defaults out of persisted overrides and the returned deployment values.
-+	fullValuesYaml, err := s.GeneFullValues(chartValues, finalValuesYaml)
-+	if err != nil {
-+		return "", err
+ func (c *WorkflowTaskv4Coll) Create(obj *models.WorkflowTask) (string, error) {
+```
+
+**File**: `pkg/microservice/aslan/core/common/repository/mongodb/workflow_task_v4_test.go` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++package mongodb
++
++import (
++	"context"
++	"testing"
++
++	"go.mongodb.org/mongo-driver/mongo"
++)
++
++func TestIsIndexNotFound(t *testing.T) {
++	if !isIndexNotFound(mongo.CommandError{Code: 27}) {
++		t.Fatal("missing index should be ignored")
 +	}
- 	valuesMap = make(map[string]interface{})
--	err = yaml.Unmarshal([]byte(finalValuesYaml), &valuesMap)
-+	err = yaml.Unmarshal([]byte(fullValuesYaml), &valuesMap)
++	if isIndexNotFound(mongo.CommandError{Code: 13}) || isIndexNotFound(context.DeadlineExceeded) {
++		t.Fatal("permission errors and timeouts must be logged")
++	}
++}
+```
+
+**File**: `pkg/microservice/aslan/core/common/service/workflowcontroller/queue_test.go` (modified, +15/-0)
+```diff
+@@ -45,3 +45,18 @@ func TestDispatchSlotsWithDynamicConcurrency(t *testing.T) {
+ 		t.Fatalf("dispatchSlots(50, %d) = %d; want %d", globalUsed, got, workflowTaskSenderBatchSize)
+ 	}
+ }
++
++func TestShouldDequeueSkippedWorkflow(t *testing.T) {
++	task := &commonmodels.WorkflowTask{Status: config.StatusSkipped}
++	if shouldDequeueWorkflow(task) {
++		t.Fatal("skipped workflow must remain queued until the final update")
++	}
++	task.EndTime = 1
++	if !shouldDequeueWorkflow(task) {
++		t.Fatal("completed skipped workflow must leave the queue")
++	}
++	task.Status = config.StatusRunning
++	if shouldDequeueWorkflow(task) {
++		t.Fatal("running workflow must remain queued")
++	}
++}
+```
+
+**File**: `pkg/microservice/aslan/core/common/service/workflowcontroller/workflow.go` (modified, +23/-5)
+```diff
+@@ -559,6 +559,16 @@ func updateworkflowStatus(workflow *commonmodels.WorkflowTask) {
+ 	workflow.Status = workflowStatus
+ }
+ 
++func shouldDequeueWorkflow(task *commonmodels.WorkflowTask) bool {
++	switch task.Status {
++	case config.StatusPassed, config.StatusFailed, config.StatusTimeout, config.StatusCancelled, config.StatusReject, config.StatusPause:
++		return true
++	case config.StatusSkipped:
++		return task.EndTime > 0
++	}
++	return false
++}
++
+ func (c *workflowCtl) updateWorkflowTask() {
+ 	taskInColl, err := commonrepo.NewworkflowTaskv4Coll().Find(c.workflowTask.WorkflowName, c.workflowTask.TaskID)
  	if err != nil {
- 		return "", fmt.Errorf("Failed to unmarshall yaml, err %s", err)
+@@ -600,7 +610,11 @@ func (c *workflowCtl) updateWorkflowTask() {
  	}
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/kube/helm.go` (modified, +32/-5)
-```diff
-@@ -742,7 +742,12 @@ func DeploySingleHelmReleaseWithContext(ctx context.Context, product *commonmode
- 	}
+ 	c.workflowTaskMutex.Unlock()
  
- 	releaseName = productSvc.ReleaseName
-+	var chartValues string
- 	if productSvc.FromZadig() {
-+		chartValues, err = svcTemp.GetHelmChartValues()
-+		if err != nil {
-+			return err
-+		}
- 		releaseName = util.GeneReleaseName(svcTemp.GetReleaseNaming(), svcTemp.ProductName, product.Namespace, product.EnvName, svcTemp.ServiceName)
- 	}
- 
-@@ -757,16 +762,15 @@ func DeploySingleHelmReleaseWithContext(ctx context.Context, product *commonmode
- 	}
- 
- 	if productSvc.FromZadig() {
--		releaseName = util.GeneReleaseName(svcTemp.GetReleaseNaming(), svcTemp.ProductName, product.Namespace, product.EnvName, svcTemp.ServiceName)
--		replacedMergedValuesYaml, err = helmservice.NewHelmDeployService().GenMergedValues(productSvc, product.DefaultValues, images)
-+		replacedMergedValuesYaml, err = helmservice.NewHelmDeployService().GenMergedValues(productSvc, chartValues, product.DefaultValues, images)
- 		if err != nil {
- 			return fmt.Errorf("failed to gene merged values, err: %s", err)
- 		}
- 	} else {
- 		releaseName := productSvc.ReleaseName
- 		svcTemp = GeneFakeInstantiateService(releaseName, product.ProductName, chartInfo.ChartRepo, chartInfo.ChartName, chartInfo.ChartVersion)
- 
--		replacedMergedValuesYaml, err = helmservice.NewHelmDeployService().GenMergedValues(productSvc, product.DefaultValues, nil)
-+		replacedMergedValuesYaml, err = helmservice.NewHelmDeployService().GenMergedValues(productSvc, "", product.DefaultValues, nil)
- 		if err != nil {
- 			return fmt.Errorf("failed to gene merged values, err: %s", err)
- 		}
-@@ -981,7 +985,25 @@ func DeployMultiHelmRelease(productResp *commonmodels.Product, helmClient *helmt
- 				// no need to deploy
- 
- 				// update import services' images in container and values yaml
--				_, err = helmservice.NewHelmDeployService().GenMergedValues(prodSvc, productResp.DefaultValues, nil)
-+				chartValues := ""
-+				if prodSvc.FromZadig() {
-+					templateSvc, err := repository.QueryTemplateService(&commonrepo.ServiceFindOption{
-+						ServiceName: prodSvc.ServiceName,
-+						ProductName: prodSvc.ProductName,
-+						Type:        prodSvc.Type,
-+						Revision:    prodSvc.Revision,
-+					}, productResp.Production)
-+					if err != nil {
-+						mongotool.AbortTransaction(session)
-+						return err
-+					}
-+					chartValues, err = templateSvc.GetHelmChartValues()
-+					if err != nil {
-+						mongotool.AbortTransaction(session)
-+						return err
-+					}
-+				}
-+				_, err = helmservice.NewHelmDeployService().GenMergedValues(prodSvc, chartValues, productResp.DefaultValues, nil)
- 				if err != nil {
- 					err = fmt.Errorf("failed to gene merged values, err: %s", err)
- 					mongotool.AbortTransaction(session)
-@@ -1091,6 +1113,7 @@ func BuildInstallParam(defaultValues string, productInfo *commonmodels.Product,
- 		MaxHistory:     maxHistory,
- 	}
- 
-+	chartValues := ""
- 	if productSvc.FromZadig() {
- 		opt := &commonrepo.ServiceFindOption{
- 			ServiceName: productSvc.ServiceName,
-@@ -1103,6 +1126,10 @@ func BuildInstallParam(defaultValues string, productInfo *commonmodels.Product,
- 			log.Errorf("failed to find service %s, err %s", productSvc.ServiceName, err.Error())
- 			return nil, nil
- 		}
-+		chartValues, err = templateSvc.GetHelmChartValues()
-+		if err != nil {
-+			return ret, err
-+		}
- 		tmplContainers, _, err := repository.ResolveServiceModules(context.Background(), templateSvc.ProductName, templateSvc.ServiceName, productInfo.Production, templateSvc.Revision)
- 		if err != nil {
- 			return ret, fmt.Errorf("failed to resolve modules for %s/%s rev %d: %w", templateSvc.ProductName, templateSvc.ServiceName, templateSvc.Revision, err)
-@@ -1125,7 +1152,7 @@ func BuildInstallParam(defaultValues string, productInfo *commonmodels.Product,
- 	}
- 
- 	helmDeploySvc := helmservice.NewHelmDeployService()
--	finalValues, err := helmDeploySvc.GenMergedValues(productSvc, defaultValues, nil)
-+	finalValues, err := helmDeploySvc.GenMergedValues(productSvc, chartValues, defaultValues, nil)
- 	if err != nil {
- 		return ret, err
- 	}
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/version.go` (modified, +7/-3)
-```diff
-@@ -188,14 +188,18 @@ func GetEnvServiceVersionYaml(ctx *internalhandler.Context, projectName, envName
- 			return resp, fmt.Errorf("failed to find %s/%s/%s service for version %d, isProduction %v, error: %v", projectName, envName, serviceName, revision, isProduction, err)
- 		}
- 
-+		chartValues, err := tmplSvc.GetHelmChartValues()
-+		if err != nil {
-+			return resp, err
-+		}
- 		helmDeploySvc := helmservice.NewHelmDeployService()
--		resp.VariableYaml, err = helmDeploySvc.GenMergedValues(envSvcRevision.Service, envSvcRevision.DefaultValues, nil)
-+		resp.VariableYaml, err = helmDeploySvc.GenMergedValues(envSvcRevision.Service, chartValues, envSvcRevision.DefaultValues, nil)
- 		if err != nil {
- 			return resp, fmt.Errorf("failed to merged values for %s/%s/%s service for version %d, isProduction %v, error: %v", projectName, envName, serviceName, revision, isProduction, err)
- 		}
- 		resp.OverrideKVs = envSvcRevision.Service.GetServiceRender().OverrideValues
- 
--		resp.Yaml, err = helmDeploySvc.GeneFullValues(tmplSvc.HelmChart.ValuesYaml, resp.VariableYaml)
-+		resp.Yaml, err = helmDeploySvc.GeneFullValues(chartValues, resp.VariableYaml)
- 		if err != nil {
- 			return resp, fmt.Errorf("failed to generate full values for %s/%s/%s service for version %d, isProduction %v, error: %v", projectName, envName, serviceName, revision, isProduction, err)
- 		}
-@@ -224,7 +228,7 @@ func GetEnvServiceVersionYaml(ctx *internalhandler.Context, projectName, envName
- 		}
- 
- 		helmDeploySvc := helmservice.NewHelmDeployService()
--		mergedValues, err := helmDeploySvc.GenMergedValues(envSvcRevision.Service, envSvcRevision.DefaultValues, nil)
-+		mergedValues, err := helmDeploySvc.GenMergedValues(envSvcRevision.Service, valuesYaml, envSvcRevision.DefaultValues, nil)
- 		if err != nil {
- 			return resp, fmt.Errorf("failed to merge values, err %s", err)
- 		}
-```
-
-**File**: `pkg/microservice/aslan/core/common/service/workflowcontroller/jobcontroller/job_helm_deploy.go` (modified, +18/-8)
-```diff
-@@ -135,8 +135,13 @@ func (c *HelmDeployJobCtl) Run(ctx context.Context) {
- 			logError(c.job, msg, c.logger)
- 			return
- 		}
-+		currentChartValues, err := currentTmplSvc.GetHelmChartValues()
-+		if err != nil {
-+			logError(c.job, err.Error(), c.logger)
+-	if c.workflowTask.Status == config.StatusPassed || c.workflowTask.Status == config.StatusFailed || c.workflowTask.Status == config.StatusTimeout || c.workflowTask.Status == config.StatusCancelled || c.workflowTask.Status == config.StatusReject || c.workflowTask.Status == config.StatusPause {
++	if shouldDequeueWorkflow(c.workflowTask) {
++		if c.workflowTask.Status == config.StatusSkipped {
++			c.removeFromQueue()
 +			return
 +		}
- 
--		currentResourceMap, err = genHelmResourceMap(helmDeploySvc, productInfo, currentEnvSvc, currentTmplSvc, helmClient)
-+		currentResourceMap, err = genHelmResourceMap(helmDeploySvc, productInfo, currentEnvSvc, currentTmplSvc, currentChartValues, helmClient)
- 		if err != nil {
- 			msg := fmt.Sprintf("failed to generate unstructured list, err: %s", err)
- 			logError(c.job, msg, c.logger)
-@@ -151,6 +156,11 @@ func (c *HelmDeployJobCtl) Run(ctx context.Context) {
- 		logError(c.job, msg, c.logger)
- 		return
+ 		c.logger.Infof("%s:%d:%v task done", c.workflowTask.WorkflowName, c.workflowTask.TaskID, c.workflowTask.Status)
+ 		if shouldSendStatusNotification {
+ 			if err := instantmessage.NewWeChatClient().SendWorkflowTaskNotifications(c.workflowTask); err != nil {
+@@ -616,10 +630,7 @@ func (c *workflowCtl) updateWorkflowTask() {
+ 			updateJiraFieldsForWorkflowTask(c.workflowTask, c.logger)
+ 			addJiraCommentForWorkflowTask(c.workflowTask, c.logger)
+ 		}
+-		q := ConvertTaskToQueue(c.workflowTask)
+-		if err := Remove(q); err != nil {
+-			c.logger.Errorf("remove queue task: %s:%d error: %v", c.workflowTask.WorkflowName, c.workflowTask.TaskID, err)
+-		}
++		c.removeFromQueue()
+ 		// Updating the comment in the git repository, this will not cause the function to return error if this function call fails
+ 		if err := scmnotify.NewService().UpdateWebhookCommentForWorkflowV4(c.workflowTask, c.logger); err != nil {
+ 			log.Warnf("Failed to update comment for custom workflow %s, taskID: %d the error is: %s", c.workflowTask.WorkflowName, c.workflowTask.TaskID, err)
+@@ -633,6 +644,13 @@ func (c *workflowCtl) updateWorkflowTask() {
  	}
-+	chartValues, err := latestTmplSvc.GetHelmChartValues()
-+	if err != nil {
-+		logError(c.job, err.Error(), c.logger)
-+		return
-+	}
- 	newEnvService.DeployStrategy = setting.ServiceDeployStrategyDeploy
- 	productInfo.ServiceDeployStrategy[c.jobTaskSpec.ServiceName] = setting.ServiceDeployStrategyDeploy
- 	if slices.Contains(c.jobTaskSpec.DeployContents, config.DeployVars) && c.jobTaskSpec.OverrideKVs != "" {
-@@ -167,15 +177,15 @@ func (c *HelmDeployJobCtl) Run(ctx context.Context) {
- 	finalValuesYaml := ""
- 	if len(c.jobTaskSpec.DeployContents) == 1 && slices.Contains(c.jobTaskSpec.DeployContents, config.DeployImage) {
- 		// only deploy image
--		finalValuesYaml, err = helmDeploySvc.GenMergedValues(newEnvService, productInfo.DefaultValues, c.jobTaskSpec.GetDeployImages())
-+		finalValuesYaml, err = helmDeploySvc.GenMergedValues(newEnvService, chartValues, productInfo.DefaultValues, c.jobTaskSpec.GetDeployImages())
- 		if err != nil {
- 			msg := fmt.Sprintf("failed to generate merged values yaml, err: %s", err)
- 			logError(c.job, msg, c.logger)
- 			return
- 		}
- 	} else if len(c.jobTaskSpec.DeployContents) == 1 && slices.Contains(c.jobTaskSpec.DeployContents, config.DeployConfig) {
- 		// only deploy config
--		finalValuesYaml, err = helmDeploySvc.GenMergedValues(newEnvService, productInfo.DefaultValues, nil)
-+		finalValuesYaml, err = helmDeploySvc.GenMergedValues(newEnvService, chartValues, productInfo.DefaultValues, nil)
- 		if err != nil {
- 			msg := fmt.Sprintf("failed to generate merged values yaml, err: %s", err)
- 			logError(c.job, msg, c.logger)
-@@ -218,15 +228,15 @@ func (c *HelmDeployJobCtl) Run(ctx context.Context) {
- 			newEnvService.GetServiceRender().SetOverrideYaml(finalValuesYaml)
- 		}
- 
--		finalValuesYaml, err = helmDeploySvc.GenMergedValues(newEnvService, productInfo.DefaultValues, images)
-+		finalValuesYaml, err = helmDeploySvc.GenMergedValues(newEnvService, chartValues, productInfo.DefaultValues, images)
- 		if err != nil {
- 			msg := fmt.Sprintf("failed to generate merged values yaml, err: %s", err)
- 			logError(c.job, msg, c.logger)
- 			return
- 		}
- 	}
- 
--	newResourceMap, err := genHelmResourceMap(helmDeploySvc, productInfo, newEnvService, latestTmplSvc, helmClient)
-+	newResourceMap, err := genHelmResourceMap(helmDeploySvc, productInfo, newEnvService, latestTmplSvc, chartValues, helmClient)
- 	if err != nil {
- 		msg := fmt.Sprintf("failed to generate unstructured list, err: %s", err)
- 		logError(c.job, msg, c.logger)
-@@ -379,13 +389,13 @@ type ManifestStruct struct {
- 	Unstructured *unstructured.Unstructured
  }
  
--func genHelmResourceMap(helmDeploySvc *helmservice.HelmDeployService, env *commonmodels.Product, envSvc *commonmodels.ProductService, tmplSvc *commonmodels.Service, helmClient *helmtool.HelmClient) (map[string]*kube.Resource, error) {
--	yamlContent, err := helmDeploySvc.GenMergedValues(envSvc, env.DefaultValues, nil)
-+func genHelmResourceMap(helmDeploySvc *helmservice.HelmDeployService, env *commonmodels.Product, envSvc *commonmodels.ProductService, tmplSvc *commonmodels.Service, chartValues string, helmClient *helmtool.HelmClient) (map[string]*kube.Resource, error) {
-+	yamlContent, err := helmDeploySvc.GenMergedValues(envSvc, chartValues, env.DefaultValues, nil)
- 	if err != nil {
- 		return nil, fmt.Errorf("failed to generate merged values yaml, err: %s", err)
- 	}
- 
--	valuesYaml, err := helmDeploySvc.GeneFullValues(tmplSvc.HelmChart.ValuesYaml, yamlContent)
-+	valuesYaml, err := helmDeploySvc.GeneFullValues(chartValues, yamlContent)
- 	if err != nil {
- 		return nil, fmt.Errorf("failed to generate full values yaml, err: %s", err)
- 	}
-```
-
-**File**: `pkg/microservice/aslan/core/delivery/service/openapi.go` (modified, +6/-2)
-```diff
-@@ -484,13 +484,17 @@ func OpenAPICreateHelmDeliveryVersion(openAPIReq *OpenAPICreateHelmDeliveryVersi
- 				return fmt.Errorf("failed to find template service of revision: %d, error: %s", envSvc.Revision, err)
- 			}
- 
-+			chartValues, err := envTemplateService.GetHelmChartValues()
-+			if err != nil {
-+				return err
-+			}
- 			helmDeploySvc := helmservice.NewHelmDeployService()
--			yamlContent, err := helmDeploySvc.GenMergedValues(envSvc, env.DefaultValues, nil)
-+			yamlContent, err := helmDeploySvc.GenMergedValues(envSvc, chartValues, env.DefaultValues, nil)
- 			if err != nil {
- 				return fmt.Errorf("failed to generate merged values yaml, err: %s", err)
- 			}
- 
--			currentYaml, err := helmDeploySvc.GeneFullValues(envTemplateService.HelmChart.ValuesYaml, yamlContent)
-+			currentYaml, err := helmDeploySvc.GeneFullValues(chartValues, yamlContent)
- 			if err != nil {
- 				return fmt.Errorf("failed to generate full values yaml, err: %s", err)
- 			}
-```
-
-**File**: `pkg/microservice/aslan/core/environment/service/environment.go` (modified, +14/-6)
-```diff
-@@ -1808,7 +1808,7 @@ func GenEstimatedValues(projectName, envName, namespace, serviceOrReleaseName st
- 			}
- 
- 			helmDeploySvc := helmservice.NewHelmDeployService()
--			mergedYaml, err := helmDeploySvc.GenMergedValues(prodSvc, prod.DefaultValues, nil)
-+			mergedYaml, err := helmDeploySvc.GenMergedValues(prodSvc, currentChartValuesYaml, prod.DefaultValues, nil)
- 			if err != nil {
- 				return nil, fmt.Errorf("failed to merge override values, err: %s", err)
- 			}
-@@ -1837,15 +1837,19 @@ func GenEstimatedValues(projectName, envName, namespace, serviceOrReleaseName st
- 				}
- 			}
- 		} else {
-+			chartValues, err := envTemplateServiceRevision.GetHelmChartValues()
-+			if err != nil {
-+				return nil, err
-+			}
- 			currentReleaseName = util.GeneReleaseName(envTemplateServiceRevision.GetReleaseNaming(), projectName, prod.Namespace, envName, envTemplateServiceRevision.ServiceName)
- 
- 			helmDeploySvc := helmservice.NewHelmDeployService()
--			yamlContent, err := helmDeploySvc.GenMergedValues(prodSvc, prod.DefaultValues, nil)
-+			yamlContent, err := helmDeploySvc.GenMergedValues(prodSvc, chartValues, prod.DefaultValues, nil)
- 			if err != nil {
- 				return nil, fmt.Errorf("failed to generate merged values yaml, err: %s", err)
- 			}
- 
--			currentYaml, err = helmDeploySvc.GeneFullValues(envTemplateServiceRevision.HelmChart.ValuesYaml, yamlContent)
-+			currentYaml, err = helmDeploySvc.GeneFullValues(chartValues, yamlContent)
- 			if err != nil {
- 				return nil, fmt.Errorf("failed to generate full values yaml, err: %s", err)
- 			}
-@@ -1890,7 +1894,7 @@ func GenEstimatedValues(projectName, envName, namespace, serviceOrReleaseName st
- 		prodSvc.GetServiceRender().OverrideValues = overrideValues
- 
- 		helmDeploySvc := helmservice.NewHelmDeployService()
--		mergedYaml, err := helmDeploySvc.GenMergedValues(prodSvc, prod.DefaultValues, nil)
-+		mergedYaml, err := helmDeploySvc.GenMergedValues(prodSvc, latestChartValuesYaml, prod.DefaultValues, nil)
- 		if err != nil {
- 			return nil, fmt.Errorf("failed to merge override values, err: %s", err)
- 		}
-@@ -1922,6 +1926,10 @@ func GenEstimatedValues(projectName, envName, namespace, serviceOrReleaseName st
- 		currentYaml = strings.TrimSuffix(currentYaml, "\n")
- 		latestYaml = strings.TrimSuffix(latestYaml, "\n")
- 	} else {
-+		chartValues, err := latestTmplSvc.GetHelmChartValues()
-+		if err != nil {
-+			return nil, err
-+		}
- 		latestReleaseName = util.GeneReleaseName(latestTmplSvc.GetReleaseNaming(), projectName, prod.Namespace, envName, latestTmplSvc.ServiceName)
- 
- 		overrideValues, err := mergeEstimatedOverrideValues(prodSvc.GetServiceRender().OverrideValues, arg.OverrideValues, arg.ServiceVariableConfig, serviceOrReleaseName)
-@@ -1952,12 +1960,12 @@ func GenEstimatedValues(projectName, envName, namespace, serviceOrReleaseName st
- 		prodSvc.GetServiceRender().OverrideValues = overrideValues
- 
- 		helmDeploySvc := helmservice.NewHelmDeployService()
--		yamlContent, err := helmDeploySvc.GenMergedValues(prodSvc, prod.DefaultValues, nil)
-+		yamlContent, err := helmDeploySvc.GenMergedValues(prodSvc, chartValues, prod.DefaultValues, nil)
- 		if err != nil {
- 			return nil, fmt.Errorf("failed to generate merged values yaml, err: %s", err)
- 		}
- 
--		latestYaml, err = helmDeploySvc.GeneFullValues(latestTmplSvc.HelmChart.ValuesYaml, yamlContent)
-+		latestYaml, err = helmDeploySvc.GeneFullValues(chartValues, yamlContent)
- 		if err != nil {
- 			return nil, fmt.Errorf("failed to generate full values yaml, err: %s", err)
- 		}
-```
-
-**File**: `pkg/microservice/aslan/core/environment/service/environment_creation.go` (modified, +5/-2)
-```diff
-@@ -92,7 +92,10 @@ func prepareHelmProductCreation(templateProduct *templatemodels.Product, product
- 			if !ok {
- 				return e.ErrCreateEnv.AddDesc(fmt.Sprintf("failed to find service info in template_service, serviceName: %s", serviceName))
- 			}
--			// rc.ValuesYaml = serviceTmpl.HelmChart.ValuesYaml
-+			chartValues, err := serviceTmpl.GetHelmChartValues()
-+			if err != nil {
-+				return e.ErrCreateEnv.AddErr(err)
-+			}
- 
- 			serviceResp := &commonmodels.ProductService{
- 				ServiceName: serviceTmpl.ServiceName,
-@@ -108,7 +111,7 @@ func prepareHelmProductCreation(templateProduct *templatemodels.Product, product
- 			}
- 			serviceResp.Containers = make([]*commonmodels.Container, 0)
- 			for _, c := range serviceContainers {
--				image, err := genImageFromYaml(c, serviceTmpl.HelmChart.ValuesYaml, defaultValuesYaml, rc.GetOverrideYaml(), rc.OverrideValues)
-+				image, err := genImageFromYaml(c, chartValues, defaultValuesYaml, rc.GetOverrideYaml(), rc.OverrideValues)
- 				if err != nil {
- 					errMsg := fmt.Sprintf("genImageFromYaml product template %s,service name:%s,error:%s", productObj.ProductName, rc.ServiceName, err)
- 					log.Error(errMsg)
++func (c *workflowCtl) removeFromQueue() {
++	q := ConvertTaskToQueue(c.workflowTask)
++	if err := Remove(q); err != nil {
++		c.logger.Errorf("remove queue task: %s:%d error: %v", c.workflowTask.WorkflowName, c.workflowTask.TaskID, err)
++	}
++}
++
+ func (c *workflowCtl) CleanShareStorage() {
+ 	for clusterID := range c.workflowTask.ClusterIDMap {
+ 		cleanJobName := fmt.Sprintf("clean-%s", rand.String(8))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5177** (2026-12-29): fix(workflow): optimize MongoDB indexes and dequeue completed skipped workflows (@PetrusZ)
 - **PR #5166** (2026-12-25): fix(helm): resolve recorded images with chart defaults (@huanghongbo-hhb)
 - **PR #5163** (2026-12-23): fix: archive Helm charts when reparsing image rules (@huanghongbo-hhb)
 - **PR #5161** (2026-12-23): fix(kube): preserve resources across API version changes (@PetrusZ)
 - **PR #5160** (2026-12-23): feat(registry): support anonymous image pulls (@Cynthia-0203)
 - **PR #5157** (2026-12-23): perf: batch scanning task statistics for scan lists (@PetrusZ)
-- **PR #5156** (2026-12-23): feat(registry): support IAM role auth for AWS ECR (@huanghongbo-hhb)
 
 ---
 
@@ -1655,30 +1489,28 @@ Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. helm): resolve recorded images with chart defaults
+## X. workflow): optimize MongoDB indexes and dequeue completed skipped workflows
 
 **RULE**:
-When implementing operations in `pkg/microservice/aslan/core/common/repository/models/service.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/microservice/aslan/core/common/repository/mongodb/job_info.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7eafba1f`: helm): resolve recorded images with chart defaults. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18842098`: workflow): optimize MongoDB indexes and dequeue completed skipped workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/repository/models/service.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/repository/mongodb/job_info.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func (svc *Service) GetHelmChartValues() (string, error) {
-	if svc == nil {
-		return "", fmt.Errorf("Helm service template is nil")
-	}
-	if svc.HelmChart == nil {
-		return "", fmt.Errorf("service %s/%s revision %d has no Helm Chart configuration", svc.ProductName, svc.ServiceName, svc.Revision)
-	}
-	return svc.HelmChart.ValuesYaml, nil
-}
-
+		{
+			Keys: bson.D{
+				bson.E{Key: "workflow_name", Value: 1},
+				bson.E{Key: "type", Value: 1},
+				bson.E{Key: "task_id", Value: -1},
+			},
+			Options: options.Index().SetUnique(false),
+		},
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1688,7 +1520,7 @@ func (svc *Service) GetHelmChartValues() (string, error) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7eafba1f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18842098` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

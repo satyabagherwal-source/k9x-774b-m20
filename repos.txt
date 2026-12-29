@@ -6306,3 +6306,7 @@ https://github.com/vAPI-Network/vapi-network
 # --- Automatically Discovered by AI Scout Engine [2026-12-29T18:48:11.297Z] ---
 # [HUGGINGFACE-AI-MODELS] inclusionAI/Agent-Venus-35BA3B (4910 score) - Verified Hugging Face Model: inclusionAI/Agent-Venus-35BA3B (291 likes, 7776 dow
 https://huggingface.co/inclusionAI/Agent-Venus-35BA3B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-29T19:41:33.444Z] ---
+# [AI-AGENTS] thom-heinrich/piratecontextprotocol (1146 score) - New Release: Freebotter - give your free Chatbot features other pay for: Termina
+https://github.com/thom-heinrich/piratecontextprotocol

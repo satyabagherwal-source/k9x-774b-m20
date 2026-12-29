@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T19:25:03.262Z",
-  "total_records": 5004,
+  "last_updated": "2026-12-29T19:42:11.958Z",
+  "total_records": 5006,
   "domains": {
     "A": {
       "total": 62,
@@ -2014,7 +2014,7 @@
       ]
     },
     "G": {
-      "total": 728,
+      "total": 730,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2743,7 +2743,9 @@
         "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants",
         "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-ynqa-jnv-core-invariants",
-        "domain_intelligence-architecture-intelligence-ynqa-jnv-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-ynqa-jnv-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants",
+        "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv"
       ]
     },
     "H": {
@@ -10996,8 +10998,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "98f07362abeb8e6d2baa42eddbd99110d7c1d8a562c8c8aaf8fe7793180770e5",
-      "created_at": "2026-12-29T01:45:59.394Z"
+      "content_hash": "4e03ff7197522ceb6afc5f3be0c2a5345df1513718cd3f55449203eb7dcf2399",
+      "created_at": "2026-12-29T19:41:59.682Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -11074,8 +11076,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "9ea7c35bd78f64e570b8fbdfdf09cd962b7c24bbf5247c13edfae3dac6668001",
-      "created_at": "2026-12-29T01:46:09.072Z"
+      "content_hash": "ee12776925dc882321be7b005998a1bfffb23309970dc6edd7d886c77bd026fd",
+      "created_at": "2026-12-29T19:42:11.958Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -28638,8 +28640,8 @@
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "repository": "koderover/zadig",
-      "content_hash": "08a74647e0c68a9aec81b10313ec3b20820f1a259548a8d344bbfaa6f24647c0",
-      "created_at": "2026-12-25T10:00:17.332Z"
+      "content_hash": "009c1a737bc2c72d8c320fdff08b1add06d638c154bc93deb8e5945abbfd7d3c",
+      "created_at": "2026-12-29T19:41:53.332Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -28665,8 +28667,8 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-learnings-technical-construction-intelligence-koderover-zadig-le.md",
       "repository": "koderover-zadig-learnings",
-      "content_hash": "f3ff33b99146fdd1ff2e02a2e0b9ee513457ed26f91dc6cfafa157ed1df31737",
-      "created_at": "2026-12-25T10:01:45.410Z"
+      "content_hash": "204cf60e3da06d3772c3328f766043b44568fbda1ca9282cd86351d71b6b74d3",
+      "created_at": "2026-12-29T19:42:08.804Z"
     },
     "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants",
@@ -91306,6 +91308,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T19:24:51.492Z"
+    },
+    "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: thom-heinrich/piratecontextprotocol Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thom-heinrich-piratecontextprotocol-architecture-intelligence-thom-heinrich-pira.md",
+      "repository": "thom-heinrich/piratecontextprotocol",
+      "content_hash": "36912056a7a6bc9458a8541a1a54847713964514bdc10db4ac8401ea3b9cf147",
+      "created_at": "2026-12-29T19:41:41.073Z"
+    },
+    "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv": {
+      "record_id": "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: thom-heinrich-piratecontextprotocol-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thom-heinrich-piratecontextprotocol-learnings-architecture-intelligence-thom-hei.md",
+      "repository": "thom-heinrich-piratecontextprotocol-learnings",
+      "content_hash": "abd994d22b99b1c399994196695d5b0dfaabd70884bf633dfd54c5be53e0970f",
+      "created_at": "2026-12-29T19:42:06.105Z"
     }
   }
 }
