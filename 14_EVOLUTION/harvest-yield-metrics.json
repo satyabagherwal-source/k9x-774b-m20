@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T01:10:41.226Z",
-  "total_cycles_completed": 21079,
-  "total_learnings_persisted": 21079,
-  "total_rules_promoted": 17679,
+  "last_updated": "2026-12-29T01:31:27.005Z",
+  "total_cycles_completed": 21081,
+  "total_learnings_persisted": 21081,
+  "total_rules_promoted": 17681,
   "history": [
-    {
-      "timestamp": "2026-12-27T22:09:28.424Z",
-      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T22:09:35.585Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T22:09:44.090Z",
       "repository": "kividbio/kividb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T01:10:41.226Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T01:31:20.649Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T01:31:27.005Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

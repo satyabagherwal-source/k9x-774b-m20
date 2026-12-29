@@ -22510,3 +22510,5 @@ Every entry in this ledger must capture:
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `b4eb0f72` | Multi-dimensional audit evidence | 2026-12-29T01:10:35.139Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `1f5e6c90` | Multi-dimensional audit evidence | 2026-12-29T01:10:41.220Z |
 | `learn-dom-d-22b10d17` | `project://juicedata-juicefs` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md` | 2026-12-29T01:11:15.321Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `70af4848` | Multi-dimensional audit evidence | 2026-12-29T01:31:20.641Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a5f2c48d` | Multi-dimensional audit evidence | 2026-12-29T01:31:26.997Z |

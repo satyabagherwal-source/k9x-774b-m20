@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-TVDH",
-    "timestamp": "2026-12-26T04:19:09.461Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "bf9b05cf871882700f5105ecbfa0fed329ea5acd23e883ee13ac4f15c138c8cf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-E4VB",
-    "timestamp": "2026-12-26T04:34:54.887Z",
-    "repository": "scrapy/scrapy",
-    "learningId": "learn-github-scrapy-scrapy",
-    "contentHash": "ea528692d1aa7c27727368aecaf91f892649bc7ab30cf5d7d0e90b0d6346903d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-X98V",
     "timestamp": "2026-12-26T04:49:47.023Z",
     "repository": "dosco/deeporg",
@@ -7490,6 +7460,36 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "ef791860d7dcfd3bbdde2ed8ae603082ba3e0abde2c4b8327c3ffe785c80ab2b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5M7V",
+    "timestamp": "2026-12-29T01:31:20.635Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "0d6baaf3dca1671c9d7a0f19f8458868412ca980eec273ac2852d7f259f4b0c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5R4F",
+    "timestamp": "2026-12-29T01:31:26.991Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3276bde2eacf8efca2051e38962e8e2b64821f422b400298b535eb021265fd71",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

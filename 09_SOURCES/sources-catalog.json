@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ef868611",
+    "sourceVersion": "a5f2c48d",
     "license": "Apache-2.0",
-    "contentHash": "6a1e59002fa2283f319804e60c3c818406a8b7a98fb15462eb5fecbfb48311b4",
-    "lastHarvestedAt": "2026-12-29T00:21:21.242Z",
+    "contentHash": "3276bde2eacf8efca2051e38962e8e2b64821f422b400298b535eb021265fd71",
+    "lastHarvestedAt": "2026-12-29T01:31:26.997Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "0625b642",
+    "sourceVersion": "70af4848",
     "license": "Apache-2.0",
-    "contentHash": "9c48830647dd5f27a788448fd0a2d5ece7601875589a516680cf7c007aea9ecb",
-    "lastHarvestedAt": "2026-12-24T18:16:18.450Z",
+    "contentHash": "0d6baaf3dca1671c9d7a0f19f8458868412ca980eec273ac2852d7f259f4b0c1",
+    "lastHarvestedAt": "2026-12-29T01:31:20.641Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {

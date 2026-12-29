@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T01:11:25.229Z",
+  "last_updated": "2026-12-29T01:31:44.702Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42164,
+  "total_items": 42168,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cb3a7ced9cab12bd35c0a26c61db91867f76fc8cd216f44c66c7be24e16338f",
+      "content_hash": "e771068e891cddc99f1c3d6d3f2142d5e6ff55217b4ac3d3956b4edaacf81c2f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T01:11:24.578Z"
+      "persisted_at": "2026-12-29T01:31:43.827Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0fb4b11d4e7a14a7a988ce8383ab83a5bf9eee7ca9130c541a5be89fac5847d",
+      "content_hash": "e633675cc64407c85ec9d4bf95bb983f5e0199ee6c83dd2acabd5126187ee8e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T01:11:24.922Z"
+      "persisted_at": "2026-12-29T01:31:44.298Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e86475b67da683cd7448e1a1816197a595d0698f80d134079bb05063a18625db",
+      "content_hash": "08602bde15e7adbc8f07bd908d3207638702dad93502a3e64d38b45d450db95c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T01:11:25.229Z"
+      "persisted_at": "2026-12-29T01:31:44.702Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -214057,8 +214057,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "0625b642",
-      "content_hash": "9c48830647dd5f27a788448fd0a2d5ece7601875589a516680cf7c007aea9ecb",
+      "source_version": "70af4848",
+      "content_hash": "0d6baaf3dca1671c9d7a0f19f8458868412ca980eec273ac2852d7f259f4b0c1",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -214191,6 +214191,11 @@
           "number": 15788,
           "title": "build(deps): bump the github-dependencies group across 1 directory with 9 update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16348,
+          "title": "build(deps): bump the github-dependencies group with 9 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214198,7 +214203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T18:16:17.979Z",
+      "verified_at": "2026-12-29T01:31:19.994Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214240,10 +214245,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "0625b642",
-      "content_hash": "e00437ead8dc24e5eb8c8e3420eb3eb60c173afbec333ade104d276dcf23d313",
+      "source_version": "70af4848",
+      "content_hash": "0e1d4b9435c342b53203cbad7cc46f292e5b1a02d18ab65aa0f2953f2fcc9979",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:16:19.292Z"
+      "persisted_at": "2026-12-29T01:31:21.667Z"
     },
     "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona",
@@ -214252,10 +214257,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "0625b642",
-      "content_hash": "d1c5503f9db9453591f20eb66b488ef212ae393b252d215580044455533e84cc",
+      "source_version": "70af4848",
+      "content_hash": "db588da319ab495090cb5cf5598097a1a8d865a82de7568ba720b7354e196566",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:16:19.627Z"
+      "persisted_at": "2026-12-29T01:31:22.134Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -214264,10 +214269,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "5a23cb27",
-      "content_hash": "d66aea3ab8fc5945a77cdd228855a24a54cb21172c628a08f567fc3b3859e2b0",
+      "source_version": "70af4848",
+      "content_hash": "e14dd6966655364e5bf8fb4f645cbef567ccc8a94a5b2551244894f31da2206f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:36:12.839Z"
+      "persisted_at": "2026-12-29T01:31:22.536Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -239943,8 +239948,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "ef868611",
-      "content_hash": "6a1e59002fa2283f319804e60c3c818406a8b7a98fb15462eb5fecbfb48311b4",
+      "source_version": "a5f2c48d",
+      "content_hash": "3276bde2eacf8efca2051e38962e8e2b64821f422b400298b535eb021265fd71",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241087,6 +241092,11 @@
           "number": 16341,
           "title": "Add ARC dataset for puzzle f25ffba3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16349,
+          "title": "Add ARC dataset for puzzle e179c5f4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241094,7 +241104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:21:20.696Z",
+      "verified_at": "2026-12-29T01:31:26.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241148,10 +241158,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ef868611",
-      "content_hash": "f98388e55d663844476e65a02a22a19acc4c40812e9d2ffb56f57021fc4b0083",
+      "source_version": "a5f2c48d",
+      "content_hash": "99ca46f68c17267283792ce07668c8a1c70099762d5ab2209172ad6f7a195459",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:23.137Z"
+      "persisted_at": "2026-12-29T01:31:28.844Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242872,9 +242882,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a90824eaebb15e63bc9d39b5d17b5c2c580f068a4e5846ceca9f3f4f44a59667",
+      "content_hash": "8709538d673821f9748bb973d03c4c921bb676087a303d17320288a228d7720c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T21:01:27.792Z"
+      "persisted_at": "2026-12-29T01:31:40.891Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243464,10 +243474,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ef868611",
-      "content_hash": "88c736c0495136312f901db30cea8dd01a600d564f9b8a9793d8214746763077",
+      "source_version": "a5f2c48d",
+      "content_hash": "31958da87ee8d391fb7f53be6778556b898d2a4ba82afb66b54baae6505c3ce7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T00:21:22.219Z"
+      "persisted_at": "2026-12-29T01:31:27.975Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243489,9 +243499,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3297054afc34d26865356ca3bb0dbf8571e3f768ec64f0337c59d57c2fefa44",
+      "content_hash": "2791ea0bbb72ecf31d606d545698ee9f4f54ad2379b019f2acd439bf86deadb4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:01:26.922Z"
+      "persisted_at": "2026-12-29T01:31:40.057Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -261979,9 +261989,9 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "d95a7166cbfde1637c696c99420e15289d6aa2cdf1df3c4ba31cbd2cc1ed1e8e",
+      "content_hash": "1d0b14fab2b0c2a31ba7e0a3b2da0c5acaddb4f17d6ab7786ab5bc7671ff0426",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:16:28.535Z"
+      "persisted_at": "2026-12-29T01:31:36.231Z"
     },
     "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona",
@@ -261991,9 +262001,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "5931e6396738de60475954f7101fe64ab51a39c4be91c1ad9cdc08488906cd08",
+      "content_hash": "934bdedd80f40376ef34f35549422f4afb745b5404cd2a7376b1d7a0ca0adfcf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-24T18:16:28.858Z"
+      "persisted_at": "2026-12-29T01:31:36.685Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -262003,9 +262013,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "be77df99f602aa4d06e7b3a10f18a1156d64af02a749de447a0a998827f5d49f",
+      "content_hash": "d50bf8ee4753bddd532aa452075725d87d6de27284bb81033be326bfc26714f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T18:16:29.136Z"
+      "persisted_at": "2026-12-29T01:31:37.084Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -377211,10 +377221,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ef868611",
-      "content_hash": "fa12bdd1dab90ccffc8b0d3d401801e88314dd859e64208b5256c4f626dea6a7",
+      "source_version": "a5f2c48d",
+      "content_hash": "b199109d9770c015e64b7e860fbafba95a0ebcd444ff7f4dd72a90eaeb821242",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T00:21:22.735Z"
+      "persisted_at": "2026-12-29T01:31:28.457Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -547730,9 +547740,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b75dac47fd408ec37664a34b5119d6c794b66f5576ced32fd66a8f04ff9a22ca",
+      "content_hash": "b5fc325255697c18ab4f9ef356dd4fd97757abc5e617fb3c220fc803802fe543",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T21:01:27.384Z"
+      "persisted_at": "2026-12-29T01:31:40.517Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -588682,13 +588692,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FZ17-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-63MF-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7348a5b9a139cde19cf6ec5619e2b38c45d7be3f7d6a98036c6de166219689e",
+      "content_hash": "75da4ed5812dffba407f1de57af9796886f0fe22079f1e8af71d18806ba74b15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T01:11:24.187Z"
+      "persisted_at": "2026-12-29T01:31:43.192Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -594501,6 +594511,58 @@
       "content_hash": "89791920fda2e8c68611318de0b624b9bfe7337bb5458a65759335e4706a4564",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T01:11:21.507Z"
+    },
+    "rule-16348": {
+      "learning_id": "rule-16348",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16348,
+      "title": "build(deps): bump the github-dependencies group with 9 updates",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "70af4848",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T01:31:19.994Z"
+    },
+    "candidate_directive-build-deps-bump-the-github-dependencies-group-with-9-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-github-dependencies-group-with-9-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5XW0-build-deps-bump-the-github-dependencies-group-with-9-updates.md",
+      "title": "build(deps): bump the github-dependencies group with 9 updates",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd81a14781687a7ae5ca9a170b6431496350dcec291ca54cad06129a9c26220e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T01:31:35.761Z"
+    },
+    "rule-16349": {
+      "learning_id": "rule-16349",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16349,
+      "title": "Add ARC dataset for puzzle e179c5f4",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a5f2c48d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T01:31:26.384Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-e179c5f4": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-e179c5f4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-60TC-add-arc-dataset-for-puzzle-e179c5f4.md",
+      "title": "Add ARC dataset for puzzle e179c5f4",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6100b63da96ad512b5f7cf3ce5f94e18b749d82cb6b4c8abcb7cdf42e6c3f604",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T01:31:39.553Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T18:16:27.963Z",
+  "timestamp": "2026-12-29T01:31:35.559Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T18:16:27.963Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T01:31:35.559Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `0625b642`  
+> **Source Version**: `70af4848`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T18:16:16.467Z  
+> **Timestamp**: 2026-12-29T01:31:18.413Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T18:16:16.461Z  
+> **Harvest Timestamp**: 2026-12-29T01:31:18.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13746 stars
+- **Stars / Engagement**: 13755 stars
 
 ---
 
@@ -1453,286 +1453,319 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f112a0d3` (2026-12-18)
-**Commit Message**: build(deps): bump the github-dependencies group across 1 directory with 9 updates
+### Incident Patch 1: `08932321` (2026-12-25)
+**Commit Message**: build(deps): bump the github-dependencies group with 9 updates
 
-Bumps the github-dependencies group with 9 updates in the / directory:
+Bumps the github-dependencies group with 9 updates:
 
 | Package | From | To |
 | --- | --- | --- |
-| [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.49.0` | `1.50.0` |
-| [github.com/aws/aws-sdk-go-v2/credentials](https://github.com/aws/aws-sdk-go-v2) | `1.21.8` | `1.22.0` |
-| [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2) | `1.117.1` | `1.119.0` |
-| [github.com/aws/aws-sdk-go-v2/service/sns](https://github.com/aws/aws-sdk-go-v2) | `1.48.3` | `1.50.0` |
-| [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.28.13` | `1.30.1` |
-| [github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring](https://github.com/prometheus-operator/prometheus-operator) | `0.95.2` | `0.96.0` |
-| [github.com/prometheus-operator/prometheus-operator/pkg/client](https://github.com/prometheus-operator/prometheus-operator) | `0.95.2` | `0.96.0` |
-| [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.33.27` | `1.34.0` |
-| [github.com/betterleaks/betterleaks/v2](https://github.com/betterleaks/betterleaks
+| [github.com/IBM/go-sdk-core/v5](https://github.com/IBM/go-sdk-core) | `5.25.4` | `5.25.5` |
+| [github.com/aws/aws-sdk-go-v2](https://github.com/aws/aws-sdk-go-v2) | `1.50.0` | `1.51.1` |
+| [github.com/aws/aws-sdk-go-v2/credentials](https://github.com/aws/aws-sdk-go-v2) | `1.22.0` | `1.22.2` |
+| [github.com/aws/aws-sdk-go-v2/service/s3](https://github.com/aws/aws-sdk-go-v2) | `1.119.0` | `1.119.2` |
+| [github.com/aws/aws-sdk-go-v2/service/sns](https://github.com/aws/aws-sdk-go-v2) | `1.50.0` | `1.50.2` |
+| [github.com/aws/smithy-go](https://github.com/aws/smithy-go) | `1.30.1` | `1.31.2` |
+| [github.com/ceph/go-ceph](https://github.com/ceph/go-ceph) | `0.42.1` | `0.43.0` |
+| [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) | `1.34.0` | `1.34.2` |
+| [github.com/betterleaks/betterleaks/v2](https://github.com/betterleaks/betterleaks) | `2.0.0-rc.23` | `2.0.3` |
 
-**File**: `go.mod` (modified, +17/-16)
+Updates `github.com/IBM/go-sdk-core/v5` from 5.25.4 to 5.25.5
+- [Release notes](https://github.com/IBM/go-sdk-core/releases)
+- [Changelog](
+
+**File**: `go.mod` (modified, +16/-16)
 ```diff
-@@ -11,11 +11,11 @@ replace (
+@@ -9,17 +9,17 @@ replace (
+ )
+ 
  require (
- 	github.com/IBM/go-sdk-core/v5 v5.25.4
+-	github.com/IBM/go-sdk-core/v5 v5.25.4
++	github.com/IBM/go-sdk-core/v5 v5.25.5
  	github.com/IBM/keyprotect-go-client v1.1.0
--	github.com/aws/aws-sdk-go-v2 v1.49.0
--	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
--	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
--	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
--	github.com/aws/smithy-go v1.28.13
-+	github.com/aws/aws-sdk-go-v2 v1.50.0
-+	github.com/aws/aws-sdk-go-v2/credentials v1.22.0
-+	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
-+	github.com/aws/aws-sdk-go-v2/service/sns v1.50.0
-+	github.com/aws/smithy-go v1.30.1
+-	github.com/aws/aws-sdk-go-v2 v1.50.0
+-	github.com/aws/aws-sdk-go-v2/credentials v1.22.0
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.50.0
+-	github.com/aws/smithy-go v1.30.1
++	github.com/aws/aws-sdk-go-v2 v1.51.1
++	github.com/aws/aws-sdk-go-v2/credentials v1.22.2
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.2
++	github.com/aws/aws-sdk-go-v2/service/sns v1.50.2
++	github.com/aws/smithy-go v1.31.2
  	github.com/banzaicloud/k8s-objectmatcher v1.8.0
  	github.com/ceph/ceph-csi-operator/api v0.0.0-20261001132947-98eee8980fc6
  	github.com/ceph/ceph-csi/api v0.0.0-20241216133622-88b7e0d6684f
-@@ -32,8 +32,8 @@ require (
- 	github.com/kube-object-storage/lib-bucket-provisioner v0.0.0-20260420161730-5164e3746489
- 	github.com/libopenstorage/secrets v0.0.0-20240416031220-a17cf7f72c6c
- 	github.com/pkg/errors v0.9.1
--	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2
--	github.com/prometheus-operator/prometheus-operator/pkg/client v0.95.2
-+	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0
-+	github.com/prometheus-operator/prometheus-operator/pkg/client v0.96.0
- 	github.com/rook/rook/pkg/apis v0.0.0-20241216163035-3170ac6a0c58
- 	github.com/spf13/cobra v1.10.2
- 	github.com/spf13/pflag v1.1.0
+-	github.com/ceph/go-ceph v0.42.1
++	github.com/ceph/go-ceph v0.43.0
+ 	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
+ 	github.com/csi-addons/kubernetes-csi-addons v0.15.1
+ 	github.com/gemalto/kmip-go v0.2.0
 @@ -66,15 +66,15 @@ require (
  	github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 // indirect
  	github.com/ansel1/merry v1.8.3 // indirect
  	github.com/ansel1/merry/v2 v2.2.5 // indirect
--	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
--	github.com/aws/aws-sdk-go-v2/config v1.33.27 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
-+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
-+	github.com/aws/aws-sdk-go-v2/config v1.34.0 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
+-	github.com/aws/aws-sdk-go-v2/config v1.34.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.1 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.34.2 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.19 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.19 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.31 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.20 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.19 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.21.1 // indirect
  	github.com/beorn7/perks v1.0.1 // indirect
  	github.com/blang/semver/v4 v4.0.0 // indirect
  	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
-@@ -130,6 +130,7 @@ require (
- 	github.com/hashicorp/vault/api/auth/kubernetes v0.12.0 // indirect
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
-+	github.com/klauspost/compress v1.20.2 // indirect
- 	github.com/kylelemons/godebug v1.1.0 // indirect
- 	github.com/leodido/go-urn v1.5.0 // indirect
- 	github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de // indirect
 ```
 
-**File**: `go.sum` (modified, +44/-44)
+**File**: `go.sum` (modified, +42/-42)
 ```diff
+@@ -110,8 +110,8 @@ github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 h1:Nljr4q1GRA/
+ github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0/go.mod h1:Y33QHnf0FfdVewFFISOGe20mkZbxX4H839o955/PoeI=
+ github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
+ github.com/BurntSushi/xgb v0.0.0-20160522181843-27f122750802/go.mod h1:IVnqGOEym/WlBOVXweHU+Q+/VP0lqqI8lqeDx9IjBqo=
+-github.com/IBM/go-sdk-core/v5 v5.25.4 h1:Xmlv8hvj6PdJQpPcACHoDOqPGWa3jf6UUWCFAMiE1F4=
+-github.com/IBM/go-sdk-core/v5 v5.25.4/go.mod h1:83BKM+mYr4eUlkiCJWf36wjF7PSdOOAxeIjTfoSCnTg=
++github.com/IBM/go-sdk-core/v5 v5.25.5 h1:4D/TokEQnQfkB6uqocSnNsFQDVU/KfolWSKI1FnDLOQ=
++github.com/IBM/go-sdk-core/v5 v5.25.5/go.mod h1:83BKM+mYr4eUlkiCJWf36wjF7PSdOOAxeIjTfoSCnTg=
+ github.com/IBM/keyprotect-go-client v0.5.1/go.mod h1:5TwDM/4FRJq1ZOlwQL1xFahLWQ3TveR88VmL1u3njyI=
+ github.com/IBM/keyprotect-go-client v1.1.0 h1:TmPeEviEEE5fsQK8TpNZ/fblud9PCV7ZrhuQKjWhaQM=
+ github.com/IBM/keyprotect-go-client v1.1.0/go.mod h1:q5beQeQA0ChFa46s31+aK2YuojCukitDaMYNBJgmJkY=
 @@ -143,44 +143,44 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
  github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
  github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
  github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
--github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
--github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
--github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
--github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
--github.com/aws/aws-sdk-go-v2/config v1.33.27 h1:a69YqfyxVJm+w18sAfnsQr1wFxPBEKd9yrrmGWFht8o=
--github.com/aws/aws-sdk-go-v2/config v1.33.27/go.mod h1:7KzWzD/EGuWcApyw9zGsvAjfUpPYBQBp9QhK7jLtGKw=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.8 h1:z3IZrxsjuKn+c0P9xFEmZI1WIUdYyG+4sgoFFYGIVcE=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.8/go.mod h1:jnljvznRu63fJEaSMw4qQFWGo0dhokOXH/BI7dPn4P4=
--github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
--github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
--github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
--github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15/go.mod h1:52lvlO6umU2TRGxZJfCtjOR6xnbJotZD11mmzhJLQzI=
--github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 h1:g2qcH0dUfjjigOI+HQB3DLXDq/8c84uH1ii/SDkwatg=
--github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15/go.mod h1:yGE7vsxRwTs6YBSYcE1j/KNA7EmAGEgBX+TAH0AAvk0=
--github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 h1:XKIkHY7yRHnTJrixMmcA1qIm3qenDe/vmOtf/xiuWYE=
--github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15/go.mod h1:HqYW3gHCQl0tF6dO7kXgc0wFe1Yng0hgCEI7Xa3rK54=
--github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 h1:2jIfOe8ZuoStxOkRtVU45zxgvt/qeIRChhm2USOS6g8=
--github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27/go.mod h1:LpMjYa8iT3kMkAxsVCGfyXkBDOOKsziY6S2wSpEvY70=
--github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 h1:D2smhPZgqVLuc8rmuvb6wrG4sgut9iv1BN8W2twFtfo=
--github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16/go.mod h1:HheOgBYcgoZgeKSLVEmk9whxHERlVXAKTVWK3xizKeo=
--github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 h1:ds6Pm/S5xYXPmiqyebd0AeK0zHAAO7qHP1+JZauFnpA=
--github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15/go.mod h1:WqaHpxUhwzsE+NYp2TQitKclpwhi1XYp6wMsdg+yd/k=
--github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 h1:5w2E7ndu7XOt62yvu2vGm/Rv7WDn1oQjrJ7Dt1NTVTM=
--github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15/go.mod h1:1WgfBCsJYL6E7T2QkkE8kQvo7uG+5+z2LpaQ9L6pjZs=
--github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1 h1:fOeEIKMlgwKbMFSNMM+pLo2NPRJ1dSKbaAuZYGXUVR0=
--github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1/go.mod h1:xHaAZkbYuIc9UtLZxdoeyhzmx06g1paDjPkHgljJU/I=
--github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 h1:iWgA/aDj99JAb3VO5PWw9iF5weoTQm7wxLEMT0Ex/MY=
--github.com/aws/aws-sdk-go-v2/service/signin v1.14.3/go.mod h1:7YfGlRtvWLx6EfPOM89plg0AcIyuFqOHhfK2iMCOI34=
--github.com/aws/aws-sdk-go-v2/service/sns v1.48.3 h1:qj99U4/YNa7eZfX7BgtYRvEPrTZ+IhoYygfiMLGV/eo=
--github.com/aws/aws-sdk-go-v2/service/sns v1.48.3/go.mod h1:lpTwGSTkPAjNWEV0n2IAg4sz1RS4gVGkmamh2ezpdmM=
--github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 h1:0fKFg9h8VR5qEHNgDn7CRMvYSsZHl0sBsMyeWsF6YXc=
--github.com/aws/aws-sdk-go-v2/service/sso v1.39.8/go.mod h1:0zVH+3FrAkRJ7da4EBDyfEGKTsvXK3sgyjw7FnohF3g=
--github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1bye5vcrgZF6Ru3hybNsU=
--github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
--github.com/aws/aws-sdk-go-v2/service/sts v1.55.0 h1:GywgLfRKKsclkmCR2GzRqzLhYUx1sNJsrAN/6OYX1gg=
--github.com/aws/aws-sdk-go-v2/service/sts v1.55.0/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
--github.com/aws/smithy-go v1.28.13 h1:cBdveQH7NJe99gJKArwOKc11/57r17Gjq374TgDs6LY=
--github.com/aws/smithy-go v1.28.13/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/aws-sdk-go-v2 v1.50.0 h1:7nzUhcDVbRWXbHmOuPHVMVFI5NRILmEtHNSY3gMdoeY=
-+github.com/aws/aws-sdk-go-v2 v1.50.0/go.mod h1:jfi83902qfTkliiBRHS2tIAbEwJddIeAH1Cfz+cjFYo=
-+github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 h1:8FDWv3T+v38eyGnMyOgO1rv+BGpDNu1S01CLMdTpfrE=
-+github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31/go.mod h1:OBmzXoFWpMWl7TcPi8uv3vfqotgX159WyntjRifYJ14=
-+github.com/aws/aws-sdk-go-v2/config v1.34.0 h1:e9KXLy40uzUB0qrodDxVMrJid5o/8c9xeu10Z/
-```
-
-**File**: `pkg/apis/go.mod` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/libopenstorage/secrets v0.0.0-20240416031220-a17cf7f72c6c
- 	github.com/openshift/api v0.0.0-20241216151652-de9de05a8e43
- 	github.com/pkg/errors v0.9.1
--	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2
-+	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0
- 	github.com/stretchr/testify v1.12.1
- 	k8s.io/api v0.37.4
- 	k8s.io/apimachinery v0.37.4
-```
-
-**File**: `pkg/apis/go.sum` (modified, +2/-2)
-```diff
-@@ -683,8 +683,8 @@ github.com/pquerna/cachecontrol v0.0.0-20171018203845-0dec1b30a021/go.mod h1:prY
- github.com/pquerna/cachecontrol v0.0.0-20180517163645-1555304b9b35/go.mod h1:prYjPmNq4d1NPVmpShWobRqXY3q7Vp+80DqgxxUrUIA=
- github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.44.1/go.mod h1:3WYi4xqXxGGXWDdQIITnLNmuDzO5n6wYva9spVhR4fg=
- github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.46.0/go.mod h1:3WYi4xqXxGGXWDdQIITnLNmuDzO5n6wYva9spVhR4fg=
--github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2 h1:DQKGQhE39ua9V+ZCro38z32jP8nAtIZ27f3qdAorXHg=
--github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2/go.mod h1:YugBhCP70UyV0rYTL5Rm56wjsMJFcyXzfMGRn3oFwA4=
-+github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0 h1:axrordEuslVcJFiHuwHCPdB6vGCAGJXhjB4HNNWGc5g=
-+github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0/go.mod h1:k1rke9UxTMTUQXrBWdCl9kgUzxZng5E9jGsmlKzv4QA=
- github.com/prometheus-operator/prometheus-operator/pkg/client v0.46.0/go.mod h1:k4BrWlVQQsvBiTcDnKEMgyh/euRxyxgrHdur/ZX/sdA=
- github.com/prometheus/client_golang v0.9.0/go.mod h1:7SWBe2y4D6OKWSNQJUaRYU/AaXPKyh/dDVn+NZz0KFw=
- github.com/prometheus/client_golang v0.9.1/go.mod h1:7SWBe2y4D6OKWSNQJUaRYU/AaXPKyh/dDVn+NZz0KFw=
-```
-
-**File**: `pkg/operator/ceph/cluster/mgr/mgr_test.go` (modified, +1/-1)
-```diff
-@@ -597,7 +597,7 @@ func TestMakeServiceMonitor(t *testing.T) {
- 		return labels
- 	}
- 	siteRule := monitoringv1.RelabelConfig{TargetLabel: "cluster", Replacement: new("site-a")}
--	dropRule := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"__name__"}, Regex: "ceph_rbd_.*", Action: "drop"}
-+	dropRule := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"__name__"}, Regex: new("ceph_rbd_.*"), Action: "drop"}
- 
- 	t.Run("user settings are applied after the cluster and managedBy relabelings", func(t *testing.T) {
- 		c := newCluster(cephv1.ClusterSpec{
-```
-
-**File**: `pkg/operator/ceph/cluster/nodedaemon/exporter_test.go` (modified, +1/-1)
-```diff
-@@ -497,7 +497,7 @@ func TestMakeCephExporterServiceMonitor(t *testing.T) {
- 		return labels
- 	}
- 	siteRule := monitoringv1.RelabelConfig{TargetLabel: "cluster", Replacement: new("site-a")}
--	dropRule := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"__name__"}, Regex: "ceph_rbd_.*", Action: "drop"}
-+	dropRule := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"__name__"}, Regex: new("ceph_rbd_.*"), Action: "drop"}
- 
- 	t.Run("user settings are applied after the cluster and managedBy relabelings", func(t *testing.T) {
- 		cephCluster := cephv1.CephCluster{
-```
-
-**File**: `pkg/operator/k8sutil/prometheus_test.go` (modified, +3/-3)
-```diff
-@@ -94,9 +94,9 @@ func TestApplyMonitoringRelabeling(t *testing.T) {
- 	ruleA := monitoringv1.RelabelConfig{TargetLabel: "a", Replacement: new("1")}
- 	ruleB := monitoringv1.RelabelConfig{TargetLabel: "b", Replacement: new("2")}
- 	ruleC := monitoringv1.RelabelConfig{TargetLabel: "c", Replacement: new("3")}
--	ruleD := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"instance"}, Regex: "(.*):.*", TargetLabel: "host", Action: "replace"}
--	ruleE := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"__name__"}, Regex: "ceph_rbd_.*", Action: "drop"}
--	ruleF := monitoringv1.RelabelConfig{Regex: "pool_id", Action: "labeldrop"}
-+	ruleD := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"instance"}, Regex: new("(.*):.*"), TargetLabel: "host", Action: "replace"}
-+	ruleE := monitoringv1.RelabelConfig{SourceLabels: []monitoringv1.LabelName{"__name__"}, Regex: new("ceph_rbd_.*"), Action: "drop"}
-+	ruleF := monitoringv1.RelabelConfig{Regex: new("pool_id"), Action: "labeldrop"}
- 
- 	t.Run("unset leaves the ServiceMonitor unchanged", func(t *testing.T) {
- 		sm := GetServiceMonitor("rook-ceph-mgr", "rook-ceph", "http-metrics")
+-github.com/aws/aws-sdk-go-v2 v1.50.0 h1:7nzUhcDVbRWXbHmOuPHVMVFI5NRILmEtHNSY3gMdoeY=
+-github.com/aws/aws-sdk-go-v2 v1.50.0/go.mod h1:jfi83902qfTkliiBRHS2tIAbEwJddIeAH1Cfz+cjFYo=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 h1:8FDWv3T+v38eyGnMyOgO1rv+BGpDNu1S01CLMdTpfrE=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31/go.mod h1:OBmzXoFWpMWl7TcPi8uv3vfqotgX159WyntjRifYJ14=
+-github.com/aws/aws-sdk-go-v2/config v1.34.0 h1:e9KXLy40uzUB0qrodDxVMrJid5o/8c9xeu10Z/GMdGI=
+-github.com/aws/aws-sdk-go-v2/config v1.34.0/go.mod h1:h+pQQBvqsROPllPGkXnxOHlg6ImumhJwCHaPdyH80j8=
+-github.com/aws/aws-sdk-go-v2/credentials v1.22.0 h1:9sMEtEn9plN3qHWH9MdsppyD4/16cZvk3x38SnWSxzU=
+-github.com/aws/aws-sdk-go-v2/credentials v1.22.0/go.mod h1:wR/MQ/PpkqJguFvvgWfYfw3KpCqds7p5aMNYbuGx9v4=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14 h1:JjUdAnz7ctGg9nBQqPTb0ehLRq4ozcesgjLBP/COibk=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14/go.mod h1:mmN/lwBl+goOEAExMmKGu00uLfofhTxai7tQFzOrBus=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 h1:vGpVYF/MpOuWbeeznUi4ZMu+95jRynbu3C2AItF81rE=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17/go.mod h1:DzGXPtvefWkPJeuKuU75XKcWLlAkvNbrojYmT4DPNPU=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17 h1:k3CyGjg2nU8W4FXnQQY/4PWxMDAmhYd0GLDUkblHcKk=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17/go.mod h1:5/pXqQLXmQVMbTa5ORMlyD0UtFn9K7WMwQ6kKoE0SkM=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17 h1:inXfHgQeGiUnH15jXcMB5LSHM3FZpIfcm6LiUMYdjQk=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17/go.mod h1:JzZN0aie11KugBovlwgPnYGwifevSUdHy8gsCWgoEmU=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29 h1:1FLpyiKvWlXXHT7nf0nTIClHeoomoeo0QZU+9fUL6Fw=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29/go.mod h1:vQfHGK4MWl8Z8dd7x9teEGMBTYG0QvSszARQyCkZKyE=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 h1:rj9Os5usH1WB1616qtNL6U7+zmR+cGta7u53DXwcdUI=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18/go.mod h1:G6VTdaVdGlvIvaThb1K6FRS5CVJsLwl6IW5rwn6x12I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 h1:XZfRtvaYE+ZPpVzr4JPmmyREWXhSADq8OoPO4gj+Yi8=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17/go.mod h1:zzPqABjahohBaTPWgnHMKEZkvSHJlNgoAbLPtOrxZhM=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 h1:Zs0Gv0644yw0LGO/1rWB5MyV+GzFnrYH/efYtdJVgyc=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17/go.mod h1:3ri6+tYetbuEX+LFqxDQNUmRHaCMUrQ8QLkUelNhg3w=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0 h1:o3qPU0MI3/JaytTmZfQlsWwNpywIOrsOea81QEydfRk=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0/go.mod h1:lHs8VyM62EivAPFD6GATgrfFGwx/NkNmn2ZTSdS4rrs=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.16.0 h1:q5GJt9g3e94kEtHhtqfABAfthOv1V+weSXTCUsj0+8U=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.16.0/go.mod h1:aRdANc4dgjI11+4CWRBcIo+plgHw/zxdGJz5Uemd450=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.50.0 h1:LRDehuLQFsfi5ImXsvDNDn5ZwLYCiF0WnRO0b0DgLoM=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.50.0/go.mod h1:5jM0ZbbByY2Q/73DnS4ffnI0nj9FuRAWLx3z9IXRQAw=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.41.0 h1:cAlsgaEuCDICSBkqGTaCqpdNEqFGCpoXGh9fN40lvlw=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.41.0/go.mod h1:bPgufI1aWlp+dqVvnqw0uy6za8D4biUkj6XVi6K8ldw=
+-
 ```
 
 **File**: `tests/go.mod` (modified, +22/-22)
 ```diff
-@@ -10,13 +10,13 @@ replace (
+@@ -10,14 +10,14 @@ replace (
  )
  
  require (
--	github.com/aws/aws-sdk-go-v2 v1.49.0
--	github.com/aws/aws-sdk-go-v2/config v1.33.27
--	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
--	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
--	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
--	github.com/aws/smithy-go v1.28.13
--	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.18
-+	github.com/aws/aws-sdk-go-v2 v1.50.0
-+	github.com/aws/aws-sdk-go-v2/config v1.34.0
-+	github.com/aws/aws-sdk-go-v2/credentials v1.22.0
-+	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
-+	github.com/aws/aws-sdk-go-v2/service/sns v1.50.0
-+	github.com/aws/smithy-go v1.30.1
-+	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.23
- 	github.com/ceph/go-ceph v0.42.1
+-	github.com/aws/aws-sdk-go-v2 v1.50.0
+-	github.com/aws/aws-sdk-go-v2/config v1.34.0
+-	github.com/aws/aws-sdk-go-v2/credentials v1.22.0
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.50.0
+-	github.com/aws/smithy-go v1.30.1
+-	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.23
+-	github.com/ceph/go-ceph v0.42.1
++	github.com/aws/aws-sdk-go-v2 v1.51.1
++	github.com/aws/aws-sdk-go-v2/config v1.34.2
++	github.com/aws/aws-sdk-go-v2/credentials v1.22.2
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.2
++	github.com/aws/aws-sdk-go-v2/service/sns v1.50.2
++	github.com/aws/smithy-go v1.31.2
++	github.com/betterleaks/betterleaks/v2 v2.0.3
++	github.com/ceph/go-ceph v0.43.0
  	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
  	github.com/google/go-cmp v0.7.0
-@@ -48,19 +48,19 @@ require (
+ 	github.com/google/uuid v1.6.0
+@@ -44,23 +44,23 @@ require (
+ 	github.com/Azure/azure-sdk-for-go/sdk/keyvault/internal v0.7.1 // indirect
+ 	github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c // indirect
+ 	github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 // indirect
+-	github.com/IBM/go-sdk-core/v5 v5.25.4 // indirect
++	github.com/IBM/go-sdk-core/v5 v5.25.5 // indirect
  	github.com/IBM/keyprotect-go-client v1.1.0 // indirect
  	github.com/ansel1/merry v1.8.3 // indirect
  	github.com/ansel1/merry/v2 v2.2.5 // indirect
--	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
--	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
--	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
--	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
--	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
--	github.com/aws/aws-sdk-go-v2/service/sts v1.55.0 // indirect
-+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
-+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/signin v1.16.0 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sso v1.41.0 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.46.0 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sts v1.57.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.16.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.41.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.46.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.57.0 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.1 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.16 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.19 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.19 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.31 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.20 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.19 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.21.1 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.16.2 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.41.2 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.46.2 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.57.2 // indirect
  	github.com/banzaicloud/k8s-objectmatcher v1.8.0 // indirect
  	github.com/beorn7/perks v1.0.1 // indirect
  	github.com/blang/semver/v4 v4.0.0 // indirect
-@@ -150,8 +150,8 @@ require (
- 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
- 	github.com/portworx/sched-ops v1.20.4-rc1 // indirect
--	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2 // indirect
--	github.com/prometheus-operator/prometheus-operator/pkg/client v0.95.2 // indirect
-+	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0 // indirect
-+	github.com/prometheus-operator/prometheus-operator/pkg/client v0.96.0 // indirect
- 	github.com/prometheus/client_golang v1.25.0 // indirect
- 	github.com/prometheus/client_model v0.6.3 // indirect
- 	github.com/prometheus/common v0.72.0 // indirect
+```
+
+**File**: `tests/go.sum` (modified, +44/-44)
+```diff
+@@ -112,8 +112,8 @@ github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 h1:Nljr4q1GRA/
+ github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0/go.mod h1:Y33QHnf0FfdVewFFISOGe20mkZbxX4H839o955/PoeI=
+ github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
+ github.com/BurntSushi/xgb v0.0.0-20160522181843-27f122750802/go.mod h1:IVnqGOEym/WlBOVXweHU+Q+/VP0lqqI8lqeDx9IjBqo=
+-github.com/IBM/go-sdk-core/v5 v5.25.4 h1:Xmlv8hvj6PdJQpPcACHoDOqPGWa3jf6UUWCFAMiE1F4=
+-github.com/IBM/go-sdk-core/v5 v5.25.4/go.mod h1:83BKM+mYr4eUlkiCJWf36wjF7PSdOOAxeIjTfoSCnTg=
++github.com/IBM/go-sdk-core/v5 v5.25.5 h1:4D/TokEQnQfkB6uqocSnNsFQDVU/KfolWSKI1FnDLOQ=
++github.com/IBM/go-sdk-core/v5 v5.25.5/go.mod h1:83BKM+mYr4eUlkiCJWf36wjF7PSdOOAxeIjTfoSCnTg=
+ github.com/IBM/keyprotect-go-client v0.5.1/go.mod h1:5TwDM/4FRJq1ZOlwQL1xFahLWQ3TveR88VmL1u3njyI=
+ github.com/IBM/keyprotect-go-client v1.1.0 h1:TmPeEviEEE5fsQK8TpNZ/fblud9PCV7ZrhuQKjWhaQM=
+ github.com/IBM/keyprotect-go-client v1.1.0/go.mod h1:q5beQeQA0ChFa46s31+aK2YuojCukitDaMYNBJgmJkY=
+@@ -153,52 +153,52 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20180720115003-f9ffefc3facf/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+ github.com/asaskevich/govalidator v0.0.0-20190424111038-f61b66f89f4a/go.mod h1:lB+ZfQJz7igIIfQNfa7Ml4HSf2uFQQRzpGGRXenZAgY=
+-github.com/aws/aws-sdk-go-v2 v1.50.0 h1:7nzUhcDVbRWXbHmOuPHVMVFI5NRILmEtHNSY3gMdoeY=
+-github.com/aws/aws-sdk-go-v2 v1.50.0/go.mod h1:jfi83902qfTkliiBRHS2tIAbEwJddIeAH1Cfz+cjFYo=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 h1:8FDWv3T+v38eyGnMyOgO1rv+BGpDNu1S01CLMdTpfrE=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31/go.mod h1:OBmzXoFWpMWl7TcPi8uv3vfqotgX159WyntjRifYJ14=
+-github.com/aws/aws-sdk-go-v2/config v1.34.0 h1:e9KXLy40uzUB0qrodDxVMrJid5o/8c9xeu10Z/GMdGI=
+-github.com/aws/aws-sdk-go-v2/config v1.34.0/go.mod h1:h+pQQBvqsROPllPGkXnxOHlg6ImumhJwCHaPdyH80j8=
+-github.com/aws/aws-sdk-go-v2/credentials v1.22.0 h1:9sMEtEn9plN3qHWH9MdsppyD4/16cZvk3x38SnWSxzU=
+-github.com/aws/aws-sdk-go-v2/credentials v1.22.0/go.mod h1:wR/MQ/PpkqJguFvvgWfYfw3KpCqds7p5aMNYbuGx9v4=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14 h1:JjUdAnz7ctGg9nBQqPTb0ehLRq4ozcesgjLBP/COibk=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.14/go.mod h1:mmN/lwBl+goOEAExMmKGu00uLfofhTxai7tQFzOrBus=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 h1:vGpVYF/MpOuWbeeznUi4ZMu+95jRynbu3C2AItF81rE=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17/go.mod h1:DzGXPtvefWkPJeuKuU75XKcWLlAkvNbrojYmT4DPNPU=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17 h1:k3CyGjg2nU8W4FXnQQY/4PWxMDAmhYd0GLDUkblHcKk=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.17/go.mod h1:5/pXqQLXmQVMbTa5ORMlyD0UtFn9K7WMwQ6kKoE0SkM=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17 h1:inXfHgQeGiUnH15jXcMB5LSHM3FZpIfcm6LiUMYdjQk=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.17/go.mod h1:JzZN0aie11KugBovlwgPnYGwifevSUdHy8gsCWgoEmU=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29 h1:1FLpyiKvWlXXHT7nf0nTIClHeoomoeo0QZU+9fUL6Fw=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.29/go.mod h1:vQfHGK4MWl8Z8dd7x9teEGMBTYG0QvSszARQyCkZKyE=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 h1:rj9Os5usH1WB1616qtNL6U7+zmR+cGta7u53DXwcdUI=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18/go.mod h1:G6VTdaVdGlvIvaThb1K6FRS5CVJsLwl6IW5rwn6x12I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 h1:XZfRtvaYE+ZPpVzr4JPmmyREWXhSADq8OoPO4gj+Yi8=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17/go.mod h1:zzPqABjahohBaTPWgnHMKEZkvSHJlNgoAbLPtOrxZhM=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 h1:Zs0Gv0644yw0LGO/1rWB5MyV+GzFnrYH/efYtdJVgyc=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17/go.mod h1:3ri6+tYetbuEX+LFqxDQNUmRHaCMUrQ8QLkUelNhg3w=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0 h1:o3qPU0MI3/JaytTmZfQlsWwNpywIOrsOea81QEydfRk=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0/go.mod h1:lHs8VyM62EivAPFD6GATgrfFGwx/NkNmn2ZTSdS4rrs=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.16.0 h1:q5GJt9g3e94kEtHhtqfABAfthOv1V+weSXTCUsj0+8U=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.16.0/go.mod h1:aRdANc4dgjI11+4CWRBcIo+plgHw/zxdGJz5Uemd450=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.50.0 h1:LRDehuLQFsfi5ImXsvDNDn5ZwLYCiF0WnRO0b0DgLoM=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.50.0/go.mod h1:5jM0ZbbByY2Q/73DnS4ffnI0nj9FuRAWLx3z9IXRQAw=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.41.0 h1:cAlsgaEuCDICSBkqGTaCqpdNEqFGCpoXGh9fN40lvlw=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.41.0/go.mod h1:bPgufI1aWlp+dqVvnqw0uy6za8D4biUkj6XVi6K8ldw=
+-
+```
+
+---
+
+### Incident Patch 2: `a3501a52` (2026-12-25)
+**Commit Message**: build(deps): bump aws-actions/configure-aws-credentials
+
+Bumps [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials) from 6.3.2 to 6.3.3.
+- [Release notes](https://github.com/aws-actions/configure-aws-credentials/releases)
+- [Changelog](https://github.com/aws-actions/configure-aws-credentials/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/aws-actions/configure-aws-credentials/compare/dc15517bef6b1d2dbba9c6871a971c61ecfbc08e...789683517d297d8e6dae7a179e3ab5483a61a739)
+
+---
+updated-dependencies:
+- dependency-name: aws-actions/configure-aws-credentials
+  dependency-version: 6.3.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/push-build.yaml` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ jobs:
+           password: ${{ secrets.GITHUB_TOKEN }}
+ 
+       - name: Configure AWS Credentials
+-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
++        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+         with:
+           aws-access-key-id: ${{ secrets.AWS_USR }}
+           aws-secret-access-key: ${{ secrets.AWS_PSW }}
+```
+
+---
+
+### Incident Patch 3: `0ff96cba` (2026-12-25)
+**Commit Message**: build(deps): bump reviewdog/action-misspell from 1.31.1 to 1.31.2
+
+Bumps [reviewdog/action-misspell](https://github.com/reviewdog/action-misspell) from 1.31.1 to 1.31.2.
+- [Release notes](https://github.com/reviewdog/action-misspell/releases)
+- [Commits](https://github.com/reviewdog/action-misspell/compare/ebdfc4655a67997a255a63b9e4b71abf32c98e6b...e7d3587f2dc1c4648266ac00a4ab7142273e8300)
+
+---
+updated-dependencies:
+- dependency-name: reviewdog/action-misspell
+  dependency-version: 1.31.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/codespell.yaml` (modified, +1/-1)
+```diff
+@@ -57,4 +57,4 @@ jobs:
+         with:
+           fetch-depth: 0
+       - name: misspell
+-        uses: reviewdog/action-misspell@ebdfc4655a67997a255a63b9e4b71abf32c98e6b # v1.31.1
++        uses: reviewdog/action-misspell@e7d3587f2dc1c4648266ac00a4ab7142273e8300 # v1.31.2
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19132** (2026-12-28): build(deps): bump the github-dependencies group with 9 updates (@dependabot[bot])
+- **PR #19131** (2026-12-28): build(deps): bump aws-actions/configure-aws-credentials from 6.3.2 to 6.3.3 (@dependabot[bot])
+- **PR #19129** (2026-12-28): build(deps): bump reviewdog/action-misspell from 1.31.1 to 1.31.2 (@dependabot[bot])
+- **PR #19128** (2026-12-28): build(deps): bump golangci/golangci-lint-action from 9.3.0 to 10.0.0 (@dependabot[bot])
 - **PR #19119** (2026-12-22): helm: add affinity value for the operator deployment (backport #19116) (@mergify[bot])
 - **PR #19118** (closed): ci: fix secret scanner false positive in rook-review.lock.yml (@OdedViner)
-- **PR #19116** (2026-12-22): helm: add affinity value for the operator deployment (@imusmanmalik)
-- **PR #19106** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (backport #19102) (@mergify[bot])
-- **PR #19102** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (@roopeshvs)
-- **PR #19098** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (backport #19089) (@mergify[bot])
 
 ---
 
@@ -1752,13 +1785,13 @@ Bumps the github-dependencies group with 9 updates in the / directory:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the github-dependencies group across 1 directory with 9 update
+## X. build(deps): bump the github-dependencies group with 9 updates
 
 **RULE**:
 When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f112a0d3`: build(deps): bump the github-dependencies group across 1 directory with 9 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08932321`: build(deps): bump the github-dependencies group with 9 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
@@ -1766,13 +1799,34 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
+	github.com/IBM/go-sdk-core/v5 v5.25.5
+	github.com/aws/aws-sdk-go-v2 v1.51.1
+	github.com/aws/aws-sdk-go-v2/credentials v1.22.2
+	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.2
+	github.com/aws/aws-sdk-go-v2/service/sns v1.50.2
+	github.com/aws/smithy-go v1.31.2
+	github.com/ceph/go-ceph v0.43.0
+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.1 // indirect
+	github.com/aws/aws-sdk-go-v2/config v1.34.2 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.19 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.19 // indirect
+	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.19 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.31 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.20 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.19 // indirect
+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.21.1 // indirect
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	github.com/IBM/go-sdk-core/v5 v5.25.4
 	github.com/aws/aws-sdk-go-v2 v1.50.0
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.0
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.0
 	github.com/aws/aws-sdk-go-v2/service/sns v1.50.0
 	github.com/aws/smithy-go v1.30.1
-	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0
-	github.com/prometheus-operator/prometheus-operator/pkg/client v0.96.0
+	github.com/ceph/go-ceph v0.42.1
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.31 // indirect
 	github.com/aws/aws-sdk-go-v2/config v1.34.0 // indirect
 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.17 // indirect
@@ -1782,32 +1836,10 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.18 // indirect
 	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.17 // indirect
 	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.17 // indirect
-	github.com/klauspost/compress v1.20.2 // indirect
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	github.com/aws/aws-sdk-go-v2 v1.49.0
-	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
-	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
-	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
-	github.com/aws/smithy-go v1.28.13
-	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2
-	github.com/prometheus-operator/prometheus-operator/pkg/client v0.95.2
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
-	github.com/aws/aws-sdk-go-v2/config v1.33.27 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f112a0d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08932321` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T01:11:24.578Z",
+  "last_updated": "2026-12-29T01:31:43.827Z",
   "total_records": 4959,
   "domains": {
     "A": {
@@ -10729,8 +10729,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6cb3a7ced9cab12bd35c0a26c61db91867f76fc8cd216f44c66c7be24e16338f",
-      "created_at": "2026-12-29T01:11:24.578Z"
+      "content_hash": "e771068e891cddc99f1c3d6d3f2142d5e6ff55217b4ac3d3956b4edaacf81c2f",
+      "created_at": "2026-12-29T01:31:43.827Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -12799,8 +12799,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "e00437ead8dc24e5eb8c8e3420eb3eb60c173afbec333ade104d276dcf23d313",
-      "created_at": "2026-12-24T18:16:19.292Z"
+      "content_hash": "0e1d4b9435c342b53203cbad7cc46f292e5b1a02d18ab65aa0f2953f2fcc9979",
+      "created_at": "2026-12-29T01:31:21.667Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -18722,8 +18722,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "88c736c0495136312f901db30cea8dd01a600d564f9b8a9793d8214746763077",
-      "created_at": "2026-12-29T00:21:22.219Z"
+      "content_hash": "31958da87ee8d391fb7f53be6778556b898d2a4ba82afb66b54baae6505c3ce7",
+      "created_at": "2026-12-29T01:31:27.975Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18782,8 +18782,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "e3297054afc34d26865356ca3bb0dbf8571e3f768ec64f0337c59d57c2fefa44",
-      "created_at": "2026-12-28T21:01:26.922Z"
+      "content_hash": "2791ea0bbb72ecf31d606d545698ee9f4f54ad2379b019f2acd439bf86deadb4",
+      "created_at": "2026-12-29T01:31:40.057Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -22380,8 +22380,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "d95a7166cbfde1637c696c99420e15289d6aa2cdf1df3c4ba31cbd2cc1ed1e8e",
-      "created_at": "2026-12-24T18:16:28.535Z"
+      "content_hash": "1d0b14fab2b0c2a31ba7e0a3b2da0c5acaddb4f17d6ab7786ab5bc7671ff0426",
+      "created_at": "2026-12-29T01:31:36.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",

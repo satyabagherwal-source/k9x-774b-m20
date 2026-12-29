@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T01:10:41.230Z",
+  "last_updated": "2026-12-29T01:31:27.010Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6a1e59002fa2283f319804e60c3c818406a8b7a98fb15462eb5fecbfb48311b4",
-      "verified_at": "2026-12-29T00:21:21.252Z",
+      "content_hash": "3276bde2eacf8efca2051e38962e8e2b64821f422b400298b535eb021265fd71",
+      "verified_at": "2026-12-29T01:31:27.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:21:21.252Z"
+      "last_updated": "2026-12-29T01:31:27.009Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "9c48830647dd5f27a788448fd0a2d5ece7601875589a516680cf7c007aea9ecb",
-      "verified_at": "2026-12-24T18:16:18.461Z",
+      "content_hash": "0d6baaf3dca1671c9d7a0f19f8458868412ca980eec273ac2852d7f259f4b0c1",
+      "verified_at": "2026-12-29T01:31:20.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T18:16:18.461Z"
+      "last_updated": "2026-12-29T01:31:20.652Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
