@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T10:02:38.643Z",
+  "last_updated": "2026-12-29T10:17:32.077Z",
   "total_verified_learnings": 9439,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42331,
+  "total_items": 42333,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223500,9 +223500,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf2ad6cabbd0a94be2c19f98f617159a848b2aa357f765a146c2044326d9a6ac",
+      "content_hash": "20fe76c4930b47691733e93ef0d5692eb9889a5926ef5d582993baf92ad6651b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T05:43:40.436Z"
+      "persisted_at": "2026-12-29T10:17:28.737Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223512,9 +223512,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c73bf5f6efd94d95a33a8f14d14003e63177b844b1f75546b923c599dee3953a",
+      "content_hash": "d4592f36aef6161dc9c4d6270343ca9feed8a5f87f34aac14e28e3256a5a66af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:43:40.897Z"
+      "persisted_at": "2026-12-29T10:17:29.192Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -380154,8 +380154,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "3af10f5c",
-      "content_hash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
+      "source_version": "c70923ce",
+      "content_hash": "69d50211545dfb97d8cc5c99684ea2b5c4cdf777514a07e4474af34950dc5280",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -380258,6 +380258,11 @@
           "number": 16200,
           "title": "Time series: a compaction gets every sample of its buckets, whatever the retenti",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16415,
+          "title": "At maxmemory a write waits for values to go to disk before anything is evicted",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -380265,7 +380270,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T22:09:43.592Z",
+      "verified_at": "2026-12-29T10:17:19.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -380319,10 +380324,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "3af10f5c",
-      "content_hash": "6aea9cb633ca88576fbcb1247325d95e4f835669c340d432997a4964b76d6a44",
+      "source_version": "c70923ce",
+      "content_hash": "2335f2be7c6621d3fc7e7c731177771efa2a4c7d235b6007d2edd24471d4eaed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T22:09:45.180Z"
+      "persisted_at": "2026-12-29T10:17:21.764Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -380420,9 +380425,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef95c2dbb4d675b573776fa2146b856fdf126c809a92c17b27a33e976c37ffad",
+      "content_hash": "d0ef05aa314390a1757430fc16230e255ce83701fa6b980a441047831304ac0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T22:09:52.755Z"
+      "persisted_at": "2026-12-29T10:17:26.728Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -450154,10 +450159,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kividbio-kividb-technical-construction-intelligence-kividbio-kividb-core-invaria.md",
       "title": "Technical Construction Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "9301aa8d",
-      "content_hash": "8d4ef85688ef595f368411323df3e9808f49b5e9fe4dc604ed4823b6f6f9ee15",
+      "source_version": "c70923ce",
+      "content_hash": "7f0a9a0c2630be891469a2176fc036a5b7e33f761b943cbec7ec4a21ad67fb97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:05:27.514Z"
+      "persisted_at": "2026-12-29T10:17:21.230Z"
     },
     "candidate_directive-maxmemory-the-replication-hub-s-write-buffers-are-left-out-whether-full-or-empt": {
       "item_id": "candidate_directive-maxmemory-the-replication-hub-s-write-buffers-are-left-out-whether-full-or-empt",
@@ -450179,9 +450184,9 @@
       "title": "Technical Construction Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2705174d9a9703fdde6ecfb91bf945f6955be67deb3904d12c1d220dbab17c0",
+      "content_hash": "0aec7330dc20260994dddedef1a10062960d13fae19ba35138ab5da8bed4d870",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:05:40.670Z"
+      "persisted_at": "2026-12-29T10:17:26.259Z"
     },
     "rule-12495": {
       "learning_id": "rule-12495",
@@ -487761,13 +487766,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-63RB-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y7VS-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f134f12ba94eba388f144b53baf21bd81e38d95617e09e3cfd2764d212befee",
+      "content_hash": "48cc6fb057d4195c355927d1efd5bb857f1a2873a86ee66dcb692fd940bf1586",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T05:43:39.912Z"
+      "persisted_at": "2026-12-29T10:17:28.169Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -548167,13 +548172,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PFBZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YA48-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cc8d00de2a7973e256106455dc6c07dd0f1ec3bcd7de1dfb6fb39939a2880b6",
+      "content_hash": "3e985f05ecc9e674d3f0e648199f8e1cad1f6a7e922b2adc7ec7dbe3e311807a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:42:38.303Z"
+      "persisted_at": "2026-12-29T10:17:31.065Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -548183,9 +548188,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "304f1b8cab02c393bf9a54d99096bc82a2ff0443387d9315b5b26d923c3a05c2",
+      "content_hash": "2667258869f1d9d6e22b92b7f940d23dd77698e0d372e76944da2784087a7394",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T09:42:38.730Z"
+      "persisted_at": "2026-12-29T10:17:31.564Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -548195,9 +548200,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7261026ad5f2877000ada8e13c29c9bd640fce1026194ca7e9578c2c7dd0e1a9",
+      "content_hash": "cbaeb2df5b9592293946f97e1b0dc2f5dbd357ec63858e9bfda1cad77b2797e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T09:42:39.124Z"
+      "persisted_at": "2026-12-29T10:17:32.077Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -596985,6 +596990,32 @@
       "content_hash": "770fa0c2534ed6de5a710c0603e1707ea205164d9e767c04bf1bab8708eb7015",
       "domain_letter": "I",
       "persisted_at": "2026-12-29T10:02:31.981Z"
+    },
+    "rule-16415": {
+      "learning_id": "rule-16415",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16415,
+      "title": "At maxmemory a write waits for values to go to disk before anything is evicted",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "c70923ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T10:17:19.651Z"
+    },
+    "candidate_directive-at-maxmemory-a-write-waits-for-values-to-go-to-disk-before-anything-is-evicted": {
+      "item_id": "candidate_directive-at-maxmemory-a-write-waits-for-values-to-go-to-disk-before-anything-is-evicted",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y5Z3-at-maxmemory-a-write-waits-for-values-to-go-to-disk-before-anything-is-evicted.md",
+      "title": "At maxmemory a write waits for values to go to disk before anything is evicted",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5f576ac5422ba85d88d0f24a85f83dd2b8179dce9c3afcda9d6ea3cca1d8fb6d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T10:17:25.697Z"
     }
   },
   "ai-builder-brain": {

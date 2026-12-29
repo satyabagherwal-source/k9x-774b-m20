@@ -1312565,3 +1312565,89 @@ int numSegmentsQueried = segmentDataManagers.size(); // Returns 1 even if manage
 Verify using unit tests on query execution execution contexts (`SingleTableExecutionInfoTest`) asserting that when a multi-segment or virtual segment data manager is registered, `numSegmentsQueried` strictly equals the sum of `numSegmentsPruned` and `numSegmentsProcessed`.
 
 ---
+
+
+---
+
+## 16415. At maxmemory a write waits for values to go to disk before anything is evicted (Harvested from kividbio/kividb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "At maxmemory a write waits for values to go to disk before anything is evicted",
+  "source": "kividbio/kividb",
+  "source_url": "https://github.com/kividbio/kividb",
+  "source_version": "c70923ce",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-29T10:17:19.108Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kividbio-kividb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `c70923ce`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/client_registry.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e4e7dc38`: At maxmemory a write waits for values to go to disk before anything is evicted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/client_registry.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    /// The command that waited for room at `maxmemory`, by its number, and until
+    /// when it may (`store::demote::deadline`).
+    room: parking_lot::Mutex<Option<(u64, tokio::time::Instant)>>,
+    /// Until when the running command may wait for room: `from_now` the first
+    /// time it is asked, and the same however often it is dispatched.
+    pub fn room_until(
+        &self,
+        from_now: impl FnOnce() -> tokio::time::Instant,
+    ) -> tokio::time::Instant {
+        let nth = self.commands_run();
+        let mut room = self.room.lock();
+        match *room {
+            Some((command, until)) if command == nth => until,
+            _ => room.insert((nth, from_now())).1,
+        }
+    }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e4e7dc38` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T10:02:37.330Z",
+  "last_updated": "2026-12-29T10:17:31.065Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134373,11 +134373,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-63RB",
+      "id": "CD-Y7VS",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-63RB-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y7VS-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -158980,11 +158980,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-PFBZ",
+      "id": "CD-YA48",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PFBZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YA48-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202226,6 +202226,44 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CDACF9-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-Y5Z3",
+      "directive_title": "At maxmemory a write waits for values to go to disk before anything is evicted",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y5Z3-at-maxmemory-a-write-waits-for-values-to-go-to-disk-before-anything-is-evicted.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-67AFF3",
+      "directive_title": "At maxmemory a write waits for values to go to disk before anything is evicted",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kividbio-kividb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-67AFF3-at-maxmemory-a-write-waits-for-values-to.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-A7BA4A",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A7BA4A-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-7F9063",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7F9063-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-29"
     }
   ]

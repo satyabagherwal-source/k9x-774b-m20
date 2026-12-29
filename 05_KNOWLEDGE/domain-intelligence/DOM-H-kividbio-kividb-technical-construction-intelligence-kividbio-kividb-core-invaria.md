@@ -4,24 +4,24 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "9301aa8d",
+  "source_version": "c70923ce",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-21T23:05:27.066Z",
+  "timestamp": "2026-12-29T10:17:20.710Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `9301aa8d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T23:05:27.066Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `c70923ce`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-29T10:17:20.710Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio/kividb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:05:24.260Z  
+> **Harvest Timestamp**: 2026-12-29T10:17:17.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1116 stars
+- **Stars / Engagement**: 1097 stars
 
 ---
 
@@ -1523,11 +1523,14 @@ for size in SIZES:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1249** (2026-12-27): **Redis compat: TS.DEL leaves deleted samples in compactions**
+  *Symptoms*: `TS.DEL` removes the raw samples but does not update the series that a compaction rule fills.  ``` TS.CREATE raw TS.CREATE hourly TS.CREATERULE raw hourly AGGREGATION sum 10 TS.ADD raw 1 100 TS.ADD raw 5 9 TS.ADD raw 12 4 TS.DEL raw 1 5 TS.RANGE hourly - + ```  Redis 8.12.2 returns an empty array. KiviDB returns `0 109`.  The TS.DEL page says that Redis recalculates the compacted value, or removes it when all samples of the bucket are deleted. `ts_del` in `src/commands/ts.rs` only changes the raw series.  Environment: KiviDB 1.3.0, default build, built from source at 2abf750, Linux.  An AI agent (Claude) found this with formal, a tool that compares code with a Lean specification: https://github.com/yamafaktory/formal 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks, that matches the code: `ts_del` removes samples from the raw series only, and never looks at its rules. `TS.ADD`, `TS.MADD`, `TS.INCRBY` and `TS.DECRBY` go through `after_append`, which updates the destinations.  What the fix should do, for each rule on the series:  - a closed bucket with some samples left is recalculated from what remains; - a closed bucket with no samples left is removed from the destination, which gives the empty array in your example; - if the deletion takes the newest samples, so that an earlier bucket is the open one again, we'll compare with Redis 8.12 before choosing what to do.  The scope of 1.3.1 is already closed, so this is planned for the release after it. Tests will cover your sequence, partly deleted buckets, and ranges across several buckets. 
+  > This is on master now (#1252) and will be in the next release. `TS.DEL` recalculates or removes the buckets it deletes from, and your sequence gives an empty array. Thanks for the clear report.
+
 - **Issue #1111** (2026-11-30): **ZREMRANGEBYLEX scans the entire sorted set even for empty ranges**
   *Symptoms*: While benchmarking `ZREMRANGEBYLEX`, i checked that it scans the entire sorted set even when the requested lex range is empty.  The counted B+tree introduced in #1014 already supports efficient lex range lookups for equal-score sorted sets, but `ZREMRANGEBYLEX` still uses the full-scan path.  ### Benchmark results  Empty lex range (average latency):  | Members | KiviDB | Redis 8.10.3 | Slowdown | |---|---:|---:|---:| | 10K | 0.246 ms | 0.052 ms | 4.7× | | 100K | 0.969 ms | 0.141 ms | 6.9× | | 1M | 9.074 ms | 0.135 ms | 67.2× |  Removing 10 members from a 1M-member set (server-side time from SLOWLOG):  | KiviDB | Redis | Slowdown | |---:|---:|---:| | 7.320 ms | 0.056 ms | 130.7× |  These are individual local benchmark runs. All members had the same score and both servers returned the correct removal counts.  ### Root cause  In `src/commands/zset.rs`, `zremrangebylex()` calls:  ```rust let count = inner.remove_where(|member, _| lex_in_range(member)); ```  For large sorted sets, `remove_where()` in `src/zset_table.rs` scans the entire ordered index to find matching members.  This results in O(N) complexity while holding the write lock, even when no members match.  ### Possible improvement  I think we can reuse `one_score_lex_bounds()` and the existing indexed rank-range removal methods for equal-score sets.  For mixed-score sets, we can keep the current filtering behavior following the approach used in #1014 while preserving inclusive/exclusive bounds and removal semantics.  Tes
-
-- **Issue #1099** (2026-11-30): **Pipelined quoted-inline commands stall until the next socket read (regression after #917)**
-  *Symptoms*: ## Description  While testing quoted inline commands, i noticed that when a quoted command is followed by another command in the same query buffer, the remaining commands can get stuck until the client sends more data, unquoted inline commands and standard RESP pipelines worked as expected in my tests.  Tested on master at `6b8f59cd` using the Tokio backend.  ## Test results  | Server | Passed | Failed | |---|---:|---:| | KiviDB master (`6b8f59cd`) | 0 | 20 | | KiviDB before #917 (`d1a6712c`) | 10 | 0 | | Redis 8.10.3 | 20 | 0 |  The relevant source files remain unchanged on upstream master at `a1952a85`.  ## Bulk-import impact  I also tested 1,000 quoted inline SET commands using `redis-cli --pipe` against empty databases.  | Server | Errors | Replies | DBSIZE | |---|---:|---:|---:| | KiviDB master | 1 | 874 | 874 | | Before #917 | 0 | 1000 | 1000 | | Redis 8.10.3 | 0 | 1000 | 1000 |  On master the import times out before all commands are executed.  ## Root cause  `next_request()` converts quoted inline commands to RESP in place using `Vec::splice()`.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/resp/parse.rs#L653-L668  This can expand the query buffer and shift the remaining commands forward.  PR #917 introduced a fixed `presented_end` boundary before the parsing loop.  https://github.com/kividbio/kividb/blob/6b8f59cd885492b68efebd77fc1184095dfb893f/src/server.rs#L1481-L1483  When the buffer expands `parse_offset` can move past the o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1544,667 +1547,1515 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9301aa8d` (2026-12-21)
-**Commit Message**: AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (#1236)
+### Incident Patch 1: `e4e7dc38` (2026-12-28)
+**Commit Message**: At maxmemory a write waits for values to go to disk before anything is evicted (#1266)
 
-* AOF: a start stops on a checkpoint's new log without its old log, first checkpoint included
+* At maxmemory a write waits for values to go to disk, off its thread, before anything is evicted
 
-A log on a later save number than the one on disk, with no appendonly.aof.prev
-beside it, stops the start also when there is no save number on disk (no
-checkpoint has finished in the data directory yet). The message names the files
-found and the length the new log records for its old log, and says how to go on:
-put appendonly.aof.prev back, or move appendonly.aof out of the data directory
-and start from dump.kdb. The files are left as they are.
+* Room at maxmemory: judged by memory use coming down, one deadline a command, asked for by everything that needs it
 
-* AOF: the turn-over moves the log aside, and syncs the directory, before the new log takes its name
+* What gives memory back does not wait for room
 
-prepare_new_log, before writes are held, writes and syncs the new log,
-renames appendonly.aof to appendonly.aof.prev and syncs the directory; the
-writer appends to the same open file under its new name. At the turn-over,
-with the log locked, the new log takes the name appendonly.aof (one rename),
-and finish_turn_over syncs the old log and the directory before any of the
-new log's writes is reported synced. A checkpoint 
+* Values read back are held until their command has run; one wait for room a command
 
-**File**: `CHANGELOG.md` (modified, +24/-0)
+**File**: `src/client_registry.rs` (modified, +17/-0)
 ```diff
-@@ -109,6 +109,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -70,6 +70,9 @@ pub struct Activity {
+     /// longer than `timeout` is not idle, and its client is given the full
+     /// `timeout` from the end of it.
+     busy_seen: AtomicU64,
++    /// The command that waited for room at `maxmemory`, by its number, and until
++    /// when it may (`store::demote::deadline`).
++    room: parking_lot::Mutex<Option<(u64, tokio::time::Instant)>>,
+     /// `CLIENT LIST`'s `multi` and `watch` (#158): the commands queued in the
+     /// transaction, plus one (0 outside one), in the high half; the keys
+     /// watched in the low. Written by the connection's loop as its replies go
+@@ -536,6 +539,20 @@ impl Activity {
+         self.bump(IO_READS, 1);
+     }
  
- ### Changed
- 
-+- **A checkpoint's turn-over moves the log aside, and syncs the directory, before
-+  the new log takes its name.** The checkpoint writes and syncs the new log, moves
-+  `appendonly.aof` to `appendonly.aof.prev` and syncs the directory before writes are
-+  held; the writer goes on appending to the same file. At the turn-over the new log
-+  takes the name `appendonly.aof` (one rename with the log locked, in place of
-+  two), and the directory is synced before any of its writes is reported synced. A
-+  power failure at any step leaves every log the dataset on disk goes on from under
-+  `appendonly.aof`, `appendonly.aof.prev` or `appendonly.aof.rewrite.tmp`. A
-+  checkpoint that fails before its turn-over gives the log its name back; if it
-+  cannot, writes go on to `appendonly.aof.prev`, `aof_current_size` reads it, and the
-+  next checkpoint turns the log over from there. From the move to the turn-over the
-+  log is `appendonly.aof.prev` only: a copy of the data directory made then must take
-+  it with `dump.kdb`. One more directory sync per checkpoint, made with nothing held;
-+  the write path is unchanged. The files are those 1.3.0 writes and reads.
-+- **A start with the AOF on stops on a checkpoint's new log without its old log.**
-+  `appendonly.aof` on a later save number than the one on disk, with no
-+  `appendonly.aof.prev` beside it, stops the start also when there is neither a save
-+  number (`dump.kdb.gen`) nor a dump on disk, as at the first checkpoint in a data
-+  directory, as it does after one has finished. A dump and a log without
-+  `dump.kdb.gen`, as a restore leaves them, load as they are.
-+  The message names the files found, the length the new log records for the old log,
-+  and the two ways on: put `appendonly.aof.prev` back and start again, or move
-+  `appendonly.aof` out of the data directory and start from `dump.kdb`. The files are
-+  left as they are.
- - **The compatibility, client smoke and Sentinel workflows compare with Redis 8.12.2.**
-   The three workflows pin `redis:8.12.2` by digest in place of 8.10.3. The nine client
-   libraries get the same replies from both servers, Sentinel fails KiviDB nodes over,
-```
-
-**File**: `docs/ERRORS.md` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ on disk.
- | `dump.kdb cannot be loaded: the snapshot ends inside its {section} section: it is cut short` (or `… inside a section's magic …`, `… before its last database does …`) | `dump.kdb`, the AOF's preamble, a `--preload-file` or a master's full sync is cut short, for example inside the section that holds search indexes, HNSW graphs or index aliases. The key TTLs and function libraries stored after that point would be lost, so since 1.2.1 the image is refused; 1.2.0 and earlier loaded it with a warning (`snapshot index section is unreadable`). In a full sync, the replica keeps its dataset. | **Now.** Restore `dump.kdb` from a backup or another node, or start from the AOF if it is complete. |
- | `dump.kdb cannot be loaded: compressed snapshot: block {n} (at byte {offset}) …` (`… is cut short`, `… does not match its checksum: it is damaged`, `… does not decompress …`), `compressed snapshot: it is cut short after block {n} …, before its end marker`, `… its end marker … is damaged or does not match …`, `… bytes follow its end marker …`, `… its header is damaged …` | A compressed snapshot (written with `rdbcompression yes`, opt-in since 1.3.0) is cut short or damaged: in `dump.kdb`, a `--preload-file`, a backup's base or a master's full sync. Each block is checked before any of it is used, and the file must end with its end marker; one that does not is refused whole, never loaded in part. In a full sync, the replica keeps its dataset and syncs again. | **Now.** Restore `dump.kdb` from a backup or another node, or start from the AOF if it is complete. `kividb kdb-decompress` refuses the file for the same reason. |
- | `appendonly.aof.prev, left by a checkpoint that finished, cannot be kept aside: {e}. dump.kdb was saved with the AOF off since, and may not hold its writes, so it is not removed without a copy. Free disk space in the data directory, or move appendonly.aof.prev out of it, and start again` | A checkpoint finished without removing its old log, and a save with the AOF off came after: the old log may hold writes the snapshot does not, so it is kept aside before it is removed. Keeping it aside failed, usually for lack of disk space on a filesystem without hard links. Nothing has been removed. | Free disk space in `dir`, or move `appendonly.aof.prev` out of `dir` (keep it: it may hold writes the snapshot does not), then start again. |
--| `appendonly.aof continues from save number {n}, but dump.kdb is save {m}…` | The AOF and the snapshot belong to different points in time, so the writes in between are in neither. | **Now.** Restore a matching pair from a backup, or decide which file to keep and move the other away. |
-+| `appendonly.aof continues from save number {n}, but dump.kdb is save {m}…`, `appendonly.aof continues from save number {n}, but there is no save number on disk…` | The AOF and the snapshot belong to different points in time, so the writes in between are in neither. When the log was started by a checkpoint, the message says so, with the length `appendonly.aof.prev` had then: the log goes on from that old log, which is not in `dir`. The second form is the same with no checkpoint finished in `dir` yet (no `dump.kdb.gen`, and no dump: a dump and a log without `dump.kdb.gen` load as they are). Nothing is changed on disk. | **Now.** Put `appendonly.aof.prev` back (a copy of it, of the length the message gives), or restore a matching pair from a backup, and start again. To start without those writes, move `appendonly.aof` out of `dir`: the server starts from `dump.kdb` (empty if there is none), and the writes in the moved file can be sent to it (`tail -c +17 <file> \| redis-cli --pipe`). |
- | `appendonly.aof ends in a partial record that could not be cut off: {e}` | The AOF ends mid-record (normal after a crash), but the file cannot be truncated to remove it. | Check the file's permissions and the disk. |
- | `appendonly.aof is older than dump.kdb and cannot be started again on it: {e}`, `appendonly.aof cannot be started again on dump.kdb with what was added to it: {e}`, `appendonly.aof.prev cannot be read: {e}` | The log is older than the snapshot (see the `older than dump.kdb` warning below), and a new log could not be made in its place: keeping the old one aside, writing the new one, or syncing `dir` failed. Nothing has been removed: the old logs, and any copy already kept aside, are still in `dir`. | Check the disk space and permissions of `dir`, then start again. |
- | `preload-file '{path}' could not be loaded: {e}` | `preload-file` names a file that is missing, cut short or damaged (`{e}` says which), or not a dataset KiviDB reads. An RDB file's checksum is checked unless `rdbchecksum no` is set. A file of a Dragonfly snapshot in Dragonfly's own format (a `-summary.dfs` file and a `-NNNN.dfs` file for each shard) is refused: by its `.dfs` name; renamed, by the fields Dragonfly 1.32 and later write in these files; and, for a summary from an earlier Dragonfly, as a file Dra
-```
-
-**File**: `docs/PERSISTENCE.md` (modified, +27/-0)
-```diff
-@@ -95,6 +95,33 @@ If a checkpoint is stopped part way (a crash, a kill), the previous log is
- kept as `appendonly.aof.prev`. At the next start it is replayed, and then
- the new log, on top of the snapshot the checkpoint started from.
- 
-+The log is turned over in two renames, each on disk before the next step.
-+Before writes are held, the checkpoint writes and syncs the new, empty log
-+as `appendonly.aof.rewrite.tmp`, moves `appendonly.aof` to
-+`appendonly.aof.prev` and syncs the directory; the server goes on appending
-+to the same file under its new name. At the turn-over the new log takes the
-+name `appendonly.aof`, the one rename made with the log locked, and the
-+directory is synced again before any write in the new log is reported
-+synced. However a checkpoint stops, a power failure included, every log the
-+dataset on disk goes on from is under one of those three names.
-+
-+From the move to the turn-over, which takes as long as the capture of the
-+dataset, the log is `appendonly.aof.prev` and there is no `appendonly.aof`:
-+a copy of the data directory made then (a backup of the files, not a
-+`BGSAVE` or `BACKUP`) must take `appendonly.aof.prev` with `dump.kdb`, or it
-+holds the dump without the writes since. A checkpoint that fails before its
-+turn-over gives the log its name back; should that rename fail, the server
-+goes on writing to `appendonly.aof.prev` (`aof_current_size` in `INFO`
-+gives its size), a start replays it as the old log of a checkpoint that did
-+not finish, and the next checkpoint turns the log over from there.
-+
-+A start that finds `appendonly.aof` on a later save number than the one on
-+disk, with no `appendonly.aof.prev` beside it, stops, and says what to do
-+(see [ERRORS.md](ERRORS.md)). With no save number on disk (no
-+`dump.kdb.gen`), it stops only when there is no dump either: `dump.kdb` and
-+`appendonly.aof` copied without `dump.kdb.gen`, as a restore leaves them,
-+load as they are.
-+
- ### The old log is complete before the new one is replayed
- 
- The old log's last writes and the new log's first ones reach the disk
-```
-
-**File**: `src/aof.rs` (modified, +228/-33)
-```diff
-@@ -179,7 +179,20 @@ static AOF_LAST_REWRITE_OK: std::sync::atomic::AtomicBool =
- /// an operator truncating it, a restart), and a *wrong* durability metric is
- /// worse than a slightly more expensive one. `INFO` is not a hot path.
- pub fn current_size() -> u64 {
--    std::fs::metadata(AOF_PATH).map(|m| m.len()).unwrap_or(0)
-+    std::fs::metadata(log_path()).map(|m| m.len()).unwrap_or(0)
-+}
-+
-+/// The name of the file the writer appends to: `appendonly.aof`, or
-+/// `appendonly.aof.prev` from a checkpoint's move of the log aside to its
-+/// turn-over (see [`prepare_new_log`]), and after a checkpoint that failed
-+/// before its turn-over could not give the log its name back (see
-+/// [`put_log_back`]).
-+fn log_path() -> &'static str {
-+    if LOG_MOVED_ASIDE.load(Ordering::Relaxed) {
-+        AOF_PREV_PATH
-+    } else {
-+        AOF_PATH
++    /// Until when the running command may wait for room: `from_now` the first
++    /// time it is asked, and the same however often it is dispatched.
++    pub fn room_until(
++        &self,
++        from_now: impl FnOnce() -> tokio::time::Instant,
++    ) -> tokio::time::Instant {
++        let nth = self.commands_run();
++        let mut room = self.room.lock();
++        match *room {
++            Some((command, until)) if command == nth => until,
++            _ => room.insert((nth, from_now())).1,
++        }
 +    }
- }
- 
- /// Bytes the AOF held at the last rewrite (or at startup). See [`AOF_BASE_SIZE`].
-@@ -599,6 +612,58 @@ fn old_log_end_on_disk(log: &[u8]) -> std::io::Result<OldLogEnd> {
-     old_log_end(log, prev_len, |len| hash_of_end_of(&prev, len))
- }
- 
-+/// The length the record at the start of `log` gives the old log it goes on
-+/// from (see [`old_log_end_record`]); `None` if it has no such record.
-+fn recorded_old_log_len(log: &[u8]) -> Option<u64> {
-+    aof_delta_generation(log)?;
-+    let (cmd, _) = parse_one_command(&log[AOF_DELTA_HEADER_LEN..])?;
-+    as_old_log_end(&cmd).map(|(len, _)| len)
-+}
 +
-+/// Stop a start whose log, `log`, goes on from save number `aof_generation`,
-+/// past `dump_generation`, the save number on disk (0: none), with no old log
-+/// beside it: the dump it goes on from is not here, nor, for the new log of a
-+/// checkpoint that did not finish, the old log. Its writes would be applied
-+/// over a dataset without the ones before them. Nothing is changed on disk,
-+/// and the message says which files were found and what can be done.
-+fn refuse_log_after_another_save(log: &[u8], aof_generation: u64, dump_generation: u64) -> ! {
-+    let found = if dump_generation == 0 {
-+        format!(
-+            "{AOF_PATH} continues from save number {aof_generation}, but there is no save number \
-+             on disk (no {AOF_GEN_PATH}: no checkpoint has finished in this data directory): the \
-+             log and the dataset on disk do not belong together, and the writes made before \
-+             save number {aof_generation} are in neither"
-+        )
-+    } else {
-+        format!(
-+            "{AOF_PATH} continues from save number {aof_generation}, but dump.kdb is save number \
-+             {dump_generation}: the two files do not belong together, and the writes made \
-+             between those saves are in neither"
-+        )
-+    };
-+    let started = match recorded_old_log_len(log) {
-+        Some(len) => format!(
-+            " {AOF_PATH} was started by a checkpoint after {AOF_PREV_PATH}, which was {len} bytes \
-+             long then and holds the writes made since the dump that checkpoint started from; \
-+             there is no {AOF_PREV_PATH} in the data directory."
-+        ),
-+        None => format!(
-+            " Neither the dump of save number {aof_generation} nor an {AOF_PREV_PATH} that \
-+             {AOF_PATH} goes on from is in the data directory."
-+        ),
-+    };
-+    log_fatal!(
-+        "{found}.{started} To load those writes, put {AOF_PREV_PATH} back (or the dump.kdb and \
-+         {AOF_GEN_PATH} of save number {aof_generation}) and start again: {AOF_PATH} is left \
-+         as it is. To start without them, move {AOF_PATH} out of the data directory: the \
-+         server then starts from what dump.kdb holds (empty if there is none), and the writes \
-+         in the file moved can be sent to it (`tail -c +17 <file> | redis-cli --pipe`; a first \
-+         record KIVIDB.AOF-OLD-LOG-END is refused as an unknown command and changes nothing), \
-+         knowing that the writes before them are not in the dataset"
-+    );
-+    std::process::exit(1);
-+}
-+
- /// Say, at a start, that the old log of a checkpoint that did not finish
- /// stops short of where the new log goes on from, and what is done.
- fn warn_of_short_old_log(why: &str) {
-@@ -2265,32 +2330,62 @@ const TURN_OVER_APPENDING: &str = "appendonly.aof.prev.len";
- // Stopped at any point, a turn-over leaves files that recovery reads as they
- // were before it or as they are after it (see [`recover_turn_over`]). The
- // new, empty log is written in full first, under a name of its own; then the
--// log is moved aside, and the new one takes its name. It used to be the
--// other way round: a crash after the log was moved aside left
--// `appendonly.aof.prev` and no log at all, and a start that found no log
--// replayed nothing, `.prev` included — every write since the snapshot lost.
-+// log is moved aside, and the new one takes its name. Stopped in between,
-+// the new log is there to take the name, and a start that finds
-+// `appendonly.aof.prev` with no log beside i
+     /// Commands run so far: taken before a read's commands are parsed, for
+     /// [`note_flush`](Self::note_flush) to see how many that read held.
+     #[inline]
 ```
 
-**File**: `tests/checkpoint.rs` (modified, +480/-9)
+**File**: `src/commands/blocking.rs` (modified, +35/-5)
 ```diff
-@@ -826,6 +826,95 @@ fn a_crash_while_the_log_is_turned_over_loses_nothing() {
+@@ -433,6 +433,8 @@ pub struct BlockingCtl {
+     /// connection ([`BlockingSlot::runs_again`]): it was shown to `MONITOR`
+     /// when it came.
+     pub again: u64,
++    /// The values read back for the commands of this turn, held until its end.
++    pub pins: crate::store::promote::Pins,
+     /// The values it waited for could not be read ([`BlockingSlot::fails`]):
+     /// its dispatch again answers so. With its number, as `again`.
+     pub failed: Option<Box<(u64, std::io::Error)>>,
+@@ -798,6 +800,12 @@ impl BlockingSlot {
+     /// The next dispatch is the command just sent back, the connection's
+     /// `nth`, run again with its values read back from disk
+     /// ([`hold_for_disk`]).
++    pub fn holds(&mut self, pins: crate::store::promote::Pins) {
++        self.ctl.pins.join(pins);
++    }
++
++    /// The next dispatch is the command just sent back, the connection's
++    /// `nth`: see [`Self::holds`] for what was read back for it.
+     pub fn runs_again(&mut self, nth: u64) {
+         self.ctl.again = nth;
+     }
+@@ -983,10 +991,34 @@ pub fn hold_for_tags(ctx: &mut crate::commands::ctx::Ctx, busy: crate::tag_locks
+ /// client has gone: it only leaves the line it stood in.
+ #[cold]
+ pub fn hold_for_disk(ctx: &mut crate::commands::ctx::Ctx) -> Option<Vec<u8>> {
+-    if client_gone(ctx) {
++    if client_gone(ctx) || !ctx.blocking.as_ref().is_some_and(|slot| slot.awaitable) {
+         return None;
+     }
+-    let slot = ctx.blocking.as_mut().filter(|slot| slot.awaitable)?;
++    let reads = crate::store::promote::begin(ctx.store).for_command(&ctx.cmd);
++    hold_for(ctx, reads)
++}
++
++/// [`hold_for_disk`] for a command that needs `wanted` bytes of room, or none if
++/// it only finds memory use over `maxmemory`, while values go to disk
++/// (`store::demote`). `None` too once it has waited as long as it may.
++#[cold]
++pub fn hold_for_room(ctx: &mut crate::commands::ctx::Ctx, wanted: usize) -> Option<Vec<u8>> {
++    if client_gone(ctx) || !ctx.blocking.as_ref().is_some_and(|slot| slot.awaitable) {
++        return None;
++    }
++    let activity = ctx.client_registry.activity(ctx.client_id)?;
++    let until = crate::store::demote::deadline(&activity)?;
++    let reads = crate::store::promote::nothing()
++        .for_command(&ctx.cmd)
++        .and_room(wanted, until);
++    hold_for(ctx, reads)
++}
++
++fn hold_for(
++    ctx: &mut crate::commands::ctx::Ctx,
++    reads: crate::store::promote::Reads,
++) -> Option<Vec<u8>> {
++    let slot = ctx.blocking.as_mut()?;
+     // Over a wait the dropped run may have parked with.
+     slot.parked = Some(BlockingWait {
+         rxs: Vec::new(),
+@@ -997,9 +1029,7 @@ pub fn hold_for_disk(ctx: &mut crate::commands::ctx::Ctx) -> Option<Vec<u8>> {
+         #[cfg(feature = "lua")]
+         tags: None,
+         offload: None,
+-        disk: Some(Box::new(
+-            crate::store::promote::begin(ctx.store).for_command(&ctx.cmd),
+-        )),
++        disk: Some(Box::new(reads)),
+     });
+     Some(crate::pause::HELD_IN_GATE.to_vec())
+ }
+```
+
+**File**: `src/commands/handler.rs` (modified, +60/-3)
+```diff
+@@ -215,7 +215,11 @@ pub fn make_room_for_exec(ctx: &mut Ctx) -> bool {
+     let limit = crate::RUNTIME_MAXMEMORY.load(std::sync::atomic::Ordering::Relaxed);
+     // Logged and counted only if the `EXEC` is refused for it
+     // (`eviction::exec_starts`): one of reads runs all the same.
+-    limit == 0 || crate::eviction::make_room(ctx, limit, true)
++    // Room came as values went to disk, which it waited for before its gates,
++    // and others took a little of it since.
++    limit == 0
++        || crate::store::demote::makes_room() && crate::store::demote::close()
++        || crate::eviction::make_room(ctx, limit, true)
+ }
+ 
+ /// Whether the running script's writes are refused for memory: it started
+@@ -1851,6 +1855,48 @@ fn given_back(
+     first
+ }
+ 
++/// What values going to disk do for a command over `maxmemory`.
++enum InTier {
++    /// It waits for them, off its thread, and is dispatched again.
++    Waits(Vec<u8>),
++    /// It adds nothing, and the room is on its way: nothing is evicted.
++    Coming,
++    /// Nothing: room is made as without them.
++    None,
++}
++
++/// See [`InTier`]. One load when values do not go to disk.
++fn room_in_tier(
++    ctx: &mut Ctx,
++    needs_room: bool,
++    script: bool,
++    routed: &crate::cluster::routing::Routed,
++    beside_others: bool,
++) -> InTier {
++    use crate::store::demote;
++    if !demote::makes_room() {
++        return InTier::None;
++    }
++    // Memory use may be under the limit by now; and a command that adds nothing
++    // has no need of room. A script that may write has: it waited before it
++    // started (`lua_vm_blocking::ScriptWait`), and its writes are refused if
++    // none was made.
++    let writes = needs_room || (script && crate::pause::queued_may_replicate(&ctx.cmd));
++    if !writes || !demote::short_of(0) {
++        crate::eviction::room_asked(true);
++        return InTier::Coming;
++    }
++    if let Some(held) = crate::commands::blocking::hold_for_room(ctx, 0) {
++        given_back(ctx, READ_BACK_FIRST.to_vec(), routed, beside_others);
++        return InTier::Waits(held);
++    }
++    if demote::close() {
++        crate::eviction::room_asked(true);
++        return InTier::Coming;
++    }
++    InTier::None
++}
++
+ /// Over `maxmemory`: room made for the command, by eviction in the order of
+ /// writes if `in_order`, or its `OOM` refusal if it `needs_room` and none
+ /// could be made. See `run_command`.
+@@ -2002,6 +2048,11 @@ fn room_before_dispatch(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+     if wanted_usize > limit.saturating_sub(crate::commands::memory::startup_used()) {
+         return Some(sketch_oom());
+     }
++    if crate::store::demote::makes_room()
++        && let Some(held) = crate::commands::blocking::hold_for_room(ctx, wanted_usize)
++    {
++        return Some(held);
++    }
+     make_room_in_steps(ctx, wanted_usize)
+ }
+ 
+@@ -2421,8 +2472,14 @@ fn run_command(ctx: &mut Ctx, name: &str, started: std::time::Instant) -> Vec<u8
+     // Redis: room was made before it (`eviction::exec_starts`).
+     if over_limit && !crate::lazyfree::in_exec() {
+         let in_order = ordered || (!gated && !ctx.apply_replication);
+-        if let Some(refusal) = make_room_or_refuse(ctx, in_order, needs_room) {
+-            return refusal;
++        match room_in_tier(ctx, needs_room, script, &routed, beside_others) {
++            InTier::Waits(held) => return held,
++            InTier::Coming => {}
++            InTier::None => {
++                if let Some(refusal) = make_room_or_refuse(ctx, in_order, needs_room) {
++                    return refusal;
++                }
++            }
+         }
+     }
+ 
+```
+
+**File**: `src/commands/server.rs` (modified, +5/-1)
+```diff
+@@ -573,7 +573,11 @@ fn config_set_one(ctx: &mut Ctx, param: &str, value: &str, restoring: bool) -> V
+                     // now, not at the next write.
+                     // Not while writes are paused: eviction waits then
+                     // (#424).
+-                    if v != 0 && !crate::pause::expiry_deferred() {
++                    // Nor when values going to disk bring it under.
++                    if v != 0
++                        && !crate::pause::expiry_deferred()
++                        && !crate::store::demote::makes_room()
++                    {
+                         // Off the runtime, as `SAVE` (#605): it may evict a
+                         // great many keys.
+                         crate::cluster::migration::off_the_runtime(|| {
+```
+
+**File**: `src/commands/transaction.rs` (modified, +31/-0)
+```diff
+@@ -220,9 +220,40 @@ fn no_room(name: &str, cmd: &[&[u8]], repl_state: &crate::replication::ReplState
+         && !crate::pause::expiry_deferred()
+         && crate::commands::handler::check_memory_limit()
+         && crate::eviction::policy() == crate::eviction::Policy::NoEviction
++        // Values going to disk make it: the `EXEC` waits for that.
++        && !crate::store::demote::makes_room()
+         && crate::eviction::denied_when_out_of_memory(name, cmd)
+ }
+ 
++/// What an `EXEC` waits for before it takes its gates, if for anything: its
++/// queue's values on disk, looked for once, and held from then on (`read`); and
++/// room at `maxmemory`, which those values may have taken.
++pub fn first(
++    store: &crate::store::Store,
++    db: usize,
++    queue: &[Vec<Vec<u8>>],
++    read: &mut Option<std::io::Result<crate::store::promote::Pins>>,
++    activity: &crate::client_registry::Activity,
++    repl_state: &crate::replication::ReplState,
++) -> Option<crate::store::promote::Reads> {
++    use crate::store::promote;
++    let looked = matches!(read, Some(Ok(pins)) if pins.looked);
++    let reads = (!looked && promote::needed_by_transaction(store, db, queue))
++        .then(|| promote::begin(store));
++    let room = crate::eviction::exec_waits_for_room(repl_state, queue)
++        .then(|| crate::store::demote::deadline(activity))
++        .flatten();
++    let mut reads = match (reads, room) {
++        (reads, Some(until)) => reads.unwrap_or_else(promote::nothing).and_room(0, until),
++        (Some(reads), None) => reads,
++        (None, None) => return None,
++    };
++    if let Some(Ok(pins)) = read.take() {
++        reads.pins.join(pins);
++    }
++    Some(reads)
++}
++
+ /// The reply to an `EXEC` that cannot run its transaction: the server is
+ /// busy with a script, out of memory with a write among the commands
+ /// queued, a master with too few good replicas (`min-replicas-to-write`)
+```
+
+**File**: `src/eviction.rs` (modified, +45/-5)
+```diff
+@@ -865,6 +865,15 @@ fn blessed_overuse(limit: usize) -> usize {
+     limit.saturating_add(limit / 4)
+ }
+ 
++/// With values going to disk, a key whose value is there goes after every other:
++/// deleting it gives next to nothing back.
++fn unwanted_in_tier(e: &crate::store::EntryView<'_>, unwanted: Unwanted) -> Unwanted {
++    match e.value() {
++        crate::store::ValueRef::OnDisk(_) => 0,
++        _ => unwanted.saturating_add(1),
++    }
++}
++
+ /// The key to delete next: the least wanted of a sample from each database
+ /// in `dbs`, and of the keys kept from this thread's last choice. A key kept
+ /// out of eviction (`BLESS`) is never one of them.
+@@ -887,7 +896,12 @@ fn choose(
+     // Under a random policy any key will do: one is enough, and nothing is
+     // worth keeping. With keys kept out of eviction, the first of a sample
+     // that is not, as Redis tries up to `maxmemory-samples` random keys.
+-    let count = if random && !blessed { 1 } else { samples() };
++    let tiered = crate::store::promote::on();
++    let count = if random && !blessed && !tiered {
++        1
++    } else {
++        samples()
++    };
+     let mut choice = Choice::new();
+     if !random {
+         let kept = KEPT_SPOTS.with(|k| k.take());
+@@ -913,7 +927,10 @@ fn choose(
+                 if blessed && e.blessed() {
+                     continue;
+                 }
+-                let unwanted = unwanted(policy, e.access(), e.expires(), now, decay);
++                let mut unwanted = unwanted(policy, e.access(), e.expires(), now, decay);
++                if tiered {
++                    unwanted = unwanted_in_tier(&e, unwanted);
++                }
+                 choice.offer(Spot { unwanted, ..*spot }, e.key());
+             }
+         }
+@@ -931,7 +948,10 @@ fn choose(
+                     passed_over = true;
+                     return;
+                 }
+-                let unwanted = unwanted(policy, e.access(), e.expires(), now, decay);
++                let mut unwanted = unwanted(policy, e.access(), e.expires(), now, decay);
++                if tiered {
++                    unwanted = unwanted_in_tier(&e, unwanted);
++                }
+                 let spot = Spot {
+                     db,
+                     shard,
+@@ -980,9 +1000,11 @@ pub fn coldest(
+         if weights.last().is_none_or(|&keys| keys == 0) {
+             continue;
+         }
+-        // Four times what it takes when every key fits.
++        // For each database, so that those after it are looked at too. Four
++        // times what it takes when every key fits.
++        let enough = spots.len() + n * samples();
+         for _ in 0..n * 4 {
+-            if spots.len() >= n * samples() {
++            if spots.len() >= enough {
+                 break;
+             }
+             let found = |shard, place, e: crate::store::EntryView<'_>| {
+@@ -1533,6 +1555,24 @@ pub fn exec_starts(
+     Ok(ExecRoom(()))
+ }
+ 
++/// Before an `EXEC` takes its gates: whether it is to wait for values to go to
++/// disk, being one that [`exec_starts`] would refuse if no room were made.
++pub fn exec_waits_for_room(
++    repl_state: &crate::replication::ReplState,
++    queue: &[Vec<Vec<u8>>],
++) -> bool {
++    crate::store::demote::makes_room()
++        && crate::store::demote::short_of(0)
++        && !repl_state.is_slave()
++        && !crate::pause::expiry_deferred()
++        && queue.iter().any(|queued| {
++            let cmd: Vec<&[u8]> = queued.iter().map(Vec::as_slice).collect();
++            let name =
++                String::from_utf8_lossy(cmd.first().unwrap_or(&&b""[..])).to_ascii_uppercase();
++            denied_when_out_of_memory(&name, &cmd)
++        })
++}
++
+ #[cold]
+ #[inline(never)]
+ fn exec_room_over_limit(
+```
+
+**File**: `src/lua_vm_blocking.rs` (modified, +28/-4)
+```diff
+@@ -944,9 +944,17 @@ pub(crate) async fn run_lua_vm_blocking(
+         }
+         Some(_) => {}
+         None => {
+-            if crate::store::promote::on() && needs_the_disk(cmd, sel, env) {
+-                *waited = Some(ScriptWait::Disk(crate::store::promote::begin(&env.store)));
+-                return (WAITS_FOR_SCRIPTS_BESIDE.to_vec(), 0);
++            if crate::store::promote::on() {
++                let reads = needs_the_disk(cmd, sel, env);
++                let room = room_for(cmd, env);
++                if reads || room.is_some() {
++                    let mut waits = crate::store::promote::begin(&env.store);
++                    if let Some(until) = room {
++                        waits = waits.and_room(0, until);
++                    }
++                    *waited = Some(ScriptWait::Disk(waits));
++                    return (WAITS_FOR_SCRIPTS_BESIDE.to_vec(), 0);
++                }
+             }
+         }
+     }
+@@ -996,7 +1004,7 @@ pub(crate) enum ScriptWait {
+     /// connection to wait once it runs, and may hold a worker thread.
+     Disk(crate::store::promote::Reads),
+     /// They are back, or could not be read.
+-    Read(std::io::Result<()>),
++    Read(std::io::Result<crate::store::promote::Pins>),
+ }
+ 
+ #[cfg(feature = "lua")]
+@@ -1009,6 +1017,22 @@ impl ScriptWait {
      }
  }
  
-+/// A checkpoint's turn-over leaves its new log under the log's name and the
-+/// old log as `appendonly.aof.prev`. A data directory with the new log and
-+/// without the old log (taken away here) holds the old log's writes in no
-+/// file: the start is refused, whether a checkpoint finished before (the
-+/// dump has a save number) or this is the first one (there is none). The
-+/// message names the files and what to do, the log is left as it is, and
-+/// with the old log put back the start loads everything.
-+#[test]
-+fn a_new_log_without_its_old_log_stops_the_start_saying_what_to_do() {
-+    for &io in io_models() {
-+        for earlier in [false, true] {
-+            let what = format!("{io}, a checkpoint finished before: {earlier}");
-+            let mut server = Server::start(io, "turn-over-syncing");
-+            let mut c = server.conn();
-+            let mut held = 1;
-+            if earlier {
-+                fill(&mut c, "dumped", 100);
-+                send(&mut c, &["SAVE"]);
-+                server.pass("turn-over-syncing.1");
-+                assert!(c.read().ok(), "{what}");
-+                held = 2;
-+            }
-+            fill(&mut c, "k", 300);
-+            durable(&mut c);
-+            assert_eq!(c.cmd(&["BGREWRITEAOF"]).s(), STARTED, "{what}");
-+            assert!(
-+                server.reached(&format!("turn-over-syncing.{held}"), LONG),
-+                "{what}"
-+            );
-+            drop(c);
-+            server.kill();
-+            server.release(&format!("turn-over-syncing.{held}"));
-+            server.failpoints.clear();
-+            let prev = server.dir.join("appendonly.aof.prev");
-+            let old = std::fs::read(&prev).unwrap();
-+            std::fs::remove_file(&prev).unwrap();
-+            let log = std::fs::read(server.dir.join("appendonly.aof")).unwrap();
-+
-+            // Not `restart`: it waits for the server to answer.
-+            server.child = launch(&server.dir, server.port, server.io, "", true);
-+            server.wait_exit();
-+            let status = server.child.wait().unwrap();
-+            assert!(!status.success(), "{what}: {status:?}");
-+            let said = std::fs::read_to_string(server.dir.join("server.log")).unwrap();
-+            let found = if earlier {
-+                "appendonly.aof continues from save number 2, but dump.kdb is save number 1: the \
-+                 two files do not belong together"
-+            } else {
-+                "appendonly.aof continues from save number 1, but there is no save number on disk \
-+                 (no dump.kdb.gen: no checkpoint has finished in this data directory)"
-+            };
-+            assert!(said.contains(found), "{what}: {said}");
-+            assert!(
-+                said.contains(&format!(
-+                    "appendonly.aof was started by a checkpoint after appendonly.aof.prev, which \
-+                     was {} bytes long then",
-+                    old.len()
-+                )),
-+                "{what}: {said}"
-+            );
-+            assert!(
-+                said.contains(
-+                    "To load those writes, put appendonly.aof.prev back (or the dump.kdb and \
-+                     dump.kdb.gen of save number"
-+                ),
-+                "{what}: {said}"
-+            );
-+            assert!(
-+                said.contains(
-+                    "To start without them, move appendonly.aof out of the data directory"
-+                ),
-+                "{what}: {said}"
-+            );
-+            assert_eq!(
-+                std::fs::read(server.dir.join("appendonly.aof")).unwrap(),
-+                log,
-+                "{what}: the log was changed"
-+            );
-+
-+            // The old log put back: everything loads, the checkpoint's old
-+            // log and then its new one.
-+            std::fs::write(&prev, &old).unwrap();
-+            let mut c = server.restart();
-+            let dumped = if earlier { 100 } else { 0 };
-+            assert_eq!(c.cmd(&["DBSIZE"]).i(), 300 + dumped, "{what}");
-+        }
++/// Until when a script waits for room at `maxmemory` before it runs, if it is to:
++/// one that may write, as a write does.
++#[cfg(feature = "lua")]
++fn room_for(cmd: &[&[u8]], env: &ClientExecEnv) -> Option<tokio::time::Instant> {
++    if !crate::store::demote::makes_room()
++        || !crate::store::demote::short_of(0)
++        || env.repl_state.is_slave()
++        || crate::pause::expiry_deferred()
++        || !crate::pause::queued_may_replicate(cmd)
++    {
++        return None;
 +    }
++    let activity = env.client_registry.activity(env.client_id)?;
++    crate::store::demote::deadline(&activity)
 +}
 +
- /// What a crash in that window left before 1.1.3 — `appendonly.aof.prev`,
- /// and no log or an empty one (the writer creates it at start) — is
- /// recovered from too.
-@@ -2790,6 +2879,13 @@ struct Synced {
-     lengths: std::collections::HashMap<u64, u64>,
-     /// The directory was synced after the last turn-over.
-     dir_since_turn_over: bool,
-+    /// The last turn-over's log was moved aside, and the directory synced,
-+    /// before the turn-over: of its renames, the first was on disk before
-+    /// the second was made.
-+    moved_aside_ahead: bool,
-+    /// The log was moved aside, and nothing since: not the directory synced,
-+    /// not the turn-over made.
-+    move_pending: bool,
- }
- 
- #[cfg(unix)]
-@@ -2798,19 +2894,33 @@ impl Synced {
-         let notes = std::fs::read_to_string(dir.join("synced-lengths.test")).unwrap_o
+ /// Whether the keys a script declares have values on disk, noted for
+ /// `store::promote::begin`.
+ #[cfg(feature = "lua")]
+```
+
+**File**: `src/pubsub.rs` (modified, +1/-0)
+```diff
+@@ -752,6 +752,7 @@ impl Subscriptions {
+             // commands do not go through the eviction a write does.
+             if crate::commands::handler::check_memory_limit()
+                 && crate::eviction::policy() == crate::eviction::Policy::NoEviction
++                && !crate::store::demote::makes_room()
+             {
+                 return b"-OOM command not allowed when used memory > 'maxmemory'.\r\n".to_vec();
+             }
 ```
 
 ---
 
-### Incident Patch 2: `248363b4` (2026-12-21)
-**Commit Message**: docs: numbers for every 1.3.0 gain; RedisVL in the compat job (#784)
+### Incident Patch 2: `5040a40b` (2026-12-29)
+**Commit Message**: Hashes and sets with deadlines of their own go to disk while memory is short (#1272)
 
-* docs: numbers for every 1.3.0 gain; RedisVL in the compat job
+* Hashes and sets with deadlines of their own go to disk, and a document's entry there keeps its size in memory
 
-CHANGELOG [Unreleased]: each performance, memory and latency entry now
-states what was measured, before and after, and on what machine, taken
-from its PR: the cluster reshard (#294), search and MIGRATE connections
-(#723, #726), stream memory and its read cost (#683, new entry), pending
-entry memory (#637: 7 B, not about 5), string.format's cost (#747), the
-SAVE stall (#605), and the setups of #751, #752, #753, #754 and #697.
-The SCAN baseline (#751) is now master before #757 and #769.
+* Fields that are due are swept by a thread of their own where values go to disk
 
-docs/PERFORMANCE.md: "What 1.3.0 changed", one row per gain and a table
-of what the gains cost, with the PRs' own measurements until the release
-regression suite re-records them on one VM.
+* A replica goes on only once its fields past their deadline are gone, and a sweep looks for a pause after each read
 
-benchmarks/redisvl-compat: ci.sh per the compat contract, and --junitxml
-and --json flags on the harness, so compat.yml runs it as a fifth step.
+* A sweep expires all it has read back before it stops
 
-* compat: skip the redisvl step for releases before 1.3.0
-
-RedisVL's HybridQuery needs FT.HYBRID ... SCORER (#767), so a 1.2.x image
-would fail eight checks on every weekly run until 1.3.0 ships. The step
-reads the tag of KIVIDB_IMAGE and
-
-**File**: `.github/workflows/compat.yml` (modified, +18/-0)
+**File**: `src/commands/helpers.rs` (modified, +1/-1)
 ```diff
-@@ -76,6 +76,24 @@ jobs:
-         timeout-minutes: 15
-         run: benchmarks/ci/run-harness.sh gptcache
+@@ -852,7 +852,7 @@ pub fn spawn_active_expire_task(
+                 if threshold > 0 && took >= threshold {
+                     latency.record("expire-cycle", took.min(u32::MAX as u64) as u32);
+                 }
+-                crate::field_expiry::sweep(&store, &index_store);
++                crate::field_expiry::sweep_in_turn(&store, &index_store);
+             }
+         });
+     }
+```
+
+**File**: `src/commands/search.rs` (modified, +4/-3)
+```diff
+@@ -1963,7 +1963,7 @@ pub(crate) fn field_hidden(
+     let value = crate::store::get_shard(db, &*key)
+         .read()
+         .get(&*key)
+-        .map(ValueRef::to_value);
++        .and_then(ValueRef::in_memory);
+     let Some(KiviDBValue::HashEx(hash)) = value else {
+         return false;
+     };
+@@ -1992,7 +1992,8 @@ pub(crate) fn with_doc<R>(
+         if expires.is_some_and(crate::commands::helpers::is_past) {
+             return None;
+         }
+-        value.to_value()
++        // On disk, for an index whose walk has not come to it: it has not met it.
++        value.in_memory()?
+     };
+     match (&def.on, &value) {
+         (IndexOn::Hash, KiviDBValue::Hash(hash)) => Some(f(&hash.read(), None)),
+@@ -4080,7 +4081,7 @@ mod tests {
+         // Now the sweep, with the query holding the postings.
+         let (s, i) = (Arc::clone(&store), Arc::clone(&index_store));
+         crate::test_hooks::set("plan: postings read", move || {
+-            crate::field_expiry::sweep(&s, &i)
++            crate::field_expiry::sweep(&s, &i);
+         });
+         let plan = plan_in(
+             &store,
+```
+
+**File**: `src/field_expiry.rs` (modified, +154/-15)
+```diff
+@@ -175,11 +175,12 @@ pub fn watched_keys(store: &Store, db: usize) -> Vec<crate::store::Key> {
+ }
  
-+      # RedisVL's HybridQuery needs FT.HYBRID ... SCORER, which KiviDB has from 1.3.0 (#767):
-+      # releases before it would fail eight checks every week, so they are skipped. A tag that is
-+      # not vMAJOR.MINOR.PATCH (a master build given by hand, say) always runs.
-+      - name: redisvl
-+        if: ${{ !cancelled() }}
-+        timeout-minutes: 5
-+        run: |
-+          tag=${KIVIDB_IMAGE##*/}
-+          tag=${tag%%@*}
-+          case $tag in *:*) tag=${tag#*:} ;; *) tag= ;; esac
-+          if [[ $tag =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)(-.*)?$ ]] &&
-+            (( BASH_REMATCH[1] < 1 || (BASH_REMATCH[1] == 1 && BASH_REMATCH[2] < 3) )); then
-+            echo "::notice title=redisvl::skipped for $tag: RedisVL's HybridQuery needs KiviDB 1.3.0 or later (#767)"
-+            printf '### redisvl\n\nSkipped: `%s` is older than 1.3.0, which RedisVL'"'"'s HybridQuery needs (#767).\n\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
-+            exit 0
-+          fi
-+          benchmarks/ci/run-harness.sh redisvl
+ /// The earliest deadline of a hash field or set member of `value`, if it is
+-/// a hash or a set with such deadlines.
++/// a hash or a set with such deadlines. Of one on disk, without reading it.
+ pub fn earliest_of(value: ValueRef<'_>) -> Option<FieldDeadline> {
+     match value {
+         ValueRef::HashEx(hash) => hash.read().expiries.values().min().copied(),
+         ValueRef::SetEx(set) => set.read().earliest(),
++        ValueRef::OnDisk(disk) => disk.at().due,
+         _ => None,
+     }
+ }
+@@ -316,6 +317,14 @@ fn expire_ordered(
+     let marks = crate::vector::has_index_of(index_store, db);
+     let (fields, next, taken) = {
+         let mut map = crate::store::get_shard(db_ref, key).write();
++        // Not due after all, or it could not be read, or went again since: later.
++        if let Some((ValueRef::OnDisk(disk), _)) = map.look(key) {
++            let later = |due| match field_due(due, now) {
++                true => now.saturating_add(1_000),
++                false => due,
++            };
++            return (Expired::default(), disk.at().due.map(later));
++        }
+         let hash = match map.get(key) {
+             Some(ValueRef::HashEx(hash)) => std::sync::Arc::clone(hash),
+             Some(ValueRef::SetEx(set)) => {
+@@ -332,6 +341,10 @@ fn expire_ordered(
+             .filter(|(_, at)| field_due(**at, now))
+             .map(|(field, _)| field.clone())
+             .collect();
++        if !fields.is_empty() {
++            // For a copy of it that is going to disk.
++            crate::write_order::writes(key);
++        }
+         for field in &fields {
+             inner.evict_field(&field[..]);
+         }
+@@ -424,6 +437,9 @@ fn expire_set_ordered(
+         }
+         let mut inner = set.write();
+         let members = inner.due_members(now);
++        if !members.is_empty() {
++            crate::write_order::writes(key);
++        }
+         for member in &members {
+             inner.remove(member);
+         }
+@@ -483,13 +499,18 @@ fn after_expiry(store: &Store, db: usize, key: &[u8], expired: &Expired) {
+ 
+ /// Expire the fields that are due, in every hash of `store` that is being
+ /// watched.
+-pub fn sweep(store: &Store, index_store: &IndexStore) {
++///
++/// With values on disk it stops after [`SWEEP`], to look again at what is due:
++/// true if it left some.
++pub fn sweep(store: &Store, index_store: &IndexStore) -> bool {
++    let began = std::time::Instant::now();
++    let tiered = crate::store::promote::on();
+     let id = store_id(store);
+     let now = field_now();
+     let due: Vec<(usize, crate::store::Key)> = {
+         let watched = WATCHED.lock();
+         let Some(watched) = watched.as_ref() else {
+-            return;
++            return false;
+         };
+         watched
+             .iter()
+@@ -498,19 +519,44 @@ pub fn sweep(store: &Store, index_store: &IndexStore) {
+             .collect()
+     };
+     if due.is_empty() {
+-        return;
++        return false;
+     }
+     let target = crate::expiry::of(store);
+     if target
+         .as_ref()
+         .is_some_and(crate::expiry::Target::on_replica_fields)
+     {
+         settle_on_replica(store, id, due, now);
+-        return;
++        return false;
+     }
+     let told = target.as_ref().filter(|target| target.observed());
+ 
+-    for (db, key) in due {
++    let mut left = &due[..];
++    // How many of `left` were read back, if they were on disk.
++    let mut there = if tiered { 0 } else { due.len() };
++    // Whether the last of them had to be, by this sweep or the one before.
++    let mut read = true;
++    while !left.is_empty() {
++        // Not past the beginning of a pause, a load or a shutdown.
++        if policy(store) != Policy::Expire {
++            break;
++        }
++        if there == 0 {
++            // Not with some of what was read back still to expire: that stays in
++            // memory until it is.
++            if tiered && began.elapsed() > SWEEP {
++                crate::store::promote::forget_met();
++                return true;
++            }
++            there = bring_back(store, left, now, &mut read);
++            // A pause may have begun while it waited for the disk.
++            if policy(store) != Policy::Expire {
++                break;
++            }
++        }
++        let ((db, key), rest) = left.split_first().expect("not empty");
++        (left, there) = (rest, there - 1);
++        let db = *db;
+         // In the order a command takes them: the command gate, the write
+         // gate, the key's tag, the key's order (see `helpers::expire_batch`).
+         let command = crate::command_gate::enter();
+@@ -535,27 +581,98 @@ pub fn sweep(store: &Store, index_store: &IndexStore) {
+         if crate::expiry::loading() || (ordered.is_some() && crate::pause::expiry_deferred()) {
+             continue;
+         }
+-        let (expired, next) = expire_ordered(store, index_store, db, &key, now, 
+```
+
+**File**: `src/replication/replica_client.rs` (modified, +10/-2)
+```diff
+@@ -1126,17 +1126,25 @@ async fn run_replication_session(
+                 .saturating_sub(uptime.saturating_add(1).saturating_mul(1000));
+             let store = Arc::clone(store);
+             let index_store = Arc::clone(index_store);
+-            let removed = crate::cpus::spawn_blocking(move || {
++            let (removed, all) = crate::cpus::spawn_blocking(move || {
+                 crate::field_expiry::expire_fields_due_before(&store, &index_store, before)
+             })
+             .await
+-            .unwrap_or(0);
++            .unwrap_or((0, false));
+             if removed > 0 {
+                 log_info!(
+                     "Replication: Removed {removed} hash fields whose deadline passed before \
+                      the master started, which no master would have sent the deletion of"
+                 );
+             }
++            // Not a write of the stream before all of them are gone: one of such a
++            // field would find it there, and its master's did not. Again when the
++            // link is, from where it was.
++            if !all {
++                return Err(SessionError::Link(
++                    "fields past their deadline could not be read from disk to be removed".into(),
++                ));
++            }
+             repl_state
+                 .field_expiry_sweep_owed
+                 .store(false, Ordering::Relaxed);
+```
+
+**File**: `src/snapshot.rs` (modified, +5/-1)
+```diff
+@@ -8102,6 +8102,8 @@ pub fn record_of(value: &KiviDBValue) -> io::Result<Vec<u8>> {
+         KiviDBValue::Set(set) => set.read().table().map(|table| table.seed()),
+         KiviDBValue::SortedSet(set) => set.read().table().map(|table| table.seed()),
+         KiviDBValue::Hash(hash) => hash.read().table().map(|table| table.seed()),
++        KiviDBValue::SetEx(set) => set.read().members.table().map(|table| table.seed()),
++        KiviDBValue::HashEx(hash) => hash.read().fields.table().map(|table| table.seed()),
+         _ => None,
+     };
+     if let Some(seed) = seed {
+@@ -8145,8 +8147,10 @@ fn write_active(w: &mut impl Write, stream: &StreamInner) -> io::Result<()> {
+     Ok(())
+ }
+ 
+-/// The value [`record_of`] wrote.
++/// The value [`record_of`] wrote. A field or a member whose deadline has passed
++/// since is there still: its removal is `field_expiry`'s, which says it went.
+ pub fn value_of_record(record: &[u8]) -> Option<KiviDBValue> {
++    let _kept = crate::expiry::hold_of(false, true);
+     if let Some(rest) = record.strip_prefix(&[RECORD_WITH_SEED]) {
+         let (seed, rest) = rest.split_first_chunk::<32>()?;
+         let part = |i: usize| u64::from_le_bytes(seed[i * 8..][..8].try_into().unwrap());
+```
+
+**File**: `src/store/demote.rs` (modified, +76/-16)
+```diff
+@@ -13,8 +13,9 @@
+ //! A collection changes with its entry staying the same, so that the entry cannot
+ //! tell: its writers do (`write_order::writes`). It is watched from before it is
+ //! serialized until the swap. Hashes and JSON documents that a search index covers
+-//! stay ([`is_document`]). Nor do time series and vector sets go, so far, nor
+-//! hashes and sets with deadlines of their own.
++//! stay ([`is_document`]). A hash or a set with deadlines of its own leaves the
++//! first of them in its entry, and comes back when that is due (`field_expiry`).
++//! Time series and vector sets do not go, so far.
+ 
+ use super::clean::{self, Clean};
+ use super::on_disk::OnDisk;
+@@ -330,6 +331,8 @@ fn can_go(entry: &EntryView<'_>) -> bool {
+         | super::ValueRef::Stream(_)
+         | super::ValueRef::Array(_)
+         | super::ValueRef::Hash(_)
++        | super::ValueRef::HashEx(_)
++        | super::ValueRef::SetEx(_)
+         | super::ValueRef::Json(_)
+         | super::ValueRef::Sketch(_) => true,
+         // There already.
+@@ -341,8 +344,8 @@ fn can_go(entry: &EntryView<'_>) -> bool {
+ 
+ /// Whether a collection's record is longer than [`LARGEST`], about: counted as far
+ /// as that, before anything is serialized. A sketch's size is bounded when it is
+-/// made.
+-fn too_large(value: &KiviDBValue) -> bool {
++/// made. `document`: its [`document_size`].
++fn too_large(value: &KiviDBValue, document: u32) -> bool {
+     /// Counts what each part takes, and stops once it is too much.
+     fn sum(parts: impl Iterator<Item = usize>) -> usize {
+         let mut sum = 0;
+@@ -366,7 +369,15 @@ fn too_large(value: &KiviDBValue) -> bool {
+             set.packed_bytes().unwrap_or_else(|| set.allocation_size())
+         }
+         KiviDBValue::Hash(hash) => hash.read().allocation_size(),
+-        KiviDBValue::Json(json) => crate::commands::json::allocated_heap(&json.read()),
++        // The name of what has a deadline is there twice.
++        KiviDBValue::HashEx(hash) => {
++            let hash = hash.read();
++            hash.fields.allocation_size() + sum(hash.expiries.keys().map(|name| name.len()))
++        }
++        KiviDBValue::SetEx(set) => {
++            let set = set.read();
++            set.members.allocation_size() + sum(set.expiries.keys().map(|name| name.len()))
++        }
+         KiviDBValue::Stream(stream) => {
+             let stream = stream.read();
+             let groups = stream.groups.iter().flat_map(|(name, group)| {
+@@ -377,16 +388,27 @@ fn too_large(value: &KiviDBValue) -> bool {
+             stream.entries.heap_bytes() + sum(groups)
+         }
+         KiviDBValue::Array(array) => sum(array.read().entries.values().map(|item| item.len())),
+-        _ => 0,
++        _ => document as usize,
+     };
+     size > LARGEST
+ }
+ 
++/// [`OnDisk::in_memory`] of a JSON document, 0 of anything else.
++pub(super) fn document_size(value: &KiviDBValue) -> u32 {
++    match value {
++        KiviDBValue::Json(json) => {
++            let size = crate::commands::json::allocated_heap(&json.read());
++            size.try_into().unwrap_or(u32::MAX)
++        }
++        _ => 0,
++    }
++}
 +
-       - name: langchain
-         if: ${{ !cancelled() }}
-         timeout-minutes: 5
-```
-
-**File**: `CHANGELOG.md` (modified, +70/-12)
-```diff
-@@ -988,6 +988,31 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
+ /// Whether a search index covers `key`, whose value is a hash or a JSON document:
+ /// it reads the fields of what it finds, which stays in memory for it.
+ fn is_document(store: &Store, db: usize, key: &[u8], kind: Kind) -> bool {
+     let on = match kind {
+-        Kind::Hash => crate::vector::IndexOn::Hash,
++        Kind::Hash | Kind::HashEx => crate::vector::IndexOn::Hash,
+         Kind::Json => crate::vector::IndexOn::Json,
+         _ => return false,
+     };
+@@ -406,6 +428,10 @@ struct Written {
+     len: u32,
+     /// The identity of the database it was written for.
+     db: u16,
++    /// [`OnDisk::due`].
++    due: Option<crate::types::FieldDeadline>,
++    /// [`OnDisk::in_memory`].
++    in_memory: u32,
+ }
  
- ### Changed
+ impl Drop for Written {
+@@ -430,23 +456,44 @@ struct Round {
+ /// Only their serialization tells, for a collection. Being the least used, they
+ /// would be picked each time, before those that can.
+ struct Passed {
+-    ids: std::collections::HashSet<usize>,
++    /// Each until when, if that is before all of them are looked at again.
++    ids: std::collections::HashMap<usize, Option<Instant>>,
++    /// How many were noted.
++    noted: usize,
+     since: Instant,
+ }
  
-+- **Streams take 10 to 25 times less memory (#683).** An entry was a tree
-+  node of its own, with each field and value allocated apart; entries are
-+  now packed into blocks that share their field names, with delta-encoded
-+  IDs. `used_memory` per entry, before and after, on an Azure D32s_v5
-+  (Linux x86-64, one thread): one field `f`=`v`, a million entries in one
-+  stream, 158.4 to 6.1 bytes (RSS 192.0 to 6.6); one field with an 8-byte
-+  value, 158.4 to 13.2; one field over 1,000 streams of 1,000 entries,
-+  159.0 to 14.0; five fields with the same names, 200,000 entries, 478.5 to
-+  51.2; five fields under four sets of names in turn, 478.5 to 70.4; five
-+  fields with names of their own, 498.6 to 101.1; one field with a 200-byte
-+  value, 350.9 to 215.8. A million one-field entries take 22 MB of process
-+  RSS, down from 207 MB. (These were measured with an anchor every 16
-+  entries; the released layout has one every 8, which adds about 0.13 bytes
-+  an entry.) Reading costs more instructions, since entries are decoded as
-+  they are returned: under callgrind on Linux aarch64, `XDEL` +3.7%,
-+  `XRANGE … COUNT 1` +3.4%, `XRANGE … COUNT 10` +5.7% with one field and
-+  +7.4% with five, `XREAD COUNT 10` +5.8%, while a five-field `XADD` takes
-+  about 21% fewer. In throughput on an Apple Silicon laptop, commands moved
-+  between -5% (`XREADGROUP` of a consumer's history) and +15% (`XRANGE` of
-+  one ID). A payload whose entries are out of order (a crafted `RESTORE` or
-+  RDB file) is sorted once at the end of its load: 2.0 s for 3.2 million
-+  shuffled entries, where 1.2 took 0.82 s; entries in order load in 85 ms
-+  instead of 271 ms. Snapshots, `DUMP` payloads, replication and the AOF
-+  keep their formats, in both directions.
+ /// For how long they are passed over: they may have grown, and an entry made
+ /// since may be where one was.
+ const PASSED: Duration = Duration::from_secs(60);
++/// A hash or a set stays whose first deadline is as near as this.
++const DUE_SOON: Duration = Duration::from_secs(5);
+ /// How many batches of nothing else a round goes through.
+ const PICKS: usize = 64;
+ 
+ impl Passed {
+     fn new() -> Self {
+         Passed {
+             ids: Default::default(),
++            noted: 0,
+             since: Instant::now(),
+         }
+     }
 +
- - **An atomic slot migration holds client writes on the source for a few
-   milliseconds at a time while it captures the slots.** The first cut
-   through the write stream attaches the tap and lists the keys' names: that
-@@ -4259,7 +4284,12 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
-   with 14 significant digits and `10 / 2` as `5`, and `cmsgpack` packs `10 / 2` as
-   an integer and `1.5` as a 32-bit float. The docs now say scripts run on
-   Lua 5.4 and list what differs from Redis, with workarounds
--  ([SCRIPTS.md](docs/SCRIPTS.md)).
-+  ([SCRIPTS.md](docs/SCRIPTS.md)). The check costs 201 to 368 more
-+  instructions per `string.format` call (callgrind, 200,000 calls in one
-+  `EVAL`): `EVALSHA` of a script of 20 `string.format` calls went from
-+  60.0k to 57.4k requests a second (-4.4%, `redis-benchmark -c 50`, Azure
-+  D4s_v5). A script with no `string.format` call measured 84k and 80k a
-+  second, within that VM's run-to-run noise.
- 
- - **Memory freed by a large delete goes back to the system once the server
-   is idle (#753).** Deleting a hash of 3M fields left `used_memory` at
-@@ -4272,6 +4302,10 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
-   tens of milliseconds: `MEMORY PURGE` gives the memory back on demand.
-   `INFO memory` has `allocator_trims` and `allocator_trims_skipped_busy`;
-   `allocator-give-back no` turns it off. Linux builds on glibc only.
-+  Measured on an Azure D4s_v5 (glibc 2.39), with the server idle after the
-+  delete: RSS is at 16.9 MiB 1.5 s after the 3M-field `DEL` and 16.8 MiB
-+  after the `HDEL`s. Redis 8.10.2 on the same VM went from 75.8 to
-+  62.7 MiB over about 10 s, and from 39.1 to 13.5 MiB over about 7 s.
- 
- - **A shard's table grows without holding up other clients (#752).** A
-   full table grew in one step, every key hashed again with the shard
-@@ -4286,6 +4320,9 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
-   to live, every 20 s, now hands the shard to a waiting writer between its
-   turns instead of taking it back first. The longest `PING` is now 21 ms
-   at 8 million keys and 20-24 ms at 17.5 million (Redis: 17-18 ms).
-+  Measured on an Azure D4s_v5 with the issue's harness: pipelines of 2,000
-+  `SET`s of 16-byte values from redis-py, and a `PING` every millisecond on
-+  another connection. Loading takes the same time.
- 
- - **An atomic slot import that does not complete keeps the keys the node
-   held of those slots before it (#745).** A canceled, failed or timed-out
-@@ -4302,8 +4339,12 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
- - **A long `KEYS`, `SCAN` or `DEL` of a big value no longer holds up every
-   other connection on the Tokio I/O model (#754).** The Tokio worker that
-   got such a command was often the one waiting on the sockets for everyone,
--  so a `PING` on another connection waited for the whole command (140 ms
--  behind a `KEYS` over 2M keys). That work now runs with the worker's other
-+  so a `PING` on another connection waited for the whole comman
++    fn pass(&mut self, id: usize) {
++        self.noted += 1;
++        self.ids.insert(id, None);
++    }
++
++    fn pass_for
 ```
 
-**File**: `benchmarks/README.md` (modified, +1/-0)
+**File**: `src/store/entry.rs` (modified, +40/-9)
 ```diff
-@@ -57,6 +57,7 @@ add a step for it to `compat.yml` with its own `timeout-minutes`.
- | `semantic-kernel` | semantic-kernel 1.47.0 | a few seconds, after a `uv sync` of several minutes |
- | `haystack-valkey` | valkey-haystack 1.0.0 | under 30 s |
- | `gptcache` | GPTCache 0.1.44 | 1 to 5 min (the first run downloads its ONNX model) |
-+| `redisvl` | redisvl 0.32.0, through this folder's own harness (67 checks) | seconds, after an install of under a minute (not yet timed in CI) |
- | `langchain` | langchain-redis 0.2.6, through this folder's own harness (33 checks) | under 10 s in all, the install included |
- | `langgraph` | langgraph-checkpoint-redis 0.6.0 with langgraph 1.2.19, through this folder's own harness (23 checks) | under 10 s in all, the install included |
- | `llamaindex` | llama-index-core 0.14.25 with its Redis stores, through this folder's own harness (54 checks) | under 10 s in all, the install included |
+@@ -33,7 +33,9 @@
+ //! (u32) if that is 65,535 or more, which the header's u16 then says, and,
+ //! with OTHERS_RECORD, the key hash (u64) and database (u16) the record was
+ //! written for, when that is not this key (it was renamed or moved since).
+-//! The form says the value's type and encoding, so that neither needs a read.
++//! Of a hash or a set with deadlines of its own, the first of them (u64, 0 for
++//! none) comes last; of a JSON document, what it takes in memory (u32). The form
++//! says the value's type and encoding, so that neither needs a read.
+ //!
+ //! **Time to live.** A key that has one keeps it in its entry: the time it
+ //! expires at, in milliseconds since the Unix epoch, and where the entry is
+@@ -195,8 +197,9 @@ const LONG_RECORD: u16 = u16::MAX;
+ const RECORD_OF: usize = 8 + 2;
+ 
+ #[inline]
+-fn on_disk_size(klen: usize, long: bool, others: bool, ttl: bool) -> usize {
+-    key_at(klen, ttl) + klen + 4 + 4 * long as usize + RECORD_OF * others as usize
++fn on_disk_size(klen: usize, long: bool, others: bool, kind: Kind, ttl: bool) -> usize {
++    let after = 4 + 4 * long as usize + RECORD_OF * others as usize + kind.own_bytes();
++    key_at(klen, ttl) + klen + after
+ }
+ 
+ /// Whether a string of `vlen` bytes under a key of `klen` is kept inline.
+@@ -310,7 +313,7 @@ impl Entry {
+         let klen = key.len();
+         let ttl = expires.is_some();
+         let long = at.len >= LONG_RECORD as u32;
+-        let size = on_disk_size(klen, long, at.record_of.is_some(), ttl);
++        let size = on_disk_size(klen, long, at.record_of.is_some(), at.kind, ttl);
+         let vlen = at.len.min(LONG_RECORD as u32) as usize;
+         let block = Self::begin(key, size, ON_DISK + at.kind as u32, vlen, expires);
+         // SAFETY: the block has room for all of it after the key, and
+@@ -326,9 +329,15 @@ impl Entry {
+             if let Some((hash, db)) = at.record_of {
+                 to.cast::<u64>().write_unaligned(hash);
+                 to.add(8).cast::<u16>().write_unaligned(db);
++                to = to.add(RECORD_OF);
+                 let flags = std::ptr::addr_of_mut!((*block.as_ptr()).flags);
+                 flags.write(flags.read() | OTHERS_RECORD);
+             }
++            if at.kind.has_deadlines() {
++                to.cast::<u64>().write_unaligned(at.due.unwrap_or(0));
++            } else if at.kind == Kind::Json {
++                to.cast::<u32>().write_unaligned(at.in_memory);
++            }
+         }
+         Entry(block)
+     }
+@@ -360,16 +369,29 @@ impl Entry {
+                 header.vlen as u32
+             };
+             let record_of = (header.flags & OTHERS_RECORD != 0).then(|| {
+-                (
++                let of = (
+                     from.cast::<u64>().read_unaligned(),
+                     from.add(8).cast::<u16>().read_unaligned(),
+-                )
++                );
++                from = from.add(RECORD_OF);
++                of
+             });
++            let kind = Kind::ALL[(form - ON_DISK) as usize];
++            let due = kind
++                .has_deadlines()
++                .then(|| from.cast::<u64>().read_unaligned())
++                .filter(|due| *due != 0);
++            let in_memory = match kind {
++                Kind::Json => from.cast::<u32>().read_unaligned(),
++                _ => 0,
++            };
+             OnDisk {
+                 extent,
+-                kind: Kind::ALL[(form - ON_DISK) as usize],
++                kind,
+                 len,
+                 record_of,
++                due,
++                in_memory,
+             }
+         }
+     }
+@@ -913,7 +935,8 @@ impl Entry {
+         } else {
+             let header = self.header();
+             let others = header.flags & OTHERS_RECORD != 0;
+-            on_disk_size(klen, header.vlen == LONG_RECORD, others, ttl)
++            let kind = Kind::ALL[(self.form() - ON_DISK) as usize];
++            on_disk_size(klen, header.vlen == LONG_RECORD, others, kind, ttl)
+         }
+     }
+ 
+@@ -1609,6 +1632,9 @@ mod tests {
+                                 kind,
+                                 len,
+                                 record_of,
++                                // With a time to live and without.
++                                due: ttl.filter(|_| kind.has_deadlines()),
++                                in_memory: if kind == Kind::Json { 0x89ab_cdef } else { 0 },
+                             };
+                             let entry = Entry::on_disk(&key, at, ttl);
+                             let size = 12
+@@ -1617,7 +1643,12 @@ mod tests {
+                                 + klen
+                                 + 4
+                                 + if len > 65_534 { 4 } else { 0 }
+-                                + if record_of.is_some() { 10 } else { 0 };
++                                + if record_of.is_some() { 10 } else { 0 }
++                                + match kind {
++                                    Kind::HashEx | Kind::SetEx => 8,
++                 
 ```
 
-**File**: `benchmarks/redisvl-compat/ci.sh` (added, +25/-0)
+**File**: `src/store/on_disk.rs` (modified, +26/-0)
 ```diff
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env bash
-+# CI entry point for this harness (the contract is in benchmarks/README.md).
-+#   ci.sh setup DIR              a Python 3.12 venv with requirements.txt (redisvl 0.32.0, redis-py 8.1.0, ...)
-+#   ci.sh run DIR PORT OUT.xml   redisvl_kividb_compat.py against 127.0.0.1:PORT, as JUnit XML
-+# The checks are this folder's harness, which drives RedisVL's own SearchIndex, HybridQuery,
-+# AggregateHybridQuery, SemanticCache and SemanticRouter (REPORT.md). A stub plays the embedding
-+# model, so nothing is downloaded beyond the pinned packages and no API key is needed. Any port works.
-+set -euo pipefail
-+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+cmd=${1:-} dir=${2:-}
-+case $cmd in
-+  setup)
-+    rm -rf "$dir/venv"
-+    uv venv -q --python 3.12 "$dir/venv"
-+    VIRTUAL_ENV=$dir/venv uv pip install -q -r "$here/requirements.txt"
-+    ;;
-+  run)
-+    port=$3 out=$4
-+    # The harness exits 1 when a check fails: that is a result, written to OUT.xml, not a failed run.
-+    timeout 300 "$dir/venv/bin/python" "$here/redisvl_kividb_compat.py" \
-+      --url "redis://127.0.0.1:$port" --label ci --json "$dir/results.json" --junitxml "$out" || true
-+    test -s "$out"
-+    ;;
-+  *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
-+esac
+@@ -16,6 +16,14 @@ pub struct OnDisk {
+     /// The key hash and database the record was written for, if they are not
+     /// the ones of the key that has it now: it was renamed or moved since.
+     pub record_of: Option<(u64, u16)>,
++    /// When the first field of a [`Kind::HashEx`], or member of a
++    /// [`Kind::SetEx`], is due: the sweep of those (`field_expiry`) has the
++    /// value read back then, and not before. `None` for every other kind.
++    pub due: Option<crate::types::FieldDeadline>,
++    /// About how much a [`Kind::Json`] takes in memory, which its record does not
++    /// tell: `[null,null]` is short, and its values are not. 0 for every other
++    /// kind.
++    pub in_memory: u32,
+ }
+ 
+ /// A value on disk, as a lookup gives it: no more than its key's entry, so
+@@ -69,6 +77,24 @@ pub enum Kind {
+ }
+ 
+ impl Kind {
++    /// Whether what it holds may have deadlines of its own: its entry keeps the
++    /// first of them ([`OnDisk::due`]).
++    #[inline]
++    pub(super) fn has_deadlines(self) -> bool {
++        matches!(self, Kind::HashEx | Kind::SetEx)
++    }
++
++    /// How many bytes its entry on disk keeps for this kind alone:
++    /// [`OnDisk::due`], or [`OnDisk::in_memory`].
++    #[inline]
++    pub(super) fn own_bytes(self) -> usize {
++        match self {
++            Kind::HashEx | Kind::SetEx => 8,
++            Kind::Json => 4,
++            _ => 0,
++        }
++    }
++
+     /// Every kind, each at its own number.
+     pub const ALL: [Kind; 17] = [
+         Kind::String,
 ```
 
-**File**: `benchmarks/redisvl-compat/redisvl_kividb_compat.py` (modified, +45/-3)
+---
+
+### Incident Patch 3: `f090402e` (2026-12-28)
+**Commit Message**: Text values go to disk while memory is short, by a thread of their own (#1264)
+
+* Text values go to disk while memory is short, by a thread of their own
+
+* The least used of what can still go; a record names the database its key is in; applied writes are ordered against it
+
+**File**: `src/commands/debug_cmd.rs` (modified, +11/-0)
 ```diff
-@@ -10,8 +10,11 @@
-   python redisvl_kividb_compat.py --url redis://127.0.0.1:6380 --label kividb
-   python redisvl_kividb_compat.py --url redis://127.0.0.1:6399 --label redis8
+@@ -105,6 +105,17 @@ fn tier(ctx: &mut Ctx) -> Vec<u8> {
+             }
+             resp_simple("OK")
+         }
++        // Have values go to disk by themselves while memory use is above so
++        // many bytes: `0` for all of them, `-1` for none.
++        Some(b"KEEP") if ctx.cmd.len() == 4 => {
++            crate::store::promote::open_for_test();
++            let bytes = usize::try_from(atoi(ctx.cmd[3])).unwrap_or(usize::MAX);
++            crate::store::demote::keep(ctx.store, bytes);
++            resp_simple("OK")
++        }
++        Some(b"DEMOTED") => resp_integer(crate::store::demote::demoted() as i64),
++        Some(b"BUSY") => resp_integer(crate::store::demote::busy() as i64),
++        Some(b"LEFT") => resp_integer(crate::store::demote::left() as i64),
+         // How many of the reads to come fail.
+         Some(b"FAIL") if ctx.cmd.len() == 4 => {
+             if let Some(store) = crate::tier::store() {
+```
+
+**File**: `src/commands/handler.rs` (modified, +6/-2)
+```diff
+@@ -2299,12 +2299,16 @@ fn run_command(ctx: &mut Ctx, name: &str, started: std::time::Instant) -> Vec<u8
+     // hash before it brings the indexes up to date with it, and a sweep could
+     // otherwise reach the hash in between, and be written over (#376). Only
+     // the order, too: it takes the gate as it did, and never alone for a
+-    // flush. Not while the AOF is replayed: nothing else writes then.
++    // flush. Not while the AOF is replayed: nothing else writes then. And with
++    // values on disk, against the thread that puts them there
++    // (`store::demote`).
+     let ordered = gated && !ctx.apply_replication;
+     let keys_ordered = ordered
+         || (gated
+             && !crate::expiry::replaying()
+-            && (crate::field_expiry::any_watched() || tracks_field_ttls(name)));
++            && (crate::field_expiry::any_watched()
++                || tracks_field_ttls(name)
++                || crate::store::promote::on()));
  
--Writes results-<label>.json next to the script. Run the same command against stock Redis
--(for example the `redis:8.10` image) with a different --label to get a comparison.
-+Writes results-<label>.json next to the script (--json PATH puts it elsewhere). Run the
-+same command against stock Redis (for example the `redis:8.10` image) with a different
-+--label to get a comparison. --junitxml PATH also writes the checks as JUnit XML, one
-+<testcase> per check, which is what benchmarks/ci/compare.py reads in the compat workflow
-+(ci.sh).
+     // Every command runs inside the command gate; a script — read-only or
+     // not — and a flush that has to be ordered take it alone. So does
+```
+
+**File**: `src/eviction.rs` (modified, +66/-1)
+```diff
+@@ -176,7 +176,8 @@ fn track() -> Track {
+ /// and says that "LRU and LFU data will take some time to adjust".
+ pub fn set_policy(policy: Policy) {
+     POLICY.store(policy as u8, Ordering::Relaxed);
+-    let recording = policy.records_use() || key_access_tracking();
++    // With values on disk too: which go there goes by their use.
++    let recording = policy.records_use() || key_access_tracking() || crate::store::promote::on();
+     let track = if !recording {
+         Track::Off
+     } else if policy.is_lfu() {
+@@ -949,6 +950,70 @@ fn choose(
+     }
+ }
  
- What it covers, from redisvl itself:
-   * SearchIndex: create, load, and query a hash index (FLAT and HNSW) and a JSON index.
-@@ -47,6 +50,7 @@
- import sys
- import time
- import uuid
-+import xml.etree.ElementTree as ET
- from importlib.metadata import version
- 
- import redis
-@@ -558,13 +562,47 @@ def added():
-             pass
- 
- 
-+def write_junit(path, seconds):
-+    """The checks as JUnit XML. A check named "Group: what" is classname "redisvl.Group" and
-+    name "what", so the same check has the same name against every server."""
-+    failed = sum(1 for row in results if row["status"] != "PASS")
-+    root = ET.Element("testsuites")
-+    suite = ET.SubElement(root, "testsuite", {
-+        "name": "redisvl-compat",
-+        "tests": str(len(results)),
-+        "failures": str(failed),
-+        "errors": "0",
-+        "skipped": "0",
-+        "time": f"{seconds:.3f}",
-+    })
-+    for row in results:
-+        group, sep, name = row["check"].partition(": ")
-+        if not sep:
-+            group, name = "", group
-+        case = ET.SubElement(suite, "testcase", {
-+            "classname": f"redisvl.{group}" if group else "redisvl",
-+            "name": name,
-+            "time": f"{row['ms'] / 1000:.3f}",
++/// Up to `n` of the least used keys whose entries `fits`, each with its
++/// database: for values to go to disk (`store::demote`). One goes for every
++/// [`samples`] found that fit, as eviction takes the best of a sample: with
++/// most values on disk already few of those sampled fit, and to take all that do
++/// would take the used ones with them. So more are sampled then, up to a
++/// point, and fewer go.
++///
++/// By the policy's own measure if it has one of use, and otherwise by when each
++/// was last used: under `noeviction`, `volatile-ttl` and the random policies
++/// too, as a value that goes to disk is not gone, but is slower to use. Under the
++/// LRM policies a key that is only read counts as unused, as it does there.
++pub fn coldest(
++    store: &crate::store::Store,
++    n: usize,
++    fits: impl Fn(&crate::store::EntryView<'_>) -> bool,
++) -> Vec<(usize, crate::store::EntryRef)> {
++    let policy = match policy() {
++        Policy::AllKeysLfu | Policy::VolatileLfu => Policy::AllKeysLfu,
++        Policy::AllKeysLrm | Policy::VolatileLrm => Policy::AllKeysLrm,
++        _ => Policy::AllKeysLru,
++    };
++    let (now, decay) = (clock(), lfu_decay_time());
++    let mut rng = rand::thread_rng();
++    let mut spots: Vec<Spot> = Vec::new();
++    let mut weights = Vec::new();
++    for (db, shards) in store.iter().enumerate() {
++        crate::store::shard_weights(shards, false, &mut weights);
++        if weights.last().is_none_or(|&keys| keys == 0) {
++            continue;
++        }
++        // Four times what it takes when every key fits.
++        for _ in 0..n * 4 {
++            if spots.len() >= n * samples() {
++                break;
++            }
++            let found = |shard, place, e: crate::store::EntryView<'_>| {
++                if fits(&e) {
++                    spots.push(Spot {
++                        db,
++                        shard,
++                        place,
++                        id: e.id(),
++                        unwanted: unwanted(policy, e.access(), e.expires(), now, decay),
++                    });
++                }
++            };
++            sample_db(shards, false, samples(), &weights, &mut rng, found);
++        }
++    }
++    // Each once: a key may have been sampled more than once.
++    spots.sort_unstable_by_key(|spot| (spot.id, spot.db, spot.shard));
++    spots.dedup_by_key(|spot| (spot.id, spot.db, spot.shard));
++    spots.sort_by_key(|spot| std::cmp::Reverse(spot.unwanted));
++    spots.truncate(n.min(spots.len().div_ceil(samples())));
++    let still = |spot: &Spot| {
++        let map = store[spot.db][spot.shard].read();
++        let entry = map.entry_at(spot.place).filter(|e| e.id() == spot.id);
++        // Another entry may have come to its place since.
++        let entry = entry.filter(|e| fits(e))?;
++        Some((spot.db, entry.hold()))
++    };
++    spots.iter().filter_map(still).collect()
++}
++
+ /// The databases worth sampling, as a thread last found them: those with
+ /// keys (or, under a volatile policy, keys with a time to live).
+ ///
+```
+
+**File**: `src/store/demote.rs` (added, +229/-0)
+```diff
+@@ -0,0 +1,229 @@
++//! Values that go to disk to make room: the least used ones, by a thread of
++//! its own, so that no command waits for the disk to write.
++//!
++//! A round picks a batch as eviction picks keys (`eviction::coldest`), writes
++//! a record of each value with nothing locked, waits for the records to be
++//! synced, and only then has each key's entry name its record in place of the
++//! value ([`swap`]). A value that was written meanwhile, or that something
++//! else holds, stays in memory, and its record is released.
++//!
++//! It is not a write to the dataset: nobody is told of it, and it goes to no
++//! log and no replica.
++//!
++//! Text values only, so far: a collection changes with its entry staying the
++//! same, so that the swap could not tell.
++
++use super::on_disk::OnDisk;
++use super::promote::identity_of;
++use super::{EntryRef, EntryView, Kind, Store, get_shard};
++use crate::tier::{ExtentId, Record, SegmentStore as _};
++use crate::types::KiviDBValue;
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
++use std::time::Duration;
++
++/// How many values go in one round: they share a sync.
++const BATCH: usize = 64;
++/// The bytes of records one round writes, about: a few large values are a
++/// round.
++const BATCH_BYTES: usize = 4 << 20;
++/// A value smaller than this stays: its entry on disk would take as much.
++const MIN_SIZE: usize = 64;
++/// How often memory use is looked at while there is room.
++const LOOK: Duration = Duration::from_millis(10);
++/// How long to wait after a round in which nothing could go.
++const REST: Duration = Duration::from_millis(100);
++
++/// Memory use above this has values go to disk; `usize::MAX`: none do.
++static KEEP: AtomicUsize = AtomicUsize::new(usize::MAX);
++static THREAD: OnceLock<std::thread::Thread> = OnceLock::new();
++/// Whether a round may be under way.
++static BUSY: AtomicBool = AtomicBool::new(false);
++/// Values that went to disk since the server started, and those that were
++/// written and then stayed in memory.
++static DEMOTED: AtomicU64 = AtomicU64::new(0);
++static LEFT: AtomicU64 = AtomicU64::new(0);
++
++/// Values that went to disk since the server started.
++pub fn demoted() -> u64 {
++    DEMOTED.load(Ordering::Relaxed)
++}
++
++/// Values that were written to disk and stayed in memory: changed meanwhile, or
++/// in use.
++pub fn left() -> u64 {
++    LEFT.load(Ordering::Relaxed)
++}
++
++/// Whether a round may be under way: after [`keep`] has said that none is to
++/// begin, no value goes once this is false.
++pub fn busy() -> bool {
++    BUSY.load(Ordering::SeqCst)
++}
++
++/// Have the thread keep memory use at `bytes`, or do nothing (`usize::MAX`).
++/// The tier is open.
++pub fn keep(store: &Store, bytes: usize) {
++    KEEP.store(bytes, Ordering::SeqCst);
++    THREAD
++        .get_or_init(|| {
++            let store = store.clone();
++            crate::cpus::spawn(move || run(&store)).thread().clone()
 +        })
-+        if row["status"] != "PASS":
-+            failure = ET.SubElement(case, "failure", {"message": str(row["detail"])[:400]})
-+            failure.text = str(row["detail"])
-+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
++        .unpark();
++}
 +
++fn run(store: &Store) {
++    loop {
++        // Before the mark is read, for `busy`.
++        BUSY.store(true, Ordering::SeqCst);
++        let wait = if crate::memory_use::counted() <= KEEP.load(Ordering::SeqCst) {
++            LOOK
++        } else {
++            // A panic is one batch's: its values are in memory still.
++            let round = std::panic::AssertUnwindSafe(|| round(store));
++            match std::panic::catch_unwind(round) {
++                Ok(0) | Err(_) => REST,
++                Ok(_) => continue,
++            }
++        };
++        BUSY.store(false, Ordering::SeqCst);
++        std::thread::park_timeout(wait);
++    }
++}
 +
- # ---------------------------------------------------------------- main
- def main():
-     parser = argparse.ArgumentParser(
-         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-     parser.add_argument("--url", default="redis://127.0.0.1:6380")
-     parser.add_argument("--label", default="kividb")
-+    parser.add_argument("--json", metavar="PATH",
-+                        help="where to write the JSON results (default: results-<label>.json "
-+                             "next to this script)")
-+    parser.add_argument("--junitxml", metavar="PATH",
-+                        help="also write the checks as JUnit XML, for benchmarks/ci/compare.py")
-     args = parser.parse_args()
-+    started = time.time()
- 
-     client = redis.Redis.from_url(args.url)
-     server_version = client.info("server").get("redis_version", "?")
-@@ -598,7 +636,8 @@ def main():
-     else:
-         print("lua commands seen: none")
- 
--    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"results-{args.label}.json")
-+    out = args.json or os.path.join(
-+        os.path.dirname(os.path.abspath(__file__)), f"results-{args.label}.json")
-     with open(out, "w") as fh:
-         json.dump({
-             "label": args.label,
-@@ -615,6 +654,9 @@ def main():
-         }, fh, indent=2)
-         fh.write("\n")
-     print(f"wrote {out}")
-+    if args.junitxml:
-+        write_junit(args.junitxml, time.time() - started)
-+        print(f"wrote {args.junitxml}")
-     return 1 if counts["FAIL"] else 0
- 
- 
++/// Whether the entry's value can go: asked with its shard locked.
++fn can_go(entry: &EntryView<'_>) -> bool {
++    // Past its time: it goes by its expiry.
++    if entry
++        .expires()
++        .is_some_and(crate::commands::helpers::is_past)
++    {
++        return false;
++    }
++    match entry.value() {
++        super::ValueRef::String(text) => text.len() >= MIN_SIZE,
++        _ => false,
++    }
++}
++
++/// A record written for a value, until its entry names it: released if it never
++/// does.
++struct Written {
++    extent: ExtentId,
++    len: u32,
++    /// The identity of the database it was written for.
++    db: u16,
++}
++
++impl Drop for Written {
++    fn drop(&mut self) {
++        if let Some(tier) = crate::tier::store() {
++            tier.release(self.extent, self.len);
++        }
++    }
++}
++
++/// One batch to disk: how many went.
++fn round(store: &Store) -> usize {
++    let Some(tier) = crate::tier::store() else {
++        return 0;
++    };
++    let mut written: Vec<(usize, EntryRef, Written)> = Vec::new();
++    let mut bytes = 0;
++    for (db, held) in crate::eviction::coldest(store, BATCH, can_go) {
++        let value: KiviDBValue = held.value().to_value();
++        let Ok(payload) = crate::snapshot::record_of(&value) else {
++            continue;
++        };
++        drop(value);
++        let identity = identity_o
 ```
 
-**File**: `docs/PERFORMANCE.md` (modified, +57/-0)
+**File**: `src/store/mod.rs` (modified, +3/-0)
 ```diff
-@@ -8,6 +8,7 @@
+@@ -7,6 +7,9 @@ use parking_lot::RwLock;
+ use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
  
- - [Bare metal](#bare-metal)
- - [1.3.0 on Azure VMs](#130-on-azure-vms)
-+- [What 1.3.0 changed](#what-130-changed)
- - [The 1.2.0 suite, on Azure VMs](#the-120-suite-on-azure-vms)
- - [Memory of small sets](#memory-of-small-sets)
- - [Memory of small hashes](#memory-of-small-hashes)
-@@ -128,6 +129,62 @@ such row. These are cloud VMs, so absolute numbers are lower than on the
-   <img src="../assets/benchmarks/1.3.0/migration-write-hold-light.png" alt="Slot migration: longest hold of client writes" width="720">
- </picture>
+ mod access;
++// Only `DEBUG TIER` starts it, in debug builds.
++#[cfg_attr(not(debug_assertions), allow(dead_code))]
++pub mod demote;
+ mod entry;
+ mod on_disk;
+ pub mod promote;
+```
+
+**File**: `src/store/promote.rs` (modified, +16/-4)
+```diff
+@@ -572,15 +572,27 @@ fn goes_to_disk(kind: Kind) -> bool {
+     )
+ }
  
-+## What 1.3.0 changed
+-/// Put `key`'s value on disk: whether it went. For tests: nothing else
+-/// writes to the key meanwhile, so that a collection has not changed since
+-/// it was serialized.
++/// The stand-in store, and all that follows from there being one.
+ #[cfg(any(test, debug_assertions))]
+-pub fn demote_for_test(store: &Store, db: usize, key: &[u8]) -> std::io::Result<bool> {
++pub fn open_for_test() -> &'static crate::tier::Store {
++    if let Some(tier) = crate::tier::store() {
++        return tier;
++    }
+     let tier = crate::tier::open(|| {
+         crate::tier::memory::MemoryStore::new(rand::random::<u64>(), u64::MAX)
+     });
+     crate::keyspace_events::tier_is_on();
++    // Keys' use is recorded from now on, whatever the policy.
++    crate::eviction::set_policy(crate::eviction::policy());
++    tier
++}
 +
-+Every gain in 1.3.0 that has a regression suite, with the values the suite recorded:
-+[benchmarks/1.3.0/regressions/](../benchmarks/1.3.0/regressions/README.md) runs the 1.2.2
-+release binary, the build under test and Redis 8.10.2 on the same VM, one server at a time,
-+and `baseline.json` there holds every value below with its date, VM size and commit. The
-+"suite" column is the folder that measures the row again (`run-all.sh`, in that README). All
-+rows are from an Azure D4s_v5, except the three of `04-long-commands`, from a D8s_v5.
++/// Put `key`'s value on disk: whether it went. For tests: nothing else
++/// writes to the key meanwhile, so that a collection has not changed since
++/// it was serialized.
++#[cfg(any(test, debug_assertions))]
++pub fn demote_for_test(store: &Store, db: usize, key: &[u8]) -> std::io::Result<bool> {
++    let tier = open_for_test();
+     let Some(held) = crate::read_lock!(get_shard(&store[db], key)).get_ref(key) else {
+         return Ok(false);
+     };
+```
+
+**File**: `tests/on_disk_commands.rs` (modified, +17/-1)
+```diff
+@@ -612,7 +612,8 @@ fn sorted(reply: Reply) -> Reply {
+ 
+ #[test]
+ fn every_command_answers_as_it_does_with_its_keys_in_memory() {
+-    let mut memory = Server::start(&[]);
++    // Keys' use is recorded where values go to disk, whatever the policy.
++    let mut memory = Server::start(&["--key-access-tracking", "yes"]);
+     let mut disk = Server::start(&[]);
+     let mut replica = Server::start(&["--replicaof", "127.0.0.1", &disk.port.to_string()]);
+     assert_eq!(disk.line("SET linked 1"), Reply::Text("OK".into()));
+@@ -715,6 +716,21 @@ fn every_command_answers_as_it_does_with_its_keys_in_memory() {
+                 // `size`: what a key takes of memory, less with its value on
+                 // disk.
+                 (Reply::Int(a), Reply::Int(b)) if marks.contains(&"size") => *b > 0 && b <= a,
++                // When it was last used, by a clock of seconds.
++                (Reply::Int(a), Reply::Int(b)) if command.starts_with("OBJECT IDLETIME") => {
++                    (a - b).abs() <= 1
++                }
++                (Reply::Text(a), Reply::Text(b)) if command.starts_with("DEBUG OBJECT") => {
++                    // `lru:` and `lru_seconds_idle:`, and what comes before.
++                    let parts = |text: &str| {
++                        let (what, clocks) = text.split_once(" lru:").unwrap();
++                        let (at, idle) = clocks.split_once(" lru_seconds_idle:").unwrap();
++                        let number = |text: &str| text.parse::<i64>().unwrap();
++                        (what.to_string(), number(at), number(idle))
++                    };
++                    let ((what, at, idle), (what_b, at_b, idle_b)) = (parts(a), parts(b));
++                    what == what_b && (at - at_b).abs() <= 1 && (idle - idle_b).abs() <= 1
++                }
+                 (a, b) => a == b,
+             };
+             if !same {
+```
+
+**File**: `tests/on_disk_demotion.rs` (added, +392/-0)
+```diff
+@@ -0,0 +1,392 @@
++// tests/on_disk_demotion.rs
++//
++// Values that go to disk by themselves while memory is short
++// (`store::demote`): the least used go, no value is ever other than what was
++// written, and nobody is told. `DEBUG TIER KEEP` (debug builds only) says how
++// much memory to stay under.
++#![cfg(debug_assertions)]
++#![allow(clippy::disallowed_methods)]
 +
-+| What was measured | 1.2.2 | 1.3.0 | Redis 8.10.2 | Suite |
-+|---|---:|---:|---:|---|
-+| `redis-cli` 7.0.15 `--cluster reshard` of 1,000 slots (183,100 keys; 3 masters, 3M keys) | 381.8 s | 25.3 s | 7.1 s | `13-cluster-reshard` (#294) |
-+| Connections each other master received for 2,000 `FT.SEARCH` calls (3-master cluster) | 2,000 | 1 | n/a | `12-search-fanout` (#723) |
-+| Connections the target received for 2,000 `MIGRATE`s | 2,000 | 1 | 1 | `11-migrate-conns` (#726) |
-+| Stream memory, one field, 1M entries (`used_memory` an entry) | 158.4 B | 6.2 B | 13.1 B | `05-stream-memory` (#683) |
-+| Stream memory, five fields with shared names, 200,000 entries | 478.4 B | 14.7 B | 26.2 B | `05-stream-memory` |
-+| Stream memory, five fields with unique names | 478.4 B | 54.0 B | 75.4 B | `05-stream-memory` |
-+| Stream memory, one field with a 200-byte value | 350.9 B | 216.5 B | 216.3 B | `05-stream-memory` |
-+| Process RSS, 1M one-field stream entries | 195.8 MiB | 20.7 MiB | 25.4 MiB | `05-stream-memory` |
-+| `XINFO CONSUMERS`, 200,000 pending over 50 consumers | 65.2 ms | 0.40 ms | 0.36 ms | `06-stream-consumers` (#637) |
-+| `XADD` to a stream whose `XINFO CONSUMERS` is polled every 50 ms | 42,800/s | 117,400/s | 144,100/s | `06-stream-consumers` |
-+| Full `SCAN 0 MATCH schedule:* COUNT 1000`, 2,002,000 keys | 1,672 ms | 406 ms | 571 ms | `01-scan-match` (#751) |
-+| Full `SCAN 0 COUNT 1000`, same keys | 3,616 ms | 2,180 ms | 2,213 ms | `01-scan-match` |
-+| Longest `PING` on another connection while 8M keys are loaded (Tokio) | 112.1 ms | 9.7 ms | 8.2 ms | `02-growth-ping` (#752) |
-+| Longest `PING` while 17.5M keys with `EX` are loaded | 160.5 ms | 17.0 ms | 12.2 ms | `02-growth-ping`, `FULL=1` |
-+| Longest `PING` on another connection during `KEYS` over 2M keys (Tokio) | 129.3 ms | 0.4 ms | 210.6 ms | `04-long-commands` (#754) |
-+| Longest `PING` during `SCAN … COUNT 2000000` (Tokio) | 269.9 ms | 0.5 ms | 468.6 ms | `04-long-commands` |
-+| Longest `PING` during `DEL` of a 3M-field hash (Tokio) | 130.6 ms | 0.8 ms | 340.4 ms | `04-long-commands` |
-+| Another client's `PING` during a `SAVE` of 1.5M keys (Tokio, `--threads 1`) | 333.3 ms | 1.5 ms | 501.4 ms | `07-save-ping` (#605) |
-+| RSS 1.5 s after `DEL` of a 3M-field hash | 196.4 MiB | 13.6 MiB | 75.8 MiB (19.5 after 15 s) | `03-give-back` (#753) |
-+| RSS 1.5 s after `HDEL` of 1M fields | 74.1 MiB | 13.6 MiB | 39.3 MiB (13.6 after 15 s) | `03-give-back` |
-+| `FT.INFO` of a 1,000-document index beside 5.4M other keys | 116.3 ms | 0.12 ms | not measured | `08-ft-info` (#590) |
-+| `SET`s a second beside 4 clients polling `FT.INFO` | 113 | 47,430 | not measured | `08-ft-info` |
-+| Vector set memory, 768 dimensions, 50,000 vectors, `Q8` (bytes a vector, with the HNSW graph) | 3,168 (stored f32) | 1,255 | 1,526 | `09-vector-sets` (#697, #710) |
-+| The same, `BIN` | 3,168 (stored f32) | 551.9 | 854.2 | `09-vector-sets` |
-+| `VSIM` queries a second, 768 dimensions, 10,000 vectors, `Q8` | 921 | 11,880 | 7,461 | `09-vector-sets` |
-+| RedisVL 0.32.0 checks passed | 59 of 67 | 67 of 67 | 67 of 67 (8.10.3, [REPORT.md](../benchmarks/redisvl-compat/REPORT.md)) | `10-redisvl` (#767) |
++mod common;
 +
-+"n/a": Redis has no cluster-wide search to compare with. "Not measured": the suite does not
-+run Redis for that row.
++use std::io::{BufRead, BufReader, Read, Write};
++use std::net::TcpStream;
++use std::process::{Child, Command, Stdio};
++use std::time::{Duration, Instant};
 +
-+What these gains cost, as the same suites and the pull requests recorded it:
++struct Server {
++    child: Child,
++    port: u16,
++    _dir: tempfile::TempDir,
++}
 +
-+| Cost | 1.2.2 | 1.3.0 | Where |
-+|---|---:|---:|---|
-+| `XRANGE … COUNT 10` over five-field entries, requests a second | 89,960 | 86,380 | `05-stream-memory`, D4s_v5 |
-+| `XRANGE` of one ID, requests a second | 485,400 | 443,300 | `05-stream-memory`, D4s_v5 |
-+| Stream reads, instructions a command (callgrind): `XDEL`, `XRANGE … COUNT 1`, `XRANGE … COUNT 10` with one and five fields, `XREAD COUNT 10` | | +3.7%, +3.4%, +5.7%, +7.4%, +5.8% | [#683](https://github.com/kividbio/kividb/pull/683), Linux aarc
++impl Drop for Server {
++    fn drop(&mut self) {
++        let _ = self.child.kill();
++        let _ = self.child.wait();
++    }
++}
++
++struct Conn(BufReader<TcpStream>);
++
++impl Conn {
++    fn send(&mut self, line: &str) {
++        let args: Vec<&str> = line.split_whitespace().collect();
++        let mut out = format!("*{}\r\n", args.len());
++        for arg in args {
++            out += &format!("${}\r\n{arg}\r\n", arg.len());
++        }
++        self.0.get_mut().write_all(out.as_bytes()).unwrap();
++    }
++
++    /// The next reply, on one line: a list as `[a b]`.
++    fn read(&mut self) -> String {
++        let mut line = String::new();
++        assert!(self.0.read_line(&mut line).unwrap() > 0, "closed");
++        let (kind, rest) = line.trim_end().split_at(1);
++        match kind {
++            "$" if rest == "-1" => "(nil)".into(),
++            "$" => {
++                let mut bytes = vec![0; rest.parse::<usize>().unwrap() + 2];
++                self.0.read_exact(&mut bytes).unwrap();
++                bytes.truncate(bytes.len() - 2);
++                String::from_utf8(bytes).unwrap()
++            }
++            "*" if rest == "-1" => "(nil)".into(),
++            "*" => {
++                let n = rest.parse::<usize>().unwrap();
++                let items: Vec<String> = (0..n).map(|_| self.read()).collect();
++                format!("[{}]", items.join(" "))
++            }
++            _ => line.trim_end().trim_start_matches(['+', ':']).into(),
++        }
++    }
++
++    fn cmd(&mut self, line: &str) -> String {
++        self.send(line);
++        self.read()
++    }
++}
++
++impl Server {
++    fn start(io: &str, extra: &[&str]) -> Server {
++        let dir = tempfile::tempdir().unwrap();
++        let (child, port) = common::start_verified(|port| {
++            Command::new(env!("CARGO_BIN_EXE_kividb"))
++                .args(["--port", &port.to_string(), "--bind", "127.0.0.1"])
++                .args(["--enable-debug-command", "yes", "--threads", "3"])
++                .args(["--io-model", io])
++                .args(extra)
++                .current_dir(dir.path())
++                .stdout(Stdio::null())
++                .stderr(Stdio::null())
++                .spawn()
++                .unwrap()
++        });
++        Server {
++            child,
++            port,
++            _dir: dir,
++        }
++    }
++
++    fn conn(&self) -> Conn {
++        let stream = TcpStream::connect(("127.0.0.1", self.port)).unwrap();
++        stream
++            .set_read_timeout(Some(Duration::from_secs(30)))
++            .unwrap();
++        Conn(BufReader::new(stream))
++    }
++}
++
++fn io_models() -> &'static [&'static str] {
++    if cfg!(target_os = "linux") {
++        &["uring", "tokio"]
++    } else {
++        &["tokio"]
++    }
++}
++
++fn wait_until(what: &str, mut done: impl FnMut() -> bool) {
++    let until = Instant::now() + Duration::from_secs(30);
++    while !done() {
++        assert!(Instant::now() < until, "timed out: {what}");
++        std::thread::sleep(Duration::from_millis(20));
++    }
++}
++
++fn number(conn: &mut Conn, line: &str) -> i64 {
++    let reply = conn.cmd(line);
++    reply.parse().unwrap_or_else(|_| panic!("{line}: {reply}"))
++}
++
++fn info(conn: &mut Conn, name: &str) -> i64 {
++    let all = conn.cmd("INFO all");
++    let line = all.lines().find_map(|line| line.strip_prefix(name));
++    line.unwrap_or_else(|| panic!("no {name}")).parse().unwrap()
++}
++
++/// Until the round under way has ended, and with it what goes.
++fn rest(conn: &mut Conn) {
++    wait_until("the last round to end", || {
++        number(conn, "DEBUG TIER BUSY") == 0
++    });
++}
++
++/// Databases that change places and back while their keys' values go: each
++/// value is read back as it was written.
++#[test]
++fn values_go_while_databases_change_places() {
++    const KEYS: usize = 3000;
++    for io in io_models() {
++        let server = Server::start(io, &[]);
++        let mut conn = server.conn();
++        conn.cmd("SELECT 2");
++        for i in 0..KEYS {
++            conn.send(&format!("SET k{i} {}", value(i)));
++        }
++        for _ in 0..KEYS {
++            assert_eq!(conn.read(), "OK");
++        }
++        assert_eq!(conn.cmd("DEBUG TIER KEEP 0"), "OK");
++        let until = Instant::now() + Duration::from_secs(20);
++        while number(&mut conn, "DEBUG TIER DEMOTED") < KEYS as i64 && Instant::now() < until {
++       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1236** (2026-12-21): AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (@murtazayusuf)
-- **PR #1235** (2026-12-21): Add a GitHub Action at the root: uses: kividbio/kividb@<ref> (@murtazayusuf)
-- **PR #1234** (2026-12-21): Tests: the chosen-slowly tests send their command on eight connections (@murtazayusuf)
-- **PR #1233** (2026-12-21): Capture large packed lists in parallel at chunk boundaries (@8000cabbage)
-- **PR #1232** (2026-12-17): Compat: the sidekiq-unique-jobs harness pins Sidekiq and requires examples to run (@murtazayusuf)
-- **PR #1231** (2026-12-17): Docs: Redis 8.12 is the version KiviDB behaves like; a parity page for its additions (@murtazayusuf)
+- **PR #1275** (2026-12-29): Snapshots, full syncs and AOF rewrites have the values that are on disk (@murtazayusuf)
+- **PR #1274** (2026-12-29): SHUTDOWN NOW ends a busy server on Tokio (@murtazayusuf)
+- **PR #1273** (2026-12-29): Time series go to disk while memory is short, but those linked to others (@murtazayusuf)
+- **PR #1272** (2026-12-29): Hashes and sets with deadlines of their own go to disk while memory is short (@murtazayusuf)
+- **PR #1271** (2026-12-29): A search index holds what its hash holds: a field named twice, a value that is no vector (@murtazayusuf)
+- **PR #1270** (2026-12-29): Hashes and JSON documents go to disk while memory is short, but those a search index covers (@murtazayusuf)
 
 ---
 
@@ -2224,35 +3075,37 @@ reads the tag of KIVIDB_IMAGE and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AOF: the turn-over moves the log aside before the new log takes its name; a star
+## X. At maxmemory a write waits for values to go to disk before anything is evicted
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/client_registry.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9301aa8d`: AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4e7dc38`: At maxmemory a write waits for values to go to disk before anything is evicted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/client_registry.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **A checkpoint's turn-over moves the log aside, and syncs the directory, before
-  the new log takes its name.** The checkpoint writes and syncs the new log, moves
-  `appendonly.aof` to `appendonly.aof.prev` and syncs the directory before writes are
-  held; the writer goes on appending to the same file. At the turn-over the new log
-  takes the name `appendonly.aof` (one rename with the log locked, in place of
-  two), and the directory is synced before any of its writes is reported synced. A
-  power failure at any step leaves every log the dataset on disk goes on from under
-  `appendonly.aof`, `appendonly.aof.prev` or `appendonly.aof.rewrite.tmp`. A
-  checkpoint that fails before its turn-over gives the log its name back; if it
-  cannot, writes go on to `appendonly.aof.prev`, `aof_current_size` reads it, and the
-  next checkpoint turns the log over from there. From the move to the turn-over the
-  log is `appendonly.aof.prev` only: a copy of the data directory made then must take
-  it with `dump.kdb`. One more directory sync per checkpoint, made with nothing held;
-  the write path is unchanged. The files are those 1.3.0 writes and reads.
-- **A start with the AOF on stops on a checkp
+    /// The command that waited for room at `maxmemory`, by its number, and until
+    /// when it may (`store::demote::deadline`).
+    room: parking_lot::Mutex<Option<(u64, tokio::time::Instant)>>,
+    /// Until when the running command may wait for room: `from_now` the first
+    /// time it is asked, and the same however often it is dispatched.
+    pub fn room_until(
+        &self,
+        from_now: impl FnOnce() -> tokio::time::Instant,
+    ) -> tokio::time::Instant {
+        let nth = self.commands_run();
+        let mut room = self.room.lock();
+        match *room {
+            Some((command, until)) if command == nth => until,
+            _ => room.insert((nth, from_now())).1,
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2262,7 +3115,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9301aa8d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4e7dc38` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T10:02:18.566Z",
-    "lastVerified": "2026-12-29T10:02:18.566Z",
+    "lastChecked": "2026-12-29T10:17:24.657Z",
+    "lastVerified": "2026-12-29T10:17:24.657Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T08:59:26.543Z",
-    "lastVerified": "2026-12-29T08:59:26.543Z",
+    "lastChecked": "2026-12-29T10:17:14.990Z",
+    "lastVerified": "2026-12-29T10:17:14.990Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1393,9 +1393,9 @@
   "nats-io-nats-server": {
     "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
-    "lastChecked": "2026-12-28T01:32:31.407Z",
+    "lastChecked": "2026-12-29T10:17:07.483Z",
     "revisionIdentifier": "16441874",
-    "lastVerified": "2026-12-28T01:32:31.407Z"
+    "lastVerified": "2026-12-29T10:17:07.483Z"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -2012,12 +2012,12 @@
     "revisionIdentifier": "394db87f"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-29T01:45:55.926Z",
-    "lastVerified": "2026-12-29T01:45:55.926Z",
+    "lastChecked": "2026-12-29T10:17:10.057Z",
+    "lastVerified": "2026-12-29T10:17:10.057Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2026,7 +2026,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d9d08666"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -5073,9 +5074,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-27T07:50:24.585Z",
+    "lastChecked": "2026-12-29T10:16:59.909Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-27T07:50:24.585Z"
+    "lastVerified": "2026-12-29T10:16:59.909Z"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
     "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -7173,14 +7174,14 @@
     "officialUrl": "https://github.com/kividbio/kividb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T22:09:42.080Z",
-    "lastVerified": "2026-12-27T22:09:42.080Z",
+    "lastChecked": "2026-12-29T10:17:17.951Z",
+    "lastVerified": "2026-12-29T10:17:17.951Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "1f7d7fc999616a72f8f32aaf5cd24f664c8858005b419f43dad1664a06bbf49e",
+    "contentHash": "69d50211545dfb97d8cc5c99684ea2b5c4cdf777514a07e4474af34950dc5280",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10296,5 +10297,19 @@
     "lastChecked": "2026-12-29T10:01:47.794Z",
     "revisionIdentifier": "25471d6e",
     "lastVerified": "2026-12-29T10:01:47.794Z"
+  },
+  "syntax-tree-hast-util-from-html": {
+    "name": "hast-util-from-html",
+    "officialUrl": "https://github.com/syntax-tree/hast-util-from-html",
+    "lastChecked": "2026-12-29T10:17:02.445Z",
+    "revisionIdentifier": "3bf56434",
+    "lastVerified": "2026-12-29T10:17:02.445Z"
+  },
+  "hmlongco-factory": {
+    "name": "Factory",
+    "officialUrl": "https://github.com/hmlongco/Factory",
+    "lastChecked": "2026-12-29T10:17:04.926Z",
+    "revisionIdentifier": "aea67902",
+    "lastVerified": "2026-12-29T10:17:04.926Z"
   }
 }
