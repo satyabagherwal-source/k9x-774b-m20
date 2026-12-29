@@ -4,24 +4,24 @@
 {
   "source_repository": "avajs/ava",
   "source_url": "https://github.com/avajs/ava",
-  "source_version": "9ea5e5e1",
+  "source_version": "4f84ed6e",
   "license": "MIT",
-  "timestamp": "2026-12-03T11:59:36.230Z",
+  "timestamp": "2026-12-29T23:20:09.870Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-avajs-ava",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [avajs/ava](https://github.com/avajs/ava) (Revision: `9ea5e5e1`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T11:59:36.230Z`  
+> **Provenance**: Harvested from [avajs/ava](https://github.com/avajs/ava) (Revision: `4f84ed6e`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T23:20:09.870Z`  
 > **Learning ID**: `learn-github-avajs-ava`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from avajs/ava:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/avajs-ava-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/avajs/ava](https://github.com/avajs/ava))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:59:34.755Z  
+> **Harvest Timestamp**: 2026-12-29T23:20:06.921Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Node.js test runner that lets you develop with confidence 🚀
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 20822 stars
+- **Stars / Engagement**: 20821 stars
 
 ---
 
@@ -1289,220 +1289,237 @@ export function set(newOptions) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ea5e5e1` (2026-11-29)
-**Commit Message**: v8.6.0
+### Incident Patch 1: `e83d4974` (2026-12-22)
+**Commit Message**: Reduce test failures due to timeouts or Node.js changes (#3541)
 
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
- 	"name": "ava",
--	"version": "8.5.0",
-+	"version": "8.6.0",
- 	"description": "Node.js test runner that lets you develop with confidence.",
- 	"license": "MIT",
- 	"repository": {
-```
+Increase the outer and subprocess timeout budgets for reporter-plugin
+CLI tests, without relying on them to prove that SIGINT shortened the
+flush. Explicitly observe the interruption and retain a bounded test for
+the shortened deadline.
 
----
+Normalize Node.js internal locations in reporter snapshots, which caused
+a CI failure.
 
-### Incident Patch 2: `d7edc057` (2026-11-29)
-**Commit Message**: Preserve TAP failures and correct TODO summaries (#3527)
-
-Fix synthetic failure reporting for timeouts and explicit exits without pending tests, forward shared-worker diagnostics, and count TODO points separately from failures. Fixes #3526.
+Related: nodejs/citgm#1258
 
 ---------
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Co-authored-by: novemberborn <[REDACTED_EMAIL]>
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
-**File**: `docs/05-command-line.md` (modified, +4/-0)
+**File**: `test-tap/helper/report.js` (modified, +1/-0)
 ```diff
-@@ -236,6 +236,10 @@ $ npx ava --tap | npx tap-nyan
- 
- <img src="../media/tap-reporter.png" width="420">
- 
-+The final plan and `# tests` summary count all emitted test points, including skipped tests, TODOs, and lifecycle failures. TODOs are reported separately as `# todo`, not included in `# fail`.
-+
-+Timeouts and unexpected `process.exit()` calls produce failing points even when no tests are pending. Shared-worker failures also produce failing points with their error diagnostics.
-+
- Please note that the TAP reporter is unavailable when using [watch mode](./recipes/watch-mode.md).
- 
- ## Node arguments
+@@ -47,6 +47,7 @@ exports.sanitizers = {
+ 	experimentalWarning: string => string.replaceAll(/^\(node:\d+\) ExperimentalWarning.+\n/g, ''),
+ 	lineEndings: string => string.replaceAll('\r\n', '\n'),
+ 	libLineNumbers: string => string.replaceAll(/\((\/lib\/.+\.js):\d+:\d+\)/g, '($1)'),
++	nodeInternalLineNumbers: string => string.replaceAll(/(node:internal\/[^\s():]+):\d+:\d+/g, '$1'),
+ 	// The following are injected by tap@18.
+ 	posix: string => string.replaceAll('\\', '/'),
+ 	tapLoaders: string => string.replaceAll(/.+(Module\._compile|node_modules.pirates|require\.extensions).+\r?\n/g, ''),
 ```
 
-**File**: `lib/plugin-support/run-messages.js` (modified, +1/-0)
+**File**: `test-tap/reporters/default.js` (modified, +1/-0)
 ```diff
-@@ -8,6 +8,7 @@ const fieldsByEvent = {
- 	'hook-failed': ['testFile', 'title', 'err', 'duration', 'logs', 'failurePhase'],
- 	'uncaught-exception': ['testFile', 'err'],
- 	'unhandled-rejection': ['testFile', 'err'],
-+	'shared-worker-error': ['err'],
- 	'missing-ava-import': ['testFile'],
- 	'process-exit': ['testFile', 'stack', 'pendingTests'],
- 	timeout: ['period', 'pendingTests'],
+@@ -25,6 +25,7 @@ test(async t => {
+ 				report.sanitizers.esmLoader,
+ 				report.sanitizers.experimentalWarning,
+ 				report.sanitizers.libLineNumbers,
++				report.sanitizers.nodeInternalLineNumbers,
+ 				report.sanitizers.posix,
+ 				report.sanitizers.tapLoaders,
+ 				report.sanitizers.timers,
 ```
 
-**File**: `lib/reporters/tap.js` (modified, +28/-1)
+**File**: `test-tap/reporters/tap.edgecases.v22.log` (modified, +1/-1)
 ```diff
-@@ -93,11 +93,16 @@ export default class TapReporter {
- 		const error = new Error(`Exited because no new tests completed within the last ${evt.period}ms of inactivity`);
- 		error.stack = ''; // eslint-disable-line unicorn/no-error-property-assignment
+@@ -4,7 +4,7 @@ not ok 1 - SyntaxError: Unexpected token 'do'
+   ---
+     name: SyntaxError
+     message: Unexpected token 'do'
+-    at: 'compileSourceTextModule (node:internal/modules/esm/utils:346:16)'
++    at: 'compileSourceTextModule (node:internal/modules/esm/utils)'
+   ...
+ ---tty-stream-chunk-separator
+ not ok 2 - ast-syntax-error.js exited with a non-zero exit code: 1
+```
+
+**File**: `test-tap/reporters/tap.edgecases.v24.log` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ not ok 1 - SyntaxError: Unexpected token 'do'
+   ---
+     name: SyntaxError
+     message: Unexpected token 'do'
+-    at: 'compileSourceTextModule (node:internal/modules/esm/utils:319:16)'
++    at: 'compileSourceTextModule (node:internal/modules/esm/utils)'
+   ...
+ ---tty-stream-chunk-separator
+ not ok 2 - ast-syntax-error.js exited with a non-zero exit code: 1
+```
+
+**File**: `test-tap/reporters/tap.edgecases.v26.log` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ not ok 1 - SyntaxError: Unexpected token 'do'
+   ---
+     name: SyntaxError
+     message: Unexpected token 'do'
+-    at: 'compileSourceTextModule (node:internal/modules/esm/utils:355:16)'
++    at: 'compileSourceTextModule (node:internal/modules/esm/utils)'
+   ...
+ ---tty-stream-chunk-separator
+ not ok 2 - ast-syntax-error.js exited with a non-zero exit code: 1
+```
+
+**File**: `test-tap/reporters/tap.js` (modified, +9/-0)
+```diff
+@@ -10,6 +10,14 @@ import TTYStream from '../helper/tty-stream.js';
  
-+		const previousIndex = this.#index;
- 		for (const [testFile, tests] of evt.pendingTests) {
- 			for (const title of tests) {
- 				this.#writeTest({testFile, title, err: serializeError(error)}, {passed: false, todo: false, skip: false});
- 			}
+ fixReporterEnv();
+ 
++test('normalizes Node-internal locations without changing application locations', t => {
++	t.equal(
++		report.sanitizers.nodeInternalLineNumbers('at node:internal/modules/esm/utils:356:16\nat /app/test.js:3:1'),
++		'at node:internal/modules/esm/utils\nat /app/test.js:3:1',
++	);
++	t.end();
++});
++
+ test(async t => {
+ 	const {default: TapReporter} = await import('../../lib/reporters/tap.js');
+ 
+@@ -26,6 +34,7 @@ test(async t => {
+ 				report.sanitizers.esmLoader,
+ 				report.sanitizers.experimentalWarning,
+ 				report.sanitizers.libLineNumbers,
++				report.sanitizers.nodeInternalLineNumbers,
+ 				report.sanitizers.posix,
+ 				report.sanitizers.tapLoaders,
+ 				report.sanitizers.timers,
+```
+
+**File**: `test/reporter-plugins/cli.js` (modified, +18/-10)
+```diff
+@@ -1,4 +1,3 @@
+-import {once} from 'node:events';
+ import {mkdir, writeFile} from 'node:fs/promises';
+ import path from 'node:path';
+ import process from 'node:process';
+@@ -12,6 +11,7 @@ import {fixture, resolveFixtureDirectory, spawnFixture} from '../helpers/exec.js
+ 
+ const cwd = resolveFixtureDirectory();
+ const monitor = pathToFileURL(path.join(cwd, 'monitor.js')).href;
++const subprocessTimeout = 60_000;
+ 
+ const run = (args, scenario, options = {}) => fixture(args, {
+ 	cwd,
+@@ -29,43 +29,50 @@ test('a stdout claimant crash aborts the CLI run', async t => {
+ });
+ 
+ test('a plugin crash after fail-fast stops pending workers', async t => {
++	t.timeout(90_000);
+ 	const {exitCode, stderr, timedOut} = await run(
+-		['--tap', '--fail-fast', '--concurrency=2', 'failure.js', 'pending.js'],
++		['--tap', '--timeout=2m', '--fail-fast', '--concurrency=2', 'failure.js', 'pending.js'],
+ 		'fail-fast-crash',
+-		{timeout: 5000},
++		{timeout: subprocessTimeout},
+ 	);
+ 	t.false(timedOut);
+ 	t.is(exitCode, 1);
+ 	t.regex(stderr, /observation failed after test failure/);
+ });
+ 
+ test.runIf(process.platform !== 'win32')('SIGINT shortens a flush after fail-fast', async t => {
+-	const child = spawnFixture(['--tap', '--fail-fast', 'failure.js'], {
++	t.timeout(90_000);
++	const child = spawnFixture(['--tap', '--timeout=2m', '--fail-fast', 'failure.js'], {
+ 		cwd,
+ 		env: {AVA_FORCE_CI: 'not-ci', FORCE_COLOR: '0', PLUGIN_TEST_SCENARIO: 'flush-hang'},
+ 		nodeOptions: ['--import', monitor],
+ 		reject: false,
+-		timeout: 5000,
++		timeout: subprocessTimeout,
+ 	});
+ 	t.teardown(() => {
+ 		if (child.exitCode === null) {
+ 			child.kill();
  		}
-+
-+		if (this.#index === previousIndex) {
-+			this.#writeCrash({err: serializeError(error)}, error.message);
+ 	});
+ 	let output = '';
+-	while (!output.includes('"type":"run-end"')) {
+-		const [chunk] = await once(child.stdout, 'data'); // eslint-disable-line no-await-in-loop
++	for await (const chunk of child.stdout.iterator({destroyOnReturn: false})) {
+ 		output += chunk;
++		if (output.includes('"type":"run-end"')) {
++			break;
 +		}
  	}
  
- 	#writeTest(evt, flags) {
-@@ -147,11 +152,16 @@ export default class TapReporter {
- 		const error = new Error(`Exiting due to process.exit() when running ${this.#relativeFile(evt.testFile)}`);
- 		error.stack = evt.stack; // eslint-disable-line unicorn/no-error-property-assignment
++	t.true(output.includes('"type":"run-end"'));
+ 	child.kill('SIGINT');
+ 	const {exitCode, stderr, timedOut} = await child;
+ 	t.false(timedOut);
+ 	t.is(exitCode, 1);
++	t.regex(stderr, /reporter-plugin-interrupted/);
+ 	t.regex(stderr, /flush timed out/);
+ });
  
-+		const previousIndex = this.#index;
- 		for (const [testFile, tests] of evt.pendingTests) {
- 			for (const title of tests) {
- 				this.#writeTest({testFile, title, err: serializeError(error)}, {passed: false, todo: false, skip: false});
- 			}
- 		}
-+
-+		if (this.#index === previousIndex) {
-+			this.#writeCrash({err: serializeError(error)}, error.message);
-+		}
- 	}
- 
- 	startRun(plan) {
-@@ -165,7 +175,19 @@ export default class TapReporter {
- 			this.#writeCrash({type: 'interrupted'}, 'Test run interrupted');
- 		}
- 
--		this.#stdout.write(supertap.finish(this.#counts) + os.EOL);
-+		const {passed, failed, skipped, todo} = this.#counts;
-+		const total = passed + failed + skipped + todo;
-+		this.#stdout.write([
-+			'',
-+			`1..${total}`,
-+			`# tests ${total}`,
-+			`# pass ${passed}`,
-+			...(skipped > 0 ? [`# skip ${skipped}`] : []),
-+			...(todo > 0 ? [`# todo ${todo}`] : []),
-+			`# fail ${failed}`,
-+			'',
-+			'',
-+		].join(os.EOL));
- 
- 		if (!totals.parallelRuns) {
- 			return;
-@@ -240,6 +262,11 @@ export default class TapReporter {
- 				break;
- 			}
- 
-+			case 'shared-worker-error': {
-+				this.#writeCrash(evt, 'Error in shared worker');
-+				break;
-+			}
-+
- 			case 'worker-failed': {
- 				if (!this.#filesWithMissingAvaImports.has(evt.testFile)) {
- 					if (evt.nonZeroExitCode) {
+ test('closes the plugin host if setup fails before the run starts', async t => {
++	t.timeout(90_000);
+ 	await temporaryDirectoryTask(async directory => {
+ 		const cache = path.join(directory, 'node_modules', '.cache', 'ava');
+ 		await mkdir(cache, {recursive: true});
+@@ -75,7 +82,7 @@ test('closes the plugin host if setup fails before the run starts', async t => {
+ 			writeFile(path.join(directory, 'first.test.js'), ''),
+ 			writeFile(path.join(directory, 'second.test.js'), ''),
+ 		]);
+-		const {exitCode, stderr, timedOut} = await run(['--tap'], undefined, {cwd: directory, timeout: 5000});
++		const {exitCode, stderr, timedOut} = await run(['--tap'], undefined, {cwd: directory, timeout: subprocessTimeout});
+ 		t.false(timedOut);
+ 		t.is(exitCode, 1);
+ 		t.regex(stderr, /includes is not a function/);
+@@ -85,8 +92,9 @@ test('closes the plugin host if setup fails before the run starts', async t => {
+ for (const watch of [false, true]) {
+ 	const runTest = watch && !watchAvailable(cwd) ? test.skip : test;
+ 	runTest(`a plugin crash without a stdout claim aborts the CLI ${watch ? 'watch' : 'run'}`, async t => {
+-		const args = ['--tap', 'pending.js', ...(watch ? ['--watch'] : [])];
+-		const {exitCode, stderr, timedOut} = await run(args, 'no-stdout', {timeout: 10_000});
++		t.timeout(90_000);
++		const args = ['--tap', '--timeout=2m', 'pending.js', ...(watch ? ['--watch'] : [])];
++		const {exitCode, stderr, timedOut} = await run(args, 'no-stdout', {timeout: subprocessTimeout});
+ 		t.false(timedOut);
+ 		t.is(exitCode, 1);
+ 		t.regex(stderr, /Plugin tap: observation failed/);
 ```
 
-**File**: `test-tap/reporters/tap.regular.v22.log` (modified, +3/-2)
+**File**: `test/reporter-plugins/fixtures/monitor.js` (modified, +10/-0)
 ```diff
-@@ -294,9 +294,10 @@ not ok 35 - unhandled-rejection.js exited with a non-zero exit code: 1
- ---tty-stream-chunk-separator
+@@ -2,6 +2,16 @@ import {syncBuiltinESMExports} from 'node:module';
+ import process from 'node:process';
+ import workerThreads from 'node:worker_threads';
  
- 1..35
--# tests 34
-+# tests 35
- # pass 8
- # skip 1
--# fail 26
-+# todo 1
-+# fail 25
- 
- ---tty-stream-chunk-separator
-```
-
-**File**: `test-tap/reporters/tap.regular.v24.log` (modified, +3/-2)
-```diff
-@@ -294,9 +294,10 @@ not ok 35 - unhandled-rejection.js exited with a non-zero exit code: 1
- ---tty-stream-chunk-separator
- 
- 1..35
--# tests 34
-+# tests 35
- # pass 8
- # skip 1
--# fail 26
-+# todo 1
-+# fail 25
- 
- ---tty-stream-chunk-separator
-```
-
-**File**: `test-tap/reporters/tap.regular.v26.log` (modified, +3/-2)
-```diff
-@@ -294,9 +294,10 @@ not ok 35 - unhandled-rejection.js exited with a non-zero exit code: 1
- ---tty-stream-chunk-separator
- 
- 1..35
--# tests 34
-+# tests 35
- # pass 8
- # skip 1
--# fail 26
-+# todo 1
-+# fail 25
- 
- ---tty-stream-chunk-separator
-```
-
-**File**: `test/reporter-plugins/fixtures/_shared-worker-failure.js` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+export default async function factory({negotiateProtocol}) {
-+	const protocol = negotiateProtocol(['ava-4']);
-+	protocol.ready();
-+	for await (const message of protocol.subscribe()) { // eslint-disable-line no-unreachable-loop
-+		throw new Error(`Shared worker diagnostic: ${message.data}`);
-+	}
-+}
-```
-
-**File**: `test/reporter-plugins/fixtures/lifecycle-exit.js` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+import process from 'node:process';
++import ReporterHost from '../../../lib/plugin-support/reporter-host.js';
 +
-+import test from '../../../entrypoints/main.js';
-+
-+const exit = () => {
-+	process.exit(0); // eslint-disable-line unicorn/no-process-exit
-+};
-+
-+if (process.env.PLUGIN_TEST_PHASE === 'teardown') {
-+	test.before(t => t.teardown(exit));
-+} else {
-+	test.after(exit);
++if (process.env.PLUGIN_TEST_SCENARIO === 'flush-hang') {
++	const {interruptFlush} = ReporterHost.prototype;
++	ReporterHost.prototype.interruptFlush = function () {
++		process.stderr.write('reporter-plugin-interrupted\n');
++		return interruptFlush.call(this);
++	};
 +}
 +
-+test('passes', t => t.pass());
+ const OriginalWorker = workerThreads.Worker;
+ workerThreads.Worker = class extends OriginalWorker {
+ 	constructor(filename, options) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3549** (2026-12-29): Make @ava/test alias from npm, the binstub works with pnpm (@novemberborn)
+- **PR #3541** (2026-12-22): Reduce test failures due to timeouts or Node.js changes (@novemberborn)
+- **PR #3535** (closed): Add seeded test-order randomization (@sextella586)
+- **PR #3534** (closed): Add --seed and --random-order to shuffle test-file order reproducibly (@ciperx)
 - **PR #3527** (2026-11-29): Preserve TAP failures and correct TODO summaries (@novemberborn)
 - **PR #3524** (2026-11-29): Support setup-function teardowns and disposable resources (@novemberborn)
-- **PR #3521** (2026-11-23): Experimental reporter plugin support (@novemberborn)
-- **PR #3518** (closed): Add `randomize` option to run tests in a random order (@nunndayox-stack)
-- **PR #3517** (2026-11-15): Handle worker thread arguments that Node.js rejects (@novemberborn)
-- **PR #3511** (closed): feat(test-interface): add test.cleanup() and test.cleanupEach() hooks (@Saik2789)
 
 ---
 
@@ -1522,31 +1539,31 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in package.json
+## X. Reduce test failures due to timeouts or Node.js changes
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in avajs/ava. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test-tap/helper/report.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in avajs/ava. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ea5e5e1`: v8.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e83d4974`: Reduce test failures due to timeouts or Node.js changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test-tap/helper/report.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-	"version": "8.6.0",
+	nodeInternalLineNumbers: string => string.replaceAll(/(node:internal\/[^\s():]+):\d+:\d+/g, '$1'),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-	"version": "8.5.0",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ea5e5e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e83d4974` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T22:18:09.421Z",
-    "lastVerified": "2026-12-29T22:18:09.421Z",
+    "lastChecked": "2026-12-29T23:20:14.511Z",
+    "lastVerified": "2026-12-29T23:20:14.511Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T23:06:12.965Z",
-    "lastVerified": "2026-12-29T23:06:12.965Z",
+    "lastChecked": "2026-12-29T23:20:14.520Z",
+    "lastVerified": "2026-12-29T23:20:14.520Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -971,9 +971,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-29T15:13:26.091Z",
+    "lastChecked": "2026-12-29T23:20:09.802Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2026-12-29T15:13:26.091Z"
+    "lastVerified": "2026-12-29T23:20:09.802Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2806,9 +2806,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-28T11:13:14.900Z",
+    "lastChecked": "2026-12-29T23:20:12.198Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-28T11:13:14.900Z"
+    "lastVerified": "2026-12-29T23:20:12.198Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -4184,9 +4184,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-28T16:16:16.069Z",
+    "lastChecked": "2026-12-29T23:20:07.003Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-28T16:16:16.069Z"
+    "lastVerified": "2026-12-29T23:20:07.003Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -7422,9 +7422,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-27T23:03:12.647Z",
+    "lastChecked": "2026-12-29T23:19:59.534Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-27T23:03:12.647Z"
+    "lastVerified": "2026-12-29T23:19:59.534Z"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -11508,5 +11508,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "avajs-ava": {
+    "name": "avajs/ava",
+    "officialUrl": "https://github.com/avajs/ava",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T23:20:06.921Z",
+    "lastVerified": "2026-12-29T23:20:06.921Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-avajs-ava",
+    "contentHash": "75786b796df2db907cb471bb05034e7ca87efb7f7620b95a56a57f46a61d01d0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "callstack-react-native-builder-bob": {
+    "name": "react-native-builder-bob",
+    "officialUrl": "https://github.com/callstack/react-native-builder-bob",
+    "lastChecked": "2026-12-29T23:20:04.509Z",
+    "revisionIdentifier": "8ce7a0bf",
+    "lastVerified": "2026-12-29T23:20:04.509Z"
   }
 }

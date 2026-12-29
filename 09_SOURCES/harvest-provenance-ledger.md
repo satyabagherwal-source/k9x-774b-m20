@@ -22713,3 +22713,4 @@ Every entry in this ledger must capture:
 | `learn-github-jestjs-jest` | `https://github.com/jestjs/jest` | `b77da25a` | Multi-dimensional audit evidence | 2026-12-29T23:05:57.481Z |
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `28bc9bca` | Multi-dimensional audit evidence | 2026-12-29T23:05:58.580Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c34931d0` | Multi-dimensional audit evidence | 2026-12-29T23:06:08.787Z |
+| `learn-github-avajs-ava` | `https://github.com/avajs/ava` | `4f84ed6e` | Multi-dimensional audit evidence | 2026-12-29T23:20:09.428Z |

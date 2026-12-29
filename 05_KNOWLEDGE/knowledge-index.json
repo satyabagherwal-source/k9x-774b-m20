@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T23:06:20.379Z",
+  "last_updated": "2026-12-29T23:20:22.357Z",
   "total_verified_learnings": 9450,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42608,
+  "total_items": 42610,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fb73bf568fa1c175f021fb9fb840762bb72b3a853091a0f1e7f6684e4b2727c",
+      "content_hash": "f07bf0e54b711de11a93c097f54b2c4eefd08722380892801ab5c087da014430",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T21:37:42.305Z"
+      "persisted_at": "2026-12-29T23:20:21.948Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bace25e459612adf6b93c5dd36851c37a245152526388e4a91f3c969bf80b21",
+      "content_hash": "931ca6759067363790166dea3f0fffaf16fac076a0d738e2af0992a019cbd6bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T21:37:42.712Z"
+      "persisted_at": "2026-12-29T23:20:22.357Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0467fade7d38a43a2b880717a8c5dbe952764a36048a71261e69aceee06f9f71",
+      "content_hash": "5df8e9dddab335f2b409788417d9f50fdb0e7b7425b129eda8443a9e86c9f8f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T22:35:12.405Z"
+      "persisted_at": "2026-12-29T23:20:18.514Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ba568a0a6d73bf70343dc7016b8eefcb7c0d027c15a9f445f14f512a4e4002f",
+      "content_hash": "9844530288296046fbf3beadf0178c7ecc7b621eb7d89ffc7f636c2e9811a6e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:35:12.844Z"
+      "persisted_at": "2026-12-29T23:20:18.992Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -277057,9 +277057,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee7ac65eabd9f31bfee18cae08183a08e3721890e5fc603a4e45808cf8546a01",
+      "content_hash": "4025691ab96642c7bfb8f34537e338ddf17ba5ce164cd2786914bb650d75df2f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T21:37:41.849Z"
+      "persisted_at": "2026-12-29T23:20:21.532Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -297480,8 +297480,8 @@
       "slug": "avajs-ava",
       "platform": "github",
       "source_url": "https://github.com/avajs/ava",
-      "source_version": "8988a729",
-      "content_hash": "0bd27cc83937356bfd9ef1ef062c050bc5c33287bfc121931020d7bbce56be8f",
+      "source_version": "4f84ed6e",
+      "content_hash": "75786b796df2db907cb471bb05034e7ca87efb7f7620b95a56a57f46a61d01d0",
       "dossier_path": "07_PROJECT_LEARNING/avajs-ava-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/avajs-ava-learnings.md",
       "promoted_rules": [
@@ -297504,6 +297504,11 @@
           "number": 10418,
           "title": "Experimental reporter plugin support",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16507,
+          "title": "Reduce test failures due to timeouts or Node.js changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297511,7 +297516,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T13:55:44.055Z",
+      "verified_at": "2026-12-29T23:20:08.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297579,10 +297584,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-avajs-ava-architecture-intelligence-avajs-ava-core-invariants.md",
       "title": "Architecture Intelligence: avajs/ava Core Invariants",
       "repository": "avajs/ava",
-      "source_version": "9ea5e5e1",
-      "content_hash": "6b034b4cc1bfde189de5a615ca93af1212543daf279fea5b9b83700d5102bd1d",
+      "source_version": "4f84ed6e",
+      "content_hash": "990020f908de33d97bf20972d119a452b827ef5bce57402ac5bcf669931bc0a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T11:59:36.512Z"
+      "persisted_at": "2026-12-29T23:20:10.332Z"
     },
     "agent_contract-agent-contract-avajs-ava-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-avajs-ava-autonomous-specialist-persona",
@@ -297603,10 +297608,10 @@
       "relative_path": "08_VERIFICATION/avajs-ava-verification-protocol-empirical-defect-shield-for-avajs-ava.md",
       "title": "Verification Protocol: Empirical Defect Shield for avajs/ava",
       "repository": "avajs/ava",
-      "source_version": "9ea5e5e1",
-      "content_hash": "987efaefa6d595ad7e0e16cf112a4b39befff48bae18fa9baf34bd0368d657c3",
+      "source_version": "4f84ed6e",
+      "content_hash": "34ee28958c8309234e60daaf40aac204859872293fce729018746d7a1583cb75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:59:36.803Z"
+      "persisted_at": "2026-12-29T23:20:10.792Z"
     },
     "rule-8916": {
       "learning_id": "rule-8916",
@@ -297949,9 +297954,9 @@
       "title": "Architecture Intelligence: avajs-ava-learnings Core Invariants",
       "repository": "avajs-ava-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0c3eb644cd962b5f4d082bc685516b03a4f3457698e86d583187aaf5ece4acc",
+      "content_hash": "5d844af45976cc1a249b998d39046d5199a53d479e89a77a14fb6d0b932b188f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T11:59:46.716Z"
+      "persisted_at": "2026-12-29T23:20:16.210Z"
     },
     "agent_contract-agent-contract-avajs-ava-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-avajs-ava-learnings-autonomous-specialist-persona",
@@ -297973,9 +297978,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for avajs-ava-learnings",
       "repository": "avajs-ava-learnings",
       "source_version": "HEAD",
-      "content_hash": "ceb2edb1f904d51ae863d68ac4f2b1dbec619c4d76f2c65aa9e43549a2fd6536",
+      "content_hash": "0068a046cc3317a6677f942e7e4fba71752627784b112039a30835fec8cf8ab5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:59:46.981Z"
+      "persisted_at": "2026-12-29T23:20:16.661Z"
     },
     "domain_intelligence-content-information-intelligence-dkhamsing-open-source-ios-apps-learnings-core-i": {
       "item_id": "domain_intelligence-content-information-intelligence-dkhamsing-open-source-ios-apps-learnings-core-i",
@@ -584360,13 +584365,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AY01-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WY0D-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7efcff2f19975897e52869375c9d74f9c45f80d321840b811636b179ac33d6f",
+      "content_hash": "2b3a8194e46045125372bce85948c328a2af1e0947409204a939130d5210b191",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T22:35:11.906Z"
+      "persisted_at": "2026-12-29T23:20:17.966Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -600713,13 +600718,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8ZJV-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X0B5-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ce53286a092daa8928d10831dcbc513befa7a0b74e20cb14e858afe1d7138a8",
+      "content_hash": "09abe13e76da8f98090817e36cef716590895a600f7bf0f0154dab995c0c5cc1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T21:37:41.373Z"
+      "persisted_at": "2026-12-29T23:20:20.946Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -601113,6 +601118,32 @@
       "content_hash": "a205c1101d8303fecc80e5794e9b0377237f76cc633e78b3fe7bfbb79038b3f2",
       "domain_letter": "K",
       "persisted_at": "2026-12-29T23:06:17.251Z"
+    },
+    "rule-16507": {
+      "learning_id": "rule-16507",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16507,
+      "title": "Reduce test failures due to timeouts or Node.js changes",
+      "source_url": "https://github.com/avajs/ava",
+      "source_version": "4f84ed6e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T23:20:08.682Z"
+    },
+    "candidate_directive-reduce-test-failures-due-to-timeouts-or-node-js-changes": {
+      "item_id": "candidate_directive-reduce-test-failures-due-to-timeouts-or-node-js-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WW97-reduce-test-failures-due-to-timeouts-or-node-js-changes.md",
+      "title": "Reduce test failures due to timeouts or Node.js changes",
+      "repository": "avajs-ava-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f87c248eddf1a2f8dd723a5fe07b41d8a7986d2a2fbd8f4998599e38942920ca",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T23:20:15.692Z"
     }
   },
   "ai-builder-brain": {

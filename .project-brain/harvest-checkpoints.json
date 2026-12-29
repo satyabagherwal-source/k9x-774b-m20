@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T23:06:08.797Z",
+  "last_updated": "2026-12-29T23:20:09.440Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15366,14 +15366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-avajs-ava",
-      "content_hash": "de9fd1932840387f6d49a1a3e7906047b07ade3a67272fac05a1ec0563bc3c84",
-      "verified_at": "2026-12-03T11:59:35.882Z",
+      "content_hash": "75786b796df2db907cb471bb05034e7ca87efb7f7620b95a56a57f46a61d01d0",
+      "verified_at": "2026-12-29T23:20:09.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:59:35.882Z"
+      "last_updated": "2026-12-29T23:20:09.439Z"
     },
     "mochajs/mocha": {
       "repository": "mochajs/mocha",

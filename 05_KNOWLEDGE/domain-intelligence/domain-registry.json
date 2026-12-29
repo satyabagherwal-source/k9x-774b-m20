@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T23:06:20.055Z",
+  "last_updated": "2026-12-29T23:20:21.532Z",
   "total_records": 5018,
   "domains": {
     "A": {
@@ -10833,8 +10833,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "0467fade7d38a43a2b880717a8c5dbe952764a36048a71261e69aceee06f9f71",
-      "created_at": "2026-12-29T22:35:12.405Z"
+      "content_hash": "5df8e9dddab335f2b409788417d9f50fdb0e7b7425b129eda8443a9e86c9f8f0",
+      "created_at": "2026-12-29T23:20:18.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -26189,8 +26189,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ee7ac65eabd9f31bfee18cae08183a08e3721890e5fc603a4e45808cf8546a01",
-      "created_at": "2026-12-29T21:37:41.849Z"
+      "content_hash": "4025691ab96642c7bfb8f34537e338ddf17ba5ce164cd2786914bb650d75df2f",
+      "created_at": "2026-12-29T23:20:21.532Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -29359,8 +29359,8 @@
       "title": "Architecture Intelligence: avajs/ava Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-avajs-ava-architecture-intelligence-avajs-ava-core-invariants.md",
       "repository": "avajs/ava",
-      "content_hash": "6b034b4cc1bfde189de5a615ca93af1212543daf279fea5b9b83700d5102bd1d",
-      "created_at": "2026-12-03T11:59:36.512Z"
+      "content_hash": "990020f908de33d97bf20972d119a452b827ef5bce57402ac5bcf669931bc0a7",
+      "created_at": "2026-12-29T23:20:10.332Z"
     },
     "domain_intelligence-technical-construction-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apple-foundationdb-core-invariants",
@@ -29420,8 +29420,8 @@
       "title": "Architecture Intelligence: avajs-ava-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-avajs-ava-learnings-architecture-intelligence-avajs-ava-learnings-core-invariant.md",
       "repository": "avajs-ava-learnings",
-      "content_hash": "f0c3eb644cd962b5f4d082bc685516b03a4f3457698e86d583187aaf5ece4acc",
-      "created_at": "2026-12-03T11:59:46.716Z"
+      "content_hash": "5d844af45976cc1a249b998d39046d5199a53d479e89a77a14fb6d0b932b188f",
+      "created_at": "2026-12-29T23:20:16.210Z"
     },
     "DOM-I-6DA6494F": {
       "record_id": "DOM-I-6DA6494F",

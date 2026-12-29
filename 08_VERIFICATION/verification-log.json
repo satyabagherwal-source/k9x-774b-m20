@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-ZIR0",
-    "timestamp": "2026-12-27T05:35:12.300Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "0943a65f6ab523df40deafd35aac9472d2588eb9711e1fd5050c513316f509de",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-HJOX",
     "timestamp": "2026-12-27T05:49:13.329Z",
     "repository": "stabilityai/stable-diffusion-3-medium",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-WRF0",
+    "timestamp": "2026-12-29T23:20:09.420Z",
+    "repository": "avajs/ava",
+    "learningId": "learn-github-avajs-ava",
+    "contentHash": "75786b796df2db907cb471bb05034e7ca87efb7f7620b95a56a57f46a61d01d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
