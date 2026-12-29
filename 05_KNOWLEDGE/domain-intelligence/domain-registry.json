@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T22:18:24.572Z",
+  "last_updated": "2026-12-29T22:35:12.405Z",
   "total_records": 5014,
   "domains": {
     "A": {
@@ -10829,8 +10829,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ff61206fa2abe134f0f967e16bee7cf67765ea90a39947deeca51eef6df79419",
-      "created_at": "2026-12-29T22:18:24.572Z"
+      "content_hash": "0467fade7d38a43a2b880717a8c5dbe952764a36048a71261e69aceee06f9f71",
+      "created_at": "2026-12-29T22:35:12.405Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -81421,8 +81421,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "36c399887671772d038d3be0a9fb78ae3b3fa24949ae79518fff29629f45d157",
-      "created_at": "2026-12-29T20:43:02.354Z"
+      "content_hash": "8fa5006b44e729cb1da69bbba57ecadd6a24078b1117b6cecccff126612d57c3",
+      "created_at": "2026-12-29T22:35:07.049Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -86110,8 +86110,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b5d52e6ba6ac5058a1db02f1668d936c1c8dcb373c89899382dd4d5c7098336c",
-      "created_at": "2026-12-29T22:18:22.624Z"
+      "content_hash": "368e3f08b42ecf24715c7b6a213c266d5f166499ed5dd721b220c90df1fcda9b",
+      "created_at": "2026-12-29T22:35:10.051Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
