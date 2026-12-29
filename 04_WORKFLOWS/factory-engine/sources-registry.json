@@ -53,9 +53,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-29T01:31:14.845Z",
+    "lastChecked": "2026-12-29T10:01:52.947Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2026-12-29T01:31:14.845Z"
+    "lastVerified": "2026-12-29T10:01:52.947Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T08:29:51.964Z",
-    "lastVerified": "2026-12-29T08:29:51.964Z",
+    "lastChecked": "2026-12-29T10:01:57.861Z",
+    "lastVerified": "2026-12-29T10:01:57.861Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T09:41:54.491Z",
-    "lastVerified": "2026-12-29T09:41:54.491Z",
+    "lastChecked": "2026-12-29T10:02:18.566Z",
+    "lastVerified": "2026-12-29T10:02:18.566Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1332,8 +1332,8 @@
     "officialUrl": "https://github.com/go-kratos/kratos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T01:12:34.256Z",
-    "lastVerified": "2026-12-28T01:12:34.256Z",
+    "lastChecked": "2026-12-29T10:01:50.398Z",
+    "lastVerified": "2026-12-29T10:01:50.398Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-go-kratos-kratos",
@@ -5008,9 +5008,9 @@
   "async-rs-async-std": {
     "name": "async-std",
     "officialUrl": "https://github.com/async-rs/async-std",
-    "lastChecked": "2026-12-27T07:33:21.380Z",
+    "lastChecked": "2026-12-29T10:01:42.925Z",
     "revisionIdentifier": "844b5525",
-    "lastVerified": "2026-12-27T07:33:21.380Z"
+    "lastVerified": "2026-12-29T10:01:42.925Z"
   },
   "hf-fermionresearch-phonon-2": {
     "name": "FermionResearch/Phonon-2",
@@ -7123,9 +7123,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-27T21:55:07.266Z",
+    "lastChecked": "2026-12-29T10:01:55.292Z",
     "revisionIdentifier": "2feb1f59",
-    "lastVerified": "2026-12-27T21:55:07.266Z"
+    "lastVerified": "2026-12-29T10:01:55.292Z"
   },
   "str4d-rage": {
     "name": "rage",
@@ -10272,5 +10272,29 @@
     "lastChecked": "2026-12-29T09:38:19.490Z",
     "revisionIdentifier": "19825faa",
     "lastVerified": "2026-12-29T09:38:19.490Z"
+  },
+  "rehypejs-rehype": {
+    "name": "rehypejs/rehype",
+    "officialUrl": "https://github.com/rehypejs/rehype",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T10:01:49.879Z",
+    "lastVerified": "2026-12-29T10:01:49.879Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rehypejs-rehype",
+    "contentHash": "d91a116d4f8476e5f7f0955560ca6303fa3c96b19c599ceffa3a42b9d8f5237a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "relatedcode-progresshud": {
+    "name": "ProgressHUD",
+    "officialUrl": "https://github.com/relatedcode/ProgressHUD",
+    "lastChecked": "2026-12-29T10:01:47.794Z",
+    "revisionIdentifier": "25471d6e",
+    "lastVerified": "2026-12-29T10:01:47.794Z"
   }
 }

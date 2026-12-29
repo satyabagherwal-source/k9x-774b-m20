@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T09:42:38.303Z",
+  "last_updated": "2026-12-29T10:02:37.330Z",
   "directives": [
     {
       "id": "CD-001",
@@ -193341,11 +193341,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-F225",
+      "id": "CD-F1TF",
       "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F225-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-F1TF-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-20KL",
+      "id": "CD-F4I6",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-20KL-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-F4I6-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202188,6 +202188,44 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-947E9F-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-F00A",
+      "directive_title": "Update sponsors",
+      "source_repo": "rehypejs-rehype-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F00A-update-sponsors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-DBBB32",
+      "directive_title": "Update sponsors",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rehypejs-rehype",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DBBB32-update-sponsors.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-7C68D3",
+      "directive_title": "message_edit, message_delete: Fix time limits under client clock skew.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7C68D3-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-CDACF9",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CDACF9-daemon-build-watcher-index-requests-from.md",
       "staged_date": "2026-12-29"
     }
   ]

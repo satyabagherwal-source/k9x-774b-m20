@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T09:41:49.415Z",
+  "last_updated": "2026-12-29T10:02:14.137Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14241,14 +14241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rehypejs-rehype",
-      "content_hash": "2e04d32d6e29828c25b5044411cc6213d371a4b15cc49d34bc78dfe4929df2ed",
-      "verified_at": "2026-12-07T09:09:49.957Z",
+      "content_hash": "d91a116d4f8476e5f7f0955560ca6303fa3c96b19c599ceffa3a42b9d8f5237a",
+      "verified_at": "2026-12-29T10:02:14.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T09:09:49.957Z"
+      "last_updated": "2026-12-29T10:02:14.136Z"
     },
     "syntax-tree/hast-util-from-html": {
       "repository": "syntax-tree/hast-util-from-html",

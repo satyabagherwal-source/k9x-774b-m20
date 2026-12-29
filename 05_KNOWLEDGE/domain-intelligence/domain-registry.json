@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T09:42:38.730Z",
-  "total_records": 4977,
+  "last_updated": "2026-12-29T10:02:37.829Z",
+  "total_records": 4979,
   "domains": {
     "A": {
       "total": 62,
@@ -4101,7 +4101,7 @@
       ]
     },
     "I": {
-      "total": 300,
+      "total": 302,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4402,7 +4402,9 @@
         "domain_intelligence-content-information-intelligence-vanniktech-emoji-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-stakater-reloader-core-invariants",
         "domain_intelligence-content-information-intelligence-stakater-reloader-learnings-core-invariants",
-        "DOM-I-A225B03F"
+        "DOM-I-A225B03F",
+        "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants",
+        "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants"
       ]
     },
     "J": {
@@ -10747,8 +10749,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ce452c1dc7d3d6269056676f1663c2b33e9926a0991b4dc43b18648bf18af4d0",
-      "created_at": "2026-12-29T07:04:28.594Z"
+      "content_hash": "5f4c808bf16aacee1b11f2d4e7aab78125f44dda87b2ac09ba83c63a736f45cd",
+      "created_at": "2026-12-29T10:02:37.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -10792,8 +10794,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "04acf8bb576276e50af4fa250255e8e37d22e82495d3eb5c4a016ba8496002ef",
-      "created_at": "2026-12-29T06:46:37.352Z"
+      "content_hash": "a0bdb422ff22f3024d540db2a0bdf6fedc52f128ea404573507ab24540bf05b3",
+      "created_at": "2026-12-29T10:02:34.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -90749,6 +90751,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T09:42:33.563Z"
+    },
+    "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: rehypejs/rehype Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rehypejs-rehype-content-information-intelligence-rehypejs-rehype-core-invariants.md",
+      "repository": "rehypejs/rehype",
+      "content_hash": "64ae556f689fa01b188c14bee242579d1c0e88f4760749a20ec1e9d44ee09827",
+      "created_at": "2026-12-29T10:02:15.218Z"
+    },
+    "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: rehypejs-rehype-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rehypejs-rehype-learnings-content-information-intelligence-rehypejs-rehype-learn.md",
+      "repository": "rehypejs-rehype-learnings",
+      "content_hash": "770fa0c2534ed6de5a710c0603e1707ea205164d9e767c04bf1bab8708eb7015",
+      "created_at": "2026-12-29T10:02:31.981Z"
     }
   }
 }

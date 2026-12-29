@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T09:41:57.717Z",
+  "updated_at": "2026-12-29T10:02:30.786Z",
   "stats": {
-    "total_discovered": 23944,
-    "approved_pending_harvest": 22780,
+    "total_discovered": 23980,
+    "approved_pending_harvest": 22816,
     "harvested_count": 0,
     "rejected_count": 1164,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22748,
+      "COMMUNITY_AND_EXPERT": 22784,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 272,
       "ENGINEERING_BLOGS": 16,
@@ -518652,6 +518652,798 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/unifiedjs-unified-learnings.md",
         "fileName": "unifiedjs-unified-learnings.md"
+      }
+    },
+    "SRC-D097B5E71596": {
+      "id": "SRC-D097B5E71596",
+      "url": "https://avatars1.githubusercontent.com/u/14985020?s=256&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/14985020?s=256&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:20.483Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-8567DFD4FFC6": {
+      "id": "SRC-8567DFD4FFC6",
+      "url": "https://www.gatsbyjs.com/",
+      "title": "https://www.gatsbyjs.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:20.771Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-9BE0330CAB3C": {
+      "id": "SRC-9BE0330CAB3C",
+      "url": "https://avatars1.githubusercontent.com/u/12551863?s=256&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/12551863?s=256&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:21.089Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-092ABFFC55DB": {
+      "id": "SRC-092ABFFC55DB",
+      "url": "https://motif.land/",
+      "title": "https://motif.land/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:21.371Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-807B0C185159": {
+      "id": "SRC-807B0C185159",
+      "url": "https://avatars1.githubusercontent.com/u/74457950?s=256&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/74457950?s=256&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:21.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-3791A4A3EA86": {
+      "id": "SRC-3791A4A3EA86",
+      "url": "https://www.gitbook.com/",
+      "title": "https://www.gitbook.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:21.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-9D110103A92D": {
+      "id": "SRC-9D110103A92D",
+      "url": "https://avatars1.githubusercontent.com/u/7111340?s=256&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/7111340?s=256&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:22.244Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-8E44495F1581": {
+      "id": "SRC-8E44495F1581",
+      "url": "https://www.gatsbyjs.org/",
+      "title": "https://www.gatsbyjs.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:22.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-BC89E95A5CF7": {
+      "id": "SRC-BC89E95A5CF7",
+      "url": "https://americanexpress.io/",
+      "title": "https://americanexpress.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:22.849Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-E54D780EAC2E": {
+      "id": "SRC-E54D780EAC2E",
+      "url": "https://avatars1.githubusercontent.com/u/3853301?s=256&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/3853301?s=256&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:23.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-3D1951A91D87": {
+      "id": "SRC-3D1951A91D87",
+      "url": "https://www.netlify.com/",
+      "title": "https://www.netlify.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:23.415Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-277067099916": {
+      "id": "SRC-277067099916",
+      "url": "https://images.opencollective.com/netlify/4087de2/logo/256.png",
+      "title": "https://images.opencollective.com/netlify/4087de2/logo/256.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:23.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-0D717E18F337": {
+      "id": "SRC-0D717E18F337",
+      "url": "https://www.coinbase.com/",
+      "title": "https://www.coinbase.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:24.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-2B7EE881C1DF": {
+      "id": "SRC-2B7EE881C1DF",
+      "url": "https://avatars1.githubusercontent.com/u/1885080?s=256&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/1885080?s=256&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:24.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-1442C456486F": {
+      "id": "SRC-1442C456486F",
+      "url": "https://themeisle.com/",
+      "title": "https://themeisle.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:24.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-02BBEDBC9D41": {
+      "id": "SRC-02BBEDBC9D41",
+      "url": "https://avatars1.githubusercontent.com/u/58979018?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/58979018?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:24.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-B0B8E0179F56": {
+      "id": "SRC-B0B8E0179F56",
+      "url": "https://expo.io/",
+      "title": "https://expo.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:25.161Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-C09634A3D573": {
+      "id": "SRC-C09634A3D573",
+      "url": "https://avatars1.githubusercontent.com/u/12504344?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/12504344?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:25.471Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-80CB59FCE684": {
+      "id": "SRC-80CB59FCE684",
+      "url": "https://mochajs.org/",
+      "title": "https://mochajs.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:25.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-D9D232650233": {
+      "id": "SRC-D9D232650233",
+      "url": "https://avatars1.githubusercontent.com/u/8770005?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/8770005?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:26.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-125F62B311D1": {
+      "id": "SRC-125F62B311D1",
+      "url": "https://boostnote.io/",
+      "title": "https://boostnote.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:26.334Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-812D8B4A9F3D": {
+      "id": "SRC-812D8B4A9F3D",
+      "url": "https://images.opencollective.com/boosthub/6318083/logo/128.png",
+      "title": "https://images.opencollective.com/boosthub/6318083/logo/128.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:26.614Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-913D78C4DAA9": {
+      "id": "SRC-913D78C4DAA9",
+      "url": "https://www.val.town/",
+      "title": "https://www.val.town/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:26.890Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-FFD2ADC035F0": {
+      "id": "SRC-FFD2ADC035F0",
+      "url": "https://avatars1.githubusercontent.com/u/114268765?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/114268765?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:27.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-78EF5103AA2D": {
+      "id": "SRC-78EF5103AA2D",
+      "url": "https://markdown.space/",
+      "title": "https://markdown.space/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:27.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-EA060640A627": {
+      "id": "SRC-EA060640A627",
+      "url": "https://images.opencollective.com/markdown-space/e1038ed/logo/128.png",
+      "title": "https://images.opencollective.com/markdown-space/e1038ed/logo/128.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:27.901Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-B4FBAAFEABE5": {
+      "id": "SRC-B4FBAAFEABE5",
+      "url": "https://mintlify.com/",
+      "title": "https://mintlify.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:28.177Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-E69DC180B908": {
+      "id": "SRC-E69DC180B908",
+      "url": "https://avatars1.githubusercontent.com/u/93011474?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/93011474?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:28.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-1ABEB6164389": {
+      "id": "SRC-1ABEB6164389",
+      "url": "https://gusto.com/",
+      "title": "https://gusto.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:28.769Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-191DA4F2CFBB": {
+      "id": "SRC-191DA4F2CFBB",
+      "url": "https://avatars1.githubusercontent.com/u/3697270?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/3697270?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:29.048Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-B1A236ACF4AB": {
+      "id": "SRC-B1A236ACF4AB",
+      "url": "https://torutek.com/",
+      "title": "https://torutek.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:29.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-4949297249BB": {
+      "id": "SRC-4949297249BB",
+      "url": "https://images.opencollective.com/torutek/logo/128.png",
+      "title": "https://images.opencollective.com/torutek/logo/128.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:29.643Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-6D5A929C971E": {
+      "id": "SRC-6D5A929C971E",
+      "url": "https://stackblitz.com/",
+      "title": "https://stackblitz.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:29.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-03139A8D8519": {
+      "id": "SRC-03139A8D8519",
+      "url": "https://avatars1.githubusercontent.com/u/28635252?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/28635252?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:30.199Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-10BAC0FEB11B": {
+      "id": "SRC-10BAC0FEB11B",
+      "url": "https://www.holloway.com/",
+      "title": "https://www.holloway.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:30.508Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-6637E3B6A6EF": {
+      "id": "SRC-6637E3B6A6EF",
+      "url": "https://avatars1.githubusercontent.com/u/35904294?s=128&v=4",
+      "title": "https://avatars1.githubusercontent.com/u/35904294?s=128&v=4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:02:30.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
+        "fileName": "rehypejs-rehype-learnings.md"
       }
     }
   }

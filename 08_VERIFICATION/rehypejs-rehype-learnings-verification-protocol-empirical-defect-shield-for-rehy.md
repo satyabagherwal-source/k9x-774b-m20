@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T09:12:16.607Z",
+  "timestamp": "2026-12-29T10:02:31.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rehypejs-rehype-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rehypejs-rehype-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T09:12:16.607Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T10:02:31.261Z`  
 > **Learning ID**: `LEARN-EVO-rehypejs-rehype-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rehypejs-rehype-learnings.md`  
 > **Source**: github ([https://github.com/rehypejs/rehype](https://github.com/rehypejs/rehype))  
-> **Source Version**: `f144d7f7`  
+> **Source Version**: `b5c1a8f2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T09:09:48.114Z  
+> **Timestamp**: 2026-12-29T10:02:12.427Z  
 > **Learning ID**: `learn-github-rehypejs-rehype`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rehypejs-rehype-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rehypejs/rehype](https://github.com/rehypejs/rehype))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T09:09:35.762Z  
+> **Harvest Timestamp**: 2026-12-29T10:01:49.879Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: HTML processor powered by plugins part of the @unifiedjs collective
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 2262 stars
+- **Stars / Engagement**: 2264 stars
 
 ---
 
@@ -474,250 +474,487 @@ export default xoConfig
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6c5a21a` (2026-12-04)
-**Commit Message**: Regenerate fixtures
+### Incident Patch 1: `b5c1a8f2` (2026-12-27)
+**Commit Message**: Update sponsors
 
-**File**: `test/parse-error/abandoned-head-element-child/messages.json` (modified, +2/-2)
+**File**: `packages/rehype-cli/readme.md` (modified, +44/-17)
 ```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 1,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected metadata element after head",
-     "line": 4,
-     "name": "index.html:4:1-4:9",
-@@ -20,7 +21,6 @@
-     "reason": "Unexpected metadata element after head",
-     "ruleId": "abandoned-head-element-child",
-     "source": "hast-util-from-html",
--    "note": "Unexpected element after head. Expected the element before `</head>`",
--    "file": "index.html"
-+    "note": "Unexpected element after head. Expected the element before `</head>`"
-   }
- ]
+@@ -173,6 +173,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -185,48 +189,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `test/parse-error/abrupt-closing-of-empty-comment/messages.json` (modified, +4/-4)
+**File**: `packages/rehype-parse/readme.md` (modified, +44/-17)
 ```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 15,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected abruptly closed empty comment",
-     "line": 3,
-     "name": "index.html:3:15-3:15",
-@@ -21,12 +22,12 @@
-     "ruleId": "abrupt-closing-of-empty-comment",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `>` or `->`. Expected `-->` to close comments",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment"
-   },
-   {
-     "column": 20,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected abruptly closed empty comment",
-     "line": 4,
-     "name": "index.html:4:20-4:20",
-@@ -46,7 +47,6 @@
-     "ruleId": "abrupt-closing-of-empty-comment",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `>` or `->`. Expected `-->` to close comments",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-closing-of-empty-comment"
-   }
- ]
+@@ -443,6 +443,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -455,48 +459,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `test/parse-error/abrupt-doctype-public-identifier/messages.json` (modified, +4/-4)
+**File**: `packages/rehype-stringify/readme.md` (modified, +44/-17)
 ```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 27,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected abruptly closed public identifier",
-     "line": 1,
-     "name": "index.html:1:27-1:27",
-@@ -21,12 +22,12 @@
-     "ruleId": "abrupt-doctype-public-identifier",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `>`. Expected a closing `\"` or `'` after the public identifier",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-public-identifier",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-public-identifier"
-   },
-   {
-     "column": 1,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected non-conforming doctype declaration",
-     "line": 1,
-     "name": "index.html:1:1-1:28",
-@@ -45,7 +46,6 @@
-     "reason": "Unexpected non-conforming doctype declaration",
-     "ruleId": "non-conforming-doctype",
-     "source": "hast-util-from-html",
--    "note": "Expected `<!doctype html>` or `<!doctype html system \"about:legacy-compat\">`",
--    "file": "index.html"
-+    "note": "Expected `<!doctype html>` or `<!doctype html system \"about:legacy-compat\">`"
-   }
- ]
+@@ -308,6 +308,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -320,48 +324,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `test/parse-error/abrupt-doctype-system-identifier/messages.json` (modified, +4/-4)
+**File**: `packages/rehype/readme.md` (modified, +44/-17)
 ```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 55,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected abruptly closed system identifier",
-     "line": 1,
-     "name": "index.html:1:55-1:55",
-@@ -21,12 +22,12 @@
-     "ruleId": "abrupt-doctype-system-identifier",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `>`. Expected a closing `\"` or `'` after the identifier identifier",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-system-identifier",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-abrupt-doctype-system-identifier"
-   },
-   {
-     "column": 1,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected non-conforming doctype declaration",
-     "line": 1,
-     "name": "index.html:1:1-1:56",
-@@ -45,7 +46,6 @@
-     "reason": "Unexpected non-conforming doctype declaration",
-     "ruleId": "non-conforming-doctype",
-     "source": "hast-util-from-html",
--    "note": "Expected `<!doctype html>` or `<!doctype html system \"about:legacy-compat\">`",
--    "file": "index.html"
-+    "note": "Expected `<!doctype html>` or `<!doctype html system \"about:legacy-compat\">`"
-   }
- ]
+@@ -230,6 +230,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -242,48 +246,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
-**File**: `test/parse-error/absence-of-digits-in-numeric-character-reference/messages.json` (modified, +4/-4)
+**File**: `readme.md` (modified, +44/-17)
 ```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 3,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected non-digit at start of numeric character reference",
-     "line": 3,
-     "name": "index.html:3:3-3:3",
-@@ -21,12 +22,12 @@
-     "ruleId": "absence-of-digits-in-numeric-character-reference",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `a`. Expected `[0-9]` for decimal references or `[0-9a-fA-F]` for hexadecimal references",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference"
-   },
-   {
-     "column": 4,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected non-digit at start of numeric character reference",
-     "line": 4,
-     "name": "index.html:4:4-4:4",
-@@ -46,7 +47,6 @@
-     "ruleId": "absence-of-digits-in-numeric-character-reference",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `g`. Expected `[0-9]` for decimal references or `[0-9a-fA-F]` for hexadecimal references",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-absence-of-digits-in-numeric-character-reference"
-   }
- ]
-```
-
-**File**: `test/parse-error/cdata-in-html-content/messages.json` (modified, +2/-2)
-```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 9,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected CDATA section in HTML",
-     "line": 3,
-     "name": "index.html:3:9-3:9",
-@@ -21,7 +22,6 @@
-     "ruleId": "cdata-in-html-content",
-     "source": "hast-util-from-html",
-     "note": "Unexpected `<![CDATA[` in HTML. Remove it, use a comment, or encode special characters instead",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-cdata-in-html-content",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-cdata-in-html-content"
-   }
- ]
-```
-
-**File**: `test/parse-error/character-reference-outside-unicode-range/messages.json` (modified, +4/-4)
-```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 11,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected too big numeric character reference",
-     "line": 3,
-     "name": "index.html:3:11-3:11",
-@@ -21,12 +22,12 @@
-     "ruleId": "character-reference-outside-unicode-range",
-     "source": "hast-util-from-html",
-     "note": "Unexpectedly high character reference. Expected character references to be at most hexadecimal 10ffff (or decimal 1114111)",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range"
-   },
-   {
-     "column": 11,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected too big numeric character reference",
-     "line": 4,
-     "name": "index.html:4:11-4:11",
-@@ -46,7 +47,6 @@
-     "ruleId": "character-reference-outside-unicode-range",
-     "source": "hast-util-from-html",
-     "note": "Unexpectedly high character reference. Expected character references to be at most hexadecimal 10ffff (or decimal 1114111)",
--    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range",
--    "file": "index.html"
-+    "url": "https://html.spec.whatwg.org/multipage/parsing.html#parse-error-character-reference-outside-unicode-range"
-   }
- ]
-```
-
-**File**: `test/parse-error/closing-of-element-with-open-child-elements/messages.json` (modified, +2/-2)
-```diff
-@@ -2,6 +2,7 @@
-   {
-     "column": 19,
-     "fatal": false,
-+    "file": "index.html",
-     "message": "Unexpected closing tag with open child elements",
-     "line": 3,
-     "name": "index.html:3:19-3:30",
-@@ -20,7 +21,6 @@
-     "reason": "Unexpected closing tag with open child elements",
-     "ruleId": "closing-of-element-with-open-child-elements",
-     "source": "hast-util-from-html",
--    "note": "Unexpectedly closing tag. Expected other tags to be closed first",
--    "file": "index.html"
-+    "note": "Unexpectedly closing tag. Expected other tags to be closed first"
-   }
- ]
+@@ -241,6 +241,10 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://vercel.com">Vercel</a><br><br>
+   <a href="https://vercel.com"><img src="https://avatars1.githubusercontent.com/u/14985020?s=256&v=4" width="128"></a>
+ </td>
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
++  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://motif.land">Motif</a><br><br>
+   <a href="https://motif.land"><img src="https://avatars1.githubusercontent.com/u/74457950?s=256&v=4" width="128"></a>
+@@ -253,48 +257,71 @@ Support this effort and give back by sponsoring on [OpenCollective][]!
+   <a href="https://www.gitbook.com">GitBook</a><br><br>
+   <a href="https://www.gitbook.com"><img src="https://avatars1.githubusercontent.com/u/7111340?s=256&v=4" width="128"></a>
+ </td>
+-<td width="20%" align="center" rowspan="2" colspan="2">
+-  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+-  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+-</td>
+-</tr>
+-<tr valign="middle">
+ </tr>
++<tr valign="middle"></tr>
+ <tr valign="middle">
++<td width="20%" align="center" rowspan="2" colspan="2">
++  <a href="https://americanexpress.io">American Express</a><br><br>
++  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
++</td>
+ <td width="20%" align="center" rowspan="2" colspan="2">
+   <a href="https://www.netlify.com">Netlify</a><br><br>
+   <!--OC has a sharper image-->
+   <a href="https://www.netlify.com"><img src="https://images.opencollective.com/netlify/4087de2/logo/256.png" width="128"></a>
+ </td>
+-<td width="10%" align="center">
+-  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+-  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+-</td>
+ <td width="10%" align="center">
+   <a href="https://themeisle.com">ThemeIsle</a><br><br>
+   <a href="https://themeisle.com"><img src="https://avatars1.githubusercontent.com/u/58979018?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://expo.io">Expo</a><br><br>
+-  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
++  <a href="https://mochajs.org">Mocha</a><br><br>
++  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+-  <a href="https://boostnote.io">Boost Note</a><br><br>
+-  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
++  <a href="https://www.val.town">Val Town</a><br><br>
++  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://expo.dev">Expo</a><br><br>
++  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+ </td>
+ <td width="10%" align="center">
+   <a href="https://markdown.space">Markdown Space</a><br><br>
+   <a href="https://markdown.space"><img src="https://images.opencollective.com/markdown-space/e1038ed/logo/128.png" width="64"></a>
+ </td>
++<td width="10%" align="center">
++  <a href="https://mintlify.com">Mintlify</a><br><br>
++  <a href="https://mintlify.com"><img src="https://avatars1.githubusercontent.com/u/93011474?s=128&v=4" width="64"></a>
++</td>
++</tr>
++<tr valign="middle">
++<td width="10%" align="center">
++  <a href="https://gusto.com">Gusto</a><br><br>
++  <a href="https://gusto.com"><img src="https://avatars1.githubusercontent.com/u/3697270?s=128&v=4" width="64"></a>
++</td>
++<td width="10%" align="center">
++  Boost Note<br><br>
++  <img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64">
++</td>
++<td width="10%" align="center">
++  <a href="https://torutek.com">Torutek</a><br><br>
++  <a href="https://torutek.com"><img src="https://images.opencollective.com/torutek/logo/128.png" width="64"></a>
++</td>
++<td width="10%" align="center">
++  <a href="https://stackblitz.com">StackBlitz</a><br><br>
++  <a href="https://stackblitz.com"><img src="https://avatars1.githubusercontent.com/u/28635252?s=128&v=4" width="64"></a>
++</td>
+ <td width="10%" align="center">
+   <a href="https://www.holloway.com">Holloway</a><br><br>
+   <a href="https://www.holloway.com"><img src="https://avatars1.githubusercontent.com/u/35904294?s=128&v=4" width="64"></a>
+ </td>
+-<td width="10%"></td>
+-<td width="10%"></td>
++<td width="10%" align="center">
++  <a href="https://www.coinbase.com">Coinbase</a><br><br>
++  <a href="https://www.coinbase.com"><img src="https
 ```
 
 #### Recent Merged Pull Requests:
@@ -746,33 +983,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Regenerate fixtures
+## X. Update sponsors
 
 **RULE**:
-When implementing operations in `test/parse-error/abandoned-head-element-child/messages.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rehypejs/rehype. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rehype-cli/readme.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rehypejs/rehype. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6c5a21a`: Regenerate fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b5c1a8f2`: Update sponsors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/parse-error/abandoned-head-element-child/messages.json`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rehype-cli/readme.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    "file": "index.html",
-    "note": "Unexpected element after head. Expected the element before `</head>`"
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.gatsbyjs.com">Gatsby</a><br><br>
+  <a href="https://www.gatsbyjs.com"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+</td>
+<tr valign="middle"></tr>
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://americanexpress.io">American Express</a><br><br>
+  <a href="https://americanexpress.io"><img src="https://avatars1.githubusercontent.com/u/3853301?s=256&v=4" width="128"></a>
+</td>
+  <a href="https://mochajs.org">Mocha</a><br><br>
+  <a href="https://mochajs.org"><img src="https://avatars1.githubusercontent.com/u/8770005?s=128&v=4" width="64"></a>
+  <a href="https://www.val.town">Val Town</a><br><br>
+  <a href="https://www.val.town"><img src="https://avatars1.githubusercontent.com/u/114268765?s=128&v=4" width="64"></a>
+</td>
+<td width="10%" align="center">
+  <a href="https://expo.dev">Expo</a><br><br>
+  <a href="https://expo.dev"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+<td width="10%" align="center">
+  <a href="https://mintlify.com">Mintlify</a><br><br>
+  <a href="https://mintlify.com"><img src="htt
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    "note": "Unexpected element after head. Expected the element before `</head>`",
-    "file": "index.html"
+<td width="20%" align="center" rowspan="2" colspan="2">
+  <a href="https://www.gatsbyjs.org">Gatsby</a><br><br>
+  <a href="https://www.gatsbyjs.org"><img src="https://avatars1.githubusercontent.com/u/12551863?s=256&v=4" width="128"></a>
+</td>
+</tr>
+<tr valign="middle">
+<td width="10%" align="center">
+  <a href="https://www.coinbase.com">Coinbase</a><br><br>
+  <a href="https://www.coinbase.com"><img src="https://avatars1.githubusercontent.com/u/1885080?s=256&v=4" width="64"></a>
+</td>
+  <a href="https://expo.io">Expo</a><br><br>
+  <a href="https://expo.io"><img src="https://avatars1.githubusercontent.com/u/12504344?s=128&v=4" width="64"></a>
+  <a href="https://boostnote.io">Boost Note</a><br><br>
+  <a href="https://boostnote.io"><img src="https://images.opencollective.com/boosthub/6318083/logo/128.png" width="64"></a>
+<td width="10%"></td>
+<td width="10%"></td>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6c5a21a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b5c1a8f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T09:41:49.412Z",
-  "total_cycles_completed": 21147,
-  "total_learnings_persisted": 21147,
-  "total_rules_promoted": 17751,
+  "last_updated": "2026-12-29T10:02:14.131Z",
+  "total_cycles_completed": 21148,
+  "total_learnings_persisted": 21148,
+  "total_rules_promoted": 17752,
   "history": [
-    {
-      "timestamp": "2026-12-28T05:22:13.855Z",
-      "repository": "easegress-io/easegress",
-      "learningId": "learn-github-easegress-io-easegress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T05:36:28.357Z",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -1403,6 +1396,13 @@
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T10:02:14.131Z",
+      "repository": "rehypejs/rehype",
+      "learningId": "learn-github-rehypejs-rehype",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

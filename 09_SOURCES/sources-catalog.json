@@ -9463,10 +9463,10 @@
     "repository": "rehypejs/rehype",
     "platform": "github",
     "sourceUrl": "https://github.com/rehypejs/rehype",
-    "sourceVersion": "f144d7f7",
+    "sourceVersion": "b5c1a8f2",
     "license": "MIT",
-    "contentHash": "2e04d32d6e29828c25b5044411cc6213d371a4b15cc49d34bc78dfe4929df2ed",
-    "lastHarvestedAt": "2026-12-07T09:09:49.947Z",
+    "contentHash": "d91a116d4f8476e5f7f0955560ca6303fa3c96b19c599ceffa3a42b9d8f5237a",
+    "lastHarvestedAt": "2026-12-29T10:02:14.122Z",
     "learningId": "learn-github-rehypejs-rehype"
   },
   "syntax-tree-hast-util-from-html": {

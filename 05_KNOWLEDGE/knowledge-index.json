@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T09:42:39.124Z",
+  "last_updated": "2026-12-29T10:02:38.643Z",
   "total_verified_learnings": 9439,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42328,
+  "total_items": 42331,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce452c1dc7d3d6269056676f1663c2b33e9926a0991b4dc43b18648bf18af4d0",
+      "content_hash": "5f4c808bf16aacee1b11f2d4e7aab78125f44dda87b2ac09ba83c63a736f45cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T07:04:28.594Z"
+      "persisted_at": "2026-12-29T10:02:37.829Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a1cbbeffd67b5d25bf2147f5f593c328dc8cbf3d6746b8a21e3b18f95c9d0ca",
+      "content_hash": "e692abdc1d800f07569d38e1e3ef101eee96197451435b29d84d089f098b6d3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T07:04:29.081Z"
+      "persisted_at": "2026-12-29T10:02:38.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9dfd4c212a81fdd34669ee8fb31a4edc7f06e9609ff3fc58c0b97ce8a414e91",
+      "content_hash": "bc33dfac02ed7787749f476863693b5fff712c8e61fe3196e3f91f47732e7735",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:04:29.510Z"
+      "persisted_at": "2026-12-29T10:02:38.643Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "04acf8bb576276e50af4fa250255e8e37d22e82495d3eb5c4a016ba8496002ef",
+      "content_hash": "a0bdb422ff22f3024d540db2a0bdf6fedc52f128ea404573507ab24540bf05b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T06:46:37.352Z"
+      "persisted_at": "2026-12-29T10:02:34.344Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab7c16726c09582e376fd25aa500cda903ff26a0129c5b11e69665ab9f02302a",
+      "content_hash": "8c4e0b762159c864fff7e773ee4366cdf003eefa4c5acafb01594e988aa56e36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T06:46:37.784Z"
+      "persisted_at": "2026-12-29T10:02:34.774Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -459348,8 +459348,8 @@
       "slug": "rehypejs-rehype",
       "platform": "github",
       "source_url": "https://github.com/rehypejs/rehype",
-      "source_version": "f144d7f7",
-      "content_hash": "2e04d32d6e29828c25b5044411cc6213d371a4b15cc49d34bc78dfe4929df2ed",
+      "source_version": "b5c1a8f2",
+      "content_hash": "d91a116d4f8476e5f7f0955560ca6303fa3c96b19c599ceffa3a42b9d8f5237a",
       "dossier_path": "07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
       "promoted_rules": [
@@ -459357,6 +459357,11 @@
           "number": 12728,
           "title": "Regenerate fixtures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "Update sponsors",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -459364,7 +459369,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T09:09:49.558Z",
+      "verified_at": "2026-12-29T10:02:13.597Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -459418,10 +459423,10 @@
       "relative_path": "08_VERIFICATION/rehypejs-rehype-verification-protocol-empirical-defect-shield-for-rehypejs-rehyp.md",
       "title": "Verification Protocol: Empirical Defect Shield for rehypejs/rehype",
       "repository": "rehypejs/rehype",
-      "source_version": "f144d7f7",
-      "content_hash": "0ff67e6de96b005a4e46413aaf1bd4e3f22ee1bdaa7dd4ec14e179b7a5f4bbd6",
+      "source_version": "b5c1a8f2",
+      "content_hash": "e7b3c9f109020dd57c46ea665cabef8e7bf8ad4b6aa30ab8cef9fe92b7852023",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:09:51.068Z"
+      "persisted_at": "2026-12-29T10:02:15.653Z"
     },
     "rule-12729": {
       "learning_id": "rule-12729",
@@ -459469,9 +459474,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rehypejs-rehype-learnings",
       "repository": "rehypejs-rehype-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cb51faa2c979c14fc6905a267e7cd885038f5916e744ea9f6d602489f04a1c2",
+      "content_hash": "f8924a8f33d3dcbfdd2964044fa3a2ec8643752078510f466134d566bca85ec6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:12:17.452Z"
+      "persisted_at": "2026-12-29T10:02:32.417Z"
     },
     "candidate_directive-rust-engine-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them": {
       "item_id": "candidate_directive-rust-engine-keep-a-table-s-full-text-analyzers-as-a-restart-reads-them",
@@ -583940,13 +583945,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F225-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F1TF-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b82f9dbd2adf19e79bf8f3d9ab10d3a9937ebec446e2d7cbf6f9e5da2a202c37",
+      "content_hash": "89dff44539fd85bdc781eeff0fd16c06994dbe72ed527542c44fca03ad0528a6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T06:46:36.846Z"
+      "persisted_at": "2026-12-29T10:02:33.844Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -588997,13 +589002,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-20KL-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F4I6-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6cc22f55f9776654ac5190ffb35c9a7e0fd0cc47de7e9f214df7931cb71d3ac",
+      "content_hash": "cb1b3fdd17349fd72dbba34665d1fbf9d7f1357239edea370e614976ccbbfdca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T07:04:28.006Z"
+      "persisted_at": "2026-12-29T10:02:37.330Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -596944,6 +596949,42 @@
       "content_hash": "e38fc68b018d59f56a154df10f14921d72d8ff1cb0f538a31e88d8a20cb7c387",
       "domain_letter": "K",
       "persisted_at": "2026-12-29T09:41:58.943Z"
+    },
+    "candidate_directive-update-sponsors": {
+      "item_id": "candidate_directive-update-sponsors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F00A-update-sponsors.md",
+      "title": "Update sponsors",
+      "repository": "rehypejs-rehype-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dfa3fdb6d99d75eb7a64bc247401ff9b1f0d5a628c18837991896986bddcb642",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T10:02:31.499Z"
+    },
+    "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-rehypejs-rehype-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rehypejs-rehype-content-information-intelligence-rehypejs-rehype-core-invariants.md",
+      "title": "Content & Information Intelligence: rehypejs/rehype Core Invariants",
+      "repository": "rehypejs/rehype",
+      "source_version": "b5c1a8f2",
+      "content_hash": "64ae556f689fa01b188c14bee242579d1c0e88f4760749a20ec1e9d44ee09827",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T10:02:15.218Z"
+    },
+    "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-rehypejs-rehype-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-rehypejs-rehype-learnings-content-information-intelligence-rehypejs-rehype-learn.md",
+      "title": "Content & Information Intelligence: rehypejs-rehype-learnings Core Invariants",
+      "repository": "rehypejs-rehype-learnings",
+      "source_version": "HEAD",
+      "content_hash": "770fa0c2534ed6de5a710c0603e1707ea205164d9e767c04bf1bab8708eb7015",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T10:02:31.981Z"
     }
   },
   "ai-builder-brain": {

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-0ZQP",
-    "timestamp": "2026-12-26T15:36:32.497Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "cbe95dafc5257efb1256b0f8f782d0f81e22a24df4539f602ed9de4b606aaa99",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-14I7",
     "timestamp": "2026-12-26T15:36:38.671Z",
     "repository": "siderolabs/talos",
@@ -7492,6 +7477,21 @@
     "contentHash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EMLG",
+    "timestamp": "2026-12-29T10:02:14.116Z",
+    "repository": "rehypejs/rehype",
+    "learningId": "learn-github-rehypejs-rehype",
+    "contentHash": "d91a116d4f8476e5f7f0955560ca6303fa3c96b19c599ceffa3a42b9d8f5237a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
