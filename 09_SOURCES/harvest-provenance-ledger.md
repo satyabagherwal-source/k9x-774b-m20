@@ -22622,3 +22622,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `a7d16a80` | Multi-dimensional audit evidence | 2026-12-29T14:37:57.105Z |
 | `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `7d93dfd8` | Multi-dimensional audit evidence | 2026-12-29T14:58:08.169Z |
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `847de5bc` | Multi-dimensional audit evidence | 2026-12-29T14:58:21.479Z |
+| `learn-github-rdflib-pyshacl` | `https://github.com/RDFLib/pySHACL` | `e1967ac1` | Multi-dimensional audit evidence | 2026-12-29T15:13:28.745Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `05e2f715` | Multi-dimensional audit evidence | 2026-12-29T15:13:37.520Z |
+| `learn-github-ataraxy-labs-sem` | `https://github.com/Ataraxy-Labs/sem` | `8df19dc9` | Multi-dimensional audit evidence | 2026-12-29T15:13:53.609Z |

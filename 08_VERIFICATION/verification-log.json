@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-R1B5",
-    "timestamp": "2026-12-26T20:08:44.129Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-    "contentHash": "d5463a8747f326baf34e676f572538d99d250788cdc46ac19acc387952c181e5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-R9DK",
-    "timestamp": "2026-12-26T20:08:54.584Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "b51a96f623b168332f4359a9b26d82d953d777944def8bdee9c2a4aea85072e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-CVBY",
-    "timestamp": "2026-12-26T20:25:42.814Z",
-    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-    "contentHash": "8ecda951fb51c82df0ff7f298a68a89a253673ca641c1a1d29bcc40729ff51c2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-V8AI",
     "timestamp": "2026-12-26T20:39:59.418Z",
     "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -7492,6 +7447,51 @@
     "contentHash": "e78139b21b0b4992c1916bf98f851c54b477ea06e9e6200e2c05b031d3abe078",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-IW0Z",
+    "timestamp": "2026-12-29T15:13:28.739Z",
+    "repository": "RDFLib/pySHACL",
+    "learningId": "learn-github-rdflib-pyshacl",
+    "contentHash": "79c12b43abde30bd2b5c6bc4b96e17f3247dcb9f39e0e7cdf169081a9f05488e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-J2SQ",
+    "timestamp": "2026-12-29T15:13:37.514Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "16689c2ec371daf92e557eabb3a7d714b388e149f8b409846fd72ee5702d1381",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-JF7N",
+    "timestamp": "2026-12-29T15:13:53.603Z",
+    "repository": "Ataraxy-Labs/sem",
+    "learningId": "learn-github-ataraxy-labs-sem",
+    "contentHash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

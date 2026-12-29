@@ -22589,3 +22589,6 @@
 | `CYCLE-20261229-978S` | `2026-12-29T14:37:57.100Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16440` | Yes (`893b4d41...`) |
 | `CYCLE-20261229-Z5PE` | `2026-12-29T14:58:08.162Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md` | Yes (`cfdf2863...`) |
 | `CYCLE-20261229-ZFZ4` | `2026-12-29T14:58:21.472Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16441` | Yes (`e78139b2...`) |
+| `CYCLE-20261229-IW0Z` | `2026-12-29T15:13:28.739Z` | `RDFLib/pySHACL` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16442` | Yes (`79c12b43...`) |
+| `CYCLE-20261229-J2SQ` | `2026-12-29T15:13:37.514Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16443` | Yes (`16689c2e...`) |
+| `CYCLE-20261229-JF7N` | `2026-12-29T15:13:53.603Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md` | Yes (`d2b33f06...`) |

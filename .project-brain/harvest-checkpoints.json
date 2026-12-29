@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T14:58:21.493Z",
+  "last_updated": "2026-12-29T15:13:53.734Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "1108dd9ec9b8ffa2fa366d40d690c6538b4db7aa6b634b241a5b8f278b8bdaf0",
-      "verified_at": "2026-12-29T13:54:20.067Z",
+      "content_hash": "16689c2ec371daf92e557eabb3a7d714b388e149f8b409846fd72ee5702d1381",
+      "verified_at": "2026-12-29T15:13:37.530Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T13:54:20.067Z"
+      "last_updated": "2026-12-29T15:13:37.530Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9606,14 +9606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ataraxy-labs-sem",
-      "content_hash": "866e0e99650bb9495a9906ac94b15b946015e7360fe01d3d364777f592d3932d",
-      "verified_at": "2026-11-29T06:50:21.064Z",
+      "content_hash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
+      "verified_at": "2026-12-29T15:13:53.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T06:50:21.064Z"
+      "last_updated": "2026-12-29T15:13:53.734Z"
     },
     "komi-store/komi-store": {
       "repository": "komi-store/komi-store",
@@ -14676,14 +14676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rdflib-pyshacl",
-      "content_hash": "7cc0215c5f75dc667c930681b9eab246c946b37ce0350200b5c292755d9db75d",
-      "verified_at": "2026-10-30T16:51:25.192Z",
+      "content_hash": "79c12b43abde30bd2b5c6bc4b96e17f3247dcb9f39e0e7cdf169081a9f05488e",
+      "verified_at": "2026-12-29T15:13:28.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-30T16:51:25.192Z"
+      "last_updated": "2026-12-29T15:13:28.757Z"
     },
     "mikelikesdesign/SwiftUI-experiments": {
       "repository": "mikelikesdesign/SwiftUI-experiments",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T14:58:38.366Z",
-  "total_verified_learnings": 9440,
+  "last_updated": "2026-12-29T15:14:09.184Z",
+  "total_verified_learnings": 9441,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42403,
+  "total_items": 42414,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240048,8 +240048,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "389010e6",
-      "content_hash": "1108dd9ec9b8ffa2fa366d40d690c6538b4db7aa6b634b241a5b8f278b8bdaf0",
+      "source_version": "05e2f715",
+      "content_hash": "16689c2ec371daf92e557eabb3a7d714b388e149f8b409846fd72ee5702d1381",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241212,6 +241212,11 @@
           "number": 16418,
           "title": "Update table headers and examples in README.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16443,
+          "title": "Add ARC dataset for puzzle ba26e723",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241219,7 +241224,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T13:54:19.518Z",
+      "verified_at": "2026-12-29T15:13:37.029Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241273,10 +241278,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ff49554d",
-      "content_hash": "8ba268a31af5c2c6435d1b43f8bebd7c56ac7f69a7e1051dfea815dda149d8d0",
+      "source_version": "05e2f715",
+      "content_hash": "7d4c5618bf703af1d4da62f29138f45075e1d7b0215e4b9044c827273fa0b67d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:02:55.268Z"
+      "persisted_at": "2026-12-29T15:13:39.329Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242997,9 +243002,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c109450981e1ba733560306f095a688307ae261aaddc5ab810431f8962627359",
+      "content_hash": "dea2bc6b23e98d3dce33e9e02fc09be078c2c00e392cf3050b8d3537daf45d2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T11:03:10.650Z"
+      "persisted_at": "2026-12-29T15:14:09.184Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243589,10 +243594,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "389010e6",
-      "content_hash": "327a60a1fc42b7127b50a4de364637e438d5d444c638836666e57cce9ab3a195",
+      "source_version": "05e2f715",
+      "content_hash": "2968413ff3bbc02e2cc0bbf56964e5e4195656baa897962d8c378aaec8148b89",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T13:54:20.490Z"
+      "persisted_at": "2026-12-29T15:13:38.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243614,9 +243619,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "263f30b31d0a29cce85ac3740fd71c852dce6bdf2f3182deaedd70959224f3fb",
+      "content_hash": "aaaaf692e34cefbac02549ac26975e439fc54f7df1fbd17484f1e631e45be4f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T13:55:07.044Z"
+      "persisted_at": "2026-12-29T15:14:08.442Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -273457,8 +273462,8 @@
       "slug": "ataraxy-labs-sem",
       "platform": "github",
       "source_url": "https://github.com/Ataraxy-Labs/sem",
-      "source_version": "099315b0",
-      "content_hash": "866e0e99650bb9495a9906ac94b15b946015e7360fe01d3d364777f592d3932d",
+      "source_version": "8df19dc9",
+      "content_hash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
       "dossier_path": "07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md",
       "promoted_rules": [
@@ -273483,7 +273488,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:50:20.797Z",
+      "verified_at": "2026-12-29T15:13:53.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273523,10 +273528,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/ataraxy-labs-sem-agent-contract-ataraxy-labs-sem-autonomous-specialist-persona.md",
       "title": "Agent Contract: Ataraxy-Labs/sem Autonomous Specialist Persona",
       "repository": "Ataraxy-Labs/sem",
-      "source_version": "099315b0",
-      "content_hash": "7a20f397ba9359409ac9a22bceea851ad6ddd44fc4b58ee1b115a172117e5b5e",
+      "source_version": "8df19dc9",
+      "content_hash": "0b74b64be90dbe22fb857a0e0e3b67f752350acfb9fd94f2e9417d642f7818af",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T06:50:21.780Z"
+      "persisted_at": "2026-12-29T15:13:55.039Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ataraxy-labs-sem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ataraxy-labs-sem",
@@ -273535,10 +273540,10 @@
       "relative_path": "08_VERIFICATION/ataraxy-labs-sem-verification-protocol-empirical-defect-shield-for-ataraxy-labs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ataraxy-Labs/sem",
       "repository": "Ataraxy-Labs/sem",
-      "source_version": "099315b0",
-      "content_hash": "95e1cdbcfd18f361b286ffcd54ec8513f1e8cfb2f737d4d48402de941157c19c",
+      "source_version": "8df19dc9",
+      "content_hash": "75c94f99bac049ff06e64021f92ec2559bd019945c36c0c6869180414b2eb863",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:50:21.966Z"
+      "persisted_at": "2026-12-29T15:13:55.419Z"
     },
     "rule-8665": {
       "learning_id": "rule-8665",
@@ -273636,9 +273641,9 @@
       "title": "Agent Contract: ataraxy-labs-sem-learnings Autonomous Specialist Persona",
       "repository": "ataraxy-labs-sem-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e7849b840be2f3ebc9812451e1ab6f8a020aff07190c6b6d3e482848e179c94",
-      "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:50:32.304Z"
+      "content_hash": "9e61165c809e0701b52978052752532a8ff6f43e65c84b393940e68ebc458fba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T15:14:00.295Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ataraxy-labs-sem-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ataraxy-labs-sem-learnings",
@@ -273648,9 +273653,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ataraxy-labs-sem-learnings",
       "repository": "ataraxy-labs-sem-learnings",
       "source_version": "HEAD",
-      "content_hash": "3562d27d9ece7a9bc3e97ed58db6a636e4d5c90df9e22b330ae3f98b9a3468b0",
+      "content_hash": "947807b7944055fdf63cb6555f4c1fda0bd769f660599785615161c03a215bc0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:50:32.491Z"
+      "persisted_at": "2026-12-29T15:14:00.673Z"
     },
     "domain_intelligence-content-information-intelligence-searchsolved-search-solved-public-seo-learnings": {
       "item_id": "domain_intelligence-content-information-intelligence-searchsolved-search-solved-public-seo-learnings",
@@ -367366,10 +367371,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ataraxy-labs-sem-technical-construction-intelligence-ataraxy-labs-sem-core-invar.md",
       "title": "Technical Construction Intelligence: Ataraxy-Labs/sem Core Invariants",
       "repository": "Ataraxy-Labs/sem",
-      "source_version": "099315b0",
-      "content_hash": "479d3ba819194171ae7a4f962cf2b7c4872deca113969d257f7867fb523d30a1",
+      "source_version": "8df19dc9",
+      "content_hash": "1c2ec9b8e51a6e92ac6b6412c42bd2279a9af88cadb1f3da09e8970ab9cb2827",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T06:50:21.569Z"
+      "persisted_at": "2026-12-29T15:13:54.588Z"
     },
     "rule-10347": {
       "learning_id": "rule-10347",
@@ -367417,9 +367422,9 @@
       "title": "Technical Construction Intelligence: ataraxy-labs-sem-learnings Core Invariants",
       "repository": "ataraxy-labs-sem-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e7d4552805e9c35108b4ce0d67fad00b31c466c9ff6b0c9e0b9a96564665513",
+      "content_hash": "a0c3278c7105eee1fe110655c8bc3b9efb1ca773732186a9153f42119463ffb8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T19:36:17.672Z"
+      "persisted_at": "2026-12-29T15:13:59.874Z"
     },
     "rule-10348": {
       "learning_id": "rule-10348",
@@ -377601,10 +377606,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "389010e6",
-      "content_hash": "5004bdd729b14499a641f6e6613058c15e2b1b38ed782bef8d2d724cd804485f",
+      "source_version": "05e2f715",
+      "content_hash": "fb6d2865b594b48c08a8b6d7a330c545867aade9c52e352b88dcb9c9aa18cdd2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T13:54:20.917Z"
+      "persisted_at": "2026-12-29T15:13:38.940Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548165,9 +548170,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "697f4f04af1d0b670a4161116a256b70cdee5c7d44e3a390ec9e499577d73368",
+      "content_hash": "92a3e591a3c634a64ed7b4164cc9ab0bc0837735b0d47d20b480c7773b984995",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T13:55:07.520Z"
+      "persisted_at": "2026-12-29T15:14:08.812Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -598045,6 +598050,163 @@
       "content_hash": "eb1a8ec3512702b7e405750df0d925bcfad2d5103db0ab14f5354a387dac3ed2",
       "domain_letter": "M",
       "persisted_at": "2026-12-29T14:58:34.363Z"
+    },
+    "learn-github-rdflib-pyshacl": {
+      "learning_id": "learn-github-rdflib-pyshacl",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "RDFLib/pySHACL",
+      "repository": "RDFLib/pySHACL",
+      "slug": "rdflib-pyshacl",
+      "platform": "github",
+      "source_url": "https://github.com/RDFLib/pySHACL",
+      "source_version": "e1967ac1",
+      "content_hash": "79c12b43abde30bd2b5c6bc4b96e17f3247dcb9f39e0e7cdf169081a9f05488e",
+      "dossier_path": "07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16442,
+          "title": "Empirical Invariant Guard in graph_abstraction.py",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T15:13:28.131Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16442": {
+      "learning_id": "rule-16442",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16442,
+      "title": "Empirical Invariant Guard in graph_abstraction.py",
+      "source_url": "https://github.com/RDFLib/pySHACL",
+      "source_version": "e1967ac1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T15:13:28.131Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-graph_abstraction-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-graph_abstraction-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JNWW-empirical-invariant-guard-in-graph_abstraction-py.md",
+      "title": "Empirical Invariant Guard in graph_abstraction.py",
+      "repository": "rdflib-pyshacl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ead3a4d91b924d1ffa0b456212d1b232b0ae1e30db6d8fec3424d20f14060fa1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T15:14:04.881Z"
+    },
+    "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rdflib-pyshacl-architecture-intelligence-rdflib-pyshacl-core-invariants.md",
+      "title": "Architecture Intelligence: RDFLib/pySHACL Core Invariants",
+      "repository": "RDFLib/pySHACL",
+      "source_version": "e1967ac1",
+      "content_hash": "74384495d9ef379f60500b1dba44994bfa11448e6773117267355a8aad8071db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T15:13:29.639Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rdflib-pyshacl": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rdflib-pyshacl",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rdflib-pyshacl-verification-protocol-empirical-defect-shield-for-rdflib-pyshacl.md",
+      "title": "Verification Protocol: Empirical Defect Shield for RDFLib/pySHACL",
+      "repository": "RDFLib/pySHACL",
+      "source_version": "e1967ac1",
+      "content_hash": "4d8664f2593cbfda2da15530d2db555f26745a9e4224b90cbc920dba0a6ff88a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T15:13:30.098Z"
+    },
+    "rule-16443": {
+      "learning_id": "rule-16443",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16443,
+      "title": "Add ARC dataset for puzzle ba26e723",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "05e2f715",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T15:13:37.029Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-ba26e723": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-ba26e723",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JQAJ-add-arc-dataset-for-puzzle-ba26e723.md",
+      "title": "Add ARC dataset for puzzle ba26e723",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ed789baf503b180501c5d73ac4c835c58b445562ce5e77e2ff4120fcddb756e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T15:14:07.964Z"
+    },
+    "candidate_directive-merge-merge-entry-diff-onto-main": {
+      "item_id": "candidate_directive-merge-merge-entry-diff-onto-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JFNG-merge-merge-entry-diff-onto-main.md",
+      "title": "merge merge/entry-diff onto main",
+      "repository": "Ataraxy-Labs/sem",
+      "source_version": "8df19dc9",
+      "content_hash": "f5ee5915627df724a34bf26942f2812c62965a93e7dcd183b209fd5e00045ecd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T15:13:54.174Z"
+    },
+    "candidate_directive-land-merge-merge-entry-diff-onto-main": {
+      "item_id": "candidate_directive-land-merge-merge-entry-diff-onto-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JJON-land-merge-merge-entry-diff-onto-main.md",
+      "title": "land: merge merge/entry-diff onto main",
+      "repository": "ataraxy-labs-sem-learnings",
+      "source_version": "HEAD",
+      "content_hash": "08f2492d7375d7b8923db20f32607c7e154cdcdf8f88bb5063f356124d02514d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T15:13:59.401Z"
+    },
+    "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rdflib-pyshacl-learnings-architecture-intelligence-rdflib-pyshacl-learnings-core.md",
+      "title": "Architecture Intelligence: rdflib-pyshacl-learnings Core Invariants",
+      "repository": "rdflib-pyshacl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a43ab0547d18b4c92a83fd77e5b2b7c222602c8bfc46a8e2b8c2eeac64b109a1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T15:14:05.295Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rdflib-pyshacl-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rdflib-pyshacl-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rdflib-pyshacl-learnings-verification-protocol-empirical-defect-shield-for-rdfli.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rdflib-pyshacl-learnings",
+      "repository": "rdflib-pyshacl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e271bcd6b82da4791712e53b50a4ea6c1e468aba5616f3ab37056f5c158b191",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T15:14:05.746Z"
     }
   },
   "ai-builder-brain": {

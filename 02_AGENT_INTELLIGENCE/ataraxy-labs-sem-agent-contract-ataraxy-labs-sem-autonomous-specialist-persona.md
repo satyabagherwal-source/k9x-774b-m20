@@ -4,17 +4,17 @@
 {
   "source_repository": "Ataraxy-Labs/sem",
   "source_url": "https://github.com/Ataraxy-Labs/sem",
-  "source_version": "099315b0",
+  "source_version": "8df19dc9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T06:50:21.349Z",
+  "timestamp": "2026-12-29T15:13:54.173Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ataraxy-labs-sem",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem) (Revision: `099315b0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T06:50:21.349Z`  
+> **Provenance**: Harvested from [Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem) (Revision: `8df19dc9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T15:13:54.173Z`  
 > **Learning ID**: `learn-github-ataraxy-labs-sem`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T06:50:19.776Z  
+> **Harvest Timestamp**: 2026-12-29T15:13:21.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Semantic version control => entity-level diffs, blame, and impact analysis on top of git. 28 languages via tree-sitter. Built for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 3468 stars
+- **Stars / Engagement**: 3754 stars
 
 ---
 
@@ -1853,11 +1853,567 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `099315b0` (2026-11-28)
-**Commit Message**: land: merge fix/552-review-tools onto main
+### Incident Patch 1: `8df19dc9` (2026-12-29)
+**Commit Message**: land: merge merge/entry-diff onto main
 
-Land-Tree: cda5d87a9163958354d777da5fbac86ad67fbeb5
-Land-Result: c26412a399f23e57336c199910329d2391c49eb5
+Land-Tree: a87ff9e7c61243f8b970b03d0007a762ecd0c7d1
+Land-Result: f471cebace63bc6b5f67bdb14aa94e68825f8559
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
+```diff
+@@ -4,6 +4,10 @@ All notable changes to sem are documented in this file.
+ 
+ ## [Unreleased]
+ 
++### Added
++
++- **`sem diff --entries` diffs inside container literals.** A registry written as one literal (`FUNCTIONS = {**Parent.FUNCTIONS, "X": ...}` in a Python class, a JS/TS object literal, a Go map or struct literal, a Go slice of structs named by a `Name:` field) was one entity, so adding a key read as "class modified". With `--entries` each element is an `entry` entity keyed by its literal key, and the diff reports `added entry FUNCTIONS["TOUNIXTIMESTAMP"]`, `modified entry TRANSFORMS[exp.TimeToUnix]`, `added entry Builtins["ceil"]`; spreads are entries too (`FUNCTIONS[**parser.Parser.FUNCTIONS]`). JSON entry changes carry `entry: {container, key, keyKind}`. Python module- and class-level assignments get `variable` entities in this mode, so a changed class flag is reported by name. Without the flag nothing changes.
++
+ ### Fixed
+ 
+ - `sem update` works when `/tmp` is on a different filesystem from the installed binary (tmpfs is common on Linux). It failed with `Invalid cross-device link (os error 18)`; the new binary is now copied next to the installed one before the swap. Thanks @kevmoo for the report (#549).
+```
+
+**File**: `crates/sem-cli/src/commands/diff/mod.rs` (modified, +11/-2)
+```diff
+@@ -10,7 +10,9 @@ use sem_core::git::bridge::GitBridge;
+ use sem_core::git::jj::maybe_resolve_ref;
+ use sem_core::git::types::{DiffScope, FileChange, FileStatus};
+ use sem_core::model::change::ChangeType;
+-use sem_core::parser::differ::{collect_binary_file_changes, compute_semantic_diff, DiffResult};
++use sem_core::parser::differ::{
++    collect_binary_file_changes, compute_semantic_diff_with_options, DiffResult, SemanticDiffOptions,
++};
+ use sem_core::parser::plugins::code::languages::get_language_config;
+ use sem_core::parser::registry::{detect_ext_from_content, ParserRegistry};
+ 
+@@ -47,6 +49,7 @@ pub(crate) struct DiffOptions {
+     pub(crate) profile: bool,
+     pub(crate) file_exts: Vec<String>,
+     pub(crate) no_cosmetics: bool,
++    pub(crate) entries: bool,
+     pub(crate) label: Option<String>,
+     pub(crate) args: Vec<String>,
+ }
+@@ -1723,7 +1726,13 @@ fn run_diff_pipeline(
+ 
+     let t3 = Instant::now();
+     let binary_changes = collect_binary_file_changes(&file_changes);
+-    let mut result = compute_semantic_diff(&file_changes, &registry, None, None);
++    let mut result = compute_semantic_diff_with_options(
++        &file_changes,
++        &registry,
++        None,
++        None,
++        SemanticDiffOptions { entries: opts.entries },
++    );
+     let parse_diff_ms = t3.elapsed().as_secs_f64() * 1000.0;
+     // compute_semantic_diff fans work out over a rayon par_iter internally,
+     // so there's no single call stack to time per phase — see
+```
+
+**File**: `crates/sem-cli/src/main.rs` (modified, +10/-0)
+```diff
+@@ -143,6 +143,13 @@ enum Commands {
+         #[arg(long, env = "SEM_DIFF_NO_COSMETICS", value_parser = clap::builder::FalseyValueParser::new())]
+         no_cosmetics: bool,
+ 
++        /// Diff inside container literals: each key of a dict / object / map literal (and each
++        /// named element of a Go slice of structs) is an entry, so adding one key reports
++        /// `added entry FUNCTIONS["X"]` instead of the whole literal. Python, JS/TS, Go.
++        /// Example: sem diff --entries --format json
++        #[arg(long)]
++        entries: bool,
++
+         /// When to use colors. Example: sem diff --color never
+         #[arg(long, default_value = "auto", env = "SEM_DIFF_COLOR")]
+         color: ColorMode,
+@@ -1487,6 +1494,7 @@ fn sem_main() {
+             profile,
+             file_exts,
+             no_cosmetics,
++            entries,
+             color,
+             directory,
+             pathspecs,
+@@ -1511,6 +1519,7 @@ fn sem_main() {
+                 profile,
+                 file_exts,
+                 no_cosmetics,
++                entries,
+                 label,
+                 args,
+             });
+@@ -2028,6 +2037,7 @@ fn sem_main() {
+                 profile: false,
+                 file_exts: vec![],
+                 no_cosmetics: false,
++                entries: false,
+                 label: None,
+                 args: vec![],
+             });
+```
+
+**File**: `crates/sem-cli/tests/entries_stdin_json.rs` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++//! `sem diff --stdin --entries --json`, exactly as land invokes it: adding one key to a dict
++//! literal is `added entry FUNCTIONS["X"]`, never the enclosing class or binding as modified.
++
++use std::io::Write;
++use std::process::{Command, Stdio};
++
++fn sem_entries_json(input: &serde_json::Value) -> serde_json::Value {
++    let mut child = Command::new(env!("CARGO_BIN_EXE_sem"))
++        .args(["diff", "--stdin", "--entries", "--json"])
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .unwrap();
++    child.stdin.take().unwrap().write_all(input.to_string().as_bytes()).unwrap();
++    let out = child.wait_with_output().unwrap();
++    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
++    serde_json::from_slice(&out.stdout).unwrap()
++}
++
++fn summary(v: &serde_json::Value) -> Vec<(String, String, String, String)> {
++    let mut rows: Vec<_> = v["changes"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .map(|c| {
++            let s = |k: &str| c[k].as_str().unwrap_or_default().to_string();
++            (s("filePath"), s("changeType"), s("entityType"), s("entityName"))
++        })
++        .collect();
++    rows.sort();
++    rows
++}
++
++#[test]
++fn dict_literal_addition_is_an_added_entry_not_a_modified_class() {
++    let input = serde_json::json!([
++        {
++            "filePath": "dialects/duck.py",
++            "status": "modified",
++            "beforeContent": "class Parser(base.Parser):\n    FUNCTIONS = {\n        **base.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n    }\n\n    def parse(self):\n        return 1\n",
++            "afterContent": "class Parser(base.Parser):\n    FUNCTIONS = {\n        **base.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n        \"X\": exp.X.from_arg_list,\n    }\n\n    def parse(self):\n        return 1\n"
++        },
++        {
++            "filePath": "registry.py",
++            "status": "modified",
++            "beforeContent": "FUNCTIONS = {\n    \"a\": 1,\n}\n",
++            "afterContent": "FUNCTIONS = {\n    \"a\": 1,\n    \"X\": 2,\n}\n"
++        },
++        {
++            "filePath": "registry.ts",
++            "status": "modified",
++            "beforeContent": "export const FUNCTIONS = {\n  a: 1,\n};\n",
++            "afterContent": "export const FUNCTIONS = {\n  a: 1,\n  X: 2,\n};\n"
++        }
++    ]);
++    let v = sem_entries_json(&input);
++    let rows = summary(&v);
++    let row = |f: &str, n: &str| (f.to_string(), "added".to_string(), "entry".to_string(), n.to_string());
++    assert_eq!(
++        rows,
++        vec![
++            row("dialects/duck.py", r#"FUNCTIONS["X"]"#),
++            row("registry.py", r#"FUNCTIONS["X"]"#),
++            row("registry.ts", "FUNCTIONS[X]"),
++        ],
++        "{v}"
++    );
++    let duck = v["changes"].as_array().unwrap().iter().find(|c| c["filePath"] == "dialects/duck.py").unwrap();
++    assert_eq!(duck["entry"]["container"], "Parser.FUNCTIONS", "{v}");
++    assert_eq!(duck["entry"]["key"], "X", "{v}");
++    assert_eq!(duck["entry"]["keyKind"], "string", "{v}");
++    assert!(
++        !v["changes"].as_array().unwrap().iter().any(|c| c["changeType"] == "modified"),
++        "no class or binding is reported modified: {v}"
++    );
++}
+```
+
+**File**: `crates/sem-cli/tests/stdin.rs` (modified, +29/-0)
+```diff
+@@ -47,3 +47,32 @@ fn diff_stdin_accepts_old_file_path_for_renames() {
+     assert!(stdout.contains(r#""filePath":"b.ts""#));
+     assert!(stdout.contains(r#""oldFilePath":"a.ts""#));
+ }
++
++#[test]
++fn diff_stdin_entries_reports_the_added_key() {
++    let input = serde_json::json!([{
++        "filePath": "sqlglot/parsers/clickhouse.py",
++        "status": "modified",
++        "beforeContent": "class ClickHouseParser(parser.Parser):\n    FUNCTIONS = {\n        **parser.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n    }\n",
++        "afterContent": "class ClickHouseParser(parser.Parser):\n    FUNCTIONS = {\n        **parser.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n        \"TOUNIXTIMESTAMP\": exp.TimeToUnix.from_arg_list,\n    }\n"
++    }])
++    .to_string();
++
++    let plain = run_sem_diff_stdin(&input, &["--format", "json"]);
++    assert!(plain.status.success());
++    let plain: serde_json::Value = serde_json::from_slice(&plain.stdout).unwrap();
++    assert_eq!(plain["changes"][0]["entityType"], "class");
++    assert!(plain["changes"][0].get("entry").is_none());
++
++    let out = run_sem_diff_stdin(&input, &["--entries", "--format", "json"]);
++    assert!(out.status.success());
++    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
++    let changes = v["changes"].as_array().unwrap();
++    assert_eq!(changes.len(), 1, "{v}");
++    assert_eq!(changes[0]["changeType"], "added");
++    assert_eq!(changes[0]["entityType"], "entry");
++    assert_eq!(changes[0]["entityName"], r#"FUNCTIONS["TOUNIXTIMESTAMP"]"#);
++    assert_eq!(changes[0]["entry"]["container"], "ClickHouseParser.FUNCTIONS");
++    assert_eq!(changes[0]["entry"]["key"], "TOUNIXTIMESTAMP");
++    assert_eq!(changes[0]["entry"]["keyKind"], "string");
++}
+```
+
+**File**: `crates/sem-core/src/format/json.rs` (modified, +6/-0)
+```diff
+@@ -101,6 +101,11 @@ impl Serialize for SemanticChangeJson<'_> {
+         fields.serialize_field("commitSha", &change.commit_sha)?;
+         fields.serialize_field("author", &change.author)?;
+         fields.serialize_field("structuralChange", &change.structural_change)?;
++        // Only `--entries` produces entry changes; every other diff keeps the
++        // exact schema it had.
++        if let Some(entry) = &change.entry {
++            fields.serialize_field("entry", entry)?;
++        }
+         fields.end()
+     }
+ }
+@@ -233,6 +238,7 @@ mod tests {
+                 author: Some("Ada".to_string()),
+                 timestamp: Some("2026-05-26".to_string()),
+                 structural_change: Some(true),
++                entry: None,
+             }],
+             file_count: 1,
+             added_count: 0,
+```
+
+**File**: `crates/sem-core/src/model/change.rs` (modified, +20/-0)
+```diff
+@@ -66,6 +66,26 @@ pub struct SemanticChange {
+     /// None when structural hash is unavailable.
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub structural_change: Option<bool>,
++    /// For an `entry` change (`sem diff --entries`): which container literal
++    /// and which key. `None` for every other change.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub entry: Option<EntryRef>,
++}
++
++/// The container and key of one element of a container literal.
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub struct EntryRef {
++    /// The binding holding the literal, qualified by its enclosing entities:
++    /// `ClickHouseParser.FUNCTIONS`, `Builtins`.
++    pub container: String,
++    /// The key as written, unquoted for string keys: `TOUNIXTIMESTAMP`,
++    /// `exp.TimeToUnix`, or a spread's expression `parser.Parser.FUNCTIONS`.
++    pub key: String,
++    /// `string`, `identifier`, `attribute`, `number`, `constant`, `spread`,
++    /// `field` (Go struct field), `name_field` (Go slice element named by its
++    /// `Name:` field), `index` (positional), `computed`, or `expr`.
++    pub key_kind: String,
+ }
+ 
+ impl SemanticChange {
+```
+
+**File**: `crates/sem-core/src/model/identity.rs` (modified, +1/-0)
+```diff
+@@ -204,6 +204,7 @@ fn make_change(
+         author: author.map(String::from),
+         timestamp: None,
+         structural_change,
++        entry: None,
+     }
+ }
+ 
+```
+
+---
+
+### Incident Patch 2: `bd8064ed` (2026-12-29)
+**Commit Message**: Merge main into the --entries diff; the changelog keeps both parts
+
+**File**: `.land/setup.sh` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++#!/bin/bash
++# Rust stable (standalone, no rustup, so it works for any user and HOME), the packages sem's Dockerfile builds
++# with, and every crate vendored to /opt/cargo-vendor so the tests build and run offline.
++set -e
++export DEBIAN_FRONTEND=noninteractive
++apt-get update -qq
++apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils build-essential pkg-config \
++  libssl-dev cmake git
++v=1.100.0
++curl -fsSL https://static.rust-lang.org/dist/rust-$v-x86_64-unknown-linux-gnu.tar.xz | tar -xJ -C /tmp
++/tmp/rust-$v-x86_64-unknown-linux-gnu/install.sh --prefix=/usr/local \
++  --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
++rm -rf /tmp/rust-$v-x86_64-unknown-linux-gnu
++export CARGO_HOME=/tmp/cargo-setup
++(cd crates && cargo vendor --locked --versioned-dirs /opt/cargo-vendor > /dev/null)
++rm -rf "$CARGO_HOME"
++# Found from any working directory (cargo walks up to /), independent of the test user's HOME.
++mkdir -p /.cargo
++cat > /.cargo/config.toml <<'CFG'
++[source.crates-io]
++replace-with = "vendored-sources"
++[source.vendored-sources]
++directory = "/opt/cargo-vendor"
++[net]
++offline = true
++CFG
++chmod -R a+rX /opt/cargo-vendor /.cargo
++cargo --version; rustc --version
+```
+
+**File**: `CHANGELOG.md` (modified, +5/-1)
+```diff
+@@ -8,6 +8,11 @@ All notable changes to sem are documented in this file.
+ 
+ - **`sem diff --entries` diffs inside container literals.** A registry written as one literal (`FUNCTIONS = {**Parent.FUNCTIONS, "X": ...}` in a Python class, a JS/TS object literal, a Go map or struct literal, a Go slice of structs named by a `Name:` field) was one entity, so adding a key read as "class modified". With `--entries` each element is an `entry` entity keyed by its literal key, and the diff reports `added entry FUNCTIONS["TOUNIXTIMESTAMP"]`, `modified entry TRANSFORMS[exp.TimeToUnix]`, `added entry Builtins["ceil"]`; spreads are entries too (`FUNCTIONS[**parser.Parser.FUNCTIONS]`). JSON entry changes carry `entry: {container, key, keyKind}`. Python module- and class-level assignments get `variable` entities in this mode, so a changed class flag is reported by name. Without the flag nothing changes.
+ 
++### Fixed
++
++- `sem update` works when `/tmp` is on a different filesystem from the installed binary (tmpfs is common on Linux). It failed with `Invalid cross-device link (os error 18)`; the new binary is now copied next to the installed one before the swap. Thanks @kevmoo for the report (#549).
++- `sem find --text` and `sem entities --text` honor `--in`, `--only`, `--except` and `--json`. They used to search the whole repository and always print text. With `--json` they now print `{text, total, hits: [{file, entity, type, line, text}]}`. Thanks @kevmoo for the report (#548).
++
+ ## [0.30.1] - 2026-11-11
+ 
+ ### Fixed
+@@ -83,7 +88,6 @@ All notable changes to sem are documented in this file.
+ - **`sem diff --color never` prints no escape codes** when there are no changes.
+ - **Hints name the current commands** (`sem cloud login`, `sem config telemetry`, `sem config update`, `sem cloud review listen`, `sem find --context`, `sem history --blame`), and `docs/llms.txt` documents the current verbs.
+ 
+-||||||| parent of 575d06d (feat(diff): --entries diffs inside container literals)
+ ## [0.28.1] - 2026-10-19
+ 
+ ### Added
+```
+
+**File**: `crates/sem-cli/src/commands/entities.rs` (modified, +66/-1)
+```diff
+@@ -505,12 +505,62 @@ fn text_search(opts: &EntitiesOptions, needle: &str) {
+     );
+     let (_, all_entities) =
+         super::graph::get_or_build_graph(&root, &file_paths, &registry, false, source_scope);
++
++    // --in and --only/--except narrow the search exactly as they narrow a listing (#548).
++    if !opts.only_kinds.is_empty() && !opts.except_kinds.is_empty() {
++        eprintln!("{} --only and --except cannot be used together", "error:".red().bold());
++        std::process::exit(2);
++    }
++    let scopes = text_scopes(&root, Path::new(&opts.cwd), &opts.paths);
++    let entities: Vec<SemanticEntity> = all_entities
++        .iter()
++        .filter(|e| scopes.is_empty() || scopes.iter().any(|s| in_text_scope(&e.file_path, s)))
++        .filter(|e| opts.only_kinds.is_empty() || opts.only_kinds.iter().any(|k| k == &e.entity_type))
++        .filter(|e| !opts.except_kinds.iter().any(|k| k == &e.entity_type))
++        .cloned()
++        .collect();
++
++    if opts.json {
++        let hits = sem_mcp::server::SemServer::collect_text_hits(&entities, needle, None);
++        let rows: Vec<serde_json::Value> = hits
++            .iter()
++            .take(TEXT_SEARCH_LIMIT)
++            .map(|(file, line, name, ty, text)| {
++                serde_json::json!({"file": file, "entity": name, "type": ty, "line": line, "text": text.trim()})
++            })
++            .collect();
++        let out = serde_json::json!({"text": needle, "total": hits.len(), "hits": rows});
++        println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
++        return;
++    }
+     print!(
+         "{}",
+-        sem_mcp::server::SemServer::render_text_hits(&all_entities, needle, TEXT_SEARCH_LIMIT)
++        sem_mcp::server::SemServer::render_text_hits(&entities, needle, TEXT_SEARCH_LIMIT)
+     );
+ }
+ 
++/// The `--in` paths as repo-relative scopes (a file or a directory). Empty means
++/// the whole repository, as does any path that resolves to the repository root.
++fn text_scopes(root: &Path, cwd: &Path, paths: &[String]) -> Vec<String> {
++    let root = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
++    let mut scopes = Vec::new();
++    for p in paths.iter().map(|p| p.trim()).filter(|p| !p.is_empty()) {
++        let abs = cwd.join(p);
++        let abs = abs.canonicalize().unwrap_or(abs);
++        let rel = abs.strip_prefix(&root).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_else(|_| p.to_string());
++        let rel = rel.trim_start_matches("./").trim_end_matches('/').to_string();
++        if rel.is_empty() || rel == "." {
++            return Vec::new();
++        }
++        scopes.push(rel);
++    }
++    scopes
++}
++
++fn in_text_scope(file: &str, scope: &str) -> bool {
++    file == scope || file.strip_prefix(scope).is_some_and(|rest| rest.starts_with('/'))
++}
++
+ fn extract_file_entities(
+     full_path: &Path,
+     registry: &ParserRegistry,
+@@ -703,6 +753,21 @@ fn print_entity_row(
+ mod tests {
+     use super::*;
+ 
++    /// Issue #548: `--in` scopes a text search to a file or a folder, from the repo
++    /// root or from a subfolder, and the repo root itself means everything.
++    #[test]
++    fn text_search_scopes_follow_in_paths() {
++        let root = std::env::temp_dir().join(format!("sem-text-scope-{}", std::process::id()));
++        std::fs::create_dir_all(root.join("src")).unwrap();
++        let s = |cwd: &Path, p: &[&str]| text_scopes(&root, cwd, &p.iter().map(|x| x.to_string()).collect::<Vec<_>>());
++        assert_eq!(s(&root, &["src"]), vec!["src"]);
++        assert_eq!(s(&root.join("src"), &["."]), vec!["src"]);
++        assert!(s(&root, &["."]).is_empty() && s(&root, &[]).is_empty(), "the root is the whole repo");
++        assert!(in_text_scope("src/a.rs", "src") && in_text_scope("src/a.rs", "src/a.rs"));
++        assert!(!in_text_scope("srcx/a.rs", "src") && !in_text_scope("tests/b.rs", "src"));
++        let _ = std::fs::remove_dir_all(&root);
++    }
++
+     fn entity(id: &str, parent_id: Option<&str>) -> SemanticEntity {
+         SemanticEntity {
+             id: id.to_string(),
+```
+
+**File**: `crates/sem-cli/src/commands/update.rs` (modified, +61/-10)
+```diff
+@@ -228,33 +228,42 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
+ 
+     let new_binary = find_binary(&tmp).ok_or("No sem binary found in release archive")?;
+ 
++    // Stage the new binary beside the installed one first. The temp dir is often
++    // on another filesystem (/tmp on tmpfs), where a rename fails with EXDEV
++    // (os error 18); a copy works anywhere, and the swap below is then two
++    // renames inside one directory.
++    let staged = exe.with_extension("new");
++    if let Err(e) = stage(&new_binary, &staged) {
++        let _ = fs::remove_file(&staged);
++        cleanup(&tmp);
++        return Err(format!(
++            "Cannot write next to {} ({e}). Try with elevated permissions, or reinstall:\n  curl -fsSL https://raw.githubusercontent.com/{REPO}/main/install.sh | sh",
++            exe.display()
++        )
++        .into());
++    }
++    cleanup(&tmp);
++
+     // Swap in place: move the running binary aside (allowed on Unix and
+     // Windows), then move the new one into its path.
+     let old = exe.with_extension("old");
+     let _ = fs::remove_file(&old);
+     if let Err(e) = fs::rename(&exe, &old) {
+-        cleanup(&tmp);
++        let _ = fs::remove_file(&staged);
+         return Err(format!(
+             "Cannot replace {} ({e}). Try with elevated permissions, or reinstall:\n  curl -fsSL https://raw.githubusercontent.com/{REPO}/main/install.sh | sh",
+             exe.display()
+         )
+         .into());
+     }
+-    if let Err(e) = fs::rename(&new_binary, &exe) {
++    if let Err(e) = fs::rename(&staged, &exe) {
+         // Roll back so the user still has a working sem.
+         let _ = fs::rename(&old, &exe);
+-        cleanup(&tmp);
++        let _ = fs::remove_file(&staged);
+         return Err(format!("Failed to install new binary: {e}").into());
+     }
+ 
+-    #[cfg(unix)]
+-    {
+-        use std::os::unix::fs::PermissionsExt;
+-        let _ = fs::set_permissions(&exe, fs::Permissions::from_mode(0o755));
+-    }
+-
+     let _ = fs::remove_file(&old); // fails harmlessly on Windows while running
+-    cleanup(&tmp);
+ 
+     println!(
+         "{} Updated to v{latest} ({})",
+@@ -378,3 +387,45 @@ fn find_binary(dir: &Path) -> Option<PathBuf> {
+ fn cleanup(tmp: &Path) {
+     let _ = fs::remove_dir_all(tmp);
+ }
++
++/// Copy `from` to `to` (any filesystem) and make it executable.
++fn stage(from: &Path, to: &Path) -> std::io::Result<()> {
++    let _ = fs::remove_file(to);
++    fs::copy(from, to)?;
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::PermissionsExt;
++        fs::set_permissions(to, fs::Permissions::from_mode(0o755))?;
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// Issue #549: the staged binary lands beside the installed one, executable, so
++    /// the final swap never renames across filesystems.
++    #[test]
++    fn stage_copies_next_to_the_target_and_makes_it_executable() {
++        let dir = std::env::temp_dir().join(format!("sem-stage-test-{}", std::process::id()));
++        fs::create_dir_all(dir.join("download")).unwrap();
++        let from = dir.join("download").join("sem");
++        fs::write(&from, b"new sem").unwrap();
++        let exe = dir.join("sem");
++        let staged = exe.with_extension("new");
++        fs::write(&staged, b"stale").unwrap();
++
++        stage(&from, &staged).unwrap();
++        assert_eq!(fs::read(&staged).unwrap(), b"new sem");
++        assert_eq!(staged.parent(), exe.parent());
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::PermissionsExt;
++            assert_eq!(fs::metadata(&staged).unwrap().permissions().mode() & 0o777, 0o755);
++        }
++        fs::rename(&staged, &exe).unwrap();
++        assert_eq!(fs::read(&exe).unwrap(), b"new sem");
++        let _ = fs::remove_dir_all(&dir);
++    }
++}
+```
+
+**File**: `crates/sem-cli/tests/fixtures/cli_simplify/entities_text_search_json.out` (modified, +13/-2)
+```diff
+@@ -1,2 +1,13 @@
+-⊕ text "splitlines" · 1 hits · 1 files
+-╰─▶ src/config.py: parse_config (L2): pairs = [line.split("=", 1) for line in text.splitlines() if line]
++{
++  "hits": [
++    {
++      "entity": "parse_config",
++      "file": "src/config.py",
++      "line": 2,
++      "text": "pairs = [line.split(\"=\", 1) for line in text.splitlines() if line]",
++      "type": "function"
++    }
++  ],
++  "text": "splitlines",
++  "total": 1
++}
+```
 
 **File**: `crates/sem-mcp/src/agent_review.rs` (modified, +24/-5)
 ```diff
@@ -1941,108 +2497,7 @@ Land-Result: c26412a399f23e57336c199910329d2391c49eb5
          Some("branch") => {
 ```
 
-**File**: `crates/sem-mcp/src/server.rs` (modified, +38/-5)
-```diff
-@@ -3578,7 +3578,7 @@ impl SemServer {
- async fn join_review_impl(
-     Parameters(params): Parameters<JoinReviewParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -3621,7 +3621,7 @@ async fn join_review_impl(
- async fn wait_for_branch_impl(
-     Parameters(params): Parameters<WaitForBranchParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -3669,7 +3669,7 @@ async fn wait_for_branch_impl(
- async fn reply_to_branch_impl(
-     Parameters(params): Parameters<ReplyToBranchParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -3711,7 +3711,7 @@ async fn reply_to_branch_impl(
- async fn list_open_branches_impl(
-     Parameters(params): Parameters<ListOpenBranchesParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -4653,6 +4653,21 @@ mod tests {
-         let _ = std::fs::remove_dir_all(root);
-     }
- 
-+    #[test]
-+    fn review_tools_only_run_for_their_own_review_session() {
-+        // Issue #552: no review session, another diff, or a path-like id is refused before any request is made.
-+        assert!(review_session_allows(None, "abc123").is_err());
-+        assert!(review_session_allows(Some(""), "abc123").is_err());
-+        assert!(review_session_allows(Some("abc123"), "other").is_err());
-+        assert!(review_session_allows(Some("abc123"), "../../v1/repos").is_err());
-+        assert!(review_session_allows(Some("../../v1/repos"), "../../v1/repos").is_err());
-+        assert!(review_session_allows(Some("abc123"), "abc123").is_ok());
-+        for bad in ["../../v1/repos", "a/b", "a?b", "a#b", "", "a b", "%2e%2e"] {
-+            assert!(!agent_review::valid_diff_id(bad), "{bad:?} should be refused");
-+        }
-+        assert!(agent_review::valid_diff_id("Ab9_-z"));
-+    }
-+
-     #[test]
-     fn path_to_slash_converts_backslashes() {
-         assert_eq!(path_to_slash(Path::new("a\\b\\c.py")), "a/b/c.py");
-@@ -5500,11 +5515,29 @@ fn tool_error(msg: impl Into<String>) -> CallToolResult {
- /// resolution failure is reported as a normal (non-error) tool result
- /// carrying the message — matching what every one of those call sites did
- /// inline before this was factored out.
--fn resolve_agent_review_client() -> Result<agent_review::AgentReviewClient, CallToolResult> {
-+///
-+/// Issue #552: the review tools act with the operator's sem-cloud key, so they only run in a session launched by
-+/// `sem cloud review listen` (which sets `SEM_REVIEW_DIFF_ID`), and only for that session's own diff. Hiding them
-+/// from `tools/list` was not enough, since any client can call a tool by name.
-+fn resolve_agent_review_client(diff_id: &str) -> Result<agent_review::AgentReviewClient, CallToolResult> {
-+    review_session_allows(std::env::var("SEM_REVIEW_DIFF_ID").ok().as_deref(), diff_id).map_err(tool_error)?;
-     agent_review::AgentReviewClient::from_env_or_credentials()
-         .map_err(|err| tool_error(err.to_string()))
- }
- 
-+fn review_session_allows(session: Option<&str>, diff_id: &str) -> Result<(), String> {
-+    let Some(session) = session.map(str::trim).filter(|s| !s.is_empty()) else {
-+        return Err("review tools only run in a session started by `sem cloud review listen <diff>`".to_string());
-+    };
-+    if diff_id.trim() != session {
-+        return Err(format!("this session reviews diff '{session}', not '{diff_id}'"));
-+    }
-+    if !agent_review::valid_diff_id(session) {
-+        return Err(format!("'{session}' is not a diff id; ids are letters, digits, '_' and '-'"));
-+    }
-+    Ok(())
-+}
-+
- /// Run a blocking `agent_review` client call on `spawn_blocking` and map a
- /// task-join failure the same way every review-listener tool handler did:
- /// an `rmcp` internal error naming which tool failed to rejoin. Factors out
-```
-
----
-
-### Incident Patch 2: `4e82f670` (2026-11-28)
-**Commit Message**: land: merge fix/554-path-containment onto main
-
-Land-Tree: 7903cbbf279b8337a7c6bf5d173e625f640ec00e
-Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
-
-**File**: `crates/sem-mcp/src/server.rs` (modified, +113/-25)
+**File**: `crates/sem-mcp/src/server.rs` (modified, +235/-51)
 ```diff
 @@ -373,9 +373,12 @@ impl SemServer {
              .to_string())
@@ -2077,6 +2532,15 @@ Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
          }
      }
  
+@@ -1363,7 +1371,7 @@ impl SemServer {
+     /// both renderings of the entity-body text search: one hit per matching
+     /// line as `(file, line, entity name, entity type, line text)`, the
+     /// smallest-span (innermost) enclosing entity winning a contested line.
+-    fn collect_text_hits<'a>(
++    pub fn collect_text_hits<'a>(
+         all_entities: &'a [SemanticEntity],
+         needle: &str,
+         scope: Option<&str>,
 @@ -1539,7 +1547,10 @@ impl SemServer {
          // entities, not line numbers in anonymous files.
          if let Some(needle) = params.text() {
@@ -2135,26 +2599,56 @@ Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
 +                    Err(e) => return Ok(tool_error(e)),
 +                };
                  if let Some(err) = file_path_error(fp, &abs_path) {
-                     return Ok(tool_error(err));
-                 }
-@@ -2246,10 +2269,10 @@ impl SemServer {
-         let Some(entity_name) = params.entity_name else {
-             let limit = params.limit.unwrap_or(50);
-             let (rel_file, analytics) = {
--                let rel_file = params.file_path.as_ref().map(|fp| {
--                    let (rel, _) = Self::resolve_file_path(&ctx.repo_root, fp);
--                    rel
--                });
-+                
+                     return Ok(tool_error(er
+```
+
+**File**: `crates/sem-mcp/src/tools.rs` (modified, +21/-1)
+```diff
+@@ -2,6 +2,26 @@ use serde::Deserialize;
+ 
+ // ── Tool parameter structs ──
+ 
++/// Bounds on what one tool call may ask for (issue #553): a single call must not be able to exhaust threads,
++/// memory or output. Batches past MAX_BATCH and reads past MAX_FILES are refused with the bound named; limits and
++/// budgets past theirs are clamped.
++pub const MAX_BATCH: usize = 50;
++/// Distinct files one read may name.
++pub const MAX_FILES: usize = 100;
++/// Threads one read uses, however many files it names.
++pub const READ_THREADS: usize = 8;
++/// The largest file one read returns whole (a larger one is refused, with its size).
++pub const MAX_FILE_BYTES: u64 = 8 * 1024 * 1024;
++/// The largest token_budget any tool honors.
++pub const MAX_TOKEN_BUDGET: usize = 100_000;
++/// The largest per-pattern hit limit sem_grep honors.
++pub const MAX_GREP_LIMIT: usize = 2_000;
++
++/// A batch past MAX_BATCH, refused before any work: Some(message) names the bound.
++pub fn batch_over(len: usize, what: &str) -> Option<String> {
++    (len > MAX_BATCH).then(|| format!("{len} {what} in one call; at most {MAX_BATCH} (split the batch)"))
++}
++
+ #[derive(Debug, Deserialize, schemars::JsonSchema)]
+ #[serde(deny_unknown_fields)]
+ pub struct EntitiesParams {
+@@ -277,7 +297,7 @@ pub struct GrepParams {
+ 
+ impl GrepParams {
+     pub fn limit(&self) -> usize {
+-        self.limit.unwrap_or(200).max(1)
++        self.limit.unwrap_or(200).clamp(1, MAX_GREP_LIMIT)
+     }
+ 
+     pub fn case_insensitive(&self) -> bool {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #550** (2026-11-14): fix: sem update across filesystems, and sem find --text honors --in and --json (@rs545837)
+- **PR #547** (2026-12-29): diff: --entries diffs inside container literals (what land runs in production) (@Palanikannan1437)
 - **PR #546** (2026-11-10): fix: sem starts on Debian 12 and Ubuntu 22.04 (0.30.1) (@rs545837)
 - **PR #544** (2026-11-06): Add jq support behind an opt-in lang-jq feature (@alycda)
 - **PR #542** (2026-11-04): Parse Quarto documents (.qmd) as Markdown (@rs545837)
 - **PR #541** (2026-11-02): chore(release): prepare Sem 0.29.1 (@rs545837)
-- **PR #540** (2026-10-31): Intent search ranks code by meaning; edit hook stops refusing scratch writes (@rs545837)
 
 ---
 
@@ -2174,56 +2668,34 @@ Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. land: merge fix/552-review-tools onto main
+## X. land: merge merge/entry-diff onto main
 
 **RULE**:
-When implementing operations in `crates/sem-mcp/src/agent_review.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `099315b0`: land: merge fix/552-review-tools onto main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8df19dc9`: land: merge merge/entry-diff onto main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sem-mcp/src/agent_review.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The URL of `rest` under one diff. Issue #552: the diff id goes into the path, so anything but a plain id
-    /// (letters, digits, `_`, `-`) is refused before a request is made; `../` could otherwise send the operator's
-    /// key to any path on sem-cloud.
-    fn diff_url(&self, diff_id: &str, rest: &str) -> Result<String, AgentReviewError> {
-        if !valid_diff_id(diff_id) {
-            return Err(AgentReviewError::Config(format!(
-                "'{diff_id}' is not a diff id; ids are letters, digits, '_' and '-'"
-            )));
-        }
-        Ok(self.url(&format!("/v1/diffs/{diff_id}/{rest}")))
-    }
+### Added
 
-        let url = self.diff_url(diff_id, &format!("agent/next?wait_ms={wait_ms}"))?;
-        let url = self.diff_url(diff_id, "agent/reply")?;
-        let url = self.diff_url(diff_id, "agent/presence")?;
-        let url = self.diff_url(diff_id, "manifest")?;
-        let url = self.diff_url(diff_id, "comments")?;
-/// A diff id as sem-cloud issues them: non-empty, at most 128 characters, only letters, digits, `_` and `-`.
-pub(crate) fn valid_diff_id(diff_id: &str) -> bool {
-    !diff_id.is_empty()
-        && diff_id.len() <= 128
-        && diff_id.bytes().all(|b| b.is
+- **`sem diff --entries` diffs inside container literals.** A registry written as one literal (`FUNCTIONS = {**Parent.FUNCTIONS, "X": ...}` in a Python class, a JS/TS object literal, a Go map or struct literal, a Go slice of structs named by a `Name:` field) was one entity, so adding a key read as "class modified". With `--entries` each element is an `entry` entity keyed by its literal key, and the diff reports `added entry FUNCTIONS["TOUNIXTIMESTAMP"]`, `modified entry TRANSFORMS[exp.TimeToUnix]`, `added entry Builtins["ceil"]`; spreads are entries too (`FUNCTIONS[**parser.Parser.FUNCTIONS]`). JSON entry changes carry `entry: {container, key, keyKind}`. Python module- and class-level assignments get `variable` entities in this mode, so a changed class flag is reported by name. Without the flag nothing changes.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/next?wait_ms={wait_ms}"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/reply"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/presence"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/manifest"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/comments"));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `099315b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8df19dc9` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

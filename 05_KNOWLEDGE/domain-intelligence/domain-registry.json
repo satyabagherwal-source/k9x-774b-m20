@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T14:58:37.848Z",
-  "total_records": 4986,
+  "last_updated": "2026-12-29T15:14:08.442Z",
+  "total_records": 4988,
   "domains": {
     "A": {
       "total": 62,
@@ -2007,7 +2007,7 @@
       ]
     },
     "G": {
-      "total": 724,
+      "total": 726,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2732,7 +2732,9 @@
         "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-core-invariants",
         "domain_intelligence-architecture-intelligence-xingkongliang-skills-manager-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-chrisbanes-skills-core-invariants",
-        "domain_intelligence-architecture-intelligence-chrisbanes-skills-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-chrisbanes-skills-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants",
+        "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants"
       ]
     },
     "H": {
@@ -18749,8 +18751,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "327a60a1fc42b7127b50a4de364637e438d5d444c638836666e57cce9ab3a195",
-      "created_at": "2026-12-29T13:54:20.490Z"
+      "content_hash": "2968413ff3bbc02e2cc0bbf56964e5e4195656baa897962d8c378aaec8148b89",
+      "created_at": "2026-12-29T15:13:38.400Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18809,8 +18811,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "263f30b31d0a29cce85ac3740fd71c852dce6bdf2f3182deaedd70959224f3fb",
-      "created_at": "2026-12-29T13:55:07.044Z"
+      "content_hash": "aaaaf692e34cefbac02549ac26975e439fc54f7df1fbd17484f1e631e45be4f7",
+      "created_at": "2026-12-29T15:14:08.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -45548,8 +45550,8 @@
       "title": "Technical Construction Intelligence: Ataraxy-Labs/sem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ataraxy-labs-sem-technical-construction-intelligence-ataraxy-labs-sem-core-invar.md",
       "repository": "Ataraxy-Labs/sem",
-      "content_hash": "479d3ba819194171ae7a4f962cf2b7c4872deca113969d257f7867fb523d30a1",
-      "created_at": "2026-11-29T06:50:21.569Z"
+      "content_hash": "1c2ec9b8e51a6e92ac6b6412c42bd2279a9af88cadb1f3da09e8970ab9cb2827",
+      "created_at": "2026-12-29T15:13:54.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-ataraxy-labs-sem-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ataraxy-labs-sem-learnings-core-invariants",
@@ -45557,8 +45559,8 @@
       "title": "Technical Construction Intelligence: ataraxy-labs-sem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ataraxy-labs-sem-learnings-technical-construction-intelligence-ataraxy-labs-sem-.md",
       "repository": "ataraxy-labs-sem-learnings",
-      "content_hash": "7e7d4552805e9c35108b4ce0d67fad00b31c466c9ff6b0c9e0b9a96564665513",
-      "created_at": "2026-11-24T19:36:17.672Z"
+      "content_hash": "a0c3278c7105eee1fe110655c8bc3b9efb1ca773732186a9153f42119463ffb8",
+      "created_at": "2026-12-29T15:13:59.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-inkling-2-mini-abliterated-gguf-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-inkling-2-mini-abliterated-gguf-core-",
@@ -90930,6 +90932,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T13:55:04.502Z"
+    },
+    "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: RDFLib/pySHACL Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rdflib-pyshacl-architecture-intelligence-rdflib-pyshacl-core-invariants.md",
+      "repository": "RDFLib/pySHACL",
+      "content_hash": "74384495d9ef379f60500b1dba44994bfa11448e6773117267355a8aad8071db",
+      "created_at": "2026-12-29T15:13:29.639Z"
+    },
+    "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: rdflib-pyshacl-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rdflib-pyshacl-learnings-architecture-intelligence-rdflib-pyshacl-learnings-core.md",
+      "repository": "rdflib-pyshacl-learnings",
+      "content_hash": "a43ab0547d18b4c92a83fd77e5b2b7c222602c8bfc46a8e2b8c2eeac64b109a1",
+      "created_at": "2026-12-29T15:14:05.295Z"
     }
   }
 }

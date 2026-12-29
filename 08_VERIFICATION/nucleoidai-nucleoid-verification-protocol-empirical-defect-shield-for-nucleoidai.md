@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "ff49554d",
+  "source_version": "05e2f715",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T11:02:54.228Z",
+  "timestamp": "2026-12-29T15:13:37.960Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `ff49554d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T11:02:54.228Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `05e2f715`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T15:13:37.960Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `ff49554d`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `05e2f715`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T11:02:51.753Z  
+> **Harvest Timestamp**: 2026-12-29T15:13:35.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,48 +926,383 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff49554d` (2026-12-29)
-**Commit Message**: Update table headers and examples in README.md
+### Incident Patch 1: `05e2f715` (2026-12-29)
+**Commit Message**: Add ARC dataset for puzzle ba26e723
 
-**File**: `README.md` (modified, +3/-11)
+The dataset annotates the puzzle's five original training pairs and its
+test pair with one world model. Each input is a strip with a toothed
+band of one color, and in the output every third column of the band has
+color 6, counted from the left edge. The object is the whole band. The
+rules name the columns that change, by a slice that takes every third
+one, and their new color.
+
+- arc/dataset/dataset.ba26e723.json: 6 pairs with 6 instances, canvas
+  EXACT, no quote and no validation rule.
+- arc/README.md: its paragraphs and the counts that go with them.
+- arc/dataset.pdf: regenerated, 79 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: ba26e723 is the default puzzle.
+- arc/arc.ebnf: the step of a slice may also go forward.
+- arc/docs/ARC-NUC-ba26e723.md: the progress record.
+
+All 1,115 programs derive from the dataset grammar, and each of its 101
+narrowings refuses one. The dataset needs no Nucleoid enhancement. The
+Rejected NUC 279 already proposes the bare spellings of the quotes in
+the other datasets, so the round started no NUC.
+
+The scored run of agentic with OpenCode ended with exit 
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -62,10 +62,9 @@
-   <table>
-     <thead>
-       <tr>
--        <th width="240">Python</th>
--        <th width="240">TypeScript</th>
-+        <th width="240">Python Style</th>
-         <th width="240">Minimum-Token</th>
--        <th width="240">Native Language</th>
-+        <th width="240">Formal Language</th>
-       </tr>
-     </thead>
-     <tbody>
-@@ -76,13 +75,6 @@
-             $Human.mortal = true<br /><br />
-             socrates = Human("Socrates")
-         </td>
--        <td align="left" valign="top">
--            class Human(name: string) {<br />
--            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
--            }<br /><br />
--            $Human.mortal = true<br /><br />
--            socrates = new Human("Socrates")
--        </td>
-         <td align="left" valign="top">
-             class Human(name:string)<br /><br />
-             $Human.mortal = true<br /><br />
-@@ -98,7 +90,7 @@
-   </table>
- </div>
- <div align="center">
--  ...or Kotlin style, Rust style or mix of them
-+  ...or TypeScript style, Kotlin style or mix of them
- </div>
+@@ -115,6 +115,7 @@ env:
+     e179c5f4
+     239be575
+     d406998b
++    ba26e723
  
- <br/>
+ defaults:
+   run:
 ```
+
+**File**: `arc/README.md` (modified, +73/-19)
+```diff
+@@ -694,7 +694,7 @@ constructor argument may hold a single item, as the `joints` of the first piece
+ of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
+ in `dataset.f2829549.json`.
+ 
+-This paragraph holds for thirty-five of the 78 datasets; the next ones describe
++This paragraph holds for thirty-five of the 79 datasets; the next ones describe
+ `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
+ `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
+@@ -708,8 +708,9 @@ This paragraph holds for thirty-five of the 78 datasets; the next ones describe
+ `dataset.1e0a9b12.json`, `dataset.67e8384a.json`, `dataset.6430c8c4.json`,
+ `dataset.99b1bc43.json`, `dataset.ce4f8723.json`, `dataset.93b581b8.json`,
+ `dataset.99fa7670.json`, `dataset.bd4472b8.json`, `dataset.f25ffba3.json`,
+-`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json` and
+-`dataset.d406998b.json`, whose rules select the kind.
++`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json`,
++`dataset.d406998b.json` and `dataset.ba26e723.json`, whose rules select the
++kind.
+ Every class takes `kind: str = 'default'` first. The constructor starts with
+ `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
+ `volume` and any descriptive properties in parameter order. The default names
+@@ -1355,12 +1356,16 @@ validation rule holds it against numbers that the solver measures.
+ `dataset.d406998b.json`, of the same day, selects its one kind with the
+ statement of `dataset.a416b8f3.json`, but reads the width without `@first`,
+ because no rule changes it. The columns to recolor are counted from the grid's
+-right edge, so a chain, or any part of one, only has to end on its canvas. No
+-other dataset selects its kinds by rule.
++right edge, so a chain, or any part of one, only has to end on its canvas.
++
++`dataset.ba26e723.json`, of the same day, selects its one kind with that
++statement too, word for word. It counts the columns from the grid's left edge,
++but its list covers the whole grid as well, so a figure, or any part of one,
++only has to end on its canvas. No other dataset selects its kinds by rule.
+ 
+ A dataset has a validation rule only when its transformation depends on an
+ assumption that a correctly measured object can still break. Thirty-five of the
+-78 datasets have one. It opens their `declarations` as a class-level `if`
++79 datasets have one. It opens their `declarations` as a class-level `if`
+ without a kind guard and throws when an input object breaks the assumption; only
+ in `dataset.746b3537.json`, `dataset.4c4377d9.json`, `dataset.49d1d64f.json`,
+ `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.d23f8c26.json`,
+@@ -1414,7 +1419,7 @@ per input cell, `dataset.0520fde7.json`, `dataset.44f52bb0.json` and
+ entry of `holes` for each cell of its panel that a figure leaves empty. The
+ solver measures `volume` from the object's cells but cannot measure these lists.
+ 
+-The other forty-three datasets, the four genesis datasets among them, have no
++The other forty-four datasets, the four genesis datasets among them, have no
+ validation rule, because a check there would state no such assumption. At the
+ user's request, a dataset never gets a rule merely to have one. A check that
+ could never fail is left out: the solver measures `x`, `y`, `width`, `height`
+@@ -1428,7 +1433,7 @@ for an object of another kind, which otherwise keeps its input state or, as
+ transforms each object on its own needs no relation between objects, and a
+ property that no rule reads needs no bound.
+ 
+-`dataset.27a28665.json`, one of these forty-three, has a kind validation
++`dataset.27a28665.json`, one of these forty-four, has a kind validation
+ instead, since 24-Dec-2026. It is the second step of the user's idea to
+ verify a description without its pixels, begun on this dataset, as the first
+ step was: the model says what an object has, the rules decide what it
+@@ -1590,15 +1595,15 @@ conditional value in `dataset.746b3537.json`, `dataset.4c4377d9.json`,
+ `dataset.8d5021e8.json`, `dataset.62c24649.json`, `dataset.7fe24cdd.json`,
+ `dataset.d13f3404.json`, `dataset.1e0a9b12.json`, `dataset.67e8384a.json`,
+ `dataset.93b581b8.json`, `dataset.99fa7670.json`, `dataset.f25ffba3.json`,
+-`dataset.a3df8b1e.json`, `dataset.e179c5f4.json`, `dataset.239be575.json` and
+-`dataset.d406998b.json`, all three in `dataset.d511f180.json`,
+-`dataset.9dfd6313.json`, `dataset.d23f8c26.json`, `dataset.f76d97a5.json`,
+-`dataset.3618c87e.json`, `dataset.662c240a.json`, `dataset.f2829549.json`,
+-`dataset.67385a82.json`, `dataset.7b7f7511.json`, `dataset.8e5a5113.json`,
+-`dataset.1b2d62fb.json`, `dataset.bdad9b1f.json`, `dataset.6430c8c4.json`,
+-`dataset.99b1bc43.json`, `dataset.ce4f8723.json` and `dataset.bd4472b8.json` and
+-all four in `dataset.d4469b4b.json` are bare words, which
+-[NUC 94](../docs/nuc
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "d406998b",
++  "puzzle_id": "ba26e723",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/arc.ebnf` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ noun                 ::= 'min' | 'max' | 'mode'
+ postfix              ::= primary ( version | member | subscript | call )*
+ version              ::= '@first'
+ member               ::= '.' NAME
+-subscript            ::= '[' ( ( ':' ',' )? expression | ':' ':' '-' INTEGER ) ']'
++subscript            ::= '[' ( ( ':' ',' )? expression | ':' ':' '-'? INTEGER ) ']'
+ call                 ::= '(' expression? ')'
+ primary              ::= quantified
+                        | definiteDescription
+```
+
+**File**: `arc/dataset/dataset.ba26e723.json` (added, +190/-0)
+```diff
+@@ -0,0 +1,190 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
++  "declarations": [
++    "$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width else unknown",
++    "if $Object.kind is l9100:\n    $Object.recolored_columns is (0..<canvas_width)[::3]\n    $Object.new_color is 6\nelse:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "EXACT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
++        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
++      ],
++      "output_matrix": [
++        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0],
++        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6],
++        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6]
++      ],
++      "instances": [
++        {
++          "instance_name": "o16c367079811",
++          "input_instance_matrix": [
++            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
++            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
++          ],
++          "output_instance_matrix": [
++            [6, 0, 4, 0, 4, 0, 6, 0, 4, 0],
++            [6, 4, 4, 6, 4, 4, 6, 4, 4, 6],
++            [0, 4, 0, 6, 0, 4, 0, 4, 0, 6]
++          ],
++          "implementation": "o16c367079811 is Object(x=0, y=0, width=10, height=3, orientation=0, volume=20)",
++          "input_value": {"height":3,"id":"o16c367079811","orientation":0,"volume":20,"width":10,"x":0,"y":0},
++          "output_value": {"height":3,"id":"o16c367079811","kind":"l9100","new_color":6,"orientation":0,"recolored_columns":[0,3,6,9],"volume":20,"width":10,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
++        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
++      ],
++      "output_matrix": [
++        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0],
++        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
++        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4]
++      ],
++      "instances": [
++        {
++          "instance_name": "o7fdb0d5210e1",
++          "input_instance_matrix": [
++            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0],
++            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4]
++          ],
++          "output_instance_matrix": [
++            [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0],
++            [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
++            [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4]
++          ],
++          "implementation": "o7fdb0d5210e1 is Object(x=0, y=0, width=11, height=3, orientation=0, volume=22)",
++          "input_value": {"height":3,"id":"o7fdb0d5210e1","orientation":0,"volume":22,"width":11,"x":0,"y":0},
++          "output_value": {"height":3,"id":"o7fdb0d5210e1","kind":"l9100","new_color":6,"orientation":0,"recolored_columns":[0,3,6,9],"volume":22,"width":11,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
++        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
++      ],
++      "output_matrix": [
++        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4],
++        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
++        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "oca13d229f4f3",
++          "input_instance_matrix": [
++            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
++            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
++          ],
++          "output_instance_matrix": [
++            [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4],
++            [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4],
++            [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0]
++          ],
++          "implementation": "oca13d229f4f3 is Object(x=0, y=0, width=11, height=3, orientation=0, volume=22)",
++          "input_value": {"height":3,"id":"oca13d229f4f3","orientation":0,"volume":22,"width":11,"x":0,"y":0},
++          "output_value": {"height":3,"id":"oca13d229f4f3","kind":"l9100","new_color":6,"orientation":0,"recolored_columns":[0,3,6,9],"volume":22,"width":11,"x":0,"y":0}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
++        [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++        [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
++      ],
++      "output_matrix": [
++        [6, 0, 4, 0, 4, 0, 6, 0, 4, 0, 4, 0, 6],
++        [6, 4, 4, 6, 4, 4, 6, 4, 4, 6, 4, 4, 6],
++        [0, 4, 0, 6, 0, 4, 0, 4, 0, 6, 0, 4, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "oc09a3b031f1d",
++          "input_instance_matrix": [
++            [4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4],
++            [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
++            [0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0]
++          ],
++          "output_instance_matrix": [
++            [6, 0, 4, 0, 4, 0, 6, 0, 4
+```
+
+**File**: `arc/docs/ARC-NUC-ba26e723.md` (added, +217/-0)
+```diff
+@@ -0,0 +1,217 @@
++# ARC-NUC-ba26e723 -- Every Third Column Recolored from the Left
++
++Progress record for ARC training puzzle `ba26e723`: its instruction dataset, the
++solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/ba26e723.json`](../data/training/ba26e723.json) |
++| Instruction dataset | [`dataset.ba26e723.json`](../dataset/dataset.ba26e723.json): the puzzle's 5 original training pairs and its test pair, 6 band instances, one per pair; one rule selects the object's only kind; committed with this record |
++| Output canvas | `EXACT` |
++| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the integer ranges of [NUC 148](../../docs/nuc-0148.md), the stepped slices of [NUC 125](../../docs/nuc-0125.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), and the conditional words of [NUC 94](../../docs/nuc-0094.md); this dataset holds no quote, and the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the others, so no quote-free NUC was started |
++| Solver changes | None applied; two are suggested, not applied: compare a drawing with the columns its state lists, and refuse a drawing that lacks a color its state names |
++| Solver runs | 11 local runs of `agentic` on 29-Dec-2026 (UTC): the scored run and 7 of the 10 further runs ended with a difference of 1, and 3 further runs are exact matches |
++| Updated | 29-Dec-2026 |
++
++## Puzzle
++
++Each training input is a strip of 3 rows and 10 to 14 columns. One toothed band
++of color 4 fills it from edge to edge: a full middle row with a tooth in every
++column, up and down by turns. In the output, every third column of the band has
++color 6, counted from the left edge and starting with the first one. Everything
++else stays as it is.
++
++`/arc-dataset` chose this puzzle by default, among the 326 training puzzles
++other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
++training matrix has the fewest cells, 42.
++
++## Gestalt overview
++
++- **Whole grid.** An input is a flat strip with one toothed band in one color.
++  The output shows the same band with a stripe of a second color in every third
++  column.
++- **Figures.** One band per grid. All its cells touch.
++- **Relations.** The band spans the canvas and has two cells in every column.
++  The stripes start at the left edge of the canvas. Neither the right edge nor
++  the teeth decide where they fall.
++- **Change.** Place, shape, and size stay. Every third column changes its color.
++- **World model.** One object per grid, the whole band. That is the figure seen
++  first, so nothing finer is needed.
++
++## Dataset
++
++The dataset holds the five original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. An
++object is the whole band. It takes the standard entries without `kind`, and
++nothing else:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
++
++$Object.kind is l9100 if canvas_width >= $Object.x + $Object.width else unknown
++
++if $Object.kind is l9100:
++    $Object.recolored_columns is (0..<canvas_width)[::3]
++    $Object.new_color is 6
++else:
++    $Object.volume is 0
++```
++
++The rules follow the user's order for a world model: the model states only an
++object's properties, the rules decide its kind from them, and only then does the
++kind transform the object.
++
++- **Kind.** There is only one, for an object that ends on its canvas, selected
++  by the statement of
++  [`dataset.d406998b.json`](../dataset/dataset.d406998b.json). Every measured
++  object does. The condition only catches a description that leaves out `x` or
++  the width.
++- **Columns.** The slice takes every third column of the grid, from the first
++  one on.
++- **Color.** The cells of the band in these columns take color 6. The rules do
++  not repeat the old color, because every other cell keeps its own.
++- **No validation rule.** The rules assume nothing that a measured object can
++  break.
++- **No quote.**
++
++The [README](../README.md#instruction-datasets) describes the dataset in full.
++
++### What the training pairs leave open
++
++The worker tested 32 properties of a cell, such as its row and its neighbors.
++Only one decides the color of all 118 training cells by itself: the column
++counted from the left, modulo 3. Counted from the right, the pairs disagree.
++
++One detail stays open. Every band starts at the left edge of its grid, so the
++count could also start at the band's own first column. The dataset starts at the
++edge of the grid, because then any part of a band is recolored as in the whole.
++Of 560 divisions of the bands into objects, it gets all 560 right. A count from
++each object's own first column gets 39.
++
++### What the worker compared
++
++| Formulation | Why not taken |
++| --- | --- |
++| The whole band, every
+```
+
+---
+
+### Incident Patch 2: `69e81260` (2026-12-29)
+**Commit Message**: Resume NUC 278 Lua-Style Inequality
+
+Picks up the stale Draft NUC 278, allocated by d4f66ca8
+(2026-12-26T15:17:19Z) and last claimed by e8481f42
+(2026-12-27T19:37:16Z), 42 hours 27 minutes ago. A continuous
+/nuc-proposal cycle completes it under its number, title and category,
+Language compatibility, with a fresh baseline, candidate, proposer,
+Rust improvement pass and evaluator.
+
+The claim changes no file and records no outcome.
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -995,43 +1330,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update table headers and examples in README.md
+## X. Add ARC dataset for puzzle ba26e723
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff49554d`: Update table headers and examples in README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05e2f715`: Add ARC dataset for puzzle ba26e723. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        <th width="240">Python Style</th>
-        <th width="240">Formal Language</th>
-  ...or TypeScript style, Kotlin style or mix of them
+    ba26e723
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        <th width="240">Python</th>
-        <th width="240">TypeScript</th>
-        <th width="240">Native Language</th>
-        <td align="left" valign="top">
-            class Human(name: string) {<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
-            }<br /><br />
-            $Human.mortal = true<br /><br />
-            socrates = new Human("Socrates")
-        </td>
-  ...or Kotlin style, Rust style or mix of them
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff49554d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05e2f715` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

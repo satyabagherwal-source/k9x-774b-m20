@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T14:58:21.487Z",
-  "total_cycles_completed": 21180,
-  "total_learnings_persisted": 21180,
-  "total_rules_promoted": 17781,
+  "last_updated": "2026-12-29T15:13:53.730Z",
+  "total_cycles_completed": 21183,
+  "total_learnings_persisted": 21183,
+  "total_rules_promoted": 17783,
   "history": [
-    {
-      "timestamp": "2026-12-28T09:14:27.804Z",
-      "repository": "beautifulrem/tdl-next",
-      "learningId": "learn-github-beautifulrem-tdl-next",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T09:16:06.219Z",
-      "repository": "Maatify/php-seo",
-      "learningId": "learn-github-maatify-php-seo",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T09:37:28.803Z",
-      "repository": "patrickdevivo/askgit",
-      "learningId": "learn-github-patrickdevivo-askgit",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T10:02:22.717Z",
       "repository": "stencil-hq/tern",
@@ -1403,6 +1382,27 @@
       "repository": "topoteretes/cognee",
       "learningId": "learn-github-topoteretes-cognee",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T15:13:28.753Z",
+      "repository": "RDFLib/pySHACL",
+      "learningId": "learn-github-rdflib-pyshacl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T15:13:37.527Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T15:13:53.730Z",
+      "repository": "Ataraxy-Labs/sem",
+      "learningId": "learn-github-ataraxy-labs-sem",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

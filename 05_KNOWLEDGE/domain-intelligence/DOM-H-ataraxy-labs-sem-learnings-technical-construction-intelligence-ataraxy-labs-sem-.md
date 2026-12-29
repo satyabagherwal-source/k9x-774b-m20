@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T19:36:17.340Z",
+  "timestamp": "2026-12-29T15:13:59.209Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ataraxy-labs-sem-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ataraxy-labs-sem-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T19:36:17.340Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T15:13:59.209Z`  
 > **Learning ID**: `LEARN-EVO-ataraxy-labs-sem-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ataraxy-labs-sem-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source**: github ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
-> **Source Version**: `e98c27d7`  
+> **Source Version**: `8df19dc9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T19:35:59.162Z  
+> **Timestamp**: 2026-12-29T15:13:52.524Z  
 > **Learning ID**: `learn-github-ataraxy-labs-sem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T19:35:59.040Z  
+> **Harvest Timestamp**: 2026-12-29T15:13:21.167Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Semantic version control => entity-level diffs, blame, and impact analysis on top of git. 28 languages via tree-sitter. Built for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 3459 stars
+- **Stars / Engagement**: 3754 stars
 
 ---
 
@@ -1848,11 +1848,11 @@ fn main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #554** (2026-11-28): **sem_find reads arbitrary files outside the repository root**
+  *Symptoms*: ## Summary  `resolve_file_path` joins a relative file path onto `repo_root` without canonicalization or a containment check. `sem_find` with `mode=context` and `files` containing `../` segments reads files outside the repository. The same relative traversal works in standalone stdio and in the default shared-daemon mode. The HTTP transport rejects traversal in `check_path`, and the docs say paths must be repository-relative. The stdio path does not enforce that rule.  ## Details  `crates/sem-mcp/src/server.rs`, `resolve_file_path` (about lines 376-393). A relative path is `repo_root.join(file_path)` and is returned as-is. `crates/sem-mcp/src/http.rs` calls `check_path` before use. The stdio tool path does not.  ## To reproduce  Run `sem mcp` in a git repository, then send `tools/call` for `sem_find` with `mode` `context` and `files` set to a relative path that climbs out of the repository, for example `../../../../../../../../../../../../etc/hostname`. Adjust the number of `../` segments to the repository depth.  ```json {   "jsonrpc": "2.0",   "id": 1,   "method": "tools/call",   "params": {     "name": "sem_find",     "arguments": {       "mode": "context",       "files": ["../../../../../../../../../../../../etc/hostname"]     }   } } ```  Repeat with `files` pointing at `/etc/passwd` through the same relative prefix.  ## Expected  Reject paths that resolve outside the repository root.  ## Actual  The tool result contained the full contents of `/etc/hostname` and `/etc/pas
+
 - **Issue #553** (2026-11-24): **Unbounded thread-per-file and unbounded result limits allow single-call resource exhaustion**
   *Symptoms*: ## Summary  Calling `sem_find` with `mode="context"` and `files=[...]` dispatches to `read_files`, which spawns one OS thread per path via `std::thread::scope` and `scope.spawn`, without bounding `paths.len()`. Each thread reads the full file, even when the same path is repeated.  Other resource controls are also unbounded:  - `sem_grep` has no upper bound on `limit`, and each batched pattern triggers a full repository scan. - `sem_context` has no upper bound on `token_budget` or the size of the `entities` batch. - The stdio transport has no request-size limit, unlike the HTTP transport's 1 MiB limit.  ## To reproduce  1. Start `sem mcp` in a repository containing a large text file and initialize an MCP session. 2. Send a `tools/call` request for `sem_find` with `mode="context"` and the same existing file path repeated in `files`. For example:     ```json    {      "jsonrpc": "2.0",      "id": 1,      "method": "tools/call",      "params": {        "name": "sem_find",        "arguments": {          "mode": "context",          "files": [            "path/to/large-file.txt",            "path/to/large-file.txt",            "path/to/large-file.txt"          ]        }      }    }    ```     Replace `path/to/large-file.txt` with the file's repository-relative path. The example shows three entries; the recorded measurements used 100, 1,000, and 5,000 entries.  3. Monitor peak thread count and elapsed time while increasing the number of entries.  ## Expected  Tool inputs and concurr
-
-- **Issue #550** (2026-11-14): **fix: sem update across filesystems, and sem find --text honors --in and --json**
-  *Symptoms*: Fixes #549 and #548.  **#549.** `sem update` extracted the release into the temp dir and renamed the binary from there onto the installed one, which fails with EXDEV (os error 18) when `/tmp` is tmpfs and the binary is on ext4, btrfs or xfs. The new binary is now copied next to the installed one first (`sem.new`, 0755), so the swap is two renames inside one directory. Rollback on failure is unchanged.  **#548.** `sem find --text` and `sem entities --text` returned before reading `--in`, `--only`/`--except` and `--json`. The entities are now narrowed by path (a file or folder, from the repo root or a subfolder) and by kind, and `--json` prints `{text, total, hits: [{file, entity, type, line, text}]}`. The reproduction from the issue now returns only `src/a.rs::keep`, as JSON.  Thanks @kevmoo for both reports and the clear reproductions. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1869,372 +1869,753 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1f906ef` (2026-11-24)
-**Commit Message**: mcp: bound what one tool call may ask for (fixes #553)
+### Incident Patch 1: `8df19dc9` (2026-12-29)
+**Commit Message**: land: merge merge/entry-diff onto main
 
-A single call could exhaust threads, memory or output:
+Land-Tree: a87ff9e7c61243f8b970b03d0007a762ecd0c7d1
+Land-Result: f471cebace63bc6b5f67bdb14aa94e68825f8559
 
-- sem_find's file read spawned one OS thread per path and reread repeated paths. It now reads
-  each distinct path once, at most 100 files per call, on at most 8 threads, and refuses a file
-  over 8 MiB with its size.
-- sem_grep's limit had no ceiling and each batched pattern scans the repository: limit is
-  clamped to 2,000 and a call takes at most 50 patterns.
-- sem_context's token_budget and entities batch were unbounded: the budget is clamped to
-  100,000 tokens (also for sem_grep's bodies) and a call takes at most 50 entities; sem_find's
-  queries batch has the same 50.
-- stdio had no request-size limit: a request line is at most 1 MiB, as on HTTP. A longer line is
-  drained in the reader's own chunks, never held whole, answered with an Invalid Request error,
-  and the session continues.
-
-Thanks @pzr21 for the report.
-
-**File**: `crates/sem-mcp/src/server.rs` (modified, +84/-21)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -2415,6 +2415,9 @@ impl SemServer {
-         // agent waited on — let the speed be felt, not claimed.
-         let start = Instant::now();
+@@ -4,6 +4,10 @@ All notable changes to sem are documented in this file.
  
-+        if let Some(msg) = params.entities().and_then(|e| crate::tools::batch_over(e.len(), "entities")) {
-+            return Ok(tool_error(msg));
-+        }
-         if let Some(entities) = params.entities() {
-             // Batch form: one block per entity, resolution failures reported
-             // inline per entity (a miss on one never hides the others). The
-@@ -2497,7 +2500,7 @@ impl SemServer {
-             None => None,
-         };
-         let no_default_excludes = params.no_default_excludes.unwrap_or(false);
--        let budget = params.token_budget.unwrap_or(8000);
-+        let budget = params.token_budget.unwrap_or(8000).min(crate::tools::MAX_TOKEN_BUDGET);
-         let hops = params.hops.unwrap_or(0);
+ ## [Unreleased]
  
-         // File-hinted queries stay local (same gate as the CLI, #409): the
-@@ -2710,6 +2713,9 @@ impl SemServer {
-     ) -> Result<CallToolResult, rmcp::ErrorData> {
-         let query = params.query.as_deref().map(str::trim).filter(|q| !q.is_empty()).map(str::to_string);
-         let queries = params.queries().map(<[String]>::to_vec);
-+        if let Some(msg) = queries.as_ref().and_then(|q| crate::tools::batch_over(q.len(), "queries")) {
-+            return Ok(tool_error(msg));
-+        }
-         // `files` or `lines` with no entity named can only mean "read these"
-         let reading = query.is_none() && queries.is_none() && (params.files.as_ref().is_some_and(|f| !f.is_empty()) || params.lines.is_some());
-         let mode = if reading { Some("context") } else { params.mode.as_deref().map(str::trim).filter(|m| !m.is_empty()) };
-@@ -2896,27 +2902,52 @@ impl SemServer {
-             Ok(r) => r,
-             Err(e) => return tool_error(e),
-         };
-+        // Issue #553: a path named twice is read once, at most MAX_FILES distinct files per call, read on at most
-+        // READ_THREADS threads (never one thread per path), and a file past MAX_FILE_BYTES is refused with its size.
-+        let mut seen = std::collections::HashSet::new();
-+        let paths: Vec<String> = paths.into_iter().filter(|p| seen.insert(p.clone())).collect();
-+        if paths.len() > crate::tools::MAX_FILES {
-+            return tool_error(format!(
-+                "{} files in one read; at most {} (split the read)",
-+                paths.len(),
-+                crate::tools::MAX_FILES
-+            ));
-+        }
-         let root = ctx.repo_root.clone();
-         let read: Vec<(String, Result<String, String>)> = tokio::task::spawn_blocking(move || {
-+            let read_one = |p: &String| -> (String, Result<String, String>) {
-+                let (rel, abs) = Self::resolve_file_path(&root, p);
-+                let size = std::fs::metadata(&abs).map(|m| m.len()).unwrap_or(0);
-+                let text = if size > crate::tools::MAX_FILE_BYTES {
-+                    Err(format!(
-+                        "{size} bytes, over the {} MiB a read returns",
-+                        crate::tools::MAX_FILE_BYTES / (1024 * 1024)
-+                    ))
-+                } else {
-+                    match std::fs::read(&abs) {
-+                        Ok(b) if b.contains(&0) => Err(format!("binary file, {} bytes", b.len())),
-+                        Ok(b) => Ok(String::from_utf8_lossy(&b).into_owned()),
-+                        Err(e) if abs.is_dir() => Err(format!("a directory ({e}); list it with `in` and no mode")),
-+                        Err(e) => Err(e.to_string()),
-+                    }
-+                };
-+                (rel, text)
-+            };
-+            let next = std::sync::atomic::AtomicUsize::new(0);
-+            let slots: Vec<std::sync::Mutex<Option<(String, Result<String, String>)>>> =
-+                paths.iter().map(|_| std::sync::Mutex::new(None)).collect();
-+            let workers = crate::tools::READ_THREADS.min(paths.len()).max(1);
-             std::thread::scope(|scope| {
--                let jobs: Vec<_> = paths
--                    .iter()
--                    .map(|p| {
--                        let root = &root;
--                        scope.spawn(move || {
--                            let (rel, abs) = Self::resolve_file_path(root, p);
--                            let text = match std::fs::read(&abs) {
--                                Ok(b) if b.contains(&0) => Err(format!("binary file, {} bytes", b.len())),
--                                Ok(b) => Ok(String::from_utf8_lossy(&b).into_owned()),
--                                Err(e) if abs.is_dir() => Err(format!("a directory ({e}); list it with `in` and no mode")),
--                                Err(e) => Err(e.to_string()),
--                            };
--                            (rel, text)
--                        })
--                    })
--                    .collect();
--                jobs.into_iter().filter_map(|j| j.join().ok()).collect()
--            })
-+                for _
++### Added
++
++- **`sem diff --entries` diffs inside container literals.** A registry written as one literal (`FUNCTIONS = {**Parent.FUNCTIONS, "X": ...}` in a Python class, a JS/TS object literal, a Go map or struct literal, a Go slice of structs named by a `Name:` field) was one entity, so adding a key read as "class modified". With `--entries` each element is an `entry` entity keyed by its literal key, and the diff reports `added entry FUNCTIONS["TOUNIXTIMESTAMP"]`, `modified entry TRANSFORMS[exp.TimeToUnix]`, `added entry Builtins["ceil"]`; spreads are entries too (`FUNCTIONS[**parser.Parser.FUNCTIONS]`). JSON entry changes carry `entry: {container, key, keyKind}`. Python module- and class-level assignments get `variable` entities in this mode, so a changed class flag is reported by name. Without the flag nothing changes.
++
+ ### Fixed
+ 
+ - `sem update` works when `/tmp` is on a different filesystem from the installed binary (tmpfs is common on Linux). It failed with `Invalid cross-device link (os error 18)`; the new binary is now copied next to the installed one before the swap. Thanks @kevmoo for the report (#549).
 ```
 
-**File**: `crates/sem-mcp/src/tools.rs` (modified, +21/-1)
+**File**: `crates/sem-cli/src/commands/diff/mod.rs` (modified, +11/-2)
 ```diff
-@@ -2,6 +2,26 @@ use serde::Deserialize;
+@@ -10,7 +10,9 @@ use sem_core::git::bridge::GitBridge;
+ use sem_core::git::jj::maybe_resolve_ref;
+ use sem_core::git::types::{DiffScope, FileChange, FileStatus};
+ use sem_core::model::change::ChangeType;
+-use sem_core::parser::differ::{collect_binary_file_changes, compute_semantic_diff, DiffResult};
++use sem_core::parser::differ::{
++    collect_binary_file_changes, compute_semantic_diff_with_options, DiffResult, SemanticDiffOptions,
++};
+ use sem_core::parser::plugins::code::languages::get_language_config;
+ use sem_core::parser::registry::{detect_ext_from_content, ParserRegistry};
  
- // ── Tool parameter structs ──
- 
-+/// Bounds on what one tool call may ask for (issue #553): a single call must not be able to exhaust threads,
-+/// memory or output. Batches past MAX_BATCH and reads past MAX_FILES are refused with the bound named; limits and
-+/// budgets past theirs are clamped.
-+pub const MAX_BATCH: usize = 50;
-+/// Distinct files one read may name.
-+pub const MAX_FILES: usize = 100;
-+/// Threads one read uses, however many files it names.
-+pub const READ_THREADS: usize = 8;
-+/// The largest file one read returns whole (a larger one is refused, with its size).
-+pub const MAX_FILE_BYTES: u64 = 8 * 1024 * 1024;
-+/// The largest token_budget any tool honors.
-+pub const MAX_TOKEN_BUDGET: usize = 100_000;
-+/// The largest per-pattern hit limit sem_grep honors.
-+pub const MAX_GREP_LIMIT: usize = 2_000;
-+
-+/// A batch past MAX_BATCH, refused before any work: Some(message) names the bound.
-+pub fn batch_over(len: usize, what: &str) -> Option<String> {
-+    (len > MAX_BATCH).then(|| format!("{len} {what} in one call; at most {MAX_BATCH} (split the batch)"))
-+}
-+
- #[derive(Debug, Deserialize, schemars::JsonSchema)]
- #[serde(deny_unknown_fields)]
- pub struct EntitiesParams {
-@@ -277,7 +297,7 @@ pub struct GrepParams {
- 
- impl GrepParams {
-     pub fn limit(&self) -> usize {
--        self.limit.unwrap_or(200).max(1)
-+        self.limit.unwrap_or(200).clamp(1, MAX_GREP_LIMIT)
-     }
- 
-     pub fn case_insensitive(&self) -> bool {
-```
-
-**File**: `crates/sem-mcp/src/transport.rs` (modified, +91/-3)
-```diff
-@@ -12,6 +12,62 @@ use tokio::sync::Mutex;
- const PARSE_ERROR_RESPONSE: &[u8] =
-     br#"{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}"#;
- 
-+/// The largest request line stdio accepts (issue #553), the same 1 MiB the HTTP transport's body limit allows.
-+const MAX_REQUEST_BYTES: usize = 1024 * 1024;
-+
-+const TOO_LARGE_RESPONSE: &[u8] =
-+    br#"{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid Request: a request line is at most 1 MiB"}}"#;
-+
-+/// What one bounded read of a line found.
-+#[derive(Debug, PartialEq)]
-+enum Bounded {
-+    /// a line (possibly the last, unterminated one) in the buffer
-+    Line,
-+    /// a line past the bound: read through its end and discarded, never held in memory
-+    TooLong,
-+    /// end of input, nothing read
-+    Eof,
-+}
-+
-+/// Read one '\n'-terminated line into `out`, holding at most `max` bytes of it (plus the newline). A longer line is
-+/// consumed through its newline in the reader's own chunks and reported as TooLong, so the next read starts at the
-+/// next request.
-+async fn read_bounded_line<R: AsyncRead + Unpin>(
-+    r: &mut BufReader<R>,
-+    out: &mut Vec<u8>,
-+    max: usize,
-+) -> std::io::Result<Bounded> {
-+    let mut too_long = false;
-+    loop {
-+        let buf = r.fill_buf().await?;
-+        if buf.is_empty() {
-+            return Ok(if too_long {
-+                Bounded::TooLong
-+            } else if out.is_empty() {
-+                Bounded::Eof
-+            } else {
-+                Bounded::Line
-+            });
-+        }
-+        let (n, done) = match buf.iter().position(|&b| b == b'\n') {
-+            Some(i) => (i + 1, true),
-+            None => (buf.len(), false),
-+        };
-+        if !too_long {
-+            if out.len() + n > max + 1 {
-+                too_long = true;
-+                out.clear();
-+            } else {
-+                out.extend_from_slice(&buf[..n]);
-+            }
-+        }
-+        r.consume(n);
-+        if done {
-+            return Ok(if too_long { Bounded::TooLong } else { Bounded::Line });
-+        }
-+    }
-+}
-+
- pub(crate) struct ResilientStdioTransport<R, W> {
-     read: BufReader<R>,
-     write: Arc<Mutex<Option<W>>>,
-@@ -51,9 +107,18 @@ where
-         loop {
-             line.clear();
- 
--            match self.read.read_until(b'\n', &mut line).await {
--                Ok(0) => return None,
--                Ok(_) => {}
-+            match read_bounded_line(&mut self.read, &mut line, MAX_REQUEST_BYTES).await {
-+                Ok(Bounded::Eof) => return None,
-+                Ok(Bounded::Line) => {}
-+                Ok(Bounded::TooLong) => {
-+                    tracing::debug!("Request line over {} bytes discarded", MAX_REQUEST_BYTES);
-+                    let write = Arc::clone(&self.write);
-+                    if let Err(error) = write_raw_line(&write, TOO_LARGE_RESPONSE).await {
-+                        tracing::error!("Error writing request too large response: {}", error);
-+                        return None;
-+                    }
-+                    continue;
-+                }
-                 Err(error) => {
-                     tracing::error!("Error reading from stream: {}", error);
-                     return None;
-@@ -396,4 +461,27 @@ mod tests {
-         let err = write_raw_line(&transport.write, b"{}").await.unwrap_err();
-         assert_eq!(err.kind(), std::io::ErrorKind::NotConnected);
-     }
-+
-+
-+    /// Issue #553: a request line past the bound is drained and reported, never held whole, and the next line
-+    /// reads normally.
-+    #[tokio::test]
-+    async fn an_oversized_line_is_drained_and_the_next_one_reads() {
-+        let mut input = vec![b'x'; 300];
-+        input.push(b'\n');
-+        input.extend_from_slice(b"short\n");
-+        input.extend_from_slice(b"last");
-+        let mut r = BufReader::with_capacity(16, &input[..]);
-+        let mut line = Vec::new();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::TooLong);
-+        assert!(line.is_empty());
-+        line.clear();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::Line);
-+        assert_eq!(line, b"short\n");
-+        line.clear();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::Line);
-+        assert_eq!(line, b"last");
-+        line.clear();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::Eof);
-+    }
+@@ -47,6 +49,7 @@ pub(crate) struct DiffOptions {
+     pub(crate) profile: bool,
+     pub(crate) file_exts: Vec<String>,
+     pub(crate) no_cosmetics: bool,
++    pub(crate) entries: bool,
+     pub(crate) label: Option<String>,
+     pub(crate) args: Vec<String>,
  }
+@@ -1723,7 +1726,13 @@ fn run_diff_pipeline(
+ 
+     let t3 = Instant::now();
+     let binary_changes = collect_binary_file_changes(&file_changes);
+-    let mut result = compute_semantic_diff(&file_changes, &registry, None, None);
++    let mut result = compute_semantic_diff_with_options(
++        &file_changes,
++        &registry,
++        None,
++        None,
++        SemanticDiffOptions { entries: opts.entries },
++    );
+     let parse_diff_ms = t3.elapsed().as_secs_f64() * 1000.0;
+     // compute_semantic_diff fans work out over a rayon par_iter internally,
+     // so there's no single call stack to time per phase — see
+```
+
+**File**: `crates/sem-cli/src/main.rs` (modified, +10/-0)
+```diff
+@@ -143,6 +143,13 @@ enum Commands {
+         #[arg(long, env = "SEM_DIFF_NO_COSMETICS", value_parser = clap::builder::FalseyValueParser::new())]
+         no_cosmetics: bool,
+ 
++        /// Diff inside container literals: each key of a dict / object / map literal (and each
++        /// named element of a Go slice of structs) is an entry, so adding one key reports
++        /// `added entry FUNCTIONS["X"]` instead of the whole literal. Python, JS/TS, Go.
++        /// Example: sem diff --entries --format json
++        #[arg(long)]
++        entries: bool,
++
+         /// When to use colors. Example: sem diff --color never
+         #[arg(long, default_value = "auto", env = "SEM_DIFF_COLOR")]
+         color: ColorMode,
+@@ -1487,6 +1494,7 @@ fn sem_main() {
+             profile,
+             file_exts,
+             no_cosmetics,
++            entries,
+             color,
+             directory,
+             pathspecs,
+@@ -1511,6 +1519,7 @@ fn sem_main() {
+                 profile,
+                 file_exts,
+                 no_cosmetics,
++                entries,
+                 label,
+                 args,
+             });
+@@ -2028,6 +2037,7 @@ fn sem_main() {
+                 profile: false,
+                 file_exts: vec![],
+                 no_cosmetics: false,
++                entries: false,
+                 label: None,
+                 args: vec![],
+             });
+```
+
+**File**: `crates/sem-cli/tests/entries_stdin_json.rs` (added, +77/-0)
+```diff
+@@ -0,0 +1,77 @@
++//! `sem diff --stdin --entries --json`, exactly as land invokes it: adding one key to a dict
++//! literal is `added entry FUNCTIONS["X"]`, never the enclosing class or binding as modified.
++
++use std::io::Write;
++use std::process::{Command, Stdio};
++
++fn sem_entries_json(input: &serde_json::Value) -> serde_json::Value {
++    let mut child = Command::new(env!("CARGO_BIN_EXE_sem"))
++        .args(["diff", "--stdin", "--entries", "--json"])
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .unwrap();
++    child.stdin.take().unwrap().write_all(input.to_string().as_bytes()).unwrap();
++    let out = child.wait_with_output().unwrap();
++    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
++    serde_json::from_slice(&out.stdout).unwrap()
++}
++
++fn summary(v: &serde_json::Value) -> Vec<(String, String, String, String)> {
++    let mut rows: Vec<_> = v["changes"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .map(|c| {
++            let s = |k: &str| c[k].as_str().unwrap_or_default().to_string();
++            (s("filePath"), s("changeType"), s("entityType"), s("entityName"))
++        })
++        .collect();
++    rows.sort();
++    rows
++}
++
++#[test]
++fn dict_literal_addition_is_an_added_entry_not_a_modified_class() {
++    let input = serde_json::json!([
++        {
++            "filePath": "dialects/duck.py",
++            "status": "modified",
++            "beforeContent": "class Parser(base.Parser):\n    FUNCTIONS = {\n        **base.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n    }\n\n    def parse(self):\n        return 1\n",
++            "afterContent": "class Parser(base.Parser):\n    FUNCTIONS = {\n        **base.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n        \"X\": exp.X.from_arg_list,\n    }\n\n    def parse(self):\n        return 1\n"
++        },
++        {
++            "filePath": "registry.py",
++            "status": "modified",
++            "beforeContent": "FUNCTIONS = {\n    \"a\": 1,\n}\n",
++            "afterContent": "FUNCTIONS = {\n    \"a\": 1,\n    \"X\": 2,\n}\n"
++        },
++        {
++            "filePath": "registry.ts",
++            "status": "modified",
++            "beforeContent": "export const FUNCTIONS = {\n  a: 1,\n};\n",
++            "afterContent": "export const FUNCTIONS = {\n  a: 1,\n  X: 2,\n};\n"
++        }
++    ]);
++    let v = sem_entries_json(&input);
++    let rows = summary(&v);
++    let row = |f: &str, n: &str| (f.to_string(), "added".to_string(), "entry".to_string(), n.to_string());
++    assert_eq!(
++        rows,
++        vec![
++            row("dialects/duck.py", r#"FUNCTIONS["X"]"#),
++            row("registry.py", r#"FUNCTIONS["X"]"#),
++            row("registry.ts", "FUNCTIONS[X]"),
++        ],
++        "{v}"
++    );
++    let duck = v["changes"].as_array().unwrap().iter().find(|c| c["filePath"] == "dialects/duck.py").unwrap();
++    assert_eq!(duck["entry"]["container"], "Parser.FUNCTIONS", "{v}");
++    assert_eq!(duck["entry"]["key"], "X", "{v}");
++    assert_eq!(duck["entry"]["keyKind"], "string", "{v}");
++    assert!(
++        !v["changes"].as_array().unwrap().iter().any(|c| c["changeType"] == "modified"),
++        "no class or binding is reported modified: {v}"
++    );
++}
+```
+
+**File**: `crates/sem-cli/tests/stdin.rs` (modified, +29/-0)
+```diff
+@@ -47,3 +47,32 @@ fn diff_stdin_accepts_old_file_path_for_renames() {
+     assert!(stdout.contains(r#""filePath":"b.ts""#));
+     assert!(stdout.contains(r#""oldFilePath":"a.ts""#));
+ }
++
++#[test]
++fn diff_stdin_entries_reports_the_added_key() {
++    let input = serde_json::json!([{
++        "filePath": "sqlglot/parsers/clickhouse.py",
++        "status": "modified",
++        "beforeContent": "class ClickHouseParser(parser.Parser):\n    FUNCTIONS = {\n        **parser.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n    }\n",
++        "afterContent": "class ClickHouseParser(parser.Parser):\n    FUNCTIONS = {\n        **parser.Parser.FUNCTIONS,\n        \"ANY\": exp.AnyValue.from_arg_list,\n        \"TOUNIXTIMESTAMP\": exp.TimeToUnix.from_arg_list,\n    }\n"
++    }])
++    .to_string();
++
++    let plain = run_sem_diff_stdin(&input, &["--format", "json"]);
++    assert!(plain.status.success());
++    let plain: serde_json::Value = serde_json::from_slice(&plain.stdout).unwrap();
++    assert_eq!(plain["changes"][0]["entityType"], "class");
++    assert!(plain["changes"][0].get("entry").is_none());
++
++    let out = run_sem_diff_stdin(&input, &["--entries", "--format", "json"]);
++    assert!(out.status.success());
++    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
++    let changes = v["changes"].as_array().unwrap();
++    assert_eq!(changes.len(), 1, "{v}");
++    assert_eq!(changes[0]["changeType"], "added");
++    assert_eq!(changes[0]["entityType"], "entry");
++    assert_eq!(changes[0]["entityName"], r#"FUNCTIONS["TOUNIXTIMESTAMP"]"#);
++    assert_eq!(changes[0]["entry"]["container"], "ClickHouseParser.FUNCTIONS");
++    assert_eq!(changes[0]["entry"]["key"], "TOUNIXTIMESTAMP");
++    assert_eq!(changes[0]["entry"]["keyKind"], "string");
++}
+```
+
+**File**: `crates/sem-core/src/format/json.rs` (modified, +6/-0)
+```diff
+@@ -101,6 +101,11 @@ impl Serialize for SemanticChangeJson<'_> {
+         fields.serialize_field("commitSha", &change.commit_sha)?;
+         fields.serialize_field("author", &change.author)?;
+         fields.serialize_field("structuralChange", &change.structural_change)?;
++        // Only `--entries` produces entry changes; every other diff keeps the
++        // exact schema it had.
++        if let Some(entry) = &change.entry {
++            fields.serialize_field("entry", entry)?;
++        }
+         fields.end()
+     }
+ }
+@@ -233,6 +238,7 @@ mod tests {
+                 author: Some("Ada".to_string()),
+                 timestamp: Some("2026-05-26".to_string()),
+                 structural_change: Some(true),
++                entry: None,
+             }],
+             file_count: 1,
+             added_count: 0,
+```
+
+**File**: `crates/sem-core/src/model/change.rs` (modified, +20/-0)
+```diff
+@@ -66,6 +66,26 @@ pub struct SemanticChange {
+     /// None when structural hash is unavailable.
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub structural_change: Option<bool>,
++    /// For an `entry` change (`sem diff --entries`): which container literal
++    /// and which key. `None` for every other change.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub entry: Option<EntryRef>,
++}
++
++/// The container and key of one element of a container literal.
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(rename_all = "camelCase")]
++pub struct EntryRef {
++    /// The binding holding the literal, qualified by its enclosing entities:
++    /// `ClickHouseParser.FUNCTIONS`, `Builtins`.
++    pub container: String,
++    /// The key as written, unquoted for string keys: `TOUNIXTIMESTAMP`,
++    /// `exp.TimeToUnix`, or a spread's expression `parser.Parser.FUNCTIONS`.
++    pub key: String,
++    /// `string`, `identifier`, `attribute`, `number`, `constant`, `spread`,
++    /// `field` (Go struct field), `name_field` (Go slice element named by its
++    /// `Name:` field), `index` (positional), `computed`, or `expr`.
++    pub key_kind: String,
+ }
+ 
+ impl SemanticChange {
+```
+
+**File**: `crates/sem-core/src/model/identity.rs` (modified, +1/-0)
+```diff
+@@ -204,6 +204,7 @@ fn make_change(
+         author: author.map(String::from),
+         timestamp: None,
+         structural_change,
++        entry: None,
+     }
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `e98c27d7` (2026-11-24)
-**Commit Message**: land: merge fix/553-bounds onto main
+### Incident Patch 2: `bd8064ed` (2026-12-29)
+**Commit Message**: Merge main into the --entries diff; the changelog keeps both parts
 
-Land-Tree: fafa567322d194c358541626eb5613fada7e9829
-Land-Result: b0e4e6207b04d26f71795e7ecf2accb64c08e796
-
-**File**: `crates/sem-mcp/src/server.rs` (modified, +84/-21)
+**File**: `.land/setup.sh` (added, +28/-0)
 ```diff
-@@ -2415,6 +2415,9 @@ impl SemServer {
-         // agent waited on — let the speed be felt, not claimed.
-         let start = Instant::now();
+@@ -0,0 +1,28 @@
++#!/bin/bash
++# Rust stable (standalone, no rustup, so it works for any user and HOME), the packages sem's Dockerfile builds
++# with, and every crate vendored to /opt/cargo-vendor so the tests build and run offline.
++set -e
++export DEBIAN_FRONTEND=noninteractive
++apt-get update -qq
++apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils build-essential pkg-config \
++  libssl-dev cmake git
++v=1.100.0
++curl -fsSL https://static.rust-lang.org/dist/rust-$v-x86_64-unknown-linux-gnu.tar.xz | tar -xJ -C /tmp
++/tmp/rust-$v-x86_64-unknown-linux-gnu/install.sh --prefix=/usr/local \
++  --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
++rm -rf /tmp/rust-$v-x86_64-unknown-linux-gnu
++export CARGO_HOME=/tmp/cargo-setup
++(cd crates && cargo vendor --locked --versioned-dirs /opt/cargo-vendor > /dev/null)
++rm -rf "$CARGO_HOME"
++# Found from any working directory (cargo walks up to /), independent of the test user's HOME.
++mkdir -p /.cargo
++cat > /.cargo/config.toml <<'CFG'
++[source.crates-io]
++replace-with = "vendored-sources"
++[source.vendored-sources]
++directory = "/opt/cargo-vendor"
++[net]
++offline = true
++CFG
++chmod -R a+rX /opt/cargo-vendor /.cargo
++cargo --version; rustc --version
+```
+
+**File**: `CHANGELOG.md` (modified, +5/-1)
+```diff
+@@ -8,6 +8,11 @@ All notable changes to sem are documented in this file.
  
-+        if let Some(msg) = params.entities().and_then(|e| crate::tools::batch_over(e.len(), "entities")) {
-+            return Ok(tool_error(msg));
-+        }
-         if let Some(entities) = params.entities() {
-             // Batch form: one block per entity, resolution failures reported
-             // inline per entity (a miss on one never hides the others). The
-@@ -2497,7 +2500,7 @@ impl SemServer {
-             None => None,
-         };
-         let no_default_excludes = params.no_default_excludes.unwrap_or(false);
--        let budget = params.token_budget.unwrap_or(8000);
-+        let budget = params.token_budget.unwrap_or(8000).min(crate::tools::MAX_TOKEN_BUDGET);
-         let hops = params.hops.unwrap_or(0);
+ - **`sem diff --entries` diffs inside container literals.** A registry written as one literal (`FUNCTIONS = {**Parent.FUNCTIONS, "X": ...}` in a Python class, a JS/TS object literal, a Go map or struct literal, a Go slice of structs named by a `Name:` field) was one entity, so adding a key read as "class modified". With `--entries` each element is an `entry` entity keyed by its literal key, and the diff reports `added entry FUNCTIONS["TOUNIXTIMESTAMP"]`, `modified entry TRANSFORMS[exp.TimeToUnix]`, `added entry Builtins["ceil"]`; spreads are entries too (`FUNCTIONS[**parser.Parser.FUNCTIONS]`). JSON entry changes carry `entry: {container, key, keyKind}`. Python module- and class-level assignments get `variable` entities in this mode, so a changed class flag is reported by name. Without the flag nothing changes.
  
-         // File-hinted queries stay local (same gate as the CLI, #409): the
-@@ -2710,6 +2713,9 @@ impl SemServer {
-     ) -> Result<CallToolResult, rmcp::ErrorData> {
-         let query = params.query.as_deref().map(str::trim).filter(|q| !q.is_empty()).map(str::to_string);
-         let queries = params.queries().map(<[String]>::to_vec);
-+        if let Some(msg) = queries.as_ref().and_then(|q| crate::tools::batch_over(q.len(), "queries")) {
-+            return Ok(tool_error(msg));
++### Fixed
++
++- `sem update` works when `/tmp` is on a different filesystem from the installed binary (tmpfs is common on Linux). It failed with `Invalid cross-device link (os error 18)`; the new binary is now copied next to the installed one before the swap. Thanks @kevmoo for the report (#549).
++- `sem find --text` and `sem entities --text` honor `--in`, `--only`, `--except` and `--json`. They used to search the whole repository and always print text. With `--json` they now print `{text, total, hits: [{file, entity, type, line, text}]}`. Thanks @kevmoo for the report (#548).
++
+ ## [0.30.1] - 2026-11-11
+ 
+ ### Fixed
+@@ -83,7 +88,6 @@ All notable changes to sem are documented in this file.
+ - **`sem diff --color never` prints no escape codes** when there are no changes.
+ - **Hints name the current commands** (`sem cloud login`, `sem config telemetry`, `sem config update`, `sem cloud review listen`, `sem find --context`, `sem history --blame`), and `docs/llms.txt` documents the current verbs.
+ 
+-||||||| parent of 575d06d (feat(diff): --entries diffs inside container literals)
+ ## [0.28.1] - 2026-10-19
+ 
+ ### Added
+```
+
+**File**: `crates/sem-cli/src/commands/entities.rs` (modified, +66/-1)
+```diff
+@@ -505,12 +505,62 @@ fn text_search(opts: &EntitiesOptions, needle: &str) {
+     );
+     let (_, all_entities) =
+         super::graph::get_or_build_graph(&root, &file_paths, &registry, false, source_scope);
++
++    // --in and --only/--except narrow the search exactly as they narrow a listing (#548).
++    if !opts.only_kinds.is_empty() && !opts.except_kinds.is_empty() {
++        eprintln!("{} --only and --except cannot be used together", "error:".red().bold());
++        std::process::exit(2);
++    }
++    let scopes = text_scopes(&root, Path::new(&opts.cwd), &opts.paths);
++    let entities: Vec<SemanticEntity> = all_entities
++        .iter()
++        .filter(|e| scopes.is_empty() || scopes.iter().any(|s| in_text_scope(&e.file_path, s)))
++        .filter(|e| opts.only_kinds.is_empty() || opts.only_kinds.iter().any(|k| k == &e.entity_type))
++        .filter(|e| !opts.except_kinds.iter().any(|k| k == &e.entity_type))
++        .cloned()
++        .collect();
++
++    if opts.json {
++        let hits = sem_mcp::server::SemServer::collect_text_hits(&entities, needle, None);
++        let rows: Vec<serde_json::Value> = hits
++            .iter()
++            .take(TEXT_SEARCH_LIMIT)
++            .map(|(file, line, name, ty, text)| {
++                serde_json::json!({"file": file, "entity": name, "type": ty, "line": line, "text": text.trim()})
++            })
++            .collect();
++        let out = serde_json::json!({"text": needle, "total": hits.len(), "hits": rows});
++        println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
++        return;
++    }
+     print!(
+         "{}",
+-        sem_mcp::server::SemServer::render_text_hits(&all_entities, needle, TEXT_SEARCH_LIMIT)
++        sem_mcp::server::SemServer::render_text_hits(&entities, needle, TEXT_SEARCH_LIMIT)
+     );
+ }
+ 
++/// The `--in` paths as repo-relative scopes (a file or a directory). Empty means
++/// the whole repository, as does any path that resolves to the repository root.
++fn text_scopes(root: &Path, cwd: &Path, paths: &[String]) -> Vec<String> {
++    let root = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
++    let mut scopes = Vec::new();
++    for p in paths.iter().map(|p| p.trim()).filter(|p| !p.is_empty()) {
++        let abs = cwd.join(p);
++        let abs = abs.canonicalize().unwrap_or(abs);
++        let rel = abs.strip_prefix(&root).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_else(|_| p.to_string());
++        let rel = rel.trim_start_matches("./").trim_end_matches('/').to_string();
++        if rel.is_empty() || rel == "." {
++            return Vec::new();
 +        }
-         // `files` or `lines` with no entity named can only mean "read these"
-         let reading = query.is_none() && queries.is_none() && (params.files.as_ref().is_some_and(|f| !f.is_empty()) || params.lines.is_some());
-         let mode = if reading { Some("context") } else { params.mode.as_deref().map(str::trim).filter(|m| !m.is_empty()) };
-@@ -2896,27 +2902,52 @@ impl SemServer {
-             Ok(r) => r,
-             Err(e) => return tool_error(e),
-         };
-+        // Issue #553: a path named twice is read once, at most MAX_FILES distinct files per call, read on at most
-+        // READ_THREADS threads (never one thread per path), and a file past MAX_FILE_BYTES is refused with its size.
-+        let mut seen = std::collections::HashSet::new();
-+        let paths: Vec<String> = paths.into_iter().filter(|p| seen.insert(p.clone())).collect();
-+        if paths.len() > crate::tools::MAX_FILES {
-+            return tool_error(format!(
-+                "{} files in one read; at most {} (split the read)",
-+                paths.len(),
-+                crate::tools::MAX_FILES
-+            ));
++        scopes.push(rel);
++    }
++    scopes
++}
++
++fn in_text_scope(file: &str, scope: &str) -> bool {
++    file == scope || file.strip_prefix(scope).is_some_and(|rest| rest.starts_with('/'))
++}
++
+ fn extract_file_entities(
+     full_path: &Path,
+     registry: &ParserRegistry,
+@@ -703,6 +753,21 @@ fn print_entity_row(
+ mod tests {
+     use super::*;
+ 
++    /// Issue #548: `--in` scopes a text search to a file or a folder, from the repo
++    /// root or from a subfolder, and the repo root itself means everything.
++    #[test]
++    fn text_search_scopes_follow_in_paths() {
++        let root = std::env::temp_dir().join(format!("sem-text-scope-{}", std::process::id()));
++        std::fs::create_dir_all(root.join("src")).unwrap();
++        let s = |cwd: &Path, p: &[&str]| text_scopes(&root, cwd, &p.iter().map(|x| x.to_string()).collect::<Vec<_>>());
++        assert_eq!(s(&root, &["src"]), vec!["src"]);
++        assert_eq!(s(&root.join("src"), &["."]), vec!["src"]);
++        assert!(s(&root, &["."]).is_empty() && s(&root, &[]).is_empty(), "the root is the whole repo");
++        assert!(in_text_scope("src/a.rs", "src") && in_text_scope("src/a.rs", "src/a.rs"));
++        assert!(!in_text_scope("srcx/a.rs", "src") && !in_text_scope("tests/b.rs", "src"));
++        let _ = std::fs::remove_dir_all(&root);
++    }
++
+     fn entity(id: &str, parent_id: Option<&str>) -> SemanticEntity {
+         SemanticEntity {
+             id: id.to_string(),
+```
+
+**File**: `crates/sem-cli/src/commands/update.rs` (modified, +61/-10)
+```diff
+@@ -228,33 +228,42 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
+ 
+     let new_binary = find_binary(&tmp).ok_or("No sem binary found in release archive")?;
+ 
++    // Stage the new binary beside the installed one first. The temp dir is often
++    // on another filesystem (/tmp on tmpfs), where a rename fails with EXDEV
++    // (os error 18); a copy works anywhere, and the swap below is then two
++    // renames inside one directory.
++    let staged = exe.with_extension("new");
++    if let Err(e) = stage(&new_binary, &staged) {
++        let _ = fs::remove_file(&staged);
++        cleanup(&tmp);
++        return Err(format!(
++            "Cannot write next to {} ({e}). Try with elevated permissions, or reinstall:\n  curl -fsSL https://raw.githubusercontent.com/{REPO}/main/install.sh | sh",
++            exe.display()
++        )
++        .into());
++    }
++    cleanup(&tmp);
++
+     // Swap in place: move the running binary aside (allowed on Unix and
+     // Windows), then move the new one into its path.
+     let old = exe.with_extension("old");
+     let _ = fs::remove_file(&old);
+     if let Err(e) = fs::rename(&exe, &old) {
+-        cleanup(&tmp);
++        let _ = fs::remove_file(&staged);
+         return Err(format!(
+             "Cannot replace {} ({e}). Try with elevated permissions, or reinstall:\n  curl -fsSL https://raw.githubusercontent.com/{REPO}/main/install.sh | sh",
+             exe.display()
+         )
+         .into());
+     }
+-    if let Err(e) = fs::rename(&new_binary, &exe) {
++    if let Err(e) = fs::rename(&staged, &exe) {
+         // Roll back so the user still has a working sem.
+         let _ = fs::rename(&old, &exe);
+-        cleanup(&tmp);
++        let _ = fs::remove_file(&staged);
+         return Err(format!("Failed to install new binary: {e}").into());
+     }
+ 
+-    #[cfg(unix)]
+-    {
+-        use std::os::unix::fs::PermissionsExt;
+-        let _ = fs::set_permissions(&exe, fs::Permissions::from_mode(0o755));
+-    }
+-
+     let _ = fs::remove_file(&old); // fails harmlessly on Windows while running
+-    cleanup(&tmp);
+ 
+     println!(
+         "{} Updated to v{latest} ({})",
+@@ -378,3 +387,45 @@ fn find_binary(dir: &Path) -> Option<PathBuf> {
+ fn cleanup(tmp: &Path) {
+     let _ = fs::remove_dir_all(tmp);
+ }
++
++/// Copy `from` to `to` (any filesystem) and make it executable.
++fn stage(from: &Path, to: &Path) -> std::io::Result<()> {
++    let _ = fs::remove_file(to);
++    fs::copy(from, to)?;
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::PermissionsExt;
++        fs::set_permissions(to, fs::Permissions::from_mode(0o755))?;
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// Issue #549: the staged binary lands beside the installed one, executable, so
++    /// the final swap never renames across filesystems.
++    #[test]
++    fn stage_copies_next_to_the_target_and_makes_it_executable() {
++        let dir = std::env::temp_dir().join(format!("sem-stage-test-{}", std::process::id()));
++        fs::create_dir_all(dir.join("download")).unwrap();
++        let from = dir.join("download").join("sem");
++        fs::write(&from, b"new sem").unwrap();
++        let exe = dir.join("sem");
++        let staged = exe.with_extension("new");
++        fs::write(&staged, b"stale").unwrap();
++
++        stage(&from, &staged).unwrap();
++        assert_eq!(fs::read(&staged).unwrap(), b"new sem");
++        assert_eq!(staged.parent(), exe.parent());
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::PermissionsExt;
++            assert_eq!(fs::metadata(&staged).unwrap().permissions().mode() & 0o777, 0o755);
 +        }
-         let root = ctx.repo_root.clone();
-         let read: Vec<(String, Result<String, String>)> = tokio::task::spawn_blocking(move || {
-+            let read_one = |p: &String| -> (String, Result<String, String>) {
-+                let (rel, abs) = Self::resolve_file_path(&root, p);
-+                let size = std::fs::metadata(&abs).map(|m| m.len()).unwrap_or(0);
-+                let text = if size > crate::tools::MAX_FILE_BYTES {
-+                    Err(format!(
-+                        "{size} bytes, over the {} MiB a read returns",
-+                        crate::tools::MAX_FILE_BYTES / (1024 * 1024)
-+                    ))
-+                } else {
-+                    match std::fs::read(&abs) {
-+                        Ok(b) if b.contains(&0) => Err(format!("binary file, {} bytes", b.len())),
-+                        Ok(b) => Ok(String::from_utf8_lossy(&b).into_owned()),
-+                        Err(e) if abs.is_dir() => Err(format!("a directory ({e}); list it with `in` and no mode")),
-+                        Err(e) => Err(e.to_string()),
-+                    }
-+                };
-+                (rel, text)
++        fs::rename(&staged, &exe).unwrap();
++        assert_eq!(fs::read(&exe).unwrap(), b"new sem");
++        let _ = fs::remove_dir_all(&dir);
++    }
++}
+```
+
+**File**: `crates/sem-cli/tests/fixtures/cli_simplify/entities_text_search_json.out` (modified, +13/-2)
+```diff
+@@ -1,2 +1,13 @@
+-⊕ text "splitlines" · 1 hits · 1 files
+-╰─▶ src/config.py: parse_config (L2): pairs = [line.split("=", 1) for line in text.splitlines() if line]
++{
++  "hits": [
++    {
++      "entity": "parse_config",
++      "file": "src/config.py",
++      "line": 2,
++      "text": "pairs = [line.split(\"=\", 1) for line in text.splitlines() if line]",
++      "type": "function"
++    }
++  ],
++  "text": "splitlines",
++  "total": 1
++}
+```
+
+**File**: `crates/sem-mcp/src/agent_review.rs` (modified, +24/-5)
+```diff
+@@ -324,6 +324,18 @@ impl AgentReviewClient {
+         format!("{}{}", self.config.base_url.trim_end_matches('/'), path)
+     }
+ 
++    /// The URL of `rest` under one diff. Issue #552: the diff id goes into the path, so anything but a plain id
++    /// (letters, digits, `_`, `-`) is refused before a request is made; `../` could otherwise send the operator's
++    /// key to any path on sem-cloud.
++    fn diff_url(&self, diff_id: &str, rest: &str) -> Result<String, AgentReviewError> {
++        if !valid_diff_id(diff_id) {
++            return Err(AgentReviewError::Config(format!(
++                "'{diff_id}' is not a diff id; ids are letters, digits, '_' and '-'"
++            )));
++        }
++        Ok(self.url(&format!("/v1/diffs/{diff_id}/{rest}")))
++    }
++
+     fn auth_header(&self) -> String {
+         format!("Bearer {}", self.config.api_key)
+     }
+@@ -336,7 +348,7 @@ impl AgentReviewClient {
+         wait_ms: u64,
+     ) -> Result<AgentNext, AgentReviewError> {
+         let wait_ms = wait_ms.min(MAX_WAIT_MS);
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/next?wait_ms={wait_ms}"));
++        let url = self.diff_url(diff_id, &format!("agent/next?wait_ms={wait_ms}"))?;
+         let resp = self
+             .agent
+             .get(&url)
+@@ -358,7 +370,7 @@ impl AgentReviewClient {
+         content: &str,
+         partial: Option<bool>,
+     ) -> Result<(), AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/reply"));
++        let url = self.diff_url(diff_id, "agent/reply")?;
+         let mut body = serde_json::json!({ "commentId": comment_id, "content": content });
+         if let Some(p) = partial {
+             body["partial"] = serde_json::json!(p);
+@@ -377,7 +389,7 @@ impl AgentReviewClient {
+         status: &str,
+         label: Option<&str>,
+     ) -> Result<(), AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/presence"));
++        let url = self.diff_url(diff_id, "agent/presence")?;
+         let mut body = serde_json::json!({ "status": status });
+         if let Some(label) = label {
+             body["label"] = serde_json::json!(label);
+@@ -395,7 +407,7 @@ impl AgentReviewClient {
+     /// extracts common fields defensively so an unexpected shape degrades to
+     /// a short summary instead of a hard failure.
+     pub fn manifest(&self, diff_id: &str) -> Result<Value, AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/manifest"));
++        let url = self.diff_url(diff_id, "manifest")?;
+         let resp = self
+             .agent
+             .get(&url)
+@@ -415,7 +427,7 @@ impl AgentReviewClient {
+         &self,
+         diff_id: &str,
+     ) -> Result<Vec<OpenBranch>, AgentReviewError> {
+-        let url = self.url(&format!("/v1/diffs/{diff_id}/comments"));
++        let url = self.diff_url(diff_id, "comments")?;
+         let resp = self
+             .agent
+             .get(&url)
+@@ -434,6 +446,13 @@ impl AgentReviewClient {
+     }
+ }
+ 
++/// A diff id as sem-cloud issues them: non-empty, at most 128 characters, only letters, digits, `_` and `-`.
++pub(crate) fn valid_diff_id(diff_id: &str) -> bool {
++    !diff_id.is_empty()
++        && diff_id.len() <= 128
++        && diff_id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
++}
++
+ fn parse_agent_next(value: Value) -> Result<AgentNext, AgentReviewError> {
+     match value.get("status").and_then(Value::as_str) {
+         Some("branch") => {
+```
+
+**File**: `crates/sem-mcp/src/server.rs` (modified, +235/-51)
+```diff
+@@ -373,9 +373,12 @@ impl SemServer {
+             .to_string())
+     }
+ 
+-    fn resolve_file_path(repo_root: &Path, file_path: &str) -> (String, PathBuf) {
++    /// Issue #554: a path that ends up outside the repository, through `..`, an absolute path elsewhere or a symlink
++    /// that leads out, is refused. The path returned is the one that was checked, with `..` and symlinks resolved, so
++    /// the file a tool then opens is the file that passed the check.
++    fn resolve_file_path(repo_root: &Path, file_path: &str) -> Result<(String, PathBuf), String> {
+         let p = Path::new(file_path);
+-        if p.is_absolute() {
++        let (relative, requested) = if p.is_absolute() {
+             let relative_path = p
+                 .strip_prefix(repo_root)
+                 .ok()
+@@ -387,9 +390,14 @@ impl SemServer {
+                 .unwrap_or_else(|| file_path.replace('\\', "/"));
+             (relative, p.to_path_buf())
+         } else {
+-            let abs_path = repo_root.join(file_path);
+-            let relative_path = normalize_relative_path(p);
+-            (path_to_slash(&relative_path), abs_path)
++            (path_to_slash(&normalize_relative_path(p)), repo_root.join(file_path))
++        };
++        match contained_path(repo_root, &requested) {
++            Some(abs) => Ok((relative, abs)),
++            None => Err(format!(
++                "'{file_path}' is outside the repository at {}; use a path inside it",
++                repo_root.display()
++            )),
+         }
+     }
+ 
+@@ -1363,7 +1371,7 @@ impl SemServer {
+     /// both renderings of the entity-body text search: one hit per matching
+     /// line as `(file, line, entity name, entity type, line text)`, the
+     /// smallest-span (innermost) enclosing entity winning a contested line.
+-    fn collect_text_hits<'a>(
++    pub fn collect_text_hits<'a>(
+         all_entities: &'a [SemanticEntity],
+         needle: &str,
+         scope: Option<&str>,
+@@ -1539,7 +1547,10 @@ impl SemServer {
+         // entities, not line numbers in anonymous files.
+         if let Some(needle) = params.text() {
+             let (_, all_entities) = self.live_graph(&ctx.repo_root).await;
+-            let scope = params.path().map(|p| Self::resolve_file_path(&ctx.repo_root, p).0);
++            let scope = match params.path().map(|p| Self::resolve_file_path(&ctx.repo_root, p)).transpose() {
++                Ok(scope) => scope.map(|(rel, _)| rel),
++                Err(e) => return Ok(tool_error(e)),
 +            };
-+            let next = std::sync::atomic::AtomicUsize::new(0);
-+            let slots: Vec<std::sync::Mutex<Option<(String, Result<String, String>)>>> =
-+                paths.iter().map(|_| std::sync::Mutex::new(None)).collect();
-+            let workers = crate::tools::READ_THREADS.min(paths.len()).max(1);
-             std::thread::scope(|scope| {
--                let jobs: Vec<_> = paths
--                    .iter()
--                    .map(|p| {
--                        let root = &root;
--                        scope.spawn(move || {
--                            let (rel, abs) = Self::resolve_file_path(root, p);
--                            let text = match std::fs::read(&abs) {
--                                Ok(b) if b.contains(&0) => Err(format!("binary file, {} bytes", b.len())),
--                                Ok(b) => Ok(String::from_utf8_lossy(&b).into_owned()),
--                                Err(e) if abs.is_dir() => Err(format!("a directory ({e}); list it with `in` and no mode")),
--                                Err(e) => Err(e.to_string()),
--                            };
--                            (rel, text)
--                        })
--                    })
--                    .collect();
--                jobs.into_iter().filter_map(|j| j.join().ok()).collect()
--            })
-+                for _
+             let scope = scope.as_deref();
+             if params.format() == "json" {
+                 let hits = Self::collect_text_hits(&all_entities, needle, scope);
+@@ -1635,7 +1646,10 @@ impl SemServer {
+             return Ok(CallToolResult::success(vec![Content::text(out)]));
+         }
+ 
+-        let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, path);
++        let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, path) {
++            Ok(found) => found,
++            Err(e) => return Ok(tool_error(e)),
++        };
+         let (entities, include_file) = if abs_path.is_file() {
+             if !params.no_default_excludes() && is_default_excluded(&rel_path) {
+                 return Ok(tool_error(format!(
+@@ -1846,7 +1860,10 @@ impl SemServer {
+         };
+ 
+         let pathspecs: Vec<String> = if let Some(ref fp) = params.file_path {
+-            let (rel, abs_path) = Self::resolve_file_path(&ctx.repo_root, fp);
++            let (rel, abs_path) = match Self::resolve_file_path(&ctx.repo_root, fp) {
++                Ok(found) => found,
++                Err(e) => return Ok(tool_error(e)),
++            };
+             if let Some(err) = pathspec_error(&ctx.git, &scope, &rel, fp, &abs_path) {
+                 return Ok(tool_error(err));
+             }
+@@ -1903,7 +1920,10 @@ impl SemServer {
+             Ok(ctx) => ctx,
+             Err(err) => return Ok(tool_error(err)),
+         };
+-        let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, &params.file_path);
++        let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, &params.file_path) {
++            Ok(found) => found,
++            Err(e) => return Ok(tool_error(e)),
++        };
+         let content = match Self::read_file_at(&abs_path, &rel_path) {
+             Ok(content) => content,
+             Err(err) => return Ok(tool_error(err)),
+@@ -2001,7 +2021,10 @@ impl SemServer {
+         // built, as context mode does.
+         let explicit_rel = match params.file_path.as_deref() {
+             Some(fp) => {
+-                let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, fp);
++                let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, fp) {
++                    Ok(found) => found,
++                    Err(e) => return Ok(tool_error(e)),
++                };
+                 if let Some(err) = file_path_error(fp, &abs_path) {
+                     return Ok(tool_error(er
 ```
 
 **File**: `crates/sem-mcp/src/tools.rs` (modified, +21/-1)
@@ -2277,130 +2658,13 @@ Land-Result: b0e4e6207b04d26f71795e7ecf2accb64c08e796
      pub fn case_insensitive(&self) -> bool {
 ```
 
-**File**: `crates/sem-mcp/src/transport.rs` (modified, +91/-3)
-```diff
-@@ -12,6 +12,62 @@ use tokio::sync::Mutex;
- const PARSE_ERROR_RESPONSE: &[u8] =
-     br#"{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}"#;
- 
-+/// The largest request line stdio accepts (issue #553), the same 1 MiB the HTTP transport's body limit allows.
-+const MAX_REQUEST_BYTES: usize = 1024 * 1024;
-+
-+const TOO_LARGE_RESPONSE: &[u8] =
-+    br#"{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid Request: a request line is at most 1 MiB"}}"#;
-+
-+/// What one bounded read of a line found.
-+#[derive(Debug, PartialEq)]
-+enum Bounded {
-+    /// a line (possibly the last, unterminated one) in the buffer
-+    Line,
-+    /// a line past the bound: read through its end and discarded, never held in memory
-+    TooLong,
-+    /// end of input, nothing read
-+    Eof,
-+}
-+
-+/// Read one '\n'-terminated line into `out`, holding at most `max` bytes of it (plus the newline). A longer line is
-+/// consumed through its newline in the reader's own chunks and reported as TooLong, so the next read starts at the
-+/// next request.
-+async fn read_bounded_line<R: AsyncRead + Unpin>(
-+    r: &mut BufReader<R>,
-+    out: &mut Vec<u8>,
-+    max: usize,
-+) -> std::io::Result<Bounded> {
-+    let mut too_long = false;
-+    loop {
-+        let buf = r.fill_buf().await?;
-+        if buf.is_empty() {
-+            return Ok(if too_long {
-+                Bounded::TooLong
-+            } else if out.is_empty() {
-+                Bounded::Eof
-+            } else {
-+                Bounded::Line
-+            });
-+        }
-+        let (n, done) = match buf.iter().position(|&b| b == b'\n') {
-+            Some(i) => (i + 1, true),
-+            None => (buf.len(), false),
-+        };
-+        if !too_long {
-+            if out.len() + n > max + 1 {
-+                too_long = true;
-+                out.clear();
-+            } else {
-+                out.extend_from_slice(&buf[..n]);
-+            }
-+        }
-+        r.consume(n);
-+        if done {
-+            return Ok(if too_long { Bounded::TooLong } else { Bounded::Line });
-+        }
-+    }
-+}
-+
- pub(crate) struct ResilientStdioTransport<R, W> {
-     read: BufReader<R>,
-     write: Arc<Mutex<Option<W>>>,
-@@ -51,9 +107,18 @@ where
-         loop {
-             line.clear();
- 
--            match self.read.read_until(b'\n', &mut line).await {
--                Ok(0) => return None,
--                Ok(_) => {}
-+            match read_bounded_line(&mut self.read, &mut line, MAX_REQUEST_BYTES).await {
-+                Ok(Bounded::Eof) => return None,
-+                Ok(Bounded::Line) => {}
-+                Ok(Bounded::TooLong) => {
-+                    tracing::debug!("Request line over {} bytes discarded", MAX_REQUEST_BYTES);
-+                    let write = Arc::clone(&self.write);
-+                    if let Err(error) = write_raw_line(&write, TOO_LARGE_RESPONSE).await {
-+                        tracing::error!("Error writing request too large response: {}", error);
-+                        return None;
-+                    }
-+                    continue;
-+                }
-                 Err(error) => {
-                     tracing::error!("Error reading from stream: {}", error);
-                     return None;
-@@ -396,4 +461,27 @@ mod tests {
-         let err = write_raw_line(&transport.write, b"{}").await.unwrap_err();
-         assert_eq!(err.kind(), std::io::ErrorKind::NotConnected);
-     }
-+
-+
-+    /// Issue #553: a request line past the bound is drained and reported, never held whole, and the next line
-+    /// reads normally.
-+    #[tokio::test]
-+    async fn an_oversized_line_is_drained_and_the_next_one_reads() {
-+        let mut input = vec![b'x'; 300];
-+        input.push(b'\n');
-+        input.extend_from_slice(b"short\n");
-+        input.extend_from_slice(b"last");
-+        let mut r = BufReader::with_capacity(16, &input[..]);
-+        let mut line = Vec::new();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::TooLong);
-+        assert!(line.is_empty());
-+        line.clear();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::Line);
-+        assert_eq!(line, b"short\n");
-+        line.clear();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::Line);
-+        assert_eq!(line, b"last");
-+        line.clear();
-+        assert_eq!(read_bounded_line(&mut r, &mut line, 100).await.unwrap(), Bounded::Eof);
-+    }
- }
-```
-
 #### Recent Merged Pull Requests:
 - **PR #550** (2026-11-14): fix: sem update across filesystems, and sem find --text honors --in and --json (@rs545837)
+- **PR #547** (2026-12-29): diff: --entries diffs inside container literals (what land runs in production) (@Palanikannan1437)
 - **PR #546** (2026-11-10): fix: sem starts on Debian 12 and Ubuntu 22.04 (0.30.1) (@rs545837)
 - **PR #544** (2026-11-06): Add jq support behind an opt-in lang-jq feature (@alycda)
 - **PR #542** (2026-11-04): Parse Quarto documents (.qmd) as Markdown (@rs545837)
 - **PR #541** (2026-11-02): chore(release): prepare Sem 0.29.1 (@rs545837)
-- **PR #540** (2026-10-31): Intent search ranks code by meaning; edit hook stops refusing scratch writes (@rs545837)
 
 ---
 
@@ -2420,69 +2684,34 @@ Land-Result: b0e4e6207b04d26f71795e7ecf2accb64c08e796
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp: bound what one tool call may ask for (fixes #553)
+## X. land: merge merge/entry-diff onto main
 
 **RULE**:
-When implementing operations in `crates/sem-mcp/src/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1f906ef`: mcp: bound what one tool call may ask for (fixes #553). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8df19dc9`: land: merge merge/entry-diff onto main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sem-mcp/src/server.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if let Some(msg) = params.entities().and_then(|e| crate::tools::batch_over(e.len(), "entities")) {
-            return Ok(tool_error(msg));
-        }
-        let budget = params.token_budget.unwrap_or(8000).min(crate::tools::MAX_TOKEN_BUDGET);
-        if let Some(msg) = queries.as_ref().and_then(|q| crate::tools::batch_over(q.len(), "queries")) {
-            return Ok(tool_error(msg));
-        }
-        // Issue #553: a path named twice is read once, at most MAX_FILES distinct files per call, read on at most
-        // READ_THREADS threads (never one thread per path), and a file past MAX_FILE_BYTES is refused with its size.
-        let mut seen = std::collections::HashSet::new();
-        let paths: Vec<String> = paths.into_iter().filter(|p| seen.insert(p.clone())).collect();
-        if paths.len() > crate::tools::MAX_FILES {
-            return tool_error(format!(
-                "{} files in one read; at most {} (split the read)",
-                paths.len(),
-                crate::tools::MAX_FILES
-            ));
-        }
-            let read_one = |p: &String| -> (String, Result<String, String>) {
-                let (rel, abs) = Self::resolve_file_path(&root, p);
-       
+### Added
+
+- **`sem diff --entries` diffs inside container literals.** A registry written as one literal (`FUNCTIONS = {**Parent.FUNCTIONS, "X": ...}` in a Python class, a JS/TS object literal, a Go map or struct literal, a Go slice of structs named by a `Name:` field) was one entity, so adding a key read as "class modified". With `--entries` each element is an `entry` entity keyed by its literal key, and the diff reports `added entry FUNCTIONS["TOUNIXTIMESTAMP"]`, `modified entry TRANSFORMS[exp.TimeToUnix]`, `added entry Builtins["ceil"]`; spreads are entries too (`FUNCTIONS[**parser.Parser.FUNCTIONS]`). JSON entry changes carry `entry: {container, key, keyKind}`. Python module- and class-level assignments get `variable` entities in this mode, so a changed class flag is reported by name. Without the flag nothing changes.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let budget = params.token_budget.unwrap_or(8000);
-                let jobs: Vec<_> = paths
-                    .iter()
-                    .map(|p| {
-                        let root = &root;
-                        scope.spawn(move || {
-                            let (rel, abs) = Self::resolve_file_path(root, p);
-                            let text = match std::fs::read(&abs) {
-                                Ok(b) if b.contains(&0) => Err(format!("binary file, {} bytes", b.len())),
-                                Ok(b) => Ok(String::from_utf8_lossy(&b).into_owned()),
-                                Err(e) if abs.is_dir() => Err(format!("a directory ({e}); list it with `in` and no mode")),
-                                Err(e) => Err(e.to_string()),
-                            };
-                            (rel, text)
-                        })
-                    })
-                    .collect();
-                jobs.into_iter().filter_map(|j| j.join().ok()).collect()
-            })
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1f906ef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8df19dc9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

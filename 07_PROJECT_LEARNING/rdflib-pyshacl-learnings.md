@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md`  
 > **Source**: github ([https://github.com/RDFLib/pySHACL](https://github.com/RDFLib/pySHACL))  
-> **Source Version**: `df57bd43`  
+> **Source Version**: `e1967ac1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-30T16:51:24.518Z  
+> **Timestamp**: 2026-12-29T15:13:26.691Z  
 > **Learning ID**: `learn-github-rdflib-pyshacl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RDFLib/pySHACL](https://github.com/RDFLib/pySHACL))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-30T16:51:24.129Z  
+> **Harvest Timestamp**: 2026-12-29T15:13:26.529Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Python validator for SHACL
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 364 stars
+- **Stars / Engagement**: 391 stars
 
 ---
 
@@ -1703,6 +1703,14 @@ SH_MaxInclusiveConstraintComponent = SH.MaxInclusiveConstraintComponent
 SH_maxExclusive = SH.maxExclusive
 SH_maxInclusive = SH.maxInclusive
 
+_XSD_GREGORIAN_TYPES = (rdflib.XSD.gYear, rdflib.XSD.gYearMonth)
+
+
+def _is_string_literal(lit: rdflib.Literal) -> bool:
+    if lit.datatype in _XSD_GREGORIAN_TYPES:
+        return False
+    return isinstance(lit.value, str)
+
 
 class MinExclusiveConstraintComponent(ConstraintComponent):
     """
@@ -1762,7 +1770,7 @@ class MinExclusiveConstraintComponent(ConstraintComponent):
         reports = []
         non_conformant = False
         assert isinstance(m_val, rdflib.Literal)
-        min_is_string = isinstance(m_val.value, str)
+        min_is_string = _is_string_literal(m_val)
         for f, value_nodes in f_v_dict.items():
             for v in value_nodes:
                 flag = False
@@ -1773,7 +1781,7 @@ class MinExclusiveConstraintComponent(ConstraintComponent):
                     # TODO: Don't know if URIRefs can be compared here
                     pass
                 elif isinstance(v, rdflib.Literal):
-                    v_is_string = isinstance(v.value, str)
+                    v_is_string = _is_string_literal(v)
                     if min_is_string and not v_is_string:
                         pass
                     elif v_is_string and not min_is_string:
@@ -1852,7 +1860,7 @@ class MinInclusiveConstraintComponent(ConstraintComponent):
         reports = []
         non_conformant = False
         assert isinstance(m_val, rdflib.Literal)
-        min_is_string = isinstance(m_val.value, str)
+        min_is_string = _is_string_literal(m_val)
         for f, value_nodes in f_v_dict.items():
             for v in value_nodes:
                 flag = False
@@ -1863,7 +1871,7 @@ class MinInclusiveConstraintComponent(ConstraintComponent):
                     # TODO: Don't know if URIRefs can be compared here
                     pass
                 elif isinstance(v, rdflib.Literal):
-                    v_is_string = isinstance(v.value, str)
+                    v_is_string = _is_string_literal(v)
                     if min_is_string and not v_is_string:
                         pass
                     elif v_is_string and not min_is_string:
@@ -1918,14 +1926,7 @@ class MaxExclusiveConstraintComponent(ConstraintComponent):
         else:
             rules = ", ".join(stringify_node(self.shape.sg.graph, c) for c in self.max_vals)
             m = "Value is not < in ({})".format(rules)
-        return [rdflib.Literal(m)]
-
-    def evaluate(
-        self, executor: SHACLExecutor, target_graph: GraphLike, focus_value_nodes: Dict, _evaluation_path: List
-    ):
-        """
-        :type executor: SHACLExecutor
-        :type
+        return [rdflib.
 ```
 
 ### Core Architecture Module: `pyshacl/rdfutil/__init__.py`
@@ -1968,333 +1969,506 @@ from .stringify import stringify_blank_node, stringify_graph, stringify_literal,
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8a3c9bc` (2026-10-28)
-**Commit Message**: Merge pull request #338 from mhatipog/fix-shared-shapes-concurrency
+### Incident Patch 1: `d3c63e69` (2026-12-24)
+**Commit Message**: Merge pull request #347 from imsdu/fix-oxigraph-literal-subject
 
-Avoid concurrent writes to shared shapes graphs
+Fix Oxigraph crash on a literal subject on objects() and predicate_objects()
 
-**File**: `pyshacl/shapes_graph.py` (modified, +12/-2)
+**File**: `pyshacl/graph_abstraction.py` (modified, +8/-0)
 ```diff
-@@ -1,6 +1,7 @@
- # -*- coding: utf-8 -*-
- import logging
- import warnings
-+from threading import Lock
- from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Union
- 
- import rdflib
-@@ -34,6 +35,11 @@
-     from .pytypes import RDFNode
- 
- 
-+# A preloaded shapes graph may be shared by concurrent validation calls. RDFLib's
-+# Memory store is not safe for simultaneous writes, even of the same triple.
-+_system_triples_lock = Lock()
-+
-+
- class ShapesGraph(object):
-     system_triples = [(OWL_Class, RDFS_subClassOf, RDFS_Class), (OWL_DatatypeProperty, RDFS_subClassOf, RDF_Property)]
- 
-@@ -76,8 +82,12 @@ def _add_system_triples(self):
-             g = self.graph.default_graph
-         else:
-             g = self.graph
--        for t in self.system_triples:
--            g.add(t)
-+        # Keep initialization idempotent and protect the (usually first) writes
-+        # when several validators share the same rdflib graph.
-+        with _system_triples_lock:
-+            for t in self.system_triples:
-+                if t not in g:
-+                    g.add(t)
- 
-     def subjects(self, p, o):
-         return self.graph.subjects(p, o)
+@@ -811,6 +811,10 @@ def predicate_objects(
+             self, subject: Union[rdf_IdentifiedNode, rdf_Literal, None], unique: bool = False
+         ) -> Generator[Tuple[rdf_IdentifiedNode, Union[rdf_IdentifiedNode, rdf_Literal]], None, None]:
+             _s = to_ox(subject)
++            if isinstance(_s, ox_Literal):
++                # Oxigraph does not support Literal in the subject position
++                # Cannot yield any results
++                return
+             if self.locked_context is not None:
+                 for q in self.impl.quads_for_pattern(_s, None, None, self.locked_context):
+                     _, p, o, _ = convert_quad_to_rdflib(q)
+@@ -872,6 +876,10 @@ def objects(
+                     yield from self.objects(s, predicate, unique=unique)
+                 return
+             _s = to_ox(subject)
++            if isinstance(_s, ox_Literal):
++                # Oxigraph does not support Literal in the subject position
++                # Cannot yield any results
++                return
+             _p = to_ox(predicate)
+             if self.locked_context is not None:
+                 for _, _, o, _ in self.impl.quads_for_pattern(_s, _p, None, self.locked_context):
 ```
 
-**File**: `test/issues/test_314.py` (added, +104/-0)
+**File**: `test/test_oxigraph_parity.py` (modified, +79/-1)
 ```diff
-@@ -0,0 +1,104 @@
-+# -*- coding: utf-8 -*-
-+"""Regression tests for concurrent reuse of a preloaded shapes graph (#314)."""
+@@ -8,10 +8,13 @@
+ 2. Building a validation result must not compute len() of the whole data graph. The
+    expressions `datagraph or sg` triggered DataGraph.__len__, which on Oxigraph is a
+    COUNT query over the entire store, once per validation result.
++3. A literal value node reaching a node shape (as in invalid data) must not be passed to
++   Oxigraph as a subject, which it rejects. As in RDFLib, a literal has no triples, and the
++   shape is evaluated instead of crashing (https://github.com/RDFLib/pySHACL/issues/346).
+ """
+ 
+ import pytest
+-from rdflib import XSD, Graph, Literal
++from rdflib import SH, XSD, Graph, Literal, Namespace
+ 
+ import pyshacl
+ from pyshacl.graph_abstraction import has_oxigraph
+@@ -89,3 +92,78 @@ def counting_len(self, *args, **kwargs):
+     conforms, results, _ = pyshacl.validate(_ox_store(bad), shacl_graph=shapes)
+     assert not conforms
+     assert calls == []
 +
-+import threading
-+from concurrent.futures import ThreadPoolExecutor
-+from time import sleep
 +
-+from rdflib import Dataset, Graph, Literal, Namespace
-+from rdflib.namespace import RDF
++EX = Namespace("http://example.org/")
 +
-+from pyshacl import validate
-+from pyshacl.shapes_graph import ShapesGraph
-+
-+EX = Namespace('http://example.org/')
-+
-+SHAPES = """\
++LITERAL_VALUE_DATA = """\
 +@prefix ex: <http://example.org/> .
-+@prefix sh: <http://www.w3.org/ns/shacl#> .
 +
-+ex:PersonShape a sh:NodeShape ;
-+    sh:targetClass ex:Person ;
-+    sh:property [ sh:path ex:name ; sh:minCount 1 ] .
++ex:a a ex:Thing ; ex:part 42 .
++"""
++
++# Reading ex:name of the literal 42 calls objects() with a literal subject
++PART_WITH_NAME_SHAPES = """\
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://example.org/> .
++
++ex:ThingShape a sh:NodeShape ;
++    sh:targetClass ex:Thing ;
++    sh:property [
++        sh:path ex:part ;
++        sh:node ex:PartShape ;
++    ] .
++
++ex:PartShape a sh:NodeShape ;
++    sh:property [
++        sh:path ex:name ;
++        sh:minCount 1 ;
++    ] .
++"""
++
++# Checking that the literal 42 has no other properties calls predicate_objects() with a
++# literal subject. A literal has none, so it conforms to the closed shape.
++CLOSED_PART_SHAPES = """\
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://example.org/> .
++
++ex:ThingShape a sh:NodeShape ;
++    sh:targetClass ex:Thing ;
++    sh:property [
++        sh:path ex:part ;
++        sh:node ex:PartShape ;
++    ] .
++
++ex:PartShape a sh:NodeShape ;
++    sh:closed true .
 +"""
 +
 +
-+class WatchedGraph(Graph):
-+    """Expose overlapping writes to pySHACL's helper triples deterministically."""
-+
-+    def __init__(self):
-+        super().__init__()
-+        self._monitor = False
-+        self._active = 0
-+        self._guard = threading.Lock()
-+        self.system_writes = 0
-+
-+    def add(self, triple):
-+        if not self._monitor or triple not in ShapesGraph.system_triples:
-+            return super().add(triple)
-+        with self._guard:
-+            self._active += 1
-+            self.system_writes += 1
-+            overlapping = self._active > 1
-+        try:
-+            # Deliberately enlarge the race window so a missing synchronization
-+            # fails reliably instead of depending on the timing of rdflib internals.
-+            sleep(0.005)
-+            assert not overlapping, 'concurrent writes to a shared shapes graph'
-+            return super().add(triple)
-+        finally:
-+            with self._guard:
-+                self._active -= 1
++def test_literal_value_node_objects_on_oxigraph():
++    shapes = Graph().parse(data=PART_WITH_NAME_SHAPES, format="turtle")
++    conforms, results, text = pyshacl.validate(_ox_store(LITERAL_VALUE_DATA), shacl_graph=shapes)
++    assert not conforms
++    found = {
++        (row.focus, row.path, row.component)
++        for row in results.query(
++            """
++            PREFIX sh: <http://www.w3.org/ns/shacl#>
++            SELECT ?focus ?path ?component WHERE {
++                ?r a sh:ValidationResult ;
++                    sh:focusNode ?focus ;
++                    sh:resultPath ?path ;
++                    sh:sourceConstraintComponent ?component .
++            }
++            """
++        )
++    }
++    assert found == {
++        (EX.a, EX.part, SH.NodeConstraintComponent),
++        (Literal(42), EX.name, SH.MinCountConstraintComponent),
++    }, text
 +
 +
-+def test_concurrent_validations_share_shapes_without_writing_concurrently():
-+    shapes = WatchedGraph().parse(data=SHAPES, format='turtle')
-+    shapes._monitor = True
-+    start = threading.Barrier(8)
-+
-+    def check(_index):
-+        data = Graph()
-+        data.add((EX.person, EX.name, Literal('Alice')))
-+        # Every request has its own data graph; only shapes are shared.
-+        data.add((EX.person, RDF.type, EX.Person))
-+        start.wait()
-+        conforms, _, _ = validate(data, shacl_graph=shapes)
-+        return conforms
-+
-+    with ThreadPoolExecutor(max_workers=8) as pool:
-+        assert all(pool.map(check, range(8)))
-+
-+    # Each system triple is only written once despite eight constructors.
-+    assert shapes.system_writes == len(ShapesGraph.system_triples)
-+    assert all(triple in shapes for triple in ShapesGraph.system_triples)
-+
-+    # Subsequent calls must not write the same triples again.
-+    data = Graph()
-+    data.add((EX.person, RDF.type, EX.Person))
-+    data.add((EX.person, EX.name, Literal('Alice')))
-+    assert validate(data, shacl_graph=shapes)[0]
-+    assert shapes.system_writes == len(ShapesGraph.system_triples)
-+
-+
-+def test_preloaded_helper_triples_are_not_reinserted():
-+    shapes = WatchedGraph().parse(data=SHAPES, format='turtle')
-+    for triple in ShapesGraph.system_triples:
-+        shapes.add(triple)
-+    shapes._monitor = True
-+
-+    for _ in range(10):
-+        ShapesGraph(shapes)
-+
-+    assert shapes.system_writes == 0
-+
-+
-+def test_dataset_uses_default_graph_without_modifying_named_graphs():
-+    shapes = Dataset()
-+    named = shapes.graph(EX.shapes)
-+    named.parse(data=SHAPES, format='turtle')
-+    before = set(named)
-+
-+    ShapesGraph(shapes)
-+
-+    assert all(triple in shapes.default_graph for triple in ShapesGraph.system_triples)
-+    assert set(named) == before
++def test_literal_value_node_predicate_objects_on_oxigraph():
++    shapes = Graph().parse(data=CLOSED_PART_SHAPES, format="turtle")
++    conforms, _, text = pyshacl.validate(_ox_store(LITERAL_VALUE_DATA), shacl_graph=shapes)
++    assert conforms, text
 ```
 
 ---
 
-### Incident Patch 2: `0f259486` (2026-10-28)
-**Commit Message**: Quick workaround for PYSHACL_USE_FULL_MIXIN=1 returns non-wrapped Dataset or Graph
+### Incident Patch 2: `05740ed9` (2026-12-02)
+**Commit Message**: Fix Oxigraph crash on a literal value node
 
-**File**: `pyshacl/extras/js/function.py` (modified, +1/-1)
+**File**: `pyshacl/graph_abstraction.py` (modified, +8/-0)
 ```diff
-@@ -87,7 +87,7 @@ def execute_from_sparql_oxigraph(
-         *args: Union[ox_NamedNode, ox_BlankNode, ox_Triple],
-     ):
-         """Oxigraph custom-function callback: evaluated argument terms in, one RDF term out."""
--        if not g.is_oxigraph:
-+        if not getattr(g, 'is_oxigraph', False):
-             raise ReportableRuntimeError("execute_from_sparql_oxigraph requires an Oxigraph-backed DataGraph.")
-         params = self.get_params_in_order()
-         num_params = len(params)
+@@ -811,6 +811,10 @@ def predicate_objects(
+             self, subject: Union[rdf_IdentifiedNode, rdf_Literal, None], unique: bool = False
+         ) -> Generator[Tuple[rdf_IdentifiedNode, Union[rdf_IdentifiedNode, rdf_Literal]], None, None]:
+             _s = to_ox(subject)
++            if isinstance(_s, ox_Literal):
++                # Oxigraph does not support Literal in the subject position
++                # Cannot yield any results
++                return
+             if self.locked_context is not None:
+                 for q in self.impl.quads_for_pattern(_s, None, None, self.locked_context):
+                     _, p, o, _ = convert_quad_to_rdflib(q)
+@@ -872,6 +876,10 @@ def objects(
+                     yield from self.objects(s, predicate, unique=unique)
+                 return
+             _s = to_ox(subject)
++            if isinstance(_s, ox_Literal):
++                # Oxigraph does not support Literal in the subject position
++                # Cannot yield any results
++                return
+             _p = to_ox(predicate)
+             if self.locked_context is not None:
+                 for _, _, o, _ in self.impl.quads_for_pattern(_s, _p, None, self.locked_context):
 ```
 
-**File**: `pyshacl/functions/shacl_function.py` (modified, +1/-1)
+**File**: `test/test_oxigraph_parity.py` (modified, +79/-1)
 ```diff
-@@ -386,7 +386,7 @@ def execute_from_sparql_oxigraph(
-         (pyoxigraph NamedNode, BlankNode, Literal, or Triple). The DataGraph is not provided
-         by Oxigraph; apply() binds it with functools.partial().
-         """
--        if not g.is_oxigraph:
-+        if not getattr(g, 'is_oxigraph', False):
-             raise ReportableRuntimeError("execute_from_sparql_oxigraph requires an Oxigraph-backed DataGraph.")
-         params = self.get_params_in_order()
-         num_params = len(params)
-```
-
-**File**: `pyshacl/rule_expand_runner.py` (modified, +8/-1)
-```diff
-@@ -6,6 +6,7 @@
+@@ -8,10 +8,13 @@
+ 2. Building a validation result must not compute len() of the whole data graph. The
+    expressions `datagraph or sg` triggered DataGraph.__len__, which on Oxigraph is a
+    COUNT query over the entire store, once per validation result.
++3. A literal value node reaching a node shape (as in invalid data) must not be passed to
++   Oxigraph as a subject, which it rejects. As in RDFLib, a literal has no triples, and the
++   shape is evaluated instead of crashing (https://github.com/RDFLib/pySHACL/issues/346).
+ """
  
- import rdflib
- from rdflib import URIRef
-+from rdflib.graph import Dataset as rdf_Dataset
+ import pytest
+-from rdflib import XSD, Graph, Literal
++from rdflib import SH, XSD, Graph, Literal, Namespace
  
- from .consts import (
-     env_truths,
-@@ -57,7 +58,13 @@ def __init__(
-         self.data_graph: DataGraph = data_graph
-         self._target_graph: Union[GraphLike, None] = None
-         self.ont_graph = ont_graph
--        self.data_graph_is_multigraph = self.data_graph.is_multigraph()
-+        if not hasattr(self.data_graph, 'is_multigraph'):
-+            if isinstance(self.data_graph.impl, rdf_Dataset):
-+                self.data_graph_is_multigraph = True
-+            else:
-+                self.data_graph_is_multigraph = False
-+        else:
-+            self.data_graph_is_multigraph = self.data_graph.is_multigraph()
-         if self.ont_graph is not None and isinstance(self.ont_graph, rdflib.Dataset):
-             self.ont_graph.default_union = True
-         if shacl_graph is None:
-```
-
-**File**: `pyshacl/rules/sparql/__init__.py` (modified, +9/-1)
-```diff
-@@ -3,6 +3,7 @@
- 
- import rdflib
- from rdflib import Literal
-+from rdflib.graph import Dataset as rdf_Dataset
- from rdflib.namespace import XSD
- 
- from pyshacl.consts import SH_construct
-@@ -109,7 +110,14 @@ def apply(
-                         added += 1
-                         construct_graphs.add(result_graph)
-             if added > 0:
--                if data_graph.is_multigraph():
-+                if not hasattr(data_graph, 'is_multigraph'):
-+                    if isinstance(data_graph.impl, rdf_Dataset):
-+                        multi_graph = True
-+                    else:
-+                        multi_graph = False
-+                else:
-+                    multi_graph = data_graph.is_multigraph()
-+                if multi_graph:
-                     if target_graph_identifier is not None:
-                         target_graph = data_graph.get_context(target_graph_identifier)
-                     else:
-```
-
-**File**: `pyshacl/run_type.py` (modified, +18/-6)
-```diff
-@@ -2,6 +2,8 @@
- from abc import ABCMeta, abstractmethod
- from typing import TYPE_CHECKING, Optional
- 
-+from rdflib.graph import Dataset as rdf_Dataset
+ import pyshacl
+ from pyshacl.graph_abstraction import has_oxigraph
+@@ -89,3 +92,78 @@ def counting_len(self, *args, **kwargs):
+     conforms, results, _ = pyshacl.validate(_ox_store(bad), shacl_graph=shapes)
+     assert not conforms
+     assert calls == []
 +
- from .errors import ReportableRuntimeError
- 
- if TYPE_CHECKING:
-@@ -59,17 +61,28 @@ def _run_pre_inference(
-             raise ReportableRuntimeError(
-                 "Error during creation of OWL-RL Deductive Closure\n{}".format(str(e.args[0]))
-             )
--        if target_graph.is_oxigraph:
-+        if not hasattr(target_graph, 'is_oxigraph'):
-+            owl_target = target_graph
-+        elif target_graph.is_oxigraph:
-             ox_store = target_graph.impl
-             owl_target = OWLDataGraph(ox_store)
-         else:
-             owl_target = target_graph.impl
--        if target_graph.is_multigraph():
-+        if not hasattr(target_graph, 'is_multigraph'):
-+            if isinstance(target_graph.impl, rdf_Dataset):
-+                is_multigraph = True
-+            else:
-+                is_multigraph = False
-+        else:
-+            is_multigraph = target_graph.is_multigraph()
-+        if is_multigraph:
-             target_graph.default_union = True
-             if destination_graph_identifier is not None:
--                if target_graph.is_oxigraph:
--                    ox_store = target_graph.impl
--                    owl_dest = OWLDataGraph(ox_store, locked_context=destination_graph_identifier)
-+                if not hasattr(target_graph, 'is_oxigraph'):
-+                    owl_dest = target_graph.get_context(destination_graph_identifier)
-+                elif target_graph.is_oxigraph:
-+                    ox_store2 = target_graph.impl
-+                    owl_dest = OWLDataGraph(ox_store2, locked_context=destination_graph_identifier)
-                 else:
-                     rdf_graph = target_graph.impl.get_context(destination_graph_identifier)
-                     owl_dest = rdf_graph
-@@ -80,6 +93,5 @@ def _run_pre_inference(
-         try:
-             inferencer.expand(owl_target, destination=owl_dest)
-         except Exception as e:  # pragma: no cover
--            raise
-             logger.error("Error while running OWL-RL Deductive Closure")
-             raise ReportableRuntimeError("Error while running OWL-RL Deductive Closure\n{}".format(str(e.args[0])))
++
++EX = Namespace("http://example.org/")
++
++LITERAL_VALUE_DATA = """\
++@prefix ex: <http://example.org/> .
++
++ex:a a ex:Thing ; ex:part 42 .
++"""
++
++# Reading ex:name of the literal 42 calls objects() with a literal subject
++PART_WITH_NAME_SHAPES = """\
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://example.org/> .
++
++ex:ThingShape a sh:NodeShape ;
++    sh:targetClass ex:Thing ;
++    sh:property [
++        sh:path ex:part ;
++        sh:node ex:PartShape ;
++    ] .
++
++ex:PartShape a sh:NodeShape ;
++    sh:property [
++        sh:path ex:name ;
++        sh:minCount 1 ;
++    ] .
++"""
++
++# Checking that the literal 42 has no other properties calls predicate_objects() with a
++# literal subject. A literal has none, so it conforms to the closed shape.
++CLOSED_PART_SHAPES = """\
++@prefix sh: <http://www.w3.org/ns/shacl#> .
++@prefix ex: <http://example.org/> .
++
++ex:ThingShape a sh:NodeShape ;
++    sh:targetClass ex:Thing ;
++    sh:property [
++        sh:path ex:part ;
++        sh:node ex:PartShape ;
++    ] .
++
++ex:PartShape a sh:NodeShape ;
++    sh:closed true .
++"""
++
++
++def test_literal_value_node_objects_on_oxigraph():
++    shapes = Graph().parse(data=PART_WITH_NAME_SHAPES, format="turtle")
++    conforms, results, text = pyshacl.validate(_ox_store(LITERAL_VALUE_DATA), shacl_graph=shapes)
++    assert not conforms
++    found = {
++        (row.focus, row.path, row.component)
++        for row in results.query(
++            """
++            PREFIX sh: <http://www.w3.org/ns/shacl#>
++            SELECT ?focus ?path ?component WHERE {
++                ?r a sh:ValidationResult ;
++                    sh:focusNode ?focus ;
++                    sh:resultPath ?path ;
++                    sh:sourceConstraintComponent ?component .
++            }
++            """
++        )
++    }
++    assert found == {
++        (EX.a, EX.part, SH.NodeConstraintComponent),
++        (Literal(42), EX.name, SH.MinCountConstraintComponent),
++    }, text
++
++
++def test_literal_value_node_predicate_objects_on_oxigraph():
++    shapes = Graph().parse(data=CLOSED_PART_SHAPES, format="turtle")
++    conforms, _, text = pyshacl.validate(_ox_store(LITERAL_VALUE_DATA), shacl_graph=shapes)
++    assert conforms, text
 ```
 
-**File**: `pyshacl/validator.py` (modified, +8/-1)
+---
+
+### Incident Patch 3: `e1967ac1` (2026-12-24)
+**Commit Message**: Merge pull request #357 from alexzhu0/fix/triple-rule-condition-iteration
+
+validate sh:deactivated, and fix shape load error types
+
+**File**: `pyshacl/rules/shacl_rule.py` (modified, +18/-2)
 ```diff
-@@ -7,6 +7,7 @@
+@@ -48,8 +48,24 @@ def __init__(self, executor: SHACLExecutor, shape, rule_node, iterate=False):
+         self.node = rule_node
+         self.iterate = iterate
  
- import rdflib
- from rdflib import BNode, Literal, URIRef
-+from rdflib.graph import Dataset as rdf_Dataset
- 
- from .consts import (
-     RDF_type,
-@@ -65,7 +66,13 @@ def __init__(
-         self.data_graph = data_graph
-         self._target_graph: Union[DataGraph, None] = None
-         self.ont_graph = ont_graph
--        self.data_graph_is_multigraph = self.data_graph.is_multigraph()
-+        if not hasattr(self.data_graph, 'is_multigraph'):
-+            if isinstance(self.data_graph.impl, rdf_Dataset):
-+                self.data_graph_is_multigraph = True
-+            else:
-+                self.data_graph_is_multigraph = False
+-        deactivated_nodes = list(self.shape.sg.objects(self.node, SH_deactivated))
+-        self._deactivated = len(deactivated_nodes) > 0 and bool(deactivated_nodes[0])
++        deactivated_nodes = set(self.shape.sg.objects(self.node, SH_deactivated))
++        if len(deactivated_nodes) > 1:
++            raise RuleLoadError(
++                "A SHACL Rule cannot have more than one sh:deactivated predicate.",
++                "https://www.w3.org/TR/shacl/#deactivated",
++            )
++        elif len(deactivated_nodes) < 1:
++            self._deactivated = False
 +        else:
-+            self.data_graph_is_multigraph = self.data_graph.is_multigraph()
-         if self.ont_graph is not None and isinstance(self.ont_graph, rdflib.Dataset):
-             self.ont_graph.default_union = True
-         if self.ont_graph is not None and options['sparql_mode']:
++            d = next(iter(deactivated_nodes))
++            if not (
++                isinstance(d, Literal) and getattr(d, "ill_typed", None) is not True and isinstance(d.value, bool)
++            ):
++                raise RuleLoadError(
++                    "The value of sh:deactivated predicate on a SHACL Rule must be a boolean Literal.",
++                    "https://www.w3.org/TR/shacl/#deactivated",
++                )
++            self._deactivated = bool(d.value)
+ 
+     @property
+     def deactivated(self):
+```
+
+**File**: `pyshacl/rules/triple/__init__.py` (modified, +7/-7)
+```diff
+@@ -5,7 +5,7 @@
+ import rdflib
+ 
+ from pyshacl.consts import SH_object, SH_predicate, SH_subject
+-from pyshacl.errors import ReportableRuntimeError
++from pyshacl.errors import ReportableRuntimeError, RuleLoadError
+ from pyshacl.helper.expression_helper import nodes_from_node_expression
+ from pyshacl.rules.shacl_rule import SHACLRule
+ 
+@@ -33,23 +33,23 @@ def __init__(self, executor: 'SHACLExecutor', shape: 'Shape', rule_node: 'rdflib
+         super(TripleRule, self).__init__(executor, shape, rule_node, **kwargs)
+         my_subject_nodes = set(self.shape.sg.objects(self.node, SH_subject))
+         if len(my_subject_nodes) < 1:
+-            raise RuntimeError("No sh:subject")
++            raise RuleLoadError("No sh:subject", "https://www.w3.org/TR/shacl-af/#TripleRule")
+         elif len(my_subject_nodes) > 1:
+-            raise RuntimeError("Too many sh:subject")
++            raise RuleLoadError("Too many sh:subject", "https://www.w3.org/TR/shacl-af/#TripleRule")
+         self.s = next(iter(my_subject_nodes))
+ 
+         my_predicate_nodes = set(self.shape.sg.objects(self.node, SH_predicate))
+         if len(my_predicate_nodes) < 1:
+-            raise RuntimeError("No sh:predicate")
++            raise RuleLoadError("No sh:predicate", "https://www.w3.org/TR/shacl-af/#TripleRule")
+         elif len(my_predicate_nodes) > 1:
+-            raise RuntimeError("Too many sh:predicate")
++            raise RuleLoadError("Too many sh:predicate", "https://www.w3.org/TR/shacl-af/#TripleRule")
+         self.p = next(iter(my_predicate_nodes))
+ 
+         my_object_nodes = set(self.shape.sg.objects(self.node, SH_object))
+         if len(my_object_nodes) < 1:
+-            raise RuntimeError("No sh:object")
++            raise RuleLoadError("No sh:object", "https://www.w3.org/TR/shacl-af/#TripleRule")
+         elif len(my_object_nodes) > 1:
+-            raise RuntimeError("Too many sh:object")
++            raise RuleLoadError("Too many sh:object", "https://www.w3.org/TR/shacl-af/#TripleRule")
+         self.o = next(iter(my_object_nodes))
+ 
+     def apply(
+```
+
+**File**: `test/test_triple_rule_iteration.py` (added, +176/-0)
+```diff
+@@ -0,0 +1,176 @@
++# -*- coding: utf-8 -*-
++import pytest
++from rdflib import Graph, Literal, Namespace
++from rdflib.namespace import XSD
++
++from pyshacl import shacl_rules
++from pyshacl.errors import RuleLoadError
++from pyshacl.pytypes import SHACLExecutor
++from pyshacl.rules import gather_rules
++from pyshacl.shapes_graph import ShapesGraph
++
++EX = Namespace("http://example.org/")
++
++
++def test_triple_rule_apply_preserves_target_and_condition_isolation():
++    shacl_ttl = """
++    @prefix ex: <http://example.org/> .
++    @prefix sh: <http://www.w3.org/ns/shacl#> .
++
++    ex:HasMark a sh:NodeShape ;
++        sh:property [
++            sh:path ex:marked ;
++            sh:hasValue true ;
++        ] .
++
++    ex:ChainShape a sh:NodeShape ;
++        sh:targetNode ex:n1, ex:n2, ex:n3 ;
++        sh:rule [
++            a sh:TripleRule ;
++            sh:condition ex:HasMark ;
++            sh:subject [ sh:path ex:next ] ;
++            sh:predicate ex:marked ;
++            sh:object true ;
++        ] .
++    """
++    data_ttl = """
++    @prefix ex: <http://example.org/> .
++    ex:n1 ex:marked true ; ex:next ex:n2 .
++    ex:n2 ex:next ex:n3 .
++    ex:n3 ex:next ex:n4 .
++    """
++    # Per SHACL-AF 8.3, triples inferred for one target node inside a single rule
++    # execution are not visible when checking other target nodes of the same rule.
++    sg = ShapesGraph(Graph().parse(data=shacl_ttl, format="turtle"))
++    _ = sg.shapes
++    executor = SHACLExecutor(advanced_mode=True, iterate_rules=True)
++    rule = next(iter(gather_rules(executor, sg).values()))[0]
++
++    dg_direct = Graph().parse(data=data_ttl, format="turtle")
++    added = rule.apply(dg_direct)
++    assert added == 1
++    assert set(dg_direct.subjects(EX.marked, Literal(True))) == {EX.n1, EX.n2}
++
++
++def test_shacl_rule_deactivated_false_and_true():
++    shacl_ttl = """
++    @prefix ex: <http://example.org/> .
++    @prefix sh: <http://www.w3.org/ns/shacl#> .
++    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
++
++    ex:RuleDeactivatedShape a sh:NodeShape ;
++        sh:targetNode ex:a ;
++        sh:rule [
++            a sh:TripleRule ;
++            sh:deactivated "false"^^xsd:boolean ;
++            sh:subject sh:this ;
++            sh:predicate ex:activeRan ;
++            sh:object true ;
++        ] ;
++        sh:rule [
++            a sh:TripleRule ;
++            sh:deactivated "true"^^xsd:boolean ;
++            sh:subject sh:this ;
++            sh:predicate ex:deactivatedRan ;
++            sh:object true ;
++        ] .
++    """
++    data_ttl = "@prefix ex: <http://example.org/> . ex:a a ex:Thing ."
++    out = shacl_rules(
++        Graph().parse(data=data_ttl, format="turtle"),
++        shacl_graph=Graph().parse(data=shacl_ttl, format="turtle"),
++    )
++    assert (EX.a, EX.activeRan, Literal(True)) in out
++    assert (EX.a, EX.deactivatedRan, Literal(True)) not in out
++
++
++@pytest.mark.parametrize(
++    "deactivated_clause",
++    [
++        'sh:deactivated "false" ;',
++        "sh:deactivated ex:false ;",
++        "sh:deactivated true, false ;",
++        'sh:deactivated "abcd"^^<http://www.w3.org/2001/XMLSchema#boolean> ;',
++        'sh:deactivated "TRUE"^^<http://www.w3.org/2001/XMLSchema#boolean> ;',
++        'sh:deactivated ""^^<http://www.w3.org/2001/XMLSchema#boolean> ;',
++    ],
++)
++def test_shacl_rule_invalid_deactivated_raises_rule_load_error(deactivated_clause):
++    shacl_ttl = f"""
++    @prefix ex: <http://example.org/> .
++    @prefix sh: <http://www.w3.org/ns/shacl#> .
++
++    ex:BadDeactivatedShape a sh:NodeShape ;
++        sh:targetNode ex:a ;
++        sh:rule [
++            a sh:TripleRule ;
++            {deactivated_clause}
++            sh:subject sh:this ;
++            sh:predicate ex:ran ;
++            sh:object true ;
++        ] .
++    """
++    data_ttl = "@prefix ex: <http://example.org/> . ex:a a ex:Thing ."
++    with pytest.raises(RuleLoadError):
++        shacl_rules(
++            Graph().parse(data=data_ttl, format="turtle"),
++            shacl_graph=shacl_ttl,
++            shacl_graph_format="turtle",
++        )
++
++
++def test_shacl_rule_ill_typed_boolean_in_preparsed_graph_raises_rule_load_error():
++    sg = Graph().parse(
++        data="""
++        @prefix ex: <http://example.org/> .
++        @prefix sh: <http://www.w3.org/ns/shacl#> .
++
++        ex:BadRule a sh:TripleRule ;
++            sh:subject sh:this ;
++            sh:predicate ex:ran ;
++            sh:object true .
++
++        ex:BadDeactivatedShape a sh:NodeShape ;
++            sh:targetNode ex:a ;
++            sh:rule ex:BadRule .
++        """,
++        format="turtle",
++    )
++    SH = Namespace("http://www.w3.org/ns/shacl#")
++    sg.add((EX.BadRule, SH.deactivated, Literal("abcd", datatype=XSD.boolean)))
++    dg = Graph().parse(data="@prefix ex: <http://example.org/> . ex:a a ex:Thing .", format="turtle")
++    with pytest.raises(RuleLoadError):
++        shacl_rules(dg, shacl_graph=sg)
++
++
++@pytest.mark.parametrize(
++    "rule_body,expected_msg",
++    [
++        ("sh:pre
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #338** (2026-10-28): Avoid concurrent writes to shared shapes graphs (@mhatipog)
-- **PR #335** (2026-10-20): Fix slow and incorrect validation on Oxigraph-backed data graphs (@lepy)
-- **PR #328** (2026-07-28): Fixes rollup for v0.40.1 release (@ashleysommer)
-- **PR #325** (2026-07-28): Add future annotations to keep Python 3.9 support (@bact)
-- **PR #324** (2026-07-08): Big updates (@ashleysommer)
-- **PR #322** (2026-07-08): Fix HTTPResponse cleanup for owl imports (@binggao1230)
+- **PR #361** (2026-12-24): Support XSD 1.1 comparison for xsd:gYear and xsd:gYearMonth literals (@alexzhu0)
+- **PR #357** (2026-12-24): Re-evaluate TripleRule focus nodes and conditions per iteration and validate sh:deactivated (@alexzhu0)
+- **PR #356** (2026-12-24): Avoid mutating shared extra_messages list in SPARQL constraint components (@alexzhu0)
+- **PR #353** (2026-12-24): Fix SPARQL $PATH serialization for nested path modifiers and prefixed local names (@alexzhu0)
+- **PR #352** (2026-12-24): Preserve boolean literals when a JavaScript function declares a return type (@loaff123)
+- **PR #351** (2026-12-24): Pass blank node arguments through to SHACL functions called from SPARQL (@loaff123)
 
 ---
 
@@ -2314,40 +2488,35 @@ Avoid concurrent writes to shared shapes graphs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #338 from mhatipog/fix-shared-shapes-concurrency
+## X. Empirical Invariant Guard in graph_abstraction.py
 
 **RULE**:
-When implementing operations in `pyshacl/shapes_graph.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/pySHACL. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyshacl/graph_abstraction.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/pySHACL. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8a3c9bc`: Merge pull request #338 from mhatipog/fix-shared-shapes-concurrency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3c63e69`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyshacl/shapes_graph.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyshacl/graph_abstraction.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from threading import Lock
-# A preloaded shapes graph may be shared by concurrent validation calls. RDFLib's
-# Memory store is not safe for simultaneous writes, even of the same triple.
-_system_triples_lock = Lock()
-
-
-        # Keep initialization idempotent and protect the (usually first) writes
-        # when several validators share the same rdflib graph.
-        with _system_triples_lock:
-            for t in self.system_triples:
-                if t not in g:
-                    g.add(t)
+            if isinstance(_s, ox_Literal):
+                # Oxigraph does not support Literal in the subject position
+                # Cannot yield any results
+                return
+            if isinstance(_s, ox_Literal):
+                # Oxigraph does not support Literal in the subject position
+                # Cannot yield any results
+                return
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-        for t in self.system_triples:
-            g.add(t)
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8a3c9bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3c63e69` are properly handled with clean fallback behavior.

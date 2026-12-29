@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T14:58:30.694Z",
+  "updated_at": "2026-12-29T15:14:04.335Z",
   "stats": {
-    "total_discovered": 24073,
-    "approved_pending_harvest": 22904,
+    "total_discovered": 24086,
+    "approved_pending_harvest": 22914,
     "harvested_count": 0,
-    "rejected_count": 1169,
+    "rejected_count": 1172,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22872,
+      "COMMUNITY_AND_EXPERT": 22883,
       "OFFICIAL_DOCUMENTATION": 699,
-      "STANDARDS_AND_SPECIFICATIONS": 276,
+      "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 186,
       "LEGAL_AND_REGULATORY": 6,
@@ -521458,6 +521458,271 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
         "fileName": "rdflib-rdflib-learnings.md"
+      }
+    },
+    "SRC-CA7A69123995": {
+      "id": "SRC-CA7A69123995",
+      "url": "https://github.com/RDFLib/pySHACL",
+      "title": "https://github.com/RDFLib/pySHACL",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:01.253Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-A5A07C3DED6C": {
+      "id": "SRC-A5A07C3DED6C",
+      "url": "https://www.w3.org/TR/shacl",
+      "title": "https://www.w3.org/TR/shacl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:01.465Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-6FA7310E2DA6": {
+      "id": "SRC-6FA7310E2DA6",
+      "url": "http://otl.example.eu/ex/def/shape-rule",
+      "title": "http://otl.example.eu/ex/def/shape-rule",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T15:14:01.675Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-9CF423CC3A4D": {
+      "id": "SRC-9CF423CC3A4D",
+      "url": "http://www.opengis.net/ont/geosparql",
+      "title": "http://www.opengis.net/ont/geosparql",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T15:14:02.192Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-C2DD595B7D11": {
+      "id": "SRC-C2DD595B7D11",
+      "url": "http://www.opengis.net/def/geosparql/validator",
+      "title": "http://www.opengis.net/def/geosparql/validator",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T15:14:02.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-6D96A58009E9": {
+      "id": "SRC-6D96A58009E9",
+      "url": "https://example.com/geometry-a",
+      "title": "https://example.com/geometry-a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:02.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-9ECD740447BB": {
+      "id": "SRC-9ECD740447BB",
+      "url": "https://example.com/geometry-b",
+      "title": "https://example.com/geometry-b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:02.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-970814F27198": {
+      "id": "SRC-970814F27198",
+      "url": "https://example.com/geometry-c",
+      "title": "https://example.com/geometry-c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:03.173Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-03933B40C214": {
+      "id": "SRC-03933B40C214",
+      "url": "https://example.com/geometry-d",
+      "title": "https://example.com/geometry-d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:03.399Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-991785CA5A83": {
+      "id": "SRC-991785CA5A83",
+      "url": "https://example.com/geometry-e",
+      "title": "https://example.com/geometry-e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:03.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-AFD1B45A850C": {
+      "id": "SRC-AFD1B45A850C",
+      "url": "https://example.com/geometry-f",
+      "title": "https://example.com/geometry-f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:03.808Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-C92A92FE60A0": {
+      "id": "SRC-C92A92FE60A0",
+      "url": "https://github.com/RDFLib/pySHACL/issues/346",
+      "title": "https://github.com/RDFLib/pySHACL/issues/346",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:04.037Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
+      }
+    },
+    "SRC-B73B5943A652": {
+      "id": "SRC-B73B5943A652",
+      "url": "https://www.w3.org/TR/shacl-af",
+      "title": "https://www.w3.org/TR/shacl-af",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T15:14:04.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-pyshacl-learnings.md",
+        "fileName": "rdflib-pyshacl-learnings.md"
       }
     }
   }

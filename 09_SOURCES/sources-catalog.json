@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "389010e6",
+    "sourceVersion": "05e2f715",
     "license": "Apache-2.0",
-    "contentHash": "1108dd9ec9b8ffa2fa366d40d690c6538b4db7aa6b634b241a5b8f278b8bdaf0",
-    "lastHarvestedAt": "2026-12-29T13:54:20.057Z",
+    "contentHash": "16689c2ec371daf92e557eabb3a7d714b388e149f8b409846fd72ee5702d1381",
+    "lastHarvestedAt": "2026-12-29T15:13:37.520Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6343,10 +6343,10 @@
     "repository": "Ataraxy-Labs/sem",
     "platform": "github",
     "sourceUrl": "https://github.com/Ataraxy-Labs/sem",
-    "sourceVersion": "099315b0",
+    "sourceVersion": "8df19dc9",
     "license": "Apache-2.0",
-    "contentHash": "866e0e99650bb9495a9906ac94b15b946015e7360fe01d3d364777f592d3932d",
-    "lastHarvestedAt": "2026-11-29T06:50:21.055Z",
+    "contentHash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
+    "lastHarvestedAt": "2026-12-29T15:13:53.609Z",
     "learningId": "learn-github-ataraxy-labs-sem"
   },
   "komi-store-komi-store": {
@@ -9753,10 +9753,10 @@
     "repository": "RDFLib/pySHACL",
     "platform": "github",
     "sourceUrl": "https://github.com/RDFLib/pySHACL",
-    "sourceVersion": "df57bd43",
+    "sourceVersion": "e1967ac1",
     "license": "Apache-2.0",
-    "contentHash": "7cc0215c5f75dc667c930681b9eab246c946b37ce0350200b5c292755d9db75d",
-    "lastHarvestedAt": "2026-10-30T16:51:25.182Z",
+    "contentHash": "79c12b43abde30bd2b5c6bc4b96e17f3247dcb9f39e0e7cdf169081a9f05488e",
+    "lastHarvestedAt": "2026-12-29T15:13:28.745Z",
     "learningId": "learn-github-rdflib-pyshacl"
   },
   "mikelikesdesign-swiftui-experiments": {
