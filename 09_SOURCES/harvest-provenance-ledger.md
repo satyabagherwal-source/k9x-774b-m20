@@ -22530,3 +22530,5 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `ac6f6044` | Multi-dimensional audit evidence | 2026-12-29T03:12:44.265Z |
 | `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `c6630be3` | Multi-dimensional audit evidence | 2026-12-29T03:26:33.688Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `b94485bc` | Multi-dimensional audit evidence | 2026-12-29T03:26:36.549Z |
+| `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `c4773bb8` | Multi-dimensional audit evidence | 2026-12-29T03:46:59.413Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b3a144d9` | Multi-dimensional audit evidence | 2026-12-29T03:47:14.695Z |

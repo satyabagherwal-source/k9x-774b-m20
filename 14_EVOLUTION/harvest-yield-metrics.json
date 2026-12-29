@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T03:26:36.556Z",
-  "total_cycles_completed": 21099,
-  "total_learnings_persisted": 21099,
-  "total_rules_promoted": 17699,
+  "last_updated": "2026-12-29T03:47:14.705Z",
+  "total_cycles_completed": 21101,
+  "total_learnings_persisted": 21101,
+  "total_rules_promoted": 17701,
   "history": [
-    {
-      "timestamp": "2026-12-28T00:23:26.430Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T00:23:33.883Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T00:42:02.083Z",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T03:26:36.556Z",
       "repository": "envoyproxy/envoy",
       "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T03:46:59.422Z",
+      "repository": "mufeedvh/code2prompt",
+      "learningId": "learn-github-mufeedvh-code2prompt",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T03:47:14.705Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

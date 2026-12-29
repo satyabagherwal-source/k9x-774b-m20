@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T03:26:57.411Z",
+  "last_updated": "2026-12-29T03:47:31.351Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42206,
+  "total_items": 42211,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b8db104bf4b7741f3a61dd05c4f583021978d62f7d1e372dfd25d49546660bb",
+      "content_hash": "4bed1ab4b985a57859525310a4e43ce6046b4fcfcfc5bf7514d73da3e48a2b2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:26:57.411Z"
+      "persisted_at": "2026-12-29T03:47:31.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -239968,8 +239968,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "a5f2c48d",
-      "content_hash": "3276bde2eacf8efca2051e38962e8e2b64821f422b400298b535eb021265fd71",
+      "source_version": "b3a144d9",
+      "content_hash": "0cb0ef758aecd52b6a91c9b9c190a2c19e01e9d646a9631fa95f23d78bbf112f",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241117,6 +241117,11 @@
           "number": 16349,
           "title": "Add ARC dataset for puzzle e179c5f4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16368,
+          "title": "Add ARC dataset for puzzle d406998b",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241124,7 +241129,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T01:31:26.384Z",
+      "verified_at": "2026-12-29T03:47:14.001Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241178,10 +241183,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "388bf883",
-      "content_hash": "ab2723d6df9ec6a1e14b57fae0bf70adb1702c859d9f3442d04a77ff9bc7dd40",
+      "source_version": "b3a144d9",
+      "content_hash": "c3aa02e4cf40a8bb900f0ee3b3718041eda277786e93697f5638437dec40d357",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:43:48.718Z"
+      "persisted_at": "2026-12-29T03:47:16.843Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242902,9 +242907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "8709538d673821f9748bb973d03c4c921bb676087a303d17320288a228d7720c",
+      "content_hash": "13a33ab532c9c569f619e63d87f31c2bd28b5bd1335e4cdcfbd9f4b9dd74b7d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T01:31:40.891Z"
+      "persisted_at": "2026-12-29T03:47:28.042Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -243494,10 +243499,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "388bf883",
-      "content_hash": "871a037fa1359a56f9b3279f12105e0314446f2534ab33e5aac53b974bf58905",
+      "source_version": "b3a144d9",
+      "content_hash": "3cbd7923f6e8fc9d90e5606f5d4eb0bde29ce3997058c7c35f57a332496eef7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T02:43:47.880Z"
+      "persisted_at": "2026-12-29T03:47:15.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243519,9 +243524,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "2791ea0bbb72ecf31d606d545698ee9f4f54ad2379b019f2acd439bf86deadb4",
+      "content_hash": "23903b6a4a5bead2ae465650195d02532459e605766a780e539b9b1885763232",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T01:31:40.057Z"
+      "persisted_at": "2026-12-29T03:47:27.064Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -377286,10 +377291,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "388bf883",
-      "content_hash": "cc6cd96839308d1d338b6c4a26c3c44e99ece14162ff125a3988a7c4edffa4c8",
+      "source_version": "b3a144d9",
+      "content_hash": "4893622326b2a95d45df9c818d19862005bb659e93906963b7845db4f53b18ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T02:43:48.331Z"
+      "persisted_at": "2026-12-29T03:47:16.330Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -547810,9 +547815,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5fc325255697c18ab4f9ef356dd4fd97757abc5e617fb3c220fc803802fe543",
+      "content_hash": "6fe1da68df29c5c83ca5406e9fd7a69684cc387a3915fb0a713c4d3bcc89c4ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T01:31:40.517Z"
+      "persisted_at": "2026-12-29T03:47:27.600Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -567909,8 +567914,8 @@
       "slug": "mufeedvh-code2prompt",
       "platform": "github",
       "source_url": "https://github.com/mufeedvh/code2prompt",
-      "source_version": "5cb2732c",
-      "content_hash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
+      "source_version": "c4773bb8",
+      "content_hash": "d17b5b4e473d98997cfb0ec2adf694b47ccb7b17e05c021af69b71b56d10fafe",
       "dossier_path": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
       "promoted_rules": [
@@ -567928,6 +567933,11 @@
           "number": 16103,
           "title": "show branch diff and log in the default templates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16367,
+          "title": "add code2prompt-mcp crate, a Rust MCP server built on rmcp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -567935,7 +567945,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T02:08:06.098Z",
+      "verified_at": "2026-12-29T03:46:58.746Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -567977,10 +567987,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "repository": "mufeedvh/code2prompt",
-      "source_version": "5cb2732c",
-      "content_hash": "a19b4d7aec4b0a578f60285c58637b9c1ad7baa2664795ee38d4eef8e8fe12bd",
+      "source_version": "c4773bb8",
+      "content_hash": "f221f871fc4934c11b3f3df2d13cdc9fe4d2f6367de7853d5264562deeaa0a30",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T02:08:07.794Z"
+      "persisted_at": "2026-12-29T03:47:00.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt",
@@ -567989,10 +567999,10 @@
       "relative_path": "08_VERIFICATION/mufeedvh-code2prompt-verification-protocol-empirical-defect-shield-for-mufeedvh-.md",
       "title": "Verification Protocol: Empirical Defect Shield for mufeedvh/code2prompt",
       "repository": "mufeedvh/code2prompt",
-      "source_version": "5cb2732c",
-      "content_hash": "84c3352a794e5bb7a5e470559f7bd253f34efeefd3384f505b06f26da8cb806f",
+      "source_version": "c4773bb8",
+      "content_hash": "87d584062d1d067f430f90f154d7c81c2afeff8d53747fe8d73636596abc0ec5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:08:08.305Z"
+      "persisted_at": "2026-12-29T03:47:01.178Z"
     },
     "rule-15635": {
       "learning_id": "rule-15635",
@@ -568092,9 +568102,9 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "repository": "mufeedvh-code2prompt-learnings",
       "source_version": "HEAD",
-      "content_hash": "5848d982f93d5082a5e1a6d77d93fa52b031ace91785f0667a6db6249c4a4e39",
+      "content_hash": "7a30148a7eebab17cb2dd22edd785aeecaf1b6f28dd81b8b728d1f09538a0fb1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-27T02:08:15.875Z"
+      "persisted_at": "2026-12-29T03:47:22.945Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mufeedvh-code2prompt-learnings",
@@ -568104,9 +568114,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mufeedvh-code2prompt-learnings",
       "repository": "mufeedvh-code2prompt-learnings",
       "source_version": "HEAD",
-      "content_hash": "212eabab586671f64a2c6bfe136aba5e802fb070113767181ab716418800323e",
+      "content_hash": "651198b321c5a0e444bda70fcc45b59eae56e43e349369ae88563470aa26be59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T02:08:16.381Z"
+      "persisted_at": "2026-12-29T03:47:23.440Z"
     },
     "rule-15638": {
       "learning_id": "rule-15638",
@@ -571531,9 +571541,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dd5e04d8def492ca4812579a2da54c21d9d918c6ecc23a79fa37416b9847ee8",
+      "content_hash": "db35fa01d10ed5b73b0cba393673fe7c8e934928587a33629a3a86645d446af5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:26:57.077Z"
+      "persisted_at": "2026-12-29T03:47:30.849Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585923,13 +585933,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AA3X-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0PY7-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c39a0adf402def29c12cce25aaa297216572b2b353c3f804589b5e1de06334f",
+      "content_hash": "fd91c542ac25fb08d9ab83e879f39008540a0707be972550cd52675e8a46dff4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:26:56.686Z"
+      "persisted_at": "2026-12-29T03:47:30.272Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -595124,6 +595134,70 @@
       "content_hash": "64255f555a1e2fcae15d8d4607d96462322f80908b7e178fc64361283af6af75",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T03:26:54.390Z"
+    },
+    "rule-16367": {
+      "learning_id": "rule-16367",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16367,
+      "title": "add code2prompt-mcp crate, a Rust MCP server built on rmcp",
+      "source_url": "https://github.com/mufeedvh/code2prompt",
+      "source_version": "c4773bb8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T03:46:58.746Z"
+    },
+    "candidate_directive-add-code2prompt-mcp-crate-a-rust-mcp-server-built-on-rmcp": {
+      "item_id": "candidate_directive-add-code2prompt-mcp-crate-a-rust-mcp-server-built-on-rmcp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-02L2-add-code2prompt-mcp-crate-a-rust-mcp-server-built-on-rmcp.md",
+      "title": "add code2prompt-mcp crate, a Rust MCP server built on rmcp",
+      "repository": "mufeedvh/code2prompt",
+      "source_version": "c4773bb8",
+      "content_hash": "434213a91a1580202fa0df49077a99a44a4fb4aa1ce7eb50a355e0a55f81e728",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T03:46:59.992Z"
+    },
+    "rule-16368": {
+      "learning_id": "rule-16368",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16368,
+      "title": "Add ARC dataset for puzzle d406998b",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b3a144d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T03:47:14.002Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-d406998b": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-d406998b",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0N1N-add-arc-dataset-for-puzzle-d406998b.md",
+      "title": "Add ARC dataset for puzzle d406998b",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c89d2ebe924dbfc2369334447b17639ccbb5d6b804e476ca21a42e01baa8f367",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T03:47:26.507Z"
+    },
+    "candidate_directive-mcp-add-code2prompt-mcp-crate-a-rust-mcp-server-built-on-rmcp": {
+      "item_id": "candidate_directive-mcp-add-code2prompt-mcp-crate-a-rust-mcp-server-built-on-rmcp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0JTE-mcp-add-code2prompt-mcp-crate-a-rust-mcp-server-built-on-rmcp.md",
+      "title": "mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp",
+      "repository": "mufeedvh-code2prompt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "efedbc6fa74177995686eee5dd48a68ec2eb1d4130302b64b9aac87bba0cd08b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T03:47:22.323Z"
     }
   },
   "ai-builder-brain": {

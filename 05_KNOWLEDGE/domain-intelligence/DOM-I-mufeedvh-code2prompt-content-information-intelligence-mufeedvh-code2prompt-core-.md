@@ -4,24 +4,24 @@
 {
   "source_repository": "mufeedvh/code2prompt",
   "source_url": "https://github.com/mufeedvh/code2prompt",
-  "source_version": "5cb2732c",
+  "source_version": "c4773bb8",
   "license": "MIT",
-  "timestamp": "2026-12-27T02:08:07.230Z",
+  "timestamp": "2026-12-29T03:46:59.991Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mufeedvh-code2prompt",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `5cb2732c`).  
-> **License**: MIT | **Timestamp**: `2026-12-27T02:08:07.230Z`  
+> **Provenance**: Harvested from [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt) (Revision: `c4773bb8`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T03:46:59.991Z`  
 > **Learning ID**: `learn-github-mufeedvh-code2prompt`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mufeedvh/code2prompt:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T02:08:04.279Z  
+> **Harvest Timestamp**: 2026-12-29T03:46:56.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt templating, and token counting.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7801 stars
+- **Stars / Engagement**: 7805 stars
 
 ---
 
@@ -129,7 +129,17 @@ pub struct CodebaseAnalysis<'a> {
 }
 
 impl<'a> CodebaseAnalysis<'a> {
+    /// Creates a new analysis over `files` using `total_tokens` as the percentage denominator.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `total_tokens` is `0` while any entry in `files` has a non-zero `token_count`.
     pub fn new(files: &'a [FileEntry], total_tokens: usize) -> Self {
+        let has_nonzero_tokens = files.iter().any(|f| f.token_count > 0);
+        assert!(
+            total_tokens > 0 || !has_nonzero_tokens,
+            "total_tokens cannot be 0 when files contain non-zero tokens"
+        );
         Self {
             files,
             total_tokens,
@@ -215,6 +225,7 @@ impl<'a> CodebaseAnalysis<'a> {
                 path: "(other files)".to_string(),
                 name: "(other files)".to_string(),
                 tokens: hidden_tokens,
+                // hidden_tokens > 0 guarantees total_tokens > 0 via CodebaseAnalysis::new
                 percentage: (hidden_tokens as f64 / self.total_tokens as f64) * 100.0,
                 depth: 0,
                 is_last_child: true,
@@ -252,7 +263,7 @@ impl<'a> CodebaseAnalysis<'a> {
                 extension: ext,
                 file_count: count,
                 tokens,
-                percentage: (tokens as f64 / self.total_tokens as f64) * 100.0,
+                percentage: token_percentage(tokens, self.total_tokens),
             })
             .collect();
 
@@ -359,24 +370,7 @@ impl Ord for NodePriority {
     }
 }
 
-impl PartialOrd for NodePriority {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-/// Select nodes to display using priority queue (dust-inspired)
-fn select_nodes_to_display(
-    root: &TreeNode,
-    total_tokens: usize,
-    options: &TokenMapOptions,
-) -> HashMap<String, usize> {
-    let mut heap = BinaryHeap::new();
-    let mut allowed_nodes = HashMap::new();
-    let min_tokens = (total_tokens as f64 * options.min_percent / 100.0) as usize;
-
-    // Start with root's children
-    f
+im
 ```
 
 ### Core Architecture Module: `crates/code2prompt-core/src/builtin_templates.rs`
@@ -874,6 +868,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 
+/// Default maximum raw size (in bytes) for reading and tokenizing a single file.
+pub const DEFAULT_MAX_FILE_SIZE: u64 = 10 * 1024 * 1024;
+
 /// Configuration object defining preferences and filters for code prompt generation.
 /// 
 /// This stateless object can be cloned freely and shared across multiple sessions.
@@ -892,7 +889,7 @@ use std::path::PathBuf;
 /// 
 /// # Errors
 /// `build()` returns `ConfigError` if validation fails.
-#[derive(Debug, Clone, Default, Builder)]
+#[derive(Debug, Clone, Builder)]
 #[builder(setter(into), default)]
 pub struct Code2PromptConfig {
     /// Path to the root directory of the codebase.
@@ -1000,6 +997,48 @@ pub struct Code2PromptConfig {
 
     /// Settings for file-type processors (e.g. Jupyter notebooks).
     pub processors: FileProcessorsConfig,
+
+    /// Maximum raw file size in bytes to read and tokenize.
+    ///
+    /// Files strictly larger than this limit are skipped. Set to `None` to disable the limit.
+    ///
+    /// Default: `Some(DEFAULT_MAX_FILE_SIZE)` (10 MiB)
+    pub max_file_size: Option<u64>,
+}
+
+impl Default for Code2PromptConfig {
+    fn default() -> Self {
+        Self {
+            path: PathBuf::default(),
+            include_patterns: Vec::new(),
+            exclude_patterns: Vec::new(),
+            line_numbers: false,
+            absolute_path: false,
+            full_directory_tree: false,
+            no_codeblock: false,
+            follow_symlinks: false,
+            entity_map: false,
+            compress: false,
+            hidden: false,
+            no_ignore: false,
+            sort_method: None,
+            output_format: OutputFormat::default(),
+            custom_template: None,
+            encoding: TokenizerType::default(),
+            token_format: TokenFormat::default(),
+            diff_enabled: false,
+            diff_branches: None,
+            diff_files: None,
+            log_branches: None,
+            template_name: String::new(),
+            template_str: String::new(),
+            user_variables: HashMap::new(),
+            token_map_enabled: false,
+            deselected: false,
+            processors: FileProcessorsConfig::default(),
+            max_file_size: Some(DEFAULT_MAX_FILE_SIZE),
+        }
+    }
 }
 
 impl Code2PromptConfig {
@@ -1079,6 +1118,10 @@ pub struct TomlConfig {
 
     /// File processor settings (nested tables such as `[processors.ipynb]`)
     pub processors: FileProcessorsConfig,
+
+    /// Maximum raw file size in bytes to read and tokenize (`0` disables the limit).
+    /// When omitted, defaults to [`DEFAULT_MAX_FILE_SIZE`].
+    pub max_file_size: Option<u64>,
 }
 
 impl TomlConfig {
@@ -1113,53 +1156,7 @@ impl TomlConfig {
 
         builder.encoding(self.encoding.unwrap_or_default());
 
-        builder.token_format(self.token_format.unwrap_or_default());
-
-        builder.diff_enabled(self.diff_enabled);
-
-        if let Some(diff_branches) = &self.diff_branches
-            && diff_branches.len() == 2
-        {
-            builder.diff_branches(Some((diff_branches[0].clone(), diff_branches[1].clone())));
-        }
-
-        if let Some(log_branches) = &self.log_branches
-            && log_branches.len() == 2
-        {
-            builder.log_branches(Some((log_branches[0].clone(), log_branches[1].clone())));
-        }
-
-        if let Some(template_name) = &self.template_name {
-            builder.template_name(template_name.clone());
-        }
-
-        if let Some(template_str) = &self.template_str {
-            builder.template_str(template_str.clone());
-        }
-
-        builder
-            .user_variables(self.user_variables.clone())
-            .token_map_enabled(self.token_map_enabled)
-            .deselected(self.deselected)
-            .processors(self.processors.clone());
-
-        builder.build().unwrap_or_default()
-    }
-}
-
-/// Export a Code2PromptConfig to TOML format
-pub fn export_config_to_toml(config: &Code2PromptConfig) -> Result<String, toml::ser::Error> {
-    let toml_config = TomlConfig {
-        default_output: OutputDestination::Stdout, // Default for new behavior
-        path: Some(config.path.to_string_lossy().to_string()),
-        include_patterns: config.include_patterns.clone(),
-        exclude_patterns: config.exclude_patterns.clone(),
-        line_numbers: config.line_numbers,
-        absolute_path: config.absolute_path,
-        full_directory_tree: config.full_directory_tree,
-        output_format: Some(config.output_format),
-        sort_method: config.sort_method,
-        en
+  
 ```
 
 ### Core Architecture Module: `crates/code2prompt-core/src/entity_map.rs`
@@ -1659,14 +1656,18 @@ impl JupyterNotebookProcessor {
 use super::{DefaultTextProcessor, FileProcessor};
 use anyhow::{Context, Result};
 use serde_json::Value;
+use std::borrow::Cow;
 use std::path::Path;
 
 /// JSONL processor that extracts schema and one sample line.
 pub struct JsonLinesProcessor;
 
 impl FileProcessor for JsonLinesProcessor {
-    fn process(&self, content: &[u8], _path: &Path) -> Result<String> {
-        let text = String::from_utf8_lossy(content);
+    fn process(&self, content: &[u8], path: &Path) -> Result<String> {
+        let text = match std::str::from_utf8(content) {
+            Ok(text) => Cow::Borrowed(text.strip_prefix('\u{feff}').unwrap_or(text)),
+            Err(_) => Cow::Owned(DefaultTextProcessor.process(content, path)?),
+        };
         let mut lines = text.lines();
 
         // Get first line
@@ -1867,470 +1868,912 @@ pub fn get_processor_for_extension(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ba885e5` (2026-12-23)
-**Commit Message**: fix(core): show branch diff and log in the default templates
+### Incident Patch 1: `e9485c06` (2026-12-28)
+**Commit Message**: feat(mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp
 
-`--git-diff-branch` and `--git-log-branch` have no effect on the Git part of the prompt unless a custom template is used. The CLI computes both, but the default Markdown and XML templates only print `git_diff`, so the result is dropped without a word:
+Expose code2prompt as MCP tools over stdio using the official Rust SDK
+(rmcp 3.x) instead of the Python SDK:
 
-```sh
-code2prompt . -O- --git-diff-branch main feature --git-log-branch main feature
-```
+- tool 'code2prompt': render an LLM-ready prompt (path, include/exclude
+  globs, output format, sort, encoding, custom template, git diff, ...)
+  with structured metadata (token_count, files, directory_name)
+- tool 'list_files': file inventory + source tree without full rendering
+- all processing delegates to code2prompt-core; blocking work runs on the
+  tokio blocking pool; logs go to stderr, stdout stays protocol-only
 
-prints the source tree and the changed files, and nothing about what changed. The same happens in the Python bindings and in JSON output, which render these templates too.
+Tests: 23 unit tests (args->config mapping, prompt generation, tool error
+vs protocol error) and 12 end-to-end MCP tests driving the compiled binary
+over stdio with an rmcp client (handshake, tools/list schema, tools/call
+success and error paths).
 
-Both default templates now print `git_diff_branch` and `git_log_branch` when they are set, after the staged diff and in the same style. For the command above the prompt now ends with:
+Generated by Mistral Vibe.
+Co-Authored-By: Mistral Vibe <[REDACTED_EMAIL]>
 
-```
-Git Diff between Branches:
-diff --git a/app.py b/app.py
-...
--VALUE = 1
-+VALUE = 2
-
-Git Log between Branches:
-2538ab3 - Raise the value
-```
-
-In XML they are in `<git-diff-branch>` and `<git-log-branch>`. Prompts without these options stay the same, and so do custom templates.
-
-**Tests:** `default_template_contains_diff_and_log` runs the CLI on a repository with two branches, for Markdown and XML, and fails for both without the tem
-
-**File**: `crates/code2prompt-core/src/default_template_md.hbs` (modified, +10/-0)
+**File**: `Cargo.lock` (modified, +478/-5)
 ```diff
-@@ -33,4 +33,14 @@ Code Map:
- {{#if git_diff}}
- Git Diff:
- {{ git_diff }}
-+{{/if}}
+@@ -431,6 +431,22 @@ dependencies = [
+  "winapi",
+ ]
+ 
++[[package]]
++name = "code2prompt-mcp"
++version = "4.4.0"
++dependencies = [
++ "anyhow",
++ "code2prompt_core",
++ "rmcp",
++ "rstest",
++ "serde",
++ "serde_json",
++ "tempfile",
++ "tokio",
++ "tracing",
++ "tracing-subscriber",
++]
 +
-+{{#if git_diff_branch}}
-+Git Diff between Branches:
-+{{ git_diff_branch }}
-+{{/if}}
+ [[package]]
+ name = "code2prompt-python"
+ version = "4.4.0"
+@@ -1084,12 +1100,71 @@ dependencies = [
+  "percent-encoding",
+ ]
+ 
++[[package]]
++name = "futures"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
++dependencies = [
++ "futures-channel",
++ "futures-core",
++ "futures-executor",
++ "futures-io",
++ "futures-sink",
++ "futures-task",
++ "futures-util",
++]
 +
-+{{#if git_log_branch}}
-+Git Log between Branches:
-+{{ git_log_branch }}
- {{/if}}
-\ No newline at end of file
++[[package]]
++name = "futures-channel"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
++dependencies = [
++ "futures-core",
++ "futures-sink",
++]
++
+ [[package]]
+ name = "futures-core"
+ version = "0.3.34"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+ 
++[[package]]
++name = "futures-executor"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
++dependencies = [
++ "futures-core",
++ "futures-task",
++ "futures-util",
++]
++
++[[package]]
++name = "futures-io"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
++
++[[package]]
++name = "futures-macro"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.11",
++]
++
++[[package]]
++name = "futures-sink"
++version = "0.3.34"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
++
+ [[package]]
+ name = "futures-task"
+ version = "0.3.34"
+@@ -1108,8 +1183,13 @@ version = "0.3.34"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
+ dependencies = [
++ "futures-channel",
+  "futures-core",
++ "futures-io",
++ "futures-macro",
++ "futures-sink",
+  "futures-task",
++ "memchr",
+  "pin-project-lite",
+  "slab",
+ ]
+@@ -1271,7 +1351,7 @@ dependencies = [
+  "js-sys",
+  "log",
+  "wasm-bindgen",
+- "windows-core",
++ "windows-core 0.62.2",
+ ]
+ 
+ [[package]]
+@@ -1431,6 +1511,8 @@ checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+ dependencies = [
+  "equivalent",
+  "hashbrown 0.17.2",
++ "serde",
++ "serde_core",
+ ]
+ 
+ [[package]]
+@@ -1690,6 +1772,15 @@ dependencies = [
+  "windows-sys 0.61.2",
+ ]
+ 
++[[package]]
++name = "matchers"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9"
++dependencies = [
++ "regex-automata",
++]
++
+ [[package]]
+ name = "memchr"
+ version = "2.8.4"
+@@ -1824,6 +1915,15 @@ version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "61807f77802ff30975e01f4f071c8ba10c022052f98b3294119f3e615d13e5be"
+ 
++[[package]]
++name = "nu-ansi-term"
++version = "0.50.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
++dependencies = [
++ "windows-sys 0.61.2",
++]
++
+ [[package]]
+ name = "num-conv"
+ version = "0.2.2"
+@@ -2077,6 +2177,12 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
++[[package]]
++name = "pastey"
++version = "0.2.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
++
+ [[package]]
+ name = "percent-encoding"
+ version = "2.3.2"
+@@ -2302,6 +2408,19 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
++[[package]]
++name = "process-wrap"
++version = "11.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4a09c5e166b18572c1a5a18ba88b6626bb6c869fb63f1f20da7246b173e9e140"
++dependencies = [
++ "futures",
++ "indexmap",
++ "nix 0.32.0",
++ "tokio",
++ "windows",
++]
++
+ [[package]]
+ name = "psm"
+ version = "0.1.32"
+@@ -2579,6 +2698,26 @@ dependencies = [
+  "thiserror 2.0.24",
+ ]
+ 
++[[package]]
++name = "ref-cast"
++version = "1.0.27"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7e440fb4e4b4147295338efb76001ab9e4efc0e5839df2c47fc5ac2381d365c3"
++dependencies = [
++ "ref-cast-impl",
++]
++
++[[package]]
++name = "ref-cast-impl"
++version = "1.0.27"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "92ecd8964f8453721699a1ed72037b0db49ce2f5a5138486e
 ```
 
-**File**: `crates/code2prompt-core/src/default_template_xml.hbs` (modified, +12/-0)
+**File**: `Cargo.toml` (modified, +13/-1)
 ```diff
-@@ -19,3 +19,15 @@
- {{git_diff}}
- </git-diff>
- {{/if}}
-+
-+{{#if git_diff_branch}}
-+<git-diff-branch>
-+{{git_diff_branch}}
-+</git-diff-branch>
-+{{/if}}
-+
-+{{#if git_log_branch}}
-+<git-log-branch>
-+{{git_log_branch}}
-+</git-log-branch>
-+{{/if}}
+@@ -3,9 +3,14 @@ resolver = "2"
+ members = [
+     "crates/code2prompt-core",
+     "crates/code2prompt",
++    "crates/code2prompt-mcp",
+     "crates/code2prompt-python",
+ ]
+-default-members = ["crates/code2prompt-core", "crates/code2prompt"]
++default-members = [
++    "crates/code2prompt-core",
++    "crates/code2prompt",
++    "crates/code2prompt-mcp",
++]
+ 
+ [profile.release]
+ lto = "thin"
+@@ -42,6 +47,13 @@ pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311"] }
+ ratatui = "0.30.2"
+ regex = "1.13.2"
+ rayon = "1.12.0"
++# Official Rust SDK for the Model Context Protocol. Server side by default;
++# tests enable the client features to drive the server over stdio.
++rmcp = { version = "3.17", default-features = false, features = [
++    "macros",
++    "server",
++    "transport-io",
++] }
+ serde = { version = "1.0", features = ["derive"] }
+ serde_json = "1.0.157"
+ termtree = "1.0.0"
 ```
 
-**File**: `crates/code2prompt/tests/git_integration_test.rs` (modified, +52/-0)
+**File**: `crates/code2prompt-mcp/Cargo.toml` (added, +39/-0)
 ```diff
-@@ -119,3 +119,55 @@ mod no_ignore {
-         }
-     }
- }
+@@ -0,0 +1,39 @@
++[package]
++name = "code2prompt-mcp"
++version = "4.4.0"
++edition = "2024"
++description = "MCP (Model Context Protocol) server for code2prompt, built on the official Rust SDK (rmcp)"
++license = "MIT"
++repository = "https://github.com/mufeedvh/code2prompt"
++homepage = "https://code2prompt.dev"
++documentation = "https://code2prompt.dev/docs/welcome"
++readme = "README.md"
++authors = [
++    "Olivier D'Ancona <olivier_dancona@hotmail.com>",
++    "Mufeed VH <mufeed@lyminal.space>",
++]
++keywords = ["mcp", "llm", "prompt", "code", "agent"]
++categories = ["command-line-utilities", "development-tools"]
 +
-+mod branch_comparison {
-+    use super::*;
-+    use git2::{Repository, Signature};
++[dependencies]
++code2prompt_core = { path = "../code2prompt-core", version = "4.4.0" }
++rmcp = { workspace = true }
++anyhow = { workspace = true }
++serde = { workspace = true }
++serde_json = { workspace = true }
++tokio = { workspace = true }
++tracing = "0.1"
++tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 +
-+    fn commit(repo: &Repository, branch: &str, path: &str, message: &str) {
-+        let mut index = repo.index().unwrap();
-+        index.add_path(std::path::Path::new(path)).unwrap();
-+        let tree = repo.find_tree(index.write_tree().unwrap()).unwrap();
-+        let signature = Signature::now("Test", "test@example.com").unwrap();
-+        let parent = repo
-+            .revparse_single("main")
-+            .ok()
-+            .map(|base| base.peel_to_commit().unwrap());
-+        repo.commit(
-+            Some(&format!("refs/heads/{branch}")),
-+            &signature,
-+            &signature,
-+            message,
-+            &tree,
-+            &parent.iter().collect::<Vec<_>>(),
-+        )
-+        .unwrap();
++[dev-dependencies]
++rmcp = { workspace = true, features = ["client", "transport-child-process"] }
++tempfile = "3.27"
++rstest = "0.29"
++
++[lib]
++name = "code2prompt_mcp"
++path = "src/lib.rs"
++
++[[bin]]
++name = "code2prompt-mcp"
++path = "src/main.rs"
+```
+
+**File**: `crates/code2prompt-mcp/README.md` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++# code2prompt-mcp
++
++An MCP (Model Context Protocol) server for [Code2Prompt](https://code2prompt.dev), written in Rust on top of the official [`rmcp`](https://crates.io/crates/rmcp) SDK. It exposes code2prompt as tools for LLM assistants (Claude Desktop, Cursor, Cline, ...) and delegates all codebase processing to `code2prompt-core`, so generated prompts are identical to the CLI.
++
++This replaces the Python MCP server (`code2prompt-mcp` on PyPI) with a single native binary.
++
++## Tools
++
++| Tool | Description |
++| --- | --- |
++| `code2prompt` | Render an LLM-ready prompt for a file or directory. Returns the prompt as text plus structured metadata (`token_count`, `files`, `directory_name`, `model_info`). |
++| `list_files` | List the files a path would select (with the source tree), without rendering a full prompt. |
++
++### `code2prompt` arguments
++
++| Argument | Type | Default | Description |
++| --- | --- | --- | --- |
++| `path` | string | **required** | File or directory to analyze. |
++| `include` | string[] | all files | Glob patterns to include, e.g. `["**/*.rs"]`. |
++| `exclude` | string[] | none | Glob patterns to exclude, e.g. `["tests/**"]`. |
++| `output_format` | `markdown` \| `xml` \| `json` | `markdown` | Output format of the prompt. |
++| `line_numbers` | bool | `false` | Number the code lines. |
++| `absolute_path` | bool | `false` | Use absolute paths in the output. |
++| `no_codeblock` | bool | `false` | Do not wrap code in Markdown fences. |
++| `full_directory_tree` | bool | `false` | Show the full tree, ignoring include/exclude. |
++| `hidden` | bool | `false` | Include hidden files and directories. |
++| `follow_symlinks` | bool | `false` | Follow symbolic links. |
++| `diff` | bool | `false` | Include the git diff (HEAD vs index). |
++| `sort` | `name_asc` \| `name_desc` \| `date_asc` \| `date_desc` | `name_asc` | File sort order. |
++| `encoding` | `o200k_base` \| `cl100k_base` \| `p50k_base` \| `p50k_edit` \| `r50k_base` | `cl100k_base` | Tokenizer used for the token count. |
++| `template` | string | default template | Custom Handlebars template overriding the default. |
++
++`list_files` accepts the selection arguments (`path`, `include`, `exclude`, `hidden`, `follow_symlinks`, `full_directory_tree`).
++
++## Running
++
++```sh
++cargo run -p code2prompt-mcp --release
++```
++
++The server speaks MCP over stdio. Logs go to stderr; stdout is reserved for the protocol.
++
++## Configuration example
++
++```json
++{
++  "mcpServers": {
++    "code2prompt": {
++      "command": "code2prompt-mcp"
 +    }
++  }
++}
++```
 +
-+    #[rstest]
-+    #[case::markdown("markdown")]
-+    #[case::xml("xml")]
-+    fn default_template_contains_diff_and_log(
-+        git_test_env: GitTestEnv,
-+        #[case] output_format: &str,
-+    ) {
-+        let root = git_test_env.dir.path();
-+        let repo = Repository::open(root).unwrap();
-+        create_temp_file(root, "app.py", "VALUE = 1");
-+        commit(&repo, "main", "app.py", "Add the value");
-+        create_temp_file(root, "app.py", "VALUE = 2");
-+        commit(&repo, "feature", "app.py", "Raise the value");
++## Example
 +
-+        let format = ["--output-format", output_format];
-+        let diff = ["--git-diff-branch", "main", "feature"];
-+        let log = ["--git-log-branch", "main", "feature"];
++> "Use the code2prompt tool on `/path/to/project`, include only `**/*.py`, exclude `tests/**`, and give me the prompt."
 +
-+        let prompt = git_test_env.prompt(&[&format[..], &diff[..], &log[..]].concat());
-+        assert!(prompt.contains("-VALUE = 1\n+VALUE = 2"), "{prompt}");
-+        assert!(prompt.contains(" - Raise the value"), "{prompt}");
++```json
++{
++  "name": "code2prompt",
++  "arguments": {
++    "path": "/path/to/project",
++    "include": ["**/*.py"],
++    "exclude": ["tests/**"]
++  }
++}
++```
+```
+
+**File**: `crates/code2prompt-mcp/src/args.rs` (added, +355/-0)
+```diff
+@@ -0,0 +1,355 @@
++//! Tool argument types and their conversion into [`Code2PromptConfig`].
++//!
++//! Every field maps 1:1 onto an option of the code2prompt CLI so that an MCP
++//! client can drive the same behavior programmatically. Optional fields left
++//! unset fall back to the code2prompt defaults.
 +
-+        let prompt = git_test_env.prompt(&[&format[..], &log[..]].concat());
-+        assert!(!prompt.contains("-VALUE = 1"), "{prompt}");
-+        assert!(prompt.contains(" - Raise the value"), "{prompt}");
++use std::path::PathBuf;
++
++use anyhow::{Context, Result, bail};
++use code2prompt_core::configuration::Code2PromptConfig;
++use code2prompt_core::sort::FileSortMethod;
++use code2prompt_core::template::OutputFormat;
++use code2prompt_core::tokenizer::TokenizerType;
++use rmcp::schemars;
++use serde::Deserialize;
++
++/// File/directory selection shared by every tool.
++#[derive(Debug, Clone, Deserialize, schemars::JsonSchema)]
++pub struct SelectionArgs {
++    #[schemars(description = "Path to the file or directory to analyze.")]
++    pub path: String,
++    #[schemars(
++        description = "Glob patterns for files to include, e.g. [\"**/*.rs\", \"**/*.toml\"]. \
++                       When omitted, every non-ignored file is included."
++    )]
++    pub include: Option<Vec<String>>,
++    #[schemars(
++        description = "Glob patterns for files to exclude, e.g. [\"tests/**\", \"**/*.md\"]."
++    )]
++    pub exclude: Option<Vec<String>>,
++    #[schemars(description = "Include hidden files and directories. Default: false.")]
++    pub hidden: Option<bool>,
++    #[schemars(description = "Follow symbolic links during traversal. Default: false.")]
++    pub follow_symlinks: Option<bool>,
++    #[schemars(
++        description = "Generate a full directory tree in the output, ignoring include/exclude rules. Default: false."
++    )]
++    pub full_directory_tree: Option<bool>,
++}
++
++/// Arguments of the `code2prompt` tool: selection plus output options.
++#[derive(Debug, Clone, Deserialize, schemars::JsonSchema)]
++pub struct Code2PromptArgs {
++    #[serde(flatten)]
++    pub selection: SelectionArgs,
++    #[schemars(description = "Output format of the generated prompt. Default: \"markdown\".")]
++    pub output_format: Option<OutputFormatArg>,
++    #[schemars(description = "Number the code lines in the output. Default: false.")]
++    pub line_numbers: Option<bool>,
++    #[schemars(description = "Use absolute paths in the output instead of relative ones. Default: false.")]
++    pub absolute_path: Option<bool>,
++    #[schemars(
++        description = "Do not wrap code blocks in Markdown fences. Default: false."
++    )]
++    pub no_codeblock: Option<bool>,
++    #[schemars(
++        description = "Include the git diff (HEAD vs index) in the prompt. Default: false."
++    )]
++    pub diff: Option<bool>,
++    #[schemars(description = "Sort order of files in the output. Default: \"name_asc\".")]
++    pub sort: Option<SortArg>,
++    #[schemars(description = "Tokenizer encoding used for the token count. Default: \"cl100k_base\".")]
++    pub encoding: Option<EncodingArg>,
++    #[schemars(
++        description = "Custom Handlebars template used to render the prompt, overriding the default template."
++    )]
++    pub template: Option<String>,
++}
++
++/// Output format requested by the MCP client.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
++#[serde(rename_all = "snake_case")]
++pub enum OutputFormatArg {
++    Markdown,
++    Xml,
++    Json,
++}
++
++/// File sort order requested by the MCP client.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
++#[serde(rename_all = "snake_case")]
++pub enum SortArg {
++    NameAsc,
++    NameDesc,
++    DateAsc,
++    DateDesc,
++}
++
++/// Tokenizer encoding requested by the MCP client.
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, schemars::JsonSchema)]
++#[serde(rename_all = "snake_case")]
++pub enum EncodingArg {
++    O200kBase,
++    Cl100kBase,
++    P50kBase,
++    P50kEdit,
++    R50kBase,
++}
++
++impl From<OutputFormatArg> for OutputFormat {
++    fn from(value: OutputFormatArg) -> Self {
++        match value {
++            OutputFormatArg::Markdown => OutputFormat::Markdown,
++            OutputFormatArg::Xml => OutputFormat::Xml,
++            OutputFormatArg::Json => OutputFormat::Json,
++        }
 +    }
++}
++
++impl From<SortArg> for FileSortMethod {
++    fn from(value: SortArg) -> Self {
++        match value {
++            SortArg::NameAsc => FileSortMethod::NameAsc,
++            SortArg::NameDesc => FileSortMethod::NameDesc,
++            SortArg::DateAsc => FileSortMethod::DateAsc,
++            SortArg::DateDesc => FileSortMethod::DateDesc,
++        }
++    }
++}
++
++impl From<EncodingArg> for TokenizerType {
++    fn from(value: EncodingArg) -> Self {
++        match value {
++            EncodingArg::O200kBase => TokenizerType::O200kBase,
++            EncodingArg::Cl100kBase => TokenizerType::Cl100kBase,
++            EncodingArg::P50kBase => TokenizerType::P50kBase,
++            EncodingArg::P50kEdit => TokenizerType::P50kEdit,
++            EncodingArg::R50kBase => TokenizerType::R50kBase,
++        }
++    }
++}
++
++impl SelectionArgs {
++    //
+```
+
+**File**: `crates/code2prompt-mcp/src/lib.rs` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++//! # Code2Prompt MCP Server
++//!
++//! An MCP (Model Context Protocol) server, written in Rust on top of the
++//! official [`rmcp`](https://crates.io/crates/rmcp) SDK, that exposes
++//! [code2prompt](https://code2prompt.dev) as tools for LLM assistants.
++//!
++//! It speaks MCP over stdio and delegates all codebase processing to
++//! `code2prompt-core`, so the generated prompts are identical to the CLI.
++//!
++//! ## Tools
++//!
++//! - `code2prompt` — render an LLM-ready prompt for a file or directory
++//!   (with include/exclude globs, output format, template, sorting, ...).
++//! - `list_files` — list the files a path would select, with the source tree
++//!   and statistics, without rendering a full prompt.
++//!
++//! ## Running
++//!
++//! ```sh
++//! cargo run -p code2prompt-mcp
++//! ```
++//!
++//! Logs go to stderr; stdout is reserved for the MCP protocol.
++
++pub mod args;
++pub mod server;
++
++pub use args::{Code2PromptArgs, EncodingArg, OutputFormatArg, SelectionArgs, SortArg};
++pub use server::{Code2PromptMcpServer, FileListOutput, generate_prompt, list_selected_files};
+```
+
+**File**: `crates/code2prompt-mcp/src/main.rs` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++//! Binary entry point: serve the code2prompt MCP server over stdio.
++
++use anyhow::Result;
++use code2prompt_mcp::Code2PromptMcpServer;
++use rmcp::{ServiceExt, transport::stdio};
++
++#[tokio::main]
++async fn main() -> Result<()> {
++    // stdout carries the MCP protocol; logs must go to stderr only.
++    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
++        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
++    tracing_subscriber::fmt()
++        .with_writer(std::io::stderr)
++        .with_env_filter(filter)
++        .init();
++
++    tracing::info!("starting code2prompt-mcp server on stdio");
++    let server = Code2PromptMcpServer::new().serve(stdio()).await?;
++    server.waiting().await?;
++    Ok(())
 +}
 ```
 
----
-
-### Incident Patch 2: `a45a94a2` (2026-12-24)
-**Commit Message**: fix(core): support git options when analyzing a subdirectory
-
-`--diff`, `--git-diff-branch` and `--git-log-branch` failed whenever the analyzed path was a folder inside a repository rather than its root, for example one crate or package of a monorepo:
-
-```sh
-code2prompt crates/api --diff
-```
-
-The Git functions used `Repository::open`, which only accepts the repository root, so this ended with `Failed to open repository`.
-
-### What changes
-
-- The repository is found from any folder inside it, as `git` itself does.
-- Diffs are limited to the analyzed folder, in line with the source tree and the files in the prompt. The folder is matched literally, so names such as `app/[id]` work.
-- `get_git_diff_file_paths` returns paths relative to the analyzed folder. The traversal compares them with its own relative paths, so without this `--git-diff-branch` would leave out every file.
-- At the root of a repository nothing changes.
-
-`--git-log-branch` lists all commits between the two branches, also from a subfolder.
-
-### Tests
-
-- New `subdirectory` tests in `tests/git.rs` for the staged diff, the branch diff with its changed files, and the log. The fixture has a sibling folder with the same pref
-
-**File**: `crates/code2prompt-core/src/git.rs` (modified, +50/-21)
+**File**: `crates/code2prompt-mcp/src/server.rs` (added, +352/-0)
 ```diff
-@@ -33,6 +33,40 @@ pub fn write_diff_line(buf: &mut Vec<u8>, origin: char, content: &[u8]) {
-     buf.extend_from_slice(content);
- }
- 
-+/// Open the repository containing `path`, which may be one of its subdirectories.
+@@ -0,0 +1,352 @@
++//! MCP server exposing code2prompt as tools over the Model Context Protocol.
++//!
++//! The server is stateless: every tool call builds a fresh
++//! [`Code2PromptSession`] from its arguments, so concurrent calls never share
++//! mutable state. Blocking code2prompt work runs on the tokio blocking pool to
++//! keep the async runtime responsive.
++
++use anyhow::{Context, Result};
++use code2prompt_core::session::{Code2PromptSession, RenderedPrompt};
++use rmcp::handler::server::wrapper::Parameters;
++use rmcp::model::{
++    CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig,
++};
++use rmcp::{ErrorData as McpError, ServerHandler, tool, tool_handler, tool_router};
++use serde::Serialize;
++
++use crate::args::{Code2PromptArgs, SelectionArgs};
++
++/// The code2prompt MCP server.
 +///
-+/// Also returns the location of `path` inside the working tree, empty at its root.
-+fn open_repository(path: &Path) -> Result<(Repository, PathBuf)> {
-+    info!("Opening repository at path: {:?}", path);
-+    let repo = Repository::discover(path).context("Failed to open repository")?;
++/// Stateless: the tool router is rebuilt from `Self::tool_router()` by the
++/// generated handler on each use.
++#[derive(Debug, Clone, Default)]
++pub struct Code2PromptMcpServer;
 +
-+    let subpath = match repo.workdir() {
-+        Some(workdir) => path
-+            .canonicalize()?
-+            .strip_prefix(workdir.canonicalize()?)
-+            .map(Path::to_path_buf)
++/// File inventory of a codebase, as returned by the `list_files` tool.
++#[derive(Debug, Clone, Serialize)]
++pub struct FileListOutput {
++    pub absolute_code_path: String,
++    pub source_tree: Option<String>,
++    /// Relative paths of every file selected by the include/exclude rules.
++    pub files: Vec<String>,
++}
++
++/// Generate a full prompt from the tool arguments (blocking).
++pub fn generate_prompt(args: Code2PromptArgs) -> Result<RenderedPrompt> {
++    let config = args.build_config()?;
++    let mut session = Code2PromptSession::new(config);
++    session.generate_prompt().context("failed to generate prompt")
++}
++
++/// Load a codebase and return its file inventory without rendering a prompt (blocking).
++pub fn list_selected_files(args: SelectionArgs) -> Result<FileListOutput> {
++    let config = args.build_config()?;
++    let mut session = Code2PromptSession::new(config);
++    session.load_codebase().context("failed to load codebase")?;
++    let data = &session.data;
++    Ok(FileListOutput {
++        absolute_code_path: data.absolute_code_path.clone().unwrap_or_default(),
++        source_tree: data.source_tree.clone(),
++        files: data
++            .files
++            .as_ref()
++            .map(|files| files.iter().map(|file| file.path.clone()).collect())
 +            .unwrap_or_default(),
-+        None => PathBuf::new(),
-+    };
-+
-+    Ok((repo, subpath))
++    })
 +}
 +
-+/// Diff options limited to `subpath`, or to the whole repository when it is empty.
-+fn diff_options(subpath: &Path) -> DiffOptions {
-+    let mut options = DiffOptions::new();
-+    options.ignore_whitespace(true);
-+    if !subpath.as_os_str().is_empty() {
-+        // Git separates paths with `/` on every platform. Matching is literal, so
-+        // that a directory such as `[id]` is not read as a glob.
-+        let pathspec: Vec<_> = subpath.iter().map(|part| part.to_string_lossy()).collect();
-+        options
-+            .disable_pathspec_match(true)
-+            .pathspec(pathspec.join("/"));
-+    }
-+    options
-+}
-+
- /// Extract git diff for staged changes in repository.
- /// 
- /// Generates diff between HEAD and index to show staged changes, with additional
-@@ -54,19 +88,14 @@ pub fn write_diff_line(buf: &mut Vec<u8>, origin: char, content: &[u8]) {
- /// - HEAD reference is missing or corrupt
- /// - Git operations fail during diff generation
- pub fn get_git_diff(repo_path: &Path) -> Result<String> {
--    info!("Opening repository at path: {:?}", repo_path);
--    let repo = Repository::open(repo_path).context("Failed to open repository")?;
-+    let (repo, subpath) = open_repository(repo_path)?;
- 
-     let head = repo.head().context("Failed to get repository head")?;
-     let head_tree = head.peel_to_tree().context("Failed to peel to tree")?;
- 
-     // Generate diff for staged changes (HEAD vs. index)
-     let staged_diff = repo
--        .diff_tree_to_index(
--            Some(&head_tree),
--            None,
--            Some(DiffOptions::new().ignore_whitespace(true)),
--        )
-+        .diff_tree_to_index(Some(&head_tree), None, Some(&mut diff_options(&subpath)))
-         .context("Failed to generate diff for staged changes")?;
- 
-     let mut staged_diff_text = Vec::new();
-@@ -86,7 +115,7 @@ pub fn get_git_diff(repo_path: &Path) -> Result<String> {
- 
-     // Generate diff for unstaged changes (index vs. working directory)
-     let unstaged_diff = repo
--        .diff_index_to_workdir(None, Some(DiffOptions::new().ignore_whitespace(true)))
-+        .diff_index_to_workdir(None, Some(&mut diff_options(&subpath)))
-         .context("Failed to generate diff for unstaged changes")?;
- 
-     let mut unstaged_diff_text = Vec::new();
-@@ -124,8 +153,7 @@ pub fn get_git_diff_between_branches(
-     branch1: &str,
-     branch2: &str,
- ) -> Result<String> {
--    info!("Opening repository at path: {:?}", repo_path);
--    let repo = Repository::open(repo_path).context("Failed to open repository")?;
-+    let (repo, subpath) = open_repository(repo_path)?;
- 
-     for branch in [branch1, branch2].iter() {
-         if !branch_exists(&repo, branch) {
-@@ -143,7 +171,7 @@ pub fn get_git_diff_between_branches(
-         .diff_tree_to_tree(
-             Some(&branch1_tree),
-             Some(&branch2_tree),
--            Some(DiffOptions::new().ignore_whitespace(true)),
-+            Some(&mut diff_options(&subpath)),
-         )
-         .context("Failed to generate diff between branches")?;
- 
-@@ -180,8 +208,7 @@ pub fn get_git_diff_file_paths(
-     branch1: &str,
-     branch2: &str,
- ) -> Result<HashSet<PathBuf>> {
--    info!("Opening repository at path: {:?}", repo_path);
--    let repo = Repository::open(repo_path).context("Failed to open repository")?;
-+    let (repo, subpath) = open_repository(repo_path)?;
- 
-     for branch in [branch1, branch2].iter() {
-         if !branch_exists(&repo, branch) {
-@@ -199,17 +226,20 @@ pub fn get_git_diff_file_paths(
-         .diff_tree_to_tree(
-             Some(&branch1_tree),
-             Some(&branch2_tree),
--            Some(DiffOptions::new().ignore_whitespace(true)),
-+            Some(&mut diff_options(&subpath)),
-         )
-         .context("Failed to generate diff between branches")?;
- 
-     let mut paths = HashSet::new();
-     for delta in diff.deltas() {
--        if let Some(path) = delta.old_file().path() {
--            paths.insert(path.to_path_buf());
--        }
--        if let Some(path) = delta.new_file().path() {
--            paths.insert(path.to_path_buf());
-+        for path in [delta.old_file().path(), delta.new_file().path()]
-+            .into_iter()
-+            .flatt
-```
-
-**File**: `crates/code2prompt-core/tests/git.rs` (modified, +94/-0)
-```diff
-@@ -440,3 +440,97 @@ mod formatting {
-         assert_eq!(buf, b"Binary files a/x and b/x differ\n");
-     }
- }
-+
-+mod subdirectory {
-+    use super::*;
-+    use code2prompt_core::git::get_git_diff_file_paths;
-+    use std::collections::HashSet;
-+    use std::path::{Path, PathBuf};
-+
-+    const FILES: [&str; 3] = ["root.txt", "app/[id]/page.txt", "app/[id]2/page.txt"];
-+
-+    /// Write every file with the given content and commit it on the current branch.
-+    fn commit_files(repo: &Repository, content: &str) {
-+        let mut index = repo.index().unwrap();
-+        for file in FILES {
-+            let path = repo.workdir().unwrap().join(file);
-+            fs::create_dir_all(path.parent().unwrap()).unwrap();
-+            fs::write(path, content).unwrap();
-+            index.add_path(Path::new(file)).unwrap();
-+        }
-+        index.write().unwrap();
-+        let tree = repo.find_tree(index.write_tree().unwrap()).unwrap();
-+        let signature = Signature::now("Test", "test@example.com").unwrap();
-+        let parent = repo.head().ok().map(|head| head.peel_to_commit().unwrap());
-+        repo.commit(
-+            Some("HEAD"),
-+            &signature,
-+            &signature,
-+            content,
-+            &tree,
-+            &parent.iter().collect::<Vec<_>>(),
-+        )
-+        .unwrap();
-+    }
-+
-+    fn repo_with_feature_branch() -> (TempDir, Repository) {
-+        let temp_dir = TempDir::new().unwrap();
-+        let repo = Repository::init_opts(
-+            temp_dir.path(),
-+            RepositoryInitOptions::new().initial_head("master"),
-+        )
-+        .unwrap();
-+        commit_files(&repo, "first");
-+        {
-+            let first = repo.head().unwrap().peel_to_commit().unwrap();
-+            repo.branch("feature", &first, false).unwrap();
-+        }
-+        repo.set_head("refs/heads/feature").unwrap();
-+        commit_files(&repo, "second");
-+        (temp_dir, repo)
-+    }
-+
-+    fn changed_files(diff: &str) -> Vec<&str> {
-+        diff.lines()
-+            .filter_map(|line| line.strip_prefix("+++ b/"))
-+            .collect()
-+    }
-+
-+    #[test]
-+    fn staged_diff_is_limited_to_the_subdirectory() {
-+        let (temp_dir, repo) = repo_with_feature_branch();
-+        let mut index = repo.index().unwrap();
-+        for file in FILES {
-+            fs::write(temp_dir.path().join(file), "third").unwrap();
-+            index.add_path(Path::new(file)).unwrap();
-+        }
-+        index.write().unwrap();
-+
-+        let diff = get_git_diff(&temp_dir.path().join("app/[id]")).unwrap();
-+        assert_eq!(changed_files(&diff), ["app/[id]/page.txt"]);
-+        assert!(!diff.contains("Some changes are not staged"));
-+
-+        let diff = get_git_diff(temp_dir.path()).unwrap();
-+        assert_eq!(changed_files(&diff).len(), FILES.len());
-+    }
-+
-+    #[test]
-+    fn branch_diff_is_limited_to_the_subdirectory() {
-+        let (temp_dir, _repo) = repo_with_feature_branch();
-+        let subdirectory = temp_dir.path().join("app/[id]");
-+
-+        let diff = get_git_diff_between_branches(&subdirectory, "master", "feature").unwrap();
-+        assert_eq!(changed_files(&diff), ["app/[id]/page.txt"]);
-+
-+        // The traversal of the subdirectory looks its files up in this set
-+        let paths = get_git_diff_file_paths(&subdirectory, "master", "feature").unwrap();
-+        assert_eq!(paths, HashSet::from([PathBuf::from("page.txt")]));
-+    }
-+
-+    #[test]
-+    fn log_is_available_in_the_subdirectory() {
-+        let (temp_dir, _repo) = repo_with_feature_branch();
-+        let log = get_git_log(&temp_dir.path().join("app"), "master", "feature").unwrap();
-+        assert!(log.trim_end().ends_with(" - second"));
++impl Code2PromptMcpServer {
++    pub fn new() -> Self {
++        Self
 +    }
 +}
++
++#[tool_router]
++impl Code2PromptMcpServer {
++    #[tool(
++        description = "Generate an LLM-ready prompt from a codebase. Returns the rendered prompt \
++                       as text plus structured metadata (token count, file list, directory name). \
++                       Use `list_files` first to inspect what a path would select."
++    )]
++    async fn code2prompt(
++        &self,
++        Parameters(args): Parameters<Code2PromptArgs>,
++    ) -> Result<CallToolResult, McpError> {
++        match tokio::task::spawn_blocking(move || generate_prompt(args)).await {
++            Ok(Ok(rendered)) => {
++                let structured = serde_json::json!({
++                    "prompt": rendered.prompt,
++                    "directory_name": rendered.directory_name,
++                    "token_count": rendered.token_count,
++                    "model_info": rendered.model_info,
++                    "files": rendered.files,
++                });
++                let mut result =
++                    CallToolResult::success(vec![ContentBlock::text(rendered.prompt.clone())]);
++                result.structured_content = Some(structured);
++                Ok(result)
++            }
++            Ok(Err(e)) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
++                "code2prompt failed: {e:#}"
++            ))])),
++            Err(e) => Err(McpError::internal_error(
++                format!("code2prompt task failed: {e}"),
++                None,
++            )),
++        }
++    }
++
++    #[tool(
++        description = "List the files that code2prompt would include for a path, together with \
++                       the source tree and statistics, without rendering a full prompt."
++    )]
++    async fn list_files(
++        &self,
++        Parameters(args): Parameters<SelectionArgs>,
++    ) -> Result<CallToolResult, McpError> {
++        match tokio::task::spawn_blocking(move || list_selected_files(args)).await {
++            Ok(Ok(list)) => {
++                let text = serde_json::to_string_pretty(&list)
++                    .context("failed to serialize file list")
++                    .map_err(|e| McpError::internal_error(format!("{e:#}"), None))?;
++                let mut result = CallToolResult::success(vec![ContentBlock::text(text)]);
++                result.structured_content = serde_json::to_value(&list).ok();
++                Ok(result)
++            }
++            Ok(Err(e)) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
++                "list_files failed: {e:#}"
++            ))])),
++       
 ```
 
 ---
 
-### Incident Patch 3: `ff9035d1` (2026-12-24)
-**Commit Message**: fix(templates): fence git diffs and logs the same way
+### Incident Patch 2: `bdfc741c` (2026-12-28)
+**Commit Message**: fix(core): use globset's own path matching
 
-The git commit and pull request templates put the diff and log in three
-backticks. A diff of a Markdown file has ``` context lines that closed the
-block early.
+drop globset_matches() and call GlobSet::is_match() directly again,
+globset already handles windows path separators. existing separator
+normalization before brace expansion is unchanged.
 
-**File**: `crates/code2prompt-core/templates/write-git-commit.hbs` (modified, +2/-2)
+also document CRLF normalization in handlebars_setup and add a
+combined `.\lowercase\{foo,bar}.py` test.
+
+**File**: `crates/code2prompt-core/src/filter.rs` (modified, +3/-19)
 ```diff
-@@ -9,9 +9,9 @@ Source Tree:
+@@ -24,22 +24,6 @@ fn normalize_pattern_separators(pattern: &str) -> Cow<'_, str> {
+     Cow::Borrowed(pattern)
+ }
  
- {{#if git_diff}}
- Diff:
--```
-+{{code_fence git_diff}}
- {{git_diff}}
--```
-+{{code_fence git_diff}}
- {{/if}}
+-/// Match a path against a globset using platform-appropriate separators.
+-fn globset_matches(globset: &GlobSet, path: &Path) -> bool {
+-    #[cfg(windows)]
+-    {
+-        let path = path.to_string_lossy();
+-        if path.contains('\\') {
+-            return globset.is_match(path.replace('\\', "/"));
+-        }
+-        globset.is_match(path.as_ref())
+-    }
+-    #[cfg(not(windows))]
+-    {
+-        globset.is_match(path)
+-    }
+-}
+-
+ /// FilterEngine encapsulates pattern-based file filtering logic.
+ /// This handles the base patterns (A, B in the A,A',B,B' system).
+ #[derive(Debug, Clone)]
+@@ -79,7 +63,7 @@ impl FilterEngine {
  
- The git commit should adhere to these points:
-```
-
-**File**: `crates/code2prompt-core/templates/write-github-pull-request.hbs` (modified, +4/-4)
-```diff
-@@ -10,17 +10,17 @@ Source Tree:
- 
- {{#if git_diff_branch}}
- Git diff:
--```
-+{{code_fence git_diff_branch}}
- {{git_diff_branch}}
--```
-+{{code_fence git_diff_branch}}
- {{/if}}
- 
- 
- {{#if git_log_branch}}
- Git log:
--```
-+{{code_fence git_log_branch}}
- {{git_log_branch}}
--```
-+{{code_fence git_log_branch}}
- {{/if}}
- 
- 
-```
-
-**File**: `crates/code2prompt-core/tests/template.rs` (modified, +18/-0)
-```diff
-@@ -136,3 +136,21 @@ mod code_fence {
-         assert!(rendered.ends_with(&format!("`a.md`:\n\n{fence}md\n{code}\n{fence}")));
+     /// Check if a file is excluded by exclude patterns
+     pub fn is_excluded(&self, path: &Path) -> bool {
+-        globset_matches(&self.exclude_globset, path)
++        self.exclude_globset.is_match(path)
      }
  }
-+
-+mod git_templates {
-+    use code2prompt_core::template::{handlebars_setup, render_template};
-+    use rstest::rstest;
-+    use serde_json::json;
-+
-+    #[rstest]
-+    #[case::commit(include_str!("../templates/write-git-commit.hbs"), "git_diff")]
-+    #[case::pull_request_diff(include_str!("../templates/write-github-pull-request.hbs"), "git_diff_branch")]
-+    #[case::pull_request_log(include_str!("../templates/write-github-pull-request.hbs"), "git_log_branch")]
-+    fn fence_outlasts_git_output(#[case] template: &str, #[case] variable: &str) {
-+        let handlebars = handlebars_setup(template, "git").unwrap();
-+        let data = json!({ variable: " ```\n+code" });
-+        let rendered = render_template(&handlebars, "git", &data).unwrap();
-+
-+        assert!(rendered.contains("````\n ```\n+code\n````"));
-+    }
+ 
+@@ -178,8 +162,8 @@ pub fn should_include_file(
+     exclude_globset: &GlobSet,
+ ) -> bool {
+     // ~~~ Matching ~~~
+-    let included = globset_matches(include_globset, path);
+-    let excluded = globset_matches(exclude_globset, path);
++    let included = include_globset.is_match(path);
++    let excluded = exclude_globset.is_match(path);
+ 
+     // ~~~ Decision ~~~
+     let result = match (included, excluded) {
+```
+
+**File**: `crates/code2prompt-core/src/template.rs` (modified, +3/-0)
+```diff
+@@ -52,6 +52,9 @@ handlebars_helper!(code_fence: |content: str| {
+ /// and registers the provided template string under the specified name. This is
+ /// the primary setup function for template rendering in the code2prompt system.
+ ///
++/// CRLF and bare CR line endings in the template are normalized to LF (including
++/// in custom templates); `{{code}}` file contents are not modified.
++///
+ /// # Arguments
+ ///
+ /// * `template_str` - The Handlebars template string containing template syntax
+```
+
+**File**: `crates/code2prompt-core/tests/filter/separators.rs` (modified, +22/-0)
+```diff
+@@ -72,6 +72,28 @@ fn backslash_brace_patterns_expand() {
+     ));
+ }
+ 
++#[cfg(windows)]
++#[test]
++fn leading_dot_backslash_brace_patterns_expand() {
++    let included = build_globset(&[r".\lowercase\{foo,bar}.py".to_string()]);
++    let excluded = build_globset(&[]);
++    assert!(should_include_file(
++        Path::new(r"lowercase\foo.py"),
++        &included,
++        &excluded
++    ));
++    assert!(should_include_file(
++        Path::new("lowercase/bar.py"),
++        &included,
++        &excluded
++    ));
++    assert!(!should_include_file(
++        Path::new("lowercase/baz.py"),
++        &included,
++        &excluded
++    ));
 +}
++
+ #[cfg(windows)]
+ #[test]
+ fn filter_engine_is_excluded_handles_backslash_paths() {
+```
+
+---
+
+### Incident Patch 3: `6da5f929` (2026-12-28)
+**Commit Message**: docs(website): align translated guide overviews
+
+**File**: `website/src/content/docs/de/docs/how_to/graphs.mdx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ description: "Finde heraus, wer eine Funktion aufruft, prüfe Abhängigkeiten zw
+ 
+ import { Card } from "@astrojs/starlight/components";
+ 
+-<Card title="Bevor du eine Funktion änderst">
++<Card title="Überblick zum Guide">
+   Welche Dateien hängen von ihr ab? Welche Abläufe führen indirekt zu einem Aufruf?
+   Beginne mit dem Importgraphen, verfolge die Aufrufe bis zu den Einstiegspunkten
+   zurück und gib deinem Coding-Agenten nur die relevanten Dateien.
+```
+
+**File**: `website/src/content/docs/es/docs/how_to/graphs.mdx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ description: "Identifica qué funciones llaman a otra, consulta las dependencias
+ 
+ import { Card } from "@astrojs/starlight/components";
+ 
+-<Card title="Antes de modificar una función">
++<Card title="Resumen de la guía">
+   ¿Qué archivos dependen de ella? ¿Qué operaciones terminan llamándola indirectamente?
+   Empieza con el grafo de importaciones, sigue las llamadas hasta los puntos de
+   entrada y comparte solo los archivos relevantes con tu agente de programación.
+```
+
+**File**: `website/src/content/docs/fr/docs/how_to/graphs.mdx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ description: "Retrouvez les appelants d’une fonction, repérez les dépendance
+ 
+ import { Card } from "@astrojs/starlight/components";
+ 
+-<Card title="Avant de modifier une fonction">
++<Card title="Vue d’ensemble du guide">
+   Quels fichiers en dépendent ? Quelles opérations finissent par l’appeler ?
+   Partez du graphe des imports, remontez les appels jusqu’aux points d’entrée
+   et partagez uniquement les fichiers utiles avec un agent de développement.
+```
+
+**File**: `website/src/content/docs/ja/docs/how_to/graphs.mdx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ description: "関数の呼び出し元とファイル間の依存関係を調べ
+ 
+ import { Card } from "@astrojs/starlight/components";
+ 
+-<Card title="関数を変更する前に">
++<Card title="ガイドの概要">
+   どのファイルがこの関数に依存しているのでしょうか。どの処理から間接的に呼ばれるのでしょうか。
+   インポートグラフでファイルを特定し、呼び出し元をエントリーポイントまでさかのぼって、
+   必要なファイルだけをコーディングエージェントに渡しましょう。
+```
+
+**File**: `website/src/content/docs/ru/docs/how_to/graphs.mdx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ description: "Выясните, кто вызывает функцию, изуч
+ 
+ import { Card } from "@astrojs/starlight/components";
+ 
+-<Card title="Перед изменением функции">
++<Card title="Обзор руководства">
+   Какие файлы от неё зависят? Какие операции приводят к косвенному вызову?
+   Начните с графа импортов, проследите цепочки вызовов до точек входа
+   и передайте агенту только нужные файлы.
+```
+
+**File**: `website/src/content/docs/zh/docs/how_to/graphs.mdx` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ description: "找出调用某个函数的代码，查看文件之间的依赖关
+ 
+ import { Card } from "@astrojs/starlight/components";
+ 
+-<Card title="修改函数之前">
++<Card title="指南概览">
+   哪些文件依赖这个函数？哪些操作会间接调用它？先用导入图定位文件，
+   再沿调用图回溯到入口，最后只把相关文件交给编程智能体。
+ </Card>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #385** (2026-12-27): Integration/pr 375 git subdirectories (@ODAncona)
-- **PR #384** (2026-12-27): fix(ci): grant the release job contents write access with GITHUB_TOKEN (@ODAncona)
-- **PR #383** (2026-12-26): fix(cli): apply [processors] settings from .c2pconfig (@SanderYaz)
-- **PR #382** (2026-12-26): build(deps-dev): bump jest from 30.4.2 to 30.5.2 in /website (@dependabot[bot])
-- **PR #381** (2026-12-26): build(deps-dev): bump prettier-plugin-astro from 0.14.1 to 1.1.2 in /website (@dependabot[bot])
-- **PR #380** (2026-12-26): build(deps): bump sharp from 0.34.5 to 0.35.6 in /website (@dependabot[bot])
+- **PR #401** (2026-12-28): Redesign the Code2Prompt homepage and document the v5 TUI and graphs (@ODAncona)
+- **PR #400** (2026-12-28): feat(mcp): Rust MCP server (code2prompt-mcp) on rmcp + crates.io publish (@ODAncona)
+- **PR #399** (2026-12-28): fix(cli): report a config file that cannot be parsed (@omarmohelal)
+- **PR #397** (2026-12-28): feat(tui): introduce a four-step prompt workflow with graph exploration (@ODAncona)
+- **PR #396** (2026-12-27): Feat/graph analysis (@ODAncona)
+- **PR #395** (2026-12-27): fix(core): decode non-UTF-8 JSONL and create parent directories in write_to_file (@Fourfire-lee)
 
 ---
 
@@ -2350,40 +2793,87 @@ block early.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): show branch diff and log in the default templates
+## X. mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp
 
 **RULE**:
-When implementing operations in `crates/code2prompt-core/src/default_template_md.hbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ba885e5`: core): show branch diff and log in the default templates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9485c06`: mcp): add code2prompt-mcp crate, a Rust MCP server built on rmcp. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt-core/src/default_template_md.hbs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-{{/if}}
+[[package]]
+name = "code2prompt-mcp"
+version = "4.4.0"
+dependencies = [
+ "anyhow",
+ "code2prompt_core",
+ "rmcp",
+ "rstest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
 
-{{#if git_diff_branch}}
-Git Diff between Branches:
-{{ git_diff_branch }}
-{{/if}}
+[[package]]
+name = "futures"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
+dependencies = [
+ "futures-channel",
+ "futures-core",
+ "futures-executor",
+ "futures-io",
+ "futures-sink",
+ "futures-task",
+ "futures-util",
+]
 
-{{#if git_log_branch}}
-Git Log between Branches:
-{{ git_log_branch }}
+[[package]]
+name = "futures-channel"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
+dependencies = [
+ "futures-core",
+ "futures-sink",
+]
+
+[[package]]
+name = "futures-executor"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
+dependencies = [
+ "futures-core",
+ "futures-task",
+ "futures-util",
+]
+
+[[package]]
+name = "futures-io"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "windows-core",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ba885e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9485c06` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

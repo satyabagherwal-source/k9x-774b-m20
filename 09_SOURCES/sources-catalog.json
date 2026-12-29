@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "388bf883",
+    "sourceVersion": "b3a144d9",
     "license": "Apache-2.0",
-    "contentHash": "87e3adc5002c355b9f9c1ccbf7ee5551fce46948a9cf6ad98703774d2c1d3456",
-    "lastHarvestedAt": "2026-12-29T02:43:46.801Z",
+    "contentHash": "0cb0ef758aecd52b6a91c9b9c190a2c19e01e9d646a9631fa95f23d78bbf112f",
+    "lastHarvestedAt": "2026-12-29T03:47:14.695Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4593,10 +4593,10 @@
     "repository": "mufeedvh/code2prompt",
     "platform": "github",
     "sourceUrl": "https://github.com/mufeedvh/code2prompt",
-    "sourceVersion": "5cb2732c",
+    "sourceVersion": "c4773bb8",
     "license": "MIT",
-    "contentHash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
-    "lastHarvestedAt": "2026-12-27T02:08:06.707Z",
+    "contentHash": "d17b5b4e473d98997cfb0ec2adf694b47ccb7b17e05c021af69b71b56d10fafe",
+    "lastHarvestedAt": "2026-12-29T03:46:59.413Z",
     "learningId": "learn-github-mufeedvh-code2prompt"
   },
   "react-native-image-picker-react-native-image-picker": {

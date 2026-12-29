@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T03:26:53.778Z",
+  "updated_at": "2026-12-29T03:47:21.594Z",
   "stats": {
-    "total_discovered": 23828,
-    "approved_pending_harvest": 22669,
+    "total_discovered": 23831,
+    "approved_pending_harvest": 22672,
     "harvested_count": 0,
     "rejected_count": 1159,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22636,
+      "COMMUNITY_AND_EXPERT": 22639,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -516135,6 +516135,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
         "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-A43B97B42578": {
+      "id": "SRC-A43B97B42578",
+      "url": "https://code2prompt.dev/",
+      "title": "https://code2prompt.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:47:20.884Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
+        "fileName": "mufeedvh-code2prompt-learnings.md"
+      }
+    },
+    "SRC-F5C3656B22C9": {
+      "id": "SRC-F5C3656B22C9",
+      "url": "https://code2prompt.dev/docs/welcome",
+      "title": "https://code2prompt.dev/docs/welcome",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:47:21.264Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
+        "fileName": "mufeedvh-code2prompt-learnings.md"
+      }
+    },
+    "SRC-7609FC80AA11": {
+      "id": "SRC-7609FC80AA11",
+      "url": "https://crates.io/crates/rmcp",
+      "title": "https://crates.io/crates/rmcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T03:47:21.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md",
+        "fileName": "mufeedvh-code2prompt-learnings.md"
       }
     }
   }

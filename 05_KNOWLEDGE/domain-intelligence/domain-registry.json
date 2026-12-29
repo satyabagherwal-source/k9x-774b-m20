@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T03:26:57.077Z",
+  "last_updated": "2026-12-29T03:47:30.849Z",
   "total_records": 4961,
   "domains": {
     "A": {
@@ -18724,8 +18724,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "871a037fa1359a56f9b3279f12105e0314446f2534ab33e5aac53b974bf58905",
-      "created_at": "2026-12-29T02:43:47.880Z"
+      "content_hash": "3cbd7923f6e8fc9d90e5606f5d4eb0bde29ce3997058c7c35f57a332496eef7d",
+      "created_at": "2026-12-29T03:47:15.806Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18784,8 +18784,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "2791ea0bbb72ecf31d606d545698ee9f4f54ad2379b019f2acd439bf86deadb4",
-      "created_at": "2026-12-29T01:31:40.057Z"
+      "content_hash": "23903b6a4a5bead2ae465650195d02532459e605766a780e539b9b1885763232",
+      "created_at": "2026-12-29T03:47:27.064Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -85198,8 +85198,8 @@
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "repository": "mufeedvh/code2prompt",
-      "content_hash": "a19b4d7aec4b0a578f60285c58637b9c1ad7baa2664795ee38d4eef8e8fe12bd",
-      "created_at": "2026-12-27T02:08:07.794Z"
+      "content_hash": "f221f871fc4934c11b3f3df2d13cdc9fe4d2f6367de7853d5264562deeaa0a30",
+      "created_at": "2026-12-29T03:47:00.599Z"
     },
     "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
@@ -85207,8 +85207,8 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
       "repository": "mufeedvh-code2prompt-learnings",
-      "content_hash": "5848d982f93d5082a5e1a6d77d93fa52b031ace91785f0667a6db6249c4a4e39",
-      "created_at": "2026-12-27T02:08:15.875Z"
+      "content_hash": "7a30148a7eebab17cb2dd22edd785aeecaf1b6f28dd81b8b728d1f09538a0fb1",
+      "created_at": "2026-12-29T03:47:22.945Z"
     },
     "DOM-H-21156534": {
       "record_id": "DOM-H-21156534",
@@ -86057,8 +86057,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7dd5e04d8def492ca4812579a2da54c21d9d918c6ecc23a79fa37416b9847ee8",
-      "created_at": "2026-12-29T03:26:57.077Z"
+      "content_hash": "db35fa01d10ed5b73b0cba393673fe7c8e934928587a33629a3a86645d446af5",
+      "created_at": "2026-12-29T03:47:30.849Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

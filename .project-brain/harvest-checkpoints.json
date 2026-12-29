@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T03:26:36.560Z",
+  "last_updated": "2026-12-29T03:47:14.710Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "87e3adc5002c355b9f9c1ccbf7ee5551fce46948a9cf6ad98703774d2c1d3456",
-      "verified_at": "2026-12-29T02:43:46.814Z",
+      "content_hash": "0cb0ef758aecd52b6a91c9b9c190a2c19e01e9d646a9631fa95f23d78bbf112f",
+      "verified_at": "2026-12-29T03:47:14.709Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T02:43:46.814Z"
+      "last_updated": "2026-12-29T03:47:14.709Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7011,14 +7011,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mufeedvh-code2prompt",
-      "content_hash": "9c82ee94401a8a7b3cae63b9aa662f58e229bcae331147cf57981d232b4a71ba",
-      "verified_at": "2026-12-27T02:08:06.720Z",
+      "content_hash": "d17b5b4e473d98997cfb0ec2adf694b47ccb7b17e05c021af69b71b56d10fafe",
+      "verified_at": "2026-12-29T03:46:59.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T02:08:06.720Z"
+      "last_updated": "2026-12-29T03:46:59.427Z"
     },
     "react-native-image-picker/react-native-image-picker": {
       "repository": "react-native-image-picker/react-native-image-picker",

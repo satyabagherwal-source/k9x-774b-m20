@@ -22497,3 +22497,5 @@
 | `CYCLE-20261229-S0DE` | `2026-12-29T03:12:44.258Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16364` | Yes (`7d01d20a...`) |
 | `CYCLE-20261229-9SCW` | `2026-12-29T03:26:33.680Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16365` | Yes (`7975049e...`) |
 | `CYCLE-20261229-9UKE` | `2026-12-29T03:26:36.542Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16366` | Yes (`7295d98c...`) |
+| `CYCLE-20261229-024S` | `2026-12-29T03:46:59.404Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16367` | Yes (`d17b5b4e...`) |
+| `CYCLE-20261229-0DXB` | `2026-12-29T03:47:14.687Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16368` | Yes (`0cb0ef75...`) |
