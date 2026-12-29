@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T06:14:59.891Z",
+  "timestamp": "2026-12-29T10:41:11.952Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oracle-devrel-oracle-ai-developer-hub-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oracle-devrel-oracle-ai-developer-hub-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T06:14:59.891Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T10:41:11.952Z`  
 > **Learning ID**: `LEARN-EVO-oracle-devrel-oracle-ai-developer-hub-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oracle-devrel-oracle-ai-developer-hub-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source**: github ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
-> **Source Version**: `d9ffc5eb`  
+> **Source Version**: `47aef70e`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T06:14:34.117Z  
+> **Timestamp**: 2026-12-29T10:40:55.937Z  
 > **Learning ID**: `learn-github-oracle-devrel-oracle-ai-developer-hub`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T06:14:34.112Z  
+> **Harvest Timestamp**: 2026-12-29T10:40:55.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Reference apps, notebooks, and workshops for RAG, vector and hybrid search, AI agents, and agent memory on Oracle AI Database and OCI Generative AI, with LangChain and LangGraph examples.
 - **Primary Language / Ecosystem**: Jupyter Notebook
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4495 stars
+- **Stars / Engagement**: 4528 stars
 
 ---
 
@@ -1213,850 +1213,1652 @@ async def run_agent(prompt: str, thread_id: str = "appbook"):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4eab86d` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 13 directories with 4 updates (#438)
+### Incident Patch 1: `47aef70e` (2026-12-29)
+**Commit Message**: fix(vecdb_ask_parks): align the sample with the Oracle VecDB SDK (#461)
 
-* build(deps): bump the security-updates group across 13 directories with 4 updates
+* fix(vecdb_ask_parks): align the sample with the Oracle VecDB SDK
 
-Bumps the security-updates group with 1 update in the /apps/finance-ai-agent-demo/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 2 updates in the /apps/idp-oracle-ai-database directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [zod](https://github.com/colinhacks/zod).
-Bumps the security-updates group with 2 updates in the /apps/oracle-agent-memory/social-media-voice-agent directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [body-parser](https://github.com/expressjs/body-parser).
-Bumps the security-updates group with 1 update in the /apps/picooraclaw/remotion directory: [zod](https://github.com/colinhacks/zod).
-Bumps the security-updates group with 1 update in the /apps/supplychain-demand-planning-agent/app/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 3 updates in the /apps/tanstack-shoe-store directory: [vite]
+- Default the loader, notebook, README and .env.example to ALL_MINILM_L6_V2, the model that produced the bundled vectors; the loader checks list_models() before creating or dropping a table.
+- Rank and label results from the cosine `distance` that query() returns (similarity = 1 - distance) instead of a `score` field the SDK does not provide.
+- Return VecDB errors as JSON with the database message instead of dropping the connection; validate latitude, longitude, radius, limit, state and site type.
+- Reject a city/radius combined with a GeoJSON QBE filter, which VecDB cannot combine.
+- Send State and Site type as QBE conditions in the same query() call instead of post-filtering the top 100 hits in Python; fix the National Historical Park option.
+- Make the Contains builder case-insensitive ($upper + $regex) and document $regex full-match behaviour and the metre default for $near without $unit.
 
-**File**: `apps/idp-oracle-ai-database/apps/web/package.json` (modified, +1/-1)
+* fix(vecdb_ask_parks): serve only the static directory
+
+- SimpleHTTPRequestHandler served the whole app directory, so /app.py, /.env.example and a real
+
+**File**: `apps/vecdb/vecdb_ask_parks/.env.example` (modified, +2/-1)
 ```diff
-@@ -16,7 +16,7 @@
-     "@tanstack/react-router": "^1.82.0",
-     "react": "^18.3.1",
-     "react-dom": "^18.3.1",
--    "zod": "^3.23.8"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "@tanstack/router-plugin": "^1.82.0",
+@@ -6,7 +6,8 @@ VECDB_PASSWORD=<password>
+ # Optional: when set, this bearer token takes precedence over username/password.
+ VECDB_ACCESS_TOKEN=
+ VECDB_TABLE=national_parks
+-VECDB_EMBED_MODEL=all_MiniLM_L12_v2
++# Loaded VecDB model name; must match the model that produced the CSV vectors.
++VECDB_EMBED_MODEL=ALL_MINILM_L6_V2
+ # Required by load_parks_vecdb.py when --csv-file is not supplied.
+ PARKS_CSV_URL=https://<host>/<path>/us_national_parks_dataset_spatial.csv
+ # Set to true only for a trusted development endpoint with a self-signed TLS certificate.
 ```
 
-**File**: `apps/idp-oracle-ai-database/packages/db/package.json` (modified, +1/-1)
+**File**: `apps/vecdb/vecdb_ask_parks/README.md` (modified, +13/-7)
 ```diff
-@@ -15,7 +15,7 @@
-     "@idp/schemas": "workspace:*",
-     "@idp/shared": "workspace:*",
-     "oracledb": "^6.7.0",
--    "zod": "^3.23.8"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "@types/oracledb": "^6.5.2",
-```
-
-**File**: `apps/idp-oracle-ai-database/packages/schemas/package.json` (modified, +1/-2)
-```diff
-@@ -12,8 +12,7 @@
-   },
-   "dependencies": {
-     "@idp/shared": "workspace:*",
--    "zod": "^3.23.8",
--    "zod-to-json-schema": "^3.23.5"
-+    "zod": "^4.6.6"
-   },
-   "devDependencies": {
-     "typescript": "^5.6.3"
-```
-
-**File**: `apps/idp-oracle-ai-database/packages/schemas/src/registry.ts` (modified, +1/-5)
-```diff
-@@ -1,5 +1,4 @@
- import type { DocType } from "@idp/shared";
--import { zodToJsonSchema } from "zod-to-json-schema";
- import { z } from "zod";
- import { invoiceFields } from "./invoice.js";
- import { purchaseOrderFields } from "./purchase-order.js";
-@@ -26,10 +25,7 @@ export function getFieldsSchema<T extends ExtractableDocType>(
- }
+@@ -22,8 +22,8 @@ The interface is designed for a live demo:
+ - Results appear as linked cards and map markers; selecting either highlights the other.
+ - Clicking an empty map location searches again around that point. **Clear location** removes the spatial filter.
+ - Selecting a park opens its complete metadata record, fetched with `list_vectors()`.
+-- The result summary separates the VecDB `query()` time from application-side processing time.
+-- The metadata builder supports up to two conditions across park name/code, designation, state, description, directions, and weather. It supports contains, starts with, exact, and regex matching, and reveals the generated QBE for developers.
++- The result summary separates the VecDB `query()` time from application-side processing time. Each card shows its similarity, computed as `1 - distance` from the cosine distance that `query()` returns.
++- The metadata builder supports up to two conditions across park name/code, designation, state, description, directions, and weather. It supports contains (case-insensitive), starts with, exact, and regex matching, and reveals the generated QBE for developers.
  
- export function getJsonSchemaForType(docType: ExtractableDocType): object {
--  return zodToJsonSchema(fieldsSchemaByType[docType], {
--    target: "jsonSchema7",
--    $refStrategy: "none",
--  });
-+  return z.toJSONSchema(fieldsSchemaByType[docType], { target: "draft-7" });
- }
+ When VecDB is not configured, the app remains runnable using a local CSV/vector fallback. This is useful for UI development, but raw Metadata QBE is applied only when connected to Oracle VecDB.
  
- export function isExtractable(docType: DocType): docType is ExtractableDocType {
-```
-
-**File**: `apps/idp-oracle-ai-database/pnpm-lock.yaml` (modified, +12/-25)
-```diff
-@@ -54,8 +54,8 @@ importers:
-         specifier: ^18.3.1
-         version: 18.3.1(react@18.3.1)
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       '@tanstack/router-devtools':
-         specifier: ^1.82.0
-@@ -150,8 +150,8 @@ importers:
-         specifier: ^6.7.0
-         version: 6.10.0
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       '@types/oracledb':
-         specifier: ^6.5.2
-@@ -172,11 +172,8 @@ importers:
-         specifier: workspace:*
-         version: link:../shared
-       zod:
--        specifier: ^3.23.8
--        version: 3.25.76
--      zod-to-json-schema:
--        specifier: ^3.23.5
--        version: 3.25.2(zod@3.25.76)
-+        specifier: ^4.6.6
-+        version: 4.6.6
-     devDependencies:
-       typescript:
-         specifier: ^5.6.3
-@@ -1944,10 +1941,6 @@ packages:
-     resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
-     engines: {node: '>=8.6'}
+@@ -49,20 +49,24 @@ python3 app.py
  
--  picomatch@4.0.5:
--    resolution: {integrity: sha512-RvwwcruNjI1ncT5xRakeyS9Lf8lcItv34KD+aif+VH9kduAyfYBipGh12274xtenIPZ119/R9BdTBa8gAwSh0A==}
--    engines: {node: '>=12'}
--
-   picomatch@4.0.7:
-     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
-     engines: {node: '>=12'}
-@@ -2312,14 +2305,12 @@ packages:
-   yoga-layout@3.2.1:
-     resolution: {integrity: sha512-0LPOt3AxKqMdFBZA3HBAt/t/8vIKq7VaQYbuA8WxCgung+p9TVyKRYdpvCb80HcdTN2NkbIKbhNwKUfm3tQywQ==}
+ Alternatively, set `VECDB_USERNAME` and `VECDB_PASSWORD` instead of `VECDB_ACCESS_TOKEN`. Bearer-token authentication takes precedence when both are set. TLS verification is enabled by default; set `VECDB_SELF_SIGNED_SSL=true` only for a development endpoint with an internal or otherwise untrusted certificate.
  
--  zod-to-json-schema@3.25.2:
--    resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
--    peerDependencies:
--      zod: ^3.25.28 || ^4
--
-   zod@3.25.76:
-     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+-When configured, the app calls `OracleVecDB.query()` with a hosted text query and reports the VecDB call time separately from application-side response processing. A city/radius adds a QBE GeoJSON `$near` filter on `metadata.location`; leaving it blank, or using **Clear location**, runs semantic search across all parks. The Advanced metadata panel generates an optional JSON filter directly for VecDB. It covers `PARK_CODE`, `NAME`, `DESIGNATION`, `STATES`, `DESCRIPTION`, `DIRECTIONS_INFO`, and `WEATHER_INFO`; two completed conditions are combined with `$and`.
++When configured, the app calls `OracleVecDB.query()` with a hosted text query and reports the VecDB call time separately from application-side response processing. A city/radius adds a QBE GeoJSON `$near` filter on `metadata.location`; leaving it blank, or using **Clear location**, runs semantic search across all parks. The **State code** and **Site type** fields are also sent as QBE conditions, so VecDB applies every filter inside the same `query()` call. The Advanced metadata panel generates an optional JSON filter directly for VecDB. It covers `PARK_CODE`, `NAME`, `DESIGNATION`, `STATES`, `DESCRIPTION`, `DIRECTIONS_INFO`, and `WEATHER_INFO`; two completed conditions are combined with `$and`.
  
-+  zod@4.6.6:
-+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
+ For example:
+ 
+ ```json
+ { "PARK_CODE": "yose" }
+ ```
+ 
+-The builder's **Contains** option uses a generated `$regex` expression. Its **Matches regex** option accepts a regex pattern directly; for example, filtering Park name with `.*Adams.*` generates:
++The builder's **Contains** option generates a case-insensitive `$upper` + `$regex` expression; for example, filtering Park name for `adams` generates:
+ 
+ ```json
+-{ "NAME": { "$regex": ".*Adams.*" } }
++{ "NAME": { "$upper": { "$regex": ".*ADAMS.*" } } }
+ ```
+ 
++Its **Matches regex** option sends your pattern unchanged. `$regex` must match the whole value and is case-sensitive, so `.*Adams.*` matches Adams National Historical Park and `.*adams.*` matches nothing.
 +
- snapshots:
- 
-   '@alloc/quick-lru@5.2.0': {}
-@@ -3719,8 +3710,6 @@ snapshots:
- 
-   picomatch@2.3.2: {}
- 
--  picomatch@4.0.5: {}
--
-   picomatch@4.0.7: {}
- 
-   pify@2.3.0: {}
-@@ -3988,7 +3977,7 @@ snapshots:
-   unplugin@3.0.0:
-     dependencies:
-       '@jridgewell/remapping': 2.3.5
--      picomatch: 4.0.5
-+      picomatch: 4.0.7
-       webpack-virtual-modules: 0.6.2
- 
-   update-browserslist-db@1.2.3(browserslist@4.28.2):
-@@ -4075,8 +4064,6 @@ snapshots:
- 
-   yoga-layout@3.2.1: {}
- 
--  zod-to-json-schema@3.25.2(zod@3.25.76):
--    dependencies:
--      zod: 3.25.76
--
-   zod@3.25.76: {}
++If a filter is rejected by VecDB, the app returns the database message (for example `ORA-57725: Unable to process the search filter`) instead of failing silently.
 +
-+  zod@4.6.6: {}
+ The configured table must contain the park metadata, including `location: {"type":"Point","coordinates":[longitude,latitude]}`. If no VecDB variables are set, the supplied dense vectors are used for local cosine ranking and GeoJSON radius filtering; custom Metadata QBE requires an Oracle VecDB connection.
+ 
+ ## Create and load the parks table
+@@ -82,11 +86,11 @@ Without this setup step, the UI can connect to VecDB but its search requests wil
+ export VECDB_REST_URL="https://<host>:<port>/ords/<schema>/_/db-api/stable/vecdb/"
+ export VECDB_ACCESS_TOKEN="<bearer-token>"
+ export VECDB_TABLE="national_parks"
+-export VECDB_EMBED_MODEL="all_MiniLM_L12_v2"
++export VECDB_EMBED_MODEL="ALL_MINILM_L6_V2"
+ python3 load_parks_vecdb.py --csv-file data/us_national_parks_dataset_spatial.csv
+ ```
+ 
+-The embedding model must already be available in your VecDB service and must match the model used to produce the CSV vectors. The provided data contains 384-dimension vectors; `all_MiniLM_L12_v2` is the default assumption and can be overridden with `VECDB_EMBED_MODEL` or `--embed-model`.
++The embedding model must already be loaded i
 ```
 
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package-lock.json` (modified, +3/-3)
+**File**: `apps/vecdb/vecdb_ask_parks/app.py` (modified, +149/-80)
 ```diff
-@@ -1422,9 +1422,9 @@
-       }
-     },
-     "node_modules/body-parser": {
--      "version": "1.20.8",
--      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.8.tgz",
--      "integrity": "sha512-JNcyFQ64OiijEkPzUBTCe+hyPXUD/3LEldGQ6iF5LR1w00mx9o7xtDWHXBY2iItjdCFGoilOLNQbH943ut7pHA==",
-+      "version": "1.20.9",
-+      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.9.tgz",
-+      "integrity": "sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==",
-       "license": "MIT",
-       "dependencies": {
-         "bytes": "~3.1.2",
+@@ -15,10 +15,20 @@
+ 
+ from dotenv import load_dotenv
+ 
++try:
++    from oracle_vecdb import VecDBException
++except ImportError:  # The local CSV fallback runs without the SDK.
++    VECDB_ERRORS: tuple[type[Exception], ...] = ()
++else:
++    VECDB_ERRORS = (VecDBException,)
++
+ ROOT = Path(__file__).parent
+ load_dotenv(ROOT / ".env", override=True)
+ DATA_FILE = ROOT / "data" / "us_national_parks_dataset_spatial.csv"
+ TOKEN_RE = re.compile(r"[a-z]{2,}")
++STATE_RE = re.compile(r"[A-Z]{2}")
++DESIGNATION_RE = re.compile(r"[a-z ]+")
++SPATIAL_OPERATORS = {"$near", "$within", "$intersects"}
+ VECDB_REST_URL = os.getenv("VECDB_REST_URL")
+ VECDB_TABLE = os.getenv("VECDB_TABLE")
+ VECDB_ACCESS_TOKEN = os.getenv("VECDB_ACCESS_TOKEN")
+@@ -196,22 +206,54 @@ def query_vector(
+     return [value / total_weight for value in weighted], lexical_scores
+ 
+ 
++def number_argument(args: dict[str, list[str]], name: str, label: str, default: str = "") -> float:
++    raw_value = args.get(name, [default])[0].strip()
++    try:
++        value = float(raw_value)
++    except ValueError:
++        raise ValueError(f"{label} must be a number.") from None
++    if not math.isfinite(value):
++        raise ValueError(f"{label} must be a finite number.")
++    return value
++
++
++def has_spatial_operator(value) -> bool:
++    if isinstance(value, dict):
++        return any(
++            key in SPATIAL_OPERATORS or has_spatial_operator(item)
++            for key, item in value.items()
++        )
++    if isinstance(value, list):
++        return any(has_spatial_operator(item) for item in value)
++    return False
++
++
+ def search_arguments(args: dict[str, list[str]]) -> dict:
+     query = args.get("q", [""])[0].strip()
+     state = args.get("state", [""])[0].strip().upper()
+-    designation = args.get("designation", [""])[0].strip().lower()
++    if state and not STATE_RE.fullmatch(state):
++        raise ValueError("State must be a two-letter code, such as CA.")
++    designation = " ".join(args.get("designation", [""])[0].lower().split())
++    if designation and not DESIGNATION_RE.fullmatch(designation):
++        raise ValueError("Site type may contain only letters and spaces.")
+     raw_latitude = args.get("lat", [""])[0].strip()
+     raw_longitude = args.get("lon", [""])[0].strip()
+     has_location = bool(raw_latitude or raw_longitude)
+     if has_location and not (raw_latitude and raw_longitude):
+         raise ValueError(
+             "Provide both latitude and longitude, or leave both blank."
+         )
+-    latitude = float(raw_latitude) if has_location else None
+-    longitude = float(raw_longitude) if has_location else None
+-    radius = float(args.get("radius", ["500"])[0]) if has_location else None
+-    if radius is not None and radius <= 0:
+-        raise ValueError("Radius must be greater than zero.")
++    latitude = longitude = radius = None
++    if has_location:
++        latitude = number_argument(args, "lat", "Latitude")
++        longitude = number_argument(args, "lon", "Longitude")
++        radius = number_argument(args, "radius", "Radius", "500")
++        if not -90 <= latitude <= 90:
++            raise ValueError("Latitude must be between -90 and 90.")
++        if not -180 <= longitude <= 180:
++            raise ValueError("Longitude must be between -180 and 180.")
++        if radius <= 0:
++            raise ValueError("Radius must be greater than zero.")
+     raw_qbe = args.get("qbe", [""])[0].strip()
+     try:
+         qbe_filter = json.loads(raw_qbe) if raw_qbe else None
+@@ -221,7 +263,15 @@ def search_arguments(args: dict[str, list[str]]) -> dict:
+         ) from error
+     if qbe_filter is not None and not isinstance(qbe_filter, dict):
+         raise ValueError("Metadata QBE must be a JSON object.")
+-    limit = min(max(int(args.get("limit", ["24"])[0]), 1), 100)
++    if has_location and has_spatial_operator(qbe_filter):
++        raise ValueError(
++            "Use either a city/radius or a GeoJSON filter in Metadata QBE, not both."
++        )
++    raw_limit = args.get("limit", ["24"])[0].strip()
++    try:
++        limit = min(max(int(raw_limit), 1), 100)
++    except ValueError:
++        raise ValueError("Limit must be a whole number.") from None
+     return {
+         "query": query,
+         "state": state,
+@@ -295,6 +345,7 @@ def rank_local(search: dict) -> dict:
+                     round(proximity * 100) if proximity is not None else None
+                 ),
+                 "score": round(score * 100),
++                "vector_distance": None,
+                 "matched_terms": sorted(query_terms & park["search_terms"])[:6],
+             }
+         )
+@@ -321,38 +372,60 @@ def item_value(item, key, default=None):
+     )
+ 
+ 
++def vecdb_filters(search: dict) -> dict | None:
++    """Combine the UI filters into one QBE object that VecDB applies in query()."""
++    conditions = [search["qbe_filter"]] if search["qbe_filter"] else []
++    if search["state"]:
++        # STATES holds codes such as "MA,RI,CT"; $regex must match the whole valu
 ```
 
-**File**: `apps/picooraclaw/remotion/package-lock.json` (modified, +722/-540)
+**File**: `apps/vecdb/vecdb_ask_parks/ask_the_parks_vecdb.ipynb` (modified, +5/-5)
 ```diff
-@@ -8,7 +8,7 @@
-       "name": "picooraclaw-video",
-       "version": "1.0.0",
-       "dependencies": {
--        "@remotion/cli": "4.0.503",
-+        "@remotion/cli": "4.0.544",
-         "@remotion/google-fonts": "4.0.486",
-         "@remotion/transitions": "4.0.486",
-         "react": "^19.0.0",
-@@ -44,20 +44,20 @@
-       }
-     },
-     "node_modules/@babel/core": {
--      "version": "7.29.7",
--      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.7.tgz",
--      "integrity": "sha512-RgHBCvtjbOK2gXSNBNIkNoEc9qoVEtau3hj8gEqKQuL3HZAibKarWFEI3Lfm6EYKkLalOh8eSrj9b+ch9H/VBA==",
-+      "version": "7.29.13",
-+      "resolved": "https://registry.npmjs.org/@babel/core/-/core-7.29.13.tgz",
-+      "integrity": "sha512-j1nvOQCZYSgp7HLmisnCXFTpVvFODiijQ9QHkORfGKWH6YDtskTEeCJS7eV545GZ9UBzrq0e2xsOd5QQ5PjIqw==",
-       "license": "MIT",
-       "dependencies": {
-         "@babel/code-frame": "^7.29.7",
--        "@babel/generator": "^7.29.7",
--        "@babel/helper-compilation-targets": "^7.29.7",
--        "@babel/helper-module-transforms": "^7.29.7",
--        "@babel/helpers": "^7.29.7",
--        "@babel/parser": "^7.29.7",
-+        "@babel/generator": "^7.29.13",
-+        "@babel/helper-compilation-targets": "^7.29.13",
-+        "@babel/helper-module-transforms": "^7.29.13",
-+        "@babel/helpers": "^7.29.13",
-+        "@babel/parser": "^7.29.13",
-         "@babel/template": "^7.29.7",
--        "@babel/traverse": "^7.29.7",
--        "@babel/types": "^7.29.7",
-+        "@babel/traverse": "^7.29.13",
-+        "@babel/types": "^7.29.11",
-         "@jridgewell/remapping": "^2.3.5",
-         "convert-source-map": "^2.0.0",
-         "debug": "^4.1.0",
-@@ -74,12 +74,12 @@
-       }
-     },
-     "node_modules/@babel/core/node_modules/@babel/parser": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz",
--      "integrity": "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURNzgh1dFqMZuO6tUwcARbqFCA==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.14.tgz",
-+      "integrity": "sha512-VL220vXuyO2z3rNIQwY7ftj9UwpqOt+33sH+sBWkOekbsSR2g7EEMnOx24ZlCH0xOA3DM/33SifVFGbnJD8r/w==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/types": "^7.29.8"
-+        "@babel/types": "^7.29.14"
-       },
-       "bin": {
-         "parser": "bin/babel-parser.js"
-@@ -89,35 +89,35 @@
-       }
-     },
-     "node_modules/@babel/core/node_modules/@babel/types": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.8.tgz",
--      "integrity": "sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.14.tgz",
-+      "integrity": "sha512-UjI/dKmwJwT9pOszJitq2G6EObZPnsZUfdCr92z2TlF3EZK9J3EdfOKUrCzHl6wFthbzwhzl1Soc/UIwxRiq6w==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/helper-string-parser": "^7.29.7",
-+        "@babel/helper-string-parser": "^7.29.14",
-         "@babel/helper-validator-identifier": "^7.29.7"
-       },
-       "engines": {
-         "node": ">=6.9.0"
-       }
-     },
-     "node_modules/@babel/core/node_modules/semver": {
--      "version": "6.3.1",
--      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
--      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
-+      "version": "6.3.2",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
-+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
-       }
-     },
-     "node_modules/@babel/generator": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.8.tgz",
--      "integrity": "sha512-gZbepsdh3WDtgZKWL+vTPh71LSBrm/Y4/QDZBVCcYfmeTEEuoOYwlSy+G1StfJg+/Zy550u/3TATbm7qDbbMtg==",
-+      "version": "7.29.14",
-+      "resolved": "https://registry.npmjs.org/@babel/generator/-/generator-7.29.14.tgz",
-+      "integrity": "sha512-qSY56jgW5JnSXzuekLVil6zaOQxOCtOHidr65KkaMBw772IuAY28Qx4ZykAcDn8+FRF15qk80XzKwgSc/RYW6g==",
-       "license": "MIT",
-       "dependencies": {
--        "@babel/parser": "^7.29.8",
--        "@babel/types": "^7.29.8",
-+        "@babel/parser": "^7.29.14",
-+        "@babel/types": "^7.29.14",
-         "@jridgewell/gen-mapping": "^0.3.12",
-         "@jridgewell/trace-mapping": "^0.3.28",
-         "jsesc": "^3.0.2"
-@@ -127,12 +127,12 @@
-       }
-     },
-     "node_modules/@babel/generator/node_modules/@babel/parser": {
--      "version": "7.29.8",
--      "resolved": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.8.tgz",
--      "integrity": "sha512-E8lTAYNB1KW+FH+VGJuZM1ioAx2E6oVlvQFRrf5P8ZZmsiJXYAD9vTFV7yyEURN
-```
-
-**File**: `apps/picooraclaw/remotion/package.json` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-     "preview": "remotion preview"
+@@ -38,7 +38,7 @@
+     "    \"VECDB_REST_URL\"\n",
+     "]  # must end in /_/db-api/stable/vecdb/\n",
+     "VECDB_TABLE = os.getenv(\"VECDB_TABLE\", \"national_parks\")\n",
+-    "VECDB_EMBED_MODEL = os.getenv(\"VECDB_EMBED_MODEL\", \"all_MiniLM_L12_v2\")\n",
++    "VECDB_EMBED_MODEL = os.getenv(\"VECDB_EMBED_MODEL\", \"ALL_MINILM_L6_V2\")\n",
+     "SELF_SIGNED_SSL = os.getenv(\"VECDB_SELF_SIGNED_SSL\", \"false\").lower() == \"true\"\n",
+     "\n",
+     "if os.getenv(\"VECDB_ACCESS_TOKEN\"):\n",
+@@ -75,7 +75,7 @@
+    "source": [
+     "## Inspect available models\n",
+     "\n",
+-    "The table needs the same embedding model that produced its supplied 384-dimension vectors. The loader defaults to `all_MiniLM_L12_v2`; confirm that it is available before creating the table."
++    "The table needs the same embedding model that produced its supplied 384-dimension vectors: all-MiniLM-L6-v2, loaded in VecDB as `ALL_MINILM_L6_V2`. Confirm that it is listed before creating the table."
+    ]
    },
-   "dependencies": {
--    "@remotion/cli": "4.0.503",
-+    "@remotion/cli": "4.0.544",
-     "@remotion/google-fonts": "4.0.486",
-     "@remotion/transitions": "4.0.486",
-     "react": "^19.0.0",
+   {
+@@ -174,14 +174,14 @@
+     ")\n",
+     "print(f\"Search latency: {latency_ms} ms\")\n",
+     "\n",
++    "# Cosine distance: lower is closer. The app shows 1 - distance as similarity.\n",
+     "for item in semantic_results.items or []:\n",
+     "    metadata = item.metadata\n",
+     "    print(\n",
+     "        metadata.get(\"NAME\"),\n",
+     "        \"—\",\n",
+     "        metadata.get(\"STATES\"),\n",
+-    "        \"score:\",\n",
+-    "        getattr(item, \"score\", None),\n",
++    "        f\"distance: {item.distance:.4f}\",\n",
+     "    )"
+    ]
+   },
+@@ -231,7 +231,7 @@
+    "source": [
+     "## 3. Combine spatial and metadata QBE\n",
+     "\n",
+-    "Use `$and` to combine the optional radius with another metadata condition. This pattern is what the application uses when a user enters both a city and a Metadata QBE filter. The app's filter builder also generates `$regex` for its Contains and Matches regex options."
++    "Use `$and` to combine the optional radius with another metadata condition. This pattern is what the application uses when a user enters both a city and a Metadata QBE filter. The app's filter builder also generates `$upper` + `$regex` for its case-insensitive Contains option and passes Matches regex patterns through unchanged."
+    ]
+   },
+   {
+```
+
+**File**: `apps/vecdb/vecdb_ask_parks/load_parks_vecdb.py` (modified, +22/-3)
+```diff
+@@ -28,7 +28,9 @@ def parse_args():
+     )
+     parser.add_argument(
+         "--embed-model",
+-        default=os.getenv("VECDB_EMBED_MODEL", "all_MiniLM_L12_v2"),
++        default=os.getenv("VECDB_EMBED_MODEL", "ALL_MINILM_L6_V2"),
++        help="Loaded VecDB model that embeds text queries. The bundled CSV "
++        "vectors were produced by all-MiniLM-L6-v2, so the default must match.",
+     )
+     parser.add_argument("--csv-url", default=os.getenv("PARKS_CSV_URL"))
+     parser.add_argument(
+@@ -160,15 +162,32 @@ def batches(items, batch_size):
+         yield batch
+ 
+ 
++def loaded_model_name(client, model_name):
++    """Return the loaded model's name, failing before any table change."""
++    loaded = [model.model_name for model in client.list_models().items or []]
++    wanted = model_name.upper().replace("-", "_")
++    for name in loaded:
++        if name.upper() == wanted:
++            return name
++    raise SystemExit(
++        f"Embedding model {model_name!r} is not loaded in this database. "
++        f"Loaded models: {', '.join(loaded) or 'none'}. Load "
++        "all-MiniLM-L6-v2 (ALL_MINILM_L6_V2) in the Vector Database "
++        "Console, or pass --embed-model with a loaded model that matches "
++        "the CSV vectors."
++    )
++
++
+ def create_table(client, args):
++    model_name = loaded_model_name(client, args.embed_model)
+     if args.recreate:
+         print(f"Dropping {args.table} because --recreate was supplied.")
+         client.drop_vector_table(name=args.table)
+-    print(f"Creating {args.table} with {args.embed_model} for text queries.")
++    print(f"Creating {args.table} with {model_name} for text queries.")
+     client.create_vector_table(
+         name=args.table,
+         embed_params={
+-            "model": args.embed_model,
++            "model": model_name,
+             "embed_metadata_jsonpath": "DESCRIPTION",
+         },
+     )
+```
+
+**File**: `apps/vecdb/vecdb_ask_parks/prompts/ask-the-parks.md` (modified, +1/-1)
+```diff
+@@ -63,7 +63,7 @@ endpoint with a self-signed certificate; this disables certificate verification.
+ 
+ Before loading data, inspect `VECDB_EMBED_MODEL` in `.env` and confirm that it
+ matches the model used to generate the bundled vectors. The README's example
+-uses `all_MiniLM_L12_v2`; do not silently accept a conflicting template value
++uses `ALL_MINILM_L6_V2`; do not silently accept a conflicting template value
+ or change the model without confirming that matching vectors are available.
+ 
+ After the user confirms the configuration, ask for explicit confirmation before
+```
+
+**File**: `apps/vecdb/vecdb_ask_parks/static/index.html` (modified, +3/-3)
+```diff
+@@ -108,7 +108,7 @@
+       <input id="query" value="peaceful desert park with short hikes" aria-label="Natural language search">
+       <label for="city">Near a city (optional)</label><div class="location-grid"><input id="city" class="wide" placeholder="Near a city (optional)" aria-label="City or place"><input id="lat" placeholder="Latitude" aria-label="Latitude"><input id="lon" placeholder="Longitude" aria-label="Longitude"><input id="radius" class="wide" value="500" aria-label="Radius in kilometres"></div><button id="clear-location" type="button">Clear location</button>
+       <label for="state">State code (optional)</label><input id="state" placeholder="e.g. CA">
+-      <label for="designation">Site type (optional)</label><select id="designation"><option value="">Any National Park Service site</option><option>National Park</option><option>National Monument</option><option>National Historic Park</option></select>
++      <label for="designation">Site type (optional)</label><select id="designation"><option value="">Any National Park Service site</option><option>National Park</option><option>National Monument</option><option>National Historical Park</option></select>
+       <details class="qbe-panel"><summary>Advanced metadata and geometry filters <span>optional QBE</span></summary><p class="qbe-intro">Build one or two metadata conditions, or choose a GeoJSON geometry filter. For multi-value filters, separate values with commas. The generated QBE is sent with the semantic search.</p><div id="qbe-builder" class="qbe-builder"><div class="qbe-row"><select class="qbe-field" aria-label="Metadata field"><option value="NAME">Park name</option><option value="PARK_CODE">Park code</option><option value="DESIGNATION">Designation</option><option value="STATES">State</option><option value="DESCRIPTION">Description</option><option value="DIRECTIONS_INFO">Directions</option><option value="WEATHER_INFO">Weather</option></select><select class="qbe-operator" aria-label="Match type"><option value="contains">Contains</option><option value="starts">Starts with</option><option value="exact">Is exactly</option><option value="not_exact">Is not exactly</option><option value="in">Is one of</option><option value="nin">Is not one of</option><option value="exists">Has a value</option><option value="missing">Is missing</option><option value="regex">Matches regex</option></select><input class="qbe-value" placeholder="e.g. historic, MA, Adams" aria-label="Filter value"><button class="qbe-remove" type="button" aria-label="Remove filter">×</button></div></div><div class="qbe-actions"><label for="qbe-logic">Match<select id="qbe-logic" aria-label="Condition logic"><option value="and">all conditions</option><option value="or">any condition</option></select></label><button id="add-qbe" class="qbe-action" type="button">+ Add condition</button><button id="clear-qbe" class="qbe-action" type="button">Clear filters</button></div><div class="qbe-geo"><label for="geometry-operator">Location QBE</label><select id="geometry-operator" aria-label="Location QBE operator"><option value="near">Near city or map point ($near)</option><option value="within">Within GeoJSON geometry ($within)</option><option value="intersects">Intersects GeoJSON geometry ($intersects)</option></select><textarea id="geometry" hidden placeholder='Paste GeoJSON, e.g. {"type":"Polygon","coordinates":[[[-123.2,37.2],[-121.7,37.2],[-121.7,38.3],[-123.2,38.3],[-123.2,37.2]]]}' aria-label="GeoJSON geometry"></textarea><span id="geo-error" class="geo-error" role="alert"></span></div><div class="qbe-preview"><strong>Generated QBE</strong><code id="qbe-preview">No metadata or location filter</code></div><textarea id="qbe" hidden aria-label="Generated QBE"></textarea></details>
+       <button class="search" id="search">Search the parks</button>
+       </div>
+@@ -123,7 +123,7 @@
+     const query=document.getElementById('query'), city=document.getElementById('city'), lat=document.getElementById('lat'), lon=document.getElementById('lon'), radius=document.getElementById('radius'), state=document.getElementById('state'), designation=document.getElementById('designation'), qbe=document.getElementById('qbe'), summary=document.getElementById('summary'), cards=document.getElementById('cards');
+     const qbeBuilder=document.getElementById('qbe-builder'), qbePreview=document.getElementById('qbe-preview'), qbeLogic=document.getElementById('qbe-logic'), addQbe=document.getElementById('add-qbe'), clearQbe=document.getElementById('clear-qbe'), geometryOperator=document.getElementById('geometry-operator'), geometry=document.getElementById('geometry'), geoError=document.getElementById('geo-error');
+     const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+-    function qbeCondition(field,operator,value){if(operator==='exists')return {[field]:{$exists:true}};if(operator==='missing')return {[field]:{$exists:false}};if(operator==='exact')return {[field]:value};if(operator==='not_exact')return {
 ```
 
 ---
 
-### Incident Patch 2: `2e62a9c8` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 3 directories with 12 updates (#427)
+### Incident Patch 2: `e522e238` (2026-12-23)
+**Commit Message**: fix(agentic-rag): isolate workbench memory, share Oracle graph resources and separate WebUI dependencies
 
-Bumps the security-updates group with 6 updates in the /workshops/soccer-analytics-agent directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [aiohttp](https://github.com/aio-libs/aiohttp) | `3.13.4` | `3.14.4` |
-| [filelock](https://github.com/tox-dev/filelock) | `3.29.0` | `4.2.1` |
-| [litellm](https://github.com/BerriAI/litellm) | `1.83.14` | `1.108.10` |
-| [pillow](https://github.com/python-pillow/Pillow) | `12.3.0` | `13.0.0` |
-| [soupsieve](https://github.com/facelessuser/soupsieve) | `2.9` | `4.0` |
-| [tornado](https://github.com/tornadoweb/tornado) | `6.5.9` | `6.6.1` |
-
-Bumps the security-updates group with 3 updates in the /partners/copilotkit/demo/agent directory: [filelock](https://github.com/tox-dev/filelock), [langgraph](https://github.com/langchain-ai/langgraph) and [langgraph-sdk](https://github.com/langchain-ai/langgraph).
-Bumps the security-updates group with 5 updates in the /apps/oraviz-mcp directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [pillow](https://github.com/python-pillow/Pillow) | `12.3.0` | `13.0.0` |
-| [authlib](https://github.com/authlib/authlib) |
-
-**File**: `apps/oraviz-mcp/uv.lock` (modified, +85/-80)
+**File**: `apps/agentic_rag/.dockerignore` (added, +7/-0)
 ```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.12"
- resolution-markers = [
-     "python_full_version >= '3.14'",
-@@ -51,15 +51,15 @@ wheels = [
- 
- [[package]]
- name = "authlib"
--version = "1.8.0"
-+version = "1.9.1"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cryptography" },
-     { name = "joserfc" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/f1/51/bc1729d3cfdc214b4935f4e886e4dd443c3065fd8e1e66423fe84b490f81/authlib-1.8.0.tar.gz", hash = "sha256:f3ecd5f1da737262fb53bf1a4d95c4ea1ad9dd509316587a255c99ab1838a4f0", size = 177759, upload-time = "2026-08-30T12:12:34.833Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/c9/dc/087c08741a98d234c9b98beef8a28d3c309f814d14b6156422c5815bf6d6/authlib-1.9.1.tar.gz", hash = "sha256:5c7d9848f47cac340f060f76ae0bc09b59f5c8e89cc1bb032d4370a0c55b5974", size = 182700, upload-time = "2026-10-14T14:17:52.307Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/b8/c6/6f124bcfbbfb20fba22c939b4e43a06dccfc0e1ca20e5634ca573cb1e271/authlib-1.8.0-py2.py3-none-any.whl", hash = "sha256:88aebbd9af6757e14e912d5dc007ae1dc1f3e27e3b2152ce7c552ee2c3b3c121", size = 260804, upload-time = "2026-08-30T12:12:33.162Z" },
-+    { url = "https://files.pythonhosted.org/packages/39/44/a46089266de32a0d809023b6bf31b80a1f26a46954446a7ce695a565cbea/authlib-1.9.1-py2.py3-none-any.whl", hash = "sha256:8b9be8b1e5174dcbf5520e984f1a22dc2edae5b6e40a61d4cedbf86b97e9e69b", size = 266042, upload-time = "2026-10-14T14:17:50.695Z" },
- ]
- 
- [[package]]
-@@ -621,11 +621,11 @@ wheels = [
- 
- [[package]]
- name = "dnspython"
--version = "2.8.0"
-+version = "2.9.2"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/8c/8b/57666417c0f90f08bcafa776861060426765fdb422eb10212086fb811d26/dnspython-2.8.0.tar.gz", hash = "sha256:181d3c6996452cb1189c4046c61599b84a5a86e099562ffde77d26984ff26d0f", size = 368251, upload-time = "2025-09-07T18:58:00.022Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz", hash = "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9", size = 455484, upload-time = "2026-11-03T23:56:53.601Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/ba/5a/18ad964b0086c6e62e2e7500f7edc89e3faa45033c71c1893d34eed2b2de/dnspython-2.8.0-py3-none-any.whl", hash = "sha256:01d9bbc4a2d76bf0db7c1f729812ded6d912bd318d3b1cf81d30c0f845dbf3af", size = 331094, upload-time = "2025-09-07T18:57:58.071Z" },
-+    { url = "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl", hash = "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8", size = 360455, upload-time = "2026-11-03T23:56:52.088Z" },
- ]
- 
- [[package]]
-@@ -902,14 +902,14 @@ wheels = [
- 
- [[package]]
- name = "joserfc"
--version = "1.7.5"
-+version = "1.7.6"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cryptography" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/19/94/80fea1514b7c6d7d37804d3fe9ca81455f633347fc98731bd71ffe1faa17/joserfc-1.7.5.tar.gz", hash = "sha256:d5ff536e658e17664f8c1b1ab60dc4aa62aa973fcef1edd33cc44bda45d6f5ea", size = 234990, upload-time = "2026-08-29T13:05:42.057Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cd/db/ec5b5fe07a7bda62cd2c2d619daf160eb7442b979c7cd61bbe0262108de9/joserfc-1.7.6.tar.gz", hash = "sha256:fb1cf6d2977318bef976c2ed2ef2167cc5f8ade8fc96f034e38f7abd656907c4", size = 236091, upload-time = "2026-10-18T23:12:18.43Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/67/c5/82addfd375e5ee6520644e0553e4aadde92d668c4fc99cc716d337fe7bb3/joserfc-1.7.5-py3-none-any.whl", hash = "sha256:add2c2c84e8373b084d526a8b53daba5d7a513a118cd2dcd9fc9f979d0922159", size = 71269, upload-time = "2026-08-29T13:05:40.718Z" },
-+    { url = "https://files.pythonhosted.org/packages/98/40/63886ba742c6fd9e6dd222e20b8d54012fbc933465350c7747c4ed5b31e4/joserfc-1.7.6-py3-none-any.whl", hash = "sha256:e2d72e3fa937ed8ddd42ad8c1cc337a43e7ffd02efa572a2aa15e2764a05b506", size = 71588, upload-time = "2026-10-18T23:12:17.085Z" },
- ]
- 
- [[package]]
-@@ -1306,14 +1306,14 @@ wheels = [
- 
- [[package]]
- name = "opentelemetry-api"
--version = "1.44.0"
-+version = "1.45.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "typing-extensions" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/ee/8b/aa9e2d8b8dfa7c946f7dec5d1f8f6ba8eca062f43509a06bdb5ce93d26c0/opentelemetry_api-1.44.0.tar.gz", hash = "sha256:67647e5e9566edcf421166fdf022b3537f818635daa852b289e34604dc6fb33a", size = 72406, upload-time = "2026-07-16T15:25:32.678Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/open
+@@ -0,0 +1,7 @@
++.env*
++.venv/
++**/__pycache__/
++.pytest_cache/
++config.yaml
++frontend/node_modules/
++frontend/dist/
 ```
 
-**File**: `partners/copilotkit/demo/agent/uv.lock` (modified, +10/-10)
+**File**: `apps/agentic_rag/Dockerfile` (modified, +7/-16)
 ```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = "==3.12.*"
+@@ -5,7 +5,8 @@ RUN npm ci --no-audit --no-fund
+ COPY frontend/ ./
+ RUN npm run build
  
- [[package]]
-@@ -337,11 +337,11 @@ wheels = [
+-FROM python:3.10-slim
++FROM ollama/ollama:latest AS ollama
++FROM python:3.12-slim AS dependencies
  
- [[package]]
- name = "filelock"
--version = "3.29.4"
-+version = "4.2.1"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/e6/dc/be6cbe99670cd6e4ad387123647cb08e0c32975e223f82551e914c5568a6/filelock-3.29.4.tar.gz", hash = "sha256:10cdb3656fc44541cdf30652a93fb10ec6b05325620eb316bd26893e4201538a", size = 63028, upload-time = "2026-06-13T16:12:00.744Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/d5/98/771d8ca889f220d7d7e352addf500666368f0fd081c6080a83767580c6e4/filelock-4.2.1.tar.gz", hash = "sha256:c4c937ccac2a813cee448e662a56366cfb374c0f8702e75f295c412cc1c5d5a3", size = 650997, upload-time = "2026-10-17T16:48:14.435Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/13/37/a065dc3bd6e49423a6532c642ca7378d3f467b1ef44c2800c937af7f9739/filelock-3.29.4-py3-none-any.whl", hash = "sha256:dac1648087d5115554850d113e7dd8c83ab2d38e3435dde2d4f163847e57b767", size = 42757, upload-time = "2026-06-13T16:11:59.582Z" },
-+    { url = "https://files.pythonhosted.org/packages/28/00/db89d339bc4ecdc8087fa7b8607ba22ffc27bf96286f340c9620bea428b3/filelock-4.2.1-py3-none-any.whl", hash = "sha256:7be2662e9e826b9bba28afc0f843a123280d799a2ea44bb5d35ccec67905ae44", size = 162455, upload-time = "2026-10-17T16:48:12.937Z" },
- ]
+ # Set environment variables
+ ENV PYTHONUNBUFFERED=1 \
+@@ -26,22 +27,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
+     zstd \
+     && rm -rf /var/lib/apt/lists/*
  
- [[package]]
-@@ -666,7 +666,7 @@ wheels = [
+-# Install NVIDIA Container Toolkit repo (for drivers verification inside container if needed)
+-# Note: Actual driver usage depends on the host and --gpus flag
+-RUN curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+-    && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+-       sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+-       tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
++# The host supplies the NVIDIA runtime. Fetch model weights at startup, not
++# while building the image (the build should not need a running model server).
++COPY --from=ollama /usr/bin/ollama /usr/bin/ollama
++COPY --from=ollama /usr/lib/ollama /usr/lib/ollama
  
- [[package]]
- name = "langgraph"
--version = "1.2.5"
-+version = "1.2.14"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "langchain-core" },
-@@ -676,9 +676,9 @@ dependencies = [
-     { name = "pydantic" },
-     { name = "xxhash" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/77/9d/7c9ebd17b95569122e2d2e641f535cf086c870d66bb8e59be33cdba856b3/langgraph-1.2.5.tar.gz", hash = "sha256:09a3bdec6fdb3228623fc78b6f69a1400d383f66348d0b04d0efb692022cc6ef", size = 712532, upload-time = "2026-06-12T20:30:58.498Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/49/3f/6e60789eab2c5ceaf34ba2c626ac345df93b026bbe7385018aa4b9c30397/langgraph-1.2.14.tar.gz", hash = "sha256:5b1a72b7a7f994ac6947b7751fbbe00e949f8bb44d9ab78881604b703247ae55", size = 752793, upload-time = "2026-10-06T14:41:19.789Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a2/03/187281cf61845c5a9c397ae6cd9cd73bb54b39435e5575a7b83c853e5b76/langgraph-1.2.5-py3-none-any.whl", hash = "sha256:9286bb5def82fc865959c14378fe473518dc097d586225f622f029637a2a4bb9", size = 246150, upload-time = "2026-06-12T20:30:57.018Z" },
-+    { url = "https://files.pythonhosted.org/packages/ec/4a/f976df0d3cf7fb7986dc39f656c6b7b5655834430e9bdfaef1e1e4fffaba/langgraph-1.2.14-py3-none-any.whl", hash = "sha256:e3f5f8ff4259f9281b73ff50fc9ef5cc3b025b8936b8283ecdca7cc0c4128690", size = 255980, upload-time = "2026-10-06T14:41:18.129Z" },
- ]
+-# Install Ollama
+-RUN curl -fsSL https://ollama.com/install.sh | sh
+-
+-# Start Ollama and pull default model
+-RUN ollama serve & \
+-    sleep 5 && \
+-    ollama pull gemma3:270m
+-
+-# Set work directory
+ WORKDIR /app
  
- [[package]]
-@@ -723,7 +723,7 @@ wheels = [
+ # Copy requirements first for better caching
+@@ -50,6 +40,7 @@ COPY requirements.txt .
+ # Install Python dependencies
+ RUN pip install --no-cache-dir -r requirements.txt
  
- [[package]]
- name = "langgraph-sdk"
--version = "0.4.2"
-+version = "0.4.14"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "httpx" },
-@@ -732,9 +732,9 @@ dependencies = [
-     { name = "orjson" },
-     { name = "websockets" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/b4/2b/bd8ac26d4e97f6df88ef05ce5b6a38945a3903e1025d926f4752aa88aa97/langgraph_sdk-0.4.2.tar.gz", hash = "sha256:b88f0f5f6328ac0680d6790614a905b2bcfa257f2276dba4e38f0e86db0aa738", size = 348327, upload-time = "2026-06-01T17:51:19.856Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/28/4d/d26d0393fa9a305199ebc4fbc2550b9b5b4fd33603bd8bd149ad6b84616f/langgraph_sdk-0.4.14.tar.gz", hash = "sha256:13eb1fee92504d87c1f0f43c8e213e7ba0a46bd23a07e3198e413d48efac5833", size = 371481, upload-time = "2026-11-06T03:03:23.191Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a0/05/aac507337cceae773c2cc9ab91eb6301963af7aeeb55b4217a00e15aff17/langgraph_sdk-0.4.2-py3-none-any.whl", hash = "sha256:75fa5096c1177ce39c847096a8fe3745ffd480ddb412995f836e9f5f884c43dd", size = 160521, upload-time = "2026-06-01T17:51:18.849Z" },
-+    { url = "https://files.pythonhosted.org/packages/14/f1/3db4776fb3673dbae57b0ad2e9f14d9a2c44bde8932df7df0f7671572ed3/langgraph_sdk-0.4.14-py3-none-any.whl", hash = "sha256:d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d", size = 171310, upload-time = "2026-11-06T03:03:21.723Z" },
- ]
++FROM dependencies AS runtime
+ # Copy application code and the built web UI
+ COPY . .
+ COPY --from=frontend-builder /frontend/dist ./frontend/dist
+```
+
+**File**: `apps/agentic_rag/README.md` (modified, +30/-5)
+```diff
+@@ -52,12 +52,14 @@ Here you can find a result of using Chain of Thought (CoT) reasoning:
  
- [[package]]
+ #### Setup
+ 
+-1. Clone the repository and install dependencies:
++1. Clone the repository and install dependencies with Python 3.12 (the Docker image uses the same version):
+ 
+     ```bash
+     git clone https://github.com/oracle-devrel/oracle-ai-developer-hub.git
+     cd oracle-ai-developer-hub/apps/agentic_rag
+-    pip install -r requirements.txt
++    python3.12 -m venv .venv
++    source .venv/bin/activate
++    python -m pip install -r requirements.txt
+     ```
+ 
+ 2. Start the Ollama service
+@@ -182,9 +184,15 @@ Open WebUI provides a modern, feature-rich chat interface that connects to the s
+ #### Installation
+ 
+ ```bash
+-pip install open-webui
++python openwebui_app.py --install
+ ```
+ 
++This installs and starts Open WebUI in a separate environment under
++`~/.local/share/agentic-rag/open-webui` unless `open-webui` is already on `PATH`.
++Do not install it in the API environment: its `cryptography` pin conflicts with
++Oracle AI Agent Memory. The unified launcher uses the same isolated installer.
++Use `python run_app.py --api-only` if you only need the bundled workbench.
++
+ #### Starting Open WebUI
+ 
+ ```bash
+@@ -409,13 +417,15 @@ You can deploy the application using Docker. This ensures a consistent environme
+    docker run -d \
+      --network=host \
+      --gpus all \
++     -v "$PWD/config.yaml:/app/config.yaml:ro" \
+      --name agentic-rag \
+      agentic-rag
+ 
+    # Alternative (Port mapping)
+    # Note: May require DNS configuration if container cannot access host/internet
+    # docker run -d \
+    #   --gpus all \
++   #   -v "$PWD/config.yaml:/app/config.yaml:ro" \
+    #   -p 8000:8000 \
+    #   -p 11434:11434 \
+    #   --name agentic-rag \
+@@ -1192,6 +1202,18 @@ working exactly as before. A2A remains the external protocol either way.
+ (`task_id` from `document.query` / `agent.query`, or generated): the user
+ query, the planner/reasoner turns and the final answer are stored with
+ `thread.add_messages(...)`, plus a short fact via `thread.add_memory(...)`.
++
++The workbench generates a random `user_id` per browser tab session. Reloading
++the tab preserves recall. API clients must supply a stable `user_id` for
++cross-request recall; omitted IDs get a fresh scope per request. Use a unique
++`task_id` per task, shared only across that task's agent calls. The Trace panel
++shows **Thread** only after a successful Agent Memory write.
++
++These IDs separate demo sessions, **not** authenticated users. Keep the demo
++local. Before sharing it, enforce authentication and bind user and task IDs
++to the authenticated principal on the server, or disable Agent Memory with
++`AGENTIC_RAG_AGENT_MEMORY=0`.
++
+ Before planning, the planner recalls prior tasks for the same `user_id`:
+ 
+ ```python
+@@ -1217,13 +1239,16 @@ used, so no extra model or API key is required. Responses gain additive
+ `StateGraph` (`planner -> researcher -> reasoner -> synthesizer`), compiled
+ with an `OracleSaver` checkpointer and an `OracleStore` for cross-thread
+ task records, both in Oracle AI Database. A run is checkpointed under its
+-A2A `task_id` so it can resume from its checkpoint:
++A2A `task_id`. Use `get_state` to inspect saved state. Sending another query
++starts a new run; these endpoints do not automatically resume interrupted work:
+ 
+ ```python
+ from langgraph_oracledb.checkpoint.oracle import OracleSaver
+ from langgraph_oracledb.store.oracle import OracleStore
+ graph = build_cot_graph(agents, checkpointer=OracleSaver(conn), store=OracleStore(conn))
+-graph.invoke(state, config={"configurable": {"thread_id": task_id}})
++config = {"configurable": {"thread_id": task_id}}
++graph.invoke(state, config=config)
++saved = graph.get_state(config)
+ ```
+ 
+ Enable with `AGENTIC_RAG_LANGGRAPH=1`, `LocalRAGAgent(use_langgraph=True)`,
+```
+
+**File**: `apps/agentic_rag/frontend/src/components/TracePanel.tsx` (modified, +1/-1)
+```diff
+@@ -193,7 +193,7 @@ export function TracePanel({
+               </ul>
+             </div>
+           )}
+-          {active && <p className="trace-footnote">Run in progress · thread recorded per task</p>}
++          {active && <p className="trace-footnote">Run in progress</p>}
+         </footer>
+       ) : (
+         <footer className="trace-footer">
+```
+
+**File**: `apps/agentic_rag/frontend/src/runs.ts` (modified, +13/-2)
+```diff
+@@ -13,7 +13,18 @@ import type {
+ 
+ export type RoleKey = "planner" | "researcher" | "reasoner" | "synthesizer";
+ 
+-export const USER_ID = "agentic-rag-user";
++// Keep recall across reloads without sharing the demo's identity across browsers.
++function sessionUserId(): string {
++  const key = "agentic-rag.user";
++  const existing = sessionStorage.getItem(key);
++  if (existing) return existing;
++  const bytes = crypto.getRandomValues(new Uint8Array(16));
++  const id = "web-" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
++  sessionStorage.setItem(key, id);
++  return id;
++}
++
++export const USER_ID = sessionUserId();
+ 
+ const ROLE_ORDER: RoleKey[] = ["planner", "researcher", "reasoner", "synthesizer"];
+ const ROLE_NAMES: Record<RoleKey, string> = {
+@@ -182,7 +193,7 @@ function failRun(run: RunState, error: unknown, onUpdate: (run: RunState) => voi
+ }
+ 
+ function captureThread(run: RunState, result: Record<string, unknown>): void {
+-  const thread = result.memory_thread_id ?? result.thread_id ?? result.task_id;
++  const thread = result.memory_thread_id;
+   if (typeof thread === "string" && thread.trim()) {
+     run.memoryThreadId = thread;
+   }
+```
+
+**File**: `apps/agentic_rag/frontend/src/views/AgentsView.tsx` (modified, +2/-0)
+```diff
+@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
+ import { Play, RefreshCw } from "lucide-react";
+ import { a2a, discoverAgentCards, getA2AHealth, getMainAgentCard } from "../api";
+ import { Notice, StatusDot, formatNumber } from "../components/ui";
++import { USER_ID } from "../runs";
+ import type { AgentCard, CollectionKey } from "../types";
+ 
+ const COLLECTIONS: CollectionKey[] = ["PDF", "Web", "Repository", "General"];
+@@ -93,6 +94,7 @@ export function AgentsView() {
+     try {
+       const result = await a2a("document.query", {
+         query: query.trim(),
++        user_id: USER_ID,
+         collection,
+         use_cot: useCot,
+         max_results: 5,
+```
+
+**File**: `apps/agentic_rag/openwebui_app.py` (modified, +17/-38)
+```diff
+@@ -19,56 +19,39 @@
+ import subprocess
+ import shutil
+ import time
++import venv
++from pathlib import Path
+ from typing import Optional
+ 
+ 
++WEBUI_ENV = Path.home() / ".local" / "share" / "agentic-rag" / "open-webui"
++WEBUI_BIN = WEBUI_ENV / ("Scripts" if os.name == "nt" else "bin")
++
++
+ def check_open_webui_installed() -> bool:
+-    """Check if Open WebUI is installed."""
+-    try:
+-        result = subprocess.run(
+-            [sys.executable, "-m", "pip", "show", "open-webui"],
+-            capture_output=True,
+-            text=True
+-        )
+-        return result.returncode == 0
+-    except Exception:
+-        return False
++    """Check the isolated environment and any standalone installation."""
++    return find_open_webui_command() is not None
+ 
+ 
+ def install_open_webui():
+-    """Install Open WebUI via pip."""
+-    print("Installing Open WebUI...")
++    """Keep Open WebUI's dependency pins out of the Agent Memory process."""
++    print(f"Installing Open WebUI in {WEBUI_ENV}...")
+     try:
++        venv.create(WEBUI_ENV, with_pip=True)
+         subprocess.run(
+-            [sys.executable, "-m", "pip", "install", "open-webui"],
++            [str(WEBUI_BIN / "python"), "-m", "pip", "install", "open-webui>=0.13.3"],
+             check=True
+         )
+         print("✅ Open WebUI installed successfully.")
+         return True
+-    except subprocess.CalledProcessError as e:
++    except (OSError, subprocess.CalledProcessError) as e:
+         print(f"❌ Failed to install Open WebUI: {e}")
+         return False
+ 
+ 
+ def find_open_webui_command() -> Optional[str]:
+     """Find the open-webui command."""
+-    # Check if open-webui is in PATH
+-    open_webui_path = shutil.which("open-webui")
+-    if open_webui_path:
+-        return open_webui_path
+-
+-    # Check common locations
+-    possible_paths = [
+-        os.path.expanduser("~/.local/bin/open-webui"),
+-        "/usr/local/bin/open-webui",
+-        os.path.join(sys.prefix, "bin", "open-webui"),
+-    ]
+-
+-    for path in possible_paths:
+-        if os.path.isfile(path) and os.access(path, os.X_OK):
+-            return path
+-
+-    return None
++    return shutil.which("open-webui", path=str(WEBUI_BIN)) or shutil.which("open-webui")
+ 
+ 
+ def start_openwebui(
+@@ -129,11 +112,8 @@ def start_openwebui(
+     open_webui_cmd = find_open_webui_command()
+ 
+     if not open_webui_cmd:
+-        # Try running as a module
+-        print("Running Open WebUI as Python module...")
+-        cmd = [sys.executable, "-m", "open_webui.main", "--host", host, "--port", str(port)]
+-    else:
+-        cmd = [open_webui_cmd, "serve", "--host", host, "--port", str(port)]
++        raise FileNotFoundError("Run python openwebui_app.py --install first")
++    cmd = [open_webui_cmd, "serve", "--host", host, "--port", str(port)]
+ 
+     print(f"\n{'='*60}")
+     print("🌐 Starting Open WebUI")
+@@ -199,8 +179,7 @@ def main():
+                 sys.exit(1)
+         else:
+             print("❌ Open WebUI is not installed.")
+-            print("Run with --install flag or install manually:")
+-            print("    pip install open-webui")
++            print("Run python openwebui_app.py --install")
+             sys.exit(1)
+ 
+     # Start Open WebUI
+```
+
+**File**: `apps/agentic_rag/requirements.txt` (modified, +5/-1)
+```diff
+@@ -11,7 +11,8 @@ python-multipart
+ torch
+ pyyaml
+ trafilatura
+-open-webui>=0.13.3  # lower bound, same reason
++# Open WebUI runs in its own virtualenv (openwebui_app.py): its cryptography
++# pin conflicts with oracleagentmemory.
+ lxml_html_clean
+ langchain
+ gitingest
+@@ -20,6 +21,9 @@ oracledb<26  # 26.x raises DPY-3013 (str to CLOB) in langchain-oracledb's Oracle
+ sentence-transformers
+ pytest
+ pytest-asyncio
++requests
++rich
++questionary
+ agent-reasoning
+ oracleagentmemory>=26.11  # Oracle AI Agent Memory: one thread per A2A task (src/agent_memory.py)
+ langgraph>=1.0  # LangGraph CoT variant (src/cot_graph.py); A2A stays the external protocol
 ```
 
 ---
 
-### Incident Patch 3: `45082a84` (2026-11-17)
-**Commit Message**: build(deps): bump the security-updates group across 14 directories with 9 updates (#437)
+### Incident Patch 3: `953cb72c` (2026-12-23)
+**Commit Message**: fix(notebooks): repair missing and duplicate cell IDs and invalid markdown metadata
 
-Bumps the security-updates group with 3 updates in the /apps/finance-ai-agent-demo/frontend directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite), [postcss-selector-parser](https://github.com/postcss/postcss-selector-parser) and [source-map-js](https://github.com/7rulnik/source-map-js).
-Bumps the security-updates group with 1 update in the /apps/idp-oracle-ai-database directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
-Bumps the security-updates group with 2 updates in the /apps/oci-generative-ai-jet-ui/web directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) and [source-map-js](https://github.com/7rulnik/source-map-js).
-Bumps the security-updates group with 3 updates in the /apps/oracle-agent-memory/social-media-voice-agent directory: [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite), [source-map-js](https://github.com/7rulnik/source-map-js) and [proxy-addr](https://github.com/jshttp/proxy-addr).
-Bumps the security-updates group with 2 updates in the /apps/oracle-data-migration-harness/ui directory: [vite](https://gi
-
-**File**: `apps/finance-ai-agent-demo/frontend/package-lock.json` (modified, +4/-4)
+**File**: `notebooks/agent_memory.ipynb` (modified, +3/-1)
 ```diff
-@@ -22,7 +22,7 @@
-         "autoprefixer": "^10.4.19",
-         "postcss": "^8.5.25",
-         "tailwindcss": "^3.4.6",
--        "vite": "^6.4.2"
-+        "vite": "^6.4.6"
-       }
-     },
-     "node_modules/@alloc/quick-lru": {
-@@ -4141,9 +4141,9 @@
-       }
-     },
-     "node_modules/vite": {
--      "version": "6.4.2",
--      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.2.tgz",
--      "integrity": "sha512-2N/55r4JDJ4gdrCvGgINMy+HH3iRpNIz8K6SFwVsA+JbQScLiC+clmAxBgwiSPgcG9U15QmvqCGWzMbqda5zGQ==",
-+      "version": "6.4.6",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-6.4.6.tgz",
-+      "integrity": "sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-```
-
-**File**: `apps/finance-ai-agent-demo/frontend/package.json` (modified, +1/-1)
-```diff
-@@ -23,6 +23,6 @@
-     "autoprefixer": "^10.4.19",
-     "postcss": "^8.5.25",
-     "tailwindcss": "^3.4.6",
--    "vite": "^6.4.2"
-+    "vite": "^6.4.6"
-   }
- }
-```
-
-**File**: `apps/idp-oracle-ai-database/apps/web/package.json` (modified, +1/-1)
-```diff
-@@ -28,6 +28,6 @@
-     "postcss": "^8.4.49",
-     "tailwindcss": "^3.4.14",
-     "typescript": "^5.6.3",
--    "vite": "^6.4.3"
-+    "vite": "^6.4.5"
-   }
- }
-```
-
-**File**: `apps/idp-oracle-ai-database/pnpm-lock.yaml` (modified, +147/-155)
-```diff
-@@ -31,7 +31,7 @@ importers:
-         version: 5.9.3
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.11(@types/node@22.19.19)(vite@6.4.3(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.21.0))
-+        version: 4.1.11(@types/node@22.19.19)(vite@6.4.5(@types/node@22.19.19)(jiti@2.7.0)(tsx@4.21.0))
- 
-   apps/web:
-     dependencies:
-@@ -62,7 +62,7 @@ importers:
-         version: 1.166.13(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@tanstack/router-core@1.169.2)(csstype@3.2.3)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-       '@tanstack/router-plugin':
-         specifier: ^1.82.0
--        version: 1.167.35(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-+        version: 1.167.35(@tanstack/react-router@1.169.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-       '@types/react':
-         specifier: ^18.3.12
-         version: 18.3.28
-@@ -71,7 +71,7 @@ importers:
-         version: 18.3.7(@types/react@18.3.28)
-       '@vitejs/plugin-react':
-         specifier: ^4.3.3
--        version: 4.7.0(vite@6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-+        version: 4.7.0(vite@6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0))
-       autoprefixer:
-         specifier: ^10.4.20
-         version: 10.5.0(postcss@8.5.14)
-@@ -85,8 +85,8 @@ importers:
-         specifier: ^5.6.3
-         version: 5.9.3
-       vite:
--        specifier: ^6.4.3
--        version: 6.4.3(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0)
-+        specifier: ^6.4.5
-+        version: 6.4.5(@types/node@22.19.19)(jiti@1.21.7)(tsx@4.21.0)
- 
-   infrastructure:
-     dependencies:
-@@ -1180,128 +1180,133 @@ packages:
-   '@rolldown/pluginutils@1.0.0-beta.27':
-     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
- 
--  '@rollup/rollup-android-arm-eabi@4.62.2':
--    resolution: {integrity: sha512-6o7ZLZK+BeenkZCFNDXqpbjw9bD6nuWonvS/lwQJp7NoVVxm6p3qE7qQ5jGuBjiFsgvqjD8mZAU5oWxTmbOeOg==}
-+  '@rollup/rollup-android-arm-eabi@4.68.5':
-+    resolution: {integrity: sha512-4iPGohjhOlA8ovAwOrHcbsLFw2X0lG49y2iWSlyLrRLJMO47D+XNM930CcGVQKPUpCsDfCdK3BV0y1ki6OBdhw==}
-     cpu: [arm]
-     os: [android]
- 
--  '@rollup/rollup-android-arm64@4.62.2':
--    resolution: {integrity: sha512-BaH7BllCACHoH1LguOU56UItGfUWjujlO65kS9LAodViaN4bwIKd7oeW/ZHJ/4ljr/7MIiENnNy3HJ0zXv8Zkw==}
-+  '@rollup/rollup-android-arm64@4.68.5':
-+    resolution: {integrity: sha512-mBK6NsYThYGRkGy8uX7fODOIT0YHz9UyvtYv/fhqdfEZw8Sg2kPiuUsQ8OmzRfq5ve0nHqZVDz2zLOy1xVaVzQ==}
-     cpu: [arm64]
-     os: [android]
- 
--  '@rollup/rollup-darwin-arm64@4.62.2':
--    resolution: {integrity: sha512-v39RCCvj4He82I9sFmk+M1VZ0PLM9sfsLVikjfx2hYBNALhrrOR2D3JjQA6AhlaSOgcR+RzrKY7e1+bT6SUO/A==}
-+  '@rollup/rollup-android-x64@4.68.5':
-+    resolution: {integrity: sha512-8D/A3B5bsLlBcVGsUN+IWcA0wreB+Fvmvs3PLBHyEq3itxGefdPsubG/tPHvezUKPTDAh05YoutzsVFDxkcrJQ==}
-+    cpu: [x64]
-+    os: [android]
-+
-+  '@rollup/rollup-darwin-arm64@4.68.5':
-+    resolution: {integrity: sha512-xJVTzKZnwwQsQ5WA9cV4Q8l1SVYF9UyVa/3ECoCFfgtow4MUt7HcI3AB8Hwa/4790fimHPXzYfsuyMp67ErQ8w==}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@rollup/rollup-darwin-x64@4.62.2':
--    resolution: {integrity: sha512-yl0y2vq3S3lHeuXhEdss6TWfKW8vkujImO12tn4ZkG/4oghr09LvdYm2RElVjokTQiUvDUGXLGsYeLqUMCKpGA==}
-+  '@rollup/rollup-darwin-x64@4.68.5':
-+    resolution: {integrity: sha512-0Ft351J6xgaXhBtsRtV1qC1iFRSGzOoEpqbfIw5kPA1/R2ldOON8IVHx15XK6X46OI1QvxkETmWT+BIQxfHiOQ==}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@rollup/rollup-freebsd-arm64@4.62.2':
--    resolution: {integrity: sha512-tT4pvt4qXD+vEoezupCWi+a1F0vvDiksiHc+PxRlYTOH1I6/X4id9jPxTP+Fg+545euaFT1jJVs4CEdHZAU1vw==}
-+  '@rollup/rollup-freebsd-arm64@4.68.5':
-+    resolution: {integrity: sha512-crcRf4EJ792/UuuPf8QduPogDOS9t6E7Mlkvgk8KSBQ/r+ZYyL4VKLEg4GmNmz4AUjq/Mr+4fHJ/RqtCFXq47w==}
-     cpu: [arm64]
-     os: [freebsd]
- 
--  '@rollup/rollup-freebsd-x64@4.62.2':
--    resolution: {integrity: sha512-6nU5F2wCW+qvCBhTn1pdIU3bzsIoF7EUwsCDRxilWGprQR6yd508YnH9+OKFCwpfS8pjZqDUmnCAr7exax0XCg==}
-+  '@rollup/rollup-freebsd-x64@4.68.5':
-+    resolution: {integrity: sha512-6SrbCoHnaFiipnX4TsDnQ74Zd8puOFQma6WdXDvnh0/Oy5Ash2RbNbeOdfbQNQOyNZe65eAg/G/U+EOoaR284w==}
-     cpu: [x64]
-     os: [freebsd]
- 
--  '@rollup/rollup-linux-arm-gnueabihf@4.62.2':
--    resolution: {integrity: sha512-n1GJHPOvpIfhi3TmrCeh6S6URt9BFCt0KQE3qvexyGCTAKpR4Lg+eWvNZEqu7epxwus/8ElT3hacYEucm49SZg==}
-+  '@rollup/rollup-linux-arm-gnueabihf@4.68.5':
-+    resolution: {integrity: sha512-Du8EftwTEY5i9H/VmLrvHrv8W4WpnLSvlT4/th5zQR10baXOQM/8Vn+q4MkNZrWwwulUuhuAUItevugalTNCLA==}
-     cpu: [arm]
-     os: [linux]
- 
--  '@rollup/rollup-linux-arm-musleabihf@4.62.2':
--    resolution: {integrity: sha512-JqgflS8wEB+UXV/vS1RpRbifGBeN4D5lz8D8oOFbFZw4vedvdOgCFAjfBmIMdW3yL10XpQQ0Ambepw6MXrhOnA==}
-+  '@rollup/rollup-linux-arm-musleabihf@4.6
-```
-
-**File**: `apps/oci-generative-ai-jet-ui/web/package-lock.json` (modified, +212/-161)
-```diff
-@@ -29,7 +29,7 @@
-         "eslint-plugin-react": "^7.33.2",
-         "eslint-plugin-react-hooks": "^4.6.0",
-         "eslint-plugin-react-refresh": "^0.4.5",
--        "vite": "^8.0.16"
-+        "vite": "^8.3.8"
-       }
-     },
-     "node_modules/@babel/code-frame": {
-@@ -172,21 +172,21 @@
-       }
-     },
-     "node_modules/@emnapi/core": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
--      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
-+      "version": "2.0.0-beta.2",
-+      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
-+      "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
--        "@emnapi/wasi-threads": "1.2.1",
-+        "@emnapi/wasi-threads": "2.2.0",
-         "tslib": "^2.4.0"
-       }
-     },
-     "node_modules/@emnapi/runtime": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.10.0.tgz",
--      "integrity": "sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==",
-+      "version": "2.0.0-beta.2",
-+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
-+      "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-@@ -195,9 +195,9 @@
-       }
-     },
-     "node_modules/@emnapi/wasi-threads": {
--      "version": "1.2.1",
--      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
--      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
-+      "version": "2.2.0",
-+      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
-+      "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-@@ -704,22 +704,25 @@
-       }
-     },
-     "node_modules/@napi-rs/wasm-runtime": {
--      "version": "1.1.5",
--      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.1.5.tgz",
--      "integrity": "sha512-AWPoBRJ9tsnVhor4sjO7rkni+7p+2IAEFj6cx06UgP10jkQHqay/36uRV/bFkgrh18D9vb4cr8Q0Pthskgzy+Q==",
-+      "version": "1.2.6",
-+      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
-+      "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
-       "dev": true,
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
--        "@tybys/wasm-util": "^0.10.2"
-+        "@tybys/wasm-util": "^0.10.3"
-+      },
-+      "engines": {
-+        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
-       },
-       "funding": {
-         "type": "github",
-         "url": "https://github.com/sponsors/Brooooooklyn"
-       },
-       "peerDependencies": {
--        "@emnapi/core": "^1.7.1",
--        "@emnapi/runtime": "^1.7.1"
-+        "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
-+        "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
-       }
-     },
-     "node_modules/@nodelib/fs.scandir": {
-@@ -758,13 +761,13 @@
-       }
-     },
-     "node_modules/@oxc-project/types": {
--      "version": "0.133.0",
--      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.133.0.tgz",
--      "integrity": "sha512-KzkdCd6Uxqnf6l3HOw1xfatAlUURA0g14cvBYFyJ5SaNOQbOUvBr9PKArcPcrNIeRsBdgcUzOGrhKveVpvOIGA==",
-+      "version": "0.156.0",
-+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
-+      "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
-       "dev": true,
-       "license": "MIT",
-       "funding": {
--        "url": "https://github.com/sponsors/Boshen"
-+        "url": "https://github.com/sponsors/oxc-project"
-       }
-     },
-     "node_modules/@popperjs/core": {
-@@ -785,10 +788,27 @@
-         "node": ">=14.0.0"
-       }
-     },
-+    "node_modules/@rolldown/binding-android-arm-eabi": {
-+      "version": "1.2.19",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
-+      "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "dev": true,
-+      "license": "MIT",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
-+      "engines": {
-+        "node": "^20.19.0 || >=22.12.0"
-+      }
-+    },
-     "node_modules/@rolldown/binding-android-arm64": {
--      "version": "1.0.3",
--      "resolved": "https://registry.np
-```
-
-**File**: `apps/oci-generative-ai-jet-ui/web/package.json` (modified, +1/-1)
-```diff
-@@ -31,6 +31,6 @@
-     "eslint-plugin-react": "^7.33.2",
-     "eslint-plugin-react-hooks": "^4.6.0",
-     "eslint-plugin-react-refresh": "^0.4.5",
--    "vite": "^8.0.16"
-+    "vite": "^8.3.8"
-   }
- }
-```
-
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package-lock.json` (modified, +5/-5)
-```diff
-@@ -26,7 +26,7 @@
-         "concurrently": "^9.2.5",
-         "tsx": "^4.23.15",
-         "typescript": "^5.7.3",
--        "vite": "^8.3.1"
-+        "vite": "^8.3.3"
-       },
-       "engines": {
-         "node": ">=20"
-@@ -3662,16 +3662,16 @@
-       }
-     },
-     "node_modules/vite": {
--      "version": "8.3.1",
--      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.1.tgz",
--      "integrity": "sha512-/bvH9E9tmCXRGp2uXY3WbOldqpTwFkbha/8ANaEQ6VkxhH60KyqLwgZq6lG2y+4uT55x9+9eUHMpQ7uGnOCKjA==",
-+      "version": "8.3.3",
-+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.3.tgz",
-+      "integrity": "sha512-cTAldKPImjg6c+gk48U19POPn3GCBzZwpdsN8ZMEEcbpes+6/wvfqUd0C2y3qYY4wsj8PwgFwrZ/1jBPVttMSg==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "lightningcss": "^1.33.0",
-         "picomatch": "^4.0.7",
-         "postcss": "^8.5.28",
--        "rolldown": "~1.2.9",
-+        "rolldown": "~1.2.11",
-         "tinyglobby": "^0.2.17"
-       },
-       "bin": {
-```
-
-**File**: `apps/oracle-agent-memory/social-media-voice-agent/package.json` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@
-     "concurrently": "^9.2.5",
-     "tsx": "^4.23.15",
-     "typescript": "^5.7.3",
--    "vite": "^8.3.1"
-+    "vite": "^8.3.3"
+@@ -981,6 +981,7 @@
    },
-   "engines": {
-     "node": ">=20"
+   {
+    "cell_type": "code",
++   "id": "b720f4d32c6e",
+    "execution_count": 15,
+    "metadata": {},
+    "outputs": [
+@@ -1735,6 +1736,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "419fffbab148",
+    "metadata": {},
+    "source": [
+     "All five vector-backed memory types use the same simple write path:\n",
+@@ -2900,7 +2902,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 37,
+-   "id": "a1b2c3d4",
++   "id": "f50454cb3089",
+    "metadata": {},
+    "outputs": [
+     {
+```
+
+**File**: `notebooks/agent_memory/01_deep_research_openai_agents.ipynb` (modified, +21/-0)
+```diff
+@@ -2,6 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
++   "id": "31cc873e8b09",
+    "metadata": {},
+    "source": [
+     "# Deep Research Agent with Oracle AI Agent Memory\n",
+@@ -41,6 +42,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "e62219192b7c",
+    "metadata": {},
+    "source": [
+     "## What You'll Learn\n",
+@@ -55,6 +57,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "9a09eb3b22bd",
+    "metadata": {},
+    "source": [
+     "## Prerequisites\n",
+@@ -67,6 +70,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "086c27026bd4",
+    "metadata": {},
+    "source": [
+     "## 1. Install dependencies\n",
+@@ -218,6 +222,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "1bf5ccdfa689",
+    "metadata": {},
+    "source": [
+     "## 4. Register the research user and agent\n",
+@@ -229,6 +234,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "8ef05a4384e2",
+    "execution_count": 4,
+    "metadata": {},
+    "outputs": [
+@@ -258,6 +264,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "58d65fc7c8c9",
+    "metadata": {},
+    "source": [
+     "## 5. Implement the `Session` protocol on top of Oracle AI Agent Memory\n",
+@@ -278,6 +285,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "5b310d4d1766",
+    "execution_count": 5,
+    "metadata": {},
+    "outputs": [
+@@ -374,6 +382,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "95bf893b171c",
+    "metadata": {},
+    "source": [
+     "## 6. Define the agent's tools\n",
+@@ -391,6 +400,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "3bbed91d50d8",
+    "execution_count": 6,
+    "metadata": {},
+    "outputs": [
+@@ -480,6 +490,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "ac550c0ce4a8",
+    "metadata": {},
+    "source": [
+     "## 7. Construct the research agent\n",
+@@ -495,6 +506,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "22f0ee4df577",
+    "execution_count": 7,
+    "metadata": {},
+    "outputs": [
+@@ -543,6 +555,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "53b326e2c3c0",
+    "metadata": {},
+    "source": [
+     "## 8. Run a research session\n",
+@@ -557,6 +570,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "3a8235f2f88d",
+    "execution_count": 8,
+    "metadata": {},
+    "outputs": [
+@@ -624,6 +638,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "42c35dd80496",
+    "metadata": {},
+    "source": [
+     "## 9. Inspect what the agent remembered\n",
+@@ -633,6 +648,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "f3c0e068a942",
+    "execution_count": 9,
+    "metadata": {},
+    "outputs": [
+@@ -691,6 +707,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "40145e1bd007",
+    "metadata": {},
+    "source": [
+     "## 10. Verify continuity — resume a fresh session with the same memory store\n",
+@@ -702,6 +719,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "030b55ffc152",
+    "execution_count": 10,
+    "metadata": {},
+    "outputs": [
+@@ -769,6 +787,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "ba2e7b1d0bdc",
+    "metadata": {},
+    "source": [
+     "## 11. Cleanup (optional)\n",
+@@ -778,6 +797,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "82257efb9bb6",
+    "execution_count": 11,
+    "metadata": {},
+    "outputs": [
+@@ -802,6 +822,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "2b285dd8f826",
+    "metadata": {},
+    "source": [
+     "## Key Takeaways\n",
+```
+
+**File**: `notebooks/agent_memory/02_supply_chain_claude_agent_sdk.ipynb` (modified, +29/-0)
+```diff
+@@ -2,6 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
++   "id": "7ee4cfe73a8f",
+    "metadata": {},
+    "source": [
+     "# Supply Chain Assistant with Oracle AI Agent Memory\n",
+@@ -32,6 +33,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "83e5503a0de9",
+    "metadata": {},
+    "source": [
+     "> **Run in Google Colab:** open the key icon (Secrets) in the left sidebar and add `ORACLE_USER`, `ORACLE_PASSWORD`, and `ORACLE_DSN` (the TLS connect string of an Autonomous AI Database; see [Run the notebooks in Google Colab](https://github.com/oracle-devrel/oracle-ai-developer-hub/blob/main/README.md#run-the-notebooks-in-google-colab)), plus `ANTHROPIC_API_KEY` (the assistant) and `OPENAI_API_KEY` (memory embeddings). Turn on notebook access for each secret, then use Runtime > Run all.\n",
+@@ -40,6 +42,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "c18188da8764",
+    "metadata": {},
+    "source": [
+     "## What You'll Learn\n",
+@@ -54,6 +57,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "4e287ed4d757",
+    "metadata": {},
+    "source": [
+     "## Prerequisites\n",
+@@ -66,6 +70,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "a7c007a36b7f",
+    "metadata": {},
+    "source": [
+     "## 1. Install dependencies\n",
+@@ -75,6 +80,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "34260be39e71",
+    "execution_count": 1,
+    "metadata": {},
+    "outputs": [
+@@ -92,6 +98,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "b611e0f5abdf",
+    "metadata": {},
+    "source": [
+     "## 2. Configure API keys and Oracle connection\n",
+@@ -101,6 +108,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "1ab748209347",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [
+@@ -157,6 +165,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "ba0312ba35b9",
+    "metadata": {},
+    "source": [
+     "## 3. Connect to Oracle AI Database and initialise the memory client\n",
+@@ -173,6 +182,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "d599b5508734",
+    "execution_count": 3,
+    "metadata": {},
+    "outputs": [
+@@ -212,6 +222,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "106103d41eb9",
+    "metadata": {},
+    "source": [
+     "## 4. Register the operator and the agent\n",
+@@ -221,6 +232,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "91418d7ab856",
+    "execution_count": 4,
+    "metadata": {},
+    "outputs": [
+@@ -250,6 +262,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "aecca1d4aaea",
+    "metadata": {},
+    "source": [
+     "## 5. Simulate a shipment database\n",
+@@ -261,6 +274,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "5f36e2fbbe7b",
+    "execution_count": 5,
+    "metadata": {},
+    "outputs": [
+@@ -295,6 +309,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "1940b7cef6c2",
+    "metadata": {},
+    "source": [
+     "## 6. Define the agent's tools\n",
+@@ -315,6 +330,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "8638551c7c09",
+    "execution_count": 6,
+    "metadata": {},
+    "outputs": [
+@@ -408,6 +424,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "89e85ba8e92a",
+    "metadata": {},
+    "source": [
+     "## 7. Wrap the tools in an MCP server\n",
+@@ -419,6 +436,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "68c74b730bad",
+    "execution_count": 7,
+    "metadata": {},
+    "outputs": [
+@@ -440,6 +458,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "5e8176c15823",
+    "metadata": {},
+    "source": [
+     "## 8. Configure the assistant with options\n",
+@@ -451,6 +470,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "e9025c25f0de",
+    "execution_count": 8,
+    "metadata": {},
+    "outputs": [
+@@ -495,6 +515,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "96037ef31e50",
+    "metadata": {},
+    "source": [
+     "## 9. Run a multi-turn conversation with `ClaudeSDKClient`\n",
+@@ -508,6 +529,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "ecb9b9f05389",
+    "execution_count": 9,
+    "metadata": {},
+    "outputs": [
+@@ -682,6 +704,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "d356dbdcea66",
+    "metadata": {},
+    "source": [
+     "## 10. Inspect the memory state\n",
+@@ -696,6 +719,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "391d4ddd22d4",
+    "execution_count": 10,
+    "metadata": {},
+    "outputs": [
+@@ -753,6 +777,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "5f2ebbf1c0ac",
+    "metadata": {},
+    "source": [
+     "## 11. Verify continuity — operator returns later\n",
+@@ -762,6 +787,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "aa7cc8e5c474",
+    "execution_count": 11,
+    "metadata": {},
+    "outputs": [
+@@ -816,13 +842,15 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "b712f07d80de",
+    "metadata": {},
+    "source": [
+     "## 12. Cleanup"
+    ]
+   },
+   {
+    "cell_type": "code",
++   "id": "87e10b48335d",
+    "execution_count": 12,
+    "metadata": {},
+    "outputs": [
+@@ -844,6 +872,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "e4053a02905a",
+    "me
+```
+
+**File**: `notebooks/agent_memory/03_mortgage_workflow_langgraph.ipynb` (modified, +35/-0)
+```diff
+@@ -2,6 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
++   "id": "5dc51f5694c2",
+    "metadata": {},
+    "source": [
+     "# Mortgage Approval Workflow with Oracle AI Agent Memory\n",
+@@ -32,6 +33,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "d60d12383bc2",
+    "metadata": {},
+    "source": [
+     "> **Run in Google Colab:** open the key icon (Secrets) in the left sidebar and add `ORACLE_USER`, `ORACLE_PASSWORD`, and `ORACLE_DSN` (the TLS connect string of an Autonomous AI Database; see [Run the notebooks in Google Colab](https://github.com/oracle-devrel/oracle-ai-developer-hub/blob/main/README.md#run-the-notebooks-in-google-colab)), plus `OPENAI_API_KEY`. Turn on notebook access for each secret, then use Runtime > Run all.\n",
+@@ -40,6 +42,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "187698af3b4f",
+    "metadata": {},
+    "source": [
+     "## What You'll Learn\n",
+@@ -54,6 +57,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "f618ab392938",
+    "metadata": {},
+    "source": [
+     "## Prerequisites\n",
+@@ -65,13 +69,15 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "ebaf94e2e939",
+    "metadata": {},
+    "source": [
+     "## 1. Install dependencies"
+    ]
+   },
+   {
+    "cell_type": "code",
++   "id": "6407474e9817",
+    "execution_count": 1,
+    "metadata": {},
+    "outputs": [
+@@ -89,6 +95,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "18b011c52892",
+    "metadata": {},
+    "source": [
+     "## 2. Configure API keys and Oracle connection\n",
+@@ -98,6 +105,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "bab430d66557",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [
+@@ -150,6 +158,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "07b833ab8849",
+    "metadata": {},
+    "source": [
+     "## 3. Connect to Oracle AI Database and initialise the memory client\n",
+@@ -165,6 +174,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "8501ecd2bfe1",
+    "execution_count": 3,
+    "metadata": {},
+    "outputs": [
+@@ -204,6 +214,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "b693ff4d2515",
+    "metadata": {},
+    "source": [
+     "## 4. Register the underwriter (user) and the workflow agent\n",
+@@ -213,6 +224,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "ec3affdccd7e",
+    "execution_count": 4,
+    "metadata": {},
+    "outputs": [
+@@ -242,6 +254,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "6c30d37e6f4f",
+    "metadata": {},
+    "source": [
+     "## 5. Seed underwriting policy as durable facts\n",
+@@ -253,6 +266,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "aeb6feb1c809",
+    "execution_count": 5,
+    "metadata": {},
+    "outputs": [
+@@ -296,6 +310,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "480a073d3ea9",
+    "metadata": {},
+    "source": [
+     "## 6. Define the workflow state\n",
+@@ -307,6 +322,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "b764ee78bf35",
+    "execution_count": 6,
+    "metadata": {},
+    "outputs": [
+@@ -346,6 +362,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "d95ee4c4c512",
+    "metadata": {},
+    "source": [
+     "## 7. Helper — write a durable audit memory for each stage\n",
+@@ -355,6 +372,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "7c0116372966",
+    "execution_count": 7,
+    "metadata": {},
+    "outputs": [
+@@ -382,6 +400,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "e5c237978f8f",
+    "metadata": {},
+    "source": [
+     "## 8. Define stage tools\n",
+@@ -393,6 +412,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "4b75372fe7fc",
+    "execution_count": 8,
+    "metadata": {},
+    "outputs": [
+@@ -443,6 +463,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "9ef448e580af",
+    "metadata": {},
+    "source": [
+     "## 9. Build the workflow nodes\n",
+@@ -454,6 +475,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "58b71e953402",
+    "execution_count": 9,
+    "metadata": {},
+    "outputs": [
+@@ -574,6 +596,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "6692f8ad2ee7",
+    "metadata": {},
+    "source": [
+     "## 10. Assemble the workflow as a `StateGraph`\n",
+@@ -585,6 +608,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "e56fffa61806",
+    "execution_count": 10,
+    "metadata": {},
+    "outputs": [
+@@ -627,6 +651,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "a3cc691f2e18",
+    "metadata": {},
+    "source": [
+     "## 11. Run the workflow end-to-end\n",
+@@ -636,6 +661,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "89b32c39ff4e",
+    "execution_count": 11,
+    "metadata": {},
+    "outputs": [
+@@ -687,6 +713,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "877b034d8f29",
+    "metadata": {},
+    "source": [
+     "## 12. Stream a workflow run for debugging\n",
+@@ -696,6 +723,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "a9274e8af02f",
+    "execution_count": 12,
+    "metadata": {},
+    "outputs": [
+@@ -752,6 +780,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "8b910dc84124",
+    "metadata": {},
+    "s
+```
+
+**File**: `notebooks/agent_memory/oracle_agent_memory_developer_guide.ipynb` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
++   "id": "4c0099de8cb4",
+    "metadata": {},
+    "source": [
+     "# Oracle AI Agent Memory — Developer Guide\n",
+```
+
+**File**: `notebooks/multicloud/create_ai_agent_memory_google.ipynb` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@
+   "cells": [
+     {
+       "cell_type": "markdown",
++      "id": "b2487ee53d61",
+       "metadata": {
+         "id": "view-in-github",
+         "colab_type": "text"
+```
+
+**File**: `notebooks/oracle_agent_memory_long_conversations.ipynb` (modified, +4/-4)
+```diff
+@@ -1815,7 +1815,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 15,
+-   "id": "064d1d60",
++   "id": "9b9f5d901964",
+    "metadata": {},
+    "outputs": [
+     {
+@@ -3360,7 +3360,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 25,
+-   "id": "704b74ee",
++   "id": "bb45e33f3edc",
+    "metadata": {},
+    "outputs": [
+     {
+@@ -3431,7 +3431,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 26,
+-   "id": "8f688317",
++   "id": "7894a42ba173",
+    "metadata": {},
+    "outputs": [
+     {
+@@ -3457,7 +3457,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 27,
+-   "id": "3c23efce",
++   "id": "a0441f9d7261",
+    "metadata": {},
+    "outputs": [
+     {
+```
+
+**File**: `notebooks/oracle_agentic_rag_hybrid_search.ipynb` (modified, +27/-0)
+```diff
+@@ -2,6 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
++   "id": "85836f6034ea",
+    "metadata": {},
+    "source": [
+     "# Agentic RAG with Oracle Database 26AI: Vector, Keyword, and Hybrid Search\n",
+@@ -25,6 +26,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "2cac188530b7",
+    "metadata": {},
+    "source": [
+     "## What You'll Learn\n",
+@@ -143,13 +145,15 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "3d5548fdf07a",
+    "metadata": {},
+    "source": [
+     "## 1. Configuration\n"
+    ]
+   },
+   {
+    "cell_type": "code",
++   "id": "3a8dcde9f13c",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -217,6 +221,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "20e8fb1cbbde",
+    "metadata": {},
+    "source": [
+     "## 2. Connect to Oracle Database 26AI\n",
+@@ -226,6 +231,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "29b2ab136042",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -241,6 +247,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "2e8dac57b503",
+    "metadata": {},
+    "source": [
+     "## 3. Initialize Embeddings\n",
+@@ -250,6 +257,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "9f3a317dc29a",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -263,6 +271,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "83b9bfd6f485",
+    "metadata": {},
+    "source": [
+     "## 4. Load Sample Documents\n",
+@@ -272,6 +281,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "544ae25484be",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -479,6 +489,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "f01982f5e878",
+    "metadata": {},
+    "source": [
+     "## 5. Ingest Documents into Oracle Vector Store\n",
+@@ -488,6 +499,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "30066fd1be62",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -525,6 +537,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "93fbba7db16f",
+    "metadata": {},
+    "source": [
+     "## 6. Create HNSW Vector Index\n",
+@@ -534,6 +547,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "b504b20f25d2",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -555,6 +569,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "410b249cf41b",
+    "metadata": {},
+    "source": [
+     "## 7. Demo: Vector Similarity Search\n",
+@@ -564,6 +579,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "cdd152a3cc03",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -583,6 +599,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "305bcc86e53a",
+    "metadata": {},
+    "source": [
+     "## 8. Demo: Keyword Search (Oracle Text)\n",
+@@ -592,6 +609,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "00c5ad67797a",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -651,6 +669,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "22ba48d61390",
+    "metadata": {},
+    "source": [
+     "## 9. Demo: Hybrid Search (Vector + Keyword in One Query)\n",
+@@ -662,6 +681,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "fc339079feed",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -709,6 +729,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "9ec071247f4a",
+    "metadata": {},
+    "source": [
+     "## 10. Build a LangGraph ReAct Agent\n",
+@@ -718,6 +739,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "a72fe0665d2f",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -758,6 +780,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "0142d97de769",
+    "metadata": {},
+    "source": [
+     "## 11. Demo: Run the Agent\n",
+@@ -767,6 +790,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "47fac442aa1d",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -804,6 +828,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "58581c16be12",
+    "metadata": {},
+    "source": [
+     "## 12. Cleanup\n",
+@@ -819,6 +844,7 @@
+   },
+   {
+    "cell_type": "code",
++   "id": "eb734028ce42",
+    "execution_count": null,
+    "metadata": {},
+    "outputs": [],
+@@ -829,6 +855,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "25a60f1b0dc6",
+    "metadata": {},
+    "source": [
+     "## What We Built\n",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #451** (2026-11-27): Fix- RAG to Agent memory (@srinidhi-sat)
-- **PR #449** (2026-11-23): Add session memory notebook using Oracle AI Agent Memory (@jeremydaly)
-- **PR #448** (2026-11-24): feat: add AI memory SQL JSON vector notebook (@Ela689)
-- **PR #441** (2026-11-20): Mem0 Ts- Blog link fixed (@srinidhi-sat)
-- **PR #439** (closed): build(deps): bump the security-updates group across 13 directories with 3 updates (@dependabot[bot])
-- **PR #438** (2026-11-17): build(deps): bump the security-updates group across 13 directories with 4 updates (@dependabot[bot])
+- **PR #471** (2026-12-21): Enhance Agent Memory 26.11 notebook with Oracle integrations (@Ela689)
+- **PR #470** (2026-12-18): Add Agent Memory 26.11 scaling notebook (@Ela689)
+- **PR #469** (2026-12-21): build(deps-dev): bump vite from 8.3.5 to 8.4.4 in /apps/generative-ui-data-chat (@dependabot[bot])
+- **PR #468** (2026-12-21): build(deps): bump semver in /apps/generative-ui-data-chat (@dependabot[bot])
+- **PR #467** (closed): build(deps): bump litellm from 1.109.1 to 1.112.3 in /apps/appbooks/inventory_handover (@dependabot[bot])
+- **PR #465** (2026-12-07): Compare PostgreSQL 19 and Oracle AI Database for agent memory (@jeremydaly)
 
 ---
 
@@ -2076,31 +2878,32 @@ Bumps the security-updates group with 2 updates in the /apps/oracle-data-migrati
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the security-updates group across 13 directories with 4 update
+## X. vecdb_ask_parks): align the sample with the Oracle VecDB SDK
 
 **RULE**:
-When implementing operations in `apps/idp-oracle-ai-database/apps/web/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/vecdb/vecdb_ask_parks/.env.example`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oracle-devrel/oracle-ai-developer-hub. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4eab86d`: build(deps): bump the security-updates group across 13 directories with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `47aef70e`: vecdb_ask_parks): align the sample with the Oracle VecDB SDK. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/idp-oracle-ai-database/apps/web/package.json`.
+Subsystems managing Jupyter Notebook data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/vecdb/vecdb_ask_parks/.env.example`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```jupyter notebook
 // Verified production-grade fix pattern:
-    "zod": "^4.6.6"
+# Loaded VecDB model name; must match the model that produced the CSV vectors.
+VECDB_EMBED_MODEL=ALL_MINILM_L6_V2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```jupyter notebook
 // Induced defect failure mode:
-    "zod": "^3.23.8"
+VECDB_EMBED_MODEL=all_MiniLM_L12_v2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4eab86d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `47aef70e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

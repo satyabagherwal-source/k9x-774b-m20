@@ -22555,3 +22555,6 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T09:42:33.638Z` | `apache-pinot` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9190AB90` [Domain H] | Yes (`b5291a72...`) |
 | `CYCLE-20261229-EMLG` | `2026-12-29T10:02:14.116Z` | `rehypejs/rehype` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`d91a116d...`) |
 | `CYCLE-20261229-Y1QP` | `2026-12-29T10:17:20.209Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16415` | Yes (`69d50211...`) |
+| `CYCLE-20261229-S62M` | `2026-12-29T10:40:45.502Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16416` | Yes (`cc1c2c94...`) |
+| `CYCLE-20261229-SCXS` | `2026-12-29T10:40:54.400Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`f4755bd1...`) |
+| `CYCLE-20261229-SG1B` | `2026-12-29T10:40:58.415Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16417` | Yes (`228d4877...`) |

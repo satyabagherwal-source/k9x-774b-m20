@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T10:17:32.077Z",
+  "last_updated": "2026-12-29T10:41:13.100Z",
   "total_verified_learnings": 9439,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42333,
+  "total_items": 42338,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "44463bf7",
-      "content_hash": "a15dcc62ee932c6da860faa963a5d2426ae596986a9afa6a8044644a9018bb16",
+      "content_hash": "32110d3b553b11981a307eca9a5c9ba1d2503f99a2509efc0a18de39d9939818",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T05:57:30.223Z"
+      "persisted_at": "2026-12-29T10:40:55.462Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "44463bf7",
-      "content_hash": "6884013de0cf478c348a22ed6be7566d524641fefb19e1f5b2bf4cd1a76edf4c",
+      "content_hash": "c384e7d9ccfbe48ff0595d737741687c829b5377153c08d963dead3e4dc97427",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:57:30.562Z"
+      "persisted_at": "2026-12-29T10:40:55.902Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218590,13 +218590,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "44463bf7",
-      "content_hash": "0d6fbb7304d50a0519261a7e9a6b43442c777fee40808ef68fa544093eca7ff7",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218854,7 +218854,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T05:57:28.991Z",
+      "verified_at": "2026-12-29T10:40:53.887Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219684,8 +219684,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "92b68869",
-      "content_hash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
+      "source_version": "bf327fe5",
+      "content_hash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -219793,6 +219793,11 @@
           "number": 15766,
           "title": "docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16416,
+          "title": "test(cuda-oxide): accept scalar stores in the entry alloca verifier",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219800,7 +219805,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T14:28:25.395Z",
+      "verified_at": "2026-12-29T10:40:44.982Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219842,10 +219847,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "92b68869",
-      "content_hash": "0f954203c55081d5ad264b9a601ab6fb2d9fa9cfe57bf6fac93ba643db987da7",
+      "source_version": "bf327fe5",
+      "content_hash": "7750091235fe34d705663b08481d8141c2d79738518f035df7845df7636283e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T14:28:26.918Z"
+      "persisted_at": "2026-12-29T10:40:46.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -219854,10 +219859,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "92b68869",
-      "content_hash": "37288c9d7fb5fcebf483befc0ed16db723d500dd5035eee8f038747be7117969",
+      "source_version": "bf327fe5",
+      "content_hash": "6bb0329f53ef3b22b613f4b9fc452b59a38ed249906fc720ae2b68a230a25384",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T14:28:27.372Z"
+      "persisted_at": "2026-12-29T10:40:47.094Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -220481,9 +220486,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb200a58ef723f1895b4f86f8693b6ca028fe20c16587a1bf2df7159bffff8ea",
+      "content_hash": "9d840652a3b972f938572cec036ebb836603c20a51a0242997b8c938feacbad6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T14:28:46.017Z"
+      "persisted_at": "2026-12-29T10:41:04.644Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -220493,9 +220498,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c8a802743586036eb43cf99308feec1f4a2a4a7901a14f0a377ac009d0be24a",
+      "content_hash": "a6f3da7a3cb7a2c5ab4da24c501424a6c1962efefa21e7e923d8fdc5a1607ba7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T14:28:46.354Z"
+      "persisted_at": "2026-12-29T10:41:05.076Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -278633,9 +278638,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0220a16a74315407c79f8369e385ab975652893bf3263be49c9e10605a57ab3",
+      "content_hash": "30d011bbb55661e16022038f40be9328933ed67966764589a0d6ab3041720e05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T18:13:12.873Z"
+      "persisted_at": "2026-12-29T10:41:07.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -278645,9 +278650,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "119e183b0fb0e5a8d378344239ab32ce765b089a045601e077fbf1de425c280d",
+      "content_hash": "ea74593752e8f03089f92101b45bf26ccb1e584961a9cfc0162cadea03564013",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T18:13:13.189Z"
+      "persisted_at": "2026-12-29T10:41:07.566Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -289139,26 +289144,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8826,
       "title": "Empirical Invariant Guard in ci.yml",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "44463bf7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-29T05:57:28.991Z"
+      "verified_at": "2026-12-29T10:40:53.887Z"
     },
     "candidate_directive-empirical-invariant-guard-in-ci-yml": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-ci-yml",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-O780-empirical-invariant-guard-in-ci-yml.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SMDN-empirical-invariant-guard-in-ci-yml.md",
       "title": "Empirical Invariant Guard in ci.yml",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "222765fa0ddae515f7a1407750fdbb5479725989b8e4b5eaec4a7a16a1a91ec1",
+      "content_hash": "c75a681e0235c19d1b4f870f75c418f72c73675bdf4a313ebb910759cef0af4b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T05:57:44.208Z"
+      "persisted_at": "2026-12-29T10:41:06.636Z"
     },
     "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
@@ -387713,8 +387718,8 @@
       "slug": "oracle-devrel-oracle-ai-developer-hub",
       "platform": "github",
       "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "b93959d2",
-      "content_hash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
+      "source_version": "47aef70e",
+      "content_hash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
       "dossier_path": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "promoted_rules": [
@@ -387752,6 +387757,11 @@
           "number": 15354,
           "title": "build(deps): bump semver in /apps/generative-ui-data-chat",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16417,
+          "title": "align the sample with the Oracle VecDB SDK",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -387759,7 +387769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:18:17.010Z",
+      "verified_at": "2026-12-29T10:40:57.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -387801,10 +387811,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oracle-devrel-oracle-ai-developer-hub-technical-construction-intelligence-oracle.md",
       "title": "Technical Construction Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "5ea8ccdc",
-      "content_hash": "8a02dab317bc6aacd6a8d6009f85ba50bbc7a7711efd35e0a422f1a2d6cdfb39",
+      "source_version": "47aef70e",
+      "content_hash": "877dd18bafd3d8ef1175df8fd54d4a7e3aab77b989e050377bddce467b52f3e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T08:15:53.863Z"
+      "persisted_at": "2026-12-29T10:40:59.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oracle-devrel-oracle-ai-develo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oracle-devrel-oracle-ai-develo",
@@ -387814,9 +387824,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel-oracle-ai-developer-hub-learnings",
       "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "source_version": "HEAD",
-      "content_hash": "6327d576787d0d7f272cff2cb987e96cd2bf6e1ff1f6004fefbd7ffb55acd299",
+      "content_hash": "7f2c9b2a7274fea51f7aa7739f215c97b82255df8344f4828b23e90b32ca13ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:18:31.230Z"
+      "persisted_at": "2026-12-29T10:41:13.100Z"
     },
     "rule-10842": {
       "learning_id": "rule-10842",
@@ -387852,9 +387862,9 @@
       "title": "Technical Construction Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
       "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd6527427ddd0f7448ec8bc41a3efadfa367e50d9b6c5559a2bfb4d2433da3c7",
+      "content_hash": "db6e6760b3769b07ea0354aa48d7d3133606ffb5b3e4313f33e2ff54c36e215d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T06:15:00.227Z"
+      "persisted_at": "2026-12-29T10:41:12.666Z"
     },
     "candidate_directive-yt-30225-fix-arrow-writer-crashes-on-optional-yson-nested-in-composite-types": {
       "item_id": "candidate_directive-yt-30225-fix-arrow-writer-crashes-on-optional-yson-nested-in-composite-types",
@@ -597016,6 +597026,70 @@
       "content_hash": "5f576ac5422ba85d88d0f24a85f83dd2b8179dce9c3afcda9d6ea3cca1d8fb6d",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T10:17:25.697Z"
+    },
+    "rule-16416": {
+      "learning_id": "rule-16416",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16416,
+      "title": "test(cuda-oxide): accept scalar stores in the entry alloca verifier",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "bf327fe5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T10:40:44.982Z"
+    },
+    "candidate_directive-test-cuda-oxide-accept-scalar-stores-in-the-entry-alloca-verifier": {
+      "item_id": "candidate_directive-test-cuda-oxide-accept-scalar-stores-in-the-entry-alloca-verifier",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKGN-test-cuda-oxide-accept-scalar-stores-in-the-entry-alloca-verifier.md",
+      "title": "test(cuda-oxide): accept scalar stores in the entry alloca verifier",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c34fdeedff8750051526ab6a231e6cb4d31e6df89e25f4d51f54e28db3948b56",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T10:41:04.152Z"
+    },
+    "rule-16417": {
+      "learning_id": "rule-16417",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16417,
+      "title": "align the sample with the Oracle VecDB SDK",
+      "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "47aef70e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T10:40:57.788Z"
+    },
+    "candidate_directive-align-the-sample-with-the-oracle-vecdb-sdk": {
+      "item_id": "candidate_directive-align-the-sample-with-the-oracle-vecdb-sdk",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SGJ1-align-the-sample-with-the-oracle-vecdb-sdk.md",
+      "title": "align the sample with the Oracle VecDB SDK",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "47aef70e",
+      "content_hash": "552d961856780fa6c7813594b022630e7d70e6e20935549321be2a7f0b518469",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T10:40:59.054Z"
+    },
+    "candidate_directive-vecdb_ask_parks-align-the-sample-with-the-oracle-vecdb-sdk": {
+      "item_id": "candidate_directive-vecdb_ask_parks-align-the-sample-with-the-oracle-vecdb-sdk",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQNY-vecdb_ask_parks-align-the-sample-with-the-oracle-vecdb-sdk.md",
+      "title": "vecdb_ask_parks): align the sample with the Oracle VecDB SDK",
+      "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1aeaf31cd0923b3b9d8410c0f66b471e03d5ccdde5c28ea3a5ae6a7e538119ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T10:41:12.191Z"
     }
   },
   "ai-builder-brain": {

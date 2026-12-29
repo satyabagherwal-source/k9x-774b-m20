@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T10:17:20.226Z",
+  "last_updated": "2026-12-29T10:40:58.436Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "0d6fbb7304d50a0519261a7e9a6b43442c777fee40808ef68fa544093eca7ff7",
-      "verified_at": "2026-12-29T05:57:29.442Z",
+      "content_hash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
+      "verified_at": "2026-12-29T10:40:54.420Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T05:57:29.442Z"
+      "last_updated": "2026-12-29T10:40:54.420Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
-      "verified_at": "2026-12-24T14:28:25.945Z",
+      "content_hash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
+      "verified_at": "2026-12-29T10:40:45.521Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:28:25.945Z"
+      "last_updated": "2026-12-29T10:40:45.521Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
@@ -20556,14 +20556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
-      "verified_at": "2026-12-21T23:18:17.472Z",
+      "content_hash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
+      "verified_at": "2026-12-29T10:40:58.435Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:18:17.472Z"
+      "last_updated": "2026-12-29T10:40:58.435Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",

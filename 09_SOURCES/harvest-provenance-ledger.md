@@ -22588,3 +22588,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-9190ab90` | `project://apache-pinot` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md` | 2026-12-29T09:42:33.638Z |
 | `learn-github-rehypejs-rehype` | `https://github.com/rehypejs/rehype` | `b5c1a8f2` | Multi-dimensional audit evidence | 2026-12-29T10:02:14.122Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `c70923ce` | Multi-dimensional audit evidence | 2026-12-29T10:17:20.214Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `bf327fe5` | Multi-dimensional audit evidence | 2026-12-29T10:40:45.508Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `44463bf7` | Multi-dimensional audit evidence | 2026-12-29T10:40:54.407Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `47aef70e` | Multi-dimensional audit evidence | 2026-12-29T10:40:58.422Z |

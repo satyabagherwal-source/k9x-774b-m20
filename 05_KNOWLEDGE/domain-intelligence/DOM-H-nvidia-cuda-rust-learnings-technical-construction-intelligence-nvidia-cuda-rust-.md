@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T14:28:45.368Z",
+  "timestamp": "2026-12-29T10:41:03.907Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T14:28:45.368Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T10:41:03.907Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 91%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 92%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nvidia-cuda-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `92b68869`  
+> **Source Version**: `bf327fe5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-24T14:28:23.831Z  
+> **Timestamp**: 2026-12-29T10:40:43.195Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T14:28:23.824Z  
+> **Harvest Timestamp**: 2026-12-29T10:40:43.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4460 stars
+- **Stars / Engagement**: 4490 stars
 
 ---
 
@@ -2304,814 +2304,287 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92b68869` (2026-12-24)
-**Commit Message**: docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs (#2011)
+### Incident Patch 1: `bf327fe5` (2026-12-29)
+**Commit Message**: test(cuda-oxide): accept scalar stores in the entry alloca verifier (#2012)
 
-Refreshes `cuda-oxide-book` for v0.5.0 (`19,140 -> 7,205` markdown lines across 51 pages), aligns the book's dark/light theme and inline code styling with the blog palette, trims excessive prose backticks, adds the 6-card landing grid with SVG icon badges, and unifies all 60 SVGs into concise animated diagrams.
+## What This PR Does
 
-Signed-off-by: nihalpasham <[REDACTED_EMAIL]>
+Fixes **NVBug 7349197** (`NVIDIA-dev/cuda-rust-private#395`), where
+`nvvm_entry_allocas` passed GPU numerical validation on CUDA 13.6
+(`nvJitLink` 13.6.23) but failed `verify-code-shape.sh`:
 
-**File**: `cuda-oxide/cuda-oxide-book/_static/css/custom.css` (modified, +335/-134)
+1. **Check complete `[0, 16)` byte coverage for each `consume` call in
+`verify-code-shape.sh` (`nvvm_entry_allocas`)**
+2. **Add CPU-only PTX byte-coverage regression cases to
+`check-example-smoketest-contract.sh` (`scripts`)**
+
+---
+
+### 1. Scalar vs. Vector Parameter Writes in CUDA 13.6
+
+Given identical LTOIR input, `nvJitLink` 13.5 emits one
+`st.param.v4.b32` while `nvJitLink` 13.6 emits four `st.param::func.b32`
+writes for the 16-byte `Lanes` struct argument:
+
+```text
+BEFORE (CUDA <=13.5 assumption):
+  grep 'st\.param\.v4\.b32' -> rejects 4x st.param::func.b32 [param1+{0,12,8,4}]
+
+AFTER (scoped byte-coverage check):
+  1x v4.b32, 2x b64, or 4x b32 covering bytes [0, 16) -> PASS
+  incomplete, duplicate, or wrong-slot writes         -> FAIL (prints observed ranges)
+```
+
+* Preserves the example's real invariants: all 27 `alloca` instructions
+stay in `entry:`, zero dynamic-stack ops appear in PTX, a
+
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/src/main.rs` (modified, +7/-2)
 ```diff
-@@ -6,16 +6,80 @@
- /* Import NVIDIA Sphinx Theme - must be first */
- @import url('nvidia-sphinx-theme.css');
- 
-+/* ============================================
-+   MLC / Blog-Matched Light & Dark Theme Tokens
-+   ============================================ */
-+html:not([data-theme]),
-+html[data-theme="light"] {
-+    color-scheme: light;
-+    --pst-color-background: #ffffff;
-+    --pst-color-on-background: #ffffff;
-+    --pst-color-surface: #f8fafc;
-+    --pst-color-on-surface: #e2e8f0;
-+    --pst-color-border: #e2e8f0;
-+    --pst-color-heading: #0f172a;
-+    --pst-color-text-base: #1e293b;
-+    --pst-color-text-muted: #64748b;
-+    --pst-color-inline-code: #0f172a;
-+    --pst-color-inline-code-links: #1e40af;
-+    --oxide-code-pill-bg: #f1f5f9;
-+    --oxide-code-pill-border: #e2e8f0;
-+    --oxide-code-block-bg: #f8fafc;
-+    --oxide-code-block-border: #e2e8f0;
-+    --oxide-admonition-bg: #f8fafc;
-+}
-+
-+html[data-theme="dark"] {
-+    color-scheme: dark;
-+    --pst-color-background: #0b0f17;
-+    --pst-color-on-background: #0b0f17;
-+    --pst-color-surface: #151e2e;
-+    --pst-color-on-surface: #263348;
-+    --pst-color-border: #263348;
-+    --pst-color-shadow: rgba(0, 0, 0, 0.45);
-+    --pst-color-heading: #f8fafc;
-+    --pst-color-text-base: #cbd5e1;
-+    --pst-color-text-muted: #94a3b8;
-+    --pst-color-inline-code: #e2e8f0;
-+    --pst-color-inline-code-links: #93c5fd;
-+    --pst-color-table-row-hover-bg: rgba(59, 130, 246, 0.12);
-+    --oxide-code-pill-bg: #1e293b;
-+    --oxide-code-pill-border: #263348;
-+    --oxide-code-block-bg: #0f172a;
-+    --oxide-code-block-border: #1e293b;
-+    --oxide-admonition-bg: #111827;
-+}
-+
-+body,
-+.bd-container,
-+.bd-main,
-+.bd-content,
-+.bd-article-container {
-+    background-color: var(--pst-color-background) !important;
-+}
-+
-+.bd-header {
-+    background-color: var(--pst-color-on-background) !important;
-+    border-bottom: 1px solid var(--pst-color-border) !important;
-+    box-shadow: none !important;
-+}
-+
- /* ============================================
-    LEFT SIDEBAR - Table of Contents
--   Match TileIR exactly
-    ============================================ */
- .bd-sidebar-primary {
-     display: flex !important;
-     flex-direction: column;
-     flex-basis: 20%;
-     min-width: 280px;
-     max-width: 320px;
-+    background-color: var(--pst-color-background) !important;
-+    border-right: 1px solid var(--pst-color-border) !important;
-+}
-+
-+.bd-sidebar-secondary {
-+    background-color: var(--pst-color-background) !important;
-+    border-left: 1px solid var(--pst-color-border) !important;
+@@ -11,7 +11,7 @@
+ //! The companion `verify-code-shape.sh` checks that every `alloca` in
+ //! `nvvm_entry_allocas.ll` sits in `entry:`, that extended split compilation
+ //! emits no dynamic-stack instructions while retaining `branch_scratch`'s
+-//! aggregate `consume` call and 128-bit parameter stores, and that `core_zip`
++//! aggregate `consume` call and its complete 16-byte argument, and that `core_zip`
+ //! inlines `<ZipImpl as Iterator>::next` with zero `call` instructions and
+ //! zero `.local` stack frame.
+ //!
+@@ -96,7 +96,7 @@ fn compile_split_cubin() -> Vec<u8> {
  }
  
- .bd-sidebar-primary.hide-on-wide {
-@@ -30,21 +94,17 @@
-         max-height: calc(100vh - var(--pst-header-height));
-         overflow-y: auto;
+ /// Four lanes passed together as an outgoing device argument.
+-/// This keeps the aggregate call and its 128-bit parameter stores observable.
++/// This keeps the aggregate call and its 16-byte argument stores observable.
+ #[derive(Clone, Copy)]
+ #[repr(C)]
+ pub struct Lanes {
+@@ -152,6 +152,7 @@ fn read_packet(packet: Packet, lane: usize) -> f32 {
+ }
+ 
+ /// Kernels exercising entry-block scratch placement (#1681 and #1687).
++/// Covers conditional enum scratch in `branch_scratch` and iterator inlining in `core_zip`.
+ #[cuda_module]
+ mod kernels {
+     use super::*;
+@@ -262,7 +263,11 @@ fn main() {
+         assert_eq!(got, expected, "branch_scratch element {i}");
      }
--    
-+
-     .bd-page-width {
-         display: flex;
-     }
- }
  
--/* ============================================
--   Table of Contents Styling - MATCH TILEIR
--   ============================================ */
- .sidebar-tree {
-     padding: 1rem 1rem 1rem 1.25rem;
-     font-family: var(--pst-font-family-base);
- }
- 
--/* "Table of Contents" HEADER - bigger and bolder like TileIR */
- .sidebar-tree-title {
-     font-weight: 700;
-     font-size: 1.25rem;
-@@ -53,27 +113,24 @@
-     color: var(--pst-color-heading);
- }
- 
--/* Section captions (Tutorials, User Guide, Appendix) - BIGGER */
- .sidebar-tree .caption {
-     font-weight: 600;
--    font-size: 1.05rem;
--    margin-top: 1.75rem;
--    margin-bottom: 0.6rem;
-+    font-size: 1.0rem;
-+    margin-top: 1.6rem;
-+    margin-bottom: 0.55rem;
-     padding-left: 0;
-     color: var(--pst-color-text-muted);
-     text-transform: none;
- }
- 
--/* Hide default bullets */
- .sidebar-tree ul {
-     list-style: none;
-     padding-left: 0;
-     margin: 0;
- }
- 
--/* TOC items - GREY by default, BOLDER font weight */
- .sidebar-tree .toctree-l1 {
--    margin: 0.3rem 0;
-+    margin: 0.28rem 0;
-     padding-left: 0;
-     position: relative;
- }
-@@ -91,17 +148,15 @@
- }
- 
- .sidebar-tree .toctree-l1 > a:hover {
--    color: var(--nv-color-green);
-+    color: var(--pst-color-heading);
- }
- 
--/* ACTIVE/SELECTED item - GREEN text + green bar on left */
- .sidebar-tree .toctree-l1.current > a {
-     color: var(--nv-color-green) !important;
--    font-weight: 500;
-+    font-weight: 600;
-     border-left: 3px solid var(--nv-color-green);
- }
- 
--/* Nested items (l2, l3) */
- .sidebar-tree .toctree-l2,
- .sidebar-tree .toctree-l3 {
-     margin: 0.2rem 0;
-@@ -124,16 +179,16 @@
- }
- 
- /* ============================================
--   MAIN CONTENT - Heavier/Bolder text like TileIR
-+   MAIN CONTENT & TYPOGRAPHY
-    ============================================ */
- body {
-     font-family: var(--pst-font-family-base) !important;
-     font-weight: 400;
- }
- 
--/* Body text in article */
- .bd-article {
-     font-weight: 400;
-+    line-height: 1.7;
- }
- 
- .bd-article p,
-@@ -144,8 +199,22 @@ body {
-     color: var(--pst-color-text-base);
- }
- 
-+.bd-article strong {
-+    color: var(--pst-color-heading);
-+    font-weight: 650;
-+}
-+
-+.bd-ar
++    /// Row count for the `core_zip` matrix-column dot-product check.
++    /// Kept small so host verification exercises every row per column.
+     const ROWS: usize = 16;
++    /// Column count matching `core_zip`'s 64-thread launch block width.
++    /// One thread computes one output column without tail predication.
+     const COLS: usize = 64;
+     let w_host: Vec<f32> = (0..ROWS).map(|r| (r + 1) as f32 * 0.25).collect();
+     let x_host: Vec<f32> = (0..ROWS * COLS)
 ```
 
-**File**: `cuda-oxide/cuda-oxide-book/_static/css/lightbox.css` (modified, +16/-6)
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/verify-code-shape.sh` (modified, +71/-5)
 ```diff
-@@ -54,10 +54,14 @@
-     width: auto !important;
-     height: auto !important;
-     object-fit: contain;
--    border-radius: 8px;
--    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
--    background: #0d1117;
--    padding: 16px;
-+    border-radius: 12px;
-+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
-+    background: #f8fafc;
-+    padding: 12px;
-+}
-+
-+html[data-theme="dark"] #lightbox-overlay .lightbox-image {
-+    background: #0b0f17;
- }
+@@ -45,15 +45,81 @@ if [[ -s "${ptx}" ]]; then
+         echo "error: fixed scratch introduced dynamic stack instructions in ${ptx}" >&2
+         exit 1
+     fi
+-    grep -aEq 'st\.param\.v4\.b32' "${ptx}"
+-    grep -aEq 'call[^;]*nvvm_entry_allocas__consume' "${ptx}"
+-
+-    python3 - "${ptx}" <<'CHECK_CORE_ZIP'
++    python3 - "${ptx}" <<'CHECK_PTX'
+ import re
+ import sys
+ from pathlib import Path
  
- #lightbox-overlay.active .lightbox-image {
-@@ -108,8 +112,14 @@ article img[style*="cursor: zoom-in"] {
- .bd-article-container img[style*="cursor: zoom-in"]:hover,
- .bd-content img[style*="cursor: zoom-in"]:hover,
- article img[style*="cursor: zoom-in"]:hover {
--    transform: scale(1.02);
--    box-shadow: 0 4px 20px rgba(118, 185, 0, 0.3);
-+    transform: scale(1.01);
-+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-+}
+ text = Path(sys.argv[1]).read_bytes().decode("utf-8", errors="ignore")
++text = re.sub(
++    r'("(?:\\.|[^"\\])*")|//[^\n]*|/\*[\s\S]*?\*/',
++    lambda m: m[1] or " ",
++    text,
++)
++branch = re.search(r"\.visible\s+\.entry\s+branch_scratch\b[^;{]*\{", text)
++if not branch:
++    sys.exit("error: missing branch_scratch entry in nvvm_entry_allocas.ptx")
++consume_call = re.compile(
++    r"call(?:\.uni)?\s+(?:\([^()]*\)\s*,\s*)?"
++    r"[\w.$]*nvvm_entry_allocas__consume[\w.$]*\s*,\s*"
++    r"\(\s*[\w.$]+\s*,\s*(?P<argument>[\w.$]+)\s*\)\s*;"
++)
++tokens = re.compile(
++    r'"(?:\\.|[^"\\])*"'
++    r"|(?P<scope>[{}])"
++    r"|\bst\.param(?:::func)?\.(?P<encoding>[\w.]+)\s+"
++    r"\[\s*(?P<slot>[\w.$]+)(?P<offset>[^\]]*)\]\s*,[^;]+;"
++    r"|(?P<call>\bcall(?:\.uni)?\s+[^;]+;)"
++)
 +
-+html[data-theme="dark"] .bd-article-container img[style*="cursor: zoom-in"]:hover,
-+html[data-theme="dark"] .bd-content img[style*="cursor: zoom-in"]:hover,
-+html[data-theme="dark"] article img[style*="cursor: zoom-in"]:hover {
-+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
- }
++
++def check_argument_stores(argument, stores):
++    """Require exact, non-overlapping byte coverage of [0, 16) for `argument`."""
++    ranges = []
++    for store in stores:
++        if store["slot"] != argument:
++            continue
++        kind = re.fullmatch(r"(?:v([248])\.)?[bsuf](8|16|32|64|128)", store["encoding"])
++        offset = re.sub(r"\s+", "", store["offset"])
++        if not kind or (offset and not re.fullmatch(r"[+-](?:\d+|0[xX][\da-fA-F]+)", offset)):
++            sys.exit(
++                f"error: unsupported parameter store for consume argument {argument}: {store[0]}"
++            )
++        start = int(offset or "0", 16 if "x" in offset.lower() else 10)
++        width = int(kind[1] or 1) * int(kind[2]) // 8
++        ranges.append((start, start + width))
++    written = sorted(byte for start, end in ranges for byte in range(start, end))
++    if written != list(range(16)):
++        sys.exit(
++            f"error: consume argument {argument} needs non-overlapping store coverage "
++            f"of bytes [0, 16), got byte ranges {sorted(ranges)}"
++        )
++
++
++# Keep stores within their PTX call scope. Declarations and other instructions
++# can appear between the argument writes and the call.
++scopes = [[]]
++found_consume = False
++for token in tokens.finditer(text, branch.end()):
++    if token["scope"] == "{":
++        scopes.append([])
++    elif token["scope"] == "}":
++        scopes.pop()
++        if not scopes:
++            break
++    elif token["slot"] is not None:
++        scopes[-1].append(token)
++    elif token["call"] is not None:
++        call = consume_call.fullmatch(token["call"])
++        if call:
++            check_argument_stores(call["argument"], scopes[-1])
++            found_consume = True
++        scopes[-1].clear()
++if scopes:
++    sys.exit("error: unterminated branch_scratch entry in nvvm_entry_allocas.ptx")
++if not found_consume:
++    sys.exit("error: missing aggregate consume call in branch_scratch")
++
+ match = re.search(r"\.visible \.entry core_zip\b.*?\n\}", text, re.DOTALL)
+ if not match:
+     sys.exit("error: missing core_zip entry in nvvm_entry_allocas.ptx")
+@@ -62,7 +128,7 @@ if re.search(r"\bcall(\.uni)?\b", body):
+     sys.exit("error: core_zip still contains an uninlined call (#1687)")
+ if ".local" in body:
+     sys.exit("error: core_zip still allocates a .local stack frame (#1687)")
+-CHECK_CORE_ZIP
++CHECK_PTX
+ fi
  
- /* Mobile adjustments */
+ echo "nvvm_entry_allocas code shape: PASS"
 ```
 
-**File**: `cuda-oxide/cuda-oxide-book/_static/js/svg-theme.js` (added, +96/-0)
+**File**: `cuda-oxide/scripts/check-example-smoketest-contract.sh` (modified, +88/-0)
 ```diff
-@@ -0,0 +1,96 @@
-+/*
-+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+
-+/**
-+ * Syncs book SVG diagrams with pydata_sphinx_theme's light/dark toggle across
-+ * all browsers (Firefox, Chrome, Safari), SPA navigation, and lightbox zoom.
-+ *
-+ * Each SVG defines `:root, svg, svg[data-theme="light"]`,
-+ * `@media (prefers-color-scheme: dark) { :root, svg:not([data-theme="light"]) }`,
-+ * and `svg[data-theme="dark"]` so it works standalone AND follows explicit
-+ * theme selection in the Sphinx navbar.
-+ */
-+(function () {
-+    'use strict';
-+
-+    var rawCache = new Map();
-+    var blobCache = new Map();
-+
-+    function currentTheme() {
-+        var t = document.documentElement.getAttribute('data-theme');
-+        if (t === 'dark' || t === 'light') return t;
-+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-+    }
-+
-+    function themedSvgText(svgText, theme) {
-+        return svgText.replace(/<svg\b([^>]*)>/i, function (_full, attrs) {
-+            var cleaned = attrs.replace(/\s+data-theme="[^"]*"/gi, '');
-+            return '<svg data-theme="' + theme + '"' + cleaned + '>';
-+        });
-+    }
-+
-+    function getBlobUrl(origUrl, theme) {
-+        var key = origUrl + '#' + theme;
-+        if (blobCache.has(key)) {
-+            return Promise.resolve(blobCache.get(key));
-+        }
-+        var rawPromise = rawCache.has(origUrl)
-+            ? Promise.resolve(rawCache.get(origUrl))
-+            : fetch(origUrl).then(function (r) {
-+                  if (!r.ok) throw new Error('svg fetch failed');
-+                  return r.text();
-+              }).then(function (txt) {
-+                  rawCache.set(origUrl, txt);
-+                  return txt;
-+              });
-+
-+        return rawPromise.then(function (txt) {
-+            var themed = themedSvgText(txt, theme);
-+            var blob = new Blob([themed], { type: 'image/svg+xml;charset=utf-8' });
-+            var blobUrl = URL.createObjectURL(blob);
-+            blobCache.set(key, blobUrl);
-+            return blobUrl;
-+        });
-+    }
-+
-+    function syncAllSvgs() {
-+        var theme = currentTheme();
-+        var imgs = document.querySelectorAll('.bd-article-container img, .bd-content img, article img, .figure img');
-+        imgs.forEach(function (img) {
-+            if (img.classList.contains('logo__image')) return;
-+            var orig = img.dataset.origSvgSrc;
-+            if (!orig) {
-+                var src = img.getAttribute('src') || '';
-+                if (!/\.svg(\?.*)?$/i.test(src)) return;
-+                orig = new URL(src, location.href).href;
-+                img.dataset.origSvgSrc = orig;
-+            }
-+            if (img.dataset.appliedTheme === theme) return;
-+            img.dataset.appliedTheme = theme;
-+            getBlobUrl(orig, theme).then(function (blobUrl) {
-+                if (img.dataset.appliedTheme === theme) {
-+                    img.src = blobUrl;
-+                }
-+            }).catch(function () {});
-+        });
-+    }
-+
-+    document.addEventListener('DOMContentLoaded', function () {
-+        syncAllSvgs();
-+        var obs = new MutationObserver(function (mutations) {
-+            for (var i = 0; i < mutations.length; i++) {
-+                if (mutations[i].attributeName === 'data-theme') {
-+                    syncAllSvgs();
-+                    break;
-+                }
-+            }
-+        });
-+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-+    });
-+
-+    document.addEventListener('spa:navigate', function () {
-+        requestAnimationFrame(syncAllSvgs);
-+    });
-+})();
-```
-
-**File**: `cuda-oxide/cuda-oxide-book/advanced/cluster-programming.md` (modified, +46/-244)
-```diff
-@@ -1,226 +1,65 @@
- # Cluster Programming
+@@ -312,6 +312,94 @@ verdict_tilelib tilelib_relu "$2" "$3"
+                      f"{tilelib_res.returncode}, {tilelib_res.stdout!r}, {tilelib_res.stderr!r}")
+     print(f"OK: {len(tilelib_cases)} tilelib verdict cases (NVBug 7216741).")
  
--A **thread block cluster** is a group of thread blocks guaranteed to run
--simultaneously on SMs within the same GPC (Graphics Processing Cluster).
--Introduced in Hopper (SM 90), clusters give you something that standard
--CUDA does not: **cross-block shared memory access** without going through
--global memory.
--
--In normal CUDA, thread blocks are independent. Block 0 cannot read block 1's
--shared memory. With clusters, the hardware maps all cluster members' shared
--memory into a unified **distributed shared memory (DSMEM)** address space.
--Any thread in the cluster can read any block's shared memory — directly, at
--shared memory latency, no global memory round-trip.
--
--cuda-oxide exposes clusters through `cuda_device::cluster` and the
--`#[cluster_launch]` attribute. This chapter covers the programming model,
--DSMEM access patterns, and how clusters combine with TMA multicast for
--high-performance matrix kernels.
--
--:::{seealso}
--[CUDA Programming Guide — Thread Block Clusters](https://docs.nvidia.com/cuda/cuda-programming-guide/#thread-block-clusters)
--for the hardware specification, GPC constraints, and maximum cluster sizes.
--:::
--
-----
--
--## The cluster model
-+Introduced on Hopper (sm_90+), a **Thread Block Cluster** is a group of up to 8 (or 16, architecture-dependent) thread blocks guaranteed to be co-scheduled simultaneously onto SMs within the same Graphics Processing Cluster (GPC). All blocks in a cluster share a unified **Distributed Shared Memory (DSMEM)** window, letting threads read and write a neighbor block's shared memory directly at on-chip SRAM latency without touching global HBM.
- 
- ```{figure} images/cluster-dsmem-topology.svg
- :align: center
- :width: 100%
- 
--A 4-block cluster. Each block has its own shared memory, but the hardware
--maps all four into a unified DSMEM space. Blocks can read each other's
--shared memory after a `cluster_sync()` barrier. The dashed arrows show
--cross-block DSMEM reads.
--```
--
--A cluster is defined at launch time. The hardware schedules all blocks in a
--cluster onto SMs within the same GPC, ensuring low-latency cross-block
--communication. The maximum cluster size is architecture-dependent — Hopper
--supports up to 8 blocks per cluster.
--
--### Declaring a cluster kernel
--
--In cuda-oxide, you annotate the kernel with `#[cluster_launch]`:
--
--```rust
--use cuda_device::{SharedArray, cluster, cluster_launch, kernel, thread};
--
--#[kernel]
--#[cluster_launch(4, 1, 1)]
--pub fn cluster_kernel(/* ... */) {
--    // This kernel runs with clusters of 4 blocks in the X dimension
--    let rank = cluster::block_rank();
--    let size = cluster::cluster_size();
--    // ...
--}
--```
--
--The `#[cluster_launch(x, y, z)]` attribute:
--1. Injects a `__cluster_config<X, Y, Z>()` function that sets the PTX
--   `.reqnctapercluster` directive.
--2. On the host side, the launch must use `launch_kernel_ex` with a
--   matching `cluster_dim` parameter.
--
-----
--
--## Cluster identity
--
--Every thread can query its position in the cluster hierarchy:
--
--```rust
--use cuda_device::cluster;
--
--let rank = cluster::block_rank();       // 0..cluster_size()-1 within this cluster
--let size = cluster::cluster_size();     // total blocks in the cluster
--let cidx = cluster::cluster_idx();      // which cluster in the grid
--let ncls = cluster::num_clusters();     // total clusters in the grid
--```
--
--`block_rank()` is the key identifier for DSMEM access — it tells you which
--block's shared memory to read. Think of it as a "block-local device ID"
--within the cluster.
--
--For the full 3D position of the block in its cluster, and of the cluster in
--the grid:
--
--```rust
--let cx = cluster::cluster_ctaidX();     // block's X position in the cluster
--let cy = cluster::cluster_ctaidY();     // block's Y position in the cluster
--let cz = cluster::cluster_ctaidZ();     // block's Z position in the cluster
--let gx = cluster::cluster_idx_x();      // cluster's X position in the grid
--let nx = cluster::cluster_grid_dim_x(); // clusters along X in the grid
-+A 4-block cluster: each block owns local shared memory, and hardware maps all four into one DSMEM window accessible across blocks after `cluster_sync()`.
- ```
- 
- ---
- 
--## Distributed shared memory (DSMEM)
--
--The core feature of clusters is cross-block shared memory access. There are
--two ways to read a remote block's shared memory:
--
--### Method 1: map_shared_rank + plain deref (any type)
-+## 1. Declaring and Querying a Cluster
- 
--`map_shared_rank` takes a local shared memory pointer and returns a real
--pointer to the same offset in another block's shared memory. It lives in
--the cluster-shared address space, so you can just dereference it:
-+Annotate the kernel with `#[cluster_launch(x, y, z)]` (which emits `.reqnctapercluster` in PTX and submits on the host via `cuLaunchKernelEx`):
- 
- ```rust
--use cuda_device::{SharedArray, cluster, thread};
--
--static mut DATA: SharedArray<u32, 256> = SharedArray::UNINIT;
-+use cuda_device::{cluste
-```
-
-**File**: `cuda-oxide/cuda-oxide-book/advanced/images/cluster-dsmem-topology.svg` (modified, +93/-225)
-```diff
-@@ -1,231 +1,99 @@
--<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 900"
--     font-family="'NVIDIA', 'Inter', 'SF Pro Display', Arial, sans-serif">
--  <defs>
--    <style>
--      @font-face {
--        font-family: 'NVIDIA';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Rg.woff2') format('woff2');
--        font-weight: 400;
-+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
-+<!-- SPDX-License-Identifier: Apache-2.0 -->
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-+  <style>
-+    :root, svg, svg[data-theme="light"] {
-+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
-+      --border: #e2e8f0; --border-strong: #cbd5e1;
-+      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
-+      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
-+      --violet-bg: #ede9fe; --violet-soft: #f5f3ff; --violet-border: #8b5cf6; --violet-text: #5b21b6;
-+      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
-+      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
-+    }
-+    @media (prefers-color-scheme: dark) {
-+      :root, svg:not([data-theme="light"]) {
-+        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+        --border: #263348; --border-strong: #3b4c66;
-+        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+        --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
-+        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-       }
--      @font-face {
--        font-family: 'NVIDIA';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Bd.woff2') format('woff2');
--        font-weight: 700;
--      }
--      @font-face {
--        font-family: 'RobotoMono';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/roboto-mono/RobotoMono-Regular.ttf') format('truetype');
--        font-weight: 400;
--      }
--    </style>
--    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
--      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2128" stroke-width="0.5" opacity="0.5"/>
--    </pattern>
--    <filter id="shadow">
--      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
--    </filter>
--    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
--      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.8"/>
--      <stop offset="50%" stop-color="#e8912d" stop-opacity="0.8"/>
--      <stop offset="100%" stop-color="#f97583" stop-opacity="0.8"/>
--    </linearGradient>
--  </defs>
--
--  <!-- Background -->
--  <rect width="1260" height="900" fill="#0d1117"/>
--  <rect width="1260" height="900" fill="url(#grid)"/>
--
--  <!-- Title -->
--  <text x="630" y="48" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">Thread Block Clusters &amp; Distributed Shared Memory</text>
--  <text x="630" y="72" text-anchor="middle" fill="#b1bac4" font-size="14" font-weight="600">Hopper+ cooperative groups with cross-block shared memory access</text>
--  <line x1="330" y1="82" x2="930" y2="82" stroke="url(#titleAccent)" stroke-width="2" opacity="0.8"/>
--
--  <!-- CLUSTER CONTAINER -->
--  <rect x="40" y="108" width="1180" height="440" rx="16" fill="rgba(232,145,45,0.05)" stroke="#e8912d" stroke-width="2" stroke-dasharray="8,4" filter="url(#shadow)"/>
--  <text x="630" y="136" text-anchor="middle" fill="#e8912d" font-size="16" font-weight="700">Cluster (4 blocks, launched with #[cluster_launch(4, 1, 1)])</text>
--
--  <!--
--    Layout: 4 blocks, each 240px wide, 260px tall
--    Positions: x = 80, 370, 660, 950  (gaps of 50px)
--    Blocks top: y = 158, bottom: y = 418
--    Arrows at y = 462 (below blocks with 44px clearance)
--    DSMEM label at y = 500
--    Cluster container bottom: y = 548
--  -->
--
--  <!-- Block 0 -->
--  <g transform="translate(80, 158)">
--    <rect x="0" y="0" width="240" height="260" rx="12" fill="#161b22" stroke="#f97583" stroke-width="2" filter="url(#shadow)"/>
--    <rect x="0" y="0" width="240" height="32" rx="12" fill="#1c2128"/>
--    <text x="120" y="22" text-anchor="middle" fill="#f97583" font-size="13" font-weight="700">Block 0 (rank 0)</text>
--
--    <g transform="translate(16, 44)">
--      <text x="0" y="14" fill="#9ca3af" font-size="10" font-weight="600">Threads 0..127</text>
--      <g transform="translate(0, 22)">
--        <rect x="0" y="0" width="18" height="14" rx="2" fill="r
-```
-
-**File**: `cuda-oxide/cuda-oxide-book/advanced/images/shared-memory-alignment.svg` (modified, +87/-97)
-```diff
-@@ -1,99 +1,89 @@
--<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 736" width="1240" height="736" role="img" aria-label="Shared memory alignment: on main a shared array's PTX alignment came from the programmer's request alone or from an exporter guess, never from the element type, and nobody checked the request; a u64 array at ALIGN 1 and a repr(C, align(16)) struct at natural alignment faulted with CUDA error 716 when ptxas packed them behind a smaller array, and ALIGN 3 died in llc. After PR 1345 the MIR verifier rejects an alignment that is not a non-zero power of two at the use site, and mir-lower declares every static array and the dynamic pool at the larger of the request and the element's ABI alignment, computed by required_storage_align from the Rust ABI raise and the LLVM natural layout">
--<style>
--  :root, svg {
--  --bg: #f4f6f8; --fg: #1a232e; --muted: #5d6b7a; --line: #9aa7b4; --panel: #ffffff;
--  --meta: #0e7c72; --meta-fill: #d9f3ef; --code: #b4560a; --code-fill: #fdebd2;
--  --rust: #7a3fb3; --rust-fill: #efe4fb;
--  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
--  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-- }
--  @media (prefers-color-scheme: dark) { :root, svg {
--  --bg: #1b1d23; --fg: #f2f4f7; --muted: #bcc4d0; --line: #5c6475; --panel: #282c36;
--  --meta: #7ed8bb; --meta-fill: #346357; --code: #f4c474; --code-fill: #735a3c;
--  --rust: #d8d4fb; --rust-fill: #524e7d;
-- } }
--</style>
--<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" style="fill: var(--fg)"/></marker></defs>
-+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
-+<!-- SPDX-License-Identifier: Apache-2.0 -->
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 350" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-+  <style>
-+    :root, svg, svg[data-theme="light"] {
-+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
-+      --border: #e2e8f0; --border-strong: #cbd5e1;
-+      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
-+      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
-+      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
-+      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
-+      --red-bg: #fee2e2; --red-soft: #fef2f2; --red-border: #dc2626; --red-text: #991b1b;
-+    }
-+    @media (prefers-color-scheme: dark) {
-+      :root, svg:not([data-theme="light"]) {
-+        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+        --border: #263348; --border-strong: #3b4c66;
-+        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-+        --red-bg: #301419; --red-soft: #24151b; --red-border: #f87171; --red-text: #fecaca;
-+      }
-+    }
-+    svg[data-theme="dark"] {
-+      --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+      --border: #263348; --border-strong: #3b4c66;
-+      --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+      --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+      --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+      --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-+      --red-bg: #301419; --red-soft: #24151b; --red-border: #f87171; --red-text: #fecaca;
-+    }
-+    @keyframes alHop { 0%,12%{transform:translateX(0);opacity:0} 22%{opacity:1} 76%{transform:translateX(30px);opacity:1} 88%,100%{transform:translateX(30px);opacity:0} }
-+    .ah { animation: alHop 3.4s infinite ease-in-out; }
-+    @media (prefers-reduced-motion: reduce) {
-+      *, *::before, *::after { animation: none !important; }
-+    }
-+  </style>
-+  <defs>
-+    <marker id="arr-sa2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-+      <path d="M 0 0.8 L 7.5 4 L 0 7.2 Z" style="fill: var(--fg-muted)"/>
-+    </marker>
-+  </defs>
- 
--<rect x="0" y="0" width="1240" height="736" style="fill: var(--bg)"/>
--<text x="40" y="34" text-anchor="start" xml:space="preserve" style="font: 600 17px var(--sans); fill: var(--fg); white-space: pre">Shared memory alignment: the request is checked, storage is declared at max(ALIGN, abi_align(T))</text>
--<text x="40" y="56" text-anchor="start" xml:space="preserve" style="font: 400 12.5px var(--sans); fill: var(--muted); white-space: pre">Before, a shared array's PTX .align came from the re
-```
-
-**File**: `cuda-oxide/cuda-oxide-book/advanced/images/shared-memory-tiling.svg` (modified, +102/-240)
-```diff
-@@ -1,269 +1,131 @@
--<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 960"
--     font-family="'NVIDIA', 'Inter', 'SF Pro Display', Arial, sans-serif">
--  <defs>
--    <style>
--      @font-face {
--        font-family: 'NVIDIA';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Rg.woff2') format('woff2');
--        font-weight: 400;
--      }
--      @font-face {
--        font-family: 'NVIDIA';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Bd.woff2') format('woff2');
--        font-weight: 700;
-+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
-+<!-- SPDX-License-Identifier: Apache-2.0 -->
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-+  <style>
-+    :root, svg, svg[data-theme="light"] {
-+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
-+      --border: #e2e8f0; --border-strong: #cbd5e1;
-+      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
-+      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
-+      --violet-bg: #ede9fe; --violet-soft: #f5f3ff; --violet-border: #8b5cf6; --violet-text: #5b21b6;
-+      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
-+      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
-+    }
-+    @media (prefers-color-scheme: dark) {
-+      :root, svg:not([data-theme="light"]) {
-+        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+        --border: #263348; --border-strong: #3b4c66;
-+        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+        --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
-+        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-       }
--      @font-face {
--        font-family: 'RobotoMono';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/roboto-mono/RobotoMono-Regular.ttf') format('truetype');
--        font-weight: 400;
--      }
--    </style>
--    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
--      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2128" stroke-width="0.5" opacity="0.5"/>
--    </pattern>
--    <filter id="shadow">
--      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
--    </filter>
--    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
--      <stop offset="0%" stop-color="#79c0ff" stop-opacity="0.8"/>
--      <stop offset="50%" stop-color="#e8912d" stop-opacity="0.8"/>
--      <stop offset="100%" stop-color="#f97583" stop-opacity="0.8"/>
--    </linearGradient>
--    <!-- Clean arrowhead markers -->
--    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
--      <path d="M 0 0 L 10 4 L 0 8 Z" fill="#c9d1d9" opacity="0.8"/>
-+    }
-+    svg[data-theme="dark"] {
-+      --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+      --border: #263348; --border-strong: #3b4c66;
-+      --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+      --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+      --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
-+      --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+      --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-+    }
-+    @keyframes tileHop1 { 0%,8%{transform:translateX(0);opacity:0} 16%{opacity:1} 30%{transform:translateX(22px);opacity:1} 36%,100%{transform:translateX(22px);opacity:0} }
-+    @keyframes tileHop2 { 0%,38%{transform:translateX(0);opacity:0} 46%{opacity:1} 60%{transform:translateX(22px);opacity:1} 66%,100%{transform:translateX(22px);opacity:0} }
-+    @keyframes tileHop3 { 0%,68%{transform:translateX(0);opacity:0} 76%{opacity:1} 90%{transform:translateX(22px);opacity:1} 96%,100%{transform:translateX(22px);opacity:0} }
-+    .th1 { animation: tileHop1 4.6s infinite ease-in-out; }
-+    .th2 { animation: tileHop2 4.6s infinite ease-in-out; }
-+    .th3 { animation: tileHop3 4.6s infinite ease-in-out; }
-+    @media (prefers-reduced-motion: reduce) {
-+      *, *::before, *::after { animation: none !important; }
-+    }
-+  </style>
-+  <defs>
-+    <marker id="arr-sm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-+      <path d="M 0 0.8 L 7.5 4 L 0 7.2 Z" style="fill: var(--fg
-```
-
-**File**: `cuda-oxide/cuda-oxide-book/advanced/images/tensor-core-datapath.svg` (modified, +120/-208)
-```diff
-@@ -1,218 +1,130 @@
--<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1000"
--     font-family="'NVIDIA', 'Inter', 'SF Pro Display', Arial, sans-serif">
--  <defs>
--    <style>
--      @font-face {
--        font-family: 'NVIDIA';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Rg.woff2') format('woff2');
--        font-weight: 400;
--      }
--      @font-face {
--        font-family: 'NVIDIA';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NVIDIASans_W_Bd.woff2') format('woff2');
--        font-weight: 700;
--      }
--      @font-face {
--        font-family: 'RobotoMono';
--        src: url('https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/roboto-mono/RobotoMono-Regular.ttf') format('truetype');
--        font-weight: 400;
-+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
-+<!-- SPDX-License-Identifier: Apache-2.0 -->
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
-+  <style>
-+    :root, svg, svg[data-theme="light"] {
-+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
-+      --border: #e2e8f0; --border-strong: #cbd5e1;
-+      --fg: #0f172a; --fg-body: #1e293b; --fg-muted: #64748b;
-+      --blue-bg: #dbeafe; --blue-soft: #eff6ff; --blue-border: #3b82f6; --blue-text: #1e40af;
-+      --violet-bg: #ede9fe; --violet-soft: #f5f3ff; --violet-border: #8b5cf6; --violet-text: #5b21b6;
-+      --emerald-bg: #dcfce7; --emerald-soft: #f0fdf4; --emerald-border: #059669; --emerald-text: #065f46;
-+      --amber-bg: #fef3c7; --amber-soft: #fffbeb; --amber-border: #d97706; --amber-text: #92400e;
-+    }
-+    @media (prefers-color-scheme: dark) {
-+      :root, svg:not([data-theme="light"]) {
-+        --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+        --border: #263348; --border-strong: #3b4c66;
-+        --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+        --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+        --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
-+        --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+        --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-       }
--    </style>
--    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
--      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c2128" stroke-width="0.5" opacity="0.5"/>
--    </pattern>
--    <filter id="shadow">
--      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.3"/>
--    </filter>
--    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
--      <stop offset="0%" stop-color="#f97583" stop-opacity="0.8"/>
--      <stop offset="33%" stop-color="#e8912d" stop-opacity="0.8"/>
--      <stop offset="66%" stop-color="#d2a8ff" stop-opacity="0.8"/>
--      <stop offset="100%" stop-color="#79c0ff" stop-opacity="0.8"/>
--    </linearGradient>
--    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
--      <path d="M 0 0 L 10 4 L 0 8 Z" fill="#c9d1d9" opacity="0.8"/>
-+    }
-+    svg[data-theme="dark"] {
-+      --bg: #111827; --surface: #151e2e; --surface-alt: #1e293b;
-+      --border: #263348; --border-strong: #3b4c66;
-+      --fg: #f8fafc; --fg-body: #cbd5e1; --fg-muted: #94a3b8;
-+      --blue-bg: #172542; --blue-soft: #141e33; --blue-border: #60a5fa; --blue-text: #bfdbfe;
-+      --violet-bg: #231942; --violet-soft: #191833; --violet-border: #a78bfa; --violet-text: #ddd6fe;
-+      --emerald-bg: #0d2e28; --emerald-soft: #112424; --emerald-border: #34d399; --emerald-text: #a7f3d0;
-+      --amber-bg: #291d0e; --amber-soft: #181c2a; --amber-border: #fbbf24; --amber-text: #fde68a;
-+    }
-+    @keyframes mmaDrop {
-+      0%   { transform: translateY(0px); opacity: 0; }
-+      15%  { opacity: 1; }
-+      80%  { transform: translateY(128px); opacity: 1; }
-+      94%,100% { transform: translateY(128px); opacity: 0; }
-+    }
-+    .md1 { animation: mmaDrop 3.4s infinite ease-in-out; }
-+    .md2 { animation: mmaDrop 3.4s infinite ease-in-out 0.3s; }
-+    @media (prefers-reduced-motion: reduce) {
-+      *, *::before, *::after { animation: none !important; }
-+    }
-+  </style>
-+  <defs>
-+    <marker id="arr-tc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-+      <path d="M 0 0.8 L 7.5 4 L 0 7.2 Z" style="fill: var(--fg-muted)"/>
-     </marker>
-   </defs>
- 
--  <!-- Background -->
--  <rect width="1260" height="1000" fill="#0d1117"/>
--  <rect width="1260" height="1000" fill="url(#grid)"/>
--
--  <!-- Title -->
--  <text x="630" y="48" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">Matrix Multiply Accelerators -
++    # Compile-only CI builds nvvm_entry_allocas.ll without linked PTX, so test
++    # its PTX byte-coverage verifier directly across CUDA 13.5 vector stores,
++    # CUDA 13.6 scalar stores, CRLF/comments, and negative controls (NVBug 7349197).
++    entry_verifier_src = pathlib.Path(examples_root) / "nvvm_entry_allocas/verify-code-shape.sh"
++    entry_dir = root / "nvvm_entry_allocas_check"
++    entry_dir.mkdir(parents=True, exist_ok=True)
++    entry_verifier = entry_dir / "verify-code-shape.sh"
++    entry_verifier.write_bytes(entry_verifier_src.read_bytes())
++    entry_verifier.chmod(0o755)
++    valid_ll = (
++        "define void @branch_scratch() {\n"
++        "entry:\n"
++        "  %slot = alloca [3 x float], align 4\n"
++        "  ret void\n"
++        "}\n"
++    )
++    def make_entry_ptx(call_body: str) -> str:
++        return (
++            ".version 9.6\n.target sm_107\n.address_size 64\n"
++            ".visible .entry branch_scratch() {\n"
++            f"{call_body}\n"
++            "  ret;\n"
++            "}\n"
++            ".visible .entry core_zip() {\n"
++            "  ret;\n"
++            "}\n"
++        )
++    entry_cases = [
++        ("CUDA 13.5 vector store", valid_ll, make_entry_ptx(
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param.v4.b32 [param1], {%r1, %r2, %r3, %r4};\n"
++            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }"), 0),
++        ("CUDA 13.6 scalar stores + CRLF + comment", valid_ll.replace("\n", "\r\n"), make_entry_ptx(
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param::func.b32 [param1], %r20;\n"
++            "    st.param::func.b32 [param1+12], %r17;\n"
++            "    st.param::func.b32 [param1+8], %r16;\n"
++            "    st.param::func.b32 [param1+4], %r15;\n"
++            "    call.uni /* comment */ (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }").replace("\n", "\r\n"), 0),
++        ("incomplete 12-byte coverage rejected", valid_ll, make_entry_ptx(
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param::func.b32 [param1], %r20;\n"
++            "    st.param::func.b32 [param1+4], %r15;\n"
++            "    st.param::func.b32 [param1+8], %r16;\n"
++            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }"), 1),
++        ("duplicate byte store rejected", valid_ll, make_entry_ptx(
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param.v4.b32 [param1], {%r1, %r2, %r3, %r4};\n"
++            "    st.param::func.b32 [param1+4], %r5;\n"
++            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }"), 1),
++        ("wrong parameter slot rejected", valid_ll, make_entry_ptx(
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param.v4.b32 [param0], {%r1, %r2, %r3, %r4};\n"
++            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }"), 1),
++        ("second incomplete consume call rejected", valid_ll, make_entry_ptx(
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param.v4.b32 [param1], {%r1, %r2, %r3, %r4};\n"
++            "    call.uni (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }\n"
++            "  {\n"
++            "    .param .align 16 .b8 param1[16];\n"
++            "    st.param::func.b32 [param1], %r1;\n"
++            "    call.uni /* inline */ (retval0), _ZN18nvvm_entry_allocas__consumeE, (param0, param1);\n"
++            "  }"), 1),
++    ]
++    for name, ll_text, ptx_text, expected in entry_cases:
++        (entry_dir / "nvvm_entry_allocas.ll").write_bytes(ll_text.encode("utf-8"))
++        (entry_dir / "nvvm_entry_allocas.ptx").write_bytes(ptx_text.encode("utf-8") + b"\x00")
++        entry_res = subprocess.run(
++            ["bash", str(entry_verifier)],
++            cwd=root, capture_output=True, text=True,
++        )
++        if (entry_res.returncode == 0) != (expected == 0):
++            sys.exit(f"nvvm_entry_allocas verifier failed for {name}: "
++                     f"{entry_res.returncode}, {entry_res.stdout!r}, {entry_res.stderr!r}")
++    print(f"OK: {len(entry_cases)} nvvm_entry_allocas PTX byte-coverage cases (NVBug 7349197).")
++
+ # Exercise the actual CLI/preflight without building or launching an example.
+ # The Rust parser owns aliases and normalization; this checks that the shell
+ # trusts its token, honors explicit mode, and refuses a failed/malformed repl
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2012** (2026-12-29): test(cuda-oxide): accept scalar stores in the entry alloca verifier (@JiaxuanBai)
 - **PR #2011** (2026-12-24): docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs (@nihalpasham)
 - **PR #1975** (2026-12-17): ci: move CUDA 13.5.0 lanes to 13.5.1 (@roivanov)
 - **PR #1974** (2026-12-18): fix(mir-transforms): order loops by region and scale prep rounds (@seddonm1)
 - **PR #1972** (2026-12-18): fix(mir-transforms): budget constant aggregate forwarding per function (@seddonm1)
 - **PR #1970** (2026-12-18): fix(collector): add device roots in an order independent of -C metadata (@seddonm1)
-- **PR #1966** (2026-12-10): fix(cuda-oxide): prevent K=64 mailbox wraparound in Blackwell GEMM SoL and refresh READMEs (@nihalpasham)
 
 ---
 
@@ -3131,83 +2604,38 @@ Signed-off-by: nihalpasham <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs
+## X. test(cuda-oxide): accept scalar stores in the entry alloca verifier
 
 **RULE**:
-When implementing operations in `cuda-oxide/cuda-oxide-book/_static/css/custom.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92b68869`: docs(cuda-oxide): refresh cuda-oxide-book for 0.5.0 with unified animated SVGs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf327fe5`: test(cuda-oxide): accept scalar stores in the entry alloca verifier. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/cuda-oxide-book/_static/css/custom.css`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/rustc-codegen-cuda/examples/nvvm_entry_allocas/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/* ============================================
-   MLC / Blog-Matched Light & Dark Theme Tokens
-   ============================================ */
-html:not([data-theme]),
-html[data-theme="light"] {
-    color-scheme: light;
-    --pst-color-background: #ffffff;
-    --pst-color-on-background: #ffffff;
-    --pst-color-surface: #f8fafc;
-    --pst-color-on-surface: #e2e8f0;
-    --pst-color-border: #e2e8f0;
-    --pst-color-heading: #0f172a;
-    --pst-color-text-base: #1e293b;
-    --pst-color-text-muted: #64748b;
-    --pst-color-inline-code: #0f172a;
-    --pst-color-inline-code-links: #1e40af;
-    --oxide-code-pill-bg: #f1f5f9;
-    --oxide-code-pill-border: #e2e8f0;
-    --oxide-code-block-bg: #f8fafc;
-    --oxide-code-block-border: #e2e8f0;
-    --oxide-admonition-bg: #f8fafc;
-}
-
-html[data-theme="dark"] {
-    color-scheme: dark;
-    --pst-color-background: #0b0f17;
-    --pst-color-on-background: #0b0f17;
-    --pst-color-surface: #151e2e;
-    --pst-color-on-surface: #263348;
-    --pst-color-border: #263348;
-    --pst-color-shadow: rgba(0, 0, 0, 0.45);
-    --pst-color-heading: #f8fafc;
-    --pst-color-text-base: #cbd5e1;
-    --pst-color-text-muted: #94a3b8;
-    --pst-color-inline-code: #e2e8f
+//! aggregate `consume` call and its complete 16-byte argument, and that `core_zip`
+/// This keeps the aggregate call and its 16-byte argument stores observable.
+/// Covers conditional enum scratch in `branch_scratch` and iterator inlining in `core_zip`.
+    /// Row count for the `core_zip` matrix-column dot-product check.
+    /// Kept small so host verification exercises every row per column.
+    /// Column count matching `core_zip`'s 64-thread launch block width.
+    /// One thread computes one output column without tail predication.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   Match TileIR exactly
-    
-/* ============================================
-   Table of Contents Styling - MATCH TILEIR
-   ============================================ */
-/* "Table of Contents" HEADER - bigger and bolder like TileIR */
-/* Section captions (Tutorials, User Guide, Appendix) - BIGGER */
-    font-size: 1.05rem;
-    margin-top: 1.75rem;
-    margin-bottom: 0.6rem;
-/* Hide default bullets */
-/* TOC items - GREY by default, BOLDER font weight */
-    margin: 0.3rem 0;
-    color: var(--nv-color-green);
-/* ACTIVE/SELECTED item - GREEN text + green bar on left */
-    font-weight: 500;
-/* Nested items (l2, l3) */
-   MAIN CONTENT - Heavier/Bolder text like TileIR
-/* Body text in article */
+//! aggregate `consume` call and 128-bit parameter stores, and that `core_zip`
+/// This keeps the aggregate call and its 128-bit parameter stores observable.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92b68869` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf327fe5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

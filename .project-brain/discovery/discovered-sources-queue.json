@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T10:02:30.786Z",
+  "updated_at": "2026-12-29T10:41:11.375Z",
   "stats": {
-    "total_discovered": 23980,
-    "approved_pending_harvest": 22816,
+    "total_discovered": 23985,
+    "approved_pending_harvest": 22821,
     "harvested_count": 0,
     "rejected_count": 1164,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22784,
+      "COMMUNITY_AND_EXPERT": 22789,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 272,
       "ENGINEERING_BLOGS": 16,
@@ -519444,6 +519444,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rehypejs-rehype-learnings.md",
         "fileName": "rehypejs-rehype-learnings.md"
+      }
+    },
+    "SRC-C4FCC37A956C": {
+      "id": "SRC-C4FCC37A956C",
+      "url": "https://nvidia.github.io/libnvidia-container/gpgkey",
+      "title": "https://nvidia.github.io/libnvidia-container/gpgkey",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:41:09.958Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-42DECF527BE8": {
+      "id": "SRC-42DECF527BE8",
+      "url": "https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list",
+      "title": "https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:41:10.238Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-1FB05870CE48": {
+      "id": "SRC-1FB05870CE48",
+      "url": "https://#deb",
+      "title": "https://#deb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:41:10.515Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-ED0AA94695D5": {
+      "id": "SRC-ED0AA94695D5",
+      "url": "https://#g",
+      "title": "https://#g",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:41:10.826Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
+      }
+    },
+    "SRC-B5676FCCC9DF": {
+      "id": "SRC-B5676FCCC9DF",
+      "url": "https://github.com/oracle-devrel/oracle-ai-developer-hub/blob/main/README.md",
+      "title": "https://github.com/oracle-devrel/oracle-ai-developer-hub/blob/main/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T10:41:11.375Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
+        "fileName": "oracle-devrel-oracle-ai-developer-hub-learnings.md"
       }
     }
   }

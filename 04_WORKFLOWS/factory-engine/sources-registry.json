@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T10:17:24.657Z",
-    "lastVerified": "2026-12-29T10:17:24.657Z",
+    "lastChecked": "2026-12-29T10:41:02.942Z",
+    "lastVerified": "2026-12-29T10:41:02.942Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T09:21:31.267Z",
+    "lastChecked": "2026-12-29T10:40:53.126Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T09:21:31.267Z"
+    "lastVerified": "2026-12-29T10:40:53.126Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1475,9 +1475,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-28T01:46:12.655Z",
+    "lastChecked": "2026-12-29T10:40:45.656Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-28T01:46:12.655Z"
+    "lastVerified": "2026-12-29T10:40:45.656Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -2095,22 +2095,21 @@
     "lastVerified": "2026-12-28T03:59:55.064Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T02:03:19.706Z",
-    "lastVerified": "2026-12-29T02:03:19.706Z",
+    "lastChecked": "2026-12-29T10:40:52.704Z",
+    "lastVerified": "2026-12-29T10:40:52.704Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "ce7a8a64925ba76f762b22f2692fd28b0254d2753b957bbbd6f906669d2d3001",
+    "contentHash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ebf6ac9a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -5127,11 +5126,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nvidia-cuda-rust": {
-    "name": "cuda-rust",
+    "name": "NVIDIA/cuda-rust",
     "officialUrl": "https://github.com/NVIDIA/cuda-rust",
-    "lastChecked": "2026-12-27T08:20:10.744Z",
-    "revisionIdentifier": "92b68869",
-    "lastVerified": "2026-12-27T08:20:10.744Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T10:40:43.011Z",
+    "lastVerified": "2026-12-29T10:40:43.011Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nvidia-cuda-rust",
+    "contentHash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7218,11 +7227,21 @@
     "lastVerified": "2026-12-27T22:25:27.156Z"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-ai-developer-hub",
+    "name": "oracle-devrel/oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "lastChecked": "2026-12-27T22:25:34.435Z",
-    "revisionIdentifier": "b93959d2",
-    "lastVerified": "2026-12-27T22:25:34.435Z"
+    "sourceType": "github",
+    "technology": "Jupyter Notebook",
+    "lastChecked": "2026-12-29T10:40:55.930Z",
+    "lastVerified": "2026-12-29T10:40:55.930Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+    "contentHash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zenbu-labs-terminal-browser": {
     "name": "zenbu-labs/terminal-browser",
@@ -10311,5 +10330,19 @@
     "lastChecked": "2026-12-29T10:17:04.926Z",
     "revisionIdentifier": "aea67902",
     "lastVerified": "2026-12-29T10:17:04.926Z"
+  },
+  "syntax-tree-hast-util-to-html": {
+    "name": "hast-util-to-html",
+    "officialUrl": "https://github.com/syntax-tree/hast-util-to-html",
+    "lastChecked": "2026-12-29T10:40:40.652Z",
+    "revisionIdentifier": "a28501a8",
+    "lastVerified": "2026-12-29T10:40:40.652Z"
+  },
+  "kitlangton-hex": {
+    "name": "Hex",
+    "officialUrl": "https://github.com/kitlangton/Hex",
+    "lastChecked": "2026-12-29T10:40:43.101Z",
+    "revisionIdentifier": "3e300721",
+    "lastVerified": "2026-12-29T10:40:43.101Z"
   }
 }

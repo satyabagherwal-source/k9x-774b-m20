@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T10:17:31.564Z",
+  "last_updated": "2026-12-29T10:41:12.666Z",
   "total_records": 4979,
   "domains": {
     "A": {
@@ -11083,10 +11083,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "a15dcc62ee932c6da860faa963a5d2426ae596986a9afa6a8044644a9018bb16",
-      "created_at": "2026-12-29T05:57:30.223Z"
+      "content_hash": "32110d3b553b11981a307eca9a5c9ba1d2503f99a2509efc0a18de39d9939818",
+      "created_at": "2026-12-29T10:40:55.462Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -13707,8 +13707,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "0f954203c55081d5ad264b9a601ab6fb2d9fa9cfe57bf6fac93ba643db987da7",
-      "created_at": "2026-12-24T14:28:26.918Z"
+      "content_hash": "7750091235fe34d705663b08481d8141c2d79738518f035df7845df7636283e8",
+      "created_at": "2026-12-29T10:40:46.571Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -13743,8 +13743,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "eb200a58ef723f1895b4f86f8693b6ca028fe20c16587a1bf2df7159bffff8ea",
-      "created_at": "2026-12-24T14:28:46.017Z"
+      "content_hash": "9d840652a3b972f938572cec036ebb836603c20a51a0242997b8c938feacbad6",
+      "created_at": "2026-12-29T10:41:04.644Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -26501,8 +26501,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "c0220a16a74315407c79f8369e385ab975652893bf3263be49c9e10605a57ab3",
-      "created_at": "2026-12-28T18:13:12.873Z"
+      "content_hash": "30d011bbb55661e16022038f40be9328933ed67966764589a0d6ab3041720e05",
+      "created_at": "2026-12-29T10:41:07.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -49646,8 +49646,8 @@
       "title": "Technical Construction Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oracle-devrel-oracle-ai-developer-hub-technical-construction-intelligence-oracle.md",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "content_hash": "8a02dab317bc6aacd6a8d6009f85ba50bbc7a7711efd35e0a422f1a2d6cdfb39",
-      "created_at": "2026-12-09T08:15:53.863Z"
+      "content_hash": "877dd18bafd3d8ef1175df8fd54d4a7e3aab77b989e050377bddce467b52f3e6",
+      "created_at": "2026-12-29T10:40:59.543Z"
     },
     "domain_intelligence-technical-construction-intelligence-oracle-devrel-oracle-ai-developer-hub-learni": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oracle-devrel-oracle-ai-developer-hub-learni",
@@ -49655,8 +49655,8 @@
       "title": "Technical Construction Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oracle-devrel-oracle-ai-developer-hub-learnings-technical-construction-intellige.md",
       "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
-      "content_hash": "bd6527427ddd0f7448ec8bc41a3efadfa367e50d9b6c5559a2bfb4d2433da3c7",
-      "created_at": "2026-11-27T06:15:00.227Z"
+      "content_hash": "db6e6760b3769b07ea0354aa48d7d3133606ffb5b3e4313f33e2ff54c36e215d",
+      "created_at": "2026-12-29T10:41:12.666Z"
     },
     "DOM-H-BDBEDA9A": {
       "record_id": "DOM-H-BDBEDA9A",

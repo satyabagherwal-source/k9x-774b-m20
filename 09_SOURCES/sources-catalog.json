@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "ebf6ac9a",
+    "sourceVersion": "44463bf7",
     "license": "Apache-2.0",
-    "contentHash": "ce7a8a64925ba76f762b22f2692fd28b0254d2753b957bbbd6f906669d2d3001",
-    "lastHarvestedAt": "2026-12-28T18:12:57.400Z",
+    "contentHash": "f4755bd109b98743dfdbaf6a3c411ee96d51d73eed96e453aa67e2c6f337dd33",
+    "lastHarvestedAt": "2026-12-29T10:40:54.407Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "92b68869",
+    "sourceVersion": "bf327fe5",
     "license": "Apache-2.0",
-    "contentHash": "d688254d9e099240594de7b1837affe1b532471fb1683a8c7cf16983e402de65",
-    "lastHarvestedAt": "2026-12-24T14:28:25.935Z",
+    "contentHash": "cc1c2c94107fef3d88a8a595a7ecadfc4a015ff857ecce15a4f1664ad9c4e46f",
+    "lastHarvestedAt": "2026-12-29T10:40:45.508Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "b93959d2",
+    "sourceVersion": "47aef70e",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
-    "lastHarvestedAt": "2026-12-21T23:18:17.461Z",
+    "contentHash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
+    "lastHarvestedAt": "2026-12-29T10:40:58.422Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

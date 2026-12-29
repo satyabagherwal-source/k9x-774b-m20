@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T10:17:32.489Z",
+  "last_updated": "2026-12-29T10:41:13.477Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T10:02:32.898Z",
@@ -148,7 +148,7 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-28T18:13:10.616Z",
+      "processed_at": "2026-12-29T10:41:05.558Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1003,7 +1003,7 @@
       "staged_for_review": 1
     },
     "nvidia-cuda-rust-learnings.md": {
-      "processed_at": "2026-12-24T14:28:43.733Z",
+      "processed_at": "2026-12-29T10:41:03.308Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4028,7 +4028,7 @@
       "staged_for_review": 1
     },
     "oracle-devrel-oracle-ai-developer-hub-learnings.md": {
-      "processed_at": "2026-12-21T23:18:26.409Z",
+      "processed_at": "2026-12-29T10:41:08.043Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5463,7 +5463,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14574,
+  "total_dossiers_evaluated": 14577,
   "total_canonical_promoted": 1270,
-  "total_staged_for_review": 10795
+  "total_staged_for_review": 10798
 }
