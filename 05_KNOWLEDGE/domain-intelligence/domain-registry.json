@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T00:39:52.742Z",
+  "last_updated": "2026-12-29T00:54:50.681Z",
   "total_records": 4958,
   "domains": {
     "A": {
@@ -10728,8 +10728,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0d1b83cb16858ea1c3a68267b1a6e1b501295de9f71a30cf5d9ba8ac2bbc4b3b",
-      "created_at": "2026-12-28T23:13:13.421Z"
+      "content_hash": "1275b025645d3d527714646e521745eb907019ea2cd1470c6a9ddb24767e6853",
+      "created_at": "2026-12-29T00:54:50.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -19111,8 +19111,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "36db5c4d56bf44d758d05741f01d779d4463e216585632694c43a9ad73cec631",
-      "created_at": "2026-12-24T14:14:22.259Z"
+      "content_hash": "136d5c06056a38cdb95919a3b15b569b2daa923ebe9b8e183d6a22019f97f211",
+      "created_at": "2026-12-29T00:54:33.741Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -19180,8 +19180,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "8abc9840f78c15fd8290d00a05c5e31d398dc0cc76067e9b20e4fd27e9bc76e2",
-      "created_at": "2026-12-24T14:14:40.584Z"
+      "content_hash": "3ae5df24c7cc25976d2fbcaff39fc467e30e576bf194ead4d19088622a97ab8e",
+      "created_at": "2026-12-29T00:54:47.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -43301,8 +43301,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "80db08501f8af3446a1517b391fc7b18f10c49a17e97d633a08144c54bdb03a4",
-      "created_at": "2026-12-27T14:39:26.447Z"
+      "content_hash": "9d22872f1eb3c565896b58636819c34c2a9dff7227fa93098b136684067565e5",
+      "created_at": "2026-12-29T00:54:28.628Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -43310,8 +43310,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "a3cfd64fdebb11d17cda92e434cb59e7457dd48c9ae2b9eac9058b5b813f8ed1",
-      "created_at": "2026-12-27T14:40:22.832Z"
+      "content_hash": "bf3bf473601cb2dfeaedbb5fde61f5871b5963aac410f64cb15e69e10e012a7e",
+      "created_at": "2026-12-29T00:54:39.563Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",

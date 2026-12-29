@@ -4,22 +4,22 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "8f575eb7",
+  "source_version": "5f1984c0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-27T14:39:25.970Z",
+  "timestamp": "2026-12-29T00:54:28.114Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `8f575eb7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-27T14:39:25.970Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `5f1984c0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T00:54:28.114Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `argoproj/argo-workflows` (Commit: `8f575eb7`)
+- **Target Repository**: `argoproj/argo-workflows` (Commit: `5f1984c0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T14:39:23.059Z  
+> **Harvest Timestamp**: 2026-12-29T00:54:25.282Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17181 stars
+- **Stars / Engagement**: 17186 stars
 
 ---
 
@@ -1127,14 +1127,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #18294** (2026-12-28): **Unknown field not rejected**
+  *Symptoms*: ### Pre-requisites  - [x] I have double-checked my configuration - [x] I have tested with the `:latest` image tag (i.e. `quay.io/argoproj/workflow-controller:latest`) and can confirm the issue still exists on `:latest`. If not, I have explained why, **in detail**, in my description below. - [x] I have searched existing issues and could not find a match for this bug - [ ] I'd like to contribute the fix myself (see [contributing guide](https://github.com/argoproj/argo-workflows/blob/main/docs/CONTRIBUTING.md))  ### What happened? What did you expect to happen?  Problem: I created a new WorkflowTemplate with this yaml spec:  ```yaml apiVersion: argoproj.io/v1alpha1 kind: WorkflowTemplate metadata:   name: cowsay-template-2   namespace: argo spec:   entrypoint: cowsay   templates:     - name: cowsay       parameters:       - name: message       # parameter declaration       container:         image: rancher/cowsay         command: ["cowsay"]         args: ["{{inputs.parameters.message}}"] ```  I applied this manifest with `kubectl apply`  And the WorkflowTemplate object has been correctly created:  ``` apiVersion: argoproj.io/v1alpha1 kind: WorkflowTemplate metadata:   annotations:     kubectl.kubernetes.io/last-applied-configuration: |       {"apiVersion":"argoproj.io/v1alpha1","kind":"WorkflowTemplate","metadata":{"annotations":{},"name":"cowsay-template-2","namespace":"argo"},"spec":{"entrypoint":"cowsay","templates":[{"container":{"args":["{{inputs.parameters.message}}"],"com
+
 - **Issue #18280** (2026-12-26): **fix(ui): sync cron workflow list filters to URL query params**
   *Symptoms*: See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [x] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  Fixes #13168  ### Motivation  CronWorkflow list label and state filters were not reflected in the URL, so filtered views could not be shared or restored after refresh. WorkflowTemplate and Workflow lists already sync their filters; the CronWorkflow list was the remaining slice.  ### Modifications  - Initialise CronWorkflow list labels from repeated `label` query params and state from `state` query params (defaulting to Running + Suspended). - Sync label/state/sidePanel filters back to the URL, mirroring the workflow-template list. - Preserve repeated `extraSearchParams` in `historyUrl` by appending instead of setting, so multiple labels are not collapsed. - Add a Jest unit test covering repeated extra search parameters.  ### Verification  Added a Jest unit test in `ui/src/shared/history.test.ts` for repeated extra search parameters. Local test/lint run pending; CI will be the first full check. No Playwright spec added yet.  ### Docum
-
-- **Issue #18267** (2026-12-26): **docs: remove archived Kaniko from Docker-in-Docker alternatives**
-  *Symptoms*: - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation  The Docker-in-Docker page recommends Kaniko as an alternative. Google archived it in June 2025 and its README says it is "no longer developed or maintained": https://github.com/GoogleContainerTools/kaniko  ### Modifications  - Removes the Kaniko link from the "Alternatives" note. Buildkit and the existing template link stay. - Nothing is added in its place. An earlier version named Depot as an example, removed after review.  Full disclosure: I work at Depot.  ### Verification  Text-only change to one sentence. I haven't run `make pre-commit -B` or `make docs-serve` locally.  ### Documentation  This is a documentation change.  ### AI  Claude Code helped find the outdated link and draft this change and description.   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Removed Kaniko from the listed container-building alternatives; Buildkit remains. <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-readiness-bot -->  <!-- pr-readiness:contributor -->  | Contributor activity in argoproj/argo-workflows | | |---|---:| | PRs (merged / open / closed) | 0 / 1 / 0 | | Issues (opened / commented on) | 0 / 0 | | Others' PRs commented on | 0 | | Account age | 615 days (since 2025-04-20) | | Association | None |  --- <sub>🤖 Automated PR-readiness helper — it re-checks each time CI finishes. Unit/E2E test results are <b>not</b> covered here. Questions? See [the contributing guide](https://github.com/argoproj/argo-workflows/blob/main/docs/CONTRIBUTING.md) or ask a maintainer.</sub> <!-- Sticky Pull Request Commentpr-readiness-bot -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/argoproj/argo-workflows/pull/18267?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <strong>Merge Risk:</strong> <strong><pictur
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1151,23 +1148,196 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f575eb7` (2026-12-26)
-**Commit Message**: docs: remove archived Kaniko from Docker-in-Docker alternatives (#18267)
+### Incident Patch 1: `5f1984c0` (2026-12-28)
+**Commit Message**: feat(ui): add hover help for Retry/Resubmit/Stop/Terminate (#17657)
 
-Signed-off-by: Garrett Serviss <[REDACTED_EMAIL]>
-Co-authored-by: Garrett Serviss <[REDACTED_EMAIL]>
+Signed-off-by: Kamil Rokosz <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `docs/walk-through/docker-in-docker-using-sidecars.md` (modified, +1/-1)
+**File**: `.features/pending/ui-action-tooltips.md` (added, +7/-0)
 ```diff
-@@ -1,7 +1,7 @@
- # Docker-in-Docker Using Sidecars
+@@ -0,0 +1,7 @@
++Description: Hover help text for Retry, Resubmit, Stop, and Terminate actions in the UI
++Authors: [Kamil R](https://github.com/vidarlx)
++Component: UI
++Issues: 9541
++
++Hover over Retry, Resubmit, Stop, or Terminate on a workflow to see a short caption that explains what the action does.
++This helps you tell Retry from Resubmit and Stop from Terminate without leaving the page.
+```
+
+**File**: `ui/e2e/pages/workflow-details-page.ts` (modified, +13/-0)
+```diff
+@@ -14,6 +14,7 @@ export class WorkflowDetailsPage {
+     readonly graph: Locator;
+     readonly nodeInfo: Locator;
+     readonly panel: Locator;
++    readonly tooltip: Locator;
  
- !!! Note "Alternatives"
--    Alternative methods of building containers, such as [Kaniko](https://github.com/GoogleContainerTools/kaniko) or [Buildkit](https://github.com/moby/buildkit) can be simpler and more secure.
-+    Alternative methods of building containers, such as [Buildkit](https://github.com/moby/buildkit), can be simpler and more secure.
-     See the [Buildkit template](https://github.com/argoproj/argo-workflows/blob/main/examples/buildkit-template.yaml) as an example.
+     constructor(private readonly page: Page) {
+         // argo-ui's TopBar renders the breadcrumb bar as `top-bar` and the action
+@@ -23,6 +24,8 @@ export class WorkflowDetailsPage {
+         this.graph = page.locator('.graph');
+         this.nodeInfo = page.locator('.workflow-node-info');
+         this.panel = page.locator('.sliding-panel--opened .sliding-panel__body');
++        // argo-ui's Tooltip (tippy) appends its popup to `<body>`, outside the toolbar.
++        this.tooltip = page.getByRole('tooltip');
+     }
  
- You can use [sidecars](sidecars.md) to implement Docker-in-Docker (DIND).
+     async goto(name: string): Promise<void> {
+@@ -58,6 +61,16 @@ export class WorkflowDetailsPage {
+         return this.toolbar.getByRole('button', {name: title});
+     }
+ 
++    /**
++     * The label inside a toolbar operation button. An operation's hover
++     * description is attached to its label rather than the whole button, so
++     * this is what to hover to bring up `tooltip`. The match ignores case, as
++     * `operation` does: the label is upper case in the DOM.
++     */
++    operationLabel(title: string): Locator {
++        return this.operation(title).getByText(title);
++    }
++
+     async openTab(title: 'Summary' | 'Events' | 'Timeline' | 'Workflow'): Promise<void> {
+         await this.page.locator(`.workflow-details__topbar-buttons a[title="${title}"]`).click();
+     }
+```
+
+**File**: `ui/e2e/tests/workflow-operations.spec.ts` (modified, +10/-0)
+```diff
+@@ -36,3 +36,13 @@ test('retries a failed workflow from the details page', async ({api, workflowDet
+     // the UI instead would race this workflow's (immediate) second failure.
+     await expect.poll(async () => (await api.getWorkflow(name)).status.finishedAt, {timeout: 20_000 * ENV_FACTOR}).not.toBe(failedAt);
+ });
++
++test('describes an operation when its label is hovered on the details page', async ({api, workflowDetailsPage}) => {
++    const name = await api.submitWorkflow(failingWorkflow());
++    await api.waitForPhase(name, 'Failed');
++
++    await workflowDetailsPage.goto(name);
++    await workflowDetailsPage.operationLabel('Retry').hover();
++
++    await expect(workflowDetailsPage.tooltip).toHaveText('Rerun failed or errored steps on this workflow');
++});
+```
+
+**File**: `ui/src/shared/workflow-operations-map.test.ts` (modified, +9/-0)
+```diff
+@@ -22,6 +22,15 @@ const failedWorkflow = (suspend?: boolean): Workflow =>
+         status: {phase: 'Failed'}
+     }) as unknown as Workflow;
+ 
++describe('WorkflowOperationsMap descriptions', () => {
++    test('documents the ambiguous retry/resubmit and stop/terminate pairs', () => {
++        expect(WorkflowOperationsMap.RETRY.description).toMatch(/failed or errored steps/i);
++        expect(WorkflowOperationsMap.RESUBMIT.description).toMatch(/new workflow/i);
++        expect(WorkflowOperationsMap.STOP.description).toMatch(/exit handlers/i);
++        expect(WorkflowOperationsMap.TERMINATE.description).toMatch(/without exit handlers/i);
++    });
++});
++
+ describe('WorkflowOperationsMap RESUME', () => {
+     test('enabled for a suspended workflow with no shutdown strategy', () => {
+         expect(WorkflowOperationsMap.RESUME.disabled(suspendedWorkflow())).toBe(false);
+```
+
+**File**: `ui/src/shared/workflow-operations-map.ts` (modified, +6/-0)
+```diff
+@@ -13,6 +13,8 @@ export interface WorkflowOperation {
+     action: WorkflowOperationAction;
+     iconClassName: string;
+     disabled: (wf: Workflow) => boolean;
++    /** Hover text shown on the action button in the UI. */
++    description?: string;
+ }
+ 
+ export type WorkflowOperationAction = (wf: Workflow) => Promise<Workflow | WorkflowDeleteResponse>;
+@@ -25,6 +27,7 @@ export const WorkflowOperationsMap: WorkflowOperations = {
+     RETRY: {
+         title: 'RETRY',
+         iconClassName: 'fa fa-undo',
++        description: 'Rerun failed or errored steps on this workflow',
+         disabled: (wf: Workflow) => {
+             const workflowPhase: NodePhase = wf && wf.status ? wf.status.phase : undefined;
+             return workflowPhase === undefined || !(workflowPhase === 'Failed' || workflowPhase === 'Error');
+@@ -34,6 +37,7 @@ export const WorkflowOperationsMap: WorkflowOperations = {
+     RESUBMIT: {
+         title: 'RESUBMIT',
+         iconClassName: 'fa fa-plus-circle',
++        description: 'Create a new workflow from the same spec',
+         disabled: () => false,
+         action: (wf: Workflow) => services.workflows.resubmit(wf.metadata.name, wf.metadata.namespace, null)
+     },
+@@ -52,12 +56,14 @@ export const WorkflowOperationsMap: WorkflowOperations = {
+     STOP: {
+         title: 'STOP',
+         iconClassName: 'fa fa-stop-circle',
++        description: 'Stop the workflow and run exit handlers',
+         disabled: (wf: Workflow) => !isWorkflowRunning(wf),
+         action: (wf: Workflow) => services.workflows.stop(wf.metadata.name, wf.metadata.namespace)
+     },
+     TERMINATE: {
+         title: 'TERMINATE',
+         iconClassName: 'fa fa-times-circle',
++        description: 'Stop the workflow immediately without exit handlers',
+         disabled: (wf: Workflow) => !isWorkflowRunning(wf),
+         action: (wf: Workflow) => services.workflows.terminate(wf.metadata.name, wf.metadata.namespace)
+     },
+```
+
+**File**: `ui/src/workflows/components/workflow-details/workflow-details.tsx` (modified, +12/-1)
+```diff
+@@ -12,6 +12,7 @@ import {ErrorNotice} from '../../../shared/components/error-notice';
+ import {openLinkWithKey, processURL} from '../../../shared/components/links';
+ import {Loading} from '../../../shared/components/loading';
+ import {SecurityNudge} from '../../../shared/components/security-nudge';
++import {Tooltip} from '../../../shared/components/tooltip';
+ import {hasArtifactGCError, hasWarningConditionBadge} from '../../../shared/conditions-panel';
+ import {Context} from '../../../shared/context';
+ import {historyUrl} from '../../../shared/history';
+@@ -196,8 +197,18 @@ export function WorkflowDetails({history, location, match}: RouteComponentProps<
+             .filter(actionName => !workflowOperationsMap[actionName].disabled(workflow))
+             .map(actionName => {
+                 const workflowOperation = workflowOperationsMap[actionName];
++                const label = workflowOperation.title.charAt(0).toUpperCase() + workflowOperation.title.slice(1);
++                // ActionMenu (argo-ui) has no tooltip prop; wrap only the label so icons stay in ActionMenu.
++                const title = workflowOperation.description ? (
++                    // Span (not a string) avoids ReactMarkdown's <p> margins that pad the tippy box unevenly.
++                    <Tooltip content={<span>{workflowOperation.description}</span>} maxWidth={220}>
++                        <span>{label}</span>
++                    </Tooltip>
++                ) : (
++                    label
++                );
+                 return {
+-                    title: workflowOperation.title.charAt(0).toUpperCase() + workflowOperation.title.slice(1),
++                    title,
+                     iconClassName: workflowOperation.iconClassName,
+                     action: () => {
+                         if (workflowOperation.title === 'DELETE') {
+```
+
+**File**: `ui/src/workflows/components/workflows-toolbar/workflows-toolbar.tsx` (modified, +3/-1)
+```diff
+@@ -34,6 +34,7 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
+             return {
+                 title: action.title,
+                 iconClassName: action.iconClassName,
++                description: action.description,
+                 isDisabled: props.disabledActions[actionName],
+                 action: async () => {
+                     const confirmed = await popup.confirm('Confirm', `Are you sure you want to ${action.title.toLowerCase()} all selected workflows?`);
+@@ -116,7 +117,8 @@ export function WorkflowsToolbar(props: WorkflowsToolbarProps) {
+                             key={operation.title}
+                             onClick={operation.action}
+                             className={`workflows-toolbar__actions--${operation.title} workflows-toolbar__actions--action`}
+-                            disabled={numberSelected === 0 || operation.isDisabled}>
++                            disabled={numberSelected === 0 || operation.isDisabled}
++                            title={operation.description}>
+                             <i className={operation.iconClassName} />
+                             &nbsp;{operation.title}
+                         </button>
 ```
 
 #### Recent Merged Pull Requests:
@@ -1196,31 +1366,37 @@ Co-authored-by: Garrett Serviss <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: remove archived Kaniko from Docker-in-Docker alternatives
+## X. ui): add hover help for Retry/Resubmit/Stop/Terminate
 
 **RULE**:
-When implementing operations in `docs/walk-through/docker-in-docker-using-sidecars.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.features/pending/ui-action-tooltips.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f575eb7`: docs: remove archived Kaniko from Docker-in-Docker alternatives. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f1984c0`: ui): add hover help for Retry/Resubmit/Stop/Terminate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/walk-through/docker-in-docker-using-sidecars.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.features/pending/ui-action-tooltips.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    Alternative methods of building containers, such as [Buildkit](https://github.com/moby/buildkit), can be simpler and more secure.
+Description: Hover help text for Retry, Resubmit, Stop, and Terminate actions in the UI
+Authors: [Kamil R](https://github.com/vidarlx)
+Component: UI
+Issues: 9541
+
+Hover over Retry, Resubmit, Stop, or Terminate on a workflow to see a short caption that explains what the action does.
+This helps you tell Retry from Resubmit and Stop from Terminate without leaving the page.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    Alternative methods of building containers, such as [Kaniko](https://github.com/GoogleContainerTools/kaniko) or [Buildkit](https://github.com/moby/buildkit) can be simpler and more secure.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f575eb7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f1984c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

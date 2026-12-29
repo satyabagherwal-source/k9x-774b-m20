@@ -22505,3 +22505,5 @@ Every entry in this ledger must capture:
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `f47553d7` | Multi-dimensional audit evidence | 2026-12-29T00:38:52.289Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `2575c15c` | Multi-dimensional audit evidence | 2026-12-29T00:38:56.439Z |
 | `learn-dom-d-416b23fb` | `project://apple-foundationdb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apple-foundationdb-learnings.md` | 2026-12-29T00:39:51.024Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `5f1984c0` | Multi-dimensional audit evidence | 2026-12-29T00:54:27.629Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `4cf3fd19` | Multi-dimensional audit evidence | 2026-12-29T00:54:32.793Z |

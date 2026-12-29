@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-EQS2",
-    "timestamp": "2026-12-26T03:39:24.050Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "986e390abfc4fb02e2f0a7b146546552806411f4a8b0623eaed4d6f4fe2c4dc2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-E9JS",
-    "timestamp": "2026-12-26T04:07:01.336Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "5181b42d5db14acb1542fee2b1c7de370c9484953d5440433a34f5b06a86fda9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-EBZK",
     "timestamp": "2026-12-26T04:07:04.496Z",
     "repository": "StarTrail-org/LEANN",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "f7737703eab650e17d0e9cc83b544d1f040fbdbc99450fd76f97c805ca98ead3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-U6NC",
+    "timestamp": "2026-12-29T00:54:27.624Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "c4f7dfa9241d140a62eb232a8c6a1ee89538b7a99b0aea1d9173ed116f881088",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-UAMS",
+    "timestamp": "2026-12-29T00:54:32.788Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "2bf189ed084e497f9e3ce9f09ae69b03646fa9babe2f647fcf890515b02f2a66",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

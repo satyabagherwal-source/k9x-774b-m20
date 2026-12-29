@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T00:38:56.448Z",
-  "total_cycles_completed": 21075,
-  "total_learnings_persisted": 21075,
-  "total_rules_promoted": 17676,
+  "last_updated": "2026-12-29T00:54:32.801Z",
+  "total_cycles_completed": 21077,
+  "total_learnings_persisted": 21077,
+  "total_rules_promoted": 17678,
   "history": [
-    {
-      "timestamp": "2026-12-27T21:39:55.488Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T21:39:57.666Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T21:54:58.783Z",
       "repository": "Cactus-Compute/whistle",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T00:38:56.448Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T00:54:27.637Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T00:54:32.801Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

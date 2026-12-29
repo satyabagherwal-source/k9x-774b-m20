@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T00:38:56.453Z",
+  "last_updated": "2026-12-29T00:54:32.805Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
-      "verified_at": "2026-12-24T14:14:21.201Z",
+      "content_hash": "2bf189ed084e497f9e3ce9f09ae69b03646fa9babe2f647fcf890515b02f2a66",
+      "verified_at": "2026-12-29T00:54:32.805Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T14:14:21.201Z"
+      "last_updated": "2026-12-29T00:54:32.805Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
-      "verified_at": "2026-12-27T14:39:25.381Z",
+      "content_hash": "c4f7dfa9241d140a62eb232a8c6a1ee89538b7a99b0aea1d9173ed116f881088",
+      "verified_at": "2026-12-29T00:54:27.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T14:39:25.381Z"
+      "last_updated": "2026-12-29T00:54:27.641Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",

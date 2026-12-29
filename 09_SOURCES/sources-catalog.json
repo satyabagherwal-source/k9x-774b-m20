@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "8f70b7c6",
+    "sourceVersion": "4cf3fd19",
     "license": "NOASSERTION",
-    "contentHash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
-    "lastHarvestedAt": "2026-12-24T14:14:21.187Z",
+    "contentHash": "2bf189ed084e497f9e3ce9f09ae69b03646fa9babe2f647fcf890515b02f2a66",
+    "lastHarvestedAt": "2026-12-29T00:54:32.793Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "8f575eb7",
+    "sourceVersion": "5f1984c0",
     "license": "Apache-2.0",
-    "contentHash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
-    "lastHarvestedAt": "2026-12-27T14:39:25.369Z",
+    "contentHash": "c4f7dfa9241d140a62eb232a8c6a1ee89538b7a99b0aea1d9173ed116f881088",
+    "lastHarvestedAt": "2026-12-29T00:54:27.629Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {

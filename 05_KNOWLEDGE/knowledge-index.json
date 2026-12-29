@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T00:39:52.742Z",
+  "last_updated": "2026-12-29T00:54:51.537Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42157,
+  "total_items": 42162,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d1b83cb16858ea1c3a68267b1a6e1b501295de9f71a30cf5d9ba8ac2bbc4b3b",
+      "content_hash": "1275b025645d3d527714646e521745eb907019ea2cd1470c6a9ddb24767e6853",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T23:13:13.421Z"
+      "persisted_at": "2026-12-29T00:54:50.681Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f67cf9e4e62227a2c241562493c95ce9380145ae9be982271ab2589edf7f6e95",
+      "content_hash": "3e72f659002f2a577a59658c044c4ec7a5158baf965d0d9cfaa50149cef3d4c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T23:13:13.821Z"
+      "persisted_at": "2026-12-29T00:54:51.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d09013d0c925cc61039f4fe4b38b11ce16eb5df0c37a53b75ea29f4ceb6f8b49",
+      "content_hash": "f99aff548ad77c5b7232a4d9e7e5702356f85e1738a7684c293957726c9a6949",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T23:13:14.193Z"
+      "persisted_at": "2026-12-29T00:54:51.537Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "8f575eb7",
-      "content_hash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
+      "source_version": "5f1984c0",
+      "content_hash": "c4f7dfa9241d140a62eb232a8c6a1ee89538b7a99b0aea1d9173ed116f881088",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212564,6 +212564,11 @@
           "number": 16166,
           "title": "remove archived Kaniko from Docker-in-Docker alternatives",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16345,
+          "title": "add hover help for Retry/Resubmit/Stop/Terminate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212571,7 +212576,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T14:39:24.842Z",
+      "verified_at": "2026-12-29T00:54:27.002Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212625,10 +212630,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "8f575eb7",
-      "content_hash": "4e3ffd03f41c16c16f5b0fb4f73600c44ba0afb18b4780a9aeee74e5cccbc919",
+      "source_version": "5f1984c0",
+      "content_hash": "97e4398c680991fa80b07c7f7244736b1b7071fbf0a01b632903808722ebe0cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:39:26.963Z"
+      "persisted_at": "2026-12-29T00:54:29.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212674,9 +212679,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c0d5ea11b2e46058d2e15230bd31d05654fbcd900f7f646c99d0a8dd369f276",
+      "content_hash": "3ab4c4cff944c6443616b1937aa6bc60cdf9675b8abdac6440bb15b54c4ad650",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T14:40:23.305Z"
+      "persisted_at": "2026-12-29T00:54:40.095Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -245312,8 +245317,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "8f70b7c6",
-      "content_hash": "909ef8b054fac5a92e9ad1524d59c3562912f4aa7112fd62db75fc9802ebce31",
+      "source_version": "4cf3fd19",
+      "content_hash": "2bf189ed084e497f9e3ce9f09ae69b03646fa9babe2f647fcf890515b02f2a66",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -245451,6 +245456,11 @@
           "number": 15522,
           "title": "[BTS-2566] Fix growth detection in wal_cleanup test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16346,
+          "title": "Install AWS CLI v2 in the build and test images",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245458,7 +245468,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T14:14:20.651Z",
+      "verified_at": "2026-12-29T00:54:32.237Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245500,10 +245510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "8f70b7c6",
-      "content_hash": "36db5c4d56bf44d758d05741f01d779d4463e216585632694c43a9ad73cec631",
+      "source_version": "4cf3fd19",
+      "content_hash": "136d5c06056a38cdb95919a3b15b569b2daa923ebe9b8e183d6a22019f97f211",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T14:14:22.259Z"
+      "persisted_at": "2026-12-29T00:54:33.741Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -245512,10 +245522,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "8f70b7c6",
-      "content_hash": "9549489b46511971c4b3cebcadf1f4bf9d7757888bd67aac1c55836e193ab56f",
+      "source_version": "4cf3fd19",
+      "content_hash": "a6aaf26f01c91049bff2c45797af7419f6cbf71d2dc826be09cf507ba1c546a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T14:14:22.691Z"
+      "persisted_at": "2026-12-29T00:54:34.276Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -245561,9 +245571,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8abc9840f78c15fd8290d00a05c5e31d398dc0cc76067e9b20e4fd27e9bc76e2",
+      "content_hash": "3ae5df24c7cc25976d2fbcaff39fc467e30e576bf194ead4d19088622a97ab8e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-24T14:14:40.584Z"
+      "persisted_at": "2026-12-29T00:54:47.445Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -245573,9 +245583,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "16d4f9643184fdd15a8fce041060e0dc78b406b21d8ecd40fcfdffdf510ba6d8",
+      "content_hash": "59b9500498534b9d80ba395fb32d78e73f7d2bef6053c0ced69a7d43dff5924d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-24T14:14:41.000Z"
+      "persisted_at": "2026-12-29T00:54:47.904Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -355671,10 +355681,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "8f575eb7",
-      "content_hash": "80db08501f8af3446a1517b391fc7b18f10c49a17e97d633a08144c54bdb03a4",
+      "source_version": "5f1984c0",
+      "content_hash": "9d22872f1eb3c565896b58636819c34c2a9dff7227fa93098b136684067565e5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T14:39:26.447Z"
+      "persisted_at": "2026-12-29T00:54:28.628Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -355696,9 +355706,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3cfd64fdebb11d17cda92e434cb59e7457dd48c9ae2b9eac9058b5b813f8ed1",
+      "content_hash": "bf3bf473601cb2dfeaedbb5fde61f5871b5963aac410f64cb15e69e10e012a7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T14:40:22.832Z"
+      "persisted_at": "2026-12-29T00:54:39.563Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -588667,13 +588677,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7ZEO-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UO2H-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d27abda5c698e4895c77ea9d762d01b2bb29b5aeafceea28eb1ee112ebfd224d",
+      "content_hash": "a3d644cf3a149b1be78a31052b389ecd54da7e662b0b0c6a4a3731ec866df90a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T23:13:12.961Z"
+      "persisted_at": "2026-12-29T00:54:50.202Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -594396,6 +594406,70 @@
       "content_hash": "6c0899e79ee96bfae9d36535c7b049595407d2dba2a2a04ecc87dd4261d584f0",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T00:39:06.230Z"
+    },
+    "rule-16345": {
+      "learning_id": "rule-16345",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16345,
+      "title": "add hover help for Retry/Resubmit/Stop/Terminate",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "5f1984c0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:54:27.002Z"
+    },
+    "candidate_directive-add-hover-help-for-retry-resubmit-stop-terminate": {
+      "item_id": "candidate_directive-add-hover-help-for-retry-resubmit-stop-terminate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U70X-add-hover-help-for-retry-resubmit-stop-terminate.md",
+      "title": "add hover help for Retry/Resubmit/Stop/Terminate",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "5f1984c0",
+      "content_hash": "5ac3f2e65f917b571d1929e5b4dc1d3636d8bb2f15f1983a8843fa5b08d0287f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T00:54:28.114Z"
+    },
+    "rule-16346": {
+      "learning_id": "rule-16346",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16346,
+      "title": "Install AWS CLI v2 in the build and test images",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "4cf3fd19",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:54:32.237Z"
+    },
+    "candidate_directive-install-aws-cli-v2-in-the-build-and-test-images": {
+      "item_id": "candidate_directive-install-aws-cli-v2-in-the-build-and-test-images",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ULJL-install-aws-cli-v2-in-the-build-and-test-images.md",
+      "title": "Install AWS CLI v2 in the build and test images",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf01926984fd172716987de13f93fc480d7c49e59e3dbc592540a8af3a0fa6e3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T00:54:46.931Z"
+    },
+    "candidate_directive-ui-add-hover-help-for-retry-resubmit-stop-terminate": {
+      "item_id": "candidate_directive-ui-add-hover-help-for-retry-resubmit-stop-terminate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UFEL-ui-add-hover-help-for-retry-resubmit-stop-terminate.md",
+      "title": "ui): add hover help for Retry/Resubmit/Stop/Terminate",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b0a42f2f2d6bf6e3ae015cd1c4969509755bb5f195f02da88c9d71ae23736b6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T00:54:38.976Z"
     }
   },
   "ai-builder-brain": {

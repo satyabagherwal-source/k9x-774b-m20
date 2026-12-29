@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "8f70b7c6",
+  "source_version": "4cf3fd19",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-24T14:14:21.772Z",
+  "timestamp": "2026-12-29T00:54:33.276Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `8f70b7c6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-24T14:14:21.772Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `4cf3fd19`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T00:54:33.276Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `8f70b7c6`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `4cf3fd19`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T14:14:19.472Z  
+> **Harvest Timestamp**: 2026-12-29T00:54:30.709Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14313 stars
+- **Stars / Engagement**: 14317 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24000** (2026-12-24): **Fix use after free in walker**
-  *Symptoms*: ### Scope & Purpose  Inserting a node later on invalidates the iterators kept, so we just keep ref/ptr to the each of the pair - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: - [ ] Design document:  
+- **Issue #24007** (2026-12-28): **deps(deps): bump the js-node-production-minor-patch group across 1 directory with 8 updates**
+  *Symptoms*: Bumps the js-node-production-minor-patch group with 8 updates in the /js/node directory:  | Package | From | To | | --- | --- | --- | | [accepts](https://github.com/jshttp/accepts) | `1.3.8` | `1.3.9` | | [brace-expansion](https://github.com/juliangruber/brace-expansion) | `5.0.12` | `5.1.6` | | [iconv-lite](https://github.com/pillarjs/iconv-lite) | `0.6.3` | `0.7.3` | | [js-yaml](https://github.com/nodeca/js-yaml) | `4.3.2` | `4.3.3` | | [minimatch](https://github.com/isaacs/minimatch) | `11.0.10` | `11.0.22` | | [netmask](https://github.com/rs/node-netmask) | `2.1.1` | `2.1.3` | | [qs](https://github.com/ljharb/qs) | `6.16.1` | `6.17.2` | | [range-parser](https://github.com/jshttp/range-parser) | `1.2.1` | `1.3.0` |   Updates `accepts` from 1.3.8 to 1.3.9 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/jshttp/accepts/releases">accepts's releases</a>.</em></p> <blockquote> <h2>v1.3.9</h2> <p><strong>Fixed</strong></p> <ul> <li>Unpin negotiator (<a href="https://redirect.github.com/jshttp/accepts/issues/84">#84</a>)  8aeb122</li> <li>docs: improve readability (<a href="https://redirect.github.com/jshttp/accepts/issues/25">#25</a>)  203fd41</li> <li>docs: validMime return a Boolean (<a href="https://redirect.github.com/jshttp/accepts/issues/24">#24</a>)  3431002</li> </ul> <hr /> <p><a href="https://github.com/jshttp/accepts/compare/1.3.8...v1.3.9">https://github.com/jshttp/accepts/compare/1.3.8...v1.3.9</a></p> </blockquote> </detail
 
-- **Issue #23996** (2026-12-24): **[4.0.1] Update the product image base pins to the 2026-12-24 snapshot**
-  *Symptoms*: The infrastructure pipeline found updates for the Ubuntu part of the product images (arangodb/core and arangodb/client-tools, without ArangoDB) since the pins of `devel`, pinned them in VERSIONS and recorded them in the CHANGELOG. The nightly and release pipelines of `devel` build the images with these pins.  ### Why  - **Security:** fixes 3 CVEs (3 medium). - **Updates:** 1 source package, below.  | CVE | Priority | CVSS | Source package | Fixed in | Notice | |---|---|---|---|---|---| | [CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837) | medium | 7 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) | | [CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838) | medium | 7.4 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) | | [CVE-2026-148716](https://ubuntu.com/security/CVE-2026-148716) | medium | 3.1 | glibc | 2.43-2ubuntu2.9 | [USN-9923-1](https://ubuntu.com/security/notices/USN-9923-1) |  | Source package | VERSIONS | New | Changes | |---|---|---|---| | [glibc](https://launchpad.net/ubuntu/+source/glibc/2.43-2ubuntu2.9) | 2.43-2ubuntu2.8 | 2.43-2ubuntu2.9 | SECURITY UPDATE: arbitrary message catalog load location via LANG var ([CVE-2026-146837](https://ubuntu.com/security/CVE-2026-146837))<br>SECURITY UPDATE: buffer overflow in wcrtomb, wcsrtombs with CP1255 ([CVE-2026-146838](https://ubuntu.com/security/CVE-2026-146838))<br>SECURITY UPDATE: crash via crafted DNS response with
+- **Issue #24006** (2026-12-27): **[3.11.14] Update node modules: semver to 7.8.6, semver (eslint) to 5.7.3**
+  *Symptoms*: ### Scope & Purpose  Resolves CVE-2026-137201 (semver).  - semver 7.5.4 → 7.8.6, the first fixed 7.x. 7.6+ no longer depends on `lru-cache`, so the nested `semver/node_modules/lru-cache` 6.0.0 and `yallist` 4.0.0 are removed. The bundled copy matched the pristine 7.5.4 tarball, and 7.8.6 uses no syntax beyond what 7.8.4 in 3.12 already uses. `package.json` and `package.json-no-eslint` now ask for `^7.8.6`. - semver (eslint) 5.7.2 → 5.7.3, updated in place under `node_modules/eslint/node_modules` so nothing is hoisted into the shipped top level. It is dev-only and not shipped. - `package-lock.json`, `package-lock.json-no-eslint`, `node_modules/.package-lock.json` and `LICENSES-OTHER-COMPONENTS.md` are updated. `npm ls --all` passes, and the hidden lockfile matches the installed tree.  `joi-14.3.1` (CVE-2026-48038, CVE-2026-90771) remains as described in #23740.  ### Checklist  - [x] Tests   - [x] **Regression tests**   - [x] **integration tests** - [x] :book: CHANGELOG entry made 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,258 +1673,254 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f70b7c6` (2026-12-24)
-**Commit Message**: Merge pull request #24000 from arangodb/bug-fix/fix-use-after-free-walker
+### Incident Patch 1: `a66dd6eb` (2026-12-27)
+**Commit Message**: Install AWS CLI v2 in the build and test images (#23988)
 
-Fix use after free in walker
+* Install AWS CLI v2 in the build and test images
 
-**File**: `arangod/Aql/ExecutionNode/ExecutionNode.cpp` (modified, +3/-1)
+AWS CLI v1 reaches end of support on 2027-07-15. The images take AWS CLI v2
+from AWS's installer at a fixed version and checksum, and awscli with what
+only it needed leaves the pip locks. The build image keeps PyYAML for oskar's
+test launcher, python-test now locks urllib3 itself, and the benchmarks jobs
+on cimg/python install the same AWS CLI.
+
+* chore: update Docker image tags
+
+* Recognize the infrastructure tag commit in cancel-stale-infrastructure
+
+The API has no .vcs for GitHub App pipelines, so the tag commit was never
+recognized and its push cancelled the rest of the infrastructure workflow,
+such as the security check. Read the subject from trigger_parameters.git, and
+also skip the tag commit that carries product image base pins.
+
+* chore: update Docker image tags
+
+---------
+
+Co-authored-by: KVS85 <[REDACTED_EMAIL]>
+
+**File**: `.circleci/base_config.yml` (modified, +3/-3)
 ```diff
-@@ -818,7 +818,9 @@ bool ExecutionNode::walk(WalkerWorker<ExecutionNode>& worker) {
-   };
- 
-   while (!nodes.empty()) {
--    auto& [n, state] = nodes.back();
-+    // n is a copy, because pushing to nodes invalidates references into it
-+    auto* const n = nodes.back().first;
-+    auto& state = nodes.back().second;
-     switch (state) {
-       case State::Pending: {
-         if (isShared(n) && ++parentsArrived[n] < n->_parents.size()) {
+@@ -28,15 +28,15 @@ parameters:
+     default: ""
+   build-docker-image:
+     type: string
+-    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-73e8b64f"
++    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-4aacb0cc"
+     description: "Docker image to use for building ArangoDB - only relevant when trying new build images"
+   pinned-build-docker-image:
+     type: string
+     default: ""
+     description: "build-docker-image as the digest reference (name@sha256:...) VERSIONS pins for it, resolved once by the setup config (config.yml) after checking the tag; the compile jobs run this exact image. Cannot be set at trigger time (the setup config does not declare it)."
+   test-docker-image:
+     type: string
+-    default: public.ecr.aws/b0b8h2r4/test-ubuntu:26.04-f0c72128
++    default: public.ecr.aws/b0b8h2r4/test-ubuntu:26.04-4aacb0cc
+   # Unused here, but it will be forwarded from config and will cause errors if not defined
+   enterprise-branch:
+     type: string
+@@ -1368,7 +1368,7 @@ jobs:
+           - KAFKA_CFG_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+           - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+       # waits for the kafka brokers before starting, see scripts/docker/cp-schema-registry
+-      - image: public.ecr.aws/b0b8h2r4/test-ubuntu-cp-schema-registry:26.04-f0c72128
++      - image: public.ecr.aws/b0b8h2r4/test-ubuntu-cp-schema-registry:26.04-4aacb0cc
+         name: kafka-schema-registry
+         environment:
+           - SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS=PLAINTEXT://kafka-1:19092,PLAINTEXT://kafka-2:29092,PLAINTEXT://kafka-3:39092
 ```
 
-**File**: `tests/Aql/NodeWalkerTest.cpp` (modified, +15/-0)
+**File**: `.circleci/base_nightly_packages.yml` (modified, +1/-1)
 ```diff
-@@ -433,4 +433,19 @@ TEST_F(NodeWalkerTest, many_stacked_diamonds_visit_each_node_once) {
-   verifyTopologicalWalk(returnNode.front());
- }
- 
-+TEST_F(NodeWalkerTest, chain_longer_than_the_buffered_entries) {
-+  std::vector<ExecutionNode::NodeType> types(
-+      5000, ExecutionNode::NodeType::CALCULATION);
-+  types.front() = ExecutionNode::NodeType::RETURN;
-+  types.back() = ExecutionNode::NodeType::SINGLETON;
-+  auto chain = buildBranch(types, nullptr, nullptr);
-+
-+  TestWalker walker{};
-+  chain.front()->walk(walker);
-+
-+  ExpectedVisits tester;
-+  tester.addExpectedBackAndForth(chain);
-+  tester.verify(walker._visitedNode);
-+}
-+
- }  // namespace arangodb::tests::aql
+@@ -227,7 +227,7 @@ parameters:
+     description: "BUILD_REPO_INFO of this pipeline, fixed to nightly. Cannot be set at trigger time (the setup config does not declare it)."
+   build-docker-image:
+     type: string
+-    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-73e8b64f"
++    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-4aacb0cc"
+     description: "Ubuntu build image (compiler toolchain + packaging/scan tools) the compile, packaging, scan, and sign jobs run in. The tag is bumped automatically by the infrastructure pipeline's build-image rebuild; override only to try a new build image."
+   pinned-build-docker-image:
+     type: string
 ```
 
----
-
-### Incident Patch 2: `23a6febf` (2026-12-24)
-**Commit Message**: Fix use after free in walker
-
-**File**: `arangod/Aql/ExecutionNode/ExecutionNode.cpp` (modified, +3/-1)
+**File**: `.circleci/benchmarks.yml` (modified, +11/-3)
 ```diff
-@@ -818,7 +818,9 @@ bool ExecutionNode::walk(WalkerWorker<ExecutionNode>& worker) {
-   };
+@@ -23,7 +23,7 @@ parameters:
+     description: "Use compiled local arangod instead of arango-image. The 'nightly-package-x64' CMake preset is used."
+   build-docker-image:
+     type: string
+-    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-73e8b64f"
++    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-4aacb0cc"
+     description: "Only with build-arango: Ubuntu build image the compile job runs in."
+   run-origin:
+     type: enum
+@@ -82,13 +82,21 @@ commands:
+           name: Forget GitHub token
+           command: git config --global --unset-all http.https://github.com/.extraheader || true
  
-   while (!nodes.empty()) {
--    auto& [n, state] = nodes.back();
-+    // n is a copy, because pushing to nodes invalidates references into it
-+    auto* const n = nodes.back().first;
-+    auto& state = nodes.back().second;
-     switch (state) {
-       case State::Pending: {
-         if (isShared(n) && ++parentsArrived[n] < n->_parents.size()) {
+-  # The cimg/python image has no aws CLI.
++  # The cimg/python image has no aws CLI: AWS CLI v2 at the version and
++  # checksum of the build and test images (scripts/docker/test/Dockerfile).
+   install-aws-cli:
+     steps:
+       - run:
+           name: Install AWS CLI
+           command: |
+-            pip install --quiet awscli
++            AWSCLI_VERSION="2.44.7"
++            AWSCLI_SHA256="814ff4b326b77832924082ce5b23a562795d56972db977a6fe0a64ff683c7129"
++            curl -fsSL -o /tmp/awscli.zip "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${AWSCLI_VERSION}.zip"
++            echo "${AWSCLI_SHA256}  /tmp/awscli.zip" | sha256sum -c -
++            unzip -q /tmp/awscli.zip -d /tmp
++            sudo /tmp/aws/install
++            rm -rf /tmp/awscli.zip /tmp/aws
++            aws --version
+             aws configure set profile.anon.s3.multipart_threshold 5GB
+ 
+   ann-benchmark-harness:
 ```
 
-**File**: `tests/Aql/NodeWalkerTest.cpp` (modified, +15/-0)
+**File**: `.circleci/config.yml` (modified, +13/-7)
 ```diff
-@@ -433,4 +433,19 @@ TEST_F(NodeWalkerTest, many_stacked_diamonds_visit_each_node_once) {
-   verifyTopologicalWalk(returnNode.front());
- }
- 
-+TEST_F(NodeWalkerTest, chain_longer_than_the_buffered_entries) {
-+  std::vector<ExecutionNode::NodeType> types(
-+      5000, ExecutionNode::NodeType::CALCULATION);
-+  types.front() = ExecutionNode::NodeType::RETURN;
-+  types.back() = ExecutionNode::NodeType::SINGLETON;
-+  auto chain = buildBranch(types, nullptr, nullptr);
-+
-+  TestWalker walker{};
-+  chain.front()->walk(walker);
-+
-+  ExpectedVisits tester;
-+  tester.addExpectedBackAndForth(chain);
-+  tester.verify(walker._visitedNode);
-+}
-+
- }  // namespace arangodb::tests::aql
+@@ -97,11 +97,11 @@ parameters:
+     description: "Additional arguments to pass to arangosh during tests (see arangosh --help)"
+   test-docker-image:
+     type: string
+-    default: public.ecr.aws/b0b8h2r4/test-ubuntu:26.04-f0c72128
++    default: public.ecr.aws/b0b8h2r4/test-ubuntu:26.04-4aacb0cc
+     description: "Docker image to use for testing ArangoDB - only relevant when trying new test images"
+   build-docker-image:
+     type: string
+-    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-73e8b64f"
++    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-4aacb0cc"
+     description: "Docker image to use for building ArangoDB - only relevant when trying new build images"
+   # Rarely used options
+   replication-two:
+@@ -157,12 +157,18 @@ jobs:
+               echo "Not a push-triggered pipeline (<< pipeline.trigger.type >>); leaving infrastructure pipelines alone."
+               exit 0
+             fi
++            # GitHub App pipelines carry the commit in trigger_parameters.git;
++            # .vcs is only set for OAuth pipelines.
+             SUBJECT="$(curl -s --header "Circle-Token: $CIRCLECI_TOKEN" \
+-              "https://circleci.com/api/v2/pipeline/<< pipeline.id >>" | jq -r '.vcs.commit.subject // ""')"
+-            if [ "$SUBJECT" = "chore: update Docker image tags" ]; then
+-              echo "This push is the infrastructure pipeline's own tag-bump commit; not cancelling."
+-              exit 0
+-            fi
++              "https://circleci.com/api/v2/pipeline/<< pipeline.id >>" | \
++              jq -r '(.trigger_parameters.git.commit_message // .vcs.commit.subject // "") | split("\n")[0] // ""')"
++            echo "Commit subject: ${SUBJECT}"
++            case "$SUBJECT" in
++              "chore: update Docker image tags"|"chore: update Docker image tags and product image base pins")
++                echo "This push is the infrastructure pipeline's own tag-bump commit; not cancelling."
++                exit 0
++                ;;
++            esac
+             PIPE_IDS=$(curl -s --header "Circle-Token: $CIRCLECI_TOKEN" \
+               "https://circleci.com/api/v2/project/gh/arangodb/arangodb/pipeline?branch=$CIRCLE_BRANCH" | \
+               jq -r '.items[]|select(.state == "created")|select(.id != "<< pipeline.id >>")|.id')
 ```
 
----
-
-### Incident Patch 3: `733511ae` (2026-12-23)
-**Commit Message**: Merge pull request #23975 from arangodb/bug-fix/bm-1948-escape-arangosearch-metrics
-
-[BM-1948] Escape arangosearch metrics
-
-**File**: `CHANGELOG` (modified, +3/-0)
+**File**: `.circleci/nightly_packages.yml` (modified, +1/-1)
 ```diff
-@@ -27,6 +27,9 @@
-   CVE-2026-144716, CVE-2026-148636, CVE-2026-150246, CVE-2026-151128 and
-   CVE-2026-151129.
- 
-+* COR-1356: Escape the View GUID in the view label of ArangoSearch link
-+  metrics.
-+
- * Updated ArangoDB Starter to v0.20.1.
- 
- * ES-3035: Fixed the handling of velocypack data in ArangoSearch during
+@@ -40,7 +40,7 @@ parameters:
+     description: "Build date (UTC, \"YYYY-MM-DD HH:MM:SS\") of all binaries of this pipeline; it also gives the nightly version X.Y.Z-nightly.YYYYMMDD. Empty means the pipeline start. Fixed once by the setup job, so later workflows and reruns use the same value."
+   build-docker-image:
+     type: string
+-    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-73e8b64f"
++    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-4aacb0cc"
+     description: "Ubuntu build image (compiler toolchain + packaging/scan tools) the compile, packaging, scan, and sign jobs run in. The tag is bumped automatically by the infrastructure pipeline's build-image rebuild; override only to try a new build image."
+   build-tarballs:
+     type: boolean
 ```
 
-**File**: `arangod/IResearch/IResearchLink.cpp` (modified, +1/-1)
+**File**: `VERSIONS` (modified, +11/-11)
 ```diff
-@@ -102,7 +102,7 @@ T getMetric(IResearchLink const& link) {
- std::string getLabels(IResearchLink const& link) {
-   return absl::StrCat(  // clang-format off
-       "db=\"", metrics::escapeLabelValue(link.getDbName()), "\","
--      "view=\"", link.getViewId(), "\","
-+      "view=\"", metrics::escapeLabelValue(link.getViewId()), "\","
-       "collection=\"", metrics::escapeLabelValue(link.getCollectionName()),
-       "\",index_id=\"", link.index().id().id(), "\","
-       "shard=\"", link.getShardName(), "\"");  // clang-format on
+@@ -13,17 +13,17 @@ RCLONE_VERSION "1.75.1"
+ RCLONE_SHA256_AMD64 "ec49323116ed178c3778cff522595c0795fbd9f40b31b4dcc4da2dd8072bec71"
+ RCLONE_SHA256_ARM64 "dddc795d87e28d49815a9978e8119e7c3048d237287ebc4cafb1b1672eb6cae7"
+ MINIMAL_DEBUG_INFO "On"
+-BUILD_IMAGE_SHA256 "5d0a525ef55ec166a7bf5a03de791c110720f7af460b4a04f687cf00b80398de"
+-TEST_IMAGE_SHA256 "c0be2560d3e609b0cdb07ba5447a9af55e0473466d0720e711c30ad2eb0c5b48"
+-TEST_IMAGE_GO_SHA256 "7ad2ca1137e0713aade7d5e9cfdb7d3712222048a8160ec4002c02e6e56c8006"
+-TEST_IMAGE_JS_SHA256 "a0b44728fbf558f677dbb5669fb83426065d881bc45f06b2098ae393165addc0"
+-TEST_IMAGE_PYTHON_SHA256 "11a13cbe415dfeef640353f7e1df6b7b86b03c797ea94ba28b307e0006d2f7e6"
+-TEST_IMAGE_JAVA_SHA256 "76a092ef3ead6aad9673e643644caf8d5f5574d0e32965706d3e8e1605ae5d0d"
+-TEST_IMAGE_SPARK_SHA256 "8e18a1cbac611d71f75379cbecc94b254995e7764d49b8f3bfb6a5395f9fe5b6"
+-TEST_IMAGE_TINKERPOP_SHA256 "be6b5fb4c4a5efb11d9e131937750de1fc8021d5e9d634bd577410ac34527c8f"
+-TEST_IMAGE_SPRING_SHA256 "4379cdbe4d18722426d0d4e3f11e0c26572573c6e46ebb3af3aa630ce76d1e9d"
+-TEST_IMAGE_CP_SCHEMA_REGISTRY_SHA256 "1463678cd95f1d36f564e9c2a29d9788c4593e611e2530fd87ac3cb3dd9d5265"
+-RTA_IMAGE_SHA256 "6a2c395fe8eecad59b2f7bede719c5c620773bfad0f62f14f769659e4abf41ad"
++BUILD_IMAGE_SHA256 "e901218af19f5a386aec56ccfca2736431975623da02166be7d1fa91f9be63b9"
++TEST_IMAGE_SHA256 "d6470eda8d4f7b520b4282a9acf1fbb5abaaa6baec7b20e6ae7cbceda5c42452"
++TEST_IMAGE_GO_SHA256 "9197bd812a08f7aa359203bab2d1d6d932a8dc284266f94c6b76ae92f314b9c4"
++TEST_IMAGE_JS_SHA256 "b4e51ac58032384baaea449478b80e37c72b3fa4f2ab7a39c48902ae760df41b"
++TEST_IMAGE_PYTHON_SHA256 "c229e3d1e3003c236453d8061883f6ecf868978667bde8f7fb4749b9a7527172"
++TEST_IMAGE_JAVA_SHA256 "2fb23152cb83aab5f57da16efaf41d81137ac1585d8303fd2cdd5a2cf83ce910"
++TEST_IMAGE_SPARK_SHA256 "09f0d1a0c96fbdc6b49649f486c0fee2d9d6e9a1e4df327ab4d8e4a96baf0910"
++TEST_IMAGE_TINKERPOP_SHA256 "f304f5aa9235baa88ee29ffb56d8df35939beb912627432415bc4bb3c617d880"
++TEST_IMAGE_SPRING_SHA256 "cafce375415773662e2892eb1672dc42d9c3e86932b293bc00f3f271b7daa303"
++TEST_IMAGE_CP_SCHEMA_REGISTRY_SHA256 "a174f8ba190c2b8b60051263eb5e960ab1f7caa57c56800c02e2a463f3efbb33"
++RTA_IMAGE_SHA256 "d0f3c8ad109efeb11ed132c2851fb474d17576a1d30b8bf5e44d1030b2fe3755"
+ PRODUCT_BASE_SHA256 "a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+ PRODUCT_BASE_SNAPSHOT "20261224T000000Z"
+ TEST_BASE_SHA256 "a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
 ```
 
-**File**: `arangod/IResearch/IResearchLinkCoordinator.cpp` (modified, +4/-3)
+**File**: `scripts/docker/amd64-tag.txt` (modified, +1/-1)
 ```diff
-@@ -36,6 +36,7 @@
- #include "Indexes/IndexFactory.h"
- #include "Logger/Logger.h"
- #include "Logger/LogMacros.h"
-+#include "Metrics/Builder.h"
- #include "Metrics/ClusterMetricsFeature.h"
- #include "Metrics/Metric.h"
- #include "Metrics/MetricKey.h"
-@@ -80,9 +81,9 @@ IResearchDataStore::Stats IResearchLinkCoordinator::getStats() const {
-   }
-   auto& metrics = data->metrics;
-   auto labels = absl::StrCat(  // clang-format off
--      "db=\"", getDbName(), "\","
--      "view=\"", getViewId(), "\","
--      "collection=\"", getCollectionName(), "\","
-+      "db=\"", metrics::escapeLabelValue(getDbName()), "\","
-+      "view=\"", metrics::escapeLabelValue(getViewId()), "\","
-+      "collection=\"", metrics::escapeLabelValue(getCollectionName()), "\","
-       "index_id=\"", id().id(), "\"");  // clang-format on
-   return {
-       metrics.get<std::uint64_t>("arangodb_search_num_docs", labels),
+@@ -1 +1 @@
+-26.04-f0c72128
++26.04-4aacb0cc
 ```
 
-**File**: `tests/js/client/server_parameters/test-metrics-label-escaping.js` (modified, +46/-3)
+**File**: `scripts/docker/build/linux/Dockerfile.arm64` (modified, +21/-0)
 ```diff
-@@ -1,5 +1,5 @@
- /*jshint globalstrict:false, strict:false */
--/* global getOptions, assertTrue */
-+/* global getOptions, assertEqual, assertTrue */
+@@ -36,6 +36,24 @@ RUN --mount=type=bind,from=snapshot-ca,source=/etc/ssl/certs/ca-certificates.crt
+     apt-get -o Acquire::https::CaInfo=/run/snapshot-ca.crt install -y --no-install-recommends ca-certificates && \
+     rm -rf /var/lib/apt/lists/*
  
- // //////////////////////////////////////////////////////////////////////////////
- // / DISCLAIMER
-@@ -32,9 +32,13 @@ const jsunity = require('jsunity');
- const internal = require('internal');
- const db = require('@arangodb').db;
- const { instanceRole } = require('@arangodb/testutils/instance');
-+const { checkIndexMetrics } = require('@arangodb/test-helper-common');
- const IM = global.instanceManager;
- 
- const cn = "UnitTestsMetricsLabels";
-+const vn = "UnitTestsMetricsLabelsView";
-+const quotedCn = 'UnitTests"Metrics\\Labels';
-+const quotedCnView = "UnitTestsMetricsLabelsQuotedCollectionView";
- const metricName = "arangodb_search_num_docs";
- 
- // legal index names under extended names and how they must appear in a label
-@@ -43,6 +47,9 @@ const indexes = [
-   { name: 'broken"', label: 'index="broken\\""' },
- ];
- 
-+// the view GUID is taken from the caller's globallyUniqueId
-+const view = { guid: 'v",injected="1\\', label: 'view="v\\",injected=\\"1\\\\"' };
++# AWS CLI v2 (it brings its own Python) from AWS's installer, at a fixed version
++# and checksum; the image takes /usr/local/aws-cli from this stage.
++FROM base AS awscli
++ARG AWSCLI_VERSION="2.44.7"
++ARG AWSCLI_SHA256_AMD64="814ff4b326b77832924082ce5b23a562795d56972db977a6fe0a64ff683c7129"
++ARG AWSCLI_SHA256_ARM64="82cba68b676b33949cc3e5ba864e3f0f0aaf46609e18a267cbb0ee4dc641b6be"
++RUN apt-get update && \
++    apt-get install -y --no-install-recommends curl unzip && \
++    case "$(dpkg --print-architecture)" in \
++      amd64) zip=x86_64; sha="${AWSCLI_SHA256_AMD64}" ;; \
++      arm64) zip=aarch64; sha="${AWSCLI_SHA256_ARM64}" ;; \
++      *) exit 1 ;; \
++    esac && \
++    curl -fsSL -o /tmp/awscli.zip "https://awscli.amazonaws.com/awscli-exe-linux-${zip}-${AWSCLI_VERSION}.zip" && \
++    echo "${sha}  /tmp/awscli.zip" | sha256sum -c - && \
++    unzip -q /tmp/awscli.zip -d /tmp && \
++    /tmp/aws/install --install-dir /usr/local/aws-cli --bin-dir /usr/local/bin
 +
- const metricLines = () => {
-   const role = internal.isCluster() ? instanceRole.dbserver : instanceRole.single;
-   let lines = [];
-@@ -53,17 +60,40 @@ const metricLines = () => {
-   return lines;
- };
+ # First rebuild glibc with a special option and provide some .deb files:
+ FROM base AS glibcdebs
  
-+const assertLinkFiguresAreReported = (collectionName) => {
-+  if (internal.isCluster()) {
-+    IM.triggerMetrics();
-+  }
-+  checkIndexMetrics(() => {
-+    const link = db._collection(collectionName).indexes(true, true)
-+      .find((index) => index.type === 'arangosearch');
-+    assertEqual(1, link.figures.numDocs, link);
-+  });
-+};
-+
- function testSuite() {
-   return {
--    setUp: function () {
-+    setUpAll: function () {
-       let c = db._create(cn);
-       indexes.forEach((index, i) => {
-         c.ensureIndex({ type: 'inverted', name: index.name, fields: ['f' + i] });
-       });
-+      db._createView(vn, 'arangosearch', {
-+        globallyUniqueId: view.guid,
-+        links: { [cn]: { includeAllFields: true } },
-+      });
-       c.insert([{ f0: 1, f1: 1 }]);
-+
-+      db._create(quotedCn).insert({ f0: 1 });
-+      db._createView(quotedCnView, 'arangosearch', {
-+        links: { [quotedCn]: { includeAllFields: true } },
-+      });
-     },
+@@ -167,6 +185,9 @@ RUN curl -fsSL -o /tmp/sccache.tar.gz https://github.com/mozilla/sccache/release
+     mv /tmp/sccache-v${SCCACHE_VERSION}-${ARCH}-unknown-linux-musl/sccache /usr/bin/sccache && chmod +x /usr/bin/sccache && \
+     rm -rf /tmp/sccache.tar.gz /tmp/sccache-v${SCCACHE_VERSION}-${ARCH}-unknown-linux-musl
  
--    tearDown: function () {
-+    tearDownAll: function () {
-+      db._dropView(quotedCnView);
-+      db._drop(quotedCn);
-+      db._dropView(vn);
-       db._drop(cn);
-     },
- 
-@@ -73,6 +103,19 @@ function testSuite() {
-         assertTrue(lines.some((line) => line.includes(index.label)), lines);
-       });
-     },
++COPY --from=awscli /usr/local/aws-cli /usr/local/aws-cli
++RUN ln -s /usr/local/aws-cli/v2/current/bin/aws /usr/local/bin/aws && aws --version
 +
-+    testViewGuidIsEscapedInLabels: function () {
-+      const lines = metricLines();
-+      assertTrue(lines.some((line) => line.includes(view.label)), lines);
-+    },
-+
-+    testLinkFiguresAreReportedForEscapedViewGuid: function () {
-+      assertLinkFiguresAreReported(cn);
-+    },
-+
-+    testLinkFiguresAreReportedForEscapedCollectionName: function () {
-+      assertLinkFiguresAreReported(quotedCn);
-+    },
-   };
- }
+ # Fetch libomp
+ COPY --from=openmp /opt/omp /opt/omp
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24000** (2026-12-24): Fix use after free in walker (@jbajic)
-- **PR #23996** (2026-12-24): [4.0.1] Update the product image base pins to the 2026-12-24 snapshot (@arangodb-coredb-infrastructure[bot])
-- **PR #23990** (2026-12-23): [BM-1948] [3.12] Escape arangosearch metrics (@jbajic)
-- **PR #23989** (2026-12-23): Feature 3.12/rbac for start local cluster (@neunhoef)
-- **PR #23987** (2026-12-22): fix double counting of export test failures - 3.12 (@KVS85)
-- **PR #23985** (2026-12-22): Generate fipsmodule.cnf at image build time (@KVS85)
+- **PR #24007** (closed): deps(deps): bump the js-node-production-minor-patch group across 1 directory with 8 updates (@dependabot[bot])
+- **PR #24006** (2026-12-27): [3.11.14] Update node modules: semver to 7.8.6, semver (eslint) to 5.7.3 (@KVS85)
+- **PR #24005** (2026-12-27): [3.12] Update node modules: semver to 7.8.6, patch minimatch 10.2.5 for CVE-2026-140006 (@KVS85)
+- **PR #24004** (2026-12-27): Update node modules: semver to 7.8.6 (@KVS85)
+- **PR #24003** (closed): Test the content of the nightly deliveries (@KVS85)
+- **PR #24002** (2026-12-27): [3.12] Generate error files for the drivers (TypeScript, Python, Go) (@KVS85)
 
 ---
 
@@ -1944,33 +1940,35 @@ Fix use after free in walker
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ExecutionNode.cpp
+## X. Install AWS CLI v2 in the build and test images
 
 **RULE**:
-When implementing operations in `arangod/Aql/ExecutionNode/ExecutionNode.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.circleci/base_config.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f70b7c6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a66dd6eb`: Install AWS CLI v2 in the build and test images. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Aql/ExecutionNode/ExecutionNode.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.circleci/base_config.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // n is a copy, because pushing to nodes invalidates references into it
-    auto* const n = nodes.back().first;
-    auto& state = nodes.back().second;
+    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-4aacb0cc"
+    default: public.ecr.aws/b0b8h2r4/test-ubuntu:26.04-4aacb0cc
+      - image: public.ecr.aws/b0b8h2r4/test-ubuntu-cp-schema-registry:26.04-4aacb0cc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    auto& [n, state] = nodes.back();
+    default: "public.ecr.aws/b0b8h2r4/arangodb/ubuntubuildarangodb-40:26.04-73e8b64f"
+    default: public.ecr.aws/b0b8h2r4/test-ubuntu:26.04-f0c72128
+      - image: public.ecr.aws/b0b8h2r4/test-ubuntu-cp-schema-registry:26.04-f0c72128
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f70b7c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a66dd6eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

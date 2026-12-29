@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T00:39:01.019Z",
-    "lastVerified": "2026-12-29T00:39:01.019Z",
+    "lastChecked": "2026-12-29T00:54:37.168Z",
+    "lastVerified": "2026-12-29T00:54:37.168Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -150,8 +150,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T23:47:51.703Z",
-    "lastVerified": "2026-12-28T23:47:51.703Z",
+    "lastChecked": "2026-12-29T00:54:29.765Z",
+    "lastVerified": "2026-12-29T00:54:29.765Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1832,9 +1832,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-28T16:57:14.046Z",
+    "lastChecked": "2026-12-29T00:54:24.283Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-28T16:57:14.046Z"
+    "lastVerified": "2026-12-29T00:54:24.283Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3105,9 +3105,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-26T23:34:51.430Z",
+    "lastChecked": "2026-12-29T00:54:14.293Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-26T23:34:51.430Z"
+    "lastVerified": "2026-12-29T00:54:14.293Z"
   },
   "hf-cloudflare-clef": {
     "name": "Cloudflare/clef",
@@ -5139,11 +5139,21 @@
     "lastVerified": "2026-12-28T21:33:22.941Z"
   },
   "arangodb-arangodb": {
-    "name": "arangodb",
+    "name": "arangodb/arangodb",
     "officialUrl": "https://github.com/arangodb/arangodb",
-    "lastChecked": "2026-12-27T08:51:47.760Z",
-    "revisionIdentifier": "8f70b7c6",
-    "lastVerified": "2026-12-27T08:51:47.760Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-29T00:54:30.709Z",
+    "lastVerified": "2026-12-29T00:54:30.709Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "2bf189ed084e497f9e3ce9f09ae69b03646fa9babe2f647fcf890515b02f2a66",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -5837,14 +5847,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T14:39:23.059Z",
-    "lastVerified": "2026-12-27T14:39:23.059Z",
+    "lastChecked": "2026-12-29T00:54:25.282Z",
+    "lastVerified": "2026-12-29T00:54:25.282Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "3a3aac2fb861782c2f47a0aecd00f6769fb460de2344349e770d406bc6fb2428",
+    "contentHash": "c4f7dfa9241d140a62eb232a8c6a1ee89538b7a99b0aea1d9173ed116f881088",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9470,5 +9480,19 @@
     "lastChecked": "2026-12-29T00:38:39.423Z",
     "revisionIdentifier": "cf62f8a4",
     "lastVerified": "2026-12-29T00:38:39.423Z"
+  },
+  "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
+    "name": "SEO-tools-by-Ammar-Imtiaz",
+    "officialUrl": "https://github.com/4mmar1mtiaz/SEO-tools-by-Ammar-Imtiaz",
+    "lastChecked": "2026-12-29T00:54:16.792Z",
+    "revisionIdentifier": "7ba4d0e7",
+    "lastVerified": "2026-12-29T00:54:16.792Z"
+  },
+  "badoo-reaktive": {
+    "name": "Reaktive",
+    "officialUrl": "https://github.com/badoo/Reaktive",
+    "lastChecked": "2026-12-29T00:54:19.304Z",
+    "revisionIdentifier": "9d6cb630",
+    "lastVerified": "2026-12-29T00:54:19.304Z"
   }
 }
