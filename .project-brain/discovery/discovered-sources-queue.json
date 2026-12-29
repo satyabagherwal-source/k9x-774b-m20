@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T15:48:41.461Z",
+  "updated_at": "2026-12-29T16:09:18.190Z",
   "stats": {
-    "total_discovered": 24103,
-    "approved_pending_harvest": 22930,
+    "total_discovered": 24106,
+    "approved_pending_harvest": 22933,
     "harvested_count": 0,
     "rejected_count": 1173,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22900,
+      "COMMUNITY_AND_EXPERT": 22903,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -522090,6 +522090,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-0681745C53C4": {
+      "id": "SRC-0681745C53C4",
+      "url": "https://github.com/jtrivedi/Wave",
+      "title": "https://github.com/jtrivedi/Wave",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T16:09:17.680Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jtrivedi-wave-learnings.md",
+        "fileName": "jtrivedi-wave-learnings.md"
+      }
+    },
+    "SRC-CC31E1FEAC2A": {
+      "id": "SRC-CC31E1FEAC2A",
+      "url": "https://github.com/boztalay",
+      "title": "https://github.com/boztalay",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T16:09:17.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jtrivedi-wave-learnings.md",
+        "fileName": "jtrivedi-wave-learnings.md"
+      }
+    },
+    "SRC-0D5462E7266D": {
+      "id": "SRC-0D5462E7266D",
+      "url": "https://jtrivedi.github.io/Wave",
+      "title": "https://jtrivedi.github.io/Wave",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T16:09:18.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jtrivedi-wave-learnings.md",
+        "fileName": "jtrivedi-wave-learnings.md"
       }
     }
   }

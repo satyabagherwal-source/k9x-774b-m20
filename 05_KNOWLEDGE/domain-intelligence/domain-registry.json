@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T15:48:45.888Z",
-  "total_records": 4988,
+  "last_updated": "2026-12-29T16:09:25.160Z",
+  "total_records": 4990,
   "domains": {
     "A": {
       "total": 62,
@@ -2738,7 +2738,7 @@
       ]
     },
     "H": {
-      "total": 1363,
+      "total": 1365,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4102,7 +4102,9 @@
         "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants",
         "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants",
         "DOM-H-9190AB90",
-        "DOM-H-0CE1D163"
+        "DOM-H-0CE1D163",
+        "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants"
       ]
     },
     "I": {
@@ -17779,8 +17781,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c8e964f122d59b2b1fc152f1d3f9c0446db68987dced55f94b6345ce4234ad60",
-      "created_at": "2026-12-29T14:58:37.848Z"
+      "content_hash": "158ebd0e9d83e3812b34a929dd626d04cede84a8ab30afe5425ac8c69b199e38",
+      "created_at": "2026-12-29T16:09:25.160Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20638,8 +20640,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "2fcb4fc43892c7542fe904e93d7d2c8093561c2435f36b7c637c2c5a82aa5211",
-      "created_at": "2026-12-28T23:13:17.547Z"
+      "content_hash": "00e5547a232e21f9ac4be24f761a33fc8d224de389f614ca86f051d5a19aa182",
+      "created_at": "2026-12-29T16:09:23.219Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -90950,6 +90952,24 @@
       "repository": "rdflib-pyshacl-learnings",
       "content_hash": "a43ab0547d18b4c92a83fd77e5b2b7c222602c8bfc46a8e2b8c2eeac64b109a1",
       "created_at": "2026-12-29T15:14:05.295Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jtrivedi/Wave Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jtrivedi-wave-technical-construction-intelligence-jtrivedi-wave-core-invariants.md",
+      "repository": "jtrivedi/Wave",
+      "content_hash": "b2559c98c377a1833280fdbcc0cd7e57f79d78b7879eeacbd4af5460b62d3b1e",
+      "created_at": "2026-12-29T16:09:13.850Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jtrivedi-wave-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jtrivedi-wave-learnings-technical-construction-intelligence-jtrivedi-wave-learni.md",
+      "repository": "jtrivedi-wave-learnings",
+      "content_hash": "99193aa5ca0ff229bb0b43e5627391b3278d4abae94642c8cd397c2d6b7a8470",
+      "created_at": "2026-12-29T16:09:19.278Z"
     }
   }
 }

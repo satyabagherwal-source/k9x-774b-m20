@@ -9703,10 +9703,10 @@
     "repository": "jtrivedi/Wave",
     "platform": "github",
     "sourceUrl": "https://github.com/jtrivedi/Wave",
-    "sourceVersion": "27b7e1d2",
+    "sourceVersion": "d37f2b67",
     "license": "MIT",
-    "contentHash": "6deb64c2e847463e4801ed9b14880219ff41c5f2e1c69cca68533d8095915cd4",
-    "lastHarvestedAt": "2026-10-20T00:38:09.401Z",
+    "contentHash": "2cc4a6f833044936561ecafac6e8b0772bc4606874aadb5a5f59cf94ce49c1ef",
+    "lastHarvestedAt": "2026-12-29T16:09:12.941Z",
     "learningId": "learn-github-jtrivedi-wave"
   },
   "rdfjs-n3.js": {

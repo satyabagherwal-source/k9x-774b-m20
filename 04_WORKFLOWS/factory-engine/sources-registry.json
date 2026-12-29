@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T15:48:32.409Z",
-    "lastVerified": "2026-12-29T15:48:32.409Z",
+    "lastChecked": "2026-12-29T16:09:17.259Z",
+    "lastVerified": "2026-12-29T16:09:17.259Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -249,9 +249,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T14:58:08.928Z",
+    "lastChecked": "2026-12-29T16:09:16.772Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T14:58:08.928Z"
+    "lastVerified": "2026-12-29T16:09:16.772Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -978,9 +978,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-28T02:52:17.284Z",
+    "lastChecked": "2026-12-29T16:09:14.304Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-28T02:52:17.284Z"
+    "lastVerified": "2026-12-29T16:09:14.304Z"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1211,9 +1211,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-29T06:26:34.505Z",
+    "lastChecked": "2026-12-29T16:09:11.574Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-29T06:26:34.505Z"
+    "lastVerified": "2026-12-29T16:09:11.574Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2663,9 +2663,9 @@
   "litmuschaos-litmus": {
     "name": "litmus",
     "officialUrl": "https://github.com/litmuschaos/litmus",
-    "lastChecked": "2026-12-28T06:06:33.692Z",
+    "lastChecked": "2026-12-29T16:09:09.065Z",
     "revisionIdentifier": "7a7a4ebb",
-    "lastVerified": "2026-12-28T06:06:33.692Z"
+    "lastVerified": "2026-12-29T16:09:09.065Z"
   },
   "pinecone-io-examples": {
     "name": "examples",
@@ -6170,9 +6170,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-27T16:56:08.392Z",
+    "lastChecked": "2026-12-29T16:09:01.599Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-27T16:56:08.392Z"
+    "lastVerified": "2026-12-29T16:09:01.599Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -10706,5 +10706,29 @@
     "lastChecked": "2026-12-29T15:48:15.258Z",
     "revisionIdentifier": "04619fa2",
     "lastVerified": "2026-12-29T15:48:15.258Z"
+  },
+  "rdfjs-namespace": {
+    "name": "namespace",
+    "officialUrl": "https://github.com/rdfjs/namespace",
+    "lastChecked": "2026-12-29T16:09:04.092Z",
+    "revisionIdentifier": "b7efbf00",
+    "lastVerified": "2026-12-29T16:09:04.092Z"
+  },
+  "jtrivedi-wave": {
+    "name": "jtrivedi/Wave",
+    "officialUrl": "https://github.com/jtrivedi/Wave",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T16:09:10.562Z",
+    "lastVerified": "2026-12-29T16:09:10.562Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jtrivedi-wave",
+    "contentHash": "2cc4a6f833044936561ecafac6e8b0772bc4606874aadb5a5f59cf94ce49c1ef",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

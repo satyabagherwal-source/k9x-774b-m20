@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-BHP5",
-    "timestamp": "2026-12-26T21:20:37.721Z",
-    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-    "contentHash": "9dfcb6806b0e82c532bc68e61817ed329d52b5d1c8ba9c585fca546fe753f85e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-BP72",
     "timestamp": "2026-12-26T21:20:47.438Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7475,21 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-IKF9",
+    "timestamp": "2026-12-29T16:09:12.933Z",
+    "repository": "jtrivedi/Wave",
+    "learningId": "learn-github-jtrivedi-wave",
+    "contentHash": "2cc4a6f833044936561ecafac6e8b0772bc4606874aadb5a5f59cf94ce49c1ef",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T15:48:46.827Z",
-  "total_verified_learnings": 9441,
+  "last_updated": "2026-12-29T16:09:25.590Z",
+  "total_verified_learnings": 9442,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42423,
+  "total_items": 42430,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238617,9 +238617,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8e964f122d59b2b1fc152f1d3f9c0446db68987dced55f94b6345ce4234ad60",
+      "content_hash": "158ebd0e9d83e3812b34a929dd626d04cede84a8ab30afe5425ac8c69b199e38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T14:58:37.848Z"
+      "persisted_at": "2026-12-29T16:09:25.160Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238629,9 +238629,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d521a655e7519b1128d2ab0bc8ecc40aa9e5ae733e05263c35256e151e334f30",
+      "content_hash": "18736a9f8d95de025c44dc585eea3561a82a3bb70954b24e13e8c366b77c568a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T14:58:38.366Z"
+      "persisted_at": "2026-12-29T16:09:25.590Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -253074,9 +253074,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fcb4fc43892c7542fe904e93d7d2c8093561c2435f36b7c637c2c5a82aa5211",
+      "content_hash": "00e5547a232e21f9ac4be24f761a33fc8d224de389f614ca86f051d5a19aa182",
       "domain_letter": "H",
-      "persisted_at": "2026-12-28T23:13:17.547Z"
+      "persisted_at": "2026-12-29T16:09:23.219Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -466189,13 +466189,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZS77-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ITI4-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e945d37fcf9a954363c2517798d8ec8051ee74aac88b64ff30fb624d31d19b9d",
+      "content_hash": "f3f05f5339374c8b4d9a442c7fc1d847140ba12fa697e400d980ea14eb2e30ff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T14:58:37.315Z"
+      "persisted_at": "2026-12-29T16:09:24.700Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -598343,6 +598343,113 @@
       "content_hash": "a317e7a328ae528c73bdb8f1ea30155d81bf46f1720949c10b9a69f745aabbb6",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T15:48:42.123Z"
+    },
+    "learn-github-jtrivedi-wave": {
+      "learning_id": "learn-github-jtrivedi-wave",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "jtrivedi/Wave",
+      "repository": "jtrivedi/Wave",
+      "slug": "jtrivedi-wave",
+      "platform": "github",
+      "source_url": "https://github.com/jtrivedi/Wave",
+      "source_version": "d37f2b67",
+      "content_hash": "2cc4a6f833044936561ecafac6e8b0772bc4606874aadb5a5f59cf94ce49c1ef",
+      "dossier_path": "07_PROJECT_LEARNING/jtrivedi-wave-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/jtrivedi-wave-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16448,
+          "title": "Add affine rotation to UIView animation blocks",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T16:09:12.312Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16448": {
+      "learning_id": "rule-16448",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16448,
+      "title": "Add affine rotation to UIView animation blocks",
+      "source_url": "https://github.com/jtrivedi/Wave",
+      "source_version": "d37f2b67",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T16:09:12.312Z"
+    },
+    "candidate_directive-add-affine-rotation-to-uiview-animation-blocks": {
+      "item_id": "candidate_directive-add-affine-rotation-to-uiview-animation-blocks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IOXA-add-affine-rotation-to-uiview-animation-blocks.md",
+      "title": "Add affine rotation to UIView animation blocks",
+      "repository": "jtrivedi-wave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81d10399ede166851ff0c7a176359f22fa254db89fc083bf2d98edc74566f12e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T16:09:18.767Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jtrivedi-wave-technical-construction-intelligence-jtrivedi-wave-core-invariants.md",
+      "title": "Technical Construction Intelligence: jtrivedi/Wave Core Invariants",
+      "repository": "jtrivedi/Wave",
+      "source_version": "d37f2b67",
+      "content_hash": "b2559c98c377a1833280fdbcc0cd7e57f79d78b7879eeacbd4af5460b62d3b1e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T16:09:13.850Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-jtrivedi-wave": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jtrivedi-wave",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/jtrivedi-wave-verification-protocol-empirical-defect-shield-for-jtrivedi-wave.md",
+      "title": "Verification Protocol: Empirical Defect Shield for jtrivedi/Wave",
+      "repository": "jtrivedi/Wave",
+      "source_version": "d37f2b67",
+      "content_hash": "6a9e0e8f082409c449e1b5e5795222c4452c5e8606eb250a52a8fe41a7f168b4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T16:09:14.330Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jtrivedi-wave-learnings-technical-construction-intelligence-jtrivedi-wave-learni.md",
+      "title": "Technical Construction Intelligence: jtrivedi-wave-learnings Core Invariants",
+      "repository": "jtrivedi-wave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "99193aa5ca0ff229bb0b43e5627391b3278d4abae94642c8cd397c2d6b7a8470",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T16:09:19.278Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-jtrivedi-wave-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jtrivedi-wave-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/jtrivedi-wave-learnings-verification-protocol-empirical-defect-shield-for-jtrive.md",
+      "title": "Verification Protocol: Empirical Defect Shield for jtrivedi-wave-learnings",
+      "repository": "jtrivedi-wave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7db857f0cf7e5a63258a6e8f39153995d512022b09175522246b31f5671f1ef8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T16:09:19.730Z"
     }
   },
   "ai-builder-brain": {

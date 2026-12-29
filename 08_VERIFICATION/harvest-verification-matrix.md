@@ -22596,3 +22596,4 @@
 | `CYCLE-20261229-4BOM` | `2026-12-29T15:30:08.806Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16445` | Yes (`9e0f5ee9...`) |
 | `CYCLE-20261229-RQ34` | `2026-12-29T15:48:20.560Z` | `digitalbazaar/pyld` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16446` | Yes (`b9804ade...`) |
 | `CYCLE-20261229-RVSG` | `2026-12-29T15:48:27.952Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16447` | Yes (`3d210e6a...`) |
+| `CYCLE-20261229-IKF9` | `2026-12-29T16:09:12.933Z` | `jtrivedi/Wave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16448` | Yes (`2cc4a6f8...`) |

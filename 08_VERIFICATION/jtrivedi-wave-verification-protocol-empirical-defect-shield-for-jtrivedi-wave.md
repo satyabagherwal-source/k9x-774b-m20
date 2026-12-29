@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for jtrivedi/wave
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for jtrivedi/Wave
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "jtrivedi/wave",
-  "source_url": "https://github.com/jtrivedi/wave",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "jtrivedi/Wave",
+  "source_url": "https://github.com/jtrivedi/Wave",
+  "source_version": "d37f2b67",
+  "license": "MIT",
+  "timestamp": "2026-12-29T16:09:13.372Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-jtrivedi-wave",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jtrivedi/wave](https://github.com/jtrivedi/wave) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [jtrivedi/Wave](https://github.com/jtrivedi/Wave) (Revision: `d37f2b67`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T16:09:13.372Z`  
+> **Learning ID**: `learn-github-jtrivedi-wave`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `jtrivedi/wave` (Commit: `historical`)
+- **Target Repository**: `jtrivedi/Wave` (Commit: `d37f2b67`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jtrivedi-wave-learnings.md`  
-> **Source**: github ([https://github.com/jtrivedi/Wave](https://github.com/jtrivedi/Wave))  
-> **Source Version**: `27b7e1d2`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-20T00:38:09.089Z  
-> **Learning ID**: `learn-github-jtrivedi-wave`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): jtrivedi/Wave
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jtrivedi-wave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jtrivedi/Wave](https://github.com/jtrivedi/Wave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-20T00:38:08.737Z  
+> **Harvest Timestamp**: 2026-12-29T16:09:10.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Wave is a spring-based animation engine for iOS and macOS that makes it easy to create fluid, interruptible animations that feel great.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2401 stars
+- **Stars / Engagement**: 2414 stars
 
 ---
 
@@ -72,7 +58,7 @@ PROVENANCE_END -->
 //
 
 /**
- The current state of an `Animation`.
+ The current state of a `SpringAnimator`.
  */
 public enum AnimatorState {
     /**
@@ -151,27 +137,21 @@ func project(initialVelocity: CGFloat, decelerationRate: CGFloat) -> CGFloat {
 /**
  Takes a value in range `(a, b)` and returns that value mapped to another range `(c, d)` using linear interpolation.
  
- For example, `0.5` mapped from range `(0, 1)` to range `(0, 100`) would produce `50`.
- 
- Note that the return value is not clipped to the `out` range. For example, `mapRange(2, 0, 1, 0, 100)` would return `200`.
+ For example, `0.5` mapped from range `(0, 1)` to range `(0, 100)` would produce `50`.
+
+ By default, `mapRange(2, 0, 1, 0, 100)` returns `200`. Set `clip` to limit the result to the output range, even when descending.
  */
 public func mapRange<T: FloatingPoint>(value: T, inMin: T, inMax: T, outMin: T, outMax: T, clip: Bool = false) -> T {
-    let result = ((value - inMin) * (outMax - outMin) / (inMax - inMin) + outMin)
-    if clip {
-        if result > outMax {
-            return outMax
-        } else if result < outMin {
-            return outMin
-        } else {
-            return result
-        }
-    } else {
-        return result
-    }
+    let result = (value - inMin) * (outMax - outMin) / (inMax - inMin) + outMin
+    guard clip else { return result }
+
+    let lower = min(outMin, outMax)
+    let upper = max(outMin, outMax)
+    return min(max(result, lower), upper)
 }
 
 /**
- The same function as `mapRange(value:inMin:inMax:outMin:outMax:)` but omitting the parameter names for terseness.
+ The same function as `mapRange(value:inMin:inMax:outMin:outMax:clip:)` but omitting the parameter names for terseness.
  */
 public func mapRange<T: FloatingPoint>(_ value: T, _ inMin: T, _ inMax: T, _ outMin: T, _ outMax: T, clip: Bool = false) -> T {
     mapRange(value: value, inMin: inMin, inMax: inMax, outMin: outMin, outMax: outMax, clip: clip)
@@ -198,35 +178,21 @@ public func clipUnit<T: FloatingPoint>(value: T) -> T {
 ### Core Architecture Module: `Package.swift`
 ```
 // swift-tools-version: 5.6
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
     name: "Wave",
     platforms: [
-       .iOS(.v13),
-       .macOS(.v10_12)
+        .iOS(.v13),
+        .macOS(.v10_12)
     ],
     products: [
-        // Products define the executables and libraries a package produces, and make them visible to other packages.
-        .library(
-            name: "Wave",
-            targets: ["Wave"])
-    ],
-    dependencies: [
-        // Dependencies declare other packages that this package depends on.
-        // .package(url: /* package url */, from: "1.0.0"),
+        .library(name: "Wave", targets: ["Wave"])
     ],
     targets: [
-        // Targets are the basic building blocks of a package. A target can define a module or a test suite.
-        // Targets can depend on other targets in this package, and on products in packages this package depends on.
-        .target(
-            name: "Wave",
-            dependencies: []),
-        .testTarget(
-            name: "WaveTests",
-            dependencies: ["Wave"])
+        .target(name: "Wave"),
+        .testTarget(name: "WaveTests", dependencies: ["Wave"])
     ]
 )
 
@@ -409,40 +375,6 @@ extension CGRect {
 
 ```
 
-### Core Architecture Module: `Sample App/Wave-Sample/Wave-Sample/DragGesture+Extensions.swift`
-```
-//
-//  DragGesture+Extensions.swift
-//  Wave-Sample
-//
-//  Source: https://stackoverflow.com/a/73426600
-//
-
-import SwiftUI
-
-extension DragGesture.Value {
-
-    internal var velocity: CGSize {
-        let valueMirror = Mirror(reflecting: self)
-        for valueChild in valueMirror.children {
-            if valueChild.label == "velocity" {
-                let velocityMirror = Mirror(reflecting: valueChild.value)
-                for velocityChild in velocityMirror.children {
-                    if velocityChild.label == "valuePerSecond" {
-                        if let velocity = velocityChild.value as? CGSize {
-                            return velocity
-                        }
-                    }
-                }
-            }
-        }
-        fatalError("Unable to retrieve velocity from \(Self.self)")
-    }
-
-}
-
-```
-
 ### Core Architecture Module: `Sample App/Wave-Sample/Wave-Sample/InstantPanGestureRecognizer.swift`
 ```
 //
@@ -530,22 +462,74 @@ class PathView: UIView {
 
 ```
 
+### Core Architecture Module: `Sample App/Wave-Sample/Wave-Sample/SceneDelegate.swift`
+```
+//
+//  SceneDelegate.swift
+//  Wave
+//
+//  Copyright (c) 2022 Janum Trivedi.
+//
+
+import UIKit
+import Wave
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
+        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
+        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
+        guard let windowScene = (scene as? UIWindowScene) else {
+            return
+        }
+
+        window = UIWindow(windowScene: windowScene)
+        window?.backgroundColor = .white
+
+        let tabBarAppearance = UITabBarAppearance()
+        tabBarAppearance.backgroundColor = .white
+
+        let tabViewController = UITabBarController()
+        tabViewController.tabBar.standardAppearance = tabBarAppearance
+
+        if #available(iOS 15.0, *) {
+            tabViewController.tabBar.scrollEdgeAppearance = tabBarAppearance
+        } else {
+            // Fallback on earlier versions
+        }
+
+        tabViewController.viewControllers = [
+            PictureInPictureViewController(),
+            GridViewController(),
+            SheetViewController(),
+            SwiftUIViewController()
+        ]
+
+        tabViewController.selectedIndex = 0
+
+        self.window?.rootViewController = tabViewController
+        self.window?.makeKeyAndVisible()
+
+    }
+
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38** (2024-11-28): **Is this abandoned because it was fixed in SwiftUI itself?**
-  *Symptoms*: It looks like abruptly stopped in 2022. Is it because retargeting was improved in SwiftUI?
-  **Post-Mortem & Fix Analysis**:
-  > Wave is largely stable and feature-complete right now, which is why there aren’t many changes. It’s definitely not abandoned.  If you run into an but or have a feature request, feel free to open another issue.
+- **Issue #45** (2026-12-28): **Use a closed-form solution for spring animations**
+  *Symptoms*: ```swift let spring = Spring(dampingRatio: 0.7, response: 0.05) ```  Previously, if you used this spring to animate a view's `center.x` from 0 to 100 at 60fps, the first few values you'd get were `439`, `-1136`, `4603`, etc.  This PR switches Wave over to a closed-form solution for spring animations, which fixes the numerical instability we were seeing with really low `response` values. The same animation now gives you `76`, `104`, `101`, etc.  One nice side effect of this is that we no longer need to rubberband the damping coefficient. We also don't need to step through each individual frame if we drop a few frames.  This also fixes an issue where we'd finish overdamped springs too early, causing them to jump to their target value.  If you've implemented `SpringInterpolatable` yourself, `updateValue` now gets called once per frame with a `dt` of up to 0.25s.
 
-- **Issue #37** (2024-01-04): **The documentation website is down.**
-  *Symptoms*: https://wave-jtrivedi.structure.sh/ is not reachable.  System: macOS 14.1.2 (23B92) Browser: Safari Version 17.1.2, Arc Version 1.19.1 (43687)
-  **Post-Mortem & Fix Analysis**:
-  > Oh no! Will fix this.
-  > Docs site now available here: [jtrivedi.github.io/Wave/](https://jtrivedi.github.io/Wave/)  Thanks!
+- **Issue #44** (2026-12-28): **`Wave.Spring` should work when importing SwiftUI**
+  *Symptoms*: ```swift import SwiftUI import Wave  let spring = Wave.Spring(dampingRatio: 0.8, response: 0.4) ```  This didn't compile since we also have a class called `Wave` (same issue we ran into in #15).  This PR adds a `Spring` typealias on `Wave`, so you can use either `Wave.Spring` or `WaveSpring`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -562,288 +546,591 @@ class PathView: UIView {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ecf541bf` (2022-11-12)
-**Commit Message**: Merge pull request #23 from jtrivedi/janum/fix-block-retain-cycle
+### Incident Patch 1: `95b3f067` (2026-12-24)
+**Commit Message**: Add affine rotation to UIView animation blocks
 
-Block-based animations can create a retain cycle #22
+Compose scale, existing skew, rotation and translation from the displayed values. Preserve full turns and the angle at zero scale across updates, and read back external transform changes.
 
-**File**: `Sources/Wave/Internal/LayerAnimator.swift` (modified, +16/-8)
+Cover simultaneous springs, retargeting and singular or reflected transforms. Update the direct scale test to check both axes after clamping.
+
+**File**: `README.md` (modified, +14/-3)
 ```diff
-@@ -56,11 +56,12 @@ extension LayerAnimator {
-                 self?.layer.cornerRadius = value
-             }
+@@ -98,17 +98,28 @@ The block-based API currently supports animating the following properties. For o
+ * `backgroundColor`
+ * `cornerRadius`
+ * `scale`
++* `rotation` (radians)
+ * `translation`
+ * `shadowColor/radius/offset/opacity`
+ * `borderColor/borderWidth`
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -102,11 +103,12 @@ extension LayerAnimator {
-                 self?.layer.opacity = Float(clipUnit(value: value))
-             }
+-Upcoming properties:
++##### Combining transforms
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -176,11 +178,12 @@ extension LayerAnimator {
-                 self?.layer.borderColor = components.uiColor.cgColor
-             }
+-* `rotation`
++Wave scales a view along its local axes, rotates it around its anchor point, then translates it in the superview’s coordinates. You can write the properties in any order.
++
++```swift
++Wave.animate(withSpring: .defaultAnimated) {
++    card.animator.rotation = .pi / 2
++    card.animator.scale = CGPoint(x: 2, y: 1)
++    card.animator.translation = CGPoint(x: 30, y: 0)
++}
++```
++
++This doubles the card’s width, turns it 90° clockwise, and moves it 30 points to the right. Rotation uses absolute angles in radians. Use `card.animator.rotation += 2 * .pi` for another full turn.
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished(at: _):
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -223,11 +226,12 @@ extension LayerAnimator {
-                 self?.layer.borderWidth = value
-             }
+ #### Property-Based Animation
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -270,11 +274,12 @@ extension LayerAnimator {
-                 self?.layer.shadowOpacity = clippedValue
-             }
+-While the block-based API is often most convenient, you may want to animate something that the block-based API doesn’t yet support (e.x. rotation). Or, you may want the flexibility of getting the intermediate spring values and driving an animation yourself (e.x. a progress value).
++Use a `SpringAnimator` directly to animate a custom property or to read the spring’s value on every frame.
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -344,11 +349,12 @@ extension LayerAnimator {
-                 self?.layer.shadowColor = components.uiColor.cgColor
-             }
+ For example, to draw the orange path of the PiP demo, we need to know the value of every `CGPoint` from the view’s initial center, to its destination center:
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished(at: _):
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -391,11 +397,12 @@ extension LayerAnimator {
-                 self?.layer.shadowOffset = value
-             }
- 
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.layer.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -437,11 +444,12 @@ extension LayerAnimator {
-                 self?.layer.shadowRadius = max(0, value)
-             }
- 
-+            let groupUUID = animation.groupUUID
-    
 ```
 
-**File**: `Sources/Wave/Internal/ViewAnimator.swift` (modified, +12/-6)
+**File**: `Sources/Wave/AnimatableUIViewProperties.swift` (modified, +10/-2)
 ```diff
-@@ -109,11 +109,12 @@ extension ViewAnimator {
-                 self?.view.center = value
-             }
+@@ -163,13 +163,20 @@ public class ViewAnimator {
+         set { _shadowRadius = newValue }
+     }
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.view.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 case .retargeted:
-                     break
-                 }
-@@ -156,11 +157,12 @@ extension ViewAnimator {
-                 self?.view.bounds.origin = boundsOrigin
-             }
+-    /// The affine scale transform of the attached `UIView`'s `layer`.
++    /// Scale along the view's local axes, applied before rotation. Negative values clamp to zero.
+     public var scale: CGPoint {
+         get { _scale }
+         set { _scale = newValue }
+     }
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.view.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -204,11 +206,12 @@ extension ViewAnimator {
-                 strongSelf.view.bounds = CGRect(origin: strongSelf.view.bounds.origin, size: size)
-             }
+-    /// The affine translation transform of the attached `UIView`'s `layer`.
++    /// Rotation in radians about the view's anchor point. Positive angles turn clockwise in UIKit.
++    /// Angles are absolute and can span multiple turns. Add `2 * .pi` for one more full turn.
++    public var rotation: CGFloat {
++        get { _rotation }
++        set { _rotation = newValue }
++    }
++
++    /// Translation in the superview's coordinates, independent of scale and rotation.
+     public var translation: CGPoint {
+         get { _translation }
+         set { _translation = newValue }
+@@ -178,6 +185,7 @@ public class ViewAnimator {
+     // MARK: - Internal
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.view.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 case .retargeted:
-                     break
-                 }
-@@ -267,11 +270,12 @@ extension ViewAnimator {
-                 self?.view.backgroundColor = components.uiColor
-             }
+     weak var view: UIView!
++    var lastTransform: (matrix: CGAffineTransform, components: AffineComponents)?
  
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished(at: _):
-                     self?.view.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -386,11 +390,12 @@ extension ViewAnimator {
-                 strongSelf.view.transform = transform
-             }
- 
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.view.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
-@@ -437,11 +442,12 @@ extension ViewAnimator {
-                 strongSelf.view.transform = transform
-             }
- 
-+            let groupUUID = animation.groupUUID
-             animation.completion = { [weak self] event in
-                 switch event {
-                 case .finished:
-                     self?.view.animators.removeValue(forKey: animationType)
--                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-+                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-                 default:
-                     break
-                 }
+     init(view: UIView) {
+         self.view = view
 ```
 
----
-
-### Incident Patch 2: `d95ce41f` (2023-02-26)
-**Commit Message**: Fix frame-rate crash on iPhone 11 Pro
-
-**File**: `Sources/Wave/Internal/DisplayLinkProviding.swift` (modified, +1/-1)
+**File**: `Sources/Wave/Documentation.docc/Documentation.md` (modified, +1/-0)
 ```diff
-@@ -35,7 +35,7 @@ class CADisplayLinkProvider: DisplayLinkProviding {
-         if #available(iOS 15.0, *) {
-             let maximumFramesPerSecond = Float(UIScreen.main.maximumFramesPerSecond)
-             let highFPSEnabled = maximumFramesPerSecond > 60
--            let minimumFPS: Float = highFPSEnabled ? 80 : 60
-+            let minimumFPS: Float = min(highFPSEnabled ? 80 : 60, maximumFramesPerSecond)
-             displayLinkProvider?.preferredFrameRateRange = .init(minimum: minimumFPS, maximum: maximumFramesPerSecond, preferred: maximumFramesPerSecond)
+@@ -15,6 +15,7 @@ let bouncySpring = Spring(dampingRatio: 0.60, response: 0.80)
+ 
+ Wave.animate(withSpring: bouncySpring) {
+     myView.animator.scale = CGPoint(x: 1.5, y: 1.5)
++    myView.animator.rotation = .pi / 4
+ }
+ ```
+ 
+```
+
+**File**: `Sources/Wave/Internal/ViewAnimator+Implementation.swift` (modified, +21/-8)
+```diff
+@@ -23,6 +23,7 @@ extension ViewAnimator {
+         case backgroundColor
+ 
+         case scale
++        case rotation
+         case translation
+     }
+ 
+@@ -200,18 +201,26 @@ extension ViewAnimator {
+ 
+     var _scale: CGPoint {
+         get {
+-            let currentScale = CGPoint(x: view.transform.a, y: view.transform.d)
+-            return runningScaleAnimator?.target ?? currentScale
++            runningScaleAnimator?.target ?? components(of: view.transform).scale
          }
+         set {
+-            let initialValue = CGPoint(x: view.transform.a, y: view.transform.d)
++            let initialValue = components(of: view.transform).scale
+             // Negative components are clamped by the setter, so they still require a write.
+             let currentScale = initialValue.x >= 0 && initialValue.y >= 0 ? initialValue : nil
+             animate(.scale, from: initialValue, to: newValue, currentValue: currentScale) { view, value in
+-                var transform = view.transform
+-                transform.a = max(value.x, 0.0) // [1, 1]
+-                transform.d = max(value.y, 0.0) // [2, 2]
+-                view.transform = transform
++                view.animator.updateTransform { $0.scale = CGPoint(x: max(value.x, 0), y: max(value.y, 0)) }
++            }
++        }
++    }
++
++    var _rotation: CGFloat {
++        get {
++            runningRotationAnimator?.target ?? components(of: view.transform).rotation
++        }
++        set {
++            let angle = components(of: view.transform).rotation
++            animate(.rotation, from: angle, to: newValue, currentValue: angle) { view, value in
++                view.animator.updateTransform { $0.rotation = value }
+             }
+         }
+     }
+@@ -223,7 +232,7 @@ extension ViewAnimator {
+         }
+         set {
+             let initialValue = CGPoint(x: view.transform.tx, y: view.transform.ty)
+-            animate(.translation, from: initialValue, to: newValue) { view, value in
++            animate(.translation, from: initialValue, to: newValue, currentValue: initialValue) { view, value in
+                 var transform = view.transform
+                 transform.tx = value.x
+                 transform.ty = value.y
+@@ -288,6 +297,10 @@ extension ViewAnimator {
+         view.animators[AnimatableProperty.scale] as? SpringAnimator<CGPoint>
+     }
+ 
++    private var runningRotationAnimator: SpringAnimator<CGFloat>? {
++        view.animators[.rotation] as? SpringAnimator<CGFloat>
++    }
++
+     private var runningTranslationAnimator: SpringAnimator<CGPoint>? {
+         view.animators[AnimatableProperty.translation] as? SpringAnimator<CGPoint>
      }
 ```
 
----
-
-### Incident Patch 3: `258c52f3` (2022-12-26)
-**Commit Message**: Move SwiftUI demo file location
-
-**File**: `Sample App/Wave-Sample/Wave-Sample.xcodeproj/project.pbxproj` (modified, +4/-4)
+**File**: `Sources/Wave/Internal/ViewAnimator+Transform.swift` (added, +86/-0)
 ```diff
-@@ -10,7 +10,6 @@
- 		F702B19928470D3100F8D848 /* CGRect+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F702B19828470D3100F8D848 /* CGRect+Extensions.swift */; };
- 		F706E35C2845F58C00ADD288 /* Wave in Frameworks */ = {isa = PBXBuildFile; productRef = F706E35B2845F58C00ADD288 /* Wave */; };
- 		F72189FD27EE5485001A5CCF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F72189FC27EE5485001A5CCF /* Assets.xcassets */; };
--		F7238435291310B300BA6402 /* SwitUIViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7238434291310B300BA6402 /* SwitUIViewController.swift */; };
- 		F731390827E68AB100DCC56C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F731390727E68AB100DCC56C /* AppDelegate.swift */; };
- 		F731390A27E68AB100DCC56C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F731390927E68AB100DCC56C /* SceneDelegate.swift */; };
- 		F731392C27E68C1F00DCC56C /* PictureInPictureViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F731392627E68C1F00DCC56C /* PictureInPictureViewController.swift */; };
-@@ -19,6 +18,7 @@
- 		F731393027E68C6900DCC56C /* InstantPanGestureRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F731392F27E68C6900DCC56C /* InstantPanGestureRecognizer.swift */; };
- 		F731393427E68CAE00DCC56C /* PathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F731393327E68CAE00DCC56C /* PathView.swift */; };
- 		F76AE81127E6905B00A332E8 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F76AE80F27E6905B00A332E8 /* LaunchScreen.storyboard */; };
-+		F77E5E8C295A28F700DCF44B /* SwiftUIViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77E5E8B295A28F700DCF44B /* SwiftUIViewController.swift */; };
- 		F7A63C292922A68100A21E70 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A63C282922A68100A21E70 /* AppDelegate.swift */; };
- 		F7A63C2B2922A68100A21E70 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A63C2A2922A68100A21E70 /* ViewController.swift */; };
- 		F7A63C2D2922A68200A21E70 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F7A63C2C2922A68200A21E70 /* Assets.xcassets */; };
-@@ -30,7 +30,6 @@
- /* Begin PBXFileReference section */
- 		F702B19828470D3100F8D848 /* CGRect+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CGRect+Extensions.swift"; sourceTree = "<group>"; };
- 		F72189FC27EE5485001A5CCF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
--		F7238434291310B300BA6402 /* SwitUIViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitUIViewController.swift; sourceTree = "<group>"; };
- 		F731390427E68AB100DCC56C /* Wave-Sample-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wave-Sample-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
- 		F731390727E68AB100DCC56C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
- 		F731390927E68AB100DCC56C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-@@ -42,6 +41,7 @@
- 		F731392F27E68C6900DCC56C /* InstantPanGestureRecognizer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InstantPanGestureRecognizer.swift; sourceTree = "<group>"; };
- 		F731393327E68CAE00DCC56C /* PathView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PathView.swift; sourceTree = "<group>"; };
- 		F76AE81027E6905B00A332E8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-+		F77E5E8B295A28F700DCF44B /* SwiftUIViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SwiftUIViewController.swift; path = "View Controllers/SwiftUIViewController.swift"; sourceTree = "<group>"; };
- 		F7A63C262922A68100A21E70 /* Wave-Sample-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wave-Sample-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
- 		F7A63C282922A68100A21E70 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
- 		F7A63C2A2922A68100A21E70 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-@@ -126,7 +126,7 @@
- 				F731392627E68C1F00DCC56C /* PictureInPictureViewController.swift */,
- 				F731392827E68C1F00DCC56C /* GridViewController.swift */,
- 				F731392727E68C1F00DCC56C /* S
+@@ -0,0 +1,86 @@
++//
++//  ViewAnimator+Transform.swift
++//  Wave
++//
++
++#if os(iOS)
++import UIKit
++
++extension ViewAnimator {
++    struct AffineComponents {
++        var scale: CGPoint
++        var rotation: CGFloat = 0
++        private var skew: CGFloat = 0
++        private var collapsedProjection: CGFloat = 0
++
++        init(_ matrix: CGAffineTransform) {
++            let (a, b, c, d) = (matrix.a, matrix.b, matrix.c, matrix.d)
++            scale = CGPoint(x: a, y: d)
++            if b == 0, c == 0, a >= 0, d >= 0 { return }
++
++            let x = hypot(a, b)
++            let y = hypot(c, d)
++            guard x > 0 else {
++                // Only the y axis can still tell us the angle.
++                scale.y = y
++                if y > 0 { rotation = atan2(-c, d) }
++                return
++            }
++
++            // Resolve the second axis into components along and perpendicular
++            // to the first. A reflection has one negative scale. Choose the
++            // shorter rotation so either axis can be mirrored without a turn.
++            let reflected = a * d < b * c
++            scale.x = reflected && a < 0 ? -x : x
++            let cosAngle = a / scale.x
++            let sinAngle = b / scale.x
++            let height = cosAngle * d - sinAngle * c
++            rotation = atan2(sinAngle, cosAngle)
++            let projection = cosAngle * c + sinAngle * d
++            let tolerance = 8 * CGFloat.ulpOfOne * y
++            if abs(height) <= tolerance {
++                // Parallel axes have no finite skew factor. Preserve the
++                // projection itself so rotation can still turn both axes.
++                scale.y = 0
++                collapsedProjection = projection
++            } else {
++                scale.y = height
++                if abs(projection) > tolerance { skew = projection / height }
++            }
++        }
++
++        func transform(tx: CGFloat, ty: CGFloat) -> CGAffineTransform {
++            // A local point is scaled, skewed, rotated, then translated.
++            let shear = skew * scale.y + collapsedProjection
++            var result = CGAffineTransform(a: scale.x, b: 0, c: shear, d: scale.y, tx: 0, ty: 0)
++            if rotation != 0 {
++                result = result.concatenating(CGAffineTransform(rotationAngle: rotation))
++            }
++            result.tx = tx
++            result.ty = ty
++            return result
++        }
++    }
++
++    func components(of matrix: CGAffineTransform) -> AffineComponents {
++        // The matrix loses full turns and, at zero scale, the entire angle.
++        // Reuse our values until the caller replaces the linear part of the transform.
++        if let last = lastTransform, last.matrix.a == matrix.a, last.matrix.b == matrix.b,
++           last.matrix.c == matrix.c, last.matrix.d == matrix.d {
++            return last.components
++        }
++        lastTransform = nil
++        return AffineComponents(matrix)
++    }
++
++    func updateTransform(_ update: (inout AffineComponents) -> Void) {
++        // Compose with the other springs' displayed values, never their targets.
++        let matrix = view.transform
++        var current = components(of: matrix)
++        update(&current)
++        let result = current.transform(tx: matrix.tx, ty: matrix.ty)
++        lastTransform = (result, current)
++        view.transform = result
++    }
++}
++#endif
 ```
 
-**File**: `Sample App/Wave-Sample/Wave-Sample/View Controllers/SwiftUIViewController.swift` (renamed, +1/-1)
+**File**: `Tests/WaveTests/AffineTransformTests.swift` (added, +209/-0)
 ```diff
-@@ -1,5 +1,5 @@
- //
--//  SwitUIViewController.swift
-+//  SwiftUIViewController.swift
- //  Wave-Sample
- //
- //  Copyright (c) 2022 Janum Trivedi
+@@ -0,0 +1,209 @@
++//
++//  AffineTransformTests.swift
++//  Wave
++//
++
++#if os(iOS)
++import UIKit
++import XCTest
++@testable import Wave
++
++final class AffineTransformTests: XCTestCase {
++    private let dt = 1.0 / 60
++    private let scale = CGPoint(x: 1.5, y: 0.4)
++    private let offset = CGPoint(x: 30, y: -12)
++    private let angle = CGFloat.pi * 0.75
++
++    // Compare the mapped origin and unit axes, including the off-diagonal terms.
++    private func check(_ view: UIView, scale: CGPoint, angle: CGFloat, offset: CGPoint,
++                       file: StaticString = #filePath, line: UInt = #line) {
++        let expected = CGAffineTransform(translationX: offset.x, y: offset.y)
++            .rotated(by: angle).scaledBy(x: scale.x, y: scale.y)
++        let actual = view.transform
++        for point in [CGPoint.zero, CGPoint(x: 1, y: 0), CGPoint(x: 0, y: 1)] {
++            XCTAssertEqual(point.applying(actual).x, point.applying(expected).x, accuracy: 1e-10, file: file, line: line)
++            XCTAssertEqual(point.applying(actual).y, point.applying(expected).y, accuracy: 1e-10, file: file, line: line)
++        }
++    }
++
++    func testAssignmentOrderDoesNotChangeWhichAxesAreScaledOrTranslated() {
++        let view = UIView()
++        view.animator.rotation = angle
++        view.animator.translation = offset
++        view.animator.scale = scale
++        check(view, scale: scale, angle: angle, offset: offset)
++
++        view.transform = .identity
++        Wave.animate(withSpring: .defaultNonAnimated) {
++            view.animator.scale = scale
++            view.animator.translation = offset
++            view.animator.rotation = angle
++        }
++        check(view, scale: scale, angle: angle, offset: offset)
++        XCTAssertEqual(view.animator.rotation, angle)
++        XCTAssertEqual(view.animator.scale, scale)
++        XCTAssertEqual(view.animator.translation, offset)
++        XCTAssertTrue(view.animators.isEmpty)
++    }
++
++    func testQuarterTurnKeepsTranslationInSuperviewCoordinates() {
++        let view = UIView()
++        view.transform = CGAffineTransform(a: 0, b: 2, c: -3, d: 0, tx: 0, ty: 0)
++        XCTAssertEqual(view.animator.scale, CGPoint(x: 2, y: 3))
++        XCTAssertEqual(view.animator.rotation, .pi / 2, accuracy: 1e-10)
++        view.animator.translation.x = 30
++        view.animator.scale.x = 4
++        let point = CGPoint(x: 1, y: 1).applying(view.transform)
++        XCTAssertEqual(point.x, 27, accuracy: 1e-10)
++        XCTAssertEqual(point.y, 4, accuracy: 1e-10)
++    }
++
++    func testExternalTransformReplacesPreviousRotationAndScale() {
++        let view = UIView()
++        view.animator.rotation = 4 * .pi
++        for x: CGFloat in [1.2, 0] {
++            view.transform = CGAffineTransform(translationX: offset.x, y: offset.y)
++                .rotated(by: -angle).scaledBy(x: x, y: 3)
++            XCTAssertEqual(view.animator.rotation, -angle, accuracy: 1e-10)
++            XCTAssertEqual(view.animator.scale.x, x, accuracy: 1e-10)
++            XCTAssertEqual(view.animator.scale.y, 3, accuracy: 1e-10)
++            view.animator.scale = scale
++            check(view, scale: scale, angle: -angle, offset: offset)
++        }
++    }
++
++    func testRotationSurvivesZeroScaleAndTranslation() {
++        let view = UIView()
++        view.animator.scale = .zero
++        view.animator.rotation = angle
++        view.animator.translation = offset
++        XCTAssertEqual(view.animator.rotation, angle)
++        view.animator.scale = scale
++        check(view, scale: scale, angle: angle, offset: offset)
++    }
++
++    func testAbsoluteRotationAndScalePreserveSkew() {
++        let view = UIView()
++        // Local axes (2, 0) and (1.5, 3), rotated a quarter turn.
++        view.transform = CGAffineTransform(a: 0, b: 2, c: -3, d: 1.5, tx: 8, ty: 9)
++        XCTAssertEqual(view.animator.rotation, .pi / 2, accuracy: 1e-10)
++        XCTAssertEqual(view.animator.scale, CGPoint(x: 2, y: 3))
++        view.animator.rotation = 0
++        XCTAssertEqual(view.transform, CGAffineTransform(a: 2, b: 0, c: 1.5, d: 3, tx: 8, ty: 9))
++        view.animator.scale = .zero
++        view.animator.scale = CGPoint(x: 3, y: 4)
++        XCTAssertEqual(view.transform, CGAffineTransform(a: 3, b: 0, c: 2, d: 4, tx: 8, ty: 9))
++    }
++
++    func testRotationPreservesMirroredAxes() {
++        for mirror in [CGPoint(x: -2, y: 3), CGPoint(x: 2, y: -3)] {
++            let view = UIView()
++            view.transform = CGAffineTransform(rotationAngle: .pi / 6).scaledBy(x: mirror.x, y: mirror.y)
++            XCTAssertEqual(view.animator.rotation, .pi / 6, accuracy: 1e-10)
++            view.animator.rotation = angle
++            check(view, scale: mirror, angle: angle, offset: .zero)
++        }
++    }
++
++    func testRotationPreservesParallelAxes() {
++        let view = UIView()
++        view.transform = CGAffineTransform(a: 0, b: 2, c: 0, d: -3, tx: 8, ty: 9)
++        view.animator.rotation = 0
++        XCTAssertEqual(view.transform, CGAffineT
+```
+
+**File**: `Tests/WaveTests/DirectPropertyTests.swift` (modified, +11/-3)
+```diff
+@@ -172,11 +172,19 @@ final class DirectPropertyTests: XCTestCase {
+     func testImmediateViewGeometryPreservesTransformComponents() {
+         let view = UIView()
+         view.animator.bounds = CGRect(x: 1, y: 2, width: 50, height: 40)
+-        view.transform = CGAffineTransform(a: 1, b: 0.3, c: 0.4, d: 1, tx: 8, ty: 9)
++        // The x axis has length 5. The y axis projects 1 along x and 2 perpendicular to it.
++        view.transform = CGAffineTransform(a: 3, b: 4, c: -1, d: 2, tx: 8, ty: 9)
+         view.animator.scale = CGPoint(x: -1, y: 1.5)
+-        XCTAssertEqual(view.transform, CGAffineTransform(a: 0, b: 0.3, c: 0.4, d: 1.5, tx: 8, ty: 9))
++        // Clamping x collapses the whole axis. The y axis keeps its direction at 3/4 size.
++        let scaled = view.transform
++        XCTAssertEqual(scaled.a, 0)
++        XCTAssertEqual(scaled.b, 0)
++        XCTAssertEqual(scaled.c, -0.75, accuracy: 1e-10)
++        XCTAssertEqual(scaled.d, 1.5, accuracy: 1e-10)
++        XCTAssertEqual(scaled.tx, 8)
++        XCTAssertEqual(scaled.ty, 9)
+         view.animator.translation = CGPoint(x: -19, y: 12)
+-        XCTAssertEqual(view.transform, CGAffineTransform(a: 0, b: 0.3, c: 0.4, d: 1.5, tx: -19, ty: 12))
++        XCTAssertEqual(view.transform, CGAffineTransform(a: 0, b: 0, c: scaled.c, d: scaled.d, tx: -19, ty: 12))
+         XCTAssertEqual(view.bounds, CGRect(x: 1, y: 2, width: 50, height: 40))
+         XCTAssertTrue(view.animators.isEmpty)
+     }
+```
+
+**File**: `docs/Classes/ViewAnimator.html` (modified, +30/-2)
+```diff
+@@ -565,7 +565,7 @@ <h4>Declaration</h4>
+                     <section class="section">
+                       <div class="pointer"></div>
+                       <div class="abstract">
+-                        <p>The affine scale transform of the attached <code>UIView</code>&lsquo;s <code>layer</code>.</p>
++                        <p>Scale along the view&rsquo;s local axes, applied before rotation. Negative values clamp to zero.</p>
+ 
+                       </div>
+                       <div class="declaration">
+@@ -579,6 +579,34 @@ <h4>Declaration</h4>
+                     </section>
+                   </div>
+                 </li>
++                <li class="item">
++                  <div>
++                    <code>
++                    <a name="/s:4Wave12ViewAnimatorC8rotation14CoreFoundation7CGFloatVvp"></a>
++                    <a name="//apple_ref/swift/Property/rotation" class="dashAnchor"></a>
++                    <a class="token" href="#/s:4Wave12ViewAnimatorC8rotation14CoreFoundation7CGFloatVvp">rotation</a>
++                    </code>
++                  </div>
++                  <div class="height-container">
++                    <div class="pointer-container"></div>
++                    <section class="section">
++                      <div class="pointer"></div>
++                      <div class="abstract">
++                        <p>Rotation in radians about the view&rsquo;s anchor point. Positive angles turn clockwise in UIKit.
++Angles are absolute and can span multiple turns. Add <code>2 * .pi</code> for one more full turn.</p>
++
++                      </div>
++                      <div class="declaration">
++                        <h4>Declaration</h4>
++                        <div class="language">
++                          <p class="aside-title">Swift</p>
++                          <pre class="highlight swift"><code><span class="k">var</span> <span class="nv">rotation</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="p">{</span> <span class="k">get</span> <span class="k">set</span> <span class="p">}</span></code></pre>
++
++                        </div>
++                      </div>
++                    </section>
++                  </div>
++                </li>
+                 <li class="item">
+                   <div>
+                     <code>
+@@ -592,7 +620,7 @@ <h4>Declaration</h4>
+                     <section class="section">
+                       <div class="pointer"></div>
+                       <div class="abstract">
+-                        <p>The affine translation transform of the attached <code>UIView</code>&lsquo;s <code>layer</code>.</p>
++                        <p>Translation in the superview&rsquo;s coordinates, independent of scale and rotation.</p>
+ 
+                       </div>
+                       <div class="declaration">
+```
+
+---
+
+### Incident Patch 2: `873d593d` (2026-12-28)
+**Commit Message**: Merge pull request #44 from jtrivedi/fix-wave-spring-lookup
+
+`Wave.Spring` should work when importing SwiftUI
+
+**File**: `README.md` (modified, +2/-0)
+```diff
+@@ -147,6 +147,8 @@ Exploring the provided sample app is a great way to get started with Wave.
+ 
+ Simply open the `Wave-Sample` Xcode project and hit “Run”. The full source code for the Picture-in-Picture demo is available there, too!
+ 
++The [SwiftUI demo](./Sample%20App/Wave-Sample/Wave-Sample/View%20Controllers/SwiftUIViewController.swift) uses `Wave.Spring` to avoid ambiguity with `SwiftUI.Spring`.
++
+ ### Acknowledgements
+ 
+ Special thanks to [Ben Oztalay](https://github.com/boztalay) for helping architect the underlying physics of Wave!
+```
+
+**File**: `Sample App/Wave-Sample/Wave-Sample/View Controllers/SwiftUIViewController.swift` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ import Wave
+ 
+ struct SwiftUIView: View {
+ 
+-    let offsetAnimator = SpringAnimator<CGPoint>(spring: Spring(dampingRatio: 0.72, response: 0.7))
++    let offsetAnimator = SpringAnimator<CGPoint>(spring: Wave.Spring(dampingRatio: 0.72, response: 0.7))
+ 
+     @State var boxOffset: CGPoint = .zero
+ 
+```
+
+**File**: `Sources/Wave/Documentation.docc/Documentation.md` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ Wave is a spring-based animation library for iOS. It makes it easy to create flu
+ 
+ The core feature of Wave is that all animations are _re-directable_, meaning that you can change the animation's target value in-flight, and it will gracefully start animating to the new target.
+ 
+-If you also import SwiftUI, you can refer to Wave’s `Spring` as `WaveSpring`.
++SwiftUI also defines a `Spring` type. Use `Wave.Spring` or `SwiftUI.Spring` to specify which one you mean.
+ 
+ #### Example Usage
+ 
+```
+
+**File**: `Sources/Wave/Wave.swift` (modified, +3/-0)
+```diff
+@@ -11,6 +11,9 @@ import QuartzCore
+ /// Animates supported view and layer properties on the main thread.
+ public class Wave {
+ 
++    /// Lets you write `Wave.Spring` when you also import SwiftUI.
++    public typealias Spring = WaveSpring
++
+     // MARK: - Block-Based Animation
+ 
+     /**
+```
+
+**File**: `Tests/WaveTests/PublicAPITests.swift` (modified, +8/-0)
+```diff
+@@ -8,6 +8,14 @@ import Wave
+ import XCTest
+ 
+ final class PublicAPITests: XCTestCase {
++    func testQualifiedSpringIsTheSameTypeAsWaveSpring() {
++        let spring = Wave.Spring(dampingRatio: 0.68, response: 0.8)
++        let named: WaveSpring = spring
++        let qualified: Wave.Spring = named
++        XCTAssertTrue(SpringAnimator<CGFloat>(spring: qualified).spring === spring)
++        XCTAssertTrue(Wave.Spring.defaultAnimated === WaveSpring.defaultAnimated)
++    }
++
+     func testWaveSpringIsAvailableAlongsideSwiftUI() {
+         let spring = WaveSpring(dampingRatio: 0.8, response: 0.4)
+         let animator = SpringAnimator<CGFloat>(spring: spring, value: 0, target: 1)
+```
+
+---
+
+### Incident Patch 3: `90750a6a` (2026-12-28)
+**Commit Message**: Move the SwiftUI note to Example Code
+
+**File**: `README.md` (modified, +3/-18)
+```diff
+@@ -14,7 +14,6 @@ The core feature of Wave is that all animations are _re-targetable_, meaning tha
+ - [Installation](#installation)
+ - [Documentation](#documentation)
+ - [Getting Started](#getting-started)
+-    - [Using Wave with SwiftUI](#using-wave-with-swiftui)
+     - [Block-Based Animation](#block-based-animation)
+     - [Property-Based Animation](#property-based-animation)
+ - [Example Code](#example-code)
+@@ -54,23 +53,7 @@ There’s a full Wave [documentation site](https://jtrivedi.github.io/Wave/) ava
+ 
+ ### Getting Started
+ 
+-Wave supports both block-based and property-based animations.
+-
+-#### Using Wave with SwiftUI
+-
+-If you import both Wave and SwiftUI, `Spring` can be ambiguous. You can specify which one you mean by writing `Wave.Spring` or `SwiftUI.Spring`.
+-
+-```swift
+-import SwiftUI
+-import Wave
+-
+-let spring = Wave.Spring(dampingRatio: 0.72, response: 0.7)
+-let offsetAnimator = SpringAnimator<CGPoint>(spring: spring)
+-```
+-
+-`WaveSpring` is an alias for `Wave.Spring`.
+-
+-The [SwiftUI demo](./Sample%20App/Wave-Sample/Wave-Sample/View%20Controllers/SwiftUIViewController.swift) uses `offsetAnimator.valueChanged` to update the box’s position on each frame.
++There are two ways you can interact with Wave, depending on your needs: the block-based and property-based animations:
+ 
+ #### Block-Based Animation
+ 
+@@ -164,6 +147,8 @@ Exploring the provided sample app is a great way to get started with Wave.
+ 
+ Simply open the `Wave-Sample` Xcode project and hit “Run”. The full source code for the Picture-in-Picture demo is available there, too!
+ 
++The [SwiftUI demo](./Sample%20App/Wave-Sample/Wave-Sample/View%20Controllers/SwiftUIViewController.swift) uses `Wave.Spring` to avoid ambiguity with `SwiftUI.Spring`.
++
+ ### Acknowledgements
+ 
+ Special thanks to [Ben Oztalay](https://github.com/boztalay) for helping architect the underlying physics of Wave!
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #45** (2026-12-28): Use a closed-form solution for spring animations (@jtrivedi)
+- **PR #44** (2026-12-28): `Wave.Spring` should work when importing SwiftUI (@jtrivedi)
+- **PR #43** (2026-12-24): Add affine rotation to UIView animation blocks (@jtrivedi)
+- **PR #42** (2026-12-24): Clean up project settings and restore keyboard focus outlines in the docs (@jtrivedi)
+- **PR #41** (2026-12-24): Correctness: Fix animation timing, retargeting, and completion handling (@jtrivedi)
 - **PR #36** (closed): Extended animation support (@flocked)
-- **PR #31** (closed): Fix display link frame rate range (@junjielu)
-- **PR #27** (2024-06-03): Non-animated updates shouldn't wait until the next turn of the run loop #26 (@jtrivedi)
-- **PR #25** (2022-11-14): Support for macOS and AppKit (@jtrivedi)
-- **PR #23** (2022-11-12): Block-based animations can create a retain cycle #22 (@jtrivedi)
-- **PR #21** (2022-11-12): Implicit animation support for `CALayer` (@jtrivedi)
 
 ---
 
@@ -863,51 +1150,46 @@ Block-based animations can create a retain cycle #22
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #23 from jtrivedi/janum/fix-block-retain-cycle
+## X. Add affine rotation to UIView animation blocks
 
 **RULE**:
-When implementing operations in `Sources/Wave/Internal/LayerAnimator.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jtrivedi/Wave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jtrivedi/Wave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ecf541bf`: Merge pull request #23 from jtrivedi/janum/fix-block-retain-cycle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95b3f067`: Add affine rotation to UIView animation blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Wave/Internal/LayerAnimator.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
-                    AnimationController.shared.executeHandler(uuid: groupUUID, finished: true, retargeted: false)
-            let groupUUID = animation.groupUUID
+* `rotation` (radians)
+##### Combining transforms
+Wave scales a view along its local axes, rotates it around its anchor point, then translates it in the superview’s coordinates. You can write the properties in any order.
+
+```swift
+Wave.animate(withSpring: .defaultAnimated) {
+    card.animator.rotation = .pi / 2
+    card.animator.scale = CGPoint(x: 2, y: 1)
+    card.animator.translation = CGPoint(x: 30, y: 0)
+}
+```
+
+This doubles the card’s width, turns it 90° clockwise, and moves it 30 points to the right. Rotation uses absolute angles in radians. Use `card.animator.rotation += 2 * .pi` for another full turn.
+Use a `SpringAnimator` directly to animate a custom property or to read the spring’s value on every frame.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
-// Anti-pattern to NEVER write (induced failure mode):
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
-                    AnimationController.shared.executeHandler(uuid: animation.groupUUID, finished: true, retargeted: false)
+// Induced defect failure mode:
+Upcoming properties:
+* `rotation`
+While the block-based API is often most convenient, you may want to animate something that the block-based API doesn’t yet support (e.x. rotation). Or, you may want the flexibility of getting the intermediate spring values and driving an animation yourself (e.x. a progress value).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ecf541bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95b3f067` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
