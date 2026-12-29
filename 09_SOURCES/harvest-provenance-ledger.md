@@ -22576,3 +22576,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-ab6853d4` | `project://hf-timm-tf_efficientnetv2_s.in21k_ft_in1k` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings.md` | 2026-12-29T08:05:11.168Z |
 | `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `bac9bc17` | Multi-dimensional audit evidence | 2026-12-29T08:29:51.659Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `6befa228` | Multi-dimensional audit evidence | 2026-12-29T08:38:36.979Z |
+| `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `e10557b6` | Multi-dimensional audit evidence | 2026-12-29T08:59:26.496Z |
+| `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `d2695f51` | Multi-dimensional audit evidence | 2026-12-29T08:59:26.962Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `9446c338` | Multi-dimensional audit evidence | 2026-12-29T08:59:29.900Z |

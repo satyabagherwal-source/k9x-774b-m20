@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T08:38:42.636Z",
-    "lastVerified": "2026-12-29T08:38:42.636Z",
+    "lastChecked": "2026-12-29T08:59:34.370Z",
+    "lastVerified": "2026-12-29T08:59:34.370Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T07:28:51.188Z",
-    "lastVerified": "2026-12-29T07:28:51.188Z",
+    "lastChecked": "2026-12-29T08:59:26.543Z",
+    "lastVerified": "2026-12-29T08:59:26.543Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1083,12 +1083,12 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-28T00:23:24.059Z",
-    "lastVerified": "2026-12-28T00:23:24.059Z",
+    "lastChecked": "2026-12-29T08:59:24.013Z",
+    "lastVerified": "2026-12-29T08:59:24.013Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
+    "contentHash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1783,12 +1783,12 @@
     "lastVerified": "2026-12-28T02:52:12.151Z"
   },
   "projectdiscovery-nuclei": {
-    "name": "projectdiscovery/nuclei",
+    "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T00:38:48.248Z",
-    "lastVerified": "2026-12-29T00:38:48.248Z",
+    "lastChecked": "2026-12-29T08:59:21.380Z",
+    "lastVerified": "2026-12-29T08:59:21.380Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -1797,7 +1797,8 @@
     "recentFixesCount": 11,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "42800df2"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -4821,9 +4822,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-27T06:53:39.215Z",
+    "lastChecked": "2026-12-29T08:59:11.406Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-27T06:53:39.215Z"
+    "lastVerified": "2026-12-29T08:59:11.406Z"
   },
   "hf-deepseek-ai-deepseek-v3": {
     "name": "deepseek-ai/DeepSeek-V3",
@@ -6957,9 +6958,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-12-27T21:04:50.564Z",
+    "lastChecked": "2026-12-29T08:59:23.873Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-27T21:04:50.564Z"
+    "lastVerified": "2026-12-29T08:59:23.873Z"
   },
   "zvec-ai-zvec-grep": {
     "name": "zvec-ai/zvec-grep",
@@ -10178,5 +10179,39 @@
     "lastChecked": "2026-12-29T08:29:41.671Z",
     "revisionIdentifier": "c727d3a7",
     "lastVerified": "2026-12-29T08:29:41.671Z"
+  },
+  "fb55-css-select": {
+    "name": "fb55/css-select",
+    "officialUrl": "https://github.com/fb55/css-select",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T08:59:17.918Z",
+    "lastVerified": "2026-12-29T08:59:17.918Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fb55-css-select",
+    "contentHash": "b02a10e7982ea31a7d222f7ddaacca0d998c65fa170725a47350093f4743932e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "0xcub3-wblock": {
+    "name": "0xCUB3/wBlock",
+    "officialUrl": "https://github.com/0xCUB3/wBlock",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T08:59:21.431Z",
+    "lastVerified": "2026-12-29T08:59:21.431Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

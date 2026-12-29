@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-8Z6B",
-    "timestamp": "2026-12-26T14:18:46.163Z",
-    "repository": "nvidia/Nemotron-3-Diarization",
-    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "6a276bcd6c94255682123a64db2ae54c66589fdf5236fbc3b23d3752a31d05f0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-96NF",
-    "timestamp": "2026-12-26T14:18:55.851Z",
-    "repository": "go-kratos/kratos",
-    "learningId": "learn-github-go-kratos-kratos",
-    "contentHash": "d2de10ec6d097ca318db709b83273e19cbff151977a187f781fd57906523588c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-VGN9",
-    "timestamp": "2026-12-26T14:36:15.237Z",
-    "repository": "Lightricks/LTX-2.5",
-    "learningId": "learn-huggingface-lightricks-ltx-2-5",
-    "contentHash": "4e13e4ded41f1a65f062f6ef8204e5c58b5dd340b1bcc1036eac8a3ac8ebb8dc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-TFCU",
     "timestamp": "2026-12-26T15:02:39.870Z",
     "repository": "Sauers/daughter-eim1",
@@ -7492,6 +7447,51 @@
     "contentHash": "9889d9542f409a621321c9aa30f48b12e30aed29ef7973e07877c6089be14bfe",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5VH5",
+    "timestamp": "2026-12-29T08:59:26.489Z",
+    "repository": "fb55/css-select",
+    "learningId": "learn-github-fb55-css-select",
+    "contentHash": "b02a10e7982ea31a7d222f7ddaacca0d998c65fa170725a47350093f4743932e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5VU4",
+    "timestamp": "2026-12-29T08:59:26.956Z",
+    "repository": "0xCUB3/wBlock",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5Y3P",
+    "timestamp": "2026-12-29T08:59:29.893Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

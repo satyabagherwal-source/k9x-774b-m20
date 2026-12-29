@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T08:38:37.153Z",
+  "last_updated": "2026-12-29T08:59:29.913Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
-      "verified_at": "2026-12-28T00:23:26.434Z",
+      "content_hash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
+      "verified_at": "2026-12-29T08:59:29.913Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T00:23:26.434Z"
+      "last_updated": "2026-12-29T08:59:29.913Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -13956,14 +13956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "22fcdd79c84850f83162a970563b6451f4bee988a7d7af4a4cc25e63c5aeb33a",
-      "verified_at": "2026-12-22T08:22:01.757Z",
+      "content_hash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
+      "verified_at": "2026-12-29T08:59:26.977Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T08:22:01.757Z"
+      "last_updated": "2026-12-29T08:59:26.977Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",
@@ -14136,14 +14136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fb55-css-select",
-      "content_hash": "d92a2134d4e4a0099a7b6276263dd651b41a5611455a2432b64ca1390b310208",
-      "verified_at": "2026-12-21T06:42:26.551Z",
+      "content_hash": "b02a10e7982ea31a7d222f7ddaacca0d998c65fa170725a47350093f4743932e",
+      "verified_at": "2026-12-29T08:59:26.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T06:42:26.551Z"
+      "last_updated": "2026-12-29T08:59:26.512Z"
     },
     "sindresorhus/KeyboardShortcuts": {
       "repository": "sindresorhus/KeyboardShortcuts",

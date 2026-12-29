@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T08:38:52.955Z",
+  "last_updated": "2026-12-29T08:59:47.049Z",
   "total_verified_learnings": 9438,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42300,
+  "total_items": 42307,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227179,8 +227179,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "387ff766",
-      "content_hash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
+      "source_version": "9446c338",
+      "content_hash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -227373,6 +227373,11 @@
           "number": 16210,
           "title": "autoid_service, meta/autoid: check increment and offset in AllocAutoID",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16406,
+          "title": "*: enforce GCS credential file restrictions in LOAD DATA, IMPORT INTO, and SET G",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227380,7 +227385,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T00:23:25.834Z",
+      "verified_at": "2026-12-29T08:59:29.298Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227434,10 +227439,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "387ff766",
-      "content_hash": "3c0dcceb3b3ce44b9bd6905a1fa1a9c5204f30d78fb36aec9fe365a1ecff0a73",
+      "source_version": "9446c338",
+      "content_hash": "4fbfb4d3ad2875067966b008f30f5206ebcc441ab2b778db085490e71c66dda1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:23:27.922Z"
+      "persisted_at": "2026-12-29T08:59:31.398Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -227521,9 +227526,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5984a35bff0e1c689bc5f2f5d3d420c2b98092e21504dee2f73677a22242894",
+      "content_hash": "36d00fa3ad6887b7739b12cb606b69e8982b256d1d9451fc971c07d8e4ea1d6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T00:23:42.404Z"
+      "persisted_at": "2026-12-29T08:59:47.049Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -281860,8 +281865,8 @@
       "slug": "0xcub3-wblock",
       "platform": "github",
       "source_url": "https://github.com/0xCUB3/wBlock",
-      "source_version": "dedc42f7",
-      "content_hash": "22fcdd79c84850f83162a970563b6451f4bee988a7d7af4a4cc25e63c5aeb33a",
+      "source_version": "d2695f51",
+      "content_hash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
       "dossier_path": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "promoted_rules": [
@@ -281919,6 +281924,11 @@
           "number": 15415,
           "title": "skip YouTube /redirect bounce pages and scale blocked banner on",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16405,
+          "title": "Empirical Invariant Guard in apply.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281926,7 +281936,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T08:22:01.264Z",
+      "verified_at": "2026-12-29T08:59:26.186Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281968,10 +281978,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "repository": "0xCUB3/wBlock",
-      "source_version": "dedc42f7",
-      "content_hash": "ac219a4ff76ba43946a2349959b9121d5049c04f7259fc727dbbcb649b69f6b2",
+      "source_version": "d2695f51",
+      "content_hash": "26adbd1d7c9684a6bda750fae2a3da41b437fa672140f0e648ac190475a2b644",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T08:22:02.511Z"
+      "persisted_at": "2026-12-29T08:59:28.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock",
@@ -281980,10 +281990,10 @@
       "relative_path": "08_VERIFICATION/0xcub3-wblock-verification-protocol-empirical-defect-shield-for-0xcub3-wblock.md",
       "title": "Verification Protocol: Empirical Defect Shield for 0xCUB3/wBlock",
       "repository": "0xCUB3/wBlock",
-      "source_version": "dedc42f7",
-      "content_hash": "bc265d0f2508486ddc93357ac4308cbd70f2c8cf4079e5f530dfad5a41d2a455",
+      "source_version": "d2695f51",
+      "content_hash": "f5dd5197db56449469b11edb322a1f66af2db918f8cf1930f43fd8ab663c51e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:22:02.847Z"
+      "persisted_at": "2026-12-29T08:59:28.676Z"
     },
     "candidate_directive-update-cilium-runtime-builder": {
       "item_id": "candidate_directive-update-cilium-runtime-builder",
@@ -282220,9 +282230,9 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc5ff9d92193c96b0de61d97f17ffa4f06fea87a89536aa90de81ccc15ca88a2",
+      "content_hash": "33569047363702fb3565359eb55353a558076085083915d3f56d0804a180a95f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T08:30:38.916Z"
+      "persisted_at": "2026-12-29T08:59:43.690Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings",
@@ -282232,9 +282242,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 0xcub3-wblock-learnings",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b5d7fe2ac5fc5d2cb334de7283e900c3aeb209298fe19cb3b765f1c7da30289",
+      "content_hash": "5e1fc14240be818d5d29325f9fc088aa5f9b92b03fe45692d56e65c3b5e0e45b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T08:30:39.287Z"
+      "persisted_at": "2026-12-29T08:59:44.143Z"
     },
     "learn-github-louis-cfm-coucou": {
       "learning_id": "learn-github-louis-cfm-coucou",
@@ -285232,9 +285242,9 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "repository": "fb55-css-select-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3d91e4e9677d585fe0871ffd7d78b1454f27c6424b3c565abec5efb50bf4835",
+      "content_hash": "c6f35783c9eb3502811c2eec5dde9d785ca11979d2f369ef78658865776452e5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T06:43:34.128Z"
+      "persisted_at": "2026-12-29T08:59:39.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select-learnings",
@@ -285244,9 +285254,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fb55-css-select-learnings",
       "repository": "fb55-css-select-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a757b3eff048d0437715d246405ed2c2c79d5df8e46d30443b9246a031f7a50",
+      "content_hash": "afc370ab171975d893b0aeaf162d2537c962660cad3032dc08351870709e4665",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:00:28.236Z"
+      "persisted_at": "2026-12-29T08:59:40.373Z"
     },
     "learn-github-cheeriojs-dom-serializer": {
       "learning_id": "learn-github-cheeriojs-dom-serializer",
@@ -596536,6 +596546,94 @@
       "content_hash": "9d26459449725189a89d2459cefa1c1537b412c17b1613f40fa1f48f4bc6622f",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T08:38:45.900Z"
+    },
+    "rule-16405": {
+      "learning_id": "rule-16405",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16405,
+      "title": "Empirical Invariant Guard in apply.rs",
+      "source_url": "https://github.com/0xCUB3/wBlock",
+      "source_version": "d2695f51",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T08:59:26.186Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-apply-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-apply-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-68D8-empirical-invariant-guard-in-apply-rs.md",
+      "title": "Empirical Invariant Guard in apply.rs",
+      "repository": "0xcub3-wblock-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4cc3c16b6267ddb690b6513524978d97be30e673038ae80bd8a162f933b79d3e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T08:59:43.197Z"
+    },
+    "rule-16406": {
+      "learning_id": "rule-16406",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16406,
+      "title": "*: enforce GCS credential file restrictions in LOAD DATA, IMPORT INTO, and SET G",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "9446c338",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T08:59:29.298Z"
+    },
+    "candidate_directive-enforce-gcs-credential-file-restrictions-in-load-data-import-into-and-set-g": {
+      "item_id": "candidate_directive-enforce-gcs-credential-file-restrictions-in-load-data-import-into-and-set-g",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ALX-enforce-gcs-credential-file-restrictions-in-load-data-import-into-and-set-g.md",
+      "title": "*: enforce GCS credential file restrictions in LOAD DATA, IMPORT INTO, and SET G",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d641de950fae466856a848783c252222510598016a6fcf616fa579df7f24dd2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T08:59:46.101Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-tidb-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-tidb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-tidb-technical-construction-intelligence-pingcap-tidb-core-invariants.md",
+      "title": "Technical Construction Intelligence: pingcap/tidb Core Invariants",
+      "repository": "pingcap/tidb",
+      "source_version": "9446c338",
+      "content_hash": "a846d76ca7b8a1d92be6e04a930566eb1c9aa71f062d0f32a2c2be1b5b06d182",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T08:59:30.954Z"
+    },
+    "candidate_directive-build-use-oxlint-oxfmt-and-typescript-7": {
+      "item_id": "candidate_directive-build-use-oxlint-oxfmt-and-typescript-7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-65GQ-build-use-oxlint-oxfmt-and-typescript-7.md",
+      "title": "build: use oxlint, oxfmt and TypeScript 7",
+      "repository": "fb55-css-select-learnings",
+      "source_version": "HEAD",
+      "content_hash": "096b340d9cfb1b6b1527233bc3cd0c1abe25cb2c20099d6375e1120a796a5468",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T08:59:39.435Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-tidb-learnings-technical-construction-intelligence-pingcap-tidb-learning.md",
+      "title": "Technical Construction Intelligence: pingcap-tidb-learnings Core Invariants",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f0137605a34ba2826edc453d003ac68131abfc66695381bd5a95f8fb0827bf70",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T08:59:46.605Z"
     }
   },
   "ai-builder-brain": {

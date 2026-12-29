@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `387ff766`  
+> **Source Version**: `9446c338`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T00:23:24.066Z  
+> **Timestamp**: 2026-12-29T08:59:26.544Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T00:23:24.059Z  
+> **Harvest Timestamp**: 2026-12-29T08:59:24.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40902 stars
+- **Stars / Engagement**: 40909 stars
 
 ---
 
@@ -1926,11 +1926,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75495** (2026-12-26): **IMPORT INTO: global sort can exhaust SQL memory headroom and trigger foreground error 8180**
-  *Symptoms*: ## Bug Report  ### What did you do?  Run two concurrent IMPORT INTO jobs with global sort while serving a foreground TPC-C workload (1,000 warehouses, 32 threads). Use separate destination tables and external sorting storage. Keep enough input to sustain the encoding phase. Names and workload details are anonymized.  * Four SQL servers, each limited to 8 CPUs and 64 GiB, with tidb_server_memory_limit set to 32 GiB. Four separate TiKV servers in the separate-process control. Three PD members. * Set THREAD to 16 on both jobs and check actual per-server slot use. Exercise PD leader termination during the 30-minute HA scenario. Inspect foreground SQL errors independently of the import result. * Compare with THREAD=4 and THREAD=2 per job on the integrated build. Observe concurrent subtasks, used slots, heap profiles and server memory protection logs. A per-job limit of 4 still allowed two jobs to use 8 slots together.  ### What did you expect to see?  Global sort should budget for the configured SQL memory limit and leave headroom for foreground statements, or throttle background work before unrelated statements have to be killed.  ### What did you see instead?  Both imports completed in all four runs, but at 8 used slots per server foreground statements hit executor:8180 during CompilePlan. The workload driver tolerated SQL errors, so completion alone missed the impact.  |Build|THREAD per job|Peak slots per server|Sampled Go heap peak (GiB)|Peak sampled lightning/membuf.stdAlloca
+- **Issue #75727** (2026-12-29): **executor, privilege: check privileges when reading INFORMATION_SCHEMA.RUNAWAY_WATCHES**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75452  Problem Summary: Unprivileged accounts lacking `PROCESS`, `SUPER`, or `RESOURCE_GROUP_ADMIN` can read other users' raw literal-bearing `WATCH EXACT` SQL statements from `INFORMATION_SCHEMA.RUNAWAY_WATCHES`, even when `tidb_redact_log` is `ON`.  ### What changed and how does it work?  - Check privileges at the start of `(*memtableRetriever).setDataFromRunawayWatches` in `pkg/executor/infoschema_reader.go` before calling `UpdateNewAndDoneWatch()` or reading cached watch records. - Require either global `PROCESS` or dynamic `RESOURCE_GROUP_ADMIN` (which also accepts `SUPER` fallback unless restricted by SEM), matching `QUERY WATCH ADD/REMOVE`. Sessions with a `nil` privilege manager (internal SQL) remain allowed, consistent with `hasPriv`. - Return error 1227 (`Access denied; you need (at least one of) the PROCESS or SUPER or RESOURCE_GROUP_ADMIN privilege(s) for this operation`) when denied. - Keep `WATCH EXACT` matching text unredacted so exact watch matching continues to work; `mysql.tidb_
 
-- **Issue #75472** (2026-12-26): **[release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege**
-  *Symptoms*: This is an automated cherry-pick of #75254  /assign GMHDBJD  ### What problem does this PR solve?  Issue Number: close #75257  Problem Summary:  Stabilize `TestPlanCacheViewPrivilege`.  ### What changed and how does it work?  Update the related test coverage and implementation.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.  Side effects  - [ ] Performance regression: Consumes more CPU - [ ] Performance regression: Consumes more Memory - [ ] Breaking backward compatibility  Documentation  - [ ] Affects user behaviors - [ ] Contains syntax changes - [ ] Contains variable changes - [ ] Changes MySQL compatibility  ### Release note  ```release-note None ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Plan cache views now limit users without the `PROCESS` privilege to entries associated with their account, matching both username and host. Users with `PROCESS` retain access to all results.   * Account matching uses authenticated username and host information when available, with session identity as a fallback. This keeps visibility consistent across standard and cluster-wide plan cache views.   * Requests without a login user contin
+- **Issue #75719** (2026-12-29): **GROUP BY the alias of a subquery WITH ROLLUP: the total row does not have NULL**
+  *Symptoms*: How to repeat:  ``` CREATE TABLE t(a INT); CREATE TABLE u(a INT); INSERT INTO t VALUES (1), (2); INSERT INTO u VALUES (1);  SELECT EXISTS (SELECT 1 FROM u WHERE u.a = t.a) AS x, COUNT(*) AS n FROM t GROUP BY x WITH ROLLUP; -- (1, 1), (1, 2), (0, 1)   wrong, should be (0, 1), (1, 1), (NULL, 2)  SELECT x, COUNT(*) AS n FROM (SELECT EXISTS (SELECT 1 FROM u WHERE u.a = t.a) AS x FROM t) d GROUP BY x WITH ROLLUP; -- (0, 1), (1, 1), (NULL, 2)   right ```  The total row must have NULL in x.  The subquery in GROUP BY and the same subquery in the select list are planned twice and get different columns. TrySubstituteExprWithGroupingSetCol() compares the two expressions and does not recognize the grouped one.  Tested on master (32b934d) with default settings. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1947,141 +1947,730 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `387ff766` (2026-12-27)
-**Commit Message**: autoid_service, meta/autoid: check increment and offset in AllocAutoID (#75425)
+### Incident Patch 1: `9446c338` (2026-12-29)
+**Commit Message**: *: enforce GCS credential file restrictions in LOAD DATA, IMPORT INTO, and SET GLOBAL (#75553)
 
-close pingcap/tidb#75421
+close pingcap/tidb#75552
 
-**File**: `errors.toml` (modified, +5/-0)
+**File**: `pkg/executor/import_into_test.go` (modified, +82/-0)
 ```diff
-@@ -751,6 +751,11 @@ error = '''
- Failed to read auto-random value from storage engine
- '''
- 
-+["autoid:8060"]
-+error = '''
-+Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
-+'''
-+
- ["ddl:0"]
- error = '''
- TiFlash mode will take effect after at least one TiFlash replica is set for the table
-```
-
-**File**: `pkg/autoid_service/autoid.go` (modified, +6/-0)
-```diff
-@@ -559,6 +559,12 @@ func (s *Service) allocAutoID(ctx context.Context, req *autoid.AutoIDRequest) (*
- 		}, nil
+@@ -133,6 +133,88 @@ func TestSecurityEnhancedMode(t *testing.T) {
  	}
+ }
  
-+	// Check the arguments in the same way as the allocators in pkg/meta/autoid.
-+	if !autoid1.ValidIncrementAndOffset(req.Increment, req.Offset) {
-+		err := autoid1.ErrInvalidIncrementAndOffset.GenWithStackByArgs(req.Increment, req.Offset)
-+		return &autoid.AutoIDResponse{Errmsg: []byte(err.Error())}, nil
++func TestImportCredentialsFilePrivilege(t *testing.T) {
++	store := testkit.CreateMockStore(t)
++	admin := testkit.NewTestKit(t, store)
++	admin.MustExec("create table test.t (id int)")
++	admin.MustExec("create user 'loader'@'localhost'")
++	admin.MustExec("grant select, insert, update, delete, alter on test.t to 'loader'@'localhost'")
++	tk := testkit.NewTestKit(t, store)
++	require.NoError(t, tk.Session().Auth(&auth.UserIdentity{Username: "loader", Hostname: "localhost"}, nil, nil, nil))
++
++	// Compile only, so accepted statements never open a file or connect to storage.
++	compile := func(sql string) error {
++		node, err := parser.New().ParseOneStmt(sql, "", "")
++		if err != nil {
++			return err
++		}
++		compiler := executor.Compiler{Ctx: tk.Session()}
++		_, err = compiler.Compile(context.Background(), node)
++		return err
++	}
++	const source = "gs://bucket/data.csv?credentials-file=private-credentials.json"
++	statements := []string{
++		"LOAD DATA INFILE '" + source + "' INTO TABLE test.t",
++		"IMPORT INTO test.t FROM 'gcs://bucket/data.csv?%43redentials_File=private-credentials.json'",
++		"IMPORT INTO test.t FROM 'gs://bucket/data.csv' WITH cloud_storage_uri='" + source + "'",
++		"IMPORT INTO test.t FROM 'gs://bucket/data.csv?credentials-file=&CREDENTIALS_FILE=private-credentials.json'",
++	}
++	require.NoError(t, compile("LOAD DATA LOCAL INFILE '"+source+"' INTO TABLE test.t"))
++	require.NoError(t, compile("LOAD DATA INFILE 'gs://bucket/data.csv' INTO TABLE test.t"))
++	require.NoError(t, compile("IMPORT INTO test.t FROM 'gs://bucket/data.csv?credentials-file=' WITH cloud_storage_uri='gcs://sort'"))
++	require.NoError(t, compile("IMPORT INTO test.t FROM 's3://bucket/data.csv?credentials-file=ignored'"))
++
++	checkUnusedLoadDataOption := func(t *testing.T) {
++		t.Helper()
++		const option = " INTO TABLE test.t WITH cloud_storage_uri='" + source + "'"
++		require.NoError(t, compile("LOAD DATA INFILE 'gs://bucket/data.csv'"+option))
++		require.NoError(t, compile("LOAD DATA LOCAL INFILE 'data.csv'"+option))
 +	}
 +
- 	var minv, maxv int64
- 	var err error
- 	if req.IsUnsigned {
++	grantFile := func(t *testing.T) {
++		t.Helper()
++		admin := testkit.NewTestKitWithSession(t, store, admin.Session())
++		admin.MustExec("grant file on *.* to 'loader'@'localhost'")
++		t.Cleanup(func() { admin.MustExec("revoke file on *.* from 'loader'@'localhost'") })
++	}
++	for _, mode := range []string{"disabled", "v2"} {
++		t.Run(mode, func(t *testing.T) {
++			if mode == "v2" {
++				// The import_from_local rule only considers the data source.
++				require.NoError(t, semv2.EnableBy(&semv2.Config{
++					TiDBVersion:   "v0.0.0",
++					RestrictedSQL: semv2.SQLRestriction{Rule: []string{"import_from_local"}},
++				}))
++				t.Cleanup(semv2.Disable)
++			}
++			checkUnusedLoadDataOption(t)
++			for _, sql := range statements {
++				err := compile(sql)
++				require.ErrorIs(t, err, plannererrors.ErrSpecificAccessDenied, sql)
++				require.ErrorContains(t, err, "FILE")
++				require.NotContains(t, err.Error(), "private-credentials.json")
++			}
++			grantFile(t)
++			for _, sql := range statements {
++				require.NoError(t, compile(sql), sql)
++			}
++		})
++	}
++	t.Run("v1", func(t *testing.T) {
++		grantFile(t)
++		semv1.Enable()
++		t.Cleanup(semv1.Disable)
++		checkUnusedLoadDataOption(t)
++		require.ErrorContains(t, compile("IMPORT INTO test.t FROM '/file.csv'"), "IMPORT INTO from server disk")
++		for _, sql := range statements {
++			err := compile(sql)
++			require.ErrorIs(t, err, plannererrors.ErrNotSupportedWithSem, sql)
++			require.ErrorContains(t, err, "with credentials-file", sql)
++			require.NotContains(t, err.Error(), "private-credentials.json")
++		}
++	})
++}
++
+ func TestImportIntoEndpointDomains(t *testing.T) {
+ 	store := testkit.CreateMockStore(t)
+ 	tk := testkit.NewTestKit(t, store)
 ```
 
-**File**: `pkg/autoid_service/autoid_test.go` (modified, +10/-0)
+**File**: `pkg/executor/set.go` (modified, +24/-0)
 ```diff
-@@ -237,6 +237,16 @@ func testAPIWithKeyspace(t *testing.T, keyspaceMeta *keyspacepb.KeyspaceMeta) {
- 	checkCurrValue(t, cli, to, -1, -1, reqKeyspaceID)
- 	// rebase to max value, the next request should fail
- 	autoIDRequest(t, cli, to, true, 1, reqKeyspaceID).checkErrmsg()
+@@ -25,6 +25,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/executor/internal/exec"
+ 	"github.com/pingcap/tidb/pkg/expression"
+ 	"github.com/pingcap/tidb/pkg/extworkload"
++	"github.com/pingcap/tidb/pkg/objstore"
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
+ 	"github.com/pingcap/tidb/pkg/parser/charset"
+ 	"github.com/pingcap/tidb/pkg/parser/mysql"
+@@ -41,6 +42,7 @@ import (
+ 	disttaskutil "github.com/pingcap/tidb/pkg/util/disttask"
+ 	"github.com/pingcap/tidb/pkg/util/gcutil"
+ 	"github.com/pingcap/tidb/pkg/util/logutil"
++	semv1 "github.com/pingcap/tidb/pkg/util/sem"
+ 	sem "github.com/pingcap/tidb/pkg/util/sem/compat"
+ 	semv2 "github.com/pingcap/tidb/pkg/util/sem/v2"
+ 	"github.com/tikv/client-go/v2/oracle/oracles"
+@@ -176,6 +178,12 @@ func (e *SetExecutor) setSysVariable(ctx context.Context, name string, v *expres
+ 			return err
+ 		}
+ 		if v.IsGlobal {
++			// Check the evaluated URI before storage validation can open a server file.
++			if name == vardef.TiDBCloudStorageURI {
++				if err := e.checkCloudStorageURIPrivilege(valStr); err != nil {
++					return err
++				}
++			}
+ 			err = sessionVars.GlobalVarsAccessor.SetGlobalSysVar(ctx, name, valStr)
+ 			if err != nil {
+ 				return err
+@@ -293,6 +301,22 @@ func (e *SetExecutor) setSysVariable(ctx context.Context, name string, v *expres
+ 	return nil
+ }
+ 
++func (e *SetExecutor) checkCloudStorageURIPrivilege(uri string) error {
++	u, err := objstore.ParseRawURL(uri)
++	if err != nil || !objstore.UsesCredentialsFile(u) {
++		// Leave malformed URIs to the normal storage validator.
++		return nil
++	}
++	if semv1.IsEnabled() {
++		return plannererrors.ErrNotSupportedWithSem.GenWithStackByArgs("SET GLOBAL tidb_cloud_storage_uri with credentials-file")
++	}
++	pm := privilege.GetPrivilegeManager(e.Ctx())
++	if pm != nil && !pm.RequestVerification(e.Ctx().GetSessionVars().ActiveRoles, "", "", "", mysql.FilePriv) {
++		return plannererrors.ErrSpecificAccessDenied.GenWithStackByArgs("FILE")
++	}
++	return nil
++}
 +
-+	// invalid increment or offset is rejected without changing the current value
-+	rebaseRequest(t, cli, to, false, 100, force).check("")
-+	for _, unsigned := range []bool{false, true} {
-+		for _, args := range [][2]int64{{0, 1}, {-1, 1}, {65536, 1}, {1, 0}, {1, -1}, {1, 65536}, {0, 0}} {
-+			autoIDRequest(t, cli, to, unsigned, 1, reqKeyspaceID, args[0], args[1]).checkErrmsg()
+ func redactSysVarValue(name, value string) string {
+ 	switch strings.ToLower(name) {
+ 	case vardef.TiDBCloudStorageURI:
+```
+
+**File**: `pkg/executor/set_test.go` (modified, +49/-0)
+```diff
+@@ -43,7 +43,9 @@ import (
+ 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
+ 	"github.com/pingcap/tidb/pkg/testkit"
+ 	"github.com/pingcap/tidb/pkg/types"
++	"github.com/pingcap/tidb/pkg/util/dbterror/plannererrors"
+ 	"github.com/pingcap/tidb/pkg/util/mock"
++	semv1 "github.com/pingcap/tidb/pkg/util/sem"
+ 	semv2 "github.com/pingcap/tidb/pkg/util/sem/v2"
+ 	topsqlstate "github.com/pingcap/tidb/pkg/util/topsql/state"
+ 	"github.com/stretchr/testify/require"
+@@ -2025,6 +2027,53 @@ func TestSetTiDBServiceScopeCaseInsensitive(t *testing.T) {
+ 	tk.MustQuery("select role from mysql.dist_framework_meta where host=':4000'").Check(testkit.Rows("background"))
+ }
+ 
++func TestSetCloudStorageURICredentialsFilePrivilege(t *testing.T) {
++	// Stop at validation so an allowed assignment never opens a file or connects to GCS.
++	reachedValidation := errors.New("reached storage validation")
++	original := variable.ValidateCloudStorageURI
++	variable.ValidateCloudStorageURI = func(context.Context, string) error { return reachedValidation }
++	t.Cleanup(func() { variable.ValidateCloudStorageURI = original })
++
++	const setURI = "SET GLOBAL tidb_cloud_storage_uri = "
++	const withFile = setURI + "'gcs://sort?Credentials_File=private-credentials.json'"
++	for _, mode := range []string{"disabled", "v1", "v2"} {
++		t.Run(mode, func(t *testing.T) {
++			store := testkit.CreateMockStore(t)
++			admin := testkit.NewTestKit(t, store)
++			admin.MustExec("create user 'setter'@'localhost'")
++			admin.MustExec("grant SYSTEM_VARIABLES_ADMIN on *.* to 'setter'@'localhost'")
++			tk := testkit.NewTestKit(t, store)
++			require.NoError(t, tk.Session().Auth(&auth.UserIdentity{Username: "setter", Hostname: "localhost"}, nil, nil, nil))
++
++			switch mode {
++			case "v1":
++				admin.MustExec("grant RESTRICTED_VARIABLES_ADMIN, FILE on *.* to 'setter'@'localhost'")
++				semv1.Enable()
++				t.Cleanup(semv1.Disable)
++			case "v2":
++				require.NoError(t, semv2.EnableBy(&semv2.Config{TiDBVersion: "v0.0.0"}))
++				t.Cleanup(semv2.Disable)
++			}
++			require.ErrorIs(t, tk.ExecToErr(setURI+"'gs://sort?credentials-file='"), reachedValidation)
++			require.ErrorIs(t, tk.ExecToErr(setURI+"'s3://sort?credentials-file=ignored'"), reachedValidation)
++			tk.MustExec(setURI + "''")
++
++			err := tk.ExecToErr(withFile)
++			require.Error(t, err)
++			require.NotContains(t, err.Error(), "private-credentials.json")
++			if mode == "v1" {
++				require.ErrorIs(t, err, plannererrors.ErrNotSupportedWithSem)
++				require.ErrorContains(t, err, "with credentials-file")
++				return
++			}
++			require.ErrorIs(t, err, plannererrors.ErrSpecificAccessDenied)
++			require.ErrorContains(t, err, "FILE")
++			admin.MustExec("grant FILE on *.* to 'setter'@'localhost'")
++			require.ErrorIs(t, tk.ExecToErr(withFile), reachedValidation)
++		})
++	}
++}
++
+ func TestSetVariableWithoutPrivilegeManager(t *testing.T) {
+ 	t.Run("sem v2 read-only variable", func(t *testing.T) {
+ 		require.NoError(t, semv2.EnableBy(&semv2.Config{
+```
+
+**File**: `pkg/objstore/parse.go` (modified, +24/-0)
+```diff
+@@ -341,6 +341,30 @@ func IsLocal(u *url.URL) bool {
+ 	return u.Scheme == "local" || u.Scheme == "file" || u.Scheme == ""
+ }
+ 
++// UsesCredentialsFile reports whether parsing a GCS backend can read a server
++// file. Check all aliases before ExtractQueryParameters selects a value.
++func UsesCredentialsFile(u *url.URL) bool {
++	if u.Scheme != "gs" && u.Scheme != "gcs" {
++		return false
++	}
++	values, err := ParseQuery(u)
++	if err != nil {
++		// The backend rejects malformed queries before applying any options.
++		return false
++	}
++	for key, params := range values {
++		if NormalizeQueryParameterKey(key) != "credentials-file" {
++			continue
++		}
++		for _, param := range params {
++			if param != "" {
++				return true
++			}
 +		}
 +	}
-+	checkCurrValue(t, cli, to, 100, 100, reqKeyspaceID)
-+	autoIDRequest(t, cli, to, false, 1, reqKeyspaceID, 65535, 1).check(100, 65536)
- }
- 
- func TestGRPC(t *testing.T) {
++	return false
++}
++
+ // IsS3Like returns true if the URL is an S3 like store URL.
+ func IsS3Like(u *url.URL) bool {
+ 	return u.Scheme == "s3" || u.Scheme == "ks3" || u.Scheme == "oss" || u.Scheme == "tos"
 ```
 
-**File**: `pkg/meta/autoid/autoid.go` (modified, +5/-3)
+**File**: `pkg/planner/core/planbuilder.go` (modified, +47/-13)
 ```diff
-@@ -753,8 +753,8 @@ func (alloc *allocator) Alloc(ctx context.Context, n uint64, increment, offset i
- 		return 0, 0, nil
- 	}
- 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
--		if !validIncrementAndOffset(increment, offset) {
--			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
-+		if !ValidIncrementAndOffset(increment, offset) {
-+			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
+@@ -5013,18 +5013,25 @@ func (b *PlanBuilder) parseImportSource(path string) (*url.URL, error) {
+ }
+ 
+ func (b *PlanBuilder) buildLoadData(ctx context.Context, ld *ast.LoadDataStmt) (base.Plan, error) {
++	var (
++		source *url.URL
++		err    error
++	)
+ 	// LOCAL paths name client files and must not be interpreted as storage URLs.
+ 	if ld.FileLocRef == ast.FileLocServerOrRemote {
+-		if _, err := b.parseImportSource(ld.Path); err != nil {
++		source, err = b.parseImportSource(ld.Path)
++		if err != nil {
+ 			return nil, err
  		}
  	}
- 	alloc.mu.Lock()
-@@ -771,7 +771,9 @@ func (alloc *allocator) AllocSeqCache() (minv, maxv int64, round int64, err erro
- 	return alloc.alloc4Sequence()
++	// LOAD DATA ignores cloud_storage_uri. Only the source can open a credential file.
++	needsFilePriv := source != nil && objstore.UsesCredentialsFile(source)
++	if semv1.IsEnabled() && needsFilePriv {
++		return nil, plannererrors.ErrNotSupportedWithSem.GenWithStackByArgs("LOAD DATA with credentials-file")
++	}
+ 
+ 	mockTablePlan := logicalop.LogicalTableDual{}.Init(b.ctx, b.getSelectOffset())
+-	var (
+-		err     error
+-		options = make([]*LoadDataOpt, 0, len(ld.Options))
+-	)
++	options := make([]*LoadDataOpt, 0, len(ld.Options))
+ 	for _, opt := range ld.Options {
+ 		loadDataOpt := LoadDataOpt{Name: opt.Name}
+ 		if opt.Value != nil {
+@@ -5064,6 +5071,9 @@ func (b *PlanBuilder) buildLoadData(ctx context.Context, ld *ast.LoadDataStmt) (
+ 	if p.OnDuplicate == ast.OnDuplicateKeyHandlingReplace {
+ 		b.visitInfo = appendVisitInfo(b.visitInfo, mysql.DeletePriv, p.Table.Schema.L, p.Table.Name.L, "", deleteErr)
+ 	}
++	if needsFilePriv {
++		b.visitInfo = appendVisitInfo(b.visitInfo, mysql.FilePriv, "", "", "", plannererrors.ErrSpecificAccessDenied.GenWithStackByArgs("FILE"))
++	}
+ 	tableInfo := p.Table.TableInfo
+ 	tableInPlan, ok := b.is.TableByID(ctx, tableInfo.ID)
+ 	if !ok {
+@@ -5214,24 +5224,48 @@ func (v *importIntoCollAssignmentChecker) Leave(node ast.Node) bool {
+ 	return v.err == nil
  }
  
--func validIncrementAndOffset(increment, offset int64) bool {
-+// ValidIncrementAndOffset checks whether increment and offset are in the range allowed
-+// for auto_increment_increment and auto_increment_offset.
-+func ValidIncrementAndOffset(increment, offset int64) bool {
- 	return (increment >= minIncrement && increment <= maxIncrement) && (offset >= minIncrement && offset <= maxIncrement)
- }
++// importIntoUsesCredentialsFile checks the IMPORT INTO source and explicit cloud_storage_uri,
++// excluding the administrator-configured default.
++func importIntoUsesCredentialsFile(source *url.URL, options []*ast.LoadDataOpt) bool {
++	if objstore.UsesCredentialsFile(source) {
++		return true
++	}
++	// Options are literals. Leave malformed values to normal option validation.
++	for _, opt := range options {
++		if opt.Name != ast.CloudStorageURI {
++			continue
++		}
++		if value, ok := opt.Value.(ast.ValueExpr); ok {
++			u, err := objstore.ParseRawURL(value.GetString())
++			if err == nil && objstore.UsesCredentialsFile(u) {
++				return true
++			}
++		}
++	}
++	return false
++}
++
+ func (b *PlanBuilder) buildImportInto(ctx context.Context, ld *ast.ImportIntoStmt) (base.Plan, error) {
+ 	mockTablePlan := logicalop.LogicalTableDual{}.Init(b.ctx, b.getSelectOffset())
+ 	var (
+-		err              error
+-		options          = make([]*LoadDataOpt, 0, len(ld.Options))
+-		importFromServer bool
++		err           error
++		options       = make([]*LoadDataOpt, 0, len(ld.Options))
++		needsFilePriv bool
+ 	)
  
-```
-
-**File**: `pkg/meta/autoid/autoid_service.go` (modified, +2/-2)
-```diff
-@@ -363,8 +363,8 @@ func (sp *singlePointAlloc) alloc(ctx context.Context, n uint64, increment, offs
- 
- 	logutil.BgLogger().Info("alloc autoid",
- 		zap.Int64("dbID", sp.dbID))
--	if !validIncrementAndOffset(increment, offset) {
--		return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
-+	if !ValidIncrementAndOffset(increment, offset) {
-+		return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
+ 	if ld.Select == nil {
+ 		u, err := b.parseImportSource(ld.Path)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		importFromServer = objstore.IsLocal(u)
+-		if semv1.IsEnabled() {
+-			if importFromServer {
+-				return nil, plannererrors.ErrNotSupportedWithSem.GenWithStackByArgs("IMPORT INTO from server disk")
++		isLocal := objstore.IsLocal(u)
++		needsFilePriv = isLocal || importIntoUsesCredentialsFile(u, ld.Options)
++		if semv1.IsEnabled() && needsFilePriv {
++			feature := "IMPORT INTO with credentials-file"
++			if isLocal {
++				feature = "IMPORT INTO from server disk"
+ 			}
++			return nil, plannererrors.ErrNotSupportedWithSem.GenWithStackByArgs(feature)
+ 		}
+ 		// A NextGen cluster might be shared by multiple tenants that use the
+ 		// same AWS role. The external ID restricts access to the intended tenant.
+@@ -5324,7 +5358,7 @@ func (b *PlanBuilder) buildImportInto(ctx context.Context, ld *ast.ImportIntoStm
+ 	b.visitInfo = appendVisitInfo(b.visitInfo, mysql.InsertPriv, p.Table.Schema.L, p.Table.Name.L, "", insertErr)
+ 	b.visitInfo = appendVisitInfo(b.visitInfo, mysql.DeletePriv, p.Table.Schema.L, p.Table.Name.L, "", deleteErr)
+ 	b.visitInfo = appendVisitInfo(b.visitInfo, mysql.AlterPriv, p.Table.Schema.L, p.Table.Name.L, "", alterErr)
+-	if importFromServer {
++	if needsFilePriv {
+ 		b.visitInfo = appendVisitInfo(b.visitInfo, mysql.FilePriv, "", "", "", plannererrors.ErrSpecificAccessDenied.GenWithStackByArgs("FILE"))
  	}
+ 	tableInfo := p.Table.TableInfo
+```
+
+**File**: `tests/integrationtest/r/privilege/privileges.result` (modified, +15/-1)
+```diff
+@@ -228,6 +228,8 @@ CREATE USER setglobal_a@localhost;
+ CREATE USER setglobal_b@localhost;
+ GRANT SUPER ON *.* to setglobal_a@localhost;
+ set global innodb_commit_concurrency=16;
++set global tidb_cloud_storage_uri='gs://sort?credentials-file=creds.json';
++Error 1227 (42000): Access denied; you need (at least one of) the FILE privilege(s) for this operation
+ set global innodb_commit_concurrency=16;
+ Error 1227 (42000): Access denied; you need (at least one of) the SUPER or SYSTEM_VARIABLES_ADMIN privilege(s) for this operation
+ # TestCheckPointGetDBPrivilege
+@@ -296,7 +298,8 @@ alter table pt exchange partition p0 with table nt;
+ CREATE USER 'test_import_into'@'localhost';
+ GRANT SELECT ON privilege__privileges.* TO 'test_import_into'@'localhost';
+ flush privileges;
+-CREATE TABLE IF NOT EXISTS t(a int);
++DROP TABLE IF EXISTS t;
++CREATE TABLE t(a int);
+ IMPORT INTO t FROM '/file.csv';
+ Error 1142 (42000): UPDATE command denied to user 'test_import_into'@'localhost' for table 't'
+ GRANT SELECT on *.* to 'test_import_into'@'localhost';
+@@ -319,6 +322,17 @@ GRANT ALTER on *.* to 'test_import_into'@'localhost';
+ flush privileges;
+ IMPORT INTO t FROM '/file.csv';
+ Error 1227 (42000): Access denied; you need (at least one of) the FILE privilege(s) for this operation
++LOAD DATA INFILE 'gs://bucket/data.csv?credentials-file=creds.json' INTO TABLE t;
++Error 1227 (42000): Access denied; you need (at least one of) the FILE privilege(s) for this operation
++IMPORT INTO t FROM 'gcs://bucket/data.csv?credentials-file=creds.json';
++Error 1227 (42000): Access denied; you need (at least one of) the FILE privilege(s) for this operation
++IMPORT INTO t FROM 'gs://bucket/data.csv' WITH cloud_storage_uri='gs://sort?credentials-file=creds.json';
++Error 1227 (42000): Access denied; you need (at least one of) the FILE privilege(s) for this operation
++LOAD DATA LOCAL INFILE './t/executor/load_data_missing_defaults.csv' INTO TABLE t WITH cloud_storage_uri='gs://sort?credentials-file=creds.json';
++SELECT a FROM t ORDER BY a;
++a
++1
++2
+ DROP USER 'test_import_into'@'localhost';
+ CREATE USER 'test_import_into'@'localhost';
+ GRANT FILE on *.* to 'test_import_into'@'localhost';
+```
+
+**File**: `tests/integrationtest/t/privilege/privileges.test` (modified, +12/-1)
+```diff
+@@ -316,6 +316,8 @@ GRANT SUPER ON *.* to setglobal_a@localhost;
+ connect (setglobala,localhost,setglobal_a,,);
+ connection setglobala;
+ set global innodb_commit_concurrency=16;
++--error ErrSpecificAccessDenied
++set global tidb_cloud_storage_uri='gs://sort?credentials-file=creds.json';
+ disconnect setglobala;
  
- 	var bo backoffer
+ connect (setglobalb,localhost,setglobal_b,,);
+@@ -431,7 +433,8 @@ connection default;
+ CREATE USER 'test_import_into'@'localhost';
+ GRANT SELECT ON privilege__privileges.* TO 'test_import_into'@'localhost';
+ flush privileges;
+-CREATE TABLE IF NOT EXISTS t(a int);
++DROP TABLE IF EXISTS t;
++CREATE TABLE t(a int);
+ connect (test_import_into,localhost,test_import_into,,privilege__privileges);
+ connection test_import_into;
+ --error ErrTableaccessDenied
+@@ -471,6 +474,14 @@ flush privileges;
+ connection test_import_into;
+ --error ErrSpecificAccessDenied
+ IMPORT INTO t FROM '/file.csv';
++--error ErrSpecificAccessDenied
++LOAD DATA INFILE 'gs://bucket/data.csv?credentials-file=creds.json' INTO TABLE t;
++--error ErrSpecificAccessDenied
++IMPORT INTO t FROM 'gcs://bucket/data.csv?credentials-file=creds.json';
++--error ErrSpecificAccessDenied
++IMPORT INTO t FROM 'gs://bucket/data.csv' WITH cloud_storage_uri='gs://sort?credentials-file=creds.json';
++LOAD DATA LOCAL INFILE './t/executor/load_data_missing_defaults.csv' INTO TABLE t WITH cloud_storage_uri='gs://sort?credentials-file=creds.json';
++SELECT a FROM t ORDER BY a;
+ 
+ connection default;
+ DROP USER 'test_import_into'@'localhost';
 ```
 
-**File**: `pkg/meta/autoid/errors.go` (modified, +1/-1)
+---
+
+### Incident Patch 2: `d89b9b94` (2026-12-29)
+**Commit Message**: parser, ddl: support WITH PARSER JAPANESE for full-text indexes (#75244)
+
+ref pingcap/tidb#75575
+
+**File**: `pkg/ddl/index.go` (modified, +3/-2)
 ```diff
-@@ -22,7 +22,7 @@ import (
- // Error instances.
- var (
- 	errInvalidTableID            = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidTableID)
--	errInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
-+	ErrInvalidIncrementAndOffset = dbterror.ClassAutoid.NewStd(mysql.ErrInvalidIncrementAndOffset)
- 	errNotImplemented            = dbterror.ClassAutoid.NewStd(mysql.ErrNotImplemented)
- 	ErrAutoincReadFailed         = dbterror.ClassAutoid.NewStd(mysql.ErrAutoincReadFailed)
- 	ErrWrongAutoKey              = dbterror.ClassAutoid.NewStd(mysql.ErrWrongAutoKey)
+@@ -376,7 +376,7 @@ func checkFullTextParserColumnType(col *model.ColumnInfo, parserType ast.FullTex
+ 		return dbterror.ErrUnsupportedAddColumnarIndex.FastGenByArgs(fmt.Sprintf(
+ 			"fulltext parser %s can only be used on a string-like column, but column %s has type %s",
+ 			parserType.SQLName(), col.Name, fieldType.String()))
+-	case ast.FullTextParserTypeNgramV1, ast.FullTextParserTypePathHierarchyV1:
++	case ast.FullTextParserTypeJapaneseV1, ast.FullTextParserTypeNgramV1, ast.FullTextParserTypePathHierarchyV1:
+ 		if isFullTextTextColumnType(fieldType) {
+ 			return nil
+ 		}
+@@ -780,7 +780,8 @@ func buildFullTextIndexFieldOption(parserSpec *ast.FullTextParserSpec) (ast.Full
+ 			return ast.FullTextIndexFieldOption{}, err
+ 		}
+ 		fieldOption.PathHierarchy = pathHierarchy
+-	case ast.FullTextParserTypeStandardV1, ast.FullTextParserTypeMultilingualV1, ast.FullTextParserTypeExactV1:
++	case ast.FullTextParserTypeStandardV1, ast.FullTextParserTypeMultilingualV1,
++		ast.FullTextParserTypeJapaneseV1, ast.FullTextParserTypeExactV1:
+ 		// These parsers accept no parameters; ValidateParams rejected any above.
+ 	default:
+ 		return ast.FullTextIndexFieldOption{}, dbterror.ErrUnsupportedAddColumnarIndex.FastGenByArgs("fulltext index must specify a valid parser")
 ```
 
-**File**: `pkg/meta/autoid/memid.go` (modified, +2/-2)
+**File**: `pkg/ddl/index_full_text_ddl_test.go` (modified, +13/-1)
 ```diff
-@@ -84,8 +84,8 @@ func (alloc *inMemoryAllocator) Alloc(_ context.Context, n uint64, increment, of
- 		return 0, 0, nil
- 	}
- 	if alloc.allocType == AutoIncrementType || alloc.allocType == RowIDAllocType {
--		if !validIncrementAndOffset(increment, offset) {
--			return 0, 0, errInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
-+		if !ValidIncrementAndOffset(increment, offset) {
-+			return 0, 0, ErrInvalidIncrementAndOffset.GenWithStackByArgs(increment, offset)
+@@ -58,6 +58,7 @@ func TestFullTextIndexCreateTableEndToEnd(t *testing.T) {
+ 		"title varchar(200), " +
+ 		"body text, " +
+ 		"fulltext key ft_title (title), " +
++		"fulltext key ft_ja (body) with parser japanese, " +
+ 		"fulltext index ft_body (body with (NGRAM(MIN_GRAM = 2, MAX_GRAM = 4), PATH_HIERARCHY(DELIMITER = '.'))), " +
+ 		"fulltext (body))")
+ 
+@@ -93,11 +94,20 @@ func TestFullTextIndexCreateTableEndToEnd(t *testing.T) {
+ 	// SHOW CREATE TABLE must round-trip through the parser and recreate the same metadata.
+ 	showCreate := tk.MustQuery("show create table docs").Rows()[0][1].(string)
+ 	require.Contains(t, showCreate, "FULLTEXT INDEX `ft_title`(`title`) WITH PARSER STANDARD")
++	require.Contains(t, showCreate, "FULLTEXT INDEX `ft_ja`(`body`) WITH PARSER JAPANESE")
+ 	require.Contains(t, showCreate, "WITH (NGRAM(MIN_GRAM = 2, MAX_GRAM = 4, GRANULARITY = 'word'), PATH_HIERARCHY(DELIMITER = '.'))")
+ 	tk.MustExec("drop table docs")
+ 	tk.MustExec(showCreate)
+ 	tbl, err = dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("docs"))
+ 	require.NoError(t, err)
++	rtJapanese := tbl.Meta().FindIndexByName("ft_ja")
++	require.NotNil(t, rtJapanese)
++	require.Equal(t, ast.FullTextParserTypeJapaneseV1, rtJapanese.FullTextInfo.ParserType)
++	require.Len(t, rtJapanese.FullTextInfo.IndexFields, 1)
++	require.Equal(t, ast.FullTextIndexFieldOption{
++		AnalyzerType: ast.FullTextParserTypeJapaneseV1,
++		EnableBM25:   true,
++	}, rtJapanese.FullTextInfo.IndexFields[0].IndexFieldOption)
+ 	rtBody := tbl.Meta().FindIndexByName("ft_body")
+ 	require.NotNil(t, rtBody)
+ 	require.Equal(t, ast.FullTextParserTypeNgramV1, rtBody.FullTextInfo.IndexFields[0].IndexFieldOption.AnalyzerType)
+@@ -125,7 +135,7 @@ func TestFullTextIndexAddAndCreateEndToEnd(t *testing.T) {
+ 	tk.MustContainErrMsg("alter table t add fulltext index ft_body (body)", "columnar replica must exist")
+ 	tk.MustExec("alter table t set tiflash replica 1")
+ 	tk.MustExec("alter table t add fulltext index ft_body (body)")
+-	tk.MustExec("create fulltext index ft_title on t (title with (MULTILINGUAL))")
++	tk.MustExec("create fulltext index ft_title on t (title with (MULTILINGUAL, JAPANESE))")
+ 	tk.MustExec("create fulltext index ft_multi on t (title, body)")
+ 
+ 	tbl, err := dom.InfoSchema().TableByName(context.Background(), ast.NewCIStr("test"), ast.NewCIStr("t"))
+@@ -139,7 +149,9 @@ func TestFullTextIndexAddAndCreateEndToEnd(t *testing.T) {
+ 	ftTitle := tbl.Meta().FindIndexByName("ft_title")
+ 	require.NotNil(t, ftTitle)
+ 	require.Empty(t, ftTitle.FullTextInfo.ParserType)
++	require.Len(t, ftTitle.FullTextInfo.IndexFields, 2)
+ 	require.Equal(t, ast.FullTextParserTypeMultilingualV1, ftTitle.FullTextInfo.IndexFields[0].IndexFieldOption.AnalyzerType)
++	require.Equal(t, ast.FullTextParserTypeJapaneseV1, ftTitle.FullTextInfo.IndexFields[1].IndexFieldOption.AnalyzerType)
+ 
+ 	ftMulti := tbl.Meta().FindIndexByName("ft_multi")
+ 	require.NotNil(t, ftMulti)
+```
+
+**File**: `pkg/ddl/index_full_text_test.go` (modified, +5/-3)
+```diff
+@@ -383,16 +383,18 @@ func TestBuildFullTextInfoColumnTypeCompatibility(t *testing.T) {
+ 			newColumn(columnTypeCase{name: "text", tp: mysql.TypeBlob, character: true}),
+ 			ast.FullTextParserTypeStandardV1,
+ 			ast.FullTextParserTypeMultilingualV1,
++			ast.FullTextParserTypeJapaneseV1,
+ 			ast.FullTextParserTypeNgramV1,
+ 			ast.FullTextParserTypePathHierarchyV1,
+ 		)
+ 		require.NoError(t, err)
+-		require.Len(t, info.IndexFields, 4)
++		require.Len(t, info.IndexFields, 5)
+ 	})
+ 
+ 	for _, parserType := range []ast.FullTextParserType{
+ 		ast.FullTextParserTypeStandardV1,
+ 		ast.FullTextParserTypeMultilingualV1,
++		ast.FullTextParserTypeJapaneseV1,
+ 		ast.FullTextParserTypeNgramV1,
+ 		ast.FullTextParserTypePathHierarchyV1,
+ 	} {
+@@ -428,9 +430,9 @@ func TestBuildFullTextInfoColumnTypeCompatibility(t *testing.T) {
  		}
  	}
- 	if alloc.isUnsigned {
+ 
+-	// Parsers introduced together with column-level definitions keep the
+-	// stricter non-binary requirement.
++	// Newer text parsers require non-binary strings.
+ 	for _, parserType := range []ast.FullTextParserType{
++		ast.FullTextParserTypeJapaneseV1,
+ 		ast.FullTextParserTypeNgramV1,
+ 		ast.FullTextParserTypePathHierarchyV1,
+ 	} {
+```
+
+**File**: `pkg/parser/ast/ddl.go` (modified, +3/-2)
+```diff
+@@ -803,7 +803,8 @@ func (n *FullTextParserSpec) ValidateParams() string {
+ 		if n.Ngram != nil {
+ 			return "fulltext parser PATH_HIERARCHY does not support NGRAM parameters"
+ 		}
+-	case FullTextParserTypeStandardV1, FullTextParserTypeMultilingualV1, FullTextParserTypeExactV1:
++	case FullTextParserTypeStandardV1, FullTextParserTypeMultilingualV1,
++		FullTextParserTypeJapaneseV1, FullTextParserTypeExactV1:
+ 		if n.Ngram != nil || n.PathHierarchy != nil {
+ 			return "fulltext parser " + n.ParserType.SQLName() + " does not support parameters"
+ 		}
+@@ -987,7 +988,7 @@ type IndexOption struct {
+ // so an older TiDB binary can execute a legacy shared-parser FULLTEXT DDL job.
+ // The old implementation only supports STANDARD and MULTILINGUAL.
+ //
+-// For NGRAM/PATH_HIERARCHY/EXACT or for column-level parsers the legacy field
++// For other parsers or column-level definitions, the legacy field
+ // is cleared, so an older owner that ignores FullTextParser and the typed parts
+ // would build the index with STANDARD silently during a rolling upgrade. Such
+ // jobs are only safe once every TiDB server understands the typed form, so
+```
+
+**File**: `pkg/parser/ast/index_full_text.go` (modified, +8/-0)
+```diff
+@@ -42,6 +42,8 @@ const (
+ 	// FullTextParserTypeMultilingualV1 is a parser for multilingual texts
+ 	// The value matches with the supported tokenizer in Libclara.
+ 	FullTextParserTypeMultilingualV1 FullTextParserType = "MULTILINGUAL_V1"
++	// FullTextParserTypeJapaneseV1 uses Lindera for Japanese text.
++	FullTextParserTypeJapaneseV1 FullTextParserType = "JAPANESE_V1"
+ 	// FullTextParserTypeNgramV1 is an Ngram parser.
+ 	// The value matches the parser type stored in CSE metadata.
+ 	FullTextParserTypeNgramV1 FullTextParserType = "NGRAM_V1"
+@@ -82,6 +84,8 @@ func (t FullTextParserType) SQLName() string {
+ 		return "STANDARD"
+ 	case FullTextParserTypeMultilingualV1:
+ 		return "MULTILINGUAL"
++	case FullTextParserTypeJapaneseV1:
++		return "JAPANESE"
+ 	case FullTextParserTypeNgramV1:
+ 		return "NGRAM"
+ 	case FullTextParserTypeExactV1:
+@@ -100,6 +104,8 @@ func GetFullTextParserTypeBySQLName(name string) FullTextParserType {
+ 		return FullTextParserTypeStandardV1
+ 	case "MULTILINGUAL":
+ 		return FullTextParserTypeMultilingualV1
++	case "JAPANESE":
++		return FullTextParserTypeJapaneseV1
+ 	case "NGRAM":
+ 		return FullTextParserTypeNgramV1
+ 	case "EXACT":
+@@ -122,6 +128,8 @@ func GetFullTextParserTypeByName(name string) FullTextParserType {
+ 		return FullTextParserTypeStandardV1
+ 	case FullTextParserTypeMultilingualV1:
+ 		return FullTextParserTypeMultilingualV1
++	case FullTextParserTypeJapaneseV1:
++		return FullTextParserTypeJapaneseV1
+ 	case FullTextParserTypeNgramV1:
+ 		return FullTextParserTypeNgramV1
+ 	case FullTextParserTypeExactV1:
+```
+
+**File**: `pkg/parser/ast/model_test.go` (modified, +1/-0)
+```diff
+@@ -138,6 +138,7 @@ func TestFullTextParserSQLNames(t *testing.T) {
+ 	}{
+ 		{FullTextParserTypeStandardV1, "STANDARD"},
+ 		{FullTextParserTypeMultilingualV1, "MULTILINGUAL"},
++		{FullTextParserTypeJapaneseV1, "JAPANESE"},
+ 		{FullTextParserTypeNgramV1, "NGRAM"},
+ 		{FullTextParserTypeExactV1, "EXACT"},
+ 		{FullTextParserTypePathHierarchyV1, "PATH_HIERARCHY"},
+```
+
+**File**: `pkg/parser/parser_test.go` (modified, +8/-0)
+```diff
+@@ -3878,6 +3878,7 @@ func TestDDL(t *testing.T) {
+ 		{"CREATE FULLTEXT INDEX idx ON t (a)", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`)"},
+ 		{"CREATE FULLTEXT INDEX IF NOT EXISTS idx ON t (a)", true, "CREATE FULLTEXT INDEX IF NOT EXISTS `idx` ON `t` (`a`)"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER ident", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`) WITH PARSER `ident`"},
++		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER JaPaNeSe", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`) WITH PARSER JAPANESE"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER ngram", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`) WITH PARSER NGRAM"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER `ngram`", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`) WITH PARSER NGRAM"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER ngram (MIN_GRAM = 2, MAX_GRAM = 3)", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`) WITH PARSER NGRAM(MIN_GRAM = 2, MAX_GRAM = 3)"},
+@@ -3891,6 +3892,7 @@ func TestDDL(t *testing.T) {
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER exact(MIN_GRAM = 3)", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER path_hierarchy(MAX_GRAM = 3)", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER multilingual(DELIMITER = '/')", false, ""},
++		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER japanese(MIN_GRAM = 2)", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a, b, c) WITH PARSER ngram(MIN_GRAM = 2, MAX_GRAM = 4)", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a`, `b`, `c`) WITH PARSER NGRAM(MIN_GRAM = 2, MAX_GRAM = 4)"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a WITH (standard), b WITH (exact), c WITH (path_hierarchy))", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a` WITH (STANDARD), `b` WITH (EXACT), `c` WITH (PATH_HIERARCHY))"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a WITH (`standard`, `ngram`(MIN_GRAM = 2)))", true, "CREATE FULLTEXT INDEX `idx` ON `t` (`a` WITH (STANDARD, NGRAM(MIN_GRAM = 2)))"},
+@@ -3902,6 +3904,7 @@ func TestDDL(t *testing.T) {
+ 		{"ALTER TABLE t ADD FULLTEXT INDEX (a WITH (standard, multilingual), b WITH (ngram(MIN_GRAM = 3), exact), c WITH (path_hierarchy(DELIMITER = '/')))", true, "ALTER TABLE `t` ADD FULLTEXT(`a` WITH (STANDARD, MULTILINGUAL), `b` WITH (NGRAM(MIN_GRAM = 3), EXACT), `c` WITH (PATH_HIERARCHY(DELIMITER = '/')))"},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a WITH (ngram(MIN_GRAM = 2, MIN_GRAM = 3)))", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a WITH (exact(MIN_GRAM = 3)))", false, ""},
++		{"CREATE FULLTEXT INDEX idx ON t (a WITH (japanese(DELIMITER = '/')))", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a WITH (path_hierarchy(MAX_GRAM = 3)))", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a WITH (ngram(DELIMITER = '/')))", false, ""},
+ 		{"CREATE FULLTEXT INDEX idx ON t (a) WITH PARSER ngram (`MIN_GRAM` = 2)", false, ""},
+@@ -7831,6 +7834,11 @@ func TestFulltextSearch(t *testing.T) {
+ 			ok:      true,
+ 			restore: "SELECT FTS_MATCH_WORD(_UTF8MB4'hello', `col1` WITH PARSER EXACT, `col2` WITH PARSER PATH_HIERARCHY, `col3` WITH PARSER MULTILINGUAL) FROM `t`",
+ 		},
++		{
++			src:     "SELECT fts_match_word('東京', col1 WITH PARSER japanese) FROM t",
++			ok:      true,
++			restore: "SELECT FTS_MATCH_WORD(_UTF8MB4'東京', `col1` WITH PARSER JAPANESE) FROM `t`",
++		},
+ 		{
+ 			src: "SELECT fts_match_word('hello', col1@'STANDARD_V1') FROM t",
+ 			ok:  false,
+```
+
+**File**: `pkg/planner/core/operator/logicalop/fts_path_test.go` (modified, +27/-0)
+```diff
+@@ -592,6 +592,33 @@ func TestResolveFTSWherePredicateIsDataSourceLocal(t *testing.T) {
+ 		require.Empty(t, ds.FTSQueryInfo().ColumnNames)
+ 	})
+ 
++	t.Run("match word binds Japanese independently of the default analyzer", func(t *testing.T) {
++		ds, path, columnInfo := newDataSource()
++		path.Index.FullTextInfo = &ast.FullTextIndexInfo{IndexFields: []ast.FullTextIndexFieldInfo{
++			{ColumnID: columnInfo.ID, IndexFieldOption: ast.FullTextIndexFieldOption{
++				AnalyzerType: ast.FullTextParserTypeMultilingualV1, EnableBM25: true,
++			}},
++			{ColumnID: columnInfo.ID, IndexFieldOption: ast.FullTextIndexFieldOption{
++				AnalyzerType: ast.FullTextParserTypeJapaneseV1, EnableBM25: true,
++			}},
++		}}
++		column := ds.Schema().Columns[0]
++		match := expression.NewFunctionInternal(ds.SCtx().GetExprCtx(), ast.FTSMatchWord,
++			types.NewFieldType(mysql.TypeDouble), expression.NewStrConst("東京"),
++			column, column, mustFTSParserArg(t, "", "JAPANESE"))
++		ds.AllConds = []expression.Expression{match}
++		ds.PushedDownConds = ds.AllConds
++
++		require.NoError(t, resolveFTS(ds))
++		require.NotNil(t, ds.FTSQueryInfo())
++		clause := decodeQueryClause(t, ds.FTSQueryInfo())
++		require.Equal(t, "東京", clause.Query)
++		require.Equal(t, []expression.QueryField{
++			{ColID: columnInfo.ID, IndexField: "MULTILINGUAL_V1"},
++			{ColID: columnInfo.ID, IndexField: "JAPANESE_V1"},
++		}, clause.Fields)
++	})
++
+ 	t.Run("match word rejects an explicit exact analyzer", func(t *testing.T) {
+ 		ds, _, _, _ := newMultiColumnFTSDataSource("STANDARD", "EXACT")
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75472** (closed): [release-8.5] test: stabilize flaky TestPlanCacheViewPrivilege (@ti-chi-bot[bot])
-- **PR #75468** (2026-12-25): planner, util: check EXPLAIN EXPLORE REPLAYER privileges before loading archives (@qw4990)
-- **PR #75443** (closed): *: [DO NOT MERGE] benchmark A/B disabling PD ruTimeline (#11304) (@YuhaoZhang00)
-- **PR #75442** (closed): planner: check global privileges before PLAN REPLAYER DUMP (@AilinKid)
-- **PR #75439** (2026-12-25): [release-nextgen-202609] server, autoid: coordinate initialization with shutdown (@ti-chi-bot[bot])
-- **PR #75438** (closed): planner, executor: enforce plan replayer load privileges and restrict server archives (@AilinKid)
+- **PR #75727** (closed): executor, privilege: check privileges when reading INFORMATION_SCHEMA.RUNAWAY_WATCHES (@YangKeao)
+- **PR #75693** (closed): *: [DO NOT MERGE] temporary build for #73943 bisect (M_grpc_only) (@YuhaoZhang00)
+- **PR #75658** (closed): *: [DO NOT MERGE] temporary build for #73943 bisect (M_non_apiv3) (@YuhaoZhang00)
+- **PR #75657** (closed): *: [DO NOT MERGE] temporary build for #73943 bisect (M_deps) (@YuhaoZhang00)
+- **PR #75653** (2026-12-29): [release-8.5] executor: avoid extra heap allocations in hash join and insert with Go 1.27.3 (@ti-chi-bot[bot])
+- **PR #75618** (2026-12-28): executor: avoid extra heap allocations in hash join and insert with Go 1.27.3 (@gengliqi)
 
 ---
 
@@ -2101,25 +2690,45 @@ close pingcap/tidb#75421
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. autoid_service, meta/autoid: check increment and offset in AllocAutoID
+## X. *: enforce GCS credential file restrictions in LOAD DATA, IMPORT INTO, and SET G
 
 **RULE**:
-When implementing operations in `errors.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/executor/import_into_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `387ff766`: autoid_service, meta/autoid: check increment and offset in AllocAutoID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9446c338`: *: enforce GCS credential file restrictions in LOAD DATA, IMPORT INTO, and SET GLOBAL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `errors.toml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/import_into_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-["autoid:8060"]
-error = '''
-Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_offset: %d, both of them must be in range [1..65535]
-'''
+func TestImportCredentialsFilePrivilege(t *testing.T) {
+	store := testkit.CreateMockStore(t)
+	admin := testkit.NewTestKit(t, store)
+	admin.MustExec("create table test.t (id int)")
+	admin.MustExec("create user 'loader'@'localhost'")
+	admin.MustExec("grant select, insert, update, delete, alter on test.t to 'loader'@'localhost'")
+	tk := testkit.NewTestKit(t, store)
+	require.NoError(t, tk.Session().Auth(&auth.UserIdentity{Username: "loader", Hostname: "localhost"}, nil, nil, nil))
 
+	// Compile only, so accepted statements never open a file or connect to storage.
+	compile := func(sql string) error {
+		node, err := parser.New().ParseOneStmt(sql, "", "")
+		if err != nil {
+			return err
+		}
+		compiler := executor.Compiler{Ctx: tk.Session()}
+		_, err = compiler.Compile(context.Background(), node)
+		return err
+	}
+	const source = "gs://bucket/data.csv?credentials-file=private-credentials.json"
+	statements := []string{
+		"LOAD DATA INFILE '" + source + "' INTO TABLE test.t",
+		"IMPORT INTO test.t FROM 'gcs://bucket/data.csv?%43redentials_File=private-credentials.json'",
+		"IMPORT INTO test.t FROM 'gs://bucket/data.csv' WITH cloud_storage_uri='" + source + "'",
+		"IMPORT INTO test.t FROM 'gs://
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2129,4 +2738,4 @@ Invalid auto_increment settings: auto_increment_increment: %d, auto_increment_of
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `387ff766` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9446c338` are properly handled with clean fallback behavior.

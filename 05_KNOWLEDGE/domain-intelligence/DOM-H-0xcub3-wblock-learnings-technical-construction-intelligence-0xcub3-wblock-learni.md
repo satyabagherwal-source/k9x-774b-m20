@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T08:30:38.363Z",
+  "timestamp": "2026-12-29T08:59:42.958Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-0xcub3-wblock-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [0xcub3-wblock-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T08:30:38.363Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T08:59:42.958Z`  
 > **Learning ID**: `LEARN-EVO-0xcub3-wblock-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 0xcub3-wblock-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source**: github ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
-> **Source Version**: `dedc42f7`  
+> **Source Version**: `d2695f51`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T08:22:00.008Z  
+> **Timestamp**: 2026-12-29T08:59:24.231Z  
 > **Learning ID**: `learn-github-0xcub3-wblock`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T08:21:55.553Z  
+> **Harvest Timestamp**: 2026-12-29T08:59:21.431Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3464 stars
+- **Stars / Engagement**: 3513 stars
 
 ---
 
@@ -520,6 +520,10 @@ pub struct ListSpec {
     pub trusted: bool,
     #[serde(default)]
     pub scope: SiteScope,
+    /// A list the user added. When it holds nothing but hosts (`||host^`), it
+    /// blocks those sites' own pages too, as it would in a DNS blocker.
+    #[serde(default)]
+    pub blocks_pages: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -632,8 +636,6 @@ pub struct TargetOutput {
 struct Parsed {
     /// Byte offset of the line in the list's text.
     offset: usize,
-    /// 1-based line number, the rule's `source.line`.
-    line: u32,
     identity: u64,
     /// Exceptions and `$badfilter` stay in every shard and drive #681.
     shared: bool,
@@ -657,6 +659,8 @@ struct ParsedList {
     has_affinity: bool,
     /// A `!#` directive anywhere keeps the list out of #681 dedupe, as before.
     has_directive: bool,
+    /// Every rule is an untyped `||host^` block or exception.
+    hosts_only: bool,
     stats: Stats,
 }
 
@@ -734,12 +738,7 @@ impl ParseCache {
             if file.is_some() {
                 hit.file = file.map(str::to_owned);
             }
-            return (hit.text.clone(), hit.parsed.clone());
-        }
-        let parsed = Arc::new(parse(list, &text));
-        let mut entries = self.entries();
-        if let Some(hit) = entries.iter().find(|e| e.key == key) {
-            return (hit.text.clone(), hi
+            return (hit.text.clone(), hit.parsed.clo
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/ast.rs`
@@ -782,7 +781,7 @@ pub enum ParsedLine {
     /// directive (directives are evaluated before the engine sees the text).
     Ignored,
     Rule(Rule),
-    /// Valid syntax that cannot be enforced in Safari (HTML filtering `##^`,
+    /// Valid syntax that cannot be enforced in Safari (most HTML filtering `##^`,
     /// `$replace`, raw `#%#` JavaScript, ...). Counted, never compiled.
     Unsupported {
         reason: String,
@@ -1040,7 +1039,7 @@ pub enum NetworkAction {
     },
     /// `$removeparam`, `None` = remove all parameters.
     RemoveParam(Option<String>),
-    /// `$csp`, `None` only on exceptions (except all CSP ru
+    /// `$csp`, `None` only on exceptions (except all C
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/bin/wbe.rs`
@@ -1419,14 +1418,14 @@ pub(super) fn compile(
     let keys: Vec<&[Entry]> = entries.chunk_by(|a, b| a.key == b.key).collect();
     let resolved_all = super::parallel_indices(keys.len(), |i| {
         let (hs, es) = keys[i].split_at(keys[i].partition_point(|e| !e.rule.exception));
-        resolve(hs, es)
+        resolve(hs, es, safari)
     });
     let mut resolved: Vec<(&str, Vec<(Tier, Trigger)>)> = Vec::new();
-    for (entries, triggers) in keys.into_iter().zip(resolved_all) {
-        match triggers {
-            Some(triggers) => resolved.push((entries[0].key.0, triggers)),
-            None => runtime_lines.extend(entries.iter().map(|e| e.rule.raw.as_str())),
+    for (entries, (triggers, rt_lines)) in keys.into_iter().zip(resolved_all) {
+        if !triggers.is_empty() {
+            resolved.push((entries[0].key.0, triggers));
         }
+        runtime_lines.extend(rt_lines);
     }
 
     // A specific copy of a generic hide is kept: `$generichide` cancels only
@@ -1493,41 +1492,44 @@ struct Scope<'a> {
     hosts: Vec<&'a str>,
     entities: Vec<&'a str>,
     excludes: Vec<&'a str>,
+    exclude_entities: Vec<&'a str>,
     skip: Vec<&'a str>,
+    skip_entities: Vec<&'a str>,
     path: Option<&'a str>,
+}
+
+fn split_domains(list: &[DomainMatcher]) -> Option<(Vec<&str>, Vec<&str>)> {
+    let (mut hosts, mut entities) = (Vec::new(), Vec::new());
+    for matcher in list {
+        match matcher {
+            DomainMatcher::Hostname(h) if h.is_ascii() => hosts.push(h.as_str()),
+            DomainMatcher::Entity(e) if e.is_ascii() => entities.push(e.as_str()),
+            _ => return None,
+        }
+    }
+    Some((hosts, entities))
 }
 
 impl<'a> Scope<'a> {
     fn of(rule: &'a CosmeticRule) -> Option<Self> {
-        let ascii_hosts = |list: &'a [DomainMatcher]| -> Option<Vec<&'a str>> {
-            list.iter()
-                .map(|m| match m { DomainMatcher::Hostname(h) if h.is_ascii() => Some(h.as_str()), _ => None })
-                .collect()
-        };
-        let mut scope = Scope { path: rule.matches_path.as_deref(), ..Self::default() };
-        for matcher in &rule.domains.include {
-            match matcher {
-                DomainMatcher::Hostname(h) if h.is_ascii() => scope.hosts.push(h),
-                DomainMatcher::Entity(e) if e.is_ascii() => scope.entities.push(e),
-                _ => return None,
-            }
-        }
-        scope.excludes = ascii_hosts(&rule.domains.exclude)?;
-        scope.skip = ascii_hosts(&rule.domains.skip)?;
-        Some(scope)
+        let (hosts, entities) = split_domains(&rule.domains.include)?;
+        let (excludes, exclude_entities) = split_domains(&rule.domains.exclude)?;
+        let (skip, skip_entities) = split_domains(&rule.domains.skip)?;
+        Some(Scope { hosts, entities, excludes, exclude_entities, skip, skip_entities, path: rule.matches_path.as_deref() })
     }
 
-    fn is_generic(&self) -> bool {
-        self.hosts.is_empty() && self.entities.is_empty()
-    }
+    fn is_generic(&self) -> bool { self.hosts.is_empty() && self.entities.is_empty() }
+    fn has_excludes(&self) -> bool { !self.excludes.is_empty() || !self.exclude_entities.is_empty() }
+    fn has_skip(&self) -> bool { !self.skip.is_empty() || !self.skip_entities.is_empty() }
 }
 
-/// One Safari trigger. `Generic` and `Unless` apply to every page, so they
-/// are generic hides. The rest are specific.
+/// One Safari trigger. `Generic`, `Unless`, and `UnlessTopUrl` apply to every
+/// page, so they are generic hides. The rest are specific.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 enum Trigger {
     Generic,
     Unless(Vec<String>),
+    UnlessTopUrl(Vec<String>),
     IfDomain(Vec<String>),
     Url(String, bool),
 }
@@ -1541,6 +1543,7 @@ impl Trigger {
         match self {
             Trigger::Generic => return trigger,
             Trigger::Unless(d) => trigger.unless_domain = Some(d.clone()),
+            Trigger::UnlessTopUrl(u) => trigger.unless_top_url = Some(u.clone()),
             Trigger::IfDomain(d) => trigger.if_domain = Some(d.clone()),
             Trigger::Url(r, case_sensitive) => {
                 trigger.url_filter = r.clone();
@@ -1556,61 +1559,49 @@ impl Trigger {
     }
 }
 
-/// Resolves the hides and exceptions of one key. Returns the triggers the
-/// hides keep, or `None` when the key must go to the runtime.
-fn resolve(hides: &[Entry], exceptions: &[Entry]) -> Option<Vec<(Tier, Trigger)>> {
-    let mut excepted_hosts = Vec::new();
-    let mut global = false;
+/// Resolves the hides and exceptions of one key into native triggers and any
+/// rules that still need the runtime.
+fn resolve<'a>(
+    hides: &[Entry<'a>],
+    exceptions: &[Entry<'a>],
+    safari: SafariVersion,
+) -> (Vec<(Tier, Trigger)>, Vec<&'a str>) {
+    let all_runtime = || (Vec::new(), hides.iter().chain(exceptions).map(|e| e.rule.raw.as_str()).collect());
+    if exceptions.iter().any(|e| e.scope.as_ref().is_some_and(|s| s.is_generic() && !s.has_excludes() && !s.has_skip())) {
+        return (Vec::new(), Vec::new());
+    }
+
+    let mut excepted_hosts: Vec<&'a str> = Vec::new();
+    let mut excepted_entities: Vec<&'a str> = Vec::new();
     for exception in exceptions {
-        let scope = exception.scope.as_ref()?;
-        if !scope.excludes.is_empty() || !scope.skip.is_empty() {
-            return None;
-        }
-        // A wildcard exception only needs Scripts if it can affect a hide.
-        // Compare the registrable label, including for multi-label suffixes.
-        // Keep unknown, generic and potentially overlapping scopes together.
-        if !scope.entities.is_empty() {
-            for hide in hides {
-                let target = hide.scope.as_ref()?;
-                if target.hosts.is_empty() || !target.entities.is_empty() {
-                    return None;
-                }
-                for host in &target.hosts {
-                    let (label, _) = crate::registrable_domain(host)?.split_once('.')?;
-                    if scope.entities.iter().any(|entity| within(entity, label)) {
-                        return None;
-                    }
-                }
-            }
-        }
-        if scope.is_generic() {
-            global = true;
-        }
+        let Some(scope) = exception.scope.as_ref().filter(|s| !s.has_excludes() && !s.has_skip()) else {
+            return all_runtime();
+        };
         excepted_hosts.extend(&scope.hosts);
+        excepted_entities.extend(&scope.entities);
     }
-    if global {
-        return Some(Vec::new());
-    }
-    // uBO compiles a negated hostname of a hide as an exception on that
-    // hostname, so it lifts every hide of the key there. That exception is
-    // turned off with the hide on user-excluded (`skip`) sites.
+
+    // uBO compiles a negated domain of a hide as an exception on that domain,
+    // so it lifts every hide of the key there. That exception is turned off
+    // with the hide on user-excluded (`skip`) sites.
     for hide in hides {
-        let scope = hide.scope.as_ref()?;
-        if scope.skip.is_empty() {
+        let Some(scope) = hide.scope.as_ref() else {
+            if !hide.rule.domains.exclude.is_empty() {
+                return all_runtime();
+            }
+            continue;
+        };
+        if !scope.has_skip() {
             excepted_hosts.extend(&scope.excludes);
-        } else if !scope.excludes.is_empty() {
+            excepted_entities.extend(&scope.exclude_entities);
+        } else if scope.has_excludes() {
+            if !scope.exclude_entities.is_empty() || !scope.skip_entities.is_empty() {
+                return all_runtime();
+            }
             let skipped: HostSet = scope.skip.iter().collect();
             for host in &scope.excludes {
-                if skipped.covers(host) {
-                    continue;
-                }
-                if skipped.related(host) {
-                    return None;
-                }
-                excepted_hosts.push(*host);
-            }
-        }
-    
+                if skipped.covers(host) { continue; }
+                if skipp
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/mod.rs`
@@ -1651,65 +1642,31 @@ pub enum Tier {
     /// The exclusions of a `$denyallow` block. Each cancels only the blocks
     /// before it, so they sit ahead of every other block.
     DenyallowException = 5,
+    /// Generic blocks of the default types. They omit `resource-type`, so in a
+    /// cosmetic-free blocker they sit ahead of the barrier.
+    DefaultBlock = 6,
+    /// Cancels every match so far on top-level pages, which only the rules
+    /// after it can block.
+    TopDocBarrier = 7,
+    /// The page part of a `$denyallow` pair, which the barrier would cancel.
+    TopDocDenyallowBlock = 8,
+    TopDocDenyallowException = 9,
     /// Blocks with no page domains, which `$genericblock` lifts.
-    GenericBlock = 6,
-    /// `$genericblock`: cancels the generic blocks before it on the page's
-    /// subresources, leaving its hides and the blocks after it in place.
-    GenericBlockException = 7,
-    Block = 8,
-    Exception = 9,
-    /// `$important` with `$denyallow`: the block, then its exclusions.
-    ImportantDenyallowBlock = 10,
-    /// The exclusions of an important `$denyallow` block, ahead of every
-    /// other important block for the same reason.
-    ImportantDenyallowException = 11,
-    ImportantBlock = 12,
+    GenericBlock = 10,
+    /// `$genericblock`: cancels the generic blocks before it on the page,
+    /// leaving its hides and the blocks after it in place.
+    GenericBlockException = 11,
+    Block = 12,
+    Exception = 13,
+    ImportantBlock = 14,
     /// AdGuard `$important` exceptions override important blocks.
-    ImportantException = 13,
-    /// Single `top-document` `ignore-previous-rules` barrier in cosmetic-free
-    /// blockers so pre-barrier untyped network rules can omit `resource-type`.
-    TopDocBarrier = 14,
-    /// Explicit `$document` / `$all` top-document rules placed after the barrier.
-    TopDocDenyallowBlock = 15,
-    TopDocDenyallowException = 16,
-    TopDocGenericBlock = 17,
-    TopDocGenericBlockException = 18,
-    TopDocBlock = 19,
-    TopDocException = 20,
-    ImportantTopDocDenyallowBlock = 21,
-    ImportantTopDocDenyallowException = 22,
-    ImportantTopDocBlock = 23,
-    ImportantTopDocException = 24,
+    ImportantException = 15,
     /// `@@...$document`: cancels everything on the page.
-    DocumentException = 25,
+    DocumentException = 16,
 }
 
 impl Tier {
-    const COUNT: usize = 26;
-
-    /// The post-barrier `top-document` equivalent of a pre-barrier network tier.
-    #[inline]
-    pub(crate) fn top_doc(self) -> Tier {
-        match self {
-            Tier::DenyallowBlock => Tier::TopDocDenyallowBlock,
-            Tier::DenyallowException => Tier::TopDocDenyallowException,
-            Tier::GenericBlock => Tier::TopDocGenericBlock,
-            Tier::GenericBlockException => Tier::TopDocGenericBlockException,
-            Tier::Block => Tier::TopDocBlock,
-            Tier::Exception => Tier::TopDocException,
-            Tier::ImportantDenyallowBlock => Tier::ImportantTopDocDenyallowBlock,
-            Tier::ImportantDenyallowException => Tier::ImportantTopDocDenyallowException,
-            Tier::ImportantBlock => Tier::ImportantTopDocBlock,
-            Tier::ImportantException => Tier::ImportantTopDocException,
-            other => other,
-        }
-    }
-
-    #[inline]
-    fn is_top_doc_phase(self) -> bool {
-        (self as u8) >= (Tier::TopDocDenyallowBlock as u8)
-            && (self as u8) <= (Tier::ImportantTopDocException as u8)
-    }
+    const COUNT: usize = 17;
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1764,9 +1721,6 @@ pub(crate) struct Emitted {
     entries: Vec<Entry>,
     /// The blocks anchored at a hostname, for `network::drop_subsumed`.
     anchored: Vec<network::Anchored>,
-    /// True when at least one pre-barrier rule omitted `resource-type` and
-    /// requires the `TopDocBarrier` rule to avoid blocking top-level navigation.
-    pub(crate) used_barrier: bool,
 }
 
 #[derive(Debug)]
@@ -1848,25 +1802,16 @@ const TIERS: [Tier; Tier::COUNT] = [
     Tier::ElemHideException,
     Tier::DenyallowBlock,
     Tier::DenyallowException,
+    Tier::DefaultBlock,
+    Tier::TopDocBarrier,
+    Tier::TopDocDenyallowBlock,
+    Tier::TopDocDenyallowException,
     Tier::GenericBlock,
     Tier::GenericBlockException,
     Tier::Block,
     Tier::Exception,
-    Tier::ImportantDenyallowBlock,
-    Tier::ImportantDenyallowException,
     Tier::ImportantBlock,
     Tier::ImportantException,
-    Tier::TopDocBarrier,
-    Tier::TopDocDenyallowBlock,
-    Tier::TopDocDenyallowException,
-    Tier::TopDocGenericBlock,
-    Tier::TopDocGenericBlockException,
-    Tier::TopDocBlock,
-    Tier::TopDocException,
-    Tier::ImportantTopDocDenyallowBlock,
-    Tier::ImportantTopDocDenyallowException,
-    Tier::ImportantTopDocBlock,
-    Tier::ImportantTopDocException,
     Tier::DocumentException,
 ];
 
@@ -1878,7 +1823,6 @@ impl Emitted {
             arenas: vec![Vec::with_capacity(rules * 256)],
             entries: Vec::with_capacity(rules + rules / 4),
             anchored: Vec::new(),
-            used_barrier: false,
         }
     }
 
@@ -1897,18 +1841,76 @@ impl Emitted {
             arenas: Vec::with_capacity(parts.len()),
             entries: Vec::with_capacity(rules),
             anchored: Vec::new(),
-            used_barrier: false,
         };
         for part in parts {
             let base = out.arenas.len() as u32;
             let first = out.entries.len();
-            out.used_barrier |= part.used_barrier;
             out.arenas.extend(part.arenas);
             out.anchored.extend(part.anchored.into_iter().map(|mut a| {
                 a.entry += first;
                 a
             }));
-            out.entries.extend(
+            out.entries.extend(part.entries.into_iter().map(|mut e| {
+                e.arena += base;
+                e
+            }));
+        }
+        out
+    }
+
+    fn render(&self, entry: &Entry, out: &mut Vec<u8>) {
+        let arena = &self.arenas[entry.arena as usize];
+        match &entry.domain {
+            Some(span) if span.dirty => {
+                out.extend_from_slice(&arena[entry.start..span.head]);
+                if span.cached_json.is_empty() {
+                    span.write_json(out);
+                } else {
+                    out.extend_from_slice(&span.cached_json);
+                }
+                out.extend_from_slice(&arena[span.tail..entry.end]);
+            }
+            None | Some(_) => out.extend_from_slice(&arena[entry.start..entry.end]),
+        }
+    }
+
+    /// The bytes `render` writes for `entry`.
+    fn rendered_len(&self, entry: &Entry) -> usize {
+        match &entry.domain {
+            Some(span) if span.dirty => {
+                debug_assert!(!span.cached_json.is_empty());
+                (span.head - entry.start) + span.cached_json.len() + (entry.end - span.tail)
+            }
+            None | Some(_) => entry.end - entry.start,
+        }
+    }
+
+    pub(crate) fn push_css_rule(
+        &mut self,
+        tier: Tier,
+        trigger: &crate::webkit::WkTrigger,
+        selector: &str,
+    ) {
+        let arena = self.arena();
+        let bytes = &mut self.arenas[arena];
+        let start = bytes.len();
+        bytes.extend_from_slice(b"{\"trigger\":{\"url-filter\":");
+        crate::webkit::write_json_str(bytes, &trigger.url_filter);
+        if trigger.url_filter_is_case_sensitive == Some(true) {
+            bytes.extend_from_slice(b",\"url-filter-is-case-sensitive\":true");
+        }
+        if let Some(types) = &trigger.resource_type {
+            bytes.extend_from_slice(b",\"resource-type\":[");
+            for (i, t) in types.iter().enumerate() {
+                if i > 0 {
+                    bytes.push(b',');
+                }
+                bytes.extend_from_slice(t.json_bytes());
+            }
+            bytes.push(b']');
+        }
+        if let Some(domains) = &trigger.if_domain {
+      
 ```
 
 ### Core Architecture Module: `Packages/wblock-engine/crates/wbe/src/compile/network.rs`
@@ -1935,11 +1937,13 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// uBO's default for a rule without `$type`: every type except the main
 /// document, popups and inline resources (static-net-filtering.js,
-/// `typeNameToTypeValue`).
+/// `typeNameToTypeValue`), and WebRTC, which WebKit cannot match and `$all`
+/// leaves out.
 const DEFAULT_TYPES: ResourceTypes = ResourceTypes::all().difference(
     ResourceTypes::DOC
         .union(ResourceTypes::POPUP)
         .union(ResourceTypes::POPUNDER)
+        .union(ResourceTypes::WEBRTC)
         .union(ResourceTypes::INLINE_SCRIPT)
         .union(ResourceTypes::INLINE_FONT),
 );
@@ -2176,10 +2180,7 @@ fn just_origin(r: &NetworkRule) -> bool {
         && r.to.is_empty()
         && r.denyallow.is_empty()
         && r.method.include.is_empty()
-        && r.method.exclude.is_empty()
-        && r.runtime_only_options.is_empty()
-        && r.negated_types.is_empty()
-        &
+        && r.method.exclude.
 ```
 
 
@@ -2188,11 +2189,11 @@ fn just_origin(r: &NetworkRule) -> bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1287** (2026-12-21): **[BUG] redirect protection**
-  *Symptoms*: ### Describe the bug  When clicking url in youtube APP(very important) it blocks the redirect by default  <img width="1179" height="2461" alt="image" src="https://github.com/user-attachments/assets/b09b9d42-36d4-4ae4-86f2-9709d200c9c8" />  ### To reproduce  Go yt app Click some url from video See the bug  ### Expected behavior  Yt allowlisted and only dangerous domains from badware filters (for example urlhas phishing and suspicious list, ubo badware, dandelions sprout malware list, tif and others) blacklisted (with a potential threat warning with explanation)  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  Also idk if it should be that small its ha
+- **Issue #1294** (2026-12-24): **[BUG] Unable to import AdGuard Tracking protection filter and load a certain website properly**
+  *Symptoms*: ### Describe the bug  Hello, thank you for your amazing work.  I tried to add ADG’s tracking protection filter manually by adding the following URL as mentioned in #1247: `https://filters.adtidy.org/extension/chromium/filters/3.txt`  but the app gave me an error saying “Couldn’t download this filter list. It was kept as not downloaded.” I was able to open it on Safari so I don't think it's a network issue.  Tried this optimized version of the filter instead and it worked:  `https://filters.adtidy.org/ios/filters/3_optimized.txt`  If you need a log file, here it is: [wBlock_logs_24-12-2026.txt](https://github.com/user-attachments/files/36811553/wBlock_logs_24-12-2026.txt)   Also, when I enable ADG Base filter, this site does not load properly:  `https://www.kurashiru.com/`  Note that this website utilizes Ad-Shield and I have enabled other filters including tinyShield. Without ADG Base filter, wBlock does neutralize Ad-Shield.  I'm not sure if it's wBlock's bug or something else, but this doesn't happen when I use AdGuard's Safari protection with ADG Base filter enabled.   Thanks!  ### To reproduce  Steps to reproduce the behavior:  ADG filter download error: 1. Add `https://filters.adtidy.org/extension/chromium/filters/3.txt` in the app  kurashiru.com not loading properly: 1. Enable AdGuard Base filter 2. Access `https://www.kurashiru.com/`  ### Expected behavior  1. Encounter an error downloading. 2. Loading kurashiru.com fails  ### Screenshot or video  kurashiru.com w/ ADG 
 
-- **Issue #1284** (2026-12-20): **[BUG]**
-  *Symptoms*: ### Describe the bug  The Reader function of Safari on iOS isn’t working on the website heise.de if I open a news article. I have all recommended filter lists on any category activated. Without an tracking blocker the Reader function on this website is working properly.  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  iOS 27.3 wBlock 4.0.1  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [x] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
+- **Issue #1292** (2026-12-23): **wBlock installation: Failed to install removeparam DNR rules...**
+  *Symptoms*: ### Describe the bug  On a clean install of wBlock 4.0.2 on an iMac running current OS, the following appears in Safari>Settings>Extensions: [wBlock] Failed to install removeparam DNR rules: Invalid call to declarativeNetRequest.updateDynamicRules(). Unable to load declarativeNetRequest rules. (background.js:170:268) Only default filters, etc. are running.  ### To reproduce  Delete prior versions of wBlock.  Restart Safari.  Install wBlock from GitHub. Error appears...   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [x] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2209,522 +2210,607 @@ fn just_origin(r: &NetworkRule) -> bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14d740b3` (2026-12-21)
-**Commit Message**: fix(redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on zoomed-out viewports
+### Incident Patch 1: `a13d64c4` (2026-12-26)
+**Commit Message**: Merge pull request #1298 from huseyinbal05/fix/cross-blocker-invalidation
 
-Refs #1287
+Rebuild only the changed blocker when one list updates and fix two #1290 gaps
 
-**File**: `extension-src/background.js` (modified, +2/-1)
+**File**: `Packages/wblock-engine/crates/wbe/src/apply.rs` (modified, +172/-182)
 ```diff
-@@ -1192,7 +1192,8 @@
-   const REDIRECT_GUARD_SCRIPT_ID = "wblock-redirect-guard";
-   const REDIRECT_GUARD_DEFAULT_MATCHES = ["http://*/*", "https://*/*"];
-   const REDIRECT_GUARD_DEFAULT_EXCLUDES = [
--    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*"
-+    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*",
-+    "*://youtube.com/redirect*", "*://*.youtube.com/redirect*"
-   ];
-   const ZAPPER_HAS_RULES_CACHE_KEY = "wblock.zapperHasRules.v1";
-   const ZAPPER_MAX_EXPLICIT_HOSTS = 128;
+@@ -178,8 +178,6 @@ pub struct TargetOutput {
+ struct Parsed {
+     /// Byte offset of the line in the list's text.
+     offset: usize,
+-    /// 1-based line number, the rule's `source.line`.
+-    line: u32,
+     identity: u64,
+     /// Exceptions and `$badfilter` stay in every shard and drive #681.
+     shared: bool,
+@@ -427,8 +425,6 @@ pub struct Plan {
+     extras: Vec<Extra>,
+     /// List index -> rule identities a blocker other than this one owns (#681).
+     duplicates: Vec<Vec<HashSet<u64>>>,
+-    /// Hash of each list's text, for `fingerprint`.
+-    text_hashes: Vec<u64>,
+     /// Where the blocks exceptions can reach go, when they go to one blocker.
+     wide: Option<Wide>,
+     capacity: Option<Capacity>,
+@@ -511,7 +507,7 @@ impl Default for Limits {
+ /// The other blocks go to the fewest blockers that have room for them, the
+ /// wide one among them: each blocker with a block still keeps the exceptions
+ /// not anchored at a host.
+-#[derive(Clone, Debug, Hash)]
++#[derive(Clone, Debug)]
+ struct Wide {
+     target: usize,
+     /// Dedicated slot holding non-affinity cosmetic rules so network slots stay
+@@ -698,7 +694,6 @@ impl Plan {
+             limits: request.limits,
+             extras: request.extras,
+             duplicates: Vec::new(),
+-            text_hashes: keys.iter().map(|key| key.text).collect(),
+             wide: None,
+             capacity: None,
+             known_targets: request.known_targets,
+@@ -860,7 +855,7 @@ impl Plan {
+     /// fit, and sets their shares. False when none fits within `budget`
+     /// compiles, or when a blocker the wide blocker cannot move is over a limit.
+     fn split_wide(&mut self, budget: &mut usize) -> bool {
+-        let Some(target) = self.wide.as_ref().map(|wide| wide.target) else {
++        let Some((target, cosmetic_target)) = self.wide.as_ref().map(|w| (w.target, w.cosmetic_target)) else {
+             return false;
+         };
+         let limits = self.limits;
+@@ -871,16 +866,19 @@ impl Plan {
+             return false;
+         }
+         if base[target].within(&limits) {
+-            return self.rebalance(&base, budget).is_some();
++            return self.rebalance(&base, cosmetic_target, budget).is_some()
++                || (cosmetic_target.is_some() && self.rebalance(&base, None, budget).is_some());
+         }
+         // Each wide blocker can fill about 0.85 of a limit before its fixed
+         // blocks alone leave too little room, so fewer blockers would not fit.
+         let fewest = (base[target].ratio(&limits) / 0.85).ceil() as usize;
+         let blockers = self.targets.len();
++        let mut others: Vec<usize> = (0..blockers).filter(|&t| t != target).collect();
++        others.sort_by_key(|&t| Some(t) == cosmetic_target);
+         for k in fewest.max(2)..=blockers {
+-            // The wide blocker, then the others in index order.
++            // The wide blocker, then cosmetic-free slots, with cosmetic_target last.
+             let mut slots = vec![target];
+-            slots.extend((0..blockers).filter(|&t| t != target).take(k - 1));
++            slots.extend(others.iter().copied().take(k - 1));
+             let mut weights = vec![1.0; k];
+             let mut fixed = Vec::new();
+             for _ in 0..3 {
+@@ -897,7 +895,9 @@ impl Plan {
+                     *weight /= fixed[t].ratio(&limits).max(1e-6);
+                 }
+             }
+-            if fixed.iter().all(|s| s.within(&limits)) && self.rebalance(&fixed, budget).is_some() {
++            if fixed.iter().all(|s| s.within(&limits))
++                && self.rebalance(&fixed, cosmetic_target.filter(|_| k < blockers), budget).is_some()
++            {
+                 return true;
+             }
+         }
+@@ -907,10 +907,13 @@ impl Plan {
+     /// Shares of the movable blocks, corrected from each blocker's measured
+     /// size over its fixed occupancy `fixed`. Returns the sizes once all fit,
+     /// leaving those shares set; None when they do not fit within six rounds.
+-    fn rebalance(&mut self, fixed: &[Size], budget: &mut usize) -> Option<Vec<Size>> {
++    fn rebalance(&mut self, fixed: &[Size], exclude: Option<usize>, budget: &mut usize) -> Option<Vec<Size>> {
+         let limits = self.limits;
+-        let targets: Vec<usize> = (0..fixed.len()).collect();
+-        let mut weights: Vec<f64> = fixed.iter().map(|s| (1.0 - s.ratio(&limits)).max(0.0)).collect();
++        let targets: Vec<usize> = (0..fixed.len()).filter(|&t| Some(t) != exclude).collect();
++        if targets.is_empty() {
++            return None;
++        }
++        let mut weights: Vec<f64> = targets.iter().map(|&t| (1.0 - fixed[t].ratio(&limits)).max(0.0)).collect();
+         let mut last = None;
+         for _ in 0..6 {
+             if weights.iter().sum::<f64>() == 0.0 {
+@@ -925,7 +928,8 @@ impl Plan {
+             if sizes.iter().all(|s| s.within(&limits)) {
+                 return Some(sizes);
+             }
+-            for ((weight, size), base) in weights.iter_mut().zip(&sizes).zip(fixed
 ```
 
-**File**: `extension-src/redirect-guard.js` (modified, +57/-10)
+**File**: `Packages/wblock-engine/crates/wbe/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
- // ==UserScript==
- // @name         Cross-Site Redirect Protection
- // @namespace    com.skula.wblock
--// @version      0.1.3
-+// @version      0.1.4
- // @description  Blocks unsolicited cross-site redirects on Safari 26.2+ while allowing normal clicks, same-site navigation, and per-site exceptions.
- // @description:ar  يحظر عمليات إعادة التوجيه غير المرغوب فيها بين المواقع على Safari 26.2 والأحدث مع السماح بالنقرات العادية والتنقل داخل الموقع نفسه والاستثناءات الخاصة بكل موقع.
- // @description:de  Blockiert unerwünschte websiteübergreifende Weiterleitungen ab Safari 26.2 und erlaubt gleichzeitig normale Klicks, Navigation innerhalb derselben Website sowie websitebezogene Ausnahmen.
-@@ -28,6 +28,8 @@
- // @exclude      *://www.bing.com/ck/a*
- // @exclude      *://duckduckgo.com/l/*
- // @exclude      *://*.duckduckgo.com/l/*
-+// @exclude      *://youtube.com/redirect*
-+// @exclude      *://*.youtube.com/redirect*
- // @run-at       document-start
- // @grant        none
- // @downloadURL  https://raw.githubusercontent.com/0xCUB3/wBlock-userscripts/main/packages/redirect-guard/dist/redirect-guard.user.js
-@@ -40,15 +42,17 @@
-     if (window.top !== window) return;
-     if (!/^https?:$/.test(location.protocol)) return;
+@@ -20,7 +20,7 @@ pub use parse::parse_line;
+ /// Version of everything the engine writes: Safari JSON, runtime rules, and
+ /// the serialized per-page engine. Bump it whenever any of them changes for
+ /// the same input, so callers discard outputs cached by an older engine.
+-pub const OUTPUT_VERSION: u32 = 55;
++pub const OUTPUT_VERSION: u32 = 56;
  
--    // Skip search-engine client-side outbound bounce pages (for example Brave
--    // Search's WASM URL-cloak /go/v1#<token> page) whose sole purpose is to
--    // forward a clicked search result to its destination on a fresh document.
-+    // Skip client-side outbound bounce pages (for example Brave Search's WASM
-+    // URL-cloak /go/v1#<token> page or YouTube's /redirect?html_redirect=1
-+    // app-handoff page) whose sole purpose is to forward a clicked link to its
-+    // destination on a fresh document.
-     var pageHost = location.hostname.toLowerCase();
-     var pagePath = location.pathname;
-     if (
-         (pageHost === 'search.brave.com' && pagePath.indexOf('/go/') === 0) ||
-         (pageHost === 'www.bing.com' && (pagePath === '/ck/a' || pagePath.indexOf('/ck/a/') === 0)) ||
--        ((pageHost === 'duckduckgo.com' || pageHost.endsWith('.duckduckgo.com')) && pagePath.indexOf('/l/') === 0)
-+        ((pageHost === 'duckduckgo.com' || pageHost.endsWith('.duckduckgo.com')) && pagePath.indexOf('/l/') === 0) ||
-+        ((pageHost === 'youtube.com' || pageHost.endsWith('.youtube.com')) && (pagePath === '/redirect' || pagePath.indexOf('/redirect/') === 0))
-     ) return;
+ /// Whether `host` equals `domain` or is a subdomain of it.
+ #[inline]
+```
+
+**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +44/-17)
+```diff
+@@ -17,6 +17,7 @@ struct ContentBlockerPipelineTests {
+         try testRuleAnalysisAndAppliedRuleCounts()
+         testURLIdentityAndSiteExclusionMetadata()
+         testCompileOrderAndDistribution()
++        try testSingleListUpdateDirtyScan()
+         try testAffinityReorderCacheAndDisplayOrder()
+         try testDedupBehavior()
+         try testCrossTargetExceptions()
+@@ -156,20 +157,18 @@ struct ContentBlockerPipelineTests {
+                        lastUpdated: updated.map { Date(timeIntervalSince1970: $0) })
+         }
+         let big = list("big-old", rules: 100_000, updated: 1_000)
+-        let small = list("small-new", rules: 1_000, updated: 5_000)
++        var small = list("small-new", rules: 1_000, updated: 5_000)
+         let never = list("never-checked", rules: 50_000, updated: nil)
+         let mid = list("mid", rules: 20_000, updated: 3_000)
+         checkEqual(ContentBlockerMappingService.orderedForDistribution([small, never, mid, big]).map(\.name),
+                    ["big-old", "never-checked", "mid", "small-new"], "distribution packs largest first")
+-        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.name),
+-                   ["small-new", "mid", "big-old", "never-checked"], "compile order is newest first")
+-
+-        let pasted = list("pasted", rules: 2, updated: 6_000, url: URL(string: "wblock://userlist/local")!)
+-        let fileImported = list("file", rules: 2, updated: 4_000, url: URL(fileURLWithPath: "/Users/example/list.txt"))
+-        checkEqual(ContentBlockerMappingService.orderedForCompilation([big, pasted, fileImported]).map(\.name),
+-                   ["pasted", "file", "big-old"], "local imports use stored update dates")
+-        checkEqual(ContentBlockerMappingService.orderedForCompilation([list("tie-a", rules: 10, updated: 7_000), list("tie-b", rules: 20, updated: 7_000)]).map(\.name),
+-                   ["tie-b", "tie-a"], "equal dates fall back to distribution order")
++        let idSorted = [small, never, mid, big].sorted { $0.id.uuidString < $1.id.uuidString }.map(\.id)
++        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
++                   idSorted, "compile order is deterministic by ID")
++        small.lastUpdated = Date(timeIntervalSince1970: 500)
++        small.sourceRuleCount = 900_000
++        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
++                   idSorted, "compile order stays stable across date and size updates")
  
-     // Requires Safari 26.2+ Navigation API. On older Safari versions, do
-@@ -202,15 +206,44 @@
- 
-     var bannerHost = null;
-     var bannerShadow = null;
-+    var bannerBar = null;
-+    var bannerScaleCleanup = null;
-     var pendingUrl = null;
-     var blockedCount = 0;
- 
-+    function computeBannerScale() {
-+        var vv = window.visualViewport;
-+        if (vv && typeof vv.scale === 'number' && vv.scale > 0 && vv.scale < 1) {
-+            return Math.min(4, Math.max(1, 1 / vv.scale));
-+        }
-+        return 1;
-+    }
-+
-+    function updateBannerScale() {
-+        if (!bannerHost || !bannerBar) return;
-+        var scale = computeBannerScale();
-+        var pad = Math.round(16 * scale);
-+        if (bannerHost.style && typeof bannerHost.style.setProperty === 'function') {
-+            bannerHost.style.setProperty('left', pad + 'px', 'important');
-+            bannerHost.style.setProperty('right', pad + 'px', 'important');
-+            bannerHost.style.setProperty('bottom', 'max(' + pad + 'px,env(safe-area-inset-bottom,' + pad + 'px))', 'important');
-+        }
-+        if (bannerBar.style && typeof bannerBar.style.setProperty === 'function') {
-+            bannerBar.style.setProperty('--s', String(scale));
-+        }
-+    }
-+
-     function dismissBanner() {
-         pendingUrl = null;
-         blockedCount = 0;
-+        if (bannerScaleCleanup) {
-+            bannerScaleCleanup();
-+            bannerScaleCleanup = null;
-+        }
-         if (bannerHost && bannerHost.parentNode) bannerHost.parentNode.removeChild(bannerHost);
-         bannerHost = null;
-         bannerShadow = null;
-+        bannerBar = null;
+         let dup = list("duplicate-id", rules: 1, updated: 8_000)
+         let dupCopy = FilterList(id: dup.id, name: "duplicate-id-copy", url: URL(string: "https://example.com/dup.txt")!,
+@@ -192,6 +191,34 @@ struct ContentBlockerPipelineTests {
+         checkEqual(refreshed.map(\.isSelected), stale.map(\.isSelected), "metadata refresh preserves selection")
      }
  
-     function proceedTo(url) {
-@@ -244,19 +277,20 @@
-             var style = document.createElement('style');
-             style.textContent =
-                 ':host{all:initial}' +
--                '.bar{pointer-events:auto;box-sizing:border-box;max-width:520px;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-radius:14px;font:500 13px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#111;background:rgba(248,248,250,0.96);border:1px solid rgba(0,0,0,0.12);box-shadow:0 8px 28px rgba(0,0,0,0.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}' +
-+                '.bar{pointer-events:auto;box-sizing:border-box;max-width:calc(520px * var(--s,1));width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0.6em 0.75em;padding:0.75em 0.9em;border-radius:1em;font-family:-apple-system,BlinkMacSystemFont,sys
-```
-
-**File**: `scripts/test_background_dnr_and_tabs.mjs` (modified, +28/-2)
-```diff
-@@ -917,19 +917,45 @@ for (const [label, source] of [['source', canonicalSource], ['bundle', bundleSou
- 
-   const rgSrc = readRepo("wBlock Scripts (iOS)", "Resources", "redirect-guard.js");
-   let navHandler = null, blocked = false;
-+  const rgStyles = [];
-+  const makeEl = () => {
-+    const props = {};
-+    const el = {
-+      setAttribute() {}, appendChild() {}, addEventListener() {},
-+      attachShadow: () => ({ appendChild() {}, querySelector: () => null }),
-+      style: { setProperty(k, v) { props[k] = v; } },
-+      _props: props,
-+    };
-+    rgStyles.push(props);
-+    return el;
-+  };
-   const rgCtx = vm.createContext({
-     location: { protocol: "https:", hostname: "site.example", pathname: "/", href: "https://site.example/" },
-     localStorage: { getItem: () => "1", setItem() {}, removeItem() {} },
-     navigation: { addEventListener: (_t, fn) => { navHandler = fn; } },
--    document: { documentElement: null, body: null, addEventListener() {}, querySelectorAll: () => [], createTextNode: () => ({}), createElement: () => ({ setAttribute() {}, appendChild() {}, addEventListener() {}, attachShadow: () => ({ appendChild() {}, querySelector: () => null }), style: {} }) },
--    MutationObserver: class { observe() {} }, addEventListener() {}, URL, Object, Date, Math, performance: { now: () => 1000 },
-+    visualViewport: { scale: 0.4, addEventListener() {}, removeEventListener() {} },
-+    document: { documentElement: null, body: null, addEventListener() {}, querySelectorAll: () => [], createTextNode: () => ({}), createElement: makeEl },
-+    MutationObserver: class { observe() {} }, addEventListener() {}, removeEventListener() {}, URL, Object, Date, Math, performance: { now: () => 1000 },
-   });
-   rgCtx.window = rgCtx.top = rgCtx.globalThis = rgCtx;
-   vm.runInContext(rgSrc, rgCtx);
-   navHandler?.({ destination: { url: "https://evil.example/" }, navigationType: "push", userInitiated: false, cancelable: true, preventDefault: () => { blocked = true; } });
-   check("redirect-guard ignores localStorage trusted flag and removes debug bypasses (M2T5F1WJ)",
-     blocked && rgCtx.__wblockRedirectGuardDebug.state().trusted === false
-       && !("trustSite" in rgCtx.__wblockRedirectGuardDebug) && !("allowPending" in rgCtx.__wblockRedirectGuardDebug));
-+  check("redirect-guard scales blocked banner for zoomed-out non-viewport pages (#1287)",
-+    rgStyles.some((p) => p.left === "40px") && rgStyles.some((p) => p["--s"] === "2.5"));
++    private static func testSingleListUpdateDirtyScan() throws {
++        try withTempContainer("single-list-dirty-scan") { container, group in
++            let targets = ContentBlockerTargetManager.shared.allTargets(forPlatform: .iOS)
++            let ads = mkFilter("ads", cat: .ads, rules: 20, updated: 1_000)
++            let priv = mkFilter("privacy", cat: .privacy, rules: 10, updated: 2_000)
++            var aff = mkFilter("affinity", cat: .security, rules: 5, updated: 3_000)
++            try writeFilter(ads, (0..<20).map { "||ad\($0).example^" }.joined(separator: "\n") + "\n##.ad-box\n", in: container)
++            try writeFilter(priv, "||priv.example^\n@@||priv.example^\n", in: container)
++            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container)
 +
-+  const ytBounceCtx = vm.createContext({
-+    location: { protocol: "https:", hostname: "www.youtube.com", pathname: "/redirect", href: "https://www.youtube.com/redirect?q=https%3A%2F%2Fstore.steampowered.com%2F&html_redirect=1" },
-+    navigation: { addEventListener() {} },
-+    document: { documentElement: null, body: null, addEventListener() {}, querySelectorAll: () => [] },
-+    MutationObserver: class { observe() {} }, addEventListener() {}, URL, Object, Date, Math, performance: { now: () => 1000 },
-+  });
-+  ytBounceCtx.window = ytBounceCtx.top = ytBounceCtx.globalThis = ytBounceCtx;
-+  vm.runInContext(rgSrc, ytBounceCtx);
-+  check("redirect-guard skips YouTube /redirect outbound bounce pages (#1287)",
-+    !ytBounceCtx.__wblockRedirectGuardInstalled);
- }
- 
- // 10. Safari address-bar search redirects respect per-rule priority (keyword rules beat general search redirect, #1270).
-```
-
-**File**: `scripts/test_dynamic_content_scripts.mjs` (modified, +1/-0)
-```diff
-@@ -253,6 +253,7 @@ for (const [label, bgPath] of BACKGROUND_FILES) {
-         && rg?.world === "MAIN" && rg?.runAt === "document_start" && rg?.allFrames === false
-         && rg.excludeMatches.includes("*://*.trusted.example/*") && rg.excludeMatches.includes("*://challenges.cloudflare.com/*")
-         && rg.excludeMatches.includes("*://search.brave.com/go/*")
-+        && rg.excludeMatches.includes("*://youtube.com/redirect*") && rg.excludeMatches.includes("*://*.youtube.com/redirect*")
-         && JSON.stringify(rgOnly?.matches) === '["*://*.only-here.example/*"]'
-         && !h.getRegistered().some((s) => s.id === "wblock-redirect-guard"));
-   }
-```
-
-**File**: `wBlock Scripts (iOS)/Resources/background.js` (modified, +67/-67)
-```diff
-@@ -10,15 +10,15 @@ clear(),Ve=()=>{_r(),Ft()},J=e=>{if(typeof e!="string")return null;try{const t=n
- ck_scriptlets_v1",JSON.stringify(r))}catch{}const n=globalThis[Symbol.for("wbe.warmScriptletKeys")],s=globalThis.__wbeScriptletCalls||(globalThis.__wbeScriptletCalls={}),i=[];for(const o of e){if(n)try{if(n.has(JSON.stringify(o)))continue}catch{}const[a,...u]=o,d=s[a]||(s[a]=[]);d.some(f=>f.length===u.length&&f.every((g,h)=>g===u[h]))||d.push(u),i.includes(a)||i.push(a)}return i.join(`
- `)}catch{return""}},Ir="adg:";let Rn;const Ts=()=>Rn||(Rn=import("./scriptlets/adguard.js").then(()=>globalThis.wbeAdguardScriptlets||null).catch(e=>(Me("[wBlock] Failed to load AdGuard scriptlets",e),null))),Ps=(e,t)=>{try{if(t&&location.origin!==t)return!1;const r=document.head||document.documentElement;if(!r)return!1;const n=Symbol.for("wBlock.pageScriptPolicy");let s=window[n];if(s===void 0){try{s=window.trustedTypes?window.trustedTypes.createPolicy("wblock-scripts",{createScript:o=>o}):null}catch{
- s=null}try{Object.defineProperty(window,n,{value:s})}catch{}}const i=document.createElement("script");return i.textContent=s?s.createScript(e):e,r.appendChild(i),i.remove(),!0}catch{return!1}},Bs=async(e,t,r)=>{const n=t.some(([s])=>s!=="adg:js")?await Ts():null;return Promise.all(t.map(async([s,...i])=>{const o=s.slice(Ir.length);if(o==="js")return ce({target:e,world:"MAIN",injectImmediately:!0,func:Ps,args:[i[0],r||""]});const a=n&&n.getScriptletFunction(o);if(!(!a||await wn(e,r)))return ce({target:e,
--world:"MAIN",injectImmediately:!0,func:a,args:[{name:o,args:i,engine:"extension",version:"",verbose:!1},i]})}))},An=async(e,t,r,n=!1,s=!1)=>{const i=t.filter(([h])=>h.startsWith(Ir)),o=i.length>0?t.filter(([h])=>!h.startsWith(Ir)):t,a=J(r)||"",u=Array.isArray(e?.frameIds)&&e.frameIds.length===1&&e.frameIds[0]===0,d=u&&!s?o.filter(([h])=>typeof h=="string"&&h&&!h.startsWith("trusted-")):[],f=u&&!s&&r?Ns(r,d):null,g=i.map(async h=>(await Bs(e,[h],a))[0]?[]:[h]);if(o.length>0){const h=u&&!s?d.length>
-+world:"MAIN",injectImmediately:!0,func:a,args:[{name:o,args:i,engine:"extension",version:"",verbose:!1},i]})}))},bn=async(e,t,r,n=!1,s=!1)=>{const i=t.filter(([h])=>h.startsWith(Ir)),o=i.length>0?t.filter(([h])=>!h.startsWith(Ir)):t,a=J(r)||"",u=Array.isArray(e?.frameIds)&&e.frameIds.length===1&&e.frameIds[0]===0,d=u&&!s?o.filter(([h])=>typeof h=="string"&&h&&!h.startsWith("trusted-")):[],f=u&&!s&&r?Ns(r,d):null,g=i.map(async h=>(await Bs(e,[h],a))[0]?[]:[h]);if(o.length>0){const h=u&&!s?d.length>
- 0?{exp:Date.now()+Is,url:r||"",hostWide:n===!0,calls:d}:null:void 0,k=await ce({target:e,world:"MAIN",injectImmediately:!0,func:Ms,args:h===void 0?[o,a]:[o,a,h]});if(!k)g.push(o);else{const v=[...new Set(o.map(([T])=>T))],R=typeof k.result=="string"?k.result?k.result.split(`
- `):[]:Array.isArray(k.result)?k.result:null,M=R?v.filter(T=>R.includes(T)):v;if(f&&M.some(T=>T.endsWith("-reload"))&&await f,M.length>0&&!await ce({target:e,world:"MAIN",injectImmediately:!0,files:M.map(l=>`scriptlets/${l}.js`)}))if(M.length===1)g.push(o.filter(l=>l[0]===M[0]));else for(const l of M){const p=await ce({target:e,world:"MAIN",injectImmediately:!0,files:[`scriptlets/${l}.js`]});g.push(p?[]:o.filter(m=>m[0]===l))}}}return(await Promise.all(g)).flat()},Ls=e=>{if(e instanceof Error)return e.
- stack||e.message||String(e);if(typeof e=="string")return e;try{return JSON.stringify(e)}catch{return String(e)}},Me=(...e)=>console.error(e.map(Ls).join(" ")),Fs=["permission","not allowed","denied","cannot access","not granted","not permitted","does not have access","not found","invalid frame"],pt=e=>{const t=String(e&&e.message||e||"").toLowerCase();return Fs.some(r=>t.includes(r))},ce=async e=>{let t;try{t=await c.scripting.executeScript(e)}catch(r){pt(r)||Me("[wBlock] Failed to execute scrip\
--t in target",e.target,"error",r);return}if(t?.[0]?.error){pt(t[0].error)||Me("[wBlock] Failed to execute script in target",e.target,"error",t[0].error);return}return t?.[0]},xs=":root { --wblock-frame-styles: 1 !important; }",bn=async(e,t,r=null)=>{const n=[...t.styles||[],...(t.css||[]).map(s=>`${s} { display: none !important; }`)];if(n.length===0)return{state:"empty"};if(await wn(e,r))return{state:"stale"};n.push(xs);try{for(let s=0;s<n.length;s+=gn)await c.scripting.insertCSS({target:e,origin:"\
-+t in target",e.target,"error",r);return}if(t?.[0]?.error){pt(t[0].error)||Me("[wBlock] Failed to execute script in target",e.target,"error",t[0].error);return}return t?.[0]},xs=":root { --wblock-frame-styles: 1 !important; }",An=async(e,t,r=null)=>{const n=[...t.styles||[],...(t.css||[]).map(s=>`${s} { display: none !important; }`)];if(n.length===0)return{state:"empty"};if(await wn(e,r))return{state:"stale"};n.push(xs);try{for(let s=0;s<n.length;s+=gn)await c.scripting.insertCSS({target:e,origin:"\
- USER",css:n.slice(s,s+gn).join(`
- `)})}catch(s){return pt(s)?{state:"skipped"}:(Me("[wBlock] Failed to insert styles in target",e,"error",s),{state:"error",error:N(s)})}return{state:"
-```
-
-**File**: `wBlock Scripts (iOS)/Resources/redirect-guard.js` (modified, +19/-17)
-```diff
-@@ -1,18 +1,20 @@
- /*! Generated artifact — do not edit. Edit extension-src/redirect-guard.js and run scripts/minify-extension-js.sh */
--(function(){"use strict";if(window.top!==window||!/^https?:$/.test(location.protocol))return;var g=location.hostname.toLowerCase(),f=location.pathname;if(g==="search.brave.com"&&f.indexOf("/go/")===0||g==="www.bing.com"&&(f==="/ck/a"||f.indexOf("/ck/a/")===0)||(g==="duckduckgo.com"||g.endsWith(".duckduckgo.com"))&&f.indexOf("/l/")===0)return;var h=window.navigation;if(!h||typeof h.addEventListener!="function"||window.__wblockRedirectGuardInstalled)return;window.__wblockRedirectGuardInstalled=!0;
--var N=1500,O={gestureGrace:N},T={"co.uk":1,"org.uk":1,"ac.uk":1,"gov.uk":1,"me.uk":1,"net.uk":1,"com.au":1,"net.au":1,"org.au":1,"edu.au":1,"gov.au":1,"co.jp":1,"ne.jp":1,"or.jp":1,"ac.jp":1,"go.jp":1,"co.kr":1,"or.kr":1,"go.kr":1,"ac.kr":1,"com.br":1,"net.br":1,"org.br":1,"gov.br":1,"com.cn":1,"net.cn":1,"org.cn":1,"gov.cn":1,"edu.cn":1,"com.tw":1,"org.tw":1,"gov.tw":1,"edu.tw":1,"com.hk":1,"org.hk":1,"gov.hk":1,"edu.hk":1,"com.sg":1,"org.sg":1,"gov.sg":1,"edu.sg":1,"co.nz":1,"org.nz":1,"govt.n\
--z":1,"ac.nz":1,"co.za":1,"org.za":1,"gov.za":1,"ac.za":1,"com.mx":1,"org.mx":1,"gob.mx":1,"edu.mx":1,"co.in":1,"net.in":1,"org.in":1,"gov.in":1,"ac.in":1,"com.tr":1,"org.tr":1,"gov.tr":1,"edu.tr":1,"com.pl":1,"net.pl":1,"org.pl":1,"gov.pl":1,"com.ar":1,"org.ar":1,"gob.ar":1,"com.es":1,"org.es":1,"gob.es":1,"co.il":1,"org.il":1,"gov.il":1,"ac.il":1,"com.ua":1,"org.ua":1,"gov.ua":1,"com.vn":1,"org.vn":1,"gov.vn":1,"co.id":1,"or.id":1,"go.id":1,"ac.id":1,"co.th":1,"or.th":1,"go.th":1,"ac.th":1,"com\
--.my":1,"org.my":1,"gov.my":1,"com.ph":1,"org.ph":1,"gov.ph":1,"com.sa":1,"org.sa":1,"gov.sa":1,"com.eg":1,"org.eg":1,"gov.eg":1,"com.co":1,"org.co":1,"gov.co":1,"com.pe":1,"org.pe":1,"gob.pe":1,"com.pk":1,"org.pk":1,"gov.pk":1,"com.ng":1,"org.ng":1,"gov.ng":1,"co.ke":1,"or.ke":1,"go.ke":1};function M(e,r,t){var n=t.op,a=t.t,c=r.gestureSeen&&a<=r.gestureAt+e.gestureGrace,i=n==="navigate"&&t.cancelable&&!r.trusted&&!t.sameSite&&!t.traversal&&!t.userInitiated&&!c&&!r.allowOnce;return{trusted:n==="t\
--rustSite"?!0:n==="untrustSite"?!1:r.trusted,gestureSeen:n==="gesture"?!0:r.gestureSeen,gestureAt:n==="gesture"?a:r.gestureAt,allowOnce:n==="allowOnce"?!0:n==="navigate"?!1:r.allowOnce,block:i}}function I(){return Math.round(typeof performance<"u"&&typeof performance.now=="function"?performance.now():Date.now())}function b(e){return!e||e==="localhost"||e.indexOf(":")!==-1?!0:/^\d{1,3}(?:\.\d{1,3}){3}$/.test(e)}function w(e){var r=String(e||"").toLowerCase().replace(/\.+$/,"");if(!r||b(r))return r;
--var t=r.split(".");if(t.length<=2)return r;var n=t[t.length-2]+"."+t[t.length-1];return T[n]&&t.length>=3?t[t.length-3]+"."+n:n}function x(e){try{var r=new URL(e,location.href);if(r.protocol!=="http:"&&r.protocol!=="https:")return!0;var t=location.hostname.toLowerCase(),n=r.hostname.toLowerCase();return t===n?!0:b(t)||b(n)?!1:w(t)===w(n)}catch{return!0}}var m={trusted:!1,gestureSeen:!1,gestureAt:0,allowOnce:!1,block:!1};function v(e){return m=M(O,m,{op:e.op,t:I(),sameSite:!!e.sameSite,traversal:!!e.
--traversal,userInitiated:!!e.userInitiated,cancelable:!!e.cancelable}),m}function U(e){if(!(!e||e.isTrusted!==!0)&&!(o&&(e.target===o||typeof o.contains=="function"&&o.contains(e.target)))){if(e.type==="keydown"){var r=e.key;if(r!=="Enter"&&r!==" ")return}else if(e.type==="pointerup"){var t=e.target;if(!t||typeof t.closest!="function"||!t.closest('a[href], button, input, select, textarea, summary, [role="button"], [role="link"]'))return}v({op:"gesture"})}}["click","auxclick","submit","keydown","p\
--ointerup"].forEach(function(e){window.addEventListener(e,U,!0)});var o=null,u=null,p=null,s=0;function E(){p=null,s=0,o&&o.parentNode&&o.parentNode.removeChild(o),o=null,u=null}function R(e){if(e){v({op:"allowOnce"}),E();try{location.assign(e)}catch{location.href=e}}}function L(e){var r=e;try{r=new URL(e,location.href).hostname||e}catch{}if(p===e?s++:(p=e,s=1),!o){o=document.createElement("div"),o.setAttribute("data-wblock-redirect-guard","1"),o.style.cssText="position:fixed!important;left:16px!\
--important;right:16px!important;bottom:max(16px,env(safe-area-inset-bottom,16px))!important;z-index:2147483647!important;display:flex!important;justify-content:center!important;pointer-events:none!important;",u=o.attachShadow({mode:"closed"});var t=document.createElement("style");t.textContent=":host{all:initial}.bar{pointer-events:auto;box-sizing:border-box;max-width:520px;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-radius:14px;font:500 13px/1.\
--35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#111;background:rgba(248,248,250,0.96);border:1px solid rgba(0,0,0,0.12);box-shadow:0 8px 28px rgba(0,0,0,0.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}@media (prefers-color-scheme:dark){.bar{color:#f5f5f7;background:rgba(28,28,30,0.95);border-color
-```
-
----
-
-### Incident Patch 2: `38392b9e` (2026-12-20)
-**Commit Message**: fix(blocking): keep Safari Reader working on heise.de when Kameleoon is blocked (#1284)
-
-**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +14/-0)
-```diff
-@@ -460,6 +460,7 @@ struct ContentBlockerPipelineTests {
-             try writeFilter(privacy, """
-                 ||adservice.google.
-                 .doubleclick.net/$image
-+                ||kameleoon.eu^$third-party
-                 """, in: container)
-             let selected = [ads, privacy]
-             let ordered = ContentBlockerMappingService.orderedForCompilation(selected)
-@@ -503,6 +504,19 @@ struct ContentBlockerPipelineTests {
-             }
-             check(gntCssSelectors.contains(where: { $0.contains("div.pub") })
-                   && gntCssSelectors.contains(where: { $0.contains("div[id^=\"gam-\"]") }), "Generation-NT native css-display-none rules emitted (#1281)")
++            func recompiled(_ selection: [FilterList]) throws -> Int {
++                let ordered = ContentBlockerMappingService.orderedForCompilation(selection)
++                let mapping = ContentBlockerMappingService.distribute(selectedFilters: selection, across: targets)
++                return try targets.filter { try !compileTarget(mapping[$0] ?? [], ordered: ordered, target: $0, all: targets, group: group, container: container).reusedCachedBase }.count
++            }
++            _ = try recompiled([ads, priv, aff])
 +
-+            // 5. Heise Kameleoon anti-flicker compatibility keeps Safari Reader working without unblocking tracking (#1284).
-+            let allAdvanced = targets.compactMap {
-+                try? String(contentsOf: container.appendingPathComponent($0.rulesFilename + ".advanced.txt"), encoding: .utf8)
-+            }.joined(separator: "\n")
-+            let allBaseAdvanced = targets.compactMap {
-+                let baseName = $0.rulesFilename.replacingOccurrences(of: ".json", with: ".base.json.advanced.txt")
-+                return try? String(contentsOf: container.appendingPathComponent(baseName), encoding: .utf8)
-+            }.joined(separator: "\n")
-+            let combinedAdvanced = allAdvanced + "\n" + allBaseAdvanced
-+            check(combinedAdvanced.contains("kameleoonDisplayPageTimeOut"), "Heise Kameleoon set-constant scriptlet emitted (#1284)")
-+            check(combinedAdvanced.contains("kameleoonLoadingStyleSheet"), "Heise Kameleoon style removal emitted (#1284)")
-+            check(safariBlocks("https://yxsu5ufd2m.kameleoon.eu/engine.js", on: "www.heise.de", type: "script", in: blockers), "Heise Kameleoon tracker remains blocked (#1284)")
++            aff.lastUpdated = Date(timeIntervalSince1970: 9_000)
++            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec1.example^\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container, bumpMtime: true)
++            let scan = try ContentBlockerService.targetRebuildScan(
++                orderedSelectedFilters: [ads, priv, aff], allTargets: targets, disabledSites: [],
++                extraRulesText: { _ in nil }, groupIdentifier: group, containerURL: container
++            )
++            check(scan.fitsLimits && scan.dirtyIndices.count == 1, "1-list affinity update should dirty 1 blocker, got \(scan.dirtyIndice
+```
+
+**File**: `wBlockCoreService/ContentBlockerMappingService.swift` (modified, +6/-24)
+```diff
+@@ -34,34 +34,16 @@ public enum ContentBlockerMappingService {
+         }
+     }
+ 
+-    /// Order in which a target's lists are fed to the converter (#645). Safari's
+-    /// converter keeps the first rules and drops the rest when a target overflows,
+-    /// so the most recently updated lists go first and stale content is what gets
+-    /// cut. Ties fall back to the distribution order for determinism.
++    /// Stable compile order by list ID so routine list updates do not shift
++    /// list indices or `#681` duplicate ownership across unrelated blockers.
+     public static func orderedForCompilation(_ selectedFilters: [FilterList]) -> [FilterList] {
+-        orderedForDistribution(selectedFilters).enumerated()
+-            .sorted { lhs, rhs in
+-                let lhsDate = lhs.element.lastUpdated ?? .distantPast
+-                let rhsDate = rhs.element.lastUpdated ?? .distantPast
+-                if lhsDate != rhsDate { return lhsDate > rhsDate }
+-                return lhs.offset < rhs.offset
+-            }
+-            .map(\.element)
++        let latestByID = Dictionary(selectedFilters.map { ($0.id, $0) }, uniquingKeysWith: { _, newer in newer })
++        return ContentBlockerIncrementalCache.canonicalFilterOrder(Array(latestByID.values))
+     }
+ 
+     public static func orderedForDistribution(_ selectedFilters: [FilterList]) -> [FilterList] {
+-        var latestByID: [UUID: FilterList] = [:]
+-        var firstIDs = Set<UUID>()
+-        for filter in selectedFilters {
+-            latestByID[filter.id] = filter
+-            firstIDs.insert(filter.id)
+-        }
+-        let uniqueFilters = firstIDs.compactMap { latestByID[$0] }
+-        return uniqueFilters.sorted { lhs, rhs in
+-            let lhsCount = lhs.sourceRuleCount ?? 0
+-            let rhsCount = rhs.sourceRuleCount ?? 0
+-            if lhsCount != rhsCount { return lhsCount > rhsCount }
+-            return lhs.id.uuidString < rhs.id.uuidString
++        orderedForCompilation(selectedFilters).sorted {
++            ($1.sourceRuleCount ?? 0, $0.id.uuidString) < ($0.sourceRuleCount ?? 0, $1.id.uuidString)
          }
      }
  
 ```
 
-**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +9/-1)
+**File**: `wBlockCoreService/Utils.swift` (modified, +2/-3)
 ```diff
-@@ -174,7 +174,8 @@ private struct StoredTargetSourceRuleProvenance: Codable, Equatable {
-     // 25: block sgalinski TYPO3 Cookie Optin (sg_cookie_optin / cookieOptin.js) when AdGuard Cookie Notices is enabled so hiding #SgCookieOptin does not leave pages inert (#1209).
-     // 26: block Admiral's rotated truescuba.com CDN, disable uBlock's broad .mp4 media redirect on tubitv.com for Safari native HLS fMP4 playback, and restore Paramount+ Google DAI compatibility rules (#1278).
-     // 27: hide Generation-NT's reserved-height GAM ad slots via native Content Blocker CSS so SFSafariViewController leaves no blank gaps (#1281).
--    public static let embeddedCompatibilityRulesVersion = "27"
-+    // 28: prevent Heise's Kameleoon anti-flicker stylesheet from holding visibility: hidden across Safari Reader detection when EasyPrivacy blocks kameleoon.eu (#1284).
-+    public static let embeddedCompatibilityRulesVersion = "28"
-     /// The engine and Safari level outputs are compiled for; see SafariVersionDetection.
-     public static var compilerIdentity: String { SafariVersionDetection.compilerIdentity }
-     public static var upgradeSignature: String {
-@@ -296,6 +297,13 @@ xnxx.*,xvideos.*###content-ad-top-zone
- generation-nt.com##div.pub
- generation-nt.com##div[id^="gam-"]
+@@ -397,7 +397,7 @@ public enum FilterListContentProcessing {
+ }
  
-+! Heise injects a 1s anti-flicker stylesheet (* { visibility: hidden !important }) when
-+! Kameleoon consent is stored, waiting for yxsu5ufd2m.kameleoon.eu/engine.js to remove it.
-+! When EasyPrivacy blocks kameleoon.eu, the page stays visibility: hidden across page load
-+! and Safari Reader detection finds no visible article (#1284).
-+heise.de#%#//scriptlet('set-constant', 'kameleoonDisplayPageTimeOut', 'true')
-+heise.de##style#kameleoonLoadingStyleSheet:remove()
-+
- ! NameMC Ad-Shield/Network N compatibility
- ||html-load.com^$script,domain=namemc.com
- ||kumo.network-n.com^$script,domain=namemc.com
+ public enum ContentBlockerIncrementalCache {
+-    private static let inputSignatureSchemaVersion = "13"
++    private static let inputSignatureSchemaVersion = "14"
+     private struct State: Codable { var inputSignature: String; var updatedAt: Int64 }
+ 
+     private static func resolvedContainerURL(groupIdentifier: String, override: URL?) -> URL? {
+@@ -411,7 +411,7 @@ public enum ContentBlockerIncrementalCache {
+     public static func computeInputSignature(
+         filters: [FilterList], affinityContributors: [FilterList] = [], groupIdentifier: String,
+         extraRulesText: String? = nil, cosmeticSites: CosmeticFilteringPreference.Sites = .all,
+-        compileOrder: [FilterList] = [], containerURL explicitContainerURL: URL? = nil
++        containerURL explicitContainerURL: URL? = nil
+     ) -> String? {
+         guard let containerURL = resolvedContainerURL(groupIdentifier: groupIdentifier, override: explicitContainerURL) else { return nil }
+         var canonical = "schema=\(inputSignatureSchemaVersion)\ncompiler=\(SafariVersionDetection.compilerIdentity)\ncount=\(filters.count)\njsonBudget=\(ContentBlockerService.safariContentBlockerJSONSizeLimit)\n"
+@@ -430,7 +430,6 @@ public enum ContentBlockerIncrementalCache {
+         for filter in canonicalFilterOrder(filters + affinityContributors) {
+             canonical.append("distribution=\(filter.id.uuidString)|\(filter.sourceRuleCount ?? 0)|\(filter.sourceSizeBytes ?? 0)\n")
+         }
+-        if !compileOrder.isEmpty { canonical.append("compileOrder=\(compileOrder.map(\.id.uuidString).joined(separator: ","))\n") }
+         if let marker = cosmeticSites.cacheMarker { canonical.append("cosmetic=\(marker)\n") }
+         return DigestSupport.sha256Hex(canonical)
+     }
+```
+
+**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +1/-3)
+```diff
+@@ -1997,8 +1997,7 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
+         if Task.isCancelled || isCancelled?() == true {
+             throw CancellationError()
+         }
+-        // Normalize display ordering without losing newest-first overflow
+-        // priority. Both cache identity and conversion use this same order.
++        // Use a stable ID order so updating one list does not shift indices or #681 ownership.
+         let orderedSelectedFilters = ContentBlockerMappingService.orderedForCompilation(orderedSelectedFilters)
+         let filters = ContentBlockerIncrementalCache.canonicalFilterOrder(filters)
+         let rulesFilename = targetInfo.rulesFilename
+@@ -2020,7 +2019,6 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
+             groupIdentifier: groupIdentifier,
+             extraRulesText: signatureExtras,
+             cosmeticSites: cosmeticSites,
+-            compileOrder: orderedSelectedFilters,
+             containerURL: containerURL
+         )
+         let storedSignature = ContentBlockerIncrementalCache.loadInputSignature(
 ```
 
 ---
 
-### Incident Patch 3: `dde2d844` (2026-12-20)
-**Commit Message**: fix(ios,editor): pin iOS 15-16 search bar and sticky CodeMirror line numbers
+### Incident Patch 2: `03d937e8` (2026-12-26)
+**Commit Message**: fix(engine,core): avoid cross-blocker invalidation and keep cosmetics isolated
 
-**File**: `scripts/codemirror-build/editor.js` (modified, +35/-4)
+**File**: `Packages/wblock-engine/crates/wbe/src/apply.rs` (modified, +149/-70)
 ```diff
-@@ -87,6 +87,7 @@ function theme() {
-     ".cm-selectionBackground": { backgroundColor: "var(--cm-selection)" },
-     // Line numbers select their line on tap; they aren't text to select (#975).
-     ".cm-gutters": { backgroundColor: "var(--cm-gutter-background)", color: "var(--cm-gutter-foreground)", border: "none", paddingRight: "8px", userSelect: "none", WebkitUserSelect: "none", cursor: "default" },
-+    "&.cm-scrolled-x .cm-gutters": { backgroundColor: "var(--cm-gutter-scrolled-background)", boxShadow: "inset -0.5px 0 0 var(--cm-border)" },
-     ".cm-activeLine": { backgroundColor: "var(--cm-active-line)" },
-     ".cm-activeLineGutter": { backgroundColor: "var(--cm-active-line)" },
-     ".cm-search": { backgroundColor: "var(--cm-panel-background)", borderBottom: "1px solid var(--cm-border)", padding: "8px 12px", color: "var(--cm-foreground)" },
-@@ -223,9 +224,10 @@ function selectLine(view, line, event) {
- function baseExtensions() {
-   return [
-     history(),
--    // The gutter shares the transparent sheet background, so pinning it with
--    // position: sticky lets horizontally scrolled lines slide underneath it.
--    gutters({ fixed: false }),
-+    // Keep line numbers pinned on horizontal scroll; stickyGutterBackdrop gives
-+    // the gutter an opaque surface once scrolled so code never bleeds through.
-+    gutters({ fixed: true }),
-+    stickyGutterBackdrop,
-     lineNumbers({ domEventHandlers: { mousedown: selectLine } }),
-     isTouch ? [] : drawSelection(),
-     highlightActiveLine(),
-@@ -281,6 +283,32 @@ function baseExtensions() {
-   ];
- }
+@@ -427,8 +427,6 @@ pub struct Plan {
+     extras: Vec<Extra>,
+     /// List index -> rule identities a blocker other than this one owns (#681).
+     duplicates: Vec<Vec<HashSet<u64>>>,
+-    /// Hash of each list's text, for `fingerprint`.
+-    text_hashes: Vec<u64>,
+     /// Where the blocks exceptions can reach go, when they go to one blocker.
+     wide: Option<Wide>,
+     capacity: Option<Capacity>,
+@@ -511,7 +509,7 @@ impl Default for Limits {
+ /// The other blocks go to the fewest blockers that have room for them, the
+ /// wide one among them: each blocker with a block still keeps the exceptions
+ /// not anchored at a host.
+-#[derive(Clone, Debug, Hash)]
++#[derive(Clone, Debug)]
+ struct Wide {
+     target: usize,
+     /// Dedicated slot holding non-affinity cosmetic rules so network slots stay
+@@ -698,7 +696,6 @@ impl Plan {
+             limits: request.limits,
+             extras: request.extras,
+             duplicates: Vec::new(),
+-            text_hashes: keys.iter().map(|key| key.text).collect(),
+             wide: None,
+             capacity: None,
+             known_targets: request.known_targets,
+@@ -860,7 +857,7 @@ impl Plan {
+     /// fit, and sets their shares. False when none fits within `budget`
+     /// compiles, or when a blocker the wide blocker cannot move is over a limit.
+     fn split_wide(&mut self, budget: &mut usize) -> bool {
+-        let Some(target) = self.wide.as_ref().map(|wide| wide.target) else {
++        let Some((target, cosmetic_target)) = self.wide.as_ref().map(|w| (w.target, w.cosmetic_target)) else {
+             return false;
+         };
+         let limits = self.limits;
+@@ -871,16 +868,23 @@ impl Plan {
+             return false;
+         }
+         if base[target].within(&limits) {
+-            return self.rebalance(&base, budget).is_some();
++            return self.rebalance(&base, cosmetic_target, budget).is_some()
++                || (cosmetic_target.is_some() && self.rebalance(&base, None, budget).is_some());
+         }
+         // Each wide blocker can fill about 0.85 of a limit before its fixed
+         // blocks alone leave too little room, so fewer blockers would not fit.
+         let fewest = (base[target].ratio(&limits) / 0.85).ceil() as usize;
+         let blockers = self.targets.len();
++        let mut others: Vec<usize> = (0..blockers)
++            .filter(|&t| t != target && Some(t) != cosmetic_target)
++            .collect();
++        if let Some(ct) = cosmetic_target {
++            others.push(ct);
++        }
+         for k in fewest.max(2)..=blockers {
+-            // The wide blocker, then the others in index order.
++            // The wide blocker, then cosmetic-free slots, with cosmetic_target last.
+             let mut slots = vec![target];
+-            slots.extend((0..blockers).filter(|&t| t != target).take(k - 1));
++            slots.extend(others.iter().copied().take(k - 1));
+             let mut weights = vec![1.0; k];
+             let mut fixed = Vec::new();
+             for _ in 0..3 {
+@@ -897,7 +901,9 @@ impl Plan {
+                     *weight /= fixed[t].ratio(&limits).max(1e-6);
+                 }
+             }
+-            if fixed.iter().all(|s| s.within(&limits)) && self.rebalance(&fixed, budget).is_some() {
++            if fixed.iter().all(|s| s.within(&limits))
++                && self.rebalance(&fixed, cosmetic_target.filter(|_| k < blockers), budget).is_some()
++            {
+                 return true;
+             }
+         }
+@@ -907,10 +913,13 @@ impl Plan {
+     /// Shares of the movable blocks, corrected from each blocker's measured
+     /// size over its fixed occupancy `fixed`. Returns the sizes once all fit,
+     /// leaving those shares set; None when they do not fit within six rounds.
+-    fn rebalance(&mut self, fixed: &[Size], budget: &mut usize) -> Option<Vec<Size>> {
++    fn rebalance(&mut self, fixed: &[Size], exclude: Option<usize>, budget: &mut usize) -> Option<Vec<Size>> {
+         let limits = self.limits;
+-        let targets: Vec<usize> = (0..fixed.len()).collect();
+-        let mut weights: Vec<f64> = fixed.iter().map(|s| (1.0 - s.ratio(&limits)).max(0.0)).collect();
++        let targets: Vec<usize> = (0..fixed.len()).filter(|&t| Some(t) != exclude).collect();
++        if targets.is_empty() {
++            return None;
++        }
++        let mut weights: Vec<f64> = targets.iter().map(|&t| (1.0 - fixed[t].ratio(&limits)).max(0.0)).collect();
+         let mut last = None;
+         for _ in 0..6 {
+             if weights.iter().sum::<f64>() == 0.0 {
+@@ -925,7 +934,8 @@ impl Plan {
+             if sizes.iter().all(|s| s.within(&limits)) {
+                 return Some(sizes);
+             }
+-            for ((weight, size), base) in weights.iter_mut().zip(&sizes).zip(fixed) {
++            for (weight, &t) in weights.iter_mut().zip(&targets) {
++                let (size, base) = (sizes[t], fixed[t]);
+                 let rules = (limits.rules as f64 - base.rules) / (size.rules - base.rules).max(1.0);
+      
+```
+
+**File**: `Packages/wblock-engine/crates/wbe/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ pub use parse::parse_line;
+ /// Version of everything the engine writes: Safari JSON, runtime rules, and
+ /// the serialized per-page engine. Bump it whenever any of them changes for
+ /// the same input, so callers discard outputs cached by an older engine.
+-pub const OUTPUT_VERSION: u32 = 55;
++pub const OUTPUT_VERSION: u32 = 56;
  
-+// Keep the gutter transparent at rest so the sheet's own surface shows through
-+// cleanly, then apply an opaque surface and hairline once scrolled horizontally
-+// so scrolled lines never overlap the sticky line numbers.
-+const stickyGutterBackdrop = ViewPlugin.fromClass(class {
-+  constructor(editorView) {
-+    this.view = editorView;
-+    this.scrolled = false;
-+    this.onScroll = () => this.sync();
-+    editorView.scrollDOM.addEventListener("scroll", this.onScroll, { passive: true });
-+    this.sync();
-+  }
-+  update(update) {
-+    if (update.geometryChanged || update.docChanged) this.sync();
-+  }
-+  sync() {
-+    const next = this.view.scrollDOM.scrollLeft > 0.5;
-+    if (next === this.scrolled) return;
-+    this.scrolled = next;
-+    this.view.dom.classList.toggle("cm-scrolled-x", next);
-+  }
-+  destroy() {
-+    this.view.scrollDOM.removeEventListener("scroll", this.onScroll);
-+    this.view.dom.classList.remove("cm-scrolled-x");
-+  }
-+});
-+
- // "3 of 120" beside the Find field (#1100). The count is kept per query and
- // document; moving between matches only looks up the selected one.
- const matchCounter = ViewPlugin.fromClass(class {
-@@ -438,7 +466,10 @@ window.wblockEditor = {
-   setLineWrapping(enabled) {
-     reconfigure(lineWrappingCompartment, enabled ? EditorView.lineWrapping : []);
-     document.body.classList.toggle("cm-wrap-lines", !!enabled);
--    if (enabled && view) view.scrollDOM.scrollLeft = 0;
-+    if (enabled && view) {
-+      view.scrollDOM.scrollLeft = 0;
-+      view.dom.classList.remove("cm-scrolled-x");
-+    }
-   },
-   setDocument(text, markClean = false, lineKinds = {}) {
-     if (!view) return;
+ /// Whether `host` equals `domain` or is a subdomain of it.
+ #[inline]
 ```
 
-**File**: `scripts/test_design_engineering.mjs` (modified, +11/-3)
+**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +46/-17)
 ```diff
-@@ -106,9 +106,17 @@ const check = (name, cond, detail = '') => { if (!cond) failures.push(detail ? `
-   const cm = read('wBlock/Resources/CodeMirror/codemirror.html'), zapperVC = read('wBlock Zapper (iOS)/ZapperViewController.swift');
-   check('codemirror.html uses Apple system colors and hover media guard', cm.includes('-apple-system-label') && cm.includes('@media (hover: hover)'),
-     'Use Apple system label colors and @media (hover: hover) in codemirror.html');
--  check('CodeMirror uses non-sticky gutters so transparent line numbers do not overlap scrolled text',
--    read('scripts/codemirror-build/editor.js').includes('gutters({ fixed: false })') && read('wBlock/Resources/CodeMirror/codemirror.bundle.js').includes('fixed:!1'),
--    'Keep gutters({ fixed: false }) in scripts/codemirror-build/editor.js and rebuild codemirror.bundle.js');
-+  check('CodeMirror uses sticky gutters with opaque scrolled backdrop so line numbers stay pinned without overlapping text',
-+    read('scripts/codemirror-build/editor.js').includes('gutters({ fixed: true })')
-+      && read('scripts/codemirror-build/editor.js').includes('cm-scrolled-x')
-+      && cm.includes('--cm-gutter-scrolled-background')
-+      && read('wBlock/Resources/CodeMirror/codemirror.bundle.js').includes('cm-scrolled-x')
-+      && !read('wBlock/Resources/CodeMirror/codemirror.bundle.js').includes('fixed:!1'),
-+    'Keep sticky gutters({ fixed: true }) with cm-scrolled-x opaque backdrop in editor.js and codemirror.html and rebuild codemirror.bundle.js');
-+  check('iOS < 17 compact search pins an inline bar instead of ignoring isPresented',
-+    read('wBlock/SwiftUICompatibility.swift').includes('LegacyInlineSearchBarModifier')
-+      && read('wBlock/SwiftUICompatibility.swift').includes('#available(iOS 17.0, macOS 14.0, *)'),
-+    'Keep LegacyInlineSearchBarModifier for compact iOS 15-16 and #available(iOS 17.0, macOS 14.0, *) in SwiftUICompatibility.swift');
-   check('CodeMirror uses adaptive dark/light syntax colors instead of light-only defaultHighlightStyle (#1279)',
-     cm.includes('--cm-syntax-keyword') && cm.split('@media (prefers-color-scheme: dark)')[1]?.includes('--cm-syntax-keyword')
-       && !read('scripts/codemirror-build/editor.js').includes('defaultHighlightStyle')
-```
-
-**File**: `wBlock/Resources/CodeMirror/codemirror.html` (modified, +2/-0)
-```diff
-@@ -19,6 +19,7 @@
-   /* One flat color, so a sheet's rounded corners clip only background, not a
-      separate line-number column. */
-   --cm-gutter-background: var(--cm-background);
-+  --cm-gutter-scrolled-background: #ffffff;
-   --cm-gutter-foreground: -apple-system-secondary-label;
-   --cm-active-line: rgba(0, 122, 255, 0.08);
-   --cm-panel-background: #ffffff;
-@@ -60,6 +61,7 @@
-     --cm-active-line: rgba(10, 132, 255, 0.12);
-     --cm-panel-background: #2c2c2e;
-     --cm-input-background: #1c1c1e;
-+    --cm-gutter-scrolled-background: #1c1c1e;
-     --cm-button-background: rgba(120, 120, 128, 0.28);
-     --cm-button-hover: rgba(120, 120, 128, 0.4);
-     --cm-bracket-match: rgba(250, 204, 21, 0.26);
-```
-
-**File**: `wBlock/SwiftUICompatibility.swift` (modified, +89/-1)
-```diff
-@@ -156,11 +156,21 @@ private struct SearchableCompatModifier: ViewModifier {
-         if #available(iOS 26.0, macOS 26.0, *), usesToolbarSearchField {
-             content
-                 .modifier(SearchKeyboardDismissal(isPresented: isPresented))
--        } else if #available(iOS 17.1, macOS 14.1, *) {
-+        } else if #available(iOS 17.0, macOS 14.0, *) {
-             content
-                 .searchable(text: text, isPresented: isPresented, placement: placement, prompt: prompt)
-                 .searchKeepsBarCompat()
-                 .modifier(SearchKeyboardDismissal(isPresented: isPresented))
-+        } else if usesToolbarSearchField {
-+            #if os(iOS)
-+            content
-+                .modifier(LegacyInlineSearchBarModifier(text: text, isPresented: isPresented, prompt: prompt))
-+                .modifier(SearchKeyboardDismissal(isPresented: isPresented))
-+            #else
-+            content
-+                .searchable(text: text, placement: placement, prompt: prompt)
-+                .modifier(SearchKeyboardDismissal(isPresented: isPresented))
-+            #endif
-         } else {
-             content
-                 .searchable(text: text, placement: placement, prompt: prompt)
-@@ -169,6 +179,84 @@ private struct SearchableCompatModifier: ViewModifier {
+@@ -17,6 +17,7 @@ struct ContentBlockerPipelineTests {
+         try testRuleAnalysisAndAppliedRuleCounts()
+         testURLIdentityAndSiteExclusionMetadata()
+         testCompileOrderAndDistribution()
++        try testSingleListUpdateDirtyScan()
+         try testAffinityReorderCacheAndDisplayOrder()
+         try testDedupBehavior()
+         try testCrossTargetExceptions()
+@@ -156,20 +157,18 @@ struct ContentBlockerPipelineTests {
+                        lastUpdated: updated.map { Date(timeIntervalSince1970: $0) })
+         }
+         let big = list("big-old", rules: 100_000, updated: 1_000)
+-        let small = list("small-new", rules: 1_000, updated: 5_000)
++        var small = list("small-new", rules: 1_000, updated: 5_000)
+         let never = list("never-checked", rules: 50_000, updated: nil)
+         let mid = list("mid", rules: 20_000, updated: 3_000)
+         checkEqual(ContentBlockerMappingService.orderedForDistribution([small, never, mid, big]).map(\.name),
+                    ["big-old", "never-checked", "mid", "small-new"], "distribution packs largest first")
+-        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.name),
+-                   ["small-new", "mid", "big-old", "never-checked"], "compile order is newest first")
+-
+-        let pasted = list("pasted", rules: 2, updated: 6_000, url: URL(string: "wblock://userlist/local")!)
+-        let fileImported = list("file", rules: 2, updated: 4_000, url: URL(fileURLWithPath: "/Users/example/list.txt"))
+-        checkEqual(ContentBlockerMappingService.orderedForCompilation([big, pasted, fileImported]).map(\.name),
+-                   ["pasted", "file", "big-old"], "local imports use stored update dates")
+-        checkEqual(ContentBlockerMappingService.orderedForCompilation([list("tie-a", rules: 10, updated: 7_000), list("tie-b", rules: 20, updated: 7_000)]).map(\.name),
+-                   ["tie-b", "tie-a"], "equal dates fall back to distribution order")
++        let idSorted = [small, never, mid, big].sorted { $0.id.uuidString < $1.id.uuidString }.map(\.id)
++        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
++                   idSorted, "compile order is deterministic by ID")
++        small.lastUpdated = Date(timeIntervalSince1970: 500)
++        small.sourceRuleCount = 900_000
++        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
++                   idSorted, "compile order stays stable across date and size updates")
+ 
+         let dup = list("duplicate-id", rules: 1, updated: 8_000)
+         let dupCopy = FilterList(id: dup.id, name: "duplicate-id-copy", url: URL(string: "https://example.com/dup.txt")!,
+@@ -192,6 +191,36 @@ struct ContentBlockerPipelineTests {
+         checkEqual(refreshed.map(\.isSelected), stale.map(\.isSelected), "metadata refresh preserves selection")
      }
+ 
++    private static func testSingleListUpdateDirtyScan() throws {
++        try withTempContainer("single-list-dirty-scan") { container, group in
++            let targets = ContentBlockerTargetManager.shared.allTargets(forPlatform: .iOS)
++            let ads = mkFilter("ads", cat: .ads, rules: 20, updated: 1_000)
++            let priv = mkFilter("privacy", cat: .privacy, rules: 10, updated: 2_000)
++            var aff = mkFilter("affinity", cat: .security, rules: 5, updated: 3_000)
++            try writeFilter(ads, (0..<20).map { "||ad\($0).example^" }.joined(separator: "\n") + "\n##.ad-box\n", in: container)
++            try writeFilter(priv, "||priv.example^\n@@||priv.example^\n", in: container)
++            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container)
++
++            func compileAll(_ selection: [FilterList]) throws -> [ContentBlockerService.ContentBlockerTargetOutcome] {
++                let ordered = ContentBlockerMappingService.orderedForCompilation(selection)
++                let mapping = ContentBlockerMappingService.distribute(selectedFilters: selection, across: targets)
++                return try CompilationScope.$current.withValue(CompilationScope()) {
++                    try targets.map { try compileTarget(mapping[$0] ?? [], ordered: ordered, target: $0, all: targets, group: group, container: container) }
++                }
++            }
++            _ = try compileAll([ads, priv, aff])
++
++            aff.lastUpdated = Date(timeIntervalSince1970: 9_000)
++            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec1.example^\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container, bumpMtime: true)
++            let scan = try ContentBlockerService.targetRebuildScan(
++                orderedSelectedFilters: [ads, priv, aff], allTargets: targets, disabledSites: [],
++                extraRulesText: { _ in nil }, groupIdentifier: group, containerURL: container
++            )
++            ch
+```
+
+**File**: `wBlockCoreService/ContentBlockerMappingService.swift` (modified, +8/-20)
+```diff
+@@ -34,30 +34,18 @@ public enum ContentBlockerMappingService {
+         }
+     }
+ 
+-    /// Order in which a target's lists are fed to the converter (#645). Safari's
+-    /// converter keeps the first rules and drops the rest when a target overflows,
+-    /// so the most recently updated lists go first and stale content is what gets
+-    /// cut. Ties fall back to the distribution order for determinism.
++    private static func deduplicated(_ selectedFilters: [FilterList]) -> [FilterList] {
++        Array(Dictionary(selectedFilters.map { ($0.id, $0) }, uniquingKeysWith: { _, newer in newer }).values)
++    }
++
++    /// Stable compile order by list ID so routine list updates do not shift
++    /// list indices or `#681` duplicate ownership across unrelated blockers.
+     public static func orderedForCompilation(_ selectedFilters: [FilterList]) -> [FilterList] {
+-        orderedForDistribution(selectedFilters).enumerated()
+-            .sorted { lhs, rhs in
+-                let lhsDate = lhs.element.lastUpdated ?? .distantPast
+-                let rhsDate = rhs.element.lastUpdated ?? .distantPast
+-                if lhsDate != rhsDate { return lhsDate > rhsDate }
+-                return lhs.offset < rhs.offset
+-            }
+-            .map(\.element)
++        deduplicated(selectedFilters).sorted { $0.id.uuidString < $1.id.uuidString }
+     }
+ 
+     public static func orderedForDistribution(_ selectedFilters: [FilterList]) -> [FilterList] {
+-        var latestByID: [UUID: FilterList] = [:]
+-        var firstIDs = Set<UUID>()
+-        for filter in selectedFilters {
+-            latestByID[filter.id] = filter
+-            firstIDs.insert(filter.id)
+-        }
+-        let uniqueFilters = firstIDs.compactMap { latestByID[$0] }
+-        return uniqueFilters.sorted { lhs, rhs in
++        deduplicated(selectedFilters).sorted { lhs, rhs in
+             let lhsCount = lhs.sourceRuleCount ?? 0
+             let rhsCount = rhs.sourceRuleCount ?? 0
+             if lhsCount != rhsCount { return lhsCount > rhsCount }
+```
+
+**File**: `wBlockCoreService/Utils.swift` (modified, +2/-3)
+```diff
+@@ -397,7 +397,7 @@ public enum FilterListContentProcessing {
  }
  
-+#if os(iOS)
-+/// Compact iPhone search on iOS 15–16, where `.searchable` has no `isPresented`
-+/// binding and stays hidden at the top of a scrolled list when the toolbar
-+/// search button is tapped. Keeps `if isPresented` inside `safeAreaInset` so
-+/// the wrapped list never loses its identity or scroll position.
-+private struct LegacyInlineSearchBarModifier: ViewModifier {
-+    @Binding var text: String
-+    @Binding var isPresented: Bool
-+    let prompt: LocalizedStringKey
-+
-+    func body(content: Content) -> some View {
-+        content
-+            .safeAreaInset(edge: .top, spacing: 0) {
-+                if isPresented {
-+                    LegacyInlineSearchBar(text: $text, isPresented: $isPresented, prompt: prompt)
-+                        .background(.bar)
-+                        .overlay(alignment: .bottom) { Divider() }
-+                        .transition(.move(edge: .top).combined(with: .opacity))
-+                }
-+            }
-+            .animation(Motion.fade, value: isPresented)
-+    }
-+}
-+
-+private struct LegacyInlineSearchBar: View {
-+    @Binding var text: String
-+    @Binding var isPresented: Bool
-+    let prompt: LocalizedStringKey
-+    @FocusState private var isFocused: Bool
-+
-+    var body: some View {
-+        HStack(spacing: 8) {
-+            HStack(spacing: 6) {
-+                Image(systemName: "magnifyingglass")
-+                    .foregroundStyle(.secondary)
-+                    .accessibilityHidden(true)
-+                TextField(prompt, text: $text)
-+                    .focused($isFocused)
-+                    .submitLabel(.search)
-+                    .autocorrectionDisabled()
-+                    .textInputAutocapitalization(.never)
-+                if !text.isEmpty {
-+                    Button {
-+                        text = ""
-+                        isFocused = true
-+                    } label: {
-+                        Image(systemName: "xmark.circle.fill")
-+                            .foregroundStyle(.secondary)
-+                    }
-+                    .buttonStyle(.plain)
-+                    .accessibilityLabel(Text("Clear"))
-+                }
-+            }
-+            .padding(.horizontal, 10)
-+            .frame(height: 36)
-+            .background(
-+                RoundedRectangle(cornerRadius: 10, style: .continuous)
-+                    .fill(Color(uiColor: .tertiarySystemFill))
-+            )
-+
-+            Button("Cancel") {
-+                isFocused = false
-+                text = ""
-+                withAnimation(Motion.fade) { isPresented = false }
-+            }
-+        }
-+        .padding(.horizontal, 16)
-+        .padding(.vertical, 8)
-+        .onAppear {
-+            isFocused = true
-+            DispatchQueue.main.async {
-+                if isPresented { isFocused = true }
-+            }
-+        }
-+    }
-+}
-+#endif
-+
- extension View {
-     @ViewBuilder
-     func hideEditorBackgroundCompat() -> some View {
+ public enum ContentBlockerIncrementalCache {
+-    private static let inputSignatureSchemaVersion = "13"
++    private static let inputSignatureSchemaVersion = "14"
+     private struct State: Codable { var inputSignature: String; var updatedAt: Int64 }
+ 
+     private static func resolvedContainerURL(groupIdentifier: String, override: URL?) -> URL? {
+@@ -411,7 +411,7 @@ public enum ContentBlockerIncrementalCache {
+     public static func computeInputSignature(
+         filters: [FilterList], affinityContributors: [FilterList] = [], groupIdentifier: String,
+         extraRulesText: String? = nil, cosmeticSites: CosmeticFilteringPreference.Sites = .all,
+-        compileOrder: [FilterList] = [], containerURL explicitContainerURL: URL? = nil
++        containerURL explicitContainerURL: URL? = nil
+     ) -> String? {
+         guard let containerURL = resolvedContainerURL(groupIdentifier: groupIdentifier, override: explicitContainerURL) else { return nil }
+         var canonical = "schema=\(inputSignatureSchemaVersion)\ncompiler=\(SafariVersionDetection.compilerIdentity)\ncount=\(filters.count)\njsonBudget=\(ContentBlockerService.safariContentBlockerJSONSizeLimit)\n"
+@@ -430,7 +430,6 @@ public enum ContentBlockerIncrementalCache {
+         for filter in canonicalFilterOrder(filters + affinityContributors) {
+             canonical.append("distribution=\(filter.id.uuidString)|\(filter.sourceRuleCount ?? 0)|\(filter.sourceSizeBytes ?? 0)\n")
+         }
+-        if !compileOrder.isEmpty { canonical.append("compileOrder=\(compileOrder.map(\.id.uuidString).joined(separator: ","))\n") }
+         if let marker = cosmeticSites.cacheMarker { canonical.append("cosmetic=\(marker)\n") }
+         return DigestSupport.sha256Hex(canonical)
+     }
+```
+
+**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +1/-3)
+```diff
+@@ -1997,8 +1997,7 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
+         if Task.isCancelled || isCancelled?() == true {
+             throw CancellationError()
+         }
+-        // Normalize display ordering without losing newest-first overflow
+-        // priority. Both cache identity and conversion use this same order.
++        // Use a stable ID order so updating one list does not shift indices or #681 ownership.
+         let orderedSelectedFilters = ContentBlockerMappingService.orderedForCompilation(orderedSelectedFilters)
+         let filters = ContentBlockerIncrementalCache.canonicalFilterOrder(filters)
+         let rulesFilename = targetInfo.rulesFilename
+@@ -2020,7 +2019,6 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
+             groupIdentifier: groupIdentifier,
+             extraRulesText: signatureExtras,
+             cosmeticSites: cosmeticSites,
+-            compileOrder: orderedSelectedFilters,
+             containerURL: containerURL
+         )
+         let storedSignature = ContentBlockerIncrementalCache.loadInputSignature(
+```
+
+---
+
+### Incident Patch 3: `a3955c19` (2026-12-27)
+**Commit Message**: Compile the sheet test with the files SwiftUICompatibility now needs
+
+**File**: `scripts/test_apply_sheet_presentation.sh` (modified, +2/-1)
+```diff
+@@ -13,7 +13,8 @@ app="$work/ApplySheetProbe.app"
+ mkdir -p "$app"
+ xcrun --sdk iphonesimulator swiftc -parse-as-library -target "$(uname -m)-apple-ios17.0-simulator" \
+     -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
+-    "$source" "$root/scripts/test_apply_sheet_presentation.swift" -o "$app/ApplySheetProbe"
++    "$source" "$root/wBlock/LiquidGlassDesignSystem.swift" "$root/wBlock/Haptics.swift" \
++    "$root/scripts/test_apply_sheet_presentation.swift" -o "$app/ApplySheetProbe"
+ /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string $bundle" \
+     -c 'Add :CFBundleExecutable string ApplySheetProbe' \
+     -c 'Add :CFBundlePackageType string APPL' \
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1300** (closed): ci: catch changes that put the job token back in the signing builds, with Plumber (@Totara-thib)
+- **PR #1298** (2026-12-26): Rebuild only the changed blocker when one list updates and fix two #1290 gaps (@huseyinbal05)
+- **PR #1293** (2026-12-24): Keep generic cosmetic hides native, stop warming generic scriptlets, and throttle the blank-frame observer (@huseyinbal05)
+- **PR #1291** (2026-12-23): Improve Japanese translation (@Lark8037)
 - **PR #1286** (2026-12-21): ci: keep the job token out of the signing and release builds (@Totara-thib)
 - **PR #1283** (2026-12-20): Improve Japanese translation (@Lark8037)
-- **PR #1280** (2026-12-18): Translate the YouTube video quality strings (@mountaa)
-- **PR #1269** (2026-12-15): perf(extension): cut iOS DNR/userscript memory spikes and cold-start storms (@huseyinbal05)
-- **PR #1268** (2026-12-14): fix: address Anthropic OSS Scanner findings across engine, extension, core, and app (-10.7k LOC) (@0xCUB3)
-- **PR #1263** (2026-12-13): Reduce iOS apply memory, eliminate double compiles, and make background scans no-compile (@huseyinbal05)
 
 ---
 
@@ -2744,32 +2830,61 @@ Refs #1287
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on
+## X. Empirical Invariant Guard in apply.rs
 
 **RULE**:
-When implementing operations in `extension-src/background.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Packages/wblock-engine/crates/wbe/src/apply.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14d740b3`: redirect-guard): skip YouTube /redirect bounce pages and scale blocked banner on zoomed-out viewports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a13d64c4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `extension-src/background.js`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Packages/wblock-engine/crates/wbe/src/apply.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*",
-    "*://youtube.com/redirect*", "*://*.youtube.com/redirect*"
+#[derive(Clone, Debug)]
+        let Some((target, cosmetic_target)) = self.wide.as_ref().map(|w| (w.target, w.cosmetic_target)) else {
+            return self.rebalance(&base, cosmetic_target, budget).is_some()
+                || (cosmetic_target.is_some() && self.rebalance(&base, None, budget).is_some());
+        let mut others: Vec<usize> = (0..blockers).filter(|&t| t != target).collect();
+        others.sort_by_key(|&t| Some(t) == cosmetic_target);
+            // The wide blocker, then cosmetic-free slots, with cosmetic_target last.
+            slots.extend(others.iter().copied().take(k - 1));
+            if fixed.iter().all(|s| s.within(&limits))
+                && self.rebalance(&fixed, cosmetic_target.filter(|_| k < blockers), budget).is_some()
+            {
+    fn rebalance(&mut self, fixed: &[Size], exclude: Option<usize>, budget: &mut usize) -> Option<Vec<Size>> {
+        let targets: Vec<usize> = (0..fixed.len()).filter(|&t| Some(t) != exclude).collect();
+        if targets.is_empty() {
+            return None;
+        }
+        let mut weights: Vec<f64> = targets.iter().map(|&t| (1.0 - fixed[t].ratio(&limits)).max(0.0)).collect();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    "*://search.brave.com/go/*", "*://www.bing.com/ck/a*", "*://duckduckgo.com/l/*", "*://*.duckduckgo.com/l/*"
+    /// 1-based line number, the rule's `source.line`.
+    line: u32,
+    /// Hash of each list's text, for `fingerprint`.
+    text_hashes: Vec<u64>,
+#[derive(Clone, Debug, Hash)]
+            text_hashes: keys.iter().map(|key| key.text).collect(),
+        let Some(target) = self.wide.as_ref().map(|wide| wide.target) else {
+            return self.rebalance(&base, budget).is_some();
+            // The wide blocker, then the others in index order.
+            slots.extend((0..blockers).filter(|&t| t != target).take(k - 1));
+            if fixed.iter().all(|s| s.within(&limits)) && self.rebalance(&fixed, budget).is_some() {
+    fn rebalance(&mut self, fixed: &[Size], budget: &mut usize) -> Option<Vec<Size>> {
+        let targets: Vec<usize> = (0..fixed.len()).collect();
+        let mut weights: Vec<f64> = fixed.iter().map(|s| (1.0 - s.ratio(&limits)).max(0.0)).collect();
+            for ((weight, size), base) in weights.iter_mut().zip(&sizes).zip(fixed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14d740b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a13d64c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "387ff766",
+    "sourceVersion": "9446c338",
     "license": "Apache-2.0",
-    "contentHash": "3bd3cac057ef706e2a8a92bd8f6d82e6efe890387336eb48e1715d09be7bbe2e",
-    "lastHarvestedAt": "2026-12-28T00:23:26.421Z",
+    "contentHash": "06b17bff029800d66958ee1f350ce9acaa507ebbeb7f8462dd4fc59601f6c93e",
+    "lastHarvestedAt": "2026-12-29T08:59:29.900Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -9273,10 +9273,10 @@
     "repository": "0xCUB3/wBlock",
     "platform": "github",
     "sourceUrl": "https://github.com/0xCUB3/wBlock",
-    "sourceVersion": "dedc42f7",
+    "sourceVersion": "d2695f51",
     "license": "GPL-3.0",
-    "contentHash": "22fcdd79c84850f83162a970563b6451f4bee988a7d7af4a4cc25e63c5aeb33a",
-    "lastHarvestedAt": "2026-12-22T08:22:01.748Z",
+    "contentHash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
+    "lastHarvestedAt": "2026-12-29T08:59:26.962Z",
     "learningId": "learn-github-0xcub3-wblock"
   },
   "archivebox-archivebox": {
@@ -9393,10 +9393,10 @@
     "repository": "fb55/css-select",
     "platform": "github",
     "sourceUrl": "https://github.com/fb55/css-select",
-    "sourceVersion": "dc0f889c",
+    "sourceVersion": "e10557b6",
     "license": "BSD-2-Clause",
-    "contentHash": "d92a2134d4e4a0099a7b6276263dd651b41a5611455a2432b64ca1390b310208",
-    "lastHarvestedAt": "2026-12-21T06:42:26.538Z",
+    "contentHash": "b02a10e7982ea31a7d222f7ddaacca0d998c65fa170725a47350093f4743932e",
+    "lastHarvestedAt": "2026-12-29T08:59:26.496Z",
     "learningId": "learn-github-fb55-css-select"
   },
   "sindresorhus-keyboardshortcuts": {

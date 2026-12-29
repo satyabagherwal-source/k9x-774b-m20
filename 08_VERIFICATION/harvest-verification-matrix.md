@@ -22543,3 +22543,6 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T08:05:11.168Z` | `hf-timm-tf_efficientnetv2_s.in21k_ft_in1k` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AB6853D4` [Domain D] | Yes (`eba74d5b...`) |
 | `CYCLE-20261229-3U04` | `2026-12-29T08:29:51.652Z` | `inikulin/parse5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16401` | Yes (`146e15cc...`) |
 | `CYCLE-20261229-F3CC` | `2026-12-29T08:38:36.972Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16402, Rule 16403, Rule null` | Yes (`9889d954...`) |
+| `CYCLE-20261229-5VH5` | `2026-12-29T08:59:26.489Z` | `fb55/css-select` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16404` | Yes (`b02a10e7...`) |
+| `CYCLE-20261229-5VU4` | `2026-12-29T08:59:26.956Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16405` | Yes (`aaa3d1bd...`) |
+| `CYCLE-20261229-5Y3P` | `2026-12-29T08:59:29.893Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16406` | Yes (`06b17bff...`) |

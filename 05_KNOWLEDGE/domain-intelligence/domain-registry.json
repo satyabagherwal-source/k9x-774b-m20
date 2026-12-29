@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T08:38:52.515Z",
-  "total_records": 4972,
+  "last_updated": "2026-12-29T08:59:46.605Z",
+  "total_records": 4974,
   "domains": {
     "A": {
       "total": 62,
@@ -2734,7 +2734,7 @@
       ]
     },
     "H": {
-      "total": 1357,
+      "total": 1359,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4092,7 +4092,9 @@
         "DOM-H-0FD64D61",
         "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-learnings-core-invariants",
         "DOM-H-0C6F359E",
-        "DOM-H-B901776A"
+        "DOM-H-B901776A",
+        "domain_intelligence-technical-construction-intelligence-pingcap-tidb-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants"
       ]
     },
     "I": {
@@ -26938,8 +26940,8 @@
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "repository": "0xCUB3/wBlock",
-      "content_hash": "ac219a4ff76ba43946a2349959b9121d5049c04f7259fc727dbbcb649b69f6b2",
-      "created_at": "2026-12-22T08:22:02.511Z"
+      "content_hash": "26adbd1d7c9684a6bda750fae2a3da41b437fa672140f0e648ac190475a2b644",
+      "created_at": "2026-12-29T08:59:28.178Z"
     },
     "DOM-L-497D3321": {
       "record_id": "DOM-L-497D3321",
@@ -26990,8 +26992,8 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-learnings-technical-construction-intelligence-0xcub3-wblock-learni.md",
       "repository": "0xcub3-wblock-learnings",
-      "content_hash": "bc5ff9d92193c96b0de61d97f17ffa4f06fea87a89536aa90de81ccc15ca88a2",
-      "created_at": "2026-12-22T08:30:38.916Z"
+      "content_hash": "33569047363702fb3565359eb55353a558076085083915d3f56d0804a180a95f",
+      "created_at": "2026-12-29T08:59:43.690Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants",
@@ -27410,8 +27412,8 @@
       "title": "Technical Construction Intelligence: fb55/css-select Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-technical-construction-intelligence-fb55-css-select-core-invaria.md",
       "repository": "fb55/css-select",
-      "content_hash": "1cae201f69df7c4e104654f85d679b976199eea266f98f4f4876944736e935c6",
-      "created_at": "2026-12-21T06:42:27.095Z"
+      "content_hash": "352843b12e8275c059b24f6cf154adad37449ba9e4cc948c9ac2433fecbd1c59",
+      "created_at": "2026-12-29T08:59:28.181Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-learnings-core-invariants",
@@ -27419,8 +27421,8 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-learnings-technical-construction-intelligence-fb55-css-select-le.md",
       "repository": "fb55-css-select-learnings",
-      "content_hash": "b3d91e4e9677d585fe0871ffd7d78b1454f27c6424b3c565abec5efb50bf4835",
-      "created_at": "2026-12-21T06:43:34.128Z"
+      "content_hash": "c6f35783c9eb3502811c2eec5dde9d785ca11979d2f369ef78658865776452e5",
+      "created_at": "2026-12-29T08:59:39.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cheeriojs-dom-serializer-core-invariants",
@@ -90674,6 +90676,24 @@
       "repository": "hf-timm-tf_efficientnetv2_s.in21k_ft_in1k-learnings",
       "content_hash": "7ff01ba24e984ed279fa7f2658ff425082a528210b2fe6b295052cf540e04ee4",
       "created_at": "2026-12-29T08:05:12.145Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-tidb-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pingcap-tidb-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pingcap/tidb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-tidb-technical-construction-intelligence-pingcap-tidb-core-invariants.md",
+      "repository": "pingcap/tidb",
+      "content_hash": "a846d76ca7b8a1d92be6e04a930566eb1c9aa71f062d0f32a2c2be1b5b06d182",
+      "created_at": "2026-12-29T08:59:30.954Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: pingcap-tidb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pingcap-tidb-learnings-technical-construction-intelligence-pingcap-tidb-learning.md",
+      "repository": "pingcap-tidb-learnings",
+      "content_hash": "f0137605a34ba2826edc453d003ac68131abfc66695381bd5a95f8fb0827bf70",
+      "created_at": "2026-12-29T08:59:46.605Z"
     }
   }
 }

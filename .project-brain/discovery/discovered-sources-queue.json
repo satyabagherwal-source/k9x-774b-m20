@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T08:38:45.173Z",
+  "updated_at": "2026-12-29T08:59:42.481Z",
   "stats": {
-    "total_discovered": 23900,
-    "approved_pending_harvest": 22736,
+    "total_discovered": 23909,
+    "approved_pending_harvest": 22745,
     "harvested_count": 0,
     "rejected_count": 1164,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22704,
+      "COMMUNITY_AND_EXPERT": 22713,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 272,
       "ENGINEERING_BLOGS": 16,
@@ -517684,6 +517684,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
         "fileName": "inikulin-parse5-learnings.md"
+      }
+    },
+    "SRC-AEFC70C8FAD2": {
+      "id": "SRC-AEFC70C8FAD2",
+      "url": "https://github.com/fb55/domutils/commit/f5d6c0852e2906865150411d087bf90e168607c3",
+      "title": "https://github.com/fb55/domutils/commit/f5d6c0852e2906865150411d087bf90e168607c3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:35.820Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-B1DD6B315C32": {
+      "id": "SRC-B1DD6B315C32",
+      "url": "https://github.com/fb55/domhandler/commit/84b12189cf6f2833bf6e0cfeebeedda3614ba3e9",
+      "title": "https://github.com/fb55/domhandler/commit/84b12189cf6f2833bf6e0cfeebeedda3614ba3e9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:36.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-3936EA04B38D": {
+      "id": "SRC-3936EA04B38D",
+      "url": "https://github.com/fb55/entities/commit/9b3c91fd3189395c62dc6a495578ba3e69d58c07",
+      "title": "https://github.com/fb55/entities/commit/9b3c91fd3189395c62dc6a495578ba3e69d58c07",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:36.401Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-178802929532": {
+      "id": "SRC-178802929532",
+      "url": "https://biomejs.dev/schemas/2.5.15/schema.json",
+      "title": "https://biomejs.dev/schemas/2.5.15/schema.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:36.717Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-92E407435860": {
+      "id": "SRC-92E407435860",
+      "url": "https://filters.adtidy.org/extension/chromium/filters/3.txt%60",
+      "title": "https://filters.adtidy.org/extension/chromium/filters/3.txt%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:41.300Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-E1F6881DA97D": {
+      "id": "SRC-E1F6881DA97D",
+      "url": "https://filters.adtidy.org/ios/filters/3_optimized.txt%60",
+      "title": "https://filters.adtidy.org/ios/filters/3_optimized.txt%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:41.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-9CC214ABED04": {
+      "id": "SRC-9CC214ABED04",
+      "url": "https://github.com/user-attachments/files/36811553/wBlock_logs_24-12-2026.txt",
+      "title": "https://github.com/user-attachments/files/36811553/wBlock_logs_24-12-2026.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:41.866Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-89F48EA968EE": {
+      "id": "SRC-89F48EA968EE",
+      "url": "https://www.kurashiru.com/%60",
+      "title": "https://www.kurashiru.com/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:42.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
+      }
+    },
+    "SRC-E7C5C0371597": {
+      "id": "SRC-E7C5C0371597",
+      "url": "https://example.com/dup.txt",
+      "title": "https://example.com/dup.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T08:59:42.481Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
+        "fileName": "0xcub3-wblock-learnings.md"
       }
     }
   }

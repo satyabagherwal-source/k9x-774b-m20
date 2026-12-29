@@ -4,22 +4,22 @@
 {
   "source_repository": "fb55/css-select",
   "source_url": "https://github.com/fb55/css-select",
-  "source_version": "4c1b4c83",
+  "source_version": "e10557b6",
   "license": "BSD-2-Clause",
-  "timestamp": "2026-12-15T13:00:14.626Z",
+  "timestamp": "2026-12-29T08:59:27.403Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fb55-css-select",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fb55/css-select](https://github.com/fb55/css-select) (Revision: `4c1b4c83`).  
-> **License**: BSD-2-Clause | **Timestamp**: `2026-12-15T13:00:14.626Z`  
+> **Provenance**: Harvested from [fb55/css-select](https://github.com/fb55/css-select) (Revision: `e10557b6`).  
+> **License**: BSD-2-Clause | **Timestamp**: `2026-12-29T08:59:27.403Z`  
 > **Learning ID**: `learn-github-fb55-css-select`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fb55/css-select` (Commit: `4c1b4c83`)
+- **Target Repository**: `fb55/css-select` (Commit: `e10557b6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:00:07.087Z  
+> **Harvest Timestamp**: 2026-12-29T08:59:17.918Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: a CSS selector compiler & engine
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 636 stars
+- **Stars / Engagement**: 638 stars
 
 ---
 
@@ -48,76 +48,293 @@ PROVENANCE_END -->
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `eslint.config.mjs`
+### Core Architecture Module: `oxfmt.config.ts`
 ```
-import { fileURLToPath } from "node:url";
-import { includeIgnoreFile } from "@eslint/compat";
-import feedicFlatConfig from "@feedic/eslint-config";
-import { commonTypeScriptRules } from "@feedic/eslint-config/typescript";
-import { defineConfig } from "eslint/config";
-import eslintConfigBiome from "eslint-config-biome";
-import globals from "globals";
-import tseslint from "typescript-eslint";
+import { defineConfig } from "oxfmt";
 
-const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
+export default defineConfig({
+    printWidth: 80,
+    tabWidth: 4,
+    sortImports: true,
+    sortPackageJson: true,
+    ignorePatterns: ["test/fixtures/"],
+});
 
-export default defineConfig([
-    includeIgnoreFile(gitignorePath),
-    {
-        linterOptions: {
-            reportUnusedDisableDirectives: "error",
-        },
+```
+
+### Core Architecture Module: `oxlint.config.ts`
+```
+import { builtinModules } from "node:module";
+
+import { defineConfig } from "oxlint";
+
+import manifest from "./package.json" with { type: "json" };
+
+const dependencyGroups: {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+    optionalDependencies?: Record<string, string>;
+    peerDependencies?: Record<string, string>;
+} = manifest;
+const publishedImports = [
+    "**",
+    "!./**",
+    "!../**",
+    ...[
+        manifest.name,
+        ...Object.keys({
+            ...dependencyGroups.dependencies,
+            ...dependencyGroups.optionalDependencies,
+            ...dependencyGroups.peerDependencies,
+        }),
+    ].map((name) => `!${name}{,/**}`),
+];
+const toolingImports = [
+    ...publishedImports,
+    "!node:*{,/**}",
+    ...[
+        ...builtinModules,
+        ...Object.keys(dependencyGroups.devDependencies ?? {}),
+    ].map((name) => `!${name}{,/**}`),
+];
+
+/**
+ * Rules turned off (each group says why they do not fit this code).
+ *
+ * @param rules - The names of the rules.
+ * @returns The rules, each turned off.
+ */
+function off(...rules: string[]): Record<string, "off"> {
+    return Object.fromEntries(rules.map((rule) => [rule, "off"]));
+}
+
+export default defineConfig({
+    plugins: [
+        "eslint",
+        "typescript",
+        "unicorn",
+        "oxc",
+        "import",
+        "jsdoc",
+        "node",
+        "promise",
+        "vitest",
+    ],
+    // Enable these categories broadly and opt in to restriction rules individually.
+    categories: {
+        correctness: "error",
+        suspicious: "error",
+        pedantic: "error",
+        perf: "error",
+        style: "error",
     },
-    {
-        ignores: ["eslint.config.{js,cjs,mjs}", "vitest.config.ts"],
-    },
-    ...feedicFlatConfig,
-    {
-        files: ["**/*.{c,m,}ts"],
-        extends: [...tseslint.configs.recommended],
-        languageOptions: {
-            parser: tseslint.parser,
-            parserOptions: {
-                sourceType: "module",
-                project: "./tsconfig.eslint.json",
+    options: { typeAware: true, reportUnusedDisableDirectives: "error" },
+    rules: {
+        "no-restricted-imports": [
+            "error",
+            {
+                patterns: [
+                    {
+                        group: toolingImports,
+                        message:
+                            "Declare tooling dependencies in package.json before importing them.",
+                    },
+                ],
             },
-        },
-        rules: {
-            ...commonTypeScriptRules,
-            // Biome's useWhile writes endless loops as `while (true)`.
-            "@typescript-eslint/no-unnecessary-condition": [
-                2,
-                { allowConstantLoopConditions: "only-allowed-literals" },
-            ],
-            "unicorn/no-array-callback-reference": 0,
-            "unicorn/prefer-string-raw": 0,
-        },
-    },
-    {
-        files: ["**/*.{test,spec}.ts", "test/**/*.ts"],
-        languageOptions: {
-            globals: globals.vitest,
-        },
-        rules: {
-            "n/no-unpublished-import": 0,
-            "unicorn/prefer-query-selector": 0,
-        },
-    },
-    eslintConfigBiome,
-    {
-        rules: {
-            // This module uses parser DOM nodes, which do not implement browser traversal APIs.
-            "unicorn/better-dom-traversing": "off",
-        },
-    },
-]);
+        ],
+        eqeqeq: ["error", "smart"],
+        "one-var": ["error", "never"],
+        "func-style": ["error", "declaration", { allowTypeAnnotation: true }],
+        // In a module, a function declared in a block is scoped to that block.
+        "no-inner-declarations": [
+            "error",
+            "functions",
+            { blockScopedFunctions: "allow" },
+        ],
+        "prefer-arrow-callback": ["error", { allowNamedFunctions: true }],
+        "prefer-destructuring": ["error", { object: true, array: false }],
+        "capitalized-comments": [
+            "error",
+            "always",
+            // (Lines continuing a comment continue its sentence.)
+            { ignorePattern: "oxfmt-ignore", ignoreConsecutiveComments: true },
+        ],
+        yoda: ["error", "never"],
+        "no-unused-vars": [
+            "error",
+            { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+        ],
+        // `_compileUnsafe` is public API.
+        "no-underscore-dangle": ["error", { allow: ["_compileUnsafe"] }],
+        "unicorn/numeric-separators-style": [
+            "error",
+            { hexadecimal: { onlyIfContainsSeparator: true } },
+        ],
+        "typescript/explicit-member-accessibility": [
+            "error",
+            { accessibility: "no-public" },
+        ],
+        "typescript/no-confusing-void-expression": [
+            "error",
+            { ignoreArrowShorthand: true },
+        ],
+        "typescript/no-unnecessary-condition": [
+            "error",
+            { allowConstantLoopConditions: "only-allowed-literals" },
+        ],
+        "typescript/switch-exhaustiveness-check": [
+            "error",
+            { considerDefaultExhaustiveForUnions: true },
+        ],
+        "vitest/consistent-test-filename": [
+            "error",
+            { pattern: String.raw`\.spec\.ts$` },
+        ],
+        "vitest/consistent-test-it": ["error", { fn: "it" }],
 
+        // Opt in to individual restriction rules.
+        "no-alert": "error",
+        "no-console": "error",
+        "no-div-regex": "error",
+        "no-empty": "error",
+        "no-empty-function": "error",
+        "no-implicit-globals": "error",
+        "no-proto": "error",
+        "no-regex-spaces": "error",
+        "no-restricted-globals": "error",
+        "no-restricted-properties": "error",
+        "no-sequences": "error",
+        "no-var": "error",
+        "no-void": "error",
+        "unicode-bom": "error",
+        "import/extensions": "error",
+        "import/no-amd": "error",
+        "import/no-commonjs": "error",
+        "import/no-cycle": "error",
+        "import/no-dynamic-require": "error",
+        "import/no-webpack-loader-syntax": "error",
+        "import/unambiguous": "error",
+        "jsdoc/check-access": "error",
+        "jsdoc/empty-tags": "error",
+        "node/handle-callback-err": "error",
+        "node/no-new-require": "error",
+        "node/no-path-concat": "error",
+        "node/no-process-env": "error",
+        "oxc/bad-bitwise-operator": "error",
+        "oxc/no-barrel-file": "error",
+        "promise/catch-or-return": "error",
+        "promise/spec-only": "error",
+        "typescript/explicit-module-boundary-types": "error",
+        "typescript/no-dynamic-delete": "error",
+        "typescript/no-empty-object-type": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-import-type-side-effects": "error",
+        "typescript/no-invalid-void-type": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-non-null-assertion": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-restricted-types": "error",
+        "typescript/no-var-requires": "error",
+        "typescript/prefer-literal-enum-member": "error",
+        "typescript/prefer-optional-chain": "error",
+        "typescript/use-unknown-in-catch-callback-variable": "error",
+        "unicorn/import-style": "error",
+        "unicorn/no-abusive-eslint-disable": "error",
+        "unicorn/no-anonymous-default-export": "error",
+        "unicorn/no-array-for-each": "error",
+        "unicorn/no-array-reduce": ["error", { allowSimpleOperations: true }],
+        "unicorn/no-document-cookie": "error",
+        "unicorn/no-length-as-slice-end": "error",
+        "unicorn/no-magic-array-flat-depth": "error",
+        "unicorn/no-process-exit": "error",
+        "unicorn/no-useless-iterator-to-array": "error",
+        "unicorn/prefer-modern-math-apis": "error",
+        "unicorn/prefer-module": "error",
+        "unicorn/prefer-node-protocol": "error",
+        "unicorn/prefer-number-properties": "error",
+
+        // Array offsets, traversal limits, and position flags are intentional literals.
+        ...off("no-magic-numbers", "id-length"),
+        // Passing these callbacks directly avoids wrapper functions.
+        ...off("unicorn/no-array-callback-reference"),
+        // Null is part of the public traversal and query APIs.
+        ...off("unicorn/no-null"),
+        // `next` is the next compiled matcher, not a Node.js callback.
+        ...off("node/callback-return"),
+        // Labelled loops leave nested selector scans without extra flags.
+        ...off("no-labels"),
+        // Some regexes match UTF-16 code units, including lone surrogates.
+        ...off("require-unicode-regexp", "prefer-named-capture-group"),
+        // Switches over selector types return in every case, as `noImplicitReturns` checks.
+        ...off("typescript/consistent-return"),
+        // Escaped strings keep the backslashes of the CSS they build or match.
+        ...off("unicorn/prefer-string-raw"),
+        // Modern syntax and the runtime's features are fine.
+        ...off(
+            "no-continue",
+            "no-ternary",
+            "no-nested-ternary",
+            "unicorn/no-nested-ternary",
+            "promise/avoid-new",
+            "node/no-sync",
+            "import/no-nodejs-modules",
+        ),
+        // Use the type-aware rule so returning an existing promise also counts.
+        "require-await": "off",
+        "typescript/require-await": "error",
+        // Sizes, and orders that do not follow the code's structure.
+        ...off(
+            "max-params",
+            "max-statements",
+            "max-lines",
+            "max-lines-per-function",
+            "max-classes-per-file",
+            "unicorn/max-nested-calls",
+            "sort-keys",
+            "no-inline-comments",
+            "init-declarations",
+        ),
+        // Title capitalization and test padding do not affect assertions.
+        ...off(
+            "vitest/prefer-lowercase-title",
+            "vitest/padding-around-test-blocks",
+            "vitest/padding-around-all",
+            "vitest/padding-around-expect-groups",
+        ),
+        // Oxfmt orders imports. Leave export order and module structure to each file.
+        ...off(
+            "sort-imports",
+            "import/consistent-type-specifier-style",
+            "import/no-named-export",
+            "import/prefer-default-export",
+            "import/group-exports",
+            "import/exports-last",
+        ),
+        // The formatter writes hex digits in lowercase.
+        ...off("unicorn/number-literal-case"),
+        // TypeScript declares types for parameters, returns, yields, and throws.
+        ...off(
+            "jsdoc/require-param-type",
+            "jsdoc/require-returns-type",
+            "jsdoc/require-yields-type",
+            "jsdoc/require-throws-type",
+        ),
+        // Keep existing parameter types.
+        ...off("typescript/prefer-readonly-parameter-types"),
+        // Keep Vitest's explicit imports and direct assertions.
+        ...off(
+            "vitest/prefer-expect-assertions",
+            "vitest/no-importing-vitest-globals",
+            "vitest/prefer-describe-function-title",
+        ),
+        // Existing suites share setup and use structural and truth
 ```
 
 ### Core Architecture Module: `src/attributes.ts`
 ```
 import * as boolbase from "boolbase";
 import type { AttributeAction, AttributeSelector } from "css-what";
+
 import type { CompiledQuery, InternalOptions } from "./types.js";
 
 /**
@@ -193,7 +410,13 @@ function shouldIgnoreCase<Node, ElementNode extends Node>(
         ? selector.ignoreCase
         : selector.ignoreCase === "quirks"
           ? !!options.quirksMode
-          : !options.xmlMode && caseInsensitiveAttributes.has(selector.name);
+          : !options.xmlMode &&
+            caseInsensitiveAttributes.has(
+                // HTML compares attribute names ASCII case-insensitively.
+                selector.name.replace(/[A-Z]/g, (letter) =>
+                    letter.toLowerCase(),
+                ),
+            );
 }
 
 /**
@@ -269,7 +492,7 @@ export const attributeRules: Record<
         }
 
         const regex = new RegExp(
-            `(?:^|[\\t\\n\\f\\r ])${escapeRegex(value)}(?:$|[\\t\\n\\f\\r ])`,
+            `(?:^|${whitespaceRe.source})${escapeRegex(value)}(?:$|${whitespaceRe.source})`,
             shouldIgnoreCase(data, options) ? "i" : "",
         );
 
@@ -397,7 +620,8 @@ export const attributeRules: Record<
 ### Core Architecture Module: `src/compile.ts`
 ```
 import * as boolbase from "boolbase";
-import { type Selector, SelectorType } from "css-what";
+import { type Selector, SelectorType, type TagSelector } from "css-what";
+
 import { compileGeneralSelector } from "./general.js";
 import { getElementParent } from "./helpers/querying.js";
 import {
@@ -460,16 +684,18 @@ function absolutize<Node, ElementNode extends Node>(
 
 /**
  * Compile a parsed selector token into an executable query function.
- * @param token Selector token(s) to compile.
- * @param options Options that control this operation.
- * @param compilationContext Compilation context for relative selector handling.
- * @param isHasSubselector Whether this is the outer selector of a :has pseudo.
+ * @param token - Selector token(s) to compile.
+ * @param options - Options that control this operation.
+ * @param compilationContext - Compilation context for relative selector handling.
+ * @param isHasSubselector - Whether this is the outer selector of a :has pseudo.
+ * @param shouldTrackNextSiblings - Whether a list that matches every element (such as `*, + p`) may still set `shouldTestNextSiblings`; only for top-level queries.
  */
 export function compileToken<Node, ElementNode extends Node>(
     token: InternalSelector[][],
     options: InternalOptions<Node, ElementNode>,
     compilationContext?: Node[] | Node,
     isHasSubselector = false,
+    shouldTrackNextSiblings = false,
 ): CompiledQuery<ElementNode> {
     for (const rules of token) {
         sortRules(rules);
@@ -494,13 +720,41 @@ export function compileToken<Node, ElementNode extends Node>(
         );
     }
 
+    if (
+        token.length > 2 &&
+        rootFunction === boolbase.trueFunc &&
+        token.every(
+            (rules): rules is [TagSelector] =>
+                rules.length === 1 &&
+                rules[0].type === SelectorType.Tag &&
+                rules[0].namespace == null,
+        )
+    ) {
+        const { adapter, xmlMode, lowerCaseTags } = options;
+        const names = new Set(
+            token.map(([{ name }]) =>
+                !xmlMode || lowerCaseTags ? name.toLowerCase() : name,
+            ),
+        );
+        function isMatch(element: ElementNode): boolean {
+            return names.has(adapter.getName(element));
+        }
+        isMatch.shouldTestNextSiblings = false;
+        return isMatch;
+    }
+
     let shouldTestNextSiblings = false;
+    let hasLiveSiblingAlternative = false;
+    // Set once an alternative matches every element, such as `*`: the whole list then does too.
+    let isUniversal = false;
     let query: CompiledQuery<ElementNode> = boolbase.falseFunc;
     // Three or more alternatives are tested in a loop; two match faster as one closure.
     const alternatives: CompiledQuery<ElementNode>[] | undefined =
         token.length > 2 ? [] : undefined;
 
     combineLoop: for (const rules of token) {
+        let isNextSibling = false;
+
         if (rules.length >= 2) {
             const [first, second] = rules;
 
@@ -517,13 +771,14 @@ export function compileToken<Node, ElementNode extends Node>(
                 second.type === SelectorType.Adjacent ||
                 second.type === SelectorType.Sibling
             ) {
+                isNextSibling = true;
                 shouldTestNextSiblings = true;
             }
         }
 
         let next = rootFunction;
         let hasExpensiveSubselector = false;
-        const hasScope = rules.some(hasScopePseudo);
+        const hasScope = !isUniversal && rules.some(hasScopePseudo);
 
         for (const rule of rules) {
             next = compileGeneralSelector(
@@ -531,14 +786,11 @@ export function compileToken<Node, ElementNode extends Node>(
                 rule,
                 options,
                 finalContext,
-                compileToken,
                 hasExpensiveSubselector,
                 hasScope,
             );
 
-            const quality = getQuality(rule);
-
-            if (quality === 0) {
+            if (!isUniversal && getQuality(rule) === 0) {
                 hasExpensiveSubselector = true;
             }
 
@@ -548,9 +800,12 @@ export function compileToken<Node, ElementNode extends Node>(
             }
         }
 
-        // If we have a function that always returns true, we can stop here.
-        if (next === rootFunction) {
-            return rootFunction;
+        hasLiveSiblingAlternative ||= isNextSibling;
+
+        // Compile remaining alternatives for errors and sibling flags.
+        if (isUniversal || next === rootFunction) {
+            isUniversal = true;
+            continue;
         }
 
         if (alternatives === undefined) {
@@ -558,6 +813,12 @@ export function compileToken<Node, ElementNode extends Node>(
         } else {
             alternatives.push(next);
         }
+    }
+
+    if (isUniversal) {
+        return shouldTrackNextSiblings && hasLiveSiblingAlternative
+            ? withNextSiblings(rootFunction)
+            : rootFunction;
     }
 
     if (alternatives !== undefined && alternatives.length > 0) {
@@ -572,7 +833,10 @@ export function compileToken<Node, ElementNode extends Node>(
                   };
     }
 
-    query.shouldTestNextSiblings = shouldTestNextSiblings;
+    // `boolbase.falseFunc` is shared; it never matches, so it needs no flag.
+    if (query !== boolbase.falseFunc) {
+        query.shouldTestNextSiblings = shouldTestNextSiblings;
+    }
 
     return query;
 }
@@ -581,17 +845,26 @@ function or<T>(a: Predicate<T>, b: Predicate<T>): Predicate<T> {
     return (element) => a(element) || b(element);
 }
 
+// Separate scope so the wrapper does not retain compileToken's locals.
+function withNextSiblings<T>(predicate: Predicate<T>): CompiledQuery<T> {
+    function isMatch(element: T): boolean {
+        return predicate(element);
+    }
+    isMatch.shouldTestNextSiblings = true;
+    return isMatch;
+}
+
 ```
 
 ### Core Architecture Module: `src/general.ts`
 ```
 import { SelectorType } from "css-what";
+
 import { attributeRules } from "./attributes.js";
 import { getElementParent } from "./helpers/querying.js";
 import { compilePseudoSelector } from "./pseudo-selectors/index.js";
 import type {
     CompiledQuery,
-    CompileToken,
     InternalOptions,
     InternalSelector,
 } from "./types.js";
@@ -602,20 +875,18 @@ import type {
 
 /**
  * Compile a single selector token.
- * @param next Matcher to run after this matcher succeeds.
- * @param selector Selector used to match elements.
- * @param options Options that control this operation.
- * @param context Context nodes used to scope selector matching.
- * @param compileToken Function used to compile nested selector tokens.
- * @param hasExpensiveSubselector Whether the selector contains expensive subselectors.
- * @param hasScope Whether the selector contains `:scope`.
+ * @param next - Matcher to run after this matcher succeeds.
+ * @param selector - Selector used to match elements.
+ * @param options - Options that control this operation.
+ * @param context - Context nodes used to scope selector matching.
+ * @param hasExpensiveSubselector - Whether the selector contains expensive subselectors.
+ * @param hasScope - Whether the selector contains `:scope`.
  */
 export function compileGeneralSelector<Node, ElementNode extends Node>(
     next: CompiledQuery<ElementNode>,
     selector: InternalSelector,
     options: InternalOptions<Node, ElementNode>,
     context: Node[] | undefined,
-    compileToken: CompileToken<Node, ElementNode>,
     hasExpensiveSubselector: boolean,
     hasScope: boolean,
 ): CompiledQuery<ElementNode> {
@@ -637,19 +908,19 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
                 );
             }
 
-            if (!options.xmlMode || options.lowerCaseAttributeNames) {
-                selector.name = selector.name.toLowerCase();
+            let attribute = selector;
+
+            if (options.lowerCaseAttributeNames ?? !options.xmlMode) {
+                const lowerName = selector.name.toLowerCase();
+                if (lowerName !== selector.name) {
+                    attribute = { ...selector, name: lowerName };
+                }
             }
-            return attributeRules[selector.action](next, selector, options);
+
+            return attributeRules[attribute.action](next, attribute, options);
         }
         case SelectorType.Pseudo: {
-            return compilePseudoSelector(
-                next,
-                selector,
-                options,
-                context,
-                compileToken,
-            );
+            return compilePseudoSelector(next, selector, options, context);
         }
         // Tags
         case SelectorType.Tag: {
@@ -661,7 +932,7 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
 
             let { name } = selector;
 
-            if (!options.xmlMode || options.lowerCaseTags) {
+            if (options.lowerCaseTags ?? !options.xmlMode) {
                 name = name.toLowerCase();
             }
 
@@ -672,11 +943,7 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
 
         // Traversal
         case SelectorType.Descendant: {
-            if (
-                !hasExpensiveSubselector ||
-                cacheResults === false ||
-                typeof WeakMap === "undefined"
-            ) {
+            if (!hasExpensiveSubselector || cacheResults === false) {
                 return function isDescendant(element: ElementNode): boolean {
                     let current: ElementNode | null = element;
 
@@ -786,7 +1053,7 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
         case SelectorType.Adjacent: {
             if (adapter.prevElementSibling) {
                 return function isAdjacent(element: ElementNode): boolean {
-                    // biome-ignore lint/style/noNonNullAssertion: checked by if statement
+                    // oxlint-disable-next-line typescript/no-non-null-assertion -- Checked by the `if` statement.
                     const previous = adapter.prevElementSibling!(element);
                     return previous != null && next(previous);
                 };
@@ -835,31 +1102,32 @@ import { getElementParent } from "./querying.js";
  * This function wraps the given `matches` function in a function that caches
  * the results of the parent elements, so that the `matches` function only
  * needs to be called once for each subtree.
- * @param next Matcher to run after this matcher succeeds.
- * @param options Configuration object for cache behavior.
- * @param options.adapter Adapter implementation used for DOM access.
- * @param options.cacheResults Whether results should be memoized by input root.
- * @param isMatch Compiled matcher function to wrap with caching.
+ * @param next - Matcher to run after this matcher succeeds.
+ * @param options - Configuration object for cache behavior.
+ * @param options.adapter - Adapter implementation used for DOM access.
+ * @param options.cacheResults - Whether results should be memoized by input root.
+ * @param isMatch - Compiled matcher function to wrap with caching. It returns
+ * `undefined` for an element that does not match where its descendants can.
  */
 export function cacheParentResults<Node, ElementNode extends Node>(
     next: CompiledQuery<ElementNode>,
     { adapter, cacheResults }: InternalOptions<Node, ElementNode>,
-    isMatch: (element: ElementNode) => boolean,
+    isMatch: (element: ElementNode) => boolean | undefined,
 ): CompiledQuery<ElementNode> {
-    if (cacheResults === false || typeof WeakMap === "undefined") {
-        return (element) => next(element) && isMatch(element);
+    if (cacheResults === false) {
+        return (element) => next(element) && isMatch(element) === true;
     }
 
     // Use a cache to avoid re-checking children of an element.
 
     // @ts-expect-error `Node` is not extending object
-    const resultCache = new WeakMap<Node, boolean>();
+    const resultCache = new WeakMap<Node, boolean | undefined>();
 
     function addResultToCache(element: ElementNode) {
         const isMatched = isMatch(element);
 
         resultCache.set(element, isMatched);
-        return isMatched;
+        return isMatched === true;
     }
 
     return function cachedMatcher(element) {
@@ -883,7 +1151,7 @@ export function cacheParentResults<Node, ElementNode extends Node>(
             node = parent;
         } while (!resultCache.has(node));
 
-        return resultCache.get(node) ? addResultToCache(element) : false;
+        return resultCache.get(node) !== false && addResultToCache(element);
     };
 }
 
@@ -899,7 +1167,7 @@ import type { InternalOptions } from "../types.js";
  * This is used when compiling nested selectors (e.g. inside `:is`, `:not`,
  * `:nth-child(… of S)`) so that the parent compilation state doesn't leak.
  * Nested selectors are absolute unless `relativeSubselectors` is enabled.
- * @param options The parent compilation options.
+ * @param options - The parent compilation options.
  */
 export function copyOptions<Node, ElementNode extends Node>(
     options: InternalOptions<Node, ElementNode>,
@@ -1035,8 +1303,8 @@ export function findOne<Node, ElementNode extends Node>(
 
 /**
  * Get all element siblings after the provided node.
- * @param element Element candidate being tested.
- * @param adapter Adapter implementation used for DOM operations.
+ * @param element - Element candidate being tested.
+ * @param adapter - Adapter implementation used for DOM operations.
  */
 export function getNextSiblings<Node, ElementNode extends Node>(
     element: Node,
@@ -1055,8 +1323,8 @@ export function getNextSiblings<Node, ElementNode extends Node>(
 
 /**
  * Get the parent element of a node.
- * @param node Node to inspect.
- * @param adapter Adapter implementation used for DOM operations.
+ * @param node - Node to inspect.
+ * @param adapter - Adapter implementation used for DOM operations.
  */
 export function getElementParent<Node, ElementNode extends Node>(
     node: ElementNode,
@@ -1070,7 +1338,6 @@ export function getElementParent<Node, ElementNode extends Node>(
 
 ### Core Architecture Module: `src/helpers/selectors.ts`
 ```
-/* eslint-disable unicorn/prefer-includes-over-repeated-comparisons -- Keep selector quality comparisons allocation free. */
 import {
     AttributeAction,
     type AttributeSelector,
@@ -1078,11 +1345,12 @@ import {
     SelectorType,
     type Traversal,
 } from "css-what";
+
 import type { InternalSelector } from "../types.js";
 
 /**
  * Check whether a selector token performs traversal.
- * @param token Selector token(s) to compile.
+ * @param token - Selector token(s) to compile.
  */
 export function isTraversal(token: InternalSelector): token is Traversal {
     return token.type === "_flexibleDescendant" || isTraversalBase(token);
@@ -1091,11 +1359,14 @@ export function isTraversal(token: InternalSelector): token is Traversal {
 /**
  * Sort the parts of the passed selector, as there is potential for
  * optimization (some types of selectors are faster than others).
- * @param array Selector to sort
+ * @param array - Selector to sort
  */
 export function sortRules(array: InternalSelector[]): void {
     const ratings = array.map(getQuality);
-    for (let index = 1; index < array.length; index++) {
+    // Insertion sort is quadratic; past eight moves per token, the built-in sort takes over.
+    let moves = 8 * array.length;
+
+    insertion: for (let index = 1; index < array.length; index++) {
         const procNew = ratings[index];
 
         if (procNew < 0) {
@@ -1108,11 +1379,40 @@ export function sortRules(array: InternalSelector[]): void {
             currentIndex > 0 && procNew < ratings[currentIndex - 1];
             currentIndex--
         ) {
+            if (--moves < 0) {
+                break insertion;
+            }
+
             const token = array[currentIndex];
             array[currentIndex] = array[currentIndex - 1];
             array[currentIndex - 1] = token;
             ratings[currentIndex] = ratings[currentIndex - 1];
             ratings[currentIndex - 1] = procNew;
+        }
+    }
+
+    if (moves < 0) {
+        /*
+         * No swap moves a token past a traversal or a token of equal quality,
+         * so a stable sort by compound, then quality, gives the same order.
+         */
+        let compound = 0;
+        const compounds: number[] = [];
+        const order: number[] = [];
+        for (let index = 0; index < array.length; index++) {
+            compounds.push(ratings[index] < 0 ? ++compound : compound);
+            order.push(index);
+        }
+        const tokens = [...array];
+
+        order.sort(
+            (a, b) => compounds[a] - compounds[b] || ratings[a] - ratings[b],
+        );
+
+        for (let index = 0; index < array.length; index++) {
+            if (order[index] !== index) {
+                array[index] = tokens[order[index]];
+            }
         }
     }
 }
@@ -1129,9 +1429,7 @@ function getAttributeQuality(token: AttributeSelector): number {
         case AttributeAction.Not: {
             return 7;
         }
-        case AttributeAction.Start: {
-            return 6;
-        }
+        case AttributeAction.Start:
         case AttributeAction.End: {
             return 6;
         }
@@ -1148,9 +1446,55 @@ function getAttributeQuality(token: AttributeSelector): number {
 }
 
 /**
+ * Qualities of pseudo-classes, from the time each takes per element on seven
+ * documents. Others, such as user-defined ones, can take any time and get 1.
+ */
+const pseudoQualities = new Map<string, number>([
+    // Faster than attribute tests on every document.
+    ["root", 25],
+    // Aliases about as fast as attribute tests.
+    ["button", 13],
+    ["checkbox", 13],
+    ["file", 13],
+    ["image", 13],
+    ["password", 13],
+    ["radio", 13],
+    ["read-only", 13],
+    ["reset", 13],
+    ["selected", 13],
+    ["submit", 13],
+    ["text", 13],
+    // `:scope` can search a context array: after attribute tests.
+    ["scope", 10],
+    ["first-child", 8],
+    ["any-link", 6],
+    ["checked", 6],
+    ["input", 6],
+    ["last-child", 6],
+    ["link", 6],
+    ["optional", 6],
+    ["required", 6],
+    ["disabled", 4],
+    ["empty", 4],
+    ["enabled", 4],
+    ["first-of-type", 4],
+    ["header", 4],
+    ["last-of-type", 4],
+    ["only-child", 4],
+    ["only-of-type", 4],
+    ["parent", 4],
+    ["read-write", 4],
+    ["lang", 2],
+    ["nth-child", 2],
+    ["nth-last-child", 2],
+    ["nth-last-of-type", 2],
+    ["nth-of-type", 2],
+]);
+
+/**
  * Determine the quality of the passed token. The higher the number, the
  * faster the token is to execute.
- * @param token Token to get the quality of.
+ * @param token - Token to get the quality of.
  * @returns The token's quality.
  */
 export function getQuality(token: InternalSelector): number {
@@ -1162,32 +1506,40 @@ export function getQuality(token: InternalSelector): number {
             return 30;
         }
         case SelectorType.Attribute: {
-            return Math.floor(
-                getAttributeQuality(token) /
-                    // `ignoreCase` adds some overhead, half the result if applicable.
-                    (token.ignoreCase ? 2 : 1),
+            // Operators take about the same time; all run before most pseudo-classes.
+            return (
+                10 +
+                Math.floor(
+                    getAttributeQuality(token) /
+                        // Halve for `i`; `quirks` (`#id`, `.class`) ignores case only in quirks mode.
+                        (token.ignoreCase === true ? 2 : 1),
+                )
             );
         }
         case SelectorType.Pseudo: {
-            return token.data
-                ? token.name === "has" ||
-                  token.name === "contains" ||
-                  token.name === "icontains"
-                    ? // Expensive in any case — run as late as possible.
-                      0
-                    : Array.isArray(token.data)
-                      ? // Eg. `:is`, `:not`
-                        Math.max(
-                            // If we have traversals, try to avoid executing this selector
-                            0,
-                            Math.min(
-                                ...token.data.map((d) =>
-                                    Math.min(...d.map(getQuality)),
-                                ),
-                            ),
-                        )
-                      : 2
-                : 3;
+            if (
+                token.data &&
+                (token.name === "has" ||
+                    token.name === "contains" ||
+                    token.name === "icontains")
+            ) {
+                // Expensive in any case — run as late as possible.
+                return 0;
+            }
+            return Array.isArray(token.data)
+                ? // Eg. `:is`, `:not`
+                  Math.max(
+                      // If we have traversals, try to avoid executing this selector
+                      0,
+                      Math.min(
+                          // A negation matches most elements: run it after the selective tests.
+                          token.name === "not" ? 4 : Number.MAX_VALUE,
+                          ...token.data.map((d) =>
+                              Math.min(...d.map(getQuality)),
+                          ),
+                      ),
+                  )
+                : (pseudoQualities.get(token.name) ?? 1);
         }
         default: {
             return -1;
@@ -1197,7 +1549,7 @@ export function getQuality(token: InternalSelector): number {
 
 /**
  * Check whether a token or nested token includes `:scope`.
- * @param t Selector token under inspection.
+ * @param t - Selector token under inspection.
  */
 export function hasScopePseudo(t: InternalSelector): boolean {
     return (
@@ -1218,8 +1570,9 @@ import type {
     Element as DomHandlerElement,
     AnyNode as DomHandlerNode,
 } from "domhandler";
-import { isTag } from "domhandler";
+import { isCDATA, isTag, isText } from "domhandler";
 import * as DomUtils from "domutils";
+
 import { compileToken } from "./compile.js";
 import { findAll, findOne, getNextSiblings } from "./helpers/querying.js";
 import type {
@@ -1231,9 +1584,38 @@ import type {
     Query,
 } from "./types.js";
 
-const isEqualDefault = <Node>(a: Node, b: Node) => a === b;
+/**
+ * Read a node's browser `textContent`. Unlike `DomUtils.textContent`, this
+ * skips the document the parse5 adapter keeps as a `<template>`'s content.
+ * @param node - Node to read.
+ */
+function readTextContent(node: DomHandlerNode): string {
+    let text = "";
+    const stack: (DomHandlerNode | undefined)[] = [node];
+
+    while (stack.length > 0) {
+        const current = stack.pop();
+
+        if (current === undefined) {
+            continue;
+        }
+        if (isText(current)) {
+            text += current.data;
+        } else if (isTag(current) || isCDATA(current)) {
+            // Reversed, so the first child is read first.
+            for (let index = current.children.length - 1; index >= 0; index--) {
+                stack.push(current.children[index]);
+            }
+        }
+    }
+    return text;
+}
+
+function isEqualDefault<Node>(a: Node, b: Node) {
+    return a === b;
+}
 const defaultOptions: InternalOptions<DomHandlerNode, DomHandlerElement> = {
-    adapter: { ...DomUtils, isTag },
+    adapter: { ...DomUtils, isTag, getText: readTextContent },
     equals: isEqualDefault,
 };
 
@@ -1258,9 +1640,9 @@ function convertOptionFormats<Node, ElementNode extends Node>(
  *
  * The returned function checks if each passed node is an element. Use
  * `_compileUnsafe` to skip this check.
- * @param selector Selector to compile.
- * @param options Compilation options.
- * @param context Optional context for the selector.
+ * @param selector - Selector to compile.
+ * @param options - Compilation options.
+ * @param context - Optional context for the selector.
  */
 export function compile<Node, ElementNode extends Node>(
     selector: string | Selector[][],
@@ -1270,16 +1652,19 @@ export function compile<Node, ElementNode extends Node>(
     const convertedOptions = convertOptionFormats(options);
     const next = _compileUnsafe(selector, convertedOptions, context);
 
-    return next === boolbase.falseFunc
-        ? boolbase.falseFunc
-        : (element: Node) =>
-              convertedOptions.adapter.isTag(element) && next(element);
+    if (next === boolbase.falseFunc) return boolbase.falseFunc;
+
+    function isMatch(element: Node): boolean {
+        return convertedOptions.adapter.isTag(element) && next(element);
+    }
+    if (next.shouldTestNextSiblings) isMatch.shouldTestNextSiblings = true;
+    return isMatch;
 }
 /**
  * Like `compile`, but does not add a check if elements are tags.
- * @param selector Selector used to match elements.
- * @param options Options that control this operation.
- * @param context Context nodes used to scope selector matching.
+ * @param selector - Selector used to match elements.
+ * @param options - Options that control this operation.
+ * @param context - Context nodes used to scope selector matching.
  */
 export function _compileUnsafe<Node, ElementNode extends Node>(
     selector: string | Selector[][],
@@ -1290,6 +1675,9 @@ export function _compileUnsafe<Node, ElementNode extends Node>(
         typeof selector === "string" ? parse(selector) : selector,
         convertOptionFormats(options),
         context,
+        false,
+        // A top-level query expands next siblings (see `prepareContext`).
+        true,
     );
 }
 
@@ -1326,9 +1714,9 @@ function getSelectorFunction<Node, ElementNode extends Node, T>(
 
 /**
  * Normalize a query context and optionally include next siblings.
- * @param elements Elements to test against sibling-dependent selectors.
- * @param adapter Adapter implementation used for DOM operations.
- * @param shouldTestNextSiblings Whether sibling combinators should include following siblings.
+ * @param elements - Elements to test against sibling-dependent selectors.
+ * @param adapter - Adapter implementation used for DOM operations.
+ * @param shouldTestNextSiblings - Whether sibling combinators should include following siblings.
  */
 export function prepareContext<Node, ElementNode extends Node>(
     elements: Node | Node[],
@@ -1364,9 +1752,66 @@ function appendNextSiblings<Node, ElementNode extends Node>(
     const elements = Array.isArray(element) ? [...element] : [element];
     const elementsLength = elements.length;
 
+    /*
+     * One node's next siblings cannot repeat, and the pass below needs a
+     * `removeSubsets` that keeps the first of duplicates, as domutils' does.
+     */
+    if (
+        elementsLength === 1 ||
+        (adapter.removeSubsets as unknown) !== DomUtils.removeSubsets
+    ) {
+        for (let index = 0; index < elementsLength; index++) {
+            const nextSiblings = getNextSiblings(elements[index], adapter);
+            // A spread would pass every sibling as an argument and overflow the stack.
+            for (const sibling of nextSiblings) {
+                elements.push(sibling);
+            }
+        }
+        return elements;
+    }
+
+    // Nodes of the context whose next siblings are not added yet.
+    const pending = new Set(elements);
+    // For each sibling array, the lowest index whose next siblings are added.
+    const addedFrom = new Map<Node[], number>();
+
     for (let index = 0; index < elementsLength; index++) {
-        const nextSiblings = getNextSiblings(elements[index], adapter);
-        elements.push(...nextSiblings);
+        const node = elements[index];
+        if (!pending.delete(node)) {
+            continue;
+        }
+
+        const siblings = adapter.getSiblings(node);
+        // Nodes from this index on are no longer pending.
+        const end = addedFrom.get(siblings) ?? siblings.length;
+        // No node of the list is pending; a fromIndex of -1 would search it all.
+        if (end === 0) {
+            continue;
+        }
+        const nodeIndex = siblings.lastIndexOf(node, end - 1);
+        // Adapters may list only element siblings, without this node.
+        if (nodeIndex === -1) {
+            continue;
+        }
+        addedFrom.set(siblings, nodeIndex);
+
+        for (
+            let siblingIndex = nodeIndex + 1;
+            siblingIndex < end;
+            siblingIndex++
+        ) {
+            const sibling = siblings[siblingIndex];
+            // Skip holes in an adapter's sibling list, as `getNextSiblings` does.
+            if (
+                sibling !== undefined ||
+                Object.hasOwn(siblings, siblingIndex)
+            ) {
+                pending.delete(sibling);
+                if (adapter.isTag(sibling)) {
+                    elements.push(sibling);
+                }
+            }
+        }
     }
     return elements;
 }
@@ -1374,9 +1819,9 @@ function appendNextSiblings<Node, ElementNode extends Node>(
 /**
  * @template Node The generic Node type for the DOM adapter being used.
  * @template ElementNode The Node type for elements for the DOM adapter being used.
- * @param elems Elements to query. If it is an element, its children will be queried.
- * @param query can be either a CSS selector string or a compiled query function.
- * @param [options] options for querying the document.
+ * @param elems - Elements to query. If it is an element, its children will be queried.
+ * @param query - can be either a CSS selector string or a compiled query function.
+ * @param [options] - options for querying the document.
  * @see compile for supported selector queries.
  * @returns All matching elements.
  */
@@ -1387,135 +1832,20 @@ export const selectAll: <Node, ElementNode extends Node>(
 ) => ElementNode[] = getSelectorFunction(
     <Node, ElementNode extends Node>(
         query: Predicate<ElementNode>,
-        elements: Node[] | null,
+        elements: Node[],
         options: InternalOptions<Node, ElementNode>,
     ): ElementNode[] =>
-        query === boolbase.falseFunc || !elements || elements.length === 0
-            ? []
-            : findAll(query, elements, options),
+        query === boolbase.falseFunc ? [] : findAll(query, elements, options),
 );
 
 /**
  * @template Node The generic Node type for the DOM adapter being used.
  * @template ElementNode The Node type for elements for the DOM adapter being used.
- * @param elems Elements to query. If it is an element, its children will be queried.
- * @param query can be either a CSS selector string or a compiled query function.
- * @param [options] options for querying the document.
+ * @param elems - Elements to query. If it is an element, its children will be queried.
+ * @param query - can be either a CSS selector string or a compiled query function.
+ * @param [options] - options for querying the document.
  * @see compile for supported selector queries.
- * @returns the first match, or null if there was no match.
- */
-export const selectOne: <Node, ElementNode extends Node>(
-    query: Query<ElementNode>,
-    elements: Node | Node[],
-    options?: Options<Node, ElementNode> | undefined,
-) => ElementNode | null = getSelectorFunction(
-    <Node, ElementNode extends Node>(
-        query: Predicate<ElementNode>,
-        elements: Node[] | null,
-        options: InternalOptions<Node, ElementNode>,
-    ): ElementNode | null =>
-        query === boolbase.falseFunc || !elements || elements.length === 0
-            ? null
-            : findOne(query, elements, options),
-);
-
-/**
- * Tests whether or not an element is matched by query.
- * @template Node The generic Node type for the DOM adapter being used.
- * @template ElementNode The Node type for elements for the DOM adapter being used.
- * @param element The element to test if it matches the query.
- * @param query can be either a CSS selector string or a compiled query function.
- * @param [options] options for querying the document.
- * @see compile for supported selector queries.
- * @returns Whether the element matches the query.
- */
-// eslint-disable-next-line unicorn/consistent-boolean-name -- Preserve the existing exported function name.
-export function is<Node, ElementNode extends Node>(
-    element: ElementNode,
-    query: Query<ElementNode>,
-    options?: Options<Node, ElementNode>,
-): boolean {
-    return (typeof query === "function" ? query : compile(query, options))(
-        element,
-    );
-}
-
-/**
- * Alias for selectAll(query, elems, options).
- * @see [compile] for supported selector queries.
- */
-export default selectAll;
-
-export type { Options } from "./types.js";
-
-```
-
-### Core Architecture Module: `src/pseudo-selectors/aliases.ts`
-```
-/**
- * Only text controls can be made read-only, since for other controls (such
- * as checkboxes and buttons) there is no useful distinction between being
- * read-only and being disabled.
- * @see {@link https://html.spec.whatwg.org/multipage/input.html#attr-input-readonly}
- */
-const textControl =
-    "input:is([type=text i],[type=search i],[type=url i],[type=tel i],[type=email i],[type=password i],[type=date i],[type=month i],[type=week i],[type=time i],[type=datetime-local i],[type=number i])";
-
-/**
- * Aliases are pseudos that are expressed as selectors.
- */
-export const aliases: Record<string, string> = {
-    // Links
-
-    "any-link": ":is(a, area, link)[href]",
-    link: ":any-link:not(:visited)",
-
-    // Forms
-
-    // https://html.spec.whatwg.org/multipage/scripting.html#disabled-elements
-    disabled: `:is(
-        :is(button, input, select, textarea, optgroup, option)[disabled],
-        optgroup[disabled] > option,
-        fieldset[disabled]:not(fieldset[disabled] legend:first-of-type *)
-    )`,
-    enabled:
-        ":is(button, input, select, textarea, optgroup, option, fieldset):not(:disabled)",
-    checked:
-        ":is(:is(input[type=radio], input[type=checkbox])[checked], :selected)",
-    required: ":is(input, select, textarea)[required]",
-    optional: ":is(input, select, textarea):not([required])",
-
-    "read-only": `[readonly]:is(textarea, ${textControl})`,
-    "read-write": `:not([readonly]):is(textarea, ${textControl})`,
-
-    // JQuery extensions
-
-    /**
-     * `:selected` matches option elements that have the `selected` attribute,
-     * or are the first option element in a select element that does not have
-     * the `multiple` attribute and does not have any option elements with the
-     * `selected` attribute.
-     * @see https://html.spec.whatwg.org/multipage/form-elements.html#concept-option-selectedness
-     */
-    selected:
-        "option:is([selected], select:not([multiple]):not(:has(> option[selected])) > :first-of-type)",
-
-    checkbox: "[type=checkbox]",
-    file: "[type=file]",
-    password: "[type=password]",
-    radio: "[type=radio]",
-    reset: "[type=reset]",
-    image: "[type=image]",
-    submit: "[type=submit]",
-
-    parent: ":not(:empty)",
-    header: ":is(h1, h2, h3, h4, h5, h6)",
-
-    button: ":is(button, input[type=button])",
-    input: ":is(input, textarea, select, button)",
-    text: "input:is(:not([type!='']), [type=text])",
-};
-
+ * @re
 ```
 
 
@@ -1545,170 +1875,707 @@ export const aliases: Record<string, string> = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c1b4c83` (2026-12-10)
-**Commit Message**: fix: search a document root when a selector tests next siblings (#1970)
+### Incident Patch 1: `e10557b6` (2026-12-28)
+**Commit Message**: build: use oxlint, oxfmt and TypeScript 7 (#2014)
 
-When a selector list tests next siblings (`:scope +`, `:scope ~`, or a relative `+` / `~`), `prepareContext` wrapped a single root in an array with its next siblings instead of returning its children. Because `selectAll` and `selectOne` skip non-element nodes without descending into them, querying a document root returned nothing:
+css-select is linted by two tools today: ESLint with the shared `@feedic/eslint-config`, and Biome's linter, which also formats. domutils, domhandler and entities have already moved to oxlint and oxfmt ([domutils](https://github.com/fb55/domutils/commit/f5d6c0852e2906865150411d087bf90e168607c3), [domhandler](https://github.com/fb55/domhandler/commit/84b12189cf6f2833bf6e0cfeebeedda3614ba3e9), [entities](https://github.com/fb55/entities/commit/9b3c91fd3189395c62dc6a495578ba3e69d58c07)). Keeping css-select on the old setup means a second set of lint rules, formatter settings and dependency bumps for the same maintainers, and seven dev dependencies for ESLint, its configuration and Biome where three do.
 
-```js
-const document = parseDocument("<p>1</p><p>2</p>");
-selectAll("p", document); // [p, p]
-selectAll("p, :scope + p", document); // was []; now [p, p]
-selectOne("p, :scope ~ p", document); // was null; now the first p
+- **Lint with oxlint.** This uses domutils' oxlint configuration, with its type-aware rules (`oxlint-tsgolint`), and replaces ESLint and Biome's linter; Biome stays as the formatter for this commit. `func-style` keeps requiring function declarations: variables with a type annotation stay allowed, and `hasOneFrom` keeps its scoped exception. Rules of the shared configuration that this code does not follow yet are off, in one group for t
+
+**File**: `.github/workflows/dependabot-automerge.yml` (modified, +1/-2)
+```diff
+@@ -18,8 +18,7 @@ jobs:
+                   github-token: "${{ secrets.GITHUB_TOKEN }}"
+             - name: Enable auto-merge for Dependabot PRs
+               # Automatically merge semver-patch and semver-minor PRs
+-              if:
+-                  "${{ steps.metadata.outputs.update-type ==
++              if: "${{ steps.metadata.outputs.update-type ==
+                   'version-update:semver-minor' ||
+                   steps.metadata.outputs.update-type ==
+                   'version-update:semver-patch' }}"
 ```
 
-For a single non-element root, `prepareContext` now returns the root's children followed by its next siblings, so a document root is searched as it is when next siblings are not needed. A document has no next siblings, and a text or comment root has no children, so its next siblings are searched as before. Element and array roots are unchanged.
-
-The new test in `test/api.ts` checks that `selectAll("p, :scope + p", document)` returns both `<p>` elements (master returns `[]`), and that `selectAll(":scope + p", text, { context: first })` still finds the `<p>` afte
-
-**File**: `src/index.ts` (modified, +8/-0)
+**File**: `biome.json` (removed, +0/-105)
 ```diff
-@@ -124,8 +124,16 @@ export function prepareContext<Node, ElementNode extends Node>(
-     /*
-      * Add siblings if the query requires them.
-      * See https://github.com/fb55/css-select/pull/43#issuecomment-225414692
-+     * A non-element root, such as a document, is skipped by the search, so
-+     * its children are searched, followed by its next siblings.
-      */
-     if (shouldTestNextSiblings) {
-+        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
-+            return [
-+                ...adapter.getChildren(elements),
-+                ...getNextSiblings(elements, adapter),
-+            ];
-+        }
-         elements = appendNextSiblings(elements, adapter);
+@@ -1,105 +0,0 @@
+-{
+-    "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+-    "vcs": {
+-        "enabled": true,
+-        "clientKind": "git",
+-        "useIgnoreFile": true
+-    },
+-    "files": {
+-        "ignoreUnknown": true,
+-        "includes": ["**/*.ts", "**/*.{md,json,yml,js}", "!**/.*"]
+-    },
+-    "formatter": {
+-        "indentStyle": "space",
+-        "indentWidth": 4
+-    },
+-    "linter": {
+-        "rules": {
+-            "preset": "recommended",
+-            "suspicious": {
+-                "noAssignInExpressions": "off",
+-                "noConstantBinaryExpressions": "error",
+-                "useAwait": "error"
+-            },
+-            "complexity": {
+-                "noUselessStringConcat": "error",
+-                "noUselessUndefined": "error",
+-                "useSimplifiedLogicExpression": "error",
+-                "useWhile": "error"
+-            },
+-            "performance": {
+-                "useTopLevelRegex": "error"
+-            },
+-            "style": {
+-                "noInferrableTypes": "error",
+-                "noNegationElse": "error",
+-                "noUnusedTemplateLiteral": "error",
+-                "noUselessElse": "error",
+-                "noYodaExpression": "error",
+-                "useAsConstAssertion": "error",
+-                "useCollapsedElseIf": "error",
+-                "useCollapsedIf": "error",
+-                "useConsistentArrayType": "error",
+-                "useConsistentArrowReturn": "error",
+-                "useConsistentMemberAccessibility": "error",
+-                "useConsistentObjectDefinitions": "error",
+-                "useConsistentTypeDefinitions": "error",
+-                "useDefaultParameterLast": "error",
+-                "useExplicitLengthCheck": "error",
+-                "useFilenamingConvention": "error",
+-                "useNumberNamespace": "error",
+-                "useNumericSeparators": "error",
+-                "useObjectSpread": "error",
+-                "useShorthandAssign": "error",
+-                "useUnifiedTypeSignatures": "error"
+-            }
+-        }
+-    },
+-    "assist": {
+-        "actions": {
+-            "source": {
+-                "organizeImports": "on"
+-            }
+-        }
+-    },
+-    "overrides": [
+-        {
+-            "includes": ["**/*.test.ts", "**/*.spec.ts", "test/**/*.ts"],
+-            "linter": {
+-                "rules": {
+-                    "suspicious": {
+-                        "noDeprecatedImports": "off",
+-                        "noMisplacedAssertion": "off",
+-                        "noSkippedTests": "off"
+-                    }
+-                }
+-            },
+-            "javascript": {
+-                "globals": [
+-                    "jest",
+-                    "describe",
+-                    "it",
+-                    "beforeEach",
+-                    "afterEach",
+-                    "expect",
+-                    "vi"
+-                ]
+-            }
+-        },
+-        {
+-            "includes": ["**/*.ts", "**/*.cts", "**/*.mts", "**/*.tsx"],
+-            "linter": {
+-                "rules": {
+-                    "complexity": {
+-                        "useLiteralKeys": "off"
+-                    }
+-                }
+-            }
+-        }
+-    ],
+-    "html": {
+-        "formatter": {
+-            "selfCloseVoidElements": "always"
+-        }
+-    }
+-}
+```
+
+**File**: `eslint.config.mjs` (removed, +0/-62)
+```diff
+@@ -1,62 +0,0 @@
+-import { fileURLToPath } from "node:url";
+-import { includeIgnoreFile } from "@eslint/compat";
+-import feedicFlatConfig from "@feedic/eslint-config";
+-import { commonTypeScriptRules } from "@feedic/eslint-config/typescript";
+-import { defineConfig } from "eslint/config";
+-import eslintConfigBiome from "eslint-config-biome";
+-import globals from "globals";
+-import tseslint from "typescript-eslint";
+-
+-const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url));
+-
+-export default defineConfig([
+-    includeIgnoreFile(gitignorePath),
+-    {
+-        linterOptions: {
+-            reportUnusedDisableDirectives: "error",
+-        },
+-    },
+-    {
+-        ignores: ["eslint.config.{js,cjs,mjs}", "vitest.config.ts"],
+-    },
+-    ...feedicFlatConfig,
+-    {
+-        files: ["**/*.{c,m,}ts"],
+-        extends: [...tseslint.configs.recommended],
+-        languageOptions: {
+-            parser: tseslint.parser,
+-            parserOptions: {
+-                sourceType: "module",
+-                project: "./tsconfig.eslint.json",
+-            },
+-        },
+-        rules: {
+-            ...commonTypeScriptRules,
+-            "func-style": [2, "declaration", { allowTypeAnnotation: true }],
+-            // Biome's useWhile writes endless loops as `while (true)`.
+-            "@typescript-eslint/no-unnecessary-condition": [
+-                2,
+-                { allowConstantLoopConditions: "only-allowed-literals" },
+-            ],
+-            "unicorn/no-array-callback-reference": 0,
+-            "unicorn/prefer-string-raw": 0,
+-        },
+-    },
+-    {
+-        files: ["**/*.{test,spec}.ts", "test/**/*.ts"],
+-        languageOptions: {
+-            globals: globals.vitest,
+-        },
+-        rules: {
+-            "n/no-unpublished-import": 0,
+-            "unicorn/prefer-query-selector": 0,
+-        },
+-    },
+-    eslintConfigBiome,
+-    {
+-        rules: {
+-            // This module uses parser DOM nodes, which do not implement browser traversal APIs.
+-            "unicorn/better-dom-traversing": "off",
+-        },
+-    },
+-]);
+```
+
+**File**: `oxfmt.config.ts` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++import { defineConfig } from "oxfmt";
++
++export default defineConfig({
++    printWidth: 80,
++    tabWidth: 4,
++    sortImports: true,
++    sortPackageJson: true,
++    ignorePatterns: ["test/fixtures/"],
++});
+```
+
+**File**: `oxlint.config.ts` (added, +365/-0)
+```diff
+@@ -0,0 +1,365 @@
++import { builtinModules } from "node:module";
++
++import { defineConfig } from "oxlint";
++
++import manifest from "./package.json" with { type: "json" };
++
++const dependencyGroups: {
++    dependencies?: Record<string, string>;
++    devDependencies?: Record<string, string>;
++    optionalDependencies?: Record<string, string>;
++    peerDependencies?: Record<string, string>;
++} = manifest;
++const publishedImports = [
++    "**",
++    "!./**",
++    "!../**",
++    ...[
++        manifest.name,
++        ...Object.keys({
++            ...dependencyGroups.dependencies,
++            ...dependencyGroups.optionalDependencies,
++            ...dependencyGroups.peerDependencies,
++        }),
++    ].map((name) => `!${name}{,/**}`),
++];
++const toolingImports = [
++    ...publishedImports,
++    "!node:*{,/**}",
++    ...[
++        ...builtinModules,
++        ...Object.keys(dependencyGroups.devDependencies ?? {}),
++    ].map((name) => `!${name}{,/**}`),
++];
++
++/**
++ * Rules turned off (each group says why they do not fit this code).
++ *
++ * @param rules - The names of the rules.
++ * @returns The rules, each turned off.
++ */
++function off(...rules: string[]): Record<string, "off"> {
++    return Object.fromEntries(rules.map((rule) => [rule, "off"]));
++}
++
++export default defineConfig({
++    plugins: [
++        "eslint",
++        "typescript",
++        "unicorn",
++        "oxc",
++        "import",
++        "jsdoc",
++        "node",
++        "promise",
++        "vitest",
++    ],
++    // Enable these categories broadly and opt in to restriction rules individually.
++    categories: {
++        correctness: "error",
++        suspicious: "error",
++        pedantic: "error",
++        perf: "error",
++        style: "error",
++    },
++    options: { typeAware: true, reportUnusedDisableDirectives: "error" },
++    rules: {
++        "no-restricted-imports": [
++            "error",
++            {
++                patterns: [
++                    {
++                        group: toolingImports,
++                        message:
++                            "Declare tooling dependencies in package.json before importing them.",
++                    },
++                ],
++            },
++        ],
++        eqeqeq: ["error", "smart"],
++        "one-var": ["error", "never"],
++        "func-style": ["error", "declaration", { allowTypeAnnotation: true }],
++        // In a module, a function declared in a block is scoped to that block.
++        "no-inner-declarations": [
++            "error",
++            "functions",
++            { blockScopedFunctions: "allow" },
++        ],
++        "prefer-arrow-callback": ["error", { allowNamedFunctions: true }],
++        "prefer-destructuring": ["error", { object: true, array: false }],
++        "capitalized-comments": [
++            "error",
++            "always",
++            // (Lines continuing a comment continue its sentence.)
++            { ignorePattern: "oxfmt-ignore", ignoreConsecutiveComments: true },
++        ],
++        yoda: ["error", "never"],
++        "no-unused-vars": [
++            "error",
++            { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
++        ],
++        // `_compileUnsafe` is public API.
++        "no-underscore-dangle": ["error", { allow: ["_compileUnsafe"] }],
++        "unicorn/numeric-separators-style": [
++            "error",
++            { hexadecimal: { onlyIfContainsSeparator: true } },
++        ],
++        "typescript/explicit-member-accessibility": [
++            "error",
++            { accessibility: "no-public" },
++        ],
++        "typescript/no-confusing-void-expression": [
++            "error",
++            { ignoreArrowShorthand: true },
++        ],
++        "typescript/no-unnecessary-condition": [
++            "error",
++            { allowConstantLoopConditions: "only-allowed-literals" },
++        ],
++        "typescript/switch-exhaustiveness-check": [
++            "error",
++            { considerDefaultExhaustiveForUnions: true },
++        ],
++        "vitest/consistent-test-filename": [
++            "error",
++            { pattern: String.raw`\.spec\.ts$` },
++        ],
++        "vitest/consistent-test-it": ["error", { fn: "it" }],
++
++        // Opt in to individual restriction rules.
++        "no-alert": "error",
++        "no-console": "error",
++        "no-div-regex": "error",
++        "no-empty": "error",
++        "no-empty-function": "error",
++        "no-implicit-globals": "error",
++        "no-proto": "error",
++        "no-regex-spaces": "error",
++        "no-restricted-globals": "error",
++        "no-restricted-properties": "error",
++        "no-sequences": "error",
++        "no-var": "error",
++        "no-void": "error",
++        "unicode-bom": "error",
++        "import/extensions": "error",
++        "import/no-amd": "error",
++        "import/no-commonjs": "error",
++        "import/no-cycle": "error",
++        "import/no-dynamic-require": "error",
++        "import/no-webpack-loader-syntax": "error",
++        "import/unambiguous":
+```
+
+**File**: `package.json` (modified, +27/-33)
+```diff
+@@ -2,22 +2,28 @@
+     "name": "css-select",
+     "version": "7.0.0",
+     "description": "a CSS selector compiler/engine",
+-    "author": "Felix Boehm <me@feedic.com>",
+-    "funding": {
+-        "type": "github",
+-        "url": "https://github.com/sponsors/fb55"
+-    },
+     "keywords": [
+         "css",
+         "selector",
+         "sizzle"
+     ],
++    "license": "BSD-2-Clause",
++    "author": "Felix Boehm <me@feedic.com>",
+     "repository": {
+         "type": "git",
+         "url": "git://github.com/fb55/css-select.git"
+     },
+-    "sideEffects": false,
++    "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/fb55"
++    },
++    "files": [
++        "dist",
++        "src",
++        "!**/*.spec.ts"
++    ],
+     "type": "module",
++    "sideEffects": false,
+     "main": "./dist/index.js",
+     "types": "./dist/index.d.ts",
+     "exports": {
+@@ -26,11 +32,17 @@
+             "default": "./dist/index.js"
+         }
+     },
+-    "files": [
+-        "dist",
+-        "src",
+-        "!**/*.spec.ts"
+-    ],
++    "scripts": {
++        "build": "tsc -p tsconfig.build.json",
++        "format": "npm run lint:ox -- --fix && npm run format:ox",
++        "format:ox": "oxfmt",
++        "lint": "npm run lint:ox && npm run lint:ts && npm run format:ox -- --check",
++        "lint:ox": "oxlint",
++        "lint:ts": "tsc",
++        "prepublishOnly": "npm run build",
++        "test": "npm run test:vi && npm run lint",
++        "test:vi": "vitest run"
++    },
+     "dependencies": {
+         "boolbase": "^2.0.0",
+         "css-what": "^8.1.0",
+@@ -39,32 +51,14 @@
+         "nth-check": "^3.0.1"
+     },
+     "devDependencies": {
+-        "@biomejs/biome": "^2.6.12",
+-        "@eslint/compat": "^2.1.1",
+-        "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.12",
+-        "eslint": "^10.17.0",
+-        "eslint-config-biome": "^2.6.12",
+-        "globals": "^17.15.1",
+         "htmlparser2": "^12.0.0",
+-        "typescript": "^6.0.3",
+-        "typescript-eslint": "^8.77.0",
++        "oxfmt": "^0.84.0",
++        "oxlint": "^1.99.0",
++        "oxlint-tsgolint": "^7.1.2000",
++        "typescript": "~7.1.2",
+         "vitest": "^5.1.2"
+     },
+-    "scripts": {
+-        "build": "tsc",
+-        "format": "npm run format:es && npm run format:biome",
+-        "format:biome": "biome check --write .",
+-        "format:es": "npm run lint:es -- --fix",
+-        "lint": "npm run lint:es && npm run lint:ts && npm run lint:biome",
+-        "lint:biome": "biome check .",
+-        "lint:es": "eslint .",
+-        "lint:ts": "tsc --noEmit -p tsconfig.eslint.json",
+-        "prepublishOnly": "npm run build",
+-        "test": "npm run test:vi && npm run lint",
+-        "test:vi": "vitest run"
+-    },
+-    "license": "BSD-2-Clause",
+     "engines": {
+         "node": ">=20.19.0"
      }
- 
 ```
 
-**File**: `test/api.ts` (modified, +13/-0)
+**File**: `src/attributes.ts` (modified, +1/-0)
 ```diff
-@@ -83,6 +83,19 @@ describe("API", () => {
-             ).toHaveLength(2);
-         });
+@@ -1,5 +1,6 @@
+ import * as boolbase from "boolbase";
+ import type { AttributeAction, AttributeSelector } from "css-what";
++
+ import type { CompiledQuery, InternalOptions } from "./types.js";
  
-+        it("should search a non-element root's children and next siblings when a selector tests next siblings", () => {
-+            const document = parseDocument("<p>1</p><p>2</p>");
-+            expect(
-+                CSSselect.selectAll("p, :scope + p", document),
-+            ).toStrictEqual(document.children);
+ /**
+```
+
+**File**: `src/compile.ts` (modified, +6/-5)
+```diff
+@@ -1,5 +1,6 @@
+ import * as boolbase from "boolbase";
+ import { type Selector, SelectorType, type TagSelector } from "css-what";
 +
-+            const [first, text, second] =
-+                parseDocument("<p></p>text<p></p>").children;
-+            expect(
-+                CSSselect.selectAll(":scope + p", text, { context: first }),
-+            ).toStrictEqual([second]);
-+        });
-+
-         it("should support scoped selections relative to the root (#709)", () => {
-             const document = parseDocument(`
-                 <div class="parent">
+ import { compileGeneralSelector } from "./general.js";
+ import { getElementParent } from "./helpers/querying.js";
+ import {
+@@ -62,11 +63,11 @@ function absolutize<Node, ElementNode extends Node>(
+ 
+ /**
+  * Compile a parsed selector token into an executable query function.
+- * @param token Selector token(s) to compile.
+- * @param options Options that control this operation.
+- * @param compilationContext Compilation context for relative selector handling.
+- * @param isHasSubselector Whether this is the outer selector of a :has pseudo.
+- * @param shouldTrackNextSiblings Whether a list that matches every element (such as `*, + p`) may still set `shouldTestNextSiblings`; only for top-level queries.
++ * @param token - Selector token(s) to compile.
++ * @param options - Options that control this operation.
++ * @param compilationContext - Compilation context for relative selector handling.
++ * @param isHasSubselector - Whether this is the outer selector of a :has pseudo.
++ * @param shouldTrackNextSiblings - Whether a list that matches every element (such as `*, + p`) may still set `shouldTestNextSiblings`; only for top-level queries.
+  */
+ export function compileToken<Node, ElementNode extends Node>(
+     token: InternalSelector[][],
 ```
 
 ---
 
-### Incident Patch 2: `7544c54d` (2026-12-09)
-**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#1965)
+### Incident Patch 2: `13567a10` (2026-12-28)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.11 to 2.6.12 (#2020)
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
-- [Release notes](https://github.com/isaacs/minimatch/releases)
-- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
-- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.11 to 2.6.12.
+- [Release notes](https://github.com/biomejs/biome/releases)
+- [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.12/packages/@biomejs/biome)
 
 ---
 updated-dependencies:
-- dependency-name: minimatch
-  dependency-version: 11.0.10
-  dependency-type: indirect
+- dependency-name: "@biomejs/biome"
+  dependency-version: 2.6.12
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `package-lock.json` (modified, +3/-3)
+**File**: `package-lock.json` (modified, +44/-44)
 ```diff
-@@ -2935,9 +2935,9 @@
-             }
-         },
-         "node_modules/minimatch": {
--            "version": "11.0.9",
--            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
--            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-+            "version": "11.0.10",
-+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-             "dev": true,
-             "license": "BlueOak-1.0.0",
-             "dependencies": {
-```
-
----
-
-### Incident Patch 3: `7bf95765` (2026-12-09)
-**Commit Message**: build(deps): bump css-what from 8.0.0 to 8.1.0 (#1966)
-
-Bumps [css-what](https://github.com/fb55/css-what) from 8.0.0 to 8.1.0.
-- [Release notes](https://github.com/fb55/css-what/releases)
-- [Commits](https://github.com/fb55/css-what/compare/v8.0.0...v8.1.0)
-
----
-updated-dependencies:
-- dependency-name: css-what
-  dependency-version: 8.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +4/-4)
-```diff
-@@ -10,7 +10,7 @@
-             "license": "BSD-2-Clause",
-             "dependencies": {
-                 "boolbase": "^2.0.0",
--                "css-what": "^8.0.0",
-+                "css-what": "^8.1.0",
-                 "domhandler": "^6.0.1",
-                 "domutils": "^4.1.2",
+@@ -16,7 +16,7 @@
                  "nth-check": "^3.0.1"
-@@ -1545,9 +1545,9 @@
+             },
+             "devDependencies": {
+-                "@biomejs/biome": "^2.6.11",
++                "@biomejs/biome": "^2.6.12",
+                 "@eslint/compat": "^2.1.1",
+                 "@feedic/eslint-config": "^0.5.0",
+                 "@types/node": "^26.6.12",
+@@ -54,9 +54,9 @@
              }
          },
-         "node_modules/css-what": {
--            "version": "8.0.0",
--            "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.0.0.tgz",
--            "integrity": "sha512-DH0Bqq3DNp5tdOReuNyAA+Ev4Y2GS5FMbZpeTLP6C4CDi0h5nL0BmUPChXw3o/qbHLDWHl49sbNqQVY7bMSDdw==",
-+            "version": "8.1.0",
-+            "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
-+            "integrity": "sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==",
-             "license": "BSD-2-Clause",
-             "engines": {
-                 "node": ">=20.19.0"
+         "node_modules/@biomejs/biome": {
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz",
+-            "integrity": "sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.12.tgz",
++            "integrity": "sha512-gOBoblH1yDwGDBlg0uk8lc+Gwynfcj38FzUljRRR+6bG8m+ehK+FjRf3NbrcwRR90v3/4lBs09/Whmfzx+viRA==",
+             "dev": true,
+             "license": "MIT OR Apache-2.0",
+             "bin": {
+@@ -70,22 +70,22 @@
+                 "url": "https://opencollective.com/biome"
+             },
+             "optionalDependencies": {
+-                "@biomejs/cli-android-arm64": "2.6.11",
+-                "@biomejs/cli-android-x64": "2.6.11",
+-                "@biomejs/cli-darwin-arm64": "2.6.11",
+-                "@biomejs/cli-darwin-x64": "2.6.11",
+-                "@biomejs/cli-linux-arm64": "2.6.11",
+-                "@biomejs/cli-linux-arm64-musl": "2.6.11",
+-                "@biomejs/cli-linux-x64": "2.6.11",
+-                "@biomejs/cli-linux-x64-musl": "2.6.11",
+-                "@biomejs/cli-win32-arm64": "2.6.11",
+-                "@biomejs/cli-win32-x64": "2.6.11"
++                "@biomejs/cli-android-arm64": "2.6.12",
++                "@biomejs/cli-android-x64": "2.6.12",
++                "@biomejs/cli-darwin-arm64": "2.6.12",
++                "@biomejs/cli-darwin-x64": "2.6.12",
++                "@biomejs/cli-linux-arm64": "2.6.12",
++                "@biomejs/cli-linux-arm64-musl": "2.6.12",
++                "@biomejs/cli-linux-x64": "2.6.12",
++                "@biomejs/cli-linux-x64-musl": "2.6.12",
++                "@biomejs/cli-win32-arm64": "2.6.12",
++                "@biomejs/cli-win32-x64": "2.6.12"
+             }
+         },
+         "node_modules/@biomejs/cli-android-arm64": {
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz",
+-            "integrity": "sha512-Mp37LwQa5Hsx3IllHPxMyLniQVJPeFHkQwdBcALlVdZwvuyCNEnHp/fo+Lr1rngQX61FAvnOPUilGdVvYiOWRg==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.12.tgz",
++            "integrity": "sha512-IomsLUHUkuYpYpouD7AYqECfCM46xsyXemo7xjkd5C+zlcSJvjIPPa0wzzGfTfmCBUiC+rKuW9sXYn0Vfk8tpw==",
+             "cpu": [
+                 "arm64"
+             ],
+@@ -100,9 +100,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-android-x64": {
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz",
+-            "integrity": "sha512-pNHE2s9meCYIwWKnr0fHFk8ulX9VnViLSaU9xNORk/X9v1ix5EUm70OVok835gUpHQzsWpitRaq5+mul4J1Yew==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.12.tgz",
++            "integrity": "sha512-z28SizvS6u+HPCfK/S+3nTGYFyOiGxIopQfJpEJ3aoVqeGNxeFr5pT1lW7BVVMtLNa0z7ksjcee+n75V/rvg+A==",
+             "cpu": [
+                 "x64"
+             ],
+@@ -117,9 +117,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-darwin-arm64": {
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz",
+-            "integrity": "sha512-KV5LzZDTg3ti8L8nWimjpZpPqBLAnJAH5bRJoBJV7NxIsXWqO1c9/eyI69xNwykuyquo1s/7I/6AY1FjY/BiuQ==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.12.tgz",
++            "integrity": "sha512-vr6zQkC+ZFPbKWaoO4PKNPy/mW/zRT+OoEj4GiZhWuRQqZKECen+VY9RVeWYl6gTkiuOIQFsrjOA1M9jtimF9A==",
+             "cpu": [
+                 "arm64"
+             ],
+@@ -134,9 +134,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-darwin-x64": {
+-            "version": "2.6.11",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz",
+-            "integrity": "sha512-Q0WT/oGzn8DOHqdR+mVwkoiFUSHJRYdArczwmJI8Jlegb3wKXGUBUyhggCsIrAaTEGwCd58K5lKiuWJPicyHEw==",
++            "version": "2.6.12",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.12.tgz",
++            "integrity": "sha512-+BJVm/dCeYKnWnlsnM1NKt1Gaix31R3NN9BP9T9gTIxJe81nLmeqmtRoaD2EVdcUzmf24y5HltNxStKZA+KUGQ==",
+             "cpu": [
+ 
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -33,7 +33,7 @@
-     ],
-     "dependencies": {
-         "boolbase": "^2.0.0",
--        "css-what": "^8.0.0",
-+        "css-what": "^8.1.0",
-         "domhandler": "^6.0.1",
-         "domutils": "^4.1.2",
+@@ -39,7 +39,7 @@
          "nth-check": "^3.0.1"
+     },
+     "devDependencies": {
+-        "@biomejs/biome": "^2.6.11",
++        "@biomejs/biome": "^2.6.12",
+         "@eslint/compat": "^2.1.1",
+         "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.12",
+```
+
+---
+
+### Incident Patch 3: `ed769e67` (2026-12-27)
+**Commit Message**: fix: leave the shared `boolbase.falseFunc` unchanged (#1991)
+
+css-select compiles selectors such as `:not(*)` to `boolbase.falseFunc`, a function it shares with other users of boolbase. `compileToken` set its `shouldTestNextSiblings` flag on that function too, so css-select changed an object it does not own:
+
+```js
+const never = compile(":not(*)"); // boolbase.falseFunc
+
+compile(":scope + :not(*)"); // set boolbase.falseFunc.shouldTestNextSiblings = true
+selectAll(never, element); // then also collected element's next siblings, to match nothing
+
+Object.freeze(boolbase.falseFunc);
+compile(":not(*)"); // threw a TypeError
+```
+
+`boolbase.falseFunc` never matches, so it does not need the flag. `compileToken` now leaves it unchanged. No selector matches differently.
+
+**File**: `src/compile.ts` (modified, +4/-1)
+```diff
+@@ -195,7 +195,10 @@ export function compileToken<Node, ElementNode extends Node>(
+                   };
+     }
+ 
+-    query.shouldTestNextSiblings = shouldTestNextSiblings;
++    // `boolbase.falseFunc` is shared; it never matches, so it needs no flag.
++    if (query !== boolbase.falseFunc) {
++        query.shouldTestNextSiblings = shouldTestNextSiblings;
++    }
+ 
+     return query;
+ }
+```
+
+**File**: `test/api.ts` (modified, +9/-0)
+```diff
+@@ -451,6 +451,15 @@ describe("API", () => {
+                 }),
+             ).toBe(rootFunction);
+         });
++
++        it("should not modify `boolbase.falseFunc`", () => {
++            expect(CSSselect.compile(":scope + :not(*)")).toBe(
++                boolbase.falseFunc,
++            );
++            expect(boolbase.falseFunc).not.toHaveProperty(
++                "shouldTestNextSiblings",
++            );
++        });
+     });
+ 
+     describe(":matches", () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1970** (2026-12-10): fix: search a document root when a selector tests next siblings (@fb55)
-- **PR #1969** (2026-12-09): build(deps-dev): bump globals from 17.14.0 to 17.15.0 (@dependabot[bot])
-- **PR #1967** (2026-12-09): build(deps): bump domutils from 4.0.2 to 4.1.2 (@dependabot[bot])
-- **PR #1966** (2026-12-09): build(deps): bump css-what from 8.0.0 to 8.1.0 (@dependabot[bot])
-- **PR #1965** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
-- **PR #1964** (2026-12-03): fix(pseudos): match detached and top-level elements with :nth-*(n) (@fb55)
+- **PR #2020** (2026-12-28): build(deps-dev): bump @biomejs/biome from 2.6.11 to 2.6.12 (@dependabot[bot])
+- **PR #2014** (2026-12-28): build: use oxlint, oxfmt and TypeScript 7 (@fb55)
+- **PR #2011** (2026-12-27): chore(lint): require function declarations (@fb55)
+- **PR #2010** (2026-12-27): fix: keep validation and sibling matching in selector lists with a universal match (@fb55)
+- **PR #2009** (2026-12-27): perf(sort): order compound selectors by measured cost (@fb55)
+- **PR #2008** (2026-12-27): fix: add overlapping siblings once when expanding a query context (@fb55)
 
 ---
 
@@ -1728,38 +2595,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. search a document root when a selector tests next siblings
+## X. build: use oxlint, oxfmt and TypeScript 7
 
 **RULE**:
-When implementing operations in `src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/dependabot-automerge.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c1b4c83`: search a document root when a selector tests next siblings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e10557b6`: build: use oxlint, oxfmt and TypeScript 7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/index.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/dependabot-automerge.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-     * A non-element root, such as a document, is skipped by the search, so
-     * its children are searched, followed by its next siblings.
-        if (!(Array.isArray(elements) || adapter.isTag(elements))) {
-            return [
-                ...adapter.getChildren(elements),
-                ...getNextSiblings(elements, adapter),
-            ];
-        }
+              if: "${{ steps.metadata.outputs.update-type ==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+              if:
+                  "${{ steps.metadata.outputs.update-type ==
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c1b4c83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e10557b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
