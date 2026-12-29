@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T02:03:55.599Z",
+  "last_updated": "2026-12-29T02:24:13.425Z",
   "directives": [
     {
       "id": "CD-001",
@@ -196664,11 +196664,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-OSU5",
+      "id": "CD-1MCW",
       "directive_title": "daemon): build watcher index requests from file changes",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OSU5-daemon-build-watcher-index-requests-from-file-changes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1MCW-daemon-build-watcher-index-requests-from-file-changes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -200814,6 +200814,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-1JJN",
+      "directive_title": ":bookmark: Bump the Helm chart version to 53.7.0",
+      "source_repo": "kubeshark-kubeshark-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1JJN-bookmark-bump-the-helm-chart-version-to-53-7-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1BDL",
+      "directive_title": "open the link of an image which is part of a link",
+      "source_repo": "mikepenz/multiplatform-markdown-renderer",
+      "source_commit": "ba9bf652",
+      "staged_file": "11_INBOX/candidate-directives/CD-1BDL-open-the-link-of-an-image-which-is-part-of-a-link.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-1HLQ",
+      "directive_title": "image): open the link of an image which is part of a link",
+      "source_repo": "mikepenz-multiplatform-markdown-renderer-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1HLQ-image-open-the-link-of-an-image-which-is-part-of-a-link.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-FAF745",
+      "directive_title": ":bookmark: Bump the Helm chart version to 53.7.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubeshark-kubeshark",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FAF745--bookmark-bump-the-helm-chart-version-to.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-64F541",
+      "directive_title": "daemon): build watcher index requests from file changes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-64F541-daemon-build-watcher-index-requests-from.md",
+      "staged_date": "2026-12-29"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T02:03:56.142Z",
+  "last_updated": "2026-12-29T02:24:13.920Z",
   "total_records": 4959,
   "domains": {
     "A": {
@@ -10729,8 +10729,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "72d47ef6c63930f5b8f6e45d6288131281c8960a69f308c54e6f0795abe86f28",
-      "created_at": "2026-12-29T01:46:16.269Z"
+      "content_hash": "a6034f825d9e03c838330fdf07ba7c54e6704714a0faa75bc441530d717b5fdb",
+      "created_at": "2026-12-29T02:24:13.920Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -26463,8 +26463,8 @@
       "title": "Content & Information Intelligence: mikepenz/multiplatform-markdown-renderer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-content-information-intelligence-mikepe.md",
       "repository": "mikepenz/multiplatform-markdown-renderer",
-      "content_hash": "072e5a438c934769b41da75f584f22f211b3a595ef7746a21c828313b9230681",
-      "created_at": "2026-12-22T02:54:50.146Z"
+      "content_hash": "486892d301e0aa8bf0fe67d1e507778a1ae46dd8bb1b80f6e061838c21792037",
+      "created_at": "2026-12-29T02:23:59.680Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni",
@@ -26472,8 +26472,8 @@
       "title": "Content & Information Intelligence: mikepenz-multiplatform-markdown-renderer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-learnings-content-information-intellige.md",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
-      "content_hash": "def7a2c5ee7f080e2c8cc0cdf7b4206e8bfeda95f14b6d89dccc41b6ab52abee",
-      "created_at": "2026-12-22T02:54:59.192Z"
+      "content_hash": "145396d013cda3cb0d64c8707edbd64a1ef6f36bde0933b3364b7afdd611e870",
+      "created_at": "2026-12-29T02:24:07.771Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants",
@@ -75459,8 +75459,8 @@
       "title": "Architecture Intelligence: kubeshark/kubeshark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-architecture-intelligence-kubeshark-kubeshark-core-invariant.md",
       "repository": "kubeshark/kubeshark",
-      "content_hash": "976e135f3c12aab8156779014c950ff3022f0647dfa071e9fd26aaab1931aeb1",
-      "created_at": "2026-12-19T21:33:35.224Z"
+      "content_hash": "ec9f41c9801bdd17f782e3d641cae09d787520f81cfd92994ba3b83ec522b4ed",
+      "created_at": "2026-12-29T02:23:51.188Z"
     },
     "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
@@ -75486,8 +75486,8 @@
       "title": "Architecture Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-learnings-architecture-intelligence-kubeshark-kubeshark-lear.md",
       "repository": "kubeshark-kubeshark-learnings",
-      "content_hash": "744a7eb23621bf31c3e972f7adaa2e467956151cd4ccd834568602d213212fbe",
-      "created_at": "2026-12-19T21:33:40.197Z"
+      "content_hash": "0d27d400c4163d39b4a6f32aedb468a137d97b6796f95e1f0771e8de67c285bd",
+      "created_at": "2026-12-29T02:24:10.275Z"
     },
     "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants",

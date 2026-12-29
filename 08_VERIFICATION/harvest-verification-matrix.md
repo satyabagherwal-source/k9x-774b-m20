@@ -22484,3 +22484,5 @@
 | `CYCLE-20261229-AZUQ` | `2026-12-29T02:03:31.202Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16351` | Yes (`2b14aa26...`) |
 | `CYCLE-20261229-B1RA` | `2026-12-29T02:03:33.670Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16352` | Yes (`c6894677...`) |
 | `CYCLE-20261229-B63A` | `2026-12-29T02:03:39.286Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16353` | Yes (`d8b7bc84...`) |
+| `CYCLE-20261229-14EE` | `2026-12-29T02:23:50.150Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16354` | Yes (`505c1bcc...`) |
+| `CYCLE-20261229-1AYE` | `2026-12-29T02:23:58.646Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16355` | Yes (`5338df41...`) |

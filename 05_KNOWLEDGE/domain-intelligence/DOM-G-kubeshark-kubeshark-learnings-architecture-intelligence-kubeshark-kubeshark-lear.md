@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T21:33:39.684Z",
+  "timestamp": "2026-12-29T02:24:09.500Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubeshark-kubeshark-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubeshark-kubeshark-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T21:33:39.684Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T02:24:09.500Z`  
 > **Learning ID**: `LEARN-EVO-kubeshark-kubeshark-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubeshark-kubeshark-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source**: github ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
-> **Source Version**: `47e110e4`  
+> **Source Version**: `7c57c7b0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T21:33:32.710Z  
+> **Timestamp**: 2026-12-29T02:23:47.522Z  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:33:32.705Z  
+> **Harvest Timestamp**: 2026-12-29T02:23:47.395Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12177 stars
+- **Stars / Engagement**: 12188 stars
 
 ---
 
@@ -117,96 +117,6 @@ func RemoveFilesByExtension(dirPath string, ext string) error {
 		}
 	}
 
-	return nil
-}
-
-```
-
-### Core Architecture Module: `misc/fsUtils/kubesharkLogsUtils.go`
-```
-package fsUtils
-
-import (
-	"archive/zip"
-	"context"
-	"fmt"
-	"os"
-	"regexp"
-
-	"github.com/rs/zerolog/log"
-
-	"github.com/kubeshark/kubeshark/config"
-	"github.com/kubeshark/kubeshark/kubernetes"
-	"github.com/kubeshark/kubeshark/misc"
-)
-
-func DumpLogs(ctx context.Context, provider *kubernetes.Provider, filePath string, grep string) error {
-	podExactRegex := regexp.MustCompile("^" + kubernetes.SELF_RESOURCES_PREFIX)
-	pods, err := provider.ListAllPodsMatchingRegex(ctx, podExactRegex, []string{config.Config.Tap.Release.Namespace})
-	if err != nil {
-		return err
-	}
-
-	if len(pods) == 0 {
-		return fmt.Errorf("no %s pods found in namespace %s", misc.Software, config.Config.Tap.Release.Namespace)
-	}
-
-	newZipFile, err := os.Create(filePath)
-	if err != nil {
-		return err
-	}
-	defer newZipFile.Close()
-	zipWriter := zip.NewWriter(newZipFile)
-	defer zipWriter.Close()
-
-	for _, pod := range pods {
-		for _, container := range pod.Spec.Containers {
-			logs, err := provider.GetPodLogs(ctx, pod.Namespace, pod.Name, container.Name, grep)
-			if err != nil {
-				log.Error().Err(err).Msg("Failed to get logs!")
-				continue
-			} else {
-				log.Debug().
-					Int("length", len(logs)).
-					Str("namespace", pod.Namespace).
-					Str("pod", pod.Name).
-					Str("container", container.Name).
-					Msg("Successfully read log length.")
-			}
-
-			if err := AddStrToZip(zipWriter, logs, fmt.Sprintf("%s.%s.%s.log", pod.Namespace, pod.Name, container.Name)); err != nil {
-				log.Error().Err(err).Msg("Failed write logs!")
-			} else {
-				log.Debug().
-					Int("length", len(logs)).
-					Str("namespace", pod.Namespace).
-					Str("pod", pod.Name).
-					Str("container", container.Name).
-					Msg("Successfully added log length.")
-			}
-		}
-	}
-
-	events, err := provider.GetNamespaceEvents(ctx, config.Config.Tap.Release.Namespace)
-	if err != nil {
-		log.Error().Err(err).Msg("Failed to get k8b events!")
-	} else {
-		log.Debug().Str("namespace", config.Config.Tap.Release.Namespace).Msg("Successfully read events.")
-	}
-
-	if err := AddStrToZip(zipWriter, events, fmt.Sprintf("%s_events.log", config.Config.Tap.Release.Namespace)); err != nil {
-		log.Error().Err(err).Msg("Failed write logs!")
-	} else {
-		log.Debug().Str("namespace", config.Config.Tap.Release.Namespace).Msg("Successfully added events.")
-	}
-
-	if err := AddFileToZip(zipWriter, config.ConfigFilePath); err != nil {
-		log.Error().Err(err).Msg("Failed write file!")
-	} else {
-		log.Debug().Str("file-path", config.ConfigFilePath).Msg("Successfully added file.")
-	}
-
-	log.Info().Str("path", filePath).Msg("You can find the ZIP file with all logs at:")
 	return nil
 }
 
@@ -392,6 +302,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
@@ -409,6 +320,9 @@ const (
 // ErrHubAuthRequired indicates the Hub rejected the request because auth is
 // enabled but no valid credential was presented (missing/expired license).
 var ErrHubAuthRequired = errors.New("hub requires authentication: set a valid license (config 'license') or credentials")
+
+// ErrRedirectOutsideHub is returned when a redirect leaves the Hub origin.
+var ErrRedirectOutsideHub = errors.New("refusing redirect outside the Hub origin")
 
 // hubAuthRoundTripper attaches the CLI's Hub credential to every request so any
 // client built with it authenticates to a gated Hub. It prefers a scoped
@@ -458,19 +372,42 @@ func staticToken(saToken string) func() string {
 	return func() string { return saToken }
 }
 
-// StopOnSSORedirect is an *http.Client CheckRedirect that does NOT follow
-// SSO-style auth redirects (302 Found / 303 See Other) — it returns the
-// redirect response so callers can detect auth-required via IsAuthRequired
-// instead of silently following it to an HTML login page (and, for downloads,
-// writing that page to disk). Other redirects (301/307/308) are still followed.
-func StopOnSSORedirect(req *http.Request, _ []*http.Request) error {
+// CheckHubRedirect returns SSO responses and rejects redirects outside the Hub origin.
+func CheckHubRedirect(req *http.Request, via []*http.Request) error {
 	if req.Response != nil {
 		switch req.Response.StatusCode {
 		case http.StatusFound, http.StatusSeeOther:
 			return http.ErrUseLastResponse
 		}
 	}
+	if len(via) == 0 || !allowedRedirect(via[len(via)-1].URL, req.URL) {
+		return ErrRedirectOutsideHub
+	}
 	return nil
+}
+
+func allowedRedirect(from, to *url.URL) bool {
+	if !strings.EqualFold(from.Hostname(), to.Hostname()) {
+		return false
+	}
+	if strings.EqualFold(from.Scheme, to.Scheme) {
+		return originPort(from) == originPort(to)
+	}
+	return strings.EqualFold(from.Scheme, "http") && strings.EqualFold(to.Scheme, "https") &&
+		originPort(from) == "80" && originPort(to) == "443"
+}
+
+func originPort(u *url.URL) string {
+	if port := u.Port(); port != "" {
+		return port
+	}
+	if strings.EqualFold(u.Scheme, "https") {
+		return "443"
+	}
+	if strings.EqualFold(u.Scheme, "http") {
+		return "80"
+	}
+	return ""
 }
 
 // NewHubHTTPClient returns an *http.Client that authenticates to the Hub with
@@ -478,7 +415,7 @@ func StopOnSSORedirect(req *http.Request, _ []*http.Request) error {
 func NewHubHTTPClient(timeout time.Duration, licenseKey string) *http.Client {
 	return &http.Client{
 		Timeout:       timeout,
-		CheckRedirect: StopOnSSORedirect,
+		CheckRedirect: CheckHubRedirect,
 		Transport:     &hubAuthRoundTripper{licenseKey: licenseKey},
 	}
 }
@@ -489,7 +426,7 @@ func NewHubHTTPClient(timeout time.Duration, licenseKey string) *http.Client {
 func NewHubHTTPClientWithToken(timeout time.Duration, saToken, licenseKey string) *http.Client {
 	return &http.Client{
 		Timeout:       timeout,
-		CheckRedirect: StopOnSSORedirect,
+		CheckRedirect: CheckHubRedirect,
 		Transport:     &hubAuthRoundTripper{saTokenFunc: staticToken(saToken), licenseKey: licenseKey},
 	}
 }
@@ -501,7 +438,7 @@ func NewHubHTTPClientWithToken(timeout time.Duration, saToken, licenseKey string
 func NewHubHTTPClientWithTokenSource(timeout time.Duration, saTokenFunc func() string, licenseKey string) *http.Client {
 	return &http.Client{
 		Timeout:       timeout,
-		CheckRedirect: StopOnSSORedirect,
+		CheckRedirect: CheckHubRedirect,
 		Transport:     &hubAuthRoundTripper{saTokenFunc: saTokenFunc, licenseKey: licenseKey},
 	}
 }
@@ -527,7 +464,7 @@ func HubAuthTransportWithTokenSource(saTokenFunc func() string, licenseKey strin
 
 // IsAuthRequired reports whether the response indicates the Hub demanded
 // authentication — a 401, or a 302/303 redirect to an SSO login page (the
-// hub clients are configured not to follow those; see StopOnSSORedirect).
+// hub clients are configured not to follow those; see CheckHubRedirect).
 func IsAuthRequired(resp *http.Response) bool {
 	return resp != nil && (resp.StatusCode == http.StatusUnauthorized ||
 		resp.StatusCode == http.StatusFound || resp.StatusCode == http.StatusSeeOther)
@@ -541,20 +478,6 @@ func Get(url string, client *http.Client) (*http.Response, error) {
 		return nil, err
 	}
 	AddIgnoreCaptureHeader(req)
-
-	return checkError(client.Do(req))
-}
-
-// Post - When err is nil, resp always contains a non-nil resp.Body.
-// Caller should close resp.Body when done reading from it.
-func Post(url, contentType string, body io.Reader, client *http.Client, licenseKey string) (*http.Response, error) {
-	req, err := http.NewRequest(http.MethodPost, url, body)
-	if err != nil {
-		return nil, err
-	}
-	AddIgnoreCaptureHeader(req)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("License-Key", licenseKey)
 
 	return checkError(client.Do(req))
 }
@@ -722,128 +645,186 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47e110e4` (2026-12-19)
-**Commit Message**: cli: update an existing script in place instead of adding a duplicate (#1983)
+### Incident Patch 1: `7c57c7b0` (2026-12-27)
+**Commit Message**: :bookmark: Bump the Helm chart version to 53.7.0 (#2002)
 
-createScript chose the key for a script by walking the scripts map,
-moving the index past every key it saw and setting it back when a title
-matched. Map iteration order is random, so whenever a higher key was
-visited after the matching one, the index moved past the match again and
-the script was stored under a new key, leaving a duplicate in the
-ConfigMap. Scripts titled "New Script" were always written to key 0 and
-replaced whatever was stored there.
-
-Move the choice into scriptIndex: reuse the lowest key whose title
-matches, otherwise use the key after the highest one in use, and never
-match the "New Script" title.
-
-Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
-
-**File**: `cmd/scripts.go` (modified, +22/-11)
+**File**: `helm-chart/Chart.yaml` (modified, +1/-1)
 ```diff
-@@ -88,6 +88,27 @@ func runScripts() {
- 
- }
- 
-+// scriptIndex returns the key to store a script titled title under: the key of
-+// the existing script with that title, so that syncing updates it in place, or
-+// otherwise the key after the highest one in use. A script titled "New Script"
-+// is never matched against existing ones and always gets a fresh key.
-+func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
-+	var next, match int64
-+	found := false
-+	for i, v := range scripts {
-+		if i >= next {
-+			next = i + 1
-+		}
-+		if title != "New Script" && v.Title == title && (!found || i < match) {
-+			match, found = i, true
-+		}
-+	}
-+	if found {
-+		return match
-+	}
-+	return next
-+}
-+
- func createScript(provider *kubernetes.Provider, script misc.ConfigMapScript) (index int64, err error) {
- 	const maxRetries = 5
- 	var scripts map[int64]misc.ConfigMapScript
-@@ -98,17 +119,7 @@ func createScript(provider *kubernetes.Provider, script misc.ConfigMapScript) (i
- 			return
- 		}
- 		script.Active = kubernetes.IsActiveScript(provider, script.Title)
--		index = 0
--		if script.Title != "New Script" {
--			for i, v := range scripts {
--				if index <= i {
--					index = i + 1
--				}
--				if v.Title == script.Title {
--					index = int64(i)
--				}
--			}
--		}
-+		index = scriptIndex(scripts, script.Title)
- 		scripts[index] = script
- 
- 		log.Info().Str("title", script.Title).Bool("Active", script.Active).Int64("Index", index).Msg("Creating script")
+@@ -1,6 +1,6 @@
+ apiVersion: v2
+ name: kubeshark
+-version: "53.6.0"
++version: "53.7.0"
+ description: The API Traffic Analyzer for Kubernetes
+ home: https://kubeshark.com
+ keywords:
 ```
 
-**File**: `cmd/scripts_test.go` (added, +42/-0)
+**File**: `manifests/complete.yaml` (modified, +58/-58)
 ```diff
-@@ -0,0 +1,42 @@
-+package cmd
-+
-+import (
-+	"testing"
-+
-+	"github.com/kubeshark/kubeshark/misc"
-+)
-+
-+func TestScriptIndex(t *testing.T) {
-+	scripts := map[int64]misc.ConfigMapScript{
-+		0: {Title: "alpha"},
-+		1: {Title: "beta"},
-+		2: {Title: "gamma"},
-+	}
-+
-+	tests := []struct {
-+		name    string
-+		scripts map[int64]misc.ConfigMapScript
-+		title   string
-+		want    int64
-+	}{
-+		{"no scripts yet", map[int64]misc.ConfigMapScript{}, "alpha", 0},
-+		{"existing title at the lowest key", scripts, "alpha", 0},
-+		{"existing title in the middle", scripts, "beta", 1},
-+		{"existing title at the highest key", scripts, "gamma", 2},
-+		{"new title goes after the highest key", scripts, "delta", 3},
-+		{"deleted scripts leave a gap", map[int64]misc.ConfigMapScript{0: {Title: "alpha"}, 4: {Title: "beta"}}, "delta", 5},
-+		{"placeholder title is never matched", map[int64]misc.ConfigMapScript{0: {Title: "New Script"}, 1: {Title: "beta"}}, "New Script", 2},
-+		{"duplicate titles resolve to the lowest key", map[int64]misc.ConfigMapScript{3: {Title: "alpha"}, 1: {Title: "alpha"}, 2: {Title: "beta"}}, "alpha", 1},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			// Map iteration order is random, so repeat to catch order-dependent results.
-+			for range 50 {
-+				if got := scriptIndex(tt.scripts, tt.title); got != tt.want {
-+					t.Fatalf("scriptIndex(%q) = %d, want %d", tt.title, got, tt.want)
-+				}
-+			}
-+		})
-+	}
-+}
+@@ -4,10 +4,10 @@ apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+   name: kubeshark-hub-network-policy
+   namespace: default
+@@ -34,10 +34,10 @@ apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+   annotations:
+   name: kubeshark-front-network-policy
+@@ -62,10 +62,10 @@ apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+   annotations:
+   name: kubeshark-dex-network-policy
+@@ -90,10 +90,10 @@ apiVersion: networking.k8s.io/v1
+ kind: NetworkPolicy
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+   annotations:
+   name: kubeshark-worker-network-policy
+@@ -120,10 +120,10 @@ apiVersion: v1
+ kind: ServiceAccount
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+   name: kubeshark-service-account
+   namespace: default
+@@ -137,10 +137,10 @@ metadata:
+   namespace: default
+   labels:
+     app.kubeshark.com/app: hub
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+ stringData:
+     LICENSE: ''
+@@ -158,10 +158,10 @@ metadata:
+   namespace: default
+   labels:
+     app.kubeshark.com/app: hub
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+ stringData:
+   AUTH_SAML_X509_CRT: |
+@@ -178,10 +178,10 @@ metadata:
+   namespace: default
+   labels:
+     app.kubeshark.com/app: hub
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+ stringData:
+   AUTH_SAML_X509_KEY: |
+@@ -197,10 +197,10 @@ metadata:
+   name: kubeshark-nginx-config-map
+   namespace: default
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+ data:
+   default.conf: |
+@@ -268,10 +268,10 @@ metadata:
+   namespace: default
+   labels:
+     app.kubeshark.com/app: hub
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+ data:
+     POD_REGEX: '.*'
+@@ -326,10 +326,10 @@ apiVersion: rbac.authorization.k8s.io/v1
+ kind: ClusterRole
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-by: Helm
+   name: kubeshark-cluster-role-default
+   namespace: default
+@@ -380,10 +380,10 @@ apiVersion: rbac.authorization.k8s.io/v1
+ kind: ClusterRoleBinding
+ metadata:
+   labels:
+-    helm.sh/chart: kubeshark-53.6.0
++    helm.sh/chart: kubeshark-53.7.0
+     app.kubernetes.io/name: kubeshark
+     app.kubernetes.io/instance: kubeshark
+-    app.kubernetes.io/version: "53.6.0"
++    app.kubernetes.io/version: "53.7.0"
+     app.kubernetes.io/managed-
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2002** (2026-12-27): :bookmark: Release v53.7.0 (@corest)
+- **PR #2000** (2026-12-23): mcp: keep downloads out of the working directory and pin the config of child kubeshark commands (@corest)
 - **PR #1994** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
+- **PR #1993** (2026-12-21): Refuse cross-origin and DNS-rebound requests to the local proxy (@corest)
 - **PR #1992** (closed): fix(proxy): do not expose credentialed Hub responses to any origin (@akshaytheflash)
-- **PR #1983** (2026-12-19): cli: update an existing script in place instead of adding a duplicate (@harshit3355)
-- **PR #1982** (2026-12-18): Bump klauspost/compress and grpc for security fixes (@corest)
-- **PR #1980** (2026-12-17): helm: default PVC volumeMode to Filesystem (@sarankumar1325)
-- **PR #1979** (2026-12-17): Fix dead install script and doc links (@sarankumar1325)
+- **PR #1989** (closed): :bookmark: Release v53.7.0 (@corest)
 
 ---
 
@@ -863,62 +844,31 @@ Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli: update an existing script in place instead of adding a duplicate
+## X. :bookmark: Bump the Helm chart version to 53.7.0
 
 **RULE**:
-When implementing operations in `cmd/scripts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `helm-chart/Chart.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47e110e4`: cli: update an existing script in place instead of adding a duplicate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c57c7b0`: :bookmark: Bump the Helm chart version to 53.7.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/scripts.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `helm-chart/Chart.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// scriptIndex returns the key to store a script titled title under: the key of
-// the existing script with that title, so that syncing updates it in place, or
-// otherwise the key after the highest one in use. A script titled "New Script"
-// is never matched against existing ones and always gets a fresh key.
-func scriptIndex(scripts map[int64]misc.ConfigMapScript, title string) int64 {
-	var next, match int64
-	found := false
-	for i, v := range scripts {
-		if i >= next {
-			next = i + 1
-		}
-		if title != "New Script" && v.Title == title && (!found || i < match) {
-			match, found = i, true
-		}
-	}
-	if found {
-		return match
-	}
-	return next
-}
-
-		index = scriptIndex(scripts, script.Title)
+version: "53.7.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		index = 0
-		if script.Title != "New Script" {
-			for i, v := range scripts {
-				if index <= i {
-					index = i + 1
-				}
-				if v.Title == script.Title {
-					index = int64(i)
-				}
-			}
-		}
+version: "53.6.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47e110e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c57c7b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

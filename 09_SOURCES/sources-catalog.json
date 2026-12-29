@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "b0543976",
+    "sourceVersion": "7c57c7b0",
     "license": "Apache-2.0",
-    "contentHash": "7016e90da597f5228d6498645f9edda2a5b9af06695219602295f4e298c82613",
-    "lastHarvestedAt": "2026-12-24T19:08:30.595Z",
+    "contentHash": "505c1bcc19e145b90d9ebe88fd509ae2da312a7efc2b10a1956e9ea9121401a0",
+    "lastHarvestedAt": "2026-12-29T02:23:50.156Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {
@@ -8833,10 +8833,10 @@
     "repository": "mikepenz/multiplatform-markdown-renderer",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/multiplatform-markdown-renderer",
-    "sourceVersion": "b179b6c7",
+    "sourceVersion": "ba9bf652",
     "license": "Apache-2.0",
-    "contentHash": "abbee01b952c7b895dee3caff7f658e93f31e52b108c6bedadbadaf2e2233207",
-    "lastHarvestedAt": "2026-12-22T02:54:49.198Z",
+    "contentHash": "5338df41059aa77f8cf8d35462dabc1351d930a5e1765f8e521620a359794040",
+    "lastHarvestedAt": "2026-12-29T02:23:58.653Z",
     "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer"
   },
   "kamgurgul-cpu-info": {

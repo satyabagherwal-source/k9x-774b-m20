@@ -22517,3 +22517,5 @@ Every entry in this ledger must capture:
 | `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `748bd0bb` | Multi-dimensional audit evidence | 2026-12-29T02:03:31.210Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `fbea5e43` | Multi-dimensional audit evidence | 2026-12-29T02:03:33.678Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `469e503d` | Multi-dimensional audit evidence | 2026-12-29T02:03:39.294Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `7c57c7b0` | Multi-dimensional audit evidence | 2026-12-29T02:23:50.156Z |
+| `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `ba9bf652` | Multi-dimensional audit evidence | 2026-12-29T02:23:58.653Z |

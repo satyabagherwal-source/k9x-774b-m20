@@ -76,8 +76,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T02:03:43.828Z",
-    "lastVerified": "2026-12-29T02:03:43.828Z",
+    "lastChecked": "2026-12-29T02:24:03.049Z",
+    "lastVerified": "2026-12-29T02:24:03.049Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -237,9 +237,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T01:10:36.609Z",
+    "lastChecked": "2026-12-29T02:23:35.682Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T01:10:36.609Z"
+    "lastVerified": "2026-12-29T02:23:35.682Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2131,9 +2131,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-28T18:32:07.005Z",
+    "lastChecked": "2026-12-29T02:23:30.562Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-28T18:32:07.005Z"
+    "lastVerified": "2026-12-29T02:23:30.562Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3380,9 +3380,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-27T00:51:06.661Z",
+    "lastChecked": "2026-12-29T02:23:20.902Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-27T00:51:06.661Z"
+    "lastVerified": "2026-12-29T02:23:20.902Z"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -5467,9 +5467,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-27T11:23:02.632Z",
+    "lastChecked": "2026-12-29T02:23:33.034Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-27T11:23:02.632Z"
+    "lastVerified": "2026-12-29T02:23:33.034Z"
   },
   "u-root-u-root": {
     "name": "u-root/u-root",
@@ -6148,11 +6148,21 @@
     "lastVerified": "2026-12-27T17:42:33.507Z"
   },
   "kubeshark-kubeshark": {
-    "name": "kubeshark",
+    "name": "kubeshark/kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
-    "lastChecked": "2026-12-27T17:42:35.477Z",
-    "revisionIdentifier": "b0543976",
-    "lastVerified": "2026-12-27T17:42:35.477Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T02:23:47.395Z",
+    "lastVerified": "2026-12-29T02:23:47.395Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubeshark-kubeshark",
+    "contentHash": "505c1bcc19e145b90d9ebe88fd509ae2da312a7efc2b10a1956e9ea9121401a0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vespa-engine-vespa": {
     "name": "vespa",
@@ -9580,5 +9590,29 @@
     "lastChecked": "2026-12-29T02:03:14.628Z",
     "revisionIdentifier": "9cdc4556",
     "lastVerified": "2026-12-29T02:03:14.628Z"
+  },
+  "sundios-seo-dashboard": {
+    "name": "SEO-Dashboard",
+    "officialUrl": "https://github.com/sundios/SEO-Dashboard",
+    "lastChecked": "2026-12-29T02:23:22.986Z",
+    "revisionIdentifier": "8ca76eb6",
+    "lastVerified": "2026-12-29T02:23:22.986Z"
+  },
+  "mikepenz-multiplatform-markdown-renderer": {
+    "name": "mikepenz/multiplatform-markdown-renderer",
+    "officialUrl": "https://github.com/mikepenz/multiplatform-markdown-renderer",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-29T02:23:56.022Z",
+    "lastVerified": "2026-12-29T02:23:56.022Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
+    "contentHash": "5338df41059aa77f8cf8d35462dabc1351d930a5e1765f8e521620a359794040",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

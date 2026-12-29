@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T02:03:39.302Z",
-  "total_cycles_completed": 21086,
-  "total_learnings_persisted": 21086,
-  "total_rules_promoted": 17686,
+  "last_updated": "2026-12-29T02:23:58.662Z",
+  "total_cycles_completed": 21088,
+  "total_learnings_persisted": 21088,
+  "total_rules_promoted": 17688,
   "history": [
-    {
-      "timestamp": "2026-12-27T23:03:16.755Z",
-      "repository": "Qwen/Qwen3-4B",
-      "learningId": "learn-huggingface-qwen-qwen3-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T23:03:24.336Z",
-      "repository": "linkwarden/linkwarden",
-      "learningId": "learn-github-linkwarden-linkwarden",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T23:17:33.563Z",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-29T02:03:39.302Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T02:23:50.165Z",
+      "repository": "kubeshark/kubeshark",
+      "learningId": "learn-github-kubeshark-kubeshark",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T02:23:58.662Z",
+      "repository": "mikepenz/multiplatform-markdown-renderer",
+      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
