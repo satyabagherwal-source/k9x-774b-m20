@@ -22618,3 +22618,5 @@ Every entry in this ledger must capture:
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `4ee95958` | Multi-dimensional audit evidence | 2026-12-29T13:54:15.596Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `389010e6` | Multi-dimensional audit evidence | 2026-12-29T13:54:20.057Z |
 | `learn-dom-d-616131b8` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T13:55:04.582Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `87a313b3` | Multi-dimensional audit evidence | 2026-12-29T14:37:40.352Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `a7d16a80` | Multi-dimensional audit evidence | 2026-12-29T14:37:57.105Z |

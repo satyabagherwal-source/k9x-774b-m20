@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T14:18:53.716Z",
+  "last_updated": "2026-12-29T14:38:07.701Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-ZBMZ",
+      "id": "CD-9BIV",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "chrispybacon-dev-dockflare-learnings",
+      "source_repo": "yvgude-lean-ctx-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZBMZ-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9BIV-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-27",
+      "date_staged": "2026-12-29",
       "domain_letter": "D"
     },
     {
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-XIJ7",
+      "id": "CD-9FF9",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-XIJ7-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9FF9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
@@ -202823,6 +202823,66 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1C93AC-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-8UCJ",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "yvgude/lean-ctx",
+      "source_commit": "87a313b3",
+      "date_staged": "2026-12-29",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-yvgude-lean-ctx",
+      "candidateDomain": "D",
+      "candidateDomainName": "Research & Knowledge Intelligence",
+      "secondaryDomains": [
+        "K"
+      ],
+      "classificationConfidence": 0.1,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-97JQ",
+      "directive_title": "bump MSRV to 1.101, set trim-paths and install.profile",
+      "source_repo": "dathere/qsv",
+      "source_commit": "a7d16a80",
+      "staged_file": "11_INBOX/candidate-directives/CD-97JQ-bump-msrv-to-1-101-set-trim-paths-and-install-profile.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F312DD",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yvgude-lean-ctx",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F312DD-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-9DV1",
+      "directive_title": "build: bump MSRV to 1.101, set trim-paths and install.profile",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9DV1-build-bump-msrv-to-1-101-set-trim-paths-and-install-profile.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D69DDE",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D69DDE-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-29"
     }
   ]

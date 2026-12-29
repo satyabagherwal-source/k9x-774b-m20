@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T14:18:54.664Z",
+  "last_updated": "2026-12-29T14:38:08.498Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42396,
+  "total_items": 42399,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "b1c09ff5",
-      "content_hash": "cee95ba8182372857b690d28ddb392fd260fe70b80d97926c3e2212145da6c2a",
+      "source_version": "a7d16a80",
+      "content_hash": "13154d7d8915fe181a817ff1558b378522f905c2cf561ef1a4c7f545fe00202b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T13:18:10.877Z"
+      "persisted_at": "2026-12-29T14:37:58.268Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "0675f9bab54a188c9e87195705f35f2da14a54240b91000a597b55f53274f436",
+      "content_hash": "d520b9cd1522acf623a9a232d8b8310a01855d2c565fd269cf073d2dff00e6d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T13:18:24.312Z"
+      "persisted_at": "2026-12-29T14:38:06.466Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224953,8 +224953,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "b1c09ff5",
-      "content_hash": "910f52f581fa8cdb2baa65509881283680ee08571ad600ecaef68c559950de37",
+      "source_version": "a7d16a80",
+      "content_hash": "893b4d41a153cb4817625932a271a7aae503264f5fd59306e59d4f34bd943ed4",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225652,6 +225652,11 @@
           "number": 16434,
           "title": "don't crash when the sample size is too large to allocate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16440,
+          "title": "bump MSRV to 1.101, set trim-paths and install.profile",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225659,7 +225664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T13:18:08.714Z",
+      "verified_at": "2026-12-29T14:37:56.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225801,8 +225806,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "63e2a9ba",
-      "content_hash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
+      "source_version": "87a313b3",
+      "content_hash": "5dac58ea5567298711d8b057a974f1361f53c91d8385f9e91c5203383c81ad22",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -225857,7 +225862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T13:43:23.208Z",
+      "verified_at": "2026-12-29T14:37:39.958Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225870,13 +225875,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZBMZ-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9BIV-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "chrispybacon-dev-dockflare-learnings",
+      "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3e1610bda3aac6e01a7c4298d9607b59584983acfa2728e7f19ecbea0cd1db5",
+      "content_hash": "6994c8782829676a895199555651a5bae3c6c29298529a0b4b14f39bd3420632",
       "domain_letter": "D",
-      "persisted_at": "2026-12-27T17:14:53.484Z"
+      "persisted_at": "2026-12-29T14:38:02.649Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -225909,10 +225914,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "63e2a9ba",
-      "content_hash": "a545402a4df9d783fc214613334edd83998aa9ca2482f1a47276154cc01f7ef7",
+      "source_version": "87a313b3",
+      "content_hash": "b53398e9080e8ca55ca81ce54b384347bbf962573e405182ab8a21878d8075bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T13:43:25.314Z"
+      "persisted_at": "2026-12-29T14:37:41.652Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -226793,9 +226798,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "18de5e80a1e7794124c9f9561ee1ac12bbe77a89d041bea4bcfac0997bf8fdf0",
+      "content_hash": "528d81340f090d97f1caabf5969c0d0acc0b9e3ecd58948583a165a29197af55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T13:43:45.125Z"
+      "persisted_at": "2026-12-29T14:38:03.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -227507,10 +227512,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "b1c09ff5",
-      "content_hash": "b57f961e9a1a6168c6f7aa8d5ba2d142ca68993d45d42d699244915fe81c064a",
+      "source_version": "a7d16a80",
+      "content_hash": "5f0fbd2873379ef5f9592faf55a68bb6a71f9892d008a27f33a27c47bc849250",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T13:18:10.398Z"
+      "persisted_at": "2026-12-29T14:37:57.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -227580,9 +227585,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b86a38c1ddba4faa937ab8eb2a30a5caa3ca33de90b7d4af47a50eb5ded48001",
+      "content_hash": "9f388082df120dadd7e561d852a2abf11c213b60ea08be5416ce19c17cce17b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T13:18:23.853Z"
+      "persisted_at": "2026-12-29T14:38:06.092Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -238607,9 +238612,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a48cceb4ac27f8d6331349102031b067621857d55ec8543ddddd2400b0915e15",
+      "content_hash": "e9d96cdd3a1264fe1422dc4e7e6189e791a7e79c8e1c40fbad0fddbee3b43fa5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T07:28:58.016Z"
+      "persisted_at": "2026-12-29T14:38:08.087Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -238619,9 +238624,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d2c1a29a14e66a181d6801e3e2970ab15ae619b7c47858a4bd988488c011262",
+      "content_hash": "d5b567d3194dbf80905c470dd4f25c5e5ed5a6d173bcd99dd5bdfdee62c065db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:28:58.385Z"
+      "persisted_at": "2026-12-29T14:38:08.498Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -356711,10 +356716,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "63e2a9ba",
-      "content_hash": "37f89d0442b053d0abc6d16b04e8dd04483592a795c529d4d6f841c76c6cfb30",
+      "source_version": "87a313b3",
+      "content_hash": "aa6f3bb9a80bdf8b9bb4299033f6c9e7ff2b47dd2a29bad13b9144bb7381493c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T13:43:24.905Z"
+      "persisted_at": "2026-12-29T14:37:41.239Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -356774,9 +356779,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "be071cc7386651fbb56f55a653565492ebba9ac944d992ea474fe50ad7999b38",
+      "content_hash": "e7090bd201bb27f86d202b0babb1e24fe6ee371246f496fcec6161dde9158792",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T13:43:44.689Z"
+      "persisted_at": "2026-12-29T14:38:02.989Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -466154,13 +466159,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XIJ7-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9FF9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "620de45df376c150648aedabbdd507d929642fbd365cd623fcc86b0129878555",
+      "content_hash": "dedd4d82dfa1394b7b108e213a0ff4f32f5f916ed159908fe92325f8c707b851",
       "domain_letter": "D",
-      "persisted_at": "2026-12-29T07:28:57.620Z"
+      "persisted_at": "2026-12-29T14:38:07.701Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -597947,6 +597952,44 @@
       "content_hash": "2881c6ffbe2691eeb5e236c1c5a741d0f7f2cfa9858ae539aebae4a6b609c306",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T13:54:27.233Z"
+    },
+    "rule-16440": {
+      "learning_id": "rule-16440",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16440,
+      "title": "bump MSRV to 1.101, set trim-paths and install.profile",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "a7d16a80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T14:37:56.600Z"
+    },
+    "candidate_directive-bump-msrv-to-1-101-set-trim-paths-and-install-profile": {
+      "item_id": "candidate_directive-bump-msrv-to-1-101-set-trim-paths-and-install-profile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-97JQ-bump-msrv-to-1-101-set-trim-paths-and-install-profile.md",
+      "title": "bump MSRV to 1.101, set trim-paths and install.profile",
+      "repository": "dathere/qsv",
+      "source_version": "a7d16a80",
+      "content_hash": "515c8502aea35d4c943687f33d74e82e38cf42a117f6d502faf59782bd6a65ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T14:37:57.495Z"
+    },
+    "candidate_directive-build-bump-msrv-to-1-101-set-trim-paths-and-install-profile": {
+      "item_id": "candidate_directive-build-bump-msrv-to-1-101-set-trim-paths-and-install-profile",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9DV1-build-bump-msrv-to-1-101-set-trim-paths-and-install-profile.md",
+      "title": "build: bump MSRV to 1.101, set trim-paths and install.profile",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f677c8ac18a01ac784d5b79dad2765ccc86efa3f2a80d075c3d3e60cd5b68e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T14:38:05.679Z"
     }
   },
   "ai-builder-brain": {

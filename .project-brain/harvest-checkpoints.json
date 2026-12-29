@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T13:54:20.068Z",
+  "last_updated": "2026-12-29T14:37:57.114Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "910f52f581fa8cdb2baa65509881283680ee08571ad600ecaef68c559950de37",
-      "verified_at": "2026-12-29T13:18:09.391Z",
+      "content_hash": "893b4d41a153cb4817625932a271a7aae503264f5fd59306e59d4f34bd943ed4",
+      "verified_at": "2026-12-29T14:37:57.113Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T13:18:09.391Z"
+      "last_updated": "2026-12-29T14:37:57.113Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "3f35f9e12b91fdcf9713dd121eba636068e07db5f7d4c6f42677366ee7d6437d",
-      "verified_at": "2026-12-27T13:43:23.898Z",
+      "content_hash": "5dac58ea5567298711d8b057a974f1361f53c91d8385f9e91c5203383c81ad22",
+      "verified_at": "2026-12-29T14:37:40.461Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T13:43:23.898Z"
+      "last_updated": "2026-12-29T14:37:40.461Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",

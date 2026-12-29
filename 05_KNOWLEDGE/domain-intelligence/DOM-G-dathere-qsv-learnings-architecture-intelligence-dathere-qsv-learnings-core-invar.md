@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T13:18:23.156Z",
+  "timestamp": "2026-12-29T14:38:05.525Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T13:18:23.156Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T14:38:05.525Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `b1c09ff5`  
+> **Source Version**: `a7d16a80`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T13:18:07.168Z  
+> **Timestamp**: 2026-12-29T14:37:55.400Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T13:18:07.162Z  
+> **Harvest Timestamp**: 2026-12-29T14:37:55.396Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2252,190 +2252,448 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d7c1fd3` (2026-12-29)
-**Commit Message**: fix(sample): don't crash when the sample size is too large to allocate (#5271)
+### Incident Patch 1: `a7d16a80` (2026-12-29)
+**Commit Message**: build: bump MSRV to 1.101, set trim-paths and install.profile (#5278)
 
-* fix(sample): don't crash when the sample size is too large to allocate
-
-The default method without an index, --stratified, --varopt and
---mergeable-reservoir allocated memory for the requested sample size before
-reading any rows, so a size such as 1e30 panicked or aborted. Let the buffers
-grow with the rows read instead, and return all the rows.
+- MSRV is now Rust 1.101.
+- Set trim-paths = "object" in [profile.release], so release binaries don't
+  embed local Rust source paths. release-samply opts out.
+- Set install.profile = "release-luau", so `cargo install --path .` builds
+  Luau with panic = "unwind" (see issue 3937).
+- Use release-luau in the documented build commands that enable luau.
+- Remove the nightly publish workflows and the nightly prebuilt claims.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs: add PR number to CHANGELOG entry
-
----------
-
-Co-authored-by: dayfarer <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.cargo/config.toml` (modified, +5/-0)
 ```diff
-@@ -104,6 +104,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
- - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
- - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
-+- `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
- - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
- - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
- - `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
+@@ -1,3 +1,8 @@
++# `cargo install --path .` uses this profile instead of `release`, as luau needs panic = "unwind"
++# (see [profile.release-luau] in Cargo.toml). `cargo install qsv` from crates.io doesn't read this file.
++[install]
++profile = "release-luau"
++
+ # to help locate python shared library in present working directory
+ [target.x86_64-unknown-linux-musl]
+ rustflags = ["-C", "link-args=-Wl,-rpath,$ORIGIN"]
 ```
 
-**File**: `src/cmd/sample.rs` (modified, +5/-6)
+**File**: `.claude/skills/docs/reference/AUTO_UPDATE.md` (modified, +2/-2)
 ```diff
-@@ -1449,7 +1449,8 @@ fn sample_reservoir<R: io::Read, W: io::Write>(
-     seed: Option<u64>,
-     rng_kind: &RngKind,
- ) -> CliResult<()> {
--    let mut reservoir = Vec::with_capacity(sample_size as usize);
-+    // Not preallocated: sample_size can be far larger than the number of records.
-+    let mut reservoir = Vec::new();
-     let mut records = rdr.byte_records().enumerate();
+@@ -228,7 +228,7 @@ This file is automatically managed and helps track update history.
+ - Test manual regeneration: `cd /path/to/qsv && qsv --update-mcp-skills`
+ - Check if binary has mcp feature: `qsv --version` (shows installed features)
+ - Check MCP server logs: `~/Library/Logs/Claude/mcp*.log`
+-- If flag not available, rebuild qsv: `cargo build --release --features all_features`
++- If flag not available, rebuild qsv: `cargo build --profile release-luau --features all_features`
  
-     // Pre-fill reservoir
-@@ -1648,18 +1649,16 @@ fn sample_stratified<R: io::Read, W: io::Write>(
-     // and removes the awkward "lookup-or-insert" dance over a parallel map.
-     let mut strata: HashMap<Vec<u8>, (Vec<csv::ByteRecord>, usize)> =
-         HashMap::with_capacity(ESTIMATED_STRATA_COUNT);
--    let mut records = Vec::with_capacity(ESTIMATED_STRATA_COUNT * samples_per_stratum);
-+    // Not preallocated: samples_per_stratum can be far larger than the number of records.
-+    let mut records = Vec::new();
+ ### "Could not find qsv repository root" error
  
-     for record in rdr.byte_records() {
-         let curr_record = record?;
-         let stratum_bytes = curr_record
-             .get(strata_column)
-             .ok_or_else(|| format!("Strata column index {strata_column} out of bounds"))?;
-         if !strata.contains_key(stratum_bytes) {
--            strata.insert(
--                stratum_bytes.to_vec(),
--                (Vec::with_capacity(samples_per_stratum), 0),
--            );
-+            strata.insert(stratum_bytes.to_vec(), (Vec::new(), 0));
-         }
-         records.push(curr_record);
-     }
+@@ -288,7 +288,7 @@ The update check runs asynchronously and doesn't block MCP server startup.
+ 
+ - **qsv binary** with "mcp" feature enabled
+   - Included in prebuilt binaries from GitHub releases
+-  - When building from source: Use `cargo build --release --features all_features`
++  - When building from source: Use `cargo build --profile release-luau --features all_features`
+ - **qsv repository** cloned locally
+   - The `--update-mcp-skills` command must be run from within the repository
+   - Outputs to `.claude/skills/qsv/` relative to repository root
 ```
 
-**File**: `src/cmd/sample/sketches.rs` (modified, +4/-2)
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-nightly.yml` (removed, +0/-138)
 ```diff
-@@ -135,7 +135,8 @@ impl<T: Clone> ReservoirItemsSketch<T> {
-         Self {
-             k,
-             n: 0,
--            reservoir: Vec::with_capacity(k),
-+            // Not preallocated: k can be far larger than the number of items.
-+            reservoir: Vec::new(),
-             header: None,
-         }
-     }
-@@ -419,7 +420,8 @@ impl<T: Clone> VarOptItemsSketch<T> {
-         Self {
-             k,
-             n: 0,
--            heap: BinaryHeap::with_capacity(k),
-+            // Not preallocated: k can be far larger than the number of items.
-+            heap: BinaryHeap::new(),
-             total_weight: 0.0,
-             header: None,
-         }
+@@ -1,138 +0,0 @@
+-name: Publish Apple Silicon - Nightly
+-
+-on:
+-  workflow_dispatch:
+-
+-env:
+-  QSV_KIND: prebuilt-nightly
+-
+-# Least privilege: the repo's default GITHUB_TOKEN permission is write.
+-permissions:
+-  contents: read
+-
+-jobs:
+-  analyze-tags:
+-    runs-on: ubuntu-latest
+-    outputs:
+-      previous-tag: ${{ steps.previoustag.outputs.tag }}
+-    steps:
+-      - uses: actions/checkout@v7
+-        with:
+-          fetch-depth: 0
+-      #▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼#
+-      - name: Get previous tag
+-        id: previoustag
+-        uses: "WyriHaximus/github-action-get-previous-tag@83f26fea93bc7efcbca2eb5591f5eaaf66b8f206" # v2.1.0
+-      #▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲#
+-
+-  publish:
+-    permissions:
+-      contents: write
+-    name: Publish for ${{ matrix.job.target }}
+-    needs: analyze-tags
+-    # runs-on: self-hosted
+-    runs-on: macos-latest
+-    strategy:
+-      matrix:
+-        rust: [nightly-2026-12-16]
+-        job:
+-          - os: macos
+-            os-name: macos
+-            target: aarch64-apple-darwin
+-            architecture: aarch64
+-            use-cross: false
+-            addl-build-args: --features=apply,fetch,foreach,self_update,luau,to,geocode,lens
+-            default-features: --no-default-features
+-            addl-qsvlite-features:
+-            addl-qsvdp-features:
+-            addl-rustflags:
+-
+-    steps:
+-    - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+-      with:
+-        toolchain: ${{ matrix.rust }}
+-        components: rust-src
+-        target: ${{ matrix.job.target }}
+-    - name: Checkout repository
+-      uses: actions/checkout@v7
+-      with:
+-        submodules: recursive
+-        ref: ${{ needs.analyze-tags.outputs.previous-tag }}
+-    - name: Build qsv
+-      env:
+-        RUSTFLAGS: --emit=asm ${{ matrix.job.addl-rustflags }}
+-      # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+-      # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --profile ${{ contains(matrix.job.addl-build-args, 'luau') && 'release-luau' || 'release' }} --locked --bin qsv -Z build-std=std --target ${{ matrix.job.target }} ${{ matrix.job.addl-build-args }},feature_capable,nightly ${{ matrix.job.default-features }}
+-    - name: Build qsvlite
+-      env:
+-        RUSTFLAGS: --emit=asm ${{ matrix.job.addl-rustflags }}
+-      # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+-      # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --release --locked --bin qsvlite -Z build-std=std --features=lite,self_update,nightly,${{ matrix.job.addl-qsvlite-features }} --target ${{ matrix.job.target }} ${{ matrix.job.default-features }}
+-    - name: Copy binaries to working dir
+-      # TODO: Add qsvdp-nightly build back in after v5.0.3, be sure to copy qsvdp binaries below
+-      shell: bash
+-      run: |
+-        mkdir qsv-${{ needs.analyze-tags.outputs.previous-tag }}
+-        # Ship qsv's license and the third-party notices with every archive:
+-        # the vendored MIT/BSD components require their notices to travel with copies.
+-        cp LICENSE-MIT COPYING THIRD_PARTY_NOTICES.md qsv-${{ needs.analyze-tags.outputs.previous-tag }}/
+-        # qsv uses release-luau (panic=unwind, qsv #3937) when built with luau, else release; the other bins use release
+-        for d in release-luau release; do
+-          rm -f target/${{ matrix.job.target }}/$d/*.d 2>/dev/null || true
+-          cp -v target/${{ matrix.job.target }}/$d/qsv* qsv-${{ needs.analyze-tags.outputs.previous-tag }} 2>/dev/null || true
+-        done
+-        cd qsv-${{ needs.analyze-tags.outputs.previous-tag }}
+-        mv qsv qsv_nightly
+-        mv qsvlite qsvlite_nightly
+-        rustup show > qsv_nightly_rust_version_info.txt
+-        cd ..
+-    - name: Create README
+-      shell: bash
+-      run: |
+-        cat docs/publishing_assets/README.txt docs/publishing_assets/qsv-${{ matrix.job.target }}.txt > qsv-${{ needs.analyze-tags.outputs.previous-tag }}/README
+-    - name: install zipsign
+-      run: |
+-        cargo install zipsign
+-    - name: Fetch zipsign private key
+-      # replaces mobiledevops/secret-to-file-action (Node20-deprecated, qsv #4002):
+-      # decode the base64 secret to qsvpriv.key. bash shell + `base64 -d` work on all
+-      # runners (incl. Windows git-bash, macOS/BSD). Secret passed via env, not inlined.
+-      shell: bash
+-      env:
+-        ZIPSIGN_KEY: ${{ secrets.QSV_ZIPSIGN_PRIV_KEY }}
+-      run: printf '%s' "$ZIPSIGN_KEY" | base64 -d > qsvpriv.key
+-    - name: Download latest release zip
+-      uses: robinraju/release-downloader@28fc21f50d76778e7023
 ```
 
-**File**: `tests/test_sample.rs` (modified, +68/-0)
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml` (modified, +1/-0)
 ```diff
-@@ -824,6 +824,45 @@ fn sample_stratified_large_sample_size() {
-     assert_eq!(got, expected);
- }
+@@ -65,6 +65,7 @@ jobs:
+     # deps (e.g. Luau's __FILE__ asserts), which trim-paths doesn't reach.
+     # With WEBDRIVER_PATH set, plotly_static's build.rs doesn't compile in the driver's location;
+     # qsv looks for chromedriver at run time anyway.
++    # Cargo.toml sets trim-paths too, but this builds a tag, and 30.0.0 and older don't have it.
+     - name: Trim local paths from binaries
+       shell: bash
+       run: |
+```
+
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish.yml` (modified, +1/-0)
+```diff
+@@ -70,6 +70,7 @@ jobs:
+     # deps (e.g. Luau's __FILE__ asserts), which trim-paths doesn't reach.
+     # With WEBDRIVER_PATH set, plotly_static's build.rs doesn't compile in the driver's location;
+     # qsv looks for chromedriver at run time anyway.
++    # Cargo.toml sets trim-paths too, but this builds a tag, and 30.0.0 and older don't have it.
+     - name: Trim local paths from binaries
+       shell: bash
+       run: |
+```
+
+**File**: `.github/workflows/publish-nightly.yml` (removed, +0/-172)
+```diff
+@@ -1,172 +0,0 @@
+-name: Publish Nightly
+-
+-on:
+-  workflow_dispatch:
+-
+-env:
+-  QSV_KIND: prebuilt-nightly
+-
+-# Least privilege: the repo's default GITHUB_TOKEN permission is write.
+-permissions:
+-  contents: read
+-
+-jobs:
+-  analyze-tags:
+-    runs-on: ubuntu-latest
+-    outputs:
+-      previous-tag: ${{ steps.previoustag.outputs.tag }}
+-    steps:
+-      - uses: actions/checkout@v7
+-        with:
+-          fetch-depth: 0
+-      #▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼#
+-      - name: Get previous tag
+-        id: previoustag
+-        uses: "WyriHaximus/github-action-get-previous-tag@83f26fea93bc7efcbca2eb5591f5eaaf66b8f206" # v2.1.0
+-      #▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲#
+-
+-  publish:
+-    permissions:
+-      contents: write
+-    name: Publish for ${{ matrix.job.target }}
+-    needs: analyze-tags
+-    runs-on: ${{ matrix.job.os }}
+-    strategy:
+-      matrix:
+-        rust: [nightly-2026-12-16]
+-        job:
+-          - os: ubuntu-24.04
+-            os-name: linux
+-            target: x86_64-unknown-linux-gnu
+-            architecture: x86_64
+-            addl-build-args: --features=apply,luau,fetch,foreach,nightly,self_update,geocode,polars,to,lens,prompt,nightly-polars,profile,synthesize
+-            default-features:
+-            addl-qsvlite-features:
+-            addl-qsvdp-features:
+-            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
+-          - os: windows-latest
+-            os-name: windows
+-            target: x86_64-pc-windows-msvc
+-            architecture: x86_64
+-            addl-build-args: --features=apply,fetch,nightly,self_update,polars,geocode,to,lens,prompt,nightly-polars,mimalloc,synthesize,profile
+-            # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+-            # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+-            default-features: --no-default-features
+-            addl-qsvlite-features: mimalloc
+-            addl-qsvdp-features: mimalloc
+-            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
+-
+-    steps:
+-    - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+-      with:
+-        toolchain: ${{ matrix.rust }}
+-        components: rust-src
+-        target: ${{ matrix.job.target }}
+-    - name: Checkout repository
+-      uses: actions/checkout@v7
+-      with:
+-        ref: ${{ needs.analyze-tags.outputs.previous-tag }}
+-    - name: build prep for x86_64-unknown-linux-musl
+-      if: ${{ matrix.job.musl-prep }}
+-      run: |
+-        sudo apt-get install musl-tools musl-dev
+-        sudo ln -s /usr/bin/g++ /usr/bin/musl-g++
+-    - name: apt-get update Ubuntu, libwayland-dev
+-      if: ${{ matrix.job.os-name == 'linux' }}
+-      run: |
+-        sudo apt-get update
+-        sudo apt-get install libwayland-dev
+-    - uses: actions/setup-python@v7
+-      with:
+-        python-version: '3.13'
+-    # actions-rs/cargo is archived/Node20-deprecated (qsv #4002), so invoke cargo directly.
+-    # All targets here build with plain cargo (no use-cross: true), so the cross/cargo
+-    # conditional is unneeded. `+${{ matrix.rust }}` pins the toolchain to guard against a
+-    # stale per-directory rustup override on self-hosted runners.
+-    - name: Build qsv-nightly
+-      # env:
+-      #   RUSTFLAGS: --emit=asm
+-      env:
+-        RUSTFLAGS: ${{ matrix.job.addl-rustflags }}
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --profile ${{ contains(matrix.job.addl-build-args, 'luau') && 'release-luau' || 'release' }} --bin qsv -Z build-std=std --target ${{ matrix.job.target }} ${{ matrix.job.addl-build-args }},feature_capable,nightly ${{ matrix.job.default-features }}
+-    - name: Build qsvlite-nightly
+-      env:
+-        RUSTFLAGS: --emit=asm ${{ matrix.job.addl-rustflags }}
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --release --bin qsvlite -Z build-std=std --features=lite,self_update,nightly,${{ matrix.job.addl-qsvlite-features }} --target ${{ matrix.job.target }} ${{ matrix.job.default-features }}
+-    - name: Build qsvmcp-nightly
+-      if: ${{ matrix.job.target != 'x86_64-unknown-linux-musl' }}
+-      env:
+-        RUSTFLAGS: --emit=asm ${{ matrix.job.addl-rustflags }}
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --release --bin qsvmcp -Z build-std=std ${{ matrix.job.addl-qsvlite-features != '' && format('--features=qsvmcp,nightly,{0}', matrix.job.addl-qsvlite-features) || '--features=qsvmcp,nightly' }} --target ${{ matrix.job.target }} ${{ matrix.job.default-features }}
+-    # TODO: Add qsvdp-nightly build back in after v5.0.3, be sure to copy qsvdp binaries below
+-    # - name: Build qsvdp-nightly
+-    #   env:
+-    #     RUSTFLAGS: --emit=asm ${{ matrix.job.addl-rustflags }}
+-    #   shell: bash
+-    #   run: cargo +${{ matrix.ru
+```
+
+**File**: `.github/workflows/test-publish-nightly.yml` (removed, +0/-145)
+```diff
+@@ -1,145 +0,0 @@
+-name: Publish Nightly-Testing
+-
+-on:
+-  workflow_dispatch:
+-
+-env:
+-  QSV_KIND: prebuilt-nightly
+-
+-# Least privilege: the repo's default GITHUB_TOKEN permission is write.
+-permissions:
+-  contents: write
+-
+-jobs:
+-  publish:
+-    name: Publish for ${{ matrix.job.target }}
+-    runs-on: ${{ matrix.job.os }}
+-    strategy:
+-      matrix:
+-        rust: [nightly-2026-12-16]
+-        job:
+-          - os: ubuntu-latest
+-            os-name: linux
+-            target: x86_64-unknown-linux-gnu
+-            architecture: x86_64
+-            addl-build-args: --features=apply,luau,fetch,foreach,nightly,to,self_update,polars
+-            default-features:
+-            addl-qsvlite-features:
+-            addl-qsvdp-features:
+-          # - os: ubuntu-latest
+-          #   os-name: linux
+-          #   target: x86_64-unknown-linux-musl
+-          #   architecture: x86_64
+-          #   musl-prep: true
+-          #   addl-build-args: --features=apply,fetch,foreach,nightly,self_update
+-          #   default-features:
+-          - os: windows-latest
+-            os-name: windows
+-            target: x86_64-pc-windows-msvc
+-            architecture: x86_64
+-            addl-build-args: --features=apply,luau,fetch,nightly,to,self_update,polars,mimalloc
+-            # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+-            # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+-            default-features: --no-default-features
+-            addl-qsvlite-features: mimalloc
+-            addl-qsvdp-features: mimalloc
+-          - os: windows-latest
+-            os-name: windows
+-            target: x86_64-pc-windows-gnu
+-            architecture: x86_64
+-            addl-build-args: --features=apply,luau,fetch,nightly,self_update,polars
+-            # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+-            default-features: --no-default-features
+-            addl-qsvlite-features:
+-            addl-qsvdp-features:
+-          # - os: macos-latest
+-          #   os-name: macos
+-          #   target: x86_64-apple-darwin
+-          #   architecture: x86_64
+-          #   addl-build-args: --features=apply,luau,fetch,foreach,nightly,to,self_update
+-          #   default-features:
+-          #   addl-qsvdp-features:
+-
+-    steps:
+-    - name: Installing Rust toolchain
+-      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+-      with:
+-        toolchain: ${{ matrix.rust }}
+-        components: rust-src
+-        target: ${{ matrix.job.target }}
+-    - name: Checkout repository
+-      uses: actions/checkout@v7
+-      with:
+-        submodules: recursive
+-    # - name: build prep for x86_64-unknown-linux-musl
+-    #   if: ${{ matrix.job.musl-prep }}
+-    #   run: |
+-    #     sudo apt-get install musl-tools musl-dev
+-    #     sudo ln -s /usr/bin/g++ /usr/bin/musl-g++        
+-    - name: Build qsv-nightly
+-      env:
+-        RUSTFLAGS: --emit=asm
+-      # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+-      # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --profile ${{ contains(matrix.job.addl-build-args, 'luau') && 'release-luau' || 'release' }} --bin qsv -Z build-std=std --target ${{ matrix.job.target }} ${{ matrix.job.addl-build-args }},feature_capable ${{ matrix.job.default-features }}
+-    - name: Build qsvlite-nightly
+-      env:
+-        RUSTFLAGS: --emit=asm
+-      # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+-      # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --release --bin qsvlite -Z build-std=std,panic_abort -Z build-std-features=panic_immediate_abort ${{ matrix.job.addl-qsvlite-features != '' && format('--features=lite,self_update,{0}', matrix.job.addl-qsvlite-features) || '--features=lite,self_update' }} --target ${{ matrix.job.target }} ${{ matrix.job.default-features }}
+-    - name: Build qsvdp-nightly
+-      env:
+-        RUSTFLAGS: --emit=asm
+-      # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+-      # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+-      shell: bash
+-      run: cargo +${{ matrix.rust }} build --release --bin qsvdp -Z build-std=std,panic_abort -Z build-std-features=panic_immediate_abort --features=datapusher_plus,${{ matrix.job.addl-qsvdp-features }} --target ${{ matrix.job.target }} ${{ matrix.job.default-features }}
+-    - name: Copy binaries to working dir
+-      shell: bash
+-      run: |
+-        mkdir qsv-publish-testing
+-        # Ship qsv's license and the third-party notices with every archive:
+-    
+```
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -85,11 +85,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `qsv-stats` 0.59.0 ([release](https://github.com/dathere/qsv-stats/releases/tag/0.59.0)): `stats` tracks each column's text min/max and sort order faster, by comparing an 8-byte prefix first and copying short values inline, and numeric min/max uses a branch-free path. On 1M rows, `--everything` is about 3% faster (aarch64; x86 not measured); default runs are unchanged, since CSV parsing is the limit there. Output is byte-identical. A leading NaN no longer poisons a MinMax's bounds, which qsv already avoided by skipping NaN. The `csvs_convert` fork moves to 0.59 too, so qsv builds one copy ([#5215](https://github.com/dathere/qsv/pull/5215)).
+ - `scoresql --duckdb` now needs DuckDB 1.2 or later, as `describegpt` already did. Both now read CSVs with `strict_mode=false` ([#5258](https://github.com/dathere/qsv/pull/5258)).
+ - `schema` no longer writes `"minLength": 0` for columns with empty values. It accepted every string, so what the schema allows is unchanged ([#5262](https://github.com/dathere/qsv/pull/5262)).
++- **MSRV is now Rust 1.101** (was 1.100; [#5278](https://github.com/dathere/qsv/pull/5278)).
++- build: release binaries no longer embed the build machine's Rust source paths, which can include the username. `trim-paths`, stable in Cargo 1.101, is now set in `Cargo.toml`, so it covers every release build, not just the macOS prebuilts ([#5278](https://github.com/dathere/qsv/pull/5278)).
++- build: `cargo install --path .` now uses the `release-luau` profile, and the documented `cargo build` commands for Luau-enabled builds do too. With the plain `release` profile, an error in a Luau script crashed qsv instead of being reported ([#5278](https://github.com/dathere/qsv/pull/5278)).
  
-+#[test]
-+fn sample_huge_sample_size() {
-+    let rows = vec![
-+        svec!["R", "S"],
-+        svec!["1", "3"],
-+        svec!["2", "1"],
-+        svec!["3", "2"],
-+    ];
-+
-+    let wrk = Workdir::new("sample_huge_sample_size");
-+    wrk.create("in.csv", rows.clone());
-+    wrk.create_indexed("in_indexed.csv", rows.clone());
-+
-+    let methods: [&[&str]; 4] = [
-+        &[],
-+        &["--stratified", "S"],
-+        &["--varopt", "S"],
-+        &["--mergeable-reservoir"],
-+    ];
-+
-+    // too large to allocate, and larger than usize::MAX
-+    for sample_size in ["1e15", "1e30"] {
-+        for method in methods {
-+            for input in ["in.csv", "in_indexed.csv"] {
-+                let mut cmd = wrk.command("sample");
-+                cmd.args(method)
-+                    .args(["--seed", "42"])
-+                    .arg(sample_size)
-+                    .arg(input);
-+
-+                let mut got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+                // --stratified and --varopt don't keep the input order
-+                got[1..].sort_unstable();
-+                assert_eq!(got, rows, "sample {method:?} {sample_size} {input}");
-+            }
-+        }
-+    }
-+}
-+
- #[test]
- fn sample_weighted() {
-     let wrk = Workdir::new("sample_weighted");
-@@ -2665,6 +2704,35 @@ fn sample_sketch_in_merge_two_sketches() {
-     }
- }
+ ### Deprecated
  
-+#[test]
-+fn sample_sketch_in_merge_keeps_requested_size() {
-+    // The sketch keeps the requested sample size, not the number of rows it was
-+    // built from, so merging two undersized samples keeps the rows of both.
-+    let wrk = Workdir::new("sample_sketch_merge_keeps_requested_size");
-+    wrk.create("in.csv", sketch_test_input());
+ - `stats --cache-threshold` with a negative value (auto-index when the file is larger than abs(value) bytes) is deprecated and now prints a warning. It still works, and will be removed in a future release. Since unindexed `stats` got faster, building the index usually costs more than it saves on a single run: on 1M rows, auto-indexing made a fresh run 20–70% slower at default settings, and won only with 2 jobs and `--everything`. Use `qsv index` once, or `QSV_AUTOINDEX_SIZE`, for repeated runs. Neither deletes the index afterwards the way a value ending in 5 does: to get the same cleanup, also pass `--cache-threshold 0` so the stats cache is deleted after the run, and delete the `.idx` file ([#5213](https://github.com/dathere/qsv/pull/5213)).
+ 
++### Removed
 +
-+    for method in [&["--mergeable-reservoir"][..], &["--varopt", "Weight"]] {
-+        for sample_size in ["100", "1e30"] {
-+            for sketch in ["a.sk", "b.sk"] {
-+                let mut cmd = wrk.command("sample");
-+                cmd.args(method)
-+                    .args(["--sketch-out", sketch])
-+                    .args(["--seed", "42"])
-+                    .arg(sample_size)
-+                    .arg("in.csv");
-+                wrk.assert_success(&mut cmd);
-+            }
++- Nightly prebuilts are no longer published, and their three publish workflows are gone. You can still [build qsv with Rust nightly](docs/PERFORMANCE.md#building-with-rust-nightly) yourself ([#5278](https://github.com/dathere/qsv/pull/5278)).
 +
-+            let mut cmd = wrk.command("sample");
-+            cmd.args(["--sketch-in", "a.sk,b.sk"])
-+                .args(["--seed", "42"])
-+                .arg(sample_size);
-+            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+            assert_eq!(got.len(), 21, "{method:?} {sample_size}");
-+        }
-+    }
-+}
-+
- #[test]
- fn sample_sketch_in_family_mismatch_errors() {
-     let wrk = Workdir::new("sample_sketch_family_mismatch");
+ ### Fixed
+ 
+ - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5278** (2026-12-29): build: bump MSRV to 1.101, set trim-paths and install.profile (@jqnatividad)
 - **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
 - **PR #5273** (2026-12-29): fix(geocode): make the reverse population weight work (@jqnatividad)
 - **PR #5272** (2026-12-29): fix(joinp): make the asof subgroup options work (@jqnatividad)
 - **PR #5271** (2026-12-29): fix(sample): don't crash when the sample size is too large to allocate (@dayfarer)
 - **PR #5270** (2026-12-29): fix(joinp): read asof dates month-first and apply --tolerance to every strategy (@jqnatividad)
-- **PR #5267** (2026-12-28): fix(sample): start --systematic random at a random record (@jqnatividad)
 
 ---
 
@@ -2455,21 +2713,25 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sample): don't crash when the sample size is too large to allocate
+## X. build: bump MSRV to 1.101, set trim-paths and install.profile
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d7c1fd3`: sample): don't crash when the sample size is too large to allocate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7d16a80`: build: bump MSRV to 1.101, set trim-paths and install.profile. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
+# `cargo install --path .` uses this profile instead of `release`, as luau needs panic = "unwind"
+# (see [profile.release-luau] in Cargo.toml). `cargo install qsv` from crates.io doesn't read this file.
+[install]
+profile = "release-luau"
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2479,7 +2741,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d7c1fd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7d16a80` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

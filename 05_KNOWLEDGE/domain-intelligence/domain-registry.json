@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T14:18:54.216Z",
+  "last_updated": "2026-12-29T14:38:08.087Z",
   "total_records": 4986,
   "domains": {
     "A": {
@@ -15043,8 +15043,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "b57f961e9a1a6168c6f7aa8d5ba2d142ca68993d45d42d699244915fe81c064a",
-      "created_at": "2026-12-29T13:18:10.398Z"
+      "content_hash": "5f0fbd2873379ef5f9592faf55a68bb6a71f9892d008a27f33a27c47bc849250",
+      "created_at": "2026-12-29T14:37:57.876Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15112,8 +15112,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "b86a38c1ddba4faa937ab8eb2a30a5caa3ca33de90b7d4af47a50eb5ded48001",
-      "created_at": "2026-12-29T13:18:23.853Z"
+      "content_hash": "9f388082df120dadd7e561d852a2abf11c213b60ea08be5416ce19c17cce17b0",
+      "created_at": "2026-12-29T14:38:06.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -17777,8 +17777,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "a48cceb4ac27f8d6331349102031b067621857d55ec8543ddddd2400b0915e15",
-      "created_at": "2026-12-29T07:28:58.016Z"
+      "content_hash": "e9d96cdd3a1264fe1422dc4e7e6189e791a7e79c8e1c40fbad0fddbee3b43fa5",
+      "created_at": "2026-12-29T14:38:08.087Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -43416,8 +43416,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "37f89d0442b053d0abc6d16b04e8dd04483592a795c529d4d6f841c76c6cfb30",
-      "created_at": "2026-12-27T13:43:24.905Z"
+      "content_hash": "aa6f3bb9a80bdf8b9bb4299033f6c9e7ff2b47dd2a29bad13b9144bb7381493c",
+      "created_at": "2026-12-29T14:37:41.239Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -43425,8 +43425,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "be071cc7386651fbb56f55a653565492ebba9ac944d992ea474fe50ad7999b38",
-      "created_at": "2026-12-27T13:43:44.689Z"
+      "content_hash": "e7090bd201bb27f86d202b0babb1e24fe6ee371246f496fcec6161dde9158792",
+      "created_at": "2026-12-29T14:38:02.989Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",

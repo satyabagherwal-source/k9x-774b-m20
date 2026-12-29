@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T13:54:25.732Z",
+  "updated_at": "2026-12-29T14:38:05.106Z",
   "stats": {
-    "total_discovered": 24064,
-    "approved_pending_harvest": 22899,
+    "total_discovered": 24067,
+    "approved_pending_harvest": 22902,
     "harvested_count": 0,
     "rejected_count": 1165,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22864,
+      "COMMUNITY_AND_EXPERT": 22867,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 275,
       "ENGINEERING_BLOGS": 16,
@@ -521285,6 +521285,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
         "fileName": "aio-libs-aiohttp-learnings.md"
+      }
+    },
+    "SRC-42DF721783B2": {
+      "id": "SRC-42DF721783B2",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.29/lean-ctx-3.12.29-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.29/lean-ctx-3.12.29-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T14:38:01.856Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-EE8BD3C49937": {
+      "id": "SRC-EE8BD3C49937",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.30/lean-ctx-3.12.30-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.30/lean-ctx-3.12.30-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T14:38:02.079Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-68F9726E9371": {
+      "id": "SRC-68F9726E9371",
+      "url": "https://github.com/dathere/qsv/pull/5278",
+      "title": "https://github.com/dathere/qsv/pull/5278",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T14:38:05.106Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

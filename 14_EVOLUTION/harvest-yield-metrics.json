@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T13:54:20.064Z",
-  "total_cycles_completed": 21176,
-  "total_learnings_persisted": 21176,
-  "total_rules_promoted": 17779,
+  "last_updated": "2026-12-29T14:37:57.111Z",
+  "total_cycles_completed": 21178,
+  "total_learnings_persisted": 21178,
+  "total_rules_promoted": 17780,
   "history": [
-    {
-      "timestamp": "2026-12-28T08:18:50.267Z",
-      "repository": "jacklandrin/OnlySwitch",
-      "learningId": "learn-github-jacklandrin-onlyswitch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T08:39:27.119Z",
-      "repository": "Albert-Weasker/niubigeo",
-      "learningId": "learn-github-albert-weasker-niubigeo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T08:45:05.936Z",
       "repository": "Ontos-AI/knowhere",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T14:37:40.458Z",
+      "repository": "yvgude/lean-ctx",
+      "learningId": "learn-github-yvgude-lean-ctx",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T14:37:57.111Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
