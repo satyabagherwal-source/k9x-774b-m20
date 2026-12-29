@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T16:31:59.097Z",
+  "updated_at": "2026-12-29T18:09:58.815Z",
   "statistics": {
-    "total_nodes": 1290,
+    "total_nodes": 1291,
     "total_edges": 446,
     "domain_distribution": {
-      "D": 604,
+      "D": 605,
       "M": 1,
       "H": 350,
       "J": 44,
@@ -28754,6 +28754,28 @@
       ],
       "created_at": "2026-12-29T16:31:59.097Z",
       "updated_at": "2026-12-29T16:31:59.097Z"
+    },
+    "DOM-D-E0441968": {
+      "id": "DOM-D-E0441968",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): mikelikesdesign/SwiftUI-experiments",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  \n> **Source**: github ([https://g -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  \n> **Source**: github ([https://g",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mikelikesdesign-swiftui-experiments/mikelikesdesign-swiftui-experiments-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T18:09:25.404Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mikelikesdesign-swiftui-experiments)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-29T18:09:58.815Z",
+      "updated_at": "2026-12-29T18:09:58.815Z"
     }
   },
   "edges": [

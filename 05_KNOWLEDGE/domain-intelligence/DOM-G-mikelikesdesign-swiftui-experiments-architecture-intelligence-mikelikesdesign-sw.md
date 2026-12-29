@@ -4,24 +4,24 @@
 {
   "source_repository": "mikelikesdesign/SwiftUI-experiments",
   "source_url": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-  "source_version": "2e4daf05",
+  "source_version": "1bbf0b72",
   "license": "MIT",
-  "timestamp": "2026-12-15T20:51:43.169Z",
+  "timestamp": "2026-12-29T18:09:11.656Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments) (Revision: `2e4daf05`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T20:51:43.169Z`  
+> **Provenance**: Harvested from [mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments) (Revision: `1bbf0b72`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T18:09:11.656Z`  
 > **Learning ID**: `learn-github-mikelikesdesign-swiftui-experiments`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mikelikesdesign/SwiftUI-experiments:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikelikesdesign/SwiftUI-experiments](https://github.com/mikelikesdesign/SwiftUI-experiments))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:51:39.259Z  
+> **Harvest Timestamp**: 2026-12-29T18:09:10.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Examples with SwiftUI and other Apple frameworks that showcase various interactions, animations and more
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2090 stars
+- **Stars / Engagement**: 2093 stars
 
 ---
 
@@ -1320,223 +1320,31 @@ struct bouncy_gridApp: App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ae03b9b` (2026-12-15)
-**Commit Message**: Fix walk charts bugs and simplify the pager
+### Incident Patch 1: `1bbf0b72` (2026-12-27)
+**Commit Message**: Remove pixel animation menu entry from README
 
-- Replace the UIKit page controller with SwiftUI paging, so pages are no
-  longer retained and charts don't flash when returning to a page
-- Keep charts readable in dark mode
-- Correct the goal day, axis labels and missing Jul 31 label
-- Share one page layout and animation across all five pages
-- Support larger text, Reduce Motion and landscape
-- Remove the unused SwiftUICharts package
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `walk charts/walk charts.xcodeproj/project.pbxproj` (modified, +0/-24)
+**File**: `README.md` (modified, +0/-5)
 ```diff
-@@ -11,7 +11,6 @@
- 		9079BD4B2C513679001F1495 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9079BD4A2C513679001F1495 /* ContentView.swift */; };
- 		9079BD4D2C513679001F1495 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9079BD4C2C513679001F1495 /* Assets.xcassets */; };
- 		9079BD502C513679001F1495 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9079BD4F2C513679001F1495 /* Preview Assets.xcassets */; };
--		90A50D822C83322D00CF37ED /* SwiftUICharts in Frameworks */ = {isa = PBXBuildFile; productRef = 90A50D812C83322D00CF37ED /* SwiftUICharts */; };
- /* End PBXBuildFile section */
+@@ -158,11 +158,6 @@ Tap to generate pixel inspired animations, this example was made using mostly UI
  
- /* Begin PBXFileReference section */
-@@ -27,7 +26,6 @@
- 			isa = PBXFrameworksBuildPhase;
- 			buildActionMask = 2147483647;
- 			files = (
--				90A50D822C83322D00CF37ED /* SwiftUICharts in Frameworks */,
- 			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 		};
-@@ -86,7 +84,6 @@
- 			);
- 			name = "walk charts";
- 			packageProductDependencies = (
--				90A50D812C83322D00CF37ED /* SwiftUICharts */,
- 			);
- 			productName = "walk charts";
- 			productReference = 9079BD452C513679001F1495 /* walk charts.app */;
-@@ -116,9 +113,6 @@
- 				Base,
- 			);
- 			mainGroup = 9079BD3C2C513679001F1495;
--			packageReferences = (
--				90A50D802C83322D00CF37ED /* XCRemoteSwiftPackageReference "SwiftUICharts" */,
--			);
- 			productRefGroup = 9079BD462C513679001F1495 /* Products */;
- 			projectDirPath = "";
- 			projectRoot = "";
-@@ -353,24 +347,6 @@
- 		};
- /* End XCConfigurationList section */
+ [Code](https://github.com/mikelikesdesign/SwiftUI-experiments/tree/main/pixel%20animation)
  
--/* Begin XCRemoteSwiftPackageReference section */
--		90A50D802C83322D00CF37ED /* XCRemoteSwiftPackageReference "SwiftUICharts" */ = {
--			isa = XCRemoteSwiftPackageReference;
--			repositoryURL = "https://github.com/willdale/SwiftUICharts.git";
--			requirement = {
--				kind = upToNextMajorVersion;
--				minimumVersion = 2.10.2;
--			};
--		};
--/* End XCRemoteSwiftPackageReference section */
+-## pixel animation menu
+-A pixel animation where you can adjust the animation settings in a menu
 -
--/* Begin XCSwiftPackageProductDependency section */
--		90A50D812C83322D00CF37ED /* SwiftUICharts */ = {
--			isa = XCSwiftPackageProductDependency;
--			package = 90A50D802C83322D00CF37ED /* XCRemoteSwiftPackageReference "SwiftUICharts" */;
--			productName = SwiftUICharts;
--		};
--/* End XCSwiftPackageProductDependency section */
- 	};
- 	rootObject = 9079BD3D2C513679001F1495 /* Project object */;
- }
-```
-
-**File**: `walk charts/walk charts.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (removed, +0/-14)
-```diff
-@@ -1,14 +0,0 @@
--{
--  "pins" : [
--    {
--      "identity" : "swiftuicharts",
--      "kind" : "remoteSourceControl",
--      "location" : "https://github.com/willdale/SwiftUICharts.git",
--      "state" : {
--        "revision" : "53a3a2f16730af6709283f83a9dc75a3dde252ff",
--        "version" : "2.10.2"
--      }
--    }
--  ],
--  "version" : 2
--}
-```
-
-**File**: `walk charts/walk charts/ContentView.swift` (modified, +339/-589)
-```diff
-@@ -8,709 +8,459 @@
- import SwiftUI
- import Charts
- 
--class PageVisibilityManager: ObservableObject {
--    @Published var visiblePageIndex: Int = 0
--    @Published var animationTrigger: UUID = UUID()
--    
--    func pageBecameVisible(_ index: Int) {
--        visiblePageIndex = index
--        animationTrigger = UUID()
--    }
--}
+-[Code](https://github.com/mikelikesdesign/SwiftUI-experiments/tree/main/pixel%20animation%20menu) | [Demo](https://x.com/mikelikesdesign/status/1900764231605358723)
 -
- struct ContentView: View {
--    @StateObject private var pageVisibilityManager = PageVisibilityManager()
--    @State private var currentPage = 0
--    
-+    @State private var pager = PagerState(offset: 0, pageHeight: 0)
-+
-     var body: some View {
--        VerticalPageViewController(
--            pages: [
--                AnyView(FirstPage(pageIndex: 0, visibilityManager: pageVisibilityManager)),
--                AnyView(AreaChartPage(pageIndex: 1, visibilityManager: pageVisibilityManager)),
--                AnyView(SecondPage(pageIndex: 2, visibilityManager: pageVisibilityManager)),
--                AnyView(DonutChartPage(pageIndex: 3, visibilityManager: pageVisibilityManager)),
--                AnyView(ThirdPage(pageIndex: 4, visibilityManager: pageVisibilityManager))
--            ],
--            currentPage: $currentPage,
--            pageChanged: { newPage in
--                pageVisibilityManager.pageBecameVisible(newPage)
-+        GeometryReader { geometry in
-+            let insets = geometry.safeAreaInsets
-+            let pageHeight = geometry.size.height + insets.top + insets.bottom
-+
-+            ScrollViewReader { scrollProxy in
-+                ScrollView(.vertical) {
-+                    VStack(spacing: 0) {
-+                        Group {
-+                            MonthlyStepsPage().id(0)
-+                            ProgressPage().id(1)
-+                            GoalPage().id(2)
-+                            ActivitiesPage().id(3)
-+                            ForecastPage().id(4)
-+                        }
-+                        .frame(height: pageHeight)
-+                    }
-+                    .onGeometryChange(for: PagerState.self) { proxy in
-+                        PagerState(offset: -proxy.frame(in: .scrollView(axis: .vertical)).minY, pageHeight: pageHeight)
-+                    } action: { new in
-+                        if new.pageHeight != pager.pageHeight {
-+                            // Rotating resizes every page, so line the current one up again.
-+                            let page = pager.page
-+                            Task { scrollProxy.scrollTo(page, anchor: .top) }
-+                        }
-+                        pager = new
-+                    }
-+                }
-+                .scrollTargetBehavior(.paging)
-+                .scrollIndicators(.hidden)
-+                .ignoresSafeArea()
-+                .environment(\.pageInsets, insets)
-             }
--        )
--        .edgesIgnoringSafeArea(.all)
-+        }
-+        // Pages can't scroll internally, so stop growing text before it pushes content off the page.
-+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-+        // Every page has a fixed light background, so keep the axis labels and status bar dark.
-+        .preferredColorScheme(.light)
-     }
- }
+ ## pixel shapes
+ A 3D pixelated globe that auto rotates and you can interact with
  
--struct VerticalPageViewController: UIViewControllerRepresentable {
--    var pages: [AnyView]
--    @Binding var currentPage: Int
--    var pageChanged: (Int) -> Void
-+private struct PagerState: Equatable {
-+    let page: Int
-+    let pageHeight: CGFloat
- 
--    func makeCoordinator() -> Coordinator {
--        Coordinator(self)
-+    init(offset: CGFloat, pageHeight: CGFloat) {
-+        self.page = pageHeight > 0 ? Int((offset / pageHeight).rounded()) : 0
-+        self.pageHeight = pageHeight
-     }
-+}
- 
--    func makeUIViewController(context: Context) -> UIPageViewController {
--        let pageViewController = UIPageViewController(
--            transitionStyle: .scroll,
--            navigationOrientation: .vertical)
--        pageViewController.dataSource = context.coordinator
--        pageViewController.delegate = context.coordinator
--        let initialController = context.coordinator.createController(for: currentPage)
--        pageViewController.setViewControllers(
--            [initialController],
--            direction: .forward,
--            animated: true)
--        return pageViewController
--    }
-+// MARK: - Shared page layout
- 
--    func updateUIViewController(_ pageViewController: UIPageViewController, context: Context) {
--        context.coordinator.parent = self
--        if let currentVC = pageViewController.viewControllers?.first,
--           let currentIndex = context.coordinator.getIndex(for: currentVC),
--           currentIndex != currentPage {
--            let newController = context.coordinator.createController(for: currentPage)
--            pageViewController.setViewControllers(
--                [newController],
--                direction: currentPage > currentIndex ? .forward : .reverse,
--                animated: true)
--        }
--    }
-+extension EnvironmentValues {
-+    /// Safe area insets that e
 ```
+
+---
+
+### Incident Patch 2: `605f8dc0` (2026-12-27)
+**Commit Message**: Increase adaptive text README demo to 306 × 544
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #1** (2026-03-31): Refine overlay animations and summary flow (@mikelikesdesign)

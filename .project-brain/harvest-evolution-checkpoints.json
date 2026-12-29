@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T17:54:49.695Z",
+  "last_updated": "2026-12-29T18:10:00.521Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T14:18:46.180Z",
@@ -1078,7 +1078,7 @@
       "staged_for_review": 1
     },
     "sveltejs-svelte-learnings.md": {
-      "processed_at": "2026-12-21T16:25:02.989Z",
+      "processed_at": "2026-12-29T18:09:20.332Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1238,7 +1238,7 @@
       "staged_for_review": 1
     },
     "domcyrus-rustnet-learnings.md": {
-      "processed_at": "2026-12-27T19:29:05.814Z",
+      "processed_at": "2026-12-29T18:09:16.571Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4068,7 +4068,7 @@
       "staged_for_review": 1
     },
     "mikelikesdesign-swiftui-experiments-learnings.md": {
-      "processed_at": "2026-12-15T20:55:26.572Z",
+      "processed_at": "2026-12-29T18:09:58.821Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -5483,7 +5483,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14643,
-  "total_canonical_promoted": 1274,
-  "total_staged_for_review": 10860
+  "total_dossiers_evaluated": 14646,
+  "total_canonical_promoted": 1275,
+  "total_staged_for_review": 10862
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "sveltejs/svelte",
   "source_url": "https://github.com/sveltejs/svelte",
-  "source_version": "25b9f812",
+  "source_version": "67ae7337",
   "license": "MIT",
-  "timestamp": "2026-12-21T16:24:45.426Z",
+  "timestamp": "2026-12-29T18:09:10.653Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sveltejs-svelte",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sveltejs/svelte](https://github.com/sveltejs/svelte) (Revision: `25b9f812`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T16:24:45.426Z`  
+> **Provenance**: Harvested from [sveltejs/svelte](https://github.com/sveltejs/svelte) (Revision: `67ae7337`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T18:09:10.653Z`  
 > **Learning ID**: `learn-github-sveltejs-svelte`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 91%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sveltejs/svelte:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sveltejs-svelte-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sveltejs/svelte](https://github.com/sveltejs/svelte))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:24:43.222Z  
+> **Harvest Timestamp**: 2026-12-29T18:09:08.108Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: web development for the rest of us
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 90307 stars
+- **Stars / Engagement**: 90540 stars
 
 ---
 
@@ -569,8 +569,8 @@ parentPort?.postMessage(results);
 /** @import { Location } from 'locate-character' */
 /** @import { AST } from '#compiler' */
 /** @import { Parser } from '../index.js' */
-import { is_void, REGEX_VALID_TAG_NAME } from '../../../../utils.js';
-import read_expression from '../read/expression.js';
+import { is_reserved, is_void, REGEX_VALID_TAG_NAME } from '../../../../utils.js';
+import read_expression, { read_word } from '../read/expression.js';
 import { read_script } from '../read/script.js';
 import read_style from '../read/style.js';
 import { decode_character_references } from '../utils/html.js';
@@ -875,7 +875,7 @@ export default function element(parser) {
 			// it would be much better to just error here, but we are preserving the existing buggy
 			// Svelte 4 behaviour out of an overabundance of caution regarding breaking changes.
 			// TODO in 6.0, error
-			const chunk = /** @type {Array<AST.Expres
+			const chunk =
 ```
 
 ### Core Architecture Module: `packages/svelte/src/compiler/phases/1-parse/state/fragment.js`
@@ -1891,363 +1891,484 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69ec460e` (2026-12-20)
-**Commit Message**: fix: cache trailing-comment gap boundaries (#19892)
+### Incident Patch 1: `3179dd43` (2026-12-22)
+**Commit Message**: fix: report excessive template nesting before recursive compiler passes (#19691)
 
-Nested expressions can repeatedly scan the same long whitespace gap when
-a newline prevents a pending comment from attaching. Moving checks after
-descent alone does not prevent repeated failed scans while unwinding.
+Fixes https://github.com/sveltejs/svelte/issues/19689
 
-Cache the maximal permitted suffix before the pending comment, keyed by
-its source position. Each ancestor then checks a boundary instead of
-rescanning the gap, including rejected gaps. Descendant-first attachment
-and the special handling of final nodes in bodies remain unchanged.
+The component parser already handles nesting iteratively. The stack
+overflow happens later: `compile` recursively creates child scopes,
+while `parse` recursively converts or cleans the public AST. Making just
+the scope walk iterative would leave the other walks and the JavaScript
+printer exposed. Catching `RangeError` around compilation could also
+misreport errors thrown by user callbacks.
 
-Finding: [Trailing newlines preserve repeated gap scans and allow
-compiler CPU
-exhaustion](https://vercel.com/svelte/~/security/vulnerabilities/01MAA9M5E1V5Z5D6BB9QC5XK2V)
+Use the parser's existing stack of open elements, components and blocks
+to report `template_too_deep` at the first opening tag or block beyond
+64 levels. This works before any recursive walk, for both compilation
+targets, analysis-only compilation and both public AST formats,
+including loose parsing. It leaves the TypeScript retry from
+https://github.com/sveltejs/svelte/pull/19428 alone: this diagnostic
+isn't a syntax error that TypeScript could resolve.
 
-Related: #19880. This fixes the existing upstream path as well as the
-retained case in that PR. The regression reproduced on the reviewed
-commit `646bf314c02e8db377f44f86920ca78700240ac4`, and the
-cached-boundary fix was also checked against that version.
+The limit is intentionally lower than the depth at which plain `div`s
+fail. Printing the generated JavaScript for nested dynamic components in
+dev mode consumes considerably more stack per level. A uniform lim
 
-The regression covers spaces and tabs with LF, CR, Unicode line
-separators, and no newline. It verifies that a representative gap
-character is visited fewer than eight times rather than 66 times at
-depth 64, while ret
-
-**File**: `.changeset/fix-cache-trailing-comment-gaps.md` (added, +5/-0)
+**File**: `.changeset/quiet-branches-fold.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: avoid repeatedly scanning rejected trailing-comment gaps in nested expressions
++fix: report excessive template nesting before recursive compiler passes overflow the stack
 ```
 
-**File**: `packages/svelte/src/compiler/phases/1-parse/acorn.js` (modified, +28/-2)
+**File**: `documentation/docs/98-reference/.generated/compile-errors.md` (modified, +8/-0)
 ```diff
-@@ -318,6 +318,30 @@ export function remove_parens(node) {
-  * @param {number} index
-  */
- function get_comment_handlers(source, comments, index = 0) {
-+	let trailing_end = -1;
-+	let trailing_start = 0;
-+
-+	/**
-+	 * Cache the permitted suffix before the pending comment. Failed checks must also be
-+	 * constant-time for ancestors, even when a long whitespace gap ends in a newline.
-+	 * @param {number} start
-+	 * @param {number} end
-+	 */
-+	function only_trailing(start, end) {
-+		if (end !== trailing_end) {
-+			trailing_end = end;
-+			trailing_start = end;
-+
-+			while (trailing_start > 0) {
-+				const code = source.charCodeAt(trailing_start - 1);
-+				if (code !== 44 && code !== 41 && code !== 32 && code !== 9) break;
-+				trailing_start -= 1;
-+			}
-+		}
-+
-+		return start >= trailing_start;
-+	}
-+
- 	return {
- 		/**
- 		 * @param {boolean} block
-@@ -374,7 +398,6 @@ function get_comment_handlers(source, comments, index = 0) {
- 						const parent = /** @type {any} */ (path.at(-1));
+@@ -1233,6 +1233,14 @@ Expected a valid element or component name. Components must have a valid variabl
+ {@%name% ...} tag cannot be %location%
+ ```
  
- 						if (parent === undefined || node.end !== parent.end) {
--							const slice = source.slice(node.end, comments[0].start);
- 							const is_last_in_body =
- 								((parent?.type === 'BlockStatement' || parent?.type === 'Program') &&
- 									parent.body.indexOf(node) === parent.body.length - 1) ||
-@@ -393,7 +416,10 @@ function get_comment_handlers(source, comments, index = 0) {
- 									(node.trailingComments ||= []).push(comment);
- 									comments.shift();
- 								}
--							} else if (node.end <= comments[0].start && /^[,) \t]*$/.test(slice)) {
-+							} else if (
-+								node.end <= comments[0].start &&
-+								only_trailing(node.end, comments[0].start)
-+							) {
- 								node.trailingComments = [/** @type {CommentWithLocation} */ (comments.shift())];
- 							}
- 						}
++### template_too_deep
++
++```
++Template nesting exceeds the maximum depth of %limit% levels
++```
++
++Each open element, component or block adds one level of nesting. Each `{:else if}` counts as a nested `{#if}` block. Reduce the nesting or split the template into smaller components.
++
+ ### textarea_invalid_content
+ 
+ ```
 ```
 
-**File**: `packages/svelte/tests/parser-modern/test.ts` (modified, +48/-1)
+**File**: `packages/svelte/messages/compile-errors/template.md` (modified, +6/-0)
 ```diff
-@@ -1,5 +1,5 @@
+@@ -491,6 +491,12 @@ See https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-ele
+ 
+ > {@%name% ...} tag cannot be %location%
+ 
++## template_too_deep
++
++> Template nesting exceeds the maximum depth of %limit% levels
++
++Each open element, component or block adds one level of nesting. Each `{:else if}` counts as a nested `{#if}` block. Reduce the nesting or split the template into smaller components.
++
+ ## textarea_invalid_content
+ 
+ > A `<textarea>` can have either a value attribute or (equivalently) child content, but not both
+```
+
+**File**: `packages/svelte/src/compiler/errors.js` (modified, +10/-0)
+```diff
+@@ -1811,6 +1811,16 @@ export function tag_invalid_placement(node, values) {
+ 	e(node, 'tag_invalid_placement', `${`{@${values.name} ...} tag cannot be ${values.location}`}\nhttps://svelte.dev/e/${'tag_invalid_placement'}`);
+ }
+ 
++/**
++ * Template nesting exceeds the maximum depth of %limit% levels
++ * @param {null | number | NodeLike} node
++ * @param {string} limit
++ * @returns {never}
++ */
++export function template_too_deep(node, limit) {
++	e(node, 'template_too_deep', `Template nesting exceeds the maximum depth of ${limit} levels\nhttps://svelte.dev/e/template_too_deep`);
++}
++
+ /**
+  * A `<textarea>` can have either a value attribute or (equivalently) child content, but not both
+  * @param {null | number | NodeLike} node
+```
+
+**File**: `packages/svelte/src/compiler/phases/1-parse/index.js` (modified, +9/-0)
+```diff
+@@ -17,6 +17,10 @@ import { has_lf_line_breaks_only } from './acorn.js';
+ const regex_lang_attribute =
+ 	/<!--[^]*?-->|<script\s+(?:[^>]*|(?:[^=>'"/]+=(?:"[^"]*"|'[^']*'|[^>\s]+)\s+)*)lang=(["'])?([^"' >]+)\1[^>]*>/g;
+ 
++// Parsing is iterative, but later AST walks are recursive. In particular, printing
++// the generated JS for nested components in dev mode uses many frames per level.
++const MAX_TEMPLATE_DEPTH = 64;
++
+ export class Parser {
+ 	/**
+ 	 * @readonly
+@@ -124,6 +128,11 @@ export class Parser {
+ 		try {
+ 			while (this.index < this.template.length) {
+ 				next = next(this) || fragment;
++
++				// Exclude the root from the nesting depth.
++				if (this.stack.length - 1 > MAX_TEMPLATE_DEPTH) {
++					e.template_too_deep(this.current().start, String(MAX_TEMPLATE_DEPTH));
++				}
+ 			}
+ 		} catch (error) {
+ 			const err = /** @type {CompileError} */ (error);
+```
+
+**File**: `packages/svelte/tests/compiler-errors/test.ts` (modified, +24/-1)
+```diff
+@@ -1,6 +1,6 @@
  import * as fs from 'node:fs';
--import { assert, it } from 'vitest';
-+import { assert, it, vi } from 'vitest';
- import { parse, print } from 'svelte/compiler';
- import { try_load_json } from '../helpers.js';
- import { suite, type BaseTest } from '../suite.js';
-@@ -285,3 +285,50 @@ it.each<[string, string]>([
- 		assert.equal((attribute.value[0] as AST.Text).data, expected);
+ import { assert, expect, it } from 'vitest';
+-import { compile, compileModule, type CompileError } from 'svelte/compiler';
++import { compile, compileModule, parse, type CompileError } from 'svelte/compiler';
+ import { suite, type BaseTest } from '../suite';
+ import { read_file } from '../helpers.js';
+ 
+@@ -110,6 +110,29 @@ it.each(['{x as number}', '{x as number}<div>'])(
  	}
- });
+ );
+ 
++it('limits template nesting, not the total number of elements', () => {
++	const source = '<div>'.repeat(2000) + '</div>'.repeat(2000);
++	expect(() => compile(source, {})).toThrowError(
++		expect.objectContaining({ name: 'CompileError', code: 'template_too_deep' })
++	);
 +
-+it.each([' ', '\t'])('does not repeatedly scan trailing %j gaps in nested expressions', (space) => {
-+	for (const newline of ['\n', '\r', '\u2028', '\u2029', '']) {
-+		const depth = 64;
-+		const prefix = '{' + '('.repeat(depth) + '0' + ')'.repeat(depth);
-+		const source = prefix + space.repeat(4096) + newline + '/* trailing */}';
-+		const gap_index = prefix.length + 2048;
-+		const char_code_at = String.prototype.charCodeAt;
-+		const slice = String.prototype.slice;
-+		let reads = 0;
-+		const char_spy = vi.spyOn(String.prototype, 'charCodeAt').mockImplementation(function (
-+			this: string,
-+			index
-+		) {
-+			if (this === source && index === gap_index) reads += 1;
-+			return char_code_at.call(this, index);
-+		});
-+		// Also count gaps sliced out for a regexp check, rather than scanned in place.
-+		const slice_spy = vi.spyOn(String.prototype, 'slice').mockImplementation(function (
-+			this: string,
-+			start = 0,
-+			end
-+		) {
-+			if (this === source && start <= gap_index && end !== undefined && end > gap_index) {
-+				reads += 1;
-+			}
-+			return slice.call(this, start, end);
-+		});
++	compile('<div></div>'.repeat(2000), {});
++});
 +
-+		let ast: AST.Root;
-+		try {
-+			ast = parse(source, { modern: true });
-+		} finally {
-+			char_spy.mockRestore();
-+			slice_spy.mockRestore();
-+		}
++it('compiles nested components at the limit and reports the first excess block', () => {
++	const open = '<svelte:component this={Component}>'.repeat(64);
++	const close = '</svelte:component>'.repeat(64);
++	compile(open + 'content' + close, { dev: true });
 +
-+		const tag = ast.fragment.nodes[0] as AST.ExpressionTag;
-+		assert.equal(tag.expression.type, 'Literal');
-+		assert.deepEqual(
-+			tag.expression.trailingComments?.map((comment) => comment.value),
-+			[' trailing ']
-+		);
-+		// Parsing and comment attachment may each read the gap, but not once per parenthesis.
-+		assert.isBelow(reads, 8);
++	expect(() => parse(open + '{#if ok}{/if}' + close, { modern: true, loose: true })).toThrowError(
++		expect.objectContaining({
++			code: 'template_too_deep',
++			message: expect.stringContaining('Template nesting exceeds the maximum depth of 64 levels'),
++			position: [open.length, open.length]
++		})
++	);
++});
++
+ it('resets the compiler state including filename', () => {
+ 	// start with something that succeeds
+ 	compile('<div>hello</div>', { filename: 'foo.svelte' });
+```
+
+---
+
+### Incident Patch 2: `a9cad9c0` (2026-12-23)
+**Commit Message**: fix: avoid duplicating boundary content when `pending` dependencies change (#19970)
+
+Fixes https://github.com/sveltejs/svelte/issues/19969
+
+A prop like `pending={count >= 0 ? pending : undefined}` compiles to a
+getter. Reading it inside the boundary block subscribes the block to
+`count`, even if the getter always returns the same snippet. Each update
+then creates another main branch. Block effects retain their existing
+branches, so the old content stays on the page.
+
+Read `pending` without tracking when rendering or hydrating the
+fallback. This keeps the snippet's own effects reactive and lets an
+explicit reset select the latest snippet in the batch view established
+by [#19683](https://github.com/sveltejs/svelte/pull/19683). Replacing
+the main branch on each update would remove the duplicate DOM but also
+restart async work and discard child state.
+
+The commit-time reveal mechanism from
+[#19490](https://github.com/sveltejs/svelte/pull/19490) also needs to
+remove destroyed boundaries from `pending_boundaries`. Register that
+cleanup based on the presence of the prop instead of calling the getter
+again. This also covers a getter that initially returns `undefined` but
+supplies a snippet
+
+**File**: `.changeset/steady-pending-boundaries.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'svelte': patch
++---
++
++fix: avoid duplicating boundary content when dependencies of the `pending` prop change
+```
+
+**File**: `packages/svelte/src/internal/client/dom/blocks/boundary.js` (modified, +7/-4)
+```diff
+@@ -26,7 +26,8 @@ import {
+ 	active_reaction,
+ 	get,
+ 	set_active_effect,
+-	set_active_reaction
++	set_active_reaction,
++	untrack
+ } from '../../runtime.js';
+ import {
+ 	hydrate_next,
+@@ -200,7 +201,8 @@ export class Boundary {
+ 				this.#render();
+ 			}
+ 
+-			if (async_mode_flag && props.pending) {
++			// avoid reading the value of `pending` so that state in the expression isn't treated as a dependency
++			if (async_mode_flag && 'pending' in props) {
+ 				return () => {
+ 					pending_boundaries.delete(this);
+ 				};
+@@ -300,7 +302,7 @@ export class Boundary {
+ 	}
+ 
+ 	#hydrate_pending_content() {
+-		const pending = this.#props.pending;
++		const pending = untrack(() => this.#props.pending);
+ 		if (!async_mode_flag || !pending) return;
+ 
+ 		this.is_pending = true;
+@@ -345,7 +347,8 @@ export class Boundary {
+ 				this.#children(this.#anchor);
+ 			});
+ 
+-			const pending = async_mode_flag ? this.#props.pending : undefined;
++			// avoid tracking `pending`, otherwise the children are appended whenever state in `pending` changes
++			const pending = async_mode_flag ? untrack(() => this.#props.pending) : undefined;
+ 
+ 			// We use `Batch.ensure()` rather than `current_batch` because a Cartesian demon
+ 			// might have called `flushSync()` while we created `#main_effect`, in which case
+```
+
+**File**: `packages/svelte/tests/runtime-runes/samples/async-boundary-pending-dependency/_config.js` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++import { tick } from 'svelte';
++import { test } from '../../test';
++
++export default test({
++	async test({ assert, target }) {
++		const [button] = target.querySelectorAll('button');
++		const [output] = target.querySelectorAll('output');
++
++		await tick();
++		assert.htmlEqual(output.innerHTML, 'content');
++
++		button.click();
++		await tick();
++		assert.htmlEqual(output.innerHTML, 'content');
 +	}
 +});
 ```
 
+**File**: `packages/svelte/tests/runtime-runes/samples/async-boundary-pending-dependency/main.svelte` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++<script lang="ts">
++	let count = $state(0);
++</script>
++
++{#snippet pending()}loading{/snippet}
++
++<button onclick={() => count++}>increment</button>
++
++<output>
++	<svelte:boundary pending={count >= 0 ? pending : undefined}>
++		{await 'content'}
++	</svelte:boundary>
++</output>
+```
+
 ---
 
-### Incident Patch 2: `947f48e6` (2026-12-20)
-**Commit Message**: fix: preserve store subscriptions started during cleanup (#19861)
+### Incident Patch 3: `25821526` (2026-12-22)
+**Commit Message**: fix: hydrate HTML regions with empty client values (#19266)
 
-I found that a store can stop notifying a new subscriber if the last
-subscriber's cleanup starts another subscription.
+Fixes https://github.com/sveltejs/svelte/issues/19264
 
-I reproduced this with a readable store whose cleanup signals another
-store to reconnect. The new subscriber received the initial value,
-missed the next update and left its event handler registered after
-unsubscribing.
+This addresses the first reported failure: an `{@html}` expression that
+renders content on the server but evaluates to an empty string in the
+browser can leave the hydration cursor inside the server content,
+preventing following elements from hydrating. The independent
+declarative shadow DOM parsing and custom-element class ownership
+requests are not changed.
 
-The old unsubscribe call cleared `stop` after cleanup returned,
-overwriting the new subscription's teardown. I now clear the old
-reference before calling it. This leaves any new teardown in place.
+The one-node advance introduced in
+[#12979](https://github.com/sveltejs/svelte/pull/12979) correctly
+handled matching empty blocks, but assumed that an empty client value
+implied an empty SSR region. That assumption is incompatible with the
+server-wins mismatch behavior established in
+[#12373](https://github.com/sveltejs/svelte/pull/12373). With the
+single-pass cursor from
+[#12335](https://github.com/sveltejs/svelte/pull/12335), the closing SSR
+marker must determine where hydration resumes, regardless of the client
+value.
 
-### Before submitting the PR, please make sure you do the following
+Hydration now always uses the existing marker scan before client update
+logic. Equality and empty-string shortcuts remain available for ordinary
+updates. Genuinely empty SSR regions do not cla
 
-- [ ] Reference a prior discussion if applicable. I found this while
-testing cleanup and couldn't find a matching issue.
-- [x] Prefix the title with `fix:`.
-- [x] Explain the problem.
-- [x] Include a regression test that fails on main.
-- [x] Add a changeset.
-
-### Tests and linting
-
-- [x] Run `pnpm test` and `pnpm lint`.
-
-**File**: `.changeset/store-subscription-cleanup.md` (added, +5/-0)
+**File**: `.changeset/calm-hosts-hydrate.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'svelte': patch
 +---
 +
-+fix: preserve store subscriptions started during cleanup
++fix: hydrate server-rendered HTML regions when the client value is empty
 ```
 
-**File**: `packages/svelte/src/store/shared/index.js` (modified, +3/-1)
+**File**: `packages/svelte/src/internal/client/dom/blocks/html.js` (modified, +34/-32)
 ```diff
-@@ -86,8 +86,10 @@ export function writable(value, start = noop) {
- 		return () => {
- 			subscribers.delete(subscriber);
- 			if (subscribers.size === 0 && stop) {
--				stop();
-+				// Cleanup can start a new subscription with its own stop function.
-+				const cleanup = stop;
- 				stop = null;
-+				cleanup();
+@@ -111,35 +111,7 @@ export function html(
+ 	template_effect(() => {
+ 		var effect = /** @type {Effect} */ (active_effect);
+ 
+-		if (value === (value = get_value() ?? '')) {
+-			if (hydrating) hydrate_next();
+-			return;
+-		}
+-
+-		if (is_controlled && !hydrating) {
+-			// When @html is the only child, use innerHTML directly.
+-			// This also handles contenteditable, where the user may delete the anchor comment.
+-			effect.nodes = null;
+-			set_inner_html(parent_node, /** @type {string} */ (value));
+-
+-			if (value !== '') {
+-				assign_nodes(
+-					/** @type {TemplateNode} */ (get_first_child(parent_node)),
+-					/** @type {TemplateNode} */ (get_last_child(parent_node))
+-				);
+-
+-				if (DEV && location) assign_locations(effect, parent, location);
+-			}
+-
+-			return;
+-		}
+-
+-		if (effect.nodes !== null) {
+-			remove_effect_dom(effect.nodes.start, /** @type {TemplateNode} */ (effect.nodes.end));
+-			effect.nodes = null;
+-		}
+-
+-		if (value === '') return;
++		if (value === (value = get_value() ?? '') && !hydrating) return;
+ 
+ 		if (hydrating) {
+ 			// We're deliberately not trying to repair mismatches between server and client,
+@@ -148,7 +120,9 @@ export function html(
+ 
+ 			/** @type {TemplateNode | null} */
+ 			var next = hydrate_next();
+-			var last = next;
++
++			/** @type {TemplateNode | null} */
++			var last = null;
+ 
+ 			while (next !== null && (node_type(next) !== COMMENT_NODE || get_node_value(next) !== '')) {
+ 				last = next;
+@@ -164,12 +138,40 @@ export function html(
+ 				check_hash(hash, value, location);
  			}
- 		};
- 	}
-```
-
-**File**: `packages/svelte/tests/store/test.ts` (modified, +23/-0)
-```diff
-@@ -70,6 +70,29 @@ describe('writable', () => {
- 		assert.equal(called, 0);
- 	});
  
-+	it('keeps a subscription started during cleanup', () => {
-+		const values: number[] = [];
-+		let cleanups = 0;
-+		let unsubscribe: () => void;
+-			assign_nodes(hydrate_node, last);
+-			if (DEV && location) assign_locations(effect, parent, location);
++			if (last !== null) {
++				assign_nodes(hydrate_node, last);
++				if (DEV && location) assign_locations(effect, parent, location);
++			}
 +
-+		const store = writable(0, () => {
-+			return () => {
-+				cleanups += 1;
-+				if (cleanups === 1) {
-+					unsubscribe = store.subscribe((value) => values.push(value));
-+				}
-+			};
-+		});
-+
-+		unsubscribe = store.subscribe(() => {});
-+		unsubscribe();
-+		store.set(1);
-+		unsubscribe();
-+
-+		assert.deepEqual(values, [0, 1]);
-+		assert.equal(cleanups, 2);
-+	});
-+
- 	it('does not assume immutable data', () => {
- 		const obj = {};
- 		let called = 0;
-```
-
----
-
-### Incident Patch 3: `25b9f812` (2026-12-21)
-**Commit Message**: fix: warn about classes inside top-level functions in Svelte modules (#19729)
-
-Fixes https://github.com/sveltejs/svelte/issues/19728
-
-A class declared inside a module function is recreated on every call.
-That's the cost `perf_avoid_nested_class` was introduced to flag
-([#9583](https://github.com/sveltejs/svelte/pull/9583),
-[#9592](https://github.com/sveltejs/svelte/pull/9592)). But the warning
-allowed one level of function nesting everywhere except `<script
-module>`. That allowance is needed for a component's instance script,
-where depth 1 is the top level. In a `.svelte.js` or `.svelte.ts` file,
-it skipped the first nested class.
-
-Give only instance scripts the depth-1 allowance. Standalone modules use
-`ast_type: null`
-([#15297](https://github.com/sveltejs/svelte/pull/15297)), now explicit
-in the analysis state type. Changing that to `'module'` would conflate
-them with `<script module>` and reject valid default exports, including
-`export { x as default }`
-([#14368](https://github.com/sveltejs/svelte/pull/14368),
-[#16447](https://github.com/sveltejs/svelte/pull/16447)). The
-distinction also leaves `$host` placement checks untouched.
-
-The regression case puts a default-exported top-
-
-**File**: `.changeset/quiet-classes-warn.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'svelte': patch
-+---
-+
-+fix: warn about classes declared inside top-level functions in `.svelte.js` and `.svelte.ts` modules
-```
-
-**File**: `packages/svelte/src/compiler/phases/2-analyze/index.js` (modified, +1/-1)
-```diff
-@@ -339,9 +339,9 @@ export function analyze_module(source, options) {
- 			scopes,
- 			analysis: /** @type {ComponentAnalysis} */ (analysis),
- 			state_fields: null,
-+			ast_type: null,
- 			// TODO the following are not needed for modules, but we have to pass them in order to avoid type error,
- 			// and reducing the type would result in a lot of tedious type casts elsewhere - find a good solution one day
--			ast_type: /** @type {any} */ (null),
- 			component_slots: /** @type {Set<string>} */ (new Set()),
- 			expression: null,
- 			function_depth: 0,
-```
-
-**File**: `packages/svelte/src/compiler/phases/2-analyze/types.d.ts` (modified, +2/-1)
-```diff
-@@ -9,7 +9,8 @@ export interface AnalysisState {
- 	scopes: Map<AST.SvelteNode, Scope>;
- 	analysis: ComponentAnalysis;
- 	options: ValidatedCompileOptions;
--	ast_type: 'instance' | 'template' | 'module';
-+	/** The part of the component being analyzed, or `null` for a standalone module. */
-+	ast_type: 'instance' | 'template' | 'module' | null;
- 	fragment: AST.Fragment | null;
- 	/**
- 	 * Tag name of the parent element. `null` if the parent is `svelte:element`, `#snippet`, a component or the root.
-```
-
-**File**: `packages/svelte/src/compiler/phases/2-analyze/visitors/ClassDeclaration.js` (modified, +2/-4)
-```diff
-@@ -12,10 +12,8 @@ export function ClassDeclaration(node, context) {
- 		validate_identifier_name(context.state.scope.get(node.id.name));
- 	}
+ 			anchor = set_hydrate_node(next);
+ 			return;
+ 		}
  
--	// In modules, we allow top-level module scope only, in components, we allow the component scope,
--	// which is function_depth of 1. With the exception of `new class` which is also not allowed at
--	// component scope level either.
--	const allowed_depth = context.state.ast_type === 'module' ? 0 : 1;
-+	// Only the instance script has a top-level function depth of 1.
-+	const allowed_depth = context.state.ast_type === 'instance' ? 1 : 0;
- 
- 	if (context.state.scope.function_depth > allowed_depth) {
- 		w.perf_avoid_nested_class(node);
-```
-
-**File**: `packages/svelte/tests/validator/samples/nested-class-module/input.svelte.js` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+export default class TopLevel {}
++		if (is_controlled) {
++			// When @html is the only child, use innerHTML directly.
++			// This also handles contenteditable, where the user may delete the anchor comment.
++			effect.nodes = null;
++			set_inner_html(parent_node, /** @type {string} */ (value));
 +
-+function f() {
-+	class A {}
-+}
++			if (value !== '') {
++				assign_nodes(
++					/** @type {TemplateNode} */ (get_first_child(parent_node)),
++					/** @type {TemplateNode} */ (get_last_child(parent_node))
++				);
++
++				if (DEV && location) assign_locations(effect, parent, location);
++			}
++
++			return;
++		}
++
++		if (effect.nodes !== null) {
++			remove_effect_dom(effect.nodes.start, /** @type {TemplateNode} */ (effect.nodes.end));
++			effect.nodes = null;
++		}
++
++		if (value === '') return;
++
+ 		// Don't use create_fragment_with_script_from_html here because that would mean script tags are executed.
+ 		// @html is basically `.innerHTML = ...` and that doesn't execute scripts either due to security reasons.
+ 		// Use a <template>, <svg>, or <math> wrapper depending on context. If value is a TrustedHTML object,
 ```
 
-**File**: `packages/svelte/tests/validator/samples/nested-class-module/warnings.json` (added, +8/-0)
+**File**: `packages/svelte/tests/hydration/samples/raw-mismatch-empty/_config.js` (added, +38/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+[
-+	{
-+		"code": "perf_avoid_nested_class",
-+		"message": "Avoid declaring classes below the top level scope",
-+		"start": { "line": 4, "column": 1 },
-+		"end": { "line": 4, "column": 11 }
-+	}
-+]
+@@ -0,0 +1,38 @@
++import { flushSync } from 'svelte';
++import { assert_ok, test } from '../../test';
++
++export default test({
++	server_props: {
++		values: [
++			'<i>server-only markup</i>',
++			'<i>server-only markup</i>',
++			'<i>server-only markup</i>',
++			'',
++			''
++		]
++	},
++	// Cover nullish clients, an empty server/nonempty client, and matching empty values.
++	props: { values: ['', null, undefined, '<em>client-only markup</em>', ''] },
++	snapshot(target) {
++		return { ...target.querySelectorAll('i, b') };
++	},
++	test(assert, target) {
++		const button = target.querySelector('button');
++		assert_ok(button);
++
++		for (let n = 1; n <= 3; n++) {
++			flushSync(() => button.click());
++			const html = n === 2 ? '' : '<u>client markup</u>';
++
++			for (const div of target.querySelectorAll('div')) {
++				assert.htmlEqual(div.innerHTML, `${html}<b>${n}</b>`);
++			}
++			for (const section of target.querySelectorAll('section')) {
++				assert.htmlEqual(section.innerHTML, html);
++			}
++		}
++	},
++	errors: Array(8).fill(
++		'The value of an `{@html ...}` block changed between server and client renders. The client value will be ignored in favour of the server value'
++	)
++});
+```
+
+**File**: `packages/svelte/tests/hydration/samples/raw-mismatch-empty/main.svelte` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++<script>
++	let { values } = $props();
++	let n = $state(0);
++</script>
++
++{#each values as value}
++	<div>{@html n === 0 ? value : n === 2 ? '' : '<u>client markup</u>'}<b>{n}</b></div>
++	<section>{@html n === 0 ? value : n === 2 ? '' : '<u>client markup</u>'}</section>
++{/each}
++<button onclick={() => n++}>+1</button>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19897** (2026-12-21): fix: fall back to defaultValue/defaultChecked when value/checked is nullish during SSR (@r00tkrnl)
-- **PR #19895** (2026-12-20): chore: describe each element in one a11y table (@Nic-Polumeyv)
-- **PR #19893** (2026-12-20): fix: explain when browsers reject the device-pixel content box (@Rich-Harris)
-- **PR #19892** (2026-12-20): fix: cache trailing-comment gap boundaries (@Rich-Harris)
-- **PR #19891** (2026-12-21): docs: suggest `npx sv migrate class` in class directive deprecation details (@Rich-Harris)
-- **PR #19887** (2026-12-20): fix: warn about every string that contains bidirectional control characters (@Nic-Polumeyv)
+- **PR #20144** (closed): chore: close PRs that don't respond to requested changes (@baseballyama)
+- **PR #20133** (2026-12-29): docs: fix the DOMRect properties link in animate: (@HautlyS)
+- **PR #20130** (2026-12-29): fix: use Object.is when matching option values during SSR (@shuhuNB515)
+- **PR #20128** (2026-12-29): fix: accept a leading `+` sign in string values passed to the `fly` and `blur` transitions (@AdityaPagare619)
+- **PR #20078** (2026-12-27): chore: bump rsvelte to 0.14.0 (@baseballyama)
+- **PR #20066** (closed): docs: keep chat autoscroll examples working with async rendering (@k1yr5)
 
 ---
 
@@ -2267,16 +2388,16 @@ The regression case puts a default-exported top-
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cache trailing-comment gap boundaries
+## X. report excessive template nesting before recursive compiler passes
 
 **RULE**:
-When implementing operations in `.changeset/fix-cache-trailing-comment-gaps.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quiet-branches-fold.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sveltejs/svelte. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69ec460e`: cache trailing-comment gap boundaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3179dd43`: report excessive template nesting before recursive compiler passes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-cache-trailing-comment-gaps.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-branches-fold.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
@@ -2285,7 +2406,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 'svelte': patch
 ---
 
-fix: avoid repeatedly scanning rejected trailing-comment gaps in nested expressions
+fix: report excessive template nesting before recursive compiler passes overflow the stack
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2295,7 +2416,7 @@ fix: avoid repeatedly scanning rejected trailing-comment gaps in nested expressi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69ec460e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3179dd43` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

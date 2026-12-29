@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-KGWR",
-    "timestamp": "2026-12-26T23:19:35.067Z",
-    "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-    "contentHash": "aae9a1be3b4568c919193c4dfb1e1b8a32c28dbb494ac78dc3d480fc47e7ea65",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-KTAF",
-    "timestamp": "2026-12-26T23:19:51.111Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "2862a5125f45a733330ed3415aeba80199403b1d0b3cc3a0a37379d8e02be3f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-LW40",
-    "timestamp": "2026-12-26T23:20:41.424Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7cea83ea185070482a892e148fa6a04e0bb80507b06b64a09d8ea44be2bf1ea1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-46Q4",
     "timestamp": "2026-12-26T23:34:54.988Z",
     "repository": "Cloudflare/clef",
@@ -7492,6 +7447,51 @@
     "contentHash": "8fe02d3ae539a8baf8eed7d4f9fc9a1b4f9ccd308f85df8ef052a610b149957b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-SRK3",
+    "timestamp": "2026-12-29T18:09:07.203Z",
+    "repository": "domcyrus/rustnet",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-STVE",
+    "timestamp": "2026-12-29T18:09:10.202Z",
+    "repository": "sveltejs/svelte",
+    "learningId": "learn-github-sveltejs-svelte",
+    "contentHash": "0a67735125cebc5d58518eeb3d438ed84e14bf66e8ccf281b96351ee6237bc86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-SULO",
+    "timestamp": "2026-12-29T18:09:11.148Z",
+    "repository": "mikelikesdesign/SwiftUI-experiments",
+    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+    "contentHash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

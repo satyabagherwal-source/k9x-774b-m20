@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T17:54:41.120Z",
-    "lastVerified": "2026-12-29T17:54:41.120Z",
+    "lastChecked": "2026-12-29T18:09:16.281Z",
+    "lastVerified": "2026-12-29T18:09:16.281Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -157,12 +157,12 @@
     "lastVerified": "2026-12-29T12:28:25.841Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T17:01:08.417Z",
-    "lastVerified": "2026-12-29T17:01:08.417Z",
+    "lastChecked": "2026-12-29T18:09:16.274Z",
+    "lastVerified": "2026-12-29T18:09:16.274Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -171,7 +171,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6f7fa1c9"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1516,9 +1517,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-28T04:48:41.741Z",
+    "lastChecked": "2026-12-29T18:09:13.945Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-28T04:48:41.741Z"
+    "lastVerified": "2026-12-29T18:09:13.945Z"
   },
   "cachix-devenv": {
     "name": "cachix/devenv",
@@ -1750,8 +1751,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-29T08:29:46.711Z",
-    "lastVerified": "2026-12-29T08:29:46.711Z",
+    "lastChecked": "2026-12-29T18:09:11.522Z",
+    "lastVerified": "2026-12-29T18:09:11.522Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -3045,9 +3046,9 @@
   "kumahq-kuma": {
     "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-12-28T07:51:51.482Z",
+    "lastChecked": "2026-12-29T18:09:09.278Z",
     "revisionIdentifier": "2af6f363",
-    "lastVerified": "2026-12-28T07:51:51.482Z"
+    "lastVerified": "2026-12-29T18:09:09.278Z"
   },
   "vasu-devs-justhireme": {
     "name": "vasu-devs/JustHireMe",
@@ -6613,14 +6614,14 @@
     "officialUrl": "https://github.com/domcyrus/rustnet",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T19:28:54.880Z",
-    "lastVerified": "2026-12-27T19:28:54.880Z",
+    "lastChecked": "2026-12-29T18:09:05.037Z",
+    "lastVerified": "2026-12-29T18:09:05.037Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "703da35dfdaed1a98ac06abd3f45520a55ca2d699b6ef457a3632451ea2a58dc",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10888,6 +10889,40 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 23,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sveltejs-svelte": {
+    "name": "sveltejs/svelte",
+    "officialUrl": "https://github.com/sveltejs/svelte",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T18:09:08.108Z",
+    "lastVerified": "2026-12-29T18:09:08.108Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sveltejs-svelte",
+    "contentHash": "0a67735125cebc5d58518eeb3d438ed84e14bf66e8ccf281b96351ee6237bc86",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 26,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mikelikesdesign-swiftui-experiments": {
+    "name": "mikelikesdesign/SwiftUI-experiments",
+    "officialUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-29T18:09:10.028Z",
+    "lastVerified": "2026-12-29T18:09:10.028Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+    "contentHash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

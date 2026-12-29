@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T17:54:37.105Z",
+  "last_updated": "2026-12-29T18:09:11.169Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "703da35dfdaed1a98ac06abd3f45520a55ca2d699b6ef457a3632451ea2a58dc",
-      "verified_at": "2026-12-27T19:28:56.002Z",
+      "content_hash": "c9e9e124eb9ad2c416ed9675bad5475347efe02c2470e60007c98f543a9356d0",
+      "verified_at": "2026-12-29T18:09:07.220Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T19:28:56.002Z"
+      "last_updated": "2026-12-29T18:09:07.220Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -14691,14 +14691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
-      "content_hash": "0ad901a461c270ef03a3d0644b80d95b81016613242b44baab3f592fef344bd1",
-      "verified_at": "2026-12-15T20:51:42.661Z",
+      "content_hash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
+      "verified_at": "2026-12-29T18:09:11.168Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:51:42.661Z"
+      "last_updated": "2026-12-29T18:09:11.168Z"
     },
     "jsonld-java/jsonld-java": {
       "repository": "jsonld-java/jsonld-java",
@@ -14991,14 +14991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sveltejs-svelte",
-      "content_hash": "0329860d067f53f9ddf755391838e5566acad14e94fa8ec97616941c578902ef",
-      "verified_at": "2026-12-21T16:24:45.064Z",
+      "content_hash": "0a67735125cebc5d58518eeb3d438ed84e14bf66e8ccf281b96351ee6237bc86",
+      "verified_at": "2026-12-29T18:09:10.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:24:45.064Z"
+      "last_updated": "2026-12-29T18:09:10.221Z"
     },
     "solidjs/solid": {
       "repository": "solidjs/solid",

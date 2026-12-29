@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T17:54:37.101Z",
-  "total_cycles_completed": 21205,
-  "total_learnings_persisted": 21205,
-  "total_rules_promoted": 17803,
+  "last_updated": "2026-12-29T18:09:11.164Z",
+  "total_cycles_completed": 21208,
+  "total_learnings_persisted": 21208,
+  "total_rules_promoted": 17805,
   "history": [
-    {
-      "timestamp": "2026-12-28T15:53:44.650Z",
-      "repository": "SeekStorm/SeekStorm",
-      "learningId": "learn-github-seekstorm-seekstorm",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T15:53:46.842Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T16:34:32.460Z",
-      "repository": "clastix/kamaji",
-      "learningId": "learn-github-clastix-kamaji",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T16:34:34.913Z",
       "repository": "projectdiscovery/nuclei",
@@ -1403,6 +1382,27 @@
       "repository": "SeaQL/sea-orm",
       "learningId": "learn-github-seaql-sea-orm",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:09:07.217Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:09:10.218Z",
+      "repository": "sveltejs/svelte",
+      "learningId": "learn-github-sveltejs-svelte",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T18:09:11.164Z",
+      "repository": "mikelikesdesign/SwiftUI-experiments",
+      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
