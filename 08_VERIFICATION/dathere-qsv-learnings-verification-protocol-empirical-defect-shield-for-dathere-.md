@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T02:03:55.331Z",
+  "timestamp": "2026-12-29T11:47:14.895Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T02:03:55.331Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T11:47:14.895Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `469e503d`  
+> **Source Version**: `e908330b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T02:03:36.821Z  
+> **Timestamp**: 2026-12-29T11:47:03.743Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:03:36.812Z  
+> **Harvest Timestamp**: 2026-12-29T11:47:03.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3940 stars
+- **Stars / Engagement**: 3941 stars
 
 ---
 
@@ -2249,923 +2249,196 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96fe810d` (2026-12-29)
-**Commit Message**: fix(joinp): read asof dates month-first and apply --tolerance to every strategy (#5270)
+### Incident Patch 1: `e908330b` (2026-12-29)
+**Commit Message**: ci(macos): merge the two macOS test workflows and run them manually (#5274)
 
-* fix(joinp): read asof dates month-first and apply --tolerance to every strategy
-
-joinp --asof turns on Polars' date parsing, which reads 01/03/2024 as
-1 March, so it silently matched and wrote the wrong dates. Join and asof_by
-columns are now read month-first, or day-first with QSV_PREFER_DMY. A day
-over 12 in either file settles the order for both. Other columns with such
-dates are kept as written.
-
---tolerance was ignored unless --strategy was nearest. A duration tolerance
-on a non-temporal key is now a usage error instead of a Polars panic.
+GitHub's hosted macOS runners are often unavailable, so most failed macOS runs
+never started. Fold the readstat feature and the DuckDB CLI from "macOS - Polars"
+into "macOS", and run it on the self-hosted runner, only when started manually.
+The tests run with a temporary HOME, to stay out of the runner user's caches.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5270 for the joinp asof fixes
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(joinp): address review of asof date parsing
-
-- Only dates valid in one order alone count as evidence of the order, so an
-  impossible date (31/02/2024) can't flip a month-first file.
-- Apply the shared order to keys that a cached schema types as dates.
-- Take the other key's time unit, as `qsv schema --polars` types datetimes as
-  milliseconds and Polars doesn't join those to microseconds.
-
-**File**: `.claude/skills/qsv/qsv-joinp.json` (modified, +3/-3)
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml` (modified, +2/-2)
 ```diff
-@@ -40,7 +40,7 @@
-       {
-         "flag": "--asof",
-         "type": "flag",
--        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set."
-+        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written."
-       },
-       {
-         "flag": "--cache-schema",
-@@ -225,12 +225,12 @@
-       {
-         "flag": "--tolerance",
-         "type": "string",
--        "description": "The tolerance for the nearest asof join. This is only used when the nearest strategy is used. The tolerance is a positive integer that specifies the maximum number of rows to search for a match."
-+        "description": "The maximum distance between a key and its match, for any strategy. Rows with no match that close are kept, with empty fields for the second data set. For numeric keys, it is a positive integer: the largest difference between the two keys. For date, datetime and time keys, use a duration: 1w - 1 week 1d - 1 day 1h - 1 hour 1m - 1 minute 1s - 1 second 1ms - 1 millisecond 1us - 1 microsecond 1ns - 1 nanosecond Or combine them: \"3d12h4m25s\" # 3 days, 12 hours, 4 minutes, and 25 seconds Months, quarters and years are not supported, as their lengths vary. With date keys, only whole days count."
-       },
-       {
-         "flag": "--try-parsedates",
-         "type": "flag",
--        "description": "When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Note that this will be automatically enabled when using asof joins."
-+        "description": "When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Note that this will be automatically enabled when using asof joins, which read such dates differently (see the asof option below)."
-       },
-       {
-         "flag": "--validate",
+@@ -40,8 +40,8 @@ jobs:
+             os-name: macos
+             target: aarch64-apple-darwin
+             architecture: aarch64
+-            # rust-macos.yml exercises `python` + base `viz` together on macos-26 (Apple
+-            # Silicon, same arch as this target) on every PR. `viz_static` adds the
++            # rust-macos.yml exercises `python` + base `viz` together on this same self-hosted
++            # runner, but only when started manually. `viz_static` adds the
+             # headless-browser export tier; no workflow runs it on macOS, so its runtime
+             # path (Chrome + matching-major chromedriver) is unverified by CI.
+             addl-build-args: --features=apply,fetch,foreach,self_update,luau,polars,readstat,to,geocode,python,lens,magika,color,viz,viz_static,profile,synthesize
 ```
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish.yml` (modified, +2/-2)
 ```diff
-@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
- - `sqlp`: `LTRIM(s, chars)` and `RTRIM(s, chars)` return NULL where `chars` is NULL (including an empty CSV field), as PostgreSQL and DuckDB do, instead of trimming whitespace ([pola-rs/polars#31471](https://github.com/pola-rs/polars/pull/31471), [#5192](https://github.com/dathere/qsv/pull/5192)).
- - `sqlp`: `CURRENT_DATE`, `CURRENT_TIME`, `CURRENT_TIMESTAMP` and `NOW()` now give UTC instead of the machine's local time, so near midnight `CURRENT_DATE` can be a different day than before. `CURRENT_TIMESTAMP` and `NOW()` also carry the UTC time zone and print with it (`2026-12-28T17:00:00.000000+0000`), as does a `COALESCE` or `CASE` that mixes them with other timestamps. `LOCALTIMESTAMP` is UTC too, without the time zone. For local time, use `NOW() AT TIME ZONE 'America/New_York'`, and cast that to `DATE` for the local date ([pola-rs/polars#31863](https://github.com/pola-rs/polars/pull/31863), [#5263](https://github.com/dathere/qsv/pull/5263)).
-+- `joinp --asof` reads slash, dash and dot dates in its join columns month-first, like the rest of qsv, or day-first with `QSV_PREFER_DMY`. It used Polars' day-first parsing, so `01/03/2024` was silently read, matched and written as `2024-03-01`, and two files in the same format could fail with a type mismatch. If a day over 12 in either file shows that the dates are in the other order, that order is used for both. Day-first files where every day is 12 or less now need `QSV_PREFER_DMY`. Without it, other columns with such dates are kept as written instead of being rewritten with day and month swapped. A date that can't be read in that order is an error, unless `--ignore-errors` is set. 12-hour times (`01/03/2024 09:55:45 PM`) in join columns are now read as datetimes instead of being compared as text, and a join column can mix dates and datetimes (dates are read as midnight) ([#5270](https://github.com/dathere/qsv/pull/5270)).
- 
- ### Added
- 
-@@ -157,6 +158,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
- - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
- - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
-+- `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
- 
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
- 
+@@ -41,8 +41,8 @@ jobs:
+             target: aarch64-apple-darwin
+             architecture: aarch64
+             use-cross: false
+-            # rust-macos.yml exercises base `viz` on macos-26 (Apple Silicon, same arch
+-            # as this target) on every PR. `viz_static` adds the headless-browser export
++            # rust-macos.yml exercises base `viz` on this same self-hosted runner, but only
++            # when started manually. `viz_static` adds the headless-browser export
+             # tier; no workflow runs it on macOS, so its runtime path (Chrome +
+             # matching-major chromedriver on the self-hosted runner) is unverified by CI.
+             addl-build-args: --features=apply,fetch,foreach,self_update,luau,polars,readstat,to,geocode,lens,magika,color,viz,viz_static,profile,synthesize,get
 ```
 
-**File**: `docs/help/joinp.md` (modified, +3/-3)
+**File**: `.github/workflows/rust-macos-polars.yml` (removed, +0/-52)
 ```diff
-@@ -73,7 +73,7 @@ qsv joinp --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑try‑parsedates`&nbsp; | flag | When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Note that this will be automatically enabled when using asof joins. |  |
-+| &nbsp;`‑‑try‑parsedates`&nbsp; | flag | When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Polars reads slash, dash and dot dates as day-first, so 01/05/2024 becomes 2024-05-01. Note that this will be automatically enabled when using asof joins, which read such dates differently (see the asof option below). |  |
- | &nbsp;`‑‑infer‑len`&nbsp; | integer | The number of rows to scan when inferring the schema of the CSV. Set to 0 to do a full table scan (warning: very slow). Only used when --cache-schema is 0 or 1 and no cached schema exists or when --infer-len is 0. | `10000` |
- | &nbsp;`‑‑cache‑schema`&nbsp; | integer | Create and cache Polars schema JSON files. Ignored when --infer-len is 0.<br>-2: treat all columns as String. A Polars schema file is created & cached.<br>-1: treat all columns as String. No Polars schema file is created.<br>0: do not cache Polars schema. Uses --infer-len to infer schema.<br>1: cache Polars schema with the following behavior:<ul><li>If schema file exists and is newer than input: use cached schema</li><li>If schema file missing/outdated and stats cache exists: derive schema from stats and cache it</li><li>If no schema or stats cache: infer schema using --infer-len and cache the result</li></ul> Schema files use the same name as input with .pschema.json extension (e.g., data.csv -> data.csv.pschema.json).<br>NOTE: If the input files have pschema.json files that are newer or created at the same time as the input files, they will be used to inform the join operation regardless of the value of --cache-schema unless --infer-len is 0. | `0` |
- | &nbsp;`‑‑no‑optimizations`&nbsp; | flag | Disable non-default join optimizations. This will make joins slower. Only use this when you get join errors. |  |
-@@ -86,12 +86,12 @@ qsv joinp --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑asof`&nbsp; | flag | Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. |  |
-+| &nbsp;`‑‑asof`&nbsp; | flag | Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written. |  |
- | &nbsp;`‑‑no‑sort`&nbsp; | flag | Do not sort the CSV data sets on the join columns by default. Note that asof joins REQUIRE the join keys to be sorted, so this option should only be used as a performance optimization when you know the CSV join keys are already sorted. If the CSV join keys are not sorted, the asof join will fail or return incorrect results. |  |
- | &nbsp;`‑‑left_by`&nbsp; | string | Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. |  |
- | &nbsp;`‑‑right_by`&nbsp; | string | Do an 'asof_by' join. This specifies the column/s for the right CSV. |  |
- | &nbsp;`‑‑strategy`&nbsp; | string | The strategy to use for the asof join: backward - For each row in the first CSV data set, we find the last row in the second data set whose key is less than the key in the first data set (or &lt;= with --allow-exact-matches). forward -  For each row in the first CSV data set, we find the first row in the second data set whose key is greater than the key in the first data set (or &gt;= with --allow-exact-ma
-```
-
-**File**: `src/cmd/joinp.rs` (modified, +312/-41)
-```diff
-@@ -131,8 +131,11 @@ joinp options:
-                            If the parse fails, columns remain as strings.
-                            This is useful when the join keys are formatted as 
-                            dates with differing date formats, as the date formats
--                           will be normalized. Note that this will be automatically 
--                           enabled when using asof joins.
-+                           will be normalized. Polars reads slash, dash and dot
-+                           dates as day-first, so 01/05/2024 becomes 2024-05-01.
-+                           Note that this will be automatically enabled when using
-+                           asof joins, which read such dates differently (see the
-+                           asof option below).
-     --infer-len <arg>      The number of rows to scan when inferring the schema of the CSV.
-                            Set to 0 to do a full table scan (warning: very slow).
-                            Only used when --cache-schema is 0 or 1 and no cached schema exists or
-@@ -175,6 +178,13 @@ joinp options:
-                            Particularly useful for time series data.
-                            Note that both CSV data sets will be SORTED on the join columns
-                            by default, unless --no-sort is set.
-+                           Dates in the join columns are parsed. As in
-+                           the rest of qsv, 01/05/2024 is read month-first (January 5),
-+                           or day-first if QSV_PREFER_DMY is set. If a day over 12 in
-+                           either file shows the dates are in the other order, that
-+                           order is used for both files. If a column has both dates
-+                           and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other
-+                           columns with such dates are kept as written.
-     --no-sort              Do not sort the CSV data sets on the join columns by default.
-                            Note that asof joins REQUIRE the join keys to be sorted,
-                            so this option should only be used as a performance optimization
-@@ -201,31 +211,24 @@ joinp options:
-                                         whose value is nearest to the value in the
-                                         first data set.
-                            [default: backward]
--    --tolerance <arg>      The tolerance for the nearest asof join. This is only
--                           used when the nearest strategy is used. The
--                           tolerance is a positive integer that specifies
--                           the maximum number of rows to search for a match.
+@@ -1,52 +0,0 @@
+-name: macOS - Polars
 -
--                           If the join is done on a column of type Date, Time or
--                           DateTime, then the tolerance is interpreted using
--                           the following language:
-+    --tolerance <arg>      The maximum distance between a key and its match, for
-+                           any strategy. Rows with no match that close are kept,
-+                           with empty fields for the second data set.
-+                           For numeric keys, it is a positive integer: the largest
-+                           difference between the two keys.
-+                           For date, datetime and time keys, use a duration:
-+                                1w - 1 week
-                                 1d - 1 day
-                                 1h - 1 hour
-                                 1m - 1 minute
-                                 1s - 1 second
-                                 1ms - 1 millisecond
-                                 1us - 1 microsecond
-                                 1ns - 1 nanosecond
--                                1w - 1 week
--                                1mo - 1 month
--                                1q - 1 quarter
--                                1y - 1 year
--                                1i - 1 index count
--                             Or combine them: “3d12h4m25s” # 3 days, 12 hours,
-+                             Or combine them: "3d12h4m25s" # 3 days, 12 hours,
-                              4 minutes, and 25 seconds
--                             Suffix with “_saturating” to indicate that dates too
--                             large for their month should saturate at the largest date
--                             (e.g. 2022-02-29 -> 2022-02-28) instead of erroring.
-+                             Months, quarters and years are not supported, as their
-+                             lengths vary. With date keys, only whole days count.
-    -X, --allow-exact-matches  When set, the asof join will allow exact matches.
-                               (i.e. less-than-or-equal-to or greater-than-or-equal-to)
-                               Otherwise, the asof join will only allow nearest matches
-@@ -536,11 +539,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-            
+-on:
+-  push:
+-    branches: [ master ]
+-  pull_request:
+-    branches: [ master ]
+-  workflow_dispatch:
+-
+-concurrency:
+-  group: ci-macos-polars-tests-${{ github.ref }}-1
+-  cancel-in-progress: true
+-
+-env:
+-  CARGO_TERM_COLOR: always
+-
+-# Least privilege: the repo's default GITHUB_TOKEN permission is write.
+-permissions:
+-  contents: read
+-
+-jobs:
+-  build:
+-    # Skip CI for MCP-only commits (commit message contains "(mcp):")
+-    if: |
+-      github.event_name != 'push' ||
+-      !contains(github.event.head_commit.message, '(mcp):')
+-
+-    # runs-on: self-hosted
+-    runs-on: macos-26
+-    # Hard cap so a hung test fails fast instead of burning the 6-hour GitHub default.
+-    timeout-minutes: 90
+-
+-    steps:
+-    - uses: actions/checkout@v7        
+-    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+-      with:
+-        toolchain: stable
+-    - name: Setup Rust-cache
+-      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+-      with:
+-        key: qsv-macospolarslatestcache-v2
+-    - name: Remove cargo config from GH runner image which has target-cpu=native set
+-      run: rm -f .cargo/config.toml
+-    # The `scoresql --duckdb` tests look for `duckdb` on PATH and skip without it.
+-    # QSV_DUCKDB_PATH stays unset: describegpt only uses DuckDB when it is set, so its
+-    # tests are unaffected.
+-    - name: Install DuckDB CLI
+-      run: |
+-        brew install duckdb
+-        duckdb --version
+-    - name: Run tests
+-      run: cargo test --verbose --locked --features=polars,feature_capable,readstat
 ```
 
-**File**: `tests/test_joinp.rs` (modified, +389/-0)
+**File**: `.github/workflows/rust-macos.yml` (modified, +25/-19)
 ```diff
-@@ -3990,3 +3990,392 @@ fn joinp_nulls_controls_empty_key_matches() {
-         ]
-     );
- }
-+
-+fn asof_dates_workdir(name: &str) -> Workdir {
-+    let wrk = Workdir::new(name);
-+    wrk.create(
-+        "trades.csv",
-+        vec![
-+            svec!["ts", "due", "px"],
-+            svec!["01/03/2024", "02/03/2024", "1"],
-+            svec!["01/05/2024", "02/05/2024", "2"],
-+            svec!["02/01/2024", "03/01/2024", "3"],
-+        ],
-+    );
-+    // every day is 12 or less, so the dates are ambiguous
-+    wrk.create(
-+        "ambiguous.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["01/02/2024", "10"],
-+            svec!["01/04/2024", "20"],
-+            svec!["01/10/2024", "30"],
-+        ],
-+    );
-+    // 01/20/2024 can only be month-first
-+    wrk.create(
-+        "month_first.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["01/02/2024", "10"],
-+            svec!["01/04/2024", "20"],
-+            svec!["01/20/2024", "30"],
-+        ],
-+    );
-+    wrk
-+}
-+
-+#[test]
-+fn joinp_asof_month_first_dates() {
-+    let wrk = asof_dates_workdir("joinp_asof_month_first_dates");
-+
-+    // `due` isn't a join key, so it is kept as written
-+    let expected = vec![
-+        svec!["ts", "due", "px", "bid"],
-+        svec!["2024-01-03", "02/03/2024", "1", "10"],
-+        svec!["2024-01-05", "02/05/2024", "2", "20"],
-+        svec!["2024-02-01", "03/01/2024", "3", "30"],
-+    ];
-+    for right in ["ambiguous.csv", "month_first.csv"] {
-+        for extra in [&[][..], &["--streaming"], &["--cache-schema", "-1"]] {
-+            let mut cmd = wrk.command("joinp");
-+            cmd.env_remove("QSV_PREFER_DMY")
-+                .arg("--asof")
-+                .args(extra)
-+                .args(["ts", "trades.csv", "ts", right]);
-+            let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+            assert_eq!(got, expected, "{right} {extra:?}");
-+        }
-+    }
-+}
-+
-+#[test]
-+fn joinp_asof_prefer_dmy_dates() {
-+    let wrk = asof_dates_workdir("joinp_asof_prefer_dmy_dates");
-+
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env("QSV_PREFER_DMY", "1")
-+        .arg("--asof")
-+        .args(["ts", "trades.csv", "ts", "ambiguous.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["ts", "due", "px", "bid"],
-+        svec!["2024-01-02", "2024-01-03", "3", ""],
-+        svec!["2024-03-01", "2024-03-02", "1", "10"],
-+        svec!["2024-05-01", "2024-05-02", "2", "20"],
-+    ];
-+    assert_eq!(got, expected);
-+
-+    // the right file shows that the dates are month-first, so the left file's are too
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env("QSV_PREFER_DMY", "1").arg("--asof").args([
-+        "ts",
-+        "trades.csv",
-+        "ts",
-+        "month_first.csv",
-+    ]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let ts: Vec<&str> = got.iter().skip(1).map(|row| row[0].as_str()).collect();
-+    assert_eq!(ts, ["2024-01-03", "2024-01-05", "2024-02-01"]);
-+}
-+
-+#[test]
-+fn joinp_asof_day_first_shown_by_other_file() {
-+    let wrk = Workdir::new("joinp_asof_day_first_shown_by_other_file");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["ts", "px"],
-+            svec!["6/1/2024", "1"],
-+            svec!["1/2/2024", "2"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["5/1/2024", "10"],
-+            svec!["25/1/2024", "20"],
-+        ],
-+    );
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env_remove("QSV_PREFER_DMY")
-+        .arg("--asof")
-+        .args(["ts", "left.csv", "ts", "right.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["ts", "px", "bid"],
-+        svec!["2024-01-06", "1", "10"],
-+        svec!["2024-02-01", "2", "20"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn joinp_asof_month_first_datetimes() {
-+    let wrk = Workdir::new("joinp_asof_month_first_datetimes");
-+    wrk.create(
-+        "left.csv",
-+        vec![
-+            svec!["ts", "px"],
-+            svec!["01/03/2024 09:55:45 PM", "1"],
-+            svec!["1/3/2024 09:55:45 AM", "2"],
-+        ],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![
-+            svec!["ts", "bid"],
-+            svec!["01-03-2024T09:00", "10"],
-+            svec!["01.03.2024 20:00:01.5", "20"],
-+        ],
-+    );
-+    let mut cmd = wrk.command("joinp");
-+    cmd.env_remove("QSV_PREFER_DMY")
-+        .arg("--asof")
-+        .args(["--datetime-format", "%Y-%m-%d %H:%M:%S"])
-+        .args(["ts", "left.csv", "ts", "right.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["ts", "px", "bid"],
-+        svec!["2024-01-03 09:55:45", "2", "10"],
-+        svec!["2024-01-03 21:55:45", "1", "20"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn joinp_asof_invalid_day_month_date() 
+@@ -1,10 +1,9 @@
+ name: macOS
+ 
++# Manual only: GitHub's hosted macOS runners are often unavailable, and qsv is developed on macOS.
++# Don't add a pull_request trigger while this uses a self-hosted runner. The repo is public, so
++# a fork PR could run its own code on that machine.
+ on:
+-  push:
+-    branches: [ master ]
+-  pull_request:
+-    branches: [ master ]
+   workflow_dispatch:
+ 
+ concurrency:
+@@ -20,30 +19,37 @@ permissions:
+ 
+ jobs:
+   build:
+-    # Skip CI for MCP-only commits (commit message contains "(mcp):")
+-    if: |
+-      github.event_name != 'push' ||
+-      !contains(github.event.head_commit.message, '(mcp):')
+-
+-    # runs-on: self-hosted
+-    runs-on: macos-26
+-    # Hard cap so a hung test fails fast instead of burning the 6-hour GitHub default.
++    runs-on: [self-hosted, macOS, ARM64]
++    # Hard cap so a hung test fails fast instead of holding the runner the publish workflows use.
+     timeout-minutes: 90
+ 
++    # No rust-cache step: it prunes ~/.cargo, which on this runner isn't exclusive to CI.
+     steps:
+     - uses: actions/checkout@v7
++      with:
++        persist-credentials: false
+     - uses: actions/setup-python@v7
+       with:
+         python-version: '3.13'
+     - name: Installing Rust toolchain
+       uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         toolchain: stable
+-    - name: Setup Rust-cache
+-      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+-      with:
+-        key: qsv-macoslatestcache-v2
+-    - name: Remove cargo config from GH runner image which has target-cpu=native set
+-      run: rm -f .cargo/config.toml
++    # The `scoresql --duckdb` tests and a describegpt test look for `duckdb` on PATH and skip
++    # without it. QSV_DUCKDB_PATH stays unset, so the other describegpt tests don't use DuckDB.
++    - name: Install DuckDB CLI if missing
++      env:
++        HOMEBREW_NO_AUTO_UPDATE: 1
++      run: |
++        command -v duckdb || brew install duckdb
++        duckdb --version
++    # `+stable` guards against a stale per-directory rustup override on the self-hosted runner.
++    # A temporary HOME, so the tests don't use or change the runner user's ~/.qsv-cache. Setting
++    # QSV_CACHE_DIR instead would fail test_comments::envlist and miss describegpt's cache.
++    # The runner empties its temp directory for each job.
+     - name: Run tests
+-      run: cargo test --verbose --locked --features=apply,fetch,foreach,geocode,luau,python,polars,to,feature_capable,ui,viz,viz_static
++      run: |
++        export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}" RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
++        export HOME="$RUNNER_TEMP/home"
++        mkdir -p "$HOME"
++        cargo +stable test --verbose --locked --features=apply,fetch,foreach,geocode,luau,python,polars,readstat,to,feature_capable,ui,viz,viz_static
 ```
 
----
-
-### Incident Patch 2: `469e503d` (2026-12-29)
-**Commit Message**: fix(geocode): make the reverse population weight work (#5273)
-
-* fix(geocode): make the reverse population weight work
-
--k/--k_weight was ignored twice over: docopt looks up the flag_k_weight
-field as --k-weight, so the value never reached Args, and reverse asked
-the engine for one city, which left nothing to re-rank.
-
-Spell it --k-weight, keep the old spelling working, and weigh the 100
-nearest cities. Document the scale of useful weights.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5273 for the geocode weight fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +1/-0)
+**File**: `tests/test_viz.rs` (modified, +2/-2)
 ```diff
-@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ## [Unreleased]
- 
- ### Changed
-+- **`qsv_geocode`: `k_weight` now works.** It was ignored before. The parameter name is unchanged; the skill's flag is now `--k-weight`, and its description gives the useful range (about `1e-9` to `1e-7`). ([#5273](https://github.com/dathere/qsv/pull/5273))
- - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
- 
- ### Fixed
-```
-
-**File**: `.claude/skills/qsv/qsv-geocode.json` (modified, +2/-2)
-```diff
-@@ -127,9 +127,9 @@
-         "description": "The string to return when the geocode result is empty/invalid. If not set, the original value is used."
-       },
-       {
--        "flag": "--k_weight",
-+        "flag": "--k-weight",
-         "type": "number",
--        "description": "Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. If not set (default), the population is not used and the nearest city is returned."
-+        "description": "Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. The distance is in squared degrees, so use very small weights: 1e-9 only favors a much bigger city that is close by, and 1e-7 generally returns the main city of a metropolitan area. The 100 nearest cities are considered, so with much larger weights the result can be a big city that is far away. If not set (default), the population is not used and the nearest city is returned."
-       },
-       {
-         "flag": "--language",
-```
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Breaking Changes
- 
- - `diff` now fails when a CSV's stats cache proves that its `--key` values aren't unique, naming the file and the key. Duplicate keys were always unsupported, and make the output differ from run to run. The check only uses an existing, up-to-date cache with exact cardinalities (`qsv stats --cardinality --stats-jsonl`, or one left by a command such as `frequency`), so the same `diff` can succeed without a cache. Use `--check-keys off` for the old behavior ([#5240](https://github.com/dathere/qsv/pull/5240)).
-+- `geocode reverse` and `reversenow`: `-k`/`--k_weight`, which favors more populated cities, was accepted but ignored. It now works on the 100 nearest cities, and is spelled `--k-weight`; the old spelling still works. Commands that already pass it used to get the nearest city, and now get a weighted result. Useful weights are very small (about `1e-9` to `1e-7`); one like `5` can return a big city that is far away. ([#5273](https://github.com/dathere/qsv/pull/5273))
- - `sqlp`: `CREATE TABLE x` on a table that already exists — one created earlier in a script, or an input table (`CREATE TABLE t AS SELECT … FROM t`) — now fails ("table 'x' already exists") instead of silently replacing it. Use `CREATE OR REPLACE TABLE x` (new in this Polars), or `DROP TABLE x` first ([pola-rs/polars#31312](https://github.com/pola-rs/polars/pull/31312), [#5163](https://github.com/dathere/qsv/pull/5163)).
- - `sqlp`: `SELECT *` over comma-separated tables (`FROM a, b, c WHERE …`) now returns columns in `FROM` order, as PostgreSQL and DuckDB do. It used to return them in the order the `WHERE` predicates joined the tables (e.g. `ak, ck, bk` for `FROM a, b, c WHERE a.ak = c.ck`), so positional consumers such as `ORDER BY 2`, `UNION`, `INSERT INTO … SELECT *` and `(…) IN (SELECT * …)` could read another table's column or return no rows ([pola-rs/polars#31505](https://github.com/pola-rs/polars/pull/31505), [#5192](https://github.com/dathere/qsv/pull/5192)).
- - `sqlp`: `LTRIM(s, chars)` and `RTRIM(s, chars)` return NULL where `chars` is NULL (including an empty CSV field), as PostgreSQL and DuckDB do, instead of trimming whitespace ([pola-rs/polars#31471](https://github.com/pola-rs/polars/pull/31471), [#5192](https://github.com/dathere/qsv/pull/5192)).
-```
-
-**File**: `docs/help/geocode.md` (modified, +1/-1)
-```diff
-@@ -798,7 +798,7 @@ qsv geocode --help
- 
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑k,`<br>`‑‑k_weight`&nbsp; | string | Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. If not set (default), the population is not used and the nearest city is returned. |  |
-+| &nbsp;`‑k,`<br>`‑‑k‑weight`&nbsp; | float | Use population-weighted distance for reverse subcommand. (i.e. nearest.distance - k * city.population) Larger values will favor more populated cities. The distance is in squared degrees, so use very small weights: 1e-9 only favors a much bigger city that is close by, and 1e-7 generally returns the main city of a metropolitan area. The 100 nearest cities are considered, so with much larger weights the result can be a big city that is far away. If not set (default), the population is not used and the nearest city is returned. |  |
- 
- <a name="opencage,-geoclient-&-census-options"></a>
- 
-```
-
-**File**: `src/cmd/geocode.rs` (modified, +39/-4)
-```diff
-@@ -647,9 +647,14 @@ geocode options:
-                                 recognized admin1 codes/names.
- 
-                                 REVERSE only option:
--    -k, --k_weight <weight>     Use population-weighted distance for reverse subcommand.
-+    -k, --k-weight <weight>     Use population-weighted distance for reverse subcommand.
-                                 (i.e. nearest.distance - k * city.population)
--                                Larger values will favor more populated cities.
-+                                Larger values will favor more populated cities. The distance
-+                                is in squared degrees, so use very small weights: 1e-9 only
-+                                favors a much bigger city that is close by, and 1e-7 generally
-+                                returns the main city of a metropolitan area. The 100 nearest
-+                                cities are considered, so with much larger weights the result
-+                                can be a big city that is far away.
-                                 If not set (default), the population is not used and the
-                                 nearest city is returned.
- 
-@@ -1259,6 +1264,11 @@ static INVALID_COUNTRY_CODE: &str = "Invalid country code.";
- static SUGGEST_ADMIN1_POOL: usize = 1000;
- static SUGGEST_EXACT_POOL: usize = 50;
- 
-+// The engine only applies --k-weight to the cities it fetches, so fetch more than the nearest one.
-+// With 50, some suburbs of Paris don't reach the city itself. With no limit, a large weight
-+// returns the world's most populous city for every location.
-+static REVERSE_K_WEIGHT_POOL: usize = 100;
-+
- // valid column values for %dyncols
- // when adding new columns, make sure to maintain the sort order
- // otherwise, the dyncols check will fail as it uses binary search
-@@ -1322,8 +1332,28 @@ enum GeocodeSubCmd {
-     CacheInfo,
- }
- 
-+/// Rewrites `--k_weight`, as this option was spelled up to 30.0.0, to `--k-weight`. docopt can't do
-+/// this: it looks up `flag_k_weight` as `--k-weight`, so the value of an option declared with an
-+/// underscore never reaches `Args`.
-+fn hyphenate_k_weight(argv: &[&str]) -> Vec<String> {
-+    let mut options_ended = false;
-+    argv.iter()
-+        .map(|arg| {
-+            options_ended |= *arg == "--";
-+            match arg.strip_prefix("--k_weight") {
-+                Some(value) if !options_ended && (value.is_empty() || value.starts_with('=')) => {
-+                    format!("--k-weight{value}")
-+                },
-+                _ => (*arg).to_string(),
-+            }
-+        })
-+        .collect()
-+}
-+
- pub fn run(argv: &[&str]) -> CliResult<()> {
--    let mut args: Args = util::get_args(USAGE, argv)?;
-+    let argv = hyphenate_k_weight(argv);
-+    let argv: Vec<&str> = argv.iter().map(String::as_str).collect();
-+    let mut args: Args = util::get_args(USAGE, &argv)?;
- 
-     // Geoclient's named column bundles expand to '%dyncols:' first, so every '%dyncols:' check
-     // below (e.g. no --new-column) applies to them too
-@@ -3859,7 +3889,12 @@ fn search_index_uncached(
-         let lat = loccaps[1].to_string().parse::<f32>().unwrap_or_default();
-         let long = loccaps[2].to_string().parse::<f32>().unwrap_or_default();
-         if (-90.0..=90.0).contains(&lat) && (-180.0..=180.0).contains(&long) {
--            let search_result = engine.reverse((lat, long), 1, k, country_filter_list);
-+            let limit = if k.is_some() {
-+                REVERSE_K_WEIGHT_POOL
-+            } else {
-+                1
-+            };
-+            let search_result = engine.reverse((lat, long), limit, k, country_filter_list);
-             let cityrecord = {
-                 let search_result = search_result?;
-                 search_result.into_iter().next().map(|ri| ri.city)
-```
-
-**File**: `tests/test_geocode.rs` (modified, +54/-0)
-```diff
-@@ -1105,6 +1105,60 @@ fn geocode_reverse() {
-     assert_eq!(got, expected);
- }
- 
-+// Up to 30.0.0, this option was spelled --k_weight, and its value was ignored.
-+#[test]
-+fn geocode_reverse_k_weight() {
-+    let wrk = Workdir::new("geocode_reverse_k_weight");
-+    wrk.create(
-+        "data.csv",
-+        vec![
-+            svec!["Location"],
-+            svec!["40.744, -74.032"],
-+            svec!["48.89, 2.24"],
-+            svec!["46.87, -113.99"],
-+        ],
-+    );
-+
-+    let nearest = ["Hoboken", "Puteaux", "Missoula"];
-+    let main_city = ["New York", "Paris", "Missoula"];
-+    for (k_args, expected) in [
-+        (vec![], nearest),
-+        (vec!["-k", "1e-12"], nearest),
-+        (vec!["-k", "1e-7"], main_city),
-+        (vec!["--k-weight", "1e-7"], main_city),
-+        (vec!["--k_weight", "1e-7"], main_city),
-+        (vec!["--k_weight=1e-7"], main_city),
-+    ] {
-+        let mut cmd = wrk.command("geocode");
-+        cmd.args(["reverse", "Location", "data.csv", "-f", "{name}"])
-+            .args(&k_args);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let got: Vec<&str> = got.iter().skip(1).map(|row| row[0].as_str()).collect();
-+        assert_eq!(got, expected, "{k_args:?}");
-+    }
-+}
-+
-+#[test]
-+fn geocode_reverse_k_weight_country() {
-+    let wrk = Workdir::new("geocode_reverse_k_weight_country");
-+
-+    // Luxembourg has far fewer than 100 cities in the index
-+    let mut cmd = wrk.command("geocode");
-+    cmd.args(["reversenow", "49.50, 5.98", "-f", "{name}"])
-+        .args(["--country", "LU", "-k", "1e-6"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["Location"], svec!["Luxembourg"]]);
-+}
-+
-+#[test]
-+fn geocode_reverse_k_weight_not_a_number() {
-+    let wrk = Workdir::new("geocode_reverse_k_weight_not_a_number");
-+
-+    let mut cmd = wrk.command("geocode");
-+    cmd.args(["reversenow", "40.744, -74.032", "-k", "abc"]);
-+    wrk.assert_err(&mut cmd);
-+}
-+
+@@ -3705,8 +3705,8 @@ impl ChromeDriver {
+ //
+ // Scope, stated plainly: one panel, one browser, one page, and it runs only in
+ // .github/workflows/rust-viz-static.yml (pushes/PRs touching viz.rs or test_viz.rs, plus weekly).
+-// rust.yml and rust-macos.yml build it on every PR without `--ignored`, so it is at least
+-// compile-checked everywhere.
++// rust.yml builds it on every PR without `--ignored`, and rust-macos.yml does so when started
++// manually, so it is at least compile-checked on both.
+ #[cfg(feature = "viz_static")]
  #[test]
- fn geocode_reverse_fmtstring() {
-     let wrk = Workdir::new("geocode_reverse_fmtstring");
-```
-
----
-
-### Incident Patch 3: `a1aa8b4b` (2026-12-29)
-**Commit Message**: fix(joinp): make the asof subgroup options work (#5272)
-
-* fix(joinp): make the asof subgroup options work
-
---left_by and --right_by were accepted but ignored: docopt looks up the
-flag_left_by field as --left-by, so the value never reached Args and asof
-joins matched across subgroups. Spell them --left-by and --right-by, keep
-the old spellings working, and require both together.
-
-The tests expected the ungrouped results, so correct them.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5272 for the joinp subgroup fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* test(joinp): cover asof subgroups on several columns
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): say how to check past asof subgroup joins
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): correct how to check past asof subgroup joins
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
- 
- ### Fixed
-+- **`qsv_joinp`: `left_by` and `right_by` were ignored**, so asof joins matched across subgroups. They now restrict matches to the subgroup, and must be given together. The `data-join` skill and the `policy-analyst` agent recommend them, so check past results: a row whose right-side subgroup column (e.g. `ticker_right`) isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, or if the result was filtered or aggregated after it, or lost that column. The parameter names are unchanged; the skill's flags are now `--left-by` and `--right-by`. ([#5272](https://github.com/dathere/qsv/pull/5272))
- - **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
- - **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
- - **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0.0 both installed the Desktop extension listed only its setup tools. Detection now tries each candidate in preference order (every `qsvmcp` on PATH, then every `qsv`, then the common install locations) and uses the first that passes the version and Polars checks. A `QSV_MCP_BIN_PATH` you set is still used as is. ([#5178](https://github.com/dathere/qsv/pull/5178))
-```
-
-**File**: `.claude/skills/qsv/qsv-joinp.json` (modified, +10/-10)
-```diff
-@@ -129,16 +129,16 @@
-         "type": "flag",
-         "description": "This returns only the rows in the first CSV data set that do not have a corresponding row in the second data set. The output schema is the same as the first dataset."
-       },
-+      {
-+        "flag": "--left-by",
-+        "type": "string",
-+        "description": "Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. Must be used with --right-by."
-+      },
-       {
-         "flag": "--left-semi",
-         "type": "flag",
-         "description": "This returns only the rows in the first CSV data set that have a corresponding row in the second data set. The output schema is the same as the first data set."
-       },
--      {
--        "flag": "--left_by",
--        "type": "string",
--        "description": "Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma."
--      },
-       {
-         "flag": "--maintain-order",
-         "type": "string",
-@@ -191,16 +191,16 @@
-         "type": "flag",
-         "description": "This returns only the rows in the second CSV data set that do not have a corresponding row in the first data set. The output schema is the same as the second dataset."
-       },
-+      {
-+        "flag": "--right-by",
-+        "type": "string",
-+        "description": "Do an 'asof_by' join. This specifies the column/s for the right CSV, in the same order as --left-by. They are left out of the output, as they have the same values as the left CSV's subgroup columns."
-+      },
-       {
-         "flag": "--right-semi",
-         "type": "flag",
-         "description": "This returns only the rows in the second CSV data set that have a corresponding row in the first data set. The output schema is the same as the second data set."
-       },
--      {
--        "flag": "--right_by",
--        "type": "string",
--        "description": "Do an 'asof_by' join. This specifies the column/s for the right CSV."
--      },
-       {
-         "flag": "--sql-filter",
-         "type": "string",
-```
-
-**File**: `.claude/skills/skills/data-join/SKILL.md` (modified, +1/-1)
-```diff
-@@ -114,6 +114,6 @@ Before executing a join, read `.stats.csv` for both files and validate:
- - For one-to-many joins, the result will have more rows than either input
- - `joinp` handles null values in join columns (nulls don't match by default)
- - ASOF joins implicitly enable `--try-parsedates` — no need to pass it explicitly
--- For ASOF joins with subgroups, use `--left_by` and `--right_by` (e.g., match nearest date *per jurisdiction*)
-+- For ASOF joins with subgroups, use `--left-by` and `--right-by` together (e.g., match nearest date *per jurisdiction*)
- - The `--tolerance` option (nearest strategy only) limits how far the nearest match can be: use duration strings for dates (`1d`, `30d`, `365d`) or positive integers for numeric keys
- - ASOF joins require sorted join columns; both datasets are auto-sorted unless `--no-sort` is set
-```
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`: `CURRENT_DATE`, `CURRENT_TIME`, `CURRENT_TIMESTAMP` and `NOW()` now give UTC instead of the machine's local time, so near midnight `CURRENT_DATE` can be a different day than before. `CURRENT_TIMESTAMP` and `NOW()` also carry the UTC time zone and print with it (`2026-12-28T17:00:00.000000+0000`), as does a `COALESCE` or `CASE` that mixes them with other timestamps. `LOCALTIMESTAMP` is UTC too, without the time zone. For local time, use `NOW() AT TIME ZONE 'America/New_York'`, and cast that to `DATE` for the local date ([pola-rs/polars#31863](https://github.com/pola-rs/polars/pull/31863), [#5263](https://github.com/dathere/qsv/pull/5263)).
- - `joinp --asof` reads slash, dash and dot dates in its join columns month-first, like the rest of qsv, or day-first with `QSV_PREFER_DMY`. It used Polars' day-first parsing, so `01/03/2024` was silently read, matched and written as `2024-03-01`, and two files in the same format could fail with a type mismatch. If a day over 12 in either file shows that the dates are in the other order, that order is used for both. Day-first files where every day is 12 or less now need `QSV_PREFER_DMY`. Without it, other columns with such dates are kept as written instead of being rewritten with day and month swapped. A date that can't be read in that order is an error, unless `--ignore-errors` is set. 12-hour times (`01/03/2024 09:55:45 PM`) in join columns are now read as datetimes instead of being compared as text, and a join column can mix dates and datetimes (dates are read as midnight) ([#5270](https://github.com/dathere/qsv/pull/5270)).
- 
-+- `joinp --asof`: `--left_by` and `--right_by` were accepted but ignored, so rows could match the nearest key of another subgroup (a GOOG trade got an MSFT quote). They now work, and are spelled `--left-by` and `--right-by`; the old spellings still work. Commands that already pass them now get matches within each subgroup, without the right CSV's subgroup columns, which would repeat the left's. Giving only one of the two is now an error. ([#5272](https://github.com/dathere/qsv/pull/5272))
-+
-+  **Check past results that used these options**, including ones made through the MCP server's skills, which recommend them. The old output has the right CSV's subgroup column (e.g. `ticker_right`): a row where it isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, if that column was removed, or if the result was filtered or aggregated after the join (e.g. with `--sql-filter`), which can hide them. Dropping the rows isn't enough, as they may have a correct match.
-+
- ### Added
- 
- - `diff --check-keys auto|on|off` controls the new duplicate key check (see Breaking Changes). `auto`, the default, only uses an existing stats cache. `on` also checks every key of both CSVs while diffing, so it finds duplicates without a cache and names the line that repeats a key. It takes more time, and 28 to 52 bytes of memory per row. `off` skips the check ([#5240](https://github.com/dathere/qsv/pull/5240)).
-```
-
-**File**: `docs/help/joinp.md` (modified, +2/-2)
-```diff
-@@ -88,8 +88,8 @@ qsv joinp --help
- |--------|------|-------------|--------|
- | &nbsp;`‑‑asof`&nbsp; | flag | Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written. |  |
- | &nbsp;`‑‑no‑sort`&nbsp; | flag | Do not sort the CSV data sets on the join columns by default. Note that asof joins REQUIRE the join keys to be sorted, so this option should only be used as a performance optimization when you know the CSV join keys are already sorted. If the CSV join keys are not sorted, the asof join will fail or return incorrect results. |  |
--| &nbsp;`‑‑left_by`&nbsp; | string | Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. |  |
--| &nbsp;`‑‑right_by`&nbsp; | string | Do an 'asof_by' join. This specifies the column/s for the right CSV. |  |
-+| &nbsp;`‑‑left‑by`&nbsp; | string | Do an 'asof_by' join - a special implementation of the asof join that searches for the nearest keys within a subgroup set by the asof_by columns. This specifies the column/s for the left CSV. Columns are referenced by name. Specify multiple columns by separating them with a comma. Must be used with --right-by. |  |
-+| &nbsp;`‑‑right‑by`&nbsp; | string | Do an 'asof_by' join. This specifies the column/s for the right CSV, in the same order as --left-by. They are left out of the output, as they have the same values as the left CSV's subgroup columns. |  |
- | &nbsp;`‑‑strategy`&nbsp; | string | The strategy to use for the asof join: backward - For each row in the first CSV data set, we find the last row in the second data set whose key is less than the key in the first data set (or &lt;= with --allow-exact-matches). forward -  For each row in the first CSV data set, we find the first row in the second data set whose key is greater than the key in the first data set (or &gt;= with --allow-exact-matches). nearest -  selects the last row in the second data set whose value is nearest to the value in the first data set. | `backward` |
- | &nbsp;`‑‑tolerance`&nbsp; | string | The maximum distance between a key and its match, for any strategy. Rows with no match that close are kept, with empty fields for the second data set. For numeric keys, it is a positive integer: the largest difference between the two keys. For date, datetime and time keys, use a duration: 1w - 1 week 1d - 1 day 1h - 1 hour 1m - 1 minute 1s - 1 second 1ms - 1 millisecond 1us - 1 microsecond 1ns - 1 nanosecond Or combine them: "3d12h4m25s" # 3 days, 12 hours, 4 minutes, and 25 seconds Months, quarters and years are not supported, as their lengths vary. With date keys, only whole days count. |  |
- | &nbsp;`‑X,`<br>`‑‑allow‑exact‑matches`&nbsp; | flag | When set, the asof join will allow exact matches. (i.e. less-than-or-equal-to or greater-than-or-equal-to) Otherwise, the asof join will only allow nearest matches (strictly less-than or greater-than) by default. |  |
-```
-
-**File**: `src/cmd/joinp.rs` (modified, +32/-4)
-```diff
-@@ -191,13 +191,16 @@ joinp options:
-                            when you know the CSV join keys are already sorted.
-                            If the CSV join keys are not sorted, the asof join will fail or
-                            return incorrect results.
--    --left_by <arg>        Do an 'asof_by' join - a special implementation of the asof
-+    --left-by <arg>        Do an 'asof_by' join - a special implementation of the asof
-                            join that searches for the nearest keys within a subgroup
-                            set by the asof_by columns. This specifies the column/s for
-                            the left CSV. Columns are referenced by name. Specify
-                            multiple columns by separating them with a comma.
--    --right_by <arg>       Do an 'asof_by' join. This specifies the column/s for
--                           the right CSV.     
-+                           Must be used with --right-by.
-+    --right-by <arg>       Do an 'asof_by' join. This specifies the column/s for
-+                           the right CSV, in the same order as --left-by.
-+                           They are left out of the output, as they have the
-+                           same values as the left CSV's subgroup columns.
-     --strategy <arg>       The strategy to use for the asof join:
-                              backward - For each row in the first CSV data set,
-                                         we find the last row in the second data set
-@@ -366,8 +369,28 @@ enum SpecialJoin {
-     None,
- }
- 
-+/// Rewrites `--left_by` and `--right_by`, as these options were spelled up to 30.0.0, to
-+/// `--left-by` and `--right-by`. docopt can't do this: it looks up `flag_left_by` as `--left-by`,
-+/// so the value of an option declared with an underscore never reaches `Args`.
-+fn hyphenate_by_flags(argv: &[&str]) -> Vec<String> {
-+    let mut options_ended = false;
-+    argv.iter()
-+        .map(|arg| {
-+            options_ended |= *arg == "--";
-+            let (flag, value) = arg.split_at(arg.find('=').unwrap_or(arg.len()));
-+            if !options_ended && matches!(flag, "--left_by" | "--right_by") {
-+                format!("{}{value}", flag.replace('_', "-"))
-+            } else {
-+                (*arg).to_string()
-+            }
-+        })
-+        .collect()
-+}
-+
- pub fn run(argv: &[&str]) -> CliResult<()> {
--    let mut args: Args = util::get_args(USAGE, argv)?;
-+    let argv = hyphenate_by_flags(argv);
-+    let argv: Vec<&str> = argv.iter().map(String::as_str).collect();
-+    let mut args: Args = util::get_args(USAGE, &argv)?;
- 
-     // always try to parse dates when its an asof join
-     // just in case the user doesn't specify it
-@@ -550,6 +573,11 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                     asof_options.tolerance_str = Some(tolerance.into());
-                 }
-             }
-+            if args.flag_left_by.is_some() != args.flag_right_by.is_some() {
-+                return fail_incorrectusage_clierror!(
-+                    "--left-by and --right-by must be used together."
-+                );
-+            }
-             if let Some(left_by) = args.flag_left_by {
-                 asof_options.left_by = Some(left_by.split(',').map(PlSmallStr::from_str).collect());
-             }
-```
-
-**File**: `tests/test_joinp.rs` (modified, +101/-70)
-```diff
-@@ -966,8 +966,8 @@ fn joinp_asofby_1() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["time", "trades.csv", "time", "quotes.csv"])
--        .args(["--left_by", "ticker"])
--        .args(["--right_by", "ticker"])
-+        .args(["--left-by", "ticker"])
-+        .args(["--right-by", "ticker"])
-         .args(["--datetime-format", "%Y-%m-%d %H:%M"]);
- 
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-@@ -977,47 +977,14 @@ fn joinp_asofby_1() {
-             "ticker",
-             "groups_numeric",
-             "bid",
--            "ticker_right",
-             "groups_numeric_right",
-             "bid_right"
-         ],
--        svec!["2016-01-01 12:23", "MSFT", "1", "51.95", "", "", ""],
--        svec![
--            "2016-01-01 12:38",
--            "MSFT",
--            "1",
--            "51.95",
--            "MSFT",
--            "1",
--            "51.97"
--        ],
--        svec![
--            "2016-01-01 12:48",
--            "GOOG",
--            "2",
--            "720.77",
--            "MSFT",
--            "1",
--            "51.99"
--        ],
--        svec![
--            "2016-01-01 12:48",
--            "GOOG",
--            "2",
--            "720.92",
--            "MSFT",
--            "1",
--            "51.99"
--        ],
--        svec![
--            "2016-01-01 12:48",
--            "AAPL",
--            "3",
--            "98.0",
--            "MSFT",
--            "1",
--            "51.99"
--        ],
-+        svec!["2016-01-01 12:23", "MSFT", "1", "51.95", "", ""],
-+        svec!["2016-01-01 12:38", "MSFT", "1", "51.95", "1", "51.97"],
-+        svec!["2016-01-01 12:48", "GOOG", "2", "720.77", "2", "720.5"],
-+        svec!["2016-01-01 12:48", "GOOG", "2", "720.92", "2", "720.5"],
-+        svec!["2016-01-01 12:48", "AAPL", "3", "98.0", "", ""],
-     ];
-     assert_eq!(got, expected);
- }
-@@ -1050,18 +1017,13 @@ fn joinp_asofby_left_place_date() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["date", "population.csv", "date", "gdp.csv"])
--        .args(["--left_by", "place"]);
-+        .args(["--left-by", "place"]);
- 
--    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
--    let expected = vec![
--        svec!["date", "population", "place", "gdp", "place_right"],
--        svec!["2016-05-12", "82.19", "US", "4164", "US"],
--        svec!["2017-05-12", "82.66", "US", "4411", "US"],
--        svec!["2018-05-12", "83.12", "Asia", "4566", "Asia"],
--        svec!["2018-05-12", "84.12", "Asia", "4566", "Asia"],
--        svec!["2019-05-12", "83.52", "EU", "4696", "EU"],
--    ];
--    assert_eq!(got, expected);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(
-+        got.contains("--left-by and --right-by must be used together"),
-+        "{got}"
-+    );
- }
- 
- #[test]
-@@ -1092,18 +1054,13 @@ fn joinp_asofby_right_place_date() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["date", "population.csv", "date", "gdp.csv"])
--        .args(["--right_by", "place"]);
-+        .args(["--right-by", "place"]);
- 
--    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
--    let expected = vec![
--        svec!["date", "population", "place", "gdp", "place_right"],
--        svec!["2016-05-12", "82.19", "US", "4164", "US"],
--        svec!["2017-05-12", "82.66", "US", "4411", "US"],
--        svec!["2018-05-12", "83.12", "Asia", "4566", "Asia"],
--        svec!["2018-05-12", "84.12", "Asia", "4566", "Asia"],
--        svec!["2019-05-12", "83.52", "EU", "4696", "EU"],
--    ];
--    assert_eq!(got, expected);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(
-+        got.contains("--left-by and --right-by must be used together"),
-+        "{got}"
-+    );
- }
- 
- #[test]
-@@ -1134,21 +1091,95 @@ fn joinp_asofby_leftright_place_date() {
-     let mut cmd = wrk.command("joinp");
-     cmd.arg("--asof")
-         .args(["date", "population.csv", "date", "gdp.csv"])
--        .args(["--left_by", "place"])
--        .args(["--right_by", "other_place"]);
-+        .args(["--left-by", "other_place"])
-+        .args(["--right-by", "place"]);
- 
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-     let expected = vec![
--        svec!["date", "population", "other_place", "gdp", "place"],
--        svec!["2016-05-12", "82.19", "US", "4164", "US"],
--        svec!["2017-05-12", "82.66", "US", "4411", "US"],
--        svec!["2018-05-12", "83.12", "Asia", "4566", "Asia"],
--        svec!["2018-05-12", "84.12", "Asia", "4566", "Asia"],
--        svec!["2019-05-12", "83.52", "EU", "4696", "EU"],
-+        svec!["date", "population", "other_place", "gdp"],
-+        svec!["2016-05-12", "82.19", "US", "4164"],
-+        svec!["2017-05-12", "82.66", "US", "4411"],
-+        svec!["2018-05-12", "83.12", "Asia", "4566"],
-+        svec!["2018-05-12", "84.12", "Asia", "4566"],
-+        svec!["2019-05-12", "83.52", "EU", "4696"],
-     ];
-     assert_eq!(got, expected);
- }
- 
-+#[test]
-+fn joinp_asofby_multiple_columns() {
-+    let wrk = Wo
+ #[ignore = "requires a browser/webdriver for plotly static export"]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
 - **PR #5273** (2026-12-29): fix(geocode): make the reverse population weight work (@jqnatividad)
 - **PR #5272** (2026-12-29): fix(joinp): make the asof subgroup options work (@jqnatividad)
 - **PR #5270** (2026-12-29): fix(joinp): read asof dates month-first and apply --tolerance to every strategy (@jqnatividad)
 - **PR #5267** (2026-12-28): fix(sample): start --systematic random at a random record (@jqnatividad)
 - **PR #5266** (2026-12-28): docs(sample): clarify sample sizes and sampling methods in the help text (@jqnatividad)
-- **PR #5265** (2026-12-28): fix(sample): round fractional sample sizes with an index (@jqnatividad)
 
 ---
 
@@ -3185,34 +2458,33 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. joinp): read asof dates month-first and apply --tolerance to every strategy
+## X. ci(macos): merge the two macOS test workflows and run them manually
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-joinp.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96fe810d`: joinp): read asof dates month-first and apply --tolerance to every strategy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e908330b`: ci(macos): merge the two macOS test workflows and run them manually. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-joinp.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set. Dates in the join columns are parsed. As in the rest of qsv, 01/05/2024 is read month-first (January 5), or day-first if QSV_PREFER_DMY is set. If a day over 12 in either file shows the dates are in the other order, that order is used for both files. If a column has both dates and datetimes, its dates are read as midnight. Without QSV_PREFER_DMY, other columns with such dates are kept as written."
-        "description": "The maximum distance between a key and its match, for any strategy. Rows with no match that close are kept, with empty fields for the second data set. For numeric keys, it is a positive integer: the largest difference between the two keys. For date, datetime and time keys, use a duration: 1w - 1 week 1d - 1 day 1h - 1 hour 1m - 1 minute 1s - 1 second 1ms - 1 millisecond 1us - 1 microsecond 1ns - 1 nanosecond Or combine them: \"3d12h4m25s\" # 3 days, 12 hours, 4 mi
+            # rust-macos.yml exercises `python` + base `viz` together on this same self-hosted
+            # runner, but only when started manually. `viz_static` adds the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Do an 'asof' join. This is similar to a left inner join, except we match on nearest key rather than equal keys (see --allow-exact-matches). Particularly useful for time series data. Note that both CSV data sets will be SORTED on the join columns by default, unless --no-sort is set."
-        "description": "The tolerance for the nearest asof join. This is only used when the nearest strategy is used. The tolerance is a positive integer that specifies the maximum number of rows to search for a match."
-        "description": "When set, will attempt to parse the columns as dates. If the parse fails, columns remain as strings. This is useful when the join keys are formatted as dates with differing date formats, as the date formats will be normalized. Note that this will be automatically enabled when using asof joins."
+            # rust-macos.yml exercises `python` + base `viz` together on macos-26 (Apple
+            # Silicon, same arch as this target) on every PR. `viz_static` adds the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96fe810d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e908330b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

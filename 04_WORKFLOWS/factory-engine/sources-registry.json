@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T11:29:26.951Z",
-    "lastVerified": "2026-12-29T11:29:26.951Z",
+    "lastChecked": "2026-12-29T11:47:09.484Z",
+    "lastVerified": "2026-12-29T11:47:09.484Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,9 +145,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-29T02:58:17.344Z",
+    "lastChecked": "2026-12-29T11:46:54.442Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2026-12-29T02:58:17.344Z"
+    "lastVerified": "2026-12-29T11:46:54.442Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -157,22 +157,21 @@
     "lastVerified": "2026-12-27T23:52:01.685Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T10:17:14.990Z",
-    "lastVerified": "2026-12-29T10:17:14.990Z",
+    "lastChecked": "2026-12-29T11:47:03.737Z",
+    "lastVerified": "2026-12-29T11:47:03.737Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "d8b7bc8400c464f5e5b43198ca3bee0f3c4c2b6879d1e4a1102ab455bc2091eb",
+    "contentHash": "aff4a09b0f7d8c06a30a12b20d43043b3422e733d73aabd50c42a0a95b24b9dc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "469e503d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1714,9 +1713,9 @@
   "moby-buildkit": {
     "name": "buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
-    "lastChecked": "2026-12-28T02:33:15.717Z",
+    "lastChecked": "2026-12-29T11:46:52.242Z",
     "revisionIdentifier": "7cbc3e44",
-    "lastVerified": "2026-12-28T02:33:15.717Z"
+    "lastVerified": "2026-12-29T11:46:52.242Z"
   },
   "cilium-cilium": {
     "name": "cilium",
@@ -5313,14 +5312,14 @@
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T10:07:26.398Z",
-    "lastVerified": "2026-12-27T10:07:26.398Z",
+    "lastChecked": "2026-12-29T11:46:49.675Z",
+    "lastVerified": "2026-12-29T11:46:49.675Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "4d6c28366bfda7a08be2d58043f99c9490e13e0943dffa4b130c1cd3b20bddba",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "contentHash": "cbed2b33392e66ed7e18fd7880c80ea4ccf1212373a04838bf2e00c287ec18e3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7404,14 +7403,14 @@
     "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T23:18:06.135Z",
-    "lastVerified": "2026-12-27T23:18:06.135Z",
+    "lastChecked": "2026-12-29T11:47:01.439Z",
+    "lastVerified": "2026-12-29T11:47:01.439Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
+    "contentHash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10391,5 +10390,19 @@
     "lastChecked": "2026-12-29T11:29:06.312Z",
     "revisionIdentifier": "c7c08652",
     "lastVerified": "2026-12-29T11:29:06.312Z"
+  },
+  "sindresorhus-got": {
+    "name": "got",
+    "officialUrl": "https://github.com/sindresorhus/got",
+    "lastChecked": "2026-12-29T11:46:46.781Z",
+    "revisionIdentifier": "41678196",
+    "lastVerified": "2026-12-29T11:46:46.781Z"
+  },
+  "sparrowcode-alertkit": {
+    "name": "AlertKit",
+    "officialUrl": "https://github.com/sparrowcode/AlertKit",
+    "lastChecked": "2026-12-29T11:46:49.250Z",
+    "revisionIdentifier": "b8f3dff0",
+    "lastVerified": "2026-12-29T11:46:49.250Z"
   }
 }

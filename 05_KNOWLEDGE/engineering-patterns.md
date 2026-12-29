@@ -1313108,3 +1313108,151 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a5d5536d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16422. reduce scroll stutter and apply shortcuts immediately (Harvested from ShayanAbbas1/dbdelve)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "reduce scroll stutter and apply shortcuts immediately",
+  "source": "ShayanAbbas1/dbdelve",
+  "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+  "source_version": "2075c092",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-29T11:47:02.234Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-shayanabbas1-dbdelve",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `2075c092`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/agents/session.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7df24361`: settings): reduce scroll stutter and apply shortcuts immediately. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/session.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  a rebind or reset takes effect as soon as the profile write succeeds.
+  A failed save leaves the previous shortcut and menus in place and shows
+  an error in Settings. Each edit checks the saved overrides under the
+  profiles lock and changes just one action. Other saves carry the file's
+  overrides forward, including on quit. `keybindings::rebind` preserves
+  the widgets' bindings ahead of the registry's and the workspace reinstalls
+  the menu bar so AppKit picks up the new shortcuts. The recorder intercepts keys
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  a rebind takes effect on the next launch. The recorder intercepts keys
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7df24361` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16423. ci(macos): merge the two macOS test workflows and run them manually (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ci(macos): merge the two macOS test workflows and run them manually",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "e908330b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-29T11:47:04.578Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e908330b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e908330b`: ci(macos): merge the two macOS test workflows and run them manually. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            # rust-macos.yml exercises `python` + base `viz` together on this same self-hosted
+            # runner, but only when started manually. `viz_static` adds the
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            # rust-macos.yml exercises `python` + base `viz` together on macos-26 (Apple
+            # Silicon, same arch as this target) on every PR. `viz_static` adds the
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e908330b` are properly handled with clean fallback behavior.

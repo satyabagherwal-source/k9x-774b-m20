@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-IBWR",
-    "timestamp": "2026-12-26T16:46:00.651Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "699679591dd8f7abcbec544c6f3fd5bfe667fd96bd5684e8ede57d5485ce3cb0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-6SVB",
-    "timestamp": "2026-12-26T17:05:02.375Z",
-    "repository": "HemmingwayAI/Hemmingway-1",
-    "learningId": "learn-huggingface-altworld-hemmingway-1",
-    "contentHash": "47d8a8b8ad640f3ea491bbb2cf01c1ee3fd2af729e0837f232721bbaf7d96209",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-711O",
-    "timestamp": "2026-12-26T17:05:12.972Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "0a3492308d9545cae5eef9e8572cd5274b5a113fbea7c089c72bc297ecea7bbe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-VLLF",
     "timestamp": "2026-12-26T17:24:19.347Z",
     "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "authelia/authelia",
     "learningId": "learn-github-authelia-authelia",
     "contentHash": "d8af7ba12e69ea3083b7886ba82087e4ebd0450d6bd429c73c40a0461ad6f1d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-55PD",
+    "timestamp": "2026-12-29T11:46:50.785Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "cbed2b33392e66ed7e18fd7880c80ea4ccf1212373a04838bf2e00c287ec18e3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5F8I",
+    "timestamp": "2026-12-29T11:47:03.138Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-5H0M",
+    "timestamp": "2026-12-29T11:47:05.446Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "aff4a09b0f7d8c06a30a12b20d43043b3422e733d73aabd50c42a0a95b24b9dc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

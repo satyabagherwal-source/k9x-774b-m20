@@ -22596,3 +22596,6 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `38411def` | Multi-dimensional audit evidence | 2026-12-29T11:29:16.220Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `aaa8494f` | Multi-dimensional audit evidence | 2026-12-29T11:29:21.176Z |
 | `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `a5d5536d` | Multi-dimensional audit evidence | 2026-12-29T11:29:22.217Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `0d6ff798` | Multi-dimensional audit evidence | 2026-12-29T11:46:50.790Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `2075c092` | Multi-dimensional audit evidence | 2026-12-29T11:47:03.142Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e908330b` | Multi-dimensional audit evidence | 2026-12-29T11:47:05.450Z |

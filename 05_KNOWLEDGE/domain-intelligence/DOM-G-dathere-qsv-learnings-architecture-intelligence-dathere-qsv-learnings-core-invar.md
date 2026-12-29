@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T21:33:47.383Z",
+  "timestamp": "2026-12-29T11:47:14.895Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T21:33:47.383Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T11:47:14.895Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `0fc0d65a`  
+> **Source Version**: `e908330b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T21:33:34.042Z  
+> **Timestamp**: 2026-12-29T11:47:03.743Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T21:33:34.034Z  
+> **Harvest Timestamp**: 2026-12-29T11:47:03.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3940 stars
+- **Stars / Engagement**: 3941 stars
 
 ---
 
@@ -2252,206 +2252,196 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0fc0d65a` (2026-12-28)
-**Commit Message**: fix(sample): start --systematic random at a random record (#5267)
+### Incident Patch 1: `e908330b` (2026-12-29)
+**Commit Message**: ci(macos): merge the two macOS test workflows and run them manually (#5274)
 
-The random start was only used to skip records. Selection still required
-the position to be a multiple of the interval, so a sample could only
-start at the first record or right after the first interval, and most
-records could never be selected. Count the interval from the start.
+GitHub's hosted macOS runners are often unavailable, so most failed macOS runs
+never started. Fold the readstat feature and the DuckDB CLI from "macOS - Polars"
+into "macOS", and run it on the self-hosted runner, only when started manually.
+The tests run with a temporary HOME, to stay out of the runner user's caches.
 
-Seeded --systematic random samples change, so a snapshot test is updated.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml` (modified, +2/-2)
 ```diff
-@@ -100,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
- - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
- - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
-+- `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
- - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
- - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
-   - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
+@@ -40,8 +40,8 @@ jobs:
+             os-name: macos
+             target: aarch64-apple-darwin
+             architecture: aarch64
+-            # rust-macos.yml exercises `python` + base `viz` together on macos-26 (Apple
+-            # Silicon, same arch as this target) on every PR. `viz_static` adds the
++            # rust-macos.yml exercises `python` + base `viz` together on this same self-hosted
++            # runner, but only when started manually. `viz_static` adds the
+             # headless-browser export tier; no workflow runs it on macOS, so its runtime
+             # path (Chrome + matching-major chromedriver) is unverified by CI.
+             addl-build-args: --features=apply,fetch,foreach,self_update,luau,polars,readstat,to,geocode,python,lens,magika,color,viz,viz_static,profile,synthesize
 ```
 
-**File**: `src/cmd/sample.rs` (modified, +1/-1)
+**File**: `.github/workflows/macOS-arm64-selfhosted-publish.yml` (modified, +2/-2)
 ```diff
-@@ -1622,7 +1622,7 @@ fn sample_systematic<R: io::Read, W: io::Write>(
-     // Select records at regular intervals
-     let mut selected_count = 0;
-     for (i, record) in rdr.byte_records().enumerate().skip(start) {
--        if i.is_multiple_of(interval) && selected_count < target_count {
-+        if (i - start).is_multiple_of(interval) && selected_count < target_count {
-             wtr.write_byte_record(&record?)?;
-             selected_count += 1;
-         }
+@@ -41,8 +41,8 @@ jobs:
+             target: aarch64-apple-darwin
+             architecture: aarch64
+             use-cross: false
+-            # rust-macos.yml exercises base `viz` on macos-26 (Apple Silicon, same arch
+-            # as this target) on every PR. `viz_static` adds the headless-browser export
++            # rust-macos.yml exercises base `viz` on this same self-hosted runner, but only
++            # when started manually. `viz_static` adds the headless-browser export
+             # tier; no workflow runs it on macOS, so its runtime path (Chrome +
+             # matching-major chromedriver on the self-hosted runner) is unverified by CI.
+             addl-build-args: --features=apply,fetch,foreach,self_update,luau,polars,readstat,to,geocode,lens,magika,color,viz,viz_static,profile,synthesize,get
 ```
 
-**File**: `tests/test_sample.rs` (modified, +28/-2)
+**File**: `.github/workflows/rust-macos-polars.yml` (removed, +0/-52)
 ```diff
-@@ -1089,12 +1089,38 @@ fn sample_systematic_with_headers_random_with_seed() {
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-     let expected = vec![
-         svec!["Header1", "Header2"],
--        svec!["5", "e"],
--        svec!["9", "i"],
-+        svec!["4", "d"],
-+        svec!["8", "h"],
-     ];
-     assert_eq!(got, expected);
- }
+@@ -1,52 +0,0 @@
+-name: macOS - Polars
+-
+-on:
+-  push:
+-    branches: [ master ]
+-  pull_request:
+-    branches: [ master ]
+-  workflow_dispatch:
+-
+-concurrency:
+-  group: ci-macos-polars-tests-${{ github.ref }}-1
+-  cancel-in-progress: true
+-
+-env:
+-  CARGO_TERM_COLOR: always
+-
+-# Least privilege: the repo's default GITHUB_TOKEN permission is write.
+-permissions:
+-  contents: read
+-
+-jobs:
+-  build:
+-    # Skip CI for MCP-only commits (commit message contains "(mcp):")
+-    if: |
+-      github.event_name != 'push' ||
+-      !contains(github.event.head_commit.message, '(mcp):')
+-
+-    # runs-on: self-hosted
+-    runs-on: macos-26
+-    # Hard cap so a hung test fails fast instead of burning the 6-hour GitHub default.
+-    timeout-minutes: 90
+-
+-    steps:
+-    - uses: actions/checkout@v7        
+-    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+-      with:
+-        toolchain: stable
+-    - name: Setup Rust-cache
+-      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+-      with:
+-        key: qsv-macospolarslatestcache-v2
+-    - name: Remove cargo config from GH runner image which has target-cpu=native set
+-      run: rm -f .cargo/config.toml
+-    # The `scoresql --duckdb` tests look for `duckdb` on PATH and skip without it.
+-    # QSV_DUCKDB_PATH stays unset: describegpt only uses DuckDB when it is set, so its
+-    # tests are unaffected.
+-    - name: Install DuckDB CLI
+-      run: |
+-        brew install duckdb
+-        duckdb --version
+-    - name: Run tests
+-      run: cargo test --verbose --locked --features=polars,feature_capable,readstat
+```
+
+**File**: `.github/workflows/rust-macos.yml` (modified, +25/-19)
+```diff
+@@ -1,10 +1,9 @@
+ name: macOS
  
-+#[test]
-+fn sample_systematic_random_starts_at_any_record_in_the_interval() {
-+    let wrk = Workdir::new("sample_systematic_random_starts_at_any_record_in_the_interval");
-+    let mut rows = vec![svec!["id"]];
-+    rows.extend((1..=100).map(|i| vec![i.to_string()]));
-+    wrk.create("in.csv", rows);
-+
-+    let mut starts = std::collections::BTreeSet::new();
-+    for seed in 1..=40 {
-+        let mut cmd = wrk.command("sample");
-+        cmd.args(["--systematic", "random", "--seed", &seed.to_string()])
-+            .args(["10", "in.csv"]);
-+
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let ids: Vec<usize> = got[1..].iter().map(|r| r[0].parse().unwrap()).collect();
-+
-+        let start = ids[0];
-+        assert!((1..=10).contains(&start), "seed {seed}: starts at {start}");
-+        let expected: Vec<usize> = (start..=100).step_by(10).collect();
-+        assert_eq!(ids, expected, "seed {seed}");
-+        starts.insert(start);
-+    }
-+
-+    assert!(starts.len() > 5, "too few distinct starts: {starts:?}");
-+}
-+
++# Manual only: GitHub's hosted macOS runners are often unavailable, and qsv is developed on macOS.
++# Don't add a pull_request trigger while this uses a self-hosted runner. The repo is public, so
++# a fork PR could run its own code on that machine.
+ on:
+-  push:
+-    branches: [ master ]
+-  pull_request:
+-    branches: [ master ]
+   workflow_dispatch:
+ 
+ concurrency:
+@@ -20,30 +19,37 @@ permissions:
+ 
+ jobs:
+   build:
+-    # Skip CI for MCP-only commits (commit message contains "(mcp):")
+-    if: |
+-      github.event_name != 'push' ||
+-      !contains(github.event.head_commit.message, '(mcp):')
+-
+-    # runs-on: self-hosted
+-    runs-on: macos-26
+-    # Hard cap so a hung test fails fast instead of burning the 6-hour GitHub default.
++    runs-on: [self-hosted, macOS, ARM64]
++    # Hard cap so a hung test fails fast instead of holding the runner the publish workflows use.
+     timeout-minutes: 90
+ 
++    # No rust-cache step: it prunes ~/.cargo, which on this runner isn't exclusive to CI.
+     steps:
+     - uses: actions/checkout@v7
++      with:
++        persist-credentials: false
+     - uses: actions/setup-python@v7
+       with:
+         python-version: '3.13'
+     - name: Installing Rust toolchain
+       uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
+       with:
+         toolchain: stable
+-    - name: Setup Rust-cache
+-      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+-      with:
+-        key: qsv-macoslatestcache-v2
+-    - name: Remove cargo config from GH runner image which has target-cpu=native set
+-      run: rm -f .cargo/config.toml
++    # The `scoresql --duckdb` tests and a describegpt test look for `duckdb` on PATH and skip
++    # without it. QSV_DUCKDB_PATH stays unset, so the other describegpt tests don't use DuckDB.
++    - name: Install DuckDB CLI if missing
++      env:
++        HOMEBREW_NO_AUTO_UPDATE: 1
++      run: |
++        command -v duckdb || brew install duckdb
++        duckdb --version
++    # `+stable` guards against a stale per-directory rustup override on the self-hosted runner.
++    # A temporary HOME, so the tests don't use or change the runner user's ~/.qsv-cache. Setting
++    # QSV_CACHE_DIR instead would fail test_comments::envlist and miss describegpt's cache.
++    # The runner empties its temp directory for each job.
+     - name: Run tests
+-      run: cargo test --verbose --locked --features=apply,fetch,foreach,geocode,luau,python,polars,to,feature_capable,ui,viz,viz_static
++      run: |
++        export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}" RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
++        export HOME="$RUNNER_TEMP/home"
++        mkdir -p "$HOME"
++        cargo +stable test --verbose --locked --features=apply,fetch,foreach,geocode,luau,python,polars,readstat,to,feature_capable,ui,viz,viz_static
+```
+
+**File**: `tests/test_viz.rs` (modified, +2/-2)
+```diff
+@@ -3705,8 +3705,8 @@ impl ChromeDriver {
+ //
+ // Scope, stated plainly: one panel, one browser, one page, and it runs only in
+ // .github/workflows/rust-viz-static.yml (pushes/PRs touching viz.rs or test_viz.rs, plus weekly).
+-// rust.yml and rust-macos.yml build it on every PR without `--ignored`, so it is at least
+-// compile-checked everywhere.
++// rust.yml builds it on every PR without `--ignored`, and rust-macos.yml does so when started
++// manually, so it is at least compile-checked on both.
+ #[cfg(feature = "viz_static")]
  #[test]
- fn sample_systematic_no_headers() {
-     let wrk = Workdir::new("sample_systematic_no_headers");
-```
-
----
-
-### Incident Patch 2: `67cfdd75` (2026-12-28)
-**Commit Message**: fix(sample): round fractional sample sizes with an index (#5265)
-
-With an index, a fractional sample size was truncated to a row count, but
-without one it was rounded. The same command could return one row fewer
-with an index. Round in both cases.
-
-Seeded fractional samples of an indexed CSV change where the two differ,
-so three snapshot tests are updated.
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -99,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
- - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
- - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
-+- `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
- - `apply operations currencytonum` no longer inflates amounts with no digit before the decimal point. In the default mode, `$.50` came out as `50.00` instead of `0.50`; `--formatstr strict` was not affected. A `.` that is part of the currency symbol, as in `Rs.500` and `S/.50`, is still not treated as a decimal point ([#5256](https://github.com/dathere/qsv/pull/5256)).
- - `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
-   - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
-```
-
-**File**: `src/cmd/sample.rs` (modified, +1/-1)
-```diff
-@@ -1401,7 +1401,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             if let Some(mut idx) = rconfig.indexed()? {
-                 #[allow(clippy::cast_precision_loss)]
-                 if sample_size < 1.0 {
--                    sample_size *= idx.count() as f64;
-+                    sample_size = (sample_size * idx.count() as f64).round();
-                 }
- 
-                 let sample_count = sample_size as usize;
-```
-
-**File**: `tests/test_sample.rs` (modified, +36/-2)
-```diff
-@@ -233,9 +233,10 @@ fn sample_percentage_seed_indexed() {
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-     let expected = vec![
-         svec!["R", "S"],
--        svec!["4", "c"],
-+        svec!["3", "d"],
-         svec!["5", "f"],
-         svec!["6", "e"],
-+        svec!["7", "i"],
-     ];
-     assert_eq!(got, expected);
- }
-@@ -268,7 +269,8 @@ fn sample_percentage_seed_indexed_faster() {
-     let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-     let expected = vec![
-         svec!["R", "S"],
--        svec!["5", "f"],
-+        svec!["4", "c"],
-+        svec!["6", "e"],
-         svec!["8", "h"],
-         svec!["8", "h"],
-     ];
-@@ -305,6 +307,7 @@ fn sample_percentage_seed_indexed_secure() {
-         svec!["R", "S"],
-         svec!["1", "b"],
-         svec!["3", "d"],
-+        svec!["7", "i"],
-         svec!["8", "h"],
-     ];
-     assert_eq!(got, expected);
-@@ -491,6 +494,37 @@ fn sample_size_larger_than_population() {
-     }
- }
- 
-+#[test]
-+fn sample_fraction_same_row_count_with_and_without_index() {
-+    let wrk = Workdir::new("sample_fraction_same_row_count_with_and_without_index");
-+
-+    // 0.29 * 100 is 28.999999999999996 in floating point
-+    for (row_count, fraction, expected) in [
-+        (5, "0.5", 3),
-+        (5, "0.3", 2),
-+        (5, "0.2", 1),
-+        (5, "0.05", 0),
-+        (100, "0.29", 29),
-+    ] {
-+        let mut rows = vec![svec!["id"]];
-+        rows.extend((1..=row_count).map(|i| vec![i.to_string()]));
-+        wrk.create("in.csv", rows.clone());
-+        wrk.create_indexed("in_indexed.csv", rows);
-+
-+        for input in ["in.csv", "in_indexed.csv"] {
-+            let mut cmd = wrk.command("sample");
-+            cmd.args(["--seed", "42"]).arg(fraction).arg(input);
-+
-+            let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+            assert_eq!(
-+                got.len() - 1,
-+                expected,
-+                "sample {fraction} {input} ({row_count} rows)"
-+            );
-+        }
-+    }
-+}
-+
- #[test]
- fn sample_percentage_negative_sample_size_error() {
-     let wrk = Workdir::new("sample_negative");
+ #[ignore = "requires a browser/webdriver for plotly static export"]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5274** (2026-12-29): ci(macos): merge the two macOS test workflows and run them manually (@jqnatividad)
+- **PR #5273** (2026-12-29): fix(geocode): make the reverse population weight work (@jqnatividad)
+- **PR #5272** (2026-12-29): fix(joinp): make the asof subgroup options work (@jqnatividad)
+- **PR #5270** (2026-12-29): fix(joinp): read asof dates month-first and apply --tolerance to every strategy (@jqnatividad)
 - **PR #5267** (2026-12-28): fix(sample): start --systematic random at a random record (@jqnatividad)
 - **PR #5266** (2026-12-28): docs(sample): clarify sample sizes and sampling methods in the help text (@jqnatividad)
-- **PR #5265** (2026-12-28): fix(sample): round fractional sample sizes with an index (@jqnatividad)
-- **PR #5264** (2026-12-28): fix(sample): return all rows when the sample size exceeds an indexed CSV (@dayfarer)
-- **PR #5263** (2026-12-28): deps: bump polars to b520bc6 (6 commits past dd45107) (@jqnatividad)
-- **PR #5262** (2026-12-28): feat(validate): warn about dead and no-op rules in `validate schema`; bump jsonschema to 0.68 (@jqnatividad)
 
 ---
 
@@ -2471,31 +2461,33 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sample): start --systematic random at a random record
+## X. ci(macos): merge the two macOS test workflows and run them manually
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0fc0d65a`: sample): start --systematic random at a random record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e908330b`: ci(macos): merge the two macOS test workflows and run them manually. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
+            # rust-macos.yml exercises `python` + base `viz` together on this same self-hosted
+            # runner, but only when started manually. `viz_static` adds the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            # rust-macos.yml exercises `python` + base `viz` together on macos-26 (Apple
+            # Silicon, same arch as this target) on every PR. `viz_static` adds the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0fc0d65a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e908330b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

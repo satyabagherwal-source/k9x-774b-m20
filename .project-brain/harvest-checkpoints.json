@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T11:29:22.232Z",
+  "last_updated": "2026-12-29T11:47:05.459Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "d8b7bc8400c464f5e5b43198ca3bee0f3c4c2b6879d1e4a1102ab455bc2091eb",
-      "verified_at": "2026-12-29T02:03:39.306Z",
+      "content_hash": "aff4a09b0f7d8c06a30a12b20d43043b3422e733d73aabd50c42a0a95b24b9dc",
+      "verified_at": "2026-12-29T11:47:05.459Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T02:03:39.306Z"
+      "last_updated": "2026-12-29T11:47:05.459Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "4d6c28366bfda7a08be2d58043f99c9490e13e0943dffa4b130c1cd3b20bddba",
-      "verified_at": "2026-12-27T10:07:29.088Z",
+      "content_hash": "cbed2b33392e66ed7e18fd7880c80ea4ccf1212373a04838bf2e00c287ec18e3",
+      "verified_at": "2026-12-29T11:46:50.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T10:07:29.088Z"
+      "last_updated": "2026-12-29T11:46:50.885Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "ad108064159efff3fa7f93136272b125ba23d8670ebbce081a7185ae9987dac7",
-      "verified_at": "2026-12-27T23:18:08.261Z",
+      "content_hash": "d16dfcfdd7e918a4bc4521276451091868ff5dca54691c55aba765cc1f9eef19",
+      "verified_at": "2026-12-29T11:47:03.151Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T23:18:08.261Z"
+      "last_updated": "2026-12-29T11:47:03.151Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",

@@ -22563,3 +22563,6 @@
 | `CYCLE-20261229-IJZO` | `2026-12-29T11:29:16.212Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16419` | Yes (`32e8df4b...`) |
 | `CYCLE-20261229-INTC` | `2026-12-29T11:29:21.168Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16420` | Yes (`47e7cc72...`) |
 | `CYCLE-20261229-IOJX` | `2026-12-29T11:29:22.125Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16421` | Yes (`d8af7ba1...`) |
+| `CYCLE-20261229-55PD` | `2026-12-29T11:46:50.785Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md` | Yes (`cbed2b33...`) |
+| `CYCLE-20261229-5F8I` | `2026-12-29T11:47:03.138Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16422` | Yes (`d16dfcfd...`) |
+| `CYCLE-20261229-5H0M` | `2026-12-29T11:47:05.446Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16423` | Yes (`aff4a09b...`) |

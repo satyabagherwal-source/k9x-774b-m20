@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T11:29:41.719Z",
+  "updated_at": "2026-12-29T11:47:12.016Z",
   "stats": {
-    "total_discovered": 24030,
-    "approved_pending_harvest": 22866,
+    "total_discovered": 24032,
+    "approved_pending_harvest": 22868,
     "harvested_count": 0,
     "rejected_count": 1164,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22833,
+      "COMMUNITY_AND_EXPERT": 22835,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 272,
       "ENGINEERING_BLOGS": 16,
@@ -520544,6 +520544,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
         "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-C2230A43FE0A": {
+      "id": "SRC-C2230A43FE0A",
+      "url": "https://raw.githubusercontent.com/ShayanAbbas1/dbdelve/227bc8a775ff3330b1b362a0afe72f005b4bf2b7/demo/settings.mp4",
+      "title": "https://raw.githubusercontent.com/ShayanAbbas1/dbdelve/227bc8a775ff3330b1b362a0afe72f005b4bf2b7/demo/settings.mp4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:47:11.797Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-F51F285806E9": {
+      "id": "SRC-F51F285806E9",
+      "url": "https://raw.githubusercontent.com/ShayanAbbas1/dbdelve/227bc8a775ff3330b1b362a0afe72f005b4bf2b7/demo/setti",
+      "title": "https://raw.githubusercontent.com/ShayanAbbas1/dbdelve/227bc8a775ff3330b1b362a0afe72f005b4bf2b7/demo/setti",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T11:47:12.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
       }
     }
   }
