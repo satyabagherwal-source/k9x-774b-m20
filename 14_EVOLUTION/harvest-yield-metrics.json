@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T04:51:40.253Z",
-  "total_cycles_completed": 21107,
-  "total_learnings_persisted": 21107,
-  "total_rules_promoted": 17706,
+  "last_updated": "2026-12-29T05:11:42.287Z",
+  "total_cycles_completed": 21108,
+  "total_learnings_persisted": 21108,
+  "total_rules_promoted": 17707,
   "history": [
-    {
-      "timestamp": "2026-12-28T01:12:30.528Z",
-      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T01:12:35.160Z",
       "repository": "biomejs/biome",
@@ -1403,6 +1396,13 @@
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T05:11:42.287Z",
+      "repository": "stakater/Reloader",
+      "learningId": "learn-github-stakater-reloader",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

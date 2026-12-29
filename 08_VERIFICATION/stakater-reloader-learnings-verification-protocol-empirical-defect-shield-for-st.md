@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T15:39:07.196Z",
+  "timestamp": "2026-12-29T05:11:47.465Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-stakater-reloader-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [stakater-reloader-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T15:39:07.196Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T05:11:47.465Z`  
 > **Learning ID**: `LEARN-EVO-stakater-reloader-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stakater-reloader-learnings.md`  
 > **Source**: github ([https://github.com/stakater/Reloader](https://github.com/stakater/Reloader))  
-> **Source Version**: `627abc28`  
+> **Source Version**: `b3995839`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:38:17.431Z  
+> **Timestamp**: 2026-12-29T05:11:40.924Z  
 > **Learning ID**: `learn-github-stakater-reloader`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stakater-reloader-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/stakater/Reloader](https://github.com/stakater/Reloader))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:38:17.424Z  
+> **Harvest Timestamp**: 2026-12-29T05:11:40.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Kubernetes controller to watch changes in ConfigMap and Secrets and do rolling upgrades on Pods with their associated Deployment, StatefulSet, DaemonSet and DeploymentConfig – [✩Star] if you're using it!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10613 stars
+- **Stars / Engagement**: 10667 stars
 
 ---
 
@@ -1084,11 +1084,11 @@ func escapeWebexMarkdown(s string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1325** (2026-12-07): **ci: PR CI on the go-service standard of stakater/actions**
-  *Symptoms*: ## What Reloader's PR CI moves to the **go-service standard** of [stakater/actions](https://github.com/stakater/actions/blob/main/docs/pipelines.md): one thin caller, `pull_request.yaml`. The standard runs five parallel jobs from Makefile targets, with a read-only token, no secrets, and only checksum-verified tools (Go from `go.mod`, helm, helm-unittest, kind, kubectl, QEMU, buildx):  | Job | Runs | |---|---| | lint | `make verify lint` | | test | `make test` | | helm | `make helm-lint helm-test` | | image | `make docker-build PLATFORMS=linux/amd64,linux/arm,linux/arm64` → `distroless.tar`, `ubi.tar` (OCI archives, nothing pushed) | | e2e | `make test-e2e` (= `e2e-ci`) |  ### Makefile - New contract targets: `verify` (gofmt + `go mod tidy -diff`), `helm-lint`, `helm-test`, `test-e2e`. - `docker-build` now builds both variants for `PLATFORMS` as OCI archives into `IMAGE_DIR`. UBI is built from the distroless image just built: before, the PR UBI build took `/manager` from the **last released** image, not the PR's code. UBI skips 32-bit arm (no base image).  ### Bug fix: arm64 UBI images contain an x86-64 binary `Dockerfile.ubi` pinned the builder stage to `--platform=${BUILDPLATFORM}`, so every UBI platform got the build host's binary. Checked on published images: `/manager` in the linux/arm64 variant of `v1.4.25-ubi` and `v2.0.0-beta.3-ubi` is **ELF x86-64**. With the fix, a cross-build of the amd64 UBI image on an arm64 host contains an x86-64 binary, and the arm64 one an aar
+- **Issue #1347** (2026-12-28): **chore: bump Go to 1.26.12 and x/net, go-openapi/swag for new CVEs (master)**
+  *Symptoms*: ## Problem The security scan (govulncheck and trivy) fails on every PR right now, since new advisories landed against Reloader's dependencies:  | Advisory | Package | Fixed in | |---|---|---| | GO-2026-7138 / CVE-2026-85280 | `github.com/go-openapi/swag/yamlutils` v0.25.5 | v0.27.1 | | GO-2026-7052, GO-2026-7051 / CVE-2026-97044 | `golang.org/x/net` v0.62.0 and `net/http` | x/net v0.64.0, Go 1.26.12 | | GO-2026-7049, GO-2026-7037 | `net/http` (stdlib) | Go 1.26.12 | | GO-2026-7039 | `mime/multipart` (stdlib) | Go 1.26.12 |  ## Solution Bump `go 1.26.11` to `go 1.26.12` and pull in the fixed module versions. `go mod tidy` brings along the sibling `go-openapi/swag` modules and a few `golang.org/x` patch releases they need.  ## Files | File | Why | |---|---| | `go.mod`, `go.sum` | Go 1.26.12, `x/net` v0.64.0, `go-openapi/swag/*` v0.27.1 and their transitive bumps |  ## Before/After ``` $ govulncheck ./... before: Vulnerability #1 ... #6 (GO-2026-7138, 7052, 7051, 7049, 7039, 7037) after:  No vulnerabilities found. ``` `go build ./...` and the unit tests pass locally (the leadership package needs a cluster, so CI covers it) with Go 1.26.12.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #1315** (2026-12-07): **chore(ci): split PR workflow into parallel jobs**
-  *Symptoms*: ## Problem Every step of the PR workflow ran one after another in a single `Build` job, so a green run took 45 minutes. E2E (22 min, one suite at a time) and the A/B load tests (12.5 min) took most of that, but nothing could start until lint and the Kind setup had finished.  ## Solution | Job | Runs | |---|---| | `lint` | golangci-lint, helm lint, helm unittest | | `unit` | `make test` | | `e2e` (matrix) | `flags`, `core`, and `rest` (everything else), each on its own Kind cluster | | `loadtest` | quick A/B run on its own single-node Kind cluster | | `build` | Docker and UBI image builds |  The `e2e` Makefile target now takes an `E2E_GINKGO_ARGS` variable (default `./test/e2e/...`) so a shard can pick its suites. The `rest` shard uses `--skip-package`, so any new suite directory still gets run.  `make e2e` also runs `helm dependency build` on the chart first. The suites install the chart, and before this split they only found its `reloader-enterprise` dependency because the helm unittest step in the same job had downloaded it.  The load test action used to load images before checking a cluster existed, and reported a pass even when no scenario ran. It now loads images only into an existing cluster and marks a run with no results as failed.  ## Before/After Before: one `Build` job doing everything in sequence, 45 min end to end. After: 15 min end to end, set by the slowest job.  | Job | Time | |---|---| | Load Tests | 15m | | E2E (flags) | 13m | | E2E (core) | 10m | | E2E (res
+- **Issue #1346** (2026-12-28): **chore: bump Go to 1.26.12 and x/net, go-openapi/swag for new CVEs (v2)**
+  *Symptoms*: ## Problem The security scan (govulncheck and trivy) fails on every PR right now, since new advisories landed against Reloader's dependencies:  | Advisory | Package | Fixed in | |---|---|---| | GO-2026-7138 / CVE-2026-85280 | `github.com/go-openapi/swag/yamlutils` v0.25.5 | v0.27.1 | | GO-2026-7052, GO-2026-7051 / CVE-2026-97044 | `golang.org/x/net` v0.62.0 and `net/http` | x/net v0.64.0, Go 1.26.12 | | GO-2026-7049, GO-2026-7037 | `net/http` (stdlib) | Go 1.26.12 | | GO-2026-7039 | `mime/multipart` (stdlib) | Go 1.26.12 |  ## Solution Bump `go 1.26.11` to `go 1.26.12` and pull in the fixed module versions. `go mod tidy` brings along the sibling `go-openapi/swag` modules and a few `golang.org/x` patch releases they need.  ## Files | File | Why | |---|---| | `go.mod`, `go.sum` | Go 1.26.12, `x/net` v0.64.0, `go-openapi/swag/*` v0.27.1 and their transitive bumps |  ## Before/After ``` $ govulncheck ./... before: Vulnerability #1 ... #6 (GO-2026-7138, 7052, 7051, 7049, 7039, 7037) after:  No vulnerabilities found. ``` `go build ./...` and the unit tests pass locally with Go 1.26.12.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1105,392 +1105,320 @@ func escapeWebexMarkdown(s string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0963f472` (2026-12-06)
-**Commit Message**: ci: security checks on every PR (govulncheck, gosec, trivy images and chart) (#1313)
+### Incident Patch 1: `6adcf402` (2026-12-28)
+**Commit Message**: Merge pull request #1331 from stakater/fix/chart-namespace-selector-scoped
 
-* ci: security checks on every PR (govulncheck, gosec, trivy images and chart)
+fix(chart): fail clearly when namespaceSelector is set in scoped mode
 
-- make vulncheck: govulncheck, only vulnerabilities reachable from our code.
-- gosec in golangci-lint. pprof server gets a ReadHeaderTimeout (G114);
-  sha1 in the hasher stays (change detection; another hash would restart
-  every watched workload on upgrade); test code excluded.
-- make scan-image / scan-chart: trivy on both images (fixable HIGH/CRITICAL)
-  and on the rendered chart (trivy skips an unbuilt chart and exits 0).
-- .trivyignore: KSV-0041 (Secrets read cluster-wide, by design) and KSV-0014
-  (SA-9917), each with an expiry.
-- Security scan workflow: no new third-party actions; trivy installed by
-  version and sha256.
-
-Refs SA-9910.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* ci(security): address review on the security scan
-
-- Drop the dead `IMG ?= ...:latest` line; IMG is already set at the top
-  of the Makefile, so `make scan-image` scans what `make docker-build`
-  builds.
-- scan-chart renders the chart twice: cluster-wide (the default) and
-  namespaced (watchGlobally=false), the only mode that r
-
-**File**: `.github/workflows/security-scan.yaml` (added, +75/-0)
+**File**: `deployments/kubernetes/chart/reloader/README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,75 @@
-+name: Security scan
-+
-+# Fails a PR on: Go vulnerabilities reachable from Reloader's code (govulncheck), fixable
-+# HIGH/CRITICAL vulnerabilities in either image, and HIGH/CRITICAL misconfigurations in the
-+# rendered Helm chart (trivy). Accepted findings live in .trivyignore, each with an expiry.
-+# Only stakater/actions; trivy and helm are pinned by version (each action verifies the checksum).
-+on:
-+  pull_request:
-+    branches:
-+      - master
-+      - 'v**'
-+
-+permissions: {}
-+
-+jobs:
-+  govulncheck:
-+    name: govulncheck
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+    steps:
-+      - name: Check out code
-+        uses: stakater/actions/checkout@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-+        with:
-+          persist-credentials: false
-+
-+      - name: Set up Go
-+        uses: stakater/actions/setup-go@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-+        with:
-+          go-version-file: go.mod
-+
-+      - name: govulncheck
-+        run: make vulncheck
-+
-+  trivy:
-+    name: Trivy (images and chart)
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+    steps:
-+      - name: Check out code
-+        uses: stakater/actions/checkout@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-+        with:
-+          persist-credentials: false
-+
-+      - name: Install trivy
-+        uses: stakater/actions/setup-trivy@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-+        with:
-+          version: v0.76.2
-+
-+      # Same helm as the chart unit tests; pinned so a runner image update cannot change the render.
-+      - name: Install helm
-+        uses: stakater/actions/setup-helm@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-+        with:
-+          version: v3.20.2
-+
-+      - name: Chart misconfigurations
-+        run: make scan-chart
-+
-+      # The image steps run even when the chart scan fails, so one run shows every finding.
-+      # amd64 only: enough to scan what the PR changes, without the multi-arch build.
-+      # The UBI image is built on top of this PR's image, not the last release.
-+      - name: Build images
-+        if: ${{ !cancelled() }}
-+        run: |
-+          docker build -t reloader:scan .
-+          docker build -f Dockerfile.ubi --build-arg BUILDER_IMAGE=reloader:scan -t reloader:scan-ubi .
-+
-+      - name: Image vulnerabilities (distroless)
-+        if: ${{ !cancelled() }}
-+        run: make scan-image IMG=reloader:scan
-+
-+      - name: Image vulnerabilities (UBI)
-+        if: ${{ !cancelled() }}
-+        run: make scan-image IMG=reloader:scan-ubi
+@@ -66,7 +66,7 @@ helm uninstall {{RELEASE_NAME}} -n {{NAMESPACE}}
+ | `reloader.syncAfterRestart`         | Enable sync after Reloader restarts for **Add** events, works only when reloadOnCreate is `true`. Valid value are either `true` or `false`          | boolean     | `false`   |
+ | `reloader.reloadStrategy`           | Strategy to trigger resource restart, set to either `default`, `env-vars` or `annotations`                                                          | enumeration | `default` |
+ | `reloader.ignoreNamespaces`         | List of comma separated namespaces to ignore, if multiple are provided, they are combined with the AND operator. Only honored when `reloader.watchGlobally` is `true`; in single-namespace and scoped (`reloader.namespaces`) modes the watched set is already explicit and this value is ignored. | string      | `""`      |
+-| `reloader.namespaceSelector`        | List of comma separated k8s label selectors for namespaces selection. The parameter only used when `reloader.watchGlobally` is `true`. See [LIST and WATCH filtering](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#list-and-watch-filtering) for more details on label-selector                                  | string      | `""`      |
++| `reloader.namespaceSelector`        | List of comma separated k8s label selectors for namespaces selection. Requires `reloader.watchGlobally: true`; with `false` the chart fails to render instead of silently ignoring it. See [LIST and WATCH filtering](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#list-and-watch-filtering) for more details on label-selector                                  | string      | `""`      |
+ | `reloader.resourceLabelSelector`    | List of comma separated label selectors, if multiple are provided they are combined with the AND operator                                           | string      | `""`      |
+ | `reloader.logFormat`                | Set type of log format. Value could be either `json` or `""`                                                                                        | string      | `""`      |
+ | `reloader.watchGlobally`            | Allow Reloader to watch in all namespaces (`true`) or just in a single namespace (`false`)                                                          | boolean     | `true`    |
 ```
 
-**File**: `.golangci.yml` (modified, +7/-0)
+**File**: `deployments/kubernetes/chart/reloader/templates/_helpers.tpl` (modified, +5/-0)
 ```diff
-@@ -28,6 +28,9 @@ linters:
-     - durationcheck
-     - errorlint
+@@ -160,6 +160,11 @@ so it is validated once regardless of which templates render.
+ {{- if and .Values.reloader.watchGlobally (include "reloader-isScoped" .) -}}
+ {{- fail "reloader.namespaces is set but reloader.watchGlobally is true; set reloader.watchGlobally=false to use scoped namespace mode." -}}
+ {{- end -}}
++{{- /* The namespace selector is rendered only when watching globally (reloader-namespaceSelector);
++       in scoped mode it would be dropped without a word and filter nothing. */ -}}
++{{- if and (not .Values.reloader.watchGlobally) .Values.reloader.namespaceSelector -}}
++{{- fail "reloader.namespaceSelector is set but reloader.watchGlobally is false; a namespace selector only applies when watching globally. Remove reloader.namespaceSelector, or set reloader.watchGlobally=true without reloader.namespaces." -}}
++{{- end -}}
+ {{- end -}}
  
-+    # Security
-+    - gosec
-+
-     # Test framework
-     - ginkgolinter
- 
-@@ -58,6 +61,10 @@ linters:
-       - linters:
-           - errcheck
-         path: _test\.go
-+      # Test code: math/rand and exec of helm/kubectl are expected there.
-+      - linters:
-+          - gosec
-+        path: (_test\.go|^test/|^internal/pkg/testutil/)
-     paths:
-       - third_party$
-       - vendor$
+ {{/*
 ```
 
-**File**: `.trivyignore` (added, +10/-0)
+**File**: `deployments/kubernetes/chart/reloader/tests/namespaces_flags_test.yaml` (modified, +32/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+# Accepted trivy findings. Each entry says why, and expires so it is reviewed again.
-+# Applies to `make scan-image` and `make scan-chart` (and the Security scan workflow).
+@@ -132,3 +132,35 @@ tests:
+       - notContains:
+           path: spec.template.spec.containers[0].args
+           content: "--namespaces=reloader-ns"
 +
-+# KSV-0041: the ClusterRole reads Secrets cluster-wide. Reloader must watch Secrets to do its
-+# job; installs that need less set watchGlobally=false (namespace-scoped Roles).
-+KSV-0041 exp:2027-06-01
-+
-+# KSV-0014: readOnlyRootFilesystem is not on by default in the chart. Turning it on changes
-+# every install, so it is its own change.
-+KSV-0014 exp:2027-03-01
-```
-
-**File**: `Makefile` (modified, +20/-1)
-```diff
-@@ -1,6 +1,6 @@
- # note: call scripts from /scripts
- 
--.PHONY: default build build-image test stop push apply deploy release release-all manifest push
-+.PHONY: default build build-image test stop push apply deploy release release-all manifest push vulncheck scan-image scan-chart
- 
- OS ?= linux
- ARCH ?= ???
-@@ -108,6 +108,25 @@ run:
- build:
- 	"$(GOCMD)" build ${GOFLAGS} -ldflags '${LDFLAGS}' -o "${BINARY}" ./cmd/reloader
- 
-+GOVULNCHECK_VERSION ?= v1.10.0
-+CHART_DIR ?= deployments/kubernetes/chart/reloader
-+
-+vulncheck: ## Fail on known vulnerabilities reachable from Reloader's code (govulncheck)
-+	go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
-+
-+scan-image: ## Fail on fixable HIGH/CRITICAL vulnerabilities in IMG (trivy)
-+	trivy image --exit-code 1 --ignore-unfixed --severity HIGH,CRITICAL --scanners vuln --ignorefile .trivyignore $(IMG)
-+
-+# Renders the chart first: trivy skips a chart whose dependencies are not vendored and still exits 0.
-+# Two renders: cluster-wide (the default) and namespaced, the only mode that renders the Roles.
-+scan-chart: ## Fail on HIGH/CRITICAL misconfigurations in the rendered Helm chart (trivy)
-+	@tmp=$$(mktemp -d) && cp -R $(CHART_DIR) $$tmp/chart && mkdir $$tmp/out && \
-+	helm dependency build $$tmp/chart >/dev/null && \
-+	helm template reloader $$tmp/chart > $$tmp/out/cluster.yaml && test -s $$tmp/out/cluster.yaml && \
-+	helm template reloader $$tmp/chart --set reloader.watchGlobally=false --set 'reloader.namespaces={team-a}' \
-+		> $$tmp/out/namespaced.yaml && grep -q '^kind: Role$$' $$tmp/out/namespaced.yaml && \
-+	trivy config --exit-code 1 --severity HIGH,CRITICAL --ignorefile .trivyignore $$tmp/out
-+
- lint: ## Run golangci-lint on the codebase
- 	go tool golangci-lint run ./...
- 
-```
-
-**File**: `cmd/reloader/main.go` (modified, +4/-2)
-```diff
-@@ -4,7 +4,7 @@ import (
- 	"context"
- 	"fmt"
- 	"net/http"
--	_ "net/http/pprof"
-+	_ "net/http/pprof" //nolint:gosec // G108: served only by the opt-in pprof server (EnablePProf)
- 	"os"
- 	"os/signal"
- 	"syscall"
-@@ -236,7 +236,9 @@ func validateHAEnvs() error {
- 
- func startPProfServer(log logr.Logger) {
- 	log.Info("Starting pprof server", "addr", cfg.PProfAddr)
--	if err := http.ListenAndServe(cfg.PProfAddr, nil); err != nil {
-+	// No read/write timeout: pprof CPU and trace profiles stream for their whole duration.
-+	srv := &http.Server{Addr: cfg.PProfAddr, ReadHeaderTimeout: 10 * time.Second}
-+	if err := srv.ListenAndServe(); err != nil {
- 		log.Error(err, "Failed to start pprof server")
- 	}
- }
-```
-
-**File**: `deployments/kubernetes/chart/reloader/tests/rbac_test.yaml` (modified, +32/-0)
-```diff
-@@ -113,3 +113,35 @@ tests:
-       - exists:
-           path: rules[?(@.apiGroups[0] == "coordination.k8s.io")]
-         not: true
-+
-+  # .trivyignore accepts KSV-0041 for reading Secrets. KSV-0041 also fires for write verbs,
-+  # so these pin the verbs: a write verb on Secrets fails here, not silently behind the ignore.
-+  - it: grants only read verbs on Secrets cluster wide
-+    template: clusterrole.yaml
-+    set:
-+      reloader:
-+        watchGlobally: true
-+    asserts:
-+      - equal:
-+          path: rules[0]
-+          value:
-+            apiGroups: [""]
-+            resources: [secrets, configmaps]
-+            verbs: [list, get, watch]
-+
-+  - it: grants only read verbs on Secrets in a watched namespace
-+    template: role.yaml
-+    documentSelector:
-+      path: metadata.name
-+      value: RELEASE-NAME-reloader-role
++  # A namespace selector only applies when watching globally. In scoped mode the chart used
++  # to drop it without a word, so the user got no filtering at all.
++  - it: fails to render when namespaceSelector is set in single-namespace mode
 +    set:
 +      reloader:
 +        watchGlobally: false
-+        namespaces: [team-a]
++        namespaceSelector: "env=test"
 +    asserts:
-+      - equal:
-+          path: rules[0]
-+          value:
-+            apiGroups: [""]
-+            resources: [secrets, configmaps]
-+            verbs: [list, get, watch]
++      - failedTemplate:
++          errorMessage: "reloader.namespaceSelector is set but reloader.watchGlobally is false; a namespace selector only applies when watching globally. Remove reloader.namespaceSelector, or set reloader.watchGlobally=true without reloader.namespaces."
++
++  - it: fails to render when namespaceSelector is set with scoped namespaces
++    set:
++      reloader:
++        watchGlobally: false
++        namespaces:
++          - team-a
++        namespaceSelector: "env=test"
++    asserts:
++      - failedTemplate:
++          errorMessage: "reloader.namespaceSelector is set but reloader.watchGlobally is false; a namespace selector only applies when watching globally. Remove reloader.namespaceSelector, or set reloader.watchGlobally=true without reloader.namespaces."
++
++  - it: passes the namespace selector when watching globally
++    set:
++      reloader:
++        watchGlobally: true
++        namespaceSelector: "env=test"
++    asserts:
++      - contains:
++          path: spec.template.spec.containers[0].args
++          content: "--namespace-selector=env=test"
 ```
 
-**File**: `internal/pkg/reload/hasher.go` (modified, +4/-2)
+**File**: `deployments/kubernetes/chart/reloader/values.yaml` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- package reload
- 
- import (
--	"crypto/sha1"
-+	"crypto/sha1" //nolint:gosec // change detection, not security; see computeSHA
- 	"encoding/base64"
- 	"fmt"
- 	"io"
-@@ -64,7 +64,9 @@ func (h *Hasher) hashSecretData(data map[string][]byte) string {
- }
- 
- func (h *Hasher) computeSHA(data string) string {
--	hasher := sha1.New()
-+	// Not a security use: the hash only detects content changes. A different hash would
-+	// change every reload annotation and restart every watched workload on upgrade.
-+	hasher := sha1.New() //nolint:gosec
- 	_, _ = io.WriteString(hasher, data)
- 	return fmt.Sprintf("%x", hasher.Sum(nil))
- }
+@@ -81,7 +81,7 @@ reloader:
+   syncAfterRestart: false
+   reloadStrategy: default # Set to default, env-vars or annotations
+   ignoreNamespaces: "" # Comma separated list of namespaces to ignore
+-  namespaceSelector: "" # Comma separated list of k8s label selectors for namespaces selection
++  namespaceSelector: "" # Comma separated list of k8s label selectors for namespaces selection. Requires watchGlobally=true (the chart fails otherwise)
+   resourceLabelSelector: "" # Comma separated list of k8s label selectors for configmap/secret selection
+   logFormat: "" # json
+   logLevel: info # Log level to use (trace, debug, info, warning, error, fatal and panic)
 ```
 
 ---
 
-### Incident Patch 2: `627fd4bb` (2026-12-06)
-**Commit Message**: fix(loadtest): fail the action status on failed or missing scenarios
+### Incident Patch 2: `386e5624` (2026-12-14)
+**Commit Message**: fix(workload): keep the manual selector when recreating a Job
 
-The loadtest binary exits 0 when a scenario reports FAIL or none runs,
-so derive status from the summary counts as well as the exit code.
+PerformSpecialUpdate deletes the Job, then creates a copy with the
+selector cleared and the job-name and controller-uid template labels
+removed, so the API server can generate them for the new UID. With
+spec.manualSelector: true the API server generates nothing and rejects a
+Job without a selector, so the create fails after the old Job is already
+gone and the Job is lost.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Clear the selector and those labels only when the selector was
+generated; a manual selector and its labels belong to the user.
 
-**File**: `.github/actions/loadtest/action.yml` (modified, +16/-6)
+Signed-off-by: Lucas Barros <[REDACTED_EMAIL]>
+
+**File**: `internal/pkg/workload/job.go` (modified, +13/-8)
 ```diff
-@@ -54,7 +54,7 @@ inputs:
- outputs:
-   status:
-     description: 'Overall test status: pass or fail'
--    value: ${{ steps.run.outputs.status }}
-+    value: ${{ steps.summary.outputs.status }}
-   summary:
-     description: 'Markdown summary of results'
-     value: ${{ steps.summary.outputs.summary }}
-@@ -174,8 +174,7 @@ runs:
-         fi
+@@ -7,6 +7,7 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/utils/ptr"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ )
  
-         echo "Running: ./loadtest run $ARGS"
--        # The binary logs failed scenarios and still exits 0, so no results also means fail.
--        if ./loadtest run $ARGS && [ -n "$(ls -A results 2>/dev/null)" ]; then
-+        if ./loadtest run $ARGS; then
-           echo "status=pass" >> $GITHUB_OUTPUT
-         else
-           echo "status=fail" >> $GITHUB_OUTPUT
-@@ -184,6 +183,8 @@ runs:
-     - name: Generate summary
-       id: summary
-       shell: bash
-+      env:
-+        RUN_STATUS: ${{ steps.run.outputs.status }}
-       run: |
-         cd ${{ github.workspace }}/test/loadtest
+@@ -80,14 +81,18 @@ func (w *JobWorkload) PerformSpecialUpdate(ctx context.Context, c client.Client)
+ 	newJob.CreationTimestamp = metav1.Time{}
+ 	newJob.Status = batchv1.JobStatus{}
  
-@@ -205,8 +206,17 @@ runs:
- 
-         # Get pass/fail counts from JSON
-         COUNTS=$(./loadtest summary --format=json 2>/dev/null | head -20 || echo '{}')
--        echo "pass_count=$(echo "$COUNTS" | grep -o '"pass_count": [0-9]*' | grep -o '[0-9]*' || echo 0)" >> $GITHUB_OUTPUT
--        echo "fail_count=$(echo "$COUNTS" | grep -o '"fail_count": [0-9]*' | grep -o '[0-9]*' || echo 0)" >> $GITHUB_OUTPUT
-+        PASS_COUNT=$(echo "$COUNTS" | grep -o '"pass_count": [0-9]*' | grep -o '[0-9]*' || echo 0)
-+        FAIL_COUNT=$(echo "$COUNTS" | grep -o '"fail_count": [0-9]*' | grep -o '[0-9]*' || echo 0)
-+        echo "pass_count=$PASS_COUNT" >> $GITHUB_OUTPUT
-+        echo "fail_count=$FAIL_COUNT" >> $GITHUB_OUTPUT
+-	// Remove problematic labels that are auto-generated
+-	delete(newJob.Spec.Template.Labels, "controller-uid")
+-	delete(newJob.Spec.Template.Labels, batchv1.ControllerUidLabel)
+-	delete(newJob.Spec.Template.Labels, batchv1.JobNameLabel)
+-	delete(newJob.Spec.Template.Labels, "job-name")
+-
+-	// Remove the selector to allow it to be auto-generated
+-	newJob.Spec.Selector = nil
++	// With manualSelector the API server generates neither the selector nor the
++	// labels, and rejects a Job without a selector, so keep the user's own.
++	if !ptr.Deref(newJob.Spec.ManualSelector, false) {
++		// Remove problematic labels that are auto-generated
++		delete(newJob.Spec.Template.Labels, "controller-uid")
++		delete(newJob.Spec.Template.Labels, batchv1.ControllerUidLabel)
++		delete(newJob.Spec.Template.Labels, batchv1.JobNameLabel)
++		delete(newJob.Spec.Template.Labels, "job-name")
 +
-+        # The binary exits 0 when a scenario fails or none runs, so the counts decide too.
-+        if [ "$RUN_STATUS" = "pass" ] && [ "$PASS_COUNT" != "0" ] && [ "$FAIL_COUNT" = "0" ]; then
-+          echo "status=pass" >> $GITHUB_OUTPUT
-+        else
-+          echo "status=fail" >> $GITHUB_OUTPUT
-+        fi
++		// Remove the selector to allow it to be auto-generated
++		newJob.Spec.Selector = nil
++	}
  
-     - name: Post PR comment
-       if: inputs.post-comment == 'true' && inputs.pr-number != ''
-@@ -217,7 +227,7 @@ runs:
-       env:
-         SUMMARY_PATH: ${{ github.workspace }}/test/loadtest/summary.md
-         COMMENT_HEADER: ${{ inputs.comment-header }}
--        RUN_STATUS: ${{ steps.run.outputs.status }}
-+        RUN_STATUS: ${{ steps.summary.outputs.status }}
-         TEST_TYPE: ${{ inputs.test-type }}
-         PR_NUMBER: ${{ inputs.pr-number }}
-         RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+ 	// Create the new job with same spec
+ 	if err := c.Create(ctx, newJob, client.FieldOwner(FieldManager)); err != nil {
+```
+
+**File**: `internal/pkg/workload/job_test.go` (added, +81/-0)
+```diff
+@@ -0,0 +1,81 @@
++package workload
++
++import (
++	"testing"
++
++	batchv1 "k8s.io/api/batch/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/utils/ptr"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++
++	"github.com/stakater/Reloader/internal/pkg/testutil"
++)
++
++func recreateJob(t *testing.T, job *batchv1.Job) *batchv1.Job {
++	t.Helper()
++
++	c := fake.NewClientBuilder().
++		WithScheme(testutil.NewScheme()).
++		WithObjects(job.DeepCopy()).
++		Build()
++
++	updated, err := NewJobWorkload(job).PerformSpecialUpdate(t.Context(), c)
++	if err != nil {
++		t.Fatalf("PerformSpecialUpdate() error = %v", err)
++	}
++	if !updated {
++		t.Fatal("PerformSpecialUpdate() = false, want true")
++	}
++
++	var recreated batchv1.Job
++	if err := c.Get(t.Context(), client.ObjectKeyFromObject(job), &recreated); err != nil {
++		t.Fatalf("getting recreated job: %v", err)
++	}
++	return &recreated
++}
++
++func TestJobWorkload_PerformSpecialUpdate_GeneratedSelector(t *testing.T) {
++	job := testutil.NewJob("test-job", "default")
++	job.Spec.Selector = &metav1.LabelSelector{
++		MatchLabels: map[string]string{batchv1.ControllerUidLabel: "old-uid"},
++	}
++	job.Spec.Template.Labels = map[string]string{
++		"app":                      "test",
++		batchv1.ControllerUidLabel: "old-uid",
++		batchv1.JobNameLabel:       "test-job",
++		"controller-uid":           "old-uid",
++		"job-name":                 "test-job",
++	}
++
++	recreated := recreateJob(t, job)
++
++	// The API server generates a new selector and labels for the new Job's UID.
++	if recreated.Spec.Selector != nil {
++		t.Errorf("Spec.Selector = %v, want nil", recreated.Spec.Selector)
++	}
++	want := map[string]string{"app": "test"}
++	if len(recreated.Spec.Template.Labels) != len(want) || recreated.Spec.Template.Labels["app"] != "test" {
++		t.Errorf("Spec.Template.Labels = %v, want %v", recreated.Spec.Template.Labels, want)
++	}
++}
++
++func TestJobWorkload_PerformSpecialUpdate_ManualSelector(t *testing.T) {
++	job := testutil.NewJob("test-job", "default")
++	job.Spec.ManualSelector = ptr.To(true)
++	job.Spec.Selector = &metav1.LabelSelector{
++		MatchLabels: map[string]string{"job-name": "test-job"},
++	}
++	job.Spec.Template.Labels = map[string]string{"job-name": "test-job"}
++
++	recreated := recreateJob(t, job)
++
++	// With manualSelector the API server does not generate a selector, so a Job
++	// created without one is rejected, after the old one was already deleted.
++	if recreated.Spec.Selector == nil || recreated.Spec.Selector.MatchLabels["job-name"] != "test-job" {
++		t.Errorf("Spec.Selector = %v, want the original manual selector", recreated.Spec.Selector)
++	}
++	if recreated.Spec.Template.Labels["job-name"] != "test-job" {
++		t.Errorf("Spec.Template.Labels = %v, want the labels matched by the manual selector", recreated.Spec.Template.Labels)
++	}
++}
 ```
 
 ---
 
-### Incident Patch 3: `3e503558` (2026-12-06)
-**Commit Message**: fix(ci): run PR load tests on a single-node kind cluster
+### Incident Patch 3: `e46bcd89` (2026-12-28)
+**Commit Message**: Merge pull request #1328 from stakater/fix/ubi-target-arch
 
-The loadtest binary's own 7-node cluster failed to bootstrap on a hosted
-runner. Use a single-node cluster as the shared e2e cluster did before.
+fix(ubi): ship each platform's own binary in the UBI image
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/pull_request.yaml` (modified, +5/-1)
+**File**: `Dockerfile.ubi` (modified, +4/-2)
 ```diff
-@@ -182,14 +182,18 @@ jobs:
-         kind version
-         kind version | grep -q ${KIND_VERSION}
+@@ -1,8 +1,10 @@
+ ARG BUILDER_IMAGE
+ ARG BASE_IMAGE
  
--    # No kind-cluster input, so the action creates its own cluster.
-+    # Single-node cluster, as before the split. The binary's own 7-node cluster is flaky on hosted runners.
-+    - name: Create Kind Cluster
-+      run: kind create cluster --name kind
+-# First stage: Build the binary (using the standard Dockerfile as builder)
+-FROM --platform=${BUILDPLATFORM} ${BUILDER_IMAGE} AS SRC
++# First stage: the binary, from the standard (distroless) image built for the same platform.
++# No --platform pin: pinning to BUILDPLATFORM copied the build host's binary into every
++# platform (arm64 UBI images shipped an x86-64 binary). Check: scripts/check-image-arch.sh
++FROM ${BUILDER_IMAGE} AS SRC
+ 
+ FROM ${BASE_IMAGE:-registry.access.redhat.com/ubi9/ubi:9.8-1779374378} AS ubi
+ ARG TARGETARCH
+```
+
+**File**: `scripts/check-image-arch.sh` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++#!/bin/bash
++# Fails unless the Reloader binary (/manager) in IMAGE is built for each platform's architecture.
++#
++#   ./scripts/check-image-arch.sh IMAGE [PLATFORM...]     (default: linux/amd64 linux/arm64)
++#
++# The image must be available for each platform (pushed multi-arch, or loaded locally).
++# It guards against a multi-arch image shipping one architecture's binary for every
++# platform, as the UBI images did when their builder stage followed the build host.
++set -euo pipefail
 +
-     - name: Run quick A/B load tests
-       uses: ./.github/actions/loadtest
-       with:
-         old-ref: ${{ github.event.pull_request.base.sha }}
-         # new-ref defaults to current checkout (PR branch)
-         scenarios: 'S1,S4,S6'
-         test-type: 'quick'
-+        kind-cluster: 'kind'
-         post-comment: 'true'
-         pr-number: ${{ github.event.pull_request.number }}
- 
++image=${1:?usage: $0 IMAGE [PLATFORM...]}
++shift
++platforms=("$@")
++[ ${#platforms[@]} -gt 0 ] || platforms=(linux/amd64 linux/arm64)
++
++# expected_arch prints the architecture name `file` reports for a platform's binaries.
++expected_arch() {
++	case "$1" in
++	linux/amd64) echo "x86-64" ;;
++	linux/arm64) echo "aarch64" ;;
++	linux/arm | linux/arm/v7 | linux/arm/v6) echo "ARM," ;;
++	linux/ppc64le) echo "64-bit PowerPC" ;;
++	linux/s390x) echo "IBM S/390" ;;
++	*)
++		echo "unsupported platform: $1" >&2
++		return 1
++		;;
++	esac
++}
++
++tmp=$(mktemp -d)
++trap 'rm -rf "$tmp"' EXIT
++
++failed=0
++for platform in "${platforms[@]}"; do
++	want=$(expected_arch "$platform")
++	container=$(docker create --quiet --platform "$platform" "$image")
++	docker cp "$container:/manager" "$tmp/manager" >/dev/null
++	docker rm "$container" >/dev/null
++	got=$(file -b "$tmp/manager")
++	rm -f "$tmp/manager"
++	if [[ "$got" == *"$want"* ]]; then
++		echo "ok   $image $platform: $got"
++	else
++		echo "FAIL $image $platform: expected a $want binary, got: $got" >&2
++		failed=1
++	fi
++done
++exit $failed
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1325** (closed): ci: PR CI on the go-service standard of stakater/actions (@rasheedamir)
-- **PR #1315** (2026-12-07): chore(ci): split PR workflow into parallel jobs (@msafwankarim)
-- **PR #1314** (2026-12-06): docs: add Simafri to ADOPTERS.md (@simon-vasconcelos-lee)
-- **PR #1313** (2026-12-06): ci: security checks on every PR (govulncheck, gosec, trivy images and chart) (@rasheedamir)
-- **PR #1312** (2026-12-05): chore: bump Go to 1.26.11 for GO-2026-6859 (master) (@rasheedamir)
-- **PR #1311** (2026-12-05): chore: bump Go to 1.26.11 for GO-2026-6859 (v2) (@rasheedamir)
+- **PR #1347** (2026-12-28): chore: bump Go to 1.26.12 and x/net, go-openapi/swag for new CVEs (master) (@msafwankarim)
+- **PR #1346** (2026-12-28): chore: bump Go to 1.26.12 and x/net, go-openapi/swag for new CVEs (v2) (@msafwankarim)
+- **PR #1340** (2026-12-28): ci: attach SBOM attestations to published images (v2) (@sweepies)
+- **PR #1339** (2026-12-28): ci: attach SBOM attestations to published images (master) (@sweepies)
+- **PR #1337** (2026-12-28): fix(workload): keep the manual selector when recreating a Job (@lbarrosby)
+- **PR #1336** (closed): chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] - autoclosed (@renovate[bot])
 
 ---
 
@@ -1510,72 +1438,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: security checks on every PR (govulncheck, gosec, trivy images and chart)
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `.github/workflows/security-scan.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stakater/Reloader. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deployments/kubernetes/chart/reloader/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stakater/Reloader. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0963f472`: ci: security checks on every PR (govulncheck, gosec, trivy images and chart). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6adcf402`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/security-scan.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deployments/kubernetes/chart/reloader/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-name: Security scan
-
-# Fails a PR on: Go vulnerabilities reachable from Reloader's code (govulncheck), fixable
-# HIGH/CRITICAL vulnerabilities in either image, and HIGH/CRITICAL misconfigurations in the
-# rendered Helm chart (trivy). Accepted findings live in .trivyignore, each with an expiry.
-# Only stakater/actions; trivy and helm are pinned by version (each action verifies the checksum).
-on:
-  pull_request:
-    branches:
-      - master
-      - 'v**'
-
-permissions: {}
-
-jobs:
-  govulncheck:
-    name: govulncheck
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Check out code
-        uses: stakater/actions/checkout@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-        with:
-          persist-credentials: false
-
-      - name: Set up Go
-        uses: stakater/actions/setup-go@1e3052583b9ecd99901fe4b8281a1ac8a6adff5b # v0.3.0
-        with:
-          go-version-file: go.mod
-
-      - name: govulncheck
-        run: make vulncheck
-
-  trivy:
-    name: Trivy (images and chart)
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Check out code
-        uses: stakater/actions/checkout@1e3052583b9ecd99901fe4b8281a
+| `reloader.namespaceSelector`        | List of comma separated k8s label selectors for namespaces selection. Requires `reloader.watchGlobally: true`; with `false` the chart fails to render instead of silently ignoring it. See [LIST and WATCH filtering](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#list-and-watch-filtering) for more details on label-selector                                  | string      | `""`      |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `reloader.namespaceSelector`        | List of comma separated k8s label selectors for namespaces selection. The parameter only used when `reloader.watchGlobally` is `true`. See [LIST and WATCH filtering](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#list-and-watch-filtering) for more details on label-selector                                  | string      | `""`      |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0963f472` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6adcf402` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6513,10 +6513,10 @@
     "repository": "stakater/Reloader",
     "platform": "github",
     "sourceUrl": "https://github.com/stakater/Reloader",
-    "sourceVersion": "627abc28",
+    "sourceVersion": "b3995839",
     "license": "Apache-2.0",
-    "contentHash": "43ab20bd0d77153d23fc3fb013518a1a37ffec659072175b0d1ae62cdfd86a07",
-    "lastHarvestedAt": "2026-12-07T15:38:19.453Z",
+    "contentHash": "b7dd3aee9950b100696369ce73a47076eff85367962372e7c8021cbdc6335d44",
+    "lastHarvestedAt": "2026-12-29T05:11:42.280Z",
     "learningId": "learn-github-stakater-reloader"
   },
   "pathwaycom-llm-app": {

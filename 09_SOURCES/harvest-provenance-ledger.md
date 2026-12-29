@@ -22538,3 +22538,4 @@ Every entry in this ledger must capture:
 | `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `686e4eb6` | Multi-dimensional audit evidence | 2026-12-29T04:51:31.006Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `8faae1b3` | Multi-dimensional audit evidence | 2026-12-29T04:51:35.707Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `84bb0825` | Multi-dimensional audit evidence | 2026-12-29T04:51:40.082Z |
+| `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `b3995839` | Multi-dimensional audit evidence | 2026-12-29T05:11:42.280Z |
