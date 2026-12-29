@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T20:42:58.168Z",
+  "updated_at": "2026-12-29T21:00:54.943Z",
   "stats": {
-    "total_discovered": 24196,
-    "approved_pending_harvest": 23014,
+    "total_discovered": 24203,
+    "approved_pending_harvest": 23019,
     "harvested_count": 0,
-    "rejected_count": 1182,
+    "rejected_count": 1184,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22991,
+      "COMMUNITY_AND_EXPERT": 22998,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -524073,6 +524073,146 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
         "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-5F83B662AF53": {
+      "id": "SRC-5F83B662AF53",
+      "url": "https://claude.ai/code/project/chan_012V9mMXu68457zvY2a7PRKn?thread=cmsg_012V9mMXu68457zvY2a7PRKnU8HfZ1BoHN8JYJWqU1gBjh",
+      "title": "https://claude.ai/code/project/chan_012V9mMXu68457zvY2a7PRKn?thread=cmsg_012V9mMXu68457zvY2a7PRKnU8HfZ1BoHN8JYJWqU1gBjh",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:00:53.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-131A2DA24C5C": {
+      "id": "SRC-131A2DA24C5C",
+      "url": "https://github.com/libuv/libuv/issues/5394",
+      "title": "https://github.com/libuv/libuv/issues/5394",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:00:53.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-2FA2ABEFBCF4": {
+      "id": "SRC-2FA2ABEFBCF4",
+      "url": "https://pr-{0/",
+      "title": "https://pr-{0/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:00:53.909Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-1DB6F56B5102": {
+      "id": "SRC-1DB6F56B5102",
+      "url": "https://next.qwik.dev/",
+      "title": "https://next.qwik.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:00:54.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-AAD429BDE5B1": {
+      "id": "SRC-AAD429BDE5B1",
+      "url": "http://localhost:3000/test",
+      "title": "http://localhost:3000/test",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T21:00:54.447Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-B0F908F82A64": {
+      "id": "SRC-B0F908F82A64",
+      "url": "http://localhost:3000/test$%7Bsearch",
+      "title": "http://localhost:3000/test$%7Bsearch",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-29T21:00:54.703Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-F7C95957F954": {
+      "id": "SRC-F7C95957F954",
+      "url": "https://claude.ai/code/session_01GYawkDYYno3tDVfdkSrN6C",
+      "title": "https://claude.ai/code/session_01GYawkDYYno3tDVfdkSrN6C",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:00:54.943Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
+        "fileName": "qwikdev-qwik-learnings.md"
       }
     }
   }

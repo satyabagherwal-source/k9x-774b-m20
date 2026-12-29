@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T20:43:02.794Z",
+  "last_updated": "2026-12-29T21:01:41.981Z",
   "total_verified_learnings": 9448,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42553,
+  "total_items": 42556,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d4d2f01ebc4a1b2c64166e2098d55e225abe6522c5952a6d533275a9fdd104f",
+      "content_hash": "2029026d1e3208c027ef1ac3c8731381f2ebdf5c7255ca1e444bd4b2265470f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T14:18:47.663Z"
+      "persisted_at": "2026-12-29T21:01:41.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8e80c0830ec6535953545eabbc6b929c1e705d72f4781920f2b89ea52a214f2",
+      "content_hash": "74d4b2811d73ab803faa02f8a36565cdeaf1b761151b2e00b7e9912689bf37c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T14:18:48.114Z"
+      "persisted_at": "2026-12-29T21:01:41.981Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -240138,8 +240138,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b6df335f",
-      "content_hash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
+      "source_version": "70c32e10",
+      "content_hash": "46cb673650ce10cbfa0e582b66d7b0b0d426742fa524f1d3769ae711a8c6444b",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241329,7 +241329,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T19:54:49.580Z",
+      "verified_at": "2026-12-29T21:00:48.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243709,10 +243709,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b6df335f",
-      "content_hash": "e734a0c00685b26bd8a63156ddefdf97df3c796c155ac30712e3fcee3e612a3d",
+      "source_version": "70c32e10",
+      "content_hash": "5634381dcb2e019db0f59931aca6258f3fd6b1b6b88dc8d64e879313515ee978",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T19:54:50.902Z"
+      "persisted_at": "2026-12-29T21:00:49.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243734,9 +243734,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "fba9185a2078a5c38e6d6cf73edd4cfe3ed40d0cb13f4be73519710e830245d8",
+      "content_hash": "956ee32f2ac497f13dd90c04ba56cc2a905849ddc5902a2cce869cf309b131bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:36:29.277Z"
+      "persisted_at": "2026-12-29T21:01:37.275Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -294366,8 +294366,8 @@
       "slug": "qwikdev-qwik",
       "platform": "github",
       "source_url": "https://github.com/QwikDev/qwik",
-      "source_version": "06cb7ae7",
-      "content_hash": "66f8b592b81c390e14c675910150dd7f43094c1ab2ab540856fd5d483f4dffeb",
+      "source_version": "11f82b09",
+      "content_hash": "d6e39663108c8430a1ffd8958d037277c8d8312b49bf6c664a3996e1a591c300",
       "dossier_path": "07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
       "promoted_rules": [
@@ -294410,6 +294410,11 @@
           "number": 14248,
           "title": "keep pending handlers from delaying other clicks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16490,
+          "title": "bump Node to 24.24.0 to stop random Windows crashes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294417,7 +294422,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:08:22.814Z",
+      "verified_at": "2026-12-29T21:00:37.254Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294511,10 +294516,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-qwikdev-qwik-technical-construction-intelligence-qwikdev-qwik-core-invariants.md",
       "title": "Technical Construction Intelligence: QwikDev/qwik Core Invariants",
       "repository": "QwikDev/qwik",
-      "source_version": "06cb7ae7",
-      "content_hash": "a538507288c7ee1bc9a00d7c8088c572cc4a7161b346a6010b9b980972c12662",
+      "source_version": "11f82b09",
+      "content_hash": "6dd3683e34a72c77d64e309421f8c7eafb3e441f5f9f700f362ac30b55df9811",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T23:08:24.250Z"
+      "persisted_at": "2026-12-29T21:00:38.976Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-qwikdev-qwik": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qwikdev-qwik",
@@ -294523,10 +294528,10 @@
       "relative_path": "08_VERIFICATION/qwikdev-qwik-verification-protocol-empirical-defect-shield-for-qwikdev-qwik.md",
       "title": "Verification Protocol: Empirical Defect Shield for QwikDev/qwik",
       "repository": "QwikDev/qwik",
-      "source_version": "ec8a2d35",
-      "content_hash": "725b55ca8e779bc3c02472038d65deb723782f2bfd503bd3db0d914a4c3919d4",
+      "source_version": "11f82b09",
+      "content_hash": "c4470123e5bf3bbbb6937273f21e8161f8d97cfece034e97e49f520c6c961f1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:39:55.812Z"
+      "persisted_at": "2026-12-29T21:00:39.425Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-learnings-core-invariants",
@@ -294536,9 +294541,9 @@
       "title": "Technical Construction Intelligence: qwikdev-qwik-learnings Core Invariants",
       "repository": "qwikdev-qwik-learnings",
       "source_version": "HEAD",
-      "content_hash": "b35d6a6a90f956f1270f66f0f8c1d8035fceaa91c1a993e171d282ef2c691001",
+      "content_hash": "651ec37397af428e33610b42f4acb81dfa6f601e4ccba2348f64b1dac960bc10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T23:08:31.371Z"
+      "persisted_at": "2026-12-29T21:00:56.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-qwikdev-qwik-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qwikdev-qwik-learnings",
@@ -294548,9 +294553,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for qwikdev-qwik-learnings",
       "repository": "qwikdev-qwik-learnings",
       "source_version": "HEAD",
-      "content_hash": "9deafd5cddb90b04b9511fa856e570adb95840c256ca1e8d8e25b4ef3fc3c3ea",
+      "content_hash": "6a8c87e808ff3b8566012c5324a48423b73ac423e272766607c7978ce00ee734",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:40:07.822Z"
+      "persisted_at": "2026-12-29T21:00:56.519Z"
     },
     "candidate_directive-github-notify-only-when-reconciled-pr-associations-change": {
       "item_id": "candidate_directive-github-notify-only-when-reconciled-pr-associations-change",
@@ -377811,10 +377816,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b6df335f",
-      "content_hash": "330202d30abbc3723d299c57bc6d447023cc55347c1fc2c806230026726720ca",
+      "source_version": "70c32e10",
+      "content_hash": "96a8ba7cc653f25f7c22b5bca7fc52cfb1b70031872b7db725c6edb965388d8a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T19:54:51.327Z"
+      "persisted_at": "2026-12-29T21:00:49.522Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548380,9 +548385,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "091a418f0047424f00beeabd25c7ca72f371d7071356e7cdd0e148c7354472ed",
+      "content_hash": "18c9d516607d3d837d6a100299fe7b604f8dfdfdab0878b0cc4a9793628cc1d1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:36:29.854Z"
+      "persisted_at": "2026-12-29T21:01:39.362Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -584285,13 +584290,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KJXT-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YOIA-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "14b78bcb685bd53dd6b96bf485d01e81a71857202f30dbf727a39db4d68ee652",
+      "content_hash": "d47d9c37a433571428e2d4145cd3f82a7139ffb9ce8f16ed840e678ffd04688c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T14:18:47.155Z"
+      "persisted_at": "2026-12-29T21:01:40.883Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -600310,6 +600315,44 @@
       "content_hash": "b095bf792636f372d225a30175992af90d796f7313247ee27d293093af3d9b3b",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T20:42:58.871Z"
+    },
+    "rule-16490": {
+      "learning_id": "rule-16490",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16490,
+      "title": "bump Node to 24.24.0 to stop random Windows crashes",
+      "source_url": "https://github.com/QwikDev/qwik",
+      "source_version": "11f82b09",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:00:37.254Z"
+    },
+    "candidate_directive-bump-node-to-24-24-0-to-stop-random-windows-crashes": {
+      "item_id": "candidate_directive-bump-node-to-24-24-0-to-stop-random-windows-crashes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XCC0-bump-node-to-24-24-0-to-stop-random-windows-crashes.md",
+      "title": "bump Node to 24.24.0 to stop random Windows crashes",
+      "repository": "QwikDev/qwik",
+      "source_version": "11f82b09",
+      "content_hash": "64e032fbf49ee71b73f1109e89067604c9c69d651cced629d547d8667a09ca3c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T21:00:38.449Z"
+    },
+    "candidate_directive-ci-bump-node-to-24-24-0-to-stop-random-windows-crashes": {
+      "item_id": "candidate_directive-ci-bump-node-to-24-24-0-to-stop-random-windows-crashes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XPJA-ci-bump-node-to-24-24-0-to-stop-random-windows-crashes.md",
+      "title": "ci: bump Node to 24.24.0 to stop random Windows crashes",
+      "repository": "qwikdev-qwik-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da98aea2f0ff73678481608cc348cf658a6d9d5dc9a2a0a65da8732842f1d4fc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T21:00:55.559Z"
     }
   },
   "ai-builder-brain": {

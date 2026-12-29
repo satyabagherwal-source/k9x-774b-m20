@@ -22688,3 +22688,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2b74db6f` | Multi-dimensional audit evidence | 2026-12-29T20:25:39.583Z |
 | `learn-github-preactjs-preact` | `https://github.com/preactjs/preact` | `c3867676` | Multi-dimensional audit evidence | 2026-12-29T20:42:37.824Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `a2e4334a` | Multi-dimensional audit evidence | 2026-12-29T20:42:48.210Z |
+| `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `11f82b09` | Multi-dimensional audit evidence | 2026-12-29T21:00:37.942Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `70c32e10` | Multi-dimensional audit evidence | 2026-12-29T21:00:48.608Z |
+| `learn-dom-d-7275d8db` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T21:01:34.456Z |

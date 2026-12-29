@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T20:42:48.223Z",
+  "last_updated": "2026-12-29T21:00:48.621Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
-      "verified_at": "2026-12-29T19:54:50.118Z",
+      "content_hash": "46cb673650ce10cbfa0e582b66d7b0b0d426742fa524f1d3769ae711a8c6444b",
+      "verified_at": "2026-12-29T21:00:48.620Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T19:54:50.118Z"
+      "last_updated": "2026-12-29T21:00:48.620Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -15186,14 +15186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qwikdev-qwik",
-      "content_hash": "510badbf64bd18f6b22e2b87bc6f488335259255424cd15eafec74fbe723be11",
-      "verified_at": "2026-12-21T18:39:54.579Z",
+      "content_hash": "d6e39663108c8430a1ffd8958d037277c8d8312b49bf6c664a3996e1a591c300",
+      "verified_at": "2026-12-29T21:00:37.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T18:39:54.579Z"
+      "last_updated": "2026-12-29T21:00:37.955Z"
     },
     "TypeWhisper/typewhisper-mac": {
       "repository": "TypeWhisper/typewhisper-mac",

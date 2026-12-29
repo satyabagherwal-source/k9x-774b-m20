@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b6df335f",
+    "sourceVersion": "70c32e10",
     "license": "Apache-2.0",
-    "contentHash": "cadda63d015668247b477d8a78da6d19a0e9d43bc7ca2853b81fefb079327a8c",
-    "lastHarvestedAt": "2026-12-29T19:54:50.106Z",
+    "contentHash": "46cb673650ce10cbfa0e582b66d7b0b0d426742fa524f1d3769ae711a8c6444b",
+    "lastHarvestedAt": "2026-12-29T21:00:48.608Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -10093,10 +10093,10 @@
     "repository": "QwikDev/qwik",
     "platform": "github",
     "sourceUrl": "https://github.com/QwikDev/qwik",
-    "sourceVersion": "ec8a2d35",
+    "sourceVersion": "11f82b09",
     "license": "MIT",
-    "contentHash": "510badbf64bd18f6b22e2b87bc6f488335259255424cd15eafec74fbe723be11",
-    "lastHarvestedAt": "2026-12-21T18:39:54.572Z",
+    "contentHash": "d6e39663108c8430a1ffd8958d037277c8d8312b49bf6c664a3996e1a591c300",
+    "lastHarvestedAt": "2026-12-29T21:00:37.942Z",
     "learningId": "learn-github-qwikdev-qwik"
   },
   "typewhisper-typewhisper-mac": {

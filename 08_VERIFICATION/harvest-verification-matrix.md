@@ -22655,3 +22655,6 @@
 | `CYCLE-20261229-OCU0` | `2026-12-29T20:25:39.576Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16475` | Yes (`c5a48a23...`) |
 | `CYCLE-20261229-A6IH` | `2026-12-29T20:42:37.817Z` | `preactjs/preact` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16488` | Yes (`18df0ac2...`) |
 | `CYCLE-20261229-AEIZ` | `2026-12-29T20:42:48.203Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16489` | Yes (`935f05ef...`) |
+| `CYCLE-20261229-XBXS` | `2026-12-29T21:00:37.936Z` | `QwikDev/qwik` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16490` | Yes (`d6e39663...`) |
+| `CYCLE-20261229-XK62` | `2026-12-29T21:00:48.602Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`46cb6736...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T21:01:34.456Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7275D8DB` [Domain D] | Yes (`f57421f2...`) |

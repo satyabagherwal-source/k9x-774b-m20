@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T20:42:48.218Z",
-  "total_cycles_completed": 21239,
-  "total_learnings_persisted": 21239,
-  "total_rules_promoted": 17831,
+  "last_updated": "2026-12-29T21:00:48.616Z",
+  "total_cycles_completed": 21241,
+  "total_learnings_persisted": 21241,
+  "total_rules_promoted": 17832,
   "history": [
-    {
-      "timestamp": "2026-12-28T20:45:14.487Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T21:01:01.490Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T21:01:16.472Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T21:00:37.951Z",
+      "repository": "QwikDev/qwik",
+      "learningId": "learn-github-qwikdev-qwik",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T21:00:48.616Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

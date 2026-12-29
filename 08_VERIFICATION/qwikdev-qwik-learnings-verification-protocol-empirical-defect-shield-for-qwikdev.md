@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T18:40:07.088Z",
+  "timestamp": "2026-12-29T21:00:55.356Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-qwikdev-qwik-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [qwikdev-qwik-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T18:40:07.088Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T21:00:55.356Z`  
 > **Learning ID**: `LEARN-EVO-qwikdev-qwik-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source**: github ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
-> **Source Version**: `ec8a2d35`  
+> **Source Version**: `11f82b09`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:39:52.902Z  
+> **Timestamp**: 2026-12-29T21:00:35.721Z  
 > **Learning ID**: `learn-github-qwikdev-qwik`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qwikdev-qwik-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/QwikDev/qwik](https://github.com/QwikDev/qwik))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:39:52.762Z  
+> **Harvest Timestamp**: 2026-12-29T21:00:35.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Instant-loading web apps, without effort
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 22087 stars
+- **Stars / Engagement**: 22086 stars
 
 ---
 
@@ -523,8 +523,8 @@ export const recordPreloadHints = (page: Page) =>
 export const preloadHints = (page: Page) =>
   page.evaluate(() => (window as PreloaderWindow).__preloadHints ?? []);
 
-/** Chunks hinted at the highest priority so far, also those waiting for the preloader to load. */
-export const chunksHintedAtHighestPriority = (page: Page) =>
+/** Chunks hinted as prioritized so far, also those waiting for the preloader to load. */
+export const chunksHintedAsPrioritized = (page: Page) =>
   page.evaluate(() => {
     const win = window as PreloaderWindow;
     const hints = [
@@ -758,7 +758,8 @@ export const formatRoundTrips = (
 export const collectUntilQuiet = async (page: Page, gate: Gate, action: () => Promise<unknown>) => {
   gate.mode = 'hold';
   await action();
-  const urls: strin
+  const urls: string[] = [];
+  f
 ```
 
 ### Core Architecture Module: `e2e/preloader-e2e/utils/long-tasks.ts`
@@ -1413,11 +1414,11 @@ export const EventsLifecycle = component$(() => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9771** (2026-12-15): **[🐞] Minor, dev only: Click-to-Source notice sets aria-hidden as a property**
-  *Symptoms*: **Which component is affected?** Qwik Vite plugin (dev tools)  A tiny one I tripped over while chasing a flaky dev-mode test. It's dev only and very low impact, so please feel free to close it if it isn't worth the churn. I've included the one-line fix in case it's handy.  **What happens**  In `packages/qwik-vite/src/plugins/dev/click-to-component.js`, line 10 sets `popup['aria-hidden'] = 'true'`. That creates a plain JS property rather than the attribute, so the "Click-to-Source: Alt" notice stays in the accessibility tree until it fades out, about 3 s after load. The overlay a few lines down already uses `setAttribute`, and the original markup (before 6019cbc62) had `aria-hidden="true"`, so I think it just slipped through in that refactor.  **Impact (small)**  - Dev server only. Production and preview builds never include the notice. - It isn't announced on its own (no live region), so a screen reader user would only hit it by reaching the end of the page in those first few seconds. - Whole-page accessibility snapshots (for example Playwright `ariaSnapshot`) against a dev server can include it or not depending on timing. That's how we noticed it. We've already adjusted our tests, so nothing on our side is waiting on this.  **Fix**  ```diff -      popup['aria-hidden'] = 'true'; +      popup.setAttribute('aria-hidden', 'true'); ```  Quick check on any dev page: `document.getElementById('qwik-inspector-info-popup').getAttribute('aria-hidden')` returns `null` today and `"true"`
+- **Issue #9795** (2026-12-28): **[🐞] SSG lowercases mixed-case route paths but preserves the original href, causing 404s**
+  *Symptoms*: ### Area  Router  ### Versions  `@qwik.dev/core` and `@qwik.dev/router` 2.0.0-rc.6, Vite 8.3.8  ### Problem  A `<Link>` to a route with the exact spelling of its source directory points to a missing page on case-sensitive static hosts. This breaks direct visits, refreshes and existing bookmarks when migrating from Qwik 1.  ### Current and expected behavior  The build succeeds. The home page contains `href="/api/AnySchema/"`, but SSG writes only `dist/api/anyschema/index.html`. The default starter’s canonical URL also ends in `/api/anyschema/`.  Serving `dist` locally with `wrangler dev --local --assets ./dist` gives **404** for `GET /api/AnySchema/` and **200** for `GET /api/anyschema/`.  I expected `dist/api/AnySchema/index.html` and a canonical URL ending in `/api/AnySchema/`, so the declared route resolves directly. The router can still match paths case-insensitively.  ### Steps to reproduce  Create an empty app and accept the SSG integration prompt.  ```sh npm create qwik@2.0.0-rc.6 empty case-ssg cd case-ssg npm install npm run qwik add ssg ```  Add two routes and inspect the output.  ```sh mkdir -p src/routes/api/AnySchema cat > src/routes/index.tsx <<'EOF' import { component$ } from '@qwik.dev/core'; import { Link } from '@qwik.dev/router'; export default component$(() => <Link href="/api/AnySchema/">Details</Link>); EOF  cat > src/routes/api/AnySchema/index.tsx <<'EOF' import { component$ } from '@qwik.dev/core'; export default component$(() => <h1>AnySchema</h1>); EO
 
-- **Issue #9716** (2026-12-08): **[🐞] `createDOM`'s `userEvent` gives events no `target`, and a `target` in the payload throws**
-  *Symptoms*: ### Which component is affected?  Qwik Runtime  ### Describe the bug  `userEvent()` from `@qwik.dev/core/testing` (and `trigger`) builds a plain `Event` and calls the handlers itself, without dispatching it through the DOM. So:  1. `event.target` is `null` in every handler. 2. A `target` in the payload throws `TypeError: Cannot set property target of #<Event> which has only a getter`: `trigger` copies the payload onto the event with `Object.assign`, and `target` is a getter on `Event.prototype`. Qwik 1's `trigger` accepted it.  So a test can't check a handler that reads `event.target`, such as a `focusout` handler that compares `event.target` with `event.relatedTarget`.  Expected: `event.target` is the element the event fired on, as in a browser, and a `target` in the payload replaces it.  ### Reproduction  ```tsx import { component$, useSignal } from '@qwik.dev/core'; import { createDOM } from '@qwik.dev/core/testing'; import { expect, it } from 'vitest';  const SaveButton = component$(() => {   const targetId = useSignal('');   return (     <button       id="save"       onClick$={(event) => {         targetId.value = (event.target as Element | null)?.id ?? 'no target';       }}     >       {targetId.value}     </button>   ); });  it('gives a click the element it fired on as its target', async () => {   const { render, screen, userEvent } = await createDOM();   await render(<SaveButton />);   await userEvent('#save', 'click');   expect(screen.querySelector('#save')?.textCont
+- **Issue #9791** (2026-12-26): **fix(router): load endpoints in the browser and keep client fetches on the page origin**
+  *Symptoms*: <!-- claude-projects-attribution: {"github_login":"wmertens"} --> _Requested by **w00t** · [project thread](https://claude.ai/code/project/chan_012V9mMXu68457zvY2a7PRKn?thread=cmsg_012V9mMXu68457zvY2a7PRKnU8HfZ1BoHN8JYJWqU1gBjh)_  # Summary  Fixes #9790: client navigation to an endpoint runs it and renders the app's 404 page, a root layout's loaders fail when `/` is an endpoint, route and loader fetches for a path starting with `//` go to another host, and every `<Link>` serializes its own prefetch handler. Endpoints and URLs the app has no page for now load in the browser, loader requests are routed by their own path, client fetches stay on the page's origin, and all links share one prefetch handler. Every router app gets these: `<Link>` or `nav()` to a URL with no route now does a full page load instead of rendering the client 404 page, which changes what apps without a catch-all route show for such links.  # Description  These are the bug fixes from #9720, split out so they can land without its `interceptLinks` feature.  The caching docs also stop recommending `staleWhileRevalidate` site-wide. The browser doesn't tell the page when the new version arrives, so visitors kept seeing old data, also in loaders that refetch after an action. The docs now warn against it in the browser and use it in the CDN header of public pages.  ```tsx // src/routes/api/data/index.ts export const onGet: RequestHandler = (ev) => ev.json(200, { ok: true });  // a page <Link href="/api/data/">data
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1434,186 +1435,496 @@ export const EventsLifecycle = component$(() => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2307131a` (2026-12-19)
-**Commit Message**: Merge pull request #9737 from JuicyBenjamin/fix/event-attributes-once
+### Incident Patch 1: `7088a87b` (2026-12-29)
+**Commit Message**: ci: bump Node to 24.24.0 to stop random Windows crashes (#9846)
 
-fix(core): write event loader attributes once per element
+* fix(mcp): resolve packages past an unreadable parent package.json
 
-**File**: `.changeset/quiet-attrs-stay.md` (added, +5/-0)
+Recent Node versions throw on a package.json they cannot read instead of
+skipping it, so get_project_info failed when started in a subdirectory
+of such an app. Resolving from node_modules searches the same folders
+without reading the app's package.json.
+
+* ci: bump Node to 24.24.0
+
+Node 24.15.0 ships libuv 1.51.0, which passes an uninitialized struct to
+RtlGetVersion on every TCP connect. On Windows this randomly kills the
+vitest worker with exit code 3221226505. Fixed since Node 24.16.0.
+
+See #9498 and https://github.com/libuv/libuv/issues/5394
+
+**File**: `.changeset/quiet-roots-resolve.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@qwik.dev/core': patch
++'@qwik.dev/mcp': patch
 +---
 +
-+fix: an element rendering again no longer rewrites its document and window event attributes or fires qinit and qidle again
++fix: `get_project_info` no longer fails on recent Node versions when a parent `package.json` is unreadable
 ```
 
-**File**: `e2e/qwik-e2e/apps/e2e/src/components/qvisible/qvisible.tsx` (modified, +22/-0)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,8 @@ export const QVisibleRoot = component$(() => {
-   const showClientTaskSentinel = useSignal(false);
-   const log = useSignal('');
-   const taskRuns = useSignal(0);
-+  const showQInit = useSignal(false);
-+  const qinits = useSignal(0);
-   return (
-     <div>
-       <p id="log" style={{ position: 'fixed', top: 0, right: 0 }}>
-@@ -19,6 +21,11 @@ export const QVisibleRoot = component$(() => {
-       <button id="show-task" onClick$={() => (showClientTaskSentinel.value = true)}>
-         Show client task sentinel
-       </button>
-+      <button id="show-qinit" onClick$={() => (showQInit.value = true)}>
-+        Show qinit element
-+      </button>
-+      <p id="qinits">{qinits.value}</p>
-+      {showQInit.value && <QInitElement inits={qinits} />}
-       {showClientSentinel.value && (
-         <div
-           id="csr-sentinel"
-@@ -59,3 +66,18 @@ export const VisibleTaskSentinel = component$<{
-     </div>
-   );
- });
+@@ -40,7 +40,7 @@ on:
+ env:
+   # Disable incremental build, speeds up CI
+   CARGO_INCREMENTAL: 0
+-  CI_NODE_VERSION: 24.15.0
++  CI_NODE_VERSION: 24.24.0
+   CI_NODE_VERSION_E2E: 22.22.2
+   # Absolute docs URLs (canonical, social images) must match the host deploy-docs.yml publishes to.
+   QWIK_DOCS_ORIGIN: ${{ github.event_name == 'pull_request' && format('https://pr-{0}.qwik-8nx.pages.dev', github.event.pull_request.number) || 'https://next.qwik.dev' }}
+```
+
+**File**: `packages/mcp/src/cli.ts` (modified, +2/-1)
+```diff
+@@ -19,7 +19,8 @@ import { isLiveDiscoveryFile, selectDevServer, selectPageServer } from './dev-se
+ const root = resolve(process.argv[2] ?? process.cwd());
+ const directories = projectDirectories(root);
+ async function readProjectInfo() {
+-  const require = createRequire(join(root, 'package.json'));
++  // Inside node_modules, since Node would otherwise fail on an unreadable parent package.json.
++  const require = createRequire(join(root, 'node_modules/package.json'));
+   const version = async (name: string) =>
+     JSON.parse(await readFile(require.resolve(`${name}/package.json`), 'utf8')).version as string;
+   let qwikVersion: string;
+```
+
+---
+
+### Incident Patch 2: `35b21037` (2026-12-28)
+**Commit Message**: fix: never run functions or computations restored from request data
+
+A server function that called a method on its input, or read `.value` from
+it, could still run a QRL from the request. That crashed the process or ran
+another server function with a forged `this`.
+
+The router now marks request data. The previous check covered every
+`_deserialize` call, so signals in server responses lost their preload in
+the browser.
+
+**File**: `.changeset/quiet-qrl-request-validation.md` (modified, +1/-1)
+```diff
+@@ -2,4 +2,4 @@
+ '@qwik.dev/core': patch
+ ---
+ 
+-fix: reject malformed function references and prevent function resolution while restoring request data
++fix: reject malformed function references, and never run functions or computations restored from request data
+```
+
+**File**: `packages/qwik-router/src/middleware/request-handler/request-event-core.ts` (modified, +2/-2)
+```diff
+@@ -440,13 +440,13 @@ const parseRequest = async (
+       const data = query.get(QDATA_KEY);
+       if (data) {
+         try {
+-          return (await _deserialize(decodeURIComponent(data))) as JSONValue;
++          return (await _deserialize(decodeURIComponent(data), true)) as JSONValue;
+         } catch {
+           //
+         }
+       }
+     }
+-    return (await _deserialize(await request.text())) as JSONValue;
++    return (await _deserialize(await request.text(), true)) as JSONValue;
+   }
+   return undefined;
+ };
+```
+
+**File**: `packages/qwik-router/src/middleware/request-handler/request-event.unit.ts` (modified, +15/-0)
+```diff
+@@ -46,6 +46,21 @@ function createMockRequestEvent(url = 'http://localhost:3000/test', init?: Reque
+   return createRequestEvent(serverRequestEv, mockRoute, [], '/', vi.fn());
+ }
+ 
++describe('request-event parseBody', () => {
++  // `{ trim: <function reference> }`
++  const payload = '[5,[0,"trim",9,"1#1"],0,"chunk.js",0,"s_symbol"]';
++  const headers = { 'Content-Type': 'application/qwik-json' };
 +
-+export const QInitElement = component$<{ inits: Signal<number> }>(({ inits }) => {
-+  const renders = useSignal(0);
-+  const n = renders.value;
-+  return (
-+    <button
-+      id="qinit-element"
-+      data-renders={n}
-+      onClick$={() => renders.value++}
-+      document:onQInit$={() => inits.value++}
-+    >
-+      Render again
-+    </button>
-+  );
++  it.each([
++    ['body', '', { method: 'POST', body: payload, headers }],
++    ['query', `?qdata=${encodeURIComponent(payload)}`, { headers }],
++  ])('refuses to call a function reference from the request %s', async (_, search, init) => {
++    const requestEv = createMockRequestEvent(`http://localhost:3000/test${search}`, init);
++    const input = (await requestEv.parseBody()) as { trim: () => unknown };
++    expect(() => input.trim()).toThrow('Invalid serialized QRL payload');
++  });
++});
++
+ describe('request-event internalRequest', () => {
+   it('should be false for normal page requests', () => {
+     const requestEv = createMockRequestEvent();
+```
+
+**File**: `packages/qwik/src/core/qwik.core.api.md` (modified, +1/-1)
+```diff
+@@ -406,7 +406,7 @@ export interface CSSProperties extends CSS_2.Properties<string | number>, CSS_2.
+ export const _delay: (timeout: number) => Promise<unknown>;
+ 
+ // @internal
+-export function _deserialize<T>(rawStateData: string): Promise<T>;
++export function _deserialize<T>(rawStateData: string, isRequestData?: boolean): Promise<T>;
+ 
+ // @public (undocumented)
+ export interface DevJSX {
+```
+
+**File**: `packages/qwik/src/core/shared/serdes/allocate.ts` (modified, +11/-1)
+```diff
+@@ -80,6 +80,16 @@ export const toRootId = (id: number | string): number => {
+   return id;
+ };
+ 
++const refuseCall = () => {
++  throw qError(QError.invalidSerializedPayload, ['QRL']);
++};
++/** Code that calls a method on its input would otherwise run the QRL with a forged `this`. */
++const toUncallableQrl = (qrl: QRLInternal): QRLInternal =>
++  new Proxy(qrl, {
++    apply: refuseCall,
++    get: (target, key) => (key === 'resolve' ? refuseCall : Reflect.get(target, key)),
++  });
++
+ export const allocate = (container: DeserializeContainer, typeId: number, value: unknown): any => {
+   switch (typeId) {
+     case TypeIds.Plain:
+@@ -142,7 +152,7 @@ export const allocate = (container: DeserializeContainer, typeId: number, value:
+         // Sync qrl
+         qrl = createQRLWithBackChannel('', String(value), null, container as DomContainer);
+       }
+-      return qrl;
++      return container.$isRequestData$ ? toUncallableQrl(qrl) : qrl;
+     }
+     case TypeIds.Task:
+       return new Task(-1 as TaskFlags, -1, null!, null!, null);
+```
+
+**File**: `packages/qwik/src/core/shared/serdes/inflate.ts` (modified, +7/-1)
+```diff
+@@ -391,6 +391,10 @@ function* inflateRestoredIterator(
+       }
+ 
+       asyncSignal.$flags$ = (d[5] as number) ?? 0;
++      if (container.$isRequestData$) {
++        asyncSignal.$disposed$ = true;
++        asyncSignal.$flags$ &= ~ComputedSignalFlags.DIRTY_FLAGS;
++      }
+ 
+       if (asyncSignal.$flags$ & AsyncSignalFlags.CLIENT_ONLY) {
+         // If it's client only, it was serialized because it pretended to be loading
+@@ -437,7 +441,9 @@ function* inflateRestoredIterator(
+        * the resolve promise. To prevent that we load it now and qrls wait for the loading to
+        * finish.
+        */
+-      if (!container.$isData$) {
++      if (container.$isRequestData$) {
++        computed.$disposed$ = true;
++      } else {
+         const p = computed.$computeQrl$.resolve(container as any).catch(() => {
+           // ignore preload errors
+         });
+```
+
+**File**: `packages/qwik/src/core/shared/serdes/qrl-validation.unit.ts` (modified, +96/-6)
+```diff
+@@ -3,17 +3,21 @@ import { createQRL } from '../qrl/qrl-class';
+ import { getPlatform } from '../platform/platform';
+ import { allocate } from './allocate';
+ import { inflateRestored } from './inflate';
++import { ComputedSignalFlags, EffectProperty } from '../../reactive-primitives/types';
+ import { TypeIds } from './constants';
+ import { _deserialize } from './serdes.public';
+ import type { DeserializeContainer } from '../types';
+ 
+ describe('QRL payload validation', () => {
+   it.each([null, {}, [], 42, true])('rejects a non-string chunk or symbol: %j', (value) => {
+-    for (const roots of [
++    const payloads = [
+       [value, 'symbol'],
+       ['chunk', value],
+-    ]) {
+-      const container = { $getObjectById$: (id: number) => roots[id] } as DeserializeContainer;
++    ];
++    for (let i = 0; i < payloads.length; i++) {
++      const container = {
++        $getObjectById$: (id: number) => payloads[i][id],
++      } as DeserializeContainer;
+       expect(() => allocate(container, TypeIds.QRL, '0#1')).toThrow(
+         'Invalid serialized QRL payload'
+       );
+@@ -27,11 +31,11 @@ describe('QRL payload validation', () => {
+   });
+ 
+   it.each([TypeIds.ComputedSignal, TypeIds.SerializerSignal])(
+-    'does not resolve function references while restoring data of type %s',
++    'does not resolve function references while restoring request data of type %s',
+     (type) => {
+       const qrl = createQRL('chunk.js', 'symbol', null);
+       const resolve = vi.spyOn(qrl, 'resolve');
+-      const container = { $isData$: true } as DeserializeContainer;
++      const container = { $isRequestData$: true } as DeserializeContainer;
+       inflateRestored(container, {}, type, [qrl]);
+       expect(resolve).not.toHaveBeenCalled();
+     }
+@@ -48,12 +52,98 @@ describe('QRL payload validation', () => {
+     ];
+     const importSymbol = vi.spyOn(getPlatform(), 'importSymbol');
+     try {
+-      const computed = await _deserialize<any>(JSON.stringify(payload));
++      const computed = await _deserialize<any>(JSON.stringify(payload), true);
+       expect(computed.$untrackedValue$).toBe(42);
+       expect(computed.$computeQrl$.resolved).toBeUndefined();
+       expect(importSymbol).not.toHaveBeenCalled();
+     } finally {
+       importSymbol.mockRestore();
+     }
+   });
++
++  describe('request data', () => {
++    const missingQrl = [TypeIds.QRL, '1#1'];
++    const restoreFromRequest = (type: TypeIds, value: unknown) =>
++      _deserialize<any>(
++        JSON.stringify([type, value, TypeIds.Plain, 'missing.js', TypeIds.Plain, 's_missing']),
++        true
++      );
++    const readValue = (signal: { value: unknown }) => {
++      try {
++        return { value: signal.value };
++      } catch (thrown) {
++        return { thrown };
++      }
++    };
++
++    it('refuses to call a function reference', async () => {
++      const input = await restoreFromRequest(TypeIds.Object, [
++        TypeIds.Plain,
++        'trim',
++        ...missingQrl,
++      ]);
++      expect(() => input.trim()).toThrow('Invalid serialized QRL payload');
++      expect(() => input.trim.call({ user: 'admin' })).toThrow('Invalid serialized QRL payload');
++      expect(() => input.trim.resolve()).toThrow('Invalid serialized QRL payload');
++      expect(input.trim.getSymbol()).toBe('s_missing');
++    });
++
++    it.each([TypeIds.ComputedSignal, TypeIds.AsyncSignal, TypeIds.SerializerSignal])(
++      'does not start a computation when reading a signal of type %s',
++      async (type) => {
++        const invalid = [TypeIds.Plain, ComputedSignalFlags.INVALID];
++        const empty = [TypeIds.Plain, null];
++        const payload =
++          type === TypeIds.AsyncSignal
++            ? [...missingQrl, ...empty, ...empty, ...empty, ...empty, ...invalid]
++            : missingQrl;
++        const result = readValue(await restoreFromRequest(type, payload));
++        expect(result).toHaveProperty('thrown');
++        expect(result.thrown).not.toBeInstanceOf(Promise);
++      }
++    );
++
++    it('does not start a computation when a dependency changes', async () => {
++      const source = await _deserialize<any>(
++        JSON.stringify([
++          TypeIds.Signal,
++          [
++            TypeIds.Plain,
++            1,
++            TypeIds.EffectSubscriptionNoData,
++            [TypeIds.RootRef, 3, TypeIds.Plain, EffectProperty.VNODE],
++          ],
++          TypeIds.Plain,
++          'missing.js',
++          TypeIds.Plain,
++          's_missing',
++          TypeIds.ComputedSignal,
++          [
++            ...missingQrl,
++            TypeIds.Array,
++            [
++              TypeIds.EffectSubscriptionNoData,
++              [TypeIds.RootRef, 0, TypeIds.Plain, EffectProperty.VNODE],
++            ],
++          ],
++        ]),
++        true
++      );
++      source.value = 2;
++      // An unhandled rejection here fails the run
++      await new Promise((resolve) => setTimeout(resolve, 0));
++      expect(source.value).toBe(2);
++    });
++
++    it('keeps the value of a computed signal',
+```
+
+**File**: `packages/qwik/src/core/shared/serdes/serdes.public.ts` (modified, +9/-5)
+```diff
+@@ -16,15 +16,19 @@ import {
+  * Deserialize data from string.
+  *
+  * @param rawStateData - Data to deserialize
++ * @param isRequestData - Whether a client sent the data, so that nothing in it may run code
+  * @internal
+  */
+ 
+-export async function _deserialize<T>(rawStateData: string): Promise<T> {
++export async function _deserialize<T>(
++  rawStateData: string,
++  isRequestData: boolean = false
++): Promise<T> {
+   if (rawStateData == null) {
+     throw new Error('No state data to deserialize');
+   }
+   if (__EXPERIMENTAL__.binaryState && (!qTest || isBinaryState(rawStateData))) {
+-    return deserializeBinary<T>(rawStateData);
++    return deserializeBinary<T>(rawStateData, isRequestData);
+   }
+   const stateData = JSON.parse(rawStateData);
+   if (!Array.isArray(stateData) || stateData.length < 2 || typeof stateData[0] !== 'number') {
+@@ -34,18 +38,18 @@ export async function _deserialize<T>(rawStateData: string): Promise<T> {
+   const state = Array(stateData.length / 2);
+   const container = createBaseDeserializeContainer(stateData, () => state);
+   container.$state$ = state;
+-  container.$isData$ = true;
++  container.$isRequestData$ = isRequestData;
+   await runDeserializeIterator(eagerDeserializeStateIterator(container, stateData, state));
+   return state[0] as T;
+ }
+ 
+-const deserializeBinary = async <T>(stateScript: string): Promise<T> => {
++const deserializeBinary = async <T>(stateScript: string, isRequestData: boolean): Promise<T> => {
+   if (!isBinaryState(stateScript)) {
+     throw new Error('Invalid state data');
+   }
+   const reader = new BinaryStateReader(stateScript);
+   const container: DeserializeContainer = {
+-    $isData$: true,
++    $isRequestData$: isRequestData,
+     $getObjectById$: (id: number | string) => getObjectById(id, state),
+     $getForwardRef$: (id: number | string) => reader.$forwardRefs$?.[Number(id)],
+     getSyncFn: (_: number) => () => {},
+```
+
+---
+
+### Incident Patch 3: `ccb4bb1a` (2026-12-28)
+**Commit Message**: fix(agents): make every skill header valid YAML (#9843)
+
+* fix(agents): make every skill header valid YAML
+
+The unquoted colon in the qwik-triage description breaks strict YAML
+parsers. A unit test now parses each header, and the unit test cache key
+includes the skills so that a skill-only change runs it.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01GYawkDYYno3tDVfdkSrN6C
+
+* ci: drop a comment on the unit test cache key
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01GYawkDYYno3tDVfdkSrN6C
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `.agents/skills/qwik-triage/SKILL.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ name: qwik-triage
+-description: Use when a QwikDev/qwik maintainer's agent labels an issue or pull request, including one it opens: picking its type, areas, version and priority, or asking for a reproduction. Its rules sections also feed the triage workflow.
++description: Use when a QwikDev/qwik maintainer's agent labels an issue or pull request, including one it opens, to pick its type, areas, version and priority, or to ask for a reproduction. Its rules sections also feed the triage workflow.
+ ---
+ 
+ # Qwik Triage
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -200,7 +200,7 @@ jobs:
+         with:
+           lookup-only: true
+           path: unit-tests-completed.txt
+-          key: ${{ hashfiles('others-key.txt', 'packages/**/*.unit.*', 'packages/**/*.spec.*', 'scripts/**/*.unit.*', 'scripts/find-duplicates.mjs', 'package.json', 'vitest.config.ts', 'vitest-setup.ts') }}
++          key: ${{ hashfiles('others-key.txt', 'packages/**/*.unit.*', 'packages/**/*.spec.*', '.agents/skills/**/SKILL.md', 'scripts/**/*.unit.*', 'scripts/find-duplicates.mjs', 'package.json', 'vitest.config.ts', 'vitest-setup.ts') }}
+       - name: 'check cache: benchmarks'
+         id: cache-bench
+         uses: actions/cache/restore@v5
+```
+
+**File**: `package.json` (modified, +1/-0)
+```diff
+@@ -186,6 +186,7 @@
+     "vitest": "5.1.0",
+     "watchlist": "0.3.1",
+     "which-pm-runs": "1.1.0",
++    "yaml": "2.9.1",
+     "zod": "3.25.48"
+   },
+   "engines": {
+```
+
+**File**: `pnpm-lock.yaml` (modified, +3/-0)
+```diff
+@@ -287,6 +287,9 @@ importers:
+       which-pm-runs:
+         specifier: 1.1.0
+         version: 1.1.0
++      yaml:
++        specifier: 2.9.1
++        version: 2.9.1
+       zod:
+         specifier: 3.25.48
+         version: 3.25.48
+```
+
+**File**: `scripts/skill-headers.unit.ts` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++import { readFileSync, readdirSync } from 'node:fs';
++import { join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { describe, expect, test } from 'vitest';
++import { parseDocument } from 'yaml';
++
++const skillsDir = fileURLToPath(new URL('../.agents/skills', import.meta.url));
++
++const skills = readdirSync(skillsDir, { withFileTypes: true })
++  .filter((entry) => entry.isDirectory())
++  .map((entry) => {
++    const text = readFileSync(join(skillsDir, entry.name, 'SKILL.md'), 'utf8');
++    const yaml = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)?.[1] ?? '';
++    return { folder: entry.name, header: parseDocument(yaml) };
++  });
++
++describe('skill headers', () => {
++  test('are valid YAML: an unquoted colon in a description is an error', () => {
++    const errors = skills.flatMap(({ folder, header }) =>
++      header.errors.map((error) => `${folder}: ${error.message}`)
++    );
++
++    expect(errors).toEqual([]);
++  });
++
++  test('name their folder: qwik-plan/SKILL.md has the name qwik-plan', () => {
++    const names = skills.map(({ header }) => header.get('name'));
++
++    expect(names).toEqual(skills.map(({ folder }) => folder));
++  });
 +});
 ```
 
-**File**: `e2e/qwik-e2e/tests/qvisible.e2e.ts` (modified, +16/-1)
-```diff
-@@ -1,9 +1,11 @@
- import { expect, test } from '@playwright/test';
-+import { waitForQwikloader } from './e2e-helpers';
- 
- test.describe('qvisible', () => {
-   test.beforeEach(async ({ page }) => {
--    await page.goto('/e2e/qvisible');
-     page.on('pageerror', (err) => expect(err).toEqual(undefined));
-+    await page.goto('/e2e/qvisible');
-+    await waitForQwikloader(page);
-   });
- 
-   test('should fire onQVisible$ when a server-rendered element scrolls into view', async ({
-@@ -49,4 +51,17 @@ test.describe('qvisible', () => {
-     await expect(log).toContainText('csr-task;');
-     await expect(taskRuns).toHaveText('1');
-   });
-+
-+  test('should fire onQInit$ once for a client-rendered element, however often it renders', async ({
-+    page,
-+  }) => {
-+    const qinits = page.locator('#qinits');
-+    await page.locator('#show-qinit').click();
-+    const element = page.locator('#qinit-element');
-+    await expect(qinits).toHaveText('1');
-+    await element.click();
-+    await element.click();
-+    await expect(element).toHaveAttribute('data-renders', '2');
-+    await expect(qinits).toHaveText('1');
-+  });
- });
-```
-
-**File**: `packages/qwik/src/core/client/vnode-diff.ts` (modified, +4/-1)
-```diff
-@@ -1212,8 +1212,11 @@ function registerEventHandlers(
- 
-   const isQVisible = scopedKebabName === QwikLoaderScanEvent.qvisible;
-   // window, document and qvisible events need attrs so qwik loader can find them
--  // TODO only do these when not already present
-   if (key.charAt(2) !== 'e' || isQVisible) {
-+    // Write once a handler exists: rewriting re-fires qinit/qidle.
-+    if (vnode_getProp(vnode, key, null) !== null || !element._qDispatch?.[scopedKebabName]) {
-+      return;
-+    }
-     vnode_setAttr(diffContext.$journal$, vnode, key, '');
-   }
-   if (
-```
-
-**File**: `packages/qwik/src/core/tests/events.spec.tsx` (modified, +51/-0)
-```diff
-@@ -336,6 +336,57 @@ describe.each([
-     (globalThis as any).logs = undefined;
-   });
- 
-+  it('a document event attribute is written once: a component rendering again keeps its new handler and leaves the attribute as the loader left it', async () => {
-+    (globalThis as any).logs = [];
-+    const Cmp = component$(() => {
-+      const count = useSignal(0);
-+      const n = count.value;
-+      return (
-+        <button
-+          data-n={n}
-+          onClick$={() => count.value++}
-+          document:onCustom$={() => {
-+            (globalThis as any).logs.push(n);
-+          }}
-+        ></button>
-+      );
-+    });
-+
-+    const { document } = await render(<Cmp />, { debug });
-+    const button = document.querySelector('button')!;
-+    await trigger(document.body, 'button', 'click');
-+    await trigger(document.body, null, 'd:custom');
-+    expect((globalThis as any).logs).toEqual([1]);
-+
-+    // The loader removes the attributes of events it scans for, like qinit.
-+    button.removeAttribute('q-d:custom');
-+    await trigger(document.body, 'button', 'click');
-+
-+    expect(button.getAttribute('data-n')).toBe('2');
-+    expect(button.hasAttribute('q-d:custom')).toBe(false);
-+    (globalThis as any).logs = undefined;
-+  });
-+
-+  it('a document event handler added on a later render gets its attribute, so the loader finds it', async () => {
-+    const Cmp = component$(() => {
-+      const count = useSignal(0);
-+      return (
-+        <button
-+          onClick$={() => count.value++}
-+          document:onCustom$={count.value ? [$(() => {})] : []}
-+        ></button>
-+      );
-+    });
-+
-+    const { document } = await render(<Cmp />, { debug });
-+    const button = document.querySelector('button')!;
-+    // The loader removes the attributes of events it scans for, like qinit.
-+    button.removeAttribute('q-d:custom');
-+    await trigger(document.body, 'button', 'click');
-+
-+    expect(button.hasAttribute('q-d:custom')).toBe(true);
-+  });
-+
-   it('a lifecycle event has no target, as the loader never dispatches it: a qvisible gives null', async () => {
-     (globalThis as any).logs = [];
-     const Cmp = component$(() => {
-```
-
 #### Recent Merged Pull Requests:
-- **PR #9798** (2026-12-20): docs(agents): fold test trees in PR descriptions (@maiieul)
-- **PR #9781** (2026-12-20): docs(agents): update the PR description after every push (@maiieul)
-- **PR #9775** (2026-12-15): ci: give the triage token write access to pull requests (@maiieul)
-- **PR #9773** (2026-12-15): fix(qwik-vite): hide the Click-to-Source notice from screen readers (@rapporian)
-- **PR #9769** (2026-12-15): docs(agents): title, label and group a tracker (@maiieul)
-- **PR #9768** (2026-12-14): docs(agents): mark a tracked issue with its tracker (@maiieul)
+- **PR #9846** (2026-12-29): ci: bump Node to 24.24.0 to stop random Windows crashes (@Varixo)
+- **PR #9845** (2026-12-29): docs: point the overview noSerialize link at its heading (@Bossytulip96)
+- **PR #9844** (2026-12-28): docs(agents): cover the TypeScript optimizer in the optimizer skill (@maiieul)
+- **PR #9843** (2026-12-28): fix(agents): make every skill header valid YAML (@maiieul)
+- **PR #9842** (2026-12-28): ci: stop setting the Priority field on the project board (@maiieul)
+- **PR #9836** (2026-12-27): test(e2e): wait for the context page's layout shift before clicking (@maiieul)
 
 ---
 
@@ -1633,25 +1944,25 @@ fix(core): write event loader attributes once per element
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in quiet-attrs-stay.md
+## X. ci: bump Node to 24.24.0 to stop random Windows crashes
 
 **RULE**:
-When implementing operations in `.changeset/quiet-attrs-stay.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quiet-roots-resolve.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in QwikDev/qwik. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2307131a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7088a87b`: ci: bump Node to 24.24.0 to stop random Windows crashes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-attrs-stay.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-roots-resolve.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@qwik.dev/core': patch
+'@qwik.dev/mcp': patch
 ---
 
-fix: an element rendering again no longer rewrites its document and window event attributes or fires qinit and qidle again
+fix: `get_project_info` no longer fails on recent Node versions when a parent `package.json` is unreadable
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1661,7 +1972,7 @@ fix: an element rendering again no longer rewrites its document and window event
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2307131a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7088a87b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
