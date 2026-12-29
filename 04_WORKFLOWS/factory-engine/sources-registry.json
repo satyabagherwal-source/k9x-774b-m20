@@ -86,8 +86,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T17:01:14.302Z",
-    "lastVerified": "2026-12-29T17:01:14.302Z",
+    "lastChecked": "2026-12-29T17:17:37.617Z",
+    "lastVerified": "2026-12-29T17:17:37.617Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,9 +247,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-29T16:09:16.772Z",
+    "lastChecked": "2026-12-29T17:17:27.905Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-29T16:09:16.772Z"
+    "lastVerified": "2026-12-29T17:17:27.905Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1310,14 +1310,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T04:00:03.999Z",
-    "lastVerified": "2026-12-28T04:00:03.999Z",
+    "lastChecked": "2026-12-29T17:17:31.007Z",
+    "lastVerified": "2026-12-29T17:17:31.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
+    "contentHash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1508,9 +1508,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-29T07:28:46.405Z",
+    "lastChecked": "2026-12-29T17:17:23.484Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-29T07:28:46.405Z"
+    "lastVerified": "2026-12-29T17:17:23.484Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2880,9 +2880,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-28T07:01:03.454Z",
+    "lastChecked": "2026-12-29T17:17:20.897Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-28T07:01:03.454Z"
+    "lastVerified": "2026-12-29T17:17:20.897Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -6394,11 +6394,21 @@
     "lastVerified": "2026-12-29T05:57:26.630Z"
   },
   "ynqa-jnv": {
-    "name": "jnv",
+    "name": "ynqa/jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-27T18:33:14.642Z",
-    "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-27T18:33:14.642Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-29T17:17:18.491Z",
+    "lastVerified": "2026-12-29T17:17:18.491Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ynqa-jnv",
+    "contentHash": "0bb3ee17ef80885493e257c681d8a76e9c3f31d0969ba504c41a5d48f441b3f5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
     "name": "lilylilith/QI_2.1_AnyAngle",
@@ -10798,5 +10808,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "miso-belica-justext": {
+    "name": "miso-belica/jusText",
+    "officialUrl": "https://github.com/miso-belica/justext",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-29T17:17:20.224Z",
+    "lastVerified": "2026-12-29T17:17:20.224Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-miso-belica-justext",
+    "contentHash": "674f6431662cc1e0f0b2ae902146ba8435cf90dd8aadb91bd559826c74edb600",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "aheze-popovers": {
+    "name": "Popovers",
+    "officialUrl": "https://github.com/aheze/Popovers",
+    "lastChecked": "2026-12-29T17:17:18.069Z",
+    "revisionIdentifier": "576b4d3e",
+    "lastVerified": "2026-12-29T17:17:18.069Z"
   }
 }

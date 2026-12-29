@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T20:10:56.101Z",
+  "timestamp": "2026-12-29T17:17:42.271Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-miso-belica-justext-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [miso-belica-justext-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T20:10:56.101Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T17:17:42.271Z`  
 > **Learning ID**: `LEARN-EVO-miso-belica-justext-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/miso-belica-justext-learnings.md`  
 > **Source**: github ([https://github.com/miso-belica/justext](https://github.com/miso-belica/justext))  
-> **Source Version**: `129eee70`  
+> **Source Version**: `770acef0`  
 > **License**: BSD-2-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T20:10:46.301Z  
+> **Timestamp**: 2026-12-29T17:17:20.231Z  
 > **Learning ID**: `learn-github-miso-belica-justext`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/miso-belica-justext-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/miso-belica/justext](https://github.com/miso-belica/justext))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:10:46.134Z  
+> **Harvest Timestamp**: 2026-12-29T17:17:20.224Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Heuristic based boilerplate removal tool
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 834 stars
+- **Stars / Engagement**: 836 stars
 
 ---
 
@@ -331,7 +331,7 @@ _ELEMENTS_REMOVED_WITH_CONTENT = frozenset(
         "textarea",
     )
 )
-_ELEMENTS_REMOVED_BUT_CONTENT_KEPT = frozenset(("form", "iframe", "embed", "layer", "object", "param"))
+_ELEMENTS_REMOVED_BUT_CONTENT_KEPT = frozenset(("iframe", "embed", "layer", "object", "param"))
 # "link" is here for the stylesheet ones
 _ELEMENTS_TO_CHECK = (*_ELEMENTS_REMOVED_WITH_CONTENT, *_ELEMENTS_REMOVED_BUT_CONTENT_KEPT, "link")
 
@@ -379,7 +379,8 @@ def _is_stylesheet_link(element):
     return element.tag == "link" and "stylesheet" in element.get("rel", "").lower()
 
 
-def _is_param_outside_of_object(elem
+def _is_param_outside_of_object(element):
+  
 ```
 
 ### Core Architecture Module: `justext/utils.py`
@@ -872,11 +873,11 @@ function hide_paragraph_details(paragraph, pdid) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #100** (2026-12-21): **Start a new paragraph at <form>**
+  *Symptoms*: ## Why  There is no real-world project behind this: I found it while testing that paragraph texts never join words that are separated by block elements in the input.  `<form>` is in `PARAGRAPH_TAGS` and in the list of separators in `doc/algorithm.rst`, but the preprocessor drops the tag and keeps its content (`_ELEMENTS_REMOVED_BUT_CONTENT_KEPT`), so the segmenter never sees it and the surrounding text is glued together:  ```python >>> [p.text for p in justext.justext("<div>Hello<form>world</form>again</div>", set(), 0, 0, 0, 0)] ['Helloworldagain']    # before ['Hello', 'world', 'again']    # after ```  This is not new in 5.1.0: 5.0.0 gives the same output (lxml's Cleaner with `forms=True` dropped the tag the same way). It is the case #96 fixed for `nav`/`menu`/`footer`, just for `form`.  ## What changed  - `justext/core.py`: `form` is removed from `_ELEMENTS_REMOVED_BUT_CONTENT_KEPT`. The form controls inside it (`input`, `select`, `textarea`, `button`) are still removed as before. - `tests/test_core.py`: `form` is added to `test_block_element_separates_text_around_it`. It fails without the change. - `tests/test_dom_utils.py`: three tests used `<form>` as their example of an element that is removed while its content is kept. They now use `<object>`, which still goes through that path; what they check is unchanged.  Visible effect: on pages with text next to a form, the number of paragraphs changes (the form content becomes its own paragraph instead of being merged into its 
+
 - **Issue #95** (2026-12-08): **Return an empty html element for documents without any element**
   *Symptoms*: Fixes #91  `html_to_dom()` crashed with `lxml.etree.ParserError: Document is empty` on a document without any element (empty, white-space only, comment only, BOM only). Now it returns an empty `<html>` element, the same as for `<html></html>`.  ```diff  html_to_dom(html)    decode +  try      try        lxml.html.fromstring(decoded)      except ValueError        # str with an XML encoding declaration        lxml.html.fromstring(decoded as utf-8) +  except ParserError         # raised by fromstring() only when no element was found +    return empty <html> ```  So `justext()` returns `[]` and the command line tool prints nothing and exits with 0.  ## Evidence  - **Before:** `test_document_without_element_gives_empty_html` on `main`: 9 failed, `ParserError: Document is empty`   **After:** 9 passed (bytes and str for each input, plus an XML declaration with only a comment). Full suite: 187 passed, ruff clean.  ```text html_to_dom(b"" | "   " | "<!-- x -->" | BOM | ...)  -> <html> with no children justext(same input)                                  -> [] echo -n "" | python -m justext -s French              -> no output, exit 0 ```  ## Merge Danger  **Door:** two-way  Reverting the commit brings the old exception back.  **Blast Radius:** small  Only input that used to raise `ParserError` behaves differently. A caller that caught `ParserError` to detect empty pages now gets `[]` instead. 
-
-- **Issue #87** (2026-12-05): **The stoplist can be any iterable of words**
-  *Symptoms*: ## Summary  `classify_paragraphs` lower-cases the stoplist through an `lru_cache` wrapper (added in #39). The cache needs a hashable argument, so a `set` or `list` stoplist crashed, and so did the CLI with `-s None` or `-s FILE`, which both pass a `set`.  ```diff -@lru_cache(maxsize=128)  # 100 stoplists -def define_stoplist(stoplist): -    stoplist = frozenset(w.lower() for w in stoplist) -    return stoplist -  def classify_paragraphs(paragraphs, stoplist, ...): -    stoplist = define_stoplist(stoplist) +    stoplist = frozenset(w.lower() for w in stoplist) ```  The cache only saved lower-casing ~450 words, about 0.2 ms per call, which is under 2% of a `justext()` call on a small page. The `backports.functools_lru_cache` fallback import goes too.  ## Evidence  ```text test_stoplist_accepts_any_iterable[set | list | frozenset]   classify_paragraphs([paragraph], stoplist)   assert paragraph.cf_class == "good" ```  - **Before:** set and list fail with `TypeError: unhashable type: 'set'` / `'list'`   **After:** all three pass, full suite and ruff clean - **Before:** `python -m justext -s None page.html` raises `TypeError`   **After:** exits 0  ## Merge Danger  **Door:** two-way  Revert the commit to bring the cache back.  **Blast Radius:** small  `justext.core.define_stoplist` is gone. It was never documented, but code importing it directly breaks. Callers passing the same frozenset in a hot loop lose ~0.2 ms per call.  Original report and fix by @mokshupadhyay, reworked to dro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -893,8 +894,8 @@ function hide_paragraph_details(paragraph, pdid) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `129eee70` (2026-12-09)
-**Commit Message**: Bump version: v5.0.0 → v5.1.0
+### Incident Patch 1: `770acef0` (2026-12-21)
+**Commit Message**: Bump version: v5.1.0 → v5.1.1
 
 **File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
@@ -903,10 +904,10 @@ Observed empirical fixes and code patches:
  
  ## Unreleased
 +
-+## 5.1.0 (2026-12-09)
- - **FEATURE:** Paragraph classification is about 3 times faster, the paragraph text is normalized only once instead of on every access [#94](https://github.com/miso-belica/jusText/pull/94).
- - **BUG FIX:** `<ol>`, `<hr>`, HTML5 block elements and removed elements start a new paragraph [#96](https://github.com/miso-belica/jusText/pull/96).
- - **BUG FIX:** A document without any element (empty, white-space or comment only) no longer raises `ParserError`, `justext()` returns no paragraphs.
++## 5.1.1 (2026-12-21)
+ - **BUG FIX:** `<form>` starts a new paragraph and can appear in its `dom_path` and `xpath` [#100](https://github.com/miso-belica/jusText/pull/100).
+ 
+ ## 5.1.0 (2026-12-09)
 ```
 
 **File**: `pyproject.toml` (modified, +1/-1)
@@ -915,8 +916,8 @@ Observed empirical fixes and code patches:
  
  [project]
  name = "jusText"
--version = "5.0.0"
-+version = "5.1.0"
+-version = "5.1.0"
++version = "5.1.1"
  description = "Heuristic based boilerplate removal tool"
  readme = "README.md"
  license = "BSD-2-Clause"
@@ -928,8 +929,8 @@ Observed empirical fixes and code patches:
  
  [[package]]
  name = "justext"
--version = "5.0.0"
-+version = "5.1.0"
+-version = "5.1.0"
++version = "5.1.1"
  source = { editable = "." }
  dependencies = [
      { name = "lxml" },
@@ -937,28 +938,94 @@ Observed empirical fixes and code patches:
 
 ---
 
-### Incident Patch 2: `bc6a8e97` (2026-12-09)
-**Commit Message**: Add missing changelog entry for #96
+### Incident Patch 2: `bab8cf89` (2026-12-21)
+**Commit Message**: Start a new paragraph at <form>
+
+<form> is listed as a paragraph tag, but the preprocessor dropped the
+tag and kept its content, so the segmenter never saw it and the text
+before, inside and after a form was glued into one paragraph. Keep the
+element so it separates paragraphs like the other block elements.
+
+The tests that used <form> as the example of an element that is removed
+while its content is kept now use <object>.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -1,6 +1,7 @@
+ # Changelog
  
  ## Unreleased
++- **BUG FIX:** `<form>` starts a new paragraph and can appear in its `dom_path` and `xpath` [#100](https://github.com/miso-belica/jusText/pull/100).
+ 
+ ## 5.1.0 (2026-12-09)
  - **FEATURE:** Paragraph classification is about 3 times faster, the paragraph text is normalized only once instead of on every access [#94](https://github.com/miso-belica/jusText/pull/94).
-+- **BUG FIX:** `<ol>`, `<hr>`, HTML5 block elements and removed elements start a new paragraph [#96](https://github.com/miso-belica/jusText/pull/96).
- - **BUG FIX:** A document without any element (empty, white-space or comment only) no longer raises `ParserError`, `justext()` returns no paragraphs.
- - **FEATURE:** jusText requires plain `lxml` instead of `lxml[html_clean]`, the `lxml_html_clean` package is no longer installed with it. The same elements are removed before paragraph extraction as before [#97](https://github.com/miso-belica/jusText/issues/97).
- - **BUG FIX:** A document whose root element is removed and contains another removed element, e.g. `<canvas><script>…</script></canvas>`, no longer raises `AssertionError`, `justext()` returns no paragraphs.
+```
+
+**File**: `justext/core.py` (modified, +1/-1)
+```diff
+@@ -265,7 +265,7 @@ def decode_html(html, default_encoding=DEFAULT_ENCODING, encoding=None, errors=D
+         "textarea",
+     )
+ )
+-_ELEMENTS_REMOVED_BUT_CONTENT_KEPT = frozenset(("form", "iframe", "embed", "layer", "object", "param"))
++_ELEMENTS_REMOVED_BUT_CONTENT_KEPT = frozenset(("iframe", "embed", "layer", "object", "param"))
+ # "link" is here for the stylesheet ones
+ _ELEMENTS_TO_CHECK = (*_ELEMENTS_REMOVED_WITH_CONTENT, *_ELEMENTS_REMOVED_BUT_CONTENT_KEPT, "link")
+ 
+```
+
+**File**: `tests/test_core.py` (modified, +1/-0)
+```diff
+@@ -120,6 +120,7 @@ def _texts(html):
+         "hgroup",
+         "search",
+         "dir",
++        "form",
+     ],
+ )
+ def test_block_element_separates_text_around_it(tag):
+```
+
+**File**: `tests/test_dom_utils.py` (modified, +4/-4)
+```diff
+@@ -164,7 +164,7 @@ def test_element_is_removed_with_its_content_but_tail_stays(element):
+     assert _preprocessed(f"<div><p>before</p>{element} tail</div>") == "<div><p>before</p> tail</div>"
+ 
+ 
+-@pytest.mark.parametrize("tag", ["form", "iframe", "embed", "layer", "object"])
++@pytest.mark.parametrize("tag", ["iframe", "embed", "layer", "object"])
+ def test_element_is_removed_but_its_content_and_tail_stay(tag):
+     returned = _preprocessed(f"<div><p>before</p><{tag}>content</{tag}> tail</div>")
+ 
+@@ -228,7 +228,7 @@ def test_xhtml_namespace_is_removed_from_tags():
+ 
+ def test_elements_with_xhtml_namespace_are_removed():
+     dom = etree.fromstring(
+-        "<html xmlns='http://www.w3.org/1999/xhtml'><body><script>run()</script><form><p>text</p></form></body></html>",
++        "<html xmlns='http://www.w3.org/1999/xhtml'><body><script>run()</script><object><p>text</p></object></body></html>",
+         html.XHTMLParser(),
+     )
+ 
+@@ -245,8 +245,8 @@ def test_removed_root_element_is_emptied():
+ 
+ 
+ def test_removed_root_element_with_kept_content_becomes_div():
+-    dom = html.fromstring("<form action='/send'><p>text</p></form>")
+-    assert dom.tag == "form"
++    dom = html.fromstring("<object data='movie.swf'><p>text</p></object>")
++    assert dom.tag == "object"
+ 
+     assert html.tostring(preprocessor(dom)).decode("utf8") == "<div><p>text</p></div>"
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #100** (2026-12-21): Start a new paragraph at <form> (@selimfedakar)
 - **PR #99** (closed): Keep short list items next to a bad item of a list (@miso-belica)
 - **PR #98** (2026-12-09): Replace lxml.html.clean.Cleaner in preprocessor() with plain lxml (@miso-belica)
 - **PR #96** (2026-12-08): Start a new paragraph at HTML5 block elements, `<ol>`, `<hr>` and removed elements (@arsalankhan786777)
 - **PR #95** (2026-12-08): Return an empty html element for documents without any element (@arsalankhan786777)
 - **PR #94** (2026-12-07): Compute paragraph text only once (@miso-belica)
-- **PR #90** (2026-12-05): Test the oldest Python and dependencies, and the stop-word tools in CI (@miso-belica)
 
 ---
 
@@ -978,13 +1045,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version: v5.0.0 → v5.1.0
+## X. Bump version: v5.1.0 → v5.1.1
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in miso-belica/jusText. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `129eee70`: Bump version: v5.0.0 → v5.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `770acef0`: Bump version: v5.1.0 → v5.1.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -993,7 +1060,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```python
 // Verified production-grade fix pattern:
 
-## 5.1.0 (2026-12-09)
+## 5.1.1 (2026-12-21)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1003,7 +1070,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `129eee70` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `770acef0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

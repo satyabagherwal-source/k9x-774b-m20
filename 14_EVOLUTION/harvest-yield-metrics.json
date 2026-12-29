@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T17:01:10.180Z",
-  "total_cycles_completed": 21196,
-  "total_learnings_persisted": 21196,
-  "total_rules_promoted": 17795,
+  "last_updated": "2026-12-29T17:17:33.135Z",
+  "total_cycles_completed": 21199,
+  "total_learnings_persisted": 21199,
+  "total_rules_promoted": 17797,
   "history": [
-    {
-      "timestamp": "2026-12-28T13:36:47.627Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T14:03:48.857Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T14:36:13.776Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T15:05:32.366Z",
       "repository": "max-sixty/worktrunk",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T17:01:10.180Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T17:17:20.283Z",
+      "repository": "ynqa/jnv",
+      "learningId": "learn-github-ynqa-jnv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T17:17:21.813Z",
+      "repository": "miso-belica/jusText",
+      "learningId": "learn-github-miso-belica-justext",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T17:17:33.135Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

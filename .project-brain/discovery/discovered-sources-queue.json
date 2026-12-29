@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T17:01:17.644Z",
+  "updated_at": "2026-12-29T17:17:44.632Z",
   "stats": {
-    "total_discovered": 24109,
-    "approved_pending_harvest": 22936,
+    "total_discovered": 24117,
+    "approved_pending_harvest": 22944,
     "harvested_count": 0,
     "rejected_count": 1173,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22906,
+      "COMMUNITY_AND_EXPERT": 22914,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -522222,6 +522222,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-633940B90277": {
+      "id": "SRC-633940B90277",
+      "url": "https://github.com/ynqa/jnv",
+      "title": "https://github.com/ynqa/jnv",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:38.098Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ynqa-jnv-learnings.md",
+        "fileName": "ynqa-jnv-learnings.md"
+      }
+    },
+    "SRC-3ADD26B9A515": {
+      "id": "SRC-3ADD26B9A515",
+      "url": "https://github.com/toml-rs/toml/issues/376",
+      "title": "https://github.com/toml-rs/toml/issues/376",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:38.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ynqa-jnv-learnings.md",
+        "fileName": "ynqa-jnv-learnings.md"
+      }
+    },
+    "SRC-8591BB66E2A6": {
+      "id": "SRC-8591BB66E2A6",
+      "url": "https://github.com/toml-rs/toml/issues/592",
+      "title": "https://github.com/toml-rs/toml/issues/592",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:38.595Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ynqa-jnv-learnings.md",
+        "fileName": "ynqa-jnv-learnings.md"
+      }
+    },
+    "SRC-75169DA81F3A": {
+      "id": "SRC-75169DA81F3A",
+      "url": "https://github.com/ynqa/jnv/assets/36114668/57091900-c8b3-401c-a0b6-f653b96f5fdb",
+      "title": "https://github.com/ynqa/jnv/assets/36114668/57091900-c8b3-401c-a0b6-f653b96f5fdb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:38.877Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ynqa-jnv-learnings.md",
+        "fileName": "ynqa-jnv-learnings.md"
+      }
+    },
+    "SRC-106A08744C50": {
+      "id": "SRC-106A08744C50",
+      "url": "https://github.com/colin-kiegel/rust-derive-builder/issues/254",
+      "title": "https://github.com/colin-kiegel/rust-derive-builder/issues/254",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:39.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ynqa-jnv-learnings.md",
+        "fileName": "ynqa-jnv-learnings.md"
+      }
+    },
+    "SRC-AD8914F52C8B": {
+      "id": "SRC-AD8914F52C8B",
+      "url": "https://github.com/miso-belica/jusText/pull/100",
+      "title": "https://github.com/miso-belica/jusText/pull/100",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:41.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
+        "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-4973165996AA": {
+      "id": "SRC-4973165996AA",
+      "url": "https://github.com/user-attachments/assets/1a7fb4a4-c805-4180-87bf-fc2a77c60f66",
+      "title": "https://github.com/user-attachments/assets/1a7fb4a4-c805-4180-87bf-fc2a77c60f66",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:44.330Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-FBBDA2D9DBAE": {
+      "id": "SRC-FBBDA2D9DBAE",
+      "url": "https://github.com/user-attachments/assets/0cc2cdb1-cc73-47d3-8a15-95fb4b96f9c3",
+      "title": "https://github.com/user-attachments/assets/0cc2cdb1-cc73-47d3-8a15-95fb4b96f9c3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T17:17:44.632Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
+        "fileName": "t8y2-dbx-learnings.md"
       }
     }
   }

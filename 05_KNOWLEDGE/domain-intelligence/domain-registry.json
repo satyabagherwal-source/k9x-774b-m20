@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T17:01:21.294Z",
-  "total_records": 4993,
+  "last_updated": "2026-12-29T17:17:45.887Z",
+  "total_records": 4995,
   "domains": {
     "A": {
       "total": 62,
@@ -2009,7 +2009,7 @@
       ]
     },
     "G": {
-      "total": 726,
+      "total": 728,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2736,7 +2736,9 @@
         "domain_intelligence-architecture-intelligence-chrisbanes-skills-core-invariants",
         "domain_intelligence-architecture-intelligence-chrisbanes-skills-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-rdflib-pyshacl-core-invariants",
-        "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-rdflib-pyshacl-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-ynqa-jnv-core-invariants",
+        "domain_intelligence-architecture-intelligence-ynqa-jnv-learnings-core-invariants"
       ]
     },
     "H": {
@@ -13034,8 +13036,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "7cf0ebfed0bc7518f655d7fa56a232b971f86c8d8a27da13b0b5ceb26e48d504",
-      "created_at": "2026-12-28T04:00:07.134Z"
+      "content_hash": "a51c6e46f59d8c89cb13fd1b2b5ef0075d99871517c9fba9d74e0a822a664f10",
+      "created_at": "2026-12-29T17:17:34.102Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -23080,8 +23082,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "b6503fe7eda92bf2e282c0bde87e031f6e71bd719446b80c7f99a220992a1f5c",
-      "created_at": "2026-12-28T04:00:18.487Z"
+      "content_hash": "7b05eaa71f989088fa121151ce606e5640343ba84b9bbaef8f55dc29ae686a50",
+      "created_at": "2026-12-29T17:17:45.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -45781,8 +45783,8 @@
       "title": "Technical Construction Intelligence: miso-belica/jusText Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-technical-construction-intelligence-miso-belica-justext-core.md",
       "repository": "miso-belica/jusText",
-      "content_hash": "6415732ee2692742b34deacb9786a40288dc32fe0a9c33c60d546745b1c05fe6",
-      "created_at": "2026-12-15T20:10:47.832Z"
+      "content_hash": "d5a35dd691d3abe02b0c24fcb77ee3280f4f5ffa75ba34a348a244d893c0a8d2",
+      "created_at": "2026-12-29T17:17:22.996Z"
     },
     "domain_intelligence-technical-construction-intelligence-miso-belica-justext-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-miso-belica-justext-learnings-core-invariant",
@@ -45790,8 +45792,8 @@
       "title": "Technical Construction Intelligence: miso-belica-justext-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-miso-belica-justext-learnings-technical-construction-intelligence-miso-belica-ju.md",
       "repository": "miso-belica-justext-learnings",
-      "content_hash": "3836d7cff91ad0da36ce4beb3deb0c6ad96653ad52320612842aea3d0cf9f143",
-      "created_at": "2026-12-15T20:10:56.532Z"
+      "content_hash": "649a02a99a923e59c78fb3107267d271bca0eb1bd00d347764cfb5f670fa05a1",
+      "created_at": "2026-12-29T17:17:42.974Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-medialab-xan-core-invariants",
@@ -91033,6 +91035,24 @@
       "repository": "nucleoidai-nucleoid-learnings",
       "content_hash": "951e422ed1c0f00cc7b1cc99fbced56246cf841882be0e39810a330493f3e6ec",
       "created_at": "2026-12-29T16:32:07.517Z"
+    },
+    "domain_intelligence-architecture-intelligence-ynqa-jnv-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-ynqa-jnv-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: ynqa/jnv Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ynqa-jnv-architecture-intelligence-ynqa-jnv-core-invariants.md",
+      "repository": "ynqa/jnv",
+      "content_hash": "8ed28b450a87121d96fd45bb1c5e7071e378b58653fe779db050e4dc84ada192",
+      "created_at": "2026-12-29T17:17:21.473Z"
+    },
+    "domain_intelligence-architecture-intelligence-ynqa-jnv-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-ynqa-jnv-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: ynqa-jnv-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ynqa-jnv-learnings-architecture-intelligence-ynqa-jnv-learnings-core-invariants.md",
+      "repository": "ynqa-jnv-learnings",
+      "content_hash": "370db53000aa92b405086c34f61856bdbbabc43f3a2798197d8665fafe2bff85",
+      "created_at": "2026-12-29T17:17:40.245Z"
     }
   }
 }

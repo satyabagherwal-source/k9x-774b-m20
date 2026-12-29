@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T17:01:10.183Z",
+  "last_updated": "2026-12-29T17:17:33.140Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10086,14 +10086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ynqa-jnv",
-      "content_hash": "d956b5fad29243fdbbceefe2f361d6f129edcac1aaf22b6d95577f4529d6ff93",
-      "verified_at": "2026-10-25T02:44:02.501Z",
+      "content_hash": "0bb3ee17ef80885493e257c681d8a76e9c3f31d0969ba504c41a5d48f441b3f5",
+      "verified_at": "2026-12-29T17:17:20.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-25T02:44:02.501Z"
+      "last_updated": "2026-12-29T17:17:20.288Z"
     },
     "sqldelight/sqldelight": {
       "repository": "sqldelight/sqldelight",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
-      "verified_at": "2026-12-28T04:00:06.157Z",
+      "content_hash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
+      "verified_at": "2026-12-29T17:17:33.139Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T04:00:06.157Z"
+      "last_updated": "2026-12-29T17:17:33.139Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -14886,14 +14886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-miso-belica-justext",
-      "content_hash": "52ad5769976c61450dae7d852db8750f579f28e57eec257adb0225eea87dc874",
-      "verified_at": "2026-12-15T20:10:47.125Z",
+      "content_hash": "674f6431662cc1e0f0b2ae902146ba8435cf90dd8aadb91bd559826c74edb600",
+      "verified_at": "2026-12-29T17:17:21.817Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:10:47.125Z"
+      "last_updated": "2026-12-29T17:17:21.817Z"
     },
     "heckj/swiftui-notes": {
       "repository": "heckj/swiftui-notes",

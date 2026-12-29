@@ -22639,3 +22639,6 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `57aec63c` | Multi-dimensional audit evidence | 2026-12-29T16:48:49.844Z |
 | `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `ea5acca5` | Multi-dimensional audit evidence | 2026-12-29T17:01:00.308Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6f7fa1c9` | Multi-dimensional audit evidence | 2026-12-29T17:01:10.174Z |
+| `learn-github-ynqa-jnv` | `https://github.com/ynqa/jnv` | `ade59514` | Multi-dimensional audit evidence | 2026-12-29T17:17:20.272Z |
+| `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `770acef0` | Multi-dimensional audit evidence | 2026-12-29T17:17:21.657Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `6cf620d4` | Multi-dimensional audit evidence | 2026-12-29T17:17:33.128Z |

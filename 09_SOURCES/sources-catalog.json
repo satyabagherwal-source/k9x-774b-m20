@@ -6683,10 +6683,10 @@
     "repository": "ynqa/jnv",
     "platform": "github",
     "sourceUrl": "https://github.com/ynqa/jnv",
-    "sourceVersion": "9871ba34",
+    "sourceVersion": "ade59514",
     "license": "MIT",
-    "contentHash": "d956b5fad29243fdbbceefe2f361d6f129edcac1aaf22b6d95577f4529d6ff93",
-    "lastHarvestedAt": "2026-10-25T02:44:02.490Z",
+    "contentHash": "0bb3ee17ef80885493e257c681d8a76e9c3f31d0969ba504c41a5d48f441b3f5",
+    "lastHarvestedAt": "2026-12-29T17:17:20.272Z",
     "learningId": "learn-github-ynqa-jnv"
   },
   "sqldelight-sqldelight": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "21523609",
+    "sourceVersion": "6cf620d4",
     "license": "Apache-2.0",
-    "contentHash": "fefc5a292ef49751711be9122729e311c1ab863b66920bfdf9a7452b7293309f",
-    "lastHarvestedAt": "2026-12-28T04:00:06.145Z",
+    "contentHash": "6766e2fce30d2f8a87b1069dfc34b752e047b4562a732514c0cc2dac27f5603a",
+    "lastHarvestedAt": "2026-12-29T17:17:33.128Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -9893,10 +9893,10 @@
     "repository": "miso-belica/jusText",
     "platform": "github",
     "sourceUrl": "https://github.com/miso-belica/justext",
-    "sourceVersion": "129eee70",
+    "sourceVersion": "770acef0",
     "license": "BSD-2-Clause",
-    "contentHash": "52ad5769976c61450dae7d852db8750f579f28e57eec257adb0225eea87dc874",
-    "lastHarvestedAt": "2026-12-15T20:10:47.048Z",
+    "contentHash": "674f6431662cc1e0f0b2ae902146ba8435cf90dd8aadb91bd559826c74edb600",
+    "lastHarvestedAt": "2026-12-29T17:17:21.657Z",
     "learningId": "learn-github-miso-belica-justext"
   },
   "heckj-swiftui-notes": {
