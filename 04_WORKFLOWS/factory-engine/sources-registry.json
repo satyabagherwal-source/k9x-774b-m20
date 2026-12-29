@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T13:39:45.626Z",
-    "lastVerified": "2026-12-29T13:39:45.626Z",
+    "lastChecked": "2026-12-29T13:54:23.857Z",
+    "lastVerified": "2026-12-29T13:54:23.857Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -309,12 +309,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T12:28:32.283Z",
-    "lastVerified": "2026-12-29T12:28:32.283Z",
+    "lastChecked": "2026-12-29T13:54:18.985Z",
+    "lastVerified": "2026-12-29T13:54:18.985Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3707014382462474ae8d6b434c466400cd84731482a889b8242e0ca2683a1dbb",
+    "contentHash": "1108dd9ec9b8ffa2fa366d40d690c6538b4db7aa6b634b241a5b8f278b8bdaf0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -492,9 +492,9 @@
   "vectifyai-pageindex": {
     "name": "PageIndex",
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
-    "lastChecked": "2026-12-28T00:55:57.679Z",
+    "lastChecked": "2026-12-29T13:54:11.785Z",
     "revisionIdentifier": "75804be8",
-    "lastVerified": "2026-12-28T00:55:57.679Z"
+    "lastVerified": "2026-12-29T13:54:11.785Z"
   },
   "surrealdb-surrealdb": {
     "name": "surrealdb",
@@ -617,22 +617,21 @@
     "lastVerified": "2026-12-29T07:04:02.501Z"
   },
   "defguard-defguard": {
-    "name": "defguard",
+    "name": "DefGuard/defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T04:34:06.890Z",
-    "lastVerified": "2026-12-29T04:34:06.890Z",
+    "lastChecked": "2026-12-29T13:54:13.619Z",
+    "lastVerified": "2026-12-29T13:54:13.619Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
-    "contentHash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
+    "contentHash": "9232ea6ef0d5b0888450da74bd1869d2ceb63e7e4b4a9610664a81e694e727d5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1fd1d018"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2180,9 +2179,9 @@
   "authzed-spicedb": {
     "name": "spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
-    "lastChecked": "2026-12-28T04:14:32.393Z",
+    "lastChecked": "2026-12-29T13:54:06.898Z",
     "revisionIdentifier": "66f8a10e",
-    "lastVerified": "2026-12-28T04:14:32.393Z"
+    "lastVerified": "2026-12-29T13:54:06.898Z"
   },
   "rosenpass-rosenpass": {
     "name": "rosenpass",
@@ -5725,14 +5724,14 @@
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T12:41:00.542Z",
-    "lastVerified": "2026-12-27T12:41:00.542Z",
+    "lastChecked": "2026-12-29T13:54:03.581Z",
+    "lastVerified": "2026-12-29T13:54:03.581Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "f574489fb43fa87f31e578ef2f95b5ff809e76ea8496f474c08da1d1d53c2a4d",
+    "contentHash": "2f9be9b715eff69de761db325dcc4b8a59c926b19acbcdafa85191e49761731e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10536,5 +10535,29 @@
     "lastChecked": "2026-12-29T13:39:24.957Z",
     "revisionIdentifier": "0d07d106",
     "lastVerified": "2026-12-29T13:39:24.957Z"
+  },
+  "aio-libs-aiohttp": {
+    "name": "aio-libs/aiohttp",
+    "officialUrl": "https://github.com/aio-libs/aiohttp",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-29T13:54:05.440Z",
+    "lastVerified": "2026-12-29T13:54:05.440Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aio-libs-aiohttp",
+    "contentHash": "c421869de574c0b5241d75159c2d9fb5c0d330531dcdc56d53df2a90fc45d2ce",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sdwebimage-sdwebimageswiftui": {
+    "name": "SDWebImageSwiftUI",
+    "officialUrl": "https://github.com/SDWebImage/SDWebImageSwiftUI",
+    "lastChecked": "2026-12-29T13:54:04.271Z",
+    "revisionIdentifier": "d1f7b2b4",
+    "lastVerified": "2026-12-29T13:54:04.271Z"
   }
 }

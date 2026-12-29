@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T13:39:41.215Z",
+  "last_updated": "2026-12-29T13:54:20.068Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3707014382462474ae8d6b434c466400cd84731482a889b8242e0ca2683a1dbb",
-      "verified_at": "2026-12-29T12:28:33.277Z",
+      "content_hash": "1108dd9ec9b8ffa2fa366d40d690c6538b4db7aa6b634b241a5b8f278b8bdaf0",
+      "verified_at": "2026-12-29T13:54:20.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T12:28:33.277Z"
+      "last_updated": "2026-12-29T13:54:20.067Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
-      "verified_at": "2026-12-28T20:31:21.605Z",
+      "content_hash": "9232ea6ef0d5b0888450da74bd1869d2ceb63e7e4b4a9610664a81e694e727d5",
+      "verified_at": "2026-12-29T13:54:15.607Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T20:31:21.605Z"
+      "last_updated": "2026-12-29T13:54:15.607Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "f574489fb43fa87f31e578ef2f95b5ff809e76ea8496f474c08da1d1d53c2a4d",
-      "verified_at": "2026-12-27T12:41:02.816Z",
+      "content_hash": "2f9be9b715eff69de761db325dcc4b8a59c926b19acbcdafa85191e49761731e",
+      "verified_at": "2026-12-29T13:54:07.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T12:41:02.816Z"
+      "last_updated": "2026-12-29T13:54:07.012Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -14556,14 +14556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aio-libs-aiohttp",
-      "content_hash": "762642437162809a27d1cea43597d19106197bc652d9e635fd2de1012ba2ca15",
-      "verified_at": "2026-12-21T12:02:04.680Z",
+      "content_hash": "c421869de574c0b5241d75159c2d9fb5c0d330531dcdc56d53df2a90fc45d2ce",
+      "verified_at": "2026-12-29T13:54:07.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T12:02:04.680Z"
+      "last_updated": "2026-12-29T13:54:07.430Z"
     },
     "iPlug2/iPlug2": {
       "repository": "iPlug2/iPlug2",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T13:39:56.422Z",
+  "last_updated": "2026-12-29T13:54:29.624Z",
   "directives": [
     {
       "id": "CD-001",
@@ -202745,6 +202745,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4DD6E3-message-edit-message-delete-fix-time-lim.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-OU73",
+      "directive_title": "deps(deps): Bump smallvec from 1.16.6 to 2.0.0",
+      "source_repo": "Dicklesworthstone/destructive_command_guard",
+      "source_commit": "d2acaca2",
+      "staged_file": "11_INBOX/candidate-directives/CD-OU73-deps-deps-bump-smallvec-from-1-16-6-to-2-0-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-P9GG",
+      "directive_title": "Bump forbiddenfruit from 0.1.4 to 0.1.5",
+      "source_repo": "aio-libs-aiohttp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P9GG-bump-forbiddenfruit-from-0-1-4-to-0-1-5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PBAV",
+      "directive_title": "Limit enrollment token to a single user device",
+      "source_repo": "defguard-defguard-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PBAV-limit-enrollment-token-to-a-single-user-device.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-F3D694",
+      "directive_title": "Bump forbiddenfruit from 0.1.4 to 0.1.5",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aio-libs-aiohttp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F3D694-bump-forbiddenfruit-from-0-1-4-to-0-1-5.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-REV-BCFF2B",
+      "directive_title": "Limit enrollment token to a single user device",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "defguard-defguard",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BCFF2B-limit-enrollment-token-to-a-single-user-.md",
       "staged_date": "2026-12-29"
     }
   ]

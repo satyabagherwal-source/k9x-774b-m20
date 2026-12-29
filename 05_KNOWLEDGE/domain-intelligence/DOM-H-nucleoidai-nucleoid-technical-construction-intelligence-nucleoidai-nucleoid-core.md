@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "ea224ef1",
+  "source_version": "389010e6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T12:28:33.685Z",
+  "timestamp": "2026-12-29T13:54:20.489Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `ea224ef1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T12:28:33.685Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `389010e6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T13:54:20.489Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T12:28:32.283Z  
+> **Harvest Timestamp**: 2026-12-29T13:54:18.985Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,17 +929,16 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea224ef1` (2026-12-29)
-**Commit Message**: Resume NUC 286 Subscript Selector Arguments
+### Incident Patch 1: `389010e6` (2026-12-29)
+**Commit Message**: Resume NUC 287 Theorems Proved by Decision
 
-Renews this session's claim on NUC 286, allocated by a6078a4a
-(2026-12-28T11:42:09Z) and last claimed by ef868611
-(2026-12-29T00:18:51Z), 12 hours 2 minutes ago. The NUC is still in
-progress: the independent evaluation has returned, and the caller is
-rechecking the frozen candidate merged onto main before recording the
-outcome.
-
-The claim changes no file and records no outcome.
+Renews the claim of the continuous /nuc-proposal cycle that allocated
+this NUC in 8cf7129b (2026-12-28T13:17:08Z) and is still completing
+it: its latest claim, a5f2c48d (2026-12-29T01:21:12Z), is 12.0 hours
+old, past the 12-hour renewal point. The candidate is frozen and its
+independent evaluation is running; the outcome follows. No other
+session has claimed the NUC, so the cycle keeps working against its
+pinned revision 8cf7129b.
 
 
 

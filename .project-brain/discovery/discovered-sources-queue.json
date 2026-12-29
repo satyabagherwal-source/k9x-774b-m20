@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T13:39:53.389Z",
+  "updated_at": "2026-12-29T13:54:25.732Z",
   "stats": {
-    "total_discovered": 24059,
-    "approved_pending_harvest": 22894,
+    "total_discovered": 24064,
+    "approved_pending_harvest": 22899,
     "harvested_count": 0,
     "rejected_count": 1165,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22859,
+      "COMMUNITY_AND_EXPERT": 22864,
       "OFFICIAL_DOCUMENTATION": 699,
       "STANDARDS_AND_SPECIFICATIONS": 275,
       "ENGINEERING_BLOGS": 16,
@@ -521175,6 +521175,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
         "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-F5DB90412EF9": {
+      "id": "SRC-F5DB90412EF9",
+      "url": "https://github.com/mypyc/mypyc/issues/1214",
+      "title": "https://github.com/mypyc/mypyc/issues/1214",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:54:24.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
+        "fileName": "aio-libs-aiohttp-learnings.md"
+      }
+    },
+    "SRC-265FCC9140B2": {
+      "id": "SRC-265FCC9140B2",
+      "url": "https://github.com/aio-libs/aiohttp/blob/v3.14.3/aiohttp/payload.py",
+      "title": "https://github.com/aio-libs/aiohttp/blob/v3.14.3/aiohttp/payload.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:54:25.067Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
+        "fileName": "aio-libs-aiohttp-learnings.md"
+      }
+    },
+    "SRC-CE383EA50273": {
+      "id": "SRC-CE383EA50273",
+      "url": "https://github.com/clarete/forbiddenfruit",
+      "title": "https://github.com/clarete/forbiddenfruit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:54:25.312Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
+        "fileName": "aio-libs-aiohttp-learnings.md"
+      }
+    },
+    "SRC-C79B95263E7F": {
+      "id": "SRC-C79B95263E7F",
+      "url": "https://github.com/clarete/forbiddenfruit/releases",
+      "title": "https://github.com/clarete/forbiddenfruit/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:54:25.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
+        "fileName": "aio-libs-aiohttp-learnings.md"
+      }
+    },
+    "SRC-69363B0C9E9C": {
+      "id": "SRC-69363B0C9E9C",
+      "url": "https://github.com/clarete/forbiddenfruit/compare/0.1.4...0.1.5",
+      "title": "https://github.com/clarete/forbiddenfruit/compare/0.1.4...0.1.5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T13:54:25.732Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md",
+        "fileName": "aio-libs-aiohttp-learnings.md"
       }
     }
   }

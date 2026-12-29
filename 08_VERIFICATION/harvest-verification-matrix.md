@@ -22580,3 +22580,8 @@
 | `CYCLE-20261229-EL0E` | `2026-12-29T13:18:09.374Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16434` | Yes (`910f52f5...`) |
 | `CYCLE-20261229-5Z9D` | `2026-12-29T13:39:27.553Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16435` | Yes (`7c48628c...`) |
 | `CYCLE-20261229-69SB` | `2026-12-29T13:39:41.195Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16436` | Yes (`c48ae346...`) |
+| `CYCLE-20261229-OTUA` | `2026-12-29T13:54:06.994Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16437` | Yes (`2f9be9b7...`) |
+| `CYCLE-20261229-OU5Z` | `2026-12-29T13:54:07.415Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16438` | Yes (`c421869d...`) |
+| `CYCLE-20261229-P0H3` | `2026-12-29T13:54:15.591Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16439` | Yes (`9232ea6e...`) |
+| `CYCLE-20261229-P3WZ` | `2026-12-29T13:54:20.051Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`1108dd9e...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T13:55:04.582Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-616131B8` [Domain D] | Yes (`4f027017...`) |

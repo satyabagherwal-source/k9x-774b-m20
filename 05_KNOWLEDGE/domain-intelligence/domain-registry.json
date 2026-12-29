@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T13:39:56.927Z",
-  "total_records": 4985,
+  "last_updated": "2026-12-29T13:55:07.044Z",
+  "total_records": 4986,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1587,
+      "total": 1588,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1741,7 +1741,8 @@
         "domain_intelligence-research-knowledge-intelligence-timm-tf_efficientnetv2_s-in21k_ft_in1k-core-inva",
         "DOM-D-AB6853D4",
         "domain_intelligence-research-knowledge-intelligence-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learni",
-        "DOM-D-C8E007F0"
+        "DOM-D-C8E007F0",
+        "DOM-D-616131B8"
       ]
     },
     "E": {
@@ -18748,8 +18749,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "520439801a25162aba5b318d436f3c07444a6870ebb239046d31a38dea62c2d5",
-      "created_at": "2026-12-29T12:28:33.686Z"
+      "content_hash": "327a60a1fc42b7127b50a4de364637e438d5d444c638836666e57cce9ab3a195",
+      "created_at": "2026-12-29T13:54:20.490Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18808,8 +18809,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "2246a9308a56d2665e2ddbaa9fdd096390eb602afbe7d730cfe06ac23ce87ac8",
-      "created_at": "2026-12-29T12:33:30.307Z"
+      "content_hash": "263f30b31d0a29cce85ac3740fd71c852dce6bdf2f3182deaedd70959224f3fb",
+      "created_at": "2026-12-29T13:55:07.044Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25416,8 +25417,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "04ba604b03dbb7054a601df07811e6db2059c488195fe3f9ae7820a7ba001d15",
-      "created_at": "2026-12-27T12:41:03.834Z"
+      "content_hash": "979ebdc9a1641c662297995575e182826f223dcdd352065fe51fabc2a2d5879c",
+      "created_at": "2026-12-29T13:54:07.947Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -27528,8 +27529,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "2f3ad06dc55a5482f23faad489fa302fba21f638454174ba63a26b9f595d45f8",
-      "created_at": "2026-12-28T20:31:22.386Z"
+      "content_hash": "2e441d092ab0bda473b66f016de95acb1fdaf94cd690701995feff82bea0b0e1",
+      "created_at": "2026-12-29T13:54:16.521Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -27546,8 +27547,8 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-learnings-human-need-intelligence-defguard-defguard-learnings-.md",
       "repository": "defguard-defguard-learnings",
-      "content_hash": "523057fac5dac1178b344a4fa37d973528f0dec1873146529cf8b7f8d8f3969c",
-      "created_at": "2026-12-28T20:31:36.154Z"
+      "content_hash": "5f925b1bc39450391fb0bf6ed35bebbec69a1ae83af6b85c06095eddb97abc2d",
+      "created_at": "2026-12-29T13:54:30.093Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants",
@@ -27834,8 +27835,8 @@
       "title": "Technical Construction Intelligence: aio-libs/aiohttp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-technical-construction-intelligence-aio-libs-aiohttp-core-invar.md",
       "repository": "aio-libs/aiohttp",
-      "content_hash": "6623a40b3155fc80a70e5c16660c5e6cc8cb855d100603837766e57fbe376f19",
-      "created_at": "2026-12-21T12:02:06.324Z"
+      "content_hash": "8c66b31c0bc8dbe853b33f2475e329998ac8fc4020d07bafc6ab95e1083e489d",
+      "created_at": "2026-12-29T13:54:08.432Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-core-invariants",
@@ -27861,8 +27862,8 @@
       "title": "Technical Construction Intelligence: aio-libs-aiohttp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aio-libs-aiohttp-learnings-technical-construction-intelligence-aio-libs-aiohttp-.md",
       "repository": "aio-libs-aiohttp-learnings",
-      "content_hash": "b2190caa16ce8ca8b996e2980b8454c0126680a6c5495a505a1e136119dadb76",
-      "created_at": "2026-12-21T12:02:46.877Z"
+      "content_hash": "7507cd67345d48db994d2376555407b1583cdef5985c6e3f5109cdc81a0c4aae",
+      "created_at": "2026-12-29T13:54:27.681Z"
     },
     "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-wzh4869-appports-learnings-core-invariants",
@@ -90887,6 +90888,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T12:33:27.817Z"
+    },
+    "DOM-D-616131B8": {
+      "record_id": "DOM-D-616131B8",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `389010e6`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "4f02701711ac06bac887ebb931872a7e6517918be826d366893cc86a760b0209",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T13:54:30.923Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T13:55:04.502Z"
     }
   }
 }

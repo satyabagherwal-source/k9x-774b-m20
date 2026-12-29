@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ea224ef1",
+    "sourceVersion": "389010e6",
     "license": "Apache-2.0",
-    "contentHash": "3707014382462474ae8d6b434c466400cd84731482a889b8242e0ca2683a1dbb",
-    "lastHarvestedAt": "2026-12-29T12:28:33.267Z",
+    "contentHash": "1108dd9ec9b8ffa2fa366d40d690c6538b4db7aa6b634b241a5b8f278b8bdaf0",
+    "lastHarvestedAt": "2026-12-29T13:54:20.057Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "1fd1d018",
+    "sourceVersion": "4ee95958",
     "license": "NOASSERTION",
-    "contentHash": "5c249d1ce065db3367a0a77fb6e5a9820794a4b5bfcf4cb150dd1bfa76784b5f",
-    "lastHarvestedAt": "2026-12-28T20:31:21.594Z",
+    "contentHash": "9232ea6ef0d5b0888450da74bd1869d2ceb63e7e4b4a9610664a81e694e727d5",
+    "lastHarvestedAt": "2026-12-29T13:54:15.596Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "e0e4077d",
+    "sourceVersion": "d2acaca2",
     "license": "NOASSERTION",
-    "contentHash": "f574489fb43fa87f31e578ef2f95b5ff809e76ea8496f474c08da1d1d53c2a4d",
-    "lastHarvestedAt": "2026-12-27T12:41:02.805Z",
+    "contentHash": "2f9be9b715eff69de761db325dcc4b8a59c926b19acbcdafa85191e49761731e",
+    "lastHarvestedAt": "2026-12-29T13:54:06.999Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -9673,10 +9673,10 @@
     "repository": "aio-libs/aiohttp",
     "platform": "github",
     "sourceUrl": "https://github.com/aio-libs/aiohttp",
-    "sourceVersion": "511f6675",
+    "sourceVersion": "740ddd53",
     "license": "Apache-2.0",
-    "contentHash": "762642437162809a27d1cea43597d19106197bc652d9e635fd2de1012ba2ca15",
-    "lastHarvestedAt": "2026-12-21T12:02:04.670Z",
+    "contentHash": "c421869de574c0b5241d75159c2d9fb5c0d330531dcdc56d53df2a90fc45d2ce",
+    "lastHarvestedAt": "2026-12-29T13:54:07.420Z",
     "learningId": "learn-github-aio-libs-aiohttp"
   },
   "iplug2-iplug2": {

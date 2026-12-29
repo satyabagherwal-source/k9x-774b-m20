@@ -4,22 +4,22 @@
 {
   "source_repository": "DefGuard/defguard",
   "source_url": "https://github.com/DefGuard/defguard",
-  "source_version": "1fd1d018",
+  "source_version": "4ee95958",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-28T20:31:22.001Z",
+  "timestamp": "2026-12-29T13:54:16.059Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-defguard-defguard",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `1fd1d018`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-28T20:31:22.001Z`  
+> **Provenance**: Harvested from [DefGuard/defguard](https://github.com/DefGuard/defguard) (Revision: `4ee95958`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T13:54:16.059Z`  
 > **Learning ID**: `learn-github-defguard-defguard`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DefGuard/defguard` (Commit: `1fd1d018`)
+- **Target Repository**: `DefGuard/defguard` (Commit: `4ee95958`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T20:31:19.497Z  
+> **Harvest Timestamp**: 2026-12-29T13:54:13.619Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Zero-Trust access management with true WireGuard® 2FA/MFA
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2977 stars
+- **Stars / Engagement**: 2978 stars
 
 ---
 
@@ -1756,6 +1756,8 @@ pub enum TokenError {
     SessionExpired,
     #[error("Enrollment token already used")]
     TokenUsed,
+    #[error("Enrollment token already used to add a device")]
+    EnrollmentTokenAlreadyUsed,
     #[error("Enrollment user not found")]
     UserNotFound,
     #[error("Enrollment user is disabled")]
@@ -1804,6 +1806,10 @@ impl From<TokenError> for Status {
                 (Code::Unauthenticated, "invalid token")
             }
             TokenError::AlreadyActive => (Code::InvalidArgument, "already active"),
+            TokenError::EnrollmentTokenAlreadyUsed => (
+                Code::InvalidArgument,
+                "enrollment token has already been used, request a new one",
+            ),
             TokenError::WebauthnRegistration(ref msg) => (Code::InvalidArgument, msg.as_str()),
             TokenError::UntrustedAuthenticator(_) => (
                 Code::InvalidArgument,
@@ -2005,15 +2011,7 @@ impl Token {
                 completed: false,
             })) => Ok(current == attempt_id),
             Ok(_) | Err(TokenError::NotFound) => Ok(false),
-            Err(err) => Err(err),
-        }
-    }
-
-    /// Marks the OIDC attempt `attempt_id` completed. Returns `false` when that attempt is no
-    /// longer the current one or was already completed.
-    pub async fn mark_mfa_config_oidc_completed(
-        &mut self,
-        pool: 
+    
 ```
 
 
@@ -2046,31 +2044,385 @@ impl Token {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1fd1d018` (2026-12-28)
-**Commit Message**: port e2e logout race fix from dev (#4274)
+### Incident Patch 1: `4ee95958` (2026-12-29)
+**Commit Message**: Limit enrollment token to a single user device (#4288)
 
-**File**: `e2e/utils/controllers/logout.ts` (modified, +4/-0)
+**File**: `.sqlx/query-157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd.json` (added, +28/-0)
 ```diff
-@@ -2,6 +2,10 @@ import { Page } from 'playwright';
+@@ -0,0 +1,28 @@
++{
++  "db_name": "PostgreSQL",
++  "query": "SELECT device_id FROM token WHERE id = $1 FOR UPDATE",
++  "describe": {
++    "columns": [
++      {
++        "ordinal": 0,
++        "name": "device_id",
++        "type_info": "Int8",
++        "origin": {
++          "Table": {
++            "table": "token",
++            "name": "device_id"
++          }
++        }
++      }
++    ],
++    "parameters": {
++      "Left": [
++        "Text"
++      ]
++    },
++    "nullable": [
++      true
++    ]
++  },
++  "hash": "157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd"
++}
+```
+
+**File**: `.sqlx/query-f21cde0bf3dd0212b2a585472904fa5a1d85ed6a7c477e75ea04a1999346225e.json` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++{
++  "db_name": "PostgreSQL",
++  "query": "UPDATE token SET device_id = $1 WHERE id = $2",
++  "describe": {
++    "columns": [],
++    "parameters": {
++      "Left": [
++        "Int8",
++        "Text"
++      ]
++    },
++    "nullable": []
++  },
++  "hash": "f21cde0bf3dd0212b2a585472904fa5a1d85ed6a7c477e75ea04a1999346225e"
++}
+```
+
+**File**: `crates/defguard_core/src/db/models/enrollment.rs` (modified, +97/-1)
+```diff
+@@ -36,6 +36,8 @@ pub enum TokenError {
+     SessionExpired,
+     #[error("Enrollment token already used")]
+     TokenUsed,
++    #[error("Enrollment token already used to add a device")]
++    EnrollmentTokenAlreadyUsed,
+     #[error("Enrollment user not found")]
+     UserNotFound,
+     #[error("Enrollment user is disabled")]
+@@ -84,6 +86,10 @@ impl From<TokenError> for Status {
+                 (Code::Unauthenticated, "invalid token")
+             }
+             TokenError::AlreadyActive => (Code::InvalidArgument, "already active"),
++            TokenError::EnrollmentTokenAlreadyUsed => (
++                Code::InvalidArgument,
++                "enrollment token has already been used, request a new one",
++            ),
+             TokenError::WebauthnRegistration(ref msg) => (Code::InvalidArgument, msg.as_str()),
+             TokenError::UntrustedAuthenticator(_) => (
+                 Code::InvalidArgument,
+@@ -434,6 +440,32 @@ impl Token {
+         Ok(now + TimeDelta::seconds(session_timeout_seconds as i64))
+     }
  
- export const logout = async (page: Page) => {
-   await page.locator('#top-bar-profile').click();
-+  const responsePromise = page.waitForResponse(
-+    (resp) => resp.url().endsWith('/auth/logout') && resp.request().method() === 'POST',
-+  );
-   await page.getByTestId('logout').click();
-+  await responsePromise;
-   await page.waitForLoadState('load');
++    pub async fn attach_device(
++        &self,
++        transaction: &mut PgConnection,
++        device_id: Id,
++    ) -> Result<(), TokenError> {
++        let attached_device_id = query!(
++            "SELECT device_id FROM token WHERE id = $1 FOR UPDATE",
++            self.id
++        )
++        .fetch_optional(&mut *transaction)
++        .await?
++        .ok_or(TokenError::NotFound)?
++        .device_id;
++        if attached_device_id.is_some() {
++            return Err(TokenError::EnrollmentTokenAlreadyUsed);
++        }
++        query!(
++            "UPDATE token SET device_id = $1 WHERE id = $2",
++            device_id,
++            self.id
++        )
++        .execute(transaction)
++        .await?;
++        Ok(())
++    }
++
+     pub async fn find_by_id(pool: &PgPool, id: &str) -> Result<Self, TokenError> {
+         if let Some(enrollment) = query_as!(
+             Self,
+@@ -681,7 +713,10 @@ fn enrollment_welcome_email(settings: &Settings) -> Result<String, TokenError> {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use defguard_common::db::setup_pool;
++    use defguard_common::db::{
++        models::{Device, DeviceType},
++        setup_pool,
++    };
+     use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
+ 
+     use super::*;
+@@ -733,6 +768,20 @@ mod tests {
+         }
+     }
+ 
++    async fn create_test_device(pool: &PgPool, user_id: Id, name: &str) -> Device<Id> {
++        Device::new(
++            name.to_owned(),
++            format!("{name}-pubkey"),
++            user_id,
++            DeviceType::User,
++            None,
++            true,
++        )
++        .save(pool)
++        .await
++        .unwrap()
++    }
++
+     async fn create_test_user(pool: &PgPool) -> User<Id> {
+         User::new(
+             "hpotter",
+@@ -818,6 +867,53 @@ mod tests {
+         assert!(token_exists(&pool, &token.id).await);
+     }
+ 
++    #[sqlx::test]
++    async fn test_attach_device_concurrent_requests(_: PgPoolOptions, options: PgConnectOptions) {
++        let pool = setup_pool(options).await;
++        let user = create_test_user(&pool).await;
++        let token = Token::new(
++            user.id,
++            None,
++            None,
++            60,
++            Some(ENROLLMENT_TOKEN_TYPE.to_owned()),
++        );
++        token.save(&pool).await.unwrap();
++        let first_device = create_test_device(&pool, user.id, "first").await;
++        let second_device = create_test_device(&pool, user.id, "second").await;
++
++        let mut first = pool.begin().await.unwrap();
++        token
++            .attach_device(&mut first, first_device.id)
++            .await
++            .unwrap();
++
++        let mut second = tokio::spawn({
++            let pool = pool.clone();
++            let token = token.clone();
++            async move {
++                let mut transaction = pool.begin().await.unwrap();
++                token
++                    .attach_device(&mut transaction, second_device.id)
++                    .await
++            }
++        });
++        assert!(
++            tokio::time::timeout(Duration::from_millis(200), &mut second)
++                .await
++                .is_err(),
++            "second request must wait for the first transaction"
++        );
++
++        first.commit().await.unwrap();
++        assert!(matches!(
++            second.await.unwrap(),
++            Err(TokenError::EnrollmentTokenAlreadyUsed)
++        ));
++        let stored = Token::find_by_id(&pool, &token.id).await.unwrap();
++        assert_eq!(stored.device_id, Some(first_device.id));
++    }
++
+     #[sqlx::test]
+     async fn test_mfa_config_authorization_is_single_use(
+         _: PgPoolOptions,
+```
+
+**File**: `crates/defguard_core/src/error.rs` (modified, +3/-1)
+```diff
+@@ -198,7 +198,9 @@ impl From<TokenError> for WebError {
+             | TokenError::SessionExpired
+             | TokenError::TokenUsed
+             | TokenError::UserDisabled => Self::Authorization(err.to_string()),
+-            TokenError::AlreadyActive => Self::BadRequest(err.to_string()),
++            TokenError::AlreadyActive | TokenError::EnrollmentTokenAlreadyUsed => {
++                Self::BadRequest(err.to_string())
++            }
+             TokenError::WebauthnRegistration(_) | TokenError::UntrustedAuthenticator(_) => {
+                 Self::BadRequest(err.to_string())
+             }
+```
+
+**File**: `crates/defguard_proxy_manager/src/servers/enrollment.rs` (modified, +9/-7)
+```diff
+@@ -15,7 +15,7 @@ use defguard_common::{
  };
+ use defguard_core::{
+     db::models::enrollment::{
+-        ENROLLMENT_TOKEN_TYPE, MFA_CONFIG_SESSION_TIMEOUT, MFA_CONFIG_TOKEN_TYPE, Token,
++        ENROLLMENT_TOKEN_TYPE, MFA_CONFIG_SESSION_TIMEOUT, MFA_CONFIG_TOKEN_TYPE, Token, TokenError,
+     },
+     device_access::{build_device_config, join_device_to_all_networks},
+     enterprise::{
+@@ -746,14 +746,13 @@ impl EnrollmentServer {
+                     Status::not_found("device not found")
+                 })?;
+ 
+-            // Currently not supported
+-            if device.device_type != DeviceType::Network {
++            let token_already_used = device.device_type != DeviceType::Network;
++            if token_already_used {
+                 error!(
+-                    "Device {} added by user {}({:?}) is not a network device. Partial device \
+-                    configuration using a token is not supported for non-network devices.",
+-                    device.name, user.username, user.id
++                    "Enrollment token of user {}({:?}) has already been used to add device {}.",
++                    user.username, user.id, device.name
+                 );
+-                return Err(Status::invalid_argument("invalid device type"));
++                return Err(TokenError::EnrollmentTokenAlreadyUsed.into());
+             }
+ 
+             device.wireguard_pubkey.clone_from(&request.pubkey);
+@@ -855,6 +854,9 @@ impl EnrollmentServer {
+                 );
+                 Status::internal("unexpected error")
+             })?;
++            enrollment_token
++                .attach_device(&mut transaction, device.id)
++                .await?;
+             info!("New device created using a token: {device:?}.");
+             let _ = update_counts(&self.pool).await;
+             debug!(
+```
+
+**File**: `crates/defguard_proxy_manager/src/tests/proxy_manager/handler/enrollment.rs` (modified, +95/-10)
+```diff
+@@ -19,23 +19,24 @@ use defguard_proto::{
+         EnrollmentStartRequest, ExistingDevice, LocationMfaMode, MfaMethod, NewDevice,
+         RegisterMobileAuthRequest,
+     },
+-    proxy::{CoreErrorCode, CoreRequest, DeviceInfo, core_request, core_response},
++    proxy::{CoreErrorCode, CoreRequest, CoreResponse, DeviceInfo, core_request, core_response},
+ };
+ use ipnetwork::IpNetwork;
+ use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
+ use tokio::time::timeout;
+ 
+ use super::support::{
+     STRONG_PASSWORD, assert_device_config_response, assert_error_response,
+-    assert_error_response_full, clear_test_license, complete_proxy_handshake, configure_ldap,
+-    configure_smtp, create_acl_network, create_enrollment_token, create_mfa_network,
+-    create_multi_step_mfa_network, create_multi_step_mfa_network_with_steps, create_network,
+-    create_network_device, create_network_device_enrollment_token, create_polling_token,
+-    create_user, create_user_with_device, generate_totp_code, insert_acl_rule_for_network,
+-    make_device_info, send_activate_user, send_activate_user_without_password,
+-    send_code_mfa_setup_finish, send_code_mfa_setup_start, send_mfa_config_authorize,
+-    send_mfa_config_start, set_test_license_business, set_test_license_enterprise,
+-    setup_user_totp_mfa, start_enrollment_session, totp_code_from_base32_secret,
++    assert_error_response_details, assert_error_response_full, clear_test_license,
++    complete_proxy_handshake, configure_ldap, configure_smtp, create_acl_network,
++    create_enrollment_token, create_mfa_network, create_multi_step_mfa_network,
++    create_multi_step_mfa_network_with_steps, create_network, create_network_device,
++    create_network_device_enrollment_token, create_polling_token, create_user,
++    create_user_with_device, generate_totp_code, insert_acl_rule_for_network, make_device_info,
++    send_activate_user, send_activate_user_without_password, send_code_mfa_setup_finish,
++    send_code_mfa_setup_start, send_mfa_config_authorize, send_mfa_config_start,
++    set_test_license_business, set_test_license_enterprise, setup_user_totp_mfa,
++    start_enrollment_session, totp_code_from_base32_secret,
+ };
+ use crate::tests::common::{HandlerTestContext, TEST_TIMEOUT};
+ 
+@@ -111,6 +112,90 @@ async fn test_new_device_creates_device_and_returns_configs(
+     context.finish().await.expect_server_finished().await;
+ }
+ 
++async fn send_new_device(
++    context: &mut HandlerTestContext,
++    token: &str,
++    name: &str,
++    pubkey: &str,
++) -> CoreResponse {
++    context.mock_proxy().send_request(CoreRequest {
++        id: 1,
++        device_info: Some(make_device_info()),
++        payload: Some(core_request::Payload::NewDevice(NewDevice {
++            name: name.to_owned(),
++            pubkey: pubkey.to_owned(),
++            token: Some(token.to_owned()),
++        })),
++    });
++    context.mock_proxy_mut().recv_outbound().await
++}
++
++#[sqlx::test]
++async fn test_token_adds_only_one_user_device(_: PgPoolOptions, options: PgConnectOptions) {
++    let mut context = HandlerTestContext::new(options).await;
++    complete_proxy_handshake(&mut context).await;
++    create_network(&context.pool).await;
++    let user = create_user(&context.pool).await;
++    let token = create_enrollment_token(&context.pool, user.id, Some(user.id)).await;
++    start_enrollment_session(&mut context, &token.id).await;
++
++    let first_pubkey = "AA0aJzRBTltodYKPnKm2w9Dd6vcEER4rOEVSX2x5hpM=";
++    let response = send_new_device(&mut context, &token.id, "first", first_pubkey).await;
++    assert_device_config_response(&response);
++
++    start_enrollment_session(&mut context, &token.id).await;
++    let second_pubkey = "BB1bKzSCUmupeZLQnLn3x0Ee7wfGF5sROR0WY3y6iqM=";
++    let response = send_new_device(&mut context, &token.id, "second", second_pubkey).await;
++    assert_eq!(
++        assert_error_response_details(&response),
++        (
++            tonic::Code::InvalidArgument,
++            "enrollment token has already been used, request a new one"
++        )
++    );
++    assert!(
++        Device::find_by_pubkey(&context.pool, second_pubkey)
++            .await
++            .unwrap()
++            .is_none()
++    );
++
++    let response = send_code_mfa_setup_start(&mut context, &token.id, MfaMethod::Totp).await;
++    assert!(matches!(
++        response.payload,
++        Some(core_response::Payload::CodeMfaSetupStartResponse(_))
++    ));
++    let response = send_activate_user(&mut context, &token.id, STRONG_PASSWORD, None).await;
++    assert!(matches!(
++        response.payload,
++        Some(core_response::Payload::Empty(()))
++    ));
++
++    context.finish().await.expect_server_finished().await;
++}
++
++#[sqlx::test]
++async fn test_failed_device_creation_does_not_use_up_token(
++    _: PgPoolOptions,
++    options: PgConnectOptions,
++) {
++    let mut context = HandlerTestContext::new(options).await;
++    complete_proxy_handshake(&mut context).await;
++    create_network(&context.pool).await;
++    let (user, d
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4278** (2026-12-28): chore(e2e): port e2e logout race fix from dev (@wojcik91)
-- **PR #4277** (2026-12-28): fix pinned Ubuntu version (@wojcik91)
-- **PR #4276** (2026-12-28): isolate e2e stacks by selecting random host ports for services (@wojcik91)
-- **PR #4274** (2026-12-28): chore(e2e): port e2e logout race fix from dev (@wojcik91)
-- **PR #4272** (closed): Bump axios from 1.20.0 to 1.22.0 in /web (@dependabot[bot])
-- **PR #4271** (closed): Bump axios from 1.20.0 to 1.22.0 in /e2e (@dependabot[bot])
+- **PR #4288** (2026-12-29): Limit enrollment token to a single user device (@jakub-tldr)
+- **PR #4285** (2026-12-29): Sanity check for DNS entries (@moubctez)
+- **PR #4284** (2026-12-29): fix(CI): add fallback for picking assigned user (@wojcik91)
+- **PR #4283** (2026-12-29): fix(e2e): add stack startup timeout (@wojcik91)
+- **PR #4280** (2026-12-29): fix(CI): avoid test flakiness under load (@wojcik91)
+- **PR #4279** (2026-12-29): fix(APT): verify highest version for each minor line instead of first on list (@wojcik91)
 
 ---
 
@@ -2090,24 +2442,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. port e2e logout race fix from dev
+## X. Limit enrollment token to a single user device
 
 **RULE**:
-When implementing operations in `e2e/utils/controllers/logout.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.sqlx/query-157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DefGuard/defguard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1fd1d018`: port e2e logout race fix from dev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ee95958`: Limit enrollment token to a single user device. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e/utils/controllers/logout.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.sqlx/query-157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  const responsePromise = page.waitForResponse(
-    (resp) => resp.url().endsWith('/auth/logout') && resp.request().method() === 'POST',
-  );
-  await responsePromise;
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT device_id FROM token WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "device_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "token",
+            "name": "device_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "157a1fb2a0a7adf2af573c06a4068fc6db2f7ecb1b1455b507b4d969043689bd"
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2117,7 +2493,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1fd1d018` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ee95958` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

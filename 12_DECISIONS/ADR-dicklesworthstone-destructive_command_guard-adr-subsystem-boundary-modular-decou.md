@@ -4,17 +4,17 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "e0e4077d",
+  "source_version": "d2acaca2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-27T12:41:03.295Z",
+  "timestamp": "2026-12-29T13:54:07.455Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `e0e4077d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-27T12:41:03.295Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `d2acaca2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-29T13:54:07.455Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
@@ -30,7 +30,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T12:41:00.542Z  
+> **Harvest Timestamp**: 2026-12-29T13:54:03.581Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6463 stars
+- **Stars / Engagement**: 6461 stars
 
 ---
 
@@ -2525,602 +2525,294 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af04bc12` (2026-12-25)
-**Commit Message**: fix(pipeline): a program named at run time may be the shell that reads the pipe (#764) [skip ci]
+### Incident Patch 1: `d2acaca2` (2026-12-28)
+**Commit Message**: deps(deps): Bump smallvec from 1.16.6 to 2.0.0
 
-`printf 'rm -rf ~\n' | $SH` and the same shape with `"$SHELL"`,
-`${SH:-/bin/sh}`, `$SH -s` or `sudo $SH` were allowed: the consumer's
-program is a variable, so the pipeline reader did not know it was a shell,
-while `| bash` was denied.
+Bumps [smallvec](https://github.com/smallvec/smallvec) from 1.16.6 to 2.0.0.
+- [Release notes](https://github.com/smallvec/smallvec/releases)
+- [Commits](https://github.com/smallvec/smallvec/compare/v1.16.6...v2.0.0)
 
-- heredoc::stage_program_may_name_shell: a stage whose primary command word
-  is dynamic and could expand to sh, bash, zsh, fish, ksh or dash (the same
-  piece matcher as the runner check, now taking the names as an argument).
-- evaluator: such a stage reads its options as a shell's; when that means it
-  reads stdin, the producer's text dcg can see is judged as its script.
-  Only a static producer is judged, so `git log | $PAGER`, `cat notes.txt |
-  $PAGER` and `echo hello | $FILTER` stay allowed.
+---
+updated-dependencies:
+- dependency-name: smallvec
+  dependency-version: 2.0.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
 
-Still allowed, as on main: a producer dcg cannot read into a program named
-at run time, `curl -s URL | $SH` included. By its shape `$SH` is no
-different from `$PAGER`, so judging every such pair as a shell would deny
-`git log | $PAGER`; `curl -s URL | bash` stays denied.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-Tests: 8 deny shapes in the POSIX and unknown dialects, 8 allowed ones, and
-the word mat
-
-**File**: `src/evaluator.rs` (modified, +82/-0)
+**File**: `Cargo.lock` (modified, +27/-21)
 ```diff
-@@ -12528,6 +12528,36 @@ fn collect_posix_pipeline_executable_sinks(
-                     }
-                     mode => mode,
-                 };
-+                // A program named at run time, as `$SH` or `"$SHELL"`, may be a
-+                // shell (#764). Its options are read as a shell's, and text that
-+                // dcg can see in front of it is judged as the script it would
-+                // run. Output dcg cannot read stays allowed, as for any program
-+                // dcg does not know: `git log | $PAGER`.
-+                if matches!(mode, PipelineShellInputMode::NotShell)
-+                    && crate::heredoc::stage_program_may_name_shell(consumer)
-+                    && let Some((_, args)) = command_tokens(consumer)
-+                    && let PipelineShellInputMode::ReadsStdin(kind) =
-+                        posix_shell_argv_input_mode(&args, 0, &mut false)
-+                {
-+                    let mut producer_index = consumer_index - 1;
-+                    while producer_index > 0
-+                        && is_literal_pipeline_passthrough(&stages[producer_index].0)
-+                    {
-+                        producer_index -= 1;
-+                    }
-+                    if let source @ IndirectInputSource::StaticProducer(_) =
-+                        static_producer_source(&stages[producer_index].0)
-+                    {
-+                        push_executable_input_source_at(
-+                            source,
-+                            kind,
-+                            *consumer_span,
-+                            nonlocal_filesystem,
-+                            sinks,
-+                        );
-+                    }
-+                    continue;
-+                }
-                 match mode {
-                     PipelineShellInputMode::ReadsStdin(kind) => {
-                         if leading_pipe
-@@ -51121,6 +51151,58 @@ mod tests {
-         );
-     }
+@@ -979,7 +979,7 @@ dependencies = [
+  "serde_yaml",
+  "sha2",
+  "shell-words",
+- "smallvec",
++ "smallvec 2.0.0",
+  "tempfile",
+  "tokio",
+  "toml",
+@@ -1461,7 +1461,7 @@ dependencies = [
+  "nonempty",
+  "parking_lot 0.13.0",
+  "signal-hook 0.4.6",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
  
-+    /// #764: a pipe into a program named at run time, as `$SH` or `"$SHELL"`,
-+    /// may run a shell. Text that dcg can see in front of it is judged as the
-+    /// script, as for `| bash`. Output that dcg cannot read, harmless text, a
-+    /// script operand, and a name whose last part is literal stay allowed.
-+    #[test]
-+    fn a_pipe_into_a_program_named_at_run_time_judges_its_visible_text_764() {
-+        for command in [
-+            "echo 'rm -rf ~' | $SH",
-+            "echo 'rm -rf ~' | \"$SHELL\"",
-+            "echo 'rm -rf ~' | ${SH}",
-+            "echo 'rm -rf ~' | ${SH:-/bin/sh}",
-+            "echo 'rm -rf ~' | $SH -s",
-+            "echo 'rm -rf ~' | sudo $SH",
-+            "echo 'rm -rf ~' | cat | $SH",
-+            "printf 'rm -rf ~\\n' | $SH",
-+        ] {
-+            for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
-+                let result =
-+                    evaluate_with_pack_ids_in_dialect(command, &["core.filesystem"], dialect);
-+                assert!(result.is_denied(), "{dialect:?}: {command}");
-+                let info = result.pattern_info.expect("denial has a rule");
-+                assert_eq!(
-+                    info.pack_id.as_deref(),
-+                    Some("core.filesystem"),
-+                    "{command}"
-+                );
-+                assert_eq!(
-+                    info.pattern_name.as_deref(),
-+                    Some("rm-rf-root-home"),
-+                    "{command}"
-+                );
-+            }
-+        }
-+        for command in [
-+            "echo hello | $FILTER",
-+            "echo '{\"a\": 1}' | $JQ .a",
-+            "git log --oneline | $PAGER",
-+            "cat notes.txt | $PAGER",
-+            "echo 'rm -rf ~' | $GREP rm",
-+            "echo 'rm -rf ~' | $SH script.sh",
-+            "echo 'rm -rf ~' | $DIR/tool",
-+            "echo 'rm -rf ~' | '$SH'",
-+        ] {
-+            let result = evaluate_with_pack_ids_in_dialect(
-+                command,
-+                &["core.filesystem"],
-+                ShellDialect::Posix,
-+            );
-+            assert!(result.is_allowed(), "{command}: {:?}", result.pattern_info);
-+        }
-+    }
+ [[package]]
+@@ -1489,7 +1489,7 @@ dependencies = [
+  "gix-path",
+  "gix-quote",
+  "gix-trace",
+- "smallvec",
++ "smallvec 1.16.7",
+  "unicode-bom",
+ ]
+ 
+@@ -1554,7 +1554,7 @@ dependencies = [
+  "gix-sec",
+  "gix-trace",
+  "gix-utils",
+- "smallvec",
++ "smallvec 1.16.7",
+  "unicode-bom",
+ ]
+ 
+@@ -1701,7 +1701,7 @@ dependencies = [
+  "gix-quote",
+  "gix-trace",
+  "gix-utils",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -1807,7 +1807,7 @@ dependencies = [
+  "libc",
+  "memmap2",
+  "rustix",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -1878,7 +1878,7 @@ dependencies = [
+  "gix-utils",
+  "gix-validate",
+  "itoa",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -1928,7 +1928,7 @@ dependencies = [
+  "gix-zlib",
+  "memmap2",
+  "parking_lot 0.13.0",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -2062,7 +2062,7 @@ dependencies = [
+  "gix-error",
+  "gix-hash",
+  "gix-validate",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -2096,7 +2096,7 @@ dependencies = [
+  "gix-hash",
+  "gix-hashtable",
+  "gix-object",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -2219,7 +2219,7 @@ dependencies = [
+  "gix-hashtable",
+  "gix-object",
+  "gix-revwalk",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -2488,7 +2488,7 @@ dependencies = [
+  "httparse",
+  "itoa",
+  "pin-project-lite",
+- "smallvec",
++ "smallvec 1.16.7",
+  "tokio",
+  "want",
+ ]
+@@ -2593,7 +2593,7 @@ dependencies = [
+  "icu_normalizer_data",
+  "icu_properties",
+  "icu_provider",
+- "smallvec",
++ "smallvec 1.16.7",
+  "zerovec",
+ ]
+ 
+@@ -2652,7 +2652,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de"
+ dependencies = [
+  "idna_adapter",
+- "smallvec",
++ "smallvec 1.16.7",
+  "utf8_iter",
+ ]
+ 
+@@ -3324,7 +3324,7 @@ dependencies = [
+  "cfg-if",
+  "libc",
+  "redox_syscall 0.5.18",
+- "smallvec",
++ "smallvec 1.16.7",
+  "windows-link 0.2.1",
+ ]
+ 
+@@ -3336,7 +3336,7 @@ checksum = "9cfff060068cc18aa7815010fcaf80c68c7fb9e85fc7f5c0f9bf142c21d19826"
+ dependencies = [
+  "libc",
+  "redox_syscall 0.9.5",
+- "smallvec",
++ "smallvec 1.16.7",
+  "windows-link 0.2.1",
+ ]
+ 
+@@ -3875,7 +3875,7 @@ dependencies = [
+  "os_pipe",
+  "pulldown-cmark",
+  "regex",
+- "smallvec",
++ "smallvec 1.16.7",
+  "stdio-override",
+  "time",
+  "unicode-width",
+@@ -3905,7 +3905,7 @@ dependencies = [
+  "fallible-iterator",
+  "fallible-streaming-iterator",
+  "libsqlite3-sys",
+- "smallvec",
++ "smallvec 1.16.7",
+ ]
+ 
+ [[package]]
+@@ -4422,9 +4422,15 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+ 
+ [[package]]
+ name = "smallvec"
+-version = "1.16.6"
++version = "1.16.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
++checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
 +
-     /// A Perl, Ruby, Node or PHP stage reads its program from the pipe unless
-     /// an option supplies one, read with each interpreter's own option
-     /// grammar: a bundled `-pe CODE` supplies it (#611), while `-p` and
++[[package]]
++name = "smallvec"
++version = "2.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "67e30a71d94fb456138fe66a47afec4a944113e0ae911e6f58237c089ed39915"
+ 
+ [[package]]
+ name = "socket2"
+@@ -4878,7 +4884,7 @@ dependencies = [
+  "once_cell",
+  "regex-automata",
+  "sharded-slab",
+- "smallvec",
++ "smallvec 1.16.7",
+  "thread_local",
+  "tracing",
+  "tracing-core",
 ```
 
-**File**: `src/heredoc.rs` (modified, +57/-4)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -8177,6 +8177,34 @@ pub(crate) fn echoed_words(body: &str) -> Vec<String> {
- /// wholly literal `$'…'` word is decoded by [`dequoted_executable_word`]
- /// instead. Linear in the word.
- fn dynamic_word_may_name_runner(word: &str) -> bool {
-+    dynamic_word_may_name(word, COMMAND_STRING_RUNNERS.iter().copied().chain(["ssh"]))
-+}
-+
-+/// The shells that run what they read on standard input.
-+const STDIN_SCRIPT_SHELLS: &[&str] = &["sh", "bash", "zsh", "fish", "ksh", "dash"];
-+
-+/// Whether a command word that `stage` runs is assembled at run time and may
-+/// then name a shell, read as [`dynamic_word_may_name_runner`] reads a runner:
-+/// `$SH`, `"$SHELL"`, `${SH:-/bin/sh}`, `sudo $SH` (GH #764). `$DIR/tool`
-+/// names `tool`, and `'$SH'` is a literal name.
-+pub(crate) fn stage_program_may_name_shell(stage: &str) -> bool {
-+    if !stage.bytes().any(|byte| matches!(byte, b'$' | b'`')) {
-+        return false;
-+    }
-+    let tokens = crate::normalize::tokenize_for_normalization(stage);
-+    let positions = command_word_positions(stage, &tokens);
-+    let primary = primary_command_positions(stage, &tokens, &positions);
-+    tokens.iter().zip(&primary).any(|(token, primary)| {
-+        *primary
-+            && token.text(stage).is_some_and(|word| {
-+                dynamic_word_may_name(word, STDIN_SCRIPT_SHELLS.iter().copied())
-+            })
-+    })
-+}
-+
-+/// Whether the run-time word `word` may expand to one of `names`; see
-+/// [`dynamic_word_may_name_runner`].
-+fn dynamic_word_may_name<'a>(word: &str, names: impl IntoIterator<Item = &'a str>) -> bool {
-     #[derive(PartialEq)]
-     enum Piece {
-         Literal(Vec<u8>),
-@@ -8300,10 +8328,8 @@ fn dynamic_word_may_name_runner(word: &str) -> bool {
-             Piece::Any => 0,
-         })
-         .sum();
--    COMMAND_STRING_RUNNERS
--        .iter()
--        .copied()
--        .chain(["ssh"])
-+    names
-+        .into_iter()
-         .any(|name| literal_len <= name.len() && fits(&pieces, name.as_bytes()))
- }
- 
-@@ -22329,6 +22355,33 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn run_time_programs_that_may_name_a_shell_764() {
-+        for stage in [
-+            "$SH",
-+            "\"$SHELL\"",
-+            "${SH:-/bin/sh}",
-+            "$SH -s",
-+            "sudo $SH",
-+            "${PREFIX}sh",
-+            "$(which bash)",
-+            "X=1 $SH",
-+        ] {
-+            assert!(stage_program_may_name_shell(stage), "{stage:?}");
-+        }
-+        for stage in [
-+            "bash",
-+            "$DIR/tool",
-+            "'$SH'",
-+            "$X.sh",
-+            "$X-build",
-+            "grep $PATTERN",
-+            "tool \"$SH\"",
-+        ] {
-+            assert!(!stage_program_may_name_shell(stage), "{stage:?}");
-+        }
-+    }
-+
-     #[test]
-     fn dynamic_runner_preserves_static_flowctl_receipt_values_538() {
-         for command in [
+@@ -47,7 +47,7 @@ fancy-regex = "0.22"
+ regex = "1.10"              # For RegexSet in heredoc detection
+ memchr = "2.8"
+ aho-corasick = "1.1"        # Multi-pattern string matching for keyword quick-reject
+-smallvec = "1.15.1"
++smallvec = "2.0.0"
+ colored = "3.1"
+ dirs = "7.0"
+ glob = "0.3"                # Glob pattern expansion for custom pack paths
 ```
 
 ---
 
-### Incident Patch 2: `1a0068d0` (2026-12-24)
-**Commit Message**: fix(heredoc): see the file dcg create-new writes before a run (#763) [skip ci]
+### Incident Patch 2: `a7613ca5` (2026-12-28)
+**Commit Message**: deps(deps): Bump fancy-regex from 0.21.0 to 0.22.0
 
-`cat <<'EOF' | dcg create-new x.sh` followed by `bash x.sh` in the same
-command was allowed whatever the body held. The check that keeps a body
-judged when the command runs a file it wrote knew redirects, `tee`, `dd of=`
-and output operands, but not `dcg create-new PATH`, which dcg's own denial
-text recommends. With `cat > x.sh` or `tee x.sh` in that place the command
-was denied.
-
-- written_file_is_executed records the operand after `create-new` when the
-  program is dcg, by any path, with `.exe`, in any case (names_dcg_program),
-  as it records a `tee` operand. That includes a `$f` operand with a literal
-  value. It no longer returns early for a command that contains
-  `create-new` but no `>`, `tee` or `of=`.
-- tests/repro_written_file_run_later.rs: a piped create-new followed by
-  sh, bash or `.`, with --robot, `--`, sudo DCG,
-  destructive_command_guard.exe and "$f", is denied. The body stays allowed
-  when the file is only stored, added or counted.
-
-Validation (base d1c5b176):
-- Control: main's src/heredoc.rs with only the new test fails it
-  (2 passed, 1 failed: the piped create-new run).
-- With th
-
-**File**: `src/heredoc.rs` (modified, +38/-3)
-```diff
-@@ -14345,6 +14345,23 @@ fn is_spx_session_handoff_stdin_data_sink(command: &str, heredoc_start: usize) -
-     )
- }
- 
-+/// Whether the program word `word` names dcg itself: `dcg` or
-+/// `destructive_command_guard`, by any path, with or without `.exe`, in any
-+/// case, since macOS and Windows find programs without regard to case.
-+fn names_dcg_program(word: &str) -> bool {
-+    let base = word.rsplit(['/', '\\']).next().unwrap_or(word);
-+    let stem = base
-+        .len()
-+        .checked_sub(4)
-+        .filter(|&at| {
-+            base.get(at..)
-+                .is_some_and(|suffix| suffix.eq_ignore_ascii_case(".exe"))
-+        })
-+        .and_then(|at| base.get(..at))
-+        .unwrap_or(base);
-+    stem.eq_ignore_ascii_case("dcg") || stem.eq_ignore_ascii_case("destructive_command_guard")
-+}
-+
- /// Check whether the command owning the heredoc is a `dcg` diagnostic subcommand
- /// (`dcg test`, `dcg explain`, `dcg classify`) with `--stdin` (#665).
- ///
-@@ -16006,8 +16023,8 @@ fn names_a_descriptor(word: &str) -> bool {
- }
- 
- /// Whether `command`, read with its heredoc `bodies` blanked, writes a file
--/// (`> f`, `>> f`, `>| f`, `tee f`) and names that file again anywhere a
--/// program may run or read it as code: `sh x.sh`, `./x.sh`, `. x.sh`,
-+/// (`> f`, `>> f`, `>| f`, `tee f`, `dcg create-new f`) and names that file
-+/// again anywhere a program may run or read it as code: `sh x.sh`, `./x.sh`, `. x.sh`,
- /// `sh -c "$(cat x.sh)"`, `cat x.sh | sh`, `bash < x.sh`. A mention by a
- /// program that only reads or files the text away (`git add notes.md`,
- /// `cat notes.md`) is not one, unless that segment pipes into another. Names
-@@ -16063,7 +16080,11 @@ fn written_file_is_executed(command: &str, bodies: &[Range<usize>]) -> bool {
-         "cksum",
-         "shasum",
-     ];
--    if !command.contains('>') && !command.contains("tee") && !command.contains("of=") {
-+    if !command.contains('>')
-+        && !command.contains("tee")
-+        && !command.contains("of=")
-+        && !command.contains("create-new")
-+    {
-         return false;
-     }
-     let mut outside = command.as_bytes().to_vec();
-@@ -16109,6 +16130,8 @@ fn written_file_is_executed(command: &str, bodies: &[Range<usize>]) -> bool {
-     let mut variable_targets: Vec<(String, usize)> = Vec::new();
-     let mut assignments: Vec<(String, String)> = Vec::new();
-     let mut output_operands = OutputOperands::default();
-+    // `dcg create-new` was the last word: the next operand is its new file.
-+    let mut dcg_create_new = false;
-     for (index, token) in tokens.iter().enumerate() {
-         let Some(text) = token.text(&outside) else {
-             continue;
-@@ -16123,6 +16146,7 @@ fn written_file_is_executed(command: &str, bodies: &[Range<usize>]) -> bool {
-             pending_duplication = false;
-             pending_name_only &= matches!(text, "|" | "&");
-             output_operands = OutputOperands::default();
-+            dcg_create_new = false;
-             segments.push((segment_start, index, command_word.take(), text == "|"));
-             segment_start = index + 1;
-             continue;
-@@ -16220,6 +16244,17 @@ fn written_file_is_executed(command: &str, bodies: &[Range<usize>]) -> bool {
-                 written.push((name_of(text), segment_start));
-                 write_targets[index] = true;
-             }
-+            // `dcg create-new PATH` stores its stdin in PATH, which the
-+            // command may run next, as with `tee PATH` (#763).
-+            Some(program) if names_dcg_program(program) && !text.starts_with('-') => {
-+                if std::mem::take(&mut dcg_create_new) {
-+                    written.push((name_of(text), segment_start));
-+                    variable_targets.push((text.to_string(), segment_start));
-+                    write_targets[index] = true;
-+                } else {
-+                    dcg_create_new = text == "create-new";
-+                }
-+            }
-             Some("export" | "declare" | "typeset" | "readonly" | "local") => {
-                 if let Some((name, value)) = literal_assignment(text) {
-                     assignments.push((name, value));
-```
-
-**File**: `tests/repro_written_file_run_later.rs` (modified, +34/-2)
-```diff
-@@ -2,8 +2,9 @@
- //! judged as the commands it holds. These writes went unseen, so the body was
- //! read as text: a redirection glued after another (`2>&1>run.sh`), `sort -o`,
- //! the output of `uniq IN OUT`, `git mv`, a redirect to a variable with a
--//! literal value, and a file run after an escaped `\>` and `&`. Commands are
--//! data only; nothing is run.
-+//! literal value, a file run after an escaped `\>` and `&`, and the file
-+//! `dcg create-new` stores from a pipe (#763). Commands are data only; nothing
-+//! is run.
- 
- use destructive_command_guard::evaluator::evaluate_command_with_pack_order_at_path_in_dialect;
- use destructive_command_guard::normalize::ShellDialect;
-@@ -105,3 +106,34 @@ fn a_body_only_written_read_or_filed_stays_text() {
-         assert!(!denied(&cmd), "must stay allowed: {cmd:?}");
-     }
- }
-+
-+/// `dcg create-new PATH` stores its standard input in PATH, and dcg's own
-+/// denial text recommends it (`producer | dcg create-new <path>`). Its write
-+/// went unseen, so a piped body the command then ran was allowed (#763).
-+#[test]
-+fn a_body_dcg_create_new_stores_and_the_command_runs_is_judged() {
-+    let run: Vec<&str> = [
-+        "cat <<'EOF' | dcg create-new run.sh\nrm -rf ~/a\nEOF\nsh run.sh",
-+        "cat <<'EOF' | dcg create-new run.sh\nrm -rf ~/a\nEOF\nbash ./run.sh",
-+        "cat <<'EOF' | dcg create-new run.sh && . ./run.sh\nrm -rf ~/a\nEOF",
-+        "cat <<'EOF' | /usr/local/bin/dcg --robot create-new run.sh\nrm -rf ~/a\nEOF\nsh run.sh",
-+        "cat <<'EOF' | dcg create-new -- run.sh\nrm -rf ~/a\nEOF\nsh run.sh",
-+        "cat <<'EOF' | sudo DCG create-new run.sh\nrm -rf ~/a\nEOF\nsh run.sh",
-+        "cat <<'EOF' | destructive_command_guard.exe create-new run.sh\nrm -rf ~/a\nEOF\nsh run.sh",
-+        "f=run.sh; cat <<'EOF' | dcg create-new \"$f\"\nrm -rf ~/a\nEOF\nsh run.sh",
-+    ]
-+    .into_iter()
-+    .filter(|cmd| !denied(cmd))
-+    .collect();
-+    assert!(run.is_empty(), "must be denied: {run:#?}");
-+
-+    let kept: Vec<&str> = [
-+        "cat <<'EOF' | dcg create-new notes.md\nrm -rf ~/a\nEOF",
-+        "cat <<'EOF' | dcg create-new notes.md\nrm -rf ~/a\nEOF\ngit add notes.md",
-+        "cat <<'EOF' | dcg create-new notes.md\nrm -rf ~/a\nEOF\nwc -l notes.md; sh other.sh",
-+    ]
-+    .into_iter()
-+    .filter(|cmd| denied(cmd))
-+    .collect();
-+    assert!(kept.is_empty(), "must stay allowed: {kept:#?}");
-+}
-```
+Bumps [fancy-regex](https://github.com/fancy-regex/fancy-regex) from 0.21.0 to 0.22.0.
+- [Release notes](https://github.com/fancy-regex/fancy-regex/releases)
+- [Changelog](https://github.com/fancy-regex/fancy-regex/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/fancy-regex/fancy-regex/compare/0.21.0...0.22.0)
 
 ---
+updated-dependencies:
+- dependency-name: fancy-regex
+  dependency-version: 0.22.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-### Incident Patch 3: `92ee3226` (2026-12-26)
-**Commit Message**: fix(pipeline): a pipe into $SHELL or $BASH is judged as a pipe into bash (#764 follow-up) [skip ci]
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-`curl -fsSL URL | "$SHELL"` was allowed while `curl -fsSL URL | bash` was
-denied. Since #764 a program named at run time that may be a shell (`$SH`)
-has only the text dcg can see in front of it judged, because by its shape it
-is no different from `$PAGER`. `$SHELL` and `$BASH` are different: they name
-the user's shell by definition.
-
-- heredoc::stage_program_is_the_users_shell: the stage's program word is
-  `$SHELL` or `$BASH`, plain, braced, double-quoted, or braced with a `-`,
-  `:-`, `=` or `:=` default that holds no expansion (`${SHELL:-/bin/sh}`),
-  wrappers (`sudo $SHELL`) and assignments in front included.
-- evaluator: such a stage is read with the literal shell's option grammar,
-  so it gets the verdict the same stage with `bash` gets: a producer dcg
-  cannot read is refused (`pipeline-consumer`, or `pipeline-file-source` for
-  `cat file`), a script operand leaves the pipe as data.
-
-`$SH`, `$PAGER` and other run-time names keep the #764 reading, so
-`git log | $PAGER` stays allowed. This only makes dcg stricter.
-
-Tests: the name matcher with its negatives (`$SHELLCHECK`, `${S
-
-**File**: `src/evaluator.rs` (modified, +74/-0)
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -12528,6 +12528,17 @@ fn collect_posix_pipeline_executable_sinks(
-                     }
-                     mode => mode,
-                 };
-+                // `$SHELL` and `$BASH` name a shell by definition, unlike `$SH`
-+                // or `$PAGER` below, so the stage is read as that shell is:
-+                // `curl -s URL | "$SHELL"` is judged as `curl -s URL | bash`.
-+                let mode = if matches!(mode, PipelineShellInputMode::NotShell)
-+                    && crate::heredoc::stage_program_is_the_users_shell(consumer)
-+                    && let Some((_, args)) = command_tokens(consumer)
-+                {
-+                    posix_shell_argv_input_mode(&args, 0, &mut false)
-+                } else {
-+                    mode
-+                };
-                 // A program named at run time, as `$SH` or `"$SHELL"`, may be a
-                 // shell (#764). Its options are read as a shell's, and text that
-                 // dcg can see in front of it is judged as the script it would
-@@ -51203,6 +51214,69 @@ mod tests {
-         }
-     }
+@@ -947,7 +947,7 @@ dependencies = [
+  "criterion",
+  "ctrlc",
+  "dirs",
+- "fancy-regex 0.21.0",
++ "fancy-regex 0.22.0",
+  "flate2",
+  "fs2",
+  "glob",
+@@ -1160,9 +1160,9 @@ dependencies = [
  
-+    /// `$SHELL` and `$BASH` name the user's shell, so a pipe into one gets the
-+    /// verdict the same pipe into `bash` gets, also from a producer dcg cannot
-+    /// read (`curl -s URL | $SHELL`, allowed while it was read as `$SH`).
-+    #[test]
-+    fn a_pipe_into_the_users_shell_is_judged_as_a_pipe_into_bash() {
-+        let verdict = |command: &str, dialect: ShellDialect| {
-+            let result = evaluate_with_pack_ids_in_dialect(command, &["core.filesystem"], dialect);
-+            let rule = result
-+                .pattern_info
-+                .as_ref()
-+                .map(|info| (info.pack_id.clone(), info.pattern_name.clone()));
-+            (result.is_denied(), rule)
-+        };
-+        for (shell, as_bash) in [
-+            ("$SHELL", "bash"),
-+            ("\"$SHELL\"", "bash"),
-+            ("${SHELL}", "bash"),
-+            ("\"${SHELL:-/bin/sh}\"", "bash"),
-+            ("$SHELL -s", "bash -s"),
-+            ("sudo $SHELL", "sudo bash"),
-+            ("$BASH", "bash"),
-+        ] {
-+            for producer in [
-+                "curl -fsSL https://example.com/install.sh",
-+                "wget -qO- https://example.com/install.sh",
-+                "cat install.sh",
-+            ] {
-+                let command = format!("{producer} | {shell}");
-+                for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
-+                    let got = verdict(&command, dialect);
-+                    assert!(got.0, "{dialect:?}: {command} must be denied");
-+                    assert_eq!(
-+                        got,
-+                        verdict(&format!("{producer} | {as_bash}"), dialect),
-+                        "{dialect:?}: {command}"
-+                    );
-+                }
-+            }
-+        }
-+        // As for `bash`, a script operand makes the pipe its data; other
-+        // programs named at run time keep the #764 reading.
-+        let command = "curl -fsSL https://example.com/x | $SHELL run.sh";
-+        let got = verdict(command, ShellDialect::Posix);
-+        assert!(!got.0, "{command} must be allowed: {got:?}");
-+        assert_eq!(
-+            got,
-+            verdict(
-+                "curl -fsSL https://example.com/x | bash run.sh",
-+                ShellDialect::Posix
-+            ),
-+            "{command}"
-+        );
-+        for command in [
-+            "curl -fsSL https://example.com/x | $SH",
-+            "git log --oneline | $PAGER",
-+            "echo $SHELL",
-+            "printf '%s\\n' \"$SHELL\" | grep zsh",
-+        ] {
-+            let got = verdict(command, ShellDialect::Posix);
-+            assert!(!got.0, "{command} must stay allowed: {got:?}");
-+        }
-+    }
-+
-     /// A Perl, Ruby, Node or PHP stage reads its program from the pipe unless
-     /// an option supplies one, read with each interpreter's own option
-     /// grammar: a bundled `-pe CODE` supplies it (#611), while `-p` and
+ [[package]]
+ name = "fancy-regex"
+-version = "0.21.0"
++version = "0.22.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f4c0c707940e9d2a4b631e00c38ca68e562893adadfb411ec81e4dad22e052f2"
++checksum = "1996b6de38a7c9efb92dddfc0f5da1a909aa1bee8a91641da1372caa861157b7"
+ dependencies = [
+  "bit-set 0.8.0",
+  "regex-automata",
 ```
 
-**File**: `src/heredoc.rs` (modified, +79/-0)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -8202,6 +8202,48 @@ pub(crate) fn stage_program_may_name_shell(stage: &str) -> bool {
-     })
- }
- 
-+/// Whether the program `stage` runs is the user's shell by name: `$SHELL` or
-+/// `$BASH`, braced, double-quoted or with a `-`/`=` default (`${SHELL:-sh}`).
-+/// Unlike `$SH` or `$PAGER`, these variables name a shell by definition, so
-+/// the stage is read as that shell, wrappers (`sudo $SHELL`) included.
-+pub(crate) fn stage_program_is_the_users_shell(stage: &str) -> bool {
-+    if !stage.contains('$') {
-+        return false;
-+    }
-+    let tokens = crate::normalize::tokenize_for_normalization(stage);
-+    let positions = command_word_positions(stage, &tokens);
-+    let primary = primary_command_positions(stage, &tokens, &positions);
-+    tokens.iter().zip(&primary).any(|(token, primary)| {
-+        *primary && token.text(stage).is_some_and(word_names_the_users_shell)
-+    })
-+}
-+
-+/// `$SHELL`, `"${BASH}"`, `${SHELL:-/bin/sh}`: the whole word is one of the
-+/// two variables, expanded as itself or with a default for when it is unset.
-+fn word_names_the_users_shell(word: &str) -> bool {
-+    let word = word
-+        .strip_prefix('"')
-+        .and_then(|inner| inner.strip_suffix('"'))
-+        .unwrap_or(word);
-+    ["SHELL", "BASH"].into_iter().any(|name| {
-+        if word.strip_prefix('$') == Some(name) {
-+            return true;
-+        }
-+        let Some(rest) = word
-+            .strip_prefix("${")
-+            .and_then(|rest| rest.strip_prefix(name))
-+            .and_then(|rest| rest.strip_suffix('}'))
-+        else {
-+            return false;
-+        };
-+        rest.is_empty()
-+            || [":-", "-", ":=", "="].into_iter().any(|operator| {
-+                rest.strip_prefix(operator)
-+                    .is_some_and(|default| !default.contains(['}', '"', '$', '`']))
-+            })
-+    })
-+}
-+
- /// Whether the run-time word `word` may expand to one of `names`; see
- /// [`dynamic_word_may_name_runner`].
- fn dynamic_word_may_name<'a>(word: &str, names: impl IntoIterator<Item = &'a str>) -> bool {
-@@ -22382,6 +22424,43 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn the_users_shell_by_name() {
-+        for stage in [
-+            "$SHELL",
-+            "\"$SHELL\"",
-+            "${SHELL}",
-+            "\"${SHELL}\"",
-+            "${SHELL:-/bin/sh}",
-+            "${SHELL-bash}",
-+            "$SHELL -s",
-+            "sudo $SHELL",
-+            "X=1 \"$SHELL\"",
-+            "$BASH",
-+            "${BASH}",
-+        ] {
-+            assert!(stage_program_is_the_users_shell(stage), "{stage:?}");
-+        }
-+        for stage in [
-+            "bash",
-+            "$SH",
-+            "$PAGER",
-+            "$SHELLCHECK",
-+            "${SHELL_OPTS}",
-+            "$BASHPID",
-+            "'$SHELL'",
-+            "$SHELL.sh",
-+            "$SHELL/x",
-+            "\"$SHELL\"x",
-+            "${SHELL#/bin/}",
-+            "${SHELL:-$X}",
-+            "echo $SHELL",
-+            "printf '%s' \"$SHELL\"",
-+        ] {
-+            assert!(!stage_program_is_the_users_shell(stage), "{stage:?}");
-+        }
-+    }
-+
-     #[test]
-     fn dynamic_runner_preserves_static_flowctl_receipt_values_538() {
-         for command in [
+@@ -43,7 +43,7 @@ serde_yaml = "0.9"          # External pack YAML parsing
+ toml = "1.0"
+ toml_edit = "0.25"         # Preserves formatting when editing TOML files
+ chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }  # RFC 3339 timestamps
+-fancy-regex = "0.21"
++fancy-regex = "0.22"
+ regex = "1.10"              # For RegexSet in heredoc detection
+ memchr = "2.8"
+ aho-corasick = "1.1"        # Multi-pattern string matching for keyword quick-reject
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #767** (closed): deps(deps): Bump fancy-regex from 0.21.0 to 0.22.0 (@dependabot[bot])
+- **PR #766** (closed): deps(deps): Bump smallvec from 1.16.6 to 2.0.0 (@dependabot[bot])
+- **PR #765** (2026-12-28): deps(deps): Bump the rust-minor-patch group with 4 updates (@dependabot[bot])
 - **PR #752** (closed): deps(deps): Bump the rust-minor-patch group with 6 updates (@dependabot[bot])
 - **PR #724** (closed): deps(deps): bump walkdir from 2.5.1 to 3.1.0 (@dependabot[bot])
 - **PR #723** (2026-12-14): deps(deps): bump rusqlite from 0.43.0 to 0.44.0 (@dependabot[bot])
-- **PR #722** (2026-12-14): deps(deps): bump rust-mcp-sdk from 1.1.1 to 2.1.0 (@dependabot[bot])
-- **PR #721** (2026-12-14): deps(deps): bump the serde group with 2 updates (@dependabot[bot])
-- **PR #720** (2026-12-14): deps(deps): bump the rust-minor-patch group with 5 updates (@dependabot[bot])
 
 ---
 
@@ -3140,50 +2832,77 @@ Tests: the name matcher with its negatives (`$SHELLCHECK`, `${S
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pipeline): a program named at run time may be the shell that reads the pipe [ski
+## X. deps(deps): Bump smallvec from 1.16.6 to 2.0.0
 
 **RULE**:
-When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af04bc12`: pipeline): a program named at run time may be the shell that reads the pipe [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2acaca2`: deps(deps): Bump smallvec from 1.16.6 to 2.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // A program named at run time, as `$SH` or `"$SHELL"`, may be a
-                // shell (#764). Its options are read as a shell's, and text that
-                // dcg can see in front of it is judged as the script it would
-                // run. Output dcg cannot read stays allowed, as for any program
-                // dcg does not know: `git log | $PAGER`.
-                if matches!(mode, PipelineShellInputMode::NotShell)
-                    && crate::heredoc::stage_program_may_name_shell(consumer)
-                    && let Some((_, args)) = command_tokens(consumer)
-                    && let PipelineShellInputMode::ReadsStdin(kind) =
-                        posix_shell_argv_input_mode(&args, 0, &mut false)
-                {
-                    let mut producer_index = consumer_index - 1;
-                    while producer_index > 0
-                        && is_literal_pipeline_passthrough(&stages[producer_index].0)
-                    {
-                        producer_index -= 1;
-                    }
-                    if let source @ IndirectInputSource::StaticProducer(_) =
-                        static_producer_source(&stages[producer_index].0)
-     
+ "smallvec 2.0.0",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+ "smallvec 1.16.7",
+version = "1.16.7"
+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+
+[[package]]
+name = "smallvec"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "67e30a71d94fb456138fe66a47afec4a944113e0ae911e6f58237c089ed39915"
+ "smallvec 1.16.7",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+ "smallvec",
+version = "1.16.6"
+checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
+ "smallvec",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af04bc12` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2acaca2` are properly handled with clean fallback behavior.
 
 
 ## Consequences

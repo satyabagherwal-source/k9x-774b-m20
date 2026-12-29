@@ -22613,3 +22613,8 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b1c09ff5` | Multi-dimensional audit evidence | 2026-12-29T13:18:09.380Z |
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `42dbcb0e` | Multi-dimensional audit evidence | 2026-12-29T13:39:27.560Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `9b82122c` | Multi-dimensional audit evidence | 2026-12-29T13:39:41.202Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `d2acaca2` | Multi-dimensional audit evidence | 2026-12-29T13:54:06.999Z |
+| `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `740ddd53` | Multi-dimensional audit evidence | 2026-12-29T13:54:07.420Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `4ee95958` | Multi-dimensional audit evidence | 2026-12-29T13:54:15.596Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `389010e6` | Multi-dimensional audit evidence | 2026-12-29T13:54:20.057Z |
+| `learn-dom-d-616131b8` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T13:55:04.582Z |
