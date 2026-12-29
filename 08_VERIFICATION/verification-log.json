@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-76AL",
-    "timestamp": "2026-12-27T00:05:14.013Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "5cd3447ae6b40d1beeb48c86093829aa36507ac22884758c6fd169ec14d7720a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-RGX6",
-    "timestamp": "2026-12-27T00:21:00.906Z",
-    "repository": "google/electra-base-discriminator",
-    "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "1732846dcf45fc4ccc35fe7032a29cb89c7337303bbee4e0e126518ef204b71f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-RPWJ",
-    "timestamp": "2026-12-27T00:21:12.547Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "5a36313c027579a54f3c814db90325c3c72cbd3b14a0a642521b3c86284780a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-C8MZ",
-    "timestamp": "2026-12-27T00:37:09.947Z",
-    "repository": "google-bert/bert-base-uncased",
-    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "0e0cb329267a0765db8d9a6d0e08b2cac30c012aeeb758e19d433351ba8ea9d5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-U9EG",
-    "timestamp": "2026-12-27T00:51:10.744Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "6063d35817de1dab958001f009c0fefc43afd50a20b094521736d9221eb5986f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-BKWJ",
     "timestamp": "2026-12-27T01:04:38.803Z",
     "repository": "Qwen/Qwen3-0.6B",
@@ -7492,6 +7417,81 @@
     "contentHash": "dd29764142bd8a2a5adb950652c8ffd7bdbe1c21aec0ef86c81aa3593fdf3b0a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-75SJ",
+    "timestamp": "2026-12-29T18:48:18.451Z",
+    "repository": "inclusionAI/Agent-Venus-35BA3B",
+    "learningId": "learn-huggingface-inclusionai-agent-venus-35ba3b",
+    "contentHash": "daee2a0e4d8f6aefe7b3c6b482b813b7788f77a5f95814451facce4b84c1a275",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-7B5V",
+    "timestamp": "2026-12-29T18:48:25.411Z",
+    "repository": "vitejs/vite",
+    "learningId": "learn-github-vitejs-vite",
+    "contentHash": "3ceabe8d4ed0897eb0bb5775f45d0ff316848c339da67564d803cd2ae976c627",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-7FW6",
+    "timestamp": "2026-12-29T18:48:31.542Z",
+    "repository": "okteto/okteto",
+    "learningId": "learn-github-okteto-okteto",
+    "contentHash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-7JD8",
+    "timestamp": "2026-12-29T18:48:36.044Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-7KDP",
+    "timestamp": "2026-12-29T18:48:37.357Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

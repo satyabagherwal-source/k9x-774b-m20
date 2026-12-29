@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T18:28:56.389Z",
+  "last_updated": "2026-12-29T18:49:31.949Z",
   "directives": [
     {
       "id": "CD-001",
@@ -203604,6 +203604,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-29",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-8LZC",
+      "directive_title": "docs(guide/migration): explain how to replace `experimentalMinChunkSize`",
+      "source_repo": "vitejs-vite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8LZC-docs-guide-migration-explain-how-to-replace-experimentalminchunksize.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-7GC3",
+      "directive_title": "expand okteto.dev in every Dockerfile image reference",
+      "source_repo": "okteto/okteto",
+      "source_commit": "1c74ba3c",
+      "staged_file": "11_INBOX/candidate-directives/CD-7GC3-expand-okteto-dev-in-every-dockerfile-image-reference.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-7JU9",
+      "directive_title": "Suspend instead of blocking on an unanswered human-in-the-loop question",
+      "source_repo": "langchain4j/langchain4j",
+      "source_commit": "96ec4f56",
+      "staged_file": "11_INBOX/candidate-directives/CD-7JU9-suspend-instead-of-blocking-on-an-unanswered-human-in-the-loop-question.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A8CC0E",
+      "directive_title": "docs(guide/migration): explain how to replace `experimentalMinChunkSize`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vitejs-vite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A8CC0E-docs-guide-migration-explain-how-to-repl.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-8QI5",
+      "directive_title": "build): expand okteto.dev in every Dockerfile image reference",
+      "source_repo": "okteto-okteto-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8QI5-build-expand-okteto-dev-in-every-dockerfile-image-reference.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "I"
     }
   ]
 }

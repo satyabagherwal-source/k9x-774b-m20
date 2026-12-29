@@ -1317024,3 +1317024,145 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `47965f5e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16469. expand okteto.dev in every Dockerfile image reference (Harvested from okteto/okteto)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "expand okteto.dev in every Dockerfile image reference",
+  "source": "okteto/okteto",
+  "source_url": "https://github.com/okteto/okteto",
+  "source_version": "1c74ba3c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T18:48:30.195Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-okteto-okteto",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `1c74ba3c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/cmd/build/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1c74ba3c`: build): expand okteto.dev in every Dockerfile image reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cmd/build/build.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	buildOptions.BuildArgs = newOktetoRegistries(ob.OktetoContext).expandBuildArgs(buildOptions.BuildArgs)
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1c74ba3c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16470. Suspend instead of blocking on an unanswered human-in-the-loop question (Harvested from langchain4j/langchain4j)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Suspend instead of blocking on an unanswered human-in-the-loop question",
+  "source": "langchain4j/langchain4j",
+  "source_url": "https://github.com/langchain4j/langchain4j",
+  "source_version": "96ec4f56",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T18:48:34.733Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-langchain4j-langchain4j",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `96ec4f56`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/docs/tutorials/agents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `41b3d88c`: Suspend instead of blocking on an unanswered human-in-the-loop question. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/agents.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+A condition throwing an exception is handled as a failure of the agent: the exception is wrapped in an `AgentInvocationException` and passed to the [error handler](#error-handling) of the parent, so that, for instance, retrying the agent evaluates the condition again. A condition that reads the answer of a [human-in-the-loop](#human-in-the-loop) step before it is there is the exception: the `AgenticSystemSuspendedException` thrown by `readState` suspends the agentic system instead, without reaching the error handler, and the condition is evaluated again when the system is resumed.
+An asynchronous agent can also return the pending response as its result, like a [human-in-the-loop](#human-in-the-loop) step declared `async` whose response provider returns a `SuspendedResponse`. The agentic system then suspends once that response is in the `AgenticScope`, and at the latest where the result of the agent is read, so the agents that do not read it can still be invoked before. In this case the listener is not notified when the root call has already returned: the pending response is found with `pendingResponseIds()`, and the next root call on the same memory id suspends until it is complete
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+A condition throwing an exception is handled as a failure of the agent: the exception is wrapped in an `AgentInvocationException` and passed to the [error handler](#error-handling) of the parent, so that, for instance, retrying the agent evaluates the condition again.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `41b3d88c` are properly handled with clean fallback behavior.

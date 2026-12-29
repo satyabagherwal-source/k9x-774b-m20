@@ -25315,5 +25315,17 @@
     "qualityScore": 3675,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-29T18:23:52.639Z"
+  },
+  {
+    "name": "inclusionAI/Agent-Venus-35BA3B",
+    "fullName": "inclusionAI/Agent-Venus-35BA3B",
+    "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: inclusionAI/Agent-Venus-35BA3B (291 likes, 7776 downloads)",
+    "likes": 291,
+    "downloads": 7776,
+    "qualityScore": 4910,
+    "discoveredAt": "2026-12-29T18:46:03.299Z"
   }
 ]

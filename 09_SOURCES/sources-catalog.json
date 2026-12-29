@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "5aef551f",
+    "sourceVersion": "856cf9f7",
     "license": "Apache-2.0",
-    "contentHash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
-    "lastHarvestedAt": "2026-12-29T17:36:14.046Z",
+    "contentHash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
+    "lastHarvestedAt": "2026-12-29T18:48:37.364Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "919a4992",
+    "sourceVersion": "1c74ba3c",
     "license": "Apache-2.0",
-    "contentHash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
-    "lastHarvestedAt": "2026-12-25T08:38:18.038Z",
+    "contentHash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
+    "lastHarvestedAt": "2026-12-29T18:48:31.550Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "957ea920",
+    "sourceVersion": "96ec4f56",
     "license": "Apache-2.0",
-    "contentHash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
-    "lastHarvestedAt": "2026-12-26T15:36:44.215Z",
+    "contentHash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
+    "lastHarvestedAt": "2026-12-29T18:48:36.052Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -9993,10 +9993,10 @@
     "repository": "vitejs/vite",
     "platform": "github",
     "sourceUrl": "https://github.com/vitejs/vite",
-    "sourceVersion": "52ae00d4",
+    "sourceVersion": "744c1c3c",
     "license": "MIT",
-    "contentHash": "a12a64dd81fdaf9d58a916a94da8c9655ef6fb64c806cd1d6f1ffb458cd4d728",
-    "lastHarvestedAt": "2026-12-21T16:51:24.622Z",
+    "contentHash": "3ceabe8d4ed0897eb0bb5775f45d0ff316848c339da67564d803cd2ae976c627",
+    "lastHarvestedAt": "2026-12-29T18:48:25.418Z",
     "learningId": "learn-github-vitejs-vite"
   },
   "keyboardkit-keyboardkit": {
@@ -15728,5 +15728,15 @@
     "contentHash": "9acaa152b9b3d82161910cff372055f2ab08d32ab3edc5d3dadb09f9d37f3963",
     "lastHarvestedAt": "2026-12-29T18:27:40.743Z",
     "learningId": "learn-github-vapi-network-vapi-network"
+  },
+  "hf-inclusionai-agent-venus-35ba3b": {
+    "repository": "inclusionAI/Agent-Venus-35BA3B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+    "sourceVersion": "hf-inclusionai-agent-venus-35ba3b",
+    "license": "Open-Source",
+    "contentHash": "daee2a0e4d8f6aefe7b3c6b482b813b7788f77a5f95814451facce4b84c1a275",
+    "lastHarvestedAt": "2026-12-29T18:48:18.458Z",
+    "learningId": "learn-huggingface-inclusionai-agent-venus-35ba3b"
   }
 }

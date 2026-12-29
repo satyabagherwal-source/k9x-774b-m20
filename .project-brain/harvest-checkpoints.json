@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T18:27:58.474Z",
+  "last_updated": "2026-12-29T18:48:37.378Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
-      "verified_at": "2026-12-29T17:36:14.060Z",
+      "content_hash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
+      "verified_at": "2026-12-29T18:48:37.377Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T17:36:14.060Z"
+      "last_updated": "2026-12-29T18:48:37.377Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5316,14 +5316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-okteto-okteto",
-      "content_hash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
-      "verified_at": "2026-12-25T08:38:18.051Z",
+      "content_hash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
+      "verified_at": "2026-12-29T18:48:31.562Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T08:38:18.051Z"
+      "last_updated": "2026-12-29T18:48:31.562Z"
     },
     "supervc-stack/VectorChord": {
       "repository": "supervc-stack/VectorChord",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
-      "verified_at": "2026-12-26T15:36:44.226Z",
+      "content_hash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
+      "verified_at": "2026-12-29T18:48:36.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T15:36:44.226Z"
+      "last_updated": "2026-12-29T18:48:36.064Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -15036,14 +15036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitejs-vite",
-      "content_hash": "a12a64dd81fdaf9d58a916a94da8c9655ef6fb64c806cd1d6f1ffb458cd4d728",
-      "verified_at": "2026-12-21T16:51:24.631Z",
+      "content_hash": "3ceabe8d4ed0897eb0bb5775f45d0ff316848c339da67564d803cd2ae976c627",
+      "verified_at": "2026-12-29T18:48:25.629Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:51:24.631Z"
+      "last_updated": "2026-12-29T18:48:25.629Z"
     },
     "KeyboardKit/KeyboardKit": {
       "repository": "KeyboardKit/KeyboardKit",
@@ -23804,6 +23804,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T18:27:40.758Z"
+    },
+    "inclusionAI/Agent-Venus-35BA3B": {
+      "repository": "inclusionAI/Agent-Venus-35BA3B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-inclusionai-agent-venus-35ba3b",
+      "content_hash": "daee2a0e4d8f6aefe7b3c6b482b813b7788f77a5f95814451facce4b84c1a275",
+      "verified_at": "2026-12-29T18:48:18.471Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T18:48:18.471Z"
     }
   },
   "repos": {

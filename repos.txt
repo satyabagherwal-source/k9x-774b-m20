@@ -6302,3 +6302,7 @@ https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k
 # --- Automatically Discovered by AI Scout Engine [2026-12-29T18:27:31.681Z] ---
 # [AI-AGENTS] vAPI-Network/vapi-network (3675 score) - Open-source client for AI agents on vAPI: post tasks, do work and get paid from 
 https://github.com/vAPI-Network/vapi-network
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-29T18:48:11.297Z] ---
+# [HUGGINGFACE-AI-MODELS] inclusionAI/Agent-Venus-35BA3B (4910 score) - Verified Hugging Face Model: inclusionAI/Agent-Venus-35BA3B (291 likes, 7776 dow
+https://huggingface.co/inclusionAI/Agent-Venus-35BA3B

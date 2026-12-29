@@ -22657,3 +22657,9 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `3e7e36d6` | Multi-dimensional audit evidence | 2026-12-29T18:27:53.297Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `12aeae8a` | Multi-dimensional audit evidence | 2026-12-29T18:27:58.458Z |
 | `learn-dom-l-15fe052c` | `project://skyhook-io-radar` | `3e7e36d6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | 2026-12-29T18:28:54.298Z |
+| `learn-huggingface-inclusionai-agent-venus-35ba3b` | `https://huggingface.co/inclusionAI/Agent-Venus-35BA3B` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-29T18:48:18.458Z |
+| `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `744c1c3c` | Multi-dimensional audit evidence | 2026-12-29T18:48:25.418Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `1c74ba3c` | Multi-dimensional audit evidence | 2026-12-29T18:48:31.550Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `96ec4f56` | Multi-dimensional audit evidence | 2026-12-29T18:48:36.052Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `856cf9f7` | Multi-dimensional audit evidence | 2026-12-29T18:48:37.364Z |
+| `learn-dom-d-3e4c95be` | `project://hf-inclusionai-agent-venus-35ba3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-inclusionai-agent-venus-35ba3b-learnings.md` | 2026-12-29T18:49:20.726Z |

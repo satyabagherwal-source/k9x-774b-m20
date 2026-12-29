@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T18:28:03.098Z",
-    "lastVerified": "2026-12-29T18:28:03.098Z",
+    "lastChecked": "2026-12-29T18:48:41.385Z",
+    "lastVerified": "2026-12-29T18:48:41.385Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -310,14 +310,14 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T17:36:11.558Z",
-    "lastVerified": "2026-12-29T17:36:11.558Z",
+    "lastChecked": "2026-12-29T18:48:35.937Z",
+    "lastVerified": "2026-12-29T18:48:35.937Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1680,22 +1680,21 @@
     "revisionIdentifier": "7fb3d119"
   },
   "langchain4j-langchain4j": {
-    "name": "langchain4j",
+    "name": "langchain4j/langchain4j",
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-28T05:22:13.197Z",
-    "lastVerified": "2026-12-28T05:22:13.197Z",
+    "lastChecked": "2026-12-29T18:48:33.515Z",
+    "lastVerified": "2026-12-29T18:48:33.515Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
+    "contentHash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "957ea920"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB/FalkorDB",
@@ -1914,9 +1913,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2026-12-29T09:21:27.697Z",
+    "lastChecked": "2026-12-29T18:48:27.650Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2026-12-29T09:21:27.697Z"
+    "lastVerified": "2026-12-29T18:48:27.650Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3173,11 +3172,21 @@
     "lastVerified": "2026-12-26T23:19:36.543Z"
   },
   "okteto-okteto": {
-    "name": "okteto",
+    "name": "okteto/okteto",
     "officialUrl": "https://github.com/okteto/okteto",
-    "lastChecked": "2026-12-28T08:39:28.552Z",
-    "revisionIdentifier": "919a4992",
-    "lastVerified": "2026-12-28T08:39:28.552Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T18:48:28.926Z",
+    "lastVerified": "2026-12-29T18:48:28.926Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-okteto-okteto",
+    "contentHash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
@@ -10965,5 +10974,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-inclusionai-agent-venus-35ba3b": {
+    "name": "inclusionAI/Agent-Venus-35BA3B",
+    "officialUrl": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-29T18:48:16.989Z",
+    "lastVerified": "2026-12-29T18:48:16.989Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-agent-venus-35ba3b",
+    "contentHash": "daee2a0e4d8f6aefe7b3c6b482b813b7788f77a5f95814451facce4b84c1a275",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "vitejs-vite": {
+    "name": "vitejs/vite",
+    "officialUrl": "https://github.com/vitejs/vite",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-29T18:48:24.096Z",
+    "lastVerified": "2026-12-29T18:48:24.096Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vitejs-vite",
+    "contentHash": "3ceabe8d4ed0897eb0bb5775f45d0ff316848c339da67564d803cd2ae976c627",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dodo-reach-hermes-desktop": {
+    "name": "hermes-desktop",
+    "officialUrl": "https://github.com/dodo-reach/hermes-desktop",
+    "lastChecked": "2026-12-29T18:48:22.171Z",
+    "revisionIdentifier": "3b772afa",
+    "lastVerified": "2026-12-29T18:48:22.171Z"
   }
 }

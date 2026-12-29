@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T18:28:58.100Z",
-  "total_verified_learnings": 9444,
+  "last_updated": "2026-12-29T18:49:33.013Z",
+  "total_verified_learnings": 9445,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42493,
+  "total_items": 42501,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218922,8 +218922,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "957ea920",
-      "content_hash": "20df8e071d2c2891f085391f3b52d8a096900eeeaf19238cd4533e408baeec90",
+      "source_version": "96ec4f56",
+      "content_hash": "b6af4ac8364f894b02ff74ae12f5f2ad37d71ac56263f350b53a0b7b8c10fcb5",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -219071,6 +219071,11 @@
           "number": 16067,
           "title": "GOAP dependency graph search cycle loop and boundary handling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16470,
+          "title": "Suspend instead of blocking on an unanswered human-in-the-loop question",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219078,7 +219083,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T15:36:43.657Z",
+      "verified_at": "2026-12-29T18:48:35.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219120,10 +219125,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "957ea920",
-      "content_hash": "5719ab11e26cf1a7217d4236e8ad5ecadc612d3f3869cdce59e837f035a6353e",
+      "source_version": "96ec4f56",
+      "content_hash": "5e34a2057d6dce65431cbbe36c7a86f295a23d86f332799c1292a881d4f9adc4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T15:36:45.160Z"
+      "persisted_at": "2026-12-29T18:48:37.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -239732,8 +239737,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "919a4992",
-      "content_hash": "35f2a4a20a2d35c23240c6ca7226ef1062e8599f5e760659519866197d09bbb0",
+      "source_version": "1c74ba3c",
+      "content_hash": "ae605d4deb4cf32d2775065b4110ae44d87d034fcc7f79530536548b288730e0",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -239831,6 +239836,11 @@
           "number": 15890,
           "title": "keep the baggage and the mirrors of the virtual services with the istio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16469,
+          "title": "expand okteto.dev in every Dockerfile image reference",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239838,7 +239848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T08:38:17.396Z",
+      "verified_at": "2026-12-29T18:48:30.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239880,10 +239890,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "919a4992",
-      "content_hash": "a7c1a3cd54fdf6334f26bdd5e9008568f3e2cd88f191d51c3a29290c177e64b8",
+      "source_version": "1c74ba3c",
+      "content_hash": "c375aa0513a3ded3cc012adc93303f442abb617138a21a559c7e1b168c5dfd1a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T08:38:19.060Z"
+      "persisted_at": "2026-12-29T18:48:32.732Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -239892,10 +239902,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "919a4992",
-      "content_hash": "44ddf0c7bbf34829fc389a6fcd08b5440b0e8bd7b09e4414b946d0d7d4494c54",
+      "source_version": "1c74ba3c",
+      "content_hash": "650ad2272f0aab8099a7170d45d3971d2a704969d71653cd12cdb3c2ff945cd2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T08:38:19.608Z"
+      "persisted_at": "2026-12-29T18:48:33.266Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -240098,8 +240108,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "5aef551f",
-      "content_hash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
+      "source_version": "856cf9f7",
+      "content_hash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241284,7 +241294,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T17:36:13.454Z",
+      "verified_at": "2026-12-29T18:48:36.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241387,9 +241397,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e5dcee45a9adeffa058a6cb4514fc139aaa78f10708618fa4f84c094c12ad33",
+      "content_hash": "81998016f62c12ccfa53f36613f8d99043dc3d42596c3b26dd6fb828cabcca1e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-25T08:38:31.485Z"
+      "persisted_at": "2026-12-29T18:49:32.481Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -241399,9 +241409,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "db5d3ac8de748407aa176bb898c0663375d52ed1d8316b3ce1d0e8f87535c509",
+      "content_hash": "1c0bd69ab1806773673156dd43a9b8571d4144f61a3d56e2f062a38f61f8862c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-25T08:38:31.958Z"
+      "persisted_at": "2026-12-29T18:49:33.013Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -243654,10 +243664,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5aef551f",
-      "content_hash": "426c43b5d994c5bacee5cadff208a97bb4fc108e5aaffd302d773a1b148a6d85",
+      "source_version": "856cf9f7",
+      "content_hash": "4d7828b24ade532afbcf7f3f93d993626444370efdd7033088b9e0d120421ff6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:36:15.135Z"
+      "persisted_at": "2026-12-29T18:48:37.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -292494,8 +292504,8 @@
       "slug": "vitejs-vite",
       "platform": "github",
       "source_url": "https://github.com/vitejs/vite",
-      "source_version": "52ae00d4",
-      "content_hash": "a12a64dd81fdaf9d58a916a94da8c9655ef6fb64c806cd1d6f1ffb458cd4d728",
+      "source_version": "744c1c3c",
+      "content_hash": "3ceabe8d4ed0897eb0bb5775f45d0ff316848c339da67564d803cd2ae976c627",
       "dossier_path": "07_PROJECT_LEARNING/vitejs-vite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitejs-vite-learnings.md",
       "promoted_rules": [
@@ -292535,7 +292545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T16:51:24.252Z",
+      "verified_at": "2026-12-29T18:48:24.790Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292589,10 +292599,10 @@
       "relative_path": "08_VERIFICATION/vitejs-vite-verification-protocol-empirical-defect-shield-for-vitejs-vite.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitejs/vite",
       "repository": "vitejs/vite",
-      "source_version": "52ae00d4",
-      "content_hash": "1dbae2fcd0ddfe728597e9f4996e7c3d41abcbe627c65429f8a31b2e4f080b44",
+      "source_version": "744c1c3c",
+      "content_hash": "203498837c8b7de92653f031a14c533e7782ca4ddaba017a6301a697b387f225",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:51:25.663Z"
+      "persisted_at": "2026-12-29T18:48:27.242Z"
     },
     "learn-github-tauri-apps-tauri": {
       "learning_id": "learn-github-tauri-apps-tauri",
@@ -292797,9 +292807,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitejs-vite-learnings",
       "repository": "vitejs-vite-learnings",
       "source_version": "HEAD",
-      "content_hash": "68867e1d2770c5e1460ed4f4decbae0be7745c533e746b57d81209923b0dcd08",
+      "content_hash": "b5d9a33e33aa47e002e11ff8d8ef16f939408a646fdec69389eff0bc4c52a68e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:51:41.031Z"
+      "persisted_at": "2026-12-29T18:49:27.239Z"
     },
     "candidate_directive-cli-accept-an-inherited-package-version-in-the-cargo-manifest": {
       "item_id": "candidate_directive-cli-accept-an-inherited-package-version-in-the-cargo-manifest",
@@ -368989,10 +368999,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vitejs-vite-architecture-intelligence-vitejs-vite-core-invariants.md",
       "title": "Architecture Intelligence: vitejs/vite Core Invariants",
       "repository": "vitejs/vite",
-      "source_version": "c126c33a",
-      "content_hash": "5524e339a4f0f8eed4a10fc483db013a0ec23e67d14eaec2b6a44ba86fb09ec1",
+      "source_version": "744c1c3c",
+      "content_hash": "2f9347486fce4dbe73f3d8232d4c8e22c5a488077de831b24e5909c192fa0fbe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T08:06:34.925Z"
+      "persisted_at": "2026-12-29T18:48:26.707Z"
     },
     "rule-10380": {
       "learning_id": "rule-10380",
@@ -369040,9 +369050,9 @@
       "title": "Architecture Intelligence: vitejs-vite-learnings Core Invariants",
       "repository": "vitejs-vite-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c4f25e4a75a9fe977be5caed9d8b931f42ba4ce1807eb09a56992bf62805976",
+      "content_hash": "caaac82290aad71a07675fa184e4de0f7130d5332f78c9e68abf15dba7dd4e53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T08:06:39.440Z"
+      "persisted_at": "2026-12-29T18:49:26.662Z"
     },
     "candidate_directive-java-upgrade-apache-httpclient-5-to-5-6-5": {
       "item_id": "candidate_directive-java-upgrade-apache-httpclient-5-to-5-6-5",
@@ -377716,10 +377726,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5aef551f",
-      "content_hash": "a583504fc0626a51f9ff120a67a18578f90d982cefa9c730a5393c0bd638b84a",
+      "source_version": "856cf9f7",
+      "content_hash": "ea5fd327accda2cd52c030d91dd3794c84bdc825fe6001faed18ef666465a415",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T17:36:15.742Z"
+      "persisted_at": "2026-12-29T18:48:38.417Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -599383,6 +599393,121 @@
       "content_hash": "e676f72601b1407323c72c554b5afaf268a8dfbea6bdacd7db9fa1d9c53e4ce0",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T18:28:56.389Z"
+    },
+    "learn-huggingface-inclusionai-agent-venus-35ba3b": {
+      "learning_id": "learn-huggingface-inclusionai-agent-venus-35ba3b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "inclusionAI/Agent-Venus-35BA3B",
+      "repository": "inclusionAI/Agent-Venus-35BA3B",
+      "slug": "hf-inclusionai-agent-venus-35ba3b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "source_version": "hf-inclusionai-agent-venus-35ba3b",
+      "content_hash": "daee2a0e4d8f6aefe7b3c6b482b813b7788f77a5f95814451facce4b84c1a275",
+      "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-agent-venus-35ba3b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-agent-venus-35ba3b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T18:48:17.794Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-inclusionai-agent-venus-35ba3b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-agent-venus-35ba3b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-agent-venus-35ba3b-research-knowledge-intelligence-inclusionai-ag.md",
+      "title": "Research & Knowledge Intelligence: inclusionAI/Agent-Venus-35BA3B Core Invariants",
+      "repository": "inclusionAI/Agent-Venus-35BA3B",
+      "source_version": "hf-inclusionai-agent-venus-35ba3b",
+      "content_hash": "0078d47959e710a4a7649938d60685abe54c6372044fb4238a29c2c8d3132e5c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T18:48:19.001Z"
+    },
+    "candidate_directive-docs-guide-migration-explain-how-to-replace-experimentalminchunksize": {
+      "item_id": "candidate_directive-docs-guide-migration-explain-how-to-replace-experimentalminchunksize",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8LZC-docs-guide-migration-explain-how-to-replace-experimentalminchunksize.md",
+      "title": "docs(guide/migration): explain how to replace `experimentalMinChunkSize`",
+      "repository": "vitejs-vite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f6319ff4a99e7736d1169b1a412039b507d04f39f278f4eef3d503b2cda89345",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T18:49:26.088Z"
+    },
+    "rule-16469": {
+      "learning_id": "rule-16469",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16469,
+      "title": "expand okteto.dev in every Dockerfile image reference",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "1c74ba3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T18:48:30.872Z"
+    },
+    "candidate_directive-expand-okteto-dev-in-every-dockerfile-image-reference": {
+      "item_id": "candidate_directive-expand-okteto-dev-in-every-dockerfile-image-reference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7GC3-expand-okteto-dev-in-every-dockerfile-image-reference.md",
+      "title": "expand okteto.dev in every Dockerfile image reference",
+      "repository": "okteto/okteto",
+      "source_version": "1c74ba3c",
+      "content_hash": "4818522d1dda69975652bc91e141788b2a2b1b1372e726bec038e6f95b6ffef2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T18:48:32.117Z"
+    },
+    "rule-16470": {
+      "learning_id": "rule-16470",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16470,
+      "title": "Suspend instead of blocking on an unanswered human-in-the-loop question",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "96ec4f56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T18:48:35.404Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-agent-venus-35ba3b-learnings-core": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-agent-venus-35ba3b-learnings-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-agent-venus-35ba3b-learnings-research-knowledge-intelligence-hf-i.md",
+      "title": "Research & Knowledge Intelligence: hf-inclusionai-agent-venus-35ba3b-learnings Core Invariants",
+      "repository": "hf-inclusionai-agent-venus-35ba3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76709fba91a01a593af0044797ab16627566e7054be5f19115b40a917b06ec29",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T18:49:21.600Z"
+    },
+    "candidate_directive-build-expand-okteto-dev-in-every-dockerfile-image-reference": {
+      "item_id": "candidate_directive-build-expand-okteto-dev-in-every-dockerfile-image-reference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8QI5-build-expand-okteto-dev-in-every-dockerfile-image-reference.md",
+      "title": "build): expand okteto.dev in every Dockerfile image reference",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "89f22fd481003ab5f0a08aa2c161c0fb0f9779487324ea5bc52788f436cfc032",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T18:49:31.949Z"
     }
   },
   "ai-builder-brain": {

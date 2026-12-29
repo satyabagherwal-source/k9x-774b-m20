@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T18:28:58.624Z",
+  "last_updated": "2026-12-29T18:49:33.481Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T14:18:46.180Z",
@@ -738,7 +738,7 @@
       "staged_for_review": 1
     },
     "okteto-okteto-learnings.md": {
-      "processed_at": "2026-12-25T08:38:28.996Z",
+      "processed_at": "2026-12-29T18:49:27.819Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1103,9 +1103,9 @@
       "staged_for_review": 1
     },
     "vitejs-vite-learnings.md": {
-      "processed_at": "2026-12-21T16:51:39.688Z",
+      "processed_at": "2026-12-29T18:49:22.216Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "milvus-io-milvus-learnings.md": {
       "processed_at": "2026-12-29T13:39:51.424Z",
@@ -5486,9 +5486,14 @@
       "processed_at": "2026-12-29T18:28:03.473Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-inclusionai-agent-venus-35ba3b-learnings.md": {
+      "processed_at": "2026-12-29T18:49:20.726Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 14649,
-  "total_canonical_promoted": 1276,
-  "total_staged_for_review": 10864
+  "total_dossiers_evaluated": 14652,
+  "total_canonical_promoted": 1277,
+  "total_staged_for_review": 10866
 }
