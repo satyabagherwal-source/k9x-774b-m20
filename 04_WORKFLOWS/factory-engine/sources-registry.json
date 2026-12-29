@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T13:00:46.326Z",
-    "lastVerified": "2026-12-29T13:00:46.326Z",
+    "lastChecked": "2026-12-29T14:18:45.777Z",
+    "lastVerified": "2026-12-29T14:18:45.777Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T13:54:23.857Z",
-    "lastVerified": "2026-12-29T13:54:23.857Z",
+    "lastChecked": "2026-12-29T14:18:45.794Z",
+    "lastVerified": "2026-12-29T14:18:45.794Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -499,9 +499,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-28T01:12:39.210Z",
+    "lastChecked": "2026-12-29T14:18:43.131Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-28T01:12:39.210Z"
+    "lastVerified": "2026-12-29T14:18:43.131Z"
   },
   "hf-baai-bge-small-en-v1.5": {
     "name": "BAAI/bge-small-en-v1.5",
@@ -713,8 +713,8 @@
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-29T04:51:32.645Z",
-    "lastVerified": "2026-12-29T04:51:32.645Z",
+    "lastChecked": "2026-12-29T14:18:40.565Z",
+    "lastVerified": "2026-12-29T14:18:40.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrispybacon-dev-dockflare",
@@ -2241,9 +2241,9 @@
   "nats-io-nats.go": {
     "name": "nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
-    "lastChecked": "2026-12-28T04:34:01.808Z",
+    "lastChecked": "2026-12-29T14:18:38.117Z",
     "revisionIdentifier": "bb9a25c9",
-    "lastVerified": "2026-12-28T04:34:01.808Z"
+    "lastVerified": "2026-12-29T14:18:38.117Z"
   },
   "authelia-authelia": {
     "name": "authelia/authelia",
@@ -5787,9 +5787,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-27T12:57:32.059Z",
+    "lastChecked": "2026-12-29T14:18:30.576Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-27T12:57:32.059Z"
+    "lastVerified": "2026-12-29T14:18:30.576Z"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -10559,5 +10559,19 @@
     "lastChecked": "2026-12-29T13:54:04.271Z",
     "revisionIdentifier": "d1f7b2b4",
     "lastVerified": "2026-12-29T13:54:04.271Z"
+  },
+  "digitalbazaar-jsonld.js": {
+    "name": "jsonld.js",
+    "officialUrl": "https://github.com/digitalbazaar/jsonld.js",
+    "lastChecked": "2026-12-29T14:18:33.138Z",
+    "revisionIdentifier": "7a93609e",
+    "lastVerified": "2026-12-29T14:18:33.138Z"
+  },
+  "jordansinger-swiftui-kit": {
+    "name": "SwiftUI-Kit",
+    "officialUrl": "https://github.com/jordansinger/SwiftUI-Kit",
+    "lastChecked": "2026-12-29T14:18:35.542Z",
+    "revisionIdentifier": "1211aa6b",
+    "lastVerified": "2026-12-29T14:18:35.542Z"
   }
 }

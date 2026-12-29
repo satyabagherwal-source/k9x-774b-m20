@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T13:55:07.520Z",
+  "last_updated": "2026-12-29T14:18:54.664Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f4c808bf16aacee1b11f2d4e7aab78125f44dda87b2ac09ba83c63a736f45cd",
+      "content_hash": "ff9a62c0b1d68d2c5ef4277cf67ddb25337ce9b61f8a9e0b7797d81d58fb2871",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:02:37.829Z"
+      "persisted_at": "2026-12-29T14:18:51.284Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e692abdc1d800f07569d38e1e3ef101eee96197451435b29d84d089f098b6d3b",
+      "content_hash": "764e6d916f79d40f763ece455564378783910861425a9571ff5f6b109b8a7370",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:02:38.265Z"
+      "persisted_at": "2026-12-29T14:18:51.743Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc33dfac02ed7787749f476863693b5fff712c8e61fe3196e3f91f47732e7735",
+      "content_hash": "0e8b283ce5ede9ec5d4659af32f8b180619762c512971077698fc0986e259b48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:02:38.643Z"
+      "persisted_at": "2026-12-29T14:18:52.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "34b24c44fe205a0d183f8c82cb722056fab5a78c004705e242d033a216f4d84f",
+      "content_hash": "9d4d2f01ebc4a1b2c64166e2098d55e225abe6522c5952a6d533275a9fdd104f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T13:39:56.927Z"
+      "persisted_at": "2026-12-29T14:18:47.663Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7d01ecf38981b597a176840d98f13d419a96d84f15e3159434b0d967ad6bbb4",
+      "content_hash": "f8e80c0830ec6535953545eabbc6b929c1e705d72f4781920f2b89ea52a214f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T13:39:57.370Z"
+      "persisted_at": "2026-12-29T14:18:48.114Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -223510,9 +223510,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "20fe76c4930b47691733e93ef0d5692eb9889a5926ef5d582993baf92ad6651b",
+      "content_hash": "86acf4462f1b954d0014d77a2e976cd68e333a7badc55757d45c495ebfabceb6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:17:28.737Z"
+      "persisted_at": "2026-12-29T14:18:54.216Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223522,9 +223522,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4592f36aef6161dc9c4d6270343ca9feed8a5f87f34aac14e28e3256a5a66af",
+      "content_hash": "a92b719a955fe9fedf402157351ee174ee391ed29e71ba05eb3547fd42f65eb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:17:29.192Z"
+      "persisted_at": "2026-12-29T14:18:54.664Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -487866,13 +487866,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y7VS-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KP03-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "48cc6fb057d4195c355927d1efd5bb857f1a2873a86ee66dcb692fd940bf1586",
+      "content_hash": "87924c5a77b9e7478c252b2ab8873acfe550357f68c91ca0c3ace12fe6f8736d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T10:17:28.169Z"
+      "persisted_at": "2026-12-29T14:18:53.716Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -584060,13 +584060,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6LJA-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJXT-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "38c12d0032617b044c75ae85f4e6604693c047a4d4316d67d0d6663276d38416",
+      "content_hash": "14b78bcb685bd53dd6b96bf485d01e81a71857202f30dbf727a39db4d68ee652",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T13:39:56.422Z"
+      "persisted_at": "2026-12-29T14:18:47.155Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -589117,13 +589117,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F4I6-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KMQ3-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb1b3fdd17349fd72dbba34665d1fbf9d7f1357239edea370e614976ccbbfdca",
+      "content_hash": "aa8d096ed4e6f64f198e4abc401ce887f0d8d761e78de0bb467cf92de1e2d505",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T10:02:37.330Z"
+      "persisted_at": "2026-12-29T14:18:50.764Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
