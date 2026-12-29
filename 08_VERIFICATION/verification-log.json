@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-HTP6",
-    "timestamp": "2026-12-26T18:37:35.514Z",
-    "repository": "openreplay/openreplay",
-    "learningId": "learn-github-openreplay-openreplay",
-    "contentHash": "f597bb1583daa1bd9ddd58860374ca4a7780ab3d31a9e6a2c5b8ae0638956f6e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-I0AB",
-    "timestamp": "2026-12-26T18:37:44.051Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9724e78b52b2f4b5a504229861ca8a185043889c82284c2673f9555b0d3f043f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-4R9I",
-    "timestamp": "2026-12-26T18:55:25.446Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "69e772ec913affdd1fbc4065dd88ddea001cc371d7e823251158dba0adfa5458",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-51BX",
     "timestamp": "2026-12-26T18:55:38.493Z",
     "repository": "authelia/authelia",
@@ -7490,6 +7445,51 @@
     "repository": "psf/requests",
     "learningId": "learn-github-psf-requests",
     "contentHash": "663d3c3072b5a05734bed18cf437372b5e65cdb2ed76705ac9a3a154dd0576a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-E95Q",
+    "timestamp": "2026-12-29T13:17:54.014Z",
+    "repository": "u-root/u-root",
+    "learningId": "learn-github-u-root-u-root",
+    "contentHash": "3e699e3539aba1c4afe45e18a591eade12b340433c9dc995f731eef95f2a7479",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EBLW",
+    "timestamp": "2026-12-29T13:17:57.188Z",
+    "repository": "urllib3/urllib3",
+    "learningId": "learn-github-urllib3-urllib3",
+    "contentHash": "75e3c3d047e62dad8d69552e1045810777c43ba62a1e9c889ad5db3821e5abd7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-EL0E",
+    "timestamp": "2026-12-29T13:18:09.374Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "910f52f581fa8cdb2baa65509881283680ee08571ad600ecaef68c559950de37",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

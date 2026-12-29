@@ -22608,3 +22608,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-0ce1d163` | `project://axios-axios` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md` | 2026-12-29T12:32:37.659Z |
 | `learn-dom-d-c8e007f0` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T12:33:27.896Z |
 | `learn-github-psf-requests` | `https://github.com/psf/requests` | `c184a0aa` | Multi-dimensional audit evidence | 2026-12-29T13:00:40.273Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `79760fb4` | Multi-dimensional audit evidence | 2026-12-29T13:17:54.020Z |
+| `learn-github-urllib3-urllib3` | `https://github.com/urllib3/urllib3` | `31cfc875` | Multi-dimensional audit evidence | 2026-12-29T13:17:57.194Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `b1c09ff5` | Multi-dimensional audit evidence | 2026-12-29T13:18:09.380Z |

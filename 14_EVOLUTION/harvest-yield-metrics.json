@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T13:00:40.281Z",
-  "total_cycles_completed": 21167,
-  "total_learnings_persisted": 21167,
-  "total_rules_promoted": 17771,
+  "last_updated": "2026-12-29T13:18:09.387Z",
+  "total_cycles_completed": 21170,
+  "total_learnings_persisted": 21170,
+  "total_rules_promoted": 17774,
   "history": [
-    {
-      "timestamp": "2026-12-28T07:01:15.264Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T07:17:35.188Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T07:33:03.344Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T07:33:08.667Z",
       "repository": "TableProApp/TablePro",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-29T13:00:40.281Z",
       "repository": "psf/requests",
       "learningId": "learn-github-psf-requests",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T13:17:54.027Z",
+      "repository": "u-root/u-root",
+      "learningId": "learn-github-u-root-u-root",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T13:17:57.201Z",
+      "repository": "urllib3/urllib3",
+      "learningId": "learn-github-urllib3-urllib3",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T13:18:09.387Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

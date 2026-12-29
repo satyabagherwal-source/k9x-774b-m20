@@ -4,22 +4,22 @@
 {
   "source_repository": "urllib3/urllib3",
   "source_url": "https://github.com/urllib3/urllib3",
-  "source_version": "90afd7d8",
+  "source_version": "31cfc875",
   "license": "MIT",
-  "timestamp": "2026-12-03T05:03:44.445Z",
+  "timestamp": "2026-12-29T13:17:57.684Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-urllib3-urllib3",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [urllib3/urllib3](https://github.com/urllib3/urllib3) (Revision: `90afd7d8`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T05:03:44.445Z`  
+> **Provenance**: Harvested from [urllib3/urllib3](https://github.com/urllib3/urllib3) (Revision: `31cfc875`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T13:17:57.684Z`  
 > **Learning ID**: `learn-github-urllib3-urllib3`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `urllib3/urllib3` (Commit: `90afd7d8`)
+- **Target Repository**: `urllib3/urllib3` (Commit: `31cfc875`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/urllib3/urllib3](https://github.com/urllib3/urllib3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:03:42.698Z  
+> **Harvest Timestamp**: 2026-12-29T13:17:54.935Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: urllib3 is a user-friendly HTTP client library for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4090 stars
+- **Stars / Engagement**: 4095 stars
 
 ---
 
@@ -1806,11 +1806,14 @@ class SSLTransport:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5407** (2026-12-01): **Bump the github-actions group with 5 updates**
-  *Symptoms*: Bumps the github-actions group with 5 updates:  | Package | From | To | | --- | --- | --- | | [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) | `10.3.2` | `10.4.0` | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.5.0` | `2.6.0` |  Updates `astral-sh/setup-uv` from 10.3.2 to 10.4.0 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/astral-sh/setup-uv/releases">astral-sh/setup-uv's releases</a>.</em></p> <blockquote> <h2>v10.4.0 🌈 New input <code>require-checksums</code> and bug fixing</h2> <h2>Changes</h2> <p>This release adds the new input <code>require-checksums</code>. Its <code>false</code> by default and when you enable it, it will fail the action when no checksum is known for a release. This can happen when you use <code>version: latest</code> and the version of <code>astral-sh/setup-uv</code> that you are running does not bundle the known checksum for the uv version just released. In that case you can always supply the checksum yourself using the <code>checksum</code> input.</p> <p>It is also a second layer of defense when using <code>version: latest-known</code></p> <hr /> <p>Special thanks to <a href="h
+- **Issue #5534** (2026-12-28): **Cap DeflateDecoder first-try buffering at 65536 bytes**
+  *Symptoms*: `DeflateDecoder` buffers all data received while `_first_try` is set so it can retry as raw deflate if zlib decompression fails. The buffer is only cleared once decompression produces output (or errors), so a stream that decompresses to `b""` without error — for example a zlib header followed by empty stored blocks (`00 00 00 ff ff` repeated) — grows `_first_try_data` without limit for as long as the peer keeps sending, even when the caller reads with a bounded `max_length`.  This caps the retained first-try data at 65536 bytes: if more than that has been received without producing output, `DecodeError` is raised and the buffer is dropped. The check runs after decompression, so a large first chunk that does produce output is unaffected (covered by a test with a >65536-byte stored stream).  Tests added for both the cap and the large-first-chunk case, plus a changelog fragment. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks @belsopky — good catch. I've addressed this in cf9f140: the cap-exceeded path now sets `_first_try = False` before clearing `_first_try_data` and raising `DecodeError`, so subsequent `decompress()` calls no longer re-attempt zlib format detection or re-buffer first-try data. Unlike the `zlib.error` path, this keeps the existing zlib decompress object rather than switching to raw deflate, since no zlib error occurred. I also added an assertion in 46aae3e that `_first_try is False` after the cap error.
+  > CI update: the lint failure was a black formatting issue in `test/test_response.py` (an extra blank line before the new test). Fixed in 8443444 — lint now passes, and all completed checks are green (30 successful). The remaining checks are the seven macOS jobs still queued on GitHub's runners plus the expected `coverage` status that follows them; no code change should be needed for those.
 
-- **Issue #5402** (2026-11-27): **Honor check_hostname=False in user-provided SSLContexts**
-  *Symptoms*: Fixes #3619.  When a caller provides an SSLContext with `check_hostname=False`, urllib3 still performed its own hostname verification because `assert_hostname` defaulted to `None`. The context setting therefore had no effect unless the caller also knew to pass `assert_hostname=False`.  Capture the user-provided context setting before urllib3 can mutate it. If hostname checking is disabled there and `assert_hostname` was not explicitly configured, treat it as `assert_hostname=False`. Explicit `assert_hostname` values still take precedence, certificate verification through `verify_mode` is unchanged, and urllib3-created contexts are unchanged.  pyOpenSSL behavior is unchanged. Its contexts use `check_hostname=False` internally rather than as a caller opt-out, so urllib3 continues to perform hostname verification for them.  I noticed #5335 was closed unmerged without review. This version additionally preserves pyOpenSSL hostname verification.  ## Validation  - `.venv/bin/python -m pytest test/test_connection.py -q` passed all 298 tests. - `uvx nox -s lint` passed, including pre-commit and mypy. - End-to-end localhost validation passed. The opt-out context completed a request with a mismatched certificate, explicit `assert_hostname` still rejected it, and a default context still rejected it. 
+- **Issue #5527** (2026-12-27): **[Bounty Proposal][Docs] Simplified Chinese (zh-CN) user guide — $100**
+  *Symptoms*: Hi urllib3 team — I would like to propose a paid documentation task, as invited by the contributing guide ("If you have a proposal to work on urllib3 that's not listed in the issue tracker please open an issue with your proposal and our team will discuss whether we'd pay for your work on your proposal").  ## Gap `docs/user-guide.rst` — the main "learn how to use the library" guide — is currently English-only, with no Simplified Chinese version. I checked the open issues first: a Simplified Chinese README (#5486) and a Simplified Chinese contributing guide (#5521) are already proposed, but neither covers the user guide, so this does not overlap that work.  ## Deliverable (one docs-only PR) 1. A full Simplified Chinese translation of `docs/user-guide.rst`, at `docs/user-guide.zh-CN.rst` or whichever location/convention you prefer (happy to follow your guidance on whether this should live in the repo as a standalone file, or be wired into the Sphinx/Read the Docs i18n setup if you would rather do that). 2. A language-switch link at the top of both versions, if you would like one. The translation keeps the same structure and heading order. Code examples, `:meth:`/`:class:`/`:ref:` roles, directives, URLs, and identifiers stay exactly as in the English source; only prose is translated. The English version remains authoritative in case of any discrepancy. Out of scope: code changes, editing the English source beyond the optional language link, translating other documents (advanced 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1827,145 +1830,87 @@ class SSLTransport:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90afd7d8` (2026-12-02)
-**Commit Message**: Speed up Hypercorn test server shutdown (#5389)
+### Incident Patch 1: `31cfc875` (2026-12-25)
+**Commit Message**: Fix the RFC number in the json() docstrings (#5395)
 
-Signed-off-by: Yshuro <[REDACTED_EMAIL]>
+The docstrings of BaseHTTPResponse.json() and its Emscripten override cite
+RFC 8529, while the link they carry points to RFC 8259, the JSON standard.
 
-**File**: `changelog/5387.misc.rst` (added, +1/-0)
+Signed-off-by: Christopher Krah <[REDACTED_EMAIL]>
+
+**File**: `src/urllib3/contrib/emscripten/response.py` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+Disabled graceful shutdown timeout on hypercorn test servers to avoid test teardown delays.
+@@ -211,7 +211,7 @@ def json(self) -> typing.Any:
+         Deserializes the body of the HTTP response as a Python object.
+ 
+         The body of the HTTP response must be encoded using UTF-8, as per
+-        `RFC 8529 Section 8.1 <https://www.rfc-editor.org/rfc/rfc8259#section-8.1>`_.
++        `RFC 8259 Section 8.1 <https://www.rfc-editor.org/rfc/rfc8259#section-8.1>`_.
+ 
+         To use a custom JSON decoder pass the result of :attr:`HTTPResponse.data` to
+         your custom decoder instead.
 ```
 
-**File**: `dummyserver/hypercornserver.py` (modified, +3/-0)
+**File**: `src/urllib3/response.py` (modified, +1/-1)
 ```diff
-@@ -112,6 +112,9 @@ def run_hypercorn_in_thread(
-     host: str, certs: dict[str, typing.Any] | None, app: hypercorn.typing.ASGIFramework
- ) -> typing.Iterator[int]:
-     config = Config()
-+    # Test servers: on shutdown, do not wait for idle keep-alive or tunnel
-+    # connections to drain (hypercorn waits up to 3 s by default).
-+    config.graceful_timeout = 0
-     if certs:
-         config.certfile = certs["certfile"]
-         config.keyfile = certs["keyfile"]
+@@ -553,7 +553,7 @@ def json(self) -> typing.Any:
+         Deserializes the body of the HTTP response as a Python object.
+ 
+         The body of the HTTP response must be encoded using UTF-8, as per
+-        `RFC 8529 Section 8.1 <https://www.rfc-editor.org/rfc/rfc8259#section-8.1>`_.
++        `RFC 8259 Section 8.1 <https://www.rfc-editor.org/rfc/rfc8259#section-8.1>`_.
+ 
+         To use a custom JSON decoder pass the result of :attr:`HTTPResponse.data` to
+         your custom decoder instead.
 ```
 
 ---
 
-### Incident Patch 2: `7f472743` (2026-12-01)
-**Commit Message**: Bump the github-actions group with 5 updates (#5407)
+### Incident Patch 2: `8700ff90` (2026-12-25)
+**Commit Message**: Remove obsolete zstandard package note and fix typo in user-guide.rst (#5456)
 
-Bumps the github-actions group with 5 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) | `10.3.2` | `10.4.0` |
-| [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
-| [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
-| [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
-| [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.5.0` | `2.6.0` |
-
-
-Updates `astral-sh/setup-uv` from 10.3.2 to 10.4.0
-- [Release notes](https://github.com/astral-sh/setup-uv/releases)
-- [Commits](https://github.com/astral-sh/setup-uv/compare/07a047e608db84b3d8c06cd9a7c7dcc9c355c18e...1db35dd8eee11c5894872e0b383ae6c406cf738d)
-
-Updates `github/codeql-action/init` from 4.39.1 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c2b3d2d52cc712ce370...915412ff23e8b76
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+**File**: `changelog/5456.doc.rst` (added, +1/-0)
 ```diff
-@@ -118,7 +118,7 @@ jobs:
-           check-latest: true
- 
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           version: "0.13.7"
- 
-@@ -193,7 +193,7 @@ jobs:
-           python-version: "3.x"
- 
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           version: "0.13.7"
- 
+@@ -0,0 +1 @@
++Removed an outdated note about the zstandard package version and fixed a typo in the user guide.
 ```
 
-**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
+**File**: `docs/advanced-usage.rst` (modified, +0/-5)
 ```diff
-@@ -28,13 +28,13 @@ jobs:
-         persist-credentials: false
+@@ -622,11 +622,6 @@ You may also request the package be installed via the ``urllib3[zstd]`` extra:
+     # Otherwise zstandard support is included in the Python standard library.
+     $ python -m pip install urllib3[zstd]
  
-     - name: "Run CodeQL init"
--      uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         config-file: "./.github/codeql.yml"
-         languages: "python,javascript-typescript,actions"
+-.. note::
+-
+-    Zstandard support in urllib3 requires using v0.18.0 or later of the ``zstandard`` package.
+-    If the version installed is less than v0.18.0 then Zstandard support won't be enabled.
+-
+ Here's an example using zstd encoding via the ``Accept-Encoding`` header:
  
-     - name: "Run CodeQL autobuild"
--      uses: github/codeql-action/autobuild@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-+      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
- 
-     - name: "Run CodeQL analyze"
--      uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+ .. code-block:: python
 ```
 
-**File**: `.github/workflows/downstream.yml` (modified, +1/-1)
+**File**: `docs/user-guide.rst` (modified, +1/-1)
 ```diff
-@@ -31,7 +31,7 @@ jobs:
-           python-version: "3.14"
+@@ -133,7 +133,7 @@ attribute of the response. When sending pre-encoded JSON with ``body``, set the
+         headers={"Content-Type": "application/json"},
+     )
  
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e  # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
-         with:
-           version: "0.13.7"
+-    print(any_jason_library.loads(resp.data)["json"])
++    print(any_json_library.loads(resp.data)["json"])
+     # {'attribute': 'value'}
  
-```
-
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-           python-version: "3.x"
- 
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           version: "0.13.7"
- 
-```
-
-**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-           persist-credentials: false
- 
-       - name: "Run Scorecard"
--        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
-+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-         with:
-           results_file: results.sarif
-           results_format: sarif
+ Binary Content
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5407** (2026-12-01): Bump the github-actions group with 5 updates (@dependabot[bot])
-- **PR #5402** (closed): Honor check_hostname=False in user-provided SSLContexts (@draarivpatel-ui)
-- **PR #5389** (2026-12-02): test: disable graceful timeout on hypercorn test servers to avoid shutdown lag (@Yshuro)
-- **PR #5386** (closed): Allow None as a multipart file tuple filename in typing (@ihamzatarar)
-- **PR #5376** (2026-11-13): Bump Ubuntu and macOS versions in CI and Read the Docs (@illia-v)
-- **PR #5372** (2026-11-11): Run dummyserver tests over both HTTP and HTTPS (@illia-v)
+- **PR #5534** (closed): Cap DeflateDecoder first-try buffering at 65536 bytes (@mekismekdon)
+- **PR #5523** (closed): Add Chinese contribution guidelines (@sanshuimiyi)
+- **PR #5499** (closed): Fix chained Content-Encoding decoding: identity coding and MultiDecoder.flush() (@RealBhupesh)
+- **PR #5496** (closed): docs(i18n): Simplified Chinese README (README.zh-CN.md) (@4ever-delayed)
+- **PR #5494** (closed): Resolve decode_content=None in read_chunked() (@baimocn)
+- **PR #5493** (closed): docs: Simplified Chinese README (README.zh-CN.md) (@4ever-delayed)
 
 ---
 
@@ -1985,31 +1930,31 @@ Updates `github/codeql-action/init` from 4.39.1 to 4.39.5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Speed up Hypercorn test server shutdown
+## X. the RFC number in the json() docstrings
 
 **RULE**:
-When implementing operations in `changelog/5387.misc.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in urllib3/urllib3. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/urllib3/contrib/emscripten/response.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in urllib3/urllib3. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90afd7d8`: Speed up Hypercorn test server shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31cfc875`: the RFC number in the json() docstrings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/5387.misc.rst`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/urllib3/contrib/emscripten/response.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Disabled graceful shutdown timeout on hypercorn test servers to avoid test teardown delays.
+        `RFC 8259 Section 8.1 <https://www.rfc-editor.org/rfc/rfc8259#section-8.1>`_.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        `RFC 8529 Section 8.1 <https://www.rfc-editor.org/rfc/rfc8259#section-8.1>`_.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90afd7d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31cfc875` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

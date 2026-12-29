@@ -22575,3 +22575,6 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T12:32:37.659Z` | `axios-axios` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0CE1D163` [Domain H] | Yes (`86343497...`) |
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T12:33:27.896Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C8E007F0` [Domain D] | Yes (`264ec069...`) |
 | `CYCLE-20261229-S3IH` | `2026-12-29T13:00:40.265Z` | `psf/requests` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16431` | Yes (`663d3c30...`) |
+| `CYCLE-20261229-E95Q` | `2026-12-29T13:17:54.014Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16432` | Yes (`3e699e35...`) |
+| `CYCLE-20261229-EBLW` | `2026-12-29T13:17:57.188Z` | `urllib3/urllib3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16433` | Yes (`75e3c3d0...`) |
+| `CYCLE-20261229-EL0E` | `2026-12-29T13:18:09.374Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16434` | Yes (`910f52f5...`) |

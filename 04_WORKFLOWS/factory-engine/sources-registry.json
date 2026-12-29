@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T13:00:46.336Z",
-    "lastVerified": "2026-12-29T13:00:46.336Z",
+    "lastChecked": "2026-12-29T13:18:13.887Z",
+    "lastVerified": "2026-12-29T13:18:13.887Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,14 +161,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T11:47:03.737Z",
-    "lastVerified": "2026-12-29T11:47:03.737Z",
+    "lastChecked": "2026-12-29T13:18:07.162Z",
+    "lastVerified": "2026-12-29T13:18:07.162Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "aff4a09b0f7d8c06a30a12b20d43043b3422e733d73aabd50c42a0a95b24b9dc",
+    "contentHash": "910f52f581fa8cdb2baa65509881283680ee08571ad600ecaef68c559950de37",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -300,9 +300,9 @@
   "run-llama-llama_index": {
     "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
-    "lastChecked": "2026-12-28T00:23:25.152Z",
+    "lastChecked": "2026-12-29T13:18:01.231Z",
     "revisionIdentifier": "84453fa8",
-    "lastVerified": "2026-12-28T00:23:25.152Z"
+    "lastVerified": "2026-12-29T13:18:01.231Z"
   },
   "nucleoidai-nucleoid": {
     "name": "NucleoidAI/Nucleoid",
@@ -485,9 +485,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2026-12-29T04:03:33.841Z",
+    "lastChecked": "2026-12-29T13:17:58.708Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2026-12-29T04:03:33.841Z"
+    "lastVerified": "2026-12-29T13:17:58.708Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -1997,9 +1997,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-28T03:42:01.969Z",
+    "lastChecked": "2026-12-29T13:17:56.523Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-28T03:42:01.969Z"
+    "lastVerified": "2026-12-29T13:17:56.523Z"
   },
   "fjall-rs-fjall": {
     "name": "fjall",
@@ -5575,14 +5575,14 @@
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-27T11:39:19.926Z",
-    "lastVerified": "2026-12-27T11:39:19.926Z",
+    "lastChecked": "2026-12-29T13:17:51.791Z",
+    "lastVerified": "2026-12-29T13:17:51.791Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
-    "contentHash": "45c05794768e86048aabb3d8abc724efd0001344010432b4705851d8aa00c196",
+    "contentHash": "3e699e3539aba1c4afe45e18a591eade12b340433c9dc995f731eef95f2a7479",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10488,5 +10488,29 @@
     "lastChecked": "2026-12-29T13:00:36.321Z",
     "revisionIdentifier": "a70698fb",
     "lastVerified": "2026-12-29T13:00:36.321Z"
+  },
+  "urllib3-urllib3": {
+    "name": "urllib3/urllib3",
+    "officialUrl": "https://github.com/urllib3/urllib3",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-29T13:17:54.935Z",
+    "lastVerified": "2026-12-29T13:17:54.935Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-urllib3-urllib3",
+    "contentHash": "75e3c3d047e62dad8d69552e1045810777c43ba62a1e9c889ad5db3821e5abd7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "superhighfives-pika": {
+    "name": "pika",
+    "officialUrl": "https://github.com/superhighfives/pika",
+    "lastChecked": "2026-12-29T13:17:53.525Z",
+    "revisionIdentifier": "180651dc",
+    "lastVerified": "2026-12-29T13:17:53.525Z"
   }
 }

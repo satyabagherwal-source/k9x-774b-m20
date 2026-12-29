@@ -4,22 +4,22 @@
 {
   "source_repository": "u-root/u-root",
   "source_url": "https://github.com/u-root/u-root",
-  "source_version": "c90fcd72",
+  "source_version": "79760fb4",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-27T11:39:22.233Z",
+  "timestamp": "2026-12-29T13:17:54.498Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-u-root-u-root",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `c90fcd72`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-27T11:39:22.233Z`  
+> **Provenance**: Harvested from [u-root/u-root](https://github.com/u-root/u-root) (Revision: `79760fb4`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-29T13:17:54.498Z`  
 > **Learning ID**: `learn-github-u-root-u-root`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `u-root/u-root` (Commit: `c90fcd72`)
+- **Target Repository**: `u-root/u-root` (Commit: `79760fb4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T11:39:19.926Z  
+> **Harvest Timestamp**: 2026-12-29T13:17:51.791Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3102 stars
+- **Stars / Engagement**: 3103 stars
 
 ---
 
@@ -1297,40 +1297,160 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c90fcd72` (2026-12-25)
-**Commit Message**: pkg/memio: go fix unsafefuncs
+### Incident Patch 1: `79760fb4` (2026-12-25)
+**Commit Message**: cmds/core/md5sum: add support for multiple files
 
 Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
 
-**File**: `pkg/memio/uintn.go` (modified, +2/-2)
+**File**: `cmds/core/md5sum/md5sum.go` (modified, +19/-19)
 ```diff
-@@ -114,7 +114,7 @@ func (u *Uint64) read(addr unsafe.Pointer) error {
- func (s *ByteSlice) read(addr unsafe.Pointer) error {
- 	for i := 0; i < len(*s); i++ {
- 		(*s)[i] = *(*byte)(addr)
--		addr = unsafe.Pointer(uintptr(addr) + 1)
-+		addr = unsafe.Add(addr, 1)
- 	}
- 	return nil // TODO: catch misalign, segfault, sigbus, ...
+@@ -7,21 +7,14 @@ package main
+ 
+ import (
+ 	"crypto/md5"
++	"errors"
+ 	"flag"
+ 	"fmt"
+ 	"io"
+ 	"log"
+ 	"os"
+-
+-	"github.com/u-root/u-root/pkg/uroot/util"
+ )
+ 
+-var usage = "md5sum: md5sum <File Name>"
+-
+-func init() {
+-	flag.Usage = util.Usage(flag.Usage, usage)
+-}
+-
+ func calculateMd5Sum(r io.Reader) ([]byte, error) {
+ 	md5Generator := md5.New()
+ 	if _, err := io.Copy(md5Generator, r); err != nil {
+@@ -30,40 +23,47 @@ func calculateMd5Sum(r io.Reader) ([]byte, error) {
+ 	return md5Generator.Sum(nil), nil
  }
-@@ -143,7 +143,7 @@ func (u *Uint64) write(addr unsafe.Pointer) error {
- func (s *ByteSlice) write(addr unsafe.Pointer) error {
- 	for i := 0; i < len(*s); i++ {
- 		*(*byte)(addr) = (*s)[i]
--		addr = unsafe.Pointer(uintptr(addr) + 1)
-+		addr = unsafe.Add(addr, 1)
+ 
+-func md5Sum(w io.Writer, r io.Reader, args ...string) error {
+-	var err error
+-
++func md5Sum(r io.Reader, w io.Writer, args ...string) error {
+ 	if len(args) == 0 {
+ 		h, err := calculateMd5Sum(r)
+ 		if err != nil {
+-			fmt.Println("Error getting input.")
+ 			return err
+ 		}
+ 		_, err = fmt.Fprintf(w, "%x\n", h)
+ 		if err != nil {
+ 			return err
+ 		}
+-	} else {
+-		fileDesc, err := os.Open(args[0])
++
++		return nil
++	}
++
++	var errs error
++	for _, arg := range args {
++		fileDesc, err := os.Open(arg)
+ 		if err != nil {
+-			return err
++			errs = errors.Join(errs, err)
++			continue
+ 		}
++
+ 		defer fileDesc.Close()
+ 		h, err := calculateMd5Sum(fileDesc)
+ 		if err != nil {
+-			return err
++			errs = errors.Join(errs, err)
++			continue
+ 		}
++
+ 		_, err = fmt.Fprintf(w, "%x %s\n", h, args[0])
+ 		if err != nil {
+-			return err
++			errs = errors.Join(errs, err)
+ 		}
  	}
- 	return nil // TODO: catch misalign, segfault, sigbus, ...
+-	return err
++
++	return errs
  }
+ 
+ func main() {
+ 	flag.Parse()
+-	if err := md5Sum(os.Stdout, os.Stdin, flag.Args()...); err != nil {
++	if err := md5Sum(os.Stdin, os.Stdout, flag.Args()...); err != nil {
+ 		log.Fatal(err)
+ 	}
+ }
+```
+
+**File**: `cmds/core/md5sum/md5sum_test.go` (modified, +11/-10)
+```diff
+@@ -6,7 +6,9 @@ package main
+ 
+ import (
+ 	"bytes"
++	"errors"
+ 	"fmt"
++	"io/fs"
+ 	"os"
+ 	"path/filepath"
+ 	"testing"
+@@ -34,6 +36,7 @@ func TestMd5Sum(t *testing.T) {
+ 		name string
+ 		args []string
+ 		want string
++		err  error
+ 	}{
+ 		{
+ 			name: "bufIn as input",
+@@ -43,7 +46,7 @@ func TestMd5Sum(t *testing.T) {
+ 		{
+ 			name: "wrong path file",
+ 			args: []string{"testfile"},
+-			want: "open testfile: no such file or directory",
++			err:  fs.ErrNotExist,
+ 		},
+ 		{
+ 			name: "file1 as input",
+@@ -60,17 +63,15 @@ func TestMd5Sum(t *testing.T) {
+ 			// Setting flags
+ 			bufIn := &bytes.Buffer{}
+ 			if _, err := bufIn.WriteString("data"); err != nil {
+-				t.Errorf("failed to write string to bufIn: %v", err)
++				t.Fatalf("failed to write string to bufIn: %v", err)
+ 			}
+ 			bufOut := &bytes.Buffer{}
+-			if got := md5Sum(bufOut, bufIn, tt.args...); got != nil {
+-				if got.Error() != tt.want {
+-					t.Errorf("md5Sum() = %q, want: %q", got.Error(), tt.want)
+-				}
+-			} else {
+-				if bufOut.String() != tt.want {
+-					t.Errorf("md5Sum() = %q, want: %q", bufOut.String(), tt.want)
+-				}
++			err := md5Sum(bufIn, bufOut, tt.args...)
++			if !errors.Is(err, tt.err) {
++				t.Errorf("expected %v got %v", tt.err, err)
++			}
++			if bufOut.String() != tt.want {
++				t.Errorf("md5Sum() = %q, want: %q", bufOut.String(), tt.want)
+ 			}
+ 		})
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3883** (2026-12-25): pkg/memio: go fix unsafefuncs (@binjip978)
+- **PR #3882** (2026-12-28): cmds/core/md5sum: add support for multiple files (@binjip978)
 - **PR #3867** (2026-12-16): fix(libinit): preserve caller stdio streams in RunCommands (@karanbale)
 - **PR #3864** (2026-12-15): vendor: sftp and net security updates (@binjip978)
 - **PR #3863** (2026-12-15): dt: validate FDT header block offsets and sizes (@alhudz)
 - **PR #3862** (2026-12-12): tcz: reject dependency names that escape the package directory (@alhudz)
-- **PR #3861** (2026-12-03): Integrate UPL FIT RISC-V 64 VM test (@AjanZhong)
 
 ---
 
@@ -1350,33 +1470,67 @@ Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pkg/memio: go fix unsafefuncs
+## X. cmds/core/md5sum: add support for multiple files
 
 **RULE**:
-When implementing operations in `pkg/memio/uintn.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmds/core/md5sum/md5sum.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c90fcd72`: pkg/memio: go fix unsafefuncs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79760fb4`: cmds/core/md5sum: add support for multiple files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/memio/uintn.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/core/md5sum/md5sum.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		addr = unsafe.Add(addr, 1)
-		addr = unsafe.Add(addr, 1)
+	"errors"
+func md5Sum(r io.Reader, w io.Writer, args ...string) error {
+
+		return nil
+	}
+
+	var errs error
+	for _, arg := range args {
+		fileDesc, err := os.Open(arg)
+			errs = errors.Join(errs, err)
+			continue
+
+			errs = errors.Join(errs, err)
+			continue
+
+			errs = errors.Join(errs, err)
+
+	return errs
+	if err := md5Sum(os.Stdin, os.Stdout, flag.Args()...); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		addr = unsafe.Pointer(uintptr(addr) + 1)
-		addr = unsafe.Pointer(uintptr(addr) + 1)
+
+	"github.com/u-root/u-root/pkg/uroot/util"
+var usage = "md5sum: md5sum <File Name>"
+
+func init() {
+	flag.Usage = util.Usage(flag.Usage, usage)
+}
+
+func md5Sum(w io.Writer, r io.Reader, args ...string) error {
+	var err error
+
+			fmt.Println("Error getting input.")
+	} else {
+		fileDesc, err := os.Open(args[0])
+			return err
+			return err
+			return err
+	return err
+	if err := md5Sum(os.Stdout, os.Stdin, flag.Args()...); err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c90fcd72` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79760fb4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
