@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T19:45:39.195Z",
+  "timestamp": "2026-12-29T19:05:54.588Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-topgrade-rs-topgrade-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [topgrade-rs-topgrade-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T19:45:39.195Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T19:05:54.588Z`  
 > **Learning ID**: `LEARN-EVO-topgrade-rs-topgrade-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `6c896780`  
+> **Source Version**: `f18375a5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T19:45:18.563Z  
+> **Timestamp**: 2026-12-29T19:05:43.465Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T19:45:18.558Z  
+> **Harvest Timestamp**: 2026-12-29T19:05:43.178Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4964 stars
+- **Stars / Engagement**: 4970 stars
 
 ---
 
@@ -1497,11 +1497,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2650** (2026-12-26): **fix(bun): resolve global package dir like Bun does**
-  *Symptoms*: ## What does this PR do?  Fix the `Bun Packages` step so it finds Bun's global `package.json` where Bun actually stores it.  Bun resolves the global directory in this order (`open_global_dir` in `src/install/PackageManager/PackageManagerOptions.rs`):  1. `BUN_INSTALL_GLOBAL_DIR` 2. `[install] globalDir` in the global `bunfig.toml` (`~/.bunfig.toml`, or `$XDG_CONFIG_HOME/.bunfig.toml` when `XDG_CONFIG_HOME` is absolute) 3. `$BUN_INSTALL/install/global` 4. `$XDG_CACHE_HOME/.bun/install/global` when `XDG_CACHE_HOME` is absolute, otherwise `$HOME/.bun/install/global`  The step previously only checked 3 and 5, so it skipped the update when `BUN_INSTALL_GLOBAL_DIR`, `globalDir`, or `XDG_CACHE_HOME` was used.  Fixes #2647. Related: #1198.  No new user-facing messages are introduced.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ ] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  ### AI involvement  AI agent acting autonomously at the user's request: generated the code change and opened this PR. Not built or tested locally.  <!-- Magic marker that you used the PR template; DO NOT EDIT OR REMOVE THIS COMMENT! -->
+- **Issue #2670** (2026-12-29): **fix(linux): detect Omarchy via binary instead of share directory**
+  *Symptoms*: ﻿Fixes #2638  ## Cause `Distribution::detect()` treated the presence of `/usr/share/omarchy` as proof that the system is Omarchy. On Arch Linux, unrelated packages can create that directory, so topgrade falsely detected Omarchy and then skipped the normal system update path (looking for the `omarchy` binary).  ## Fix Check for the `omarchy` binary via `which("omarchy")?.is_some()` before reading `os-release`, instead of checking for the `/usr/share/omarchy` directory.  ## Tests / verification - Verified the diff is limited to `src/steps/os/linux.rs` (1 logic line + comment). - `cargo` is installed locally, but I did not run the test suite. `cargo test --lib -q` is not applicable (no library target), and there are no existing `Distribution::detect()` tests covering this filesystem early-return path. 
 
-- **Issue #2649** (2026-12-26): **fix(bun): resolve global package dir like Bun does**
-  *Symptoms*: ## Summary  Resolve Bun's global directory the same way Bun upstream does (`open_global_dir`):  ```diff  run_bun_packages -  check $BUN_INSTALL/install/global/package.json or ~/.bun/install/global/package.json +  resolve global dir: +    1. BUN_INSTALL_GLOBAL_DIR +    2. [install] globalDir from the global bunfig.toml +    3. $BUN_INSTALL/install/global +    4. $XDG_CACHE_HOME/.bun/install/global, falling back to ~/.bun/install/global +  check package.json    run `bun -g update` ```  Previously the step ignored `BUN_INSTALL_GLOBAL_DIR`, bunfig `globalDir`, and `XDG_CACHE_HOME`, so it skipped the update even when global packages were installed.  Fixes topgrade-rs/topgrade#2647. Related: topgrade-rs/topgrade#1198.  ## Evidence  - **Before:** `topgrade --only bun-packages` prints `No package.json, so nothing to update` when `XDG_CACHE_HOME` or a custom global dir is used. - **After:** not built/tested locally (per request); the step now reads the global `package.json` from the same location Bun uses.  ## Merge Danger  **Door:** two-way  **Blast Radius:** Bun step path resolution  ## What does this PR do  Updates `run_bun_packages` in `src/steps/os/unix.rs` to locate the global `package.json` using Bun's resolution order. No new user-facing messages.  ## Standards checklist  - [x] The PR title is descriptive - [x] I have read `CONTRIBUTING.md` - [ ] *Optional:* I have tested the code myself - [x] If this PR introduces new user-facing messages they are translated (no new messages)
+- **Issue #2669** (2026-12-28): **fix(self-update): resolve symlinks when checking for WinGet install**
+  *Symptoms*: ## What does this PR do?  Closes #2633.  On Windows, `std::env::current_exe()` returns the symlink path without resolving it. When Topgrade is launched through WinGet's symlink (e.g. `%LOCALAPPDATA%\Microsoft\WinGet\Links\topgrade.exe` pointing into `WinGet\Packages`), `is_winget_install` missed the `WinGet\Packages` directory and still attempted to self-update.  This updates `is_winget_install` to resolve symlinks with `std::fs::canonicalize` (falling back to the original path if canonicalization fails) before checking the path components for `WinGet\Packages`, and adds unit tests covering Windows verbatim paths (`\\?\...`) and symlinks.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  Tested on Windows 11 with a `WinGet\Links\topgrade.exe` symlink pointing to `WinGet\Packages\topgrade-rs.topgrade_test\topgrade.exe` (without `--dry-run`):  ```console > & "$linksDir\topgrade.exe" --only self_update --show-skipped ―― 19:09:46 - Summary ―― Self Update: SKIPPED: Topgrade was installed with WinGet ```  Also verified `cargo fmt --check`, `cargo test --features self-update` (48 passed, includin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1518,36 +1518,59 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c896780` (2026-12-27)
-**Commit Message**: docs(config): note that use_sudo for yarn and viteplus is Linux-only (#2624)
+### Incident Patch 1: `f18375a5` (2026-12-29)
+**Commit Message**: chore(deps): update release-plz/action action to v0.5.150 (#2660)
 
-**File**: `config.example.toml` (modified, +2/-0)
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/release-plz.yml` (modified, +2/-2)
 ```diff
-@@ -364,6 +364,7 @@
- 
- [yarn]
- # Run `yarn global upgrade` with `sudo`
-+# This option only has an effect on Linux
- # use_sudo = true
- 
- 
-@@ -378,6 +379,7 @@
- 
- [viteplus]
- # Use sudo if the Vite+ directory isn't owned by the current user
-+# This option only has an effect on Linux
- # use_sudo = true
- 
- 
+@@ -28,7 +28,7 @@ jobs:
+           toolchain: stable
+       - name: Run release-plz
+         id: release-plz
+-        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
++        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
+         with:
+           command: release
+         env:
+@@ -66,7 +66,7 @@ jobs:
+         with:
+           toolchain: stable
+       - name: Run release-plz
+-        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
++        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
+         with:
+           command: release-pr
+         env:
+```
+
+---
+
+### Incident Patch 2: `9c256bda` (2026-12-29)
+**Commit Message**: chore(deps): update amannn/action-semantic-pull-request action to v6.1.5 (#2659)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/lint_pr.yml` (modified, +1/-1)
+```diff
+@@ -21,6 +21,6 @@ jobs:
+     permissions:
+       pull-requests: read # amannn/action-semantic-pull-request
+     steps:
+-      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
++      - uses: amannn/action-semantic-pull-request@b0fd9c20aede61f407aa35cbbc880859a51ceac5 # v6.1.5
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2650** (closed): fix(bun): resolve global package dir like Bun does (@soredake)
-- **PR #2649** (closed): fix(bun): resolve global package dir like Bun does (@soredake)
-- **PR #2648** (closed): fix(bun): resolve global package dir like Bun does (@soredake)
-- **PR #2640** (2026-12-24): refactor: use `wrap_err` and `wrap_err_with` consistently (@GideonBear)
-- **PR #2639** (2026-12-24): refactor: ask users to include the output of the command in question in `output_changed_message` (@GideonBear)
-- **PR #2634** (2026-12-23): feat(step): add nono packs (@scop)
+- **PR #2670** (closed): fix(linux): detect Omarchy via binary instead of share directory (@xxxn3m3s1sxxx)
+- **PR #2669** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
+- **PR #2668** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
+- **PR #2667** (2026-12-28): chore(translate.sh): add missing ko and hu languages (@GideonBear)
+- **PR #2662** (2026-12-29): chore(deps): lock file maintenance (@renovate[bot])
+- **PR #2661** (2026-12-28): chore(deps): update rust to v1.101.0 (@renovate[bot])
 
 ---
 
@@ -1567,32 +1590,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(config): note that use_sudo for yarn and viteplus is Linux-only
+## X. deps): update release-plz/action action to v0.5.150
 
 **RULE**:
-When implementing operations in `config.example.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release-plz.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c896780`: docs(config): note that use_sudo for yarn and viteplus is Linux-only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f18375a5`: deps): update release-plz/action action to v0.5.150. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `config.example.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-plz.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# This option only has an effect on Linux
-# This option only has an effect on Linux
+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
+        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c896780` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f18375a5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

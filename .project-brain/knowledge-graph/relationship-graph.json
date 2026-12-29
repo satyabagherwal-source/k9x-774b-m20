@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-29T18:49:20.719Z",
+  "updated_at": "2026-12-29T19:06:27.149Z",
   "statistics": {
-    "total_nodes": 1293,
-    "total_edges": 446,
+    "total_nodes": 1294,
+    "total_edges": 448,
     "domain_distribution": {
       "D": 606,
       "M": 1,
-      "H": 350,
+      "H": 351,
       "J": 44,
       "K": 118,
       "L": 38,
@@ -22,9 +22,9 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 431,
+      "CONSTRAINED_BY_ARCHITECTURE": 432,
       "VERIFIED_BY_TEST": 10,
-      "STYLED_BY_DESIGN": 5
+      "STYLED_BY_DESIGN": 6
     }
   },
   "nodes": {
@@ -28820,6 +28820,30 @@
       ],
       "created_at": "2026-12-29T18:49:20.719Z",
       "updated_at": "2026-12-29T18:49:20.719Z"
+    },
+    "DOM-H-6A65142F": {
+      "id": "DOM-H-6A65142F",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "reduce the work and memory of minifying JavaScript, CSS, HTML and XML",
+      "summary": "Prevents defects observed in production commit `766df5b8`: reduce the work and memory of minifying JavaScript, CSS, HTML and XML. Unvalidate -> When implementing operations in `.changeset/060-minify-less-work.md`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://webpack-webpack/webpack-webpack-learnings.md",
+        "source_version": "7c8d2a30",
+        "observed_at": "2026-12-29T19:05:46.754Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webpack-webpack)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G",
+        "F"
+      ],
+      "created_at": "2026-12-29T19:06:27.149Z",
+      "updated_at": "2026-12-29T19:06:27.149Z"
     }
   },
   "edges": [
@@ -33282,6 +33306,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-I-A225B03F [I] with Domain G",
       "created_at": "2026-12-29T05:58:18.319Z"
+    },
+    {
+      "id": "EDGE-A9A734A015AD",
+      "sourceId": "DOM-H-6A65142F",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-6A65142F [H] with Domain G",
+      "created_at": "2026-12-29T19:06:27.149Z"
+    },
+    {
+      "id": "EDGE-F3D34FE7C2F5",
+      "sourceId": "DOM-H-6A65142F",
+      "targetId": "NODE-F-domain-bridge-f",
+      "relationType": "STYLED_BY_DESIGN",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-6A65142F [H] with Domain F",
+      "created_at": "2026-12-29T19:06:27.149Z"
     }
   ]
 }

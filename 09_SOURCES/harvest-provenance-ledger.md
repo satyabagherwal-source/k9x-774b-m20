@@ -22663,3 +22663,6 @@ Every entry in this ledger must capture:
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `96ec4f56` | Multi-dimensional audit evidence | 2026-12-29T18:48:36.052Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `856cf9f7` | Multi-dimensional audit evidence | 2026-12-29T18:48:37.364Z |
 | `learn-dom-d-3e4c95be` | `project://hf-inclusionai-agent-venus-35ba3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-inclusionai-agent-venus-35ba3b-learnings.md` | 2026-12-29T18:49:20.726Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `f18375a5` | Multi-dimensional audit evidence | 2026-12-29T19:05:45.473Z |
+| `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `7c8d2a30` | Multi-dimensional audit evidence | 2026-12-29T19:05:48.613Z |
+| `learn-dom-h-6a65142f` | `project://webpack-webpack` | `7c8d2a30` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webpack-webpack-learnings.md` | 2026-12-29T19:06:27.154Z |

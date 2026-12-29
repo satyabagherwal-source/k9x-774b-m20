@@ -69,8 +69,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-29T17:54:31.906Z",
-    "lastVerified": "2026-12-29T17:54:31.906Z",
+    "lastChecked": "2026-12-29T19:05:53.840Z",
+    "lastVerified": "2026-12-29T19:05:53.840Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T18:48:41.385Z",
-    "lastVerified": "2026-12-29T18:48:41.385Z",
+    "lastChecked": "2026-12-29T19:05:53.850Z",
+    "lastVerified": "2026-12-29T19:05:53.850Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1765,9 +1765,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-28T05:36:36.755Z",
+    "lastChecked": "2026-12-29T19:05:51.506Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-28T05:36:36.755Z"
+    "lastVerified": "2026-12-29T19:05:51.506Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -1986,9 +1986,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-29T09:38:24.702Z",
+    "lastChecked": "2026-12-29T19:05:49.107Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-29T09:38:24.702Z"
+    "lastVerified": "2026-12-29T19:05:49.107Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3229,9 +3229,9 @@
   "dragonflyoss-dragonfly": {
     "name": "dragonfly",
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
-    "lastChecked": "2026-12-28T09:11:50.895Z",
+    "lastChecked": "2026-12-29T19:05:46.599Z",
     "revisionIdentifier": "c63e197e",
-    "lastVerified": "2026-12-28T09:11:50.895Z"
+    "lastVerified": "2026-12-29T19:05:46.599Z"
   },
   "matrixorigin-matrixone": {
     "name": "matrixorigin/matrixone",
@@ -6687,14 +6687,14 @@
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T19:45:18.558Z",
-    "lastVerified": "2026-12-27T19:45:18.558Z",
+    "lastChecked": "2026-12-29T19:05:43.178Z",
+    "lastVerified": "2026-12-29T19:05:43.178Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "3dbbb56461a0a9863c878d94691fec7442bbdcf167405e5c261ebd003765f145",
+    "contentHash": "fbd26ea1142279d2a84f32cb4e9fd2599f924fd5c3d69f820a289bd4ed3354bd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11015,5 +11015,29 @@
     "lastChecked": "2026-12-29T18:48:22.171Z",
     "revisionIdentifier": "3b772afa",
     "lastVerified": "2026-12-29T18:48:22.171Z"
+  },
+  "webpack-webpack": {
+    "name": "webpack/webpack",
+    "officialUrl": "https://github.com/webpack/webpack",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T19:05:46.744Z",
+    "lastVerified": "2026-12-29T19:05:46.744Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webpack-webpack",
+    "contentHash": "f186567c00a81af230a39d0ec81c4101ae3982d58868d017547ae44a34dfac31",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 25,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "heckj-swiftui-notes": {
+    "name": "swiftui-notes",
+    "officialUrl": "https://github.com/heckj/swiftui-notes",
+    "lastChecked": "2026-12-29T19:05:43.878Z",
+    "revisionIdentifier": "e7884cce",
+    "lastVerified": "2026-12-29T19:05:43.878Z"
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261227-BKWJ",
-    "timestamp": "2026-12-27T01:04:38.803Z",
-    "repository": "Qwen/Qwen3-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-    "contentHash": "d73752f55ea2347da56d7bde38c9d99dd0c28779cadb7809e6d4cc23c908f121",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261227-BWKK",
-    "timestamp": "2026-12-27T01:04:53.924Z",
-    "repository": "LLPhant/LLPhant",
-    "learningId": "learn-github-llphant-llphant",
-    "contentHash": "c4012d1e4589d3990ec04ba6a3d07d0c0976ffbc50708c3097b61953976e2e75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261227-W8PJ",
     "timestamp": "2026-12-27T01:20:42.775Z",
     "repository": "google-t5/t5-small",
@@ -7492,6 +7462,36 @@
     "contentHash": "86e4bc484c561f029ae59904a9db6804ff32ee3703100c6734f1e58dcf8f8cb3",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-TLOB",
+    "timestamp": "2026-12-29T19:05:45.467Z",
+    "repository": "topgrade-rs/topgrade",
+    "learningId": "learn-github-topgrade-rs-topgrade",
+    "contentHash": "fbd26ea1142279d2a84f32cb4e9fd2599f924fd5c3d69f820a289bd4ed3354bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-TO3K",
+    "timestamp": "2026-12-29T19:05:48.608Z",
+    "repository": "webpack/webpack",
+    "learningId": "learn-github-webpack-webpack",
+    "contentHash": "f186567c00a81af230a39d0ec81c4101ae3982d58868d017547ae44a34dfac31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

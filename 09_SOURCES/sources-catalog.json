@@ -1893,10 +1893,10 @@
     "repository": "webpack/webpack",
     "platform": "github",
     "sourceUrl": "https://github.com/webpack/webpack",
-    "sourceVersion": "40510d5b",
+    "sourceVersion": "7c8d2a30",
     "license": "MIT",
-    "contentHash": "34238cf5204511e843f07c003f01c7249850e5f6ce453fb494559a1f62d03217",
-    "lastHarvestedAt": "2026-12-21T17:06:50.718Z",
+    "contentHash": "f186567c00a81af230a39d0ec81c4101ae3982d58868d017547ae44a34dfac31",
+    "lastHarvestedAt": "2026-12-29T19:05:48.613Z",
     "learningId": "learn-github-webpack-webpack"
   },
   "rollup-rollup": {
@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "6c896780",
+    "sourceVersion": "f18375a5",
     "license": "GPL-3.0",
-    "contentHash": "3dbbb56461a0a9863c878d94691fec7442bbdcf167405e5c261ebd003765f145",
-    "lastHarvestedAt": "2026-12-27T19:45:20.563Z",
+    "contentHash": "fbd26ea1142279d2a84f32cb4e9fd2599f924fd5c3d69f820a289bd4ed3354bd",
+    "lastHarvestedAt": "2026-12-29T19:05:45.473Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {

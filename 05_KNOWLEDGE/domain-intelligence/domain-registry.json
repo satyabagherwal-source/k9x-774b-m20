@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T18:49:32.481Z",
-  "total_records": 5002,
+  "last_updated": "2026-12-29T19:06:32.027Z",
+  "total_records": 5003,
   "domains": {
     "A": {
       "total": 62,
@@ -2746,7 +2746,7 @@
       ]
     },
     "H": {
-      "total": 1368,
+      "total": 1369,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4115,7 +4115,8 @@
         "domain_intelligence-technical-construction-intelligence-jtrivedi-wave-learnings-core-invariants",
         "DOM-H-D5088733",
         "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv"
+        "domain_intelligence-technical-construction-intelligence-vapi-network-vapi-network-learnings-core-inv",
+        "DOM-H-6A65142F"
       ]
     },
     "I": {
@@ -25969,8 +25970,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "ed7e7d8a346cefbca1c73cbbb3e58918f24bedddf1c8b035718813328d056d23",
-      "created_at": "2026-12-27T19:45:21.310Z"
+      "content_hash": "3aec9e2f84c3683dec369d6a6951408f0a4309f6a1bf3e4feddcf03af8455a32",
+      "created_at": "2026-12-29T19:05:46.390Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -25978,8 +25979,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "b25d892f10939b15c09b5a7d1cc3a0bef18191028f4f9dc431864922b4a0fbbe",
-      "created_at": "2026-12-27T19:45:39.741Z"
+      "content_hash": "277b43fd1cfb583cc2be0513e762efad149b364b3a594192484ea3844eab8930",
+      "created_at": "2026-12-29T19:05:55.224Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -28726,8 +28727,8 @@
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "repository": "webpack/webpack",
-      "content_hash": "65923f79ac546edbd935e4a150677731d22e9c33f1160aa186e76593590fc6ba",
-      "created_at": "2026-12-21T17:06:51.724Z"
+      "content_hash": "d2385a1db02440ed0b6a28d06b2de27bd98f0b01213f38fe4aff7fb1824462bf",
+      "created_at": "2026-12-29T19:05:49.469Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants",
@@ -28786,8 +28787,8 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-learnings-technical-construction-intelligence-webpack-webpack-le.md",
       "repository": "webpack-webpack-learnings",
-      "content_hash": "06d74538e0da1a4ea6c5c1b0911f5d4c81f196a7a8c5fb0bdbd2dad215c2082d",
-      "created_at": "2026-12-21T17:07:10.812Z"
+      "content_hash": "1cf86d03482c155c4048d9c7c6fa1a81d77e93fa7c9fad5e58faad1efd534201",
+      "created_at": "2026-12-29T19:06:29.153Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants",
@@ -86098,8 +86099,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c1b19a7d997ca913379d63a73f226817538ad17b2d71a2fdda09c232ce6f30dc",
-      "created_at": "2026-12-29T15:30:18.584Z"
+      "content_hash": "d0c9a605b93f1d1468e6ff5fdd17fb8e451d456282fde0d16475da1d7e1426c0",
+      "created_at": "2026-12-29T19:06:32.027Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -91214,6 +91215,54 @@
       "repository": "hf-inclusionai-agent-venus-35ba3b-learnings",
       "content_hash": "76709fba91a01a593af0044797ab16627566e7054be5f19115b40a917b06ec29",
       "created_at": "2026-12-29T18:49:21.600Z"
+    },
+    "DOM-H-6A65142F": {
+      "record_id": "DOM-H-6A65142F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "reduce the work and memory of minifying JavaScript, CSS, HTML and XML",
+      "content": "When implementing operations in `.changeset/060-minify-less-work.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webpack/webpack. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "373221414bb9e2bbee589ff3179ce362c77dc3a43dd8b0f8da430dfc309431ae",
+      "summary": "Prevents defects observed in production commit `766df5b8`: reduce the work and memory of minifying JavaScript, CSS, HTML and XML. Unvalidate -> When implementing operations in `.changeset/060-minify-less-work.md`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "provenance": {
+        "source_uri": "project://webpack-webpack/webpack-webpack-learnings.md",
+        "source_version": "7c8d2a30",
+        "observed_at": "2026-12-29T19:05:46.754Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (webpack-webpack)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of webpack-webpack"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T19:06:27.072Z"
     }
   }
 }
