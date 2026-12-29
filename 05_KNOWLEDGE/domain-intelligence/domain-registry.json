@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T17:17:45.887Z",
+  "last_updated": "2026-12-29T17:36:29.277Z",
   "total_records": 4995,
   "domains": {
     "A": {
@@ -12844,8 +12844,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "4b4775f0610f6fe22de1dcefcab891da4cec745322d04d422ecce0b467b39f08",
-      "created_at": "2026-12-28T15:39:01.423Z"
+      "content_hash": "3c00de184ebb6d82bacd545de08dc9bc3aee7f6cf9c489b87a056c890aa6c6ac",
+      "created_at": "2026-12-29T17:36:10.109Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -18758,8 +18758,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2968413ff3bbc02e2cc0bbf56964e5e4195656baa897962d8c378aaec8148b89",
-      "created_at": "2026-12-29T15:13:38.400Z"
+      "content_hash": "426c43b5d994c5bacee5cadff208a97bb4fc108e5aaffd302d773a1b148a6d85",
+      "created_at": "2026-12-29T17:36:15.135Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18818,8 +18818,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "aaaaf692e34cefbac02549ac26975e439fc54f7df1fbd17484f1e631e45be4f7",
-      "created_at": "2026-12-29T15:14:08.442Z"
+      "content_hash": "fba9185a2078a5c38e6d6cf73edd4cfe3ed40d0cb13f4be73519710e830245d8",
+      "created_at": "2026-12-29T17:36:29.277Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -29991,8 +29991,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "c685c76e768f9abc25e289929a951d3be2e0d9388a908b7e1b368034318b8a87",
-      "created_at": "2026-12-28T15:39:08.033Z"
+      "content_hash": "9c7388fc1756b89416535e11c4a66ce2a0df8a0cc4f6ff86a33190c4ee1a1ea9",
+      "created_at": "2026-12-29T17:36:24.884Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -57051,8 +57051,8 @@
       "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
       "repository": "scrapinghub/dateparser",
-      "content_hash": "cedc00b7f78199846bb44e07ae7580abee7cbd2f41784c2ebf130f869c54ba40",
-      "created_at": "2026-12-21T15:57:38.735Z"
+      "content_hash": "70c0d7deda16673447a128c04dd0fc31e1ca5384e9af155fcadacd160015af6a",
+      "created_at": "2026-12-29T17:36:02.786Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
@@ -57060,8 +57060,8 @@
       "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-learnings-technical-construction-intelligence-scrapinghub.md",
       "repository": "scrapinghub-dateparser-learnings",
-      "content_hash": "c0503cda4f576db5d557bb441bc0e534ce24901d8ddb15f0554f3f54df60811b",
-      "created_at": "2026-12-21T15:57:58.319Z"
+      "content_hash": "8a4416a98d3196bec4429db56336e39d98e1564b451ac3cac5449ffc1bac3f5a",
+      "created_at": "2026-12-29T17:36:21.762Z"
     },
     "DOM-K-6331D64D": {
       "record_id": "DOM-K-6331D64D",

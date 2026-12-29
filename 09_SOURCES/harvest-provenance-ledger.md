@@ -22642,3 +22642,6 @@ Every entry in this ledger must capture:
 | `learn-github-ynqa-jnv` | `https://github.com/ynqa/jnv` | `ade59514` | Multi-dimensional audit evidence | 2026-12-29T17:17:20.272Z |
 | `learn-github-miso-belica-justext` | `https://github.com/miso-belica/justext` | `770acef0` | Multi-dimensional audit evidence | 2026-12-29T17:17:21.657Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `6cf620d4` | Multi-dimensional audit evidence | 2026-12-29T17:17:33.128Z |
+| `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `cd349a2e` | Multi-dimensional audit evidence | 2026-12-29T17:36:01.593Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `7f061536` | Multi-dimensional audit evidence | 2026-12-29T17:36:08.984Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5aef551f` | Multi-dimensional audit evidence | 2026-12-29T17:36:14.046Z |

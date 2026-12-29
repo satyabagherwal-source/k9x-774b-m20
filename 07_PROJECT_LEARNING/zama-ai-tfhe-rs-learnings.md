@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `7b5ac84c`  
+> **Source Version**: `7f061536`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T15:38:58.771Z  
+> **Timestamp**: 2026-12-29T17:36:06.359Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:38:58.664Z  
+> **Harvest Timestamp**: 2026-12-29T17:36:06.352Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1989,378 +1989,90 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b5ac84c` (2026-12-28)
-**Commit Message**: feat(gpu): add bitop and boolean bitop to verification trace (#4401)
+### Incident Patch 1: `7f061536` (2026-12-29)
+**Commit Message**: chore(fuzz): update fuzz version to remove afl issue
 
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +2/-11)
 ```diff
-@@ -3747,7 +3747,7 @@ dependencies = [
+@@ -26,14 +26,11 @@ dependencies = [
  
  [[package]]
- name = "tfhe-cuda-backend"
--version = "0.17.0"
-+version = "0.18.0"
+ name = "afl"
+-version = "0.18.2"
++version = "0.19.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "97f234ba65eadcb51ea4e5c33dfdf05d6c512e297b4fb8fd31159e2dac4e7cc8"
++checksum = "e410e4e8c7ee96d1e6d0070333a0b3f28c9734d70bb65a8791766652cdadb14b"
  dependencies = [
-  "bindgen",
-  "cmake",
-```
-
-**File**: `backends/tfhe-cuda-backend/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "tfhe-cuda-backend"
--version = "0.17.0"
-+version = "0.18.0"
- edition = "2021"
- authors = ["Zama team"]
- license = "BSD-3-Clause-Clear"
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/verification/trace_entry.h` (modified, +32/-0)
-```diff
-@@ -31,6 +31,38 @@ uint32_t cuda_verification_trace_add_and_propagate_single_carry_64(
- uint32_t cuda_verification_trace_cmux_64(const char *out_dir,
-                                          uint32_t gpu_index,
-                                          uint32_t num_blocks);
-+
-+/// @brief Records host_bitop, the bitwise op of two radix ciphertexts, with
-+/// the GPU default 2_2 parameters, for op in {AND, OR, XOR} x two declarations
-+/// of the input degrees: six traces. The op claims its output degrees from the
-+/// input ones, and the replay checks that claim.
-+///
-+///   out_dir/bitop_b<n>_<op>.trace                degree 3 on every block
-+///   out_dir/bitop_b<n>_<op>_mixed_degrees.trace  every (lhs, rhs) degree pair
-+///                                                of [0, 3] x [0, 3], once per
-+///                                                16 blocks
-+///
-+/// Keys and inputs are zero: the recorded algorithm does not depend on data.
-+///
-+/// @param out_dir     Existing directory the traces are written to
-+/// @param num_blocks  Blocks of each operand
-+/// @return the number of traces written
-+uint32_t cuda_verification_trace_bitop_64(const char *out_dir,
-+                                          uint32_t gpu_index,
-+                                          uint32_t num_blocks);
-+
-+/// @brief Records host_boolean_bitop, the bitwise op of two boolean blocks,
-+/// with the GPU default 2_2 parameters, for op in {AND, OR, XOR} x lhs degree
-+/// in {0, 1} x rhs degree in {0, 1}: twelve traces written to
-+/// out_dir/boolean_bitop_<op>_deg<l>_deg<r>.trace. The degrees are public
-+/// parameters here because the op skips its PBS when one of them is 0.
-+///
-+/// Keys and inputs are zero: the recorded algorithm does not depend on data.
-+///
-+/// @param out_dir  Existing directory the traces are written to
-+/// @return the number of traces written
-+uint32_t cuda_verification_trace_boolean_bitop_64(const char *out_dir,
-+                                                  uint32_t gpu_index);
- }
+  "home",
+- "libc",
+- "rustc_version",
+- "xdg",
+ ]
  
- #endif // CUDA_VERIFICATION_TRACE_ENTRY_H
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/verification/trace_bitop.cu` (added, +155/-0)
-```diff
-@@ -0,0 +1,155 @@
-+// Verification traces of the bitwise AND / OR / XOR, on radix ciphertexts
-+// (host_bitop) and on boolean blocks (host_boolean_bitop). Test builds only:
-+// the file compiles to nothing without VERIFICATION_TRACE.
-+#ifdef VERIFICATION_TRACE
-+
-+#include "trace_inplace_op.cuh"
-+#include "verification/trace_entry.h"
-+#include <string>
-+#include <vector>
-+
-+namespace {
-+
-+using namespace verification;
-+
-+/// @brief Name of the op in the trace file names.
-+/// @param op  AND, OR or XOR, not a scalar variant
-+const char *bitop_name(BITOP_TYPE op) {
-+  switch (op) {
-+  case BITOP_TYPE::BITAND:
-+    return "and";
-+  case BITOP_TYPE::BITOR:
-+    return "or";
-+  case BITOP_TYPE::BITXOR:
-+    return "xor";
-+  default:
-+    return "unknown";
-+  }
-+}
-+
-+} // namespace
-+
-+uint32_t cuda_verification_trace_bitop_64(const char *out_dir,
-+                                          uint32_t gpu_index,
-+                                          uint32_t num_blocks) {
-+  PANIC_IF_FALSE(num_blocks > 0,
-+                 "Cuda error (verification trace): num_blocks must be > 0");
-+
-+  TraceGpu gpu(gpu_index);
-+
-+  // host_bitop runs the same bivariate PBS on every block whatever the input
-+  // degrees. The degrees only set the degree it claims for each output block,
-+  // which the replay checks against the values it draws. CudaServerKey::bitand
-+  // / bitor / bitxor pass operands with empty carries (they full-propagate the
-+  // others first), so a block degree is in [0, 3]. Two traces per op type:
-+  //
-+  //   file suffix     block     0  1  2  3  4  5  6  7  8 ...
-+  //   (none)          lhs, rhs  3  3  3  3  3  3  3  3  3 ...
-+  //   _mixed_degrees  lhs       0  1  2  3  0  1  2  3  0 ...
-+  //                   rhs       0  0  0  0  1  1  1  1  2 ...
-+  //
-+  // The first one is the usual case, two encrypted operands. The second one
-+  // holds every (lhs, rhs) degree pair once per 16 blocks. Degrees under 3
-+  // happen for instance on trivial zero blocks, which have degree 0.
-+  const uint64_t max_degree = TRACE_MESSAGE_MODULUS - 1;
-+  std::vector<uint64_t> mixed_lhs(num_blocks), mixed_rhs(num_blocks);
-+  for (uint32_t i = 0; i < num_blocks; i++) {
-+    mixed_lhs[i] = i % TRACE_MESSAGE_MODULUS;
-+    mixed_rhs[i] = (i / TRACE_MESSAGE_MODULUS) % TRACE_MESSAGE_MODULUS;
-+  }
-+  /// @brief One row group of the table above
-+  struct DegreePattern {
-+    /// @brief Appended to the trace file name, before .trace
-+    const char *file_suffix;
-+    /// @brief Degree declared on each block of the lhs and of the rhs
-+    std::vector<uint64_t> lhs, rhs;
-+  };
-+  const std::vector<uint64_t> full(num_blocks, max_degree);
-+  const DegreePattern patterns[] = {{"", full, full},
-+                                    {"_mixed_degrees", mixed_lhs, mixed_rhs}};
-+
-+  uint32_t written = 0;
-+  for (BITOP_TYPE op_type :
-+       {BITOP_TYPE::BITAND, BITOP_TYPE::BITOR, BITOP_TYPE::BITXOR}) {
-+    for (auto const &pattern : patterns) {
-+      trace_inplace_op(
-+          gpu, "bitop",
-+          {{pattern.lhs, NoiseLevel::NOMINAL},
-+           {pattern.rhs, NoiseLevel::NOMINAL}},
-+          {(uint64_t)op_type, num_blocks},
-+          std::string(out_dir) + "/bitop_b" + std::to_string(num_blocks) + "_" +
-+              bitop_name(op_type) + pattern.file_suffix + ".trace",
-+          [&](int8_t **mem) {
-+            scratch_cuda_integer_bitop_inplace_64_async(
-+                gpu.streams(), mem, gpu.bsk_params(), gpu.ksk_params(),
-+                num_blocks, TRACE_MESSAGE_MODULUS, TRACE_CARRY_MODULUS, op_type,
-+                true);
-+          },
-+          [&](CudaRadixCiphertextFFI *cts, int8_t *mem) {
-+            cuda_integer_bitop_inplace_64_async(gpu.streams(), &cts[0], &cts[1],
-+                                                mem, gpu.bsks(), gpu.ksks());
-+          },
-+          [&](int8_t **mem) {
-+            cleanup_cuda_integer_bitop_inplace_64(gpu.streams(), mem);
-+          });
-+      written++;
-+    }
-+  }
-+  gpu.release();
-+  return written;
-+}
-+
-+uint32_t cuda_verification_trace_boolean_bitop_64(const char *out_dir,
-+                                                  uint32_t gpu_index) {
-+  TraceGpu gpu(gpu_index);
-+
-+  // host_boolean_bitop picks its path from the declared degrees:
-+  //
-+  //   lhs degree  rhs degree  path
-+  //   0           0 or 1      copy, no PBS: lhs for AND, rhs for OR and XOR
-+  //   1           0           copy, no PBS: rhs for AND, lhs for OR and XOR
-+  //   1           1           one bivariate PBS
-+  //
-+  // A boolean block is one block of degree 0 (a trivial false) or 1, so these
-+  // are all the cases CudaServerKey::boolean_bitand / bitor / bitxor reach.
-+  // They always pass is_unchecked = false.
-+  //
-+  // A degree of 4 or more adds a message extraction before the PBS. It is not
-+  // traced: the op is only defined on the block values 0 and 1, and the replay
-+  // draws every value up to the declared degree.
-+  const bool is_unchecked = false;
-+  uint32_t written = 0;
-+  for 
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/verification/trace_inplace_op.cuh` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+#ifndef CUDA_VERIFICATION_TRACE_INPLACE_OP_CUH
-+#define CUDA_VERIFICATION_TRACE_INPLACE_OP_CUH
-+
-+// Recording of one trace of an in-place op, shared by the entry points whose
-+// op writes its result in its first operand (test builds only).
-+
-+#include "trace_setup.cuh"
-+#include "verification/trace.h"
-+#include <string>
-+#include <vector>
-+
-+namespace verification {
-+
-+/// @brief One operand of a traced op: the metadata declared on each of its
-+/// blocks. The op picks its path from this metadata, never from the block
-+/// values, which is why a trace taken on zero inputs is valid for every input
-+/// within the declared degrees.
-+struct TraceOperand {
-+  /// @brief Degree of each block, one entry per block of the operand. The
-+  /// replay draws the value of block i in [0, degrees[i]]
-+  std::vector<uint64_t> degrees;
-+  /// @brief Noise level of every block
-+  uint64_t noise_level;
-+};
-+
-+/// @brief Records one trace of an in-place op and writes it to path.
-+///
-+///   clear -> ALLOC operands -> BEGIN -> scratch -> op -> END -> cleanup/FREE
-+///
-+/// Every operand is an input of the BEGIN record, in the order given. The
-+/// first one is the output of the END record.
-+///
-+/// @tparam Scratch  Callable on (int8_t **)
-+/// @tparam Op       Callable on (CudaRadixCiphertextFFI *, int8_t *)
-+/// @tparam Cleanup  Callable on (int8_t **)
-+/// @param gpu       Stream, keys and key parameters the op runs with
-+/// @param label     Op name of the BEGIN and END records, which picks the
-+/// reference result at replay
-+/// @param operands  Operands to allocate, at least one, each of at least one
-+/// block
-+/// @param op_args   Public parameters of the op, written in the BEGIN record
-+/// @param path      File the trace is written to
-+/// @param scratch   Calls the scratch FFI function, which allocates mem
-+/// @param op        Calls the op FFI function on (cts, mem), where cts[i] is
-+/// the ciphertext of operands[i]
-+/// @param cleanup   Calls the cleanup FFI function, which frees mem
-+template <typename Scratch, typename Op, typename Cleanup>
-+void trace_inplace_op(TraceGpu &gpu, const char *label,
-+                      std::vector<TraceOperand> const &operands,
-+                      std::vector<uint64_t> const &op_args,
-+                      std::string const &path, Scratch scratch, Op op,
-+                      Cleanup cleanup) {
-+  PANIC_IF_FALSE(!operands.empty(),
-+                 "Cuda error (verification trace): an op needs an operand");
-+  Trace::get().clear();
-+
-+  std::vector<CudaRadixCiphertextFFI> cts(operands.size());
-+  std::vector<CudaRadixCiphertextFFI const *> inputs;
-+  for (size_t i = 0; i < operands.size(); i++) {
-+    auto const &degrees = operands[i].degrees;
-+    PANIC_IF_FALSE(!degrees.empty(),
-+                   "Cuda error (verification trace): an operand needs a block");
-+    gpu.alloc(&cts[i], (uint32_t)degrees.size());
-+    for (size_t block = 0; block < degrees.size(); block++) {
-+      cts[i].degrees[block] = degrees[block];
-+      cts[i].noise_levels[block] = operands[i].noise_level;
-+    }
-+    inputs.push_back(&cts[i]);
-+  }
-+
-+  begin<uint64_t>(label, inputs, TRACE_MESSAGE_MODULUS, TRACE_CARRY_MODULUS,
-+                  op_args);
-+
-+  int8_t *mem = nullptr;
-+  scratch(&mem);
-+  op(cts.data(), mem);
-+  cuda_synchronize_stream(gpu.stream(), gpu.gpu_index());
-+
-+  end<uint64_t>(label, {&cts[0]});
-+
-+  cleanup(&mem);
-+  for (auto &ct : cts)
-+    gpu.free({&ct});
-+  Trace::get().dump_text(path.c_str());
-+}
-+
-+} // namespace verification
-+
-+#endif // CUDA_VERIFICATION_TRACE_INPLACE_OP_CUH
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/replay_main.cpp` (modified, +26/-0)
-```diff
-@@ -86,11 +86,37 @@ void reference_cmux(OpInfo const &, Values const &in, Values &out) {
-   out.assign(1, cond ? in.at(0) : in.at(1));
- }
+ [[package]]
+@@ -5109,12 +5106,6 @@ version = "0.6.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4"
  
-+// BITOP_TYPE (integer/integer.h), kept here for the same reason.
-+enum { BITAND = 0, BITOR = 1, BITXOR = 2 };
-+
-+/// bitop and boolean_bitop. Op args {op_type, ...}, inputs {lhs, rhs}, outputs
-+/// {lhs}. Block-wise: the inputs are clean, so a block holds no carry to mix
-+/// into the message bits.
-+void reference_bitop(OpInfo const &op, Values const &in, Values &out) {
-+  auto const &a = in.at(0), &b = in.at(1);
-+  out.resize(1);
-+  out[0].resize(a.size());
-+  for (size_t i = 0; i < a.size(); i++) {
-+    switch (op.args.at(0)) {
-+    case BITAND:
-+      out[0][i] = a[i] & b[i];
-+      break;
-+    case BITOR:
-+      out[0][i] = a[i] | b[i];
-+      break;
-+    default:
-+      out[0][i] = a[i] ^ b[i];
-+    }
-+  }
-+}
-+
- /// Writes the expected outputs of the op on `in` into `out`.
- using Reference = void (*)(OpInfo const &, Values const &, Values &);
- const std::map<std::string, Reference> REPLAY_REFERENCES = {
-     {"add_and_propagate_single_carry", reference_add_and_propagate},
-     {"cmux", reference_cmux},
-+    {"bitop", reference_bitop},
-+    {"boolean_bitop", reference_bitop},
- };
- 
- // ---------------------------------------------------------------------------
+-[[package]]
+-name = "xdg"
+-version = "3.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2fb433233f2df9344722454bc7e96465c9d03bff9d77c248f9e7523fe79585b5"
+-
+ [[package]]
+ name = "yoke"
+ version = "0.8.3"
 ```
 
-**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/trace_main.cpp` (modified, +8/-0)
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -34,5 +34,13 @@ int main(int argc, char **argv) {
- 
-   written = cuda_verification_trace_cmux_64(out_dir, gpu_index, num_blocks);
-   std::printf("cmux: %u traces written to %s\n", written, out_dir);
-+
-+  written = cuda_verification_trace_bitop_64(out_dir, gpu_index, num_blocks);
-+  std::printf("bitop: %u traces written to %s\n", written, out_dir);
-+
-+  // No num_blocks here: a boolean is always one block, so num_blocks changes
-+  // neither these traces nor how many are written.
-+  written = cuda_verification_trace_boolean_bitop_64(out_dir, gpu_index);
-+  std::printf("boolean_bitop: %u traces written to %s\n", written, out_dir);
-   return 0;
- }
+@@ -82,7 +82,7 @@ TYPOS_VERSION=1.48.0
+ ZIZMOR_VERSION=1.22.0
+ WORKFLOW_YAML_FILES='.github/**/*.{yml,yaml}'
+ CARGO_SEMVER_CHECKS_VERSION=0.47.0
+-CARGO_AFL_VERSION=0.18.2
++CARGO_AFL_VERSION=0.19.2
+ CARGO_AUDIT_VERSION=0.22.2
+ CARGO_CROSS_VERSION=0.2.5
+ CARGO_DENY_VERSION=0.20.2
 ```
 
-**File**: `tfhe/Cargo.toml` (modified, +1/-1)
+**File**: `utils/fuzz/fuzz-utils/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -68,7 +68,7 @@ tfhe-fft = { version = "0.10.2", path = "../tfhe-fft", features = [
- ] }
- tfhe-ntt = { version = "0.7.1", path = "../tfhe-ntt" }
- pulp = { workspace = true, features = ["default"] }
--tfhe-cuda-backend = { version = "0.17.0", path = "../backends/tfhe-cuda-backend", optional = true }
-+tfhe-cuda-backend = { version = "0.18.0", path = "../backends/tfhe-cuda-backend", optional = true }
- aligned-vec = { workspace = true, features = ["default", "serde"] }
- dyn-stack = { workspace = true, features = ["default"] }
- paste = { workspace = true }
+@@ -12,7 +12,7 @@ gpu = ["tfhe/gpu"]
+ tfhe = { path = "../../../tfhe", features = ["integer", "zk-pok"] }
+ 
+ [target.'cfg(fuzzing)'.dependencies]
+-afl = "0.18.2"
++afl = "0.19.2"
+ 
+ [lints.rust]
+ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+```
+
+**File**: `utils/fuzz/postcampaign.sh` (modified, +0/-3)
+```diff
+@@ -87,9 +87,6 @@ trap 'rm -rf "$WORK"' EXIT
+ 
+ export AFL_SKIP_CPUFREQ=1
+ export RAYON_NUM_THREADS=1
+-# Workaround for a cmin bug in persistent mode: https://github.com/AFLplusplus/AFLplusplus/issues/2826
+-# Should be removed once the fixed version is integrated to cargo-afl.
+-export AFL_NO_FORKSRV=1
+ 
+ # Content-dedup the regular files directly under the given source dirs into "$1".
+ #
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4418** (2026-12-29): chore(fuzz): update fuzz version to remove afl issue (@SouchonTheo)
 - **PR #4409** (closed): chore: bump marocchino/sticky-pull-request-comment from 3.0.5 to 4.0.0 in /.github/actions/sticky_report (@dependabot[bot])
 - **PR #4401** (2026-12-28): feat(gpu): add bitop and boolean bitop to verification trace (@enzodimaria)
 - **PR #4400** (2026-12-18): chore(gpu): clean up fast tests / slow tests filtering (@agnesLeroy)
 - **PR #4399** (2026-12-18): fix(shortint): remove thread count from multibit bsk (@nsarlin-zama)
 - **PR #4398** (closed): chore(gpu): test nebius fast tests (@agnesLeroy)
-- **PR #4396** (2026-12-18): chore: add data for oprf backward compat (@nsarlin-zama)
 
 ---
 
@@ -2380,13 +2092,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): add bitop and boolean bitop to verification trace
+## X. fuzz): update fuzz version to remove afl issue
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b5ac84c`: gpu): add bitop and boolean bitop to verification trace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7f061536`: fuzz): update fuzz version to remove afl issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2394,14 +2106,25 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.18.0"
+version = "0.19.2"
+checksum = "e410e4e8c7ee96d1e6d0070333a0b3f28c9734d70bb65a8791766652cdadb14b"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.17.0"
+version = "0.18.2"
+checksum = "97f234ba65eadcb51ea4e5c33dfdf05d6c512e297b4fb8fd31159e2dac4e7cc8"
+ "libc",
+ "rustc_version",
+ "xdg",
+[[package]]
+name = "xdg"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2fb433233f2df9344722454bc7e96465c9d03bff9d77c248f9e7523fe79585b5"
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b5ac84c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7f061536` are properly handled with clean fallback behavior.

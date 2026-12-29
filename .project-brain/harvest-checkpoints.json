@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T17:17:33.140Z",
+  "last_updated": "2026-12-29T17:36:14.061Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9abc59c952285278f8101c2fffbd0072f199676f2a7424f1f52f8b9863aa810d",
-      "verified_at": "2026-12-29T16:31:09.085Z",
+      "content_hash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
+      "verified_at": "2026-12-29T17:36:14.060Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T16:31:09.085Z"
+      "last_updated": "2026-12-29T17:36:14.060Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "56b3502a6b77d3dbc3a9cf4af9583fa63fe402d1491a98d9b499cdf7cfe32e84",
-      "verified_at": "2026-12-28T15:39:00.622Z",
+      "content_hash": "bd354c689c97d368acec55db88f0568bed1eac8b2a401a651b8f5e9bc29cfe4b",
+      "verified_at": "2026-12-29T17:36:08.998Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T15:39:00.622Z"
+      "last_updated": "2026-12-29T17:36:08.998Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -14931,14 +14931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapinghub-dateparser",
-      "content_hash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
-      "verified_at": "2026-12-21T15:57:37.768Z",
+      "content_hash": "e315094a127da81f2751badfc9954b61ca10cb115ddb9460556532ac4c4b8add",
+      "verified_at": "2026-12-29T17:36:01.609Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:57:37.768Z"
+      "last_updated": "2026-12-29T17:36:01.609Z"
     },
     "google/closure-compiler": {
       "repository": "google/closure-compiler",

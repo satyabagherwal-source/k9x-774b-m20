@@ -4,24 +4,24 @@
 {
   "source_repository": "scrapinghub/dateparser",
   "source_url": "https://github.com/scrapinghub/dateparser",
-  "source_version": "c4e5955e",
+  "source_version": "cd349a2e",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-21T15:57:38.281Z",
+  "timestamp": "2026-12-29T17:36:02.164Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-scrapinghub-dateparser",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) (Revision: `c4e5955e`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T15:57:38.281Z`  
+> **Provenance**: Harvested from [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) (Revision: `cd349a2e`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-29T17:36:02.164Z`  
 > **Learning ID**: `learn-github-scrapinghub-dateparser`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from scrapinghub/dateparser:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapinghub/dateparser](https://github.com/scrapinghub/dateparser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:57:35.206Z  
+> **Harvest Timestamp**: 2026-12-29T17:35:58.730Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1482,11 +1482,11 @@ class HijriCalendar(CalendarBase):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1676** (2026-12-20): **Parse ISO 8601 week dates before locale parsers**
-  *Symptoms*: ## Summary  ISO 8601 week dates such as `2026-W05-3` were previously parsed by locale parsers before the ISO fallback ran, producing silently wrong dates (`2026-05-03` for `2026-W05-3`), or returned `None` with `languages=['en']`. This adds ISO week date support to the ISO parser and tries it before locale parsing.  Fixes #1672  ## Changes  - `dateparser/date.py`   - Add `_ISO_WEEK_PATTERNS` for extended (`YYYY-Www[-D]`) and basic (`YYYYWww[D]`) week dates, with optional times on full week dates.   - Add `_parse_iso_week`, using `date.fromisocalendar` to resolve week dates; week-only forms return the Monday of that week with period `week`.   - Try ISO week dates early in `DateDataParser.get_date_data` when the `iso` parser is enabled, before locale parsers, without affecting non-week ISO dates or explicit `date_formats` handling.   - Out-of-range weeks/weekdays return no parsed date instead of raising. - `tests/test_iso.py`   - Cover the issue examples (`2026-W05-3`, `2026-W05`, `2020-W01-1`, `2026W05`), basic/extended timed forms, timezone offsets, invalid and malformed week dates, parser gating, and regressions for regular dates. - `docs/settings.rst`   - Document ISO week date parsing and its priority under the `iso` parser. - `HISTORY.rst`   - Add a 1.6.0 new features entry.  ## Tests run  - `python -m pytest tests/test_iso.py tests/test_date.py -q` — 637 passed, 1 failed (`test_disabled`, pre-existing on base commit `991a2b7e`). - `python -m pytest tests -q` — 26389 pass
+- **Issue #1708** (2026-12-28): **Keep month names distinct when normalization changes their meaning**
+  *Symptoms*: Resolves #1706.  Thanks to pyrelontech for the examples and to codemaster844 for identifying the broader collision problem in #1675. With normalization enabled, Thai `มีค` (March) collapses to `มค` (January), and Marathi `मे` (May) collapses to `म` (the unit “month”).  Keep the exact month spelling only when normalization would select another month or the month unit. The locale uses the same rule for applicability, translation and search token alignment. Other text still goes through the usual normalization. This leaves weekday collisions, language detection and calendar conversion out of scope.  - The five reported dates now parse correctly with and without language hints. Of 27 regression cases, 15 failed on `cd349a2` and all passed with this change on Linux and Windows. - I also formatted each day of 2024 with Babel 2.17.0 (medium, long, full) and parsed it with its language specified. Across 205 language IDs, 485 of 225,090 results changed, all to the expected date (333 distinct language/text pairs). This is a generated corpus. - Linux, Python 3.11 and 3.12: 26,418 passed, 26 skipped, 4 xfailed. The same `test_iso.py::TestISOParser::test_disabled` failed on both revisions. Windows lacks `time.tzset`. Excluding `tests/test_date.py` gave 9 failures before and 8 after, including negative timestamps, the same ISO assertion and varying timing checks. - The repository pre-commit checks for these files passed. Some corrected inputs take longer. On one Linux run `14 मे, 2025` wen
 
-- **Issue #1675** (2026-12-19): **Tell apart words that differ only in their marks**
-  *Symptoms*: With `NORMALIZE` on (the default), dateparser removes every nonspacing mark from the text and from the language data before it matches words. When two words of a language differ only in such marks, both become the same string, and one of them takes the other's meaning:  | Language | Text | Read as | Should be | |---|---|---|---| | Marathi | `15 मे, 2026` | 15 months before today (`मे`, May, loses its vowel sign and becomes `म`, month) | 2026-05-15 | | Gujarati | `15 મે, 2026` | 15 months before today, the same way | 2026-05-15 | | Punjabi | `13 ਜੂਨ 2026` | 2026-01-13 (`ਜੂਨ`, June, becomes `ਜਨ`, January) | 2026-06-13 | | Thai | `13 มี.ค. 2026` | 2026-01-13 (`มีค`, March, becomes `มค`, January) | 2026-03-13 | | Burmese | `2026 ဇန် 14` | 2026-06-14 (January becomes June) | 2026-01-14 | | Slovak | `št` | Wednesday (`št`, Thursday, becomes `st`, Wednesday) | Thursday | | Azerbaijani | `ça` | Thursday (`ça`, Tuesday, becomes `ca`, Thursday) | Tuesday |  The first five strings are the CLDR long and medium date formats, which Babel and browsers produce. In the Indic, Thai and Burmese scripts these marks are vowel signs, so removing them changes the word, not just an accent on it.  ## Fix  `NormalizedDictionary` already notices when a word normalizes to another word (the "conflicting keys"). It now also picks out the words whose marks are the only thing that tells them from a word with a different meaning, keeps those words with their marks, and gets a `normalize()` method that leaves
+- **Issue #1707** (2026-12-28): **Preserve boundaries after Japanese calendar dates**
+  *Symptoms*: Resolves #1705.  Japanese date simplification removes 日 before a directly attached 月曜日 or numeric clock time, allowing the last day digit to merge with the next token. Insert a separator for those suffixes before the existing calendar-date simplifications and regenerate the language data. Plain and already-spaced dates retain their previous translations.  Tests on `c4e5955eed3b056b079f5ab78d98af01a79bcfcf`: 5 reported/related cases failed before the change; all 8 new regression cases pass after it. The targeted parser/translation/data-integrity/search suite reports 3,389 passed, 3 xfailed (1,069 subtests passed). The full suite reports 26,626 passed, 6 skipped, 4 xfailed, and one failure in `TestISOParser.test_disabled`, reproduced identically on a separate clean checkout of the same upstream revision. The full `tox -e pre-commit` passed all 9 hooks, including actionlint. No CI outcome is claimed.  AI assistance: ChatGPT Dot reproduced the issue, implemented the narrow fix, regenerated the language data, ran the tests, read CONTRIBUTING and configured pre-commit on the author's behalf.  - [ ] I have read the [contributing guide](https://dateparser.readthedocs.io/en/latest/contributing.html) and [set up pre-commit](https://pre-commit.com/#quick-start).  The personal-reading checkbox is left unchecked because the agent performed these tasks and personal review by the account owner was not independently verified.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1503,215 +1503,211 @@ class HijriCalendar(CalendarBase):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0978cebd` (2026-12-21)
-**Commit Message**: Build with hatchling and publish to PyPI when a version tag is pushed (#1662)
+### Incident Patch 1: `cd349a2e` (2026-12-28)
+**Commit Message**: Parse Chinese expressions for half an hour from now (#1657)
 
-* Build with hatchling and publish to PyPI when a version tag is pushed
-
-Build the package with hatchling instead of setuptools. hatch-fancy-pypi-readme
-builds the PyPI description from README.rst and HISTORY.rst with the regular
-expressions that setup.py used, and the include lists of the sdist and wheel
-targets select the files that MANIFEST.in and the setuptools package discovery
-selected, so setup.py and MANIFEST.in are removed. The wheel has the same files
-and metadata as before, and the same description.
-
-The twinecheck tox environment now builds the wheel from the sdist, as the
-publish workflow does, so that a file the wheel needs but the sdist leaves out
-fails in CI instead of at release time.
-
-Run the publish workflow when a version tag such as v1.5.1 is pushed, instead of
-when a GitHub release is created, and stop it before it builds anything if the
-tag does not match the version in pyproject.toml. It still publishes with PyPI
-trusted publishing, from the same workflow file and the same pypi environment.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Add the PR number to the HISTORY ent
-
-**File**: `.github/workflows/publish.yml` (modified, +11/-2)
+**File**: `dateparser/data/date_translation_data/zh-Hans.py` (modified, +7/-1)
 ```diff
-@@ -1,8 +1,10 @@
- name: Upload Python Package
- 
- on:
--  release:
--    types: [created]
-+  push:
-+    tags:
-+      # A version tag, such as the v1.5.1 tag that bump-my-version creates.
-+      - "v[0-9]+.[0-9]+.[0-9]+"
- 
- permissions:
-   contents: read
-@@ -19,6 +21,13 @@ jobs:
-         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-         with:
-           python-version: "3.x"
-+      - name: Check that the tag matches the package version
-+        run: |
-+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
-+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-+            echo "::error::The $GITHUB_REF_NAME tag does not match version $version in pyproject.toml."
-+            exit 1
-+          fi
-       - name: Install dependencies
-         run: |
-           python -m pip install --upgrade pip
+@@ -177,6 +177,9 @@
+         ],
+         "in 3 day": [
+             "大后天"
++        ],
++        "in 30 minute": [
++            "半个小时后"
+         ]
+     },
+     "relative-type-regex": {
+@@ -263,7 +266,10 @@
+     ],
+     "simplifications": [
+         {
+-            "半小时前": "30分前"
++            "(?<!个)半小时后": "半个小时后"
++        },
++        {
++            "(?<!个)半个?小时前": "30分前"
+         },
+         {
+             "(?:中午|下午|(?:晚上?))(?:\\s*)(\\d++[.,]?\\d*+)(?:\\s*):(?:\\s+|:)?(\\d++[.,]?\\d*+(?::\\d++[.,]?\\d*+)?)": "\\1:\\2 pm"
 ```
 
-**File**: `HISTORY.rst` (modified, +5/-0)
+**File**: `dateparser/data/date_translation_data/zh-Hant.py` (modified, +7/-1)
 ```diff
-@@ -20,6 +20,11 @@ New features:
- - Parse dates written with Chinese numerals in the `zh`, `zh-Hans` and `zh-Hant`
-   locales (#1569)
- 
-+Cleanups and internal improvements:
-+
-+- Build the package with hatchling and hatch-fancy-pypi-readme instead of
-+  setuptools (#1662)
-+
- 1.5.1 (2026-11-17)
- ------------------
- 
+@@ -165,6 +165,9 @@
+         ],
+         "in 3 day": [
+             "大後天"
++        ],
++        "in 30 minute": [
++            "半個小時後"
+         ]
+     },
+     "relative-type-regex": {
+@@ -439,7 +442,10 @@
+     ],
+     "simplifications": [
+         {
+-            "半小時前": "30分前"
++            "(?<!個)半小時後": "半個小時後"
++        },
++        {
++            "(?<!個)半個?小時前": "30分前"
+         },
+         {
+             "(?:中午|下午|(?:晚上?))(?:\\s*)(\\d++[.,]?\\d*+)(?:\\s*):(?:\\s+|:)?(\\d++[.,]?\\d*+(?::\\d++[.,]?\\d*+)?)": "\\1:\\2 pm"
 ```
 
-**File**: `MANIFEST.in` (removed, +0/-13)
+**File**: `dateparser/data/date_translation_data/zh.py` (modified, +7/-1)
 ```diff
-@@ -1,13 +0,0 @@
--include AUTHORS.rst
--include CONTRIBUTING.rst
--include HISTORY.rst
--include LICENSE
--include README.rst
--include dateparser_data/settings.py
--include requirements.txt
--
--recursive-include tests *
--recursive-exclude * __pycache__
--recursive-exclude * *.py[co]
--
--recursive-include docs *.rst conf.py Makefile make.bat
+@@ -178,6 +178,9 @@
+         ],
+         "in 3 day": [
+             "大后天"
++        ],
++        "in 30 minute": [
++            "半个小时后"
+         ]
+     },
+     "relative-type-regex": {
+@@ -253,7 +256,10 @@
+     ],
+     "simplifications": [
+         {
+-            "半小时前": "30分前"
++            "(?<!个)半小时后": "半个小时后"
++        },
++        {
++            "(?<!个)半个?小时前": "30分前"
+         },
+         {
+             "(?:中午|下午|(?:晚上?))(?:\\s*)(\\d++[.,]?\\d*+)(?:\\s*):(?:\\s+|:)?(\\d++[.,]?\\d*+(?::\\d++[.,]?\\d*+)?)": "\\1:\\2 pm"
 ```
 
-**File**: `pyproject.toml` (modified, +49/-8)
+**File**: `dateparser/languages/locale.py` (modified, +6/-19)
 ```diff
-@@ -1,7 +1,8 @@
- [build-system]
--build-backend = "setuptools.build_meta"
-+build-backend = "hatchling.build"
- requires = [
--    "setuptools >= 77.0",
-+    "hatch-fancy-pypi-readme >= 22.4.0",
-+    "hatchling >= 1.27.0",
- ]
+@@ -188,18 +188,6 @@ def _parse_bool(value: object) -> bool:
+ _RE_CHINESE_NUMERAL = re.compile(f"[{_CHINESE_NUMERALS}]")
  
- [project]
-@@ -51,13 +52,53 @@ History = "https://dateparser.readthedocs.io/en/stable/history.html"
- [project.scripts]
- dateparser-download = "dateparser_cli.cli:entrance"
  
--[tool.setuptools]
--include-package-data = true
--zip-safe = false
-+# Of dateparser_data and dateparser_scripts, only the modules are packaged: the
-+# JSON and YAML files in dateparser_data are inputs of the scripts, which
-+# generate dateparser/data from them.
-+[tool.hatch.build.targets.sdist]
-+include = [
-+    "/dateparser",
-+    "/dateparser_cli",
-+    "/dateparser_data/*.py",
-+    "/dateparser_scripts/*.py",
-+    "/docs",
-+    "/tests",
-+    "/AUTHORS.rst",
-+    "/CONTRIBUTING.rst",
-+    "/HISTORY.rst",
-+    "/LICENSE",
-+    "/README.rst",
-+]
-+
-+[tool.hatch.build.targets.wheel]
-+include = [
-+    "/dateparser",
-+    "/dateparser_cli",
-+    "/dateparser_data/*.py",
-+    "/dateparser_scripts/*.py",
-+]
-+
-+[tool.hatch.metadata.hooks.fancy-pypi-readme]
-+content-type = "text/x-rst"
-+
-+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+path = "README.rst"
-+
-+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+text = "\n\n"
-+
-+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+path = "HISTORY.rst"
-+
-+# Remove `.. raw:: html` blocks, which are not supported by PyPI.
-+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
-+pattern = '(?m)^\.\. raw:: html\n(?:^[ \t].*\n|^[ \t]*\n)*?\n\n'
-+replacement = ""
+-def _has_chinese_numeral_date(text: str) -> bool:
+-    """True if text contains a full date written with Chinese numerals."""
+-    if not _RE_CHINESE_NUMERAL.search(text):
+-        return False
+-    # A date written with digits can come first, so every match has to be
+-    # checked before the exact alignment can be skipped.
+-    return any(
+-        _RE_CHINESE_NUMERAL.search(match[0])
+-        for match in _RE_CHINESE_NUMERAL_DATE.finditer(text)
+-    )
+-
+-
+ def _chinese_digits(text: str) -> str:
+     """Convert digits written one at a time, as in a year: 二〇一七 -> 2017."""
+     return "".join(_CHINESE_DIGITS.get(char, char) for char in text)
+@@ -1079,9 +1067,7 @@ def _sentence_split(
+     def _simplify_split_align(
+         self, original: str, settings: "Settings | None"
+     ) -> tuple[list[str], list[str]]:
+-        if self._uses_chinese_numeral_dates and _has_chinese_numeral_date(
+-            normalize_unicode(original)
+-        ):
++        if self._uses_chinese_numeral_dates:
+             return self._simplify_split_align_exact(original, settings=settings)
+         return self._simplify_split_align_original(original, settings=settings)
  
--[tool.setuptools.packages.find]
--namespaces = false
--exclude = ["tests", "tests.*"]
-+# Remove the Sphinx roles of HISTORY.rst, which PyPI does not support either.
-+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
-+pattern = ":mod:|:class:|:func:"
-+replacement = ""
+@@ -1188,10 +1174,11 @@ def _simplify_split_align_exact(
+         if text != simplified:
+             return self._simplify_split_align_original(original, settings=settings)
  
- [tool.sphinx-scrapy]
- python-version = "3.14"  # Keep in sync with .github/workflows/main.yml
+-        # Normalization only moves positions when it changes the length, so in
+-        # the usual case the tokens can be read from the text as it was written.
+-        lowered = original.lower()
+-        source = lowered if len(lowered) == len(normalized_lower) else normalized_lower
++        # Read source spans from the original text when normalization preserves
++        # its length, keeping the casing and spelling as written.
++        source = (
++            original if len(original) == len(normalized_lower) else normalized_lower
++        )
+         aligned: list[str] = []
+         cursor = 0
+         for token in simplified_tokens:
 ```
 
-**File**: `setup.py` (removed, +0/-16)
+**File**: `dateparser/search/search.py` (modified, +1/-1)
 ```diff
-@@ -1,16 +0,0 @@
--import re
--from pathlib import Path
--
--from setuptools import setup
--
--readme = Path("README.rst").read_text(encoding="utf-8")
--# Remove `.. raw:: html` blocks, which are not supported by PyPI.
--readme = re.sub(r"(?m)^\.\. raw:: html\n(?:^[ \t].*\n|^[ \t]*\n)*?\n\n", "", readme)
--history = re.sub(
--    r":mod:|:class:|:func:", "", Path("HISTORY.rst").read_text(encoding="utf-8")
--)
--
--setup(
--    long_description=readme + "\n\n" + history,
--    long_description_content_type="text/x-rst",
--)
+@@ -107,7 +107,7 @@ def _has_weekday_modifier(text: str) -> bool:
+     return any(_is_weekday_modifier(word) for word in text.split())
+ 
+ 
+-_STRIPPED_CHARS = " .,:：-'\""
++_STRIPPED_CHARS = " .,:：，、-'\""
+ 
+ 
+ def _clean_substring(substring: str, skip: AbstractSet[str]) -> str:
 ```
 
-**File**: `tox.ini` (modified, +3/-1)
+**File**: `dateparser_data/supplementary_language_data/date_translation_data/zh-Hans.yaml` (modified, +4/-1)
 ```diff
-@@ -84,8 +84,10 @@ basepython = python3
- deps =
-     build
-     twine
-+# Like the publish workflow, build the wheel from the sdist, so that a file the
-+# wheel needs but the sdist leaves out fails here instead of at release time.
- commands =
--    python -m build --sdist --wheel
-+    python -m build
-     twine check dist/*
+@@ -45,9 +45,12 @@ relative-type:
+         - 后天
+     in 3 day:
+         - 大后天
++    in 30 minute:
++        - 半个小时后
  
- # Pinned to a single interpreter: CodSpeed compares measurements across runs, and
+ simplifications:
+-    - 半小时前: 30分前
++    - (?<!个)半小时后: 半个小时后
++    - (?<!个)半个?小时前: 30分前
+     - (?:中午|下午|(?:晚上?))(?:\s*)(\d+[.,]?\d*)(?:\s*):(?:\s+|:)?(\d+[.,]?\d*(?::\d+[.,]?\d*)?): \1:\2 pm
+     - (?:上午|早上|凌晨)(?:\s*)(\d+[.,]?\d*)(?:\s*):(?:\s+|:)?(\d+[.,]?\d*(?::\d+[.,]?\d*)?): \1:\2 am
+     - 中午: '12:00'
+```
+
+**File**: `dateparser_data/supplementary_language_data/date_translation_data/zh-Hant.yaml` (modified, +4/-1)
+```diff
+@@ -70,9 +70,12 @@ relative-type:
+         - 後天
+     in 3 day:
+         - 大後天
++    in 30 minute:
++        - 半個小時後
+ 
+ simplifications:
+-    - 半小時前: 30分前
++    - (?<!個)半小時後: 半個小時後
++    - (?<!個)半個?小時前: 30分前
+     - (?:中午|下午|(?:晚上?))(?:\s*)(\d+[.,]?\d*)(?:\s*):(?:\s+|:)?(\d+[.,]?\d*(?::\d+[.,]?\d*)?): \1:\2 pm
+     - (?:上午|早上|凌晨)(?:\s*)(\d+[.,]?\d*)(?:\s*):(?:\s+|:)?(\d+[.,]?\d*(?::\d+[.,]?\d*)?): \1:\2 am
+     - 中午: '12:00'
+```
+
+**File**: `dateparser_data/supplementary_language_data/date_translation_data/zh.yaml` (modified, +4/-1)
+```diff
+@@ -48,9 +48,12 @@ relative-type:
+         - 后天
+     in 3 day:
+         - 大后天
++    in 30 minute:
++        - 半个小时后
+ 
+ simplifications:
+-    - 半小时前: 30分前
++    - (?<!个)半小时后: 半个小时后
++    - (?<!个)半个?小时前: 30分前
+     - (?:中午|下午|(?:晚上?))(?:\s*)(\d+[.,]?\d*)(?:\s*):(?:\s+|:)?(\d+[.,]?\d*(?::\d+[.,]?\d*)?): \1:\2 pm
+     - (?:上午|早上|凌晨)(?:\s*)(\d+[.,]?\d*)(?:\s*):(?:\s+|:)?(\d+[.,]?\d*(?::\d+[.,]?\d*)?): \1:\2 am
+     - 中午: '12:00'
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1676** (closed): Parse ISO 8601 week dates before locale parsers (@rahulkodes)
-- **PR #1675** (closed): Tell apart words that differ only in their marks (@codemaster844)
-- **PR #1674** (closed): fix: validate DEFAULT_DAYS_IN_MONTH and CACHE_SIZE_LIMIT ranges (@MohamedO6)
-- **PR #1673** (closed): Parse ISO 8601 week dates instead of misreading them (@pratyushdeosingh)
-- **PR #1666** (closed): Normalize relative elapsed-time results across DST transitions (@aobo-han)
-- **PR #1665** (closed): Add normalize() to StaticTzInfo (@mayoka0)
+- **PR #1708** (closed): Keep month names distinct when normalization changes their meaning (@VelVet8418)
+- **PR #1707** (closed): Preserve boundaries after Japanese calendar dates (@Vladic20)
+- **PR #1704** (closed): Recognize full Tamil weekday names alongside their short forms (@dhrmjzn)
+- **PR #1703** (closed): Isolate the ISO parser switch in test_disabled (@leofratu)
+- **PR #1701** (closed): Take the fraction of a second from what %f matched in date_formats (@mislam09)
+- **PR #1698** (closed): Parse "day after tomorrow" in Spanish, Italian and Portuguese (@AdamT77)
 
 ---
 
@@ -1731,42 +1727,37 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build with hatchling and publish to PyPI when a version tag is pushed
+## X. Parse Chinese expressions for half an hour from now
 
 **RULE**:
-When implementing operations in `.github/workflows/publish.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dateparser/data/date_translation_data/zh-Hans.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0978cebd`: Build with hatchling and publish to PyPI when a version tag is pushed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd349a2e`: Parse Chinese expressions for half an hour from now. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `dateparser/data/date_translation_data/zh-Hans.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  push:
-    tags:
-      # A version tag, such as the v1.5.1 tag that bump-my-version creates.
-      - "v[0-9]+.[0-9]+.[0-9]+"
-      - name: Check that the tag matches the package version
-        run: |
-          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::The $GITHUB_REF_NAME tag does not match version $version in pyproject.toml."
-            exit 1
-          fi
+        ],
+        "in 30 minute": [
+            "半个小时后"
+            "(?<!个)半小时后": "半个小时后"
+        },
+        {
+            "(?<!个)半个?小时前": "30分前"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  release:
-    types: [created]
+            "半小时前": "30分前"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0978cebd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd349a2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "3264009b",
+    "sourceVersion": "5aef551f",
     "license": "Apache-2.0",
-    "contentHash": "9abc59c952285278f8101c2fffbd0072f199676f2a7424f1f52f8b9863aa810d",
-    "lastHarvestedAt": "2026-12-29T16:31:09.072Z",
+    "contentHash": "d9783b43c6ee1f8c1261ee8a6a32a21a7c50e320392b8f6570a33b500473b866",
+    "lastHarvestedAt": "2026-12-29T17:36:14.046Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "7b5ac84c",
+    "sourceVersion": "7f061536",
     "license": "NOASSERTION",
-    "contentHash": "56b3502a6b77d3dbc3a9cf4af9583fa63fe402d1491a98d9b499cdf7cfe32e84",
-    "lastHarvestedAt": "2026-12-28T15:39:00.613Z",
+    "contentHash": "bd354c689c97d368acec55db88f0568bed1eac8b2a401a651b8f5e9bc29cfe4b",
+    "lastHarvestedAt": "2026-12-29T17:36:08.984Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -9923,10 +9923,10 @@
     "repository": "scrapinghub/dateparser",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapinghub/dateparser",
-    "sourceVersion": "c4e5955e",
+    "sourceVersion": "cd349a2e",
     "license": "BSD-3-Clause",
-    "contentHash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
-    "lastHarvestedAt": "2026-12-21T15:57:37.757Z",
+    "contentHash": "e315094a127da81f2751badfc9954b61ca10cb115ddb9460556532ac4c4b8add",
+    "lastHarvestedAt": "2026-12-29T17:36:01.593Z",
     "learningId": "learn-github-scrapinghub-dateparser"
   },
   "google-closure-compiler": {
