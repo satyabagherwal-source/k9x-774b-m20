@@ -22550,3 +22550,6 @@
 | `CYCLE-20261229-Y5SZ` | `2026-12-29T09:21:26.243Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16408` | Yes (`78b586cf...`) |
 | `CYCLE-20261229-Y7X4` | `2026-12-29T09:21:28.984Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16409` | Yes (`894a03b9...`) |
 | `CYCLE-20261229-YDI0` | `2026-12-29T09:21:36.216Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16410` | Yes (`f5fb77d4...`) |
+| `CYCLE-20261229-K2KA` | `2026-12-29T09:38:28.474Z` | `unifiedjs/unified` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16411` | Yes (`a91a581b...`) |
+| `CYCLE-20261229-ODLH` | `2026-12-29T09:41:49.397Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16412, Rule 16413, Rule 16414` | Yes (`1fb95c68...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T09:42:33.638Z` | `apache-pinot` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9190AB90` [Domain H] | Yes (`b5291a72...`) |

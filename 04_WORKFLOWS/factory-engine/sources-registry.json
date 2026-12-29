@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T09:21:40.748Z",
-    "lastVerified": "2026-12-29T09:21:40.748Z",
+    "lastChecked": "2026-12-29T09:41:54.491Z",
+    "lastVerified": "2026-12-29T09:41:54.491Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -310,8 +310,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T08:02:33.912Z",
-    "lastVerified": "2026-12-29T08:02:33.912Z",
+    "lastChecked": "2026-12-29T09:38:29.901Z",
+    "lastVerified": "2026-12-29T09:38:29.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1257,9 +1257,9 @@
   "goharbor-harbor": {
     "name": "harbor",
     "officialUrl": "https://github.com/goharbor/harbor",
-    "lastChecked": "2026-12-28T00:55:53.068Z",
+    "lastChecked": "2026-12-29T09:38:22.336Z",
     "revisionIdentifier": "d6fb13fa",
-    "lastVerified": "2026-12-28T00:55:53.068Z"
+    "lastVerified": "2026-12-29T09:38:22.336Z"
   },
   "rustcrypto-hashes": {
     "name": "hashes",
@@ -1951,9 +1951,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2026-12-29T01:10:31.505Z",
+    "lastChecked": "2026-12-29T09:38:24.702Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2026-12-29T01:10:31.505Z"
+    "lastVerified": "2026-12-29T09:38:24.702Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -4963,9 +4963,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-27T07:21:24.668Z",
+    "lastChecked": "2026-12-29T09:38:14.470Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-27T07:21:24.668Z"
+    "lastVerified": "2026-12-29T09:38:14.470Z"
   },
   "hf-aleph-alpha-kolibri-1": {
     "name": "Aleph-Alpha/Bienenelfe-1",
@@ -7067,13 +7067,13 @@
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-27T21:39:55.205Z",
-    "lastVerified": "2026-12-27T21:39:55.205Z",
+    "lastChecked": "2026-12-29T09:38:31.707Z",
+    "lastVerified": "2026-12-29T09:38:31.707Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
-    "contentHash": "6e63a53b7afee9ceeee7bf77960fa50aeb5d93f2d8b1c45d267eb31048f6d13c",
-    "promotedRulesCount": 1,
+    "contentHash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
+    "promotedRulesCount": 3,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -10248,5 +10248,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "unifiedjs-unified": {
+    "name": "unifiedjs/unified",
+    "officialUrl": "https://github.com/unifiedjs/unified",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-29T09:38:21.757Z",
+    "lastVerified": "2026-12-29T09:38:21.757Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-unifiedjs-unified",
+    "contentHash": "a91a581b592f02add9e9495c6289bdfe0dc9f8785ed8615865728bfc913207dd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mazzzystar-queryable": {
+    "name": "Queryable",
+    "officialUrl": "https://github.com/mazzzystar/Queryable",
+    "lastChecked": "2026-12-29T09:38:19.490Z",
+    "revisionIdentifier": "19825faa",
+    "lastVerified": "2026-12-29T09:38:19.490Z"
   }
 }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T09:21:58.976Z",
-  "total_records": 4974,
+  "last_updated": "2026-12-29T09:42:38.730Z",
+  "total_records": 4977,
   "domains": {
     "A": {
       "total": 62,
@@ -2734,7 +2734,7 @@
       ]
     },
     "H": {
-      "total": 1359,
+      "total": 1362,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4094,7 +4094,10 @@
         "DOM-H-0C6F359E",
         "DOM-H-B901776A",
         "domain_intelligence-technical-construction-intelligence-pingcap-tidb-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants",
+        "DOM-H-9190AB90"
       ]
     },
     "I": {
@@ -48714,8 +48717,8 @@
       "title": "Technical Construction Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-technical-construction-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "c93b0b4a673e0b8905529ac24f4811d5f79f357ed238fc1cd9f6c1cb532f323a",
-      "created_at": "2026-12-12T11:31:45.699Z"
+      "content_hash": "7d3ea7d34dfd30b3d542e4dc2743dc51198b27fd5ee1b0478bd594727a247cc1",
+      "created_at": "2026-12-29T09:41:51.006Z"
     },
     "DOM-H-CC34C8D8": {
       "record_id": "DOM-H-CC34C8D8",
@@ -48765,8 +48768,8 @@
       "title": "Technical Construction Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-learnings-technical-construction-intelligence-apache-pinot-learning.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "f9dc27f00b90bcdf0afc498ce0d8caf4b186cdb7aa6c795429c5ef5d4d8b672b",
-      "created_at": "2026-12-12T11:34:22.716Z"
+      "content_hash": "30a163b1320452e8179d7afc519a226d4aadff4d11e4469505d4bad9fb602826",
+      "created_at": "2026-12-29T09:42:35.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-1-core-invariants",
@@ -81381,8 +81384,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "12477a71176dbed56a1254405841564a92346f7ef7fa41d2459bd828c9d3e0b9",
-      "created_at": "2026-12-29T04:34:30.023Z"
+      "content_hash": "304f1b8cab02c393bf9a54d99096bc82a2ff0443387d9315b5b26d923c3a05c2",
+      "created_at": "2026-12-29T09:42:38.730Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -90694,6 +90697,58 @@
       "repository": "pingcap-tidb-learnings",
       "content_hash": "f0137605a34ba2826edc453d003ac68131abfc66695381bd5a95f8fb0827bf70",
       "created_at": "2026-12-29T08:59:46.605Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unifiedjs/unified Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unifiedjs-unified-technical-construction-intelligence-unifiedjs-unified-core-inv.md",
+      "repository": "unifiedjs/unified",
+      "content_hash": "807badabe9c4a3e5dd346b3dd1796c5348cc36a2e9c711733ea584c7b6d6b9ab",
+      "created_at": "2026-12-29T09:38:29.269Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unifiedjs-unified-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unifiedjs-unified-learnings-technical-construction-intelligence-unifiedjs-unifie.md",
+      "repository": "unifiedjs-unified-learnings",
+      "content_hash": "1cc1ac0f506d977ef078b5ed5522ed976ba0409a03294000a76ce4e68a9bbafd",
+      "created_at": "2026-12-29T09:41:58.598Z"
+    },
+    "DOM-H-9190AB90": {
+      "record_id": "DOM-H-9190AB90",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unbuffered Micro-Writes During Null Bitmap Serialization (BUG-PINOT-NULLBITMAP-IO)",
+      "content": "Serializers that decompose bitset trees into primitive tokens must always be decoupled from raw file descriptors by an in-memory buffer layer.",
+      "content_hash": "b5291a724d8bbd7f1df3359e81471b57542140cfaab1bb03eb1d40839f90a232",
+      "summary": "Missing stream buffer adapter (`BufferedOutputStream`) between `DataOutputStream` and `FileOutputStream`. -> Serializers that decompose bitset trees into primitive tokens must always be decoupled from raw file descriptors by an in-memory buffer laye",
+      "provenance": {
+        "source_uri": "project://apache-pinot/apache-pinot-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T09:41:59.256Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-pinot)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `145a597d` (PR `#20689`), tests in `NullValueVectorCreatorTest.java`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T09:42:33.563Z"
     }
   }
 }

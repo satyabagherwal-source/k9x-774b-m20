@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T09:21:36.240Z",
+  "last_updated": "2026-12-29T09:41:49.415Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14196,14 +14196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unifiedjs-unified",
-      "content_hash": "796254476ff83192d4d90e187c65ada735bfb2ee4c7acaffd79ef23fe930d1fe",
-      "verified_at": "2026-10-19T23:15:39.043Z",
+      "content_hash": "a91a581b592f02add9e9495c6289bdfe0dc9f8785ed8615865728bfc913207dd",
+      "verified_at": "2026-12-29T09:38:28.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T23:15:39.043Z"
+      "last_updated": "2026-12-29T09:38:28.491Z"
     },
     "sparrowcode/AlertKit": {
       "repository": "sparrowcode/AlertKit",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "6e63a53b7afee9ceeee7bf77960fa50aeb5d93f2d8b1c45d267eb31048f6d13c",
-      "verified_at": "2026-12-27T21:39:57.670Z",
+      "content_hash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
+      "verified_at": "2026-12-29T09:41:49.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T21:39:57.670Z"
+      "last_updated": "2026-12-29T09:41:49.415Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

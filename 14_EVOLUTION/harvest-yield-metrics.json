@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T09:21:36.232Z",
-  "total_cycles_completed": 21145,
-  "total_learnings_persisted": 21145,
-  "total_rules_promoted": 17747,
+  "last_updated": "2026-12-29T09:41:49.412Z",
+  "total_cycles_completed": 21147,
+  "total_learnings_persisted": 21147,
+  "total_rules_promoted": 17751,
   "history": [
-    {
-      "timestamp": "2026-12-28T05:22:04.575Z",
-      "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T05:22:05.890Z",
-      "repository": "matthart1983/netwatch",
-      "learningId": "learn-github-matthart1983-netwatch",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T05:22:13.855Z",
       "repository": "easegress-io/easegress",
@@ -1403,6 +1389,20 @@
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T09:38:28.488Z",
+      "repository": "unifiedjs/unified",
+      "learningId": "learn-github-unifiedjs-unified",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T09:41:49.412Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T09:21:59.825Z",
-  "total_verified_learnings": 9438,
+  "last_updated": "2026-12-29T09:42:39.124Z",
+  "total_verified_learnings": 9439,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42315,
+  "total_items": 42328,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -248492,8 +248492,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "959ad281",
-      "content_hash": "26bbd8956c4229b284e8d1cb36e49acee57202f879c5c937479d01b8f51b1b80",
+      "source_version": "145a597d",
+      "content_hash": "1fb95c6822a8e5823349cfb49646c4c548bc10715c98354808a9710dae59b55b",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -248641,6 +248641,21 @@
           "number": 15818,
           "title": "Require all replicas to agree on valid docs in upsert compaction tasks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16412,
+          "title": "I/O Stream Buffering Invariant for Granular Bitstream Serializers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16413,
+          "title": "Thread-Safe Demarcation for Shared Stateful Column Reader Contexts",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16414,
+          "title": "Distributed Hierarchy Aggregate Metric Equivalence Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248648,7 +248663,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-24T22:13:28.409Z",
+      "verified_at": "2026-12-29T09:41:48.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248702,10 +248717,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "99a42ac3",
-      "content_hash": "cd22e397d16157dc7c110809088a0cd0bfe0d7de276c1f6f9c8522b650f12397",
+      "source_version": "145a597d",
+      "content_hash": "096acbcb55fb1e8e04c4c806e7c6e18c49ce7b9285d65c64b2743ee63c24a1e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T21:39:59.132Z"
+      "persisted_at": "2026-12-29T09:41:51.643Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -299113,9 +299128,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ca469bfcd4c963df936aecba81723669a5d8265de0acbb26efdc5fd40ec29fb",
+      "content_hash": "cb5fad905781394519320fc839fc4f3dbe91586d046d6432ed71cd0dd3d2c177",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:04:33.695Z"
+      "persisted_at": "2026-12-29T09:42:36.309Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -382266,10 +382281,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-technical-construction-intelligence-apache-pinot-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "d5df0951",
-      "content_hash": "c93b0b4a673e0b8905529ac24f4811d5f79f357ed238fc1cd9f6c1cb532f323a",
+      "source_version": "145a597d",
+      "content_hash": "7d3ea7d34dfd30b3d542e4dc2743dc51198b27fd5ee1b0478bd594727a247cc1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T11:31:45.699Z"
+      "persisted_at": "2026-12-29T09:41:51.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-pinot-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-pinot-learnings-core-invariants",
@@ -382279,9 +382294,9 @@
       "title": "Technical Construction Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9dc27f00b90bcdf0afc498ce0d8caf4b186cdb7aa6c795429c5ef5d4d8b672b",
+      "content_hash": "30a163b1320452e8179d7afc519a226d4aadff4d11e4469505d4bad9fb602826",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T11:34:22.716Z"
+      "persisted_at": "2026-12-29T09:42:35.603Z"
     },
     "rule-10714": {
       "learning_id": "rule-10714",
@@ -495354,10 +495369,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/apache-pinot-agent-contract-apache-pinot-autonomous-specialist-persona.md",
       "title": "Agent Contract: apache/pinot Autonomous Specialist Persona",
       "repository": "apache/pinot",
-      "source_version": "d5df0951",
-      "content_hash": "df8d18379835e3edad57d07dde84f46b465de8f972dbd81c206cb305fa1cb0e9",
+      "source_version": "145a597d",
+      "content_hash": "c3879d55738f207f9f40015a139f42910eda9139ac5264a9dead0a1bbc84058a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T11:31:46.088Z"
+      "persisted_at": "2026-12-29T09:41:51.355Z"
     },
     "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -495451,9 +495466,9 @@
       "title": "Agent Contract: apache-pinot-learnings Autonomous Specialist Persona",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "80e6eb819a35cca6e66993c9839b342f32d786a99b13784e8975fd939fd4b6d4",
+      "content_hash": "f9c82ccf19a3e6c4a2656fb041451a5081c70c2c06e5f3d7380fc93139f0aec9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T11:34:23.181Z"
+      "persisted_at": "2026-12-29T09:42:35.992Z"
     },
     "rule-13682": {
       "learning_id": "rule-13682",
@@ -548147,13 +548162,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P5EA-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PFBZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0178465721c0a5a6ff3a16887be56b7d2a7535b44eaafb38adeff8760cc23853",
+      "content_hash": "8cc8d00de2a7973e256106455dc6c07dd0f1ec3bcd7de1dfb6fb39939a2880b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T04:34:29.651Z"
+      "persisted_at": "2026-12-29T09:42:38.303Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -548163,9 +548178,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "12477a71176dbed56a1254405841564a92346f7ef7fa41d2459bd828c9d3e0b9",
+      "content_hash": "304f1b8cab02c393bf9a54d99096bc82a2ff0443387d9315b5b26d923c3a05c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T04:34:30.023Z"
+      "persisted_at": "2026-12-29T09:42:38.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -548175,9 +548190,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d31df0ffcbc92d32615ee4029245104365b01752415a0c092329280e0049756a",
+      "content_hash": "7261026ad5f2877000ada8e13c29c9bd640fce1026194ca7e9578c2c7dd0e1a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:34:30.354Z"
+      "persisted_at": "2026-12-29T09:42:39.124Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -596744,6 +596759,191 @@
       "content_hash": "263f149beed6931c196d694b7260d36c47240ab3354f79291e8793016c462f6f",
       "domain_letter": "G",
       "persisted_at": "2026-12-29T09:21:58.471Z"
+    },
+    "learn-github-unifiedjs-unified": {
+      "learning_id": "learn-github-unifiedjs-unified",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "unifiedjs/unified",
+      "repository": "unifiedjs/unified",
+      "slug": "unifiedjs-unified",
+      "platform": "github",
+      "source_url": "https://github.com/unifiedjs/unified",
+      "source_version": "f3c53290",
+      "content_hash": "a91a581b592f02add9e9495c6289bdfe0dc9f8785ed8615865728bfc913207dd",
+      "dossier_path": "07_PROJECT_LEARNING/unifiedjs-unified-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/unifiedjs-unified-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16411,
+          "title": "falsey values returned by data getter",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T09:38:28.006Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16411": {
+      "learning_id": "rule-16411",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16411,
+      "title": "falsey values returned by data getter",
+      "source_url": "https://github.com/unifiedjs/unified",
+      "source_version": "f3c53290",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T09:38:28.006Z"
+    },
+    "candidate_directive-falsey-values-returned-by-data-getter": {
+      "item_id": "candidate_directive-falsey-values-returned-by-data-getter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OKE7-falsey-values-returned-by-data-getter.md",
+      "title": "falsey values returned by data getter",
+      "repository": "unifiedjs-unified-learnings",
+      "source_version": "HEAD",
+      "content_hash": "694eb627d91aa9c319bf661d1ff4e1e039f9d6e4e97c2548da56a197308cde71",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:41:58.208Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unifiedjs-unified-technical-construction-intelligence-unifiedjs-unified-core-inv.md",
+      "title": "Technical Construction Intelligence: unifiedjs/unified Core Invariants",
+      "repository": "unifiedjs/unified",
+      "source_version": "f3c53290",
+      "content_hash": "807badabe9c4a3e5dd346b3dd1796c5348cc36a2e9c711733ea584c7b6d6b9ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:38:29.269Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-unifiedjs-unified": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unifiedjs-unified",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/unifiedjs-unified-verification-protocol-empirical-defect-shield-for-unifiedjs-un.md",
+      "title": "Verification Protocol: Empirical Defect Shield for unifiedjs/unified",
+      "repository": "unifiedjs/unified",
+      "source_version": "f3c53290",
+      "content_hash": "1e0369acbcf1ae35e739049168fc4062c71e7e2ac800d7b5c6098870fb28506c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T09:38:29.628Z"
+    },
+    "rule-16412": {
+      "learning_id": "rule-16412",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16412,
+      "title": "I/O Stream Buffering Invariant for Granular Bitstream Serializers",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "145a597d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T09:41:48.968Z"
+    },
+    "rule-16413": {
+      "learning_id": "rule-16413",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16413,
+      "title": "Thread-Safe Demarcation for Shared Stateful Column Reader Contexts",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "145a597d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T09:41:48.968Z"
+    },
+    "rule-16414": {
+      "learning_id": "rule-16414",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16414,
+      "title": "Distributed Hierarchy Aggregate Metric Equivalence Invariant",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "145a597d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T09:41:48.968Z"
+    },
+    "candidate_directive-i-o-stream-buffering-invariant-for-granular-bitstream-serializers": {
+      "item_id": "candidate_directive-i-o-stream-buffering-invariant-for-granular-bitstream-serializers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PC9E-i-o-stream-buffering-invariant-for-granular-bitstream-serializers.md",
+      "title": "I/O Stream Buffering Invariant for Granular Bitstream Serializers",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5f12efab3400aafd557c990155b2eb4b07e9a436cb62df2c4ce416a4c925157",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:42:34.323Z"
+    },
+    "candidate_directive-thread-safe-demarcation-for-shared-stateful-column-reader-contexts": {
+      "item_id": "candidate_directive-thread-safe-demarcation-for-shared-stateful-column-reader-contexts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PC9F-thread-safe-demarcation-for-shared-stateful-column-reader-contexts.md",
+      "title": "Thread-Safe Demarcation for Shared Stateful Column Reader Contexts",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5ebb5fce6f7b4632f183729b26da42fe827658bafa274ee9cf20e2bc0fee411",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:42:34.746Z"
+    },
+    "candidate_directive-distributed-hierarchy-aggregate-metric-equivalence-invariant": {
+      "item_id": "candidate_directive-distributed-hierarchy-aggregate-metric-equivalence-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PC9F-distributed-hierarchy-aggregate-metric-equivalence-invariant.md",
+      "title": "Distributed Hierarchy Aggregate Metric Equivalence Invariant",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52b8795fa39b2e6d69e85157c695b9df0117426e301e0f478b0e0da1523b91f0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T09:42:35.167Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unifiedjs-unified-learnings-technical-construction-intelligence-unifiedjs-unifie.md",
+      "title": "Technical Construction Intelligence: unifiedjs-unified-learnings Core Invariants",
+      "repository": "unifiedjs-unified-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cc1ac0f506d977ef078b5ed5522ed976ba0409a03294000a76ce4e68a9bbafd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T09:41:58.598Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-unifiedjs-unified-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unifiedjs-unified-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/unifiedjs-unified-learnings-verification-protocol-empirical-defect-shield-for-un.md",
+      "title": "Verification Protocol: Empirical Defect Shield for unifiedjs-unified-learnings",
+      "repository": "unifiedjs-unified-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e38fc68b018d59f56a154df10f14921d72d8ff1cb0f538a31e88d8a20cb7c387",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T09:41:58.943Z"
     }
   },
   "ai-builder-brain": {

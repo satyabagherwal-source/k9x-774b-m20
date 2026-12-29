@@ -22583,3 +22583,6 @@ Every entry in this ledger must capture:
 | `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `105f8251` | Multi-dimensional audit evidence | 2026-12-29T09:21:26.252Z |
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `5ddc932d` | Multi-dimensional audit evidence | 2026-12-29T09:21:28.991Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1e195752` | Multi-dimensional audit evidence | 2026-12-29T09:21:36.223Z |
+| `learn-github-unifiedjs-unified` | `https://github.com/unifiedjs/unified` | `f3c53290` | Multi-dimensional audit evidence | 2026-12-29T09:38:28.481Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `145a597d` | Multi-dimensional audit evidence | 2026-12-29T09:41:49.404Z |
+| `learn-dom-h-9190ab90` | `project://apache-pinot` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md` | 2026-12-29T09:42:33.638Z |
