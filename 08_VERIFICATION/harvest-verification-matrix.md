@@ -22594,3 +22594,5 @@
 | `CYCLE-20261229-JF7N` | `2026-12-29T15:13:53.603Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md` | Yes (`d2b33f06...`) |
 | `CYCLE-20261229-4BAW` | `2026-12-29T15:30:08.312Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16444` | Yes (`1bc8ae82...`) |
 | `CYCLE-20261229-4BOM` | `2026-12-29T15:30:08.806Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16445` | Yes (`9e0f5ee9...`) |
+| `CYCLE-20261229-RQ34` | `2026-12-29T15:48:20.560Z` | `digitalbazaar/pyld` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16446` | Yes (`b9804ade...`) |
+| `CYCLE-20261229-RVSG` | `2026-12-29T15:48:27.952Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16447` | Yes (`3d210e6a...`) |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-OAF1",
-    "timestamp": "2026-12-26T21:02:35.197Z",
-    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-    "contentHash": "e9e8c0f73f20401072c38ef6a3e9b440d4a2da8bf4878ee3ee6589f499f79274",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-ODEY",
-    "timestamp": "2026-12-26T21:02:39.082Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "4ab3dee85bf36049a2408d978f3bfa2c8b5f609e46650f03fae2c0e3848db2e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-BHP5",
     "timestamp": "2026-12-26T21:20:37.721Z",
     "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "karmada-io/karmada",
     "learningId": "learn-github-karmada-io-karmada",
     "contentHash": "9e0f5ee9bb0935a594b35350e687f30c06faa903f70ad13e8494f6bba4a184fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-RQ34",
+    "timestamp": "2026-12-29T15:48:20.560Z",
+    "repository": "digitalbazaar/pyld",
+    "learningId": "learn-github-digitalbazaar-pyld",
+    "contentHash": "b9804ade91ffabafa7c0c4deb6cfd4610865098218bd8781b6844d2ea7a8a46b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-RVSG",
+    "timestamp": "2026-12-29T15:48:27.952Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

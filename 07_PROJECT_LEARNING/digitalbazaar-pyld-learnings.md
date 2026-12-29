@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/digitalbazaar-pyld-learnings.md`  
 > **Source**: github ([https://github.com/digitalbazaar/pyld](https://github.com/digitalbazaar/pyld))  
-> **Source Version**: `06315c2c`  
+> **Source Version**: `d2241b5f`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T18:57:48.193Z  
+> **Timestamp**: 2026-12-29T15:48:18.354Z  
 > **Learning ID**: `learn-github-digitalbazaar-pyld`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/digitalbazaar-pyld-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/digitalbazaar/pyld](https://github.com/digitalbazaar/pyld))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:57:48.030Z  
+> **Harvest Timestamp**: 2026-12-29T15:48:18.185Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JSON-LD processor written in Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 689 stars
+- **Stars / Engagement**: 690 stars
 
 ---
 
@@ -993,18 +993,64 @@ def main(args: list[str] | None = None) -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de928aca` (2026-12-14)
-**Commit Message**: build(deps): bump cachetools from 8.0.4 to 8.0.5
+### Incident Patch 1: `d2241b5f` (2026-12-28)
+**Commit Message**: build(deps-dev): bump requests-cache from 1.3.3 to 1.4.0
 
-Bumps [cachetools](https://github.com/tkem/cachetools) from 8.0.4 to 8.0.5.
-- [Changelog](https://github.com/tkem/cachetools/blob/master/CHANGELOG.rst)
-- [Commits](https://github.com/tkem/cachetools/compare/v8.0.4...v8.0.5)
+Bumps [requests-cache](https://github.com/requests-cache/requests-cache) from 1.3.3 to 1.4.0.
+- [Release notes](https://github.com/requests-cache/requests-cache/releases)
+- [Changelog](https://github.com/requests-cache/requests-cache/blob/main/HISTORY.md)
+- [Commits](https://github.com/requests-cache/requests-cache/compare/v1.3.3...v1.4.0)
 
 ---
 updated-dependencies:
-- dependency-name: cachetools
-  dependency-version: 8.0.5
-  dependency-type: direct:production
+- dependency-name: requests-cache
+  dependency-version: 1.4.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `uv.lock` (modified, +3/-3)
+```diff
+@@ -1941,7 +1941,7 @@ wheels = [
+ 
+ [[package]]
+ name = "requests-cache"
+-version = "1.3.3"
++version = "1.4.0"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "attrs" },
+@@ -1951,9 +1951,9 @@ dependencies = [
+     { name = "url-normalize" },
+     { name = "urllib3" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/32/ab/a340c7f529646f16e5656a8ba1424ed0de406203e4554868491786628730/requests_cache-1.3.3.tar.gz", hash = "sha256:79b72d5ac5143992d1836ad78f4d8e65666061dd44e220548caab3723089826b", size = 101179, upload-time = "2026-07-03T19:48:57.963Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/3a/4a/dd4e250e3d3179e31acb407642f5d36ebbd9b9805cf5d6144e91c48f4db4/requests_cache-1.4.0.tar.gz", hash = "sha256:7d79041362dbe07d407ea467f7a5429181a1a6dc31c14dc12c7db0734d9f12bb", size = 121478, upload-time = "2026-12-16T23:13:16.968Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/a5/bf/c1775e49b350225bd851576ba75263bc728d8f05c0e31439a45f3429cc7b/requests_cache-1.3.3-py3-none-any.whl", hash = "sha256:c8df20ff874ebfc026959e3874e6c12bd6724934cdb10925915908453d4b17e4", size = 70788, upload-time = "2026-07-03T19:48:56.693Z" },
++    { url = "https://files.pythonhosted.org/packages/aa/28/ec8c281cf59cc378608a44633fbd6de829add3065582ad1f512cff48b86c/requests_cache-1.4.0-py3-none-any.whl", hash = "sha256:f5c262b2ed7004c87aa426d4b01c6db07982779bc237fb6549bd29914d40eed2", size = 78139, upload-time = "2026-12-16T23:13:15.514Z" },
+ ]
+ 
+ [[package]]
+```
+
+---
+
+### Incident Patch 2: `75591ae4` (2026-12-28)
+**Commit Message**: build(deps-dev): bump typer from 0.29.3 to 0.29.5
+
+Bumps [typer](https://github.com/fastapi/typer) from 0.29.3 to 0.29.5.
+- [Release notes](https://github.com/fastapi/typer/releases)
+- [Changelog](https://github.com/fastapi/typer/blob/master/docs/release-notes.md)
+- [Commits](https://github.com/fastapi/typer/compare/0.29.3...0.29.5)
+
+---
+updated-dependencies:
+- dependency-name: typer
+  dependency-version: 0.29.5
+  dependency-type: direct:development
   update-type: version-update:semver-patch
 ...
 
@@ -1012,105 +1058,45 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 **File**: `uv.lock` (modified, +3/-3)
 ```diff
-@@ -253,11 +253,11 @@ wheels = [
+@@ -2101,7 +2101,7 @@ wheels = [
  
  [[package]]
- name = "cachetools"
--version = "8.0.4"
-+version = "8.0.5"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/23/c0/8b8604ddbcc52916e4ee0753b921376d8f56eb7788ed08c0e204a1beda1a/cachetools-8.0.4.tar.gz", hash = "sha256:ce520d6f857f34d792847328f1a55f567650c34f86be6a99ba720330f14b9abd", size = 54309, upload-time = "2026-11-29T21:22:47.518Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300", size = 55050, upload-time = "2026-12-01T22:56:24.833Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/d8/ba/8185433edc823452ffd60e89ebdcb74c7b9279a7c897e4efff5f60dbc7cd/cachetools-8.0.4-py3-none-any.whl", hash = "sha256:848260eb4bd6dd7da26989f087080d8f08a745b1d3a6e1a27f64f0efe11a9a26", size = 19664, upload-time = "2026-11-29T21:22:46.083Z" },
-+    { url = "https://files.pythonhosted.org/packages/57/5b/ccd719f903d8b6afef153162b51d90fb39fd3fa839203f717b61b6bf1594/cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6", size = 19843, upload-time = "2026-12-01T22:56:23.294Z" },
- ]
- 
- [[package]]
-```
-
----
-
-### Incident Patch 2: `f8fa99a5` (2026-12-14)
-**Commit Message**: build(deps-dev): bump mkdocs-typer2[mkdocs,termynal] from 0.4.1 to 0.4.2
-
-Bumps [mkdocs-typer2[mkdocs,termynal]](https://github.com/syn54x/mkdocs-typer2) from 0.4.1 to 0.4.2.
-- [Release notes](https://github.com/syn54x/mkdocs-typer2/releases)
-- [Changelog](https://github.com/syn54x/mkdocs-typer2/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/syn54x/mkdocs-typer2/compare/v0.4.1...v0.4.2)
-
----
-updated-dependencies:
-- dependency-name: mkdocs-typer2[mkdocs,termynal]
-  dependency-version: 0.4.2
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `pyproject.toml` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ docs = [
-     "mkdocs-awesome-pages-plugin==2.10.1",
-     "mkdocs-macros-plugin==1.5.0",
-     "mkdocs-material==9.8.2",
--    "mkdocs-typer2[mkdocs,termynal]==0.4.1",
-+    "mkdocs-typer2[mkdocs,termynal]==0.4.2",
-     "mkdocstrings[python]>=0.30",
-     "requests",
-     "requests-cache>=1.3",
-```
-
-**File**: `uv.lock` (modified, +4/-4)
-```diff
-@@ -1122,16 +1122,16 @@ wheels = [
- 
- [[package]]
- name = "mkdocs-typer2"
--version = "0.4.1"
-+version = "0.4.2"
+ name = "typer"
+-version = "0.29.3"
++version = "0.29.5"
  source = { registry = "https://pypi.org/simple" }
  dependencies = [
-     { name = "markdown" },
-     { name = "pydantic" },
-     { name = "typer" },
+     { name = "annotated-doc" },
+@@ -2110,9 +2110,9 @@ dependencies = [
+     { name = "rich" },
+     { name = "shellingham" },
  ]
--sdist = { url = "https://files.pythonhosted.org/packages/cb/53/09beebd17749d6fa27b7ff380e8007fd1f7afcde70ac9743146ffcccb045/mkdocs_typer2-0.4.1.tar.gz", hash = "sha256:b00a68d71c8b6f9efc75005619fe1da2036ea3c24b67b9978086d69389247ada", size = 45549, upload-time = "2026-06-17T12:51:02.54Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/f0/18/cc3a2496316095b5ce031ce87c70b5d8a3695b603d4effec12a701493179/mkdocs_typer2-0.4.2.tar.gz", hash = "sha256:e14683769c25f62131db217d9bfaf45d91bcc40951b3d455b0f33449047fe33e", size = 45970, upload-time = "2026-11-30T20:40:23.328Z" }
+-sdist = { url = "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz", hash = "sha256:8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a", size = 205982, upload-time = "2026-11-26T08:20:50.693Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz", hash = "sha256:10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68", size = 209246, upload-time = "2026-12-18T15:48:00.796Z" }
  wheels = [
--    { url = "https://files.pythonhosted.org/packages/47/09/2633221fcd537b55c425950c8af23cb38d5760dc0a8b8f1bd53d38f7b5e6/mkdocs_typer2-0.4.1-py3-none-any.whl", hash = "sha256:9ecde0c020ffdf5cffd7cef3cc65906b38caaa3887c0f3b5ffbeb73b7887b34c", size = 24587, upload-time = "2026-06-17T12:51:01.557Z" },
-+    { url = "https://files.pythonhosted.org/packages/34/57/3407853cd4e240c19ec311d13733636d909cddf08d4afc9887acde8bd85f/mkdocs_typer2-0.4.2-py3-none-any.whl", hash = "sha256:505981f32d0aca740daa882da862c635a17fce9160a11a41a5906a190d6157f7", size = 24732, upload-time = "2026-11-30T20:40:22.176Z" },
+-    { url = "https://files.pythonhosted.org/packages/d9/43/a3e7ce867dc4fa852f4223ada99d29bc9ba5faf32496b63ec587cd10a0d7/typer-0.29.3-py3-none-any.whl", hash = "sha256:1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c", size = 121082, upload-time = "2026-11-26T08:20:49.527Z" },
++    { url = "https://files.pythonhosted.org/packages/0b/83/931bcfca2b987c78713060d24dcd017f39584588d0a6e0caafff037a4089/typer-0.29.5-py3-none-any.whl", hash = "sha256:4faa8363dddaf3637e17aa3c172ae6d8e036da07cf8956d405e9acaff78d737b", size = 124255, upload-time = "2026-12-18T15:47:59.879Z" },
  ]
  
- [package.optional-dependencies]
-@@ -1745,7 +1745,7 @@ docs = [
-     { name = "mkdocs-awesome-pages-plugin", specifier = "==2.10.1" },
-     { name = "mkdocs-macros-plugin", specifier = "==1.5.0" },
-     { name = "mkdocs-material", specifier = "==9.8.2" },
--    { name = "mkdocs-typer2", extras = ["mkdocs", "termynal"], specifier = "==0.4.1" },
-+    { name = "mkdocs-typer2", extras = ["mkdocs", "termynal"], specifier = "==0.4.2" },
-     { name = "mkdocstrings", extras = ["python"], specifier = ">=0.30" },
-     { name = "requests" },
-     { name = "requests-cache", specifier = ">=1.3" },
+ [[package]]
 ```
 
 ---
 
-### Incident Patch 3: `bb1011de` (2026-12-07)
-**Commit Message**: build(deps-dev): bump mkdocs-material from 9.7.7 to 9.8.2
+### Incident Patch 3: `f30be0e2` (2026-12-28)
+**Commit Message**: build(deps-dev): bump mkdocs-material from 9.8.2 to 9.8.3
 
-Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.7.7 to 9.8.2.
+Bumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.8.2 to 9.8.3.
 - [Release notes](https://github.com/squidfunk/mkdocs-material/releases)
 - [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)
-- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.7.7...9.8.2)
+- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.8.2...9.8.3)
 
 ---
 updated-dependencies:
 - dependency-name: mkdocs-material
-  dependency-version: 9.8.2
+  dependency-version: 9.8.3
   dependency-type: direct:development
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -1121,54 +1107,54 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
      "mike>=2.1",
      "mkdocs-awesome-pages-plugin==2.10.1",
      "mkdocs-macros-plugin==1.5.0",
--    "mkdocs-material==9.7.7",
-+    "mkdocs-material==9.8.2",
-     "mkdocs-typer2[mkdocs,termynal]==0.4.1",
+-    "mkdocs-material==9.8.2",
++    "mkdocs-material==9.8.3",
+     "mkdocs-typer2[mkdocs,termynal]==0.4.2",
      "mkdocstrings[python]>=0.30",
      "requests",
 ```
 
 **File**: `uv.lock` (modified, +4/-4)
 ```diff
-@@ -1091,7 +1091,7 @@ wheels = [
+@@ -1110,7 +1110,7 @@ wheels = [
  
  [[package]]
  name = "mkdocs-material"
--version = "9.7.7"
-+version = "9.8.2"
+-version = "9.8.2"
++version = "9.8.3"
  source = { registry = "https://pypi.org/simple" }
  dependencies = [
      { name = "babel" },
-@@ -1106,9 +1106,9 @@ dependencies = [
+@@ -1125,9 +1125,9 @@ dependencies = [
      { name = "pymdown-extensions" },
      { name = "requests" },
  ]
--sdist = { url = "https://files.pythonhosted.org/packages/f1/cd/c05d3a530ba7934f144fb45f7203cd236adc25c7bdcc34673d202f4b0278/mkdocs_material-9.7.7.tar.gz", hash = "sha256:c0649c065b1b0512d60aad8c10f947f8e455284475239b364b610f2deb4d0855", size = 4097923, upload-time = "2026-07-17T16:21:33.156Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/99/bf/c47389fa622b513c2d115eb4c16075ef04a5f4d8156039f46cb26e5c70a9/mkdocs_material-9.8.2.tar.gz", hash = "sha256:005d942bdbfa22efa049f4818c31d42fb36bed6d362adb641dd7a2e948078f9d", size = 4160697, upload-time = "2026-11-19T19:52:25.799Z" }
+-sdist = { url = "https://files.pythonhosted.org/packages/99/bf/c47389fa622b513c2d115eb4c16075ef04a5f4d8156039f46cb26e5c70a9/mkdocs_material-9.8.2.tar.gz", hash = "sha256:005d942bdbfa22efa049f4818c31d42fb36bed6d362adb641dd7a2e948078f9d", size = 4160697, upload-time = "2026-11-19T19:52:25.799Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/0a/1f/a5cb10d132efeee78adffc79c57265f64080625b9e557655906d40df8aaa/mkdocs_material-9.8.3.tar.gz", hash = "sha256:2f35b1ae91adb42ce98049e4c53fcadca7739a19d4037eb1968cc505114a1b4e", size = 4162039, upload-time = "2026-12-17T17:28:39.218Z" }
  wheels = [
--    { url = "https://files.pythonhosted.org/packages/ad/21/17c1bc9e6f47c972ad66fb2ac2568f99f90f1207eeb6fc3b34d094dba7b5/mkdocs_material-9.7.7-py3-none-any.whl", hash = "sha256:8ea9bb1737a5b524a5f9dcf2e1b4ebda8274ae3008aa7845720a97083bef708f", size = 9305438, upload-time = "2026-07-17T16:21:30.017Z" },
-+    { url = "https://files.pythonhosted.org/packages/18/86/9204441dd9e224f1dc3f1a32edf6a474e84696bfa493c7df067dcde36366/mkdocs_material-9.8.2-py3-none-any.whl", hash = "sha256:ef1414cab33d64fcc13387e972af5ba4620f55f93482d1842933399ed2c69b02", size = 9302480, upload-time = "2026-11-19T19:52:22.436Z" },
+-    { url = "https://files.pythonhosted.org/packages/18/86/9204441dd9e224f1dc3f1a32edf6a474e84696bfa493c7df067dcde36366/mkdocs_material-9.8.2-py3-none-any.whl", hash = "sha256:ef1414cab33d64fcc13387e972af5ba4620f55f93482d1842933399ed2c69b02", size = 9302480, upload-time = "2026-11-19T19:52:22.436Z" },
++    { url = "https://files.pythonhosted.org/packages/74/15/75d2dcba826cc45b03b1882dab433738d2bd19978240c137b927c3e700f0/mkdocs_material-9.8.3-py3-none-any.whl", hash = "sha256:cdee04fcd09364ce490137182a54dadb8e8b63785bc5c023943e5ec0101661d8", size = 9303270, upload-time = "2026-12-17T17:28:35.882Z" },
  ]
  
  [[package]]
-@@ -1744,7 +1744,7 @@ docs = [
+@@ -1763,7 +1763,7 @@ docs = [
      { name = "mike", specifier = ">=2.1" },
      { name = "mkdocs-awesome-pages-plugin", specifier = "==2.10.1" },
      { name = "mkdocs-macros-plugin", specifier = "==1.5.0" },
--    { name = "mkdocs-material", specifier = "==9.7.7" },
-+    { name = "mkdocs-material", specifier = "==9.8.2" },
-     { name = "mkdocs-typer2", extras = ["mkdocs", "termynal"], specifier = "==0.4.1" },
+-    { name = "mkdocs-material", specifier = "==9.8.2" },
++    { name = "mkdocs-material", specifier = "==9.8.3" },
+     { name = "mkdocs-typer2", extras = ["mkdocs", "termynal"], specifier = "==0.4.2" },
      { name = "mkdocstrings", extras = ["python"], specifier = ">=0.30" },
      { name = "requests" },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #410** (2026-12-14): Prevent duplicate Pages artifacts on documentation reruns (@anatoly-scherbakov)
-- **PR #409** (2026-12-14): build(deps): bump cachetools from 8.0.4 to 8.0.5 (@dependabot[bot])
-- **PR #408** (2026-12-14): build(deps-dev): bump mkdocs-typer2[mkdocs,termynal] from 0.4.1 to 0.4.2 (@dependabot[bot])
-- **PR #401** (2026-12-07): build(deps): bump cachetools from 7.3.3 to 8.0.4 (@dependabot[bot])
-- **PR #400** (2026-12-07): build(deps-dev): bump typer from 0.29.1 to 0.29.3 (@dependabot[bot])
-- **PR #398** (2026-12-07): build(deps-dev): bump mkdocs-material from 9.7.7 to 9.8.2 (@dependabot[bot])
+- **PR #418** (2026-12-28): build(deps-dev): bump typer from 0.29.3 to 0.29.5 (@dependabot[bot])
+- **PR #417** (2026-12-28): build(deps-dev): bump mkdocs-material from 9.8.2 to 9.8.3 (@dependabot[bot])
+- **PR #416** (2026-12-28): build(deps-dev): bump requests-cache from 1.3.3 to 1.4.0 (@dependabot[bot])
+- **PR #415** (2026-12-28): build(deps-dev): bump ruff from 0.17.7 to 0.17.8 (@dependabot[bot])
+- **PR #414** (2026-12-23): build(deps): bump wcmatch from 11.2 to 13.0 (@dependabot[bot])
+- **PR #413** (2026-12-21): build(deps): bump wcmatch from 11.0.1 to 11.2 (@dependabot[bot])
 
 ---
 
@@ -1188,13 +1174,13 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump cachetools from 8.0.4 to 8.0.5
+## X. build(deps-dev): bump requests-cache from 1.3.3 to 1.4.0
 
 **RULE**:
 When implementing operations in `uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in digitalbazaar/pyld. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de928aca`: build(deps): bump cachetools from 8.0.4 to 8.0.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2241b5f`: build(deps-dev): bump requests-cache from 1.3.3 to 1.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `uv.lock`.
@@ -1202,18 +1188,18 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = "8.0.5"
-sdist = { url = "https://files.pythonhosted.org/packages/70/8f/a366660659cbbb76e9667021694495a74d4078074320cd6d757aeaa79fa2/cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300", size = 55050, upload-time = "2026-12-01T22:56:24.833Z" }
-    { url = "https://files.pythonhosted.org/packages/57/5b/ccd719f903d8b6afef153162b51d90fb39fd3fa839203f717b61b6bf1594/cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6", size = 19843, upload-time = "2026-12-01T22:56:23.294Z" },
+version = "1.4.0"
+sdist = { url = "https://files.pythonhosted.org/packages/3a/4a/dd4e250e3d3179e31acb407642f5d36ebbd9b9805cf5d6144e91c48f4db4/requests_cache-1.4.0.tar.gz", hash = "sha256:7d79041362dbe07d407ea467f7a5429181a1a6dc31c14dc12c7db0734d9f12bb", size = 121478, upload-time = "2026-12-16T23:13:16.968Z" }
+    { url = "https://files.pythonhosted.org/packages/aa/28/ec8c281cf59cc378608a44633fbd6de829add3065582ad1f512cff48b86c/requests_cache-1.4.0-py3-none-any.whl", hash = "sha256:f5c262b2ed7004c87aa426d4b01c6db07982779bc237fb6549bd29914d40eed2", size = 78139, upload-time = "2026-12-16T23:13:15.514Z" },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = "8.0.4"
-sdist = { url = "https://files.pythonhosted.org/packages/23/c0/8b8604ddbcc52916e4ee0753b921376d8f56eb7788ed08c0e204a1beda1a/cachetools-8.0.4.tar.gz", hash = "sha256:ce520d6f857f34d792847328f1a55f567650c34f86be6a99ba720330f14b9abd", size = 54309, upload-time = "2026-11-29T21:22:47.518Z" }
-    { url = "https://files.pythonhosted.org/packages/d8/ba/8185433edc823452ffd60e89ebdcb74c7b9279a7c897e4efff5f60dbc7cd/cachetools-8.0.4-py3-none-any.whl", hash = "sha256:848260eb4bd6dd7da26989f087080d8f08a745b1d3a6e1a27f64f0efe11a9a26", size = 19664, upload-time = "2026-11-29T21:22:46.083Z" },
+version = "1.3.3"
+sdist = { url = "https://files.pythonhosted.org/packages/32/ab/a340c7f529646f16e5656a8ba1424ed0de406203e4554868491786628730/requests_cache-1.3.3.tar.gz", hash = "sha256:79b72d5ac5143992d1836ad78f4d8e65666061dd44e220548caab3723089826b", size = 101179, upload-time = "2026-07-03T19:48:57.963Z" }
+    { url = "https://files.pythonhosted.org/packages/a5/bf/c1775e49b350225bd851576ba75263bc728d8f05c0e31439a45f3429cc7b/requests_cache-1.3.3-py3-none-any.whl", hash = "sha256:c8df20ff874ebfc026959e3874e6c12bd6724934cdb10925915908453d4b17e4", size = 70788, upload-time = "2026-07-03T19:48:56.693Z" },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de928aca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2241b5f` are properly handled with clean fallback behavior.

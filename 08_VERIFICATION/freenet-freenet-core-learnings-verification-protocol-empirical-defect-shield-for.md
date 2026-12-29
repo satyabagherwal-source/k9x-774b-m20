@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T06:12:38.053Z",
+  "timestamp": "2026-12-29T15:48:41.928Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T06:12:38.053Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T15:48:41.928Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `86d7abd9`  
+> **Source Version**: `1b5d9793`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T06:12:23.127Z  
+> **Timestamp**: 2026-12-29T15:48:25.848Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T06:12:23.121Z  
+> **Harvest Timestamp**: 2026-12-29T15:48:25.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3307 stars
+- **Stars / Engagement**: 3337 stars
 
 ---
 
@@ -316,14 +316,15 @@ use freenet::simulation::{TimeSource, VirtualTime};
 use freenet::transport::mock_transport::{Channels, PacketDelayPolicy, PacketDropPolicy};
 use std::hint::black_box as std_black_box;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::common::create_peer_pair_with_virtual_time;
 
-/// Benchmark connection establishment between two mock peers with VirtualTime.
+/// Benchmark connection establishment between two mock peers.
 ///
 /// This measures the full handshake: key exchange, encryption setup, etc.
-/// With VirtualTime, handshakes complete instantly while tracking virtual elapsed time.
+/// Reports wall-clock time: nothing advances the peers' VirtualTime here, so it
+/// would read zero, and Criterion drops a benchmark with a zero sample.
 pub fn bench_connection_establishment(c: &mut Criterion) {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
@@ -341,7 +342,7 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
         b.to_async(&rt).iter_custom(|iters| {
             let ts = ts.clone();
             async move {
-                let mut total_virtual_time = Duration::ZERO;
+                let mut total_time = Duration::ZERO;
 
                 for _ in 0..iters {
                     let channels: Channels = Arc::new(DashMap::new());
@@ -379,7 +380,7 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
                             }
                         };
 
-                    let start_virtual = ts.now_nanos();
+                    let start = Instant::now();
 
                     // Establish connection from both sides
                     let (conn_a_inner, conn_b_inner) = futures::join!(
@@ -388,16 +389,14 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
                     );
                     let (conn_a, conn_b) = futures::join!(conn_a_inner, conn_b_inner);
 
-                    let end_virtual = ts.now_nanos();
-                    total_virtual_time +=
-                        Duration::from_nanos(end_virtual.saturating_sub(start_virtual));
+                    total_time += start.elapsed();
 
                     // Connection established - drop the connections
                     drop(conn_a.ok());
                     drop(conn_b.ok());
                 }
 
-                total_virtual_time
+                total_time
             }
         });
     });
@@ -547,10 +546,10 @@ pub fn create_benchmark_runtime() -> tokio::runtime::Runtime {
 ///
 /// ```bash
 /// # Run benchmarks with BBR for comparison
-/// FREENET_CONGESTION_ALGO=bbr cargo bench --bench transport_ci
+/// FREENET_CONGESTION_ALGO=bbr cargo bench --bench transport_ci --features bench
 ///
 /// # Run benchmarks with production default
-/// cargo bench --bench transport_ci
+/// cargo bench --bench transport_ci --features bench
 /// ```
 pub fn get_congestion_algorithm() -> CongestionControlAlgorithm {
     match std::env::var("FREENET_CONGESTION_ALGO")
@@ -744,7 +743,7 @@ pub async fn create_peer_pair(channels: Channels) -> PeerPair {
             .expect("create peer A");
 
     let (peer_b_pub, peer_b, peer_b_addr) =
-        create_mock_peer(PacketDropPolicy::ReceiveAll, channels.clon
+        create_mock_peer(PacketDro
 ```
 
 ### Core Architecture Module: `crates/core/benches/transport/ledbat_validation.rs`
@@ -1763,11 +1762,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6993** (2026-12-29): **fix(installer): restart the user service install.sh stopped**
-  *Symptoms*: ## Problem  `install.sh` stops an active systemd user service before it replaces the binary, but only `setup_service` started it again. Re-running the installer with `FREENET_NO_SERVICE=1`, or answering `n` at the service prompt, left a node that had been running stopped, and the output said it was not running under a service manager. A failed `mv` or `--version` check, Ctrl-C at the prompt, or a closed terminal also left it down.  ## Solution  The script records that this run stopped the service, and starts it again on every path that does not do so already: both skip branches, a service setup that gives up, and the exit trap. Signals have their own traps because dash skips the `EXIT` trap when a signal kills it, and further signals are ignored during cleanup because closing a terminal sends `HUP` twice.  If the start fails, the script prints `systemctl --user start freenet` and does not claim success. A user service that was not running is not started.  Not covered here: macOS has a similar gap, but launchd behaves differently and the fix needs testing on a Mac, so it is tracked separately.  ## Testing  - `sh scripts/test-install-sh.sh`: 391 passed, 0 failed. The signal cases run in dash, bash, `bash --posix` and busybox sh. - With the first version of the new tests, 15 checks failed without the fix. Undoing six individual parts of the final fix each made tests fail. - `shellcheck -x` is clean on both scripts. - CI did not catch this because the installer tests had no case 
+- **Issue #7013** (2026-12-29): **fix(installer): no overriding advice beside a stopped packaged service**
+  *Symptoms*: ## Problem  When a user declines a service (answering `n`, or `FREENET_NO_SERVICE=1`), `install.sh` prints two `service install` commands for later. If systemd already knows a stopped `freenet` unit from outside `/etc/systemd/system`, such as one from a package, both commands are bad advice. `service install --system` overrides the packaged unit for the current user, so the node changes user and data directory. `service install` adds a second node beside it.  ## Solution  The installer still warns that nothing supervises the node. It then names the existing unit and says how to start or replace it, instead of printing those commands. This is the text it already printed when the user accepted a service, now shared as `explain_other_system_unit`.  That text named the binary just installed, but the re-run it recommends can install another copy (after `curl | sudo sh`, or with a custom `FREENET_INSTALL_DIR`), so it no longer names a path.  ## Testing  - `sh scripts/test-install-sh.sh` passes (514 checks), and `shellcheck -x` is clean on both scripts. - The new and tightened checks fail against the old `install.sh`. They cover `FREENET_NO_SERVICE=1`, the answer `n`, and a failed user service install. - Another check covers a stopped unit that this installer wrote, which still gets the usual commands. It fails if that condition is removed. - The tests stub `systemctl`. This was not tried on a real system with a packaged unit.  Existing tests missed this because they covered an exis
 
-- **Issue #6992** (2026-12-29): **docs: name all four release-published workflows in the fallback**
-  *Symptoms*: ## Problem  When a release is published but its follow-up workflows do not start, `docs/RELEASING.md` tells the operator to dispatch two of them. Four workflows trigger on `release: published`, so `docker-publish.yml` and `release-sync.yml` were silently skipped: no Docker image, and `main` never synced to the released version.  A comment in `cross-compile.yml` also said a second run for the same tag cancels the first. Tag runs now queue instead.  ## Solution  - The manual fallback names all four workflows and gives a command for each. It says to renew `RELEASE_PAT` first and not to pass `--ref` to `docker-publish.yml`. - The `cross-compile.yml` comment now says that a second run for a tag queues. - The same incomplete list is completed elsewhere in `docs/RELEASING.md`, and in `AGENTS.md`, `scripts/RELEASE_RECOVERY.md` and two more `cross-compile.yml` comments. - `scripts/RELEASE_RECOVERY.md` called a second run for a tag safe. It now says that the run uploads rebuilt binaries over the first run's, even if the release is already published.  Only documentation and YAML comments change.  ## Testing  - `release_canary_wiring_test.sh`, `release_publish_steps_test.sh` and `release_sync_test.sh` pass. - `cross-compile.yml` parses to the same structure before and after, including every `run:` script. - No regression test, because no behaviour changes.  ## Fixes  No GitHub issue.  [AI-assisted - Claude] 
+- **Issue #7012** (2026-12-29): **test(bench): time only the transfer in the warm-connection benchmark**
+  *Symptoms*: ## Problem  The `warm_connection` benchmark is meant to time a transfer on a connection that is already warm. Its timer started before the connection was made, so CI reported handshake + three warm-up messages + transfer as warm throughput.  Moving the timer alone would not work. The benchmark read a virtual clock that moves in 10 ms steps, at least about 1 ms of real time apart, while a whole iteration in CI takes roughly 0.5 ms. A short window would often read zero, and Criterion drops a benchmark that has a zero sample. `transport/connection/establish` was already missing from CI results for that reason: nothing advances its virtual clock.  ## Solution  - `warm_connection` times only the 16 KB transfer after the warm-up. - The cold-start, warm and connection-setup benchmarks report wall-clock time. They simulate no network delay, so this measures the cost of the transport code. The mock peers still run on virtual time. - The cold-start timer stops before the connections are torn down. - `ci-guide.md`, the benchmark comments and the CI summary text now say what is timed and on which clock.  **Ignore the first benchmark comparison.** The benchmark names are unchanged, so it sets wall-clock times against main's old virtual-time baseline. Cold and warm will probably show a large false improvement. This ends once main saves a new baseline.  ## Testing  - A short unoptimized run of `transport_ci` at da81f38c9 printed a time for all three benchmarks, including `establish`. The co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1784,670 +1783,652 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a2fe7d8` (2026-12-29)
-**Commit Message**: fix: keep the PowerShell window open when install.ps1 fails (#6991)
+### Incident Patch 1: `1b5d9793` (2026-12-29)
+**Commit Message**: fix(installer): no overriding advice beside a stopped packaged service (#7013)
 
-**File**: `.claude/rules/testing.md` (modified, +2/-1)
+**File**: `scripts/install.sh` (modified, +37/-22)
 ```diff
-@@ -41,7 +41,8 @@ WHEN fixing a bug:
-   - It documents the failure mode (name describes the scenario)
-   - Example: test_loss_pause_allows_packet_through, not test_loss_pause
- 
--  CI will reject fix: PRs that don't add at least one new #[test] function.
-+  CI will reject fix: PRs that don't add at least one new #[test] function, or an
-+  assertion in a shell (*_test.sh), JavaScript or PowerShell (scripts/test-*.ps1) test.
- ```
- 
- ### Edge cases and boundary conditions
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +8/-1)
-```diff
-@@ -884,7 +884,13 @@ jobs:
-             NEW_JS_TESTS=$(git diff "$BASE"..."$HEAD" -- '**/*.test.mjs' '**/*.spec.ts' \
-               | grep -E '^\+' | grep -vF '+++' \
-               | grep -cE '^\+[[:space:]]*(await[[:space:]]+)?(check|expect|test|ok|eq)[[:space:]]*\(' || true)
--            if [ "$NEW_TESTS" -eq 0 ] && [ "$NEW_SHELL_TESTS" -eq 0 ] && [ "$NEW_JS_TESTS" -eq 0 ]; then
-+            # And the same again for scripts/install.ps1, whose tests are in
-+            # scripts/test-install-ps1.ps1: `Assert-Eq`, `Assert-Succeeds` and
-+            # `Assert-ErrContains` calls.
-+            NEW_PS_TESTS=$(git diff "$BASE"..."$HEAD" -- 'scripts/test-*.ps1' \
-+              | grep -E '^\+' | grep -vF '+++' \
-+              | grep -cE '^\+[[:space:]]*Assert-[A-Za-z]+[[:space:]]' || true)
-+            if [ "$NEW_TESTS" -eq 0 ] && [ "$NEW_SHELL_TESTS" -eq 0 ] && [ "$NEW_JS_TESTS" -eq 0 ] && [ "$NEW_PS_TESTS" -eq 0 ]; then
-               ERRORS="$ERRORS
-           ERROR: fix: PR must include at least one new regression test
-           Add a test that reproduces the bug (fails without fix, passes with fix).
-@@ -894,6 +900,7 @@ jobs:
-               'check(...)', 'expect(...)', 'test(...)', 'ok(...)' or 'eq(...)'.
-               Browser-asset fixes have no Rust test to add — the Rust suite
-               cannot execute the JavaScript it serves.
-+            - an added 'Assert-...' call in scripts/test-*.ps1.
-             - an added assertion in a *_test.sh self-test, written with any of the
-               conventions those files use: 'check ...', 'ok ...', 'pass ...',
-               'expect ...', a 'check_'/'pin_'/'assert_'/'expect_'/'test_'-prefixed helper, a
-```
-
-**File**: `scripts/install.ps1` (modified, +29/-10)
-```diff
-@@ -9,8 +9,6 @@
- #   FREENET_NO_SERVICE   - Set to 1 to skip service installation prompt
- #   FREENET_VERSION      - Specific version to install (default: latest)
- 
--$ErrorActionPreference = "Stop"
--
- # Ed25519 public key that signs every release's SHA256SUMS.txt, as 64 lowercase
- # hex characters (raw 32-byte key). MUST equal FREENET_RELEASE_PUBKEY in
- # crates/core/src/bin/commands/update.rs, docker/freenet-node/release-signing-key.der,
-@@ -24,7 +22,10 @@ $releasePubkeyHex = "eb2986604e34a3f985279a7e70852f3764d3347fe82074d92b1e4bc6336
- function Write-Info($msg) { Write-Host "info: $msg" -ForegroundColor Blue }
- function Write-Success($msg) { Write-Host "success: $msg" -ForegroundColor Green }
- function Write-Warn($msg) { Write-Host "warning: $msg" -ForegroundColor Yellow }
--function Write-Err($msg) { Write-Host "error: $msg" -ForegroundColor Red; exit 1 }
-+# Fail the install. Throws rather than exits: under `irm ... | iex`, `exit` would
-+# close the user's window before the message can be read. The entry point at the
-+# end of this file prints the message.
-+function Write-Err($msg) { throw $msg }
- 
- # Run a native executable without PowerShell 5.1 converting benign stderr lines
- # into terminating NativeCommandError exceptions under $ErrorActionPreference="Stop",
-@@ -331,8 +332,14 @@ function Invoke-DownloadFile {
+@@ -974,7 +974,8 @@ resolve_service_action() {
  }
  
- function Invoke-FreenetInstall {
--# Suppress the PowerShell 5.1 progress bar for downloads and Expand-Archive
--# within this function scope only (does not leak into the caller's session).
-+# Set here, not at the top of the file, so that `irm ... | iex` does not change
-+# the caller's session. The helpers above inherit it, but functions from script
-+# modules (Expand-Archive, and Get-FileHash in PowerShell 5.1) do not, so those
-+# calls need -ErrorAction Stop.
-+$ErrorActionPreference = "Stop"
+ # Loud warning printed whenever a node is left unsupervised. $2 = "warn-only"
+-# skips the `service install` commands, for callers where they cannot work.
++# skips the `service install` commands, for callers where they cannot work. Nor
++# are they printed beside a stopped system service from elsewhere.
+ # No command line carries a trailing `# ...` comment (see print_closing_hints).
+ # If this run stopped a user service, the node need not end up unsupervised:
+ # start that service again, first of all, instead of warning. Likewise a launchd
+@@ -1004,6 +1005,13 @@ warn_unsupervised() {
+     if [ "${2:-}" = "warn-only" ]; then
+         return 0
+     fi
++    if ! has_system_unit; then
++        idle_unit=$(other_system_unit)
++        if [ -n "$idle_unit" ]; then
++            explain_other_system_unit "$idle_unit" 0
++            return 0
++        fi
++    fi
+     echo "To set up auto-updating supervision later, run ONE of these."
+     echo "A system service (best on servers):"
+     printf '  sudo %s service install --system\n' "$(shell_word "$bin")"
+@@ -1012,6 +1020,33 @@ warn_unsupervised() {
+     echo ""
+ }
+ 
++# Say that the systemd system service with the unit file $1, which this installer
++# did not set up (see other_system_unit), was left alone, and how to replace it.
++#   $2 = was_active ("1"/"0")
++# `service install --system` would write a unit that overrides that one, for the
++# current user: the node would change user and data directory. A user service
++# would be a second node beside it.
++explain_other_system_unit() {
++    warn "Freenet already has a system service that this installer did not set up:"
++    warn "  $1"
++    warn "It was left as it is, and this run set up no other service. If it came from"
++    warn "a package, your package manager updates it."
++    if [ "$2" = "1" ]; then
++        warn "It still runs the version it was started with. To restart it:"
++        warn "  sudo systemctl restart freenet"
++    else
++        warn "It is not running. To start it:"
++        warn "  sudo systemctl start freenet"
++    fi
++    # No `service install --system` command here: it would skip the checks in the
++    # system) branch of setup_service. A re-run goes through them.
++    warn "To run the version from this installer as the service instead, first stop and"
++    warn "remove that one (uninstall its package, if it has one). Then log in as the"
++    warn "user the node should run as, and re-run the installer without sudo:"
++    warn "  curl -fsSL https://freenet.org/install.sh | sh"
++    warn "The new service may not use the old one's data and identity."
++}
 +
-+# Suppress the PowerShell 5.1 progress bar for downloads within this function
-+# scope only (does not leak into the caller's session).
- $ProgressPreference = "SilentlyContinue"
- 
- # -- Platform check ---------------------------------------------------
-@@ -435,7 +442,7 @@ try {
-     Invoke-DownloadFile -Uri "$baseUrl/$freenetZip" -OutFile $freenetZipPath
- 
-     Write-Info "Verifying freenet checksum..."
--    $actual = (Get-FileHash -Path $freenetZipPath -Algorithm SHA256).Hash.ToLower()
-+    $actual = (Get-FileHash -Path $freenetZipPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
-     $expected = $checksums[$freenetZip]
-     if ($actual -ne $expected) {
-         Write-Err "Checksum verification failed for $freenetZip`nExpected: $expected`nGot:      $actual"
-@@ -457,7 +464,7 @@ try {
-             Write-Err "No SHA256 checksum found for $fdevZip in SHA256SUMS.txt; refusing to install an unverified binary."
+ # Say how to move the existing systemd system service to the new version, when
+ # this run installed the binary $1 but neither started nor restarted that service.
+ #   $2 = was_active ("1"/"0", optional, defaults to "1")
+@@ -1652,27 +1687,7 @@ setup_service() {
+             fi
+             ;;
+         keep)
+-            # `service install --system` would write a unit that overrides this
+-            # one, for the current user: the node would change user and data
+-            # directory. A user service would be a second node beside it.
+-            warn "Freenet already has a system service that this installer did not set up:"
+-            warn "  $(other_system_unit)"
+-            warn "It was left as it is, and no other service was set up. If it came from a"
+-            warn "package, your package manager updates it."
+-            if [ "$system_was_active" = "1" ]; then
+-                warn "It still runs the version it was started with. To restart it:"
+-                warn "  sudo systemctl restart freenet"
+-            else
+-                warn "It is not running. To start it:"
+-                warn "  sudo systemctl start freenet"
+-            fi
+-            # No `service install --system` command here: it would skip the checks
+-            # of the system) branch above. A re-run goes through them.
+-            warn "To run '$bin' as the service instead, first stop and"
+-            warn "remove that one (uninstall its package, if it has one). Then log in as the"
+-            warn "user the node should run as, and re-run the installer without sudo:"
+-            warn "  curl -fsSL https://freenet.org/install.sh | sh"
+-            warn "The new service may not use the old one's data and identity."
++            explain_other_system_unit "$(other_system_unit)" "$system_was_active"
+             ;;
+         *)
+             # Unreachable by construction — but a `case` with no default arm
+```
+
+**File**: `scripts/test-install-sh.sh` (modified, +32/-1)
+```diff
+@@ -1535,6 +1535,7 @@ done
+ # shellcheck disable=SC2016
+ unsup=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -eu -c '
+     . "$INSTALL"
++    other_system_unit() { :; }
+     warn_unsupervised "/opt/My Apps/freenet"
+ ' 2>&1)
+ case "$unsup" in
+@@ -2666,6 +2667,7 @@ run_main_service() {
+                 "--user start freenet")
+                     echo start >> "$SVC_DIR/calls"; echo active > "$SVC_DIR/state" ;;
+                 is-active*) return 3 ;;
++                "show -p FragmentPath freenet") echo "FragmentPath=" ;;
+                 *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
+             esac
          }
-         Write-Info "Verifying fdev checksum..."
--        $actual = (Get-FileHash -Path $fdevZipPath -Algorithm SHA256).Hash.ToLower()
-+        $actual = (Get-FileHash -Path $fdevZipPath -Algorithm SHA256 -ErrorAction Stop).Hash.ToLower()
-         $expected = $checksums[$fdevZip]
-         if ($actual -ne $expected) {
-             Write-Err "Checksum verification failed for $fdevZip`nExpected: $expected`nGot:      $actual"
-@@ -471,7 +478,7 @@ try {
- 
-     # Extract and verify freenet before copying into installDir
-     $freenetExtract = Join-Path $tempDir "freenet-extract"
--    Expand-Archive -Path $freenetZipPath -DestinationPath $freenetExtract -Force
-+    Expand-Archive -Path $freenetZipPath -DestinationPath $freenetExtract -Force -ErrorAction Stop
-     $freenetExe = Get-ChildItem -Path $freenetExtract -Filter "freenet.exe" -File -Recurse | Select-Object -First 1
-     if (-not $freenetExe) {
-         Write-Err "freenet.exe not found in archive"
-@@ -483,7 +490,7 @@ try {
-     # Extract and verify fdev before copying into installDir
-     if ($fdevZipPath -and (Test-Path $fdevZipPath)) {
-         $fdevExtract = Join-Path $tempDir "fdev-extract"
--        Expand-Archive -Path $fdevZipPath -DestinationPath $fdevExtract -Force
-+        Expand-Archive -Path $fdevZipPath -DestinationPath $fdevExtract -Force -ErrorAction Stop
-         $fdevExe = Get-ChildItem -Path $fdevExtract -Filter "fdev.exe" -File -Recurse | Select-Object -First 1
-         if ($fdevExe) {
-             Verify-AuthenticodeBinary -FilePath $fdevExe.FullName -Version $version -ExplicitVersionOverride $explicitVersionOverride -ManifestSigVerified $manifestSigVerified
-@@ -623,5 +630,17 @@ try {
- # Run installer entrypoint unless dot-sourced by scripts/test-install-ps1.ps1
- # with FREENET_INSTALL_PS1_LIB=1 to load helper functions for unit testing.
- if ($env:FREENET_INSTALL_PS1_LIB -ne "1") {
--    Invoke-FreenetInstall
-+    try {
-+        Invoke-FreenetInstall
-+    } catch {
-+        Write-Host "error: $_" -ForegroundColor Red
-+        # `exit` is safe only when this script runs as a file: under iex it would
-+        # end the caller's session. $PSCommandPath is empty under iex, even when a
-+        # script file calls iex.
-
-```
-
-**File**: `scripts/test-install-ps1.ps1` (modified, +74/-5)
-```diff
-@@ -77,6 +77,15 @@ function Assert-ErrContains($name, $expectedSubstr, [scriptblock]$block) {
- $psExe = if ($PSVersionTable.PSEdition -eq "Core") { "pwsh" } else { "powershell.exe" }
- $escapedInstallPs1 = $installPs1 -replace "'", "''"
- 
-+# Run a child PowerShell and return its exit code and combined output. Windows
-+# PowerShell 5.1 turns redirected stderr of a native command into a terminating
-+# error under "Stop", so relax that here.
-+function Invoke-PsChild([string[]]$ChildArgs) {
-+    $ErrorActionPreference = "Continue"
-+    $out = (& $psExe -NoProfile -ExecutionPolicy Bypass @ChildArgs 2>&1) | Out-String
-+    return @{ ExitCode = $LASTEXITCODE; Output = $out }
-+}
-+
- # -- 0. Library guard, no-BOM, and pure-ASCII check ------------------
- 
- $rawBytes = [System.IO.File]::ReadAllBytes($installPs1)
-@@ -103,8 +112,9 @@ try {
-         Fail "dot-sourcing install.ps1 with FREENET_INSTALL_PS1_LIB=1 does not run main" "exit=$LASTEXITCODE out='$($srcOut.Trim())'"
-     }
- 
--    $errChildOut = (& $psExe -NoProfile -ExecutionPolicy Bypass -Command ". '$escapedInstallPs1'; Resolve-ValidatedVersion 'bad/../ver'" 2>&1) | Out-String
--    Assert-Eq "real Write-Err exits with code 1 in child process" 1 $LASTEXITCODE
-+    $errChild = Invoke-PsChild @("-Command", ". '$escapedInstallPs1'; Resolve-ValidatedVersion 'bad/../ver'")
-+    $errChildOut = $errChild.Output
-+    Assert-Eq "real Write-Err fails a child process with exit code 1" 1 $errChild.ExitCode
-     if ($errChildOut -like "*Invalid version*") {
-         Pass "real Write-Err emits expected error message in child process"
-     } else {
-@@ -118,8 +128,47 @@ try {
-     }
- }
- 
--# Dot-source install.ps1 into this test process and override Write-Err to throw
--# so negative cases can be asserted cleanly without terminating the test runner.
-+# -- 0b. A failed install must not end the caller's session ----------
-+#
-+# `irm ... | iex` runs the installer inside the user's own session, where `exit`
-+# closes the window before the error can be read. An invalid FREENET_VERSION
-+# makes the real entry point fail before it touches the network or the disk.
-+
-+$prevLibEnv = $env:FREENET_INSTALL_PS1_LIB
-+$prevVersionEnv = $env:FREENET_VERSION
-+$iexScript = Join-Path ([System.IO.Path]::GetTempPath()) "freenet-iex-$([Guid]::NewGuid().ToString('N')).ps1"
-+try {
-+    Remove-Item Env:FREENET_INSTALL_PS1_LIB -ErrorAction SilentlyContinue
-+    $env:FREENET_VERSION = "bad"
-+    $iex = "[System.IO.File]::ReadAllText('$escapedInstallPs1') | Invoke-Expression"
-+    $iexCaught = "`$ErrorActionPreference = 'Continue'; try { $iex } catch { Write-Host ""CAUGHT <`$_>"" }; Write-Host ""SESSION_ALIVE EAP=`$ErrorActionPreference"""
-+
-+    # Through a file, so that quotes in the command need no escaping.
-+    [System.IO.File]::WriteAllText($iexScript, $iexCaught)
-+    $r = Invoke-PsChild @("-Command", "Invoke-Expression ([System.IO.File]::ReadAllText('$($iexScript -replace "'", "''")'))")
-+    Assert-Eq "failed install under iex: prints the error" $true ($r.Output -like "*error: Invalid version 'bad'*")
-+    Assert-Eq "failed install under iex: caller can catch it" $true ($r.Output -like "*CAUGHT <Invalid version 'bad'*")
-+    Assert-Eq "failed install under iex: session goes on with its own ErrorActionPreference" $true ($r.Output -like "*SESSION_ALIVE EAP=Continue*")
-+
-+    # A script file that runs the documented command must keep running too.
-+    $r = Invoke-PsChild @("-File", $iexScript)
-+    Assert-Eq "failed install under iex in a script: the script goes on" $true ($r.Output -like "*SESSION_ALIVE EAP=Continue*")
-+
-+    # Automation that runs `powershell -Command "irm ... | iex"` must see a failure.
-+    $r = Invoke-PsChild @("-Command", $iex)
-+    Assert-Eq "failed install under -Command iex: exit code 1" 1 $r.ExitCode
-+
-+    $r = Invoke-PsChild @("-File", $installPs1)
-+    Assert-Eq "failed install as a file: exit code 1" 1 $r.ExitCode
-+    Assert-Eq "failed install as a file: prints only the error" "error: Invalid version 'bad': expected strict semver X.Y.Z." $r.Output.Trim()
-+} finally {
-+    Remove-Item -LiteralPath $iexScript -Force -ErrorAction SilentlyContinue
-+    $env:FREENET_INSTALL_PS1_LIB = $prevLibEnv
-+    $env:FREENET_VERSION = $prevVersionEnv
-+}
-+
-+# Dot-source install.ps1 into this test process and override Write-Err to mark
-+# its errors, so negative cases can tell them from unexpected exceptions.
- $env:FREENET_INSTALL_PS1_LIB = "1"
- . $installPs1
- Remove-Item Env:FREENET_INSTALL_PS1_LIB -ErrorAction SilentlyContinue
-@@ -661,6 +710,26 @@ try {
-         Remove-Item Function:\Invoke-WebRequest -ErrorAction SilentlyContinue
-     }
- 
-+    # Invoke-FreenetInstall must stop on errors whatever the caller's preference.
-+    $script:installEap = $null
-+    & {
-+        function Enable-Tls12IfLegacy { $script:installEap = $ErrorActionPreference; throw "end of test" }
-+        $ErrorActionPreference = "Continue"
-+        try { Invoke-FreenetInstall } catch { }
-+    }
-+    Assert-Eq "Invoke-
+@@ -3017,12 +3019,41 @@ for who in 'sudo() { [ "$1" != -n ] || return 0; shift; "$@"; }' 'sudo() { retur
+             # user can run and update this binary (under /root after `sudo sh`).
+             *"NOT running under a service manager"*|*"installed as a system service"*|*"Freenet service started."*|*"/freenet service install"*|*"/freenet' service install"*)
+                 fail "main: says so, and how to replace it (is-active: $sys_rc, $who)" "got: $svc_out" ;;
+-            *"did not set up:"*"$OTHER_UNIT"*"sudo systemctl $verb freenet"*"remove that one"*"re-run the installer without sudo"*)
++            *"did not set up:"*"$OTHER_UNIT"*"sudo systemctl $verb freenet"*"To run the version from this installer as the service instead"*"remove that one"*"re-run the installer without sudo"*)
+                 pass "main: says so, and how to replace it (is-active: $sys_rc, $who)" ;;
+             *) fail "main: says so, and how to replace it (is-active: $sys_rc, $who)" "got: $svc_out" ;;
+         esac
+     done
+ done
++# The same unit, stopped, when no service is set up: no command that would
++# override it or add a user service beside it. Also when refreshing an existing
++# user service fails.
++for how in FREENET_NO_SERVICE=1 "answer n" "user service install fails"; do
++    no_service=0 answer=n user_unit="" want_calls=""
++    case "$how" in
++        FREENET_NO_SERVICE=1) no_service=1 ;;
++        "user service"*) answer=y user_unit='has_user_unit() { return 0; }' want_calls=bin-install ;;
++    esac
++    run_main_service "FAKE_BIN_FAIL=install; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=3; $PACKAGED
++        $user_unit" inactive "$no_service" "$answer"
++    check_eq "main ($how): a stopped packaged system service is left alone" "$want_calls rc=0" "$svc_calls rc=$svc_rc"
++    case "$svc_out" in
++        *"/freenet service install"*|*"/freenet' service install"*)
++            fail "main ($how): advises no command that overrides a packaged service" "got: $svc_out" ;;
++        *"NOT running under a service manager"*"did not set up:"*"$OTHER_UNIT"*"this run set up no other service"*"sudo systemctl start freenet"*"To run the version from this installer as the service instead"*)
++            pass "main ($how): advises no command that overrides a packaged service" ;;
++        *) fail "main ($how): advises no command that overrides a packaged service" "got: $svc_out" ;;
++    esac
++done
++# systemd also reports the file of a unit that this installer wrote, in
++# /etc/systemd/system. That one is not from elsewhere: keep the usual commands.
++run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=3; $PACKAGED
++    has_system_unit() { return 0; }" inactive 0 n
++case "$svc_out" in
++    *"did not set up:"*) fail "main (answer n): a stopped service of ours is not called someone else's" "got: $svc_out" ;;
++    *"service install --system"*) pass "main (answer n): a stopped service of ours is not called someone else's" ;;
++    *) fail "main (answer n): a stopped service of ours is not called someone else's" "got: $svc_out" ;;
++esac
+ # shellcheck disable=SC2016
+ run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP"'
+     has_user_unit() { return 1; }
 ```
 
 ---
 
-### Incident Patch 2: `128e9e9c` (2026-12-28)
-**Commit Message**: ci: keep a Microsoft apt outage from failing required checks (#6983)
+### Incident Patch 2: `d032e50c` (2026-12-29)
+**Commit Message**: fix: make logging unconditional so builds without `trace` compile (#7011)
 
-**File**: `.github/scripts/apt_update.sh` (added, +19/-0)
+**File**: `crates/core/Cargo.toml` (modified, +8/-5)
 ```diff
-@@ -0,0 +1,19 @@
-+#!/usr/bin/env bash
-+# `apt-get update` for CI, without Microsoft's package sources.
-+#
-+# The runner images list packages.microsoft.com, and when it answers 403 the
-+# whole update fails, although nothing CI installs comes from there. That failed
-+# 2 of 498 NAT Validation trial runs in Dec 2026.
-+#
-+# Used by the workflows with apt steps that gate a merge or a release.
-+# scripts/ci_apt_update_test.sh lists them and keeps it that way.
-+#
-+# Usage: bash .github/scripts/apt_update.sh [sources dir]
-+
-+set -euo pipefail
-+
-+SOURCES_DIR="${1:-/etc/apt/sources.list.d}"
-+
-+# No match and no such directory are both fine: there is nothing to remove.
-+{ grep -rlZ packages.microsoft.com "$SOURCES_DIR" || true; } | xargs -0r sudo rm -f
-+sudo apt-get update
+@@ -227,8 +227,8 @@ opentelemetry-jaeger = { workspace = true, features = ["collector_client", "isah
+ tracing = { workspace = true, features = ["release_max_level_info"] }
+ tracing-core = { workspace = true }
+ tracing-opentelemetry = { workspace = true, optional = true }
+-tracing-subscriber = { workspace = true, features = ["json"], optional = true }
+-tracing-appender = { workspace = true, optional = true }
++tracing-subscriber = { workspace = true, features = ["json"] }
++tracing-appender = { workspace = true }
+ # Non-optional: the SDK metrics pipeline (tracing::otel) ships in every build.
+ # default-features = false + explicit list drops the logs exporter; only metrics
+ # is a goal here (see docs/design/otel-metrics-exporter.md, non-goals). It does
+@@ -398,10 +398,13 @@ chrono = { workspace = true }
+ winres = "0.1"
+ 
+ [features]
+-default = ["redb", "trace", "websocket", "wasmtime-backend"]
++default = ["redb", "websocket", "wasmtime-backend"]
+ sqlite = ["sqlx"]
+-trace = ["tracing-subscriber", "tracing-appender"]
+-trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "trace", "tracing-opentelemetry"]
++# Does nothing: logging is in every build. Kept so that commands and dependents
++# naming it still work. Do not put code behind it
++# (tests/trace_feature_gates_nothing.rs).
++trace = []
++trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "tracing-opentelemetry"]
+ websocket = ["axum/ws"]
+ testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection", "dep:turmoil", "tokio/test-util"]
+ console-subscriber = ["dep:console-subscriber", "tokio/tracing"]
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +14/-9)
+**File**: `crates/core/src/client_events/websocket.rs` (modified, +0/-1)
 ```diff
-@@ -486,17 +486,25 @@ jobs:
-       - name: Self-test release rollback
-         run: bash scripts/release_rollback_test.sh
+@@ -10058,7 +10058,6 @@ mod tests {
+         fbb.finished_data().to_vec()
+     }
  
-+      # Apt steps that gate a merge or a release go through
-+      # .github/scripts/apt_update.sh, so an outage of Microsoft's package server
-+      # cannot fail them.
-+      - name: Self-test apt_update.sh
-+        run: bash scripts/ci_apt_update_test.sh
-+
-       # install.sh now sets up a supervised service by default (issue #4073) so
-       # new nodes auto-update. The system-vs-user + lingering decision is the
-       # load-bearing new logic; these smoke tests pin it without needing real
-       # root/sudo. shellcheck guards the installer/uninstaller scripts too.
-       - name: Install shellcheck
--        run: sudo apt-get update && sudo apt-get install -y shellcheck
-+        run: |
-+          bash .github/scripts/apt_update.sh
-+          sudo apt-get install -y shellcheck
-       # The canary scripts are linted here too. They were claimed shellcheck
-       # clean when they landed but were not actually in this list, so nothing
-       # held them to it. `-x` because the two test scripts `source` the canary.
-       - name: Lint install/uninstall scripts (shellcheck)
--        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/queue_unit_check.sh scripts/queue_unit_check_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
-+        run: shellcheck -x scripts/check-website-installers.sh scripts/check-website-installers_test.sh scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/install-e2e-linux.sh scripts/service-commands-systemd-e2e.sh scripts/service-disable-systemd-e2e.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh .github/scripts/apt_update.sh scripts/ci_apt_update_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_r
+-    #[cfg(feature = "trace")]
+     #[tokio::test(start_paused = true)]
+     async fn flatbuffers_client_errors_use_error_union_tag_and_dedup_blocked_node_queries() {
+         let key_bytes = [0x42u8; 32];
 ```
 
-**File**: `.github/workflows/cross-compile.yml` (modified, +4/-2)
+**File**: `crates/core/src/config.rs` (modified, +29/-37)
 ```diff
-@@ -48,7 +48,9 @@ jobs:
-           prefix-key: v1-x86-64-baseline
+@@ -9287,55 +9287,47 @@ impl GlobalTestMetrics {
+ /// See `tracing::tracer::init_cli_stderr_tracer` for why stderr specifically
+ /// (#5244).
+ pub fn set_cli_logger(level: tracing::level_filters::LevelFilter) {
+-    #[cfg(feature = "trace")]
++    static CLI_LOGGER_SET: AtomicBool = AtomicBool::new(false);
++    if CLI_LOGGER_SET
++        .compare_exchange(
++            false,
++            true,
++            std::sync::atomic::Ordering::Release,
++            std::sync::atomic::Ordering::SeqCst,
++        )
++        .is_err()
+     {
+-        static CLI_LOGGER_SET: AtomicBool = AtomicBool::new(false);
+-        if CLI_LOGGER_SET
+-            .compare_exchange(
+-                false,
+-                true,
+-                std::sync::atomic::Ordering::Release,
+-                std::sync::atomic::Ordering::SeqCst,
+-            )
+-            .is_err()
+-        {
+-            return;
+-        }
++        return;
++    }
  
-       - name: Install musl toolchain
--        run: sudo apt-get update && sudo apt-get install -y musl-tools musl-dev
-+        run: |
-+          bash .github/scripts/apt_update.sh
-+          sudo apt-get install -y musl-tools musl-dev
+-        // Best-effort: a CLI subcommand that cannot install a subscriber must
+-        // still do its job. Failing the update because logging could not start
+-        // would turn a diagnostics problem into an outage.
+-        if let Err(e) = crate::tracing::tracer::init_cli_stderr_tracer(level) {
+-            eprintln!("Warning: could not initialize logging for this command: {e}");
+-        }
++    // Best-effort: a CLI subcommand that cannot install a subscriber must
++    // still do its job. Failing the update because logging could not start
++    // would turn a diagnostics problem into an outage.
++    if let Err(e) = crate::tracing::tracer::init_cli_stderr_tracer(level) {
++        eprintln!("Warning: could not initialize logging for this command: {e}");
+     }
+-    #[cfg(not(feature = "trace"))]
+-    let _ = level;
+ }
  
-       - name: Compile for x86_64-unknown-linux-musl
-         # Build `freenet` and `fdev` in SEPARATE cargo invocations. fdev depends
-@@ -123,7 +125,7 @@ jobs:
+ pub fn set_logger(
+     level: Option<tracing::level_filters::LevelFilter>,
+     endpoint: Option<String>,
+     log_dir: Option<&Path>,
+ ) {
+-    #[cfg(feature = "trace")]
++    static LOGGER_SET: AtomicBool = AtomicBool::new(false);
++    if LOGGER_SET
++        .compare_exchange(
++            false,
++            true,
++            std::sync::atomic::Ordering::Release,
++            std::sync::atomic::Ordering::SeqCst,
++        )
++        .is_err()
+     {
+-        static LOGGER_SET: AtomicBool = AtomicBool::new(false);
+-        if LOGGER_SET
+-            .compare_exchange(
+-                false,
+-                true,
+-                std::sync::atomic::Ordering::Release,
+-                std::sync::atomic::Ordering::SeqCst,
+-            )
+-            .is_err()
+-        {
+-            return;
+-        }
+-
+-        crate::tracing::tracer::init_tracer(level, endpoint, log_dir)
+-            .expect("failed tracing initialization")
++        return;
+     }
++
++    crate::tracing::tracer::init_tracer(level, endpoint, log_dir)
++        .expect("failed tracing initialization")
+ }
  
-       - name: Install musl toolchain
-         run: |
--          sudo apt-get update
-+          bash .github/scripts/apt_update.sh
-           sudo apt-get install -y musl-tools musl-dev
- 
-       - name: Compile for aarch64-unknown-linux-musl
+ /// Parse the remote gateway index, dropping an entry that does not deserialize
 ```
 
-**File**: `.github/workflows/next-major-rehearsal.yml` (modified, +1/-1)
+**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +0/-1)
 ```diff
-@@ -171,7 +171,7 @@ jobs:
-       - name: Install mold linker
-         if: ${{ steps.plan.outputs.run == 'true' }}
-         run: |
--          sudo apt-get update
-+          bash .github/scripts/apt_update.sh
-           sudo apt-get install -y mold
- 
-       # Rationale for timeout-minutes and `fallback: none` at the first of
+@@ -1102,7 +1102,6 @@ mod tests {
+     /// refusal may write a line each time, whichever limit it met.
+     ///
+     /// FALSIFY by logging every refusal of any one reason: 50 lines.
+-    #[cfg(feature = "trace")]
+     #[tokio::test(start_paused = true)]
+     #[serial_test::serial]
+     async fn repeated_refusals_do_not_repeat_the_log_line() {
 ```
 
-**File**: `.github/workflows/playwright-shell.yml` (modified, +1/-1)
+**File**: `crates/core/src/contract/executor/pool_tests/subscriber_limit_tests.rs` (modified, +2/-16)
 ```diff
-@@ -74,7 +74,7 @@ jobs:
+@@ -594,7 +594,6 @@ async fn test_reconnection_does_not_inflate_client_count() {
+ /// process-global `tracing` `Interest` to `never`, and the event then never
+ /// arrives (#4927). Every test in this file asserting on captured logs depends
+ /// on that helper's fix — do not inline a bare `set_default` capture back here.
+-#[cfg(feature = "trace")]
+ fn install_log_capture() -> (
+     std::sync::Arc<std::sync::Mutex<Vec<String>>>,
+     tracing::subscriber::DefaultGuard,
+@@ -616,7 +615,6 @@ fn install_log_capture() -> (
+ ///
+ /// The mock executor has no shared storage, so this exercises the LOCAL-storage
+ /// (`else`) branch — see the `_shared_*` tests below for the shared branch.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn send_update_notification_absent_local_snapshot_does_not_warn() {
+     let mut executor = create_executor().await;
+@@ -671,7 +669,6 @@ async fn send_update_notification_absent_local_snapshot_does_not_warn() {
+ /// committed update must still emit a WARN — an empty snapshot is as silent a
+ /// drop as a missing one, and is the MORE diagnostic case (a subscriber was
+ /// registered and lost). LOCAL-storage branch.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn send_update_notification_empty_local_snapshot_emits_warn() {
+     let mut executor = create_executor().await;
+@@ -734,7 +731,6 @@ async fn send_update_notification_empty_local_snapshot_emits_warn() {
+ /// produced the 22k/day storm (`shared_notifications.get(&instance_id) ==
+ /// None` for a network-hosted contract with no local client). See the
+ /// local-storage sibling above for the full rationale.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn send_update_notification_absent_shared_snapshot_does_not_warn() {
+     let mut executor = create_executor().await;
+@@ -786,7 +782,6 @@ async fn send_update_notification_absent_shared_snapshot_does_not_warn() {
+ /// present-but-EMPTY shared subscriber vec (the state the in-place channel-
+ /// closed `retain` leaves behind) must still emit a shared-storage WARN rather
+ /// than snapshotting `Some([])` and returning silently.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn send_update_notification_empty_shared_snapshot_emits_warn() {
+     let mut executor = create_executor().await;
+@@ -859,7 +854,6 @@ async fn send_update_notification_empty_shared_snapshot_emits_warn() {
+ /// at DEBUG, and counted, at the point of loss), so the entry is dropped when
+ /// it goes empty and every subsequent update reads as ABSENT (DEBUG). Two
+ /// committed updates must therefore produce ONE WARN, not two.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn empty_shared_snapshot_warns_once_not_on_every_update() {
+     let mut executor = create_executor().await;
+@@ -932,7 +926,6 @@ async fn empty_shared_snapshot_warns_once_not_on_every_update() {
+ }
  
-       - name: Install mold linker
-         run: |
--          sudo apt-get update
-+          bash .github/scripts/apt_update.sh
-           sudo apt-get install -y mold
- 
-       - uses: dtolnay/rust-toolchain@stable
+ /// Captured lines at `level` reporting a subscriber lost to a closed channel.
+-#[cfg(feature = "trace")]
+ fn channel_closed_lines(logs: &[String], level: &str) -> usize {
+     logs.iter()
+         .filter(|l| {
+@@ -953,7 +946,6 @@ fn channel_closed_lines(logs: &[String], level: &str) -> usize {
+ /// client normally leaves (every page reload, #6070), so it is reported once,
+ /// at DEBUG, never as an ERROR. Dropping the entry there means no subsequent
+ /// update warns about it at all.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn closed_subscriber_channel_drops_entry_at_point_of_loss() {
+     let mut executor = create_executor().await;
+@@ -1037,7 +1029,6 @@ async fn closed_subscriber_channel_drops_entry_at_point_of_loss() {
+ /// ran `retain` — it never pruned `subscriber_summaries` and never dropped the
+ /// emptied entry. The pooled executor is what production uses, but this branch
+ /// is what the mock/simulation harness runs, so it was untested in both senses.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn closed_subscriber_channel_drops_entry_at_point_of_loss_local() {
+     let mut executor = create_executor().await;
+@@ -1117,7 +1108,6 @@ async fn closed_subscriber_channel_drops_entry_at_point_of_loss_local() {
+ /// another update is handled BEFORE the client's Disconnect, which is the race
+ /// that logged an ERROR per reload; in even cycles the Disconnect comes first.
+ /// The Disconnect is the pool's own `remove_shared_client`.
+-#[cfg(feature = "trace")]
+ #[tokio::test(flavor = "current_thread")]
+ async fn reconnecting_clients_leave_no_stale_subscriptions() {
+     use crate::contract::executor::runtime::remove_shared_client;
+@@ -1230,8 +1220,8 @@ async fn reconnecting_clients_leave_no_stale_subscriptions() {
+ /// Also the only test asserting a live subscriber actually RECEIVES its
+ /// notification, which pins that the fan-out path still works at all.
+ ///
+-/// No `trace` gate: this asserts on map state and a delivered notification,
+-//
 ```
 
-**File**: `scripts/ci_apt_update_test.sh` (added, +87/-0)
+**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,87 @@
-+#!/usr/bin/env bash
-+# Tests for .github/scripts/apt_update.sh, and that the workflows with apt steps
-+# that gate a merge or a release use it instead of a bare `apt-get update`.
-+#
-+# Run manually with: bash scripts/ci_apt_update_test.sh
-+
-+set -euo pipefail
-+
-+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-+APT_UPDATE="$REPO_ROOT/.github/scripts/apt_update.sh"
-+TEST_TMP=$(mktemp -d)
-+trap 'rm -rf "$TEST_TMP"' EXIT
-+
-+FAILURES=0
-+check() {
-+    # check <description> <actual> <expected>
-+    if [[ "$2" == "$3" ]]; then
-+        echo "ok   - $1"
-+    else
-+        echo "FAIL - $1 (got '$2', expected '$3')" >&2
-+        FAILURES=$((FAILURES + 1))
+@@ -22,7 +22,7 @@ pub(in crate::contract::executor) use delegates::resolve_message_origin;
+ #[cfg(test)]
+ pub(in crate::contract::executor) use executor_impl::{LocalVerdict, fanout_warning_threshold};
+ pub use pool::RuntimePool;
+-#[cfg(all(test, feature = "trace"))]
++#[cfg(test)]
+ pub(in crate::contract::executor) use pool::remove_shared_client;
+ pub(crate) use pool::{ExportAdmission, ExportDone, MAX_CONCURRENT_EXPORTS};
+ #[cfg(test)]
+```
+
+**File**: `crates/core/src/generated.rs` (modified, +0/-1)
+```diff
+@@ -1,7 +1,6 @@
+ #![allow(unused_imports, dead_code, clippy::all)]
+ 
+ // Generated FlatBuffers code — exempt from project-wide restriction lints.
+-#[cfg(feature = "trace")]
+ #[allow(clippy::undocumented_unsafe_blocks, clippy::let_underscore_must_use)]
+ pub(crate) mod topology_generated;
+ use freenet_stdlib::prelude::ContractKey;
+```
+
+**File**: `crates/core/src/operations/update.rs` (modified, +0/-1)
+```diff
+@@ -3341,7 +3341,6 @@ mod tests {
+             );
+         }
+ 
+-        #[cfg(feature = "trace")]
+         #[test]
+         fn update_contract_failure_logs_debug_for_scheduler_timeout() {
+             let (messages, guard) = crate::util::test_log_capture::install();
+```
+
+---
+
+### Incident Patch 3: `315e824d` (2026-12-29)
+**Commit Message**: fix(installer): leave a packaged systemd system service alone (#7010)
+
+**File**: `scripts/install.sh` (modified, +47/-5)
+```diff
+@@ -765,11 +765,26 @@ sudo_noninteractive_ok() {
+     has_cmd sudo && sudo -n true 2>/dev/null
+ }
+ 
+-# True if a system-wide systemd unit already exists.
++# True if a system-wide systemd unit already exists where `freenet service
++# install --system` writes it.
+ has_system_unit() {
+     [ -f /etc/systemd/system/freenet.service ]
+ }
+ 
++# Echo the unit file of a freenet system service that systemd loads from
++# anywhere else (a distribution package's in /usr/lib/systemd/system, say).
++# Empty if there is none. Only meaningful when has_system_unit is false: a unit
++# in /etc/systemd/system overrides the others. -s: a masked unit is a link to
++# /dev/null or an empty file.
++other_system_unit() {
++    has_cmd systemctl || return 0
++    other_unit=$(systemctl show -p FragmentPath freenet 2>/dev/null \
++        | sed -n 's/^FragmentPath=//p' | head -n1)
++    if [ -s "$other_unit" ]; then
++        printf '%s\n' "$other_unit"
 +    fi
 +}
 +
-+# The sudo stub logs the program and runs it. The apt-get stub logs its arguments
-+# and exits $APT_RC. One log, so it also shows the order.
-+mkdir "$TEST_TMP/bin"
-+cat > "$TEST_TMP/bin/sudo" <<'STUB'
-+#!/bin/sh
-+echo "sudo $1" >> "$CALL_LOG"
-+exec "$@"
-+STUB
-+cat > "$TEST_TMP/bin/apt-get" <<'STUB'
-+#!/bin/sh
-+echo "apt-get $*" >> "$CALL_LOG"
-+exit "${APT_RC:-0}"
-+STUB
-+chmod +x "$TEST_TMP/bin/sudo" "$TEST_TMP/bin/apt-get"
-+export CALL_LOG="$TEST_TMP/calls.log"
-+calls() { paste -sd'|' "$CALL_LOG"; }
+ # True if a user systemd unit already exists for the invoking user.
+ has_user_unit() {
+     [ -f "${HOME:-}/.config/systemd/user/freenet.service" ]
+@@ -907,7 +922,8 @@ restore_install_context() {
+ # a re-run refreshes it instead of creating a duplicate of the other type.
+ #   $1 = interactive ("1"/"0")
+ #   $2 = install_dir (path to the install directory)
+-# Echoes "system" or "user".
++# Echoes "system", "user", or "keep" (a system service this installer did not set
++# up exists: install nothing over or beside it).
+ resolve_service_action() {
+     interactive=$1
+     install_dir=${2:-"$HOME/.local/bin"}
+@@ -929,6 +945,10 @@ resolve_service_action() {
+         echo "user"
+         return
+     fi
++    if [ -n "$(other_system_unit)" ]; then
++        echo "keep"
++        return
++    fi
+ 
+     am_root=0
+     if is_root; then
+@@ -1227,9 +1247,8 @@ linux_service_is_active() {
+ 
+ # Decide whether to start, restart, or leave stopped a Linux systemd service
+ # after `service install` succeeds. Pure function so it is unit-testable. An
+-# active service is restarted even without an existing unit: its unit is then
+-# somewhere we do not look (a distribution package's, say), and `start` would do
+-# nothing to it.
++# active service is restarted even without an existing unit (its file was deleted
++# while it ran, say): `start` would do nothing to it.
+ #   $1 = had_existing_unit ("1"/"0")
+ #   $2 = was_active        ("1"/"0")
+ # Echoes "start", "restart", or "none".
+@@ -1632,6 +1651,29 @@ setup_service() {
+                 warn_unsupervised "$bin"
+             fi
+             ;;
++        keep)
++            # `service install --system` would write a unit that overrides this
++            # one, for the current user: the node would change user and data
++            # directory. A user service would be a second node beside it.
++            warn "Freenet already has a system service that this installer did not set up:"
++            warn "  $(other_system_unit)"
++            warn "It was left as it is, and no other service was set up. If it came from a"
++            warn "package, your package manager updates it."
++            if [ "$system_was_active" = "1" ]; then
++                warn "It still runs the version it was started with. To restart it:"
++                warn "  sudo systemctl restart freenet"
++            else
++                warn "It is not running. To start it:"
++                warn "  sudo systemctl start freenet"
++            fi
++            # No `service install --system` command here: it would skip the checks
++            # of the system) branch above. A re-run goes through them.
++            warn "To run '$bin' as the service instead, first stop and"
++            warn "remove that one (uninstall its package, if it has one). Then log in as the"
++            warn "user the node should run as, and re-run the installer without sudo:"
++            warn "  curl -fsSL https://freenet.org/install.sh | sh"
++            warn "The new service may not use the old one's data and identity."
++            ;;
+         *)
+             # Unreachable by construction — but a `case` with no default arm
+             # fails SILENTLY, installing no service and saying nothing, which is
+```
+
+**File**: `scripts/test-install-sh.sh` (modified, +87/-3)
+```diff
+@@ -230,6 +230,54 @@ check_eq "resolve: existing user unit -> user" "user" \
+         has_user_unit() { return 0; }
+     ' 0)"
+ 
++# ── other_system_unit: a unit outside /etc/systemd/system ──────────────────
 +
-+run_update() {
-+    # run_update <sources dir>; prints the exit code
-+    local rc=0
-+    : > "$CALL_LOG"
-+    PATH="$TEST_TMP/bin:$PATH" bash "$APT_UPDATE" "$1" >/dev/null 2>&1 || rc=$?
-+    echo "$rc"
++OTHER_UNIT="$TEST_TMP/packaged-freenet.service"
++printf '[Service]\nUser=freenet\nExecStart=/usr/bin/freenet network\n' > "$OTHER_UNIT"
++other_unit_with() {
++    FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" OTHER_UNIT="$OTHER_UNIT" sh -eu -c '
++        . "$INSTALL"
++        eval "$1"
++        other_system_unit || echo "failed: $?"
++    ' _ "$1" 2>&1
 +}
++# shellcheck disable=SC2016
++SHOW_UNIT='has_cmd() { [ "$1" = systemctl ]; }
++    systemctl() { [ "$*" = "show -p FragmentPath freenet" ] && echo "FragmentPath=$FRAGMENT"; }'
++check_eq "other_system_unit: echoes the file systemd loads" "$OTHER_UNIT" \
++    "$(other_unit_with "$SHOW_UNIT; FRAGMENT=\$OTHER_UNIT")"
++check_eq "other_system_unit: empty when systemd knows no unit" "" \
++    "$(other_unit_with "$SHOW_UNIT; FRAGMENT=")"
++# Masked: systemd names the link or the empty file itself.
++ln -s /dev/null "$TEST_TMP/masked-link.service"
++: > "$TEST_TMP/masked-empty.service"
++for masked in masked-link masked-empty; do
++    check_eq "other_system_unit: empty for a masked unit ($masked)" "" \
++        "$(other_unit_with "$SHOW_UNIT; FRAGMENT='$TEST_TMP/$masked.service'")"
++done
++check_eq "other_system_unit: empty when systemctl fails" "" \
++    "$(other_unit_with 'has_cmd() { return 0; }; systemctl() { return 1; }')"
++# shellcheck disable=SC2016
++check_eq "other_system_unit: empty without systemctl" "" \
++    "$(other_unit_with 'has_cmd() { return 1; }; systemctl() { echo "FragmentPath=$OTHER_UNIT"; }')"
 +
-+SOURCES="$TEST_TMP/sources.list.d"
-+mkdir "$SOURCES"
-+echo 'deb [arch=amd64] https://packages.microsoft.com/ubuntu/24.04/prod noble main' \
-+    > "$SOURCES/microsoft-prod.list"
-+printf 'Types: deb\nURIs: https://packages.microsoft.com/repos/azure-cli/\n' \
-+    > "$SOURCES/azure cli.sources"
-+printf 'Types: deb\nURIs: http://azure.archive.ubuntu.com/ubuntu/\n' > "$SOURCES/ubuntu.sources"
-+
-+check "succeeds when Microsoft sources are listed" "$(run_update "$SOURCES")" "0"
-+check "removes only the Microsoft sources" "$(ls "$SOURCES")" "ubuntu.sources"
-+check "removes them as root before the update" "$(calls)"     "sudo rm|sudo apt-get|apt-get update"
-+check "succeeds when no Microsoft source is listed" "$(run_update "$SOURCES")" "0"
-+check "keeps the other sources" "$(ls "$SOURCES")" "ubuntu.sources"
-+check "succeeds when the sources directory is missing" "$(run_update "$TEST_TMP/none")" "0"
-+check "still updates when the directory is missing" "$(calls)"     "sudo apt-get|apt-get update"
-+check "reports a failed apt-get update" "$(APT_RC=100 run_update "$SOURCES")" "100"
-+
-+# ci.yml holds every required check that uses apt, and cross-compile.yml builds
-+# the release binaries. The other two gate by hand: next-major-rehearsal.yml must
-+# pass before a new major version (docs/RELEASING.md), and a red
-+# playwright-shell.yml blocks a merge (.claude/rules/browser-assets.md).
-+APT='^[^#]*apt(-get)?( +-[^ ]+)* +'
-+for wf in ci.yml cross-compile.yml next-major-rehearsal.yml playwright-shell.yml; do
-+    path="$REPO_ROOT/.github/workflows/$wf"
-+    check "$wf has no bare apt-get update" \
-+        "$(grep -nE "${APT}update" "$path" || true)" ""
-+    # Without this the check above would pass on a file with no apt steps at all.
-+    installs=$(grep -cE "${APT}install" "$path" || true)
-+    updates=$(grep -cE '^[^#]*bash \.github/scripts/apt_update\.sh' "$path" || true)
-+    check "$wf runs apt_update.sh for each of its installs" \
-+        "$((installs > 0)) $updates" "1 $installs"
++# Neither overridden nor given a second service beside it, however much access
++# this run has. An /etc unit or an existing user unit is still refreshed.
++for resolve_case in 'keep|1|1|0' 'keep|1|1|1' 'system|0|1|0' 'user|1|0|0'; do
++    IFS='|' read -r want sys_rc user_rc sudo_rc <<EOF
++$resolve_case
++EOF
++    check_eq "resolve: packaged unit (/etc unit: $sys_rc, user unit: $user_rc, sudo: $sudo_rc; 0 = yes) -> $want" "$want" \
++        "$(resolve_with "
++            is_root() { return 1; }
++            sudo_noninteractive_ok() { return $sudo_rc; }
++            has_cmd() { return 1; }
++            has_system_unit() { return $sys_rc; }
++            has_user_unit() { return $user_rc; }
++            other_system_unit() { echo /usr/lib/systemd/system/freenet.service; }
++        " 0 /usr/local/bin)"
 +done
 +
-+if [[ "$FAILURES" -gt 0 ]]; then
-+    echo "$FAILURES check(s) failed" >&2
-+    exit 1
-+fi
-+echo "All checks passed"
-```
-
----
-
-### Incident Patch 3: `86d7abd9` (2026-12-29)
-**Commit Message**: fix(installer): restart the user service install.sh stopped (#6993)
-
-**File**: `scripts/install.sh` (modified, +73/-2)
-```diff
-@@ -25,6 +25,7 @@
- #   FREENET_INSTALL_DIR  - Installation directory (default: ~/.local/bin)
- #   FREENET_NO_SERVICE   - Set to 1 to install WITHOUT a service. The node
- #                          will NOT auto-update until you set one up.
-+#                          A service you already have is left in place.
- #   FREENET_VERSION      - Specific version to install (default: latest)
- #   FREENET_TELEMETRY_ENABLED - Set to true/false to skip the telemetry prompt
- #
-@@ -955,8 +956,14 @@ resolve_service_action() {
- # Loud warning printed whenever a node is left unsupervised. $2 = "warn-only"
- # skips the `service install` commands, for callers where they cannot work.
- # No command line carries a trailing `# ...` comment (see print_closing_hints).
-+# If this run stopped a user service, the node need not end up unsupervised:
-+# start that service again instead of warning.
- warn_unsupervised() {
-     bin=$1
-+    if [ "${user_service_stopped:-0}" = "1" ]; then
-+        keep_existing_user_service
-+        return 0
-+    fi
-     echo ""
-     warn "Freenet is installed but NOT running under a service manager."
-     warn "An unsupervised node detects new releases, exits to update, and does"
-@@ -1692,6 +1699,48 @@ apply_linux_service_start() {
-     fi
- }
+ # ── resolve_service_action: fresh install, elevation detection ─────────────
  
-+# Start the user service that main() stopped to replace the binary. Prints only
-+# on failure; returns non-zero then.
-+start_stopped_user_service() {
-+    start_rc=0
-+    systemctl --user start freenet || start_rc=$?
-+    # Cleared only now, so that a signal which interrupts the start leaves the
-+    # exit trap to do it, but a start that failed is not repeated.
-+    user_service_stopped=0
-+    if [ "$start_rc" -ne 0 ]; then
-+        warn "The installer stopped your Freenet user service and could not start it again."
-+        warn "Start it with: systemctl --user start freenet"
-+    fi
-+    return "$start_rc"
-+}
-+
-+# Put back the user service this run stopped, when no other service took over.
-+keep_existing_user_service() {
-+    echo ""
-+    info "Keeping your existing Freenet user service and starting it again..."
-+    if start_stopped_user_service; then
-+        print_service_running "user" "restart"
-+    fi
-+}
-+
-+# Cleanup for every way out of main(), run by its EXIT and signal traps. If the
-+# script ends after stopping the user service and before starting it again, start
-+# it here. The shell keeps the original exit status.
-+main_exit_trap() {
-+    # Closing a terminal sends HUP twice, and people press Ctrl-C twice. A
-+    # second signal must not cut this short; systemctl inherits the setting.
-+    trap '' HUP INT PIPE TERM
-+    # Nor may a failure here skip the rest or replace the exit status.
-+    set +e
-+    rm -rf "$tmp_dir"
-+    if [ "$user_service_stopped" = "1" ] && start_stopped_user_service; then
-+        # Not print_service_running: the new binary may be what failed.
-+        warn "This installer stops your Freenet user service while it replaces the"
-+        warn "binary, and has now asked systemd to start it again. Check it with:"
-+        warn "  systemctl --user status freenet"
-+    fi
-+}
-+
- # Main installation logic
- main() {
-     info "Freenet Installer"
-@@ -1727,7 +1776,16 @@ main() {
+ check_eq "resolve: fresh + root + system dir -> system" "system" \
+@@ -1789,8 +1837,8 @@ calls=$(run_setup_scenario '
+ expected=$(printf 'SUDO:-- %s service install --system\nBIN:service install --system\nSUDO:-- %s service restart --system\nBIN:service restart --system' "$FAKE_SVC_BIN" "$FAKE_SVC_BIN")
+ check_eq "setup_service: upgrade active system service restarts" "$expected" "$calls"
  
-     # Create temp directory for download
-     tmp_dir=$(mktemp -d)
--    trap 'rm -rf "$tmp_dir"' EXIT
-+    # Set to 1 while a user service that this run stopped is still down.
-+    user_service_stopped=0
-+    trap main_exit_trap EXIT
-+    # dash skips the EXIT trap when a signal kills it. Clean up here rather than
-+    # only `exit`: a signal that lands as the EXIT trap begins would end that
-+    # trap before it did anything.
-+    trap 'main_exit_trap; exit 129' HUP
-+    trap 'main_exit_trap; exit 130' INT
-+    trap 'main_exit_trap; exit 141' PIPE
-+    trap 'main_exit_trap; exit 143' TERM
+-# 3b. ACTIVE system service whose unit is not in /etc/systemd/system (a
+-# distribution package's, say): `start` would do nothing to it.
++# 3b. ACTIVE system service without a unit file (deleted while it ran, say):
++# `start` would do nothing to it.
+ # shellcheck disable=SC2016
+ calls=$(run_setup_scenario '
+     is_root() { return 1; }
+@@ -1799,7 +1847,7 @@ calls=$(run_setup_scenario '
+     has_user_unit() { return 1; }
+     has_cmd() { case "$1" in sudo) return 0 ;; *) return 1 ;; esac; }
+ ' 1 0)
+-check_eq "setup_service: active system service with a unit elsewhere restarts" "$expected" "$calls"
++check_eq "setup_service: active system service without a unit file restarts" "$expected" "$calls"
  
-     # Download and authenticate checksum manifest before trusting any binary
-     info "Downloading checksums..."
-@@ -1841,6 +1899,9 @@ main() {
-         if pgrep -x freenet >/dev/null 2>&1; then
-             warn "Freenet is currently running. Stopping service..."
-             if has_cmd systemctl && systemctl --user is-active freenet >/dev/null 2>&1; then
-+                # Set before the stop, so an interrupted stop is undone too.
-+                user_service_stopped=1
-+                user_service_was_active=1
-                 systemctl --user stop freenet
-             elif has_cmd launchctl; then
-                 launchctl stop org.freenet.node 2>/dev/null || true
-@@ -1942,7 +2003,7 @@ main() {
-         warn_no_systemd "$install_dir/freenet" "$(detect_init_system "")"
-         loop_hint_shown=1
-     elif [ "${FREENET_NO_SERVICE:-0}" = "1" ]; then
--        info "FREENET_NO_SERVICE is set: installing without a service."
-+        info "FREENET_NO_SERVICE is set: not setting up a service."
-         warn_unsupervised "$install_dir/freenet"
-     else
-         echo ""
-@@ -1970,6 +2031,16 @@ main() {
-             warn_unsupervised "$install_dir/freenet"
-         else
-      
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +232/-0)
-```diff
-@@ -2559,6 +2559,238 @@ else
-     esac
- fi
- 
-+# ── main(): a user service the installer stopped is started again ──
-+# main() stops an active systemd user service before replacing the binary. Every
-+# way out of the script after that must start it again, not just setup_service.
-+# Drives the real main() with the network, tar and systemctl stubbed.
-+#   $1: stubs evaluated before main (shell code)
-+#   $2: "active" or "inactive", the user service's state before the run
-+#   $3: FREENET_NO_SERVICE value, $4: stdin (the answer to the service prompt)
-+# Leaves the output in $svc_out, the exit status in $svc_rc, and the
-+# state-changing systemctl calls, comma-separated, in $svc_calls.
-+run_main_service() {
-+    svc_dir="$MAINSVC_TMP/run"
-+    rm -rf "$svc_dir"
-+    mkdir -p "$svc_dir/home" "$svc_dir/inst"
-+    printf '#!/bin/sh\necho "Freenet 0.2.176"\n' > "$svc_dir/inst/freenet"
-+    chmod +x "$svc_dir/inst/freenet"
-+    printf '%s\n' "$2" > "$svc_dir/state"
-+    : > "$svc_dir/calls"
-+    # shellcheck disable=SC2016  # the script is for the inner shell
-+    svc_out=$(printf '%s\n' "$4" | FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" \
-+        HOME="$svc_dir/home" FREENET_INSTALL_DIR="$svc_dir/inst" \
-+        FREENET_VERSION=0.2.177 FREENET_NO_SERVICE="$3" SVC_DIR="$svc_dir" $MAINSVC_SHELL -c '
-+        . "$INSTALL"
-+        detect_os() { echo linux; }
-+        download() { echo x > "$2"; }
-+        try_download() { echo x > "$2"; }
-+        verify_manifest_signature() { :; }
-+        verify_checksum() { :; }
-+        get_expected_checksum() { echo abc; }
-+        restore_install_context() { :; }
-+        configure_telemetry() { :; }
-+        systemd_running() { return 0; }
-+        pgrep() { return 0; }
-+        tar() {
-+            for b in freenet fdev; do
-+                printf "#!/bin/sh\necho \"Freenet 0.2.177\"\n" > "$tmp_dir/$b"
-+            done
-+        }
-+        systemctl() {
-+            case "$*" in
-+                "--user is-active"*) [ "$(cat "$SVC_DIR/state")" = active ] ;;
-+                "--user stop freenet")
-+                    echo stop >> "$SVC_DIR/calls"; echo inactive > "$SVC_DIR/state" ;;
-+                "--user start freenet")
-+                    echo start >> "$SVC_DIR/calls"; echo active > "$SVC_DIR/state" ;;
-+                is-active*) return 3 ;;
-+                *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
-+            esac
-+        }
-+        eval "$1"
-+        main
-+    ' _ "$1" 2>&1)
-+    svc_rc=$?
-+    svc_calls=$(paste -sd, "$svc_dir/calls")
-+}
-+MAINSVC_TMP=$(mktemp -d)
-+MAINSVC_SHELL="sh" # may hold an argument, so it is expanded unquoted
-+# A start that fails, as when the user manager cannot start the unit.
+ # 4. Upgrade of STOPPED system service: refreshes unit and leaves stopped
+ # shellcheck disable=SC2016
+@@ -2944,6 +2992,42 @@ EOF
+         esac
+     done
+ done
++# A system service whose unit is outside /etc/systemd/system (a distribution
++# package's, say): neither override it nor add a user service, whether or not
++# sudo works, as root too.
 +# shellcheck disable=SC2016
-+START_FAILS='systemctl() {
-+    case "$*" in
-+        "--user is-active"*) [ "$(cat "$SVC_DIR/state")" = active ] ;;
-+        "--user stop freenet") echo stop >> "$SVC_DIR/calls"; echo inactive > "$SVC_DIR/state" ;;
-+        "--user start freenet") echo start >> "$SVC_DIR/calls"; return 1 ;;
-+        *) return 3 ;;
-+    esac
-+}'
-+
-+for how in FREENET_NO_SERVICE=1 "answer n"; do
-+    if [ "$how" = "answer n" ]; then no_service=0; else no_service=1; fi
-+
-+    run_main_service '' active "$no_service" n
-+    check_eq "main ($how): an active user service is stopped, then started again" "stop,start rc=0" "$svc_calls rc=$svc_rc"
-+    case "$svc_out" in
-+        *"NOT running under a service manager"*|*"To run Freenet manually"*)
-+            fail "main ($how): does not call the restarted service unsupervised" "got: $svc_out" ;;
-+        *"Service restarted!"*"Freenet service started."*)
-+            pass "main ($how): reports that the existing service was restarted" ;;
-+        *) fail "main ($how): reports that the existing service was restarted" "got: $svc_out" ;;
-+    esac
-+
-+    # One failed start: say how to start it, claim nothing, and do not fail the
-+    # install or try again from the exit trap.
-+    run_main_service "$START_FAILS" active "$no_service" n
-+    check_eq "main ($how): a failed restart does not fail the install" "stop,start rc=0" "$svc_calls rc=$svc_rc"
-+    case "$svc_out" in
-+        *"Service restarted!"*|*"Freenet service started."*)
-+            fail "main ($how): a failed restart is not reported as success" "got: $svc_out" ;;
-+        *"systemctl --user start freenet"*) pass "main ($how): a failed restart prints the start command" ;;
-+        *) fail "main ($how): a failed restart prints the start command" "got: $svc_out" ;;
-+    esac
-+
-+    # Nothing was running as a user service: start nothing, keep the warning.
-+    run_main_service '' inactive "$no_service" n
-+    check_eq "main ($how): a service that was not active is not started" " rc=0" "$svc_calls rc=$svc_rc"
-+    case "$svc_out" in
-+        *"NOT running under a service manager"*) pass "main ($how): still warns when there is no active service" ;;
-+        *) fail "main ($how): still warns when there is no active service" "got: $svc_out" ;;
-+
++PACKAGED='has_user_unit() { return 1; }
++    systemctl() {
++        case "$*" in
++            "show -p FragmentPath freenet") echo "FragmentPath=$OTHER_UNIT" ;;
++            "is-active --quiet freenet") return "$SYS_RC" ;;
++            "--user is-active"*) return 3 ;;
++            *) echo "unexpected: $*" >> "$SVC_DIR/calls"; return 1 ;;
++        esac
++    }'
++# shellcheck disable=SC2016
++for who in 'sudo() { [ "$1" != -n ] || return 0; shift; "$@"; }' 'sudo() { return 1; }' \
++    'SUDO_USER=alice; is_root() { return 0; }; sudo() { return 0; }'; do
++    for sys_rc in 0 3; do
++        run_main_service "FAKE_BIN_FAIL=none; $REAL_SETUP; OTHER_UNIT='$OTHER_UNIT'; SYS_RC=$sys_rc; $PACKAGED; $who" inactive 0 y
++        check_eq "main: a packaged system service is left alone (is-active: $sys_rc, $who)" " rc=0" "$svc_calls rc=$svc_rc"
++        if [ "$sys_rc" = 0 ]; then verb=restart; else verb=start; fi
++        case "$svc_out" in
++  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6993** (2026-12-29): fix(installer): restart the user service install.sh stopped (@sanity)
-- **PR #6992** (2026-12-29): docs: name all four release-published workflows in the fallback (@sanity)
-- **PR #6991** (2026-12-29): fix: keep the PowerShell window open when install.ps1 fails (@sanity)
-- **PR #6990** (2026-12-29): fix(server): keep custom-domain links while the node reconnects (@sanity)
-- **PR #6989** (2026-12-29): docs(transport): say QUIC defaults to prefer on Windows too (@sanity)
-- **PR #6988** (2026-12-29): fix(server): reuse the open tab for custom-domain notification clicks (@sanity)
+- **PR #7013** (2026-12-29): fix(installer): no overriding advice beside a stopped packaged service (@sanity)
+- **PR #7012** (2026-12-29): test(bench): time only the transfer in the warm-connection benchmark (@sanity)
+- **PR #7011** (2026-12-29): fix: make logging unconditional so builds without `trace` compile (@sanity)
+- **PR #7010** (2026-12-29): fix(installer): leave a packaged systemd system service alone (@sanity)
+- **PR #7008** (2026-12-29): docs(bench): name benchmark targets, features and groups that exist (@sanity)
+- **PR #7007** (2026-12-29): docs: run targeted tests per commit, one full local run per branch (@sanity)
 
 ---
 
@@ -2467,32 +2448,73 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep the PowerShell window open when install.ps1 fails
+## X. installer): no overriding advice beside a stopped packaged service
 
 **RULE**:
-When implementing operations in `.claude/rules/testing.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a2fe7d8`: keep the PowerShell window open when install.ps1 fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b5d9793`: installer): no overriding advice beside a stopped packaged service. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/testing.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  CI will reject fix: PRs that don't add at least one new #[test] function, or an
-  assertion in a shell (*_test.sh), JavaScript or PowerShell (scripts/test-*.ps1) test.
+# skips the `service install` commands, for callers where they cannot work. Nor
+# are they printed beside a stopped system service from elsewhere.
+    if ! has_system_unit; then
+        idle_unit=$(other_system_unit)
+        if [ -n "$idle_unit" ]; then
+            explain_other_system_unit "$idle_unit" 0
+            return 0
+        fi
+    fi
+# Say that the systemd system service with the unit file $1, which this installer
+# did not set up (see other_system_unit), was left alone, and how to replace it.
+#   $2 = was_active ("1"/"0")
+# `service install --system` would write a unit that overrides that one, for the
+# current user: the node would change user and data directory. A user service
+# would be a second node beside it.
+explain_other_system_unit() {
+    warn "Freenet already has a system service that this installer did not set up:"
+    warn "  $1"
+    warn "It was left as it is, and this run set up no other service. If it came from"
+    warn "a package, your package manager updates it."
+    if [ "$2" = "1" ]; then
+        warn "It still runs the version it was started with. To restart it:"
+        warn "  sudo systemctl restart freenet"
+    else
+        warn "It is not running.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  CI will reject fix: PRs that don't add at least one new #[test] function.
+# skips the `service install` commands, for callers where they cannot work.
+            # `service install --system` would write a unit that overrides this
+            # one, for the current user: the node would change user and data
+            # directory. A user service would be a second node beside it.
+            warn "Freenet already has a system service that this installer did not set up:"
+            warn "  $(other_system_unit)"
+            warn "It was left as it is, and no other service was set up. If it came from a"
+            warn "package, your package manager updates it."
+            if [ "$system_was_active" = "1" ]; then
+                warn "It still runs the version it was started with. To restart it:"
+                warn "  sudo systemctl restart freenet"
+            else
+                warn "It is not running. To start it:"
+                warn "  sudo systemctl start freenet"
+            fi
+            # No `service install --system` command here: it would skip the checks
+            # of the system) branch above. A re-run goes through them.
+            warn "To run '$bin' as the service instead, first stop and"
+            warn "remove that one (uninstall i
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a2fe7d8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b5d9793` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

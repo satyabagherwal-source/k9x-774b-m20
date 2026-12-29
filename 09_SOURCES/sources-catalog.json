@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "86d7abd9",
+    "sourceVersion": "1b5d9793",
     "license": "NOASSERTION",
-    "contentHash": "475728ebede4283f4cb6e04d2944c75a700f1ea2f563b442ab2f5849fd926364",
-    "lastHarvestedAt": "2026-12-29T06:12:25.130Z",
+    "contentHash": "3d210e6a1cef096d4d1c327011e020c1cfbc5a1386ebd62bd1ef3a225a87b2da",
+    "lastHarvestedAt": "2026-12-29T15:48:27.958Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -9793,10 +9793,10 @@
     "repository": "digitalbazaar/pyld",
     "platform": "github",
     "sourceUrl": "https://github.com/digitalbazaar/pyld",
-    "sourceVersion": "06315c2c",
+    "sourceVersion": "d2241b5f",
     "license": "BSD-3-Clause",
-    "contentHash": "338c9cda9a6a7093026e8a9c8d4636265bae26dd3555debf21c0b3a7813a8738",
-    "lastHarvestedAt": "2026-12-15T18:57:49.875Z",
+    "contentHash": "b9804ade91ffabafa7c0c4deb6cfd4610865098218bd8781b6844d2ea7a8a46b",
+    "lastHarvestedAt": "2026-12-29T15:48:20.566Z",
     "learningId": "learn-github-digitalbazaar-pyld"
   },
   "aheze-popovers": {
