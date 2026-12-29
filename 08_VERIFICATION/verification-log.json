@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-KOVY",
-    "timestamp": "2026-12-26T10:15:56.158Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "306c240bc5833bb0d696ad91d523d61d314196615a2a39bc506f649c9924f997",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-KUOQ",
     "timestamp": "2026-12-26T10:16:03.674Z",
     "repository": "dkhamsing/open-source-ios-apps",
@@ -7490,6 +7475,21 @@
     "repository": "stakater/Reloader",
     "learningId": "learn-github-stakater-reloader",
     "contentHash": "b7dd3aee9950b100696369ce73a47076eff85367962372e7c8021cbdc6335d44",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-MULH",
+    "timestamp": "2026-12-29T05:28:41.573Z",
+    "repository": "MariaDB/server",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "22cb7ed379df6acdfe0c86d5333514dcc2f76f9bc307234c21e2700329a97ff5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

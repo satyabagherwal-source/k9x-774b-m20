@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T05:11:52.218Z",
+  "last_updated": "2026-12-29T05:28:53.347Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42225,
+  "total_items": 42227,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9134b9a707f4f69122186a3e6252afcb263252b5623ba1c1575565a0c7b2fa1",
+      "content_hash": "f02529b5abf9f7073b75ffce5f2e79f13879aa57af41b0139d7e2ccc67f50a08",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T05:11:51.910Z"
+      "persisted_at": "2026-12-29T05:28:52.904Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0a84cbb16613d2964f91e1df50f0dd47cba72a27229ccd067a6114fb6aca1fc",
+      "content_hash": "ebd645d7667884c6fb4d6d61d7ec6a5b660d0ae7fb545e90e5236f330ad54e95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:11:52.218Z"
+      "persisted_at": "2026-12-29T05:28:53.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e6ff89821632d5e6534fc416b80506d2b1fedfa9ff852f8e969a570ba691394",
+      "content_hash": "8f641b9b17504ab1ec40385347045c0bca4502719f93f237cf707b5d33ec4ba5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:11:50.538Z"
+      "persisted_at": "2026-12-29T05:28:51.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -278142,8 +278142,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "d38f9793",
-      "content_hash": "75d2b15cfd2b6ae71209987df03fe5344ac0a411aecd7d9345dee02ed0f51253",
+      "source_version": "cc534b00",
+      "content_hash": "22cb7ed379df6acdfe0c86d5333514dcc2f76f9bc307234c21e2700329a97ff5",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -278221,6 +278221,11 @@
           "number": 15321,
           "title": "Disabled backup_aria_symlink for valgrind builds as it fails on these",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16374,
+          "title": "MDEV-32938 Fixed race condition in galera.MDEV-32938",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278228,7 +278233,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T19:15:26.822Z",
+      "verified_at": "2026-12-29T05:28:41.064Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278270,10 +278275,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "repository": "MariaDB/server",
-      "source_version": "d38f9793",
-      "content_hash": "7b2e6e5a566884508ccb4a7dfd6749027d3139e9d6ddfa5aa119635556245a76",
+      "source_version": "cc534b00",
+      "content_hash": "11e187b20d349d5c58c6f90d2f56c59d53df80a1fba3c2867883add80ca1c90d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T19:15:28.252Z"
+      "persisted_at": "2026-12-29T05:28:42.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server",
@@ -278282,10 +278287,10 @@
       "relative_path": "08_VERIFICATION/mariadb-server-verification-protocol-empirical-defect-shield-for-mariadb-server.md",
       "title": "Verification Protocol: Empirical Defect Shield for MariaDB/server",
       "repository": "MariaDB/server",
-      "source_version": "d38f9793",
-      "content_hash": "ea54a61fc803c13d4b9eec09e9f5fa1bbc7089429e06eb735b07dd1128d5faab",
+      "source_version": "cc534b00",
+      "content_hash": "ceff1e5cc56139fa8a00c6bdaae1e66e8c5c8304eda651b70b0e3d4f34f51132",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:15:28.728Z"
+      "persisted_at": "2026-12-29T05:28:43.122Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -278319,9 +278324,9 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "799bac302d8b28022bb79941dd386cfd00a2a0a54e06d38aa1d9803ffa5898c7",
+      "content_hash": "56506fbaf43718e76a8ff41d09f665f9bc6dbffd2cbfcca5d888fd2d204518e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T19:16:16.183Z"
+      "persisted_at": "2026-12-29T05:28:47.811Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings",
@@ -278331,9 +278336,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mariadb-server-learnings",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1d47971dfffb2382d0034e5c0a1bc691d10678bfb6b501ffd0f29de0d91dc2d",
+      "content_hash": "7634ab5aefde443b709c136adfd4615f20b1112d7e023358ff40d92f6ba38b27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:16:16.624Z"
+      "persisted_at": "2026-12-29T05:28:48.264Z"
     },
     "rule-8714": {
       "learning_id": "rule-8714",
@@ -571571,9 +571576,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "634a9358e90025027c82c7020930f9acde065796b979ba230074cd01d137fd40",
+      "content_hash": "6113b1bdd0a55fc2b484ac2b50476af9aeea264e0d558456b963154923600fb8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:11:50.215Z"
+      "persisted_at": "2026-12-29T05:28:50.666Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -583750,13 +583755,13 @@
       "item_id": "candidate_directive-message_edit-message_delete-fix-time-limits-under-client-clock-skew",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1797-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N2YC-message_edit-message_delete-fix-time-limits-under-client-clock-skew.md",
       "title": "message_edit, message_delete: Fix time limits under client clock skew.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c1a78ff5918b06e46f27e280ef66266bb99d6477367c1904c46a5a8f3b46067",
+      "content_hash": "8d381b5eaebf0dd4f7ebd8908f18b12d140db193162134871726605e76498049",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T05:11:51.547Z"
+      "persisted_at": "2026-12-29T05:28:52.405Z"
     },
     "rule-16060": {
       "learning_id": "rule-16060",
@@ -585963,13 +585968,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-15Y6-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N17K-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "92560d90c2b1f5dd0b2ccbeb81582b8d3c8758bbb134ed7c02f3e6a3c2a9c010",
+      "content_hash": "38ffd831fd2a75d238185eebd6ee7de666a291be4775475da88a154e48a5ed9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T05:11:49.854Z"
+      "persisted_at": "2026-12-29T05:28:50.145Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -595406,6 +595411,32 @@
       "content_hash": "5dd0a177857ed6e4e3bd3943e7621ba158294c52841a24d190309b7edce32af5",
       "domain_letter": "I",
       "persisted_at": "2026-12-29T05:11:48.034Z"
+    },
+    "rule-16374": {
+      "learning_id": "rule-16374",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16374,
+      "title": "MDEV-32938 Fixed race condition in galera.MDEV-32938",
+      "source_url": "https://github.com/MariaDB/server",
+      "source_version": "cc534b00",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T05:28:41.064Z"
+    },
+    "candidate_directive-mdev-32938-fixed-race-condition-in-galera-mdev-32938": {
+      "item_id": "candidate_directive-mdev-32938-fixed-race-condition-in-galera-mdev-32938",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZ1A-mdev-32938-fixed-race-condition-in-galera-mdev-32938.md",
+      "title": "MDEV-32938 Fixed race condition in galera.MDEV-32938",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d9619a64837b89c15a65df4cb62390c38116c0caba85f38d63d8ea00f393200",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T05:28:47.326Z"
     }
   },
   "ai-builder-brain": {

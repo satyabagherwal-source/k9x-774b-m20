@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T05:11:42.287Z",
-  "total_cycles_completed": 21108,
-  "total_learnings_persisted": 21108,
-  "total_rules_promoted": 17707,
+  "last_updated": "2026-12-29T05:28:41.586Z",
+  "total_cycles_completed": 21109,
+  "total_learnings_persisted": 21109,
+  "total_rules_promoted": 17708,
   "history": [
-    {
-      "timestamp": "2026-12-28T01:12:35.160Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T01:32:27.567Z",
       "repository": "speridlabs/iris-3b",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-29T05:11:42.287Z",
       "repository": "stakater/Reloader",
       "learningId": "learn-github-stakater-reloader",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T05:28:41.586Z",
+      "repository": "MariaDB/server",
+      "learningId": "learn-github-mariadb-server",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

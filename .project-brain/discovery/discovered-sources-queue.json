@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T05:11:47.082Z",
+  "updated_at": "2026-12-29T05:28:46.662Z",
   "stats": {
-    "total_discovered": 23836,
-    "approved_pending_harvest": 22676,
+    "total_discovered": 23837,
+    "approved_pending_harvest": 22677,
     "harvested_count": 0,
     "rejected_count": 1160,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22643,
+      "COMMUNITY_AND_EXPERT": 22644,
       "OFFICIAL_DOCUMENTATION": 697,
       "STANDARDS_AND_SPECIFICATIONS": 271,
       "ENGINEERING_BLOGS": 16,
@@ -516304,6 +516304,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stakater-reloader-learnings.md",
         "fileName": "stakater-reloader-learnings.md"
+      }
+    },
+    "SRC-FFE5D4CD1716": {
+      "id": "SRC-FFE5D4CD1716",
+      "url": "https://home.jira.mariadb.org/browse/MDEV-43992",
+      "title": "https://home.jira.mariadb.org/browse/MDEV-43992",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T05:28:46.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
       }
     }
   }

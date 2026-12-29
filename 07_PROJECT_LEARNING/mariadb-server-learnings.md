@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `d38f9793`  
+> **Source Version**: `cc534b00`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T19:15:25.151Z  
+> **Timestamp**: 2026-12-29T05:28:39.566Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T19:15:25.144Z  
+> **Harvest Timestamp**: 2026-12-29T05:28:39.385Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8799 stars
+- **Stars / Engagement**: 8877 stars
 
 ---
 
@@ -1614,11 +1614,11 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6502** (2026-12-19): **MDEV-43873 galera.galera_nonPK_and_PA fails after many earlier tests**
-  *Symptoms*: Test-only change, no change in server behavior. The test galera.galera_nonPK_and_PA can print "distance 0" instead of "distance 1" when many earlier tests have run on the same cluster.  The test checks that wsrep_cert_deps_distance on node_2 drops after a write set that changes a table without a primary key. It never resets the Galera provider statistics, so the value is the average over all write sets since the cluster started. After about 10000 earlier write sets with distance 1, the average is close to 1. One more write set then changes it by less than the precision of the status value, and the test sees no drop.  The test now runs FLUSH STATUS on node_2 before its first write. In 10.11, FLUSH STATUS also resets the Galera provider statistics.  Assisted-by: Claude:claude-4.6-sonnet
+- **Issue #6638** (2026-12-28): **MDEV-44447 Galera: refused ALTER TABLE still runs on other nodes**
+  *Symptoms*: On a Galera cluster, a user sets alter_algorithm to INSTANT, NOCOPY or INPLACE in the session and runs an ALTER TABLE that needs another algorithm. The node refuses the statement with ER_ALTER_OPERATION_NOT_SUPPORTED_REASON, but the other nodes carry it out. The table is then different on the nodes, and the next INSERT can make a node leave the cluster. The same happens in the other direction, when the global alter_algorithm of a receiving node refuses a statement that the first node allows. With this fix, every node uses the alter_algorithm value of the session that issued the statement, so all nodes refuse it or all nodes run it.  The global alter_algorithm of a receiving node no longer has an effect on replicated statements.  Galera replicates the statement in total order isolation before mysql_alter_table() checks the algorithm, and the write set did not carry the value of alter_algorithm.  The fix:  - wsrep_to_buf_helper() adds the value to the Query_log_event of every statement in total order isolation other than DML, in the new status variable Q_WSREP_ALTER_ALGORITHM. - Query_log_event::do_apply_event() uses the value in the applier thread for that event only, and then restores the previous value.  The variable is written only to the Galera write set, not to the binary log. A node of an older version skips it and uses its own value, so the nodes can still differ until all of them are upgraded. A cluster with mixed versions has not been tested.  Assisted-by: Claude:clau
 
-- **Issue #6501** (2026-12-19): **MDEV-43873 Galera test failure on galera_sr.galera_sr_nonPK_and_PA**
-  *Symptoms*: Test-only change, no change in server behavior. Three Galera tests check provider status values that FLUSH STATUS no longer resets. They can fail, or pass without checking anything, depending on the tests that ran before them on the same cluster.  Since MDEV-33145, FLUSH STATUS resets only the session status. Only FLUSH GLOBAL STATUS resets the Galera provider statistics.  galera_sr.galera_sr_nonPK_and_PA and galera.galera_nonPK_and_PA check that wsrep_cert_deps_distance on node_2 drops after a write set that changes a table without a primary key. Without a reset, the value is the average over all write sets since the cluster started. After about 10000 earlier write sets with distance 1, the average is close to 1. One more write set then changes it by less than the precision of the status value, and the test prints "distance 0". galera_sr_nonPK_and_PA ran FLUSH STATUS, and galera_nonPK_and_PA had no reset. Both now run FLUSH GLOBAL STATUS on node_2 before their first write.  galera.galera_gcs_fc_limit waits for wsrep_flow_control_paused > 0 as proof that flow control stopped node_1. After FLUSH STATUS, a flow control pause from an earlier test still counts, so the wait can pass at once. The test now runs FLUSH GLOBAL STATUS.  The three tests now end with include/galera_end.inc.  Assisted-by: Claude:claude-4.6-sonnet
+- **Issue #6581** (2026-12-24): **MDEV-43992: Fix DECODE_ORACLE() comparison of TIMESTAMP values**
+  *Symptoms*: fixes https://home.jira.mariadb.org/browse/MDEV-43992  Item_func_decode_oracle::find_item() evaluates search expressions via Predicant_to_list_comparator::cmp_args_nulls_equal(), which normally saves each search value via Item_save_in_value() and compares it with cmp_not_null().  cmp_item_timestamp::cmp_not_null() was an unimplemented stub containing DBUG_ASSERT(0); return 0;. In debug builds this crashed with an assertion failure; in release builds it always returned 0 (equal), so DECODE_ORACLE() always matched the first search expression for non-NULL TIMESTAMP inputs.  Add virtual cmp_item::cmp_nulls_equal() keeping the existing Item_save_in_value() + cmp_not_null() behavior for all other types (so Item_param::set_value() / set_from_item() for SP OUT parameters and EXECUTE IMMEDIATE ... USING remain unaffected), and override cmp_item_timestamp::cmp_nulls_equal() to compare native TIMESTAMP representations directly via Timestamp_or_zero_datetime_native_null and type_handler_timestamp2.cmp_native().  Added regression tests in mysql-test/suite/compat/oracle/t/func_decode.test.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1635,63 +1635,112 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b7577792` (2026-12-20)
-**Commit Message**: Disabled backup_aria_symlink for valgrind builds as it fails on these
+### Incident Patch 1: `cc534b00` (2026-12-23)
+**Commit Message**: MDEV-32938 Fixed race condition in galera.MDEV-32938
 
-This is because valgrind builds disables symlink checks.
+con1's ALTER now waits before entering TOI until the ALTER on
+node_1 is done. Otherwise con1 could enter TOI first and BF-abort
+the ALTER on node_1 which would cause the test to fail.
 
-**File**: `mysql-test/suite/backup/backup_aria_symlink.test` (modified, +1/-0)
+**File**: `mysql-test/suite/galera/r/MDEV-32938.result` (modified, +2/-1)
 ```diff
-@@ -2,6 +2,7 @@
- --source include/have_aria.inc
- --source include/have_symlink.inc
- --source include/have_sequence.inc
-+--source include/not_valgrind_build.inc
- # An MSAN build defines HAVE_valgrind, and then mysqld does not install
- # path_starts_from_data_home_dir(): every symbolic link is accepted.
- if (`SELECT COUNT(*) FROM information_schema.system_variables WHERE variable_name='have_sanitizer' AND global_value LIKE 'MSAN%'`)
+@@ -3,11 +3,12 @@ connection node_1;
+ connect con1,127.0.0.1,root,,test,$NODE_MYPORT_1;
+ call mtr.add_suppression("WSREP: ALTER TABLE isolation failure");
+ CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT) ENGINE=InnoDB;
+-SET DEBUG_SYNC = 'wsrep_append_fk_toi_keys_before_close_tables SIGNAL may_alter';
++SET DEBUG_SYNC = 'wsrep_before_toi_begin SIGNAL may_alter WAIT_FOR con1_may_enter_toi';
+ ALTER TABLE t1 DROP COLUMN c2;
+ connection node_1;
+ SET DEBUG_SYNC = 'now WAIT_FOR may_alter';
+ ALTER TABLE t1 ADD COLUMN c3 INT;
++SET DEBUG_SYNC = 'now SIGNAL con1_may_enter_toi';
+ connection con1;
+ INSERT INTO t1 (c1, c3) VALUES (1, 0);
+ connection node_2;
 ```
 
----
-
-### Incident Patch 2: `a0bcae12` (2026-12-20)
-**Commit Message**: Removed warnings from encryption.doublewrite_debug
-
-**File**: `mysql-test/suite/encryption/r/doublewrite_debug.result` (modified, +3/-0)
+**File**: `mysql-test/suite/galera/t/MDEV-32938.test` (modified, +28/-16)
 ```diff
-@@ -3,6 +3,9 @@ call mtr.add_suppression("InnoDB: Unable to apply log to corrupted page ");
- call mtr.add_suppression("InnoDB: Plugin initialization aborted");
- call mtr.add_suppression("Plugin 'InnoDB' init function returned error");
- call mtr.add_suppression("Plugin 'InnoDB' registration as a STORAGE ENGINE failed");
-+call mtr.add_suppression("Failed to read page");
-+call mtr.add_suppression("File.*t1.*corrupted");
-+call mtr.add_suppression("Table.*t1.*corrupted");
- create table t1 (f1 int primary key, f2 blob)page_compressed=1 engine=innodb encrypted=yes stats_persistent=0;
- create table t2(f1 int primary key, f2 blob)engine=innodb encrypted=yes stats_persistent=0;
- create table t3(f1 int primary key, f2 blob)page_compressed=1 engine=innodb encrypted=no stats_persistent=0;
-```
-
-**File**: `mysql-test/suite/encryption/t/doublewrite_debug.test` (modified, +3/-0)
-```diff
-@@ -10,6 +10,9 @@ call mtr.add_suppression("InnoDB: Unable to apply log to corrupted page ");
- call mtr.add_suppression("InnoDB: Plugin initialization aborted");
- call mtr.add_suppression("Plugin 'InnoDB' init function returned error");
- call mtr.add_suppression("Plugin 'InnoDB' registration as a STORAGE ENGINE failed");
-+call mtr.add_suppression("Failed to read page");
-+call mtr.add_suppression("File.*t1.*corrupted");
-+call mtr.add_suppression("Table.*t1.*corrupted");
+@@ -1,22 +1,32 @@
+ #
+-# MDEV-32938: ALTER command is replicated and successfully applied while being BF-aborted locally.
++# MDEV-32938: ALTER command is replicated and successfully applied
++# while being BF-aborted locally.
+ #
+-# Why it happend:
++# Why it happened:
+ # - ALTER went to prepare FK-referenced tables as TOI keys
+-# - to do this, it would open the main table with SHARED_HIGH_PRIO MDL lock which disregarded any
+-#   other locks (including X-lock) waiting in the queue in case someone was already holding a
++# - to do this, it would open the main table with SHARED_HIGH_PRIO
++#   MDL lock which disregarded any other locks (including X-lock)
++#   waiting in the queue in case someone was already holding a
+ #   compatible lock type (like any DML operation)
+-# - if there was other TOI operation on the same table, it would go through BF-abort cycle to grab
+-#   the lock for itself
+-# - since the initial ALTER had not reached TOI yet, it would loose to real TOI operation and got
+-#   BF-aborted with its THD marked as killed
+-# - then, ALTER would enter TOI and get replicated with no checks that it has already been aborted
+-# - after entering TOI mode, it would later find it'd been killed, and complete with an error
+-# - at the same time, the command would successfully apply on every other node except the initiator.
++# - if there was other TOI operation on the same table, it would go
++#   through BF-abort cycle to grab the lock for itself
++# - since the initial ALTER had not reached TOI yet, it would lose to
++#   real TOI operation and got BF-aborted with its THD marked as
++#   killed
++# - then, ALTER would enter TOI and get replicated with no checks
++#   that it has already been aborted
++# - after entering TOI mode, it would later find it'd been killed,
++#   and complete with an error
++# - at the same time, the command would successfully apply on every
++#   other node except the initiator.
+ #
++# NOTE: After MDL-lock conflict resolution rework this test behaviour
++# has changed.
+ #
+-# NOTE : After MDL-lock conflict resolution rework this test behaviour has
+-# changed.
++# The ALTER on con1 waits after it has added the FK keys and released
++# its MDL locks, but before it enters TOI. The ALTER on node_1 is run
++# to completion first. Otherwise the two ALTERs race to enter TOI,
++# and if con1 wins, the ALTER on node_1 is BF-aborted.
+ #
  
- let INNODB_PAGE_SIZE=`select @@innodb_page_size`;
- let MYSQLD_DATADIR=`select @@datadir`;
+ --source include/galera_cluster.inc
+@@ -29,18 +39,20 @@ call mtr.add_suppression("WSREP: ALTER TABLE isolation failure");
+ 
+ CREATE TABLE t1(c1 INT PRIMARY KEY, c2 INT) ENGINE=InnoDB;
+ 
+-# Run ALTER DROP COLUMN and hang before closing tables on adding FK keys and before entering TOI.
+-SET DEBUG_SYNC = 'wsrep_append_fk_toi_keys_before_close_tables SIGNAL may_alter';
++# Run ALTER DROP COLUMN and hang after adding the FK keys and before
++# entering TOI.
++SET DEBUG_SYNC = 'wsrep_before_toi_begin SIGNAL may_alter WAIT_FOR con1_may_enter_toi';
+ --send
+   ALTER TABLE t1 DROP COLUMN c2;
+ 
+ --connection node_1
+ # Run ALTER ADD COLUMN
+ SET DEBUG_SYNC = 'now WAIT_FOR may_alter';
+ ALTER TABLE t1 ADD COLUMN c3 INT;
++SET DEBUG_SYNC = 'now SIGNAL con1_may_enter_toi';
+ 
+ --connection con1
+-# ALTER DROP COLUMN waits
++# ALTER DROP COLUMN enters TOI after ALTER ADD COLUMN
+ --reap
+ 
+ INSERT INTO t1 (c1, c3) VALUES (1, 0);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6502** (2026-12-19): MDEV-43873 galera.galera_nonPK_and_PA fails after many earlier tests (@janlindstrom)
-- **PR #6501** (2026-12-19): MDEV-43873 Galera test failure on galera_sr.galera_sr_nonPK_and_PA (@janlindstrom)
-- **PR #6500** (2026-12-19): MDEV-42678: galera_dml_toi_myisam_paths removes the LOAD DATA file too early (@hemantdangi-gc)
-- **PR #6499** (2026-12-21): MDEV-41614 galera.galera_wsrep_schema_detached fails: Server did not … (@janlindstrom)
-- **PR #6485** (2026-12-18): MDEV-43739 gcol.innodb_virtual_debug fails with rows in a different o… (@rishipadalwar)
-- **PR #6483** (2026-12-17): MDEV-43640 galera.galera_gtid_two_phase_alter fails sporadically (@janlindstrom)
+- **PR #6638** (2026-12-28): MDEV-44447 Galera: refused ALTER TABLE still runs on other nodes (@janlindstrom)
+- **PR #6581** (closed): MDEV-43992: Fix DECODE_ORACLE() comparison of TIMESTAMP values (@greypilgrim-083)
+- **PR #6570** (2026-12-23): MDEV-42992 mariadb-dump --routines fails against MySQL 26.7 and 26.10 servers with a syntax error on SHOW PACKAGE STATUS (@Suvrat1629)
+- **PR #6547** (2026-12-23): MDEV-43963 Reset force_index_join during table initialization (@akshatsinghrajawat)
+- **PR #6538** (closed): perfschema: add memory fences around pfs_lock dirty entry and optimistic recheck (@carlosqwqqwq)
+- **PR #6532** (2026-12-22): MDEV-43910: Fix SIGSEGV in Item_func_distance::val_real on derived table (@Mrunali-ux)
 
 ---
 
@@ -1711,28 +1760,29 @@ This is because valgrind builds disables symlink checks.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Disabled backup_aria_symlink for valgrind builds as it fails on these
+## X. MDEV-32938 Fixed race condition in galera.MDEV-32938
 
 **RULE**:
-When implementing operations in `mysql-test/suite/backup/backup_aria_symlink.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/suite/galera/r/MDEV-32938.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b7577792`: Disabled backup_aria_symlink for valgrind builds as it fails on these. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc534b00`: MDEV-32938 Fixed race condition in galera.MDEV-32938. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/backup/backup_aria_symlink.test`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/galera/r/MDEV-32938.result`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
---source include/not_valgrind_build.inc
+SET DEBUG_SYNC = 'wsrep_before_toi_begin SIGNAL may_alter WAIT_FOR con1_may_enter_toi';
+SET DEBUG_SYNC = 'now SIGNAL con1_may_enter_toi';
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+SET DEBUG_SYNC = 'wsrep_append_fk_toi_keys_before_close_tables SIGNAL may_alter';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b7577792` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc534b00` are properly handled with clean fallback behavior.

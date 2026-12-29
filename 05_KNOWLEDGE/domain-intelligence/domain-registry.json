@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T05:11:51.910Z",
+  "last_updated": "2026-12-29T05:28:52.904Z",
   "total_records": 4963,
   "domains": {
     "A": {
@@ -10778,8 +10778,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b9134b9a707f4f69122186a3e6252afcb263252b5623ba1c1575565a0c7b2fa1",
-      "created_at": "2026-12-29T05:11:51.910Z"
+      "content_hash": "f02529b5abf9f7073b75ffce5f2e79f13879aa57af41b0139d7e2ccc67f50a08",
+      "created_at": "2026-12-29T05:28:52.904Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -26440,8 +26440,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "7b2e6e5a566884508ccb4a7dfd6749027d3139e9d6ddfa5aa119635556245a76",
-      "created_at": "2026-12-21T19:15:28.252Z"
+      "content_hash": "11e187b20d349d5c58c6f90d2f56c59d53df80a1fba3c2867883add80ca1c90d",
+      "created_at": "2026-12-29T05:28:42.585Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -26458,8 +26458,8 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-learnings-architecture-intelligence-mariadb-server-learnings-core.md",
       "repository": "mariadb-server-learnings",
-      "content_hash": "799bac302d8b28022bb79941dd386cfd00a2a0a54e06d38aa1d9803ffa5898c7",
-      "created_at": "2026-12-21T19:16:16.183Z"
+      "content_hash": "56506fbaf43718e76a8ff41d09f665f9bc6dbffd2cbfcca5d888fd2d204518e7",
+      "created_at": "2026-12-29T05:28:47.811Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i",
@@ -86059,8 +86059,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "634a9358e90025027c82c7020930f9acde065796b979ba230074cd01d137fd40",
-      "created_at": "2026-12-29T05:11:50.215Z"
+      "content_hash": "6113b1bdd0a55fc2b484ac2b50476af9aeea264e0d558456b963154923600fb8",
+      "created_at": "2026-12-29T05:28:50.666Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

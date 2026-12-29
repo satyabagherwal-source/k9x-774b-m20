@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T05:11:46.239Z",
-    "lastVerified": "2026-12-29T05:11:46.239Z",
+    "lastChecked": "2026-12-29T05:28:46.071Z",
+    "lastVerified": "2026-12-29T05:28:46.071Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -138,9 +138,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-27T21:04:45.570Z",
+    "lastChecked": "2026-12-29T05:28:29.475Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-27T21:04:45.570Z"
+    "lastVerified": "2026-12-29T05:28:29.475Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T04:19:59.794Z",
-    "lastVerified": "2026-12-29T04:19:59.794Z",
+    "lastChecked": "2026-12-29T05:28:37.003Z",
+    "lastVerified": "2026-12-29T05:28:37.003Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -842,8 +842,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-28T21:16:20.688Z",
-    "lastVerified": "2026-12-28T21:16:20.688Z",
+    "lastChecked": "2026-12-29T05:28:31.977Z",
+    "lastVerified": "2026-12-29T05:28:31.977Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -4080,9 +4080,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-27T03:54:36.981Z",
+    "lastChecked": "2026-12-29T05:28:21.946Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-27T03:54:36.981Z"
+    "lastVerified": "2026-12-29T05:28:21.946Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -6147,11 +6147,21 @@
     "lastVerified": "2026-12-29T02:03:17.263Z"
   },
   "mariadb-server": {
-    "name": "server",
+    "name": "MariaDB/server",
     "officialUrl": "https://github.com/MariaDB/server",
-    "lastChecked": "2026-12-27T17:14:33.713Z",
-    "revisionIdentifier": "d38f9793",
-    "lastVerified": "2026-12-27T17:14:33.713Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-29T05:28:39.385Z",
+    "lastVerified": "2026-12-29T05:28:39.385Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mariadb-server",
+    "contentHash": "22cb7ed379df6acdfe0c86d5333514dcc2f76f9bc307234c21e2700329a97ff5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alexpasmantier-television": {
     "name": "television",
@@ -9842,5 +9852,19 @@
     "lastChecked": "2026-12-29T05:11:33.610Z",
     "revisionIdentifier": "10ea2798",
     "lastVerified": "2026-12-29T05:11:33.610Z"
+  },
+  "scrapy-plugins-scrapy-splash": {
+    "name": "scrapy-splash",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-splash",
+    "lastChecked": "2026-12-29T05:28:24.415Z",
+    "revisionIdentifier": "72a87882",
+    "lastVerified": "2026-12-29T05:28:24.415Z"
+  },
+  "oblador-hush": {
+    "name": "hush",
+    "officialUrl": "https://github.com/oblador/hush",
+    "lastChecked": "2026-12-29T05:28:26.926Z",
+    "revisionIdentifier": "255cb1df",
+    "lastVerified": "2026-12-29T05:28:26.926Z"
   }
 }
