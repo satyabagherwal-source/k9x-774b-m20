@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "57aec63c",
+    "sourceVersion": "8f27eca0",
     "license": "MIT",
-    "contentHash": "2a738c0edd9e6f701a6a030e7f0042abfd58f1fa51532de0dd34caaeb1fe6889",
-    "lastHarvestedAt": "2026-12-29T16:48:49.844Z",
+    "contentHash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
+    "lastHarvestedAt": "2026-12-29T21:21:08.015Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "efa22ffa",
+    "sourceVersion": "52a12df8",
     "license": "Apache-2.0",
-    "contentHash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
-    "lastHarvestedAt": "2026-12-28T07:33:15.349Z",
+    "contentHash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
+    "lastHarvestedAt": "2026-12-29T21:21:05.470Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -10113,10 +10113,10 @@
     "repository": "vitest-dev/vitest",
     "platform": "github",
     "sourceUrl": "https://github.com/vitest-dev/vitest",
-    "sourceVersion": "75932fb5",
+    "sourceVersion": "872d4b58",
     "license": "MIT",
-    "contentHash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
-    "lastHarvestedAt": "2026-12-21T18:59:16.621Z",
+    "contentHash": "f663d9f530c3ac12cffcf008520774089e42fbed4df621b66dd945dce4f25a05",
+    "lastHarvestedAt": "2026-12-29T21:20:51.000Z",
     "learningId": "learn-github-vitest-dev-vitest"
   },
   "mijick-popups": {
@@ -15758,5 +15758,15 @@
     "contentHash": "43fa8fbcbd337f2be1812fb5d60aff0fbd447f65057960892faefec98997b9e5",
     "lastHarvestedAt": "2026-12-29T20:25:18.994Z",
     "learningId": "learn-huggingface-openbmb-minicpm-o-5_5"
+  },
+  "bergside-flowbite": {
+    "repository": "bergside/flowbite",
+    "platform": "github",
+    "sourceUrl": "https://github.com/bergside/flowbite",
+    "sourceVersion": "5edb4010",
+    "license": "MIT",
+    "contentHash": "731d5a5d218a1e83468c4537b86c3d0a01ad616e433722ddb9e77afab3876864",
+    "lastHarvestedAt": "2026-12-29T21:20:45.508Z",
+    "learningId": "learn-github-bergside-flowbite"
   }
 }

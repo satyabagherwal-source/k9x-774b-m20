@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T21:01:40.883Z",
+  "last_updated": "2026-12-29T21:21:25.552Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204062,6 +204062,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-244CFD-message-edit-message-delete-fix-time-lim.md",
       "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-NVUU",
+      "directive_title": "Empirical Invariant Guard in marketing.html",
+      "source_repo": "bergside-flowbite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NVUU-empirical-invariant-guard-in-marketing-html.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NCEX",
+      "directive_title": "show timeouts in trace timeline",
+      "source_repo": "vitest-dev/vitest",
+      "source_commit": "872d4b58",
+      "staged_file": "11_INBOX/candidate-directives/CD-NCEX-show-timeouts-in-trace-timeline.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-NNK8",
+      "directive_title": "avoid empty-array expansion under bash 3.2",
+      "source_repo": "infiniflow/infinity",
+      "source_commit": "52a12df8",
+      "staged_file": "11_INBOX/candidate-directives/CD-NNK8-avoid-empty-array-expansion-under-bash-3-2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NPIK",
+      "directive_title": "Verify default-on workflow discovery and verified evidence reuse without setup",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "8f27eca0",
+      "staged_file": "11_INBOX/candidate-directives/CD-NPIK-verify-default-on-workflow-discovery-and-verified-evidence-reuse-without-setup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-29",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-55C80F",
+      "directive_title": "Empirical Invariant Guard in marketing.html",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bergside-flowbite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-55C80F-empirical-invariant-guard-in-marketing-h.md",
+      "staged_date": "2026-12-29"
+    },
+    {
+      "id": "CD-O0VG",
+      "directive_title": "experimental): show timeouts in trace timeline",
+      "source_repo": "vitest-dev-vitest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O0VG-experimental-show-timeouts-in-trace-timeline.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-O2LS",
+      "directive_title": "release): avoid empty-array expansion under bash 3.2",
+      "source_repo": "infiniflow-infinity-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O2LS-release-avoid-empty-array-expansion-under-bash-3-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-29",
+      "domain_letter": "G"
     }
   ]
 }

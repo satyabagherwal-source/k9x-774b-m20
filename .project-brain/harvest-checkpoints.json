@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-29T21:00:48.621Z",
+  "last_updated": "2026-12-29T21:21:08.028Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "2a738c0edd9e6f701a6a030e7f0042abfd58f1fa51532de0dd34caaeb1fe6889",
-      "verified_at": "2026-12-29T16:48:49.993Z",
+      "content_hash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
+      "verified_at": "2026-12-29T21:21:08.027Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T16:48:49.993Z"
+      "last_updated": "2026-12-29T21:21:08.027Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
-      "verified_at": "2026-12-28T07:33:15.362Z",
+      "content_hash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
+      "verified_at": "2026-12-29T21:21:05.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T07:33:15.362Z"
+      "last_updated": "2026-12-29T21:21:05.482Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -15216,14 +15216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vitest-dev-vitest",
-      "content_hash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
-      "verified_at": "2026-12-21T18:59:16.633Z",
+      "content_hash": "f663d9f530c3ac12cffcf008520774089e42fbed4df621b66dd945dce4f25a05",
+      "verified_at": "2026-12-29T21:20:51.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T18:59:16.633Z"
+      "last_updated": "2026-12-29T21:20:51.012Z"
     },
     "Mijick/Popups": {
       "repository": "Mijick/Popups",
@@ -23849,6 +23849,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-29T20:25:19.008Z"
+    },
+    "bergside/flowbite": {
+      "repository": "bergside/flowbite",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-bergside-flowbite",
+      "content_hash": "731d5a5d218a1e83468c4537b86c3d0a01ad616e433722ddb9e77afab3876864",
+      "verified_at": "2026-12-29T21:20:45.523Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-29T21:20:45.523Z"
     }
   },
   "repos": {

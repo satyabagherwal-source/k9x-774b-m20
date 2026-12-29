@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T21:01:41.981Z",
-  "total_verified_learnings": 9448,
+  "last_updated": "2026-12-29T21:21:26.479Z",
+  "total_verified_learnings": 9449,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42556,
+  "total_items": 42571,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222783,8 +222783,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "efa22ffa",
-      "content_hash": "f1783afc1f3df57ae244797346f84352d64f482e94545862aff51662a7f93099",
+      "source_version": "52a12df8",
+      "content_hash": "cdfa5d3f94a2f85ca56211ea4ed8270c05df41f54217b57c9f8b61a3a4eebb19",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -222952,6 +222952,11 @@
           "number": 16251,
           "title": "push down json_contains()/json_exists_path() = true on JSON indexe",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16493,
+          "title": "avoid empty-array expansion under bash 3.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222959,7 +222964,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T07:33:14.759Z",
+      "verified_at": "2026-12-29T21:21:04.859Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223001,10 +223006,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "efa22ffa",
-      "content_hash": "4bddb7b3f077ce0b30bee11e0b6d4ef0da2e86a384bd899cc904578de3e63ac7",
+      "source_version": "52a12df8",
+      "content_hash": "2783bb354be3b6d38af4cdd6c26f9bc5b162339c78c26ab841da4019578ff650",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:33:16.489Z"
+      "persisted_at": "2026-12-29T21:21:06.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -223026,8 +223031,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "57de772d",
-      "content_hash": "5988bde668d2759fc1d9160d2fa6a36f317b775f1fb5b9e353ca2b342f813c0e",
+      "source_version": "8f27eca0",
+      "content_hash": "3b0ae14faa3c890112e933e5489be65c475fdba904c5137e3478301100b14810",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -223240,6 +223245,11 @@
           "number": 16344,
           "title": "bump the lint-format group across 1 directory with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16494,
+          "title": "Verify default-on workflow discovery and verified evidence reuse without setup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223247,7 +223257,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T01:46:01.543Z",
+      "verified_at": "2026-12-29T21:21:07.489Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223301,10 +223311,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "57aec63c",
-      "content_hash": "814ffa94cd77d1564a71c1d75f6f3f170759919c242e7f79ceac3678406dbbee",
+      "source_version": "8f27eca0",
+      "content_hash": "f90f414f9578ca77c3b797efe81539fbc68d774b9f5b840e54f14468f946dba2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T16:48:51.150Z"
+      "persisted_at": "2026-12-29T21:21:09.610Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -223314,9 +223324,9 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "6742cea5e3c93a9b4d3dfae846d6839ee75f3e829a91ca71b7208c6edc4de969",
+      "content_hash": "e9a6a1aa309c2315dd857085cbce62b6572d9cb55696d04206db28481b281615",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:33:29.866Z"
+      "persisted_at": "2026-12-29T21:21:26.038Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings",
@@ -223326,9 +223336,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a53e8735675a4325d600820248d82aa4e0dd7c04e2a7b7760528a2113602393",
+      "content_hash": "3c631a899b92f7a102f4ef274e13fb8556b7d98951b732b9e8fb0a71b6a5dc80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:33:30.299Z"
+      "persisted_at": "2026-12-29T21:21:26.479Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -257202,10 +257212,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "57aec63c",
-      "content_hash": "ba81f6abd5f56e6814420d983308039e9fb94841f12a788ec001e36dad42ae71",
+      "source_version": "8f27eca0",
+      "content_hash": "36c8b655cdd3a20c7000a25f7bf47f28bad7ff4709affebacb242d3ada0fe27b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T16:48:50.768Z"
+      "persisted_at": "2026-12-29T21:21:09.085Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -294679,8 +294689,8 @@
       "slug": "vitest-dev-vitest",
       "platform": "github",
       "source_url": "https://github.com/vitest-dev/vitest",
-      "source_version": "75932fb5",
-      "content_hash": "2b7d14e73810aaea3679d69c205fd92c6312b6de149000709ca892e59d31e52f",
+      "source_version": "872d4b58",
+      "content_hash": "f663d9f530c3ac12cffcf008520774089e42fbed4df621b66dd945dce4f25a05",
       "dossier_path": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
       "promoted_rules": [
@@ -294733,6 +294743,11 @@
           "number": 15319,
           "title": "support Blob on jsdom 31.3 (fix #12288)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16492,
+          "title": "show timeouts in trace timeline",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294740,7 +294755,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T18:59:16.142Z",
+      "verified_at": "2026-12-29T21:20:50.455Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294834,10 +294849,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitest-dev-vitest-quality-verification-intelligence-vitest-dev-vitest-core-invar.md",
       "title": "Quality & Verification Intelligence: vitest-dev/vitest Core Invariants",
       "repository": "vitest-dev/vitest",
-      "source_version": "c08e4db5",
-      "content_hash": "82ce1e22d5e15627ef93b23a8c4ac54db031c584242430ae9bad989991d5c0bb",
+      "source_version": "872d4b58",
+      "content_hash": "9ca12b4d14a78f675cc15e63ff1df8eb56136d5a1e9fcf6b8cf97d21e0dbce73",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:00:04.522Z"
+      "persisted_at": "2026-12-29T21:20:52.107Z"
     },
     "agent_contract-agent-contract-vitest-dev-vitest-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vitest-dev-vitest-autonomous-specialist-persona",
@@ -294858,10 +294873,10 @@
       "relative_path": "08_VERIFICATION/vitest-dev-vitest-verification-protocol-empirical-defect-shield-for-vitest-dev-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev/vitest",
       "repository": "vitest-dev/vitest",
-      "source_version": "75932fb5",
-      "content_hash": "222ba189e6a85deb1e331d198fa8ee30c1a0d3c7094609b95f70a9d5ba1551e9",
+      "source_version": "872d4b58",
+      "content_hash": "6f9acfc51eae7784e9efd461f008ec7fb6062db904ee0df1e09d8d4411e99c29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:59:18.100Z"
+      "persisted_at": "2026-12-29T21:20:52.652Z"
     },
     "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -294871,9 +294886,9 @@
       "title": "Quality & Verification Intelligence: vitest-dev-vitest-learnings Core Invariants",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "c58c379f217e34c1f6082cae8fb5781a85b0422d18d6a394204d25310d721d25",
+      "content_hash": "2ef06481fa72fa29ddbb752d3bb5ba2c25f2eaf187a35c20dc88ff23f1a792ae",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:00:09.253Z"
+      "persisted_at": "2026-12-29T21:21:23.817Z"
     },
     "agent_contract-agent-contract-vitest-dev-vitest-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vitest-dev-vitest-learnings-autonomous-specialist-persona",
@@ -294895,9 +294910,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vitest-dev-vitest-learnings",
       "repository": "vitest-dev-vitest-learnings",
       "source_version": "HEAD",
-      "content_hash": "f57744450ab1d5503b81a811075071e846abd0e077d4fe37d9dfd91d03d8ea1b",
+      "content_hash": "110a0b525c74ae31c2071c415fa324d09a8cf1ec0f0946f82502b2cfe279c135",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:59:28.880Z"
+      "persisted_at": "2026-12-29T21:21:24.261Z"
     },
     "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-agent-field-agentfield-learnings-autonomous-specialist-persona",
@@ -600353,6 +600368,215 @@
       "content_hash": "da98aea2f0ff73678481608cc348cf658a6d9d5dc9a2a0a65da8732842f1d4fc",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T21:00:55.559Z"
+    },
+    "learn-github-bergside-flowbite": {
+      "learning_id": "learn-github-bergside-flowbite",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "bergside/flowbite",
+      "repository": "bergside/flowbite",
+      "slug": "bergside-flowbite",
+      "platform": "github",
+      "source_url": "https://github.com/bergside/flowbite",
+      "source_version": "5edb4010",
+      "content_hash": "731d5a5d218a1e83468c4537b86c3d0a01ad616e433722ddb9e77afab3876864",
+      "dossier_path": "07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 16491,
+          "title": "Empirical Invariant Guard in marketing.html",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-29T21:20:44.896Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-16491": {
+      "learning_id": "rule-16491",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16491,
+      "title": "Empirical Invariant Guard in marketing.html",
+      "source_url": "https://github.com/bergside/flowbite",
+      "source_version": "5edb4010",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:20:44.896Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-marketing-html": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-marketing-html",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NVUU-empirical-invariant-guard-in-marketing-html.md",
+      "title": "Empirical Invariant Guard in marketing.html",
+      "repository": "bergside-flowbite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52590d76ede497147749e005edd7be55ada502354c93961f6cf472565b5b13a3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-29T21:21:16.807Z"
+    },
+    "domain_intelligence-architecture-intelligence-bergside-flowbite-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-bergside-flowbite-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bergside-flowbite-architecture-intelligence-bergside-flowbite-core-invariants.md",
+      "title": "Architecture Intelligence: bergside/flowbite Core Invariants",
+      "repository": "bergside/flowbite",
+      "source_version": "5edb4010",
+      "content_hash": "fdb2f1dcfbd3fee311ba33da07f779f76067aeeb297d7fe59cdc267e2e58fc8e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T21:20:46.615Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bergside-flowbite": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bergside-flowbite",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bergside-flowbite-verification-protocol-empirical-defect-shield-for-bergside-flo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bergside/flowbite",
+      "repository": "bergside/flowbite",
+      "source_version": "5edb4010",
+      "content_hash": "31132c8745d33fb1ee1c1d24455297d796d368c2bd563064b97da216754f7e6f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T21:20:47.055Z"
+    },
+    "rule-16492": {
+      "learning_id": "rule-16492",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16492,
+      "title": "show timeouts in trace timeline",
+      "source_url": "https://github.com/vitest-dev/vitest",
+      "source_version": "872d4b58",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:20:50.455Z"
+    },
+    "candidate_directive-show-timeouts-in-trace-timeline": {
+      "item_id": "candidate_directive-show-timeouts-in-trace-timeline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NCEX-show-timeouts-in-trace-timeline.md",
+      "title": "show timeouts in trace timeline",
+      "repository": "vitest-dev/vitest",
+      "source_version": "872d4b58",
+      "content_hash": "825390967bdb8542137afc86ca22ba006af50fdd41b0c182abea0d849960c4b5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T21:20:51.611Z"
+    },
+    "rule-16493": {
+      "learning_id": "rule-16493",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16493,
+      "title": "avoid empty-array expansion under bash 3.2",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "52a12df8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:21:04.859Z"
+    },
+    "candidate_directive-avoid-empty-array-expansion-under-bash-3-2": {
+      "item_id": "candidate_directive-avoid-empty-array-expansion-under-bash-3-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NNK8-avoid-empty-array-expansion-under-bash-3-2.md",
+      "title": "avoid empty-array expansion under bash 3.2",
+      "repository": "infiniflow/infinity",
+      "source_version": "52a12df8",
+      "content_hash": "50243742ce883fbc20f9ace6d5548af875866fb5738d26f157569d7545509a82",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T21:21:06.057Z"
+    },
+    "rule-16494": {
+      "learning_id": "rule-16494",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16494,
+      "title": "Verify default-on workflow discovery and verified evidence reuse without setup",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "8f27eca0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T21:21:07.489Z"
+    },
+    "candidate_directive-verify-default-on-workflow-discovery-and-verified-evidence-reuse-without-setup": {
+      "item_id": "candidate_directive-verify-default-on-workflow-discovery-and-verified-evidence-reuse-without-setup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NPIK-verify-default-on-workflow-discovery-and-verified-evidence-reuse-without-setup.md",
+      "title": "Verify default-on workflow discovery and verified evidence reuse without setup",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "8f27eca0",
+      "content_hash": "4be279d8454328af74356e5a646777e90514c2e874c9bcec007d08a1b32e97d0",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-29T21:21:08.590Z"
+    },
+    "domain_intelligence-architecture-intelligence-bergside-flowbite-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-bergside-flowbite-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bergside-flowbite-learnings-architecture-intelligence-bergside-flowbite-learning.md",
+      "title": "Architecture Intelligence: bergside-flowbite-learnings Core Invariants",
+      "repository": "bergside-flowbite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa961b65bdc171359b12101bd9a69448075abfb860251ebb5250e5f180ed6fbf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T21:21:17.296Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bergside-flowbite-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bergside-flowbite-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/bergside-flowbite-learnings-verification-protocol-empirical-defect-shield-for-be.md",
+      "title": "Verification Protocol: Empirical Defect Shield for bergside-flowbite-learnings",
+      "repository": "bergside-flowbite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d884a6e45d0bd9a04d49ded8519dce3731eb786eb4069037d9cc65f4ff57b608",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T21:21:17.737Z"
+    },
+    "candidate_directive-experimental-show-timeouts-in-trace-timeline": {
+      "item_id": "candidate_directive-experimental-show-timeouts-in-trace-timeline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0VG-experimental-show-timeouts-in-trace-timeline.md",
+      "title": "experimental): show timeouts in trace timeline",
+      "repository": "vitest-dev-vitest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "997dfde9e412003f291688089a360f22c775912565e61bbd80a10afabc82dd4a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T21:21:23.310Z"
+    },
+    "candidate_directive-release-avoid-empty-array-expansion-under-bash-3-2": {
+      "item_id": "candidate_directive-release-avoid-empty-array-expansion-under-bash-3-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O2LS-release-avoid-empty-array-expansion-under-bash-3-2.md",
+      "title": "release): avoid empty-array expansion under bash 3.2",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd5164d09691032717b5882243f6c0f401587326ffa4b62f00fff216ddca495c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T21:21:25.552Z"
     }
   },
   "ai-builder-brain": {

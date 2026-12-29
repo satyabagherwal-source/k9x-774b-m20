@@ -6314,3 +6314,7 @@ https://github.com/thom-heinrich/piratecontextprotocol
 # --- Automatically Discovered by AI Scout Engine [2026-12-29T20:25:11.528Z] ---
 # [HUGGINGFACE-AI-MODELS] openbmb/MiniCPM-o-5_5 (2023 score) - Verified Hugging Face Model: openbmb/MiniCPM-o-5_5 (198 likes, 43 downloads)
 https://huggingface.co/openbmb/MiniCPM-o-5_5
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-29T21:20:35.645Z] ---
+# [FULLSTACK-UI] bergside/flowbite (5332 score) - Open-source UI component library and front-end development framework based on Ta
+https://github.com/bergside/flowbite

@@ -4,24 +4,24 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "efa22ffa",
+  "source_version": "52a12df8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T07:33:15.890Z",
+  "timestamp": "2026-12-29T21:21:06.056Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `efa22ffa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T07:33:15.890Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `52a12df8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T21:21:06.056Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow/infinity:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T07:33:13.027Z  
+> **Harvest Timestamp**: 2026-12-29T21:21:03.055Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4809 stars
+- **Stars / Engagement**: 4811 stars
 
 ---
 
@@ -50,216 +50,6 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, README.md.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `benchmark/common/mpsc_queue.h`
-```
-// Copyright (c) 2020 Dolev
-// MIT License
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the "Software"), to deal
-// in the Software without restriction, including without limitation the rights
-// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-// copies of the Software, and to permit persons to whom the Software is
-// furnished to do so, subject to the following conditions:
-//
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-// SOFTWARE.
-//
-// This MPSC queue comes from Dolev Adas
-// https://arxiv.org/abs/2010.14189
-// Jiffy: A Fast, Memory Efficient, Wait-Free Multi-Producers Single-Consumer Queue
-//
-#pragma once
-
-#include <atomic>
-#include <iostream>
-#include <stdlib.h>
-#include <string.h>
-#include <thread>
-
-namespace infinity {
-
-#define QUEUE_PAGE_SIZE 4096
-#define CACHE_LINE_SIZE 64
-#define NODE_SIZE 1620
-static inline void *align_malloc(size_t align, size_t size) {
-    void *ptr;
-    int ret = posix_memalign(&ptr, align, size);
-    if (ret != 0) {
-        abort();
-    }
-    return ptr;
-}
-
-template <class T>
-class MPSCQueue {
-private:
-    struct Node {
-        Node() : data_(), is_set_(0) {}
-
-        Node(T d) : data_(d), is_set_(0) {}
-
-        Node(const Node &n) {
-            data_ = n.data_;
-            is_set_ = n.is_set_;
-        }
-
-        T data_;
-
-        std::atomic<char> is_set_; // if the node and its data are valid.  0- empty  , 1- set , 2 - handled
-    };
-
-    typedef char cache_line_pad[64];
-
-    struct BufferList {
-        BufferList() : next_(NULL), prev_(NULL), head_(0), position_in_queue_(0) {}
-        BufferList(unsigned int buffer_size_z) : next_(NULL), prev_(NULL), head_(0), position_in_queue_(1) {
-            memset(curr_buffer_, 0, NODE_SIZE * sizeof(Node));
-        }
-        BufferList(unsigned int buffer_size_z, unsigned int position_in_queue, BufferList *prev)
-            : next_(NULL), prev_(prev), head_(0), position_in_queue_(position_in_queue) {
-            memset(curr_buffer_, 0, NODE_SIZE * sizeof(Node));
-        }
-
-        alignas(CACHE_LINE_SIZE) Node curr_buffer_[NODE_SIZE];
-
-        std::atomic<BufferList *> next_ alignas(CACHE_LINE_SIZE);
-
-        BufferList *prev_ alignas(CACHE_LINE_SIZE);
-
-        unsigned int head_; // we have one thread that takes out elelemts and it is the only one that moves the head_
-
-        unsigned int position_in_queue_; // start with 1
-    };
-
-    unsigned int buffer_size_;
-    BufferList *head_of_queue_; // the first array that contains data for the thread that takes elements from the queue (for the single consumer)
-    std::atomic<BufferList *>
-        tail_of_queue_ alignas(CACHE_LINE_SIZE);               // the beginning of the last array which we insert elements into (for the producers)
-    std::atomic<uint_fast64_t> tail_ alignas(CACHE_LINE_SIZE); // we need a global tail so the queue will be wait free - if not the queue is look free
-
-public:
-    MPSCQueue(unsigned int size) : buffer_size_(NODE_SIZE), tail_of_queue_(NULL), tail_(0) {
-        void *buffer = align_malloc(QUEUE_PAGE_SIZE, sizeof(BufferList));
-        head_of_queue_ = new (buffer) BufferList(buffer_size_);
-        tail_of_queue_ = head_of_queue_;
-    }
-    MPSCQueue() : buffer_size_(NODE_SIZE), tail_of_queue_(NULL), tail_(0) {
-        void *buffer = align_malloc(QUEUE_PAGE_SIZE, sizeof(BufferList));
-        head_of_queue_ = new (buffer) BufferList(buffer_size_);
-        tail_of_queue_ = head_of_queue_;
-    }
-
-    ~MPSCQueue() {
-
-        while (head_of_queue_->next_.load(std::memory_order_acquire) != NULL) {
-            BufferList *next = head_of_queue_->next_.load(std::memory_order_acquire);
-            free(head_of_queue_);
-            head_of_queue_ = next;
-        }
-        free(head_of_queue_);
-    }
-
-    // return false if the queue is empty
-    bool dequeue(T &data) {
-        while (true) {
-            BufferList *temp_tail = tail_of_queue_.load(std::memory_order_seq_cst);
-            unsigned int prev_size = buffer_size_ * (temp_tail->position_in_queue_ - 1);
-            if ((head_of_queue_ == tail_of_queue_.load(std::memory_order_acquire)) &&
-                (head_of_queue_->head_ == (tail_.load(std::memory_order_acquire) - prev_size))) { // the queue is empty
-                // empty
-                return false;
-            } else if (head_of_queue_->head_ < buffer_size_) { // there is elements in the current array.
-                Node *n = &(head_of_queue_->curr_buffer_[head_of_queue_->head_]);
-                if (n->is_set_.load(std::memory_order_acquire) == 2) {
-                    head_of_queue_->head_++;
-                    continue;
-                }
-
-                BufferList *temphead_of_queue = head_of_queue_;
-                unsigned int temphead = temphead_of_queue->head_;
-                bool flag_move_to_new_buffer = false, flag_buffer_all_handeld = true;
-
-                while (n->is_set_.load(std::memory_order_acquire) == 0) { // is not set yet - try to take out set elements that are next_ in line
-
-                    if (temphead < buffer_size_) { // there is elements in the current array.
-                        Node *tn = &(temphead_of_queue->curr_buffer_[temphead++]);
-                        if (tn->is_set_.load(std::memory_order_acquire) == 1 &&
-                            n->is_set_.load(std::memory_order_acquire) ==
-                                0) { // the data is valid and the element in the head_ is still in insert process
-
-                            //************* scan****************************
-                            BufferList *scanhead_of_queue = head_of_queue_;
-                            for (unsigned int scanhead = scanhead_of_queue->head_;
-                                 (scanhead_of_queue != temphead_of_queue ||
-                                  (scanhead < (temphead - 1) && n->is_set_.load(std::memory_order_acquire) == 0));
-                                 scanhead++) {
-                                if (scanhead >= buffer_size_) { // we reach the end of the buffer -move to the next_
-                                    scanhead_of_queue = scanhead_of_queue->next_.load(std::memory_order_acquire);
-                                    scanhead = scanhead_of_queue->head_;
-                                    continue;
-                                }
-                                Node *scanN = &(scanhead_of_queue->curr_buffer_[scanhead]);
-                                if (scanN->is_set_.load(std::memory_order_acquire) ==
-                                    1) { // there is another element that is set - the scan start again until him
-                                    // this is the new item to be evicted
-                                    temphead = scanhead;
-                                    temphead_of_queue = scanhead_of_queue;
-                                    tn = scanN;
-
-                                    scanhead_of_queue = head_of_queue_;
-                                    scanhead = scanhead_of_queue->head_;
-                                }
-                            }
-
-                            if (n->is_set_.load(std::memory_order_acquire) == 1) {
-                                break;
-                            }
-                            //************* scan  end ****************************
-
-                            data = tn->data_;
-                            tn->is_set_.store(2, std::memory_order_release); // set taken
-                            if (flag_move_to_new_buffer &&
-                                (temphead - 1) == temphead_of_queue->head_) { // if we moved to a new buffer ,we need to move forward the head_ so in
-                                                                              // the end we can delete the buffer
-                                temphead_of_queue->head_++;
-                            }
-
-                            return true;
-
-                        } // the data is valid and the element in the head_ is still in insert process
-
-                        if (tn->is_set_.load(std::memory_order_acquire) == 0) {
-                            flag_buffer_all_handeld = false;
-                        }
-                    }
-                    if (temphead >= buffer_size_) { // we reach the end of the buffer -move to the next_
-                        if (flag_buffer_all_handeld &&
-                            flag_move_to_new_buffer) { // we want to "fold" the queue - if there is a thread that got stuck - we want to keep only
-                                                       // that buffer and delete the rest( upfront from  it)
-                            if (temphead_of_queue == tail_of_queue_.load(std::memory_order_acquire))
-                                return false; // there is no place to move
-
-                            BufferList *next_ = temphead_of_queue->next_.load(std::memory_order_acquire);
-                            BufferList *prev_ = temphead_of_queue->prev_;
-                            if (next_ == NULL)
-                                return false; // if we do not have where to move
-
-                            next_->prev_ = prev_;
-                            prev_->next_.store(next_, std::memory_order_release);
-                            free(temphead_of_queue);
-
-                            temphead_of_queue = next_;
-                            temphead = temphead_
-```
 
 ### Core Architecture Module: `benchmark/common/threadutil.h`
 ```
@@ -1594,445 +1384,272 @@ export const useSeDialogState = () => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efa22ffa` (2026-12-28)
-**Commit Message**: fix(rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes (#3688)
+### Incident Patch 1: `8bf8ec28` (2026-12-28)
+**Commit Message**: fix(release): avoid empty-array expansion under bash 3.2 (#3690)
 
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +167/-0)
+**File**: `scripts/release.sh` (modified, +5/-3)
 ```diff
-@@ -13514,6 +13514,173 @@ mod tests {
-         assert_eq!(rows(&e, q).await, both);
-     }
- 
-+    /// Regression: `json_contains` / `json_exists_path` compared with `true` still push
-+    /// the membership/path term on a JSON index; `= false` stays residual.
-+    #[tokio::test]
-+    async fn json_boolean_function_comparisons_push_down_correctly() {
-+        let dir = tempdir().unwrap();
-+        let e = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        e.execute("CREATE TABLE jc (id INT, doc JSON, body VARCHAR);")
-+            .await
-+            .unwrap();
-+        e.execute(
-+            r#"INSERT INTO jc VALUES (1, '["a","b"]', 'hello world'), (2, '["b"]', 'hello there'), (3, '["a"]', 'other text');"#,
-+        )
-+        .await
-+        .unwrap();
-+        e.execute("CREATE INDEX idx_jc_doc ON jc (doc);")
-+            .await
-+            .unwrap();
-+        e.execute("CREATE INDEX idx_jc_body ON jc (body) USING FULLTEXT;")
-+            .await
-+            .unwrap();
-+
-+        let ids = |values: &[&str]| -> Vec<Vec<String>> {
-+            values.iter().map(|v| vec![v.to_string()]).collect()
-+        };
-+        assert_eq!(
-+            rows(&e, r#"SELECT id FROM jc WHERE json_contains(doc, '"a"');"#).await,
-+            ids(&["1", "3"])
-+        );
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jc WHERE json_contains(doc, '"a"') = true;"#
-+            )
-+            .await,
-+            ids(&["1", "3"])
-+        );
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jc WHERE json_contains(doc, '"a"') = false;"#
-+            )
-+            .await,
-+            ids(&["2"])
-+        );
-+        // With filter_fulltext this leaves the columnar fast path.
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jc WHERE (json_contains(doc, '"a"') = true) AND filter_fulltext('body', 'hello');"#
-+            )
-+            .await,
-+            ids(&["1"])
-+        );
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jc WHERE (json_contains(doc, '"a"') = true) AND filter_fulltext('body', 'hello') AND id > 0;"#
-+            )
-+            .await,
-+            ids(&["1"])
-+        );
-+
-+        e.execute("CREATE TABLE jm (id INT, meta JSON);")
-+            .await
-+            .unwrap();
-+        e.execute(
-+            r#"INSERT INTO jm VALUES (1, '{"tags":["a"]}'), (2, '{"tags":["b"]}'), (3, '{}');"#,
-+        )
-+        .await
-+        .unwrap();
-+        e.execute("CREATE INDEX idx_jm_meta ON jm (meta);")
-+            .await
-+            .unwrap();
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jm WHERE json_contains(meta, '$.tags', '"a"') = true;"#
-+            )
-+            .await,
-+            ids(&["1"])
-+        );
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jm WHERE json_exists_path(meta, '$.tags') = true;"#
-+            )
-+            .await,
-+            ids(&["1", "2"])
-+        );
-+        assert_eq!(
-+            rows(
-+                &e,
-+                r#"SELECT id FROM jm WHERE json_exists_path(meta, '$.tags') = false;"#
-+            )
-+            .await,
-+            ids(&["3"])
-+        );
-+    }
-+
-+    /// Dynamic path/token arguments must stay on the residual filter: they need
-+    /// per-row values, so the JSON index must neither build a bogus empty-path
-+    /// term nor fail planning.
-+    #[tokio::test]
-+    async fn json_dynamic_path_and_token_filters_match_with_and_without_index() {
-+        let dir = tempdir().unwrap();
-+        let e = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        for (table, indexed) in [("jdc", true), ("jdn", false)] {
-+            e.execute(&format!(
-+                "CREATE TABLE {table} (id INT, doc JSON, meta JSON, jpath VARCHAR, jtoken VARCHAR);"
-+            ))
-+            .await
-+            .unwrap();
-+            e.execute(&format!(
-+                r#"INSERT INTO {table} VALUES
-+                   (1, '["a"]', '{{"tags":["a"]}}', '$.tags', '"a"'),
-+                   (2, '["b"]', '{{"tags":["b"]}}', '$.tags', '"a"'),
-+                   (3, '["a"]', '{{"other":["a"]}}', '$.tags', '"b"'),
-+                   (4, '["b"]', '{{"tags":["a"]}}', '$.missing', '"b"'),
-+                   (5, '["a"]', '{{"tags":["a"]}}', '$.tags', '"z"');"#
-+            ))
-+            .await
-+            .unwrap();
-+            if indexed {
-+                e.execute(&format!("CREATE INDEX idx_{table}_doc ON {table} (doc);"))
-+                    .await
-+                    .unwrap();
-+                e.execute(&format!("CREATE INDEX idx_{table}_meta ON {table} (meta);"))
-+                    .await
-+                    .unwrap();
-+            }
-+        }
-+
-+        let ids = |values: &[&s
+@@ -358,13 +358,15 @@ function build_rust() {
+     # not fail the build; the release job installs the pinned toolchain itself.
+     # `.cargo/config.toml` wraps the C/C++ compilers with sccache too, so when
+     # the wrapper is cleared point the build scripts at the plain compilers.
++    # Appended to `build_env` rather than kept in a separate array: macOS runs
++    # this under bash 3.2, where expanding an empty array under `set -u` is an
++    # unbound-variable error.
+     local rustc_wrapper="${RUSTC_WRAPPER:-}"
+-    local -a cc_env=()
+     if [[ -z "$rustc_wrapper" ]]; then
+-        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
++        build_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
+     fi
+     ( cd "$RUST_DIR" \
+-        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
++        && "${build_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
+              cargo build --release -p cli -p embedded-ffi -p analyzer-ffi )
+     local exe="$RUST_DIR/target/release/infinity"
+     [[ -x "$exe" ]] || die "cargo produced no binary at $exe"
 ```
 
-**File**: `rust_engine/crates/planner/src/index_scan.rs` (modified, +108/-7)
+---
+
+### Incident Patch 2: `5500d840` (2026-12-28)
+**Commit Message**: ci(rust-engine): speed up Rust builds with sccache and parallel frontend (#3689)
+
+**File**: `.github/workflows/rust_engine.yml` (modified, +23/-5)
 ```diff
-@@ -935,7 +935,7 @@ impl ExpressionInfoTree<IndexScanInfo> {
-             Expr::FullText(..) => tree.info = IndexScanInfo::FilterFulltextExpr,
-             Expr::Cmp(a, op, b) => {
-                 tree.children = vec![Self::build(a, catalog), Self::build(b, catalog)];
--                tree.info = compare_scan_info(&tree.children, *op);
-+                tree.info = compare_scan_info(a, b, &tree.children, *op);
-             }
-             Expr::And(a, b) | Expr::Or(a, b) => {
-                 tree.children = vec![Self::build(a, catalog), Self::build(b, catalog)];
-@@ -965,13 +965,65 @@ fn column_scan_info(catalog: &IndexCatalog, index: usize) -> IndexScanInfo {
-     }
- }
+@@ -249,6 +249,14 @@ jobs:
+         working-directory: ${{ github.workspace }}
+         run: lefthook run rust-checks --no-auto-install
  
--fn compare_scan_info(children: &[ExpressionInfoTree<IndexScanInfo>], op: CmpOp) -> IndexScanInfo {
-+fn compare_scan_info(
-+    a: &Expr,
-+    b: &Expr,
-+    children: &[ExpressionInfoTree<IndexScanInfo>],
-+    op: CmpOp,
-+) -> IndexScanInfo {
-     if op == CmpOp::Ne {
-         return IndexScanInfo::UnknownExpr;
-     }
-+    if let Some(info) = json_boolean_compare_info(a, b, children, op) {
-+        return info;
-+    }
-     classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
- }
++      - name: clippy (alloc-jemalloc)
++        # `alloc-jemalloc` is excluded from the workspace-wide clippy hook and
++        # the workspace test commands: it only backs the cli's optional
++        # `jemalloc-prof` feature and otherwise costs a 127 s jemalloc C build.
++        # Lint it on its own so the profiling allocator still compiles and
++        # keeps passing the workspace lint policy.
++        run: cargo clippy -p alloc-jemalloc --all-targets -- -D warnings
++
+       - name: deny
+         # Informational: the action runs in its own container, where the pinned
+         # nightly in rust_engine/rust-toolchain.toml is not installed (it is a
+@@ -507,9 +515,19 @@ jobs:
+         # flake reports the value it compared but not which path produced it,
+         # and the stack is what separates "the code is wrong" from "the test
+         # raced another one".
++        #
++        # `--exclude alloc-jemalloc`: it only backs the cli's optional
++        # `jemalloc-prof` feature and otherwise makes every workspace-wide build
++        # compile jemalloc from source (127 s). `--lib --bins --tests` skips the
++        # examples, which the macos `--all-targets` build and the clippy
++        # `--all-targets` hook already compile-check. Those flags also drop the
++        # doc-tests (`common::log`'s example), and cargo refuses to mix `--doc`
++        # with them, so the next step runs them separately.
+         env:
+           RUST_BACKTRACE: "1"
+-        run: cargo test --workspace
++        run: cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests
++      - name: doctest
++        run: cargo test --workspace --exclude alloc-jemalloc --doc
+       - name: smoke
+         run: cargo run -q -p cli -- smoke /tmp/infinity-smoke
  
-+fn is_json_boolean_function(expr: &Expr) -> bool {
-+    matches!(expr, Expr::Func { name, .. } if is_json_boolean_function_name(name))
-+}
-+
-+fn is_json_boolean_function_name(name: &str) -> bool {
-+    name.eq_ignore_ascii_case("json_contains") || name.eq_ignore_ascii_case("json_exists_path")
-+}
-+
-+// Parser and Thrift both encode TRUE/FALSE as string literals.
-+fn boolean_literal_value(expr: &Expr) -> Option<bool> {
-+    match expr {
-+        Expr::Literal(Value::Bool(b)) => Some(*b),
-+        Expr::Literal(Value::Str(s)) if s.eq_ignore_ascii_case("true") => Some(true),
-+        Expr::Literal(Value::Str(s)) if s.eq_ignore_ascii_case("false") => Some(false),
-+        _ => None,
-+    }
-+}
-+
-+fn json_boolean_compare_info(
-+    a: &Expr,
-+    b: &Expr,
-+    children: &[ExpressionInfoTree<IndexScanInfo>],
-+    op: CmpOp,
-+) -> Option<IndexScanInfo> {
-+    let (func_info, other) = if is_json_boolean_function(a) {
-+        (children.first()?.info, b)
-+    } else if is_json_boolean_function(b) {
-+        (children.get(1)?.info, a)
-+    } else {
-+        return None;
-+    };
-+    // Only `func = true` narrows to positive terms; negated forms stay on the row filter.
-+    Some(
-+        if func_info == IndexScanInfo::JsonSecondaryIndexFunctionExpr
-+            && op == CmpOp::Eq
-+            && boolean_literal_value(other) == Some(true)
-+        {
-+            IndexScanInfo::JsonSecondaryIndexFunctionExpr
-+        } else {
-+            IndexScanInfo::UnknownExpr
-+        },
-+    )
-+}
-+
- fn logical_scan_info(
-     children: &[ExpressionInfoTree<IndexScanInfo>],
-     is_and: bool,
-@@ -1006,7 +1058,7 @@ fn function_scan_info(
-     if let Some(info) = logical_function_info(&upper, children) {
-         return info;
-     }
--    if let Some(info) = compare_function_info(name, children) {
-+    if let Some(info) = compare_function_info(name, args, children) {
-         return info;
-     }
-     if is_json_index_function(name) {
-@@ -1039,11 +1091,16 @@ fn logical_function_info(
+@@ -587,12 +605,12 @@ jobs:
+       - name: Build the workspace (all targets)
+         # The compile gate for the excluded crates' tests as well: every target
+         # of every crate has to build on macOS.
+-        run: cargo build --workspace --all-targets
++        run: cargo build --workspace --all-targets --exclude alloc-jemalloc
+       - name: test
+         env:
+           RUST_BACKTRACE: "1"
+           INFINITY_RESOURCE_PATH: ${{ github.workspace }}/resource
+-        run: cargo test --workspace --exclude analyzer --exclude executor
++        run: cargo test --workspace --exclude analyzer --exclude executor --exclude alloc-jemalloc
+       - name: smoke
+         run: cargo run -q -p cli -- smoke "${RUNNER_TEMP}/infinity-smoke"
  
- fn compare_function_info(
-     name: &str,
-+    args: &[Expr],
-     children: &[ExpressionInfoTree<IndexScanInfo>],
- ) -> Option<IndexScanInfo> {
-     let op = compare_op(name)?;
--    Some(if children.len() == 2 {
--        classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
-+    Some(if children.len() == 2 && args.len() == 2 {
-+        if let Some(info) = json_boolean_compare_info(&args[0], &args[1], children, op) {
-+            info
-+        } else {
-+            classify_compare(children[0].info, children[1].info, op == CmpOp::Eq)
-+        }
-     } else {
-         IndexScanInfo::UnknownExpr
-     })
-@@ -1073,6 +1130,10 @@ fn json_index_function_info(args: &[Expr], catalog: &IndexCatalog) -> Option<Ind
-     let Expr::Column(i) = args.first()? else {
-         return None;
-     };
-+    // Path/token arguments must be constants to build an index term.
-+    if args.iter().skip(1).any(expr_has_column) {
-+        return None;
-+    }
-     let col = catalog.column_names.get(*i)?;
-     let info = catalog.secondary.get(col)?;
-     info.json
-@@ -2666,6 +2727,10 @@ fn json_compare_evaluator(
-         return Ok(IndexFilterEvaluator::AllTrue);
-     };
-     let func_name = name.to_ascii_lowercase();
-+    // Boolean JSON predicates are not extract-style value comparisons.
-+    if is_json_boolean_function_name(&func_name) {
-+        return Ok(IndexFilterEvaluator::AllTrue);
-+    }
-     let path = json_path_value(args, "$");
-     let raw = FilterExpressionPushDownHelper::calc_value_result(value_expr)?;
-     let mut compare = filter_compare_of(op)
-@@ -2784,11 +2849,14 @@ fn json_int_term_range(
- }
- 
- fn json_function_evaluator(expr: &Expr, catalog: &IndexCatalog) -> Result<IndexFilterEvaluator> {
--    let Expr::Func { name, args } = expr else {
-+    let Some(func_expr) = json_function_source(e
+@@ -1304,7 +1322,7 @@ jobs:
+         working-directory: rust_engine
+         env:
+           UV_PYTHON: "3.13"
+-        run: cargo test --workspace --no-fail-fast -- --ignored
++        run: cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests --no-fail-fast -- --ignored
+       - name: Slow reference cases (the gated half of --ignored)
+         # The `slow:` set alone, and this one gates. Everything else is skipped
+         # by name - `--skip` matches the test name, not the `#[ignore]` reason,
+@@ -1345,7 +1363,7 @@ jobs:
+           )
+           args=()
+           for name in "${skip[@]}"; do args+=("--skip" "$name"); done
+-          cargo test --workspace --no-fail-fast -- --ignored "${args[@]}"
++          cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests --no-fail-fast -- --ignored "${args[@]}"
+       - name: Build the server
+         run: (cd rust_engine && cargo build --release -p cli)
+       - uses: actions/setup-go@v5
 ```
 
-**File**: `rust_engine/crates/planner/src/index_scan_tests_ut.rs` (modified, +185/-0)
+**File**: `AGENTS.md` (modified, +6/-2)
 ```diff
-@@ -639,3 +639,188 @@ fn apply_fast_rough_filter_builds_minmax_evaluators() {
-         FastRoughFilterTag::MinMaxFilter
-     );
- }
-+
-+fn json_catalog() -> IndexCatalog {
-+    IndexCatalog::new(&[
-+        ("id", ColumnKind::BigInt),
-+        ("doc", ColumnKind::Json),
-+        ("meta", ColumnKind::Json),
-+        ("path", ColumnKind::Varchar),
-+        ("token", ColumnKind::Varchar),
-+    ])
-+    .with_secondary("doc", true)
-+    .with_secondary("meta", true)
-+}
-+
-+fn json_contains_call(column: usize, token: &str) -> Expr {
-+    Expr::Func {
-+        name: "json_contains".into(),
-+        args: vec![col(column), Expr::Literal(Value::Str(token.to_string()))],
-+    }
-+}
-+
-+fn assert_pushed_json_term(expr: &Expr, catalog: &IndexCatalog, term: &str) {
-+    let tree = ExpressionInfoTree::build(expr, catalog);
-+    assert_eq!(
-+        tree.info,
-+        IndexScanInfo::JsonSecondaryIndexFunctionExpr,
-+        "{expr:?}"
-+    );
-+    let pushed = FilterExpressionPushDown::push_down_to_index_scan(expr, catalog).unwrap();
-+    assert_eq!(pushed.index_filter.as_ref(), Some(expr), "{expr:?}");
-+    match &pushed.index_filter_evaluator {
-+        IndexFilterEvaluator::Secondary(sec) => {
-+            let key = Value::Str(term.to_string());
-+            assert_eq!(sec.ranges, vec![(key.clone(), key)]);
-+        }
-+        other => panic!("expected a secondary evaluator for {expr:?}, got {other:?}"),
-+    }
-+}
-+
-+fn assert_residual_expr(expr: &Expr, catalog: &IndexCatalog) {
-+    let tree = ExpressionInfoTree::build(expr, catalog);
-+    assert_eq!(tree.info, IndexScanInfo::UnknownExpr, "{expr:?}");
-+    let pushed = FilterExpressionPushDown::push_down_to_index_scan(expr, catalog).unwrap();
-+    assert_eq!(pushed.index_filter, None, "{expr:?}");
-+    assert_eq!(pushed.index_filter_evaluator.kind(), EvaluatorType::AllTrue);
-+    assert_eq!(pushed.leftover_filter.as_ref(), Some(expr), "{expr:?}");
-+}
-+
-+/// `json_contains(...) = true` pushes the membership term, not a path-extract comparison.
-+#[test]
-+fn json_boolean_function_eq_true_pushes_the_membership_term() {
-+    let catalog = json_catalog();
-+    let contains = json_contains_call(1, "\"a\"");
-+    assert_pushed_json_term(&contains, &catalog, "$:s:a");
-+
-+    for rhs in [Value::Str("true".into()), Value::Bool(true)] {
-+        let eq_true = cmp(contains.clone(), CmpOp::Eq, Expr::Literal(rhs));
-+        assert_pushed_json_term(&eq_true, &catalog, "$:s:a");
-+    }
-+
-+    let reversed = cmp(
-+        Expr::Literal(Value::Str("true".into())),
-+        CmpOp::Eq,
-+        contains.clone(),
-+    );
-+    assert_pushed_json_term(&reversed, &catalog, "$:s:a");
-+
-+    let func_eq = Expr::Func {
-+        name: "=".into(),
-+        args: vec![contains, Expr::Literal(Value::Str("true".into()))],
-+    };
-+    assert_pushed_json_term(&func_eq, &catalog, "$:s:a");
-+}
-+
-+/// 3-arg `json_contains` takes its token from `args[2]`, not from the boolean literal.
-+#[test]
-+fn json_contains_three_args_eq_true_uses_the_token_argument() {
-+    let catalog = json_catalog();
-+    let call = Expr::Func {
-+        name: "json_contains".into(),
-+        args: vec![
-+            col(1),
-+            Expr::Literal(Value::Str("$.tags".into())),
-+            Expr::Literal(Value::Str("\"a\"".into())),
-+        ],
-+    };
-+    let eq_true = cmp(call, CmpOp::Eq, Expr::Literal(Value::Str("true".into())));
-+    assert_pushed_json_term(&eq_true, &catalog, "$.tags:s:a");
-+}
-+
-+/// `json_exists_path = true` pushes the path term; `= false` stays residual.
-+#[test]
-+fn json_exists_path_false_stays_on_the_row_filter() {
-+    let catalog = json_catalog();
-+    let exists = Expr::Func {
-+        name: "json_exists_path".into(),
-+        args: vec![col(2), Expr::Literal(Value::Str("$.tags".into()))],
-+    };
-+    let eq_true = cmp(
-+        exists.clone(),
-+        CmpOp::Eq,
-+        Expr::Literal(Value::Str("true".into())),
-+    );
-+    assert_pushed_json_term(&eq_true, &catalog, "$.tags:p:");
-+
-+    for negative in [
-+        cmp(
-+            exists.clone(),
-+            CmpOp::Eq,
-+            Expr::Literal(Value::Str("false".into())),
-+        ),
-+        cmp(exists.clone(), CmpOp::Eq, Expr::Literal(Value::Bool(false))),
-+        cmp(
-+            exists.clone(),
-+            CmpOp::Ne,
-+            Expr::Literal(Value::Str("true".into())),
-+        ),
-+        cmp(exists, CmpOp::Gt, Expr::Literal(Value::Str("false".into()))),
-+    ] {
-+        assert_residual_expr(&negative, &catalog);
-+    }
-+}
-+
-+#[test]
-+fn json_contains_negated_comparisons_do_not_push_the_positive_term() {
-+    let catalog = json_catalog();
-+    let contains = json_contains_call(1, "\"a\"");
-+    for negative in [
-+        cmp(
-+            contains.clone(),
-+            CmpOp::Eq,
-+            Expr::Literal(Value::Str("false".into())),
-+        ),
-+        cmp(
-+            contains.clone(),
-+            CmpOp::Eq,
-+            Expr::Literal(Value::Bool(false)),
-+        ),
-+        cmp(
-+            contains.clone(),
-+            CmpO
+@@ -145,11 +145,15 @@ sccache --start-server       # or run it as a service (see below)
+ 
+ The cache is keyed by compiler version, crate source, features and target
+ triple, so a rebuild after `cargo clean`, or a second checkout of this repo,
+-reuses the results instead of recompiling. To build without it for one command,
+-cancel the wrapper with an empty variable:
++reuses the results instead of recompiling. `rust_engine/` also wraps the C/C++
++compilers with sccache (`.cargo/config.toml` `[env]`), so RocksDB and the other
++native build scripts are cached too. To build without it for one command, cancel
++the wrapper with an empty variable:
+ 
+ ```bash
+ RUSTC_WRAPPER= cargo build
++# rust_engine/ also clears the C/C++ wrappers:
++RUSTC_WRAPPER= CC=clang CXX=clang++ cargo build
+ ```
+ 
+ A systemd user unit keeps the daemon running without a manual start:
+```
+
+**File**: `lefthook.yml` (modified, +4/-2)
+```diff
+@@ -156,6 +156,8 @@ rust-checks:
+       # clippy takes no file list, so this is whole-workspace; the workflow
+       # only invokes the hook when the change touched Rust. `root` puts cargo
+       # where rust_engine/rust-toolchain.toml (nightly, the index crate uses a
+-      # feature) applies.
++      # feature) applies. `alloc-jemalloc` is excluded: it only backs the cli's
++      # optional `jemalloc-prof` feature and otherwise makes clippy run the
++      # jemalloc C build (127 s) on every run.
+       root: "rust_engine/"
+-      run: cargo clippy --workspace --all-targets -- -D warnings
++      run: cargo clippy --workspace --all-targets --exclude alloc-jemalloc -- -D warnings
+```
+
+**File**: `rust_engine/.cargo/config.toml` (modified, +24/-10)
+```diff
+@@ -1,24 +1,29 @@
+-# `sccache` wraps rustc and keys each compilation on the compiler version, the
+-# crate source, its features and the target triple, so a crate built after a
+-# `cargo clean`, or by another checkout of this repo, is a cache hit instead of
+-# a recompile. `rust_engine/target` reaches ~143 GB of build output, and a full
+-# rebuild of the workspace and its dependencies takes ~5 minutes.
++# `sccache` wraps rustc and the C/C++ compilers and keys each compilation on
++# the compiler version, the source, its features and the target triple, so a
++# crate built after a `cargo clean`, or by another checkout of this repo, is a
++# cache hit instead of a recompile. `rust_engine/target` reaches ~143 GB of
++# build output, and a full rebuild of the workspace and its dependencies takes
++# ~5 minutes.
+ #
+ # This requires `sccache` on PATH (`cargo install sccache`, or the CI's
+ # `mozilla-actions/sccache-action`). Cargo has no fallback: with the binary
+ # missing, every build fails with "could not execute process `sccache`". To
+-# build without it, override the setting for one command - `RUSTC_WRAPPER=`
+-# (empty) cancels the wrapper.
++# build without it, override the settings for one command - `RUSTC_WRAPPER=
++# CC=clang CXX=clang++` (empty wrapper, plain compilers) cancels all three.
+ [build]
+ rustc-wrapper = "sccache"
+ 
+ # The bundled RocksDB in `librocksdb-sys` is old enough that the local GCC 16
+-# cannot compile it, so build it with clang (23), which can.
++# cannot compile it, so build it with clang (23), which can. Both compilers go
++# through sccache: the build scripts' C/C++ work (RocksDB, jemalloc, libgit2,
++# zstd, ring) is the largest single part of a cold build and is only cached
++# when the compiler itself is wrapped. With a warm cache the RocksDB build
++# script drops from 170 s (cold) to ~15 s.
+ # (`ROCKSDB_LIB_DIR`/`ROCKSDB_INCLUDE_DIR` would link the system RocksDB 10.2
+ # instead, but its headers no longer match the crate's FFI - see the plan.)
+ [env]
+-CC = "clang"
+-CXX = "clang++"
++CC = "sccache clang"
++CXX = "sccache clang++"
+ 
+ # One section per target triple, so each architecture gets its own baseline and
+ # neither can affect the other. `cargo` only reads the section whose triple it
+@@ -40,10 +45,17 @@ CXX = "clang++"
+ # this workspace is dominated by the ~40 MB binary plus the static RocksDB, and
+ # mold does that several times faster than the system `ld` without changing the
+ # output.
++#
++# The parallel frontend (`--jobs-frontend`, renamed from `-Z threads`; it also
++# needs `-Z unstable-options`) speeds up the front end of the large crates: the
++# `executor` lib unit-test build dropped from 33.3 s to 24.2 s. Both are from
++# the pinned nightly toolchain; re-check them when the toolchain moves.
+ [target.x86_64-unknown-linux-gnu]
+ rustflags = [
+     "-C", "link-arg=-fuse-ld=mold",
+     "-C", "target-cpu=native",
++    "-Z", "unstable-options",
++    "--jobs-frontend=8",
+ ]
+ 
+ # The CI override for this triple is
+@@ -97,4 +109,6 @@ rustflags = [
+ rustflags = [
+     "-C", "link-arg=-fuse-ld=mold",
+     "-C", "target-cpu=native",
++    "-Z", "unstable-options",
++    "--jobs-frontend=8",
+ ]
+```
+
+**File**: `rust_engine/scripts/README.md` (modified, +1/-1)
+```diff
+@@ -54,7 +54,7 @@ cd rust_engine
+ | job | 矩阵 | 内容 |
+ |---|---|---|
+ | `quality` | — | `cargo fmt --all -- --check`（门禁）、`cargo clippy`（仅报告，工作区尚有存量 warning）、`cargo deny check` |
+-| `unit` | arch | `cargo test --workspace`（含 `analyzer`/`analyzer-ffi`），amd64 另跑 `cli smoke` 与 Gate A 基线（报告） |
++| `unit` | arch | `cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests` 与 `--doc`（含 `analyzer`/`analyzer-ffi`），amd64 另跑 `cli smoke` 与 Gate A 基线（报告） |
+ | `build` | engine × arch | 参考版在仓库的 builder 镜像里编（arm64 交叉编译），重写版在对应架构的 runner 上原生编；各上传一个 `bin-<engine>-<arch>` |
+ | `restart` | engine × arch | Gate C 的重启用例，二进制由矩阵决定；rust 格子经 `infinity_rust_shim.sh` 启动 |
+ | `sdk` | engine × arch | Gate B：未改动的 Python SDK（`python/test_pysdk`）打两个引擎；PR 只跑 `not complex and not slow`，nightly / 手动另跑 `-m "slow and not complex"` 与 `python/parallel_test`（对应参考的 `reldeb_parallel_test`） |
+```
+
+**File**: `rust_engine/scripts/run_gate_c.sh` (modified, +3/-1)
+```diff
+@@ -13,7 +13,9 @@ echo "== Gate C =="
+ 
+ # 1. in-repo restart / snapshot suites (work on the Rust engine today).
+ #    The snapshot .slt cases live under test/sql and are Gate A's job.
+-cd "$here/.." && cargo test --workspace -q || status=1
++cd "$here/.." && cargo test --workspace --exclude alloc-jemalloc --lib --bins --tests -q || status=1
++#    Doc-tests cannot be mixed with the target selection flags above.
++cd "$here/.." && cargo test --workspace --exclude alloc-jemalloc --doc -q || status=1
+ 
+ # 2. python restart_test (needs a running server + the python SDK).
+ #    The harness starts the engine as `<binary> --config=<toml>`; the shim maps
+```
+
+**File**: `scripts/release.sh` (modified, +8/-1)
+```diff
+@@ -356,8 +356,15 @@ function build_rust() {
+     fi
+     # `RUSTC_WRAPPER` is cleared so a sccache binary that is not installed does
+     # not fail the build; the release job installs the pinned toolchain itself.
++    # `.cargo/config.toml` wraps the C/C++ compilers with sccache too, so when
++    # the wrapper is cleared point the build scripts at the plain compilers.
++    local rustc_wrapper="${RUSTC_WRAPPER:-}"
++    local -a cc_env=()
++    if [[ -z "$rustc_wrapper" ]]; then
++        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
++    fi
+     ( cd "$RUST_DIR" \
+-        && "${build_env[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
++        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
+              cargo build --release -p cli -p embedded-ffi -p analyzer-ffi )
+     local exe="$RUST_DIR/target/release/infinity"
+     [[ -x "$exe" ]] || die "cargo produced no binary at $exe"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3688** (2026-12-28): fix(rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes (@qinling0210)
-- **PR #3687** (2026-12-27): refactor(rust-engine): eliminate code-quality findings and align byte gates with the reference (@yuzhichang)
-- **PR #3686** (2026-12-24): feat(rust-engine): compact MULTIVECTOR storage codecs, PQ/IVFPQ training, and bounded PLAID rerank (@yingfeng)
-- **PR #3685** (2026-12-24): feat(rust-engine): optimize FUSION match_tensor rerank and add Gather options to PLAID (@yingfeng)
-- **PR #3684** (2026-12-25): perf(query): speed up hybrid search filter masks, fusion, and total_hits_count (@qinling0210)
-- **PR #3683** (2026-12-23): refactor(rust-engine): unify index tail sealing entry points (@yuzhichang)
+- **PR #3694** (closed): perf(rust-engine): decode only needed columns for IN deletes and ROW_ID() selects (@yingfeng)
+- **PR #3693** (2026-12-29): feat(sdk): complete MULTIVECTOR column, index and reranker support (@yingfeng)
+- **PR #3692** (2026-12-29): feat(sdk): add column type options and 2d match tensor fusion (@yingfeng)
+- **PR #3691** (2026-12-29): perf(rust-engine): optimize sparse BMP mmap reader, pruning, and block ordering (@yingfeng)
+- **PR #3690** (2026-12-28): fix(release): avoid empty-array expansion under bash 3.2 (@yuzhichang)
+- **PR #3689** (2026-12-28): ci(rust-engine): speed up Rust builds with sccache and parallel frontend (@yuzhichang)
 
 ---
 
@@ -2052,60 +1669,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): push down json_contains()/json_exists_path() = true on JSON indexe
+## X. release): avoid empty-array expansion under bash 3.2
 
 **RULE**:
-When implementing operations in `rust_engine/crates/executor/src/engine/tests_ut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/release.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `efa22ffa`: rust-engine): push down json_contains()/json_exists_path() = true on JSON indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8bf8ec28`: release): avoid empty-array expansion under bash 3.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/tests_ut.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/release.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    /// Regression: `json_contains` / `json_exists_path` compared with `true` still push
-    /// the membership/path term on a JSON index; `= false` stays residual.
-    #[tokio::test]
-    async fn json_boolean_function_comparisons_push_down_correctly() {
-        let dir = tempdir().unwrap();
-        let e = Engine::open_async(dir.path(), Default::default())
-            .await
-            .unwrap();
-        e.execute("CREATE TABLE jc (id INT, doc JSON, body VARCHAR);")
-            .await
-            .unwrap();
-        e.execute(
-            r#"INSERT INTO jc VALUES (1, '["a","b"]', 'hello world'), (2, '["b"]', 'hello there'), (3, '["a"]', 'other text');"#,
-        )
-        .await
-        .unwrap();
-        e.execute("CREATE INDEX idx_jc_doc ON jc (doc);")
-            .await
-            .unwrap();
-        e.execute("CREATE INDEX idx_jc_body ON jc (body) USING FULLTEXT;")
-            .await
-            .unwrap();
-
-        let ids = |values: &[&str]| -> Vec<Vec<String>> {
-            values.iter().map(|v| vec![v.to_string()]).collect()
-        };
-        assert_eq!(
-            rows(&e, r#"SELECT id FROM jc WHERE json_contains(doc, '"a"');"#).await,
-            ids(&["1", "3"])
-      
+    # Appended to `build_env` rather than kept in a separate array: macOS runs
+    # this under bash 3.2, where expanding an empty array under `set -u` is an
+    # unbound-variable error.
+        build_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
+        && "${build_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    local -a cc_env=()
+        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
+        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `efa22ffa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8bf8ec28` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

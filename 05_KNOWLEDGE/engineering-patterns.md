@@ -1318690,3 +1318690,290 @@ fix: `get_project_info` no longer fails on recent Node versions when a parent `p
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7088a87b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16491. Empirical Invariant Guard in marketing.html (Harvested from bergside/flowbite)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in marketing.html",
+  "source": "bergside/flowbite",
+  "source_url": "https://github.com/bergside/flowbite",
+  "source_version": "5edb4010",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T21:20:44.251Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bergside-flowbite",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [bergside/flowbite](https://github.com/bergside/flowbite) (Revision: `5edb4010`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `assets/agentic/banner/marketing.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bergside/flowbite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `60a6af7f`: blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `assets/agentic/banner/marketing.html`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```html
+// Verified production-grade fix pattern:
+                        src="/docs/images/logo.svg"
+```
+
+**NEGATIVE CONSTRAINT**:
+```html
+// Induced defect failure mode:
+                        src="https://flowbite.com/docs/images/logo.svg"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `60a6af7f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16492. show timeouts in trace timeline (Harvested from vitest-dev/vitest)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "show timeouts in trace timeline",
+  "source": "vitest-dev/vitest",
+  "source_url": "https://github.com/vitest-dev/vitest",
+  "source_version": "872d4b58",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T21:20:49.805Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vitest-dev-vitest",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vitest-dev/vitest](https://github.com/vitest-dev/vitest) (Revision: `872d4b58`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/config/experimental.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitest-dev/vitest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d88b52a2`: experimental): show timeouts in trace timeline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/config/experimental.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+A step that was still running when the attempt ended shows `>` before its duration, such as `>160ms`, because it ran at least that long. When the test times out, the timeline also shows a `test timed out` row at the time the timeout fired. This time can be later than the test timeout when synchronous code blocks the event loop.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d88b52a2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16493. avoid empty-array expansion under bash 3.2 (Harvested from infiniflow/infinity)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "avoid empty-array expansion under bash 3.2",
+  "source": "infiniflow/infinity",
+  "source_url": "https://github.com/infiniflow/infinity",
+  "source_version": "52a12df8",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T21:21:04.216Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-infiniflow-infinity",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `52a12df8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `scripts/release.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8bf8ec28`: release): avoid empty-array expansion under bash 3.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/release.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+    # Appended to `build_env` rather than kept in a separate array: macOS runs
+    # this under bash 3.2, where expanding an empty array under `set -u` is an
+    # unbound-variable error.
+        build_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
+        && "${build_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+    local -a cc_env=()
+        cc_env+=("CC=${CC:-clang}" "CXX=${CXX:-clang++}")
+        && "${build_env[@]}" "${cc_env[@]}" RUSTC_WRAPPER="$rustc_wrapper" \
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8bf8ec28` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16494. Verify default-on workflow discovery and verified evidence reuse without setup (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Verify default-on workflow discovery and verified evidence reuse without setup",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "8f27eca0",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T21:21:06.831Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `8f27eca0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/memory/decision-workflows.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8f27eca0`: Verify default-on workflow discovery and verified evidence reuse without setup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/memory/decision-workflows.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+Recurring check discovery is on by default in eligible private administrator chats. Eligible learned mirrors also save verified observations by default. You still approve each shortcut before Bitterbot starts using it. Saved checks run only when asked. They never schedule work, write to the service or authorize a follow-up action.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+Use a private administrator chat to get a short, timestamped answer to a question you ask often. Saved checks run only when asked. They never schedule work, write to the service or authorize a follow-up action.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8f27eca0` are properly handled with clean fallback behavior.

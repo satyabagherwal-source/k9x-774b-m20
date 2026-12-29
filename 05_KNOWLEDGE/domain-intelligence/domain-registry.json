@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T21:01:41.438Z",
-  "total_records": 5012,
+  "last_updated": "2026-12-29T21:21:26.038Z",
+  "total_records": 5014,
   "domains": {
     "A": {
       "total": 62,
@@ -2017,7 +2017,7 @@
       ]
     },
     "G": {
-      "total": 732,
+      "total": 734,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2750,7 +2750,9 @@
         "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-core-invariants",
         "domain_intelligence-architecture-intelligence-thom-heinrich-piratecontextprotocol-learnings-core-inv",
         "domain_intelligence-architecture-intelligence-tanstack-query-core-invariants",
-        "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-tanstack-query-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-bergside-flowbite-core-invariants",
+        "domain_intelligence-architecture-intelligence-bergside-flowbite-learnings-core-invariants"
       ]
     },
     "H": {
@@ -14298,8 +14300,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "4bddb7b3f077ce0b30bee11e0b6d4ef0da2e86a384bd899cc904578de3e63ac7",
-      "created_at": "2026-12-28T07:33:16.489Z"
+      "content_hash": "2783bb354be3b6d38af4cdd6c26f9bc5b162339c78c26ab841da4019578ff650",
+      "created_at": "2026-12-29T21:21:06.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -14316,8 +14318,8 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-learnings-architecture-intelligence-infiniflow-infinity-lear.md",
       "repository": "infiniflow-infinity-learnings",
-      "content_hash": "6742cea5e3c93a9b4d3dfae846d6839ee75f3e829a91ca71b7208c6edc4de969",
-      "created_at": "2026-12-28T07:33:29.866Z"
+      "content_hash": "e9a6a1aa309c2315dd857085cbce62b6572d9cb55696d04206db28481b281615",
+      "created_at": "2026-12-29T21:21:26.038Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-learnings-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-learnings-cor",
@@ -21290,8 +21292,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "ba81f6abd5f56e6814420d983308039e9fb94841f12a788ec001e36dad42ae71",
-      "created_at": "2026-12-29T16:48:50.768Z"
+      "content_hash": "36c8b655cdd3a20c7000a25f7bf47f28bad7ff4709affebacb242d3ada0fe27b",
+      "created_at": "2026-12-29T21:21:09.085Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -28956,8 +28958,8 @@
       "title": "Quality & Verification Intelligence: vitest-dev/vitest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitest-dev-vitest-quality-verification-intelligence-vitest-dev-vitest-core-invar.md",
       "repository": "vitest-dev/vitest",
-      "content_hash": "82ce1e22d5e15627ef93b23a8c4ac54db031c584242430ae9bad989991d5c0bb",
-      "created_at": "2026-11-28T11:00:04.522Z"
+      "content_hash": "9ca12b4d14a78f675cc15e63ff1df8eb56136d5a1e9fcf6b8cf97d21e0dbce73",
+      "created_at": "2026-12-29T21:20:52.107Z"
     },
     "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-vitest-dev-vitest-learnings-core-invariants",
@@ -28965,8 +28967,8 @@
       "title": "Quality & Verification Intelligence: vitest-dev-vitest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-vitest-dev-vitest-learnings-quality-verification-intelligence-vitest-dev-vitest-.md",
       "repository": "vitest-dev-vitest-learnings",
-      "content_hash": "c58c379f217e34c1f6082cae8fb5781a85b0422d18d6a394204d25310d721d25",
-      "created_at": "2026-11-28T11:00:09.253Z"
+      "content_hash": "2ef06481fa72fa29ddbb752d3bb5ba2c25f2eaf187a35c20dc88ff23f1a792ae",
+      "created_at": "2026-12-29T21:21:23.817Z"
     },
     "domain_intelligence-design-intelligence-cypress-io-cypress-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-cypress-io-cypress-core-invariants",
@@ -91452,6 +91454,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T21:01:34.354Z"
+    },
+    "domain_intelligence-architecture-intelligence-bergside-flowbite-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-bergside-flowbite-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: bergside/flowbite Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bergside-flowbite-architecture-intelligence-bergside-flowbite-core-invariants.md",
+      "repository": "bergside/flowbite",
+      "content_hash": "fdb2f1dcfbd3fee311ba33da07f779f76067aeeb297d7fe59cdc267e2e58fc8e",
+      "created_at": "2026-12-29T21:20:46.615Z"
+    },
+    "domain_intelligence-architecture-intelligence-bergside-flowbite-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-bergside-flowbite-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: bergside-flowbite-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bergside-flowbite-learnings-architecture-intelligence-bergside-flowbite-learning.md",
+      "repository": "bergside-flowbite-learnings",
+      "content_hash": "aa961b65bdc171359b12101bd9a69448075abfb860251ebb5250e5f180ed6fbf",
+      "created_at": "2026-12-29T21:21:17.296Z"
     }
   }
 }

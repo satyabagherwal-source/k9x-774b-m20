@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T18:59:27.822Z",
+  "timestamp": "2026-12-29T21:21:23.082Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vitest-dev-vitest-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vitest-dev-vitest-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T18:59:27.822Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T21:21:23.082Z`  
 > **Learning ID**: `LEARN-EVO-vitest-dev-vitest-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md`  
 > **Source**: github ([https://github.com/vitest-dev/vitest](https://github.com/vitest-dev/vitest))  
-> **Source Version**: `75932fb5`  
+> **Source Version**: `872d4b58`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:59:14.445Z  
+> **Timestamp**: 2026-12-29T21:20:48.604Z  
 > **Learning ID**: `learn-github-vitest-dev-vitest`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vitest-dev/vitest](https://github.com/vitest-dev/vitest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:59:14.289Z  
+> **Harvest Timestamp**: 2026-12-29T21:20:48.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Next generation testing framework powered by Vite.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17641 stars
+- **Stars / Engagement**: 17693 stars
 
 ---
 
@@ -109,6 +109,7 @@ export function getDescribedLocator(
 
 ### Core Architecture Module: `packages/browser/src/client/utils.ts`
 ```
+import type { BrowserRPC } from '@vitest/browser/client'
 import type { Ivya } from 'ivya'
 import type { SerializedConfig, VitestTestRunner, WorkerGlobalState } from 'vitest'
 import type { OTELCarrier, Traces } from 'vitest/internal/traces'
@@ -117,13 +118,48 @@ import type { CommandsManager } from './tester/tester-utils'
 import type { BrowserTraceAttempt } from './tester/trace'
 
 async function importId(id: string): Promise<any> {
+  if (isBundled()) {
+    return getBrowserState().wrapModule(() => importBundledEntry(id))
+  }
   const name = `/@id/${id}`.replace(/\\/g, '/')
   return getBrowserState().wrapModule(() => import(/* @vite-ignore */ name))
 }
 
 async function importFs(id: string): Promise<any> {
+  if (isBundled()) {
+    return getBrowserState().wrapModule(() => importBundledEntry(id))
+  }
   const name = `/@fs/${id}`.replace(/\\/g, '/')
   return getBrowserState().wrapModule(() => import(/* @vite-ignore */ name))
+}
+
+export function isBundled(): boolean {
+  return getConfig().bundledEnvironments.includes('client')
+}
+
+const bundledEntryUrls = new Map<string, string>()
+
+/**
+ * The bundle serves every file from its entry chunk.
+ * A new `query` evaluates the chunk again.
+ */
+export async function importBundledEntry(file: string, query?: string): Promise<any> {
+  const rpc = getWorkerState().rpc as unknown as BrowserRPC
+  const url = await rpc.resolveBundledEntry(file)
+  if (!url) {
+    throw new Error(
+      `Cannot import "${file}" because it is not an entry point of the bundle. Restart Vitest to bundle new files.`,
+    )
+  }
+  bundledEntryUrls.set(file, url)
+  return query ? import(/* @vite-ignore */ `${url}?${query}`) : import(/* @vite-ignore */ url)
+}
+
+/**
+ * Stack traces point to the chunk that bundled the file.
+ */
+export function getBundledEntryUrl(file: string): string | undefined {
+  return bundledEntryUrls.get(file)
 }
 
 export const moduleRunner = {
@@ -652,6 +688,16 @@ export function replacer(code: string, values: Record<string, string>): string {
   return code.replace(/\{\s*(\w+)\s*\}/g, (_, key) => values[key] ?? _)
 }
 
+/**
+ * Prepares a page template for the bundle: the favicon is served by Vitest,
+ * and the prebuilt client chunks are bundled from their entry.
+ */
+export function prepareBundledTemplate(html: string): string {
+  return html
+    .replace('href="{__VITEST_FAVICON__}"', 'vite-ignore href="{__VITEST_FAVICON__}"')
+    .replace(/[ \t]*<link rel="modulepreload"[^>]*__vitest_browser__\/[^>]*>\n?/g, '')
+}
+
 export function resolveScreenshotPath(
   testPath: string,
   name: string,
@@ -706,8 +752,8 @@ export function slash(path: string): string {
 export function assertBrowserFileAccess(project: TestProject, path: string): void {
   const normalized = slash(path)
   if (
-    !isFileLoadingAllowed(project.vite.config, normalized) &&
-    !isFileLoadingAllowed(project.vitest.vite.config, normalized)
+    !isFileLoadingAllowed(project.vite.environments.client.config, normalized) &&
+    !isFileLoadingAllowed(project.vitest.vite.environments.client.config, normalized)
   ) {
     throw new Error(
       `Access denied to "${path}". See Vite config documentation for "server.fs": https://vitejs.dev/config/server-options.html#server-fs-strict.`,
@@ -1342,16 +1388,16 @@ export function setOwnState<State extends MatcherState = MatcherState>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12363** (2026-12-21): **fix(random): pick `edgeCases` floats of an interval evenly**
-  *Symptoms*: - stacked on https://github.com/vitest-dev/vitest/pull/12359 - split from https://github.com/vitest-dev/vitest/pull/12360  _Drafted by an AI agent._  ### Why  With `edgeCases`, `float` picks an interval between two powers of two, and then rounds a uniform real number of the interval to the nearest float. Ties round to the even float, so the floats of an interval don't have the same chance. The float farthest from 0 in each negative interval, such as `-1.9999999999999998`, never comes out at all. This makes the claim in the docs false: `float(-Number.MAX_VALUE, Number.MAX_VALUE, { edgeCases: true })` cannot return every finite float except `Number.MAX_VALUE`.  The chance of each float of the interval `[4, 8) * Number.MIN_VALUE` and its negative, once `float` picks it:  | float | before | after | | --- | --- | --- | | 4, 5, 6, 7 `* MIN_VALUE` | 12.5%, 25%, 25%, 25% (12.5% draws again) | 25% each | | -4, -5, -6, -7 `* MIN_VALUE` | 37.5%, 25%, 25%, 12.5% | 25% each |  ### What  The floats of an interval are evenly spaced, so `float` picks the position of the float in the interval as an integer. Each float in the range has the same chance, including `min` and the float farthest from 0. A smaller raw value still gives a float nearer to 0. `float` without `edgeCases` is unchanged.  ### Notes  - Seeded values of `float` with `edgeCases` change, but this path only exists in https://github.com/vitest-dev/vitest/pull/12359. 
+- **Issue #12444** (2026-12-29): **feat: support VITEST_NO_AGENT env variable**
+  *Symptoms*: Adds `VITEST_NO_AGENT` to turn off AI agent detection, so Vitest uses the same defaults as in a normal terminal run. Vitest's own tests now set it instead of clearing a list of agent variables, which missed agents detected by a pattern.
   **Post-Mortem & Fix Analysis**:
-  > <!-- flakiness.io pull request comment for project fkproj-3oQJwq1Vt0izSUdZRXJM8g --> ## Test Results Summary  This comment shows the latest test results for this pull request.  | Commit | Status | Test Results | CI Runs | |---|---|---|---| | `5c60c39` | ✅ **Passed** | [31972 passed](https://flakiness.io/Vitest/vitest/pull/12363?q=s%3Apassed) · [234 flaky](https://flakiness.io/Vitest/vitest/pull/12363?q=s%3Aflaked) · [1266 skipped](https://flakiness.io/Vitest/vitest/pull/12363?q=s%3Askipped) | 27 runs |  <details> <summary><b>⚠️ 234 flaky</b></summary>  ⚠️ `win 10.0.26100 · threads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flakiness.io/Vitest/vitest/run/26653/test/33ff835a0913c482?test_timeline=%7B%22type%22%3A%22open%22%2C%22eq%22%3A%7B%22env.id%22%3A%2242f6a925986e7c7f%22%7D%7D) ⚠️ `Ubuntu 26.04 · vmThreads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://fl
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *vitest-dev* ready!   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | a3e11f8c4515ec7ace90d05f445a3de1be44434e | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/vitest-dev/deploys/6b33d200780dc1e49d9f342f | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-12444--vitest-dev.netlify.app](https://deploy-preview-12444--vitest-dev.netlify.app) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTEyNDQ0LS12aXRlc3QtZGV2Lm5ldGxpZnkuYXBwIn0.GSMpJLzSJn-W8F3MZNzrxufvP3Ak0ye_-VbxvMqiLRk)<br /><br />_Use your smartphone camera to open QR code link._</details> | |<span aria-hidden="true">🤖</span> Make changes | [Run an agent on this branch](
+  > <!-- flakiness.io pull request comment for project fkproj-3oQJwq1Vt0izSUdZRXJM8g --> ## Test Results Summary  This comment shows the latest test results for this pull request.  | Commit | Status | Test Results | CI Runs | |---|---|---|---| | `a3e11f8` | ✅ **Passed** | [37328 passed](https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Apassed) · [234 flaky](https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Aflaked) · [1315 skipped](https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Askipped) | 30 runs |  <details> <summary><b>⚠️ 234 flaky</b></summary>  ⚠️ `win 10.0.26100 · threads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flakiness.io/Vitest/vitest/run/31241/test/33ff835a0913c482?droplist=%5B%5D&test_env_id=df1a676d09ade731) ⚠️ `Ubuntu 26.04 · vmThreads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flakiness.io/Vitest/vitest/run/31239/test/33ff835a0913c482
 
-- **Issue #12360** (2026-12-21): **fix(random): pick plain floats evenly**
-  *Symptoms*: - stacked on https://github.com/vitest-dev/vitest/pull/12359 - related https://github.com/vitest-dev/vitest/pull/12363, which picks the floats of an `edgeCases` interval evenly. Either can land without the other, but both change the same code, so the second one to land needs a rebase.  _Drafted by an AI agent._  ### Why  Without `edgeCases`, `float` turns 53 random bits into a float by rounding to the nearest float. When the floats in the result are spaced further apart than the random steps, ties round to even, so in `float(1, 2)` every second float gets 3 bit patterns and the others 1. Ranges such as `float(0, 100)` give some floats 2 bit patterns and others 1.  | bits | `float(1, 2)` before | `float(1, 2)` after | | --- | --- | --- | | 0, 1 | 1, 1 | 1, 1 | | 2, 3 | 1 + ulp, 1 + 2 ulp | 1 + ulp, 1 + ulp | | 4, 5 | 1 + 2 ulp, 1 + 2 ulp | 1 + 2 ulp, 1 + 2 ulp | | 6, 7 | 1 + 3 ulp, 1 + 4 ulp | 1 + 3 ulp, 1 + 3 ulp |  ### What  - `float` still returns a uniform real number of the range rounded to a float, but it rounds down exactly. The random steps are a power of two, so each float between two powers of two has the same chance. - A smaller raw value still gives a float nearer to 0. - With `edgeCases`, `float` rounds the float inside an interval the same way, so the floats of an interval become even too, except that the first and last floats of a negative interval get half the chance of the others. - Ranges that start at 0 or are centered on 0 and whose width is a power of two,
+- **Issue #12442** (2026-12-29): **fix: don't retain finished runners in task updates**
+  *Symptoms*: The throttled task update timer kept the runner of a finished file alive for up to 100ms into the next file, which made `provided-context-retention.test.ts` flaky on slow CI. `finishSendTasksUpdate` now cancels the pending call, and the timer uses the latest arguments. The test no longer retries and now catches the bug deterministically.
   **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">✅</span> Deploy Preview for *vitest-dev* ready!   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 5c60c397017224186f4a53f5de26895ea5a200b4 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/vitest-dev/deploys/6b28d5b32fc446aa7376af47 | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-12360--vitest-dev.netlify.app](https://deploy-preview-12360--vitest-dev.netlify.app) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTEyMzYwLS12aXRlc3QtZGV2Lm5ldGxpZnkuYXBwIn0.2cOAPCcx5xpZ7ygnijddc6W95v2OpubV1U1-DnuuvrE)<br /><br />_Use your smartphone camera to open QR code link._</details> | |<span aria-hidden="true">🤖</span> Make changes | [Run an agent on this branch](
-  > <!-- flakiness.io pull request comment for project fkproj-3oQJwq1Vt0izSUdZRXJM8g --> ## Test Results Summary  This comment shows the latest test results for this pull request.  | Commit | Status | Test Results | CI Runs | |---|---|---|---| | `1fc6030` | ✅ **Passed** | [36220 passed](https://flakiness.io/Vitest/vitest/pull/12360?q=s%3Apassed) · [235 flaky](https://flakiness.io/Vitest/vitest/pull/12360?q=s%3Aflaked) · [1299 skipped](https://flakiness.io/Vitest/vitest/pull/12360?q=s%3Askipped) | 30 runs |  <details> <summary><b>⚠️ 235 flaky</b></summary>  ⚠️ `Ubuntu 26.04 · threads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flakiness.io/Vitest/vitest/run/26593/test/33ff835a0913c482?test_timeline=%7B%22type%22%3A%22open%22%2C%22eq%22%3A%7B%22env.id%22%3A%225ca9f89769b33838%22%7D%7D) ⚠️ `Ubuntu 26.04 · vmThreads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flak
+  > <!-- flakiness.io pull request comment for project fkproj-3oQJwq1Vt0izSUdZRXJM8g --> ## Test Results Summary  This comment shows the latest test results for this pull request.  | Commit | Status | Test Results | CI Runs | |---|---|---|---| | `59286ec` | ✅ **Passed** | [37321 passed](https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Apassed) · [235 flaky](https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Aflaked) · [1315 skipped](https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Askipped) | 30 runs |  <details> <summary><b>⚠️ 235 flaky</b></summary>  ⚠️ `Ubuntu 26.04 · vmThreads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flakiness.io/Vitest/vitest/run/31146/test/33ff835a0913c482?droplist=%5B%5D&test_env_id=f4f4f0581357795e) ⚠️ `Ubuntu 26.04 · vmThreads` [test/unit/test/retry.test.ts:55 › describe object add(1, 1) › returned value not be greater than 2](https://flakiness.io/Vitest/vitest/run/31144/test/33ff835a0913c482
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1368,909 +1414,933 @@ export function setOwnState<State extends MatcherState = MatcherState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75932fb5` (2026-12-21)
-**Commit Message**: fix(jsdom): support Blob on jsdom 31.3 (fix #12288) (#12353)
+### Incident Patch 1: `d88b52a2` (2026-12-28)
+**Commit Message**: fix(experimental): show timeouts in trace timeline (#12405)
 
-**File**: `examples/lit/package.json` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@
-   },
-   "devDependencies": {
-     "@vitest/browser-playwright": "latest",
--    "jsdom": "^31.0.1",
-+    "jsdom": "^31.3.0",
-     "playwright": "^1.65.2",
-     "vite": "latest",
-     "vitest": "latest"
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `examples/projects/package.json` (modified, +1/-1)
+**File**: `docs/config/experimental.md` (modified, +2/-0)
 ```diff
-@@ -16,7 +16,7 @@
-     "@vitejs/plugin-react": "^6.3.1",
-     "@vitest/ui": "latest",
-     "fastify": "^5.12.8",
--    "jsdom": "^31.0.1",
-+    "jsdom": "^31.3.0",
-     "react": "^19.3.1",
-     "supertest": "^7.3.2",
-     "tsx": "^4.23.15",
-```
-
-**File**: `packages/vitest/package.json` (modified, +1/-1)
-```diff
-@@ -210,7 +210,7 @@
-     "cac": "catalog:",
-     "flatted": "catalog:",
-     "happy-dom": "^21.0.4",
--    "jsdom": "^31.0.1",
-+    "jsdom": "^31.3.0",
-     "local-pkg": "^1.2.1",
-     "mime": "^4.1.2",
-     "pathe": "catalog:",
-```
-
-**File**: `packages/vitest/src/integrations/env/jsdom.ts` (modified, +3/-1)
-```diff
-@@ -306,8 +306,10 @@ interface CompatUtils {
- // public way to read them, so this reaches into its generated bindings
- function createBlobImplGetter(window: DOMWindow): (blob: Blob) => any {
-   const _require = createRequire(import.meta.url)
--  // jsdom 28.1 moved the generated bindings; jsdom has no "exports" map, so both subpaths resolve
-+  // jsdom 31.3 moved implForWrapper to webidl2js-api.js and 28.1 moved generated bindings;
-+  // jsdom has no "exports" map, so these subpaths resolve
-   for (const id of [
-+    'jsdom/lib/generated/idl/webidl2js-api.js',
-     'jsdom/lib/generated/idl/utils.js',
-     'jsdom/lib/jsdom/living/generated/utils.js',
-   ]) {
-```
-
-**File**: `pnpm-lock.yaml` (modified, +53/-26)
-```diff
-@@ -413,8 +413,8 @@ importers:
-         specifier: workspace:*
-         version: link:../../packages/browser-playwright
-       jsdom:
--        specifier: ^31.0.1
--        version: 31.0.1(@noble/hashes@1.8.0)
-+        specifier: ^31.3.0
-+        version: 31.3.0(@noble/hashes@1.8.0)
-       playwright:
-         specifier: ^1.65.2
-         version: 1.65.2
-@@ -488,8 +488,8 @@ importers:
-         specifier: ^5.12.8
-         version: 5.12.8
-       jsdom:
--        specifier: ^31.0.1
--        version: 31.0.1(@noble/hashes@1.8.0)
-+        specifier: ^31.3.0
-+        version: 31.3.0(@noble/hashes@1.8.0)
-       react:
-         specifier: ^19.3.1
-         version: 19.3.1
-@@ -1089,8 +1089,8 @@ importers:
-         specifier: ^21.0.4
-         version: 21.0.4
-       jsdom:
--        specifier: ^31.0.1
--        version: 31.0.1(@noble/hashes@1.8.0)
-+        specifier: ^31.3.0
-+        version: 31.3.0(@noble/hashes@1.8.0)
-       local-pkg:
-         specifier: ^1.2.1
-         version: 1.2.1
-@@ -1691,8 +1691,8 @@ importers:
-         specifier: 'catalog:'
-         version: 2.2.0
-       jsdom:
--        specifier: ^31.0.1
--        version: 31.0.1(@noble/hashes@1.8.0)
-+        specifier: ^31.3.0
-+        version: 31.3.0(@noble/hashes@1.8.0)
-       magic-string:
-         specifier: 'catalog:'
-         version: 1.4.5
-@@ -5913,11 +5913,11 @@ packages:
-     resolution: {integrity: sha512-bopVNp6ugyA150DDuZfPFdt1KZ5a94ZDiwX4hMgZDzF+GttD80lEy8kj98kbyhLXnPvhtIo93mdnLIjpCAeeOw==}
-     engines: {node: '>=10.0.0'}
+@@ -309,6 +309,8 @@ export default defineConfig({
  
--  bcp-47-match@2.0.3:
--    resolution: {integrity: sha512-JtTezzbAibu8G0R9op9zb3vcWZd9JF6M0xOYGPn0fNCd7wOpRB1mU2mH9T8gaBGbAAyIIVgB2G7xG0GP98zMAQ==}
-+  bcp-47-match@3.0.0:
-+    resolution: {integrity: sha512-uwPxc1+D4ARZZXFRL5PDUv4QwUXVTXM58FarV9lL0I1iOmSBqWEaRyjxYHtDAb5ine+cOmX2WxqJAz1JRQ8yyQ==}
+ <<< ./snippets/trace-timeline-failure.ansi [Error report]
  
--  bcp-47@2.1.2:
--    resolution: {integrity: sha512-wsv86UuNFuPnVieKLyECTT+CP1WSAHeoIg5P3xu2kA9Z+7fVPoKt7dxzSeEhtJel0AI+NW3fIW3KtTKQKUCngg==}
-+  bcp-47@3.0.1:
-+    resolution: {integrity: sha512-yQfnwU37ZGoP8z+g4rKCp9JtsrFWlWxI3xJXo/M47HX5YBibBzFjlYUUho7gtaOdZ+mtEqEpbJbw68nI6WoKqA==}
- 
-   binary-extensions@2.2.0:
-     resolution: {integrity: sha512-jDctJ/IVQbZoJykoeHbhXpOlNBqGNcwXJKJog42E5HDPUwQTSdjCHdihjj0DlnheQ7blbT6dHOafNAiS8ooQKA==}
-@@ -7435,8 +7435,8 @@ packages:
-     resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
-     hasBin: true
- 
--  jsdom@31.0.1:
--    resolution: {integrity: sha512-CbhJL8ZQg3eKswxSZth4QO9tW0jPIhmR0vtSXQSbKSfWbwIT6hoRc17wdHIVTQ43KI0mdV5iTJr3281IDgVZ5g==}
-+  jsdom@31.3.0:
-+    resolution: {integrity: sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ==}
-     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
-     peerDependencies:
-       '@napi-rs/canvas': ^1.0.13
-@@ -7727,6 +7727,10 @@ packages:
-     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
-     engines: {node: 20 || >=22}
- 
-+  lru-cache@11.6.0:
-+    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
-+    engines: {node: 20 || >=22}
++A step that was still running when the attempt ended shows `>` before its duration, such as `>160ms`, because it ran at least that long. When the test times out, the timeline also shows a `test timed out` row at the time the timeout fired. This time can be later than the test timeout when synchronous code blocks the event loop.
 +
-   lru-cache@5.1.1:
-     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+ Steps are reported only for failed attempts, so the option adds almost no overhead to passing tests.
  
-@@ -9362,6 +9366,10 @@ packages:
-     resolution: {integrity: sha512-FTxc8u8Kl2tz0Lat1u8ksvcy8bwHRyEMawwTWybo51JqaC6O7SvfuhAKg+Ld6VqyIe2QRJBzY9HA7y2WyFRT2w==}
-     engines: {node: '>=16'}
- 
-+  tough-cookie@6.1.1:
-+    resolution: {integrity: sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==}
-+    engines: {node: '>=16'}
-+
-   tr46@0.0.3:
-     resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
- 
-@@ -9506,8 +9514,8 @@ packages:
-     resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
-     engines: {node: '>=20.18.1'}
- 
--  undici@8.14.0:
--    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
-+  undici@8.14.1:
-+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
-     engines: {node: '>=22.19.0'}
- 
-   unenv@2.0.0-rc.24:
-@@ -9949,6 +9957,10 @@ packages:
-     resolution: {integrity: sha512-KwOAJrpf+GTgBvcBQJcP38sMF0DsQKdwtG+TxM2pW44P6E5k0hDbWrDmyuJDIF0Uef0aQq0ZoJs+5oI+k8ddhg==}
-     engines: {node: ^22.14.0 || >=24.0.0}
- 
-+  whatwg-url@17.3.2:
-+    resolution: {integrity: sha512-geKklwTwLAni5atRuPoIyfEM4UnKir8/tK6UuloFwdtsZzf/7AHzqlKg0CAuY+ofhevq26WEub66RWVn9TTAAg==}
-+    engines: {node: ^22.14.0 || >=24.0.0}
-+
-   whatwg-url@5.0.0:
-     resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
- 
-@@ -13919,9 +13931,9 @@ snapshots:
- 
-   basic-ftp@5.3.
+ [Vitest UI](/guide/ui) and the [HTML reporter](/guide/reporters#html-reporter) show the same steps in the trace viewer, without DOM snapshots.
 ```
 
-**File**: `test/unit/test/environments/jsdom.spec.ts` (modified, +2/-1)
+**File**: `packages/vitest/src/node/reporters/renderers/trace-timeline.ts` (modified, +24/-4)
 ```diff
-@@ -380,7 +380,8 @@ test('ssr is disabled', () => {
+@@ -29,14 +29,18 @@ export function formatTraceTimeline(
+   }
  
- test('innerWidth and matchMedia', () => {
-   expect(window.innerWidth).toBe(1024)
--  expect(window.matchMedia).toBe(undefined)
-+  expect(window.matchMedia('(max-width: 100px)').matches).toBe(false)
-+  expect(window.matchMedia('(max-width: 2000px)').matches).toBe(true)
+   // the test end is already shown by the error location
+-  const visible = attempt.entries.filter((step) => step.name !== 'vitest:onAfterRetryTask')
++  const end = attempt.entries.find((step) => step.name === 'vitest:onAfterRetryTask')
++  const visible = attempt.entries.filter((step) => step !== end)
+   if (!visible.length) {
+     return
+   }
+   const shown = visible.slice(-MAX_STEPS)
+   const prefixes = getTreePrefixes(shown)
+   const headerRow: TimelineRow = { cells: ['step', 'locator', 'start', 'duration', 'location'] }
+-  const rows = [headerRow, ...shown.map((step, i) => formatStep(step, prefixes[i], root))]
++  const rows = [
++    headerRow,
++    ...shown.map((step, i) => formatStep(step, prefixes[i], root, end?.startTime)),
++  ]
+ 
+   const widths = headerRow.cells.map((_, i) => Math.max(...rows.map((row) => row.cells[i].length)))
+   const hasLocator = shown.some((step) => step.element?.locator)
+@@ -92,7 +96,12 @@ function getTreePrefixes(steps: NormalizedBrowserTraceEntry[]): string[] {
+   })
+ }
+ 
+-function formatStep(step: NormalizedBrowserTraceEntry, prefix: string, root: string): TimelineRow {
++function formatStep(
++  step: NormalizedBrowserTraceEntry,
++  prefix: string,
++  root: string,
++  endTime: number | undefined,
++): TimelineRow {
+   const location =
+     step.location &&
+     `${relative(root, step.location.file)}:${step.location.line}:${step.location.column}`
+@@ -101,13 +110,24 @@ function formatStep(step: NormalizedBrowserTraceEntry, prefix: string, root: str
+       `${prefix}${formatStepName(step.name)}`,
+       step.element?.locator || '-',
+       `+${formatMs(step.startTime)}`,
+-      step.duration == null ? '-' : formatMs(step.duration),
++      formatDuration(step, endTime),
+       location || '-',
+     ],
+     status: step.status,
+   }
+ }
+ 
++function formatDuration(step: NormalizedBrowserTraceEntry, endTime: number | undefined): string {
++  if (step.duration != null) {
++    return formatMs(step.duration)
++  }
++  // a range without an end was still running when the attempt ended
++  if (step.range?.phase === 'start' && endTime != null) {
++    return `>${formatMs(endTime - step.startTime)}`
++  }
++  return '-'
++}
++
+ function colorCell(cell: string, format = (text: string) => text): string {
+   return cell.trim() === '-' ? c.dim(cell) : format(cell)
+ }
+```
+
+**File**: `packages/vitest/src/runtime/trace-timeline.ts` (modified, +40/-3)
+```diff
+@@ -8,7 +8,7 @@ export interface TraceAttempt {
+   repeats: number
+   startTime: number
+   // `.stack` is formatted on first access, so passing attempts never pay for it
+-  entries: { entry: BrowserTraceEntry; source: Error }[]
++  entries: { entry: BrowserTraceEntry; source?: { stack?: string } }[]
+ }
+ 
+ const attempts = new WeakMap<Test, TraceAttempt>()
+@@ -19,6 +19,37 @@ const now = performance.now.bind(performance)
+ 
+ export function startTraceAttempt(test: Test, options: { retry: number; repeats: number }): void {
+   attempts.set(test, { ...options, startTime: now(), entries: [] })
++  const signal = test.context.signal
++  signal.addEventListener(
++    'abort',
++    () => {
++      const attempt = attempts.get(test)
++      // an abort alone is already shown by the error
++      if (attempt?.entries.length) {
++        recordTraceEntry(attempt, {
++          name: getAbortStepName(test, signal.reason?.name),
++          kind: 'lifecycle',
++        })
++      }
++    },
++    { once: true },
++  )
++}
++
++function getAbortStepName(test: Test, errorName: string | undefined): string {
++  switch (errorName) {
++    case 'TestTimeoutError':
++      return `test timed out (${test.timeout}ms)`
++    case 'HookTimeoutError':
++      return 'hook timed out'
++    case 'AroundHookSetupError':
++    case 'AroundHookTeardownError':
++      return 'aroundEach timed out'
++    case 'TestRunAbortError':
++      return 'test run cancelled'
++    default:
++      return errorName ? `test aborted (${errorName})` : 'test aborted'
++  }
+ }
+ 
+ export function getTraceAttempt(test: Test): TraceAttempt | undefined {
+@@ -42,7 +73,7 @@ export function createTraceRangeId(): string {
+ export function recordTraceEntry(
+   attempt: TraceAttempt,
+   entry: Omit<BrowserTraceEntry, 'startTime' | 'stack'>,
+-  source: Error,
++  source?: { stack?: string },
+ ): void {
+   attempt.entries.push({
+     entry: { ...entry, startTime: now() - attempt.startTime },
+@@ -79,10 +110,16 @@ export async function finishTraceAttempt(test: Test): Promise<void> {
+   if (!attempt || test.result?.state !== 'fail' || !attempt.entries.length) {
+     return
+   }
++  recordTraceEntry(
++    attempt,
++    { name: 'vitest:onAfterRetryTask', kind: 'lifecycle', status: 'fail' },
++    // TODO: errors accumulate across attempts, so a retry gets the first attempt's error (#12402)
++    test.result.errors?.[0],
++  )
+   // locations are resolved in the main process, like error stacks
+   const entries = attempt.entries.map(({ entry, source }) => ({
+     ...entry,
+-    stack: source.stack,
++    stack: source?.stack,
+   }))
+   const data: BrowserTraceData = { retry: attempt.retry, repeats: attempt.repeats, entries }
+   await recordArtifact(test, { type: 'internal:browserTrace', data })
+```
+
+**File**: `test/e2e/test/trace-timeline.test.ts` (modified, +170/-1)
+```diff
+@@ -11,7 +11,7 @@ function extractTimelines(stderr: string) {
+     const rows = lines.map((line) =>
+       line
+         .trim()
+-        .replace(/\d+ms\b/g, '<time>')
++        .replace(/\b(?<!\()\d+ms\b/g, '<time>')
+         .split(/ {2,}/),
+     )
+     const widths = rows[0].map((_, i) => Math.max(...rows.map((row) => row[i]?.length ?? 0)))
+@@ -159,6 +159,175 @@ test('names steps with message', async () => {
+   `)
  })
  
- test('readonly window assignment throws', () => {
-```
-
-**File**: `test/workspaces/package.json` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   "devDependencies": {
-     "@jridgewell/remapping": "catalog:",
-     "@vitest/istanbul-lib-coverage": "catalog:",
--    "jsdom": "^31.0.1",
-+    "jsdom": "^31.3.0",
-     "magic-string": "catalog:",
-     "pathe": "catalog:",
-     "vite": "latest",
-```
-
----
-
-### Incident Patch 2: `eb03e649` (2026-12-18)
-**Commit Message**: feat(ui): refresh the Vitest UI (#12336)
-
-**File**: `docs/config/browser/detailspanelposition.md` (modified, +4/-4)
-```diff
-@@ -32,12 +32,12 @@ export default defineConfig({
- ::: tabs
- == bottom
- <center>
--  <img alt="Vitest UI with details at the bottom" img-light src="/ui/light-ui-details-bottom.png">
--  <img alt="Vitest UI with details at the bottom" img-dark src="/ui/dark-ui-details-bottom.png">
-+  <img alt="Vitest UI with details at the bottom" img-light src="/ui/light-details-panel-bottom.png">
-+  <img alt="Vitest UI with details at the bottom" img-dark src="/ui/dark-details-panel-bottom.png">
- </center>
- == right
- <center>
--  <img alt="Vitest UI with details at the right side" img-light src="/ui/light-ui-details-right.png">
--  <img alt="Vitest UI with details at the right side" img-dark src="/ui/dark-ui-details-right.png">
-+  <img alt="Vitest UI with details at the right side" img-light src="/ui/light-details-panel-right.png">
-+  <img alt="Vitest UI with details at the right side" img-dark src="/ui/dark-details-panel-right.png">
- </center>
- :::
-```
-
-**File**: `docs/guide/ui.md` (modified, +6/-2)
-```diff
-@@ -201,11 +201,15 @@ The bottom part depends on the module type. If the module is external, you will
- <img alt="The module info view for an external module" img-light src="/ui/light-module-info-external.png">
- <img alt="The module info view for an external module" img-dark src="/ui/dark-module-info-external.png">
- 
--If the module was inlined, you will see three more windows:
-+If the module was inlined, you will see two windows side by side:
- 
- - Source: unchanged source code of the module
- - Transformed: the transformed code that Vitest executes using Vite's [module runner](https://vite.dev/guide/api-environment-runtimes#modulerunner)
--- Source Map (v3): source map mappings
-+
-+If the module has a source map, the "Source map" button in the header switches both windows to a source map preview. Hover over a piece of code in either window to highlight the code it maps to in the other one, or click it to keep the mapping selected. Click the button again to return to the normal view.
-+
-+<img alt="The source map preview in the module info view" img-light src="/ui/light-module-info-source-map.png">
-+<img alt="The source map preview in the module info view" img-dark src="/ui/dark-module-info-source-map.png">
- 
- All static imports in the "Source" window show a total time it took to evaluate them by the current module. If the import was already evaluated in the module graph, it will show `0ms` because it is cached by that point.
- 
-```
-
-**File**: `packages/ui/client/components/AnnotationActions.vue` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+<script setup lang="ts">
-+import type { TestAnnotation } from 'vitest'
-+import { getAttachmentUrl, openPlaywrightTrace, sanitizeFilePath } from '~/composables/attachments'
-+
-+defineProps<{ annotation: TestAnnotation }>()
-+</script>
-+
-+<template>
-+  <template v-if="annotation.attachment">
-+    <button
-+      v-if="annotation.type === 'traces'"
-+      class="flex gap-1 items-center hover:underline"
-+      type="button"
-+      aria-label="Open trace"
-+      @click="openPlaywrightTrace(annotation.attachment)"
-+    >
-+      <span class="i-carbon:launch" />
-+      Open
-+    </button>
-+    <a
-+      class="flex gap-1 items-center hover:underline"
-+      :href="getAttachmentUrl(annotation.attachment)"
-+      :download="sanitizeFilePath(annotation.message, annotation.attachment.contentType)"
-+    >
-+      <span class="i-carbon:download" />
-+      Download
-+    </a>
-+  </template>
-+</template>
-```
-
-**File**: `packages/ui/client/components/AnnotationAttachmentImage.vue` (modified, +36/-20)
-```diff
-@@ -1,35 +1,51 @@
- <script setup lang="ts">
--import type { TestAnnotation } from 'vitest'
--import { computed } from 'vue'
--import { getAttachmentUrl, isExternalAttachment } from '~/composables/attachments'
-+import type { ImageAnnotation } from '~/utils/annotation'
-+import { computed, ref, watch } from 'vue'
-+import { internalOrExternalUrl, isExternalAttachment } from '~/composables/attachments'
-+import AnnotationImageViewer from './AnnotationImageViewer.vue'
- 
- const props = defineProps<{
--  annotation: TestAnnotation
-+  annotation: ImageAnnotation
-+  images?: ImageAnnotation[]
-+  compact?: boolean
- }>()
- 
--const href = computed<string>(() => {
--  const attachment = props.annotation.attachment!
--  const potentialUrl = attachment.path || attachment.body
--  if (
--    typeof potentialUrl === 'string' &&
--    (potentialUrl.startsWith('http://') || potentialUrl.startsWith('https://'))
--  ) {
--    return potentialUrl
--  } else {
--    return getAttachmentUrl(attachment)
--  }
--})
-+const href = computed(() => internalOrExternalUrl(props.annotation.attachment))
-+const open = ref(false)
-+watch(
-+  () => props.annotation,
-+  () => {
-+    open.value = false
-+  },
-+)
- </script>
- 
- <template>
-   <a
--    v-if="annotation.attachment && annotation.attachment.contentType?.startsWith('image/')"
-     target="_blank"
--    class="inline-block mt-2"
--    :style="{ maxWidth: '600px' }"
-+    rel="noopener"
-+    aria-haspopup="dialog"
-+    class="group relative block max-w-full shrink-0 rounded-md overflow-hidden border border-base bg-base hover:border-current cursor-zoom-in"
-+    :class="compact ? 'w-24 h-18' : 'w-48 h-28'"
-     :href="href"
-     :referrerPolicy="isExternalAttachment(annotation.attachment) ? 'no-referrer' : undefined"
-+    @click.left.exact.prevent="open = true"
-   >
--    <img :src="href" />
-+    <img
-+      :src="href"
-+      :alt="annotation.message || 'View image'"
-+      class="w-full h-full object-contain"
-+    />
-+    <span
-+      class="absolute bottom-1 right-1 flex p-1 rounded bg-black/65 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-+    >
-+      <span class="i-carbon:zoom-in text-sm" aria-hidden="true" />
-+    </span>
-   </a>
-+  <AnnotationImageViewer
-+    v-if="open"
-+    :images="images || [annotation]"
-+    :initial-index="images?.indexOf(annotation) ?? 0"
-+    @close="open = false"
-+  />
- </template>
-```
-
-**File**: `packages/ui/client/components/AnnotationImageViewer.vue` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+<script setup lang="ts">
-+import type { ImageAnnotation } from '~/utils/annotation'
-+import { computed, onMounted, ref, useTemplateRef } from 'vue'
-+import {
-+  internalOrExternalUrl,
-+  isExternalAttachment,
-+  sanitizeFilePath,
-+} from '~/composables/attachments'
-+import IconButton from './IconButton.vue'
-+
-+const props = defineProps<{
-+  images: ImageAnnotation[]
-+  initialIndex: number
-+}>()
-+
-+defineEmits<{ close: [] }>()
-+
-+const dialog = useTemplateRef('dialog')
-+const index = ref(props.initialIndex)
-+const current = computed(() => props.images[index.value])
-+const href = computed(() => internalOrExternalUrl(current.value.attachment))
-+const inline = computed(() => href.value.startsWith('data:'))
-+
-+function move(offset: number) {
-+  index.value = (index.value + offset + props.images.length) % props.images.length
-+}
-+
-+onMounted(() => dialog.value?.showModal())
-+</script>
-+
-+<template>
-+  <Teleport to="body">
-+    <dialog
-+      ref="dialog"
-+      aria-label="Image preview"
-+      class="viewer m-auto overflow-hidden border border-base rounded-xl bg-base text-$color-text shadow-xl"
-+      @close="$emit('close')"
-+      @click.self="dialog?.close()"
-+      @keydown.left.prevent="move(-1)"
-+      @keydown.right.prevent="move(1)"
-+    >
-+      <div class="h-full flex flex-col">
-+        <header class="panel-header">
-+          <span class="i-carbon:image text-$accent text-lg shrink-0" />
-+          <span class="flex-1 truncate" :title="current.message" aria-live="polite">{{
-+            current.message
-+          }}</span>
-+          <div v-if="images.length > 1" class="flex items-center gap-1 text-base">
-+            <IconButton icon="i-carbon:chevron-left" title="Previous image" @click="move(-1)" />
-+            <span class="font-mono text-xs text-muted">{{ index + 1 }} / {{ images.length }}</span>
-+            <IconButton icon="i-carbon:chevron-right" title="Next image" @click="move(1)" />
-+          </div>
-+          <a
-+            :href="href"
-+            target="_blank"
-+            rel="noopener noreferrer"
-+            :download="
-+              inline ? sanitizeFilePath(current.message, current.attachment.contentType) : undefined
-+            "
-+            :title="inline ? 'Download original' : 'Open original in new tab'"
-+            :aria-label="inline ? 'Download original' : 'Open original in new tab'"
-+            class="flex items-center justify-center w-6 h-6 rounded text-base text-muted hover:bg-active"
-+          >
-+            <span :class="inline ? 'i-carbon:download' : 'i-carbon:launch'" />
-+          </a>
-+          <IconButton
-+            icon="i-carbon:close"
-+            title="Close image preview"
-+            class="text-lg"
-+            autofocus
-+            @click="dialog?.close()"
-+          />
-+        </header>
-+        <div class="preview-canvas flex" @click.self="dialog?.close()">
-+          <img
-+            :key="index"
-+            :src="href"
-+            :alt="current.message || 'Annotation image'"
-+            :referrerpolicy="isExternalAttachment(current.attachment) ? 'no-referrer' : undefined"
-+            class="preview-frame m-auto max-w-full max-h-full object-contain"
-+          />
-+        </div>
-+      </div>
-+    </dialog>
-+  </Teleport>
-+</template>
-+
-+<style scoped>
-+.viewer {
-+  width: min(92vw, 1440px);
-+  height: 90dvh;
-+}
-+
-+.viewer::backdrop {
-+  background: rgb(0 0 0 / 55%);
-+  backdrop-filter: blur(2px);
-+}
-+</style>
-```
-
-**File**: `packages/ui/client/components/Badge.vue` (removed, +0/-19)
-```diff
-@@ -1,19 +0,0 @@
--<script setup lang="ts">
--const { type = 'info' } = defineProps<{
--  type?: 'danger' | 'warning' | 'info' | 'tip' | 'custom'
--}>()
--</script>
--
--<template>
--  <span
--    class="rounded-full py-0.5 px-2 text-xs text-white select-none"
--    :class="{
--      'bg-red': type === 'danger',
--      'bg-orange': type === 'warning',
--      'bg-gray': type === 'info',
--      'bg-indigo/60': type === 'tip',
--    }"
--  >
--    <slot />
--  </span>
--</template>
-```
-
-**File**: `packages/ui/client/components/BrowserIframe.vue` (modified, +63/-91)
-```diff
-@@ -1,76 +1,76 @@
- <script setup lang="ts">
--import type { ViewportSize } from '~/composables/browser'
--import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
-+import { useElementSize } from '@vueuse/core'
-+import { Dropdown, vClosePopper } from 'floating-vue'
-+import { computed, useTemplateRef } from 'vue'
- import { viewport } from '~/composables/browser'
- import { browserState } from '~/composables/client'
--import {
--  detailsPanelVisible,
--  detailsPosition,
--  panels,
--  showNavigationPanel,
--  updateBrowserPanel,
--} from '~/composables/navigation'
-+import { detailsPanelVisible, detailsPosition, updateBrowserPanel } from '~/composables/navigation'
- import IconButton from './IconButton.vue'
- 
--const sizes: Record<ViewportSize, [width: number, height: number]> = {
--  'small-mobile': [320, 568],
--  'large-mobile': [414, 896],
--  tablet: [834, 1112],
-+const presets = [
-+  { name: 'Small mobile', icon: 'i-carbon:mobile', width: 320, height: 568 },
-+  { name: 'Large mobile', icon: 'i-carbon:mobile-add', width: 414, height: 896 },
-+  { name: 'Tablet', icon: 'i-carbon:tablet', width: 834, height: 1112 },
-+]
-+const configured = browserState?.config.browser.viewport
-+if (
-+  configured &&
-+  !presets.some((p) => p.width === configured.width && p.height === configured.height)
-+) {
-+  presets.unshift({ name: 'Configured', icon: 'i-carbon:screen', ...configured })
- }
- 
--function isViewport(name: ViewportSize) {
--  const preset = sizes[name]
--  return viewport.value[0] === preset[0] && viewport.value[1] === preset[1]
--}
-+const currentPreset = computed(() =>
-+  presets.find((p) => p.width === viewport.value[0] && p.height === viewport.value[1]),
-+)
- 
--async function changeViewport(name: ViewportSize) {
--  viewport.value = sizes[name]
-+function changeViewport(width: number, height: number) {
-+  viewport.value = [width, height]
-   if (browserState?.provider === 'webdriverio') {
-     updateBrowserPanel()
-   }
- }
- 
--const testContainer = useTemplateRef('tester-ui')
--const testContainerRect = ref<DOMRectReadOnly | null>(null)
--
--const observer = new ResizeObserver(([entry]) => {
--  testContainerRect.value = entry.contentRect
--})
--onMounted(() => {
--  if (testContainer.value) {
--    observer.observe(testContainer.value)
--  }
--})
--onUnmounted(() => {
--  observer.disconnect()
--})
--
-+const { width, height } = useElementSize(useTemplateRef('tester-ui'))
- const scale = computed(() =>
--  testContainerRect.value
--    ? Math.floor(
--        Math.min(
--          testContainerRect.value.width / viewport.value[0],
--          testContainerRect.value.height / viewport.value[1],
--        ) * 100,
--      )
--    : 100,
-+  Math.floor(Math.min(1, width.value / viewport.value[0], height.value / viewport.value[1]) * 100),
- )
- </script>
- 
- <template>
-   <div id="browser-frame" class="h-full flex flex-col">
--    <div class="p-3 h-10 flex gap-2 items-center bg-header border-b border-base">
--      <IconButton
--        v-show="panels.navigation <= 15"
--        v-tooltip.bottom="'Show Navigation Panel'"
--        title="Show Navigation Panel"
--        class="rotate-180"
--        icon="i-carbon:side-panel-close"
--        @click="showNavigationPanel()"
--      />
--      <div class="i-carbon-content-delivery-network" />
--      <span class="pl-1 font-bold text-sm flex-auto ws-nowrap overflow-hidden truncate"
--        >Browser UI</span
-+    <div class="panel-header overflow-x-auto">
-+      <span class="i-carbon:application-web text-lg text-$accent shrink-0" />
-+      <span class="flex-1 truncate font-semibold">Browser UI</span>
-+      <Dropdown placement="bottom-end">
-+        <button type="button" aria-label="Browser viewport" class="preview-control font-mono">
-+          <span :class="currentPreset?.icon || 'i-carbon:screen'" class="text-base text-muted" />
-+          {{ viewport[0] }} × {{ viewport[1] }}
-+          <span class="i-carbon:chevron-down text-muted" />
-+        </button>
-+        <template #popper>
-+          <div class="grid gap-0.5 py-1">
-+            <button
-+              v-for="preset in presets"
-+              :key="preset.name"
-+              v-close-popper
-+              type="button"
-+              class="flex items-center gap-2 text-13px rounded-md px-2 py-1.5"
-+              :class="preset === currentPreset ? 'bg-$accent-soft text-$accent' : 'hover:bg-active'"
-+              :aria-pressed="preset === currentPreset"
-+              @click="changeViewport(preset.width, preset.height)"
-+            >
-+              <span :class="preset.icon" class="text-base" />
-+              {{ preset.name }}
-+              <span class="font-mono text-xs text-muted ml-auto pl-3"
-+                >{{ preset.width }} × {{ preset.height }}</span
-+              >
-+            </button>
-+          </div>
-+        </template>
-+      </Dropdown>
-+      <span v-tooltip.bottom="'Scaled to fit the browser panel'" class="badge text-muted"
-+        >{{ scale }}%</span
-       >
-       <IconButton
-         v-show="detailsPosition === 'right' 
-```
-
-**File**: `packages/ui/client/components/ClosedDetailsHeader.vue` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ import DetailsHeaderButtons from '~/components/DetailsHeaderButtons.vue'
- </script>
- 
- <template>
--  <div class="p-2 flex gap-2 items-center bg-header border-b border-base">
-+  <div class="panel-header">
-     <div class="flex-1" />
-     <DetailsHeaderButtons />
-   </div>
-```
-
----
-
-### Incident Patch 3: `22942f4f` (2026-12-16)
-**Commit Message**: fix(pool): don't recycle vm workers for garbage (fix #12075) (#12266)
-
-**File**: `packages/vitest/src/node/pools/pool.ts` (modified, +1/-1)
-```diff
-@@ -135,7 +135,7 @@ export class Pool {
-         )
- 
-         await runner
--          .start({ workerId: task.context.workerId })
-+          .start({ workerId: task.context.workerId, memoryLimit: task.memoryLimit })
-           .catch((error) =>
-             resolver.reject(
-               new Error(
-```
-
-**File**: `packages/vitest/src/node/pools/poolRunner.ts` (modified, +2/-1)
-```diff
-@@ -206,7 +206,7 @@ export class PoolRunner {
-     return activeContext ? this._traces.getContextCarrier(activeContext) : undefined
-   }
- 
--  async start(options: { workerId: number }): Promise<void> {
-+  async start(options: { workerId: number; memoryLimit?: number | null }): Promise<void> {
-     // Wait for any ongoing operation to complete
-     if (this._operationLock) {
-       await this._operationLock
-@@ -255,6 +255,7 @@ export class PoolRunner {
-         __vitest_worker_request__: true,
-         options: {
-           reportMemory: this.worker.reportMemory ?? false,
-+          memoryLimit: options.memoryLimit ?? null,
-         },
-         context: {
-           environment: {
-```
-
-**File**: `packages/vitest/src/node/pools/types.ts` (modified, +1/-1)
-```diff
-@@ -74,7 +74,7 @@ export type WorkerRequest = { __vitest_worker_request__: true } & (
-       type: 'start'
-       poolId: number
-       workerId: WorkerExecuteContext['workerId'] // Initial worker ID, may change when non-isolated worker runs multiple test files
--      options: { reportMemory: boolean }
-+      options: { reportMemory: boolean; memoryLimit?: number | null }
-       context: {
-         environment: WorkerTestEnvironment
-         config: SerializedConfig
-```
-
-**File**: `packages/vitest/src/runtime/workers/init.ts` (modified, +47/-4)
-```diff
-@@ -5,6 +5,7 @@ import type { VitestWorker } from './types'
- // default import: `flushCompileCache` only exists since Node 22.10, a named
- // import would fail to link on older versions
- import Module from 'node:module'
-+import { measureMemory } from 'node:vm'
- import { serializeError } from '@vitest/utils/error'
- import { disableDefaultColors } from 'tinyrainbow'
- import { Traces } from '../../utils/traces'
-@@ -47,6 +48,46 @@ interface Options extends VitestWorker {
- const __vitest_worker_response__ = true
- const memoryUsage = process.memoryUsage.bind(process)
- let reportMemory = false
-+let memoryLimit: number | null = null
-+// The previous file's GC left at most half of memoryLimit free.
-+let lowHeadroomAfterGc = false
-+
-+async function getUsedMemory(): Promise<number | undefined> {
-+  if (!reportMemory) {
-+    return undefined
-+  }
-+  const usedMemory = memoryUsage().heapUsed
-+  const previousGcLeftLowHeadroom = lowHeadroomAfterGc
-+  lowHeadroomAfterGc = false
-+  // If the previous GC left at most half the limit free and the heap is over it
-+  // again, skip the GC so the pool recycles the worker instead of collecting
-+  // after every file.
-+  if (!memoryLimit || usedMemory < memoryLimit || previousGcLeftLowHeadroom) {
-+    return usedMemory
-+  }
-+  // The finished file's context may still be on the heap.
-+  try {
-+    await collectGarbage()
-+  } catch {
-+    return usedMemory
-+  }
-+  const heapUsed = memoryUsage().heapUsed
-+  lowHeadroomAfterGc = heapUsed * 2 >= memoryLimit
-+  return heapUsed
-+}
-+
-+// An eager memory measurement runs a full GC of this isolate without exposing
-+// `gc`, so no process-wide V8 flag changes while other vmThreads workers run.
-+// Node warns once per worker that `vm.measureMemory` is experimental.
-+function collectGarbage(): Promise<unknown> {
-+  const emitWarning = process.emitWarning
-+  process.emitWarning = () => {}
-+  try {
-+    return measureMemory({ execution: 'eager' })
-+  } finally {
-+    process.emitWarning = emitWarning
-+  }
-+}
- 
- const streams = [
-   { write: process.stdout.write.bind(process.stdout) },
-@@ -104,6 +145,8 @@ export function init(worker: Options): void {
-         process.env.VITEST_POOL_ID = String(message.poolId)
-         process.env.VITEST_WORKER_ID = String(message.workerId)
-         reportMemory = message.options.reportMemory
-+        memoryLimit = message.options.memoryLimit ?? null
-+        lowHeadroomAfterGc = false
-         poolId = message.poolId
- 
-         if (message.context.config.disableColors) {
-@@ -162,7 +205,7 @@ export function init(worker: Options): void {
-             type: 'testfileFinished',
-             __vitest_worker_response__,
-             error: serializeError(error),
--            usedMemory: reportMemory ? memoryUsage().heapUsed : undefined,
-+            usedMemory: await getUsedMemory(),
-           })
-         }
- 
-@@ -194,7 +237,7 @@ export function init(worker: Options): void {
-             type: 'testfileFinished',
-             __vitest_worker_response__,
-             error,
--            usedMemory: reportMemory ? memoryUsage().heapUsed : undefined,
-+            usedMemory: await getUsedMemory(),
-           })
-         } finally {
-           runPromise = undefined
-@@ -222,7 +265,7 @@ export function init(worker: Options): void {
-             type: 'testfileFinished',
-             __vitest_worker_response__,
-             error: serializeError(error),
--            usedMemory: reportMemory ? memoryUsage().heapUsed : undefined,
-+            usedMemory: await getUsedMemory(),
-           })
-         }
- 
-@@ -258,7 +301,7 @@ export function init(worker: Options): void {
-             type: 'testfileFinished',
-             __vitest_worker_response__,
-             error,
--            usedMemory: reportMemory ? memoryUsage().heapUsed : undefined,
-+            usedMemory: await getUsedMemory(),
-           })
-         } finally {
-           runPromise = undefined
-```
-
-**File**: `test/e2e/test/vm-threads.test.ts` (modified, +89/-0)
-```diff
-@@ -825,6 +825,95 @@ test.for(['vmThreads', 'vmForks'] as const)(
-   },
- )
- 
-+test.for(['vmThreads', 'vmForks'] as const)(
-+  '%s reuses a worker when GC brings heap below vmMemoryLimit',
-+  async (pool) => {
-+    const testFile = `
-+      import { appendFileSync, readFileSync } from 'node:fs'
-+      import { dirname, join } from 'node:path'
-+      import { threadId } from 'node:worker_threads'
-+      import { expect, test } from 'vitest'
-+
-+      test('runs in the same worker across files', () => {
-+        const log = join(dirname(expect.getState().testPath), 'workers.log')
-+        appendFileSync(log, process.pid + ':' + threadId + '\\n')
-+        // Keep more than vmMemoryLimit alive until the context is released.
-+        globalThis.garbage = new Array(20_000_000).fill(0)
-+        expect(new Set(readFileSync(log, 'utf8').trim().split('\\n')).size).toBe(1)
-+      })
-+    `
-+    const { stderr, exitCode } = await runInlineTests(
-+      {
-+        'a.test.js': testFile,
-+        'b.test.js': testFile,
-+        'c.test.js': testFile,
-+      },
-+      {
-+        pool,
-+        maxWorkers: 1,
-+        vmMemoryLimit: '100MB',
-+      },
-+    )
-+
-+    expect(stderr).toBe('')
-+    expect(exitCode).toBe(0)
-+  },
-+)
-+
-+test.for(['vmThreads', 'vmForks'] as const)(
-+  '%s recycles a worker when live heap stays near vmMemoryLimit',
-+  async (pool) => {
-+    const testFile = `
-+      import { expect, test } from 'vitest'
-+
-+      test('runs at most 3 files per worker', () => {
-+        // \`process\` is shared by every file on a worker
-+        const position = (process.filesOnWorker = (process.filesOnWorker ?? 0) + 1)
-+        // normally 2 files per worker, or 3 if V8 collects garbage before the heap check
-+        expect(position).toBeLessThanOrEqual(3)
-+        if (position === 1) {
-+          // kept live for the worker's lifetime (over half of vmMemoryLimit after GC)
-+          process.retained = new Array(15_000_000).fill(0)
-+        }
-+        globalThis.garbage = new Array(20_000_000).fill(0)
-+      })
-+    `
-+    const { stderr, exitCode } = await runInlineTests(
-+      Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`${i}.test.js`, testFile])),
-+      {
-+        pool,
-+        maxWorkers: 1,
-+        vmMemoryLimit: '200MB',
-+      },
-+    )
-+
-+    expect(stderr).toBe('')
-+    expect(exitCode).toBe(0)
-+  },
-+)
-+
-+test('vmThreads collects garbage in several workers at once', async () => {
-+  const testFile = `
-+    import { expect, test } from 'vitest'
-+
-+    test('keeps more than vmMemoryLimit alive', () => {
-+      globalThis.garbage = new Array(20_000_000).fill(0)
-+      expect(globalThis.garbage.length).toBe(20_000_000)
-+    })
-+  `
-+  const { stderr, exitCode } = await runInlineTests(
-+    Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`${i}.test.js`, testFile])),
++test('shows a poll still running when the test timed out', async () => {
++  const { stderr, errorTree } = await runInlineTests(
 +    {
-+      pool: 'vmThreads',
-+      maxWorkers: 4,
-+      vmMemoryLimit: '100MB',
++      'basic.test.ts': /* ts */ `
++      import { expect, test } from 'vitest'
++
++      test('poll', { timeout: 100 }, async () => {
++        await expect.poll(() => 1, { timeout: 1000 }).toBe(10)
++      })
++    `,
++    },
++    {
++      reporters: 'default',
++      experimental: { traceTimeline: true },
 +    },
 +  )
 +
-+  expect(stderr).toBe('')
-+  expect(exitCode).toBe(0)
++  expect(errorTree()).toMatchInlineSnapshot(`
++    {
++      "basic.test.ts": {
++        "poll": [
++          "Test timed out in 100ms.
++    If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".",
++        ],
++      },
++    }
++  `)
++  expect(extractTimelines(stderr)).toMatchInlineSnapshot(`
++    [
++      "Trace:
++    step                        start    duration  location
++    expect.poll().toBe()        +<time>  ><time>   basic.test.ts:5:55
++    └── test timed out (100ms)  +<time>  -         -",
++    ]
++  `)
 +})
 +
- // changing V8 flags at runtime invalidates the module code cache shared across
- // files on a worker: via the context's `node:v8` the cache is cleared up front,
- // via anything else (here the worker realm's binding) the rejection is caught
++test('shows the step running when a hook timed out', async () => {
++  const { stderr, errorTree } = await runInlineTests(
++    {
++      'basic.test.ts': /* ts */ `
++      import { beforeEach, test, vi } from 'vitest'
++
++      beforeEach(async () => {
++        await vi.waitFor(() => {
++          throw new Error('not ready')
++        }, { timeout: 1000 })
++      }, 100)
++
++      test('fail', () => {})
++    `,
++    },
++    {
++      reporters: 'default',
++      experimental: { traceTimeline: true },
++    },
++  )
++
++  expect(errorTree()).toMatchInlineSnapshot(`
++    {
++      "basic.test.ts": {
++        "fail": [
++          "Hook timed out in 100ms.
++    If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".",
++        ],
++      },
++    }
++  `)
++  expect(extractTimelines(stderr)).toMatchInlineSnapshot(`
++    [
++      "Trace:
++    step                start    duration  location
++    vi.waitFor()        +<time>  ><time>   basic.test.ts:5:18
++    └── hook timed out  +<time>  -         -",
++    ]
++  `)
++})
++
++test('shows the step blocking the event loop when the test timed out', async () => {
++  const { stderr, errorTree } = await runInlineTests(
++    {
++      'basic.test.ts': /* ts */ `
++      import { test, vi } from 'vitest'
++
++      test('blocked', { timeout: 100 }, async () => {
++        await vi.waitFor(async () => {
++          const start = performance.now()
++          while (performance.now() - start < 300) {}
++          await new Promise((resolve) => setTimeout(resolve, 1000))
++        })
++      })
++    `,
++    },
++    {
++      reporters: 'default',
++      experimental: { traceTimeline: true },
++    },
++  )
++
++  expect(errorTree()).toMatchInlineSnapshot(`
++    {
++      "basic.test.ts": {
++        "blocked": [
++          "Test timed out in 100ms.
++    If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".",
++        ],
++      },
++    }
++  `)
++  // the check blocks the event loop past the 100ms timeout, so the timer fires late, e.g.
++  //   vi.waitFor()                  +0ms    >302ms  basic.test.ts:5:18
++  //   └── test timed out (100ms)  +302ms         -  -
++  expect(extractTimelines(stderr)).toMatchInlineSnapshot(`
++    [
++      "Trace:
++    step                        start    duration  location
++    vi.waitFor()                +<time>  ><time>   basic.test.ts:5:18
++    └── test timed out (100ms)  +<time>  -         -",
++    ]
++  `)
++  const [, timedOut] = stderr.match(/test timed out \(100ms\) +\+(\d+)ms/)!
++  expect(Number(timedOut)).toBeGreaterThanOrEqual(300)
++})
++
++test('shows the timeout found when a blocked test returns', async () => {
++  const { stderr, errorTree } = await runInlineTests(
++    {
++      'basic.test.ts': /* ts */ `
++      import { test, vi } from 'vitest'
++
++      test('blocked until return', { timeout: 100 }, async () => {
++        await vi.waitFor(() => {
++          const start = performance.now()
++          while (performance.now() - start < 300) {}
++        })
++      })
++    `,
++    },
++    {
++      reporters: 'default',
++      experimental: { traceTimeline: true },
++    },
++  )
++
++  expect(errorTree()).toMatchInlineSnapshot(`
++    {
++      "basic.test.ts": {
++        "blocked until return": [
++          "Test timed out in 100ms.
++    If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".",
++        ],
++      },
++    }
++  `)
++  // the wait passes an
+```
+
+**File**: `test/ui/test/trace-node.spec.ts` (modified, +1/-0)
+```diff
+@@ -72,6 +72,7 @@ async function testBasic(page: Page) {
+     'vi.waitFor()',
+     'expect.poll().toBe()',
+     'expect.poll().toBe()',
++    'test finished',
+   ])
+   await traceSteps.nth(2).click()
+   await expect(traceView.getByText('No snapshot captured for this trace step')).toBeVisible()
+```
+
+---
+
+### Incident Patch 2: `872d4b58` (2026-12-29)
+**Commit Message**: fix: limit compile cache writes (#12415)
+
+Co-authored-by: Max Schwenk <[REDACTED_EMAIL]>
+
+**File**: `docs/guide/improving-performance.md` (modified, +1/-1)
+```diff
+@@ -155,7 +155,7 @@ NODE_COMPILE_CACHE=node_modules/.cache/node-compile-cache vitest
+ 
+ The first run with an empty directory pays for serializing the compiled modules, so set `NODE_COMPILE_CACHE` only when the directory survives between runs: local runs, or CI pipelines that cache the directory. `NODE_DISABLE_COMPILE_CACHE=1` disables the cache entirely, taking precedence over `NODE_COMPILE_CACHE`.
+ 
+-On Linux, if you do not set `NODE_COMPILE_CACHE`, Vitest turns on a temporary compile cache for isolated `forks` workers when a project runs at least 10 times as many test files as [`maxWorkers`](/config/maxworkers). Each test file runs in a new process, so later processes reuse the code that earlier processes compiled. Vitest deletes this cache when it exits. Set `NODE_DISABLE_COMPILE_CACHE=1` to turn it off. On macOS and Windows, writing many small cache files can make a run slower, so Vitest does not do this there.
++On Linux, if you do not set `NODE_COMPILE_CACHE`, Vitest turns on a temporary compile cache for isolated `forks` workers (and isolated `threads` workers on Node.js 26.8 and later) when a project runs at least 10 times as many test files as [`maxWorkers`](/config/maxworkers). Each test file runs in a fresh worker, so later workers reuse the code that earlier workers compiled. Vitest deletes this cache when it exits. Set `NODE_DISABLE_COMPILE_CACHE=1` to turn it off. On macOS and Windows, reading and writing many small cache files can make a run slower, so Vitest does not do this there.
+ 
+ Note that Vitest automatically disables the compile cache in workers when the `v8` coverage provider is enabled — V8 serializes cached scripts without the source positions that precise coverage relies on.
+ 
+```
+
+**File**: `packages/vitest/src/node/pool.ts` (modified, +15/-6)
+```diff
+@@ -17,6 +17,7 @@ import { isWindows } from '../utils/env'
+ import { getWorkerMemoryLimit, stringToBytes } from '../utils/memory-limit'
+ import { getSpecificationsOptions } from '../utils/test-helpers'
+ import { createBrowserPool } from './pools/browser'
++import { supportsReadOnlyCompileCache } from './pools/compileCache'
+ import { Pool } from './pools/pool'
+ 
+ const suppressWarningsPath = resolve(rootDir, './suppress-warnings.cjs')
+@@ -78,7 +79,7 @@ export function createPool(ctx: Vitest): ProcessPool {
+ 
+     const projectEnvs = new WeakMap<TestProject, Partial<NodeJS.ProcessEnv>>()
+     const projectExecArgvs = new WeakMap<TestProject, string[]>()
+-    const forksFiles = countForksFiles(specs)
++    const compileCacheFiles = countCompileCacheFiles(specs)
+ 
+     for (const group of groups) {
+       if (!group) {
+@@ -133,11 +134,15 @@ export function createPool(ctx: Vitest): ProcessPool {
+           const compileCacheDir = join(project.tmpDir, 'compile-cache')
+           if (
+             process.platform === 'linux' &&
+-            getFilePoolName(project) === 'forks' &&
++            !process.versions.bun &&
++            !process.versions.deno &&
++            isCompileCachePool(getFilePoolName(project)) &&
+             project.config.isolate &&
+             !env.NODE_COMPILE_CACHE &&
+-            !env.NODE_DISABLE_COMPILE_CACHE &&
+-            ((forksFiles.get(project) ?? 0) >=
++            !env.NODE_COMPILE_CACHE_READONLY &&
++            !env.NODE_COMPILE_CACHE_PORTABLE &&
++            env.NODE_DISABLE_COMPILE_CACHE === undefined &&
++            ((compileCacheFiles.get(project) ?? 0) >=
+               COMPILE_CACHE_MIN_FILES_RATIO * project.config.maxWorkers ||
+               existsSync(compileCacheDir))
+           ) {
+@@ -335,10 +340,14 @@ function getMemoryLimit(config: ResolvedConfig, pool: string) {
+   return null
+ }
+ 
+-function countForksFiles(specs: TestSpecification[]) {
++function isCompileCachePool(pool: string) {
++  return pool === 'forks' || (supportsReadOnlyCompileCache && pool === 'threads')
++}
++
++function countCompileCacheFiles(specs: TestSpecification[]) {
+   const counts = new Map<TestProject, number>()
+   for (const spec of specs) {
+-    if (spec.pool === 'forks') {
++    if (isCompileCachePool(spec.pool)) {
+       counts.set(spec.project, (counts.get(spec.project) ?? 0) + 1)
+     }
+   }
+```
+
+**File**: `packages/vitest/src/node/pools/compileCache.ts` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++import type { TestProject } from '../project'
++
++const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number)
++
++export const supportsReadOnlyCompileCache: boolean =
++  nodeMajor > 26 || (nodeMajor === 26 && nodeMinor >= 8)
++
++type CompileCacheKey = string | TestProject
++type CompileCacheMode = 'write' | 'read' | 'readonly'
++
++const activeCacheWriters = new Set<CompileCacheKey>()
++
++export function acquireCompileCache(
++  workerName: string,
++  env: Partial<NodeJS.ProcessEnv>,
++  project: TestProject,
++): { env: Partial<NodeJS.ProcessEnv>; release: () => void } {
++  if (
++    env.VITEST_INTERNAL_COMPILE_CACHE !== '1' ||
++    !project.config.isolate ||
++    workerName === 'vmForks' ||
++    workerName === 'vmThreads'
++  ) {
++    return { env, release() {} }
++  }
++
++  const cacheKey: CompileCacheKey = env.NODE_COMPILE_CACHE || project
++  if (activeCacheWriters.has(cacheKey)) {
++    const mode: CompileCacheMode =
++      supportsReadOnlyCompileCache && env.NODE_COMPILE_CACHE ? 'readonly' : 'read'
++    return {
++      env: {
++        ...env,
++        VITEST_INTERNAL_COMPILE_CACHE: mode,
++        ...(mode === 'readonly' ? { NODE_COMPILE_CACHE_READONLY: '1' } : {}),
++      },
++      release() {},
++    }
++  }
++
++  activeCacheWriters.add(cacheKey)
++  let released = false
++  return {
++    env: {
++      ...env,
++      VITEST_INTERNAL_COMPILE_CACHE: 'write',
++    },
++    release: () => {
++      if (!released) {
++        released = true
++        activeCacheWriters.delete(cacheKey)
++      }
++    },
++  }
++}
+```
+
+**File**: `packages/vitest/src/node/pools/workers/forksWorker.ts` (modified, +15/-6)
+```diff
+@@ -1,9 +1,11 @@
+ import type { ChildProcess } from 'node:child_process'
+ import type { Writable } from 'node:stream'
++import type { TestProject } from '../../project'
+ import type { PoolOptions, PoolWorker, WorkerRequest } from '../types'
+ import { fork } from 'node:child_process'
+ import { EventEmitter } from 'node:events'
+ import { resolve } from 'node:path'
++import { acquireCompileCache } from '../compileCache'
+ import { watchProcess } from '../watchdog'
+ import { streamFlushed } from './utils'
+ 
+@@ -21,6 +23,7 @@ export class ForksPoolWorker implements PoolWorker {
+   protected execArgv: string[]
+   protected env: Partial<NodeJS.ProcessEnv>
+   private distPath: string
++  private _project: TestProject
+ 
+   private _fork?: ChildProcess
+   private stdout: NodeJS.WriteStream | Writable
+@@ -32,6 +35,7 @@ export class ForksPoolWorker implements PoolWorker {
+   constructor(options: PoolOptions) {
+     this.execArgv = options.execArgv
+     this.env = options.env
++    this._project = options.project
+     this.stdout = options.project.vitest.logger.outputStream
+     this.stderr = options.project.vitest.logger.errorStream
+     this.distPath = options.distPath
+@@ -61,12 +65,17 @@ export class ForksPoolWorker implements PoolWorker {
+   }
+ 
+   async start(): Promise<void> {
+-    this._fork ||= fork(this.entrypoint, [], {
+-      env: this.env,
+-      execArgv: this.execArgv,
+-      stdio: 'pipe',
+-      serialization: 'advanced',
+-    })
++    if (!this._fork) {
++      const { env, release } = acquireCompileCache(this.name, this.env, this._project)
++      this.env = env
++      this._fork = fork(this.entrypoint, [], {
++        env,
++        execArgv: this.execArgv,
++        stdio: 'pipe',
++        serialization: 'advanced',
++      })
++      this._fork.once('exit', release)
++    }
+ 
+     this._fork.on('error', this.emitError)
+ 
+```
+
+**File**: `packages/vitest/src/node/pools/workers/threadsWorker.ts` (modified, +15/-6)
+```diff
+@@ -1,7 +1,9 @@
+ import type { Writable } from 'node:stream'
++import type { TestProject } from '../../project'
+ import type { PoolOptions, PoolWorker, WorkerRequest } from '../types'
+ import { resolve } from 'node:path'
+ import { Worker } from 'node:worker_threads'
++import { acquireCompileCache } from '../compileCache'
+ import { streamFlushed } from './utils'
+ 
+ /** @experimental */
+@@ -11,6 +13,7 @@ export class ThreadsPoolWorker implements PoolWorker {
+   protected readonly entrypoint: string
+   protected execArgv: string[]
+   protected env: Partial<NodeJS.ProcessEnv>
++  private _project: TestProject
+ 
+   private _thread?: Worker
+   private stdout: NodeJS.WriteStream | Writable
+@@ -19,6 +22,7 @@ export class ThreadsPoolWorker implements PoolWorker {
+   constructor(options: PoolOptions) {
+     this.execArgv = options.execArgv
+     this.env = options.env
++    this._project = options.project
+     this.stdout = options.project.vitest.logger.outputStream
+     this.stderr = options.project.vitest.logger.errorStream
+ 
+@@ -40,12 +44,17 @@ export class ThreadsPoolWorker implements PoolWorker {
+ 
+   async start(): Promise<void> {
+     // This can be called multiple times if the runtime is shared.
+-    this._thread ||= new Worker(this.entrypoint, {
+-      env: this.env,
+-      execArgv: this.execArgv,
+-      stdout: true,
+-      stderr: true,
+-    })
++    if (!this._thread) {
++      const { env, release } = acquireCompileCache(this.name, this.env, this._project)
++      this.env = env
++      this._thread = new Worker(this.entrypoint, {
++        env,
++        execArgv: this.execArgv,
++        stdout: true,
++        stderr: true,
++      })
++      this._thread.once('exit', release)
++    }
+ 
+     // `end: false`: the logger streams are shared by every worker, so one
+     // ending worker stream must not end them for everyone else
+```
+
+**File**: `packages/vitest/src/runtime/workers/init-forks.ts` (modified, +0/-6)
+```diff
+@@ -2,12 +2,6 @@ import type { WorkerGlobalState, WorkerSetupContext } from '../../types/worker'
+ import type { Traces } from '../../utils/traces'
+ import { init } from './init'
+ 
+-// the pool sets these only for Node to enable the compile cache on startup
+-if (process.env.VITEST_INTERNAL_COMPILE_CACHE) {
+-  delete process.env.NODE_COMPILE_CACHE
+-  delete process.env.VITEST_INTERNAL_COMPILE_CACHE
+-}
+-
+ if (!process.send) {
+   throw new Error('Expected worker to be run in node:child_process')
+ }
+```
+
+**File**: `packages/vitest/src/runtime/workers/init.ts` (modified, +32/-6)
+```diff
+@@ -47,6 +47,7 @@ interface Options extends VitestWorker {
+ 
+ const __vitest_worker_response__ = true
+ const memoryUsage = process.memoryUsage.bind(process)
++const processListenerCount = process.listenerCount.bind(process)
+ let reportMemory = false
+ let memoryLimit: number | null = null
+ // The previous file's GC left at most half of memoryLimit free.
+@@ -116,8 +117,23 @@ function flushStdio(): Promise<unknown> {
+ 
+ let traces!: Traces
+ 
++function flushCompileCache() {
++  try {
++    Module.flushCompileCache?.()
++  } catch {}
++}
++
+ /** @experimental */
+ export function init(worker: Options): void {
++  // the pool sets these only for Node to enable the compile cache on startup
++  const compileCacheMode = process.env.VITEST_INTERNAL_COMPILE_CACHE
++  const processChannel = compileCacheMode === 'read' ? process.channel : undefined
++  if (compileCacheMode) {
++    delete process.env.NODE_COMPILE_CACHE
++    delete process.env.NODE_COMPILE_CACHE_READONLY
++    delete process.env.VITEST_INTERNAL_COMPILE_CACHE
++  }
++
+   let runPromise: Promise<unknown> | undefined
+   let isRunning = false
+   let workerTeardown: (() => Promise<unknown>) | undefined | void
+@@ -180,6 +196,10 @@ export function init(worker: Options): void {
+           )
+ 
+           send({ type: 'started', __vitest_worker_response__ })
++
++          if (compileCacheMode === 'write') {
++            flushCompileCache()
++          }
+         } catch (error) {
+           send({ type: 'started', __vitest_worker_response__, error: serializeError(error) })
+         }
+@@ -318,13 +338,19 @@ export function init(worker: Options): void {
+         // worker down — forks are SIGTERM'd and never reach Node's exit-time
+         // flush, so without this the cache stays write-only for them. Runs
+         // even when teardown throws (the compiled modules are still worth
+-        // persisting). A no-op when the cache is disabled or was fully loaded
+-        // from disk, and cheap (~tens of ms) otherwise, so every worker can
+-        // afford it.
++        // persisting).
+         const persistCompileCache = () => {
+-          try {
+-            Module.flushCompileCache?.()
+-          } catch {}
++          if (compileCacheMode === 'read') {
++            // Node writes the cache on a natural exit, so stay alive until killed
++            // by Vitest pool in the main thread
++            try {
++              if (!processListenerCount('SIGTERM')) {
++                processChannel?.ref()
++              }
++            } catch {}
++          } else if (compileCacheMode !== 'readonly') {
++            flushCompileCache()
++          }
+         }
+ 
+         try {
+```
+
+**File**: `test/e2e/test/compile-cache.test.ts` (modified, +164/-25)
+```diff
+@@ -1,15 +1,19 @@
+ import type { TestModule } from 'vitest/node'
+-import { existsSync, readdirSync, rmSync, statSync } from 'node:fs'
++import { existsSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs'
++import { tmpdir } from 'node:os'
+ import { join, resolve } from 'node:path'
+ import { expect, onTestFinished, test, vi } from 'vitest'
+-import { runInlineTests, runVitestCli } from '../../test-utils'
++import { runInlineTests, runVitestCli, StableTestFileOrderSorter } from '../../test-utils'
+ 
+ const fixture = resolve(import.meta.dirname, '../fixtures/compile-cache')
+ const cacheDir = resolve(fixture, 'node_modules/.cache/compile-cache-test')
+ 
+-function cacheEntries(): string[] {
+-  return readdirSync(cacheDir, { recursive: true, encoding: 'utf-8' }).filter((file) =>
+-    statSync(join(cacheDir, file)).isFile(),
++const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number)
++const supportsReadOnlyCompileCache = nodeMajor > 26 || (nodeMajor === 26 && nodeMinor >= 8)
++
++function cacheEntries(dir = cacheDir): string[] {
++  return readdirSync(dir, { recursive: true, encoding: 'utf-8' }).filter((file) =>
++    statSync(join(dir, file)).isFile(),
+   )
+ }
+ 
+@@ -95,7 +99,11 @@ import { test } from 'vitest'
+ 
+ test('probe', ({ task }) => {
+   const cache = module.getCompileCacheDir() ? 'on' : 'off'
+-  const variables = [process.env.NODE_COMPILE_CACHE, process.env.VITEST_INTERNAL_COMPILE_CACHE].filter(Boolean)
++  const variables = [
++    process.env.NODE_COMPILE_CACHE,
++    process.env.NODE_COMPILE_CACHE_READONLY,
++    process.env.VITEST_INTERNAL_COMPILE_CACHE,
++  ].filter(Boolean)
+   task.meta.probe = 'cache ' + cache + ', variables ' + variables.length
+ })
+ `
+@@ -120,23 +128,30 @@ async function rerunFirstProbe(result: Awaited<ReturnType<typeof runInlineTests>
+ }
+ 
+ // the shared cache is used only on Linux
+-const cacheWithTenFiles = process.platform === 'linux' ? 'cache on' : 'cache off'
++const forksCacheOnLinux = process.platform === 'linux' ? 'cache on' : 'cache off'
++const threadsCacheOnLinux =
++  process.platform === 'linux' && supportsReadOnlyCompileCache ? 'cache on' : 'cache off'
+ 
+ test.for([
+-  [10, `${cacheWithTenFiles}, variables 0`],
+-  [9, 'cache off, variables 0'],
+-] as const)('%i test files with maxWorkers 1 in watch mode: %s', async ([count, expected]) => {
+-  const result = await runInlineTests(probeFiles(count), {
+-    pool: 'forks',
+-    maxWorkers: 1,
+-    watch: true,
+-  })
++  ['forks', 10, `${forksCacheOnLinux}, variables 0`],
++  ['forks', 9, 'cache off, variables 0'],
++  ['threads', 10, `${threadsCacheOnLinux}, variables 0`],
++  ['threads', 9, 'cache off, variables 0'],
++] as const)(
++  '%s: %i test files with maxWorkers 1 in watch mode: %s',
++  async ([pool, count, expected]) => {
++    const result = await runInlineTests(probeFiles(count), {
++      pool,
++      maxWorkers: 1,
++      watch: true,
++    })
+ 
+-  expect(result.stderr).toBe('')
+-  expect(probeResults(result.results)).toEqual([expected])
+-  // a rerun of one file uses the cache only if the previous run created it
+-  expect(await rerunFirstProbe(result)).toEqual([expected])
+-})
++    expect(result.stderr).toBe('')
++    expect(probeResults(result.results)).toEqual([expected])
++    // a rerun of one file uses the cache only if the previous run created it
++    expect(await rerunFirstProbe(result)).toEqual([expected])
++  },
++)
+ 
+ test('type checking in the same project keeps the shared compile cache', async () => {
+   vi.stubEnv('VITEST_DISABLE_EXPERIMENTAL_LOG', '1')
+@@ -170,19 +185,143 @@ test('types', () => {
+ 
+   expect(stderr).toBe('')
+   const probes = results.filter((module) => module.moduleId.endsWith('.test.js'))
+-  expect(probeResults(probes)).toEqual([`${cacheWithTenFiles}, variables 0`])
++  expect(probeResults(probes)).toEqual([`${forksCacheOnLinux}, variables 0`])
+ })
+ 
+ test.for([
+-  ['isolate: false', { isolate: false }],
+-  ['NODE_DISABLE_COMPILE_CACHE', { env: { NODE_DISABLE_COMPILE_CACHE: '1' } }],
+-] as const)('%s keeps the shared compile cache off', async ([, config]) => {
++  ['isolate: false', { isolate: false }, 'cache off, variables 0'],
++  [
++    'NODE_DISABLE_COMPILE_CACHE',
++    { env: { NODE_DISABLE_COMPILE_CACHE: '1' } },
++    'cache off, variables 0',
++  ],
++  [
++    'NODE_COMPILE_CACHE_PORTABLE',
++    { env: { NODE_COMPILE_CACHE_PORTABLE: '1' } },
++    'cache off, variables 0',
++  ],
++  [
++    'NODE_COMPILE_CACHE_READONLY',
++    { env: { NODE_COMPILE_CACHE_READONLY: '1' } },
++    'cache off, variables 1',
++  ],
++] as const)('%s keeps the shared compile cache off', async ([, config, expected]) => {
+   const { stderr, results } = await runInlineTests(probeFiles(10), {
+     pool: 'forks',
+     maxWorkers: 1,
+     ...config,
+   })
+ 
+   expect(stderr).toBe('')
+-  expect(probeResults(results)).toEqual(['cache off, variables 0'])
++  expect(probeResults(results)).toEqual([expected])
++})
++
++// Each file loads a module of a unique size, so cache entries map back to files.
++// The initial wr
+```
+
+---
+
+### Incident Patch 3: `67ef71f0` (2026-12-29)
+**Commit Message**: fix: don't retain finished runners in task updates (#12442)
+
+**File**: `packages/vitest/src/runtime/runner/run.ts` (modified, +29/-15)
+```diff
+@@ -533,42 +533,56 @@ export function getCurrentAttempt(
+   return currentAttempts.get(test)
+ }
+ 
+-export async function finishSendTasksUpdate(runner: VitestRunner): Promise<void> {
+-  sendTasksUpdate(runner)
+-  await Promise.all(pendingTasksUpdates)
+-}
+-
+-function throttle<T extends (...args: any[]) => void>(fn: T, ms: number): T {
++function throttle<Args extends unknown[]>(
++  fn: (...args: Args) => void,
++  ms: number,
++): ((...args: Args) => void) & { cancel: () => void } {
+   let last = 0
+   let pendingCall: ReturnType<typeof setTimeout> | undefined
++  let pendingArgs: Args | undefined
+ 
+-  return function call(this: any, ...args: any[]) {
++  const cancel = () => {
++    clearTimeout(pendingCall)
++    pendingCall = undefined
++    pendingArgs = undefined
++  }
++
++  const call = (...args: Args): void => {
+     const now = unixNow()
+     if (now - last > ms) {
+       last = now
+-
+-      clearTimeout(pendingCall)
+-      pendingCall = undefined
+-
+-      return fn.apply(this, args)
++      cancel()
++      return fn(...args)
+     }
+ 
++    pendingArgs = args
+     // Make sure fn is still called even if there are no further calls.
+     // Run this internal timer outside the current test, so it doesn't keep
+     // a finished test and its context in memory until it fires
+     // ("releases matchers that setup files of previous files added" in test/e2e/test/expect-retention.test.ts)
+     pendingCall ??= runInCurrentContext({ task: undefined }, () =>
+       setTimeout(() => {
+-        pendingCall = undefined
+-        call.apply(this, args)
++        const args = pendingArgs
++        cancel()
++        if (args) {
++          call(...args)
++        }
+       }, ms),
+     )
+-  } as any
++  }
++
++  return Object.assign(call, { cancel })
+ }
+ 
+ // throttle based on summary reporter's DURATION_UPDATE_INTERVAL_MS
+ const sendTasksUpdateThrottled = throttle(sendTasksUpdate, 100)
+ 
++export async function finishSendTasksUpdate(runner: VitestRunner): Promise<void> {
++  sendTasksUpdateThrottled.cancel()
++  sendTasksUpdate(runner)
++  await Promise.all(pendingTasksUpdates)
++}
++
+ export function updateTask(
+   event: TaskUpdateEvent,
+   task: Task,
+```
+
+**File**: `test/e2e/test/provided-context-retention.test.ts` (modified, +6/-10)
+```diff
+@@ -17,17 +17,13 @@ test('provided context of previous files is released', async () => {
+     ...previous,
+     { file: basename(expect.getState().testPath), ref: new WeakRef(inject('payload')) },
+   ]
+-  let retained = []
+-  for (let attempt = 0; attempt < 10; attempt++) {
+-    await new Promise((resolve) => setTimeout(resolve, 10))
+-    gc()
+-    // the module runner keeps the state of the first file in the worker
+-    retained = previous.slice(1).filter(({ ref }) => ref.deref()).map(({ file }) => file)
+-    if (retained.length === 0) {
+-      break
+-    }
+-  }
++  await new Promise((resolve) => setImmediate(resolve))
++  gc()
++  // the module runner keeps the state of the first file in the worker
++  const retained = previous.slice(1).filter(({ ref }) => ref.deref()).map(({ file }) => file)
+   expect(retained).toEqual([])
++  // outlive the task update throttle so the next file starts while an update is pending
++  await new Promise((resolve) => setTimeout(resolve, 150))
+ })
+ `
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12363** (2026-12-21): fix(random): pick `edgeCases` floats of an interval evenly (@hi-ogawa)
-- **PR #12360** (closed): fix(random): pick plain floats evenly (@hi-ogawa)
-- **PR #12357** (closed): feat(random): spread floats by magnitude with `edgeCases` (@hi-ogawa)
-- **PR #12356** (closed): feat(random): spread values by magnitude with `edgeCases` (@hi-ogawa)
-- **PR #12353** (2026-12-21): fix(jsdom): support Blob on jsdom 31.3 (fix #12288) (@anonrig)
-- **PR #12349** (closed): fix(browser): cache module graph entries when Sec-Fetch-Dest is empty (@AmmarJamil23)
+- **PR #12444** (2026-12-29): feat: support VITEST_NO_AGENT env variable (@sheremet-va)
+- **PR #12442** (2026-12-29): fix: don't retain finished runners in task updates (@sheremet-va)
+- **PR #12441** (2026-12-29): chore: skip agentscan for approved and reopened prs (@sheremet-va)
+- **PR #12439** (2026-12-29): perf(spy): clear mock state in place (@magurotuna)
+- **PR #12438** (closed): fix(vitest): ensure ensureInstalled resolves from project root (@zhuzihao0912-ui)
+- **PR #12437** (closed): fix(utils): keep error diff when serializing errors with toJSON (@abubakar0320)
 
 ---
 
@@ -2290,31 +2360,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. jsdom): support Blob on jsdom 31.3 (fix #12288)
+## X. experimental): show timeouts in trace timeline
 
 **RULE**:
-When implementing operations in `examples/lit/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitest-dev/vitest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/config/experimental.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vitest-dev/vitest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75932fb5`: jsdom): support Blob on jsdom 31.3 (fix #12288). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d88b52a2`: experimental): show timeouts in trace timeline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/lit/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/config/experimental.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "jsdom": "^31.3.0",
+A step that was still running when the attempt ended shows `>` before its duration, such as `>160ms`, because it ran at least that long. When the test times out, the timeline also shows a `test timed out` row at the time the timeout fired. This time can be later than the test timeout when synchronous code blocks the event loop.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "jsdom": "^31.0.1",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75932fb5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d88b52a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

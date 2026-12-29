@@ -25354,5 +25354,20 @@
     "downloads": 43,
     "qualityScore": 2023,
     "discoveredAt": "2026-12-29T20:23:03.576Z"
+  },
+  {
+    "name": "flowbite",
+    "fullName": "bergside/flowbite",
+    "url": "https://github.com/bergside/flowbite",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "Open-source UI component library and front-end development framework based on Tailwind CSS",
+    "stars": 9435,
+    "forks": 880,
+    "openIssues": 266,
+    "language": "HTML",
+    "qualityScore": 5332,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-29T21:17:57.368Z"
   }
 ]

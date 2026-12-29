@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T21:00:54.943Z",
+  "updated_at": "2026-12-29T21:21:22.615Z",
   "stats": {
-    "total_discovered": 24203,
-    "approved_pending_harvest": 23019,
+    "total_discovered": 24226,
+    "approved_pending_harvest": 23042,
     "harvested_count": 0,
     "rejected_count": 1184,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 22998,
+      "COMMUNITY_AND_EXPERT": 23021,
       "OFFICIAL_DOCUMENTATION": 701,
       "STANDARDS_AND_SPECIFICATIONS": 278,
       "ENGINEERING_BLOGS": 16,
@@ -524213,6 +524213,512 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qwikdev-qwik-learnings.md",
         "fileName": "qwikdev-qwik-learnings.md"
+      }
+    },
+    "SRC-49C7FA575F22": {
+      "id": "SRC-49C7FA575F22",
+      "url": "https://github.com/bergside/flowbite",
+      "title": "https://github.com/bergside/flowbite",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:13.063Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-3C44CEEF65BA": {
+      "id": "SRC-3C44CEEF65BA",
+      "url": "https://github.com/themesberg/flowbite/assets/92652455/72aa02e3-759b-41c4-a6f9-6609b1ae66c2",
+      "title": "https://github.com/themesberg/flowbite/assets/92652455/72aa02e3-759b-41c4-a6f9-6609b1ae66c2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:13.375Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-536D18D61B94": {
+      "id": "SRC-536D18D61B94",
+      "url": "https://github.com/themesberg/flowbite/commit/01e44a84ee0fc394b63978544a8fd43038c9fe3f",
+      "title": "https://github.com/themesberg/flowbite/commit/01e44a84ee0fc394b63978544a8fd43038c9fe3f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:13.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-0C38468F3687": {
+      "id": "SRC-0C38468F3687",
+      "url": "https://flowbite.com/docs/images/logo.svg",
+      "title": "https://flowbite.com/docs/images/logo.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:13.961Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-5943D53F6E6D": {
+      "id": "SRC-5943D53F6E6D",
+      "url": "https://flowbite.com/docs/images/og-image.png",
+      "title": "https://flowbite.com/docs/images/og-image.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:14.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-9BB71CCC0836": {
+      "id": "SRC-9BB71CCC0836",
+      "url": "https://flowbite.com/",
+      "title": "https://flowbite.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:14.553Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-556F91FFE753": {
+      "id": "SRC-556F91FFE753",
+      "url": "https://flowbite.com/docs/components/range-slider",
+      "title": "https://flowbite.com/docs/components/range-slider",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:14.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-A0C4EBA54A8E": {
+      "id": "SRC-A0C4EBA54A8E",
+      "url": "https://cdn.jsdelivr.net/npm/@docsearch/css@alpha",
+      "title": "https://cdn.jsdelivr.net/npm/@docsearch/css@alpha",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:15.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-44C27A41FC2C": {
+      "id": "SRC-44C27A41FC2C",
+      "url": "https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js",
+      "title": "https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:15.808Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-69C7817F9C28": {
+      "id": "SRC-69C7817F9C28",
+      "url": "https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4",
+      "title": "https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:16.093Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bergside-flowbite-learnings.md",
+        "fileName": "bergside-flowbite-learnings.md"
+      }
+    },
+    "SRC-16AD4AACA04F": {
+      "id": "SRC-16AD4AACA04F",
+      "url": "https://app.netlify.com/projects/vitest-dev/deploys/6b33d200780dc1e49d9f342f",
+      "title": "https://app.netlify.com/projects/vitest-dev/deploys/6b33d200780dc1e49d9f342f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:19.163Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-5FC58D7AC520": {
+      "id": "SRC-5FC58D7AC520",
+      "url": "https://deploy-preview-12444--vitest-dev.netlify.app/",
+      "title": "https://deploy-preview-12444--vitest-dev.netlify.app/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:19.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-2CFF04465748": {
+      "id": "SRC-2CFF04465748",
+      "url": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTEyNDQ0LS12aXRlc3QtZGV2Lm5ldGxpZnkuYXBwIn0.GSMpJLzSJn-W8F3MZNzrxufvP3Ak0ye_-VbxvMqiLRk",
+      "title": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTEyNDQ0LS12aXRlc3QtZGV2Lm5ldGxpZnkuYXBwIn0.GSMpJLzSJn-W8F3MZNzrxufvP3Ak0ye_-VbxvMqiLRk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:19.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-D772D5D14151": {
+      "id": "SRC-D772D5D14151",
+      "url": "https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Apassed",
+      "title": "https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Apassed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:20.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-D63D83AFAD4D": {
+      "id": "SRC-D63D83AFAD4D",
+      "url": "https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Aflaked",
+      "title": "https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Aflaked",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:20.322Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-9F06649F8CE7": {
+      "id": "SRC-9F06649F8CE7",
+      "url": "https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Askipped",
+      "title": "https://flakiness.io/Vitest/vitest/pull/12444?q=s%3Askipped",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:20.595Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-B143D2817772": {
+      "id": "SRC-B143D2817772",
+      "url": "https://flakiness.io/Vitest/vitest/run/31241/test/33ff835a0913c482?droplist=%5B%5D&test_env_id=df1a676d09ade731",
+      "title": "https://flakiness.io/Vitest/vitest/run/31241/test/33ff835a0913c482?droplist=%5B%5D&test_env_id=df1a676d09ade731",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:20.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-441531504560": {
+      "id": "SRC-441531504560",
+      "url": "https://flakiness.io/Vitest/vitest/run/31239/test/33ff835a0913c482",
+      "title": "https://flakiness.io/Vitest/vitest/run/31239/test/33ff835a0913c482",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:21.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-AB2D96344620": {
+      "id": "SRC-AB2D96344620",
+      "url": "https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Apassed",
+      "title": "https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Apassed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:21.442Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-8CD777530369": {
+      "id": "SRC-8CD777530369",
+      "url": "https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Aflaked",
+      "title": "https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Aflaked",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:21.743Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-7F33DECFA3E4": {
+      "id": "SRC-7F33DECFA3E4",
+      "url": "https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Askipped",
+      "title": "https://flakiness.io/Vitest/vitest/pull/12442?q=s%3Askipped",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:22.040Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-CDDB8EACA78B": {
+      "id": "SRC-CDDB8EACA78B",
+      "url": "https://flakiness.io/Vitest/vitest/run/31146/test/33ff835a0913c482?droplist=%5B%5D&test_env_id=f4f4f0581357795e",
+      "title": "https://flakiness.io/Vitest/vitest/run/31146/test/33ff835a0913c482?droplist=%5B%5D&test_env_id=f4f4f0581357795e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:22.317Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
+      }
+    },
+    "SRC-9FE01C5DFD7B": {
+      "id": "SRC-9FE01C5DFD7B",
+      "url": "https://flakiness.io/Vitest/vitest/run/31144/test/33ff835a0913c482",
+      "title": "https://flakiness.io/Vitest/vitest/run/31144/test/33ff835a0913c482",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T21:21:22.615Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vitest-dev-vitest-learnings.md",
+        "fileName": "vitest-dev-vitest-learnings.md"
       }
     }
   }

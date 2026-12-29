@@ -22691,3 +22691,7 @@ Every entry in this ledger must capture:
 | `learn-github-qwikdev-qwik` | `https://github.com/QwikDev/qwik` | `11f82b09` | Multi-dimensional audit evidence | 2026-12-29T21:00:37.942Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `70c32e10` | Multi-dimensional audit evidence | 2026-12-29T21:00:48.608Z |
 | `learn-dom-d-7275d8db` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T21:01:34.456Z |
+| `learn-github-bergside-flowbite` | `https://github.com/bergside/flowbite` | `5edb4010` | Multi-dimensional audit evidence | 2026-12-29T21:20:45.508Z |
+| `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `872d4b58` | Multi-dimensional audit evidence | 2026-12-29T21:20:51.000Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `52a12df8` | Multi-dimensional audit evidence | 2026-12-29T21:21:05.470Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `8f27eca0` | Multi-dimensional audit evidence | 2026-12-29T21:21:08.015Z |
