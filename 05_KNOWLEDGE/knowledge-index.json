@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T06:12:38.962Z",
+  "last_updated": "2026-12-29T06:29:35.304Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42245,
+  "total_items": 42253,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ea2a9f9dca326abaada5c62c27e7c40265e0a390d5b26f24f9da741c80daa89",
+      "content_hash": "000024b3fce4d8c10bc874974d01d89b9fdf271c75bedea2b79ec94c91e0d028",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T04:03:47.233Z"
+      "persisted_at": "2026-12-29T06:29:34.505Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d08a8961698e6582d63ae6198f5bb4d0f32e30f79bbbde924392292c5d016be",
+      "content_hash": "318ee4c3b75f91c9b9d547c33acc918a56200b27e2a743c95bb652cfb91046b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T04:03:47.680Z"
+      "persisted_at": "2026-12-29T06:29:34.938Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a04bfee4fe4945aa603a6574b30d440bcab2eb0de6974dc78ce5e49dd110fd4",
+      "content_hash": "442dbda43d523a32f440d99868cce08a981f5bcce0559a8398dccf19d63bf853",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T04:03:48.053Z"
+      "persisted_at": "2026-12-29T06:29:35.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -266749,8 +266749,8 @@
       "slug": "open-policy-agent-gatekeeper",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/gatekeeper",
-      "source_version": "6b00df1f",
-      "content_hash": "6ba879bcea9ad7b9365954e82a95814748b77d66e95dca7f8891eb9dbde0777b",
+      "source_version": "47daa20d",
+      "content_hash": "ad19ad12579d34eeeb36ec899abafe846c4b22abd420a592562fc2f875c0686e",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
       "promoted_rules": [
@@ -266823,6 +266823,21 @@
           "number": 15648,
           "title": "bump kubectl from v1.37.4 to v1.38.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16384,
+          "title": "Separation of Status Aggregation From Enforcement Initialization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16385,
+          "title": "Control vs Payload Disambiguation in Structured Event Streams",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16386,
+          "title": "Symmetric Conflict Diffing for Cross-Resource Reconciliation Fan-Out",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266830,7 +266845,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:26:53.255Z",
+      "verified_at": "2026-12-29T06:27:52.326Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266872,10 +266887,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "repository": "open-policy-agent/gatekeeper",
-      "source_version": "6b00df1f",
-      "content_hash": "dfd0e339a3ecbd99e82b51d75ec72cb69812a7c65c91ba52a63ce7785768b5b2",
+      "source_version": "47daa20d",
+      "content_hash": "a20948017d7854c902af80f52f52ecbd33fe3355e8ed32fd50df552046998736",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:26:54.365Z"
+      "persisted_at": "2026-12-29T06:27:54.402Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper",
@@ -266884,10 +266899,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-gatekeeper-verification-protocol-empirical-defect-shield-for-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/gatekeeper",
       "repository": "open-policy-agent/gatekeeper",
-      "source_version": "6b00df1f",
-      "content_hash": "3371c8244717eb15393195a9fcad84f6de1834dcb02538b5717821b4f02c70b5",
+      "source_version": "47daa20d",
+      "content_hash": "77f7434ae53448d22ca5cff4af82df81c2558d7a3c9affde96bf50125068cd53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:26:54.630Z"
+      "persisted_at": "2026-12-29T06:27:54.748Z"
     },
     "learn-huggingface-liquidai-d1-2b": {
       "learning_id": "learn-huggingface-liquidai-d1-2b",
@@ -266984,9 +266999,9 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "repository": "open-policy-agent-gatekeeper-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ce6ff85d071d7d46df5c7e6fb6f2a4035777eda4edaa654d1ec28716db57598",
+      "content_hash": "5ea4482b25904f19954ff32acec1c2019adfd9fa57c351b7eb837b42bbb18af9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:27:07.812Z"
+      "persisted_at": "2026-12-29T06:29:25.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper-l",
@@ -266996,9 +267011,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-gatekeeper-learnings",
       "repository": "open-policy-agent-gatekeeper-learnings",
       "source_version": "HEAD",
-      "content_hash": "4da09e3ccc404401287210b422f440763f190e6f4a2f5f31e5087c3abf2f4340",
+      "content_hash": "c62cd718cb2e8c6ca8ddbf8660bdda63d5073bddda3af5788b2480787595b158",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:27:08.079Z"
+      "persisted_at": "2026-12-29T06:29:26.102Z"
     },
     "learn-huggingface-tencent-qwen3-8-27b-dspine-b16": {
       "learning_id": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
@@ -278909,8 +278924,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "b5a86530",
-      "content_hash": "8d379de625655ba0620e881c23b7cd96b4f979e14a5ccecf9820133c64ece902",
+      "source_version": "c28ef385",
+      "content_hash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -279053,6 +279068,11 @@
           "number": 16178,
           "title": "[MOD-22255] Add headroom above the memory limit before the query guard stops que",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16383,
+          "title": "[MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279060,7 +279080,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T18:57:26.589Z",
+      "verified_at": "2026-12-29T06:26:44.077Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301045,10 +301065,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "b5a86530",
-      "content_hash": "d87fd016d8c1df571c6798009caa84aa3acf222b3671937509abdb490c6fa503",
+      "source_version": "c28ef385",
+      "content_hash": "bdcedf415a9e80fb5c03bb0ead7745bc4fd97fe0a85d14f87e57353b49ff937e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T18:57:28.037Z"
+      "persisted_at": "2026-12-29T06:26:45.394Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -301057,10 +301077,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "b5a86530",
-      "content_hash": "84968ae0ed3ceff766df0cfbb8e5a1c200de2c00ce4566f45784be7525029d1a",
+      "source_version": "c28ef385",
+      "content_hash": "02a0f8d1f0cb2f553ec90922c7aa0e6acd5990dfd316519acca6c9371122e898",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:57:28.582Z"
+      "persisted_at": "2026-12-29T06:26:45.751Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -333229,9 +333249,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "3063c04c59d1438f73fc311cefdcef2f49e4c5ccd92efefbc72c39b630f75c52",
+      "content_hash": "0f667c5794911efd72e8248a968d103405442a763c8a54aa14f2d1bee0b6e631",
       "domain_letter": "G",
-      "persisted_at": "2026-12-27T18:57:37.509Z"
+      "persisted_at": "2026-12-29T06:29:28.310Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -333241,9 +333261,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f621378c9fa42767d9e6a94477a1d0bae3ac9ad762dca2bb9829dd754c61bb9",
+      "content_hash": "ca5851d853eec920ca7e1f9aadc334d77ce7896714a3a34b3bdc7345bb3937fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T18:57:37.947Z"
+      "persisted_at": "2026-12-29T06:29:28.725Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -588852,13 +588872,13 @@
       "item_id": "candidate_directive-daemon-build-watcher-index-requests-from-file-changes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LNDX-daemon-build-watcher-index-requests-from-file-changes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T4UP-daemon-build-watcher-index-requests-from-file-changes.md",
       "title": "daemon): build watcher index requests from file changes",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c427fd03eb7d275fc18df3291846d7e4659c65c571c35f6089cbceb9d5d7915",
+      "content_hash": "7232f725716808104646b74c21abd13f05cb0eeb70a14c6872eb2f36caba5ec6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T04:03:46.729Z"
+      "persisted_at": "2026-12-29T06:29:34.034Z"
     },
     "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark": {
       "item_id": "candidate_directive-deps-require-volcengine-python-sdk-5-0-65-for-ark",
@@ -595709,6 +595729,110 @@
       "content_hash": "7eb507e3a2360b6242a770df3887e086e5a3b7ce93fdfa2457c064add5b72075",
       "domain_letter": "H",
       "persisted_at": "2026-12-29T06:12:28.688Z"
+    },
+    "rule-16383": {
+      "learning_id": "rule-16383",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16383,
+      "title": "[MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "c28ef385",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:26:44.077Z"
+    },
+    "candidate_directive-mod-21388-add-a-threadsanitizer-job-and-fix-the-mriterator-refcount-ordering": {
+      "item_id": "candidate_directive-mod-21388-add-a-threadsanitizer-job-and-fix-the-mriterator-refcount-ordering",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T02M-mod-21388-add-a-threadsanitizer-job-and-fix-the-mriterator-refcount-ordering.md",
+      "title": "[MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9349108925bd7f60ed872e0e13cb9309409d95946731fc6ce3294a3bc7ff0287",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T06:29:27.839Z"
+    },
+    "rule-16384": {
+      "learning_id": "rule-16384",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16384,
+      "title": "Separation of Status Aggregation From Enforcement Initialization",
+      "source_url": "https://github.com/open-policy-agent/gatekeeper",
+      "source_version": "47daa20d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:27:52.326Z"
+    },
+    "rule-16385": {
+      "learning_id": "rule-16385",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16385,
+      "title": "Control vs Payload Disambiguation in Structured Event Streams",
+      "source_url": "https://github.com/open-policy-agent/gatekeeper",
+      "source_version": "47daa20d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:27:52.326Z"
+    },
+    "rule-16386": {
+      "learning_id": "rule-16386",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16386,
+      "title": "Symmetric Conflict Diffing for Cross-Resource Reconciliation Fan-Out",
+      "source_url": "https://github.com/open-policy-agent/gatekeeper",
+      "source_version": "47daa20d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T06:27:52.326Z"
+    },
+    "candidate_directive-separation-of-status-aggregation-from-enforcement-initialization": {
+      "item_id": "candidate_directive-separation-of-status-aggregation-from-enforcement-initialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SX9N-separation-of-status-aggregation-from-enforcement-initialization.md",
+      "title": "Separation of Status Aggregation From Enforcement Initialization",
+      "repository": "open-policy-agent-gatekeeper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86901712d13896daf3632188c6c4739a8c1c1b77ea65e300b6ad679d6165003e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T06:29:24.206Z"
+    },
+    "candidate_directive-control-vs-payload-disambiguation-in-structured-event-streams": {
+      "item_id": "candidate_directive-control-vs-payload-disambiguation-in-structured-event-streams",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SX9O-control-vs-payload-disambiguation-in-structured-event-streams.md",
+      "title": "Control vs Payload Disambiguation in Structured Event Streams",
+      "repository": "open-policy-agent-gatekeeper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "723bc2c6171341f1b7cc5ecb9d539fded19bdaeccfbe36e1fdb643a29c5b62c4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T06:29:24.685Z"
+    },
+    "candidate_directive-symmetric-conflict-diffing-for-cross-resource-reconciliation-fan-out": {
+      "item_id": "candidate_directive-symmetric-conflict-diffing-for-cross-resource-reconciliation-fan-out",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SX9P-symmetric-conflict-diffing-for-cross-resource-reconciliation-fan-out.md",
+      "title": "Symmetric Conflict Diffing for Cross-Resource Reconciliation Fan-Out",
+      "repository": "open-policy-agent-gatekeeper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e3b1c0d5a5c696cb1a3b5b7fdb62bb9f942344165345fd18fb9aa8c8bc25511",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T06:29:25.160Z"
     }
   },
   "ai-builder-brain": {

@@ -22517,3 +22517,7 @@
 | `CYCLE-20261229-7105` | `2026-12-29T06:12:22.613Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16380` | Yes (`d61b3d4e...`) |
 | `CYCLE-20261229-72XW` | `2026-12-29T06:12:25.124Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16381` | Yes (`475728eb...`) |
 | `CYCLE-20261229-75DN` | `2026-12-29T06:12:28.283Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16382` | Yes (`0900fe7b...`) |
+| `CYCLE-20261229-PI38` | `2026-12-29T06:26:44.564Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16383` | Yes (`82a5cf63...`) |
+| `CYCLE-20261229-QYPT` | `2026-12-29T06:27:52.769Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16384, Rule 16385, Rule 16386` | Yes (`ad19ad12...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T06:28:34.007Z` | `open-policy-agent-gatekeeper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7157132B` [Domain K] | Yes (`b849b6a1...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T06:29:23.479Z` | `open-policy-agent-gatekeeper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-FA393667` [Domain K] | Yes (`25531810...`) |

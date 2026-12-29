@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T06:12:28.296Z",
-  "total_cycles_completed": 21118,
-  "total_learnings_persisted": 21118,
-  "total_rules_promoted": 17717,
+  "last_updated": "2026-12-29T06:27:52.783Z",
+  "total_cycles_completed": 21120,
+  "total_learnings_persisted": 21120,
+  "total_rules_promoted": 17721,
   "history": [
-    {
-      "timestamp": "2026-12-28T02:16:56.539Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-28T02:33:12.017Z",
-      "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-28T02:33:17.609Z",
       "repository": "oven-sh/bun",
@@ -1403,6 +1389,20 @@
       "repository": "genkit-ai/genkit",
       "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T06:26:44.579Z",
+      "repository": "RediSearch/RediSearch",
+      "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T06:27:52.783Z",
+      "repository": "open-policy-agent/gatekeeper",
+      "learningId": "learn-github-open-policy-agent-gatekeeper",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

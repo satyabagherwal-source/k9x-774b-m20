@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T18:57:36.825Z",
+  "timestamp": "2026-12-29T06:29:27.587Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T18:57:36.825Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T06:29:27.587Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from redisearch-redisearch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `b5a86530`  
+> **Source Version**: `c28ef385`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T18:57:24.990Z  
+> **Timestamp**: 2026-12-29T06:26:42.561Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T18:57:24.983Z  
+> **Harvest Timestamp**: 2026-12-29T06:26:42.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6256 stars
+- **Stars / Engagement**: 6257 stars
 
 ---
 
@@ -1988,453 +1988,771 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5a86530` (2026-12-27)
-**Commit Message**: [MOD-22255] Add headroom above the memory limit before the query guard stops queries (#13019)
+### Incident Patch 1: `c6360cf9` (2026-12-28)
+**Commit Message**: [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering (#12824)
 
-* Add configurable headroom to the query memory guard
+* [MOD-21388] Add a ThreadSanitizer nightly job
 
-Queries stopped at a used-memory ratio of exactly 1.0, but a shard that
-evicts (RoR) or has a full Flex RAM tier sits at or slightly above 1.0
-while healthy, so healthy shards failed queries. The threshold is now
-1.0 + search-_query-oom-headroom-pct / 100 (hidden, default 50, 0 to
-1000, settable at runtime, also via FT.CONFIG), shared by the entry
-guard and every in-query checkpoint through QueryMemory_OomThreshold.
+SAN=thread builds the C and C++ code with -fsanitize=thread (Rust stays
+uninstrumented). The nightly flow and manual dispatch run it with the `tsan`
+option, on a Redis built with SANITIZER=thread. It runs test_tsan_hybrid.py,
+which keeps FT.HYBRID coordinator threads busy while indexes are created and
+dropped. Without the MOD-21388 fix it reports RS_dictFind against
+RS_dictAdd/dictGenericDelete; with it, nothing.
 
-A trip logs a warning with the ratio, threshold and check point, at
-most once per 10 s per process.
+Reports triaged as benign or redis-server side are listed in
+tests/memcheck/tsan.supp. The iterator refcount-ordering report is suppressed
+there until its own fix lands.
 
-Flow tests that forced a ratio of exactly 1 now force 2.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* [MOD-21388] Let manual flow-test runs include the ThreadSanitizer job
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* [MOD-21388] Build the TSan job with clang and let TSan disable ASLR in the container
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* [MOD-21388] Release-order the MRIterator refcount decrement
+
+MRIterator_DecreaseRefCount used __ATOMIC_ACQUIRE only. The thread that drops
+the count
+
+**File**: `.github/actions/build-redis/action.yml` (modified, +4/-0)
+```diff
+@@ -130,6 +130,10 @@ runs:
+         # only what's already built); on this fresh, cache-miss checkout
+         # nothing has been built yet, so it must go through `deploy`, which
+         # builds first.
++        # jemalloc is not TSan-clean, and its reports would drown the module's.
++        if [[ "$SAN" == "thread" ]]; then
++          EXTRA+=("MALLOC=libc")
++        fi
+         make PREFIX="$PREFIX" deploy "${EXTRA[@]}" SANITIZER="$SAN"
+ 
+     - name: Verify redis-server runs
+```
+
+**File**: `.github/actions/setup-build-env/action.yml` (modified, +4/-4)
+```diff
+@@ -31,7 +31,7 @@ inputs:
+     required: false
+     default: "false"
+   san:
+-    description: "Sanitizer ('' or 'address'). Gates the LLVM steps and is forwarded to build-redis."
++    description: "Sanitizer ('', 'address' or 'thread'). Gates the LLVM steps and is forwarded to build-redis."
+     required: false
+     default: ""
+ 
+@@ -101,7 +101,7 @@ inputs:
+ 
+   # --- LLVM for sanitizer ------------------------------------------------------
+   sanitizer-setup:
+-    description: "'true' to enable the LLVM install + configure steps (they additionally require san == 'address')."
++    description: "'true' to enable the LLVM install + configure steps (they additionally require san == 'address' or 'thread')."
+     required: false
+     default: "false"
+   llvm-full-config:
+@@ -213,7 +213,7 @@ runs:
+         command: .install/test_deps/install_python_deps.sh $INSTALL_MODE
+ 
+     - name: Install LLVM for sanitizer
+-      if: ${{ inputs.sanitizer-setup == 'true' && inputs.san == 'address' && inputs.image-built != 'true' }}
++      if: ${{ inputs.sanitizer-setup == 'true' && (inputs.san == 'address' || inputs.san == 'thread') && inputs.image-built != 'true' }}
+       env:
+         INSTALL_MODE: ${{ inputs.install-mode }}
+       uses: redislabsdev/redisearch-ci-common/.github/actions/retry-command@v1
+@@ -222,7 +222,7 @@ runs:
+         working_directory: .install
+ 
+     - name: Configure LLVM for sanitizer
+-      if: ${{ inputs.sanitizer-setup == 'true' && inputs.san == 'address' }}
++      if: ${{ inputs.sanitizer-setup == 'true' && (inputs.san == 'address' || inputs.san == 'thread') }}
+       shell: bash -l -eo pipefail {0}
+       env:
+         LLVM_FULL_CONFIG: ${{ inputs.llvm-full-config }}
+```
+
+**File**: `.github/workflows/event-nightly.yml` (modified, +2/-2)
+```diff
+@@ -32,8 +32,8 @@ jobs:
+       # Track unstable so nightly catches upstream Redis breakage; PR/merge
+       # CI uses the latest release.
+       redis-ref: unstable
+-      job-test-config: '{"test": "", "coverage": "", "sanitize": ""}'
+-      options: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && 'unit-tests,coordinator,standalone,rejson,coverage,sanitize' || 'unit-tests,coordinator,standalone,rejson,sanitize' }}
++      job-test-config: '{"test": "", "coverage": "", "sanitize": "", "tsan": "TEST=test_tsan_hybrid.py"}'
++      options: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && 'unit-tests,coordinator,standalone,rejson,coverage,sanitize,tsan' || 'unit-tests,coordinator,standalone,rejson,sanitize,tsan' }}
+       rejson-branch: master
+ 
+   micro-benchmarks:
+```
+
+**File**: `.github/workflows/flow-test.yml` (modified, +12/-7)
+```diff
+@@ -34,7 +34,7 @@ on:
+       options:
+         type: string
+         default: coordinator,standalone,unit-tests,rejson,fail-fast
+-        description: 'Comma-separated list of options: coordinator, standalone, unit-tests, rejson, fail-fast, coverage, sanitize, ubsan, skip-tests'
++        description: 'Comma-separated list of options: coordinator, standalone, unit-tests, rejson, fail-fast, coverage, sanitize, ubsan, tsan, skip-tests'
+       ubsan:
+         description: 'Run selected C/C++ unit tests under alignment UBSan'
+         type: boolean
+@@ -116,6 +116,10 @@ on:
+         type: boolean
+         default: false
+         description: "Run coordinator tests in a separate parallel job per platform"
++      tsan:
++        description: 'Include the ThreadSanitizer job (runs test_tsan_hybrid.py)'
++        type: boolean
++        default: false
+ 
+ jobs:
+   generate-matrix:
+@@ -129,9 +133,10 @@ jobs:
+       include-coverage: ${{ contains(inputs.options, 'coverage') }}
+       include-sanitize: ${{ contains(inputs.options, 'sanitize') }}
+       include-ubsan: ${{ contains(inputs.options, 'ubsan') || inputs.ubsan == true }}
++      include-tsan: ${{ contains(inputs.options, 'tsan') || inputs.tsan == true }}
+       separate-coordinator-job: ${{ inputs.separate-coordinator-job }}
+ 
+-  # Unified test matrix - includes Linux and macOS platforms, plus optional coverage, sanitize, and intel
++  # Unified test matrix - includes Linux and macOS platforms, plus optional coverage, sanitize, tsan, and intel
+   test-matrix:
+     name: ${{ matrix.job-type == 'test' && format('{0} ({1})', matrix.platform, matrix.architecture) || format('{0} ({1})', matrix.job-type, matrix.architecture) }}${{ matrix.test-mode == 'standalone' && ' (Standalone)' || (matrix.test-mode == 'coordinator' && ' (Coordinator-only)' || '') }}
+     needs: [generate-matrix]
+@@ -150,17 +155,17 @@ jobs:
+       platform: ${{ matrix.platform }}
+       architecture: ${{ matrix.architecture }}
+       redis-ref: ${{ inputs.redis-ref }}
+-      rejson: ${{ contains(inputs.options, 'rejson') || inputs.rejson == true }}
++      rejson: ${{ (contains(inputs.options, 'rejson') || inputs.rejson == true) && matrix.job-type != 'tsan' }}
+       rejson-branch: ${{ inputs.rejson-branch }}
+       # skip-tests is explicit: build the selected matrix, but disable every test step
+       # even if another test option is present through defaults or manual input.
+       coordinator: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'coordinator') || inputs.cluster == true) && (matrix.test-mode == 'coordinator' || matrix.test-mode == 'all') }}
+-      standalone: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'standalone') || inputs.standalone == true) && (matrix.test-mode == 'standalone' || matrix.test-mode == 'all') }}
+-      unit-tests: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'unit-tests') || inputs.unit-tests == true) && matrix.test-mode != 'coordinator' }}
++      standalone: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'standalone') || inputs.standalone == true) && (matrix.test-mode == 'standalone' || matrix.test-mode == 'all') && matrix.job-type != 'tsan' }}
++      unit-tests: ${{ !contains(inputs.options, 'skip-tests') && (contains(inputs.options, 'unit-tests') || inputs.unit-tests == true) && matrix.test-mode != 'coordinator' && matrix.job-type != 'tsan' }}
+       rust-unit-tests: ${{ matrix.job-type != 'ubsan' }}
+       unit-test-filter: ${{ matrix.job-type == 'ubsan' && inputs.ubsan-unit-test-filter || '' }}
+-      test-config: ${{ fromJson(inputs.job-test-config || '{}')[matrix.job-type] || inputs.test-config }}
++      test-config: ${{ fromJson(inputs.job-test-config || '{}')[matrix.job-type] || (matrix.job-type == 'tsan' && 'TEST=test_tsan_hybrid.py' || inputs.test-config) }}
+       coverage: ${{ matrix.job-type == 'coverage' }}
+-      san: ${{ matrix.job-type == 'sanitize' && 'address' || matrix.job-type == 'ubsan' && 'alignment' || '' }}
++      san: ${{ matrix.job-type == 'sanitize' && 'address' || matrix.job-type == 'ubsan' && 'alignment' || matrix.job-type == 'tsan' && 'thread' || '' }}
+       fail-fast: ${{ contains(inputs.options, 'fail-fast') || inputs.fail-fast == true }}
+       skip-tests: ${{ contains(inputs.options, 'skip-tests') }}
+```
+
+**File**: `.github/workflows/generate-matrix.yml` (modified, +9/-0)
+```diff
+@@ -30,6 +30,10 @@ on:
+         description: 'Include UBSan C/C++ unit-test job in matrix'
+         type: boolean
+         default: false
++      include-tsan:
++        description: 'Include ThreadSanitizer job in matrix'
++        type: boolean
++        default: false
+       separate-coordinator-job:
+         description: "Run coordinator tests in a separate parallel job per platform"
+         type: boolean
+@@ -137,6 +141,7 @@ jobs:
+           include_coverage = "${{ inputs.include-coverage }}" == "true"
+           include_sanitize = "${{ inputs.include-sanitize }}" == "true"
+           include_ubsan = "${{ inputs.include-ubsan }}" == "true"
++          include_tsan = "${{ inputs.include-tsan }}" == "true"
+           separate_coordinator = "${{ inputs.separate-coordinator-job }}" == "true"
+ 
+           def add_matrix_entries(items, platform, architecture, job_type):
+@@ -198,6 +203,10 @@ jobs:
+           if include_ubsan:
+               add_unit_only_matrix_entry(matrix_items, 'ubuntu:latest', 'x86_64', 'ubsan')
+ 
++          # Add ThreadSanitizer job if requested (only on ubuntu:latest x86_64)
++          if include_tsan:
++              add_matrix_entries(matrix_items, 'ubuntu:latest', 'x86_64', 'tsan')
++
+           # Check if matrix has any jobs
+           has_jobs = len(matrix_items) > 0
+ 
+```
+
+**File**: `.github/workflows/task-test.yml` (modified, +4/-3)
+```diff
+@@ -154,10 +154,11 @@ jobs:
+     container: ${{
+       needs.get-config.outputs.container
+         && fromJSON(
+-          format('{{"image":"{0}","options":"--user root {1} {2}"}}',
++          format('{{"image":"{0}","options":"--user root {1} {2} {3}"}}',
+             needs.build-image.outputs.succeeded == 'true' && needs.build-image.outputs.image || needs.get-config.outputs.container,
+             startsWith(needs.get-config.outputs.container, 'alpine:') && (startsWith(needs.get-config.outputs.env || vars.RUNS_ON || 'ubuntu-latest', 'ubuntu') && '-v /opt:/opt:rw,rshared -v /opt:/__e/node20:ro,rshared -v /opt:/__e/node24:ro,rshared' || '-v /opt/gha-alpine-node:/opt:rw -v /opt/gha-alpine-node:/__e/node20:ro -v /opt/gha-alpine-node:/__e/node24:ro') || '',
+-            startsWith(needs.get-config.outputs.env || vars.RUNS_ON || 'ubuntu-latest', 'ubuntu') && '-v /usr/share/dotnet:/host/usr/share/dotnet -v /usr/local/lib/android:/host/usr/local/lib/android -v /opt/ghc:/host/opt/ghc -v /opt/hostedtoolcache:/host/opt/hostedtoolcache' || '')
++            startsWith(needs.get-config.outputs.env || vars.RUNS_ON || 'ubuntu-latest', 'ubuntu') && '-v /usr/share/dotnet:/host/usr/share/dotnet -v /usr/local/lib/android:/host/usr/local/lib/android -v /opt/ghc:/host/opt/ghc -v /opt/hostedtoolcache:/host/opt/hostedtoolcache' || '',
++            inputs.san == 'thread' && '--security-opt seccomp=unconfined' || '')
+         )
+       || null }}
+ 
+@@ -280,7 +281,7 @@ jobs:
+         # We also remove invalid characters from the name.
+         id: artifact-names
+         env:
+-          SAN_LABEL: ${{ inputs.san == 'address' && 'sanitizer' || '' }}
++          SAN_LABEL: ${{ inputs.san == 'address' && 'sanitizer' || inputs.san == 'thread' && 'tsan' || '' }}
+           COV_LABEL: ${{ inputs.coverage && 'coverage test' || '' }}
+           PLATFORM: ${{ needs.get-config.outputs.container || needs.get-config.outputs.env }}
+           ARCH: ${{ runner.arch }}
+```
+
+**File**: `CMakeLists.txt` (modified, +7/-0)
+```diff
+@@ -201,6 +201,13 @@ if(SAN)
+         message(STATUS "CMAKE_CXX_FLAGS: ${CMAKE_CXX_FLAGS}")
+         message(STATUS "CMAKE_LINKER_FLAGS: ${CMAKE_LINKER_FLAGS}")
+         message(STATUS "CMAKE_SHARED_LINKER_FLAGS: ${CMAKE_SHARED_LINKER_FLAGS}")
++    elseif(SAN STREQUAL "thread")
++        # C/C++ only: the Rust code is not instrumented (that needs nightly -Zsanitizer=thread).
++        set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-omit-frame-pointer -fsanitize=thread")
++        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-omit-frame-pointer -fsanitize=thread")
++        set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -fsanitize=thread")
++        set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fsanitize=thread")
++        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=thread")
+     endif()
+ endif()
+ 
+```
+
+**File**: `build.sh` (modified, +4/-1)
+```diff
+@@ -244,7 +244,8 @@ setup_build_environment() {
+   fi
+ 
+   # Determine Rust toolchain
+-  if [[ -n "$SAN" || "$COV" == "1" || "$RUN_MIRI" == "1" ]]; then
++  # SAN=thread instruments the C/C++ code only, so it keeps the stable Rust toolchain.
++  if [[ "$SAN" == "address" || "$COV" == "1" || "$RUN_MIRI" == "1" ]]; then
+     # For coverage, we use the `nightly` compiler in order to include doc tests in the coverage computation.
+     # See https://github.com/taiki-e/cargo-llvm-cov/issues/2 for more details.
+     echo "Using nightly version: ${NIGHTLY_VERSION}"
+@@ -257,6 +258,8 @@ setup_build_environment() {
+     FLAVOR="debug-asan"
+   elif [[ "$SAN" == "alignment" ]]; then
+     FLAVOR="debug-alignment"
++  elif [[ "$SAN" == "thread" ]]; then
++    FLAVOR="debug-tsan"
+   elif [[ "$RUN_MIRI" == "1" ]]; then
+     FLAVOR="debug-miri"
+   elif [[ "$DEBUG" == "1" ]]; then
+```
+
+---
+
+### Incident Patch 2: `6b734f33` (2026-12-28)
+**Commit Message**: [MOD-22316] Fix a shard crash when an index is dropped while Flex writes its keys to flash (#13065)
+
+* Keep DocIdMeta save and load safe when an index is dropped concurrently
+
+On Flex, the server saves and loads key metadata on its I/O threads, for
+example while it writes a hash to flash. The DocIdMeta callbacks checked each
+entry against specIdDict_g, which the main thread changes on FT.CREATE and
+FT.DROPINDEX. Two problems followed:
+
+- The save counted the live entries and then wrote them in a second pass. An
+  index dropped between the passes left the count promising an entry that was
+  never written, so the key could not be read back and the shard aborted.
+- Even a lookup in specIdDict_g can step its incremental rehash, so a read from
+  an I/O thread could race with the main thread's writes.
+
+specIdDict_g is replaced by a small Rust registry behind a mutex, safe to use
+from any thread, with fork handlers so a fork child never inherits the lock
+held by another thread. The save now decides once which entries are live
+before writing the count.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* Drop trip logging and trim tests for the query OOM headroom
+* Give a fork child a copy of the spec-id registry instead of unlocking it
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The regist
 
-* Register the query OOM headroom only as a Redis config
-
-New configs get no legacy FT.CONFIG alias. Drop the _QUERY_OOM_HEADROOM_PCT
-FT.CONFIG name, its legacy setter and getter, and move its pytest coverage to
-the config-only numeric table, which also checks that the legacy name is
-rejected.
-
-Co-Auth
-
-**File**: `src/config.c` (modified, +32/-0)
+**File**: `src/doc_id_meta.c` (modified, +31/-28)
 ```diff
-@@ -29,6 +29,7 @@
- #include "gc/gc.h"
- #include "obfuscation/hidden.h"
- #include "query_error_ffi.h"
-+#include "query_memory.h"
- #include "query_types.h"
- #include "result_processor.h"
- #include "rmutil/rm_assert.h"
-@@ -188,6 +189,19 @@ static int set_uint_numeric_config(const char *name, long long val,
-   return REDISMODULE_OK;
- }
+@@ -15,6 +15,7 @@
  
-+// search-_query-oom-headroom-pct and search-_query-oom-process-mem-pct
-+static int set_query_oom_pct(const char *name, long long val, void *privdata,
-+                             RedisModuleString **err) {
-+  REDISMODULE_NOT_USED(name);
-+  REDISMODULE_NOT_USED(err);
-+  // Atomic so a reader on another thread never sees a torn value.
-+  __atomic_store_n((uint32_t *)privdata, (uint32_t)val, __ATOMIC_RELAXED);
-+  // From the cached limits: the Redis limits may be mid CONFIG SET (see
-+  // QueryMemory_RecomputeOomThreshold).
-+  QueryMemory_RecomputeOomThreshold();
-+  return REDISMODULE_OK;
-+}
-+
- // Preserve the accepted range of settings whose storage narrowed from long long.
- static uint32_t clampUint32Config(const char *name, long long val) {
-   if (val > UINT32_MAX) {
-@@ -2624,6 +2638,24 @@ int RegisterModuleConfig_Local(RedisModuleCtx *ctx) {
-     )
-   )
- 
-+  RM_TRY(
-+    RedisModule_RegisterNumericConfig(
-+      ctx, "search-_query-oom-headroom-pct", DEFAULT_QUERY_OOM_HEADROOM_PCT,
-+      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
-+      0, MAX_QUERY_OOM_HEADROOM_PCT, get_uint_numeric_config, set_query_oom_pct, NULL,
-+      (void *)&(RSGlobalConfig.queryOomHeadroomPct)
-+    )
-+  )
-+
-+  RM_TRY(
-+    RedisModule_RegisterNumericConfig(
-+      ctx, "search-_query-oom-process-mem-pct", DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,
-+      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
-+      1, 100, get_uint_numeric_config, set_query_oom_pct, NULL,
-+      (void *)&(RSGlobalConfig.queryOomProcessMemPct)
-+    )
-+  )
-+
-   RM_TRY(
-     RedisModule_RegisterNumericConfig(
-       ctx, "search-indexer-yield-every-ops", DEFAULT_INDEXER_YIELD_EVERY_OPS,
-```
-
-**File**: `src/config.h` (modified, +15/-0)
-```diff
-@@ -239,6 +239,11 @@ typedef struct {
-   // Set how much time after OOM is detected we should wait to enable the resource manager to
-   // allocate more memory. In Flex, how much time after OOM is detected to enable some RAM to be recovered
-   uint32_t bgIndexingOomPauseTimeBeforeRetry;
-+  // Percent above a full memory limit at which queries are stopped for OOM.
-+  uint32_t queryOomHeadroomPct;
-+  // Percent of the Redis Enterprise per-node process memory cap (`max-process-mem`) at which
-+  // queries are stopped for OOM.
-+  uint32_t queryOomProcessMemPct;
-   // Minimum delay before checking trimming state after slot migration (in milliseconds)
-   uint32_t minTrimDelayMS;
-   // Maximum delay before enabling trimming after slot migration (in milliseconds)
-@@ -460,6 +465,14 @@ static_assert(MAX_GC_THREADS <= UINT8_MAX, "search-gc-threads is kept in a byte"
- #define BM25STD_TANH_FACTOR_MAX 10000
- #define BM25STD_TANH_FACTOR_MIN 1
- #define DEFAULT_BG_OOM_PAUSE_TIME_BEFOR_RETRY 5
-+// A shard that evicts (RoF: whose RAM tier is full) sits at or slightly above a ratio of 1.0 while
-+// healthy, so a query guard at exactly 1.0 fails queries on healthy shards.
-+#define DEFAULT_QUERY_OOM_HEADROOM_PCT 50
-+// 11x the limit: far past it the process is gone before the guard matters, so this is "off".
-+#define MAX_QUERY_OOM_HEADROOM_PCT 1000
-+// Redis Enterprise sets max-process-mem to what the node can give the shard while keeping its own
-+// reserve back, so queries stop at the cap itself. Lower it to stop earlier.
-+#define DEFAULT_QUERY_OOM_PROCESS_MEM_PCT 100
- #define DEFAULT_INDEXER_YIELD_EVERY_OPS 1000
- #define DEFAULT_BG_INDEX_SLEEP_DURATION_US 1
- #define DEFAULT_SHARD_WINDOW_RATIO 1.0
-@@ -541,6 +554,8 @@ static_assert(DISK_ASYNC_READ_POOL_SIZE_MAX * DISK_ASYNC_READ_QUEUE_FACTOR_MAX <
-     .indexingMemoryLimit = DEFAULT_INDEXING_MEMORY_LIMIT,                      \
-     .requestConfigParams.BM25STD_TanhFactor = DEFAULT_BM25STD_TANH_FACTOR,     \
-     .bgIndexingOomPauseTimeBeforeRetry = DEFAULT_BG_OOM_PAUSE_TIME_BEFOR_RETRY,\
-+    .queryOomHeadroomPct = DEFAULT_QUERY_OOM_HEADROOM_PCT,                     \
-+    .queryOomProcessMemPct = DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,                \
-     .indexerYieldEveryOpsWhileLoading = DEFAULT_INDEXER_YIELD_EVERY_OPS,       \
-     .bgIndexingSleepDurationMicroseconds = DEFAULT_BG_INDEX_SLEEP_DURATION_US, \
-     .requestConfigParams.oomPolicy = DEFAULT_OOM_POLICY,                       \
-```
-
-**File**: `src/debug_commands.c` (modified, +17/-1)
-```diff
-@@ -3831,6 +3831,9 @@ DEBUG_COMMAND(VecSimMockTimeout) {
-  *   RESET                 - undo all of the above; the only way back to the defaults.
-  *   STATUS                - [ratio, <r>, at_call, <n>, checkpoint_calls, <n>, read_interval, <n>,
-  *                            raw_ratio, <the server's real ratio, or null without the memory API>]
-+ *   OOM_THRESHOLD         - [threshold, <t>, ram_limit, <n>, process_mem_limit, <n>]: the cached
-+ *                           ratio at which queries stop and the Redis limits it was computed from
-+ *                           (0 means not set). Not affected by RATIO.
-  * ON_OOM IGNORE still disables the checkpoints and the entry guard.
-  */
- DEBUG_COMMAND(MemoryPressure) {
-@@ -3841,10 +3844,23 @@ DEBUG_COMMAND(MemoryPressure) {
-     return RedisModule_WrongArity(ctx);
-   }
-   const char *op = RedisModule_StringPtrLen(argv[2], NULL);
--  if (!strcasecmp("RESET", op) || !strcasecmp("STATUS", op)) {
-+  if (!strcasecmp("RESET", op) || !strcasecmp("STATUS", op) ||
-+      !strcasecmp("OOM_THRESHOLD", op)) {
-     if (argc != 3) {
-       return RedisModule_WrongArity(ctx);
-     }
-+    if (!strcasecmp("OOM_THRESHOLD", op)) {
-+      uint64_t ramLimit, processMemLimit;
-+      QueryMemory_GetOomLimits(&ramLimit, &processMemLimit);
-+      RedisModule_ReplyWithArray(ctx, 6);
-+      RedisModule_ReplyWithSimpleString(ctx, "threshold");
-+      RedisModule_ReplyWithDouble(ctx, QueryMemory_GetOomThreshold());
-+      RedisModule_ReplyWithSimpleString(ctx, "ram_limit");
-+      RedisModule_ReplyWithLongLong(ctx, (long long)ramLimit);
-+      RedisModule_ReplyWithSimpleString(ctx, "process_mem_limit");
-+      RedisModule_ReplyWithLongLong(ctx, (long long)processMemLimit);
-+      return REDISMODULE_OK;
-+    }
-     if (!strcasecmp("RESET", op)) {
-       QueryMemory_ResetFakePressure();
-       return RedisModule_ReplyWithSimpleString(ctx, "OK");
-```
-
-**File**: `src/module.c` (modified, +3/-2)
-```diff
-@@ -238,10 +238,10 @@ static inline bool checkEnterpriseACL(RedisModuleCtx *ctx, IndexSpec *sp) {
- static inline bool estimateOOM(void) {
-   const float forcedRatio = QueryMemory_GetForcedRatio();
-   if (forcedRatio >= 0) {
--    return forcedRatio >= REDIS_MEMORY_OOM_RATIO;
-+    return QueryMemory_RatioIsOom(forcedRatio);
-   }
-   // Queries build their results in RAM, and this is the ratio the in-query checkpoints read.
--  return RedisMemory_GetUsedMemoryRatioEstimate() >= REDIS_MEMORY_OOM_RATIO;
-+  return QueryMemory_RatioIsOom(RedisMemory_GetUsedMemoryRatioEstimate());
- }
- 
- // OOM guardrail for queries function
-@@ -3791,6 +3791,7 @@ static int RediSearch_InitModuleConfig(RedisModuleCtx *ctx, RedisModuleString **
-     RedisModule_Log(ctx, "warning", "Could not run RedisModule_LoadConfigs(ctx)");
-     return REDISMODULE_ERR;
-   }
-+  QueryMemory_UpdateOomThreshold();
-   return REDISMODULE_OK;
- }
- 
-```
-
-**File**: `src/notifications.c` (modified, +13/-0)
-```diff
-@@ -17,6 +17,8 @@
- 
- #include "config.h"
- #include "notifications.h"
-+#include "query_memory.h"
-+#include "util/redis_mem_info.h"
- #include "disk_events.h"
- #include "doc_id_meta.h"
  #include "spec.h"
-@@ -677,8 +679,10 @@ void ConfigChangedCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t e
-     return;
-   }
-   RedisModuleConfigChangeV1 *ei = data;
-+  bool queryOomLimitChanged = false;
-   for (unsigned int i = 0; i < ei->num_changes; i++) {
-     const char *conf = ei->config_names[i];
-+    queryOomLimitChanged |= RedisMemory_IsRatioLimitConfig(conf);
-     if (!strcmp(conf, HIDE_USER_DATA_FROM_LOGS)) {
-       onUpdatedHideUserDataFromLogs(ctx);
-     }
-@@ -687,6 +691,9 @@ void ConfigChangedCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t e
-       onUpdatedLogLevel(ctx);
-     }
-   }
-+  if (queryOomLimitChanged) {
-+    QueryMemory_UpdateOomThreshold();
-+  }
+ #include "indexes.h"
++#include "spec_id_registry_ffi.h"
+ #include "rdb.h"
+ #include "rmutil/rm_assert.h"
+ #include "rmalloc.h"
+@@ -81,19 +82,16 @@ static void docIdMetaDictPut(dict *specIdToEntry, uint64_t specId, uint64_t docI
+ // SpecId lookup in global spec dictionary
+ ///////////////////////////////////////////////////////////////////////////////////////////////
+ 
+-// Find an IndexSpec in specIdDict_g by specId.
+-// Uses O(1) dict lookup by specId (unique incarnation ID).
+-// Returns the IndexSpec pointer if found, or NULL otherwise.
++// Returns the IndexSpec registered under `specId` (a unique incarnation ID), or NULL.
+ static inline IndexSpec *findSpecBySpecId(uint64_t specId) {
+-  StrongRef global_ref = dictFetchRef(specIdDict_g, SPECID_TO_KEY(specId));
++  StrongRef global_ref = {SpecIdRegistry_Get(specId)};
+   return StrongRef_Get(global_ref);
  }
  
- // Set when a subkey subscription attempt has been made and rejected. Stays false until an
-@@ -834,6 +841,8 @@ void RoleChangeCallback(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t sube
-     Indexes_SetTempSpecsTimers(TimerOp_Del);
-     break;
-   }
-+  // A replica ignores maxmemory, which changes the denominator of the memory ratio.
-+  QueryMemory_UpdateOomThreshold();
+-// Check whether specIdDict_g still contains this specId.
+-// Uses O(1) dict lookup by specId (unique incarnation ID).
+-// Returns true if the spec is still registered, false otherwise.
++// The RDB callbacks run on server I/O threads when the server persists keys to flash; the
++// spec-id registry is safe to read there.
+ static inline bool isSpecValid(uint64_t specId) {
+-  return dictFetchValue(specIdDict_g, SPECID_TO_KEY(specId)) != NULL;
++  return SpecIdRegistry_Contains(specId);
  }
  
- void Initialize_RoleChangeNotifications(RedisModuleCtx *ctx) {
-@@ -873,6 +882,8 @@ void RDB_LoadingEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subeve
-     workersThreadPool_OnEventStart();
-     RedisModule_Log(RSDummyContext, "notice", "LOAD start source=%s sst=%s disk=%s", source,
-                     useSst ? "true" : "false", useSst ? "reuse-from-SST" : "rebuild-from-keyspace");
-+    // Redis Enterprise gives maxmemory a loading grace (see QueryMemory_UpdateOomThreshold).
-+    QueryMemory_UpdateOomThreshold();
-     break;
+ // The meta value stored on a key is a `dict*` (specId -> DocIdMetaEntry*) cast to `uint64_t`.
+@@ -278,7 +276,7 @@ static int docIdMetaRDBLoad(RedisModuleIO *rdb, uint64_t *meta, int encver) {
+     // While persistence is in progress, drain the bytes but do not attach.
+     if (forgetDocIDMetadata) continue;
+ 
+-    // Skip entries belonging to indexes that are no longer in specIdDict_g (O(1) lookup).
++    // Skip entries belonging to indexes that are no longer registered.
+     // Entries are keyed by the specIds of the process that saved the key. Those match this
+     // process's indexes only after an SST load, where each index keeps its saved specId
+     // (see IndexSpec_RdbLoad). A key imported by slot migration would carry the source
+@@ -320,36 +318,41 @@ static void docIdMetaRDBSave(RedisModuleIO *rdb, void *value, uint64_t *meta) {
+ 
+   dict *specIdToEntry = (dict *)*meta;
+ 
+-  // First pass: count the entries worth saving.
+-  size_t validEntries = 0;
++  // Decide which entries are live once, before writing the count: an index dropped between a
++  // counting pass and a writing pass would leave the count promising an entry that never follows.
++  typedef struct {
++    uint64_t specId;
++    DocIdMetaEntry entry;
++  } SavedEntry;
++  SavedEntry stackEntries[8];
++  const size_t capacity = dictSize(specIdToEntry);
++  SavedEntry *live = capacity <= sizeof(stackEntries) / sizeof(stackEntries[0])
++                         ? stackEntries
++                         : rm_malloc(capacity * sizeof(*live));
++  size_t numLive = 0;
+   dictIterator *iter = dictGetIterator(specIdToEntry);
+   dictEntry *de;
+   while ((de = dictNext(iter))) {
+     if (!docIdMetaEntryIsStale(de)) {
+-      validEntries++;
++      RS_ASSERT(numLive < capacity);
++      live[numLive].specId = KEY_TO_SPECID(dictGetKey(de));
++      live[numLive].entry = *(const DocIdMetaEntry *)dictGetVal(de);
++      numLive++;
+     }
    }
-   case REDISMODULE_SUBEVENT_LOADING_SST_START:
-@@ -894,13 +905,15 @@ void RDB_LoadingEvent(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subeve
-     Indexes_EndLoading();
-     RedisModule_Log(RSDummyContext, "notice", "LOAD end disk=%s ok=true",
-                     finishSst ? "reuse-from-SST" : "rebuild-from-keyspace");
-+    QueryMemory_UpdateOomThreshold();
-     break;
+   dictReleaseIterator(iter);
+ 
+-  // Save entry count. Version is handled by encver in the KeyMeta API.
+-  RedisModule_SaveUnsigned(rdb, validEntries);
+-
+-  if (validEntries == 0) {
+-    return;
++  // Version is handled by encver in the KeyMeta API; this is the layout docIdMetaRDBLoad reads.
++  RedisModule_SaveUnsigned(rdb, numLive);
++  for (size_t i = 0; i < numLive; i++) {
++    RedisModule_SaveUnsigned(rdb, live[i].specId);
++    RedisModule_SaveUnsigned(rdb, live[i].entry.docId);
++    RedisModule_SaveUnsigned(rdb, live[i].entry.docLen);
    }
-   case REDISMODULE_SUBEVENT_LOADING_FAILED:
-     DiskEvents_LoadingFailed(ctx);
-     workersThreadPool_OnEventEnd(true);
-     Indexes_EndLoading();
-     RedisModule_Log(RSDummyContext, "notice", "LOAD end ok=false");
-+    QueryMemory_UpdateOomThreshold();
-     break;
-   default:
-     RS_LOG_ASSERT_FMT(0, "Unknown sub-event %llu", (unsigned long long)subevent);
+ 
+-  // Second pass: save the live entries, in the layout docIdMetaRDBLoad reads for this version.
+-  iter = dictGetIterator(specIdToEntry);
+-  while ((de = dictNext(iter))) {
+-    if (docIdMetaEntryIsStale(de)) {
+-      continue;
+-    }
+-    const DocIdMetaEntry *entry = dictGetVal(de);
+-    RedisModule_SaveUnsigned(rdb, KEY_TO_SPECID(dictGetKey(de)));
+-    RedisModule_SaveUnsigned(rdb, entry->docId);
+-    RedisModule_SaveUnsigned(rdb, entry->docLen);
++  if (live != stackEntries) {
++    rm_free(live);
+   }
+-  dictReleaseIterator(iter);
+ }
+ 
+ bool DocIdMeta_Init(RedisModuleCtx *ctx) {
 ```
 
-**File**: `src/query_memory.c` (modified, +66/-1)
+**File**: `src/indexes.c` (modified, +26/-27)
 ```diff
-@@ -12,13 +12,21 @@
- #include <stdatomic.h>
+@@ -9,7 +9,7 @@
  
- #include "config.h"
-+#include "module.h"
- #include "query_error_ffi.h"
- #include "redismodule.h"
-+#include "search_disk.h"
- #include "util/redis_mem_info.h"
+ // indexes.c -- the global index registry and keyspace dispatch.
+ //
+-// Owns the global spec dictionaries (specDict_g / specIdDict_g) and everything
++// Owns the global index registry (specDict_g and the spec-id registry) and everything
+ // that operates over them: RDB load/save, propagation, the
+ // Indexes_*MatchingWithSchemaRules keyspace-notification dispatch, the RDB-load
+ // lifecycle events, and replica-side SST replication completion/abort.
+@@ -49,6 +49,7 @@
+ #include "rules.h"
+ #include "doc_types.h"
+ #include "doc_id_meta.h"
++#include "spec_id_registry_ffi.h"
+ #include "rdb.h"
+ #include "info/global_stats.h"
+ #include "info/info_redis/threads/current_thread.h"
+@@ -76,10 +77,9 @@
+ #include "util/arr/arr.h"
+ #include "rs_wall_clock.h"
  
- RS_Atomic(uint32_t) QueryMemory_ratioReadInterval = QUERY_MEMORY_RATIO_READ_INTERVAL;
- RS_Atomic(uint32_t) QueryMemory_pressureArmed = 0;
- static _Atomic(float) forcedRatio = -1;
-+// The ratio at which queries stop, over the denominator of the used-memory ratio estimate. Starts
-+// at the default headroom, which is also the answer when no limit is known.
-+static _Atomic(float) oomThreshold = 1.0f + DEFAULT_QUERY_OOM_HEADROOM_PCT / 100.0f;
-+// The limits oomThreshold was computed from, kept for FT.DEBUG.
-+static _Atomic(uint64_t) cachedRamLimit = 0;
-+static _Atomic(uint64_t) cachedProcessMemLimit = 0;
- static _Atomic(uint64_t) pressureAtCall = 0;
- static _Atomic(uint64_t) checkpointCalls = 0;
+-// The global index registry, keyed by name and by spec id. Other translation
+-// units read these as externs (declared in indexes.h).
++// The global index registry by name. Other translation units read it as an
++// extern (declared in indexes.h).
+ dict *specDict_g = NULL;
+-dict *specIdDict_g = NULL;
  
-@@ -70,6 +78,63 @@ static bool isPressureAtThisCall(void) {
-   return atomic_fetch_add_explicit(&checkpointCalls, 1, memory_order_relaxed) + 1 == at;
+ // Legacy (pre-RDB-event) spec staging dictionaries are defined in spec.c.
+ extern dict *legacySpecDict;
+@@ -140,18 +140,10 @@ IndexSpec *Indexes_CreateNewSpec(RedisModuleCtx *ctx, RedisModuleString **argv,
+   // mid-window. No-op when no window is open, or for a memory-only spec.
+   quiesceSpecIfWindowOpen(sp);
+ 
+-  // Add the spec to the global spec dictionaries (by name and by specId)
+-  if (dictAdd(specDict_g, (void *)sp->specName, spec_ref.rm) != DICT_OK) {
+-    RedisModule_Log(ctx, "warning", "Failed adding index to global dictionary");
+-    StrongRef_Release(spec_ref);
+-    RS_ABORT("dictAdd shouldn't fail here - index shouldn't exists in the dictionary");
+-    return NULL;
+-  }
+-  if (dictAdd(specIdDict_g, (void *)(uintptr_t)sp->specId, spec_ref.rm) != DICT_OK) {
+-    dictDelete(specDict_g, sp->specName);
+-    RedisModule_Log(ctx, "warning", "Failed adding index to global spec ID dictionary");
++  if (!Indexes_RegisterSpec(spec_ref)) {
++    RedisModule_Log(ctx, "warning", "Failed adding index to the global registry");
+     StrongRef_Release(spec_ref);
+-    RS_ABORT("dictAdd shouldn't fail here - index shouldn't exists in the dictionary");
++    RS_ABORT("registration shouldn't fail here - the index name and spec id are new");
+     return NULL;
+   }
+ 
+@@ -163,11 +155,21 @@ IndexSpec *Indexes_CreateNewSpec(RedisModuleCtx *ctx, RedisModuleString **argv,
+   return sp;
  }
  
-+float QueryMemory_ComputeOomThreshold(uint64_t ramLimit, uint64_t processMemLimit,
-+                                      uint32_t headroomPct, uint32_t processMemPct) {
-+  // Computed in doubles and rounded to float once, so 18% gives exactly 1.18f.
-+  const double headroom = 1.0 + headroomPct / 100.0;
-+  const double share = processMemPct / 100.0;
-+  if (processMemLimit == 0) {
-+    // Redis divides by ramLimit (or by nothing, and the estimate is 0).
-+    return (float)headroom;
++bool Indexes_RegisterSpec(StrongRef spec_ref) {
++  IndexSpec *sp = StrongRef_Get(spec_ref);
++  if (dictAdd(specDict_g, (void *)sp->specName, spec_ref.rm) != DICT_OK) {
++    return false;
 +  }
-+  if (ramLimit == 0 || processMemLimit < ramLimit) {
-+    // Redis divides by processMemLimit. A set ramLimit is above it, so its headroom never binds.
-+    return (float)share;
++  if (!SpecIdRegistry_Insert(sp->specId, spec_ref.rm)) {
++    dictDelete(specDict_g, sp->specName);
++    return false;
 +  }
-+  // Redis divides by ramLimit: the headroom, but never past the share of processMemLimit.
-+  return (float)fmin(headroom, share * (double)processMemLimit / (double)ramLimit);
++  return true;
 +}
 +
-+void QueryMemory_SetOomThreshold(float threshold) {
-+  atomic_store_explicit(&oomThreshold, threshold, memory_order_relaxed);
-+}
-+
-+float QueryMemory_GetOomThreshold(void) {
-+  return atomic_load_explicit(&oomThreshold, memory_order_relaxed);
-+}
-+
-+void QueryMemory_GetOomLimits(uint64_t* ramLimit, uint64_t* processMemLimit) {
-+  *ramLimit = atomic_load_explicit(&cachedRamLimit, memory_order_relaxed);
-+  *processMemLimit = atomic_load_explicit(&cachedProcessMemLimit, memory_order_relaxed);
-+}
-+
-+void QueryMemory_RecomputeOomThreshold(void) {
-+  // Atomic because CONFIG SET on the main thread writes them while queries read the threshold.
-+  const uint32_t headroomPct =
-+      __atomic_load_n(&RSGlobalConfig.queryOomHeadroomPct, __ATOMIC_RELAXED);
-+  const uint32_t processMemPct =
-+      __atomic_load_n(&RSGlobalConfig.queryOomProcessMemPct, __ATOMIC_RELAXED);
-+  uint64_t ramLimit, processMemLimit;
-+  QueryMemory_GetOomLimits(&ramLimit, &processMemLimit);
-+  QueryMemory_SetOomThreshold(
-+      QueryMemory_ComputeOomThreshold(ramLimit, processMemLimit, headroomPct, processMemPct));
-+}
-+
-+void QueryMemory_UpdateOomThreshold(void) {
-+  if (!RSDummyContext) {
-+    return;
-+  }
-+  const RedisMemoryLimits limits =
-+      RedisMemory_GetRatioLimits(RSDummyContext, SearchDisk_IsEnabled());
-+  atomic_store_explicit(&cachedRamLimit, limits.ram, memory_order_relaxed);
-+  atomic_store_explicit(&cachedProcessMemLimit, limits.processMem, memory_order_relaxed);
-+  QueryMemory_RecomputeOomThreshold();
-+}
-+
-+bool QueryMemory_RatioIsOom(float ratio) {
-+  return ratio >= QueryMemory_GetOomThreshold();
-+}
-+
- static float readRatio(void) {
-   const float forced = QueryMemory_GetForcedRatio();
-   return forced >= 0 ? forced : RedisMemory_GetUsedMemoryRatioEstimate();
-@@ -84,7 +149,7 @@ static bool oomPolicyIsIgnore(void) {
+ // For testing purposes only
+ void Spec_AddToDict(RefManager *rm) {
+-  IndexSpec *spec = ((IndexSpec *)__RefManager_Get_Object(rm));
+-  dictAdd(specDict_g, (void *)spec->specName, (void *)rm);
+-  dictAdd(specIdDict_g, (void *)(uintptr_t)spec->specId, (void *)rm);
++  RS_ASSERT_ALWAYS(Indexes_RegisterSpec((StrongRef){rm}));
+ }
  
- // The memory read of a checkpoint: requests the memory stop under pressure.
- static bool memoryStops(QueryRequestLimits *limits, bool forcedPressure) {
--  if (oomPolicyIsIgnore() || !(forcedPressure || readRatio() >= REDIS_MEMORY_OOM_RATIO)) {
-+  if (oomPolicyIsIgnore() || !(forcedPressure || QueryMemory_RatioIsOom(readRatio()))) {
-     return false;
-   }
-   if (limits) {
+ // Assumes this is called from the main thread with no competing threads.
+@@ -183,7 +185,7 @@ void Indexes_RemoveSpecFromGlobals(StrongRef spec_ref, bool removeActive) {
+   SearchDisk_CloseSpec(RSDummyContext, spec, false);
+   // Remove spec from the global index registry (by name and by specId)
+   dictDelete(specDict_g, spec->specName);
+-  dictDelete(specIdDict_g, (void *)(uintptr_t)spec->specId);
++  SpecIdRegistry_Remove(spec->specId);
+ 
+   // Unwind the spec's remaining global state and consume the reference.
+   IndexSpec_Unlink(spec_ref, removeActive);
+@@ -295,7 +297,7 @@ static IndexSpec *Indexes_LoadSpecFromRdb(RedisModuleIO *rdb, int encver, bool u
+   // An SST load adopts the saved specId. The load drops every spec first and one
+   // process never saves two specs under the same id, so a clash means a corrupt
+   // RDB. Loading anyway would point the keys' DocIdMeta at the wrong index.
+-  if (!sp->isDuplicate && dictFetchValue(specIdDict_g, (void *)(uintptr_t)sp->specId) != NULL) {
++  if (!sp->isDuplicate && SpecIdRegistry_Contains(sp->specId)) {
+     QueryError_SetError(status, QUERY_ERROR_CODE_PARSE_ARGS, "Saved index id is already in use");
+     IndexSpec_RdbLoadDiscard(sp->own_ref);
+     return NULL;
+@@ -354,8 +356,8 @@ int Indexes_RdbLoad(RedisModuleIO *rdb, int encver, int when) {
+ }
+ 
+ // Finalize a spec loaded from RDB: detect a name collision against the registry,
+-// then either discard the duplicate or publish the spec into specDict_g/
+-// specIdDict_g and start its GC. Owns the registry writes for the load path.
++// then either discard the duplicate or publish the spec into specDict_g and
++// the spec-id registry and start its GC. Owns the registry writes for the load path.
+ int Indexes_StoreSpecAfterRdbLoad(IndexSpec *sp) {
+   if (!sp) {
+     addPendingIndexDrop();
+@@ -400,8 +402,8 @@ int Indexes_St
 ```
 
-**File**: `src/query_memory.h` (modified, +43/-2)
+**File**: `src/indexes.h` (modified, +13/-6)
 ```diff
-@@ -28,7 +28,7 @@ extern "C" {
-  * memory on every call and ignores the checkpoint counter and AT_CALL.
-  *
-  * Returns true when the query should stop: a memory stop was already
-- * requested, or this call found memory at or above REDIS_MEMORY_OOM_RATIO, in which case it
-+ * requested, or this call found memory at or above the OOM threshold, in which case it
-  * requests a memory stop first. Memory is read when the request's memory.counter reaches
-  * QUERY_MEMORY_RATIO_READ_INTERVAL, so calls from all sites of a request add up; the read resets
-  * it. The other calls only read the request's flags. `limits` must not be NULL.
-@@ -79,11 +79,52 @@ static inline bool QueryMemory_Checkpoint(QueryRequestLimits *limits) {
-   return QueryMemory_ReadAndReset(limits, false);
- }
+@@ -11,8 +11,8 @@
+ 
+ // indexes.h -- the global index registry and keyspace dispatch API.
+ //
+-// Owns the global spec dictionaries (specDict_g / specIdDict_g), defined in
+-// indexes.c and declared here. The shared SpecOp* / TimerOp types live in
++// Owns the global index registry: specDict_g, defined in indexes.c and declared
++// here, and the spec-id registry. The shared SpecOp* / TimerOp types live in
+ // spec.h, which this header includes.
+ 
+ #include "spec.h"
+@@ -21,9 +21,9 @@
+ extern "C" {
+ #endif
+ 
+-// The global index registry, keyed by name and by spec id (defined in indexes.c).
++// The global index registry by name (defined in indexes.c). The spec-id registry
++// (spec_id_registry_ffi.h) maps each specId to the same RefManager*.
+ extern dict *specDict_g;
+-extern dict *specIdDict_g;  // Maps specId (uint64_t) -> RefManager* (same as specDict_g values)
+ 
+ //---------------------------------------------------------------------------------------------
+ 
+@@ -37,13 +37,20 @@ extern dict *specIdDict_g;  // Maps specId (uint64_t) -> RefManager* (same as sp
+ IndexSpec *Indexes_CreateNewSpec(RedisModuleCtx *ctx, RedisModuleString **argv, int argc,
+                              QueryError *status);
  
 +/**
-+ * Whether `ratio`, the used-memory ratio estimate, is out of memory: at or above the cached OOM
-+ * threshold (see QueryMemory_ComputeOomThreshold). Any thread.
++ * Add the spec to the global registry (specDict_g and the spec-id registry), or to neither:
++ * returns false, leaving both unchanged, if its name or spec id is already registered. On
++ * success the registry owns the reference passed in, until Indexes_RemoveSpecFromGlobals.
 + */
-+bool QueryMemory_RatioIsOom(float ratio);
++bool Indexes_RegisterSpec(StrongRef spec_ref);
 +
-+/**
-+ * The ratio at which queries stop. `ramLimit` is maxmemory, or bigredis-max-ram on Flex, and
-+ * `processMemLimit` is max-process-mem, the per-node cap Redis Enterprise sets; 0 means not set.
-+ * Queries stop at the smaller of `ramLimit` * (1 + `headroomPct` / 100) and `processMemLimit` *
-+ * `processMemPct` / 100, expressed as a ratio over the denominator Redis uses for the used-memory
-+ * ratio estimate: the smaller of the two that is set. With neither set the estimate is 0, and the
-+ * result is 1 + `headroomPct` / 100. Pure.
-+ */
-+float QueryMemory_ComputeOomThreshold(uint64_t ramLimit, uint64_t processMemLimit,
-+                                      uint32_t headroomPct, uint32_t processMemPct);
-+
-+/**
-+ * Reads the Redis limits (RedisMemory_GetRatioLimits), caches them, and recomputes the OOM
-+ * threshold. Main thread only; called on load and on config, role and loading changes. Redis
-+ * refreshes its own denominator for the role, loading and importing on its next cron tick, so the
-+ * two can disagree until then.
-+ */
-+void QueryMemory_UpdateOomThreshold(void);
-+
-+/**
-+ * Recomputes the OOM threshold from the cached limits, for the query OOM config setters: a
-+ * CONFIG SET that fails rolls back with no config change event, so they must not read Redis.
-+ * Main thread only.
-+ */
-+void QueryMemory_RecomputeOomThreshold(void);
-+
-+/** Overrides the cached OOM threshold until the next QueryMemory_UpdateOomThreshold. */
-+void QueryMemory_SetOomThreshold(float threshold);
-+
-+/** The cached OOM threshold. */
-+float QueryMemory_GetOomThreshold(void);
-+
-+/** The limits the cached OOM threshold was computed from; 0 means not set. */
-+void QueryMemory_GetOomLimits(uint64_t* ramLimit, uint64_t* processMemLimit);
-+
- /** QueryMemory_Checkpoint as a linked symbol, for callers that cannot inline it (Rust). */
- bool QueryMemory_CheckpointExtern(QueryRequestLimits *limits);
+ /**
+  * Add an already-built spec to the global registry directly. For testing only.
+  */
+ void Spec_AddToDict(RefManager *w_spec);
  
  /**
-- * Reads memory now and returns whether it is at or above REDIS_MEMORY_OOM_RATIO, ignoring any
-+ * Reads memory now and returns whether it is at or above the OOM threshold, ignoring any
-  * stop already requested. Counts no checkpoint call, requests no stop, and ignores AT_CALL
-  * pressure (a forced ratio is honoured). False under ON_OOM IGNORE. Any thread, with or without
-  * the GIL.
+- * @brief Remove the spec from the global registry (specDict_g/specIdDict_g) and
++ * @brief Remove the spec from the global registry (specDict_g and the spec-id registry) and
+  * tear down its remaining global state. Delegates the non-registry teardown to
+  * IndexSpec_Unlink. This function consumes the strong reference it gets.
+  *
+@@ -145,7 +152,7 @@ void Indexes_ReqCapsAuxSave2(RedisModuleIO *rdb, int when);
+ int Indexes_ReqCapsAuxLoad(RedisModuleIO *rdb, int encver, int when);
+ 
+ // Finalize a spec just loaded from RDB by publishing it into the global registry
+-// (specDict_g/specIdDict_g) and starting its GC, or discarding it if a spec with
++// (specDict_g and the spec-id registry) and starting its GC, or discarding it if a spec with
+ // the same name already exists. Consumes the spec's reference on the duplicate
+ // path. Accepts NULL (returns REDISMODULE_ERR). Callers obtain the spec from the
+ // IndexSpec core (e.g. IndexSpec_RdbLoad / IndexSpec_Deserialize) and pass it here.
 ```
 
-**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/tests/vector_range_memory.rs` (modified, +1/-1)
+**File**: `src/indexes_scan.c` (modified, +3/-6)
 ```diff
-@@ -36,7 +36,7 @@ fn memory_stopped(index: &TestIndex) -> bool {
- fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
-     let index = TestIndex::flat(100, 4);
-     let query = uniform_blob(50.0, 4);
--    let _pressure = FakeMemoryPressure::forced_ratio(1.0);
-+    let _pressure = FakeMemoryPressure::forced_ratio(2.0);
+@@ -50,10 +50,9 @@
  
-     let mut it = common::range_iterator(&index, &query, 400.0, VecSimQueryReply_Order_BY_ID, true);
-     assert!(matches!(it.read(), Err(RQEIteratorError::Stopped)));
+ extern DebugCTX globalDebugCtx;
+ 
+-// Registry globals (data-only dependency): specDict_g/specIdDict_g are defined
+-// in indexes.c, legacySpecDict in spec.c.
++// Registry globals (data-only dependency): specDict_g is defined in indexes.c,
++// legacySpecDict in spec.c.
+ extern dict *specDict_g;
+-extern dict *specIdDict_g;
+ extern dict *legacySpecDict;
+ 
+ typedef struct {
+@@ -786,9 +785,7 @@ void Indexes_UpgradeLegacyIndexes() {
+     // Init the index error
+     sp->stats.indexError = IndexError_Init();
+ 
+-    // put the new index in the global spec dictionaries (by name and by specId)
+-    dictAdd(specDict_g, (void*)sp->specName, spec_ref.rm);
+-    dictAdd(specIdDict_g, (void*)(uintptr_t)sp->specId, spec_ref.rm);
++    RS_ASSERT_ALWAYS(Indexes_RegisterSpec(spec_ref));
+     SearchDisk_ActivateUsage(sp);
+   }
+   dictReleaseIterator(iter);
+```
+
+**File**: `src/redisearch_rs/Cargo.lock` (modified, +10/-0)
+```diff
+@@ -2571,6 +2571,7 @@ dependencies = [
+  "slots_tracker_ffi",
+  "sorting_vector_ffi",
+  "sparse_vector_index_ffi",
++ "spec_id_registry_ffi",
+  "spellcheck_dictionary_ffi",
+  "stemmer_ffi",
+  "stopwords_ffi",
+@@ -2970,6 +2971,7 @@ dependencies = [
+  "slots_tracker_ffi",
+  "sorting_vector_ffi",
+  "sparse_vector_index_ffi",
++ "spec_id_registry_ffi",
+  "stemmer_ffi",
+  "stopwords_ffi",
+  "tokenize_ffi",
+@@ -3415,6 +3417,14 @@ dependencies = [
+  "workspace_hack",
+ ]
+ 
++[[package]]
++name = "spec_id_registry_ffi"
++version = "0.0.1"
++dependencies = [
++ "libc",
++ "workspace_hack",
++]
++
+ [[package]]
+ name = "spellcheck_dictionary"
+ version = "0.0.1"
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/redisearch_rs/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -55,6 +55,7 @@ rlookup_ffi = { path = "../rlookup_ffi" }
+ slots_tracker_ffi = { path = "../slots_tracker_ffi" }
+ sorting_vector_ffi = { path = "../sorting_vector_ffi" }
+ sparse_vector_index_ffi = { path = "../sparse_vector_index_ffi" }
++spec_id_registry_ffi = { path = "../spec_id_registry_ffi" }
+ spellcheck_dictionary_ffi = { path = "../spellcheck_dictionary_ffi" }
+ stemmer_ffi = { path = "../stemmer_ffi" }
+ stopwords_ffi = { path = "../stopwords_ffi" }
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/redisearch_rs/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -48,6 +48,7 @@ pub use search_result_ffi as search_result;
+ pub use slots_tracker_ffi as slots_tracker;
+ pub use sorting_vector_ffi as sorting_vector;
+ pub use sparse_vector_index_ffi as sparse_vector_index;
++pub use spec_id_registry_ffi as spec_id_registry;
+ pub use spellcheck_dictionary_ffi as spellcheck_dictionary;
+ pub use stemmer_ffi as stemmer;
+ pub use stopwords_ffi as stopwords;
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/spec_id_registry_ffi/Cargo.toml` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++[package]
++name = "spec_id_registry_ffi"
++version.workspace = true
++edition.workspace = true
++license-file.workspace = true
++publish.workspace = true
++
++[lints]
++workspace = true
++
++[dependencies]
++libc.workspace = true
++workspace_hack.workspace = true
+```
+
+---
+
+### Incident Patch 3: `9f7baa80` (2026-12-28)
+**Commit Message**: [MOD-22380] Fix a query reading a freed scorer name when the default scorer is changed while it runs (#13101)
+
+Give each query its own copy of the default scorer name
+
+A query without SCORER stored the address of the configured default
+scorer name when its context was applied, and read it again later when
+the pipeline was built on a worker thread. Changing the default scorer
+frees that string, so a query in flight across the change read freed
+memory, and could then fail the scorer lookup.
+
+The request now owns a copy taken on the main thread, freed with the
+request.
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `src/aggregate/aggregate.h` (modified, +4/-0)
+```diff
+@@ -213,6 +213,10 @@ typedef struct AREQ {
+ 
+   ProfilePrinterCtx profileCtx;
+ 
++  // Owned copy of the default scorer name, set when the query names no scorer.
++  // The configuration frees its own string on change, possibly mid-query.
++  char *defaultScorerName;
++
+ } AREQ;
+ 
+ /* Forward declaration; full type lives in hybrid_request.h. */
+```
+
+**File**: `src/aggregate/aggregate_request.c` (modified, +4/-1)
+```diff
+@@ -1712,7 +1712,9 @@ int AREQ_ApplyContext(AREQ *req, RedisSearchCtx *sctx, QueryError *status) {
+       return REDISMODULE_ERR;
+     }
+   } else {
+-    opts->scorerName = RSGlobalConfig.defaultScorer;
++    rm_free(req->defaultScorerName);
++    req->defaultScorerName = rm_strdup(RSGlobalConfig.defaultScorer);
++    opts->scorerName = req->defaultScorerName;
+   }
+ 
+   bool resp3 = req->protocol == 3;
+@@ -1854,6 +1856,7 @@ void AREQ_Free(AREQ *req) {
+     ASM_KeySpaceVersionTracker_DecreaseQueryCount(req->keySpaceVersion);
+   }
+   rm_free((void *)req->querySlots);
++  rm_free(req->defaultScorerName);
+ 
+   // Finally, free the context. Its redisCtx is a cycle-scoped borrow, never
+   // owned, so there is nothing to release here.
+```
+
+**File**: `tests/cpptests/test_cpp_parse_hybrid.cpp` (modified, +19/-0)
+```diff
+@@ -1535,6 +1535,25 @@ TEST_F(ParseHybridTest, testDefaultTextScorerForLinear) {
+   ASSERT_STREQ(result.search->searchopts.scorerName, DEFAULT_SCORER_NAME);
+ }
+ 
++// A query that names no scorer runs on a worker after the default was resolved, so the name it
++// holds must outlive a change of the configured default.
++TEST_F(ParseHybridTest, testDefaultTextScorerNameOutlivesConfigChange) {
++  RMCK::ArgvList args(ctx, "FT.HYBRID", index_name.c_str(), "SEARCH", "hello", "VSIM", "@vector", "$BLOB",
++   "PARAMS", "2", "BLOB", TEST_BLOB_DATA);
++
++  parseCommand(args);
++  ASSERT_NE(result.search->searchopts.scorerName, RSGlobalConfig.defaultScorer);
++
++  // What the configuration setter does.
++  rm_free((void *)RSGlobalConfig.defaultScorer);
++  RSGlobalConfig.defaultScorer = rm_strdup(TFIDF_SCORER_NAME);
++
++  EXPECT_STREQ(result.search->searchopts.scorerName, DEFAULT_SCORER_NAME);
++
++  rm_free((void *)RSGlobalConfig.defaultScorer);
++  RSGlobalConfig.defaultScorer = rm_strdup(DEFAULT_SCORER_NAME);
++}
++
+ TEST_F(ParseHybridTest, testExplicitTextScorerForLinear) {
+   RMCK::ArgvList args(ctx, "FT.HYBRID", index_name.c_str(), "SEARCH", "hello", "SCORER", "TFIDF", "VSIM", "@vector", "$BLOB", \
+    "COMBINE", "LINEAR", "4", "ALPHA", "0.6", "BETA", "0.4",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13117** (closed): [MOD-22130] Allow RSE to construct disk numeric top-k iterators (@nonirosenfeldredis)
+- **PR #13114** (2026-12-28): [MOD-22369] Stop at startup when search disk cannot be initialized instead of running without it (@kei-nan)
+- **PR #13105** (closed): [MOD-22321] Use document metadata to resolve index memberships on RENAME (@Itzikvaknin)
+- **PR #13103** (2026-12-28): [MOD-22321] Remove stale search hits when RENAME moves a key out of a filtered index (@Itzikvaknin)
+- **PR #13101** (2026-12-28): [MOD-22380] Fix a query reading a freed scorer name when the default scorer is changed while it runs (@kei-nan)
 - **PR #13095** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when the importing shard holds no other keys (@JoanFM)
-- **PR #13094** (2026-12-27): [MOD-22320] Keep renamed documents searchable during the initial index scan (@Itzikvaknin)
-- **PR #13093** (2026-12-24): Allow ULP rounding in the constant-leaf bound test against the C scorers (@JoanFM)
-- **PR #13092** (2026-12-24): [MOD-20203] Index the keys imported before FT.CREATE when an index is created during a slot migration (@JoanFM)
-- **PR #13082** (2026-12-23): [MOD-22356] Reject SVS GRAPH_MAX_DEGREE outside the supported range at FT.CREATE (@GuyAv46)
-- **PR #13080** (2026-12-23): [MOD-17192] Fix TurboQuant index creation at large vector dimensions (@dor-forer)
 
 ---
 
@@ -2454,47 +2772,24 @@ Co-Auth
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-22255] Add headroom above the memory limit before the query guard stops que
+## X. [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering
 
 **RULE**:
-When implementing operations in `src/config.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/build-redis/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5a86530`: [MOD-22255] Add headroom above the memory limit before the query guard stops queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6360cf9`: [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/config.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/build-redis/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#include "query_memory.h"
-// search-_query-oom-headroom-pct and search-_query-oom-process-mem-pct
-static int set_query_oom_pct(const char *name, long long val, void *privdata,
-                             RedisModuleString **err) {
-  REDISMODULE_NOT_USED(name);
-  REDISMODULE_NOT_USED(err);
-  // Atomic so a reader on another thread never sees a torn value.
-  __atomic_store_n((uint32_t *)privdata, (uint32_t)val, __ATOMIC_RELAXED);
-  // From the cached limits: the Redis limits may be mid CONFIG SET (see
-  // QueryMemory_RecomputeOomThreshold).
-  QueryMemory_RecomputeOomThreshold();
-  return REDISMODULE_OK;
-}
-
-  RM_TRY(
-    RedisModule_RegisterNumericConfig(
-      ctx, "search-_query-oom-headroom-pct", DEFAULT_QUERY_OOM_HEADROOM_PCT,
-      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UNPREFIXED,
-      0, MAX_QUERY_OOM_HEADROOM_PCT, get_uint_numeric_config, set_query_oom_pct, NULL,
-      (void *)&(RSGlobalConfig.queryOomHeadroomPct)
-    )
-  )
-
-  RM_TRY(
-    RedisModule_RegisterNumericConfig(
-      ctx, "search-_query-oom-process-mem-pct", DEFAULT_QUERY_OOM_PROCESS_MEM_PCT,
-      REDISMODULE_CONFIG_DEFAULT | REDISMODULE_CONFIG_HIDDEN | REDISMODULE_CONFIG_UN
+        # jemalloc is not TSan-clean, and its reports would drown the module's.
+        if [[ "$SAN" == "thread" ]]; then
+          EXTRA+=("MALLOC=libc")
+        fi
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2504,7 +2799,7 @@ static int set_query_oom_pct(const char *name, long long val, void *privdata,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5a86530` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6360cf9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

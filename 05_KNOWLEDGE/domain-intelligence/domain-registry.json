@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T06:12:38.634Z",
-  "total_records": 4964,
+  "last_updated": "2026-12-29T06:29:34.505Z",
+  "total_records": 4966,
   "domains": {
     "A": {
       "total": 62,
@@ -4512,7 +4512,7 @@
       ]
     },
     "K": {
-      "total": 420,
+      "total": 422,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4933,7 +4933,9 @@
         "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-core-invariants",
         "domain_intelligence-quality-verification-intelligence-tableproapp-tablepro-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-core-in",
-        "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-learnin"
+        "domain_intelligence-quality-verification-intelligence-raghav453-multilipi-hreflang-generator-learnin",
+        "DOM-K-7157132B",
+        "DOM-K-FA393667"
       ]
     },
     "L": {
@@ -10734,8 +10736,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6ea2a9f9dca326abaada5c62c27e7c40265e0a390d5b26f24f9da741c80daa89",
-      "created_at": "2026-12-29T04:03:47.233Z"
+      "content_hash": "000024b3fce4d8c10bc874974d01d89b9fdf271c75bedea2b79ec94c91e0d028",
+      "created_at": "2026-12-29T06:29:34.505Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -23537,8 +23539,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "dfd0e339a3ecbd99e82b51d75ec72cb69812a7c65c91ba52a63ce7785768b5b2",
-      "created_at": "2026-12-23T17:26:54.365Z"
+      "content_hash": "a20948017d7854c902af80f52f52ecbd33fe3355e8ed32fd50df552046998736",
+      "created_at": "2026-12-29T06:27:54.402Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -23615,8 +23617,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "0ce6ff85d071d7d46df5c7e6fb6f2a4035777eda4edaa654d1ec28716db57598",
-      "created_at": "2026-12-23T17:27:07.812Z"
+      "content_hash": "5ea4482b25904f19954ff32acec1c2019adfd9fa57c351b7eb837b42bbb18af9",
+      "created_at": "2026-12-29T06:29:25.655Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -30515,8 +30517,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "d87fd016d8c1df571c6798009caa84aa3acf222b3671937509abdb490c6fa503",
-      "created_at": "2026-12-27T18:57:28.037Z"
+      "content_hash": "bdcedf415a9e80fb5c03bb0ead7745bc4fd97fe0a85d14f87e57353b49ff937e",
+      "created_at": "2026-12-29T06:26:45.394Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -38640,8 +38642,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "3063c04c59d1438f73fc311cefdcef2f49e4c5ccd92efefbc72c39b630f75c52",
-      "created_at": "2026-12-27T18:57:37.509Z"
+      "content_hash": "0f667c5794911efd72e8248a968d103405442a763c8a54aa14f2d1bee0b6e631",
+      "created_at": "2026-12-29T06:29:28.310Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -90412,6 +90414,74 @@
       "confidence": 0.7,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-29T05:58:18.262Z"
+    },
+    "DOM-K-7157132B": {
+      "record_id": "DOM-K-7157132B",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Audit Export Premature Finalization via Violation String Collision (BUG-GK-4892)",
+      "content": "Data payloads must never share semantics with control protocol markers. Envelopes must enforce strict separation between metadata framing and payload contents.",
+      "content_hash": "b849b6a11e3d16d6fb273669683574b3d04325bc17fbde320dd9c1164e331de1",
+      "summary": "The audit driver multiplexed control records and data records by evaluating payload message text strings instead of validating the top-level -> Data payloads must never share semantics with control protocol markers. Envelopes must enforce strict separation between metadata framing an",
+      "provenance": {
+        "source_uri": "project://open-policy-agent-gatekeeper/open-policy-agent-gatekeeper-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T06:27:57.798Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (open-policy-agent-gatekeeper)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #4892; `apis/export/v1alpha1`, `pkg/export/util/util.go`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T06:28:33.927Z"
+    },
+    "DOM-K-FA393667": {
+      "record_id": "DOM-K-FA393667",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Status-Only Mode Startup Crash via Coupled Validation Operations (BUG-GK-4770)",
+      "content": "Configuration predicates must cleanly separate domain concerns. Aggregation and projection modes should not inherit the dependency contracts of execution modes.",
+      "content_hash": "25531810de5f5a7eed9bbc31db8bf4861c6412a0b803af33eb1e111db05e9f4b",
+      "summary": "The predicate `operations.HasValidationOperations()` erroneously included `operations.Status` as a validation operation alongside `operation -> Configuration predicates must cleanly separate domain concerns. Aggregation and projection modes should not inherit the dependency contracts",
+      "provenance": {
+        "source_uri": "project://open-policy-agent-gatekeeper/open-policy-agent-gatekeeper-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T06:27:57.798Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (open-policy-agent-gatekeeper)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #4770, Issue #3964, PR #3928, PR #4423."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T06:29:23.396Z"
     }
   }
 }

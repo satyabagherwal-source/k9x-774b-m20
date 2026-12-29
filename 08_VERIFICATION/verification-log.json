@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261226-G7IA",
-    "timestamp": "2026-12-26T11:36:25.858Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "5344c1f56c5fe31d3847d9cc9a3246e2af39c1c2cf7ea83041bec94a597c4091",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261226-L58G",
-    "timestamp": "2026-12-26T12:08:15.808Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "b632a6a81b54fd2fee3c40f350dd55ec374ea8584bf25b395af4a5a2cb400dfa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261226-LAVT",
     "timestamp": "2026-12-26T12:08:23.129Z",
     "repository": "NervJS/taro",
@@ -7492,6 +7462,36 @@
     "contentHash": "0900fe7b7bf4fa4266075d63f8724dfa04543e7438cdac8a31a8055b12a85406",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-PI38",
+    "timestamp": "2026-12-29T06:26:44.564Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261229-QYPT",
+    "timestamp": "2026-12-29T06:27:52.769Z",
+    "repository": "open-policy-agent/gatekeeper",
+    "learningId": "learn-github-open-policy-agent-gatekeeper",
+    "contentHash": "ad19ad12579d34eeeb36ec899abafe846c4b22abd420a592562fc2f875c0686e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

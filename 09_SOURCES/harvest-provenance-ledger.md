@@ -22550,3 +22550,7 @@ Every entry in this ledger must capture:
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `33839516` | Multi-dimensional audit evidence | 2026-12-29T06:12:22.620Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `86d7abd9` | Multi-dimensional audit evidence | 2026-12-29T06:12:25.130Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `e10d9d87` | Multi-dimensional audit evidence | 2026-12-29T06:12:28.289Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `c28ef385` | Multi-dimensional audit evidence | 2026-12-29T06:26:44.571Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `47daa20d` | Multi-dimensional audit evidence | 2026-12-29T06:27:52.776Z |
+| `learn-dom-k-7157132b` | `project://open-policy-agent-gatekeeper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md` | 2026-12-29T06:28:34.007Z |
+| `learn-dom-k-fa393667` | `project://open-policy-agent-gatekeeper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md` | 2026-12-29T06:29:23.479Z |

@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "b5a86530",
+    "sourceVersion": "c28ef385",
     "license": "NOASSERTION",
-    "contentHash": "8d379de625655ba0620e881c23b7cd96b4f979e14a5ccecf9820133c64ece902",
-    "lastHarvestedAt": "2026-12-27T18:57:27.084Z",
+    "contentHash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
+    "lastHarvestedAt": "2026-12-29T06:26:44.571Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "6b00df1f",
+    "sourceVersion": "47daa20d",
     "license": "Apache-2.0",
-    "contentHash": "6ba879bcea9ad7b9365954e82a95814748b77d66e95dca7f8891eb9dbde0777b",
-    "lastHarvestedAt": "2026-12-23T17:26:53.710Z",
+    "contentHash": "ad19ad12579d34eeeb36ec899abafe846c4b22abd420a592562fc2f875c0686e",
+    "lastHarvestedAt": "2026-12-29T06:27:52.776Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {

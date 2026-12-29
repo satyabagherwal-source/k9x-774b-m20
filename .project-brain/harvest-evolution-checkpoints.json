@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T06:12:39.240Z",
+  "last_updated": "2026-12-29T06:29:35.667Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T05:28:51.594Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-29T04:03:44.657Z",
+      "processed_at": "2026-12-29T06:29:29.194Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -958,7 +958,7 @@
       "staged_for_review": 1
     },
     "redisearch-redisearch-learnings.md": {
-      "processed_at": "2026-12-27T18:57:36.288Z",
+      "processed_at": "2026-12-29T06:29:26.556Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2938,9 +2938,9 @@
       "staged_for_review": 0
     },
     "open-policy-agent-gatekeeper-learnings.md": {
-      "processed_at": "2026-12-23T17:27:07.028Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-29T06:29:23.479Z",
+      "promoted_canonical": 2,
+      "staged_for_review": 0
     },
     "hf-tencent-qwen3.8-27b-dspine-b16-learnings.md": {
       "processed_at": "2026-12-23T02:20:45.095Z",
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14535,
-  "total_canonical_promoted": 1263,
-  "total_staged_for_review": 10762
+  "total_dossiers_evaluated": 14538,
+  "total_canonical_promoted": 1265,
+  "total_staged_for_review": 10764
 }

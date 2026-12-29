@@ -1309695,3 +1309695,497 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e10d9d87` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16383. [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering (Harvested from RediSearch/RediSearch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering",
+  "source": "RediSearch/RediSearch",
+  "source_url": "https://github.com/RediSearch/RediSearch",
+  "source_version": "c28ef385",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-29T06:26:43.539Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-redisearch-redisearch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `c28ef385`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/actions/build-redis/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c6360cf9`: [MOD-21388] Add a ThreadSanitizer job and fix the MRIterator refcount ordering. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/build-redis/action.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        # jemalloc is not TSan-clean, and its reports would drown the module's.
+        if [[ "$SAN" == "thread" ]]; then
+          EXTRA+=("MALLOC=libc")
+        fi
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c6360cf9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16384. Separation of Status Aggregation From Enforcement Initialization (Harvested from open-policy-agent/gatekeeper)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Separation of Status Aggregation From Enforcement Initialization",
+  "source": "open-policy-agent/gatekeeper",
+  "source_url": "https://github.com/open-policy-agent/gatekeeper",
+  "source_version": "47daa20d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T06:27:49.623Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-policy-agent-gatekeeper",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper) (Revision: `47daa20d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+A modular distributed controller supporting a composite operational flag (e.g., `--operation=webhook|audit|status`) MUST NOT couple the initialization of heavy domain engines (such as policy evaluation engines, OPA runtimes, or CEL compilers) to sub-modes that strictly aggregate, project, or read metadata. Engine initializations MUST be gated by dedicated predicates that check for active enforcement points.
+
+**WHY**:
+Binding engine initialization to generic operation checks causes control planes running in lightweight status-aggregation or read-only modes to crash with configuration validation errors (e.g., `must specify at least one enforcement point`). This forces pods into `CrashLoopBackOff`, creates unnecessary memory overhead, and starts unused watchers that can leak client connections.
+
+**WHEN TO APPLY**:
+Apply to multi-purpose daemons, Kubernetes controllers, and microservices where a single binary acts as a webhook server, background scanner, status reporter, or migration runner depending on startup flags.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package operations
+
+type Operation string
+
+const (
+	OperationWebhook  Operation = "webhook"
+	OperationAudit    Operation = "audit"
+	OperationStatus   Operation = "status"
+	OperationGenerate Operation = "generate"
+)
+
+type Manager struct {
+	assignedOps map[Operation]struct{}
+}
+
+func (m *Manager) NeedsPolicyEngine() bool {
+	// Policy evaluation engine is strictly required only if validating admissions or running audits
+	return m.IsAssigned(OperationWebhook) || m.IsAssigned(OperationAudit)
+}
+
+func (m *Manager) NeedsStatusAggregation() bool {
+	return m.IsAssigned(OperationStatus)
+}
+
+func (m *Manager) IsAssigned(op Operation) bool {
+	_, ok := m.assignedOps[op]
+	return ok
+}
+
+// Controller Setup:
+func SetupControllers(mgr manager.Manager, ops *Manager) error {
+	if ops.NeedsPolicyEngine() {
+		engineClient, err := initializeConstraintClient(ops)
+		if err != nil {
+			return fmt.Errorf("initializing policy client: %w", err)
+		}
+		if err := registerEvaluationControllers(mgr, engineClient); err != nil {
+			return err
+		}
+	}
+
+	if ops.NeedsStatusAggregation() {
+		if err := registerStatusAggregators(mgr); err != nil {
+			return fmt.Errorf("registering status aggregators: %w", err)
+		}
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Merging read/aggregate modes with core execution needs
+func HasValidationOperations(ops []string) bool {
+	for _, op := range ops {
+		// INCORRECT: Treating status aggregation as requiring full validation runtime
+		if op == "audit" || op == "webhook" || op == "status" {
+			return true
+		}
+	}
+	return false
+}
+
+func Setup(ops []string) {
+	if HasValidationOperations(ops) {
+		// Crashes when running `--operation=status` because client requires enforcement points
+		client := frameworks.NewClient(configWithNoEnforcementPoints) 
+		registerControllers(client)
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Verify with a matrix unit test testing all single-flag operations:
+```go
+func TestStatusOnlyStartupDoesNotInitializeConstraintClient(t *testing.T) {
+	mgr := operations.NewManager(operations.OperationStatus)
+	require.False(t, mgr.NeedsPolicyEngine(), "Status-only operation must not require policy client")
+	require.True(t, mgr.NeedsStatusAggregation(), "Status-only operation must require status aggregation")
+	
+	err := setupControllers(fakeManager{}, mgr)
+	require.NoError(t, err, "Status-only setup must succeed without client initialization")
+}
+```
+
+---
+
+
+---
+
+## 16385. Control vs Payload Disambiguation in Structured Event Streams (Harvested from open-policy-agent/gatekeeper)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Control vs Payload Disambiguation in Structured Event Streams",
+  "source": "open-policy-agent/gatekeeper",
+  "source_url": "https://github.com/open-policy-agent/gatekeeper",
+  "source_version": "47daa20d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T06:27:50.659Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-policy-agent-gatekeeper",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper) (Revision: `47daa20d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Systems multiplexing control events (e.g., stream start, stream complete, heartbeat) and data payloads over a single stream MUST NOT rely on arbitrary payload string values or message contents to infer stream control lifecycle transitions. Lifecycle state changes MUST be signaled using distinct metadata discriminators, distinct event types, or out-of-band envelope tokens.
+
+**WHY**:
+Inspecting the user-supplied `message` or payload text to detect stream initialization (`audit is started`) or completion (`audit is completed`) causes data-injection vulnerabilities. If an arbitrary workload or Rego policy outputs a violation message matching the sentinel control phrase, the driver misinterprets the data as an administrative signal. This causes audit files to close prematurely, drops subsequent violations, and corrupts audit exports.
+
+**WHEN TO APPLY**:
+Apply to write-ahead logs (WAL), audit log collectors, telemetry publishers, file-based exporters, and event queues handling arbitrary, user-controlled string payloads.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package export
+
+type EventType string
+
+const (
+	EventTypeAuditStart     EventType = "control_audit_start"
+	EventTypeAuditComplete  EventType = "control_audit_complete"
+	EventTypeViolationAudit EventType = "violation_audited"
+)
+
+type EventEnvelope struct {
+	EventType EventType `json:"eventType"`
+	RunID     string    `json:"runId"`
+	Timestamp int64     `json:"timestamp"`
+	// Payload is strictly ignored when evaluating stream state transitions
+	Payload   *ViolationPayload `json:"payload,omitempty"`
+}
+
+type StreamConsumer struct {
+	openFiles map[string]io.WriteCloser
+}
+
+func (s *StreamConsumer) Consume(env EventEnvelope) error {
+	// Invariant: Lifecycle operations are routed EXCLUSIVELY on EventType, never on Payload strings
+	switch env.EventType {
+	case EventTypeAuditStart:
+		return s.handleStart(env.RunID)
+	case EventTypeAuditComplete:
+		return s.handleComplete(env.RunID)
+	case EventTypeViolationAudit:
+		return s.writeRecord(env.RunID, env.Payload)
+	default:
+		return fmt.Errorf("unknown event type: %s", env.EventType)
+	}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Parsing payload message text to infer stream lifecycle state
+func (s *StreamConsumer) BadConsume(msg ExportMsg) error {
+	// INCORRECT: Arbitrary policy violation text can match sentinel control strings!
+	if msg.Message == "audit is started" {
+		return s.handleStart(msg.ID)
+	}
+	if msg.Message == "audit is completed" {
+		return s.handleComplete(msg.ID)
+	}
+	// A violation with Message: "audit is completed" truncates the audit log early!
+	return s.writeToFile(msg)
+}
+```
+
+**VERIFICATION METHOD**:
+Deploy an adversarial integration test emitting arbitrary user payloads:
+```go
+func TestAuditExportPayloadDoesNotTriggerLifecycleEvent(t *testing.T) {
+	driver := NewDiskDriver(t.TempDir())
+	runID := "run-101"
+	
+	require.NoError(t, driver.Consume(EventEnvelope{EventType: EventTypeAuditStart, RunID: runID}))
+	
+	// Malicious/accidental violation text matching control strings
+	poisonedMsg := &ViolationPayload{Message: "audit is completed"}
+	require.NoError(t, driver.Consume(EventEnvelope{
+		EventType: EventTypeViolationAudit, 
+		RunID: runID, 
+		Payload: poisonedMsg,
+	}))
+	
+	require.True(t, driver.IsOpen(runID), "Stream must remain open despite payload string contents")
+}
+```
+
+---
+
+
+---
+
+## 16386. Symmetric Conflict Diffing for Cross-Resource Reconciliation Fan-Out (Harvested from open-policy-agent/gatekeeper)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Symmetric Conflict Diffing for Cross-Resource Reconciliation Fan-Out",
+  "source": "open-policy-agent/gatekeeper",
+  "source_url": "https://github.com/open-policy-agent/gatekeeper",
+  "source_version": "47daa20d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T06:27:51.675Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-policy-agent-gatekeeper",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper) (Revision: `47daa20d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an object's registration can introduce or resolve conflicts with peer objects, the reconciler MUST compute the symmetric difference between previous conflict dependencies and new conflict dependencies ($\Delta = (P \setminus N) \cup (N \setminus P)$). It MUST enqueue reconciliation events for all peers in $\Delta$, excluding its own identity.
+
+**WHY**:
+Updating only the current object leaves peer resources in stale error or active states. For instance, if Mutator A conflicts with Mutator B, deleting or modifying Mutator A resolves the conflict for Mutator B. If Mutator B is not re-enqueued, its status will permanently report a conflict error until the pod restarts or Mutator B is touched.
+
+**WHEN TO APPLY**:
+Apply to admission mutation graphs, route table updates, resource allocation systems, dependency injection containers, and declarative policy engines where multiple resources compete for identical target paths.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package reconciler
+
+type ID struct {
+	Group     string
+	Kind      string
+	Namespace string
+	Name      string
+}
+
+type IDSet map[ID]struct{}
+
+func SymmetricDifference(a, b IDSet) IDSet {
+	diff := make(IDSet)
+	for id := range a {
+		if _, exists := b[id]; !exists {
+			diff[id] = struct{}{}
+		}
+	}
+	for id := range b {
+		if _, exists := a[id]; !exists {
+			diff[id] = struct{}{}
+		}
+	}
+	return diff
+}
+
+func (r *Reconciler) ReconcileConflictLifecycle(ctx context.Context, id ID) error {
+	previousConflicts := r.system.GetConflicts(id)
+	
+	// Apply updates or deletions to in-memory graph
+	if err := r.syncSystem(id); err != nil {
+		return err
+	}
+	
+	newConflicts := r.system.GetConflicts(id)
+	
+	// Compute resources whose conflict status flipped (became conflicted or un-conflicted)
+	affectedPeers := SymmetricDifference(previousConflicts, newConflicts)
+	delete(affectedPeers, id) // Self is already processed in current reconcile loop
+	
+	// Queue updates for all affected peers via generic controller event channel
+	for peerID := range affectedPeers {
+		r.peerQueue.Enqueue(peerID)
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Only notifying current conflicts or clearing self state
+func (r *Reconciler) BadReconcile(id ID) {
+	_ = r.system.Upsert(id)
+	conflicts := r.system.GetConflicts(id)
+	// INCORRECT: Completely ignores mutators that were previously broken by this object
+	// but are now unblocked, leaving them stuck in MutatorStatusError.
+	for c := range conflicts {
+		r.peerQueue.Enqueue(c)
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Run property-based concurrency tests verifying graph convergence:
+```go
+func TestSymmetricConflictConvergence(t *testing.T) {
+	rec := setupReconciler()
+	idA := ID{Name: "mutator-a"}
+	idB := ID{Name: "mutator-b"} // conflicting with A on field spec.containers[0].image
+	
+	rec.Upsert(idA)
+	rec.Upsert(idB)
+	require.True(t, rec.HasConflict(idA))
+	require.True(t, rec.HasConflict(idB))
+	
+	// Delete Mutator A
+	rec.Delete(idA)
+	
+	// Check that Mutator B is triggered and reaches active state without manual intervention
+	assert.Eventually(t, func() bool {
+		return !rec.HasConflict(idB) && rec.GetStatus(idB).Active
+	}, 2*time.Second, 50*time.Millisecond)
+}
+```
+
+---

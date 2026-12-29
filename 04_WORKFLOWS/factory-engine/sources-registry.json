@@ -87,8 +87,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-29T06:12:32.217Z",
-    "lastVerified": "2026-12-29T06:12:32.217Z",
+    "lastChecked": "2026-12-29T06:27:57.569Z",
+    "lastVerified": "2026-12-29T06:27:57.569Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,8 +161,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-29T05:28:37.003Z",
-    "lastVerified": "2026-12-29T05:28:37.003Z",
+    "lastChecked": "2026-12-29T06:26:39.552Z",
+    "lastVerified": "2026-12-29T06:26:39.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -467,11 +467,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-gatekeeper": {
-    "name": "gatekeeper",
+    "name": "open-policy-agent/gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-27T22:09:32.356Z",
-    "revisionIdentifier": "6b00df1f",
-    "lastVerified": "2026-12-27T22:09:32.356Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-29T06:26:36.163Z",
+    "lastVerified": "2026-12-29T06:26:36.163Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-policy-agent-gatekeeper",
+    "contentHash": "ad19ad12579d34eeeb36ec899abafe846c4b22abd420a592562fc2f875c0686e",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1170,9 +1180,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-28T22:25:09.834Z",
+    "lastChecked": "2026-12-29T06:26:34.505Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-28T22:25:09.834Z"
+    "lastVerified": "2026-12-29T06:26:34.505Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4329,9 +4339,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-27T04:49:37.676Z",
+    "lastChecked": "2026-12-29T06:26:24.542Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-27T04:49:37.676Z"
+    "lastVerified": "2026-12-29T06:26:24.542Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -6400,14 +6410,14 @@
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-27T18:57:24.983Z",
-    "lastVerified": "2026-12-27T18:57:24.983Z",
+    "lastChecked": "2026-12-29T06:26:42.398Z",
+    "lastVerified": "2026-12-29T06:26:42.398Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "8d379de625655ba0620e881c23b7cd96b4f979e14a5ccecf9820133c64ece902",
+    "contentHash": "82a5cf63162219885e385e4e3b7048c43580c675df31af2fa7b55bcb2f7bfca7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9937,5 +9947,19 @@
     "lastChecked": "2026-12-29T06:12:12.874Z",
     "revisionIdentifier": "67e3ee9a",
     "lastVerified": "2026-12-29T06:12:12.874Z"
+  },
+  "jina-ai-reader": {
+    "name": "reader",
+    "officialUrl": "https://github.com/jina-ai/reader",
+    "lastChecked": "2026-12-29T06:26:26.969Z",
+    "revisionIdentifier": "a9c8d46c",
+    "lastVerified": "2026-12-29T06:26:26.969Z"
+  },
+  "rechsteiner-parchment": {
+    "name": "Parchment",
+    "officialUrl": "https://github.com/rechsteiner/Parchment",
+    "lastChecked": "2026-12-29T06:26:29.465Z",
+    "revisionIdentifier": "dfb23ea5",
+    "lastVerified": "2026-12-29T06:26:29.465Z"
   }
 }

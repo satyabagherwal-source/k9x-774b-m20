@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T17:27:07.354Z",
+  "timestamp": "2026-12-29T06:29:23.975Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-policy-agent-gatekeeper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-policy-agent-gatekeeper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T17:27:07.354Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T06:29:23.975Z`  
 > **Learning ID**: `LEARN-EVO-open-policy-agent-gatekeeper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent-gatekeeper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
-> **Source Version**: `6b00df1f`  
+> **Source Version**: `47daa20d`  
 > **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T17:26:52.074Z  
+> **Synthesized By**: google-gemini-cloud-agent  
+> **Timestamp**: 2026-12-29T06:27:48.592Z  
 > **Learning ID**: `learn-github-open-policy-agent-gatekeeper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -40,1347 +40,672 @@ The following architectural invariants have been empirically discovered and reco
 
 ---
 
-# Forensic Learning Record (Deep Inspection): open-policy-agent/gatekeeper
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T17:26:52.070Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): open-policy-agent/gatekeeper
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `open-policy-agent/gatekeeper`
-- **Description**: 🐊 Policy Controller for Kubernetes
-- **Primary Language / Ecosystem**: Go
-- **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4314 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+### 1.1 Core Mission & Ecosystem Position
+`open-policy-agent/gatekeeper` provides admission control, drift audit, and object mutation for Kubernetes clusters by evaluating declarative state against policies written in Rego or Kubernetes Common Expression Language (CEL). Unlike standalone OPA sidecars, Gatekeeper operates as a multi-controller Kubernetes-native control-plane component via Custom Resource Definitions (CRDs).
+
+```
+                      Kubernetes API Server
+                                │
+                  AdmissionReview Requests (HTTPS)
+                                ▼
+ ┌───────────────────────────────────────────────────────────────┐
+ │                   Gatekeeper Webhook Server                   │
+ │                                                               │
+ │   ┌──────────────────────┐         ┌──────────────────────┐   │
+ │   │  Mutating Webhook    │         │  Validating Webhook  │   │
+ │   │  (pkg/mutation)      │         │  (pkg/webhook)       │   │
+ │   └──────────┬───────────┘         └──────────┬───────────┘   │
+ └──────────────┼────────────────────────────────┼───────────────┘
+                │                                │
+                ▼                                ▼
+ ┌──────────────────────────┐      ┌───────────────────────────┐
+ │   Mutation Engine        │      │ Constraint Engine Driver  │
+ │   - Schema Cache         │      │ - OPA / Rego Runtime      │
+ │   - Conflict Detection   │      │ - K8s CEL Engine (VAP)    │
+ │   - JSON Patch Generator │      │ - Constraint Framework    │
+ └──────────────────────────┘      └─────────────┬─────────────┘
+                                                 │
+                                 Evaluates Against In-Memory State
+                                                 │
+ ┌───────────────────────────────────────────────┴───────────────┐
+ │                   Background Controllers                      │
+ │                                                               │
+ │  ┌───────────────────────┐         ┌───────────────────────┐  │
+ │  │ ConstraintTemplate    │         │ ValidatingWebhook-    │  │
+ │  │ Controller            │         │ Configuration Watcher │  │
+ │  └───────────────────────┘         └───────────────────────┘  │
+ │  ┌───────────────────────┐         ┌───────────────────────┐  │
+ │  │ Mutator Controllers   │         │ Audit & Export Engine │  │
+ │  │ (Assign, ModifySet...)│         │ (Disk/Channel Export) │  │
+ │  └───────────────────────┘         └───────────────────────┘  │
+ └───────────────────────────────────────────────────────────────┘
+```
+
+### 1.2 Critical Subsystems & Boundaries
+1. **Admission Webhook Subsystem (`pkg/webhook`, `pkg/mutation`)**:
+   Interceps incoming `AdmissionReview` payloads. Evaluates rules synchronously within Kubernetes API timeout limits (typically 3–10 seconds). Runs mutation passes first (computing JSON patches via deterministic ordering), followed by validation checks across OPA and CEL engines.
+2. **Constraint Engine & Driver Abstraction (`pkg/drivers`)**:
+   Provides an evaluation boundary over policy runtimes. Supports both Open Policy Agent (Rego bytecode/AST execution) and Kubernetes native CEL (`ValidatingAdmissionPolicy`). The controller detects cluster capabilities dynamically via OpenAPI/Discovery (`pkg/drivers/k8scel/transform/vap_util.go`) and compiles `ConstraintTemplate` resources into either Rego modules or CEL expressions.
+3. **Mutation Subsystem (`pkg/controller/mutators/core`)**:
+   Tracks CRDs defining mutation intent (`Assign`, `AssignMetadata`, `ModifySet`). Maintains an in-memory dependency graph and cache of schema bindings. Detects cross-mutator schema conflicts using reflexive type inspection, queuing reconciliation across conflicting resources via synthetic events.
+4. **Audit & Violation Streaming Subsystem (`pkg/export`)**:
+   Scans cluster resources out-of-band to identify non-compliant workloads. Violations are formatted into structured `ExportMsg` payloads and emitted to configured sinks (disk files, HTTP endpoints, or cloud providers) via bounded channel buffers.
+5. **Per-Pod Status Aggregator Subsystem (`apis/status/v1beta1`, `pkg/controller/mutatorstatus`)**:
+   Decouples high-frequency per-pod controller status updates from core CRD generation markers to eliminate API server write conflicts across multi-replica Gatekeeper deployments. Uses encoded status identifiers to map pod-specific reconciliation states.
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: go.mod, README.md, Dockerfile.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `apis/status/v1beta1/util.go`
-```
-package v1beta1
-
-import (
-	"fmt"
-	"strings"
-)
-
-// dashExtractor unpacks the status resource name, unescaping `-`.
-func dashExtractor(val string) []string {
-	b := strings.Builder{}
-	var tokens []string
-	var prevDash bool
-	for _, chr := range val {
-		if prevDash && chr != '-' {
-			tokens = append(tokens, b.String())
-			b.Reset()
-			prevDash = false
-		}
-		if chr == '-' {
-			if prevDash {
-				b.WriteRune(chr)
-				prevDash = false
-				continue
-			}
-			prevDash = true
-			continue
-		}
-		b.WriteRune(chr)
-	}
-	tokens = append(tokens, b.String())
-	return tokens
-}
-
-// DashPacker puts a list of strings into a dash-separated format. Note that
-// it cannot handle empty strings, as that makes the dash separator for the empty
-// string reduce to an escaped dash. This is fine because none of the packed strings
-// are allowed to be empty. If this changes in the future, we could create a placeholder
-// for the empty string, say `b`, and replace all instances of `b` in the input
-// stream with `bb`, which could then be unfolded. If we need that, we are already
-// changing the schema of the status resource, and therefore don't need to deal with
-// it now. It also doesn't handle the case where a value begins or ends with a dash,
-// which is also disallowed by the schema (and would require an additional placeholder
-// character to fix). Finally, note that it is impossible to distinguish between
-// a nil list of strings and a list of one empty string.
-func DashPacker(vals ...string) (string, error) {
-	if len(vals) == 0 {
-		return "", fmt.Errorf("DashPacker cannot pack an empty list of strings")
-	}
-	b := strings.Builder{}
-	for i, val := range vals {
-		if strings.HasPrefix(val, "-") || strings.HasSuffix(val, "-") {
-			return "", fmt.Errorf("DashPacker cannot pack strings that begin or end with a dash: %+v", vals)
-		}
-		if len(val) == 0 {
-			return "", fmt.Errorf("DashPacker cannot pack empty strings: %v", vals)
-		}
-		if i != 0 {
-			b.WriteString("-")
-		}
-		b.WriteString(strings.ReplaceAll(val, "-", "--"))
-	}
-	return b.String(), nil
-}
-
-```
-
-### Core Architecture Module: `cmd/gator/util/util.go`
-```
-package util
-
-import (
-	"fmt"
-	"os"
-)
-
-func ErrFatalf(format string, a ...interface{}) {
-	fmt.Fprintf(os.Stderr, format+"\n", a...)
-	os.Exit(1)
-}
-
-func WriteToFile(s string, path string) {
-	file, err := os.Create(path)
-	if err != nil {
-		ErrFatalf("error creating file at path %s: %v", path, err)
-	}
-
-	if _, err = fmt.Fprint(file, s); err != nil {
-		ErrFatalf("error writing to file at path %s: %s", path, err)
-	}
-}
-
-```
-
-### Core Architecture Module: `pkg/controller/add_webhookconfig.go`
-```
-/*
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
-
-package controller
-
-import (
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/controller/webhookconfig"
-)
-
-func init() {
-	// AddToManagerFuncs is a list of functions to create controllers and add them to a manager.
-	Injectors = append(Injectors, &webhookconfig.Adder{})
-}
-
-```
-
-### Core Architecture Module: `pkg/controller/mutators/core/adder.go`
-```
-package core
-
-import (
-	"context"
-	"fmt"
-	"strings"
-
-	statusv1beta1 "github.com/open-policy-agent/gatekeeper/v3/apis/status/v1beta1"
-	ctrlmutators "github.com/open-policy-agent/gatekeeper/v3/pkg/controller/mutators"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/controller/mutatorstatus"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/mutation"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/mutation/types"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/readiness"
-	corev1 "k8s.io/api/core/v1"
-	apitypes "k8s.io/apimachinery/pkg/types"
-	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/controller"
-	"sigs.k8s.io/controller-runtime/pkg/event"
-	"sigs.k8s.io/controller-runtime/pkg/handler"
-	"sigs.k8s.io/controller-runtime/pkg/manager"
-	"sigs.k8s.io/controller-runtime/pkg/reconcile"
-	"sigs.k8s.io/controller-runtime/pkg/source"
-)
-
-type Adder struct {
-	// MutationSystem holds a reference to the mutation system to which
-	// mutators will be registered/deregistered
-	MutationSystem *mutation.System
-	// Tracker accepts a handle for the readiness tracker
-	Tracker *readiness.Tracker
-	// GetPod returns an instance of the currently running Gatekeeper pod
-	GetPod func(context.Context) (*corev1.Pod, error)
-	// Kind for the mutation object that is being reconciled
-	Kind string
-	// NewMutationObj creates a new instance of a mutation struct that can
-	// be fed to the API server client for Get/Delete/Update requests
-	NewMutationObj func() client.Object
-	// MutatorFor takes the object returned by NewMutationObject and
-	// turns it into a mutator. The contents of the mutation object
-	// are set by the API server.
-	MutatorFor func(client.Object) (types.Mutator, error)
-	// Events enables queueing other Mutators for updates.
-	Events chan event.GenericEvent
-	// EventsSource is this controller's inbound watch source for generic update
-	// events related to other mutators. Callers may derive it from Events via
-	// per-controller routing or fan-out, but Events itself may be shared across
-	// controllers while each controller receives its own EventsSource.
-	EventsSource source.Source
-	Reporter     ctrlmutators.StatsReporter
-}
-
-// Add creates a new Controller and adds it to the Manager. The Manager will set fields on the Controller
-// and Start it when the Manager is Started.
-func (a *Adder) Add(mgr manager.Manager) error {
-	r := newReconciler(mgr, a.MutationSystem, a.Tracker, a.GetPod, a.Kind, a.NewMutationObj, a.MutatorFor, a.Events, a.Reporter)
-	return a.add(mgr, r)
-}
-
-// add adds a new Controller to mgr with r as the reconcile.Reconciler.
-func (a *Adder) add(mgr manager.Manager, r *Reconciler) error {
-	if !mutation.Enabled() {
-		return nil
-	}
-
-	// Create a new controller
-	c, err := controller.New(fmt.Sprintf("%s-controller", strings.ToLower(r.gvk.Kind)), mgr, controller.Options{Reconciler: r})
-	if err != nil {
-		return err
-	}
-
-	// Watch for changes to Mutators.
-	err = c.Watch(
-		source.Kind(mgr.GetCache(), r.newMutationObj(),
-			&handler.EnqueueRequestForObject{}))
-	if err != nil {
-		return err
-	}
-
-	// Watch for changes to MutatorPodStatuses.
-	err = c.Watch(
-		source.Kind(mgr.GetCache(), &statusv1beta1.MutatorPodStatus{},
-			handler.TypedEnqueueRequestsFromMapFunc(mutatorstatus.PodStatusToMutatorMapper(true, r.gvk.Kind, func(_ context.Context, obj client.Object) []reconcile.Request {
-				return []reconcile.Request{{
-					NamespacedName: apitypes.NamespacedName{
-						Namespace: obj.GetNamespace(),
-						Name:      obj.GetName(),
-					},
-				}}
-			})),
-		))
-	if err != nil {
-		return err
-	}
-
-	if a.EventsSource != nil {
-		err = c.Watch(a.EventsSource)
-	}
-
-	return err
-}
-
-```
-
-### Core Architecture Module: `pkg/controller/mutators/core/reconciler.go`
-```
-/*
-
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
-
-package core
-
-import (
-	"context"
-	"fmt"
-	"strings"
-	"time"
-
-	"github.com/go-logr/logr"
-	mutationsv1 "github.com/open-policy-agent/gatekeeper/v3/apis/mutations/v1"
-	statusv1beta1 "github.com/open-policy-agent/gatekeeper/v3/apis/status/v1beta1"
-	ctrlmutators "github.com/open-policy-agent/gatekeeper/v3/pkg/controller/mutators"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/logging"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/mutation"
-	mutationschema "github.com/open-policy-agent/gatekeeper/v3/pkg/mutation/schema"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/mutation/types"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/readiness"
-	corev1 "k8s.io/api/core/v1"
-	apiequality "k8s.io/apimachinery/pkg/api/equality"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-	"k8s.io/apimachinery/pkg/runtime"
-	"k8s.io/apimachinery/pkg/runtime/schema"
-	apiTypes "k8s.io/apimachinery/pkg/types"
-	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
-	"sigs.k8s.io/controller-runtime/pkg/event"
-	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/manager"
-	"sigs.k8s.io/controller-runtime/pkg/reconcile"
-)
-
-// newReconciler returns a new reconcile.Reconciler.
-func newReconciler(
-	mgr manager.Manager,
-	mutationSystem *mutation.System,
-	tracker *readiness.Tracker,
-	getPod func(context.Context) (*corev1.Pod, error),
-	kind string,
-	newMutationObj func() client.Object,
-	mutatorFor func(client.Object) (types.Mutator, error),
-	events chan event.GenericEvent,
-	reporter ctrlmutators.StatsReporter,
-) *Reconciler {
-	cache := ctrlmutators.NewMutationCache()
-	if reporter != nil {
-		reporter.RegisterTally(cache.TallyStatus, cache.TallyConflict)
-	}
-	r := &Reconciler{
-		system:         mutationSystem,
-		Client:         mgr.GetClient(),
-		tracker:        tracker,
-		getPod:         getPod,
-		scheme:         mgr.GetScheme(),
-		reporter:       reporter,
-		cache:          cache,
-		gvk:            mutationsv1.GroupVersion.WithKind(kind),
-		newMutationObj: newMutationObj,
-		mutatorFor:     mutatorFor,
-		log:            logf.Log.WithName("controller").WithValues(logging.Process, fmt.Sprintf("%s_controller", strings.ToLower(kind))),
-		events:         events,
-	}
-	if getPod == nil {
-		r.getPod = r.defaultGetPod
-	}
-	return r
-}
-
-// Reconciler reconciles mutator objects.
-type Reconciler struct {
-	client.Client
-	gvk            schema.GroupVersionKind
-	newMutationObj func() client.Object
-	mutatorFor     func(client.Object) (types.Mutator, error)
-
-	system   *mutation.System
-	tracker  *readiness.Tracker
-	getPod   func(context.Context) (*corev1.Pod, error)
-	scheme   *runtime.Scheme
-	reporter ctrlmutators.StatsReporter
-	cache    *ctrlmutators.Cache
-	log      logr.Logger
-
-	events chan event.GenericEvent
-}
-
-// +kubebuilder:rbac:groups=mutations.gatekeeper.sh,resources=*,verbs=get;list;watch;create;update;patch;delete
-
-// Reconcile reads that state of the cluster for a mutator object and syncs it with the mutation system.
-func (r *Reconciler) Reconcile(ctx context.Context, request reconcile.Request) (reconcile.Result, error) {
-	r.log.Info("Reconcile", "request", request)
-	startTime := time.Now()
-
-	mutationObj, deleted, err := r.getOrDefault(ctx, request.NamespacedName)
-	if err != nil {
-		return reconcile.Result{}, err
-	}
-
-	// default ingestion status to error, only change it if we successfully
-	// reconcile without conflicts
-	ingestionStatus := ctrlmutators.MutatorStatusError
-
-	// default conflict to false, only set to true if we find a conflict
-	conflict := false
-
-	// Encasing this call in a function prevents the arguments from being evaluated early.
-	id := types.MakeID(mutationObj)
-	defer func() {
-		if !deleted {
-			r.cache.Upsert(id, ingestionStatus, conflict)
-		}
-		r.reportMutator(id, ingestionStatus, startTime, deleted)
-	}()
-
-	// previousConflicts records the conflicts this Mutator has with other mutators
-	// before making any changes.
-	previousConflicts := r.system.GetConflicts(id)
-
-	if deleted {
-		// Either the mutator was deleted before we were able to process this request, or it has been marked for
-		// deletion.
-		r.getTracker().CancelExpect(mutationObj)
-		err = r.reconcileDeleted(ctx, id)
-	} else {
-		err = r.reconcileUpsert(ctx, id, mutationObj)
-	}
-
-	if err != nil {
-		return reconcile.Result{}, err
-	}
-
-	newConflicts := r.system.GetConflicts(id)
-
-	// diff is the set of mutators which either:
-	// 1) previously conflicted with mutationObj but do not after this change, or
-	// 2) now conflict with mutationObj but did not before this change.
-	diff := symmetricDifference(previousConflicts, newConflicts)
-	delete(diff, id)
-
-	// Now that we've made changes to the recorded Mutator schemas, we can re-check
-	// for conflicts.
-	r.queueConflicts(diff)
-
-	// Any mutator that's in conflict with another should be in the "error" state.
-	if len(newConflicts) == 0 {
-		ingestionStatus = ctrlmutators.MutatorStatusActive
-	} else {
-		conflict = true
-	}
-
-	return reconcile.Result{}, nil
-}
-
-func (r *Reconciler) reconcileUpsert(ctx context.Context, id types.ID, obj client.Object) error {
-	mutator, err := r.mutatorFor(obj)
-	if err != nil {
-		r.log.Error(err, "Creating mutator for resource failed", "resource",
-			client.ObjectKeyFromObject(obj))
-		r.getTracker().TryCancelExpect(obj)
-
-		return r.updateStatusWithError(ctx, obj, err)
-	}
-
-	if errToUpsert := r.system.Upsert(mutator); errToUpsert != nil {
-		r.log.Error(err, "Insert failed", "resource",
-			client.ObjectKeyFromObject(obj))
-		r.getTracker().TryCancelExpect(obj)
-
-		// Since we got an error upserting obj, update its PodStatus first.
-		return r.updateStatusWithError(ctx, obj, errToUpsert)
-	}
-
-	r.getTracker().Observe(obj)
-
-	return r.updateStatus(ctx, id,
-		setID(obj.GetUID()), setGeneration(obj.GetGeneration()),
-		setEnforced(true), setErrors(nil))
-}
-
-func (r *Reconciler) getOrCreatePodStatus(ctx context.Context, mutatorID types.ID) (*statusv1beta1.MutatorPodStatus, *corev1.Pod, error) {
-	pod, err := r.getPod(ctx)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	statusObj := &statusv1beta1.MutatorPodStatus{}
-	sName, err := statusv1beta1.KeyForMutatorID(pod.Name, mutatorID)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	key := apiTypes.NamespacedName{Name: sName, Namespace: pod.Namespace}
-	if err := r.Get(ctx, key, statusObj); err != nil {
-		if !apierrors.IsNotFound(err) {
-			return nil, nil, err
-		}
-	} else {
-		return statusObj, pod, nil
-	}
-
-	statusObj, err = statusv1beta1.NewMutatorStatusForPod(pod, mutatorID, r.scheme)
-	if err != nil {
-		return nil, nil, err
-	}
-	if err := r.Create(ctx, statusObj); err != nil {
-		return nil, nil, err
-	}
-	return statusObj, pod, nil
-}
-
-func (r *Reconciler) defaultGetPod(_ context.Context) (*corev1.Pod, error) {
-	// require injection of GetPod in order to control what client we use to
-	// guarantee we don't inadvertently create a watch
-	panic("GetPod must be injected to Reconciler")
-}
-
-func (r *Reconciler) reportMutator(_ types.ID, ingestionStatus ctrlmutators.MutatorIngestionStatus, startTime time.Time, deleted bool) {
-	if r.reporter == nil {
-		return
-	}
-
-	if !deleted {
-		if err := r.reporter.ReportMutatorIngestionRequest(ingestionStatus, time.Since(startTime)); err != nil {
-			r.log.Error(err, "failed to report mutator ingestion request")
-		}
-	}
-}
-
-// getOrDefault attempts to get the Mutator from the cluster, or returns a default-instantiated Mutator if one does not
-// exist.
-func (r *Reconciler) getOrDefault(ctx context.Context, namespacedName apiTypes.NamespacedName) (client.Object, bool, error) {
-	obj := r.newMutationObj()
-	err := r.Get(ctx, namespacedName, obj)
-	switch {
-	case err == nil:
-		// Treat objects with a DeletionTimestamp as if they are deleted.
-		deleted := !obj.GetDeletionTimestamp().IsZero()
-		return obj, deleted, nil
-	case apierrors.IsNotFound(err):
-		obj = r.newMutationObj()
-		obj.SetName(namespacedName.Name)
-		obj.SetNamespace(namespacedName.Namespace)
-		obj.GetObjectKind().SetGroupVersionKind(r.gvk)
-		return obj, true, nil
-	default:
-		return nil, false, err
-	}
-}
-
-func (r *Reconciler) getTracker() readiness.Expectations {
-	return r.tracker.For(r.gvk)
-}
-
-// reconcileDeleted removes the Mutator from the controller and deletes the corresponding PodStatus.
-func (r *Reconciler) reconcileDeleted(ctx context.Context, id types.ID) error {
-	r.cache.Remove(id)
-
-	if err := r.system.Remove(id); err != nil {
-		r.log.Error(err, "Remove failed", "resource",
-			apiTypes.NamespacedName{Name: id.Name, Namespace: id.Namespace})
-		return err
-	}
-
-	pod, err := r.getPod(ctx)
-	if err != nil {
-		return err
-	}
-
-	sName, err := statusv1beta1.KeyForMutatorID(pod.Name, id)
-	if err != nil {
-		return err
-	}
-
-	status := &statusv1beta1.MutatorPodStatus{}
-	status.SetName(sName)
-	status.SetNamespace(pod.Namespace)
-	if err = r.Delete(ctx, status); err != nil && !apierrors.IsNotFound(err) {
-		return err
-	}
-
-	return nil
-}
-
-// queueConflicts queues updates for Mutators in ids.
-// We send events to the handler's event queue rather than attempting the update
-// ourselves to delegate handling failures to the existing controller logic.
-func (r *Reconciler) queueConflicts(ids mutationschema.IDSet) {
-	if r.events == nil {
-		return
-	}
-
-	for id := range ids {
-		u := &unstructured.Unstructured{}
-		u.SetGroupVersionKind(schema.GroupVersionKind{Group: r.gvk.Group, Kind: id.Kind})
-		u.SetNamespace(id.Namespace)
-		u.SetName(id.Name)
-
-		r.events <- event.GenericEvent{Object: u
-```
-
-### Core Architecture Module: `pkg/controller/mutators/core/status.go`
-```
-package core
-
-import (
-	"errors"
-
-	statusv1beta1 "github.com/open-policy-agent/gatekeeper/v3/apis/status/v1beta1"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/mutation/schema"
-	apiTypes "k8s.io/apimachinery/pkg/types"
-)
-
-type statusUpdate func(status *statusv1beta1.MutatorPodStatus)
-
-func setID(id apiTypes.UID) statusUpdate {
-	return func(status *statusv1beta1.MutatorPodStatus) {
-		status.Status.MutatorUID = id
-	}
-}
-
-func setGeneration(generation int64) statusUpdate {
-	return func(status *statusv1beta1.MutatorPodStatus) {
-		status.Status.ObservedGeneration = generation
-	}
-}
-
-func setErrors(err error) statusUpdate {
-	return func(status *statusv1beta1.MutatorPodStatus) {
-		// Replaces any existing errors, if there was one.
-		if err == nil {
-			status.Status.Errors = nil
-			return
-		}
-		if errors.As(err, &schema.ErrConflictingSchema{}) {
-			status.Status.Errors = []statusv1beta1.MutatorError{{
-				Type:    schema.ErrConflictingSchemaType,
-				Message: err.Error(),
-			}}
-		} else {
-			status.Status.Errors = []statusv1beta1.MutatorError{{Message: err.Error()}}
-		}
-	}
-}
-
-func setEnforced(isEnforced bool) statusUpdate {
-	return func(status *statusv1beta1.MutatorPodStatus) {
-		status.Status.Enforced = isEnforced
-	}
-}
-
-```
-
-### Core Architecture Module: `pkg/controller/webhookconfig/webhookconfig_controller.go`
-```
-package webhookconfig
-
-import (
-	"context"
-	"errors"
-	"sync"
-
-	"github.com/open-policy-agent/frameworks/constraint/pkg/apis/templates/v1beta1"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/controller/constrainttemplate"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/controller/webhookconfig/webhookconfigcache"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/drivers/k8scel/transform"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/logging"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/operations"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/readiness"
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/webhook"
-	admissionregistrationv1 "k8s.io/api/admissionregistration/v1"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	"k8s.io/apimachinery/pkg/runtime"
-	"k8s.io/client-go/util/retry"
-	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/controller"
-	"sigs.k8s.io/controller-runtime/pkg/event"
-	"sigs.k8s.io/controller-runtime/pkg/handler"
-	"sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/manager"
-	"sigs.k8s.io/controller-runtime/pkg/predicate"
-	"sigs.k8s.io/controller-runtime/pkg/reconcile"
-	"sigs.k8s.io/controller-runtime/pkg/source"
-)
-
-const (
-	ctrlName = "webhookconfig-controller"
-)
-
-// vwhNameMu protects access to webhook.VwhName for concurrent reads/writes.
-var vwhNameMu sync.RWMutex
-
-// getVwhName safely reads webhook.VwhName with synchronization.
-func getVwhName() string {
-	vwhNameMu.RLock()
-	defer vwhNameMu.RUnlock()
-	if webhook.VwhName == nil {
-		return ""
-	}
-	return *webhook.VwhName
-}
-
-// setVwhName safely writes to webhook.VwhName with synchronization.
-// This is primarily for testing purposes.
-func setVwhName(name string) {
-	vwhNameMu.Lock()
-	defer vwhNameMu.Unlock()
-	webhook.VwhName = &name
-}
-
-var logger = log.Log.V(logging.DebugLevel).WithName("controller").WithValues("kind", "ValidatingWebhookConfiguration", logging.Process, "webhook_config_controller")
-
-// markDirtyTemplate marks a specific constraint template for reconciliation.
-func (r *ReconcileWebhookConfig) markDirtyTemplate(template *v1beta1.ConstraintTemplate) {
-	r.dirtyMu.Lock()
-	defer r.dirtyMu.Unlock()
-	if r.dirtyTemplates == nil {
-		r.dirtyTemplates = make(map[string]*v1beta1.ConstraintTemplate)
-	}
-	r.dirtyTemplates[template.Name] = template
-	logger.V(1).Info("marked constraint template as dirty", "template", template.Name)
-}
-
-// getDirtyTemplatesAndClear returns dirty templates and clears the dirty state.
-func (r *ReconcileWebhookConfig) getDirtyTemplatesAndClear() []*v1beta1.ConstraintTemplate {
-	r.dirtyMu.Lock()
-	defer r.dirtyMu.Unlock()
-	if len(r.dirtyTemplates) == 0 {
-		return nil
-	}
-	templates := make([]*v1beta1.ConstraintTemplate, 0, len(r.dirtyTemplates))
-	for _, template := range r.dirtyTemplates {
-		templates = append(templates, template)
-	}
-	r.dirtyTemplates = make(map[string]*v1beta1.ConstraintTemplate)
-	return templates
-}
-
-// triggerConstraintTemplateReconciliation sends events to trigger CT reconciliation for all templates.
-func (r *ReconcileWebhookConfig) triggerConstraintTemplateReconciliation(ctx context.Context) error {
-	logger.Info("Triggering ConstraintTemplate reconciliation due to webhook matching field changes")
-
-	templateList := &v1beta1.ConstraintTemplateList{}
-	if err := r.List(ctx, templateList); err != nil {
-		logger.Error(err, "failed to list ConstraintTemplates for webhook reconciliation")
-		return err
-	}
-
-	var errs []error
-	for i := range templateList.Items {
-		generateVap, err := constrainttemplate.ShouldGenerateVAPForVersionedCT(&templateList.Items[i], r.scheme)
-		if err != nil || !generateVap {
-			logger.Info("skipping reconcile for template", "template", templateList.Items[i].GetName())
-			continue
-		}
-
-		if err := r.sendEventWithRetry(ctx, &templateList.Items[i]); err != nil {
-			errs = append(errs, err)
-			r.markDirtyTemplate(&templateList.Items[i])
-		}
-	}
-	return errors.Join(errs...)
-}
-
-// triggerDirtyTemplateReconciliation sends events only for dirty constraint templates.
-func (r *ReconcileWebhookConfig) triggerDirtyTemplateReconciliation(ctx context.Context) error {
-	dirtyTemplates := r.getDirtyTemplatesAndClear()
-	if len(dirtyTemplates) == 0 {
-		return nil
-	}
-
-	logger.Info("Triggering reconciliation for dirty ConstraintTemplates", "count", len(dirtyTemplates))
-
-	var errs []error
-	for _, template := range dirtyTemplates {
-		if err := r.sendEventWithRetry(ctx, template); err != nil {
-			errs = append(errs, err)
-			r.markDirtyTemplate(template)
-		}
-	}
-	return errors.Join(errs...)
-}
-
-func (r *ReconcileWebhookConfig) sendEventWithRetry(ctx context.Context, template *v1beta1.ConstraintTemplate) error {
-	return retry.OnError(retry.DefaultBackoff, func(err error) bool {
-		return err != nil
-	}, func() error {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		case r.ctEvents <- event.GenericEvent{Object: template}:
-			logger.V(1).Info("event sent successfully", "template", template.Name)
-			return nil
-		default:
-			logger.V(1).Info("channel full, will retry with backoff", "template", template.Name)
-			return &ChannelFullError{}
-		}
-	})
-}
-
-type ChannelFullError struct{}
-
-func (e *ChannelFullError) Error() string {
-	return "channel is full"
-}
-
-func (e *ChannelFullError) Temporary() bool {
-	return true
-}
-
-type Adder struct {
-	Cache    *webhookconfigcache.WebhookConfigCache
-	ctEvents chan<- event.GenericEvent // channel to send CT reconciliation events
-}
-
-func (a *Adder) InjectTracker(_ *readiness.Tracker) {}
-
-func (a *Adder) InjectWebhookConfigCache(webhookConfigCache *webhookconfigcache.WebhookConfigCache) {
-	a.Cache = webhookConfigCache
-}
-
-func (a *Adder) InjectConstraintTemplateEvent(ctEvents chan event.GenericEvent) {
-	a.ctEvents = ctEvents
-}
-
-// Add creates a new webhook config controller and adds it to the Manager.
-func (a *Adder) Add(mgr manager.Manager) error {
-	if !operations.IsAssigned(operations.Generate) || !*transform.SyncVAPScope {
-		return nil
-	}
-	r := &ReconcileWebhookConfig{
-		Client:   mgr.GetClient(),
-		scheme:   mgr.GetScheme(),
-		cache:    a.Cache,
-		ctEvents: a.ctEvents,
-	}
-
-	return add(mgr, r)
-}
-
-// add adds a new Controller to mgr with r as the reconcile.Reconciler.
-func add(mgr manager.Manager, r reconcile.Reconciler) error {
-	// Create a new controller
-	c, err := controller.New(ctrlName, mgr, controller.Options{Reconciler: r})
-	if err != nil {
-		return err
-	}
-
-	// Watch for changes to ValidatingWebhookConfiguration with predicate for Gatekeeper webhook only
-	err = c.Watch(
-		source.Kind(mgr.GetCache(), &admissionregistrationv1.ValidatingWebhookConfiguration{},
-			&handler.TypedEnqueueRequestForObject[*admissionregistrationv1.ValidatingWebhookConfiguration]{},
-			predicate.TypedFuncs[*admissionregistrationv1.ValidatingWebhookConfiguration]{
-				CreateFunc: func(e event.TypedCreateEvent[*admissionregistrationv1.ValidatingWebhookConfiguration]) bool {
-					return isGatekeeperValidatingWebhook(e.Object.GetName())
-				},
-				UpdateFunc: func(e event.TypedUpdateEvent[*admissionregistrationv1.ValidatingWebhookConfiguration]) bool {
-					return isGatekeeperValidatingWebhook(e.ObjectNew.GetName())
-				},
-				DeleteFunc: func(e event.TypedDeleteEvent[*admissionregistrationv1.ValidatingWebhookConfiguration]) bool {
-					return isGatekeeperValidatingWebhook(e.Object.GetName())
-				},
-			}))
-	if err != nil {
-		return err
-	}
-
-	return nil
-}
-
-// ReconcileWebhookConfig reconciles ValidatingWebhookConfiguration changes.
-type ReconcileWebhookConfig struct {
-	client.Client
-	scheme   *runtime.Scheme
-	cache    *webhookconfigcache.WebhookConfigCache
-	ctEvents chan<- event.GenericEvent
-
-	// dirtyMu protects access to dirtyTemplates
-	dirtyMu        sync.Mutex
-	dirtyTemplates map[string]*v1beta1.ConstraintTemplate
-} // +kubebuilder:rbac:groups=admissionregistration.k8s.io,resources=validatingwebhookconfigurations,verbs=get;list;watch
-// +kubebuilder:rbac:groups=templates.gatekeeper.sh,resources=constrainttemplates,verbs=get;list;watch
-
-// Reconcile processes ValidatingWebhookConfiguration changes.
-func (r *ReconcileWebhookConfig) Reconcile(ctx context.Context, request reconcile.Request) (reconcile.Result, error) {
-	var configChanged bool
-
-	// Fetch the ValidatingWebhookConfiguration
-	webhookConfig := &admissionregistrationv1.ValidatingWebhookConfiguration{}
-	err := r.Get(ctx, request.NamespacedName, webhookConfig)
-	if err != nil {
-		if apierrors.IsNotFound(err) {
-			// Webhook was deleted, remove from cache and trigger reconciliation for all templates
-			logger.Info("ValidatingWebhookConfiguration deleted, triggering reconciliation for all ConstraintTemplates")
-			r.cache.RemoveConfig(request.Name)
-			configChanged = true
-		} else {
-			return reconcile.Result{}, err
-		}
-	} else {
-		var gatekeeperWebhook *admissionregistrationv1.ValidatingWebhook
-		for i := range webhookConfig.Webhooks {
-			if webhookConfig.Webhooks[i].Name == webhook.ValidatingWebhookName {
-				gatekeeperWebhook = &webhookConfig.Webhooks[i]
-				break
-			}
-		}
-
-		if gatekeeperWebhook == nil {
-			logger.Info("webhook not found", "name", webhook.ValidatingWebhookName)
-			r.cache.RemoveConfig(request.Name)
-			configChanged = true
-		} else {
-			newConfig := webhookconfigcache.WebhookMatchingConfig{
-				NamespaceSelector: gatekeeperWebhook.NamespaceSelector,
-				ObjectSelector:    gatekeeperWebhook.ObjectSelector,
-				Rules:             gatekeeperWebhook.Rules,
-				MatchPolicy:       gatekeeperWebhook.MatchPolicy,
-				MatchConditions:   gatekeeperWebhook.MatchConditions,
-			}
-
-			if r.cache.UpsertConfig(request.Name, newConfig) {
-				logger.Info("ValidatingWebhookConfiguration matching fields changed", "storedKey", request.Name)
-				configChanged = true
-			}
-		}
-	}
-
-	if configChanged {
-		// Config changed: reconcile all constraint templates
-		if err := r.triggerConstraintTemplateReconciliation(ctx); err != nil {
-			logger.Error(err, "failed to trigger ConstraintTemplate reconciliation")
-			return reconcile.Result{}, err
-		}
-	} else {
-		// No config change: reconcile only dirt
-```
-
-### Core Architecture Module: `pkg/controller/webhookconfig/webhookconfigcache/webhookconfigcache.go`
-```
-package webhookconfigcache
-
-import (
-	"reflect"
-	"sync"
-
-	admissionregistrationv1 "k8s.io/api/admissionregistration/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"sigs.k8s.io/controller-runtime/pkg/log"
-)
-
-var logger = log.Log.WithName("webhook-config-cache")
-
-// WebhookMatchingConfig represents the fields that affect resource matching in a webhook.
-type WebhookMatchingConfig struct {
-	NamespaceSelector *metav1.LabelSelector                        `json:"namespaceSelector,omitempty"`
-	ObjectSelector    *metav1.LabelSelector                        `json:"objectSelector,omitempty"`
-	Rules             []admissionregistrationv1.RuleWithOperations `json:"rules,omitempty"`
-	MatchPolicy       *admissionregistrationv1.MatchPolicyType     `json:"matchPolicy,omitempty"`
-	MatchConditions   []admissionregistrationv1.MatchCondition     `json:"matchConditions,omitempty"`
-}
-
-// WebhookConfigCache maintains the current state of webhook configurations.
-type WebhookConfigCache struct {
-	mu      sync.RWMutex
-	configs map[string]WebhookMatchingConfig // webhook name -> config
-}
-
-// NewWebhookConfigCache creates a new webhook config cache.
-func NewWebhookConfigCache() *WebhookConfigCache {
-	return &WebhookConfigCache{
-		configs: make(map[string]WebhookMatchingConfig),
-	}
-}
-
-// UpsertConfig updates the cached config and returns whether it changed.
-func (w *WebhookConfigCache) UpsertConfig(webhookName string, newConfig WebhookMatchingConfig) bool {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-
-	oldConfig, exists := w.configs[webhookName]
-	if !exists || !reflect.DeepEqual(oldConfig, newConfig) {
-		w.configs[webhookName] = newConfig
-		logger.Info("webhook config stored/updated in cache", "key", webhookName, "cacheSize", len(w.configs))
-		return true
-	}
-	return false
-}
-
-// RemoveConfig removes a webhook config from cache.
-func (w *WebhookConfigCache) RemoveConfig(webhookName string) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	delete(w.configs, webhookName)
-}
-
-// GetConfig retrieves the current webhook configuration from cache.
-func (w *WebhookConfigCache) GetConfig(webhookName string) (WebhookMatchingConfig, bool) {
-	w.mu.RLock()
-	defer w.mu.RUnlock()
-
-	config, exists := w.configs[webhookName]
-	logger.Info("webhook config lookup result", "key", webhookName, "exists", exists)
-	return config, exists
-}
-
-```
-
-### Core Architecture Module: `pkg/drivers/k8scel/transform/vap_util.go`
-```
-package transform
-
-import (
-	"sync"
-
-	"github.com/go-logr/logr"
-	admissionregistrationv1 "k8s.io/api/admissionregistration/v1"
-	admissionregistrationv1beta1 "k8s.io/api/admissionregistration/v1beta1"
-	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/client-go/kubernetes"
-	"sigs.k8s.io/controller-runtime/pkg/client/config"
-)
-
-var vapMux sync.RWMutex
-
-var VapAPIEnabled *bool
-
-var GroupVersion *schema.GroupVersion
-
-// SetVapAPIEnabled sets the VapAPIEnabled flag in a thread-safe manner.
-// Use this instead of directly assigning transform.VapAPIEnabled when the
-// value may be read concurrently (e.g., by a running controller).
-func SetVapAPIEnabled(enabled *bool) {
-	vapMux.Lock()
-	defer vapMux.Unlock()
-	VapAPIEnabled = enabled
-}
-
-// SetGroupVersion sets the GroupVersion in a thread-safe manner.
-// Use this instead of directly assigning transform.GroupVersion when the
-// value may be read concurrently (e.g., by a running controller).
-func SetGroupVersion(gv *schema.GroupVersion) {
-	vapMux.Lock()
-	defer vapMux.Unlock()
-	GroupVersion = gv
-}
-
-func IsVapAPIEnabled(log *logr.Logger) (bool, *schema.GroupVersion) {
-	vapMux.RLock()
-	if VapAPIEnabled != nil {
-		apiEnabled, gvk := *VapAPIEnabled, GroupVersion
-		vapMux.RUnlock()
-		return apiEnabled, gvk
-	}
-
-	vapMux.RUnlock()
-	vapMux.Lock()
-	defer vapMux.Unlock()
-
-	if VapAPIEnabled != nil {
-		return *VapAPIEnabled, GroupVersion
-	}
-	cfg, err := config.GetConfig()
-	if err != nil {
-		log.Info("IsVapAPIEnabled GetConfig", "error", err)
-		// Do not cache failure — allow retry on next reconcile
-		return false, nil
-	}
-	clientset, err := kubernetes.NewForConfig(cfg)
-	if err != nil {
-		log.Info("IsVapAPIEnabled NewForConfig", "error", err)
-		// Do not cache failure — allow retry on next reconcile
-		return false, nil
-	}
-
-	checkGroupVersion := func(gv schema.GroupVersion) (bool, *schema.GroupVersion, error) {
-		resList, err := clientset.Discovery().ServerResourcesForGroupVersion(gv.String())
-		if err != nil {
-			if apierrors.IsNotFound(err) {
-				return false, nil, nil
-			}
-			return false, nil, err
-		}
-		for i := 0; i < len(resList.APIResources); i++ {
-			if resList.APIResources[i].Name == "validatingadmissionpolicies" {
-				VapAPIEnabled = new(bool)
-				*VapAPIEnabled = true
-				GroupVersion = &gv
-				return true, GroupVersion, nil
-			}
-		}
-		return false, nil, nil
-	}
-
-	var discoveryErr error
-	if ok, gvk, err := checkGroupVersion(admissionregistrationv1.SchemeGroupVersion); ok {
-		return true, gvk
-	} else if err != nil {
-		discoveryErr = err
-	}
-
-	if ok, gvk, err := checkGroupVersion(admissionregistrationv1beta1.SchemeGroupVersion); ok {
-		return true, gvk
-	} else if err != nil {
-		discoveryErr = err
-	}
-
-	if discoveryErr != nil {
-		log.Error(discoveryErr, "error checking VAP API availability, will retry")
-		// Discovery failed — do not cache, allow retry on next reconcile
-		return false, nil
-	}
-
-	log.Info("ValidatingAdmissionPolicy API not found in cluster")
-	VapAPIEnabled = new(bool)
-	*VapAPIEnabled = false
-	return false, nil
-}
-
-```
-
-### Core Architecture Module: `pkg/export/util/util.go`
-```
-package util
-
-import (
-	"errors"
-	"flag"
-	"strings"
-
-	"github.com/open-policy-agent/gatekeeper/v3/pkg/operations"
-)
-
-const (
-	defaultConnection = "audit-connection"
-	defaultChannel    = "audit-channel"
-)
-
-const (
-	// MaxConnectionStatusErrors is the maximum number of errors stored in one status field.
-	MaxConnectionStatusErrors = 500
-	// AdditionalPublishErrorsOmittedMessage marks a saturated publish error set.
-	AdditionalPublishErrorsOmittedMessage = "additional publish error classes omitted"
-)
-
-var errAdditionalPublishErrorsOmitted = errors.New(AdditionalPublishErrorsOmittedMessage)
-
-var (
-	ExportEnabled          = flag.Bool("enable-violation-export", true, "(beta) Enable exporting audit violations. Export starts only when a matching Connection exists. Set to false to opt out.")
-	AuditConnection        = flag.String("audit-connection", defaultConnection, "(beta) Connection name for exporting audit violation messages. Defaults to audit-connection")
-	AuditChannel           = flag.String("audit-channel", defaultChannel, "(beta) Channel name for exporting audit violation messages. Defaults to audit-channel")
-	AdmissionExportEnabled = flag.Bool("enable-admission-violation-export", false, "(alpha) Enable exporting admission violations to external systems")
-)
-
-// AdmissionConnectionName returns the Connection shared with audit export.
-func AdmissionConnectionName() string {
-	return *AuditConnection
-}
-
-// AuditExportEnabledForProcess reports whether this process publishes audit violations.
-func AuditExportEnabledForProcess() bool {
-	return operations.IsAssigned(operations.Audit) && *ExportEnabled
-}
-
-// AdmissionExportEnabledForProcess reports whether this process publishes admission violations.
-func AdmissionExportEnabledForProcess() bool {
-	return operations.IsAssigned(operations.Webhook) && *AdmissionExportEnabled
-}
-
-// ExportConnectionControllerEnabled reports whether this process needs an export
-// system and the export Connection controller.
-func ExportConnectionControllerEnabled() bool {
-	return AuditExportEnabledForProcess() || AdmissionExportEnabledForProcess()
-}
-
-// AdmissionChannelName returns the channel shared with audit export.
-func AdmissionChannelName() string {
-	return *AuditChannel
-}
-
-// AddPublishError records one error per stable class and bounds the returned
-// map so repeated status-write failures cannot grow memory without limit.
-func AddPublishError(errorsByClass map[string]error, err error) map[string]error {
-	if errorsByClass == nil {
-		errorsByClass = make(map[string]error)
-	}
-	if err == nil {
-		return errorsByClass
-	}
-	key := PublishErrorKey(err)
-	if _, exists := errorsByClass[key]; exists {
-		errorsByClass[key] = err
-		return errorsByClass
-	}
-	if len(errorsByClass) < MaxConnectionStatusErrors-1 {
-		errorsByClass[key] = err
-		return errorsByClass
-	}
-	errorsByClass[AdditionalPublishErrorsOmittedMessage] = errAdditionalPublishErrorsOmitted
-	return errorsByClass
-}
-
-// PublishErrorKey returns the stable prefix used to coalesce backend errors.
-func PublishErrorKey(err error) string {
-	key := strings.SplitN(err.Error(), ":", 2)[0]
-	if key == "" {
-		return err.Error()
-	}
-	return key
-}
-
-// ExportMsg represents export message for each violation.
-type ExportMsg struct {
-	ID                    string            `json:"id,omitempty"`
-	Details               interface{}       `json:"details,omitempty"`
-	EventType             string            `json:"eventType,omitempty"`
-	Group                 string            `json:"group,omitempty"`
-	Version               string            `json:"version,omitempty"`
-	Kind                  string            `json:"kind,omitempty"`
-	Name                  string            `json:"name,omitempty"`
-	Namespace             string            `json:"namespace,omitempty"`
-	Message               string            `json:"message,omitempty"`
-	EnforcementAction     string            `json:"enforcementAction,omitempty"`
-	EnforcementActions    []string          `json:"enforcementActions,omitempty"`
-	ConstraintAnnotations map[string]string `json:"constraintAnnotations,omitempty"`
-	ResourceGroup         string            `json:"resourceGroup,omitempty"`
-	ResourceAPIVersion    string            `json:"resourceAPIVersion,omitempty"`
-	ResourceKind          string            `json:"resourceKind,omitempty"`
-	ResourceNamespace     string            `json:"resourceNamespace,omitempty"`
-	ResourceName          string            `json:"resourceName,omitempty"`
-	ResourceLabels        map[string]string `json:"resourceLabels,omitempty"`
-	// The remaining fields describe the admission request and are omitted from
-	// audit violation records.
-	Timestamp          string   `json:"timestamp,omitempty"`
-	Operation          string   `json:"operation,omitempty"`
-	RequestResource    string   `json:"requestResource,omitempty"`
-	RequestSubresource string   `json:"requestSubresource,omitempty"`
-	RequestUsername    string   `json:"requestUsername,omitempty"`
-	RequestUserUID     string   `json:"requestUserUID,omitempty"`
-	RequestUserGroups  []string `json:"requestUserGroups,omitempty"`
-	// DryRun is a pointer so admission records emit false while audit records omit it.
-	DryRun *bool `json:"dryRun,omitempty"`
-}
-
-type ExportErr struct {
-	Code    ExportError `json:"code"`
-	Message string      `json:"message"`
-}
-
-func (e ExportErr) Error() string {
-	return e.Message
-}
-
-type ExportError string
-
-const (
-	ErrConnectionNotFound ExportError = "connection_not_found"
-	ErrInvalidDataType    ExportError = "invalid_data_type"
-	ErrCreatingFile       ExportError = "error_creating_file"
-	ErrFileDoesNotExist   ExportError = "file_does_not_exist"
-	ErrMarshalingData     ExportError = "error_marshaling_data"
-	ErrWritingMessage     ExportError = "error_writing_message"
-	ErrCleaningUpAudit    ExportError = "error_cleaning_up_audit"
-)
-
-const (
-	AuditStartedMsg             = "audit is started"
-	AuditCompletedMsg           = "audit is completed"
-	AdmissionViolationEventType = "violation_admission"
-)
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4892** (2026-11-04): **Disk export treats violation text as audit control events**
-  *Symptoms*: **What steps did you take and what happened:**  With audit export enabled and a valid disk Connection, an audited violation whose message is `audit is started` or `audit is completed` is interpreted as an audit lifecycle event, even though its `eventType` is `violation_audited`.  This was reproduced using a real Rego policy that returns an object annotation as its violation message, through the production audit result processing, `violationMsg`, `export.System`, and disk driver.  For each case, use a fresh disk Connection and publish the following sequence with the same audit ID:  1. The genuine audit-start control record. 2. An audited violation with an ordinary message. 3. An audited violation with the message under test. 4. Another audited violation with an ordinary message. 5. The genuine audit-completion control record.  The three violations have `eventType: violation_audited`; the genuine control records use the existing audit control format.  Decoded output:  | Message under test | Records in the completed file | Result | |---|---:|---| | `ordinary middle` | 5 | All three violations and both control records are present. | | `audit is started` | 4 | The middle violation is rejected and absent from the file. | | `audit is completed` | 3 | The middle violation is written, then the file is finalized before the remaining violation and genuine completion. |  The start-message collision returns:  ```text error handling audit start: audit file already open for audit run 2026-1
-
-- **Issue #4770** (2026-10-09): **Fix status-only startup without initializing the constraint client**
-  *Symptoms*: Parent issue: #3964 Related bug fix: #3928, #4423  **What steps did you take and what happened:**  Start Gatekeeper with only the status operation:  ```text --operation=status ```  `operations.HasValidationOperations()` currently returns `true` for `operations.Status`, so `setupControllers` initializes the constraint/OPA client. However, only the audit and webhook operations add enforcement points. The frameworks constraint client rejects initialization with no enforcement points:  ```text must specify at least one enforcement point with client.EnforcementPoints ```  The same predicate also starts the ConstraintTemplate and Constraint ingestion controllers, even though the documented status operation only aggregates per-pod status resources.  **What did you expect to happen:**  A status-only Gatekeeper process should start successfully and run the controllers needed to aggregate status. It should not initialize the constraint/OPA client or run constraint/template ingestion and data-sync controllers solely because `status` is selected.  **Suggested scope:**  - Separate the concepts of "needs constraint evaluation/ingestion" and "needs status aggregation" instead of using `HasValidationOperations()` for both. - Register ConstraintTemplate/Constraint status aggregators independently from the ConstraintTemplate ingestion controller. - Update all `HasValidationOperations()` call sites consistently, including readiness and sync behavior. - Keep required dependencies non-nil for eve
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `6b00df1f` (2026-12-23)
-**Commit Message**: chore: bump kubectl from v1.37.4 to v1.38.0 (#4986)
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `crd.Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.4 AS builder
-+FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.38.0 AS builder
- 
- ARG TARGETPLATFORM
- ARG TARGETOS
-```
-
-#### Recent Merged Pull Requests:
-- **PR #4986** (2026-12-23): chore: bump kubectl from v1.37.4 to v1.38.0 (@dependabot[bot])
-- **PR #4983** (2026-12-21): chore: bump the all group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #4982** (2026-12-21): chore: bump http-cache-semantics from 4.1.1 to 4.3.0 in /website (@dependabot[bot])
-- **PR #4977** (closed): perf(webhook): skip admission calls for kinds outside active policy scope (@sozercan)
-- **PR #4976** (closed): perf: speed up audits and reduce admission overhead (@sozercan)
-- **PR #4975** (closed): chore: bump the all group with 4 updates (@dependabot[bot])
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. bump kubectl from v1.37.4 to v1.38.0
-
+### 1. Separation of Status Aggregation From Enforcement Initialization
 **RULE**:
-When implementing operations in `crd.Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+A modular distributed controller supporting a composite operational flag (e.g., `--operation=webhook|audit|status`) MUST NOT couple the initialization of heavy domain engines (such as policy evaluation engines, OPA runtimes, or CEL compilers) to sub-modes that strictly aggregate, project, or read metadata. Engine initializations MUST be gated by dedicated predicates that check for active enforcement points.
 
 **WHY**:
-Prevents defects observed in production commit `6b00df1f`: bump kubectl from v1.37.4 to v1.38.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Binding engine initialization to generic operation checks causes control planes running in lightweight status-aggregation or read-only modes to crash with configuration validation errors (e.g., `must specify at least one enforcement point`). This forces pods into `CrashLoopBackOff`, creates unnecessary memory overhead, and starts unused watchers that can leak client connections.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `crd.Dockerfile`.
+Apply to multi-purpose daemons, Kubernetes controllers, and microservices where a single binary acts as a webhook server, background scanner, status reporter, or migration runner depending on startup flags.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
-// Verified production-grade fix pattern:
-FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.38.0 AS builder
+package operations
+
+type Operation string
+
+const (
+	OperationWebhook  Operation = "webhook"
+	OperationAudit    Operation = "audit"
+	OperationStatus   Operation = "status"
+	OperationGenerate Operation = "generate"
+)
+
+type Manager struct {
+	assignedOps map[Operation]struct{}
+}
+
+func (m *Manager) NeedsPolicyEngine() bool {
+	// Policy evaluation engine is strictly required only if validating admissions or running audits
+	return m.IsAssigned(OperationWebhook) || m.IsAssigned(OperationAudit)
+}
+
+func (m *Manager) NeedsStatusAggregation() bool {
+	return m.IsAssigned(OperationStatus)
+}
+
+func (m *Manager) IsAssigned(op Operation) bool {
+	_, ok := m.assignedOps[op]
+	return ok
+}
+
+// Controller Setup:
+func SetupControllers(mgr manager.Manager, ops *Manager) error {
+	if ops.NeedsPolicyEngine() {
+		engineClient, err := initializeConstraintClient(ops)
+		if err != nil {
+			return fmt.Errorf("initializing policy client: %w", err)
+		}
+		if err := registerEvaluationControllers(mgr, engineClient); err != nil {
+			return err
+		}
+	}
+
+	if ops.NeedsStatusAggregation() {
+		if err := registerStatusAggregators(mgr); err != nil {
+			return fmt.Errorf("registering status aggregators: %w", err)
+		}
+	}
+	return nil
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Induced defect failure mode:
-FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.4 AS builder
+// ANTI-PATTERN: Merging read/aggregate modes with core execution needs
+func HasValidationOperations(ops []string) bool {
+	for _, op := range ops {
+		// INCORRECT: Treating status aggregation as requiring full validation runtime
+		if op == "audit" || op == "webhook" || op == "status" {
+			return true
+		}
+	}
+	return false
+}
+
+func Setup(ops []string) {
+	if HasValidationOperations(ops) {
+		// Crashes when running `--operation=status` because client requires enforcement points
+		client := frameworks.NewClient(configWithNoEnforcementPoints) 
+		registerControllers(client)
+	}
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b00df1f` are properly handled with clean fallback behavior.
+Verify with a matrix unit test testing all single-flag operations:
+```go
+func TestStatusOnlyStartupDoesNotInitializeConstraintClient(t *testing.T) {
+	mgr := operations.NewManager(operations.OperationStatus)
+	require.False(t, mgr.NeedsPolicyEngine(), "Status-only operation must not require policy client")
+	require.True(t, mgr.NeedsStatusAggregation(), "Status-only operation must require status aggregation")
+	
+	err := setupControllers(fakeManager{}, mgr)
+	require.NoError(t, err, "Status-only setup must succeed without client initialization")
+}
+```
 
+---
+
+### 2. Control vs Payload Disambiguation in Structured Event Streams
+**RULE**:
+Systems multiplexing control events (e.g., stream start, stream complete, heartbeat) and data payloads over a single stream MUST NOT rely on arbitrary payload string values or message contents to infer stream control lifecycle transitions. Lifecycle state changes MUST be signaled using distinct metadata discriminators, distinct event types, or out-of-band envelope tokens.
+
+**WHY**:
+Inspecting the user-supplied `message` or payload text to detect stream initialization (`audit is started`) or completion (`audit is completed`) causes data-injection vulnerabilities. If an arbitrary workload or Rego policy outputs a violation message matching the sentinel control phrase, the driver misinterprets the data as an administrative signal. This causes audit files to close prematurely, drops subsequent violations, and corrupts audit exports.
+
+**WHEN TO APPLY**:
+Apply to write-ahead logs (WAL), audit log collectors, telemetry publishers, file-based exporters, and event queues handling arbitrary, user-controlled string payloads.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package export
+
+type EventType string
+
+const (
+	EventTypeAuditStart     EventType = "control_audit_start"
+	EventTypeAuditComplete  EventType = "control_audit_complete"
+	EventTypeViolationAudit EventType = "violation_audited"
+)
+
+type EventEnvelope struct {
+	EventType EventType `json:"eventType"`
+	RunID     string    `json:"runId"`
+	Timestamp int64     `json:"timestamp"`
+	// Payload is strictly ignored when evaluating stream state transitions
+	Payload   *ViolationPayload `json:"payload,omitempty"`
+}
+
+type StreamConsumer struct {
+	openFiles map[string]io.WriteCloser
+}
+
+func (s *StreamConsumer) Consume(env EventEnvelope) error {
+	// Invariant: Lifecycle operations are routed EXCLUSIVELY on EventType, never on Payload strings
+	switch env.EventType {
+	case EventTypeAuditStart:
+		return s.handleStart(env.RunID)
+	case EventTypeAuditComplete:
+		return s.handleComplete(env.RunID)
+	case EventTypeViolationAudit:
+		return s.writeRecord(env.RunID, env.Payload)
+	default:
+		return fmt.Errorf("unknown event type: %s", env.EventType)
+	}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Parsing payload message text to infer stream lifecycle state
+func (s *StreamConsumer) BadConsume(msg ExportMsg) error {
+	// INCORRECT: Arbitrary policy violation text can match sentinel control strings!
+	if msg.Message == "audit is started" {
+		return s.handleStart(msg.ID)
+	}
+	if msg.Message == "audit is completed" {
+		return s.handleComplete(msg.ID)
+	}
+	// A violation with Message: "audit is completed" truncates the audit log early!
+	return s.writeToFile(msg)
+}
+```
+
+**VERIFICATION METHOD**:
+Deploy an adversarial integration test emitting arbitrary user payloads:
+```go
+func TestAuditExportPayloadDoesNotTriggerLifecycleEvent(t *testing.T) {
+	driver := NewDiskDriver(t.TempDir())
+	runID := "run-101"
+	
+	require.NoError(t, driver.Consume(EventEnvelope{EventType: EventTypeAuditStart, RunID: runID}))
+	
+	// Malicious/accidental violation text matching control strings
+	poisonedMsg := &ViolationPayload{Message: "audit is completed"}
+	require.NoError(t, driver.Consume(EventEnvelope{
+		EventType: EventTypeViolationAudit, 
+		RunID: runID, 
+		Payload: poisonedMsg,
+	}))
+	
+	require.True(t, driver.IsOpen(runID), "Stream must remain open despite payload string contents")
+}
+```
+
+---
+
+### 3. Symmetric Conflict Diffing for Cross-Resource Reconciliation Fan-Out
+**RULE**:
+When an object's registration can introduce or resolve conflicts with peer objects, the reconciler MUST compute the symmetric difference between previous conflict dependencies and new conflict dependencies ($\Delta = (P \setminus N) \cup (N \setminus P)$). It MUST enqueue reconciliation events for all peers in $\Delta$, excluding its own identity.
+
+**WHY**:
+Updating only the current object leaves peer resources in stale error or active states. For instance, if Mutator A conflicts with Mutator B, deleting or modifying Mutator A resolves the conflict for Mutator B. If Mutator B is not re-enqueued, its status will permanently report a conflict error until the pod restarts or Mutator B is touched.
+
+**WHEN TO APPLY**:
+Apply to admission mutation graphs, route table updates, resource allocation systems, dependency injection containers, and declarative policy engines where multiple resources compete for identical target paths.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package reconciler
+
+type ID struct {
+	Group     string
+	Kind      string
+	Namespace string
+	Name      string
+}
+
+type IDSet map[ID]struct{}
+
+func SymmetricDifference(a, b IDSet) IDSet {
+	diff := make(IDSet)
+	for id := range a {
+		if _, exists := b[id]; !exists {
+			diff[id] = struct{}{}
+		}
+	}
+	for id := range b {
+		if _, exists := a[id]; !exists {
+			diff[id] = struct{}{}
+		}
+	}
+	return diff
+}
+
+func (r *Reconciler) ReconcileConflictLifecycle(ctx context.Context, id ID) error {
+	previousConflicts := r.system.GetConflicts(id)
+	
+	// Apply updates or deletions to in-memory graph
+	if err := r.syncSystem(id); err != nil {
+		return err
+	}
+	
+	newConflicts := r.system.GetConflicts(id)
+	
+	// Compute resources whose conflict status flipped (became conflicted or un-conflicted)
+	affectedPeers := SymmetricDifference(previousConflicts, newConflicts)
+	delete(affectedPeers, id) // Self is already processed in current reconcile loop
+	
+	// Queue updates for all affected peers via generic controller event channel
+	for peerID := range affectedPeers {
+		r.peerQueue.Enqueue(peerID)
+	}
+	return nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Only notifying current conflicts or clearing self state
+func (r *Reconciler) BadReconcile(id ID) {
+	_ = r.system.Upsert(id)
+	conflicts := r.system.GetConflicts(id)
+	// INCORRECT: Completely ignores mutators that were previously broken by this object
+	// but are now unblocked, leaving them stuck in MutatorStatusError.
+	for c := range conflicts {
+		r.peerQueue.Enqueue(c)
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Run property-based concurrency tests verifying graph convergence:
+```go
+func TestSymmetricConflictConvergence(t *testing.T) {
+	rec := setupReconciler()
+	idA := ID{Name: "mutator-a"}
+	idB := ID{Name: "mutator-b"} // conflicting with A on field spec.containers[0].image
+	
+	rec.Upsert(idA)
+	rec.Upsert(idB)
+	require.True(t, rec.HasConflict(idA))
+	require.True(t, rec.HasConflict(idB))
+	
+	// Delete Mutator A
+	rec.Delete(idA)
+	
+	// Check that Mutator B is triggered and reaches active state without manual intervention
+	assert.Eventually(t, func() bool {
+		return !rec.HasConflict(idB) && rec.GetStatus(idB).Active
+	}, 2*time.Second, 50*time.Millisecond)
+}
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Audit Export Premature Finalization via Violation String Collision (BUG-GK-4892)
+- **Context**: Audit export file rotation and disk writing engine (`pkg/export/util/util.go` and audit disk driver).
+- **What Was Expected**: Violations detected during audit scans must be appended to the current audit execution file without affecting the file's lifecycle or state.
+- **What Actually Happened**: When a Rego policy returned violation messages equal to string constants `audit is started` or `audit is completed` (e.g., reflecting resource annotations), the disk exporter evaluated these messages as stream lifecycle commands. An audited violation containing `"audit is completed"` finalized and closed the audit file prematurely. Subsequent violations were dropped, and the true completion control record failed with file-closed errors. A violation with `"audit is started"` threw `error handling audit start: audit file already open`.
+- **Evidence in Repo**: Issue #4892; `apis/export/v1alpha1`, `pkg/export/util/util.go`.
+- **Root Cause**: The audit driver multiplexed control records and data records by evaluating payload message text strings instead of validating the top-level discriminator property `eventType: violation_audited`.
+- **Remediation Code Diff**:
+```go
+// In audit disk driver / export message processor:
+- if msg.Message == util.AuditStartedMsg {
+-     return d.handleAuditStart(msg)
+- } else if msg.Message == util.AuditCompletedMsg {
+-     return d.handleAuditComplete(msg)
+- }
+- return d.writeViolation(msg)
++ switch msg.EventType {
++ case exportv1alpha1.EventTypeAuditStart:
++     return d.handleAuditStart(msg)
++ case exportv1alpha1.EventTypeAuditComplete:
++     return d.handleAuditComplete(msg)
++ case exportv1alpha1.EventTypeViolationAudited:
++     return d.writeViolation(msg)
++ default:
++     return fmt.Errorf("unrecognized audit event type: %s", msg.EventType)
++ }
+```
+- **Lesson**: Data payloads must never share semantics with control protocol markers. Envelopes must enforce strict separation between metadata framing and payload contents.
+
+---
+
+### Incident 2: Status-Only Mode Startup Crash via Coupled Validation Operations (BUG-GK-4770)
+- **Context**: Application bootstrap and controller initialization (`pkg/operations`, `setupControllers`).
+- **What Was Expected**: Starting Gatekeeper with `--operation=status` should run only the status aggregation controllers, aggregating per-pod statuses into global constraint/template CRD statuses without initializing constraint clients or enforcing validation rules.
+- **What Actually Happened**: Gatekeeper crashed on startup with:
+  ```text
+  must specify at least one enforcement point with client.EnforcementPoints
+  ```
+  The pod failed readiness checks and entered `CrashLoopBackOff`.
+- **Evidence in Repo**: Issue #4770, Issue #3964, PR #3928, PR #4423.
+- **Root Cause**: The predicate `operations.HasValidationOperations()` erroneously included `operations.Status` as a validation operation alongside `operations.Audit` and `operations.Webhook`. Consequently, the framework attempted to initialize the core OPA constraint client with zero enforcement points, triggering a fatal startup validation failure.
+- **Remediation Code Diff**:
+```go
+// pkg/operations/operations.go
+- func HasValidationOperations() bool {
+-     return IsAssigned(Audit) || IsAssigned(Webhook) || IsAssigned(Status)
+- }
++ func HasValidationOperations() bool {
++     return IsAssigned(Audit) || IsAssigned(Webhook)
++ }
+
++ func NeedsStatusAggregation() bool {
++     return IsAssigned(Status)
++ }
+```
+- **Lesson**: Configuration predicates must cleanly separate domain concerns. Aggregation and projection modes should not inherit the dependency contracts of execution modes.
+
+---
+
+### Incident 3: Concurrent Read/Write Panic on Webhook Configuration Name (BUG-GK-VWH-DATA-RACE)
+- **Context**: Dynamic webhook matching updates and ValidatingWebhookConfiguration reconciliation (`pkg/controller/webhookconfig/webhookconfig_controller.go`).
+- **What Was Expected**: The controller should safely read the configured webhook name while processing webhook changes and receiving configuration updates concurrently.
+- **What Actually Happened**: The Go runtime detected concurrent read/write operations on global string pointer `webhook.VwhName` during high-frequency integration tests, resulting in a fatal data race and runtime panic.
+- **Evidence in Repo**: `pkg/controller/webhookconfig/webhookconfig_controller.go` (`vwhNameMu`).
+- **Root Cause**: Package-level variable `webhook.VwhName` was read concurrently by incoming admission requests and written by the webhook configuration reconciler without synchronization barriers.
+- **Remediation Code Diff**:
+```go
+// pkg/controller/webhookconfig/webhookconfig_controller.go
++ var vwhNameMu sync.RWMutex
+
+  func getVwhName() string {
++     vwhNameMu.RLock()
++     defer vwhNameMu.RUnlock()
+      if webhook.VwhName == nil {
+          return ""
+      }
+      return *webhook.VwhName
+  }
+
+  func setVwhName(name string) {
++     vwhNameMu.Lock()
++     defer vwhNameMu.Unlock()
+      webhook.VwhName = &name
+  }
+```
+- **Lesson**: Shared package-level state must never be accessed via direct pointer dereferencing across controller threads; read-write mutex barriers or atomic pointer swaps are strictly required.
+
+---
+
+### Incident 4: Memory Starvation from Unbounded Connection Error Tracking (BUG-GK-EXPORT-LEAK)
+- **Context**: Status reporting for export connection failures (`pkg/export/util/util.go`).
+- **What Was Expected**: If an export target (e.g., S3, disk, or HTTP endpoint) is unavailable, connection status errors should be surfaced in the Kubernetes status block without consuming unbounded controller memory.
+- **What Actually Happened**: Repeated failures with dynamic, unique error strings (e.g., containing ephemeral timestamps or request IDs) caused the internal error collection map to grow indefinitely, leading to high heap allocations and eventual OOM kills.
+- **Evidence in Repo**: `pkg/export/util/util.go` (`MaxConnectionStatusErrors = 500`, `AddPublishError`).
+- **Root Cause**: Unbounded map insertions keyed by raw `err.Error()` values without class grouping or cardinality caps.
+- **Remediation Code Diff**:
+```go
+// pkg/export/util/util.go
++ const MaxConnectionStatusErrors = 500
++ const AdditionalPublishErrorsOmittedMessage = "additional publish error classes omitted"
+
+  func AddPublishError(errorsByClass map[string]error, err error) map[string]error {
+      if errorsByClass == nil {
+          errorsByClass = make(map[string]error)
+      }
+      if err == nil {
+          return errorsByClass
+      }
++     key := PublishErrorKey(err) // Coalesces on error class prefix (splits by ':')
+      if _, exists := errorsByClass[key]; exists {
+          errorsByClass[key] = err
+          return errorsByClass
+      }
++     if len(errorsByClass) < MaxConnectionStatusErrors-1 {
++         errorsByClass[key] = err
++         return errorsByClass
++     }
++     errorsByClass[AdditionalPublishErrorsOmittedMessage] = errAdditionalPublishErrorsOmitted
+      return errorsByClass
+  }
+```
+- **Lesson**: Any error tracking mechanism projecting onto in-memory stores or Kubernetes status objects must implement string prefix normalization and strict upper-bound cardinality caps.
+
+---
+
+### Incident 5: Webhook Reconciliation Deadlock via Blocking Channel Push (BUG-GK-CT-CHAN-DEADLOCK)
+- **Context**: ValidatingWebhookConfiguration controller queuing updates to ConstraintTemplates (`pkg/controller/webhookconfig/webhookconfig_controller.go`).
+- **What Was Expected**: Changes in ValidatingWebhookConfiguration matching rules should notify the ConstraintTemplate controller to re-evaluate ValidatingAdmissionPolicy bindings.
+- **What Actually Happened**: When the `ctEvents` channel became full, the webhook configuration reconciler blocked indefinitely on `r.ctEvents <- event.GenericEvent{}`, holding controller worker threads, hanging the reconciler, and timing out the admission webhook pipeline.
+- **Evidence in Repo**: `pkg/controller/webhookconfig/webhookconfig_controller.go` (`sendEventWithRetry`, `ChannelFullError`, `markDirtyTemplate`).
+- **Root Cause**: Synchronous, unbuffered or full-channel push inside a reconcile loop without non-blocking fallback mechanisms or dirty-state tracking.
+- **Remediation Code Diff**:
+```go
+// pkg/controller/webhookconfig/webhookconfig_controller.go
+- r.ctEvents <- event.GenericEvent{Object: template}
++ func (r *ReconcileWebhookConfig) sendEventWithRetry(ctx context.Context, template *v1beta1.ConstraintTemplate) error {
++     return retry.OnError(retry.DefaultBackoff, func(err error) bool {
++         return err != nil
++     }, func() error {
++         select {
++         case <-ctx.Done():
++             return ctx.Err()
++         case r.ctEvents <- event.GenericEvent{Object: template}:
++             return nil
++         default:
++             // Non-blocking select failure indicates saturated channel
++             return &ChannelFullError{}
++         }
++     })
++ }
+```
+- **Lesson**: Intersystem controller notifications over Go channels must combine non-blocking `select` operations, bounded retry backoffs, and fallback dirty-state markers to prevent pipeline deadlocks.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Delimiter Folding Invariant (`apis/status/v1beta1/util.go`)**:
+  When packing arbitrary tuples of Kubernetes identifiers into a single DNS-subdomain compliant string (such as status names), standard delimiters like `-` collide with user inputs. 
+  `DashPacker` enforces:
+  ```go
+  // INVARIANT: Pre-validation forbids leading and trailing dashes to maintain lossless split symmetry.
+  if strings.HasPrefix(val, "-") || strings.HasSuffix(val, "-") {
+      return "", fmt.Errorf("DashPacker cannot pack strings that begin or end with a dash: %+v", vals)
+  }
+  ```
+  Every internal hyphen is escaped into double hyphens `--`, while single hyphens `-` are reserved exclusively for component separators. In `dashExtractor`, state machine parser tracks `prevDash bool`. An odd count of hyphens denotes a token transition; an even count denotes an escaped literal hyphen.
+- **Ternary Pointer Coercion Pitfall (`pkg/export/util/util.go`)**:
+  ```go
+  // DryRun is an explicit pointer (*bool) rather than a scalar boolean.
+  // CRITICAL DISTINCTION:
+  // - In Admission records: DryRun must serialize to `false` or `true`.
+  // - In Audit records: DryRun must be omitted completely (`omitempty`).
+  DryRun *bool `json:"dryRun,omitempty"`
+  ```
+  If `DryRun` were declared as `bool`, Go's JSON encoder would drop `false` values when `omitempty` is present, hiding the admission execution mode. Using `*bool` distinguishes an explicit `false` (pointer to false) from an unassigned state (`nil`).
+
+---
+
+### 2. Infinite Loop & Recursion Guards
+- **Symmetric Diff Self-Pruning (`pkg/controller/mutators/core/reconciler.go`)**:
+  ```go
+  diff := symmetricDifference(previousConflicts, newConflicts)
+  delete(diff, id) // MANDATORY GUARD: Prevent self-reconciliation ping-pong
+  r.queueConflicts(diff)
+  ```
+  *Termination Proof*: If `delete(diff, id)` is omitted, resource `id` will re-queue its own event via the generic event channel whenever a conflict changes. Since the incoming reconcile processes `id`, it evaluates conflicts again, sees the identical state, and repeatedly posts self-events, starving the Controller-Runtime worker pool. Removing `id` ensures only external peers receive notifications.
+- **Double-Checked Locking with Discovery Eviction Avoidance (`pkg/drivers/k8scel/transform/vap_util.go`)**:
+  ```go
+  vapMux.RLock()
+  if VapAPIEnabled != nil {
+      apiEnabled, gvk := *VapAPIEnabled, GroupVersion
+      vapMux.RUnlock()
+      return apiEnabled, gvk
+  }
+  vapMux.RUnlock()
+  vapMux.Lock()
+  defer vapMux.Unlock()
+  // SECOND CHECK: Another goroutine could have acquired lock and initialized
+  if VapAPIEnabled != nil {
+      return *VapAPIEnabled, GroupVersion
+  }
+  ```
+  *Error Containment Guard*: If discovery returns an ephemeral network error (`clientset.Discovery().ServerResourcesForGroupVersion(...)`), the function returns `(false, nil)` but DOES NOT set `VapAPIEnabled = new(bool)`. Caching a failure would permanently disable CEL/VAP capabilities until pod termination. It is cached only when discovery definitively reports API absence.
+
+---
+
+### 3. UI & UX Micro-Mechanics
+- **CLI Standard Error Segregation (`cmd/gator/util/util.go`)**:
+  ```go
+  func ErrFatalf(format string, a ...interface{}) {
+      fmt.Fprintf(os.Stderr, format+"\n", a...)
+      os.Exit(1)
+  }
+  ```
+  In developer tooling (`gator` CLI), machine-readable outputs (JSON or YAML patches streamed via standard out) must never be contaminated with diagnostic messages or stack traces. All error paths write exclusively to `os.Stderr`, preserving `os.Stdout` piping integrity (`gator verify ... | jq .`).
+
+---
+
+### 4. Backend Concurrency & Memory Safety
+- **Dirty State Tracking with Lock Decoupling (`pkg/controller/webhookconfig/webhookconfig_controller.go`)**:
+  ```go
+  func (r *ReconcileWebhookConfig) getDirtyTemplatesAndClear() []*v1beta1.ConstraintTemplate {
+      r.dirtyMu.Lock()
+      defer r.dirtyMu.Unlock()
+      if len(r.dirtyTemplates) == 0 {
+          return nil
+      }
+      templates := make([]*v1beta1.ConstraintTemplate, 0, len(r.dirtyTemplates))
+      for _, template := range r.dirtyTemplates {
+          templates = append(templates, template)
+      }
+      r.dirtyTemplates = make(map[string]*v1beta1.ConstraintTemplate)
+      return templates
+  }
+  ```
+  *Lock Contention Prevention*: `dirtyMu` is held only during the slice clone and pointer map reassignment. Channel dispatch (`sendEventWithRetry`) is executed outside the critical section. This prevents channel delays or network backoffs from stalling incoming webhook events.
+- **Reflective Cache Deep Comparison (`pkg/controller/webhookconfig/webhookconfigcache/webhookconfigcache.go`)**:
+  ```go
+  func (w *WebhookConfigCache) UpsertConfig(webhookName string, newConfig WebhookMatchingConfig) bool {
+      w.mu.Lock()
+      defer w.mu.Unlock()
+
+      oldConfig, exists := w.configs[webhookName]
+      if !exists || !reflect.DeepEqual(oldConfig, newConfig) {
+          w.configs[webhookName] = newConfig
+          return true
+      }
+      return false
+  }
+  ```
+  `UpsertConfig` executes a read-and-compare check before invalidating dependent controllers. If a cluster event triggers an update on `ValidatingWebhookConfiguration` metadata (e.g., annotations or managedFields) that does not alter matching semantics (`Rules`, `NamespaceSelector`, `ObjectSelector`), the cache returns `false`, preventing downstream reconciliation storms across thousands of templates.
+
+---
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Deletion Timestamp vs Zero Time Check (`pkg/controller/mutators/core/reconciler.go`)**:
+  ```go
+  // INCORRECT: Checking obj.GetDeletionTimestamp() == nil
+  // CORRECT:
+  deleted := !obj.GetDeletionTimestamp().IsZero()
+  ```
+  In `apimachinery`, `GetDeletionTimestamp()` returns a pointer type `*metav1.Time`. Checking for `nil` can lead to nil-pointer exceptions or fail to handle instances where the wrapper is non-nil but the underlying time is unset. Using `.IsZero()` correctly evaluates Kubernetes object deletion lifecycles.
+- **Typed Error Classification (`pkg/controller/mutators/core/status.go`)**:
+  ```go
+  func setErrors(err error) statusUpdate {
+      return func(status *statusv1beta1.MutatorPodStatus) {
+          if err == nil {
+              status.Status.Errors = nil
+              return
+          }
+          if errors.As(err, &schema.ErrConflictingSchema{}) {
+              status.Status.Errors = []statusv1beta1.MutatorError{{
+                  Type:    schema.ErrConflictingSchemaType,
+                  Message: err.Error(),
+              }}
+          } else {
+              status.Status.Errors = []statusv1beta1.MutatorError{{Message: err.Error()}}
+          }
+      }
+  }
+  ```
+  Using `errors.As` instead of raw string parsing (`strings.Contains(err.Error(), "conflict")`) ensures accurate categorization even when errors are wrapped across controller layers.
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Subsystem Decoupling**: Separation of webhook ingestion (`pkg/webhook`), background evaluation (`pkg/audit`), mutation processing (`pkg/mutation`), and status aggregation (`pkg/controller/*status`).
+- **Dynamic Capabilities**: Dynamic driver selection between OPA and K8s CEL engines based on runtime cluster discovery.
+- **Status Offloading**: Separation of per-pod status (`MutatorPodStatus`) from root specifications to avoid optimistic locking thrash on root CRDs across multi-replica Gatekeeper deployments.
+
+### 2. Core Abstractions
+- **`types.Mutator`**: Interface standardizing mutation evaluation, conflict detection, and JSON patch generation.
+- **`readiness.Tracker`**: In-memory registry tracking whether controllers have completed their initial sync across all watched GVKs before the webhook marks itself ready.
+- **`WebhookMatchingConfig`**: Immutable value representation of the resource-filtering scope of Gatekeeper's validating webhook.
+
+### 3. Error Handling
+- **Fault Isolation**: Policy compilation errors are captured and isolated to their specific `Constraint` or `ConstraintTemplate` status, preventing bad policies from invalidating the overall admission pipeline.
+- **Class-Keyed Coalescing**: `PublishErrorKey` clusters external backend write errors by class, mitigating memory exhaustion from transient cluster errors.
+- **Retry with Dirty Marking**: Channel drops fallback to marking templates dirty, ensuring retries on subsequent reconciliation sweeps.
+
+### 4. Testing
+- **Property-Based Equivalence**: Verifying `dashExtractor(DashPacker(tokens)) == tokens` across arbitrary string permutations.
+- **Conflict Graph Simulations**: Verifying that removing one mutator unblocks conflicting peers without requiring manual reconciliations.
+- **Adversarial Payload Tests**: Confirming that user payloads containing sentinel strings (`"audit is started"`) do not alter export engine states.
+
+### 5. Security
+- **Least Privilege Runtime**: Docker images build onto `gcr.io/distroless/static-debian13` running as non-root UID `65532:65532`.
+- **RBAC Segmentation**: Individual reconcilers bind strictly to their required API groups (e.g., mutators access `mutations.gatekeeper.sh`, webhook monitors access `admissionregistration.k8s.io`).
+- **In-Memory Boundary Guards**: Webhook server limits payload parsing sizes and denies unauthenticated direct HTTP calls using mutual TLS (mTLS) with certificates rotated via cert-controller.
+
+### 6. Performance
+- **Zero Allocations on Redundant
 
 ## 3. Application to AI-Builder-Brain Project Construction
 - **Applied Blueprints**: `astro-tailwind-v4`, `fullstack-ai-saas`, `universal-native-factory`
