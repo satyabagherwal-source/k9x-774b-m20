@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28T23:47:47.004Z",
-  "total_cycles_completed": 21065,
-  "total_learnings_persisted": 21065,
-  "total_rules_promoted": 17667,
+  "last_updated": "2026-12-29T00:03:37.431Z",
+  "total_cycles_completed": 21067,
+  "total_learnings_persisted": 21067,
+  "total_rules_promoted": 17669,
   "history": [
-    {
-      "timestamp": "2026-12-27T20:50:52.308Z",
-      "repository": "crate-ci/typos",
-      "learningId": "learn-github-crate-ci-typos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-27T20:50:58.056Z",
-      "repository": "Tencent-TDS/KuiklyUI",
-      "learningId": "learn-github-tencent-tds-kuiklyui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-27T20:51:04.236Z",
       "repository": "tickernelz/opencode-mem",
@@ -1403,6 +1389,20 @@
       "repository": "CrawlCove/xml-sitemap-validator",
       "learningId": "learn-github-crawlcove-xml-sitemap-validator",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T00:03:34.623Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-29T00:03:37.431Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

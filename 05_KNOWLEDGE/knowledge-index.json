@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-28T23:47:59.333Z",
+  "last_updated": "2026-12-29T00:03:50.874Z",
   "total_verified_learnings": 9437,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42136,
+  "total_items": 42141,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d05b66215a3ab9144652c344eef241eb7a56c97d79962269640f3e9b0dd3c10",
+      "content_hash": "d4ef2d9b0462388763a83830b5c52ad18b3fecacc4cdcb3772ce386093faf459",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T23:47:57.391Z"
+      "persisted_at": "2026-12-29T00:03:50.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -274211,8 +274211,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "499d504d",
-      "content_hash": "9eabccb0856113a3db7452775ed8e047f44efe2363ff051462e1662c6e4d431a",
+      "source_version": "3e824ece",
+      "content_hash": "7df54cf112f6b946dd997691ce44b016fcb18f4b7ecdfeca8719973f1e0addc4",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -274375,6 +274375,11 @@
           "number": 16131,
           "title": "Simplify scheduled job progress persistence test and bound asynchronous waits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16337,
+          "title": "consistency check failure on NaN and infinite float values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274382,7 +274387,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-27T07:33:39.740Z",
+      "verified_at": "2026-12-29T00:03:36.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274436,10 +274441,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "499d504d",
-      "content_hash": "4141fa5116e20ddc6b214f0e60a9eca24e528f25e8f34c5aa89507da6d3880cb",
+      "source_version": "3e824ece",
+      "content_hash": "893cb9128fb4775306877c42d03bd18afa7e8d12306d46cc1ac63c65fde112c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:33:41.433Z"
+      "persisted_at": "2026-12-29T00:03:38.689Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -274521,9 +274526,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "d079c9a0649d16faa96aac64060be178bfc4bb5d4f2fb9ab34a7cea479d7ab5b",
+      "content_hash": "5987901a8ee2ede55ac66c42b7b459318452ef242bec65554f33e4b3d017ec4c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-27T07:33:50.328Z"
+      "persisted_at": "2026-12-29T00:03:48.659Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -287067,8 +287072,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "f3f035b9",
-      "content_hash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
+      "source_version": "7fb3d119",
+      "content_hash": "34d5f2405a1f8aeae70c2ef242c609699e427ed22d6b0a7f0712ef3c8d437785",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -287206,6 +287211,11 @@
           "number": 15335,
           "title": "bump github.com/go-piv/piv-go/v2 from 2.6.0 to 2.7.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16336,
+          "title": "bump the gomod group with 5 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287213,7 +287223,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T21:26:01.651Z",
+      "verified_at": "2026-12-29T00:03:34.190Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287255,10 +287265,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "f3f035b9",
-      "content_hash": "095804c2d7fe7810340279595a697497bd7234a7cb2048d217200be167782be3",
+      "source_version": "7fb3d119",
+      "content_hash": "9b614f67d6ffc412005fc0283b30808a10f0305e484ae88cb6d913e245c8183d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T21:26:02.777Z"
+      "persisted_at": "2026-12-29T00:03:35.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -287267,10 +287277,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "f3f035b9",
-      "content_hash": "66d3fa03f6b0806365b6d80beb7c24f4efa91bcce8d33257aa32998cbec6607c",
+      "source_version": "7fb3d119",
+      "content_hash": "58a78d040d85f460fb86790c8051980307dbc99b105f684050ca840701b65dc8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:26:03.082Z"
+      "persisted_at": "2026-12-29T00:03:35.895Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -287316,9 +287326,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "f70db172b03ac836d5361eeb294d9a8e8af7e996d27034586c3fa9ee1d59372c",
+      "content_hash": "3a083017e7e545806e00f0eb5f8576eff83ac532f88e355ace057695bb57cbe5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T21:26:17.764Z"
+      "persisted_at": "2026-12-29T00:03:45.087Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -287328,9 +287338,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b2293a43ae6fd763303a4952b7d968f828de4238f1fc3cc2bb50b2081e1538e",
+      "content_hash": "6944996fc74cb0f4df3e1e382d419147afce325f137a2d9fce3157abd1b2b394",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:26:18.068Z"
+      "persisted_at": "2026-12-29T00:03:45.468Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -296412,10 +296422,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "ccf73bdb",
-      "content_hash": "4ba18e22eda1f21d985725cc60fd04e8f48ec59d1c115f25d561587a8b562b90",
+      "source_version": "3e824ece",
+      "content_hash": "fd3851ab64d243445c94e868b3fb720a5b909ffca9df586f30793df4b47129d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T23:56:26.305Z"
+      "persisted_at": "2026-12-29T00:03:38.230Z"
     },
     "rule-8907": {
       "learning_id": "rule-8907",
@@ -313491,9 +313501,9 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c877a209a3319be8f8d262a019bbce7902e72b255017d28f5d96a5a050ca1aa",
+      "content_hash": "47ae458208e6f02e664ec7540fa72f0690867998ded0c00091e3814fdd7571cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T04:14:40.322Z"
+      "persisted_at": "2026-12-29T00:03:48.290Z"
     },
     "rule-9152": {
       "learning_id": "rule-9152",
@@ -571391,9 +571401,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "86dea75ae6c40ea760b3eb48c892d96064db4e71271cd294d629701a055c5cc0",
+      "content_hash": "c18632b6361755a463600678fd3ac3c4e95f7967ec136e3233e381e7f069857b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T23:47:57.013Z"
+      "persisted_at": "2026-12-29T00:03:50.500Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -585778,13 +585788,13 @@
       "item_id": "candidate_directive-panels-show-and-drag-the-layer-panel-s-scrollbars",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GN5J-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-12VI-panels-show-and-drag-the-layer-panel-s-scrollbars.md",
       "title": "panels): show and drag the layer panel's scrollbars",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f211d653e25caf310fbc36d934a819a91b3a211bb6da69b432b4d3129857bb5",
+      "content_hash": "8f1695f20a077e6dbe407c919c5a8af3d038da3b8f5ffead856a8a23355bc9ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T23:47:56.600Z"
+      "persisted_at": "2026-12-29T00:03:50.095Z"
     },
     "rule-16117": {
       "learning_id": "rule-16117",
@@ -594081,6 +594091,70 @@
       "content_hash": "e72cebd32bcb6275dd117c8f5220f652a56ecbcc288598363020f6225cd805a2",
       "domain_letter": "J",
       "persisted_at": "2026-12-28T23:47:54.246Z"
+    },
+    "rule-16336": {
+      "learning_id": "rule-16336",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16336,
+      "title": "bump the gomod group with 5 updates",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "7fb3d119",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:03:34.190Z"
+    },
+    "candidate_directive-bump-the-gomod-group-with-5-updates": {
+      "item_id": "candidate_directive-bump-the-gomod-group-with-5-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0R8Q-bump-the-gomod-group-with-5-updates.md",
+      "title": "bump the gomod group with 5 updates",
+      "repository": "sigstore/cosign",
+      "source_version": "7fb3d119",
+      "content_hash": "a6bdcd86c270b8725716947b59b13275cc1aa9320a6ba2b3753e249588fa8e71",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T00:03:35.020Z"
+    },
+    "rule-16337": {
+      "learning_id": "rule-16337",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16337,
+      "title": "consistency check failure on NaN and infinite float values",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "3e824ece",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T00:03:36.900Z"
+    },
+    "candidate_directive-consistency-check-failure-on-nan-and-infinite-float-values": {
+      "item_id": "candidate_directive-consistency-check-failure-on-nan-and-infinite-float-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-116D-consistency-check-failure-on-nan-and-infinite-float-values.md",
+      "title": "consistency check failure on NaN and infinite float values",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7ed6c40ac4b538ba63cbda0d629095b0565ad669ad0202f29cf2e93905ba319",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T00:03:47.894Z"
+    },
+    "candidate_directive-deps-bump-the-gomod-group-with-5-updates": {
+      "item_id": "candidate_directive-deps-bump-the-gomod-group-with-5-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0YQM-deps-bump-the-gomod-group-with-5-updates.md",
+      "title": "deps): bump the gomod group with 5 updates",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec2f78e34a074b69f897c86654cf55841943181ea020dcb908df1b78d418cbd2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-29T00:03:44.737Z"
     }
   },
   "ai-builder-brain": {

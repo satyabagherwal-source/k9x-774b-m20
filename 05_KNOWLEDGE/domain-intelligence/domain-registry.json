@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-28T23:47:58.949Z",
+  "last_updated": "2026-12-29T00:03:50.500Z",
   "total_records": 4957,
   "domains": {
     "A": {
@@ -27743,8 +27743,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "095804c2d7fe7810340279595a697497bd7234a7cb2048d217200be167782be3",
-      "created_at": "2026-12-21T21:26:02.777Z"
+      "content_hash": "9b614f67d6ffc412005fc0283b30808a10f0305e484ae88cb6d913e245c8183d",
+      "created_at": "2026-12-29T00:03:35.408Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -27761,8 +27761,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "f70db172b03ac836d5361eeb294d9a8e8af7e996d27034586c3fa9ee1d59372c",
-      "created_at": "2026-12-21T21:26:17.764Z"
+      "content_hash": "3a083017e7e545806e00f0eb5f8576eff83ac532f88e355ace057695bb57cbe5",
+      "created_at": "2026-12-29T00:03:45.087Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",
@@ -29210,8 +29210,8 @@
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "4ba18e22eda1f21d985725cc60fd04e8f48ec59d1c115f25d561587a8b562b90",
-      "created_at": "2026-12-18T23:56:26.305Z"
+      "content_hash": "fd3851ab64d243445c94e868b3fb720a5b909ffca9df586f30793df4b47129d7",
+      "created_at": "2026-12-29T00:03:38.230Z"
     },
     "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants",
@@ -33072,8 +33072,8 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-learnings-technical-construction-intelligence-apache-shard.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "1c877a209a3319be8f8d262a019bbce7902e72b255017d28f5d96a5a050ca1aa",
-      "created_at": "2026-12-15T04:14:40.322Z"
+      "content_hash": "47ae458208e6f02e664ec7540fa72f0690867998ded0c00091e3814fdd7571cc",
+      "created_at": "2026-12-29T00:03:48.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants",
@@ -86053,8 +86053,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "86dea75ae6c40ea760b3eb48c892d96064db4e71271cd294d629701a055c5cc0",
-      "created_at": "2026-12-28T23:47:57.013Z"
+      "content_hash": "c18632b6361755a463600678fd3ac3c4e95f7967ec136e3233e381e7f069857b",
+      "created_at": "2026-12-29T00:03:50.500Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

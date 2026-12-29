@@ -22461,3 +22461,5 @@
 | `CYCLE-20261228-V8AZ` | `2026-12-28T23:31:17.579Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16334` | Yes (`cc4a1e1a...`) |
 | `CYCLE-20261228-VAAL` | `2026-12-28T23:31:20.157Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16335` | Yes (`c8081249...`) |
 | `CYCLE-20261228-GFNN` | `2026-12-28T23:47:46.883Z` | `CrawlCove/xml-sitemap-validator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/crawlcove-crawlcove-sitemap-validator-learnings.md` | Yes (`9ae12870...`) |
+| `CYCLE-20261229-0QXG` | `2026-12-29T00:03:34.612Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16336` | Yes (`34d5f240...`) |
+| `CYCLE-20261229-0T3G` | `2026-12-29T00:03:37.420Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16337` | Yes (`7df54cf1...`) |

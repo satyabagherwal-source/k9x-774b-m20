@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `499d504d`  
+> **Source Version**: `3e824ece`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T07:33:38.415Z  
+> **Timestamp**: 2026-12-29T00:03:35.651Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T07:33:38.411Z  
+> **Harvest Timestamp**: 2026-12-29T00:03:35.646Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20855 stars
+- **Stars / Engagement**: 20857 stars
 
 ---
 
@@ -60,7 +60,9 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -79,194 +81,170 @@ SNAPSHOT_TOOL_NAMES = frozenset({"Bash", "apply_patch", "exec_command", "write_s
 COMMIT_EXEMPT_SUFFIXES = frozenset({".adoc", ".md", ".rst"})
 PASSING_RESULT = "Mergeable"
 PAUSED_RESULTS = frozenset({"Not Mergeable", "Review Incomplete"})
+PUBLIC_METHOD_JAVADOC = "public"
+JAVA_NON_CODE = re.compile(
+    r'"""(?:\\.|(?!""").)*"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|'
+    r'(?P<doc>/\*\*(?!/).*?\*/|///[^\n]*)|//[^\n]*|/\*.*?\*/', re.DOTALL,
+)
+ANNOTATION = re.compile(r"@\s*(?!interface\b)[\w$.]+(?:\s*\()?")
 
 
-def process_event(event: dict[str, Any], state_directory: Path) -> dict[str, str]:
-    """Process one Codex hook event."""
-    event_name = event.get("hook_event_name")
-    if "PreToolUse" == event_name:
-        _record_pre_tool_state(event, state_directory)
+def _without_annotations(code: str) -> str:
+    parts = []
+    start = 0
+    for match in ANNOTATION.finditer(code):
+        if match.start() < start:
+            continue
+        parts.append(code[start:match.start()])
+        start = match.end()
+        if match[0].endswith("("):
+            depth = 1
+            while depth and start < len(code) and code[start] != ";":
+                depth += (code[start] == "(") - (code[start] == ")")
+                start += 1
+    parts.append(code[start:])
+    return " ".join(parts)
+
+
+def _restricted_javadocs(source: str, primary_type: str = "") -> dict[str, str]:
+    """Keep declaration order and comment fingerprints, without retaining Java source."""
+    if "/**" not in source and "///" not in source:
         return {}
-    if "PostToolUse" == event_name:
-        _record_tool_change(event, state_directory)
+    code = JAVA_NON_CODE.sub(lambda m: "\0" + hashlib.sha256(m["doc"].encode()).hexdigest() + " " if m["doc"] else " ", source)
+    code = _without_annotations(code)
+    if "\0" not in code:
         return {}
-    if "Stop" != event_name:
-        return {}
-    marker_path = _marker_path(event, state_directory)
-    message = event.get("last_assistant_message")
-    if not marker_path.exists():
-        return {}
-    require_commit = _pending_requires_commit(marker_path)
-    passing_failures = validate_handoff(message, require_commit=require_commit)
-    if not passing_failures:
-        marker_path.unlink()
-        return {}
-    paused_failures = validate_paused_handoff(message)
-    if not paused_failures:
-        return {}
-    return {"decision": "block", "reason": _continuation_reason(passing_failures, paused_failures, require_commit)}
+    code = re.sub(r"=\s*(?:new\s+[\w$.]+(?:\s*\[\])+\s*)?\{(?:[^{};]|\{[^{};]*\})*\}", "=0", code)
+    owners = []
+    constants = {}
+    anonymous = 0
+    result = {}
+    for header, boundary in re.findall(r"([^{};]*)([{};]|$)", code):
+        kind, type_name = owners[-1] if owners else ("", primary_type)
+        owner = ".".join(name for index, (_, name) in enumerate(owners) if name and (index or name != primary_type))
+        if owner and kind != "block":
+            result.setdefault(owner + ".<type>", "")
+        anonymous_class = boundary == "{" and re.search(r"\bnew\s+[^()]+\s*\(.*\)\s*$", header, re.DOTALL)
+        if kind == "constants":
+            # Enum arguments may contain commas. Only the first top-level semicolon ends the constant list.
+            while re.search(r"\([^()]*\)", header):
+                header = re.sub(r"\([^()]*\)", "", header)
+            body = ""
+            for constant in re.finditer(r"(?:^|,)\s*(?:\0([a-f0-9]+)\s*)*([\w$]+)\s*(?=[(,]|$)", header):
+                result[(owner + "." if owner else "") + "enum:" + constant[2]] = constant[1] or ""
+                constants[len(owners)] = constant[2]
+                if constant.end() == len(header):
+                    body = constant[2]
+            if boundary == "{":
+                if not body and anonymous_class:
+                    anonymous += 1
+                    body = "$" + str(anonymous)
+                elif not body and header.rstrip().endswith(")"):
+                    # An argument with its own brace pair split the constant from its class body.
+                    body = constants.get(len(owners), "")
+                owners.append(("class", body) if body else ("block", ""))
+            elif boundary == ";":
+                owners[-1] = ("enum", type_name)
+            elif boundary == "}":
+                owners.pop()
+            continue
+        if boundary == "{":
+            nested = re.search(r"\b(class|interface|record|enum)\s+([\w$]+)", header)
+            if nested:
+                if kind == "block" and not type_name:
+                    anonymous += 1
+                    owners[-1] = ("block", "$" + str(anonymous))
+                owners.append(("constants" if nested[1] == "enum" else nested[1], nested[2]))
+                continue
+            # A braced constructor argument can leave only the end of the argument list here.
+            if anonymous_class or (header.rstrip().endswith(")") and header.count(")") > header.count("(")):
+                assigned = re.search(r"([\w$]+)\s*=\s*new\b", header)
+                if not assigned:
+                    anonymous += 1
+                owners.append(("class", "$" + (assigned[1] if assigned else str(anonymous))))
+            else:
+                owners.append(("block", ""))
+        elif boundary == "}" and owners:
+            owners.pop()
+        if kind == "block":
+            continue
+        docs = re.findall(r"\0([a-f0-9]+)", header)
+        declaration = re.sub(r"\0[a-f0-9]+", "", header).strip()
+        private = bool(re.search(r"\bprivate\b", declaration))
+        prefix, method, parameters = declaration.partition("=")[0].partition("(")
+        prefix = re.sub(r"^(?:(?:public|protected|private|static|final|abstract|synchronized|native|strictfp|default)\b\s*)+", "", prefix)
+        while prefix.startswith("<") and re.search(r"<[^<>]*>", prefix):
+            prefix = re.sub(r"<[^<>]*>", "", prefix).lstrip()
+        names = re.findall(r"[\w$]+", prefix)
+        if not names or {"class", "interface", "record", "enum"}.intersection(names[:-1]):
+            continue
+        member = names[-1]
+        if kind == "record" and names == [type_name] and not method and boundary == "{":
+            member = "<init>(<compact>)"
+        elif method:
+            if ")" not in parameters:
+                continue
+            if names == [type_name] or (not kind and len(names) == 1):
+                member = "<init>"
+            elif not private and (kind == "interface" or re.search(r"\bpublic\b", declaration)):
+                # A visibility change can retain the method's existing documentation.
+                if docs:
+                    docs = [PUBLIC_METHOD_JAVADOC + docs[-1]]
+            elif not kind and not private and "protected" not in declaration and (boundary == ";" or re.search(r"\b(?:default|static)\b", declaration)):
+                # A partial hunk may omit an interface declaration. Check the full file after the write.
+                continue
+            types = re.sub(r"\bfinal\b|\s+[\w$]+(?=\s*(?:,|$))", "", parameters.partition(")")[0])
+            member += "(" + "".join(types.split()) + ")"
+            if boundary == "{":
+                owners[-1] = ("block", re.sub(r"\W+", "$", member))
+        elif private and len(names) >= 2:
+            fields = declaration[declaration.partition("=")[0].rfind(">") + 1:]
+            first = re.findall(r"[\w$]+", re.split(r"[,=]", fields, maxsplit=1)[0])
+            while re.search(r"\([^()]*\)", fields):
+                fields = re.sub(r"\([^()]*\)", "", fields)
+            others = re.findall(r",\s*([^\W\d][\w$]*|\$[\w$]*)\s*(?:\[\]\s*)*(?==|,|$)", fields)
+            member = ",".join([first[-1] if first else member, *others])
+        else:
+            continue
+        result[f"{owner}.{member}" if owner else member] = docs[-1] if docs else ""
+    return result
 
 
-def _record_pre_tool_state(event: dict[str, Any], state_directory: Path) -> None:
-    if event.get("tool_name") not in SNAPSHOT_TOOL_NAMES:
-        return
-    snapshot_path = _snapshot_path(event, state_directory)
-    snapshot_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    snapshot = _repository_snapshot(event)
-    snapshot_path.write_text(json.dumps(snapshot, sort_keys=True), encoding="utf-8")
-
-
-def _record_tool_change(event: dict[str, Any], state_directory: Path) -> None:
-    if event.get("tool_name") not in SNAPSHOT_TOOL_NAMES:
-        return
-    snapshot_path = _snapshot_path(event, state_directory)
-    try:
-        before = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    except (OSError, TypeError, ValueError, json.JSONDecodeError):
-        _mark_pending(event, state_directory)
-        return
-    finally:
-        snapshot_path.unlink(missing_ok=True)
-    after = _repository_snapshot(event)
-    if not isinstance(before, dict) or after is None or before.get("root") != after.get("root"):
-        _mark_pending(event, state_directory)
-        return
-    before_files = before.get("files", {})
-    after_files = after.get("files", {})
-    if not isinstance(before_files, dict) or not isinstance(after_files, dict):
-        _mark_pending(event, state_directory)
-        return
-    for path in before_files.keys() - after_files.keys():
-        after_files[path] = _path_digest(Path(path))
-    changed_paths = {
-        each for each in before_files.keys() | after_files.keys()
-        if before_files.get(each) != after_files.get(each)
-    }
-    if changed_paths:
-        _mark_pending(event, state_directory, require_commit=_requires_commit_message(changed_paths))
-
-
-def _requires_commit_message(paths: set[str]) -> bool:
-    return any(Path(path).suffix.lower() not in COMMIT_EXEMPT_SUFFIXES for path in paths)
-
-
-def _mark_pending(event: dict[str, Any], state_directory: Path, require_commit: bool = True) -> None:
-    marker_path = _marker_path(event, state_directory)
-    marker_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    require_commit = require_commit or (marker_path.exists() and _pending_requires_commit(marker_path))
-    marker_path.write_text(json.dumps({"require_commit": require_commit}), encoding="utf-8")
-
-
-def _pending_requires_commit(marker_path: Path) -> bool:
-    content = marker_path.read_text(encoding="utf-8")
-    return not content or json.loads(content)["require_commit"]
-
-
-def _marker_path(event: dict[str, Any], state_directory: Path) -> Path:
-    session_id = event.get("session_id")
-    if not isinstance(session_id, str) or not session_id:
-        raise ValueError("Codex hook input is missing session_id")
-    marker_name = hashlib.sha256(session_id.encode("utf-8")).hexdigest()
-    return state_directory / f"{marker_name}.pending"
-
-
-def _snapshot_path(event: dict[str, Any], state_directory: Path) -> Path:
-    tool_use_id = event.get("tool_use_id")
-    if not isinstance(tool_use_id, str) or not tool_use_id:
-        raise ValueError("Codex hook input is missing tool_use_id")
-    session_name = _marker_path(event, state_directory).stem
-    tool_name = hashlib.sha256(tool_use_id.encode("utf-8")).hexdigest()
-    return state_directory / f"{session_name}.{tool_name}.before.json"
-
-
-def _repository_snapshot(event: dict[str, Any]) -> dict[str, Any] | None:
-    cwd = event.get("cwd")
-    base_directory = Path(cwd) if isinstance(cwd, str) and cwd else None
-    tool_input = event.get("tool_input")
-    workdir = tool_input.get("workdir") if isinstance(tool_input, dict) else None
-    if isinstance(workdir, str) and workdir:
-        directory = Path(workdir)
-        if not directory.is_absolute():
-            directory = (base_directory or Path(os.getcwd())) / directory
+def _javadoc_key(member: str, doc: str, retained_names: set[str]) -> tuple[str, str, str]:
+    declaration, method, _ = member.partition("(")
+    owner, _, name = declaration.rpartition(".")
+    if method:
+        kind = "constructor" if name == "<init>" else "method"
+        if declaration in retained_names:
+            kind += ":" + name
     else:
-        directory = base_directory or Path(os.getcwd())
-    root_result = _run_git(directory, "rev-parse", "--show-toplevel")
-    if root_result is None:
-        selected = directory.resolve()
-        if any((parent / ".git").exists() for parent in (selected, *selected.parents)):
-            return None
-    if root_result is None and base_directory is not None and directory != base_directory:
-        root_result = _run_git(base_directory, "rev-parse", "--show-toplevel")
-    root = None
-    files = {}
-    if root_result is not None:
-        line_ending = b"\r\n" if os.name == "nt" and root_result.endswith(b"\r\n") else b"\n"
-        root = Path(root_result.removesuffix(line_ending).decode("utf-8", errors="surrogateescape")).resolve()
-        status = _run_git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all")
-        if status is None:
-            return None
-        files = {str(root / path): _path_digest(root / path) for path in _status_entries(status)}
-    if "apply_patch" == event.get("tool_name") and isinstance(tool_input, dict):
-        patch = tool_input.get("command") or tool_input.get("patch")
-        if isinstance(patch, str):
-            targets = set()
-            for path in PATCH_FILE_PATTERN.findall(patch):
-                target = Path(path)
-                if not target.is_absolute():
-                    target = directory / target
-                target = target.parent.resolve() / target.name
-                targets.add(target)
-                if target.is_symlink():
-                    targets.add(target.resolve())
-            listed_paths = _git_listed_paths(targets, root)
-            if listed_paths is None:
-                return None
-            for target in listed_paths:
-                files[str(target)] = _path_digest(target)
-    return {"root": str(root) if root is not None else None, "files": files}
+        kind = "constant" if name.startswith("enum:") else "field"
+    return owner, kind, doc.removeprefix(PUBLIC_METHOD_JAVADOC)
 
 
-def _git_listed_paths(paths: set[Path], root: Path | None) -> set[Path] | None:
-    roots = {root: root} if root is not None else {}
-    try:
-        repositories = {_path_git_root(path, roots) for path in paths}
-    except RuntimeError:
-        return None
-    repositories.discard(None)
-    listed = set()
-    for repository in repositories:
-        result = _run_git(repository, "ls-files", "--cached", "--others", "--exclude-standard", "--full-name", "-z")
-        if result is None:
-            return None
-        listed_paths = (repository / os.fsdecode(path) for path in result.split(b"\0") if path)
-        listed.update(paths.intersection(listed_paths))
-    return listed
+def _only_owners_renamed(before: dict[str, str], after: dict[str, str]) -> bool:
+    if len(before) != len(after):
+        return False
+    for (old, original), (new, current) in zip(before.items(), after.items()):
+        if original != current or old != new and (old in after or new in before):
+            return False
+        if original and old != new:
+            old_owner = old.partition("(")[0].rpartition(".")[0]
+            new_owner = new.partition("(")[0].rpartition(".")[0]
+            if not old_owner or not new_owner or old[len(old_owner):] != new[len(new_owner):]:
+                return False
+    return True
 
 
-def _path_git_root(path: Path, roots: dict[Path, Path | None]) -> Path | None:
-    pending = []
-    for directory in path.parents:
-        if directory in roots:
-            root = roots[directory]
-            break
-        pending.append(directory)
-        if (directory / ".git").exists():
-            result = _run_git(directory, "rev-parse", "--show-toplevel")
-            if result is None:
-                raise RuntimeError("Unable to inspect declared Git repository")
-            line_ending = b"\r\n" if os.name == "nt" and result.endswith(b"\r\n") else b"\n"
-            root = Path(result.removesuffix(line_ending).decode("utf-8", errors="surrogateescape")).resolve()
-            break
-    else:
-        root = None
-    roots.update(dict.fromkeys(pending, root))
-    return root
+def _added_javadocs(before: dict[str, str], after: dict[str, str]) -> list[str]:
+    retained_names = {key.partition("(")[0] for key in before if "(" in key} & {key.partition("(")[0] for key in after if "(" in key}
+    previous = defaultdict(int)
+    groups = []
+    for key, fingerprint in before.items():
+        if fingerprint and "," in key and "(" not in key:
+            owner, _, names = key.rpartition(".")
+            groups.append((owner, set(names.split(",")), fingerprint))
 
-
-def _run_git(cwd: Path, *arguments: str) -> bytes | None:
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(cwd),
 ```
 
 ### Core Architecture Module: `.codex/harness/agents/run.py`
@@ -1434,13 +1412,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40695** (2026-12-27): **Simplify scheduled job progress persistence test and bound asynchronous waits**
-  *Symptoms*: 
-
-- **Issue #40689** (2026-12-27): **Refine production class modifiers and migrate Snowflake clock tests to Mockito**
+- **Issue #40729** (2026-12-28): **Reorder sharding strategy helper and remove redundant suppression and casts in tests**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  These changes align production class declarations with the coding standards. Updating the test clock removes the inheritance dependency on TimeService while preserving the 20 base classes that still require both inheritance and direct instantiation.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - Compared 77 compiled artifacts and found no changes beyond the approved scope. - Registration and loading mechanisms for all five SPI implementations remain unchanged. - All 12 Snowflake key generation tests passed. - Checkstyle reported 13 pre-existing warnings.  ### Coverage  The local changes are based on 2438d0a4e6ff and cover 53 files and 66 changed blocks. The review covered code correctness only. CI was not reviewed. Espresso runtime testing was limited by platform requirements.
+  > ### Summary  The changes are justified, appropriately implemented, and strictly scoped. Private method declarations now follow their invocation order. Redundant warning suppression and type casts have been removed while preserving business logic and test semantics.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - ShowShardingTableRuleExecutor.java:117–120 retains the original method implementation and follows the invocation order at all three reference sites. - PipelineJobProgressPersistServiceTest.java:71–80 preserves the cleanup logic and the necessary warning suppression for the actual unchecked cast. The compiled method instructions are identical before and after the change. - UpdateStatementBinderTest.java:161 and 203 invoke getAliasName through the interface while preserving existing type checks and assertions. - All 19 focused unit tests passed. Spotless and Checkstyle passed.  ### Coverage  Standalone local candidate with
+
+- **Issue #40727** (2026-12-28): **Improve locale coverage and range assertion in ModShardingAlgorithmTest**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  This change addresses two testing standard issues in the MOD sharding algorithm tests while preserving existing regression coverage. No production code was modified.  ### Result  Review Result: Mergeable  No blocking issues or further recommended changes remain.  ### Evidence  - All 23 unit tests passed, up from 21 previously. - JaCoCo line and branch coverage remain at 100%. - Spotless, Checkstyle, and test quality checks all passed.  ### Coverage  The standalone local candidate was reviewed against baseline `dfd9a9bd3707`, covering the complete delta of the only modified test file.  Code Correctness Review only. CI was not reviewed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1457,217 +1437,391 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `499d504d` (2026-12-27)
-**Commit Message**: Simplify scheduled job progress persistence test and bound asynchronous waits (#40695)
+### Incident Patch 1: `8de21441` (2026-12-27)
+**Commit Message**: Fix consistency check failure on NaN and infinite float values (#40685)
 
-**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java` (modified, +39/-0)
+* Fix consistency check failure on NaN and infinite float values
+
+* Add pull request number to release notes
+
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -30,23 +30,31 @@
- import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureAssertion;
- import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureExtension;
- import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureSettings;
-+import org.awaitility.Awaitility;
- import org.junit.jupiter.api.AfterEach;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.extension.ExtendWith;
- import org.mockito.MockedConstruction;
- import org.mockito.MockedStatic;
-+import org.mockito.ScopedMock;
- import org.mockito.internal.configuration.plugins.Plugins;
+@@ -143,6 +143,7 @@
+ 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
+ 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
+ 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
++1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
  
- import java.lang.reflect.Field;
-+import java.util.ArrayList;
-+import java.util.Collection;
- import java.util.Map;
- import java.util.Optional;
-+import java.util.concurrent.ExecutorService;
- import java.util.concurrent.ThreadLocalRandom;
-+import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.atomic.AtomicReference;
+ ### Enhancements
  
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
- import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
- import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertTrue;
-+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
- import static org.mockito.Mockito.doNothing;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.mockConstruction;
-@@ -121,6 +129,37 @@ void assertNotifyPersistSchedulesPendingItem() {
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtils.java` (modified, +7/-0)
+```diff
+@@ -123,13 +123,20 @@ private static boolean isNumberEquals(final Number one, final Number another) {
+         if (isInteger(one) && isInteger(another)) {
+             return one.longValue() == another.longValue();
          }
++        if (isNonFinite(one) || isNonFinite(another)) {
++            return isNonFinite(one) && isNonFinite(another) && 0 == Double.compare(one.doubleValue(), another.doubleValue());
++        }
+         return isBigDecimalEquals(convertToBigDecimal(one), convertToBigDecimal(another));
      }
      
-+    @Test
-+    void assertNotifyPersistWhenScheduledItemContextPresent() throws Exception {
-+        String jobId = "jTS02_scheduler";
-+        int shardingItem = 2;
-+        PipelineJobItemContext jobItemContext = mock(PipelineJobItemContext.class);
-+        PipelineJobType<?> jobType = mock(PipelineJobType.class, RETURNS_DEEP_STUBS);
-+        when(jobType.getType()).thenReturn("TS");
-+        Field field = PipelineJobProgressPersistService.class.getDeclaredField("JOB_PERSIST_EXECUTOR");
-+        ExecutorService executor = (ExecutorService) Plugins.getMemberAccessor().get(field, PipelineJobProgressPersistService.class);
-+        AtomicReference<PipelineJobItemManager<?>> itemManager = new AtomicReference<>();
-+        Collection<ScopedMock> mocks = new ArrayList<>(3);
-+        try (AutoCloseable ignored = () -> executor.submit(() -> mocks.forEach(ScopedMock::close)).get(5L, TimeUnit.SECONDS)) {
-+            executor.submit(() -> {
-+                MockedStatic<PipelineJobRegistry> registry = mockStatic(PipelineJobRegistry.class);
-+                mocks.add(registry);
-+                registry.when(() -> PipelineJobRegistry.getItemContext(jobId, shardingItem)).thenReturn(Optional.of(jobItemContext));
-+                MockedStatic<TypedSPILoader> loader = mockStatic(TypedSPILoader.class);
-+                mocks.add(loader);
-+                loader.when(() -> TypedSPILoader.getService(PipelineJobType.class, "TS")).thenReturn(jobType);
-+                mocks.add(mockConstruction(PipelineJobItemManager.class, (mock, context) -> itemManager.set(mock)));
-+            }).get(5L, TimeUnit.SECONDS);
-+            PipelineJobProgressPersistService.add(jobId, shardingItem);
-+            PipelineJobProgressPersistContext persistContext = getJobProgressPersistMap().get(jobId).get(shardingItem);
-+            PipelineJobProgressPersistService.notifyPersist(jobId, shardingItem);
-+            Awaitility.await().atMost(5L, TimeUnit.SECONDS).untilAsserted(() -> assertThat(persistContext.getUnhandledEventCount().get(), is(0L)));
-+            verify(itemManager.get()).updateProgress(jobItemContext);
-+        } finally {
-+            PipelineJobProgressPersistService.remove(jobId);
-+        }
+     private static boolean isInteger(final Number value) {
+         return value instanceof Long || value instanceof Integer || value instanceof Short || value instanceof Byte;
+     }
+     
++    private static boolean isNonFinite(final Number value) {
++        return (value instanceof Float || value instanceof Double) && !Double.isFinite(value.doubleValue());
 +    }
 +    
-     @SuppressWarnings("rawtypes")
+     /**
+      * Convert number to BigDecimal.
+      *
+```
+
+**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtilsTest.java` (modified, +31/-0)
+```diff
+@@ -55,6 +55,37 @@ void assertIsBigDecimalEquals() {
+         assertTrue(DataConsistencyCheckUtils.isBigDecimalEquals(one, another));
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("matchedNonFiniteNumberCases")
++    void assertIsMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
++        assertTrue(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
++    }
++    
++    private static Stream<Arguments> matchedNonFiniteNumberCases() {
++        return Stream.of(
++                Arguments.of("float NaN", Float.NaN, Float.NaN),
++                Arguments.of("double NaN", Double.NaN, Double.NaN),
++                Arguments.of("float positive infinity", Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
++                Arguments.of("double positive infinity", Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY),
++                Arguments.of("float negative infinity", Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY),
++                Arguments.of("double negative infinity", Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY));
++    }
++    
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("notMatchedNonFiniteNumberCases")
++    void assertIsNotMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
++        assertFalse(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
++    }
++    
++    private static Stream<Arguments> notMatchedNonFiniteNumberCases() {
++        return Stream.of(
++                Arguments.of("NaN and finite value", Double.NaN, 1D),
++                Arguments.of("finite value and NaN", 1F, Float.NaN),
++                Arguments.of("positive and negative infinity", Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY),
++                Arguments.of("infinity and integer", Float.POSITIVE_INFINITY, 1),
++                Arguments.of("infinity and decimal beyond double range", Double.POSITIVE_INFINITY, new BigDecimal("1E400")));
++    }
++    
      @Test
-     void assertPersistNowUpdatesProgressWhenJobItemContextPresent() {
+     void assertTimestampEquals() {
+         EqualsBuilder equalsBuilder = new EqualsBuilder();
 ```
 
 ---
 
-### Incident Patch 2: `f2bff5bd` (2026-12-27)
-**Commit Message**: Refine production class modifiers and migrate Snowflake clock tests to Mockito (#40689)
+### Incident Patch 2: `201279c8` (2026-12-28)
+**Commit Message**: Fix MOD zero padding under locales with non-ASCII digits (#40650)
 
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/InventoryDumper.java` (modified, +1/-1)
+ModShardingAlgorithm padded suffixes with String.format, which uses the
+default format locale; under locales such as ar-EG or fa-IR the suffix
+contained Arabic-Indic digits and no table name matched. Pad the decimal
+string directly so suffixes are always ASCII.
+
+Fixes #40646.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -230,7 +230,7 @@ protected void doStop() {
-         Optional.ofNullable(runningStatement.get()).ifPresent(PipelineJdbcUtils::cancelStatement);
-     }
-     
--    private class RecordTableInventoryDumpCalculator extends AbstractRecordTableInventoryCalculator<List<DataRecord>, DataRecord> {
-+    private final class RecordTableInventoryDumpCalculator extends AbstractRecordTableInventoryCalculator<List<DataRecord>, DataRecord> {
-         
-         RecordTableInventoryDumpCalculator(final int chunkSize) {
-             super(chunkSize, StreamingRangeType.SMALL);
+@@ -143,6 +143,7 @@
+ 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
+ 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
+ 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
++1. Sharding: Fix MOD sharding with zero padding missing target tables under JVM default format locales that use non-ASCII digits - [#40646](https://github.com/apache/shardingsphere/issues/40646)
+ 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+ 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
+ 1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
 ```
 
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/query/calculator/AbstractStreamingTableInventoryCalculator.java` (modified, +2/-2)
+**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithm.java` (modified, +2/-1)
 ```diff
-@@ -52,7 +52,7 @@ public final Iterable<S> calculate(final TableInventoryCalculateParameter param)
-      * It's not thread-safe, it should be executed in only one thread at the same time.
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.sharding.algorithm.sharding.mod;
+ 
++import com.google.common.base.Strings;
+ import org.apache.shardingsphere.infra.algorithm.core.exception.AlgorithmInitializationException;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ import org.apache.shardingsphere.sharding.algorithm.sharding.ShardingAutoTableAlgorithmUtils;
+@@ -134,7 +135,7 @@ private String getShardingResultSuffix(final String shardingResultSuffix) {
+     }
+     
+     private String fillZero(final String value) {
+-        return String.format("%0" + maxPaddingSize + "d", Integer.parseInt(value));
++        return Strings.padStart(value, maxPaddingSize, '0');
+     }
+     
+     private BigInteger cutShardingValue(final Comparable<?> shardingValue) {
+```
+
+**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithmTest.java` (modified, +39/-0)
+```diff
+@@ -33,11 +33,14 @@
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.Arguments;
+ import org.junit.jupiter.params.provider.MethodSource;
++import org.junit.jupiter.params.provider.ValueSource;
+ 
+ import java.math.BigInteger;
+ import java.sql.SQLException;
+ import java.util.Arrays;
+ import java.util.Collection;
++import java.util.LinkedHashSet;
++import java.util.Locale;
+ import java.util.Properties;
+ import java.util.stream.Stream;
+ 
+@@ -121,6 +124,42 @@ void assertRangeDoShardingWithPartTargets() {
+         assertTrue(actual.contains("t_order_2"));
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @ValueSource(strings = {"ar-EG", "fa-IR"})
++    void assertPreciseDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
++        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
++                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
++        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
++        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
++        try {
++            assertThat(algorithm.doSharding(createZeroPaddingTargetNames(), new PreciseShardingValue<>("t_order", "order_id", DATA_NODE_INFO, 19L)), is("t_order_03"));
++        } finally {
++            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
++        }
++    }
++    
++    @SuppressWarnings("unchecked")
++    @ParameterizedTest(name = "{0}")
++    @ValueSource(strings = {"ar-EG", "fa-IR"})
++    void assertRangeDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
++        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
++                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
++        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
++        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
++        try {
++            Collection<String> actual = algorithm.doSharding(createZeroPaddingTargetNames(),
++                    new RangeShardingValue<>("t_order", "order_id", DATA_NODE_INFO, (Range<Comparable<?>>) (Range<?>) Range.closed(19L, 20L)));
++            assertThat(actual, is(new LinkedHashSet<>(Arrays.asList("t_order_03", "t_order_04"))));
++        } finally {
++            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
++        }
++    }
++    
++    private Collection<String> createZeroPaddingTargetNames() {
++        return Arrays.asList("t_order_00", "t_order_01", "t_order_02", "t_order_03", "t_order_04", "t_order_05", "t_order_06", "t_order_07",
++                "t_order_08", "t_order_09", "t_order_10", "t_order_11", "t_order_12", "t_order_13", "t_order_14", "t_order_15");
++    }
++    
+     @ParameterizedTest(name = "{0}")
+     @MethodSource("assertInitWithInvalidPropertiesArguments")
+     void assertInitWithInvalidProperties(final String name, final Properties props) {
+```
+
+---
+
+### Incident Patch 3: `7ba2cc96` (2026-12-28)
+**Commit Message**: Fix lost deletes when Pipeline merges updates followed by deletes (#40683)
+
+* Fix lost deletes when Pipeline merges updates followed by deletes
+
+* Add pull request number to release notes
+
+* Simplify delete accumulation when merging Pipeline data records
+
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
+```diff
+@@ -145,6 +145,7 @@
+ 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
+ 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+ 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
++1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
+ 
+ ### Enhancements
+ 
+```
+
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngine.java` (modified, +17/-10)
+```diff
+@@ -22,10 +22,12 @@
+ import org.apache.shardingsphere.data.pipeline.core.ingest.record.Column;
+ import org.apache.shardingsphere.data.pipeline.core.ingest.record.DataRecord;
+ import org.apache.shardingsphere.data.pipeline.core.ingest.record.NormalColumn;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
+ 
+ import java.util.ArrayList;
++import java.util.Collection;
+ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+@@ -51,22 +53,27 @@ public final class DataRecordGroupEngine {
+      * update + delete -&gt; delete
+      * delete + delete -&gt; exception
+      * </pre>
++     * If the update before a delete changed the unique key, the delete of the original key is kept apart from records of the same key,
++     * so it has to be executed before the returned inserts and updates.
+      *
+      * @param dataRecords data records
+      * @return merged data records
       */
-     @RequiredArgsConstructor
--    private class ResultIterable implements Iterable<S> {
-+    private final class ResultIterable implements Iterable<S> {
-         
-         private final TableInventoryCalculateParameter param;
-         
-@@ -63,7 +63,7 @@ private class ResultIterable implements Iterable<S> {
++    @HighFrequencyInvocation
+     public List<DataRecord> merge(final List<DataRecord> dataRecords) {
+-        Map<DataRecord.Key, DataRecord> result = new HashMap<>();
++        Map<DataRecord.Key, DataRecord> keyedRecords = new HashMap<>();
++        List<DataRecord> result = new ArrayList<>(dataRecords.size());
+         dataRecords.forEach(each -> {
+             if (PipelineSQLOperationType.INSERT == each.getType()) {
+-                mergeInsert(each, result);
++                mergeInsert(each, keyedRecords);
+             } else if (PipelineSQLOperationType.UPDATE == each.getType()) {
+-                mergeUpdate(each, result);
++                mergeUpdate(each, keyedRecords);
+             } else if (PipelineSQLOperationType.DELETE == each.getType()) {
+-                mergeDelete(each, result);
++                mergeDelete(each, keyedRecords, result);
+             }
+         });
+-        return new ArrayList<>(result.values());
++        result.addAll(keyedRecords.values());
++        return result;
      }
      
-     @RequiredArgsConstructor
--    private class ResultIterator implements Iterator<S> {
-+    private final class ResultIterator implements Iterator<S> {
-         
-         private final AtomicBoolean currentChunkCalculated = new AtomicBoolean();
-         
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/DataRecord.java` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ public Key getOldKey() {
-      */
-     @RequiredArgsConstructor
-     @EqualsAndHashCode
--    public static class Key {
-+    public static final class Key {
-         
-         private final String tableName;
-         
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/task/runner/TransmissionTasksRunner.java` (modified, +1/-1)
-```diff
-@@ -128,7 +128,7 @@ public void stop() {
-         incrementalTasks.forEach(PipelineTask::stop);
-     }
-     
--    private class InventoryTaskExecuteCallback implements ExecuteCallback {
-+    private final class InventoryTaskExecuteCallback implements ExecuteCallback {
-         
-         @Override
-         public void onSuccess() {
-```
-
-**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/util/PipelineDistributedBarrier.java` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@ public void releaseLatch() {
+     /**
+@@ -117,20 +124,20 @@ private void mergeUpdate(final DataRecord dataRecord, final Map<DataRecord.Key,
          }
      }
      
--    private class PersistRepositoryLazyInitializer extends LazyInitializer<ClusterPersistRepository> {
-+    private final class PersistRepositoryLazyInitializer extends LazyInitializer<ClusterPersistRepository> {
-         
-         @Override
-         protected ClusterPersistRepository initialize() {
-```
-
-**File**: `data-pipeline/dialect/mysql/src/main/java/org/apache/shardingsphere/data/pipeline/mysql/ingest/incremental/client/MySQLBinlogClient.java` (modified, +2/-2)
-```diff
-@@ -300,7 +300,7 @@ public Optional<ChannelFuture> closeChannel(final boolean terminate) {
-         return Optional.of(future);
-     }
-     
--    private class MySQLCommandResponseHandler extends ChannelInboundHandlerAdapter {
-+    private final class MySQLCommandResponseHandler extends ChannelInboundHandlerAdapter {
-         
-         @Override
-         public void channelRead(final ChannelHandlerContext ctx, final Object msg) {
-@@ -318,7 +318,7 @@ public void exceptionCaught(final ChannelHandlerContext ctx, final Throwable cau
+-    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords) {
++    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords, final Collection<DataRecord> mergedDeleteRecords) {
+         DataRecord beforeDataRecord = dataRecords.get(dataRecord.getOldKey());
+         ShardingSpherePreconditions.checkState(null == beforeDataRecord || PipelineSQLOperationType.DELETE != beforeDataRecord.getType(),
+                 () -> new PipelineUnexpectedDataRecordOrderException(beforeDataRecord, dataRecord));
+         if (null != beforeDataRecord && PipelineSQLOperationType.UPDATE == beforeDataRecord.getType() && isUniqueKeyUpdated(beforeDataRecord)) {
+             DataRecord mergedDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, dataRecord.getTableName(), dataRecord.getPosition(), dataRecord.getColumnCount());
+             mergeBaseFields(dataRecord, mergedDataRecord);
+             for (int i = 0; i < dataRecord.getColumnCount(); i++) {
+-                mergedDataRecord.addColumn(new NormalColumn(dataRecord.getColumn(i).getName(),
+-                        dataRecord.getColumn(i).isUniqueKey() ? beforeDataRecord.getColumn(i).getOldValue() : beforeDataRecord.getColumn(i).getValue(),
+-                        null, true, dataRecord.getColumn(i).isUniqueKey()));
++                Column column = dataRecord.getColumn(i);
++                Column beforeColumn = beforeDataRecord.getColumn(column.getName());
++                mergedDataRecord.addColumn(new NormalColumn(column.getName(), column.isUniqueKey() ? beforeColumn.getOldValue() : beforeColumn.getValue(), null, true, column.isUniqueKey()));
+             }
+             dataRecords.remove(beforeDataRecord.getKey());
+-            dataRecords.put(mergedDataRecord.getKey(), mergedDataRecord);
++            mergedDeleteRecords.add(mergedDataRecord);
+         } else {
+             dataRecords.put(dataRecord.getOldKey(), dataRecord);
          }
-     }
-     
--    private class MySQLBinlogEventHandler extends ChannelInboundHandlerAdapter {
-+    private final class MySQLBinlogEventHandler extends ChannelInboundHandlerAdapter {
-         
-         private final AtomicReference<MySQLBaseBinlogEvent> lastBinlogEvent;
-         
 ```
 
-**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/CDCJob.java` (modified, +1/-1)
+**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngineTest.java` (modified, +66/-0)
 ```diff
-@@ -225,7 +225,7 @@ private void executeIncrementalTasks(final Collection<CDCJobItemContext> jobItem
+@@ -36,6 +36,7 @@
+ import static org.hamcrest.Matchers.is;
+ import static org.hamcrest.Matchers.sameInstance;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+ class DataRecordGroupEngineTest {
+     
+@@ -209,6 +210,71 @@ void assertUpdatePrimaryKeyBeforeDelete() {
+         assertColumnsMatched(dataRecord.getColumn(2), new NormalColumn("total_price", 50, null, true, false));
      }
      
-     @RequiredArgsConstructor
--    private class CDCExecuteCallback implements ExecuteCallback {
-+    private final class CDCExecuteCallback implements ExecuteCallback {
-         
-         private final String identifier;
-         
-```
-
-**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/config/CDCJobConfiguration.java` (modified, +1/-1)
-```diff
-@@ -69,7 +69,7 @@ public int getJobShardingCount() {
-      */
-     @RequiredArgsConstructor
-     @Getter
--    public static class SinkConfiguration {
-+    public static final class SinkConfiguration {
-         
-         private final CDCSinkType sinkType;
-         
++    @Test
++    void assertUpdateTwoRowsWithAllColumnsUpdatedBeforeDelete() {
++        List<DataRecord> dataRecords = Arrays.asList(mockAllColumnsUpdatedDataRecord(1), mockAllColumnsUpdatedDataRecord(2), mockDeleteDataRecord(1, 10, 100), mockDeleteDataRecord(2, 10, 100));
++        List<DataRecord> actual = groupEngine.merge(dataRecords);
++        assertThat(actual.size(), is(2));
++        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
++        assertThat(actual.get(0).getColumn("id").getOldValue(), is(1));
++        assertThat(actual.get(1).getType(), is(PipelineSQLOperationType.DELETE));
++        assertThat(actual.get(1).getColumn("id").getOldValue(), is(2));
++    }
++    
++    private DataRecord mockAllColumnsUpdatedDataRecord(final int id) {
++        DataRecord result = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 3);
++        result.addColumn(new NormalColumn("id", id, id, true, true));
++        result.addColumn(new NormalColumn("user_id", null, 10, true, false));
++        result.addColumn(new NormalColumn("total_price", null, 100, true, false));
++        return result;
++    }
++    
++    @Test
++    void assertUpdateBeforeDeleteWithKeyColumnOnlyWhenPrimaryKeyIsNotFirstColumn() {
++        DataRecord beforeDataRecord = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 2);
++        beforeDataRecord.addColumn(new NormalColumn("user_id", null, 10, true, false));
++        beforeDataRecord.addColumn(new NormalColumn("id", 1, 1, true, true));
++        DataRecord afterDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, "order", new IngestPlaceholderPosition(), 1);
++        afterDataRecord.addColumn(new NormalColumn("id", 1, null, true, true));
++        List<DataRecord> actual = groupEngine.merge(Arrays.asList(beforeDataRecord, afterDataRecord));
++        assertThat(actual.size(), is(1));
++        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
++        assertThat(actual.get(0).getColumnCount(), is(1));
++        assertColumnsMatched(actual.get(0).getColumn(0), new NormalColumn("id", 1, null, true, true));
++    }
++    
++    @Test
++    void assertUpdatePrimaryKeyAndInsertOldKeyBeforeDelete() {
++        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockInsertDataRecord(1, 20, 100), mockDeleteDataRecord(2, 10, 50));
++        GroupedDataRecord actual = groupEngine.group(dataRecords).get(0);
++        assertThat(actual.getDeleteDataRecords().size(), is(1));
++        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
++        assertThat(actual.getInsertDataRecords().size(), is(1));
++        assertThat(actual.getInsertDataRecords().iterator().next().getColumn("id").getValue(), is(1));
++        assertTrue(actual.getUpdateDataRecords().isEmpty());
++    }
++    
++    @Test
++    void assertUpdatePrimaryKeyAndUpdateToOldKeyBeforeDelete() {
++        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50), mockDeleteDataRecord(2, 10, 50));
++        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
++    }
++    
++    @Test
++    void assertUpdatePrimaryKeyAndDeleteBeforeUpdateToOldKey() {
++        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockDeleteDataRecord(2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50));
++        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
++    }
++    
++    private void assertDeleteAndUpdateKept(final GroupedDataRecord actual) {
++        assertThat(actual.getDeleteDataRecords().size(), is(1));
++        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
++        assertThat(actual.getUpdateDataRecords().size(), is(1));
++        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getOldValue(), is(3));
++        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getValue(), is(1));
++        assertTrue(actual.getInsertDataRecords().isEmpty());
++    }
++    
+     @Test
+     void assertDeleteBeforeDelete() {
+         DataRecord beforeDataRecord = mockDeleteDataRecord(1, 1, 1);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40695** (2026-12-27): Simplify scheduled job progress persistence test and bound asynchronous waits (@terrymanu)
-- **PR #40689** (2026-12-27): Refine production class modifiers and migrate Snowflake clock tests to Mockito (@terrymanu)
-- **PR #40681** (2026-12-26): Align Java code and tests with coding standards across modules (@terrymanu)
-- **PR #40680** (2026-12-26): Align Java code and tests with coding standards across modules (@terrymanu)
-- **PR #40644** (2026-12-20): Improve JDBC errors for missing configuration source prefixes (@terrymanu)
-- **PR #40643** (2026-12-19): Add evidence-based response and clarification rules with canary tests (@terrymanu)
+- **PR #40729** (2026-12-28): Reorder sharding strategy helper and remove redundant suppression and casts in tests (@terrymanu)
+- **PR #40727** (2026-12-28): Improve locale coverage and range assertion in ModShardingAlgorithmTest (@terrymanu)
+- **PR #40726** (2026-12-28): Reorder private helper methods by first use (@terrymanu)
+- **PR #40725** (2026-12-28): Streamline PR review workflow and clarify review scope and ledger usage (@terrymanu)
+- **PR #40724** (2026-12-28): Refactor spotless format (@terrymanu)
+- **PR #40722** (2026-12-28): Reorder private helper methods and remove unnecessary Java line breaks (@terrymanu)
 
 ---
 
@@ -1687,40 +1841,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Simplify scheduled job progress persistence test and bound asynchronous waits
+## X. consistency check failure on NaN and infinite float values
 
 **RULE**:
-When implementing operations in `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `499d504d`: Simplify scheduled job progress persistence test and bound asynchronous waits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8de21441`: consistency check failure on NaN and infinite float values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/job/progress/persist/PipelineJobProgressPersistServiceTest.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.awaitility.Awaitility;
-import org.mockito.ScopedMock;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
-import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
-    @Test
-    void assertNotifyPersistWhenScheduledItemContextPresent() throws Exception {
-        String jobId = "jTS02_scheduler";
-        int shardingItem = 2;
-        PipelineJobItemContext jobItemContext = mock(PipelineJobItemContext.class);
-        PipelineJobType<?> jobType = mock(PipelineJobType.class, RETURNS_DEEP_STUBS);
-        when(jobType.getType()).thenReturn("TS");
-        Field field = PipelineJobProgressPersistService.class.getDeclaredField("JOB_PERSIST_EXECUTOR");
-        ExecutorService executor = (ExecutorService) Plugins.getMemberAccessor().get(field, PipelineJobProgressPersistService.class);
-        AtomicReference<PipelineJobItemManager<?>> itemManager = new AtomicReference<>();
-        Collection<ScopedMock> mocks = new ArrayList<>(3);
-        try (AutoCloseable ignored = () -> executor.submit(() -> mocks.forEach(ScopedMock::close)).get(5L, TimeUnit.SEC
+1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1730,4 +1865,4 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `499d504d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8de21441` are properly handled with clean fallback behavior.

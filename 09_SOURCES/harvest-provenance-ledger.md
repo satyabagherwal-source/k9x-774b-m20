@@ -22494,3 +22494,5 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `ebc79446` | Multi-dimensional audit evidence | 2026-12-28T23:31:17.588Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `9c552050` | Multi-dimensional audit evidence | 2026-12-28T23:31:20.165Z |
 | `learn-github-crawlcove-xml-sitemap-validator` | `https://github.com/CrawlCove/crawlcove-sitemap-validator` | `b4e3fa19` | Multi-dimensional audit evidence | 2026-12-28T23:47:46.888Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `7fb3d119` | Multi-dimensional audit evidence | 2026-12-29T00:03:34.617Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `3e824ece` | Multi-dimensional audit evidence | 2026-12-29T00:03:37.424Z |

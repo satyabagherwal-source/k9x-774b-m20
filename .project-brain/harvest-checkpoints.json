@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-28T23:47:47.007Z",
+  "last_updated": "2026-12-29T00:03:37.435Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "8c2c6fa5b49b5a1f98b5f36162a6ecc03e0fbf5466a66d2cd0047a4040d6883d",
-      "verified_at": "2026-12-21T21:26:02.088Z",
+      "content_hash": "34d5f2405a1f8aeae70c2ef242c609699e427ed22d6b0a7f0712ef3c8d437785",
+      "verified_at": "2026-12-29T00:03:34.626Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:26:02.088Z"
+      "last_updated": "2026-12-29T00:03:34.626Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "9eabccb0856113a3db7452775ed8e047f44efe2363ff051462e1662c6e4d431a",
-      "verified_at": "2026-12-27T07:33:40.253Z",
+      "content_hash": "7df54cf112f6b946dd997691ce44b016fcb18f4b7ecdfeca8719973f1e0addc4",
+      "verified_at": "2026-12-29T00:03:37.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-27T07:33:40.253Z"
+      "last_updated": "2026-12-29T00:03:37.434Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",

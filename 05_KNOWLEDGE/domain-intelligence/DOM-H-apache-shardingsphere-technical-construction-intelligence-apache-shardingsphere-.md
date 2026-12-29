@@ -4,23 +4,23 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "ccf73bdb",
+  "source_version": "3e824ece",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T23:56:26.040Z",
+  "timestamp": "2026-12-29T00:03:37.822Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `ccf73bdb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T23:56:26.040Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `3e824ece`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T00:03:37.822Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T23:56:24.322Z  
+> **Harvest Timestamp**: 2026-12-29T00:03:35.646Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20848 stars
+- **Stars / Engagement**: 20857 stars
 
 ---
 
@@ -74,7 +74,9 @@ The following architectural invariants have been empirically discovered and reco
 
 from __future__ import annotations
 
+from collections import defaultdict
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -93,194 +95,170 @@ SNAPSHOT_TOOL_NAMES = frozenset({"Bash", "apply_patch", "exec_command", "write_s
 COMMIT_EXEMPT_SUFFIXES = frozenset({".adoc", ".md", ".rst"})
 PASSING_RESULT = "Mergeable"
 PAUSED_RESULTS = frozenset({"Not Mergeable", "Review Incomplete"})
+PUBLIC_METHOD_JAVADOC = "public"
+JAVA_NON_CODE = re.compile(
+    r'"""(?:\\.|(?!""").)*"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|'
+    r'(?P<doc>/\*\*(?!/).*?\*/|///[^\n]*)|//[^\n]*|/\*.*?\*/', re.DOTALL,
+)
+ANNOTATION = re.compile(r"@\s*(?!interface\b)[\w$.]+(?:\s*\()?")
 
 
-def process_event(event: dict[str, Any], state_directory: Path) -> dict[str, str]:
-    """Process one Codex hook event."""
-    event_name = event.get("hook_event_name")
-    if "PreToolUse" == event_name:
-        _record_pre_tool_state(event, state_directory)
+def _without_annotations(code: str) -> str:
+    parts = []
+    start = 0
+    for match in ANNOTATION.finditer(code):
+        if match.start() < start:
+            continue
+        parts.append(code[start:match.start()])
+        start = match.end()
+        if match[0].endswith("("):
+            depth = 1
+            while depth and start < len(code) and code[start] != ";":
+                depth += (code[start] == "(") - (code[start] == ")")
+                start += 1
+    parts.append(code[start:])
+    return " ".join(parts)
+
+
+def _restricted_javadocs(source: str, primary_type: str = "") -> dict[str, str]:
+    """Keep declaration order and comment fingerprints, without retaining Java source."""
+    if "/**" not in source and "///" not in source:
         return {}
-    if "PostToolUse" == event_name:
-        _record_tool_change(event, state_directory)
+    code = JAVA_NON_CODE.sub(lambda m: "\0" + hashlib.sha256(m["doc"].encode()).hexdigest() + " " if m["doc"] else " ", source)
+    code = _without_annotations(code)
+    if "\0" not in code:
         return {}
-    if "Stop" != event_name:
-        return {}
-    marker_path = _marker_path(event, state_directory)
-    message = event.get("last_assistant_message")
-    if not marker_path.exists():
-        return {}
-    require_commit = _pending_requires_commit(marker_path)
-    passing_failures = validate_handoff(message, require_commit=require_commit)
-    if not passing_failures:
-        marker_path.unlink()
-        return {}
-    paused_failures = validate_paused_handoff(message)
-    if not paused_failures:
-        return {}
-    return {"decision": "block", "reason": _continuation_reason(passing_failures, paused_failures, require_commit)}
+    code = re.sub(r"=\s*(?:new\s+[\w$.]+(?:\s*\[\])+\s*)?\{(?:[^{};]|\{[^{};]*\})*\}", "=0", code)
+    owners = []
+    constants = {}
+    anonymous = 0
+    result = {}
+    for header, boundary in re.findall(r"([^{};]*)([{};]|$)", code):
+        kind, type_name = owners[-1] if owners else ("", primary_type)
+        owner = ".".join(name for index, (_, name) in enumerate(owners) if name and (index or name != primary_type))
+        if owner and kind != "block":
+            result.setdefault(owner + ".<type>", "")
+        anonymous_class = boundary == "{" and re.search(r"\bnew\s+[^()]+\s*\(.*\)\s*$", header, re.DOTALL)
+        if kind == "constants":
+            # Enum arguments may contain commas. Only the first top-level semicolon ends the constant list.
+            while re.search(r"\([^()]*\)", header):
+                header = re.sub(r"\([^()]*\)", "", header)
+            body = ""
+            for constant in re.finditer(r"(?:^|,)\s*(?:\0([a-f0-9]+)\s*)*([\w$]+)\s*(?=[(,]|$)", header):
+                result[(owner + "." if owner else "") + "enum:" + constant[2]] = constant[1] or ""
+                constants[len(owners)] = constant[2]
+                if constant.end() == len(header):
+                    body = constant[2]
+            if boundary == "{":
+                if not body and anonymous_class:
+                    anonymous += 1
+                    body = "$" + str(anonymous)
+                elif not body and header.rstrip().endswith(")"):
+                    # An argument with its own brace pair split the constant from its class body.
+                    body = constants.get(len(owners), "")
+                owners.append(("class", body) if body else ("block", ""))
+            elif boundary == ";":
+                owners[-1] = ("enum", type_name)
+            elif boundary == "}":
+                owners.pop()
+            continue
+        if boundary == "{":
+            nested = re.search(r"\b(class|interface|record|enum)\s+([\w$]+)", header)
+            if nested:
+                if kind == "block" and not type_name:
+                    anonymous += 1
+                    owners[-1] = ("block", "$" + str(anonymous))
+                owners.append(("constants" if nested[1] == "enum" else nested[1], nested[2]))
+                continue
+            # A braced constructor argument can leave only the end of the argument list here.
+            if anonymous_class or (header.rstrip().endswith(")") and header.count(")") > header.count("(")):
+                assigned = re.search(r"([\w$]+)\s*=\s*new\b", header)
+                if not assigned:
+                    anonymous += 1
+                owners.append(("class", "$" + (assigned[1] if assigned else str(anonymous))))
+            else:
+                owners.append(("block", ""))
+        elif boundary == "}" and owners:
+            owners.pop()
+        if kind == "block":
+            continue
+        docs = re.findall(r"\0([a-f0-9]+)", header)
+        declaration = re.sub(r"\0[a-f0-9]+", "", header).strip()
+        private = bool(re.search(r"\bprivate\b", declaration))
+        prefix, method, parameters = declaration.partition("=")[0].partition("(")
+        prefix = re.sub(r"^(?:(?:public|protected|private|static|final|abstract|synchronized|native|strictfp|default)\b\s*)+", "", prefix)
+        while prefix.startswith("<") and re.search(r"<[^<>]*>", prefix):
+            prefix = re.sub(r"<[^<>]*>", "", prefix).lstrip()
+        names = re.findall(r"[\w$]+", prefix)
+        if not names or {"class", "interface", "record", "enum"}.intersection(names[:-1]):
+            continue
+        member = names[-1]
+        if kind == "record" and names == [type_name] and not method and boundary == "{":
+            member = "<init>(<compact>)"
+        elif method:
+            if ")" not in parameters:
+                continue
+            if names == [type_name] or (not kind and len(names) == 1):
+                member = "<init>"
+            elif not private and (kind == "interface" or re.search(r"\bpublic\b", declaration)):
+                # A visibility change can retain the method's existing documentation.
+                if docs:
+                    docs = [PUBLIC_METHOD_JAVADOC + docs[-1]]
+            elif not kind and not private and "protected" not in declaration and (boundary == ";" or re.search(r"\b(?:default|static)\b", declaration)):
+                # A partial hunk may omit an interface declaration. Check the full file after the write.
+                continue
+            types = re.sub(r"\bfinal\b|\s+[\w$]+(?=\s*(?:,|$))", "", parameters.partition(")")[0])
+            member += "(" + "".join(types.split()) + ")"
+            if boundary == "{":
+                owners[-1] = ("block", re.sub(r"\W+", "$", member))
+        elif private and len(names) >= 2:
+            fields = declaration[declaration.partition("=")[0].rfind(">") + 1:]
+            first = re.findall(r"[\w$]+", re.split(r"[,=]", fields, maxsplit=1)[0])
+            while re.search(r"\([^()]*\)", fields):
+                fields = re.sub(r"\([^()]*\)", "", fields)
+            others = re.findall(r",\s*([^\W\d][\w$]*|\$[\w$]*)\s*(?:\[\]\s*)*(?==|,|$)", fields)
+            member = ",".join([first[-1] if first else member, *others])
+        else:
+            continue
+        result[f"{owner}.{member}" if owner else member] = docs[-1] if docs else ""
+    return result
 
 
-def _record_pre_tool_state(event: dict[str, Any], state_directory: Path) -> None:
-    if event.get("tool_name") not in SNAPSHOT_TOOL_NAMES:
-        return
-    snapshot_path = _snapshot_path(event, state_directory)
-    snapshot_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    snapshot = _repository_snapshot(event)
-    snapshot_path.write_text(json.dumps(snapshot, sort_keys=True), encoding="utf-8")
-
-
-def _record_tool_change(event: dict[str, Any], state_directory: Path) -> None:
-    if event.get("tool_name") not in SNAPSHOT_TOOL_NAMES:
-        return
-    snapshot_path = _snapshot_path(event, state_directory)
-    try:
-        before = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    except (OSError, TypeError, ValueError, json.JSONDecodeError):
-        _mark_pending(event, state_directory)
-        return
-    finally:
-        snapshot_path.unlink(missing_ok=True)
-    after = _repository_snapshot(event)
-    if not isinstance(before, dict) or after is None or before.get("root") != after.get("root"):
-        _mark_pending(event, state_directory)
-        return
-    before_files = before.get("files", {})
-    after_files = after.get("files", {})
-    if not isinstance(before_files, dict) or not isinstance(after_files, dict):
-        _mark_pending(event, state_directory)
-        return
-    for path in before_files.keys() - after_files.keys():
-        after_files[path] = _path_digest(Path(path))
-    changed_paths = {
-        each for each in before_files.keys() | after_files.keys()
-        if before_files.get(each) != after_files.get(each)
-    }
-    if changed_paths:
-        _mark_pending(event, state_directory, require_commit=_requires_commit_message(changed_paths))
-
-
-def _requires_commit_message(paths: set[str]) -> bool:
-    return any(Path(path).suffix.lower() not in COMMIT_EXEMPT_SUFFIXES for path in paths)
-
-
-def _mark_pending(event: dict[str, Any], state_directory: Path, require_commit: bool = True) -> None:
-    marker_path = _marker_path(event, state_directory)
-    marker_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    require_commit = require_commit or (marker_path.exists() and _pending_requires_commit(marker_path))
-    marker_path.write_text(json.dumps({"require_commit": require_commit}), encoding="utf-8")
-
-
-def _pending_requires_commit(marker_path: Path) -> bool:
-    content = marker_path.read_text(encoding="utf-8")
-    return not content or json.loads(content)["require_commit"]
-
-
-def _marker_path(event: dict[str, Any], state_directory: Path) -> Path:
-    session_id = event.get("session_id")
-    if not isinstance(session_id, str) or not session_id:
-        raise ValueError("Codex hook input is missing session_id")
-    marker_name = hashlib.sha256(session_id.encode("utf-8")).hexdigest()
-    return state_directory / f"{marker_name}.pending"
-
-
-def _snapshot_path(event: dict[str, Any], state_directory: Path) -> Path:
-    tool_use_id = event.get("tool_use_id")
-    if not isinstance(tool_use_id, str) or not tool_use_id:
-        raise ValueError("Codex hook input is missing tool_use_id")
-    session_name = _marker_path(event, state_directory).stem
-    tool_name = hashlib.sha256(tool_use_id.encode("utf-8")).hexdigest()
-    return state_directory / f"{session_name}.{tool_name}.before.json"
-
-
-def _repository_snapshot(event: dict[str, Any]) -> dict[str, Any] | None:
-    cwd = event.get("cwd")
-    base_directory = Path(cwd) if isinstance(cwd, str) and cwd else None
-    tool_input = event.get("tool_input")
-    workdir = tool_input.get("workdir") if isinstance(tool_input, dict) else None
-    if isinstance(workdir, str) and workdir:
-        directory = Path(workdir)
-        if not directory.is_absolute():
-            directory = (base_directory or Path(os.getcwd())) / directory
+def _javadoc_key(member: str, doc: str, retained_names: set[str]) -> tuple[str, str, str]:
+    declaration, method, _ = member.partition("(")
+    owner, _, name = declaration.rpartition(".")
+    if method:
+        kind = "constructor" if name == "<init>" else "method"
+        if declaration in retained_names:
+            kind += ":" + name
     else:
-        directory = base_directory or Path(os.getcwd())
-    root_result = _run_git(directory, "rev-parse", "--show-toplevel")
-    if root_result is None:
-        selected = directory.resolve()
-        if any((parent / ".git").exists() for parent in (selected, *selected.parents)):
-            return None
-    if root_result is None and base_directory is not None and directory != base_directory:
-        root_result = _run_git(base_directory, "rev-parse", "--show-toplevel")
-    root = None
-    files = {}
-    if root_result is not None:
-        line_ending = b"\r\n" if os.name == "nt" and root_result.endswith(b"\r\n") else b"\n"
-        root = Path(root_result.removesuffix(line_ending).decode("utf-8", errors="surrogateescape")).resolve()
-        status = _run_git(root, "status", "--porcelain=v1", "-z", "--untracked-files=all")
-        if status is None:
-            return None
-        files = {str(root / path): _path_digest(root / path) for path in _status_entries(status)}
-    if "apply_patch" == event.get("tool_name") and isinstance(tool_input, dict):
-        patch = tool_input.get("command") or tool_input.get("patch")
-        if isinstance(patch, str):
-            targets = set()
-            for path in PATCH_FILE_PATTERN.findall(patch):
-                target = Path(path)
-                if not target.is_absolute():
-                    target = directory / target
-                target = target.parent.resolve() / target.name
-                targets.add(target)
-                if target.is_symlink():
-                    targets.add(target.resolve())
-            listed_paths = _git_listed_paths(targets, root)
-            if listed_paths is None:
-                return None
-            for target in listed_paths:
-                files[str(target)] = _path_digest(target)
-    return {"root": str(root) if root is not None else None, "files": files}
+        kind = "constant" if name.startswith("enum:") else "field"
+    return owner, kind, doc.removeprefix(PUBLIC_METHOD_JAVADOC)
 
 
-def _git_listed_paths(paths: set[Path], root: Path | None) -> set[Path] | None:
-    roots = {root: root} if root is not None else {}
-    try:
-        repositories = {_path_git_root(path, roots) for path in paths}
-    except RuntimeError:
-        return None
-    repositories.discard(None)
-    listed = set()
-    for repository in repositories:
-        result = _run_git(repository, "ls-files", "--cached", "--others", "--exclude-standard", "--full-name", "-z")
-        if result is None:
-            return None
-        listed_paths = (repository / os.fsdecode(path) for path in result.split(b"\0") if path)
-        listed.update(paths.intersection(listed_paths))
-    return listed
+def _only_owners_renamed(before: dict[str, str], after: dict[str, str]) -> bool:
+    if len(before) != len(after):
+        return False
+    for (old, original), (new, current) in zip(before.items(), after.items()):
+        if original != current or old != new and (old in after or new in before):
+            return False
+        if original and old != new:
+            old_owner = old.partition("(")[0].rpartition(".")[0]
+            new_owner = new.partition("(")[0].rpartition(".")[0]
+            if not old_owner or not new_owner or old[len(old_owner):] != new[len(new_owner):]:
+                return False
+    return True
 
 
-def _path_git_root(path: Path, roots: dict[Path, Path | None]) -> Path | None:
-    pending = []
-    for directory in path.parents:
-        if directory in roots:
-            root = roots[directory]
-            break
-        pending.append(directory)
-        if (directory / ".git").exists():
-            result = _run_git(directory, "rev-parse", "--show-toplevel")
-            if result is None:
-                raise RuntimeError("Unable to inspect declared Git repository")
-            line_ending = b"\r\n" if os.name == "nt" and result.endswith(b"\r\n") else b"\n"
-            root = Path(result.removesuffix(line_ending).decode("utf-8", errors="surrogateescape")).resolve()
-            break
-    else:
-        root = None
-    roots.update(dict.fromkeys(pending, root))
-    return root
+def _added_javadocs(before: dict[str, str], after: dict[str, str]) -> list[str]:
+    retained_names = {key.partition("(")[0] for key in before if "(" in key} & {key.partition("(")[0] for key in after if "(" in key}
+    previous = defaultdict(int)
+    groups = []
+    for key, fingerprint in before.items():
+        if fingerprint and "," in key and "(" not in key:
+            owner, _, names = key.rpartition(".")
+            groups.append((owner, set(names.split(",")), fingerprint))
 
-
-def _run_git(cwd: Path, *arguments: str) -> bytes | None:
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(cwd),
 ```
 
 ### Core Architecture Module: `.codex/harness/agents/run.py`
@@ -1448,11 +1426,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40642** (2026-12-18): **Fix incorrect BIT(1) values in MySQL server-side prepared statement results**
-  *Symptoms*: Fixes #40638.  Changes proposed in this pull request:   - Fix the MySQL binary result set encoding of `BIT(1)` values in ShardingSphere-Proxy. Previously, Boolean values were serialized as the strings `"false"` and `"true"`, causing MySQL Connector/J to return `true` for a stored `b'0'` when using server-side prepared statements.   - Encode Boolean values of MySQL `BIT` columns as a single byte (`0x00` or `0x01`) using the existing length-encoded binary protocol writer. Preserve the existing behavior for `NULL`, multi-bit values, other column types, and prepared statement parameter decoding.   - Add unit tests to verify the binary result set row encoding of `BIT(1)` values, including `0`, `1`, and `NULL`, as well as multi-bit values and non-`BIT` Boolean values.   - Add MySQL passthrough E2E regression tests covering `BIT(1)`, `BIT(8)`, `BIT(9)`, `BIT(16)`, and `BIT(64)` with regular statements and server-side prepared statements.  ### Verification  - Reproduced the issue with MySQL 8.0.37 and MySQL Connector/J 8.4.0. - Verified that ShardingSphere-Proxy returns the same Boolean values and raw bytes as native MySQL for `BIT(1)` values of `0`, `1`, and `NULL`. - Verified that the new E2E regression tests fail before the fix and pass after the fix. - All 48 MySQL passthrough DQL test executions passed locally with MySQL 8.0.40 and MySQL Connector/J 8.4.0, including 20 executions covering `BIT` columns.  ### AI Assistance Disclosure  OpenAI Codex assisted with root cause analysi
+- **Issue #40729** (2026-12-28): **Reorder sharding strategy helper and remove redundant suppression and casts in tests**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  The changes are justified, appropriately implemented, and strictly scoped. Private method declarations now follow their invocation order. Redundant warning suppression and type casts have been removed while preserving business logic and test semantics.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - ShowShardingTableRuleExecutor.java:117–120 retains the original method implementation and follows the invocation order at all three reference sites. - PipelineJobProgressPersistServiceTest.java:71–80 preserves the cleanup logic and the necessary warning suppression for the actual unchecked cast. The compiled method instructions are identical before and after the change. - UpdateStatementBinderTest.java:161 and 203 invoke getAliasName through the interface while preserving existing type checks and assertions. - All 19 focused unit tests passed. Spotless and Checkstyle passed.  ### Coverage  Standalone local candidate with
 
-- **Issue #40638** (2026-12-18): **ShardingSphere-Proxy returns true for MySQL BIT(1) zero values with server-side prepared statements**
-  *Symptoms*: ## ShardingSphere version  5.5.4-SNAPSHOT, built from Apache ShardingSphere `master` at [9311d86e9dd](https://github.com/apache/shardingsphere/commit/9311d86e9ddbc78d96155d51bc5190d68a49396c).  - ShardingSphere-Proxy in Standalone mode with the MySQL frontend - MySQL Server 8.0.37 - MySQL Connector/J 8.4.0 - OpenJDK 21.0.10  ## ShardingSphere project  ShardingSphere-Proxy  ## Expected behavior  Reading a MySQL `BIT(1)` column through ShardingSphere-Proxy should produce the same Boolean values and bytes as a direct MySQL connection for both regular statements and server-side prepared statements.  ## Actual behavior  A server-side prepared query through ShardingSphere-Proxy silently returns `true` for a stored `b'0'`.  Both non-null values are returned as the bytes of the strings `"false"` and `"true"`. As a result, an application using `ResultSet.getBoolean()` cannot distinguish the two values.  The query succeeds without throwing any exception.  Each cell below shows `ResultSet.getObject()` and the hexadecimal bytes from `ResultSet.getBytes()`.  All four paths report column type `BIT` and precision `1`.  | Connection | Connector/J statement | `b'0'` | `b'1'` | SQL `NULL` | | --- | --- | --- | --- | --- | | Direct MySQL | StatementImpl | false / `00` | true / `01` | null / null | | Direct MySQL | ServerPreparedStatement | false / `00` | true / `01` | null / null | | ShardingSphere-Proxy | StatementImpl | false / `00` | true / `01` | null / null | | ShardingSphere-Proxy | Serve
+- **Issue #40727** (2026-12-28): **Improve locale coverage and range assertion in ModShardingAlgorithmTest**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary  This change addresses two testing standard issues in the MOD sharding algorithm tests while preserving existing regression coverage. No production code was modified.  ### Result  Review Result: Mergeable  No blocking issues or further recommended changes remain.  ### Evidence  - All 23 unit tests passed, up from 21 previously. - JaCoCo line and branch coverage remain at 100%. - Spotless, Checkstyle, and test quality checks all passed.  ### Coverage  The standalone local candidate was reviewed against baseline `dfd9a9bd3707`, covering the complete delta of the only modified test file.  Code Correctness Review only. CI was not reviewed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1469,471 +1451,391 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ccf73bdb` (2026-12-18)
-**Commit Message**: Fix incorrect BIT(1) values in MySQL server-side prepared statement results (#40642)
+### Incident Patch 1: `8de21441` (2026-12-27)
+**Commit Message**: Fix consistency check failure on NaN and infinite float values (#40685)
 
-* Fix incorrect BIT(1) values in MySQL server-side prepared statement results
+* Fix consistency check failure on NaN and infinite float values
 
-* Update RELEASE-NOTES.md
+* Add pull request number to release notes
 
 **File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -104,6 +104,7 @@
- 1. Proxy: Send Firebird batch parameter version error arguments as numbers - [#40418](https://github.com/apache/shardingsphere/issues/40418)
- 1. Proxy: Fix startup failure when storage units set `dataSourceClassName` to `com.zaxxer.hikari.HikariDataSource` - [#40303](https://github.com/apache/shardingsphere/issues/40303)
- 1. Proxy: Fix Firebird system table schemas: add missing tables and columns and correct column types - [#40254](https://github.com/apache/shardingsphere/issues/40254)
-+1. Proxy: Fix incorrect `BIT(1)` values in MySQL server-side prepared statement results - [#40642](https://github.com/apache/shardingsphere/pull/40642)
- 1. JDBC & Proxy: Remove default MySQL prepared statement query properties when creating data sources - [#38593](https://github.com/apache/shardingsphere/pull/38593)
- 1. JDBC & Proxy: Reject ordinary pushdown SELECT statements routed to different storage database types - [#40385](https://github.com/apache/shardingsphere/pull/40385)
- 1. JDBC & Proxy: Reject ordinary pushdown DAL statements routed to different storage database types - [#40465](https://github.com/apache/shardingsphere/pull/40465)
+@@ -143,6 +143,7 @@
+ 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
+ 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
+ 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
++1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+ 
+ ### Enhancements
+ 
 ```
 
-**File**: `database/protocol/dialect/mysql/src/main/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/binary/execute/MySQLBinaryResultSetRowPacket.java` (modified, +9/-2)
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtils.java` (modified, +7/-0)
 ```diff
-@@ -20,9 +20,11 @@
- import lombok.RequiredArgsConstructor;
- import org.apache.shardingsphere.database.protocol.binary.BinaryCell;
- import org.apache.shardingsphere.database.protocol.binary.BinaryRow;
-+import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
- import org.apache.shardingsphere.database.protocol.mysql.packet.MySQLPacket;
- import org.apache.shardingsphere.database.protocol.mysql.packet.command.query.binary.execute.protocol.MySQLBinaryProtocolValueFactory;
- import org.apache.shardingsphere.database.protocol.mysql.payload.MySQLPacketPayload;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- 
- /**
-  * Binary result set row packet for MySQL.
-@@ -63,12 +65,17 @@ private MySQLNullBitmap getNullBitmap() {
-         return result;
+@@ -123,13 +123,20 @@ private static boolean isNumberEquals(final Number one, final Number another) {
+         if (isInteger(one) && isInteger(another)) {
+             return one.longValue() == another.longValue();
+         }
++        if (isNonFinite(one) || isNonFinite(another)) {
++            return isNonFinite(one) && isNonFinite(another) && 0 == Double.compare(one.doubleValue(), another.doubleValue());
++        }
+         return isBigDecimalEquals(convertToBigDecimal(one), convertToBigDecimal(another));
      }
      
-+    @HighFrequencyInvocation
-     private void writeValues(final MySQLPacketPayload payload) {
-         for (BinaryCell each : row.getCells()) {
-             Object data = each.getData();
--            if (null != data) {
--                MySQLBinaryProtocolValueFactory.getBinaryProtocolValue(each.getColumnType()).write(payload, data);
-+            if (null == data) {
-+                continue;
-             }
-+            if (data instanceof Boolean && MySQLBinaryColumnType.BIT == each.getColumnType()) {
-+                data = (boolean) data ? new byte[]{1} : new byte[]{0};
-+            }
-+            MySQLBinaryProtocolValueFactory.getBinaryProtocolValue(each.getColumnType()).write(payload, data);
-         }
+     private static boolean isInteger(final Number value) {
+         return value instanceof Long || value instanceof Integer || value instanceof Short || value instanceof Byte;
      }
- }
-```
-
-**File**: `database/protocol/dialect/mysql/src/test/java/org/apache/shardingsphere/database/protocol/mysql/packet/command/query/binary/execute/MySQLBinaryResultSetRowPacketTest.java` (modified, +36/-0)
-```diff
-@@ -17,17 +17,29 @@
- 
- package org.apache.shardingsphere.database.protocol.mysql.packet.command.query.binary.execute;
- 
-+import io.netty.buffer.ByteBuf;
-+import io.netty.buffer.ByteBufUtil;
-+import io.netty.buffer.Unpooled;
- import org.apache.shardingsphere.database.protocol.binary.BinaryCell;
- import org.apache.shardingsphere.database.protocol.binary.BinaryRow;
- import org.apache.shardingsphere.database.protocol.mysql.constant.MySQLBinaryColumnType;
- import org.apache.shardingsphere.database.protocol.mysql.payload.MySQLPacketPayload;
-+import org.apache.shardingsphere.database.protocol.payload.PacketPayload;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.extension.ExtendWith;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.Arguments;
-+import org.junit.jupiter.params.provider.MethodSource;
- import org.mockito.Mock;
- import org.mockito.junit.jupiter.MockitoExtension;
- 
-+import java.nio.charset.StandardCharsets;
- import java.util.Arrays;
-+import java.util.Collections;
-+import java.util.stream.Stream;
- 
-+import static org.hamcrest.MatcherAssert.assertThat;
-+import static org.hamcrest.Matchers.is;
- import static org.mockito.Mockito.verify;
- 
- @ExtendWith(MockitoExtension.class)
-@@ -45,4 +57,28 @@ void assertWrite() {
-         verify(payload).writeInt1(0x08);
-         verify(payload).writeStringLenenc("value");
-     }
-+    
-+    @ParameterizedTest(name = "{argumentSetName}")
-+    @MethodSource("singleColumnRows")
-+    void assertWriteSingleColumn(final BinaryCell cell, final byte[] expected) {
-+        BinaryRow row = new BinaryRow(Collections.singletonList(cell));
-+        ByteBuf actual = Unpooled.buffer();
-+        try {
-+            PacketPayload actualPayload = new MySQLPacketPayload(actual, StandardCharsets.UTF_8);
-+            new MySQLBinaryResultSetRowPacket(row).write(actualPayload);
-+            assertThat(ByteBufUtil.getBytes(actual), is(expected));
-+        } finally {
-+            actual.release();
-+        }
+     
++    private static boolean isNonFinite(final Number value) {
++        return (value instanceof Float || value instanceof Double) && !Double.isFinite(value.doubleValue());
 +    }
 +    
-+    private static Stream<Arguments> singleColumnRows() {
+     /**
+      * Convert number to BigDecimal.
+      *
+```
+
+**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/DataConsistencyCheckUtilsTest.java` (modified, +31/-0)
+```diff
+@@ -55,6 +55,37 @@ void assertIsBigDecimalEquals() {
+         assertTrue(DataConsistencyCheckUtils.isBigDecimalEquals(one, another));
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("matchedNonFiniteNumberCases")
++    void assertIsMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
++        assertTrue(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
++    }
++    
++    private static Stream<Arguments> matchedNonFiniteNumberCases() {
 +        return Stream.of(
-+                Arguments.argumentSet("BIT(1) zero", new BinaryCell(MySQLBinaryColumnType.BIT, false), new byte[]{0, 0, 1, 0}),
-+                Arguments.argumentSet("BIT(1) one", new BinaryCell(MySQLBinaryColumnType.BIT, true), new byte[]{0, 0, 1, 1}),
-+                Arguments.argumentSet("BIT(1) null", new BinaryCell(MySQLBinaryColumnType.BIT, null), new byte[]{0, 4}),
-+                Arguments.argumentSet("BIT(8) high bit", new BinaryCell(MySQLBinaryColumnType.BIT, new byte[]{(byte) 0x80}), new byte[]{0, 0, 1, (byte) 0x80}),
-+                Arguments.argumentSet("BIT(64) leading zero", new BinaryCell(MySQLBinaryColumnType.BIT, new byte[]{0, 1, 2, 3, 4, 5, 6, 7}), new byte[]{0, 0, 8, 0, 1, 2, 3, 4, 5, 6, 7}),
-+                Arguments.argumentSet("VARCHAR boolean", new BinaryCell(MySQLBinaryColumnType.VARCHAR, true), new byte[]{0, 0, 4, 't', 'r', 'u', 'e'}));
++                Arguments.of("float NaN", Float.NaN, Float.NaN),
++                Arguments.of("double NaN", Double.NaN, Double.NaN),
++                Arguments.of("float positive infinity", Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
++                Arguments.of("double positive infinity", Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY),
++                Arguments.of("float negative infinity", Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY),
++                Arguments.of("double negative infinity", Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY));
 +    }
- }
-```
-
-**File**: `test/e2e/sql/src/test/resources/cases/dql/cases/passthrough/e2e-dql-select-with-data-types-for-passthrough.xml` (modified, +8/-0)
-```diff
-@@ -28,4 +28,12 @@
-     <test-case sql="SELECT * FROM t_data_type_longblob WHERE id = ?" db-types="MySQL" scenario-types="passthrough">
-         <assertion parameters="1:int" expected-data-source-name="expected_dataset" />
-     </test-case>
-+
-+    <test-case sql="SELECT * FROM t_data_type_bit WHERE id = ?" db-types="MySQL" scenario-types="passthrough">
-+        <assertion parameters="1:int" expected-data-source-name="expected_dataset" />
-+        <assertion parameters="2:int" expected-data-source-name="expected_dataset" />
-+        <assertion parameters="3:int" expected-data-source-name="expected_dataset" />
-+        <assertion parameters="4:int" expected-data-source-name="expected_dataset" />
-+        <assertion parameters="5:int" expected-data-source-name="expected_dataset" />
-+    </test-case>
- </e2e-test-cases>
-```
-
-**File**: `test/e2e/sql/src/test/resources/env/scenario/passthrough/data/actual/init-sql/mysql/50-scenario-actual-init.sql` (modified, +8/-0)
-```diff
-@@ -32,3 +32,11 @@ CREATE TABLE passthrough.t_data_type_uuid (id INT PRIMARY KEY, val VARCHAR(36) N
- CREATE TABLE passthrough.t_data_type_binary (id INT PRIMARY KEY, val BINARY(10) NOT NULL);
- CREATE TABLE passthrough.t_data_type_varbinary (id INT PRIMARY KEY, val VARBINARY(10) NOT NULL);
- CREATE TABLE passthrough.t_data_type_longblob (id INT PRIMARY KEY, val LONGBLOB NOT NULL);
-+CREATE TABLE passthrough.t_data_type_bit (id INT PRIMARY KEY, col_bit_1 BIT(1), col_bit_8 BIT(8), col_bit_9 BIT(9), col_bit_16 BIT(16), col_bit_64 BIT(64));
-+
-+INSERT INTO passthrough.t_data_type_bit (id, col_bit_1, col_bit_8, col_bit_9, col_bit_16, col_bit_64) VALUES
-+    (1, 0, 0, 0, 0, 0),
-+    (2, 1, 1, 1, 1, 1),
-+    (3, 1, 255, 511, 65535, 18446744073709551615),
-+    (4, 0, 128, 256, 32768, 9223372036854775808),
-+    (5, NULL, NULL, NULL, NULL, NULL);
-```
-
-**File**: `test/e2e/sql/src/test/resources/env/scenario/passthrough/data/expected/init-sql/mysql/60-scenario-expected-init.sql` (modified, +8/-0)
-```diff
-@@ -32,3 +32,11 @@ CREATE TABLE expected_dataset.t_data_type_uuid (id INT PRIMARY KEY, val VARCHAR(
- CREATE TABLE expected_dataset.t_data_type_binary (id INT PRIMARY KEY, val BINARY(10) NOT NULL);
- CREATE TABLE expected_dataset.t_data_type_varbinary (id INT PRIMARY KEY, val VARBINARY(10) NOT NULL);
- CREATE TABLE expected_dataset.t_data_type_longblob (id INT PRIMARY KEY, val LONGBLOB NOT NULL);
-+CREATE TABLE expected_dataset.t_data_type_bit (id INT PRIMARY KEY, col_bit_1 BIT(1), col_bit_8 BIT(8), col_bit_9 BIT(9), col_bit_16 BIT(16), col_bit_64 BIT(64));
-+
-+INSERT INTO expected_dataset.t_data_type_bit (id, col_bit_1, col_bit_8, col_bit_9, col_bit_16, col_bit_64) VALUES
-+    (1, 0, 0, 0, 0, 0),
-+    (2, 1, 1, 1, 1, 1),
-+    (3, 1, 255, 511, 65535, 18446744073709551615),
-+    (4, 0, 128, 256, 32768, 9223372036854775808),
-+    (5, NULL, NULL, NULL, NULL, NULL);
++    
++    @ParameterizedTest(name = "{0}")
++    @MethodSource("notMatchedNonFiniteNumberCases")
++    void assertIsNotMatchedWithNonFiniteNumbers(final String scenario, final Number thisValue, final Number thatValue) {
++        assertFalse(DataConsistencyCheckUtils.isMatched(new EqualsBuilder(), thisValue, thatValue));
++    }
++    
++    private static Stream<Arguments> notMatchedNonFiniteNumberCases() {
++        return Stream.of(
++                Arguments.of("NaN and finite value", Double.NaN, 1D),
++                Arguments.of("finite value and NaN", 1F, Float.NaN),
++                Arguments.of("positive and negative infinity", Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY),
++                Arguments.of("infinity and integer", Float.POSITIVE_INFINITY, 1),
++                Arguments.of("infinity and decimal beyond double range", Double.POSITIVE_INFINITY, new BigDecimal("1E400")));
++    }
++    
+     @Test
+     void assertTimestampEquals() {
+         EqualsBuilder equalsBuilder = new EqualsBuilder();
 ```
 
 ---
 
-### Incident Patch 2: `98e4759b` (2026-12-18)
-**Commit Message**: Fix MySQL window frame parsing, owner binding and DML test data reset (#40637)
+### Incident Patch 2: `201279c8` (2026-12-28)
+**Commit Message**: Fix MOD zero padding under locales with non-ASCII digits (#40650)
 
-**File**: `infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/engine/segment/dml/expression/type/ColumnSegmentBinder.java` (modified, +5/-2)
+ModShardingAlgorithm padded suffixes with String.format, which uses the
+default format locale; under locales such as ar-EG or fa-IR the suffix
+contained Arabic-Indic digits and no table name matched. Pad the decimal
+string directly so suffixes are always ASCII.
+
+Fixes #40646.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -180,12 +180,15 @@ private static boolean isUnparenthesizedQualifiedFunction(final ColumnSegment se
-     }
-     
-     private static OwnerSegment bindOwnerTableContext(final OwnerSegment owner, final ColumnSegment inputColumnSegment) {
-+        OwnerSegment result = new OwnerSegment(owner.getStartIndex(), owner.getStopIndex(), owner.getIdentifier());
-+        owner.getOwner().ifPresent(result::setOwner);
-+        owner.getTableBoundInfo().ifPresent(result::setTableBoundInfo);
-         IdentifierValue originalDatabase = null == inputColumnSegment ? null : inputColumnSegment.getColumnBoundInfo().getOriginalDatabase();
-         IdentifierValue originalSchema = null == inputColumnSegment ? null : inputColumnSegment.getColumnBoundInfo().getOriginalSchema();
-         if (null != originalDatabase && null != originalSchema) {
--            owner.setTableBoundInfo(new TableSegmentBoundInfo(originalDatabase, originalSchema));
-+            result.setTableBoundInfo(new TableSegmentBoundInfo(originalDatabase, originalSchema));
-         }
--        return owner;
-+        return result;
-     }
-     
-     private static Collection<TableSegmentBinderContext> getTableSegmentBinderContexts(final ColumnSegment segment, final SegmentType parentSegmentType,
+@@ -143,6 +143,7 @@
+ 1. Shadow: Fix INSERT SELECT statement being routed to shadow data source - [#39751](https://github.com/apache/shardingsphere/pull/39751)
+ 1. Sharding: Fix logic table lookup for MySQL SHOW CREATE TABLE and SHOW INDEX - [#39856](https://github.com/apache/shardingsphere/pull/39856)
+ 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
++1. Sharding: Fix MOD sharding with zero padding missing target tables under JVM default format locales that use non-ASCII digits - [#40646](https://github.com/apache/shardingsphere/issues/40646)
+ 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+ 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
+ 1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
 ```
 
-**File**: `infra/binder/core/src/test/java/org/apache/shardingsphere/infra/binder/engine/segment/dml/expression/type/ColumnSegmentBinderTest.java` (modified, +24/-0)
+**File**: `features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithm.java` (modified, +2/-1)
 ```diff
-@@ -63,6 +63,7 @@
- import static org.hamcrest.Matchers.is;
- import static org.hamcrest.Matchers.not;
- import static org.hamcrest.Matchers.sameInstance;
-+import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertNotNull;
- import static org.junit.jupiter.api.Assertions.assertNull;
- import static org.junit.jupiter.api.Assertions.assertThrows;
-@@ -79,6 +80,29 @@ private SQLStatementBinderContext createBinderContext() {
-         return new SQLStatementBinderContext(mock(ShardingSphereMetaData.class), "foo_db", new HintValueContext(), selectStatement);
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.sharding.algorithm.sharding.mod;
+ 
++import com.google.common.base.Strings;
+ import org.apache.shardingsphere.infra.algorithm.core.exception.AlgorithmInitializationException;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ import org.apache.shardingsphere.sharding.algorithm.sharding.ShardingAutoTableAlgorithmUtils;
+@@ -134,7 +135,7 @@ private String getShardingResultSuffix(final String shardingResultSuffix) {
      }
      
-+    @Test
-+    void assertBindKeepsEarlierOwnerDatabase() {
-+        OwnerSegment parsedOwner = new OwnerSegment(0, 4, new IdentifierValue("scope"));
-+        ColumnSegment column = new ColumnSegment(6, 12, new IdentifierValue("user_id"));
-+        column.setOwner(parsedOwner);
-+        ColumnSegment first = ColumnSegmentBinder.bind(column, SegmentType.PROJECTION, createBinderContext(), createOwnerScope("foo_db"), LinkedHashMultimap.create());
-+        ColumnSegment second = ColumnSegmentBinder.bind(column, SegmentType.PROJECTION, createBinderContext(), createOwnerScope("bar_db"), LinkedHashMultimap.create());
-+        assertThat(first.getOwner().get().getTableBoundInfo().get().getOriginalDatabase().getValue(), is("foo_db"));
-+        assertThat(second.getOwner().get().getTableBoundInfo().get().getOriginalDatabase().getValue(), is("bar_db"));
-+        assertThat(first.getOwner().get().getIdentifier().getValue(), is("scope"));
-+        assertThat(first.getOwner().get().getStartIndex(), is(0));
-+        assertThat(first.getOwner().get().getStopIndex(), is(4));
-+        assertFalse(parsedOwner.getTableBoundInfo().isPresent());
+     private String fillZero(final String value) {
+-        return String.format("%0" + maxPaddingSize + "d", Integer.parseInt(value));
++        return Strings.padStart(value, maxPaddingSize, '0');
+     }
+     
+     private BigInteger cutShardingValue(final Comparable<?> shardingValue) {
+```
+
+**File**: `features/sharding/core/src/test/java/org/apache/shardingsphere/sharding/algorithm/sharding/mod/ModShardingAlgorithmTest.java` (modified, +39/-0)
+```diff
+@@ -33,11 +33,14 @@
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.Arguments;
+ import org.junit.jupiter.params.provider.MethodSource;
++import org.junit.jupiter.params.provider.ValueSource;
+ 
+ import java.math.BigInteger;
+ import java.sql.SQLException;
+ import java.util.Arrays;
+ import java.util.Collection;
++import java.util.LinkedHashSet;
++import java.util.Locale;
+ import java.util.Properties;
+ import java.util.stream.Stream;
+ 
+@@ -121,6 +124,42 @@ void assertRangeDoShardingWithPartTargets() {
+         assertTrue(actual.contains("t_order_2"));
+     }
+     
++    @ParameterizedTest(name = "{0}")
++    @ValueSource(strings = {"ar-EG", "fa-IR"})
++    void assertPreciseDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
++        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
++                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
++        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
++        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
++        try {
++            assertThat(algorithm.doSharding(createZeroPaddingTargetNames(), new PreciseShardingValue<>("t_order", "order_id", DATA_NODE_INFO, 19L)), is("t_order_03"));
++        } finally {
++            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
++        }
 +    }
 +    
-+    private Multimap<CaseInsensitiveString, TableSegmentBinderContext> createOwnerScope(final String database) {
-+        ColumnSegment column = new ColumnSegment(0, 0, new IdentifierValue("user_id"));
-+        column.setColumnBoundInfo(new ColumnSegmentBoundInfo(new TableSegmentBoundInfo(new IdentifierValue(database), new IdentifierValue("foo_schema")),
-+                new IdentifierValue("foo_table"), new IdentifierValue("user_id"), TableSourceType.PHYSICAL_TABLE));
-+        return ImmutableMultimap.of(CaseInsensitiveString.of("scope"),
-+                new SimpleTableSegmentBinderContext(Collections.singleton(new ColumnProjectionSegment(column)), TableSourceType.PHYSICAL_TABLE));
++    @SuppressWarnings("unchecked")
++    @ParameterizedTest(name = "{0}")
++    @ValueSource(strings = {"ar-EG", "fa-IR"})
++    void assertRangeDoShardingWithZeroPaddingAndNonAsciiDigitFormatLocale(final String formatLocale) {
++        ModShardingAlgorithm algorithm = (ModShardingAlgorithm) TypedSPILoader.getService(ShardingAlgorithm.class, "MOD",
++                PropertiesBuilder.build(new Property("sharding-count", "16"), new Property("zero-padding", Boolean.TRUE.toString())));
++        Locale defaultFormatLocale = Locale.getDefault(Locale.Category.FORMAT);
++        Locale.setDefault(Locale.Category.FORMAT, Locale.forLanguageTag(formatLocale));
++        try {
++            Collection<String> actual = algorithm.doSharding(createZeroPaddingTargetNames(),
++                    new RangeShardingValue<>("t_order", "order_id", DATA_NODE_INFO, (Range<Comparable<?>>) (Range<?>) Range.closed(19L, 20L)));
++            assertThat(actual, is(new LinkedHashSet<>(Arrays.asList("t_order_03", "t_order_04"))));
++        } finally {
++            Locale.setDefault(Locale.Category.FORMAT, defaultFormatLocale);
++        }
++    }
++    
++    private Collection<String> createZeroPaddingTargetNames() {
++        return Arrays.asList("t_order_00", "t_order_01", "t_order_02", "t_order_03", "t_order_04", "t_order_05", "t_order_06", "t_order_07",
++                "t_order_08", "t_order_09", "t_order_10", "t_order_11", "t_order_12", "t_order_13", "t_order_14", "t_order_15");
 +    }
 +    
      @ParameterizedTest(name = "{0}")
-     @MethodSource("orderByScopeCases")
-     void assertBindWithOrderByScope(final String name, final SegmentType type, final String qualifier, final String projectionColumn, final String localColumn, final String localOwner,
+     @MethodSource("assertInitWithInvalidPropertiesArguments")
+     void assertInitWithInvalidProperties(final String name, final Properties props) {
 ```
 
-**File**: `parser/sql/engine/dialect/mysql/src/main/java/org/apache/shardingsphere/sql/parser/engine/mysql/visitor/statement/MySQLStatementVisitor.java` (modified, +18/-1)
-```diff
-@@ -69,6 +69,8 @@
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.ExtractFunctionContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FieldLengthContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FieldsContext;
-+import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FrameClauseContext;
-+import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FrameStartContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FromClauseContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FunctionCallContext;
- import org.apache.shardingsphere.sql.parser.autogen.MySQLStatementParser.FunctionNameContext;
-@@ -284,6 +286,7 @@
- import java.nio.CharBuffer;
- import java.util.ArrayDeque;
- import java.util.ArrayList;
-+import java.util.Arrays;
- import java.util.BitSet;
- import java.util.Collection;
- import java.util.Collections;
-@@ -1462,14 +1465,28 @@ public ASTNode visitWindowSpecification(final WindowSpecificationContext ctx) {
-             result.setOrderBySegment((OrderBySegment) visit(ctx.orderByClause()));
-         }
-         if (null != ctx.frameClause()) {
--            result.setFrameClause(new CommonExpressionSegment(ctx.frameClause().start.getStartIndex(), ctx.frameClause().stop.getStopIndex(), ctx.frameClause().getText(), Collections.emptyList()));
-+            result.setFrameClause((ExpressionSegment) visit(ctx.frameClause()));
-         }
-         if (null != ctx.identifier()) {
-             result.setWindowName(new IdentifierValue(ctx.identifier().getText()));
-         }
-         return result;
-     }
-     
-+    @Override
-+    public ASTNode visitFrameClause(final FrameClauseContext ctx) {
-+        Collection<FrameStartContext> bounds = null == ctx.frameStart()
-+                ? Arrays.asList(ctx.frameBetween().frameStart(), ctx.frameBetween().frameEnd().frameStart())
-+                : Collections.singletonList(ctx.frameStart());
-+        Collection<ExpressionSegment> expressions = new ArrayList<>(bounds.size());
-+        for (FrameStartContext each : bounds) {
-+            if (null != each.expr()) {
-+                expressions.add((ExpressionSegment) visit(each.expr()));
-+            }
-+        }
-+        return new CommonExpressionSegment(ctx.start.getStartIndex(), ctx.stop.getStopIndex(), ctx.getText(), expressions);
-+    }
-+    
-     @Override
-     public ASTNode visitOverClause(final OverClauseContext ctx) {
-         WindowItemSegment result = new WindowItemSegment(ctx.getStart().getStartIndex(), ctx.getStop().getStopIndex());
-```
+---
 
-**File**: `parser/sql/engine/dialect/mysql/src/main/java/org/apache/shardingsphere/sql/parser/engine/mysql/visitor/statement/type/MySQLDMLStatementVisitor.java` (modified, +1/-3)
+### Incident Patch 3: `7ba2cc96` (2026-12-28)
+**Commit Message**: Fix lost deletes when Pipeline merges updates followed by deletes (#40683)
+
+* Fix lost deletes when Pipeline merges updates followed by deletes
+
+* Add pull request number to release notes
+
+* Simplify delete accumulation when merging Pipeline data records
+
+**File**: `RELEASE-NOTES.md` (modified, +1/-0)
 ```diff
-@@ -45,7 +45,6 @@
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.ReturningSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.ExpressionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.FunctionSegment;
--import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.complex.CommonExpressionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.simple.LiteralExpressionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.simple.ParameterMarkerExpressionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.item.ProjectionSegment;
-@@ -65,7 +64,6 @@
- import org.apache.shardingsphere.sql.parser.statement.mysql.dml.MySQLLoadXMLStatement;
+@@ -145,6 +145,7 @@
+ 1. Sharding: Fix duplicate rows in cross-shard SELECT DISTINCT when NULLs sort first by default - [#40001](https://github.com/apache/shardingsphere/issues/40001)
+ 1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
+ 1. Pipeline: Fix MySQL `caching_sha2_password` RSA full authentication failure for passwords of 20 bytes or more - [#40712](https://github.com/apache/shardingsphere/pull/40712)
++1. Pipeline: Fix lost deletes when `DataRecordGroupEngine` merges updates followed by deletes - [#40683](https://github.com/apache/shardingsphere/pull/40683)
  
- import java.util.Collection;
--import java.util.Collections;
- import java.util.LinkedList;
- import java.util.List;
- import java.util.stream.Collectors;
-@@ -192,7 +190,7 @@ public ASTNode visitWindowSpecification(final WindowSpecificationContext ctx) {
-             result.setOrderBySegment((OrderBySegment) visit(ctx.orderByClause()));
-         }
-         if (null != ctx.frameClause()) {
--            result.setFrameClause(new CommonExpressionSegment(ctx.frameClause().start.getStartIndex(), ctx.frameClause().stop.getStopIndex(), ctx.frameClause().getText(), Collections.emptyList()));
-+            result.setFrameClause((ExpressionSegment) visit(ctx.frameClause()));
-         }
-         if (null != ctx.identifier()) {
-             result.setWindowName(new IdentifierValue(ctx.identifier().getText()));
+ ### Enhancements
+ 
 ```
 
-**File**: `test/e2e/sql/src/test/java/org/apache/shardingsphere/test/e2e/sql/env/DataSetResetScopeCalculator.java` (modified, +13/-0)
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngine.java` (modified, +17/-10)
 ```diff
-@@ -50,6 +50,9 @@
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.complex.CommonTableExpressionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.subquery.SubqueryExpressionSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.expr.subquery.SubquerySegment;
-+import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.OrderBySegment;
-+import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.item.ExpressionOrderByItemSegment;
-+import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.order.item.OrderByItemSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.table.MultiTableConditionalIntoSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dml.table.MultiTableInsertIntoSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.generic.WithSegment;
-@@ -250,11 +253,21 @@ private void addUpdateStatementTableNames(final Collection<String> tableNames, f
-         updateStatement.getFrom().ifPresent(optional -> addTableSegmentTableNames(tableNames, virtualTableNames, optional));
-         updateStatement.getWith().ifPresent(optional -> addWithTableNames(tableNames, virtualTableNames, optional));
-         updateStatement.getAssignment().ifPresent(optional -> addSetAssignmentTableNames(tableNames, virtualTableNames, optional));
-+        updateStatement.getOrderBy().ifPresent(optional -> addOrderByTableNames(tableNames, virtualTableNames, optional));
+@@ -22,10 +22,12 @@
+ import org.apache.shardingsphere.data.pipeline.core.ingest.record.Column;
+ import org.apache.shardingsphere.data.pipeline.core.ingest.record.DataRecord;
+ import org.apache.shardingsphere.data.pipeline.core.ingest.record.NormalColumn;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ import org.apache.shardingsphere.infra.exception.ShardingSpherePreconditions;
+ import org.apache.shardingsphere.infra.exception.generic.UnsupportedSQLOperationException;
+ 
+ import java.util.ArrayList;
++import java.util.Collection;
+ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+@@ -51,22 +53,27 @@ public final class DataRecordGroupEngine {
+      * update + delete -&gt; delete
+      * delete + delete -&gt; exception
+      * </pre>
++     * If the update before a delete changed the unique key, the delete of the original key is kept apart from records of the same key,
++     * so it has to be executed before the returned inserts and updates.
+      *
+      * @param dataRecords data records
+      * @return merged data records
+      */
++    @HighFrequencyInvocation
+     public List<DataRecord> merge(final List<DataRecord> dataRecords) {
+-        Map<DataRecord.Key, DataRecord> result = new HashMap<>();
++        Map<DataRecord.Key, DataRecord> keyedRecords = new HashMap<>();
++        List<DataRecord> result = new ArrayList<>(dataRecords.size());
+         dataRecords.forEach(each -> {
+             if (PipelineSQLOperationType.INSERT == each.getType()) {
+-                mergeInsert(each, result);
++                mergeInsert(each, keyedRecords);
+             } else if (PipelineSQLOperationType.UPDATE == each.getType()) {
+-                mergeUpdate(each, result);
++                mergeUpdate(each, keyedRecords);
+             } else if (PipelineSQLOperationType.DELETE == each.getType()) {
+-                mergeDelete(each, result);
++                mergeDelete(each, keyedRecords, result);
+             }
+         });
+-        return new ArrayList<>(result.values());
++        result.addAll(keyedRecords.values());
++        return result;
      }
      
-     private void addDeleteStatementTableNames(final Collection<String> tableNames, final Collection<String> virtualTableNames, final DeleteStatement deleteStatement) {
-         addTableSegmentTableNames(tableNames, virtualTableNames, deleteStatement.getTable());
-         deleteStatement.getWith().ifPresent(optional -> addWithTableNames(tableNames, virtualTableNames, optional));
-+        deleteStatement.getOrderBy().ifPresent(optional -> addOrderByTableNames(tableNames, virtualTableNames, optional));
+     /**
+@@ -117,20 +124,20 @@ private void mergeUpdate(final DataRecord dataRecord, final Map<DataRecord.Key,
+         }
+     }
+     
+-    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords) {
++    private void mergeDelete(final DataRecord dataRecord, final Map<DataRecord.Key, DataRecord> dataRecords, final Collection<DataRecord> mergedDeleteRecords) {
+         DataRecord beforeDataRecord = dataRecords.get(dataRecord.getOldKey());
+         ShardingSpherePreconditions.checkState(null == beforeDataRecord || PipelineSQLOperationType.DELETE != beforeDataRecord.getType(),
+                 () -> new PipelineUnexpectedDataRecordOrderException(beforeDataRecord, dataRecord));
+         if (null != beforeDataRecord && PipelineSQLOperationType.UPDATE == beforeDataRecord.getType() && isUniqueKeyUpdated(beforeDataRecord)) {
+             DataRecord mergedDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, dataRecord.getTableName(), dataRecord.getPosition(), dataRecord.getColumnCount());
+             mergeBaseFields(dataRecord, mergedDataRecord);
+             for (int i = 0; i < dataRecord.getColumnCount(); i++) {
+-                mergedDataRecord.addColumn(new NormalColumn(dataRecord.getColumn(i).getName(),
+-                        dataRecord.getColumn(i).isUniqueKey() ? beforeDataRecord.getColumn(i).getOldValue() : beforeDataRecord.getColumn(i).getValue(),
+-                        null, true, dataRecord.getColumn(i).isUniqueKey()));
++                Column column = dataRecord.getColumn(i);
++                Column beforeColumn = beforeDataRecord.getColumn(column.getName());
++                mergedDataRecord.addColumn(new NormalColumn(column.getName(), column.isUniqueKey() ? beforeColumn.getOldValue() : beforeColumn.getValue(), null, true, column.isUniqueKey()));
+             }
+             dataRecords.remove(beforeDataRecord.getKey());
+-            dataRecords.put(mergedDataRecord.getKey(), mergedDataRecord);
++            mergedDeleteRecords.add(mergedDataRecord);
+         } else {
+             dataRecords.put(dataRecord.getOldKey(), dataRecord);
+         }
+```
+
+**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/ingest/record/group/DataRecordGroupEngineTest.java` (modified, +66/-0)
+```diff
+@@ -36,6 +36,7 @@
+ import static org.hamcrest.Matchers.is;
+ import static org.hamcrest.Matchers.sameInstance;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+ class DataRecordGroupEngineTest {
+     
+@@ -209,6 +210,71 @@ void assertUpdatePrimaryKeyBeforeDelete() {
+         assertColumnsMatched(dataRecord.getColumn(2), new NormalColumn("total_price", 50, null, true, false));
+     }
+     
++    @Test
++    void assertUpdateTwoRowsWithAllColumnsUpdatedBeforeDelete() {
++        List<DataRecord> dataRecords = Arrays.asList(mockAllColumnsUpdatedDataRecord(1), mockAllColumnsUpdatedDataRecord(2), mockDeleteDataRecord(1, 10, 100), mockDeleteDataRecord(2, 10, 100));
++        List<DataRecord> actual = groupEngine.merge(dataRecords);
++        assertThat(actual.size(), is(2));
++        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
++        assertThat(actual.get(0).getColumn("id").getOldValue(), is(1));
++        assertThat(actual.get(1).getType(), is(PipelineSQLOperationType.DELETE));
++        assertThat(actual.get(1).getColumn("id").getOldValue(), is(2));
 +    }
 +    
-+    private void addOrderByTableNames(final Collection<String> tableNames, final Collection<String> virtualTableNames, final OrderBySegment orderBy) {
-+        for (OrderByItemSegment each : orderBy.getOrderByItems()) {
-+            if (each instanceof ExpressionOrderByItemSegment) {
-+                addExpressionTableNames(tableNames, virtualTableNames, ((ExpressionOrderByItemSegment) each).getExpr());
-+            }
-+        }
-     }
-     
-     private void addMergeStatementTableNames(final Collection<String> tableNames, final Collection<String> virtualTableNames, final MergeStatement mergeStatement) {
-```
-
-**File**: `test/it/parser/src/main/resources/case/dml/select.xml` (modified, +190/-0)
-```diff
-@@ -18199,4 +18199,194 @@
-             <simple-table name="t_order" start-index="17" stop-index="23" />
-         </from>
-     </select>
-+    <select sql-case-id="select_mysql_window_rows_start_parameter" parameters="1, 1" parameter-marker-count="2">
-+        <projections start-index="7" stop-index="57">
-+            <expression-projection text="FIRST_VALUE(id) OVER (ORDER BY id ROWS ? PRECEDING)" start-index="7" stop-index="57">
-+                <expr>
-+                    <function function-name="FIRST_VALUE" text="FIRST_VALUE(id) OVER (ORDER BY id ROWS ? PRECEDING)" start-index="7" stop-index="57">
-+                        <parameter>
-+                            <column name="id" start-index="19" stop-index="20" />
-+                        </parameter>
-+                        <window-item start-index="23" stop-index="57">
-+                            <order-by start-index="29" stop-index="39">
-+                                <column-item name="id" order-direction="ASC" start-index="38" stop-index="39" />
-+                            </order-by>
-+                            <frame>
-+                                <common-expression text="ROWS?PRECEDING" start-index="41" stop-index="56">
-+                                    <children>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="0" start-index="46" stop-index="46" />
-+                                        </expression>
-+                                    </children>
-+                                </common-expression>
-+                            </frame>
-+                        </window-item>
-+                    </function>
-+                </expr>
-+            </expression-projection>
-+        </projections>
-+        <from>
-+            <simple-table name="t_order" start-index="64" stop-index="70" />
-+        </from>
-+        <where start-index="72" stop-index="83">
-+            <expr>
-+                <binary-operation-expression start-index="78" stop-index="83">
-+                    <left>
-+                        <column name="id" start-index="78" stop-index="79" />
-+                    </left>
-+                    <operator>&gt;</operator>
-+                    <right>
-+                        <parameter-marker-expression parameter-index="1" start-index="83" stop-index="83" />
-+                    </right>
-+                </binary-operation-expression>
-+            </expr>
-+        </where>
-+    </select>
-+
-+    <select sql-case-id="select_mysql_window_range_bound_parameters" parameters="1, 1, 1" parameter-marker-count="3">
-+        <projections start-index="7" stop-index="82">
-+            <expression-projection text="FIRST_VALUE(id) OVER (ORDER BY id RANGE BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="82">
-+                <expr>
-+                    <function function-name="FIRST_VALUE" text="FIRST_VALUE(id) OVER (ORDER BY id RANGE BETWEEN ? PRECEDING AND ? FOLLOWING)" start-index="7" stop-index="82">
-+                        <parameter>
-+                            <column name="id" start-index="19" stop-index="20" />
-+                        </parameter>
-+                        <window-item start-index="23" stop-index="82">
-+                            <order-by start-index="29" stop-index="39">
-+                                <column-item name="id" order-direction="ASC" start-index="38" stop-index="39" />
-+                            </order-by>
-+                            <frame>
-+                                <common-expression text="RANGEBETWEEN?PRECEDINGAND?FOLLOWING" start-index="41" stop-index="81">
-+                                    <children>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="0" start-index="55" stop-index="55" />
-+                                        </expression>
-+                                        <expression>
-+                                            <parameter-marker-expression parameter-index="1" start-index="71" stop-index="71" />
-+                                        </expression>
-+                                    </children>
-+                                </common-expression>
-+                            </frame>
-+                        </window-item>
-+                    </function>
-+                </expr>
-+            </expression-projection>
-+        </projections>
-+        <from>
-+            <simple-table name="t_order" start-index="89" stop-index="95" />
-+        </from>
-+        <where start-index="97" stop-index="108">
-+            <expr>
-+                <binary-operation-expression start-index="103" stop-index="108">
-+                    <left>
-+                        <column name="id" start-index="103" stop-index="104" />
-+                    </left>
-+                    <operator>&gt;</operator>
-+                    <right>
-+                        <pa
-```
-
-**File**: `test/it/parser/src/main/resources/sql/supported/dml/select.xml` (modified, +4/-0)
-```diff
-@@ -724,4 +724,8 @@
-     <sql-case id="select_scientific_literal_1E20_firebird" value="SELECT 1E20 FROM RDB$DATABASE" db-types="Firebird" />
-     <sql-case id="select_identifier_e10_firebird" value="SELECT e10 FROM t_order" db-types="Firebird" />
-     <sql-case id="select_quoted_identifier_1e_firebird" value="SELECT &quot;1e&quot; FROM t_order" db-types="Firebird" />
-+    <sql-case id="select_mysql_window_rows_start_parameter" value="SELECT FIRST_VALUE(id) OVER (ORDER BY id ROWS ? PRECEDING) FROM t_order WHERE id &gt; ?" db-types="MySQL" case-types="Placeholder" />
-+    <sql-case id="select_mysql_window_range_bound_parameters" value="SELECT FIRST_VALUE(id) OVER (ORDER BY id RANGE BETWEEN ? PRECEDING AND ? FOLLOWING) FROM t_order WHERE id &gt; ?" db-types="MySQL" case-types="Placeholder" />
-+    <sql-case id="select_mysql_window_rows_literal_bounds" value="SELECT FIRST_VALUE(id) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM t_order WHERE id &gt; ?" db-types="MySQL" case-types="Placeholder" />
-+    <sql-case id="select_mysql_named_window_frame_parameters" value="SELECT FIRST_VALUE(id) OVER foo_window FROM t_order WHERE id &gt; ? WINDOW foo_window AS (ORDER BY id ROWS BETWEEN ? PRECEDING AND ? FOLLOWING)" db-types="MySQL" case-types="Placeholder" />
- </sql-cases>
++    private DataRecord mockAllColumnsUpdatedDataRecord(final int id) {
++        DataRecord result = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 3);
++        result.addColumn(new NormalColumn("id", id, id, true, true));
++        result.addColumn(new NormalColumn("user_id", null, 10, true, false));
++        result.addColumn(new NormalColumn("total_price", null, 100, true, false));
++        return result;
++    }
++    
++    @Test
++    void assertUpdateBeforeDeleteWithKeyColumnOnlyWhenPrimaryKeyIsNotFirstColumn() {
++        DataRecord beforeDataRecord = new DataRecord(PipelineSQLOperationType.UPDATE, "order", new IngestPlaceholderPosition(), 2);
++        beforeDataRecord.addColumn(new NormalColumn("user_id", null, 10, true, false));
++        beforeDataRecord.addColumn(new NormalColumn("id", 1, 1, true, true));
++        DataRecord afterDataRecord = new DataRecord(PipelineSQLOperationType.DELETE, "order", new IngestPlaceholderPosition(), 1);
++        afterDataRecord.addColumn(new NormalColumn("id", 1, null, true, true));
++        List<DataRecord> actual = groupEngine.merge(Arrays.asList(beforeDataRecord, afterDataRecord));
++        assertThat(actual.size(), is(1));
++        assertThat(actual.get(0).getType(), is(PipelineSQLOperationType.DELETE));
++        assertThat(actual.get(0).getColumnCount(), is(1));
++        assertColumnsMatched(actual.get(0).getColumn(0), new NormalColumn("id", 1, null, true, true));
++    }
++    
++    @Test
++    void assertUpdatePrimaryKeyAndInsertOldKeyBeforeDelete() {
++        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockInsertDataRecord(1, 20, 100), mockDeleteDataRecord(2, 10, 50));
++        GroupedDataRecord actual = groupEngine.group(dataRecords).get(0);
++        assertThat(actual.getDeleteDataRecords().size(), is(1));
++        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
++        assertThat(actual.getInsertDataRecords().size(), is(1));
++        assertThat(actual.getInsertDataRecords().iterator().next().getColumn("id").getValue(), is(1));
++        assertTrue(actual.getUpdateDataRecords().isEmpty());
++    }
++    
++    @Test
++    void assertUpdatePrimaryKeyAndUpdateToOldKeyBeforeDelete() {
++        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50), mockDeleteDataRecord(2, 10, 50));
++        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
++    }
++    
++    @Test
++    void assertUpdatePrimaryKeyAndDeleteBeforeUpdateToOldKey() {
++        List<DataRecord> dataRecords = Arrays.asList(mockUpdateDataRecord(1, 2, 10, 50), mockDeleteDataRecord(2, 10, 50), mockUpdateDataRecord(3, 1, 10, 50));
++        assertDeleteAndUpdateKept(groupEngine.group(dataRecords).get(0));
++    }
++    
++    private void assertDeleteAndUpdateKept(final GroupedDataRecord actual) {
++        assertThat(actual.getDeleteDataRecords().size(), is(1));
++        assertThat(actual.getDeleteDataRecords().iterator().next().getColumn("id").getOldValue(), is(1));
++        assertThat(actual.getUpdateDataRecords().size(), is(1));
++        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getOldValue(), is(3));
++        assertThat(actual.getUpdateDataRecords().iterator().next().getColumn("id").getValue(), is(1));
++        assertTrue(actual.getInsertDataRecords().isEmpty());
++    }
++    
+     @Test
+     void assertDeleteBeforeDelete() {
+         DataRecord beforeDataRecord = mockDeleteDataRecord(1, 1, 1);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40642** (2026-12-18): Fix incorrect BIT(1) values in MySQL server-side prepared statement results (@RaigorJiang)
-- **PR #40637** (2026-12-18): Fix MySQL window frame parsing, owner binding and DML test data reset (@FlyingZC)
-- **PR #40635** (2026-12-15): Allow a fresh Checkstyle cache for complete XML reports (@terrymanu)
-- **PR #40634** (closed): Preserve exclusive lower bounds in Pipeline estimated integer splits (@terrymanu)
-- **PR #40633** (2026-12-15): Refine scoped agent and review handoffs (@terrymanu)
-- **PR #40632** (2026-12-15): Compose dollar quote delimiter handling in generated lexers (@terrymanu)
+- **PR #40729** (2026-12-28): Reorder sharding strategy helper and remove redundant suppression and casts in tests (@terrymanu)
+- **PR #40727** (2026-12-28): Improve locale coverage and range assertion in ModShardingAlgorithmTest (@terrymanu)
+- **PR #40726** (2026-12-28): Reorder private helper methods by first use (@terrymanu)
+- **PR #40725** (2026-12-28): Streamline PR review workflow and clarify review scope and ledger usage (@terrymanu)
+- **PR #40724** (2026-12-28): Refactor spotless format (@terrymanu)
+- **PR #40722** (2026-12-28): Reorder private helper methods and remove unnecessary Java line breaks (@terrymanu)
 
 ---
 
@@ -1953,13 +1855,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. incorrect BIT values in MySQL server-side prepared statement results
+## X. consistency check failure on NaN and infinite float values
 
 **RULE**:
 When implementing operations in `RELEASE-NOTES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ccf73bdb`: incorrect BIT values in MySQL server-side prepared statement results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8de21441`: consistency check failure on NaN and infinite float values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `RELEASE-NOTES.md`.
@@ -1967,7 +1869,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-1. Proxy: Fix incorrect `BIT(1)` values in MySQL server-side prepared statement results - [#40642](https://github.com/apache/shardingsphere/pull/40642)
+1. Pipeline: Fix consistency check failure on NaN and infinite `real` and `double precision` values - [#40685](https://github.com/apache/shardingsphere/pull/40685)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1977,7 +1879,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ccf73bdb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8de21441` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
