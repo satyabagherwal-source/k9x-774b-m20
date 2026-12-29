@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-29T12:09:18.596Z",
+  "updated_at": "2026-12-29T12:32:37.904Z",
   "stats": {
-    "total_discovered": 24046,
-    "approved_pending_harvest": 22881,
+    "total_discovered": 24047,
+    "approved_pending_harvest": 22882,
     "harvested_count": 0,
     "rejected_count": 1165,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 22848,
       "OFFICIAL_DOCUMENTATION": 699,
-      "STANDARDS_AND_SPECIFICATIONS": 273,
+      "STANDARDS_AND_SPECIFICATIONS": 274,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 186,
       "LEGAL_AND_REGULATORY": 6,
@@ -520889,6 +520889,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md",
         "fileName": "higress-group-higress-learnings.md"
+      }
+    },
+    "SRC-147596871AEA": {
+      "id": "SRC-147596871AEA",
+      "url": "https://www.rfc-editor.org/rfc/rfc1950",
+      "title": "IETF RFC 1950",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-29T12:32:37.903Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md",
+        "fileName": "axios-axios-learnings.md"
       }
     }
   }

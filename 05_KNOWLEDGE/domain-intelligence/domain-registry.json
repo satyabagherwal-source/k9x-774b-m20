@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T12:09:20.080Z",
-  "total_records": 4983,
+  "last_updated": "2026-12-29T12:33:30.307Z",
+  "total_records": 4985,
   "domains": {
     "A": {
       "total": 62,
@@ -153,7 +153,7 @@
       ]
     },
     "D": {
-      "total": 1586,
+      "total": 1587,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1740,7 +1740,8 @@
         "DOM-D-22B10D17",
         "domain_intelligence-research-knowledge-intelligence-timm-tf_efficientnetv2_s-in21k_ft_in1k-core-inva",
         "DOM-D-AB6853D4",
-        "domain_intelligence-research-knowledge-intelligence-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learni"
+        "domain_intelligence-research-knowledge-intelligence-hf-timm-tf_efficientnetv2_s-in21k_ft_in1k-learni",
+        "DOM-D-C8E007F0"
       ]
     },
     "E": {
@@ -2734,7 +2735,7 @@
       ]
     },
     "H": {
-      "total": 1362,
+      "total": 1363,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4097,7 +4098,8 @@
         "domain_intelligence-technical-construction-intelligence-pingcap-tidb-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-core-invariants",
         "domain_intelligence-technical-construction-intelligence-unifiedjs-unified-learnings-core-invariants",
-        "DOM-H-9190AB90"
+        "DOM-H-9190AB90",
+        "DOM-H-0CE1D163"
       ]
     },
     "I": {
@@ -18746,8 +18748,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "77e5bc9ec23b225094f159454aea2e5b4d60a7bababff9528e1f31502a73f219",
-      "created_at": "2026-12-29T11:02:54.623Z"
+      "content_hash": "520439801a25162aba5b318d436f3c07444a6870ebb239046d31a38dea62c2d5",
+      "created_at": "2026-12-29T12:28:33.686Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18806,8 +18808,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5c53eb106eb61782de7cb459580cc365eedb9e1d2edb866288abaf70004579c0",
-      "created_at": "2026-12-29T11:03:10.012Z"
+      "content_hash": "2246a9308a56d2665e2ddbaa9fdd096390eb602afbe7d730cfe06ac23ce87ac8",
+      "created_at": "2026-12-29T12:33:30.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -27697,8 +27699,8 @@
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "repository": "axios/axios",
-      "content_hash": "9c2b6a30c554c5a5c3dc73b8a2fa003d3e839f7cc218e5688257946c4ad54691",
-      "created_at": "2026-12-21T10:34:42.454Z"
+      "content_hash": "d288390b67031823e9b7d508fc3e465198d470f6673122b2f46a3c9ff8494a6b",
+      "created_at": "2026-12-29T12:31:58.412Z"
     },
     "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants",
@@ -27706,8 +27708,8 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-learnings-technical-construction-intelligence-axios-axios-learnings-.md",
       "repository": "axios-axios-learnings",
-      "content_hash": "dc08782993d1e7cc27f9baedc4eddbdb7e27f0d92963854301b85f479152f03f",
-      "created_at": "2026-12-21T10:34:53.830Z"
+      "content_hash": "349a19349d3e7037ce996cf28c3df49315f9661a2970aa0d3e2377e589167483",
+      "created_at": "2026-12-29T12:32:39.850Z"
     },
     "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants",
@@ -84189,8 +84191,8 @@
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "repository": "fission/fission",
-      "content_hash": "c92c34bae50a121cade1845db026338b892b0d6efdb2d4d3a171865a7ca22d39",
-      "created_at": "2026-12-26T16:45:53.913Z"
+      "content_hash": "7fdd52b1fb310879b910fc34bad37c905a70cbd85f98b51ff3f5cfb661a2ecbf",
+      "created_at": "2026-12-29T12:28:27.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -84207,8 +84209,8 @@
       "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-learnings-architecture-intelligence-fission-fission-learnings-co.md",
       "repository": "fission-fission-learnings",
-      "content_hash": "e4c262151e60152ebf633026ba44b18d56a744aeae65566d7412b6aa3a19c54f",
-      "created_at": "2026-12-26T16:46:10.440Z"
+      "content_hash": "fbeca42a73755a834eb0e621539099b235c03281f7444e060ece63f2c31ec1d6",
+      "created_at": "2026-12-29T12:32:43.515Z"
     },
     "domain_intelligence-design-intelligence-veirt-weathr-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",
@@ -90809,6 +90811,82 @@
       "repository": "shayanabbas1-dbdelve-learnings",
       "content_hash": "c5a088c7b5ec4f152eb54b54177ea0070001ec1e61ef5d2d4846e074b5b4670d",
       "created_at": "2026-12-29T11:47:12.886Z"
+    },
+    "DOM-H-0CE1D163": {
+      "record_id": "DOM-H-0CE1D163",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Fetch Adapter Stream Cleanup & Resource Starvation on Bodiless Responses (BUG-FETCH-CLEANUP-01)",
+      "content": "Never tie async resource disposal exclusively to stream completion events without validating that a stream instance exists and has actively registered its termination handler. If no stream is tracked, fall back to synchronous cleanup immediately after header parsing.",
+      "content_hash": "8634349729aad597246e987c052d59a71360da12ef9cc31e0b98f180aa43cacd",
+      "summary": "Equating configuration intent (`responseType === 'stream'`) with transport reality (`response.body !== null`). The code lacked tracking to v -> Never tie async resource disposal exclusively to stream completion events without validating that a stream instance exists and has actively ",
+      "provenance": {
+        "source_uri": "project://axios-axios/axios-axios-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T12:32:02.079Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (axios-axios)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `c0793fd7`, PR `#11447`, Issue `#11446`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T12:32:37.579Z"
+    },
+    "DOM-D-C8E007F0": {
+      "record_id": "DOM-D-C8E007F0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `ea224ef1`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "264ec0694e84394a725f22b2c5b928f4fa100eded0b901a5faad6f4c9e54c9f5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-29T12:32:44.235Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-29T12:33:27.817Z"
     }
   }
 }

@@ -22602,3 +22602,8 @@ Every entry in this ledger must capture:
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `592a8cad` | Multi-dimensional audit evidence | 2026-12-29T12:08:53.585Z |
 | `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `b749f194` | Multi-dimensional audit evidence | 2026-12-29T12:08:56.603Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `8345f1f6` | Multi-dimensional audit evidence | 2026-12-29T12:09:00.899Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `27cee03a` | Multi-dimensional audit evidence | 2026-12-29T12:28:26.611Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ea224ef1` | Multi-dimensional audit evidence | 2026-12-29T12:28:33.267Z |
+| `learn-github-axios-axios` | `https://github.com/axios/axios` | `e9c14fc8` | Multi-dimensional audit evidence | 2026-12-29T12:31:56.840Z |
+| `learn-dom-h-0ce1d163` | `project://axios-axios` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/axios-axios-learnings.md` | 2026-12-29T12:32:37.659Z |
+| `learn-dom-d-c8e007f0` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-29T12:33:27.896Z |

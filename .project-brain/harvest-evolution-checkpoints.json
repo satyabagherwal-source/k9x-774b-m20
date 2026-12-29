@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T12:09:21.070Z",
+  "last_updated": "2026-12-29T12:33:33.380Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-29T10:02:32.898Z",
@@ -523,7 +523,7 @@
       "staged_for_review": 0
     },
     "fission-fission-learnings.md": {
-      "processed_at": "2026-12-26T16:46:09.162Z",
+      "processed_at": "2026-12-29T12:32:42.265Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-29T11:03:07.784Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-29T12:33:27.896Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2026-12-28T07:33:23.867Z",
@@ -833,9 +833,9 @@
       "staged_for_review": 0
     },
     "axios-axios-learnings.md": {
-      "processed_at": "2026-12-21T10:34:48.913Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-29T12:32:37.660Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "greptimeteam-greptimedb-learnings.md": {
       "processed_at": "2026-12-29T02:58:39.982Z",
@@ -5468,7 +5468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14589,
-  "total_canonical_promoted": 1270,
-  "total_staged_for_review": 10810
+  "total_dossiers_evaluated": 14592,
+  "total_canonical_promoted": 1272,
+  "total_staged_for_review": 10811
 }

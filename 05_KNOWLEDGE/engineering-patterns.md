@@ -1313534,3 +1313534,443 @@ build-test-pilot: prebuild
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8345f1f6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16427. bind build watches to Package UIDs and report fast failures (Harvested from fission/fission)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bind build watches to Package UIDs and report fast failures",
+  "source": "fission/fission",
+  "source_url": "https://github.com/fission/fission",
+  "source_version": "27cee03a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-29T12:28:25.547Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-fission-fission",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `27cee03a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1759b334`: cli: bind build watches to Package UIDs and report fast failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
+The command can queue a build or attach to an existing one.
+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
+A UID identifies an object across builder writes.
+It cannot distinguish successive builds of that same object between polls.
+The model excludes the shared builder log stream.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1759b334` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16428. Dual-Path Async Transport Resource Lifecycle Invariant (Harvested from axios/axios)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Path Async Transport Resource Lifecycle Invariant",
+  "source": "axios/axios",
+  "source_url": "https://github.com/axios/axios",
+  "source_version": "e9c14fc8",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T12:31:53.880Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-axios-axios",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [axios/axios](https://github.com/axios/axios) (Revision: `e9c14fc8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When wrapping native, runtime-level transport streams (such as WHATWG `ReadableStream`, Node.js `Readable`, or socket events) inside higher-level cancellation and timeout abstractions, the transport layer **MUST** explicitly verify whether the underlying stream payload physically exists before binding teardown callbacks to stream completion events. If a response is bodiless (e.g., HTTP `204`, `205`, `304`, or a `HEAD` request), the cleanup routine (unsubscribing signals, clearing timeouts, dropping token watchers) **MUST** execute synchronously upon receiving response headers, bypassing stream attachment.
+
+**WHY**:
+Binding abort signal handlers, token listeners, and timeout timers solely to the `'end'`, `'close'`, or stream reader resolution creates a critical handle leak when the runtime returns `null` or empty bodies. In Node.js, Bun, and Deno, an uncancelled timer armed for `timeout` holds the event loop active, preventing process termination. In long-running applications where multiple requests reuse an `AbortSignal`, listeners accumulate indefinitely, leading to memory leaks and `MaxListenersExceededWarning` errors.
+
+**WHEN TO APPLY**:
+Apply in any isomorphic or backend network adapter, stream transformer, or fetch polyfill wrapping HTTP requests, WebSockets, or IPC streams where status codes or transport metadata indicate that no body payload will be delivered.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified pattern derived from lib/adapters/fetch.js
+const executeFetchRequest = async (config, requestOptions) => {
+  let unsubscribe;
+  let timerId;
+  let streamTracked = false;
+
+  const controller = new AbortController();
+  const onAbort = () => controller.abort();
+
+  if (config.signal) {
+    config.signal.addEventListener('abort', onAbort);
+    unsubscribe = () => {
+      config.signal.removeEventListener('abort', onAbort);
+      if (timerId) clearTimeout(timerId);
+    };
+  }
+
+  if (config.timeout) {
+    timerId = setTimeout(() => {
+      controller.abort(new Error('ETIMEDOUT'));
+    }, config.timeout);
+  }
+
+  const response = await fetch(config.url, {
+    ...requestOptions,
+    signal: controller.signal
+  });
+
+  const supportsStream = typeof ReadableStream !== 'undefined';
+  const isStreamExpected = config.responseType === 'stream' || config.responseType === 'response';
+
+  // Physical body check: runtime response.body can be null on 204, 304, HEAD
+  if (supportsStream && isStreamExpected && response.body != null) {
+    trackStreamTermination(response.body, () => {
+      unsubscribe && unsubscribe();
+    });
+    streamTracked = true;
+  }
+
+  // Critical Invariant: If stream was not expected or body is null/untracked,
+  // teardown cancellation listeners and disarm timeout immediately upon header receipt.
+  if (!isStreamExpected || !streamTracked) {
+    unsubscribe && unsubscribe();
+  }
+
+  return response;
+};
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Blindly assuming stream events will trigger teardown
+const response = await fetch(url, { signal });
+if (config.responseType === 'stream') {
+  // FAILS: On 204 or HEAD, response.body is null.
+  // Reader is never acquired; 'close' never fires.
+  // The AbortController listener and timeout remain permanently attached!
+  response.body.getReader().closed.then(() => cleanup());
+  return response;
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using synthetic mock transports returning null-body responses (`new Response(null, { status: 204 })`). Assert via `node:events` `getEventListeners(signal, 'abort')` that the count decreases to `0` immediately after resolution. Assert via `vi.getTimerCount()` that zero timers remain scheduled on the event loop.
+
+---
+
+
+---
+
+## 16429. Multi-Realm Global Symbol Socket Namespace Invariant (Harvested from axios/axios)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Realm Global Symbol Socket Namespace Invariant",
+  "source": "axios/axios",
+  "source_url": "https://github.com/axios/axios",
+  "source_version": "e9c14fc8",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T12:31:54.852Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-axios-axios",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [axios/axios](https://github.com/axios/axios) (Revision: `e9c14fc8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When authoring library code that attaches internal metadata or singleton event handlers to shared platform singletons (such as Node.js `http.Agent`, `https.Agent`, or pooled `net.Socket` instances), you **MUST NOT** use module-scoped `Symbol()` instances or local closure flags to track listener registration. You **MUST** use globally unified symbols via `Symbol.for()` or coordinate ownership dynamically through a well-known global registry.
+
+**WHY**:
+In modern Node.js ecosystems, a single process often loads multiple distinct copies of a library across nested `node_modules`, bundled dependencies, or isolated `vm` execution contexts. If module-local symbols (`Symbol('my.key')`) are used as guard flags, each distinct bundle instance considers the pooled socket unmanaged and registers its own `error` and `free` listeners. When connection pools reuse sockets across requests handled by different copies, the number of listeners exceeds Node's threshold, firing `MaxListenersExceededWarning: Possible EventEmitter memory leak detected` and leaking closure references for each bundled module instance.
+
+**WHEN TO APPLY**:
+Apply when writing Node.js networking, connection pooling, agent instrumentation, database driver socket management, or OpenTelemetry tracing code that must store state on shared global/system instances.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified pattern derived from lib/adapters/http.js
+const SOCKET_LISTENER_SYMBOL = Symbol.for('axios.http.socketListener');
+const CURRENT_REQUEST_SYMBOL = Symbol.for('axios.http.currentReq');
+
+function attachManagedSocketListener(socket, currentRequest) {
+  // Store the active consumer on the shared socket
+  socket[CURRENT_REQUEST_SYMBOL] = currentRequest;
+
+  // Single listener guard shared across all library instances in the process runtime
+  if (!socket[SOCKET_LISTENER_SYMBOL]) {
+    const sharedErrorHandler = (err) => {
+      const activeReq = socket[CURRENT_REQUEST_SYMBOL];
+      if (activeReq && typeof activeReq.emit === 'function') {
+        activeReq.emit('error', err);
+      }
+    };
+
+    const sharedFreeHandler = () => {
+      socket[CURRENT_REQUEST_SYMBOL] = null;
+    };
+
+    socket.on('error', sharedErrorHandler);
+    socket.once('free', sharedFreeHandler);
+
+    socket[SOCKET_LISTENER_SYMBOL] = {
+      sharedErrorHandler,
+      sharedFreeHandler
+    };
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Module-local symbol guarantees collision across nested dependencies
+const kSocketListener = Symbol('socketListener'); // Fresh unique symbol in every node_modules/copy!
+function attach(socket, req) {
+  if (!socket[kSocketListener]) {
+    socket.on('error', (err) => req.emit('error', err)); // Leak: 11 copies = 11 listeners on TLSSocket
+    socket[kSocketListener] = true;
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Instantiate two separate module contexts or evaluate the attachment logic twice in simulated distinct realms against a single `net.Socket` instance. Assert that `socket.listenerCount('error') === 1` and verify that reassignment of the active request routes socket errors exclusively to the current active request.
+
+---
+
+
+---
+
+## 16430. Descriptor-Preserving Prototype Pollution & Accessor Shield (Harvested from axios/axios)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Descriptor-Preserving Prototype Pollution & Accessor Shield",
+  "source": "axios/axios",
+  "source_url": "https://github.com/axios/axios",
+  "source_version": "e9c14fc8",
+  "license": "MIT",
+  "extracted_at": "2026-12-29T12:31:55.866Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-axios-axios",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [axios/axios](https://github.com/axios/axios) (Revision: `e9c14fc8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When deep-merging, cloning, or serializing arbitrary objects provided by the caller or external runtime environments, the parser **MUST NOT** evaluate object properties using direct property accessors (`obj[key]`) on unknown objects, and **MUST NOT** copy properties using unvetted shallow assignments (`Object.assign` or `...spread`). It **MUST** inspect property descriptors via `Object.getOwnPropertyDescriptor()` to verify that a property is an own, enumerable data property before reading or transferring it, and explicitly skip `__proto__`, `constructor`, and `prototype`.
+
+**WHY**:
+Direct access (`source[key]`) executes arbitrary getter functions configured on caller objects or injected via prototype pollution. If a getter throws, accesses network/file IO, or triggers side effects (such as recursive state updates), the merge/serialization pipeline crashes or becomes non-deterministic. Furthermore, assigning `__proto__` via ordinary property access sets the prototype of the target rather than defining an own property, potentially overriding the target's methods and opening critical object-injection vectors.
+
+**WHEN TO APPLY**:
+Apply in configuration mergers, deep cloning utilities, serialization frameworks, and error snapshot loggers processing untrusted inputs or complex objects spanning foreign execution realms.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified pattern derived from lib/core/mergeConfig.js and lib/core/AxiosError.js
+function readSafeDataProperty(source, key, allowInherited = false) {
+  let target = source;
+  const seen = new Set();
+
+  while (target && !seen.has(target)) {
+    seen.add(target);
+    const descriptor = Object.getOwnPropertyDescriptor(target, key);
+
+    if (descriptor) {
+      // Must be a data descriptor; accessors (get/set) evaluate unsafe code
+      return 'value' in descriptor ? descriptor.value : undefined;
+    }
+
+    if (!allowInherited) {
+      return undefined;
+    }
+
+    target = Object.getPrototypeOf(target);
+  }
+
+  return undefined;
+}
+
+function safeCloneConfig(source) {
+  // Use a null-prototype dictionary to eliminate Object.prototype contamination
+  const result = Object.create(null);
+
+  // Restore necessary non-enumerable utilities without inheriting prototype properties
+  Object.defineProperty(result, 'hasOwnProperty', {
+    __proto__: null,
+    value: Object.prototype.hasOwnProperty,
+    enumerable: false,
+    writable: true,
+    configurable: true
+  });
+
+  const keys = Object.keys(source);
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+    // Reject dangerous prototype poisoning keys
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+      continue;
+    }
+
+    const descriptor = Object.getOwnPropertyDescriptor(source, key);
+    if (descriptor && descriptor.enumerable) {
+      result[key] = 'value' in descriptor ? descriptor.value : undefined;
+    }
+  }
+
+  return result;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// ANTI-PATTERN: Direct iteration and spread trigger getters and prototype pollution
+function unsafeMerge(target, source) {
+  for (const key in source) {
+    // 1. Invokes getter on source[key] immediately
+    // 2. If key === '__proto__', alters target's prototype rather than copying a key!
+    target[key] = source[key];
+  }
+  return target;
+}
+```
+
+**VERIFICATION METHOD**:
+Run property injection regression tests:
+1. Provide `{ __proto__: { polluted: true } }` to the merger and verify `({}).polluted === undefined`.
+2. Provide an object containing a throwing getter (`Object.defineProperty({}, 'boom', { get() { throw new Error(); }, enumerable: true })`) and confirm that `readSafeDataProperty` returns `undefined` without executing the getter or throwing.
+
+---

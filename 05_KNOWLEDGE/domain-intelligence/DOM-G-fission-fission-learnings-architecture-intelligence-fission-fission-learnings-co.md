@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T16:46:09.724Z",
+  "timestamp": "2026-12-29T12:32:42.882Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fission-fission-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fission-fission-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T16:46:09.724Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T12:32:42.882Z`  
 > **Learning ID**: `LEARN-EVO-fission-fission-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fission-fission-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `0e712d5c`  
+> **Source Version**: `27cee03a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T16:45:50.775Z  
+> **Timestamp**: 2026-12-29T12:28:24.594Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T16:45:50.770Z  
+> **Harvest Timestamp**: 2026-12-29T12:28:24.501Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8959 stars
+- **Stars / Engagement**: 8960 stars
 
 ---
 
@@ -732,6 +732,21 @@ func (spec EnvironmentSpec) EffectiveTerminationGracePeriod() int64 {
 	return *spec.TerminationGracePeriod
 }
 
+const PoolEnvAnnotation = "fission.io/specialize-env"
+
+func (spec FunctionSpec) UsesPoolEnv() bool {
+	et := spec.InvokeStrategy.ExecutionStrategy.ExecutorType
+	return (et == "" || et == ExecutorTypePoolmgr) && (len(spec.Env) > 0 || len(spec.EnvFrom) > 0)
+}
+
+// ValidatePoolEnv runs at admission and again against the selected pool.
+func (spec FunctionSpec) ValidatePoolEnv(env *Environment, namespace string) error {
+	if env == nil || namespace == "" || env.Namespace != namespace || env.Name != spec.Environment.Name || env.Spec.Version < 2 || env.Spec.AllowedFunctionsPerContainer == AllowedFunctionsPerContainerInfinite || env.Annotations[PoolEnvAnnotation] != "v1" {
+		return errors.New("PoolMgr env requires a same-namespace, single-function v2 Environment with fission.io/specialize-env=v1")
+	}
+	return validateFunctionEnv(spec.Env, spec.EnvFrom)
+}
+
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/environment_ref.go`
@@ -959,194 +974,444 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d48c675` (2026-12-26)
-**Commit Message**: storagesvc: bound client memory for large signed archive uploads (#3826)
+### Incident Patch 1: `1759b334` (2026-12-29)
+**Commit Message**: cli: bind build watches to Package UIDs and report fast failures (#3854)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `docs/internal-auth/00-design.md` (modified, +4/-0)
+**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
 ```diff
-@@ -301,6 +301,10 @@ Bodies *under* the cap are still drained in full before the signature check —
- Operators that legitimately need to upload archives larger than 256 MiB should bump the cap rather than disable enforcement; the cap is the largest archive size we expect to see in practice.
- For the one bulk-data endpoint, `storagesvc /v1/archive`, the cap is operator-tunable: set the Helm value `storagesvc.maxArchiveSizeMib` (env var `STORAGE_MAX_ARCHIVE_SIZE_MIB`).
- Whether the drained body is *held in memory* is a separate knob: with `VerifierOpts.SpoolThresholdBytes` set (storagesvc sets 4 MiB), over-threshold bodies are hashed while streaming to a temp file and re-read from it, so verifier memory is bounded by the threshold — raising the archive cap no longer requires raising the storagesvc memory request/limit to match.
-+The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
-+Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
-+Allow space for one archive plus multipart headers per concurrent upload on the client.
+@@ -50,6 +50,7 @@ The text after the colon names the expected violation.
+ | [`poollookup.tla`](poollookup.tla) · [checks](poollookup.checks) | Cancelled pool requests and late replies | Pool manager |
+ | [`poollifecycle.tla`](poollifecycle.tla) · [checks](poollifecycle.checks) | Pool size zero, runtime updates and delayed requests | Pool manager |
+ | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
++| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+ | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
+ | [`routeedit.tla`](routeedit.tla) · [checks](routeedit.checks) | Partial HTTP trigger edits and duplicate checks on retry | CLI |
+ | [`envedit.tla`](envedit.tla) · [checks](envedit.checks) | Partial Environment updates and conflicting writes | CLI |
+@@ -240,6 +241,14 @@ The model assumes atomic same-directory rename and excludes storage failure and
+ 
+ ## Environment reconciliation
+ 
++The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
++The command can queue a build or attach to an existing one.
++The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
++`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
++A UID identifies an object across builder writes.
++It cannot distinguish successive builds of that same object between polls.
++The model excludes the shared builder log stream.
 +
- Spool files go to the container's temp dir, and storagesvc's multipart parsing writes its own temp copy of the same body, so a max-size upload transiently occupies up to ~2× the cap on the node's ephemeral storage; size the pod's ephemeral-storage request for `2 × cap × expected concurrent uploads`.
- A spool failure (full or read-only temp dir) is answered `500`, never `401`, so a disk fault is distinguishable from an auth failure in both status codes and logs.
- The classification happens during the pre-verification drain, so during a disk fault the 500s (and their error-level log lines) are produced for any allowlisted peer's over-threshold request, signed or not — expect the 5xx rate and error-log volume to track total traffic on that listener, which is the loud signal a broken disk should produce.
+ The `functionedit` model checks a timeout edit with up to one Function conflict.
+ It covers concurrent scaling, a builder stamp, a new Package binding and a replacement Function in any combination.
+ The five negative checks each remove one guard.
 ```
 
-**File**: `pkg/storagesvc/client/client.go` (modified, +37/-3)
+**File**: `docs/rfc/specs/pkgwatch-clock.cfg` (added, +8/-0)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"io"
-+	"math"
- 	"mime/multipart"
- 	"net/http"
- 	"net/url"
-@@ -260,14 +261,34 @@ func UploadWithChecksum(ctx context.Context, c ClientInterface, name string, r i
- 	return id, fv1.Checksum{Type: fv1.ChecksumTypeSHA256, Sum: hex.EncodeToString(h.Sum(nil))}, nil
- }
- 
-+// Keep small multipart uploads in memory. Larger uploads need one private
-+// snapshot so signing and retries can replay non-seekable checksum readers.
-+const uploadMemoryLimit = 4 << 20
-+
- // UploadReader sends the contents of r (of length fileSize, named fileName in
- // the multipart form) to the storage service and returns the file ID. It is the
- // reader-based form of Upload: a caller that has already opened the file — for
- // example through an os.Root on the server-side fetch path — passes the open
- // file directly so no second, path-based open is needed.
- func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader, fileSize int64, metadata *map[string]string) (string, error) {
--	buf := &bytes.Buffer{}
--	bodyWriter := multipart.NewWriter(buf)
-+	if fileSize < 0 || fileSize == math.MaxInt64 {
-+		return "", fmt.Errorf("invalid archive size %d", fileSize)
-+	}
-+	var buf bytes.Buffer
-+	var dst io.Writer = &buf
-+	var spool *os.File
-+	if fileSize > uploadMemoryLimit {
-+		f, err := os.CreateTemp("", "fission-upload-*")
-+		if err != nil {
-+			return "", fmt.Errorf("create upload spool: %w", err)
-+		}
-+		defer os.Remove(f.Name())
-+		defer f.Close()
-+		spool, dst = f, f
-+	}
-+	// Stop at the first extra byte if the source grows during the upload.
-+	r = io.LimitReader(r, fileSize+1)
-+	bodyWriter := multipart.NewWriter(dst)
- 	fileWriter, err := bodyWriter.CreateFormFile("uploadfile", fileName)
- 	if err != nil {
- 		return "", err
-@@ -287,10 +308,23 @@ func (c *client) UploadReader(ctx context.Context, fileName string, r io.Reader,
- 		return "", err
- 	}
- 
--	req, err := http.NewRequest(http.MethodPost, c.url+"/archive", buf)
-+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url+"/archive", &buf)
- 	if err != nil {
- 		return "", err
- 	}
-+	if spool != nil {
-+		length, err := spool.Seek(0, io.SeekCurrent)
-+		if err != nil {
-+			return "", err
-+		}
-+		// Section readers have independent offsets even if the transport is
-+		// still closing the preceding request while a redirect is prepared.
-+		req.GetBody = func() (io.ReadCloser, error) {
-+			return io.NopCloser(io.NewSectionReader(spool, 0, length)), nil
-+		}
-+		req.ContentLength = length
-+		req.Body, _ = req.GetBody()
-+	}
- 	req.Header["X-File-Size"] = []string{fmt.Sprintf("%v", fileSize)}
- 	req.Header["Content-Type"] = []string{contentType}
- 
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = FALSE
++    RememberPending = TRUE
++INVARIANT ReportQueued
 ```
 
-**File**: `pkg/storagesvc/client/upload_test.go` (added, +82/-0)
+**File**: `docs/rfc/specs/pkgwatch-delete.cfg` (added, +8/-0)
 ```diff
-@@ -0,0 +1,82 @@
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = FALSE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++INVARIANT RejectDeletion
+```
+
+**File**: `docs/rfc/specs/pkgwatch-pending.cfg` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = FALSE
++INVARIANT FollowExisting
+```
+
+**File**: `docs/rfc/specs/pkgwatch-uid.cfg` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = FALSE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++INVARIANT RejectReplacement
+```
+
+**File**: `docs/rfc/specs/pkgwatch.cfg` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting IgnoreHistory KeepSuccess
+```
+
+**File**: `docs/rfc/specs/pkgwatch.checks` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++pkgwatch-uid:RejectReplacement
++pkgwatch-delete:RejectDeletion
++pkgwatch-clock:ReportQueued
++pkgwatch-pending:FollowExisting
+```
+
+**File**: `docs/rfc/specs/pkgwatch.tla` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++----------------------------- MODULE pkgwatch -----------------------------
++(* A command knows the UID returned by its write or initial lookup.
++   A pending observation attaches the watcher even for an existing build.
++   The builder may complete within one timestamp tick. *)
++CONSTANTS CheckUID, CheckDeletion, RememberWrite, RememberPending
++VARIABLES phase, queued, attached, event, sameTick, result
++vars == <<phase, queued, attached, event, sameTick, result>>
++
++Init ==
++    /\ phase = "watch" /\ queued \in BOOLEAN /\ attached = FALSE
++    /\ event = "none" /\ sameTick \in BOOLEAN /\ result = "none"
++
++ObservePending ==
++    /\ phase = "watch" /\ ~attached
++    /\ attached' = TRUE
++    /\ UNCHANGED <<phase, queued, event, sameTick, result>>
++
++Finish ==
++    /\ phase = "watch"
++    /\ event' \in {"replacement", "deleting", "success", "failure"}
++    /\ phase' = "done"
++    /\ result' =
++        IF (CheckUID /\ event' = "replacement") \/ (CheckDeletion /\ event' = "deleting")
++        THEN "stop"
++        ELSE IF (queued /\ (RememberWrite \/ ~sameTick)) \/ (attached /\ RememberPending)
++             THEN IF event' = "failure" THEN "failed" ELSE "succeeded"
++             ELSE "idle"
++    /\ UNCHANGED <<queued, attached, sameTick>>
++
++Next == ObservePending \/ Finish
++RejectReplacement == event = "replacement" => result = "stop"
++RejectDeletion == event = "deleting" => result = "stop"
++ReportQueued == queued /\ event = "failure" => result = "failed"
++FollowExisting == ~queued /\ attached /\ event = "failure" => result = "failed"
++IgnoreHistory == ~queued /\ ~attached /\ event \in {"failure","success"} => result = "idle"
++KeepSuccess == (queued \/ attached) /\ event = "success" => result = "succeeded"
++=============================================================================
+```
+
+---
+
+### Incident Patch 2: `b7449214` (2026-12-28)
+**Commit Message**: cli: resolve tenants by namespace and guard writes by UID (#3848)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `pkg/fission-cli/cmd/tenant/disable.go` (modified, +9/-1)
+```diff
+@@ -28,6 +28,14 @@ func (opts *DisableSubCommand) do(input cli.Input) error {
+ 		return fmt.Errorf("--%s is required: the tenant namespace", flagkey.Namespace)
+ 	}
+ 	ctx := input.Context()
++	tenants := opts.Client().FissionClientSet.CoreV1().FissionTenants()
++	ft, err := lookupTenant(ctx, tenants, namespace)
++	if err != nil {
++		return err
++	}
++	if ft == nil {
++		return fmt.Errorf("no tenant manages namespace %q", namespace)
++	}
+ 	force := input.Bool(flagkey.TenantForce)
+ 
+ 	// Safe by default: refuse to stop managing a namespace that still has
+@@ -46,7 +54,7 @@ func (opts *DisableSubCommand) do(input cli.Input) error {
+ 		}
+ 	}
+ 
+-	if err := opts.Client().FissionClientSet.CoreV1().FissionTenants().Delete(ctx, namespace, metav1.DeleteOptions{}); err != nil {
++	if err := tenants.Delete(ctx, ft.Name, metav1.DeleteOptions{Preconditions: &metav1.Preconditions{UID: &ft.UID}}); err != nil {
+ 		return fmt.Errorf("error disabling tenant %q: %w", namespace, err)
+ 	}
+ 	fmt.Printf("tenant %q disabled\n", namespace)
+```
+
+**File**: `pkg/fission-cli/cmd/tenant/enable.go` (modified, +24/-15)
+```diff
+@@ -35,24 +35,33 @@ func (opts *EnableSubCommand) do(input cli.Input) error {
+ 	fnNS := input.String(flagkey.TenantFunctionNamespace)
+ 	builderNS := input.String(flagkey.TenantBuilderNamespace)
+ 
+-	// Idempotent, and consistent with the controller's own dedup: match on
+-	// spec.namespace (a tenant may be named differently from the namespace it
+-	// manages) rather than the CR name, so we never create a second tenant for
+-	// an already-onboarded namespace.
+-	list, err := tenants.List(ctx, metav1.ListOptions{})
++	existing, err := lookupTenant(ctx, tenants, namespace)
+ 	if err != nil {
+-		return fmt.Errorf("error listing tenants: %w", err)
++		return err
+ 	}
+-	for i := range list.Items {
+-		if list.Items[i].Spec.Namespace != namespace {
+-			continue
++	if existing != nil {
++		apply := func(cur *v1.FissionTenant) error {
++			if cur.DeletionTimestamp != nil || cur.Spec.Namespace != namespace {
++				return fmt.Errorf("tenant %q is being deleted or changed namespace", cur.Name)
++			}
++			if input.IsSet(flagkey.TenantFunctionNamespace) {
++				cur.Spec.FunctionNamespace = fnNS
++			}
++			if input.IsSet(flagkey.TenantBuilderNamespace) {
++				cur.Spec.BuilderNamespace = builderNS
++			}
++			return nil
+ 		}
+-		name := list.Items[i].Name
+-		if _, err := util.UpdateOnConflict(ctx, tenants, name, func(cur *v1.FissionTenant) {
+-			cur.Spec.FunctionNamespace = fnNS
+-			cur.Spec.BuilderNamespace = builderNS
+-		}); err != nil {
+-			return fmt.Errorf("error updating tenant %q: %w", name, err)
++		before := existing.Spec
++		if err := apply(existing); err != nil {
++			return err
++		}
++		if before == existing.Spec {
++			fmt.Printf("tenant for namespace %q already enabled\n", namespace)
++			return nil
++		}
++		if _, err := util.UpdatePrepared(ctx, tenants, existing, apply); err != nil {
++			return fmt.Errorf("error updating tenant %q: %w", existing.Name, err)
+ 		}
+ 		fmt.Printf("tenant for namespace %q updated\n", namespace)
+ 		return nil
+```
+
+**File**: `pkg/fission-cli/cmd/tenant/identity_test.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
 +// SPDX-FileCopyrightText: The Fission Authors
 +//
 +// SPDX-License-Identifier: Apache-2.0
 +
-+package client
++package tenant
 +
 +import (
-+	"crypto/rand"
-+	"crypto/sha256"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"strconv"
-+	"strings"
++	"errors"
 +	"testing"
 +
 +	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	ktesting "k8s.io/client-go/testing"
 +
-+	hmacauth "github.com/fission/fission/pkg/auth/hmac"
++	fv1 "github.com/fission/fission/pkg/apis/core/v1"
++	"github.com/fission/fission/pkg/fission-cli/cliwrapper/driver/dummy"
++	"github.com/fission/fission/pkg/fission-cli/cmd"
++	flagkey "github.com/fission/fission/pkg/fission-cli/flag/key"
++	fissionfake "github.com/fission/fission/pkg/generated/clientset/versioned/fake"
 +)
 +
-+func TestUploadSpool(t *testing.T) {
-+	dir := t.TempDir()
-+	t.Setenv("TMPDIR", dir)
-+	t.Setenv("TMP", dir)
-+	key := make([]byte, 32)
-+	rand.Read(key)
-+	const size = uploadMemoryLimit + 1
-+	content := strings.Repeat("x", size)
-+	verify := hmacauth.ServiceVerifier(key, nil, hmacauth.ServiceStoragesvc, hmacauth.VerifierOpts{SkewSec: 60, SpoolThresholdBytes: uploadMemoryLimit})
-+	server := httptest.NewServer(verify(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		assert.Greater(t, r.ContentLength, int64(size))
-+		assert.Equal(t, strconv.Itoa(size), r.Header.Get("X-File-Size"))
-+		reader, err := r.MultipartReader()
-+		if !assert.NoError(t, err) {
-+			return
-+		}
-+		part, err := reader.NextPart()
-+		if !assert.NoError(t, err) {
-+			return
-+		}
-+		assert.Equal(t, "uploadfile", part.FormName())
-+		h := sha256.New()
-+		n, err := io.Copy(h, part)
-+		assert.NoError(t, err)
-+		assert.Equal(t, int64(size), n)
-+		assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), fmt.Sprintf("%x", h.Sum(nil)))
-+		fmt.Fprint(w, `{"id":"archive"}`)
-+	})))
-+	t.Cleanup(server.Close)
-+	for _, tc := range []struct {
-+		name   string
-+		size   int64
-+		reject bool
-+	}{
-+		{"signed", size, false}, {"rejected", size, true}, {"short", size + 1, false}, {"grew", size - 1, false},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			signingKey := key
-+			if tc.reject {
-+				signingKey = []byte("different")
-+			}
-+			id, sum, err := UploadWithChecksum(t.Context(), MakeClient(server.URL, signingKey), "archive", strings.NewReader(content), tc.size)
-+			switch {
-+			case tc.reject:
-+				require.ErrorContains(t, err, "401")
-+			case tc.size != size:
-+				require.ErrorContains(t, err, "archive size changed")
-+			default:
-+				require.NoError(t, err)
-+				assert.Equal(t, "archive", id)
-+				assert.Equal(t, fmt.Sprintf("%x", sha256.Sum256([]byte(content))), sum.Sum)
-+			}
-+			files, err := os.ReadDir(dir)
-+			require.NoError(t, err)
-+			assert.Empty(t, files)
-+		})
++// CLI commands share the process clientset.
++func TestTenantIdentity(t *testing.T) {
++	target := &fv1.FissionTenant{ObjectMeta: metav1.ObjectMeta{Name: "custom", UID: "original"}, Spec: fv1.FissionTenantSpec{Namespace: "team", BuilderNamespace: "builders"}}
++	other := &fv1.FissionTenant{ObjectMeta: metav1.ObjectMeta{Name: "team", UID: "different"}, Spec: fv1.FissionTenantSpec{Namespace: "other"}}
++	setup := func(t *testing.T, objects ...runtime.Object) (*fissionfake.Clientset, dummy.Cli) {
++		t.Helper()
++		fc := fissionfake.NewSimpleClientset(objects...) //nolint:staticcheck
++		cmd.ResetClientsetForTest()
++		t.Cleanup(cmd.ResetClientsetForTest)
++		cmd.SetClientset(cmd.Client{FissionClientSet: fc})
++		in := dummy.TestFlagSetWith(dummy.String(flagkey.Namespace, "team"))
++		in.SetBool(flagkey.TenantForce, true)
++		return fc, in
 +	}
++	t.Run("disable checks identity", func(t *testing.T) {
++		fc, in := setup(t, target, other)
++		require.NoError(t, Disable(in))
++		actions := fc.Actions()
++		del, ok := actions[len(actions)-1].(ktesting.DeleteAction)
++		require.True(t, ok)
++		assert.Equal(t, target.Name, del.GetName())
++		pre := del.GetDeleteOptions().Preconditions
++		require.NotNil(t, pre)
++		assert.Equal(t, &target.UID, pre.UID)
++	})
++	t.Run("no match", func(t *testing.T) {
++		fc, in := setup(t, other)
++		require.Error(t, Status(in))
++		require.Error(t, Disable(in))
++		for _, a := range fc.Actions() {
++			assert.Equal(t, "list", a.GetVerb())
++		}
++	})
++	t.Run("duplicate", func(t *testing.T) {
++		dupe := other.DeepCopy()
++		dupe.Spec.Namespace = "team"
++		fc, in := setup(t, target, dupe)
++		require.Error(t, Status(in))
++		require.Error(t, Enable(in))
++		require.Error(t, Disable(in))
++		for _, a := range fc.Actions() {
++			assert.Equal(t, "list", a.GetVerb())
++		}
++	})
++	t.Run("no change", func(t *testing.T) {
++		fc, in := setup(t, target)
++		require.NoError(t, Enable(in))
++		require.Len(t, fc.Actions(), 1)
++		assert.Equal(t, "list", fc.Actions()[0].GetVerb())
++	})
++	t.Run("replacement during update", func(t *testing.T) {
++		fc, in := setup(t, target)
++		in.SetString(flagkey.TenantFunctionNamespace, "functions")
++		writes := 0
++		fc.PrependReactor("update", "fissiontenants", func(a ktesting.Action) (bool, runtime.Object, error) {
++			writes++
++			next := target.DeepCopy()
++			next.UID = "replacement"
++			require.NoError(t, fc.Tracker().Update(a.GetResource(), next, ""))
++			return true, nil, apierrors.NewConflict(a.GetResource().GroupResource(), target.Name, errors.New("changed"))
++		})
++		require.ErrorContains(t, Enable(in), "replaced")
++		assert.Equal(t, 1, writes)
++	})
++	t.Run("partial update", func(t *testing.T) {
++		fc, in := setup(t, target)
++		require.NoError(t, Status(in))
++		in.SetString(flagkey.TenantFunctionNamespace, "functions")
++		require.NoError(t, Enable(in))
++		got, err := fc.CoreV1().FissionTenants().Get(t.Context(), target.Name, metav1.GetOptions{})
++		require.NoError(t, err)
++		assert.Equal(t, "builders", got.Spec.BuilderNamespace)
++		assert.Equal(t, "functions", got.Spec.FunctionNamespace)
++	})
 +}
 ```
 
+**File**: `pkg/fission-cli/cmd/tenant/lookup.go` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++// SPDX-FileCopyrightText: The Fission Authors
++//
++// SPDX-License-Identifier: Apache-2.0
++
++package tenant
++
++import (
++	"context"
++	"fmt"
++
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++
++	fv1 "github.com/fission/fission/pkg/apis/core/v1"
++	typedv1 "github.com/fission/fission/pkg/generated/clientset/versioned/typed/core/v1"
++)
++
++// The immutable spec.namespace identifies the onboarded namespace.
++// Object names can be unrelated. Never pick a winner by list order.
++func lookupTenant(ctx context.Context, tenants typedv1.FissionTenantInterface, namespace string) (*fv1.FissionTenant, error) {
++	list, err := tenants.List(ctx, metav1.ListOptions{})
++	if err != nil {
++		return nil, fmt.Errorf("error listing tenants: %w", err)
++	}
++	var match *fv1.FissionTenant
++	for i := range list.Items {
++		ft := &list.Items[i]
++		if ft.Spec.Namespace != namespace {
++			continue
++		}
++		if match != nil {
++			return nil, fmt.Errorf("multiple tenants manage namespace %q: %q and %q", namespace, match.Name, ft.Name)
++		}
++		match = ft
++	}
++	return match, nil
++}
+```
+
+**File**: `pkg/fission-cli/cmd/tenant/status.go` (modified, +4/-3)
+```diff
+@@ -7,8 +7,6 @@ package tenant
+ import (
+ 	"fmt"
+ 
+-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+-
+ 	"github.com/fission/fission/pkg/fission-cli/cliwrapper/cli"
+ 	"github.com/fission/fission/pkg/fission-cli/cmd"
+ 	flagkey "github.com/fission/fission/pkg/fission-cli/flag/key"
+@@ -29,11 +27,14 @@ func (opts *StatusSubCommand) do(input cli.Input) error {
+ 		return fmt.Errorf("--%s is required: the tenant namespace", flagkey.Namespace)
+ 	}
+ 
+-	ft, err := opts.Client().FissionClientSet.CoreV1().FissionTenants().Get(input.Context(), namespace, metav1.GetOptions{})
++	ft, err := lookupTenant(input.Context(), opts.Client().FissionClientSet.CoreV1().FissionTenants(), namespace)
+ 	if err != nil {
+ 		return fmt.Errorf("error getting tenant %q: %w", namespace, err)
+ 	}
+ 
++	if ft == nil {
++		return fmt.Errorf("no tenant manages namespace %q", namespace)
++	}
+ 	fnNS := ft.Spec.FunctionNamespace
+ 	if fnNS == "" {
+ 		fnNS = "(same as namespace)"
+```
+
+**File**: `test/integration/suites/serial/dynamic_tenant_test.go` (modified, +2/-8)
+```diff
+@@ -120,14 +120,8 @@ def main():
+ 	ns.EnableTenant(t, ctx)
+ 	f.WaitForTenantReady(t, ctx, tenantNS)
+ 
+-	// Re-enabling is idempotent: `tenant enable` matches on spec.namespace and
+-	// updates the existing tenant instead of creating a duplicate. The enable does
+-	// a full-object update, which can briefly 409 against the controller's status
+-	// writer, so retry; then prove exactly one FissionTenant exists for the namespace.
+-	require.EventuallyWithT(t, func(c *assert.CollectT) {
+-		_, eerr := ns.CLICaptureStdoutBestEffort(t, ctx, "tenant", "enable", "--namespace", tenantNS)
+-		assert.NoError(c, eerr, "re-enable tenant (idempotent)")
+-	}, 30*time.Second, 2*time.Second)
++	// Re-enabling with no changes only needs a lookup.
++	ns.CLI(t, ctx, "tenant", "enable", "--namespace", tenantNS)
+ 	tenants, err := f.FissionClient().CoreV1().FissionTenants().List(ctx, metav1.ListOptions{})
+ 	require.NoError(t, err, "list FissionTenants")
+ 	count := 0
+```
+
 #### Recent Merged Pull Requests:
-- **PR #3827** (2026-12-26): Recycle functions after runtime tenant configuration changes (@sanketsudake)
-- **PR #3826** (2026-12-26): Bound memory for large storage client uploads (@sanketsudake)
-- **PR #3825** (2026-12-26): Executor: release Function finalizers after tenant offboarding (@sanketsudake)
-- **PR #3824** (2026-12-25): Update Kubernetes clients to v0.38.0 and keep Gateway API v1.7.1 (@sanketsudake)
-- **PR #3823** (closed): chore(deps): bump the go-dependencies group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #3822** (2026-12-25): Update CRD reference generation and isolate Kubernetes tests during rollouts (@sanketsudake)
+- **PR #3855** (2026-12-29): cli: restrict spec pruning to resources owned by the deployment (@sanketsudake)
+- **PR #3854** (2026-12-29): cli: bind build watches to Package UIDs and report fast failures (@sanketsudake)
+- **PR #3851** (2026-12-29): ci: keep benchmark traffic off the containerd port-forward path (@sanketsudake)
+- **PR #3850** (2026-12-28): benchmark: bound stalled scenarios and preserve completed measurements (@sanketsudake)
+- **PR #3849** (2026-12-28): ci: pin benchmark trend reports to the tested workflow SHA (@sanketsudake)
+- **PR #3848** (2026-12-28): cli: resolve tenants by namespace and guard writes by UID (@sanketsudake)
 
 ---
 
@@ -1166,23 +1431,28 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storagesvc: bound client memory for large signed archive uploads
+## X. cli: bind build watches to Package UIDs and report fast failures
 
 **RULE**:
-When implementing operations in `docs/internal-auth/00-design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d48c675`: storagesvc: bound client memory for large signed archive uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1759b334`: cli: bind build watches to Package UIDs and report fast failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/internal-auth/00-design.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The CLI and fetcher also need writable temporary storage for uploads larger than 4 MiB.
-Each client saves one private multipart copy until the request completes so that signing and sending read identical bytes, even for a non-seekable source.
-Allow space for one archive plus multipart headers per concurrent upload on the client.
+| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
+The command can queue a build or attach to an existing one.
+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
+A UID identifies an object across builder writes.
+It cannot distinguish successive builds of that same object between polls.
+The model excludes the shared builder log stream.
 
 ```
 
@@ -1193,7 +1463,7 @@ Allow space for one archive plus multipart headers per concurrent upload on the 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d48c675` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1759b334` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

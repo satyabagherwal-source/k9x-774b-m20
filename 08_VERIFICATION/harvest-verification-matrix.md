@@ -22569,3 +22569,8 @@
 | `CYCLE-20261229-XIDL` | `2026-12-29T12:08:53.577Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16424` | Yes (`04527a4a...`) |
 | `CYCLE-20261229-XKPF` | `2026-12-29T12:08:56.595Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16425` | Yes (`f7151b84...`) |
 | `CYCLE-20261229-XO0S` | `2026-12-29T12:09:00.892Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16426` | Yes (`2c6fcb3e...`) |
+| `CYCLE-20261229-MNHO` | `2026-12-29T12:28:26.604Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16427` | Yes (`a880ff6b...`) |
+| `CYCLE-20261229-MSMK` | `2026-12-29T12:28:33.260Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`37070143...`) |
+| `CYCLE-20261229-R5PD` | `2026-12-29T12:31:56.833Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16428, Rule 16429, Rule 16430` | Yes (`50b1db6e...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T12:32:37.659Z` | `axios-axios` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0CE1D163` [Domain H] | Yes (`86343497...`) |
+| `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T12:33:27.896Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C8E007F0` [Domain D] | Yes (`264ec069...`) |

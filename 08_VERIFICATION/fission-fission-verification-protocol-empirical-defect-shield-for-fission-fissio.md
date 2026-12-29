@@ -4,22 +4,22 @@
 {
   "source_repository": "fission/fission",
   "source_url": "https://github.com/fission/fission",
-  "source_version": "1099349a",
+  "source_version": "27cee03a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-28T03:06:38.929Z",
+  "timestamp": "2026-12-29T12:28:27.018Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fission-fission",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `1099349a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-28T03:06:38.929Z`  
+> **Provenance**: Harvested from [fission/fission](https://github.com/fission/fission) (Revision: `27cee03a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T12:28:27.018Z`  
 > **Learning ID**: `learn-github-fission-fission`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fission/fission` (Commit: `1099349a`)
+- **Target Repository**: `fission/fission` (Commit: `27cee03a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T03:06:36.178Z  
+> **Harvest Timestamp**: 2026-12-29T12:28:24.501Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -957,536 +957,444 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48b4ea62` (2026-12-27)
-**Commit Message**: Require a positive runtime acknowledgment for PoolMgr environment injection (#3830)
-
-* poolmgr: require authenticated environment specialization and runtime acknowledgment
+### Incident Patch 1: `1759b334` (2026-12-29)
+**Commit Message**: cli: bind build watches to Package UIDs and report fast failures (#3854)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* chart: pass PoolMgr capability to the webhook without coverage
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `charts/fission-all/templates/webhook-server/deployment.yaml` (modified, +5/-1)
+**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
 ```diff
-@@ -35,8 +35,12 @@ spec:
-         imagePullPolicy: {{ .Values.pullPolicy }}
-         command: ["/fission-bundle"]
-         args: ["--webhookPort", "9443"]
--        {{- if .Values.coverage.enabled }}
-+        {{- if or .Values.coverage.enabled .Values.networkPolicy.poolmgrEnv }}
-         env:
-+        {{- if .Values.networkPolicy.poolmgrEnv }}
-+        - name: FISSION_POOLMGR_ENV
-+          value: "true"
-+        {{- end }}
-         {{- include "coverage.envs" . | indent 8 }}
-         {{- end }}
-         volumeMounts:
+@@ -50,6 +50,7 @@ The text after the colon names the expected violation.
+ | [`poollookup.tla`](poollookup.tla) · [checks](poollookup.checks) | Cancelled pool requests and late replies | Pool manager |
+ | [`poollifecycle.tla`](poollifecycle.tla) · [checks](poollifecycle.checks) | Pool size zero, runtime updates and delayed requests | Pool manager |
+ | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
++| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+ | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
+ | [`routeedit.tla`](routeedit.tla) · [checks](routeedit.checks) | Partial HTTP trigger edits and duplicate checks on retry | CLI |
+ | [`envedit.tla`](envedit.tla) · [checks](envedit.checks) | Partial Environment updates and conflicting writes | CLI |
+@@ -240,6 +241,14 @@ The model assumes atomic same-directory rename and excludes storage failure and
+ 
+ ## Environment reconciliation
+ 
++The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
++The command can queue a build or attach to an existing one.
++The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
++`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
++A UID identifies an object across builder writes.
++It cannot distinguish successive builds of that same object between polls.
++The model excludes the shared builder log stream.
++
+ The `functionedit` model checks a timeout edit with up to one Function conflict.
+ It covers concurrent scaling, a builder stamp, a new Package binding and a replacement Function in any combination.
+ The five negative checks each remove one guard.
 ```
 
-**File**: `cmd/fetcher/app/server.go` (modified, +3/-0)
+**File**: `docs/rfc/specs/pkgwatch-clock.cfg` (added, +8/-0)
 ```diff
-@@ -101,6 +101,9 @@ func Run(ctx context.Context, clientGen crd.ClientGeneratorInterface, logger log
- 	mux := http.NewServeMux()
- 	mux.HandleFunc("/fetch", f.FetchHandler)
- 	mux.HandleFunc("/specialize", f.SpecializeHandler)
-+	if len(hmacauth.DecodeKeyFromEnv(os.Getenv("FISSION_FETCHER_KEY"))) > 0 || os.Getenv("FISSION_INTERNAL_AUTH_SECRET") != "" {
-+		mux.HandleFunc("/specialize-env", f.SpecializeHandler)
-+	}
- 	mux.HandleFunc("/upload", f.UploadHandler)
- 	mux.HandleFunc("/version", f.VersionHandler)
- 	mux.HandleFunc("/wsevent/start", f.WsStartHandler)
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = FALSE
++    RememberPending = TRUE
++INVARIANT ReportQueued
 ```
 
-**File**: `docs/multiple-namespace/README.md` (modified, +27/-0)
+**File**: `docs/rfc/specs/pkgwatch-delete.cfg` (added, +8/-0)
 ```diff
-@@ -112,3 +112,30 @@ It leaves existing policies unchanged and reports a conflict if their rules diff
- Remove extra ingress grants that select pool pods before using environment injection.
- Disabling the option stops reconciliation.
- Controller-created policies remain until their owner tenant is deleted.
-+
-+### Enable environment variables for PoolMgr functions
-+
-+Upgrade all Fission components and replace old pool pods before you enable this option.
-+Use a trusted single-function v2 Environment.
-+Python `ghcr.io/fission/python-env:1.36.0` and Node `ghcr.io/fission/node-env:1.36` implement the protocol.
-+Set `networkPolicy.poolmgrEnv=true` as described above.
-+Then annotate the Environment.
-+
-+```sh
-+kubectl annotate environment -n team python fission.io/specialize-env=v1
-+```
-+
-+Use `spec.env` and `spec.envFrom` on the Function.
-+Use Secret references for credentials.
-+Literal values are visible in the Function and travel in the signed HTTP request.
-+The fetcher reads referenced objects in the Function namespace.
-+Later sources take precedence, followed by explicit variables.
-+Literal values are passed unchanged.
-+Invalid UTF-8, null bytes and reserved names prevent specialization.
-+
-+The executor checks the live Environment and pod ingress policies on each new specialization.
-+The fetcher sends the resolved map to the local runtime at `/v2/specialize-env`.
-+It requires HTTP 200 and a JSON object with `envApplied` set to true.
-+It never falls back to the legacy endpoint.
-+Replace the pod after a runtime restart because the runtime does not persist injected values.
-+Migrate these functions before disabling the option or rolling back Fission.
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = FALSE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++INVARIANT RejectDeletion
 ```
 
-**File**: `pkg/apis/core/v1/env_validation.go` (modified, +15/-0)
+**File**: `docs/rfc/specs/pkgwatch-pending.cfg` (added, +8/-0)
 ```diff
-@@ -143,3 +143,18 @@ func (spec EnvironmentSpec) EffectiveTerminationGracePeriod() int64 {
- 	}
- 	return *spec.TerminationGracePeriod
- }
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = FALSE
++INVARIANT FollowExisting
+```
+
+**File**: `docs/rfc/specs/pkgwatch-uid.cfg` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = FALSE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++INVARIANT RejectReplacement
+```
+
+**File**: `docs/rfc/specs/pkgwatch.cfg` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++INIT Init
++NEXT Next
++CONSTANTS
++    CheckUID = TRUE
++    CheckDeletion = TRUE
++    RememberWrite = TRUE
++    RememberPending = TRUE
++INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting IgnoreHistory KeepSuccess
+```
+
+**File**: `docs/rfc/specs/pkgwatch.checks` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++pkgwatch-uid:RejectReplacement
++pkgwatch-delete:RejectDeletion
++pkgwatch-clock:ReportQueued
++pkgwatch-pending:FollowExisting
+```
+
+**File**: `docs/rfc/specs/pkgwatch.tla` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++----------------------------- MODULE pkgwatch -----------------------------
++(* A command knows the UID returned by its write or initial lookup.
++   A pending observation attaches the watcher even for an existing build.
++   The builder may complete within one timestamp tick. *)
++CONSTANTS CheckUID, CheckDeletion, RememberWrite, RememberPending
++VARIABLES phase, queued, attached, event, sameTick, result
++vars == <<phase, queued, attached, event, sameTick, result>>
 +
-+const PoolEnvAnnotation = "fission.io/specialize-env"
++Init ==
++    /\ phase = "watch" /\ queued \in BOOLEAN /\ attached = FALSE
++    /\ event = "none" /\ sameTick \in BOOLEAN /\ result = "none"
 +
-+func (spec FunctionSpec) UsesPoolEnv() bool {
-+	et := spec.InvokeStrategy.ExecutionStrategy.ExecutorType
-+	return (et == "" || et == ExecutorTypePoolmgr) && (len(spec.Env) > 0 || len(spec.EnvFrom) > 0)
-+}
++ObservePending ==
++    /\ phase = "watch" /\ ~attached
++    /\ attached' = TRUE
++    /\ UNCHANGED <<phase, queued, event, sameTick, result>>
 +
-+// ValidatePoolEnv runs at admission and again against the selected pool.
-+func (spec FunctionSpec) ValidatePoolEnv(env *Environment, namespace string) error {
-+	if env == nil || namespace == "" || env.Namespace != namespace || env.Name != spec.Environment.Name || env.Spec.Version < 2 || env.Spec.AllowedFunctionsPerContainer == AllowedFunctionsPerContainerInfinite || env.Annotations[PoolEnvAnnotation] != "v1" {
-+		return errors.New("PoolMgr env requires a same-namespace, single-function v2 Environment with fission.io/specialize-env=v1")
-+	}
-+	return validateFunctionEnv(spec.Env, spec.EnvFrom)
-+}
-```
-
-**File**: `pkg/apis/core/v1/env_validation_test.go` (modified, +6/-18)
-```diff
-@@ -85,10 +85,6 @@ func TestValidateFunctionEnv(t *testing.T) {
- 	}
- }
- 
--// TestFunctionSpecEnvPhaseGates pins the RFC-0030 phase-1 gates: poolmgr (and
--// empty executor type, which defaults to poolmgr) rejects env/envFrom until
--// the specialize-payload phase lands, and a set MountPath is rejected rather
--// than silently ignored until files mode lands.
- func TestFunctionSpecEnvPhaseGates(t *testing.T) {
- 	t.Parallel()
- 
-@@ -123,7 +119,7 @@ func TestFunctionSpecEnvPhaseGates(t *testing.T) {
- 
- 		fn.Spec.Env = []apiv1.EnvVar{{Name: "DATABASE_URL", Value: "postgres://db"}}
- 		fn.Spec.InvokeStrategy.ExecutionStrategy.ExecutorType = ExecutorTypePoolmgr
--		require.Error(t, fn.ValidateForAdmission(), "poolmgr gate must be rejected at admission")
-+		require.NoError(t, fn.ValidateForAdmission(), "the webhook checks the live Environment")
- 
- 		fn.Spec.InvokeStrategy.ExecutionStrategy.ExecutorType = ExecutorTypeNewdeploy
- 		fn.Spec.Secrets = []SecretReference{{Namespace: "default", Name: "s", MountPath: "/etc/app"}}
-@@ -157,20 +153,12 @@ func TestFunctionSpecEnvPhaseGates(t *testing.T) {
- 		assert.NoError(t, newdeploySpec().Validate())
- 	})
- 
--	t.Run("poolmgr with env rejected", func(t *testing.T) {
--		t.Parallel()
--		s := newdeploySpec()
--		s.InvokeStrategy.ExecutionStrategy.ExecutorType = ExecutorTypePoolmgr
--		assert.Error(t, s.Validate())
--	})
--
--	t.Run("empty executor type with env rejected (defaults to poolmgr)", func(t *testing.T) {
--		t.Parallel()
-+	for _, et := range []ExecutorType{ExecutorTypePoolmgr, ""} {
- 		s := newdeploySpec()
--		s.InvokeStrategy = InvokeStrategy{}
--		assert.Error(t, s.Validate())
--	})
--
-+		s.InvokeStrategy.ExecutionStrategy.ExecutorType = et
-+		assert.True(t, s.UsesPoolEnv())
-+		assert.NoError(t, s.validateEnvForAdmission())
-+	}
- 	// Files mode has landed, so a relative mountPath is accepted and only the
- 	// unmaterialisable shapes are refused. Full rules: TestValidateMountPaths.
- 	t.Run("mountPath must be relative and confined", func(t *testing.T) {
-```
-
-**File**: `pkg/apis/core/v1/validation.go` (modified, +2/-11)
-```diff
-@@ -444,9 +444,8 @@ func (spec FunctionSpec) validateForAdmission() error {
- }
- 
- // validateEnvForAdmission holds the RFC-0030 admission rules: the env source
--// narrowing, the reserved-name denylist, the file-projection path rules, and
--// the remaining "not implemented yet" gate, which must reject rather than
--// silently ignore.
-+// narrowing, the reserved-name denylist and file-projection path rules.
-+// The webhook and executor check the live PoolMgr Environment separately.
- func (spec FunctionSpec) validateEnvForAdmission() error {
- 	var errs error
- 
-@@ -458,14 +457,6 @@ func (spec FunctionSpec) validateEnvForAdmission() error {
- 
- 	errs = errors.Join(errs, validateFunctionEnv(spec.Env, spec.EnvFrom))
- 
--	// Poolmgr injection rides the specialize payload and needs the
--	// capability-gated runtime contract (RFC-0030 §3); until that phase
--	// lands, reject rather than deploy a function whose DATABASE_URL
--	// would be silently empty. Empty executor type defaults to poolmgr.
--	if et := spec.InvokeStrategy.ExecutionStrategy.ExecutorType; et == ExecutorTypePoolmgr || et == "" {
--		errs = errors.Join(errs, MakeValidationErr(ErrorInvalidObject, "FunctionSpec.Env", "", "env/envFrom are not supported on the poolmgr executor yet (lands with RFC-0030 phase 2); use the newdeploy or container executor"))
--	}
--
- 	// On the container executor the legacy name-only references are
- 	// synthesized into EnvFrom by the executor; when the function declares
- 	// EnvFrom itself that synthesis is skipped (one source of truth), so
-```
-
-**File**: `pkg/executor/executortype/poolmgr/gp_specialize.go` (modified, +24/-0)
-```diff
-@@ -21,7 +21,9 @@ import (
- 
- 	fv1 "github.com/fission/fission/pkg/apis/core/v1"
- 	ferror "github.com/fission/fission/pkg/error"
-+	"github.com/fission/fission/pkg/fetcher"
- 	fetcherClient "github.com/fission/fission/pkg/fetcher/client"
-+	"github.com/fission/fission/pkg/specializepolicy"
- 	storagesvcClient "github.com/fission/fission/pkg/storagesvc/client"
- 	"github.com/fission/fission/pkg/svcinfo"
- 	"github.com/fission/fission/pkg/utils"
-@@ -145,6 +147,25 @@ func (gp poolSnapshot) doSpecializePod(ctx context.Context, pod *apiv1.Pod, fn *
- 		return fmt.Errorf("pod %s in namespace %s has no IP", pod.Name, pod.Namespace)
- 	}
- 
-+	if fn.Spec.UsesPoolEnv() {
-+		if os.Getenv("FISSION_POOLMGR_ENV") != "true" || len(storagesvcClient.HMACSecretFromEnv()) == 0 || (gp.oci != nil && !gp.ociFetcherVariant) {
-+			return fmt.Errorf("PoolMgr environment injection requires an enabled, authenticated fetcher")
-+		}
-+		// Capability annotations can change without advancing Generation.
-+		live, err := gp.fissionClient.CoreV1().Environments(fn.Namespace).Get(ctx, fn.Spec.Environment.Name, metav1.GetOptions{})
-+		if err != nil {
-+			return fmt.Errorf("reading PoolMgr Environment: %w", err)
-+		}
-+		if live.UID != gp.environment.UID || live.Generation != gp.environment.Generation || !live.DeletionTimestamp.IsZero() {
-+			return fmt.Errorf("PoolMgr Environment changed during specialization")
-+		}
-+		if err := fn.Spec.ValidatePoolEnv(live, fn.Namespace); err != nil {
-+			return err
-+		}
-+		if err := specializepolicy.Verify(ctx, gp.kubernetesClient.NetworkingV1(), pod, os.Getenv("POD_NAMESPACE")); err != nil {
-+			return err
-+		}
-+	}
- 	// Fetcherless Path B pods (B-direct) have no fetcher to relay through:
- 	// the code is already mounted, so go straight to the env's load
- 	// endpoint. B-fetcher pods (RFC-0012) fall through to the normal
-@@ -199,6 +220,9 @@ func (gp poolSnapshot) doSpecializePod(ctx context.Context, pod *apiv1.Pod, fn *
- 	logger.Info("calling fetcher to copy function", "function", fn.Name, "url", fetcherURL)
- 
- 	specializeReq := gp.fetcherConfig.NewSpecializeRequest(fn, gp.environment)
-+	if fn.Spec.UsesPoolEnv() {
-+		specializeReq.FetchReq.PoolEnv = &fetcher.PoolEnvSources{Env: fn.Spec.Env, EnvFrom: fn.Spec.EnvFrom}
-+	}
- 
- 	logger.Info("specializing pod", "function", fn.Name)
- 
-```
-
-**File**: `pkg/executor/executortype/poolmgr/oci.go` (modified, +1/-1)
-```diff
-@@ -115,6 +115,6 @@ func (gpm *GenericPoolManager) getFunctionOCIPool(ctx context.Context, fn *fv1.F
- 	}
- 	return &ociPoolSpec{
- 		archive:        pkg.Spec.Deployment.OCI,
--		fetcherVariant: len(fn.Spec.Secrets) > 0 || len(fn.Spec.ConfigMaps) > 0,
-+		fetcherVariant: fn.Spec.UsesPoolEnv() || len(fn.Spec.Secrets) > 0 || len(fn.Spec.ConfigMaps) > 0,
- 	}, nil
- }
++Finish ==
++    /\ phase = "watch"
++    /\ event' \in {"replacement", "deleting", "success", "failure"}
++    /\ phase' = "done"
++    /\ result' =
++        IF (CheckUID /\ event' = "replacement") \/ (CheckDeletion /\ event' = "deleting")
++        THEN "stop"
++        ELSE IF (queued /\ (RememberWrite \/ ~sameTick)) \/ (attached /\ RememberPending)
++             THEN IF event' = "failure" THEN "failed" ELSE "succeeded"
++             ELSE "idle"
++    /\ UNCHANGED <<queued, attached, sameTick>>
++
++Next == ObservePending \/ Finish
++RejectReplacement == event = "replacement" => result = "stop"
++RejectDeletion == event = "deleting" => result = "stop"
++ReportQueued == queued /\ event = "failure" => result = "failed"
++FollowExisting == ~queued /\ attached /\ event = "failure" => result = "failed"
++IgnoreHistory == ~queued /\ ~attached /\ event \in {"failure","success"} => result = "idle"
++KeepSuccess == (queued \/ attached) /\ event = "success" => result = "succeeded"
++=============================================================================
 ```
 
 ---
 
-### Incident Patch 2: `faee4a32` (2026-12-27)
-**Commit Message**: test: rebuild a failed package using a tenant-local Go source URL (#3831)
+### Incident Patch 2: `b7449214` (2026-12-28)
+**Commit Message**: cli: resolve tenants by namespace and guard writes by UID (#3848)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `test/integration/suites/common/kubectl_test.go` (modified, +41/-21)
+**File**: `pkg/fission-cli/cmd/tenant/disable.go` (modified, +9/-1)
 ```diff
-@@ -7,7 +7,10 @@
- package common_test
+@@ -28,6 +28,14 @@ func (opts *DisableSubCommand) do(input cli.Input) error {
+ 		return fmt.Errorf("--%s is required: the tenant namespace", flagkey.Namespace)
+ 	}
+ 	ctx := input.Context()
++	tenants := opts.Client().FissionClientSet.CoreV1().FissionTenants()
++	ft, err := lookupTenant(ctx, tenants, namespace)
++	if err != nil {
++		return err
++	}
++	if ft == nil {
++		return fmt.Errorf("no tenant manages namespace %q", namespace)
++	}
+ 	force := input.Bool(flagkey.TenantForce)
  
- import (
-+	"archive/zip"
- 	"context"
-+	"os"
-+	"path/filepath"
- 	"strings"
- 	"testing"
- 	"time"
-@@ -18,29 +21,15 @@ import (
- 
- 	fv1 "github.com/fission/fission/pkg/apis/core/v1"
- 	"github.com/fission/fission/test/integration/framework"
-+	"github.com/fission/fission/test/integration/testdata"
- )
- 
--// TestKubectlApply is the Go port of test_kubectl/test_kubectl.sh.
--//
--// The bash version exercises a kubectl apply / kubectl replace round-trip
--// against intentionally-malformed Package CRs:
--//
--//  1. apply env + package (URL has typo `hello.gogo` → 404)
--//  2. wait for build to fail
--//  3. sed-fix the URL on disk; apply again — bash expects the build to
--//     stay failed (the test was written before /status subresource enablement,
--//     so apply preserved Status); replace finally re-triggers the build
--//
--// We don't replicate the apply-vs-replace nuance — that's a Kubernetes
--// status-subresource semantic, not a Fission behavior. The Fission-relevant
--// signal is "broken URL → build fails; corrected URL → build succeeds; the
--// function then serves traffic." We exercise the same CRD path via the
--// fission clientset, which is exactly what the bash test was using
--// kubectl apply for.
-+// TestKubectlApply corrects a broken source URL on the same Package,
-+// resets its failed status and invokes the rebuilt function.
- func TestKubectlApply(t *testing.T) {
- 	t.Parallel()
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Minute)
-+	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Minute)
- 	defer cancel()
- 
- 	f := framework.Connect(t)
-@@ -58,8 +47,16 @@ func TestKubectlApply(t *testing.T) {
- 		Name: envName, Image: runtime, Builder: builder, Period: 5,
- 	})
- 
--	const goodURL = "https://raw.githubusercontent.com/fission/examples/main/go/hello-world/hello.go"
--	const badURL = "https://raw.githubusercontent.com/fission/examples/main/go/hello-world/hello.gogo"
-+	// Stage the checked-in Go example as a deployment to obtain a real
-+	// tenant-scoped archive URL without triggering a second build.
-+	fixture := "source-" + ns.ID
-+	ns.CreatePackage(t, ctx, framework.PackageOptions{Name: fixture, Env: envName, Deploy: goSourceArchive(t)})
-+	source := ns.GetPackage(t, ctx, fixture).Spec.Deployment
-+	require.Equal(t, fv1.ArchiveTypeUrl, source.Type)
-+	require.NotEmpty(t, source.URL)
-+	// The local backend ends in ?id=<id> and S3 ends in the object key.
-+	// Keep the same tenant and host, but request an absent object.
-+	badURL := source.URL + ".missing"
- 
- 	// Phase 1 — package with bad URL; build should fail.
- 	pkg := &fv1.Package{
-@@ -100,7 +97,7 @@ func TestKubectlApply(t *testing.T) {
- 		if gerr != nil {
- 			return gerr
+ 	// Safe by default: refuse to stop managing a namespace that still has
+@@ -46,7 +54,7 @@ func (opts *DisableSubCommand) do(input cli.Input) error {
  		}
--		fresh.Spec.Source.URL = goodURL
-+		fresh.Spec.Source.URL = source.URL
- 		_, uerr := pkgs.Update(ctx, fresh, metav1.UpdateOptions{})
- 		return uerr
- 	}), "update package %q spec to good URL", pkgName)
-@@ -129,3 +126,26 @@ func TestKubectlApply(t *testing.T) {
- 	require.True(t, strings.Contains(body, "Hello"),
- 		"expected /fission-function/%s body to contain Hello, got %q", fnName, body)
- }
-+
-+// Store the fixture without compression and pad it past the CLI inline
-+// threshold so the builder has to fetch the archive by URL.
-+func goSourceArchive(t *testing.T) string {
-+	t.Helper()
-+	src, err := testdata.FS.ReadFile("go/hello_world/hello.go")
-+	require.NoError(t, err)
-+	path := filepath.Join(t.TempDir(), "source.zip")
-+	file, err := os.Create(path)
-+	require.NoError(t, err)
-+	zw := zip.NewWriter(file)
-+	header := &zip.FileHeader{Name: "hello.go", Method: zip.Store}
-+	header.SetMode(0o644)
-+	entry, err := zw.CreateHeader(header)
-+	require.NoError(t, err)
-+	_, err = entry.Write(src)
-+	require.NoError(t, err)
-+	_, err = entry.Write([]byte("\n//" + strings.Repeat(" ", int(fv1.ArchiveLiteralSizeLimit)) + "\n"))
-+	require.NoError(t, err)
-+	require.NoError(t, zw.Close())
-+	require.NoError(t, file.Close())
-+	return path
-+}
+ 	}
+ 
+-	if err := opts.Client().FissionClientSet.CoreV1().FissionTenants().Delete(ctx, namespace, metav1.DeleteOptions{}); err != nil {
++	if err := tenants.Delete(ctx, ft.Name, metav1.DeleteOptions{Preconditions: &metav1.Preconditions{UID: &ft.UID}}); err != nil {
+ 		return fmt.Errorf("error disabling tenant %q: %w", namespace, err)
+ 	}
+ 	fmt.Printf("tenant %q disabled\n", namespace)
 ```
 
----
-
-### Incident Patch 3: `c978f450` (2026-12-27)
-**Commit Message**: test: serve URL package fixtures on the Kind bridge in CI (#3838)
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/push_pr.yaml` (modified, +6/-0)
+**File**: `pkg/fission-cli/cmd/tenant/enable.go` (modified, +24/-15)
 ```diff
-@@ -540,6 +540,12 @@ jobs:
-             COVER_FLAGS=(-cover -coverpkg=github.com/fission/fission/...)
-             COVER_ARGS=(-args -test.gocoverdir="$PWD/covdata-cli")
-           fi
-+          # The in-process CLI and the fetcher pods must download the same URL.
-+          # On Linux both can reach the runner on the Kind bridge gateway.
-+          FISSION_TEST_ARCHIVE_IP="$(docker network inspect kind | jq -er '
-+            [.[0].IPAM.Config[].Gateway | select(type == "string" and contains("."))] | first
-+          ')"
-+          export FISSION_TEST_ARCHIVE_IP
-           go test -tags=integration "${COVER_FLAGS[@]}" -timeout=35m -parallel 6 -v \
-             ./test/integration/suites/common/... "${COVER_ARGS[@]}"
+@@ -35,24 +35,33 @@ func (opts *EnableSubCommand) do(input cli.Input) error {
+ 	fnNS := input.String(flagkey.TenantFunctionNamespace)
+ 	builderNS := input.String(flagkey.TenantBuilderNamespace)
  
+-	// Idempotent, and consistent with the controller's own dedup: match on
+-	// spec.namespace (a tenant may be named differently from the namespace it
+-	// manages) rather than the CR name, so we never create a second tenant for
+-	// an already-onboarded namespace.
+-	list, err := tenants.List(ctx, metav1.ListOptions{})
++	existing, err := lookupTenant(ctx, tenants, namespace)
+ 	if err != nil {
+-		return fmt.Errorf("error listing tenants: %w", err)
++		return err
+ 	}
+-	for i := range list.Items {
+-		if list.Items[i].Spec.Namespace != namespace {
+-			continue
++	if existing != nil {
++		apply := func(cur *v1.FissionTenant) error {
++			if cur.DeletionTimestamp != nil || cur.Spec.Namespace != namespace {
++				return fmt.Errorf("tenant %q is being deleted or changed namespace", cur.Name)
++			}
++			if input.IsSet(flagkey.TenantFunctionNamespace) {
++				cur.Spec.FunctionNamespace = fnNS
++			}
++			if input.IsSet(flagkey.TenantBuilderNamespace) {
++				cur.Spec.BuilderNamespace = builderNS
++			}
++			return nil
+ 		}
+-		name := list.Items[i].Name
+-		if _, err := util.UpdateOnConflict(ctx, tenants, name, func(cur *v1.FissionTenant) {
+-			cur.Spec.FunctionNamespace = fnNS
+-			cur.Spec.BuilderNamespace = builderNS
+-		}); err != nil {
+-			return fmt.Errorf("error updating tenant %q: %w", name, err)
++		before := existing.Spec
++		if err := apply(existing); err != nil {
++			return err
++		}
++		if before == existing.Spec {
++			fmt.Printf("tenant for namespace %q already enabled\n", namespace)
++			return nil
++		}
++		if _, err := util.UpdatePrepared(ctx, tenants, existing, apply); err != nil {
++			return fmt.Errorf("error updating tenant %q: %w", existing.Name, err)
+ 		}
+ 		fmt.Printf("tenant for namespace %q updated\n", namespace)
+ 		return nil
 ```
 
-**File**: `test/integration/suites/common/create_fn_with_url_test.go` (modified, +6/-14)
+**File**: `pkg/fission-cli/cmd/tenant/identity_test.go` (added, +99/-0)
 ```diff
-@@ -16,25 +16,17 @@ import (
- 	"github.com/fission/fission/test/integration/framework"
- )
- 
--// TestCreateFunctionWithURL is the Go port of test/tests/test_create_fn_with_url.sh.
--// It exercises the CLI's `--code <url>` path, where the CLI fetches the URL,
--// base64-encodes the content, and stores it as a Package literal. We don't
--// re-verify the literal byte-for-byte (bash did, but that's a CLI internal);
--// we verify the function is invocable end-to-end.
--//
--// The URL is the same one bash used (raw GitHub from fission/examples). If
--// the URL becomes unreachable, this test will fail at fn-create — that's
--// real signal for the user, not flakiness.
-+// TestCreateFunctionWithURL exercises --code with a URL. The CLI computes
-+// the checksum and the fetcher retrieves the code for invocation.
- func TestCreateFunctionWithURL(t *testing.T) {
- 	t.Parallel()
- 
--	const codeURL = "https://raw.githubusercontent.com/fission/examples/master/nodejs/hello.js"
--
--	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
--	defer cancel()
-+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Minute)
-+	t.Cleanup(cancel)
- 
- 	f := framework.Connect(t)
- 	image := f.Images().RequireNode(t)
-+	codeURL := nodeArchiveBase(t) + "/hello.js"
- 
- 	ns := f.NewTestNamespace(t)
- 	envName := "nodejs-urlfn-" + ns.ID
-@@ -45,7 +37,7 @@ func TestCreateFunctionWithURL(t *testing.T) {
- 	ns.CreateFunction(t, ctx, framework.FunctionOptions{
- 		Name: fnName,
- 		Env:  envName,
--		Code: codeURL, // CLI accepts a URL here and inlines the response.
-+		Code: codeURL,
- 	})
- 	ns.CreateRoute(t, ctx, framework.RouteOptions{Function: fnName, URL: routePath, Method: "GET"})
- 
-```
-
-**File**: `test/integration/suites/common/node_archive_test.go` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,99 @@
 +// SPDX-FileCopyrightText: The Fission Authors
 +//
 +// SPDX-License-Identifier: Apache-2.0
 +
-+//go:build integration
-+
-+package common_test
++package tenant
 +
 +import (
-+	"fmt"
-+	"net"
-+	"net/http"
-+	"net/netip"
-+	"os"
++	"errors"
 +	"testing"
-+	"time"
 +
++	"github.com/stretchr/testify/assert"
 +	"github.com/stretchr/testify/require"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	ktesting "k8s.io/client-go/testing"
++
++	fv1 "github.com/fission/fission/pkg/apis/core/v1"
++	"github.com/fission/fission/pkg/fission-cli/cliwrapper/driver/dummy"
++	"github.com/fission/fission/pkg/fission-cli/cmd"
++	flagkey "github.com/fission/fission/pkg/fission-cli/flag/key"
++	fissionfake "github.com/fission/fission/pkg/generated/clientset/versioned/fake"
 +)
 +
-+// The CLI runs on the test host, while the fetcher runs inside Kubernetes.
-+// Use public examples when no shared interface is configured (remote clusters).
-+func nodeArchiveBase(t *testing.T) string {
-+	t.Helper()
-+	ip, configured := os.LookupEnv("FISSION_TEST_ARCHIVE_IP")
-+	if !configured {
-+		return "https://raw.githubusercontent.com/fission/examples/main/nodejs"
++// CLI commands share the process clientset.
++func TestTenantIdentity(t *testing.T) {
++	target := &fv1.FissionTenant{ObjectMeta: metav1.ObjectMeta{Name: "custom", UID: "original"}, Spec: fv1.FissionTenantSpec{Namespace: "team", BuilderNamespace: "builders"}}
++	other := &fv1.FissionTenant{ObjectMeta: metav1.ObjectMeta{Name: "team", UID: "different"}, Spec: fv1.FissionTenantSpec{Namespace: "other"}}
++	setup := func(t *testing.T, objects ...runtime.Object) (*fissionfake.Clientset, dummy.Cli) {
++		t.Helper()
++		fc := fissionfake.NewSimpleClientset(objects...) //nolint:staticcheck
++		cmd.ResetClientsetForTest()
++		t.Cleanup(cmd.ResetClientsetForTest)
++		cmd.SetClientset(cmd.Client{FissionClientSet: fc})
++		in := dummy.TestFlagSetWith(dummy.String(flagkey.Namespace, "team"))
++		in.SetBool(flagkey.TenantForce, true)
++		return fc, in
 +	}
-+	return serveNodeArchives(t, ip)
-+}
-+
-+// Bind only to the selected interface. Each parallel test owns a random port
-+// and serves only the two function bodies, never files from the checkout.
-+func serveNodeArchives(t *testing.T, ip string) string {
-+	t.Helper()
-+	addr, err := netip.ParseAddr(ip)
-+	require.NoError(t, err)
-+	require.True(t, addr.Is4() && (addr.IsPrivate() || addr.IsLoopback()), "expected a private or loopback IPv4 address")
-+	ln, err := net.Listen("tcp4", net.JoinHostPort(ip, "0"))
-+	require.NoError(t, err)
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("GET /hello.js", func(w http.ResponseWriter, _ *http.Request) {
-+		fmt.Fprintln(w, `module.exports = async () => ({status: 200, body: "hello"});`)
++	t.Run("disable checks identity", func(t *testing.T) {
++		fc, in := setup(t, target, other)
++		require.NoError(t, Disable(in))
++		actions := fc.Actions()
++		del, ok := actions[len(actions)-1].(ktesting.DeleteAction)
++		require.True(t, ok)
++		assert.Equal(t, target.Name, del.GetName())
++		pre := del.GetDeleteOptions().Preconditions
++		require.NotNil(t, pre)
++		assert.Equal(t, &target.UID, pre.UID)
 +	})
-+	mux.HandleFunc("GET /hello-callback.js", func(w http.ResponseWriter, _ *http.Request) {
-+		fmt.Fprintln(w, `module.exports = (context, callback) => callback(200, "callback");`)
++	t.Run("no match", func(t *testing.T) {
++		fc, in := setup(t, other)
++		require.Error(t, Status(in))
++		require.Error(t, Disable(in))
++		for _, a := range fc.Actions() {
++			assert.Equal(t, "list", a.GetVerb())
++		}
 +	})
-+	srv := &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 10 * time.Second}
-+	done := make(chan error, 1)
-+	go func() { done <- srv.Serve(ln) }()
-+	t.Cleanup(func() {
-+		require.NoError(t, srv.Close())
-+		require.ErrorIs(t, <-done, http.ErrServerClosed)
++	t.Run("duplicate", func(t *testing.T) {
++		dupe := other.DeepCopy()
++		dupe.Spec.Namespace = "team"
++		fc, in := setup(t, target, dupe)
++		require.Error(t, Status(in))
++		require.Error(t, Enable(in))
++		require.Error(t, Disable(in))
++		for _, a := range fc.Actions() {
++			assert.Equal(t, "list", a.GetVerb())
++		}
 +	})
-+	return "http://" + ln.Addr().String()
-+}
-+
-+func TestNodeArchiveServer(t *testing.T) {
-+	t.Parallel()
-+	base := serveNodeArchives(t, "127.0.0.1")
-+	first := fetchSHA256(t, t.Context(), base+"/hello.js")
-+	require.NotEqual(t, first, fetchSHA256(t, t.Context(), base+"/hello-callback.js"))
-+	require.Equal(t, first, fetchSHA256(t, t.Context(), base+"/hello.js"))
++	t.Run("no change", func(t *testing.T) {
++		fc, in := setup(t, target)
++		require.NoError(t, Enable(in))
++		require.Len(t, fc.Actions(), 1)
++		assert.Equal(t, "list", fc.Actions()[0].GetVerb())
++	})
++	t.Run("replacement during update", func(t *testing.T) {
++		fc, in := setup(t, target)
++		in.SetString(flagkey.TenantFunctionNamespace, "functions")
++		writes := 0
++		fc.PrependReactor("update", "fissiontenants", func(a ktesting.Action) (bool, runtime.Object, error) {
++			writes++
++			next := target.DeepCopy()
++			next.UID = "replacement"
++			require.NoError(t, fc.Tracker().Update(a.GetResource(), next, ""))
++			return true, nil, apierrors.NewConflict(a.GetResource().GroupResource(), target.Name, errors.New("changed"))
++		})
++		require.ErrorContains(t, Enable(in), "replaced")
++		assert.Equal(t, 1, writes)
++	})
++	t.Run("partial update", func(t *testing.T) {
++		fc, in := setup(t, target)
++		require.NoError(t, Status(in))
++		in.SetString(flagkey.TenantFunctionNamespace, "functions")
++		require.NoError(t, Enable(in))
++		got, err := fc.CoreV1().FissionTenants().Get(t.Context(), target.Name, metav1.GetOptions{})
++		require.NoError(t, err)
++		assert.Equal(t, "builders", got.Spec.BuilderNamespace)
++		assert.Equal(t, "functions", got.Spec.FunctionNamespace)
++	})
 +}
 ```
 
-**File**: `test/integration/suites/common/package_checksum_test.go` (modified, +5/-5)
+**File**: `pkg/fission-cli/cmd/tenant/lookup.go` (added, +36/-0)
 ```diff
-@@ -32,17 +32,17 @@ import (
- func TestPackageChecksum(t *testing.T) {
- 	t.Parallel()
+@@ -0,0 +1,36 @@
++// SPDX-FileCopyrightText: The Fission Authors
++//
++// SPDX-License-Identifier: Apache-2.0
++
++package tenant
++
++import (
++	"context"
++	"fmt"
++
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++
++	fv1 "github.com/fission/fission/pkg/apis/core/v1"
++	typedv1 "github.com/fission/fission/pkg/generated/clientset/versioned/typed/core/v1"
++)
++
++// The immutable spec.namespace identifies the onboarded namespace.
++// Object names can be unrelated. Never pick a winner by list order.
++func lookupTenant(ctx context.Context, tenants typedv1.FissionTenantInterface, namespace string) (*fv1.FissionTenant, error) {
++	list, err := tenants.List(ctx, metav1.ListOptions{})
++	if err != nil {
++		return nil, fmt.Errorf("error listing tenants: %w", err)
++	}
++	var match *fv1.FissionTenant
++	for i := range list.Items {
++		ft := &list.Items[i]
++		if ft.Spec.Namespace != namespace {
++			continue
++		}
++		if match != nil {
++			return nil, fmt.Errorf("multiple tenants manage namespace %q: %q and %q", namespace, match.Name, ft.Name)
++		}
++		match = ft
++	}
++	return match, nil
++}
+```
+
+**File**: `pkg/fission-cli/cmd/tenant/status.go` (modified, +4/-3)
+```diff
+@@ -7,8 +7,6 @@ package tenant
+ import (
+ 	"fmt"
  
--	const url1 = "https://raw.githubusercontent.com/fission/examples/main/nodejs/hello.js"
--	const url2 = "https://raw.githubusercontent.com/fission/examples/main/nodejs/hello-callback.js"
+-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 -
--	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Minute)
--	defer cancel()
-+	ctx, cancel := context.WithTimeout(t.Context(), 6*time.Minute)
-+	t.Cleanup(cancel)
+ 	"github.com/fission/fission/pkg/fission-cli/cliwrapper/cli"
+ 	"github.com/fission/fission/pkg/fission-cli/cmd"
+ 	flagkey "github.com/fission/fission/pkg/fission-cli/flag/key"
+@@ -29,11 +27,14 @@ func (opts *StatusSubCommand) do(input cli.Input) error {
+ 		return fmt.Errorf("--%s is required: the tenant namespace", flagkey.Namespace)
+ 	}
  
- 	f := framework.Connect(t)
- 	image := f.Images().RequireNode(t)
+-	ft, err := opts.Client().FissionClientSet.CoreV1().FissionTenants().Get(input.Context(), namespace, metav1.GetOptions{})
++	ft, err := lookupTenant(input.Context(), opts.Client().FissionClientSet.CoreV1().FissionTenants(), namespace)
+ 	if err != nil {
+ 		return fmt.Errorf("error getting tenant %q: %w", namespace, err)
+ 	}
  
-+	base := nodeArchiveBase(t)
-+	url1, url2 := base+"/hello.js", base+"/hello-callback.js"
- 	sum1 := fetchSHA256(t, ctx, url1)
- 	sum2 := fetchSHA256(t, ctx, url2)
-+	require.NotEqual(t, sum1, sum2, "the update must change the code")
++	if ft == nil {
++		return fmt.Errorf("no tenant manages namespace %q", namespace)
++	}
+ 	fnNS := ft.Spec.FunctionNamespace
+ 	if fnNS == "" {
+ 		fnNS = "(same as namespace)"
+```
+
+**File**: `test/integration/suites/serial/dynamic_tenant_test.go` (modified, +2/-8)
+```diff
+@@ -120,14 +120,8 @@ def main():
+ 	ns.EnableTenant(t, ctx)
+ 	f.WaitForTenantReady(t, ctx, tenantNS)
  
- 	ns := f.NewTestNamespace(t)
- 	envName := "nodejs-pkgsum-" + ns.ID
+-	// Re-enabling is idempotent: `tenant enable` matches on spec.namespace and
+-	// updates the existing tenant instead of creating a duplicate. The enable does
+-	// a full-object update, which can briefly 409 against the controller's status
+-	// writer, so retry; then prove exactly one FissionTenant exists for the namespace.
+-	require.EventuallyWithT(t, func(c *assert.CollectT) {
+-		_, eerr := ns.CLICaptureStdoutBestEffort(t, ctx, "tenant", "enable", "--namespace", tenantNS)
+-		assert.NoError(c, eerr, "re-enable tenant (idempotent)")
+-	}, 30*time.Second, 2*time.Second)
++	// Re-enabling with no changes only needs a lookup.
++	ns.CLI(t, ctx, "tenant", "enable", "--namespace", tenantNS)
+ 	tenants, err := f.FissionClient().CoreV1().FissionTenants().List(ctx, metav1.ListOptions{})
+ 	require.NoError(t, err, "list FissionTenants")
+ 	count := 0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3843** (2026-12-28): cli: preserve Environment resources and concurrent edits on update (@sanketsudake)
-- **PR #3842** (2026-12-28): environment: resolve optional runtime containers consistently (@sanketsudake)
-- **PR #3841** (2026-12-27): poolmgr: stop waiting for pool lookups on context cancellation (@sanketsudake)
-- **PR #3840** (2026-12-27): cli: route S3 package archives through StorageSvc (@sanketsudake)
-- **PR #3839** (2026-12-27): executor: reserve time for runtime shutdown after preStop (@sanketsudake)
-- **PR #3838** (2026-12-27): test: serve URL package fixtures on the Kind bridge in CI (@sanketsudake)
+- **PR #3855** (2026-12-29): cli: restrict spec pruning to resources owned by the deployment (@sanketsudake)
+- **PR #3854** (2026-12-29): cli: bind build watches to Package UIDs and report fast failures (@sanketsudake)
+- **PR #3851** (2026-12-29): ci: keep benchmark traffic off the containerd port-forward path (@sanketsudake)
+- **PR #3850** (2026-12-28): benchmark: bound stalled scenarios and preserve completed measurements (@sanketsudake)
+- **PR #3849** (2026-12-28): ci: pin benchmark trend reports to the tested workflow SHA (@sanketsudake)
+- **PR #3848** (2026-12-28): cli: resolve tenants by namespace and guard writes by UID (@sanketsudake)
 
 ---
 
@@ -1506,35 +1414,39 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require a positive runtime acknowledgment for PoolMgr environment injection
+## X. cli: bind build watches to Package UIDs and report fast failures
 
 **RULE**:
-When implementing operations in `charts/fission-all/templates/webhook-server/deployment.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48b4ea62`: Require a positive runtime acknowledgment for PoolMgr environment injection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1759b334`: cli: bind build watches to Package UIDs and report fast failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/fission-all/templates/webhook-server/deployment.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        {{- if or .Values.coverage.enabled .Values.networkPolicy.poolmgrEnv }}
-        {{- if .Values.networkPolicy.poolmgrEnv }}
-        - name: FISSION_POOLMGR_ENV
-          value: "true"
-        {{- end }}
+| [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
+The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
+The command can queue a build or attach to an existing one.
+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
+A UID identifies an object across builder writes.
+It cannot distinguish successive builds of that same object between polls.
+The model excludes the shared builder log stream.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        {{- if .Values.coverage.enabled }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48b4ea62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1759b334` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

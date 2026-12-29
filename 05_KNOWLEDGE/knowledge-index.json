@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-29T12:09:20.636Z",
+  "last_updated": "2026-12-29T12:33:32.552Z",
   "total_verified_learnings": 9440,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 42367,
+  "total_items": 42378,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240033,8 +240033,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "ff49554d",
-      "content_hash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
+      "source_version": "ea224ef1",
+      "content_hash": "3707014382462474ae8d6b434c466400cd84731482a889b8242e0ca2683a1dbb",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -241204,7 +241204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T11:02:53.286Z",
+      "verified_at": "2026-12-29T12:28:32.847Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243574,10 +243574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ff49554d",
-      "content_hash": "77e5bc9ec23b225094f159454aea2e5b4d60a7bababff9528e1f31502a73f219",
+      "source_version": "ea224ef1",
+      "content_hash": "520439801a25162aba5b318d436f3c07444a6870ebb239046d31a38dea62c2d5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:02:54.623Z"
+      "persisted_at": "2026-12-29T12:28:33.686Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -243599,9 +243599,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c53eb106eb61782de7cb459580cc365eedb9e1d2edb866288abaf70004579c0",
+      "content_hash": "2246a9308a56d2665e2ddbaa9fdd096390eb602afbe7d730cfe06ac23ce87ac8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:03:10.012Z"
+      "persisted_at": "2026-12-29T12:33:30.307Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -286841,8 +286841,8 @@
       "slug": "axios-axios",
       "platform": "github",
       "source_url": "https://github.com/axios/axios",
-      "source_version": "ff6f6289",
-      "content_hash": "a1fa74e07faade9c1a644c6405369d2d2e1cd648720b26a4883c966d201f47e4",
+      "source_version": "e9c14fc8",
+      "content_hash": "50b1db6e944463626075a086077625b8a0c08a274b581e0f8c048f3b922eded1",
       "dossier_path": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "promoted_rules": [
@@ -286885,6 +286885,21 @@
           "number": 15256,
           "title": "release pooled socket ownership when the agent frees the socket",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16428,
+          "title": "Dual-Path Async Transport Resource Lifecycle Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16429,
+          "title": "Multi-Realm Global Symbol Socket Namespace Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16430,
+          "title": "Descriptor-Preserving Prototype Pollution & Accessor Shield",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286892,7 +286907,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T10:34:41.365Z",
+      "verified_at": "2026-12-29T12:31:56.411Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286934,10 +286949,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "repository": "axios/axios",
-      "source_version": "ff6f6289",
-      "content_hash": "9c2b6a30c554c5a5c3dc73b8a2fa003d3e839f7cc218e5688257946c4ad54691",
+      "source_version": "e9c14fc8",
+      "content_hash": "d288390b67031823e9b7d508fc3e465198d470f6673122b2f46a3c9ff8494a6b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T10:34:42.454Z"
+      "persisted_at": "2026-12-29T12:31:58.412Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios",
@@ -286946,10 +286961,10 @@
       "relative_path": "08_VERIFICATION/axios-axios-verification-protocol-empirical-defect-shield-for-axios-axios.md",
       "title": "Verification Protocol: Empirical Defect Shield for axios/axios",
       "repository": "axios/axios",
-      "source_version": "ff6f6289",
-      "content_hash": "7a01312289d4bc785f8ea61813575016a7c465037754d8780dca9e47ed6c57ca",
+      "source_version": "e9c14fc8",
+      "content_hash": "da23c872eb2f644b1f11b5482aa6847fb463f3a3ab398331ab0d3eb983e6f8b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T10:34:42.740Z"
+      "persisted_at": "2026-12-29T12:31:59.060Z"
     },
     "rule-8805": {
       "learning_id": "rule-8805",
@@ -286997,9 +287012,9 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc08782993d1e7cc27f9baedc4eddbdb7e27f0d92963854301b85f479152f03f",
+      "content_hash": "349a19349d3e7037ce996cf28c3df49315f9661a2970aa0d3e2377e589167483",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T10:34:53.830Z"
+      "persisted_at": "2026-12-29T12:32:39.850Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings",
@@ -287009,9 +287024,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for axios-axios-learnings",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "c94f0ef6e59ec629e36f0cf021896a7fb3bed7800c791e3045c1bb4fc29ab8ee",
+      "content_hash": "e8f8309e822feef022ea528830f6d16f77ebe11ea5117fd42baab3a6a1e90bbe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T10:34:54.117Z"
+      "persisted_at": "2026-12-29T12:32:41.818Z"
     },
     "rule-8806": {
       "learning_id": "rule-8806",
@@ -377541,10 +377556,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ff49554d",
-      "content_hash": "9f9616eb3a84ca30661481a45f77c6b7253363fe233ba8ba35e4209ff994c70b",
+      "source_version": "ea224ef1",
+      "content_hash": "2197e630f9ca93e3717a393c3d17599a8b451458f46287a8dcc2fe5619260124",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:02:54.972Z"
+      "persisted_at": "2026-12-29T12:28:34.017Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -533512,8 +533527,8 @@
       "slug": "fission-fission",
       "platform": "github",
       "source_url": "https://github.com/fission/fission",
-      "source_version": "1099349a",
-      "content_hash": "255e73a4705b66a5b239684c9f7fdd7403f1c9ef2b3f83bc597749b4507fe23c",
+      "source_version": "27cee03a",
+      "content_hash": "a880ff6b8253a3f4edf5dd36e7ac41d001cf934f6ae73b5f724cc6dd31ff6a35",
       "dossier_path": "07_PROJECT_LEARNING/fission-fission-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fission-fission-learnings.md",
       "promoted_rules": [
@@ -533541,6 +533556,11 @@
           "number": 16225,
           "title": "Require a positive runtime acknowledgment for PoolMgr environment injection",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16427,
+          "title": "bind build watches to Package UIDs and report fast failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -533548,7 +533568,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T03:06:37.801Z",
+      "verified_at": "2026-12-29T12:28:26.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -533602,10 +533622,10 @@
       "relative_path": "08_VERIFICATION/fission-fission-verification-protocol-empirical-defect-shield-for-fission-fissio.md",
       "title": "Verification Protocol: Empirical Defect Shield for fission/fission",
       "repository": "fission/fission",
-      "source_version": "1099349a",
-      "content_hash": "cb9485d4cc2924798b624e628b168f7ec68eb24b5cb0bf6d799511b13e85d0d3",
+      "source_version": "27cee03a",
+      "content_hash": "e164ae809ad896a914018dbee442eada5ac2e3c20dd45a60e9977899e0632c2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T03:06:39.888Z"
+      "persisted_at": "2026-12-29T12:28:27.733Z"
     },
     "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses": {
       "item_id": "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses",
@@ -533639,9 +533659,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fission-fission-learnings",
       "repository": "fission-fission-learnings",
       "source_version": "HEAD",
-      "content_hash": "16e2e9dab9b4321df86d8bcf2758ae529d445767a849419f16333742b98c07b3",
+      "content_hash": "10108757e696451ad192bf14618c36742171c2d3e5ecda9e6a8b5b7b14ecc99f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T16:46:10.880Z"
+      "persisted_at": "2026-12-29T12:32:43.905Z"
     },
     "rule-14681": {
       "learning_id": "rule-14681",
@@ -548095,9 +548115,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "248046c875ca8883889b9808db7c7f75587f293599d7db7ec8c3462e0ca87a5a",
+      "content_hash": "181de9000cbda8730076e5d52b2d2adc55a7fdf51aff396a4bb8c58ce43a3e99",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T11:03:10.354Z"
+      "persisted_at": "2026-12-29T12:33:32.552Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -562416,10 +562436,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "repository": "fission/fission",
-      "source_version": "0e712d5c",
-      "content_hash": "c92c34bae50a121cade1845db026338b892b0d6efdb2d4d3a171865a7ca22d39",
+      "source_version": "27cee03a",
+      "content_hash": "7fdd52b1fb310879b910fc34bad37c905a70cbd85f98b51ff3f5cfb661a2ecbf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T16:45:53.913Z"
+      "persisted_at": "2026-12-29T12:28:27.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -562441,9 +562461,9 @@
       "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
       "repository": "fission-fission-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4c262151e60152ebf633026ba44b18d56a744aeae65566d7412b6aa3a19c54f",
+      "content_hash": "fbeca42a73755a834eb0e621539099b235c03281f7444e060ece63f2c31ec1d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T16:46:10.440Z"
+      "persisted_at": "2026-12-29T12:32:43.515Z"
     },
     "rule-15461": {
       "learning_id": "rule-15461",
@@ -597515,6 +597535,146 @@
       "content_hash": "f60d50915c287d4ee4d221ce7857e49f0c55ed641f044a9cfbaf815900bca24d",
       "domain_letter": "K",
       "persisted_at": "2026-12-29T12:09:19.429Z"
+    },
+    "rule-16427": {
+      "learning_id": "rule-16427",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16427,
+      "title": "bind build watches to Package UIDs and report fast failures",
+      "source_url": "https://github.com/fission/fission",
+      "source_version": "27cee03a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:28:26.109Z"
+    },
+    "candidate_directive-bind-build-watches-to-package-uids-and-report-fast-failures": {
+      "item_id": "candidate_directive-bind-build-watches-to-package-uids-and-report-fast-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MNT6-bind-build-watches-to-package-uids-and-report-fast-failures.md",
+      "title": "bind build watches to Package UIDs and report fast failures",
+      "repository": "fission/fission",
+      "source_version": "27cee03a",
+      "content_hash": "76aace30fe13480b6de1a296d07b7ac86435c9df56f0b5c1ece99c3fd6fa6a44",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T12:28:27.019Z"
+    },
+    "rule-16428": {
+      "learning_id": "rule-16428",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16428,
+      "title": "Dual-Path Async Transport Resource Lifecycle Invariant",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "e9c14fc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:31:56.411Z"
+    },
+    "rule-16429": {
+      "learning_id": "rule-16429",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16429,
+      "title": "Multi-Realm Global Symbol Socket Namespace Invariant",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "e9c14fc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:31:56.411Z"
+    },
+    "rule-16430": {
+      "learning_id": "rule-16430",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16430,
+      "title": "Descriptor-Preserving Prototype Pollution & Accessor Shield",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "e9c14fc8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-29T12:31:56.411Z"
+    },
+    "candidate_directive-dual-path-async-transport-resource-lifecycle-invariant": {
+      "item_id": "candidate_directive-dual-path-async-transport-resource-lifecycle-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S1VM-dual-path-async-transport-resource-lifecycle-invariant.md",
+      "title": "Dual-Path Async Transport Resource Lifecycle Invariant",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e284d4ee9ed6771db1aa79bdcf8798bcc925aa8df44ee08cc863440ca249364",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T12:32:38.532Z"
+    },
+    "candidate_directive-multi-realm-global-symbol-socket-namespace-invariant": {
+      "item_id": "candidate_directive-multi-realm-global-symbol-socket-namespace-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S1VN-multi-realm-global-symbol-socket-namespace-invariant.md",
+      "title": "Multi-Realm Global Symbol Socket Namespace Invariant",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba3c76d0d371b466d3380e5a46f0edffae39dee0ea1f3fc0b036d63698fa3364",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-29T12:32:38.969Z"
+    },
+    "candidate_directive-descriptor-preserving-prototype-pollution-accessor-shield": {
+      "item_id": "candidate_directive-descriptor-preserving-prototype-pollution-accessor-shield",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S1VN-descriptor-preserving-prototype-pollution-accessor-shield.md",
+      "title": "Descriptor-Preserving Prototype Pollution & Accessor Shield",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff359c4ae587461300a5c34eb0b79ff59c1324047b14f61a4226201960bf1b67",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T12:32:39.404Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-axios-axios": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-axios-axios",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-axios-axios-adr-subsystem-boundary-modular-decoupling-in-axios-axios.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in axios/axios",
+      "repository": "axios/axios",
+      "source_version": "e9c14fc8",
+      "content_hash": "7dc711f46b9624401338197073dcbf12e60e553e60b94ff2b1840045a1c2dd24",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T12:31:58.753Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-axios-axios-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-axios-axios-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-axios-axios-learnings-adr-subsystem-boundary-modular-decoupling-in-axios-axios-l.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in axios-axios-learnings",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "08c7d40a5452885f35e64a14baa94e3159dba0b0ef774dc3c412e26ecca683f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-29T12:32:40.248Z"
+    },
+    "candidate_directive-cli-bind-build-watches-to-package-uids-and-report-fast-failures": {
+      "item_id": "candidate_directive-cli-bind-build-watches-to-package-uids-and-report-fast-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S5ED-cli-bind-build-watches-to-package-uids-and-report-fast-failures.md",
+      "title": "cli: bind build watches to Package UIDs and report fast failures",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd3cb69ae6509e8900e5fda5128be006690fad24a85eb7dfc3acad47134d70a3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-29T12:32:43.094Z"
     }
   },
   "ai-builder-brain": {

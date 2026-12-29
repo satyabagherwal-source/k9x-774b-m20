@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T11:03:09.411Z",
+  "timestamp": "2026-12-29T12:33:30.094Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T11:03:09.411Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T12:33:30.094Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `ff49554d`  
+> **Source Version**: `ea224ef1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T11:02:51.758Z  
+> **Timestamp**: 2026-12-29T12:28:32.287Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T11:02:51.753Z  
+> **Harvest Timestamp**: 2026-12-29T12:28:32.283Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -942,48 +942,19 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff49554d` (2026-12-29)
-**Commit Message**: Update table headers and examples in README.md
+### Incident Patch 1: `ea224ef1` (2026-12-29)
+**Commit Message**: Resume NUC 286 Subscript Selector Arguments
 
-**File**: `README.md` (modified, +3/-11)
-```diff
-@@ -62,10 +62,9 @@
-   <table>
-     <thead>
-       <tr>
--        <th width="240">Python</th>
--        <th width="240">TypeScript</th>
-+        <th width="240">Python Style</th>
-         <th width="240">Minimum-Token</th>
--        <th width="240">Native Language</th>
-+        <th width="240">Formal Language</th>
-       </tr>
-     </thead>
-     <tbody>
-@@ -76,13 +75,6 @@
-             $Human.mortal = true<br /><br />
-             socrates = Human("Socrates")
-         </td>
--        <td align="left" valign="top">
--            class Human(name: string) {<br />
--            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
--            }<br /><br />
--            $Human.mortal = true<br /><br />
--            socrates = new Human("Socrates")
--        </td>
-         <td align="left" valign="top">
-             class Human(name:string)<br /><br />
-             $Human.mortal = true<br /><br />
-@@ -98,7 +90,7 @@
-   </table>
- </div>
- <div align="center">
--  ...or Kotlin style, Rust style or mix of them
-+  ...or TypeScript style, Kotlin style or mix of them
- </div>
- 
- <br/>
-```
+Renews this session's claim on NUC 286, allocated by a6078a4a
+(2026-12-28T11:42:09Z) and last claimed by ef868611
+(2026-12-29T00:18:51Z), 12 hours 2 minutes ago. The NUC is still in
+progress: the independent evaluation has returned, and the caller is
+rechecking the frozen candidate merged onto main before recording the
+outcome.
+
+The claim changes no file and records no outcome.
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1005,49 +976,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Update table headers and examples in README.md
-
-**RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `ff49554d`: Update table headers and examples in README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-        <th width="240">Python Style</th>
-        <th width="240">Formal Language</th>
-  ...or TypeScript style, Kotlin style or mix of them
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-        <th width="240">Python</th>
-        <th width="240">TypeScript</th>
-        <th width="240">Native Language</th>
-        <td align="left" valign="top">
-            class Human(name: string) {<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;this.name = name<br />
-            }<br /><br />
-            $Human.mortal = true<br /><br />
-            socrates = new Human("Socrates")
-        </td>
-  ...or Kotlin style, Rust style or mix of them
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff49554d` are properly handled with clean fallback behavior.
 
 
 ## Consequences

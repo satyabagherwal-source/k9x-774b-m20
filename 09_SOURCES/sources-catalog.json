@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ff49554d",
+    "sourceVersion": "ea224ef1",
     "license": "Apache-2.0",
-    "contentHash": "7456b963ff3fe433de6c46418cc19b20ef9f3ece820b820df302a139f87ab1c4",
-    "lastHarvestedAt": "2026-12-29T11:02:53.810Z",
+    "contentHash": "3707014382462474ae8d6b434c466400cd84731482a889b8242e0ca2683a1dbb",
+    "lastHarvestedAt": "2026-12-29T12:28:33.267Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "1099349a",
+    "sourceVersion": "27cee03a",
     "license": "Apache-2.0",
-    "contentHash": "255e73a4705b66a5b239684c9f7fdd7403f1c9ef2b3f83bc597749b4507fe23c",
-    "lastHarvestedAt": "2026-12-28T03:06:38.438Z",
+    "contentHash": "a880ff6b8253a3f4edf5dd36e7ac41d001cf934f6ae73b5f724cc6dd31ff6a35",
+    "lastHarvestedAt": "2026-12-29T12:28:26.611Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -9593,10 +9593,10 @@
     "repository": "axios/axios",
     "platform": "github",
     "sourceUrl": "https://github.com/axios/axios",
-    "sourceVersion": "ff6f6289",
+    "sourceVersion": "e9c14fc8",
     "license": "MIT",
-    "contentHash": "a1fa74e07faade9c1a644c6405369d2d2e1cd648720b26a4883c966d201f47e4",
-    "lastHarvestedAt": "2026-12-21T10:34:41.770Z",
+    "contentHash": "50b1db6e944463626075a086077625b8a0c08a274b581e0f8c048f3b922eded1",
+    "lastHarvestedAt": "2026-12-29T12:31:56.840Z",
     "learningId": "learn-github-axios-axios"
   },
   "jasonjmcghee-rem": {
