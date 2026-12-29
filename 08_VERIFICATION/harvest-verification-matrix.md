@@ -22479,3 +22479,5 @@
 | `CYCLE-2026-12-29-PROJ-EVOLVE` | `2026-12-29T01:11:15.321Z` | `juicedata-juicefs` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-22B10D17` [Domain D] | Yes (`cb4685b0...`) |
 | `CYCLE-20261229-5M7V` | `2026-12-29T01:31:20.635Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16348` | Yes (`0d6baaf3...`) |
 | `CYCLE-20261229-5R4F` | `2026-12-29T01:31:26.991Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16349` | Yes (`3276bde2...`) |
+| `CYCLE-20261229-OFG5` | `2026-12-29T01:45:58.325Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16350` | Yes (`6588e67a...`) |
+| `CYCLE-20261229-OIBK` | `2026-12-29T01:46:02.048Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8413` | Yes (`5988bde6...`) |

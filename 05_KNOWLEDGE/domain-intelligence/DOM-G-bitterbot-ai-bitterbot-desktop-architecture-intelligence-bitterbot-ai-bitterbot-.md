@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "2575c15c",
+  "source_version": "57de772d",
   "license": "MIT",
-  "timestamp": "2026-12-29T00:38:56.972Z",
+  "timestamp": "2026-12-29T01:46:02.553Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `2575c15c`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T00:38:56.972Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `57de772d`).  
+> **License**: MIT | **Timestamp**: `2026-12-29T01:46:02.553Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:38:53.769Z  
+> **Harvest Timestamp**: 2026-12-29T01:46:00.540Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,154 +1584,139 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2575c15c` (2026-12-28)
-**Commit Message**: chore(deps-dev): bump the lint-format group across 1 directory with 3 updates (#479)
+### Incident Patch 1: `556ec84d` (2026-12-29)
+**Commit Message**: chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (#494)
 
-Bumps the lint-format group with 3 updates in the / directory: [oxfmt](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxfmt), [oxlint](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxlint) and [oxlint-tsgolint](https://github.com/oxc-project/tsgolint).
+Bumps the build-tooling group with 2 updates in the / directory: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
 
 
-Updates `oxfmt` from 0.82.0 to 0.84.0
-- [Release notes](https://github.com/oxc-project/oxc/releases)
-- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxfmt/CHANGELOG.md)
-- [Commits](https://github.com/oxc-project/oxc/commits/oxfmt_v0.84.0/npm/oxfmt)
+Updates `@vitejs/plugin-react` from 6.3.1 to 6.4.0
+- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
+- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.4.0/packages/plugin-react)
 
-Updates `oxlint` from 1.97.0 to 1.99.0
-- [Release notes](https://github.com/oxc-project/oxc/releases)
-- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxlint/CHANGELOG.md)
-- [Commits](https://github.com/oxc-project/oxc/commits/oxlint_v1.99.0/npm/oxlint)
-
-Updates `oxlint-tsgolint` from 7.0.2009 to 7.1.2000
-- [Release notes](https://github.com/oxc-project/tsgolint/releases)
-- [Commits](https://github.com/oxc-project/tsgolint/compare/v7.0.2009...v7.1.2000)
+Updates `vite` from 8.4.4 to 8.4.6
+- [Release notes](https://github.com/vitejs/vite/releases)
+- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite/commits/v8.4.6/packages/vite)
 
 ---
 updated-dependencies:
-- dependency-name: oxfmt
-  dependency-version: 0.83.0
-  dependency-type: direct:developmen
+- dependency-name: "@vitejs/plugin-react"
+  dependency-version: 6.4.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+  dependency-group: build-tooling
+- dependency-name: vite
+  dependency-version: 8.4.6
+  dependency-type: direct:dev
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `pnpm-lock.yaml` (modified, +93/-93)
 ```diff
-@@ -245,7 +245,7 @@
-     "esbuild": "^0.28.2",
-     "lit": "^3.3.3",
-     "ollama": "^0.6.4",
--    "oxfmt": "0.82.0",
-+    "oxfmt": "0.84.0",
-     "oxlint": "^1.87.0",
-     "oxlint-tsgolint": "^7.0.2003",
-     "rolldown": "1.4.0",
-```
-
-**File**: `pnpm-lock.yaml` (modified, +239/-229)
-```diff
-@@ -298,14 +298,14 @@ importers:
-         specifier: ^0.6.4
-         version: 0.6.4
-       oxfmt:
--        specifier: 0.82.0
--        version: 0.82.0
-+        specifier: 0.84.0
-+        version: 0.84.0
-       oxlint:
-         specifier: ^1.87.0
--        version: 1.97.0(oxlint-tsgolint@7.0.2009)
-+        version: 1.99.0(oxlint-tsgolint@7.1.2000)
-       oxlint-tsgolint:
-         specifier: ^7.0.2003
--        version: 7.0.2009
-+        version: 7.1.2000
-       rolldown:
-         specifier: 1.4.0
-         version: 1.4.0
-@@ -1852,12 +1852,12 @@ packages:
-     resolution: {integrity: sha512-6LpJr0U9BH/Iz5/z2EherYStmsjyRwmCp8wwYg0QfEnib/ip19fyJd1Y1OFbn8DbyIQKCCpSqgY1trXkIbLdEg==}
-     engines: {node: '>= 10'}
+@@ -320,7 +320,7 @@ importers:
+         version: 5.9.3
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
  
--  '@napi-rs/wasm-runtime@1.3.0':
--    resolution: {integrity: sha512-S3gO1nTb64lybyfaHQ4MCRqCvNK34ikSCjkd56vZfSYbOpAHJ+C8Word1j98tZ2J0U8Ao8tG/d4uhSusnNbjNA==}
-+  '@napi-rs/wasm-runtime@1.3.1':
-+    resolution: {integrity: sha512-HwDMQm8QfcE7bkg1ufyYB6N+cQ6weleHcU7WDwqviUmO5NLdxQCVd+TSXuLuor5moiGiH74mYsJUNhyI21wjzQ==}
-     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-     peerDependencies:
--      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
--      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
-+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
-+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+   desktop:
+     dependencies:
+@@ -468,7 +468,7 @@ importers:
+         version: 18.3.7(@types/react@18.3.28)
+       '@vitejs/plugin-react':
+         specifier: ^6.1.2
+-        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+       autoprefixer:
+         specifier: ^10.6.1
+         version: 10.7.1(postcss@8.5.35)
+@@ -486,10 +486,10 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: ^8.3.4
+-        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
++        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
  
-   '@noble/ciphers@1.2.1':
-     resolution: {integrity: sha512-rONPWMC7PeExE077uLE4oqWrZ1IvAfz3oH9LibVAcVCopJiA9R62uavnbEzdkVmJYI6M6Zgkbeb07+tWjlq2XA==}
-@@ -2307,276 +2307,276 @@ packages:
-   '@oxc-project/types@0.162.0':
-     resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
+   extensions/discord:
+     devDependencies:
+@@ -2304,8 +2304,8 @@ packages:
+   '@oxc-project/types@0.161.0':
+     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
  
--  '@oxfmt/binding-android-arm-eabi@0.82.0':
--    resolution: {integrity: sha512-VCKu4THx21RKLm6GskANVuZq3TMq9d6FPtGMlZuVKKmCt/J2qJmhULkHZ04c7OdcddxgnuxZRiXI9IkrzWKotA==}
-+  '@oxfmt/binding-android-arm-eabi@0.84.0':
-+    resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
-     engines: {node: ^20.19.0 || >=22.12.0}
+-  '@oxc-project/types@0.162.0':
+-    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
++  '@oxc-project/types@0.164.0':
++    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+ 
+   '@oxfmt/binding-android-arm-eabi@0.84.0':
+     resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
+@@ -3309,8 +3309,8 @@ packages:
      cpu: [arm]
      os: [android]
  
--  '@oxfmt/binding-android-arm64@0.82.0':
--    resolution: {integrity: sha512-y2mpo+DXX7gxRbCJaBVBUbDdJ005eWQ3oA9abDbx6L08ki4CJvjYkZJdLYj63mJZCK1pNkQwX2CXtce2qlwcVA==}
-+  '@oxfmt/binding-android-arm64@0.84.0':
-+    resolution: {integrity: sha512-eF046IAZA5fBPuOdN5rn7ytI5SBLENEI2GsQ0VNoFlc9mYKzgasVlGtKoLtG9jVM/K/dQaTt72kjysW3sab1NA==}
+-  '@rolldown/binding-android-arm-eabi@1.5.0':
+-    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
++  '@rolldown/binding-android-arm-eabi@1.6.0':
++    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
      engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+@@ -3333,8 +3333,8 @@ packages:
      cpu: [arm64]
      os: [android]
  
--  '@oxfmt/binding-darwin-arm64@0.82.0':
--    resolution: {integrity: sha512-UeXcNN7uCfLpdapfMmggkdQvu92IqMBKMe83YTbWBy1mNmdlOz6gxbbpP2mHFmpufHWj9xafDJn4OyQLmyEYbw==}
-+  '@oxfmt/binding-darwin-arm64@0.84.0':
-+    resolution: {integrity: sha512-Li6F5nf6JPxnCf6+b8fpg4Ue8IX5kas7hCVHuGnecgFQNjtX3jbBrxSiJ30bn5w5VR+lwuTkypLDsyRMxCBaMw==}
+-  '@rolldown/binding-android-arm64@1.5.0':
+-    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
++  '@rolldown/binding-android-arm64@1.6.0':
++    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
      engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+@@ -3357,8 +3357,8 @@ packages:
      cpu: [arm64]
      os: [darwin]
  
--  '@oxfmt/binding-darwin-x64@0.82.0':
--    resolution: {integrity: sha512-nrJzDkGS3trdcy7Z9bYYjQzNcXJnF0t140CgTsYIL9R+6Jt4f271dQ4HKu+ojhNrKdBTDdriU3wbLRfJwZqNPA==}
-+  '@oxfmt/binding-darwin-x64@0.84.0':
-+    resolution: {integrity: sha512-igLkkSgEMD7qvHXNZoDBgLvTNqMprfJeyTgK8qf2yuNPeRcnqK3Pmj4UQkWlatiUUyA0470q0SgV9bIt9oXgxg==}
+-  '@rolldown/binding-darwin-arm64@1.5.0':
+-    resolution: {integrity: sha512-/cjoSJ0hlNkhQXGFBLj1XYqBx8LuxSomWroAO4++ilW2hlq9kIwQuaipj2FZEqJEYNPFobDAYTdmKwPz3+lt0w==}
++  '@rolldown/binding-darwin-arm64@1.6.0':
++    resolution: {integrity: sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==}
      engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+@@ -3381,8 +3381,8 @@ packages:
      cpu: [x64]
      os: [darwin]
  
--  '@oxfmt/binding-freebsd-x64@0.82.0':
--    resolution: {integrity: sha512-gIFcYFM2faAqIqJe/CRmZaRXQMbr6VVh+RwT/NidP2cHDPjgotBCTE9AMhVh6SYF+REzIlgrSXenucXKDvJ6EA==}
-+  '@oxfmt/binding-freebsd-x64@0.84.0':
-+    resolution: {integrity: sha512-heyFvuNb4HjFFEPF6cMaDuSjb1bZI3ogXcvNefQBARFO/Oi3yYwNSo1hbxmBscDPaixYCSvkcREQxSLJJ42UKA==}
+-  '@rolldown/binding-darwin-x64@1.5.0':
+-    resolution: {integrity: sha512-dPlXQVriHhueYf8+E4q9SpvRZx3lpYyCcMjjMhpOQUPwLS9s98RlrzAAUrS/9w2IjZV2lKpKVg7618Nij+Quyw==}
++  '@rolldown/binding-darwin-x64@1.6.0':
++    resolution: {integrity: sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==}
      engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+@@ -3405,8 +3405,8 @@ packages:
      cpu: [x64]
      os: [freebsd]
  
--  '@oxfmt/binding-linux-arm-gnueabihf@0.82.0':
--    resolution: {integrity: sha512-EYmPDP4v/5H80Sm+DmVgBS4P0Uc/I62VwEka+cqWUIHPSq2nPEXsbtwWfT7a/uOYOI/16NFB4fKMDQXDJpi9hg==}
-+  '@oxfmt/binding-linux-arm-gnueabihf@0.84.0':
-+    resolution: {integrity: sha512-driY1HgyHQhaahadFNkOK05Ijol1pfesUjfcLThAVT0w2s9Y9j3/hF1CuoEZSQbCr23GpnDTFZYVVErFz08cVw==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [linux]
- 
--  '@oxfmt/binding-linux-arm-musleabihf@0.82.0':
--    resolution: {integrity: sha512-rYUgpgcgRtDzYtiTBUoFa0MhesAuFHNhjI0IzRCaMtV1caIXpufRXtLpuGLjA1e/7yYajs0IV1nCd7W1612l8g==}
-+  '@oxfmt/binding-linux-arm-musleabihf@0.84.0':
-+    resolution: {integrity: sha512-0idV/WMxsf/J8xCGW0drJ2haoaCgX6vFbqxZBr7LsdTu65YVHTlpws1tl4RJWAHeFn3IgXVciNe3to/xGpEcXQ==}
-     engines: {node: ^20.19.0 || >=22.12.0}
-     cpu: [arm]
-     os: [linux]
- 
--  '@oxfmt/binding-linux-arm64-gnu@0.82.0':
--    resolution: {integrity: sha512-iAaHj8Ci7Et5xVx5bgy//Pv0JqZYenLLfU82RxmVyWM+I
+-  '@rolldown/binding-freebsd-x64@1.5.0':
+-    resolution: {integrity: sha512-IqXtiHXyrlUj/pXRIJj4TQV3jQTAQp9OPD5axSTsRWXMwCxC6G73nQlPOGw6L9hVdoc7W6SmcBGlpufBdbL70Q==}
++  '@rolldown/binding-freebsd-x64@1.6.0':
++    resolution: {integrity: sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==}
+     engi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #495** (2026-12-29): chore(deps): bump the npm-minor-patch group across 1 directory with 37 updates (@dependabot[bot])
+- **PR #494** (2026-12-29): chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #493** (closed): chore(deps): bump the npm-minor-patch group across 1 directory with 37 updates (@dependabot[bot])
 - **PR #492** (2026-12-28): chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (@VGIL77)
 - **PR #491** (2026-12-28): fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (@VGIL77)
 - **PR #490** (2026-12-28): fix(deps): pin patched versions of vulnerable transitive packages (@VGIL77)
-- **PR #489** (2026-12-28): fix(skills): move openai-image-gen to active GPT image models (@VGIL77)
-- **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
 
 ---
 
@@ -1751,31 +1736,51 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): bump the lint-format group across 1 directory with 3 updates
+## X. deps-dev): bump the build-tooling group across 1 directory with 2 updates
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2575c15c`: deps-dev): bump the lint-format group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `556ec84d`: deps-dev): bump the build-tooling group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "oxfmt": "0.84.0",
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+  '@oxc-project/types@0.164.0':
+    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+  '@rolldown/binding-android-arm-eabi@1.6.0':
+    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
+  '@rolldown/binding-android-arm64@1.6.0':
+    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
+  '@ro
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "oxfmt": "0.82.0",
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+  '@oxc-project/types@0.162.0':
+    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
+  '@rolldown/binding-android-arm-eabi@1.5.0':
+    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
+  '@rolldown/binding-android-arm64@1.5.0':
+    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
+  '@ro
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2575c15c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `556ec84d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

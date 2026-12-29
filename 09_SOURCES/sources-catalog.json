@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "2575c15c",
+    "sourceVersion": "57de772d",
     "license": "MIT",
-    "contentHash": "f7737703eab650e17d0e9cc83b544d1f040fbdbc99450fd76f97c805ca98ead3",
-    "lastHarvestedAt": "2026-12-29T00:38:56.439Z",
+    "contentHash": "5988bde668d2759fc1d9160d2fa6a36f317b775f1fb5b9e353ca2b342f813c0e",
+    "lastHarvestedAt": "2026-12-29T01:46:02.054Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "4422de24",
+    "sourceVersion": "d9d08666",
     "license": "MIT",
-    "contentHash": "0892907a2d432613ac0ef33b8d6c25f6f750fa7e8584f2b1f0cc040ae5d68a40",
-    "lastHarvestedAt": "2026-12-28T17:55:54.606Z",
+    "contentHash": "6588e67a8e904de6f7afcb296b3b29e1d45230755774f13151886caffb5ae73c",
+    "lastHarvestedAt": "2026-12-29T01:45:58.332Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-29T01:31:45.069Z",
+  "last_updated": "2026-12-29T01:46:17.619Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-28T23:47:57.807Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-29T01:31:41.380Z",
+      "processed_at": "2026-12-29T01:46:13.815Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1928,7 +1928,7 @@
       "staged_for_review": 1
     },
     "mitmproxy-mitmproxy-learnings.md": {
-      "processed_at": "2026-12-28T17:56:44.523Z",
+      "processed_at": "2026-12-29T01:46:07.088Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2233,7 +2233,7 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2026-12-28T23:31:37.727Z",
+      "processed_at": "2026-12-29T01:46:10.065Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5453,7 +5453,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 14484,
+  "total_dossiers_evaluated": 14487,
   "total_canonical_promoted": 1262,
-  "total_staged_for_review": 10712
+  "total_staged_for_review": 10715
 }

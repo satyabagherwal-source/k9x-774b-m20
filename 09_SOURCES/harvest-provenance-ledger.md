@@ -22512,3 +22512,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-22b10d17` | `project://juicedata-juicefs` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md` | 2026-12-29T01:11:15.321Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `70af4848` | Multi-dimensional audit evidence | 2026-12-29T01:31:20.641Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a5f2c48d` | Multi-dimensional audit evidence | 2026-12-29T01:31:26.997Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `d9d08666` | Multi-dimensional audit evidence | 2026-12-29T01:45:58.332Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `57de772d` | Multi-dimensional audit evidence | 2026-12-29T01:46:02.054Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-29T01:31:43.827Z",
+  "last_updated": "2026-12-29T01:46:16.269Z",
   "total_records": 4959,
   "domains": {
     "A": {
@@ -10729,8 +10729,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e771068e891cddc99f1c3d6d3f2142d5e6ff55217b4ac3d3956b4edaacf81c2f",
-      "created_at": "2026-12-29T01:31:43.827Z"
+      "content_hash": "72d47ef6c63930f5b8f6e45d6288131281c8960a69f308c54e6f0795abe86f28",
+      "created_at": "2026-12-29T01:46:16.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -10951,8 +10951,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "31880fd6a0f0cf5d54d95d89d5e2801283ad02573a0cdb19835db7e0527f02ab",
-      "created_at": "2026-12-28T17:55:55.655Z"
+      "content_hash": "98f07362abeb8e6d2baa42eddbd99110d7c1d8a562c8c8aaf8fe7793180770e5",
+      "created_at": "2026-12-29T01:45:59.394Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -11029,8 +11029,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "a6ac310485bab4e0fe8084102ec72aca2a2f773bcdd0ac0b86ed139c04ad3483",
-      "created_at": "2026-12-28T17:56:48.100Z"
+      "content_hash": "9ea7c35bd78f64e570b8fbdfdf09cd962b7c24bbf5247c13edfae3dac6668001",
+      "created_at": "2026-12-29T01:46:09.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -21237,8 +21237,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "1d5b603385efb9c288c5daec98fe8fbf6ca8c21578dd87cec9567e7540e1bcb3",
-      "created_at": "2026-12-29T00:38:57.517Z"
+      "content_hash": "3aeeb37ad826dca5c8fd1a9a8da9389ac78b6e214eb905977a53d499e2b8e75e",
+      "created_at": "2026-12-29T01:46:03.278Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -30849,8 +30849,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "ef489a3b2dd44ec8101556ac93e55cf233bcdd355665fc21685d43c26ab65d3b",
-      "created_at": "2026-12-28T23:31:39.491Z"
+      "content_hash": "bc918cb6436a25e91a79db0cca2de7e04357361b5caaf4a63e4435a206a8775f",
+      "created_at": "2026-12-29T01:46:12.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",

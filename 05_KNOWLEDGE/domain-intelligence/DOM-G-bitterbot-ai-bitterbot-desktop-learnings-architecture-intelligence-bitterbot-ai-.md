@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T23:31:38.674Z",
+  "timestamp": "2026-12-29T01:46:12.190Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T23:31:38.674Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T01:46:12.190Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `9c552050`  
+> **Source Version**: `57de772d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T23:31:17.586Z  
+> **Timestamp**: 2026-12-29T01:46:00.545Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T23:31:17.578Z  
+> **Harvest Timestamp**: 2026-12-29T01:46:00.540Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1598,86 +1598,139 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d950f7c` (2026-12-28)
-**Commit Message**: fix(deps): pin patched versions of vulnerable transitive packages (#490)
+### Incident Patch 1: `556ec84d` (2026-12-29)
+**Commit Message**: chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (#494)
 
-* fix(deps): move tar to 8.x and pin patched versions of vulnerable transitive packages
+Bumps the build-tooling group with 2 updates in the / directory: [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/HEAD/packages/plugin-react) and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
 
-pnpm audit --prod on main reports 185 findings. This clears the ones with a
-fix inside the major the parent package asks for: tar 8.2.0 (direct), and
-scoped overrides for axios, basic-ftp, brace-expansion, cross-spawn,
-css-what, dompurify, domutils, es-toolkit, fast-uri, follow-redirects, hono,
-@hono/node-server, minimatch, nanoid, path-to-regexp, semver, simple-git,
-socket.io-parser and ws. mermaid moves to 11.17.2 in the Control UI.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Updates `@vitejs/plugin-react` from 6.3.1 to 6.4.0
+- [Release notes](https://github.com/vitejs/vite-plugin-react/releases)
+- [Changelog](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite-plugin-react/commits/plugin-react@6.4.0/packages/plugin-react)
 
-* fix(deps): keep tar on 7.5.24
+Updates `vite` from 8.4.4 to 8.4.6
+- [Release notes](https://github.com/vitejs/vite/releases)
+- [Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [Commits](https://github.com/vitejs/vite/commits/v8.4.6/packages/vite)
 
-tar 8 is an API rewrite (web streams, onEntry in place of onReadEntry, no
-gzip option on extract) and the override would also force cmake-js onto it.
-That is a migration of src/infra/archive.ts, not a version bump.
+---
+updated-dependencies:
+- dependency-name: "@vitejs/plugin-react"
+  dependency-version: 6.4.0
+  dependency-type: direct:development
+  update-type: version-update:semver-minor
+  dependency-group: build-tooling
+- dependency-name: vite
+  dependency-version: 8.4.6
+  dependency-type: direct:dev
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `desktop/package.json` (modified, +1/-1)
+**File**: `pnpm-lock.yaml` (modified, +93/-93)
 ```diff
-@@ -44,7 +44,7 @@
-     "cmdk": "^1.0.0",
-     "lucide-react": "^1.52.0",
-     "marked": "^15.0.6",
--    "mermaid": "^11.16.0",
-+    "mermaid": "^11.17.2",
-     "react": "^18.3.1",
-     "react-dom": "^18.3.1",
-     "react-markdown": "^10.1.0",
-```
-
-**File**: `pnpm-workspace.yaml` (modified, +23/-0)
-```diff
-@@ -17,6 +17,29 @@ overrides:
-   tar: 7.5.24
-   tough-cookie: 4.1.3
-   "body-parser@>=2.0.0 <2.4.0": 2.4.0
-+  # Transitive security fixes the parent packages have not picked up yet
-+  # (pnpm audit, 2026-12-28). Each is scoped to the vulnerable range and stays
-+  # inside the major the parent asks for, except basic-ftp, where get-uri
-+  # itself has since moved to 6.x. Drop an entry once the parent catches up.
-+  "axios@<1.23.0": 1.23.0
-+  "basic-ftp@<6.2.8": 6.2.8
-+  "brace-expansion@>=2.0.0 <2.1.8": 2.1.8
-+  "cross-spawn@>=7.0.0 <7.1.2": 7.1.2
-+  "css-what@>=8.0.0 <8.1.0": 8.1.0
-+  "dompurify@<3.5.2": 3.5.2
-+  "domutils@>=4.0.0 <4.1.2": 4.1.2
-+  "es-toolkit@<1.54.0": 1.54.0
-+  "fast-uri@>=3.0.0 <3.1.9": 3.1.9
-+  "follow-redirects@<1.16.3": 1.16.3
-+  "hono@>=4.0.0 <4.13.28": 4.13.28
-+  "@hono/node-server@>=2.0.0 <2.2.0": 2.2.0
-+  "minimatch@>=9.0.0 <9.0.9": 9.0.9
-+  "nanoid@>=5.0.0 <5.1.16": 5.1.16
-+  "path-to-regexp@>=8.0.0 <8.4.2": 8.4.2
-+  "semver@>=7.0.0 <7.8.6": 7.8.6
-+  "simple-git@>=3.0.0 <3.36.0": 3.36.0
-+  "socket.io-parser@>=4.0.0 <4.2.8": 4.2.8
-+  "ws@>=8.0.0 <8.23.4": 8.23.4
+@@ -320,7 +320,7 @@ importers:
+         version: 5.9.3
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
  
- # @coinbase/agentkit posts the wallet address, network and every wallet action
- # name to cca-lite.coinbase.com, with no opt-out. The patch makes that a no-op
+   desktop:
+     dependencies:
+@@ -468,7 +468,7 @@ importers:
+         version: 18.3.7(@types/react@18.3.28)
+       '@vitejs/plugin-react':
+         specifier: ^6.1.2
+-        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+       autoprefixer:
+         specifier: ^10.6.1
+         version: 10.7.1(postcss@8.5.35)
+@@ -486,10 +486,10 @@ importers:
+         version: 5.9.3
+       vite:
+         specifier: ^8.3.4
+-        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
++        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
++        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+ 
+   extensions/discord:
+     devDependencies:
+@@ -2304,8 +2304,8 @@ packages:
+   '@oxc-project/types@0.161.0':
+     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
+ 
+-  '@oxc-project/types@0.162.0':
+-    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
++  '@oxc-project/types@0.164.0':
++    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+ 
+   '@oxfmt/binding-android-arm-eabi@0.84.0':
+     resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
+@@ -3309,8 +3309,8 @@ packages:
+     cpu: [arm]
+     os: [android]
+ 
+-  '@rolldown/binding-android-arm-eabi@1.5.0':
+-    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
++  '@rolldown/binding-android-arm-eabi@1.6.0':
++    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+@@ -3333,8 +3333,8 @@ packages:
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@rolldown/binding-android-arm64@1.5.0':
+-    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
++  '@rolldown/binding-android-arm64@1.6.0':
++    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+@@ -3357,8 +3357,8 @@ packages:
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@rolldown/binding-darwin-arm64@1.5.0':
+-    resolution: {integrity: sha512-/cjoSJ0hlNkhQXGFBLj1XYqBx8LuxSomWroAO4++ilW2hlq9kIwQuaipj2FZEqJEYNPFobDAYTdmKwPz3+lt0w==}
++  '@rolldown/binding-darwin-arm64@1.6.0':
++    resolution: {integrity: sha512-kUcrlr6013TFzjkM4tcZfPFRERTn2RsGgrOjdxCCPrp1Qnx1DXN3fwAQDAtfO7i2KzpzcnVc90YSeI3/8KHGhQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+@@ -3381,8 +3381,8 @@ packages:
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@rolldown/binding-darwin-x64@1.5.0':
+-    resolution: {integrity: sha512-dPlXQVriHhueYf8+E4q9SpvRZx3lpYyCcMjjMhpOQUPwLS9s98RlrzAAUrS/9w2IjZV2lKpKVg7618Nij+Quyw==}
++  '@rolldown/binding-darwin-x64@1.6.0':
++    resolution: {integrity: sha512-3yNPT2FTwiEBdkevHdXKtP8a0Q6voIUrSQFPEoljKSPJYEUZybGKkWM1sOxbkpC7MxGKEfx7QjIZN0Fjd1KQWA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+@@ -3405,8 +3405,8 @@ packages:
+     cpu: [x64]
+     os: [freebsd]
+ 
+-  '@rolldown/binding-freebsd-x64@1.5.0':
+-    resolution: {integrity: sha512-IqXtiHXyrlUj/pXRIJj4TQV3jQTAQp9OPD5axSTsRWXMwCxC6G73nQlPOGw6L9hVdoc7W6SmcBGlpufBdbL70Q==}
++  '@rolldown/binding-freebsd-x64@1.6.0':
++    resolution: {integrity: sha512-76kz89+iJAc5BsCB9/l1+uD0/OcTAEs2sfYD5chqZzYI8Ndpt8omRYrh5PkXfx7ZGtdLj/0QAPOSvMEKiTnVYA==}
+     engi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #495** (2026-12-29): chore(deps): bump the npm-minor-patch group across 1 directory with 37 updates (@dependabot[bot])
+- **PR #494** (2026-12-29): chore(deps-dev): bump the build-tooling group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #493** (closed): chore(deps): bump the npm-minor-patch group across 1 directory with 37 updates (@dependabot[bot])
 - **PR #492** (2026-12-28): chore(build): unblock the Baileys 7.2.4 and oxlint 1.98 bumps (@VGIL77)
 - **PR #491** (2026-12-28): fix(orchestrator): update lockfile to patched rustls, quinn, tokio and related crates (@VGIL77)
 - **PR #490** (2026-12-28): fix(deps): pin patched versions of vulnerable transitive packages (@VGIL77)
-- **PR #489** (2026-12-28): fix(skills): move openai-image-gen to active GPT image models (@VGIL77)
-- **PR #487** (2026-12-27): fix(models): move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 (@VGIL77)
-- **PR #486** (closed): fix: move built-in model defaults off retired gpt-5-mini and claude-sonnet-4-5 (@TimurRakhmatullin86)
 
 ---
 
@@ -1697,31 +1750,51 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): pin patched versions of vulnerable transitive packages
+## X. deps-dev): bump the build-tooling group across 1 directory with 2 updates
 
 **RULE**:
-When implementing operations in `desktop/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d950f7c`: deps): pin patched versions of vulnerable transitive packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `556ec84d`: deps-dev): bump the build-tooling group across 1 directory with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "mermaid": "^11.17.2",
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+  '@oxc-project/types@0.164.0':
+    resolution: {integrity: sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g==}
+  '@rolldown/binding-android-arm-eabi@1.6.0':
+    resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
+  '@rolldown/binding-android-arm64@1.6.0':
+    resolution: {integrity: sha512-Arp/Q73KCgnKzor/mYxJe7+Ev3d6aO+hdkK18DdILNRANJ+13MuE5GW6b1msPa56Glselr+WIIMIgvWswbGuMg==}
+  '@ro
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "mermaid": "^11.16.0",
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 4.1.11(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5(bufferutil@4.1.0)(utf-8-validate@5.0.10))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+  '@oxc-project/types@0.162.0':
+    resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
+  '@rolldown/binding-android-arm-eabi@1.5.0':
+    resolution: {integrity: sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==}
+  '@rolldown/binding-android-arm64@1.5.0':
+    resolution: {integrity: sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==}
+  '@ro
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d950f7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `556ec84d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

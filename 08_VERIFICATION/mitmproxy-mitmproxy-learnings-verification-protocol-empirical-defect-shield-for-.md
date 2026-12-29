@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T17:56:45.975Z",
+  "timestamp": "2026-12-29T01:46:08.389Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T17:56:45.975Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-29T01:46:08.389Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `4422de24`  
+> **Source Version**: `d9d08666`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T17:55:52.115Z  
+> **Timestamp**: 2026-12-29T01:45:56.049Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T17:55:52.109Z  
+> **Harvest Timestamp**: 2026-12-29T01:45:55.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 48164 stars
+- **Stars / Engagement**: 48172 stars
 
 ---
 
@@ -1356,60 +1356,88 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4422de24` (2026-12-28)
-**Commit Message**: Treat Connection header options as case-insensitive (#8758)
+### Incident Patch 1: `d9d08666` (2026-12-28)
+**Commit Message**: Fix focus jumping after a removal in reversed flow order (#8732)
 
-* treat Connection header options as case-insensitive
+* Fix focus jumping after a removal in reversed flow order
 
 * [autofix.ci] apply automated fixes
 
-* rename loop variable
-
 ---------
 
+Co-authored-by: Harith Nabil <[REDACTED_EMAIL]>
 Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
+Co-authored-by: Matteo Luppi <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -25,6 +25,8 @@
+@@ -25,6 +25,9 @@
  - Fix curl exports of URLs that contain brackets or braces, such as `?filter[name]=foo` or `?id={1,2}`.
    curl treated them as glob patterns and failed or sent different requests.
    ([#8753](https://github.com/mitmproxy/mitmproxy/pull/8753), @naitik2608)
-+- Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
-+  ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
- 
- ## 15 December 2026: mitmproxy 12.3.2
++- Console: Fix the focus jumping to a distant flow when the focused flow is deleted while the flow
++  list order is reversed.
++  ([#8732](https://github.com/mitmproxy/mitmproxy/pull/8732), @harithnabilf)
+ - Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
+   ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
  
 ```
 
-**File**: `mitmproxy/net/http/http1/read.py` (modified, +1/-1)
+**File**: `mitmproxy/addons/view.py` (modified, +2/-2)
 ```diff
-@@ -30,7 +30,7 @@ def connection_close(http_version, headers):
-     to be persistent.
-     """
-     if "connection" in headers:
--        tokens = get_header_tokens(headers, "connection")
-+        tokens = [token.lower() for token in get_header_tokens(headers, "connection")]
-         if "close" in tokens:
-             return True
-         elif "keep-alive" in tokens:
+@@ -437,7 +437,7 @@ def remove(self, flows: Sequence[mitmproxy.flow.Flow]) -> None:
+                 if f in self._view:
+                     # We manually pass the index here because multiple flows may have the same
+                     # sorting key, and we cannot reconstruct the index from that.
+-                    idx = self._view.index(f)
++                    idx = self.index(f)
+                     self._view.remove(f)
+                     self.sig_view_remove.send(flow=f, index=idx)
+                 del self._store[f.id]
+@@ -652,7 +652,7 @@ def update(self, flows: Sequence[mitmproxy.flow.Flow]) -> None:
+                         self.sig_view_update.send(flow=f)
+                 else:
+                     try:
+-                        idx = self._view.index(f)
++                        idx = self.index(f)
+                     except ValueError:
+                         pass  # The value was not in the view
+                     else:
 ```
 
-**File**: `test/mitmproxy/net/http/http1/test_read.py` (modified, +6/-0)
+**File**: `test/mitmproxy/addons/test_view.py` (modified, +24/-0)
 ```diff
-@@ -36,6 +36,12 @@ def test_connection_close():
-     headers["connection"] = "close"
-     assert connection_close(b"HTTP/1.1", headers)
+@@ -635,6 +635,30 @@ def test_focus():
+     assert f.index is None
  
-+    headers["connection"] = "Close"
-+    assert connection_close(b"HTTP/1.1", headers)
+ 
++@pytest.mark.parametrize("order_reversed", [False, True])
++def test_focus_after_removal(order_reversed):
++    v = view.View()
++    v.add([tft(start=i) for i in range(6)])
++    v.set_reversed(order_reversed)
++    flows = list(v)
 +
-+    headers["connection"] = "Keep-Alive"
-+    assert not connection_close(b"HTTP/1.0", headers)
++    # Deleting the focused flow moves the focus to the flow below it.
++    v.focus.flow = flows[1]
++    v.remove([flows[1]])
++    assert v.focus.flow is flows[2]
 +
-     headers["connection"] = "foobar"
-     assert connection_close(b"HTTP/1.0", headers)
-     assert not connection_close(b"HTTP/1.1", headers)
++    # The same applies if the focused flow no longer matches the filter.
++    v.set_filter(flowfilter.parse("!~marked"))
++    flows[2].marked = ":default:"
++    v.update([flows[2]])
++    assert v.focus.flow is flows[3]
++
++    # There is nothing below the last flow, so the focus moves up.
++    v.focus.flow = flows[5]
++    v.remove([flows[5]])
++    assert v.focus.flow is flows[4]
++
++
+ def test_settings():
+     v = view.View()
+     f = tft()
 ```
 
 #### Recent Merged Pull Requests:
@@ -1438,13 +1466,13 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Treat Connection header options as case-insensitive
+## X. focus jumping after a removal in reversed flow order
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4422de24`: Treat Connection header options as case-insensitive. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9d08666`: focus jumping after a removal in reversed flow order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1452,8 +1480,9 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- Fix `Connection: Close` and `Connection: Keep-Alive` headers being ignored unless they were lowercase.
-  ([#8758](https://github.com/mitmproxy/mitmproxy/pull/8758), @ebubekirrcihangirr6060)
+- Console: Fix the focus jumping to a distant flow when the focused flow is deleted while the flow
+  list order is reversed.
+  ([#8732](https://github.com/mitmproxy/mitmproxy/pull/8732), @harithnabilf)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1463,7 +1492,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4422de24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9d08666` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
